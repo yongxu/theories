@@ -1,5 +1,5 @@
 import MultiObserverNoGo.LocalFriendliness
-import OperationalSpace.Models.QuantumL3
+import QuantumOperatorLayer.QuantumL3
 import CausalFlowPhysics.DecoherenceAndClassicality
 import CausalFlowPhysics.InternalEntropyProduction
 import InevitableLaws.WaveParticleComplementarity

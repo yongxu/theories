@@ -4763,6 +4763,11 @@
       "base": "old-base",
       "note": "LL1 each premise of rest needed; dyadic halving countermodel"
     },
+    "Becoming.LegacyPrelude": {
+      "region": "method",
+      "base": "general",
+      "note": "compatibility re-export facade over Becoming.Prelude and CoreHelpers"
+    },
     "Becoming.LevelCoupling": {
       "region": "map",
       "base": "old-base",
@@ -7053,6 +7058,41 @@
       "region": "knowing",
       "base": "general",
       "note": "row S1C: 0-axiom unindexed growing-catalog Site/cap discovery escaping fixed finite bounds with non-redundant shared-cap pools and Firewall-1/Diagonal walls"
+    },
+    "Becoming.PinwheelTwoThree": {
+      "region": "root",
+      "base": "general",
+      "note": "pinwheel (2, 3) modular phase-packing arithmetic split from Becoming.Kernel.FiniteCounting"
+    },
+    "Becoming.DissipativeOpenWitnesses": {
+      "region": "root",
+      "base": "general",
+      "note": "finite countermodel witnesses split from Becoming.Kernel.DissipativeOpen"
+    },
+    "Becoming.GrammarWitnesses": {
+      "region": "root",
+      "base": "grammar",
+      "note": "witnesses split from Becoming.Grammar"
+    },
+    "Becoming.GrammarMapWitnesses": {
+      "region": "map",
+      "base": "grammar",
+      "note": "witnesses split from Becoming.GrammarMap"
+    },
+    "Becoming.CommonResponseWitnesses": {
+      "region": "knowing",
+      "base": "grammar",
+      "note": "witnesses split from Becoming.CommonResponse"
+    },
+    "Becoming.RelSpanWitnesses": {
+      "region": "knowing",
+      "base": "general",
+      "note": "witnesses split from Becoming.RelSpan"
+    },
+    "Becoming.Kernel.PredicateIteration": {
+      "region": "root",
+      "base": "general",
+      "note": "Core Kernel I (L0, 0-axiom): monotone predicate iteration and finite-list stabilization (moved down from Becoming.PredicateIteration)"
     }
   }
 }

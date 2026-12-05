@@ -1,6 +1,6 @@
 import CausalFlowPhysics.InternalEntropyProduction
-import LayerJoins.Dephasing
-import OperationalSpace.CommutingBroadcast
+import QuantumOperatorLayer.Dephasing
+import QuantumOperatorLayer.CommutingBroadcast
 import QuantumOperatorLayer.SubalgebraBoundary
 import Becoming.LeastLoss
 
@@ -249,16 +249,16 @@ theorem orthogonal_records_effects_joint_compatible {s e : Type*}
     (V : s → Matrix e e ℂ) (hV : ∀ i : s, IsUnitary (V i))
     (ω : DensityState e) (hOrth : OrthogonalEnvRecords V ω)
     (e₁ e₂ : Effect (quantumBaseNormSpace s)) :
-    let Φ := krausOperationalChannel
+    let Φ := krausPositiveUnitMap
       (stinespringLocalChannel (pointerControlledUnitary V)
         (pointerControlledUnitary_isUnitary V hV).1 ω)
-    JointEffectCompatible (quantumBaseNormSpace s) (e₁.pullback Φ) (e₂.pullback Φ) := by
+    BinaryEffectCompatible (quantumBaseNormSpace s) (e₁.pullback Φ) (e₂.pullback Φ) := by
   dsimp only
-  have hchan : krausOperationalChannel
+  have hchan : krausPositiveUnitMap
       (stinespringLocalChannel (pointerControlledUnitary V)
         (pointerControlledUnitary_isUnitary V hV).1 ω) =
-      krausOperationalChannel (pinch (n := s)) := by
-    have extMap (a b : OperationalChannel (quantumBaseNormSpace s) (quantumBaseNormSpace s))
+      krausPositiveUnitMap (pinch (n := s)) := by
+    have extMap (a b : PositiveUnitMap (quantumBaseNormSpace s) (quantumBaseNormSpace s))
         (h : a.map = b.map) : a = b := by
       cases a; cases b; cases h; rfl
     apply extMap

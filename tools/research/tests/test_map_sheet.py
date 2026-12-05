@@ -350,15 +350,15 @@ class RepositoryTests(unittest.TestCase):
     def test_the_site_publishes_every_view_and_its_navigation_names_the_map(self):
         site = json.loads((ROOT / '_process/research-config.json').read_text(encoding='utf-8'))['site']
         if self.archived:
-            self.assertIn('theories/becoming/CANONICAL-MAP.md', site['pages'])
-            self.assertIn(['theories/becoming/CANONICAL-MAP.md', 'Map'], site['nav'])
+            self.assertIn('theories/becoming/topics/CANONICAL-MAP.md', site['pages'])
+            self.assertIn(['theories/becoming/topics/CANONICAL-MAP.md', 'Map'], site['nav'])
             self.assertNotIn([map_sheet.PAGE['zh'], '地图'], site['nav_zh'])
             for lang in ('en', 'zh'):
                 for page in (map_sheet.PAGE[lang], map_sheet.PLACES[lang], map_sheet.PATHS_PAGE[lang]):
                     self.assertNotIn(page, site['pages'])
                 self.assertNotIn(map_sheet.PICTURE[lang], site['assets'])
             self.assertNotIn(map_sheet.INTERACTIVE, site['assets'])
-            card = next(w for w in site['ways_in'] if w['path'] == 'theories/becoming/CANONICAL-MAP.md')
+            card = next(w for w in site['ways_in'] if w['path'] == 'theories/becoming/topics/CANONICAL-MAP.md')
             self.assertEqual(card['group'], 'See')
             return
         for name in self.pages:

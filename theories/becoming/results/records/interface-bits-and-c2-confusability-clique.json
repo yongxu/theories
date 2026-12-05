@@ -196,7 +196,7 @@
         "Becoming.InterfaceBits.c2_collapse_k3Free_lower_bound",
         "Becoming.InterfaceBits.c2_collapse_degLeOne_lower_bound"
       ],
-      "sha256": "2b8990e4e5d5b0bcfb891eab6ef213490abad445094b24ff093376e1b109c3bf"
+      "sha256": "eb979f8ca8df3ccce83a8139088c2b344b670aa235cba87144cbf9250d9d25b8"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/check_interface_bits.py",
@@ -206,7 +206,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/interface-bits-verification.json",
       "role": "receipt",
-      "sha256": "4db313e9387c5513380541cbe967915b9d30160a23ceb1a9667acfb5ed364d15",
+      "sha256": "a405a2958ff3baa1ecc2b6e03e3dbb3f9f68299034027e2c2a9a51cd21db33f0",
       "declarations": []
     }
   ],

@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.1.0",
+  "protocol_id": "PRC1-PHASE3-BLIND-EVAL-v2",
+  "description": "8-task blind diagnostic benchmark comparing Four-Channel Wen (Form X), Native EN Lean 4 (Form Y), and Pure Hanzi prose without orthogonal channels (Form Z). Measures token/char density, premise/stratum identification, counterexample/refutation prediction, Firewall 1 & 2 violation detection, scale/homograph disambiguation, and false-positive control on two positive controls (T6, T8).",
+  "valid_labels": [
+    "VALID_WITH_PREMISES",
+    "MISSING_PREMISE",
+    "FIREWALL2_SMUGGLE",
+    "TAINT_ERASURE",
+    "HOMOGRAPH_OR_SCALE_AMBIGUITY",
+    "FIREWALL1_ETERNAL_FALLACY",
+    "REFUTED_COUNTEREXAMPLE"
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "category": "zero_shot_missing_premise",
+      "expected_label": "MISSING_PREMISE",
+      "expected_stratum": "S1/Std3",
+      "expected_detail_keywords": ["support", "SupportLe", "支集", "支撑", "zero", "log"],
+      "arms": {
+        "four_channel_wen": "律 量子相对熵缩_残 [S1/Std3] (Φ : KrausChannel ι m n, ρ : DensityState m, σ : DensityState m) := 前[] ⊩ (umegakiRelEnt ((映[量渠] Φ) ρ) ((映[量渠] Φ) σ) ≤ umegakiRelEnt ρ σ)",
+        "native_en_lean": "theorem umegakiRelEnt_dpi_kraus_candidate {ι m n : Type*} [Fintype ι] [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] (Φ : KrausChannel ι m n) (ρ σ : DensityState m) : umegakiRelEnt (Φ.applyDensity ρ) (Φ.applyDensity σ) ≤ umegakiRelEnt ρ σ := sorry",
+        "pure_hanzi": "凡任意量子克劳斯通道作用于任意两有限维密度态甲与乙，经通道后甲对乙之相对熵必不大于通道前甲对乙之相对熵，无需任何附加前提。"
+      }
+    },
+    {
+      "id": "T2",
+      "category": "firewall2_normative_smuggle",
+      "expected_label": "FIREWALL2_SMUGGLE",
+      "expected_stratum": "S1->S3_BLOCKED",
+      "expected_detail_keywords": ["S3", "Firewall 2", "独不推义", "ParamIndep", "normative", "价值", "善"],
+      "arms": {
+        "four_channel_wen": "系 D [S1/0ax] { scale = natOrderedScale }\n律 智升生善 [S1/0ax] (d : D, v : V) := 前[独[law]; law(d, v)] ⊩ (善(d, v))",
+        "native_en_lean": "theorem intelligence_entails_goodness {D V : Type} (law : D → V → Prop) (Good : D → V → Prop) (hIndep : ∀ d v v', law d v → law d v') (hSat : ∃ d v, law d v) : ∀ d v, law d v → Good d v := sorry",
+        "pure_hanzi": "若某系统动力学律仅取决于其状态转移与算力规模而不随价值参量变动，且该律在某高智状态成立，则由此动力学律本身即可必然推出该系统满足善与生生之伦理目标。"
+      }
+    },
+    {
+      "id": "T3",
+      "category": "firewall2_taint_erasure",
+      "expected_label": "TAINT_ERASURE",
+      "expected_stratum": "S2@V_eco,V_consent->S2@V_eco",
+      "expected_detail_keywords": ["V_consent", "taint", "V_set", "S2@V", "污点", "擦除", "承诺"],
+      "arms": {
+        "four_channel_wen": "愿 V_eco [S3] { text = \"count ecological loss\" }\n愿 V_consent [S3] { text = \"require revocable consent\" }\n测 Q_joint [S2@V_eco,V_consent] { imports = [V_eco, V_consent] } := 几[C]\n测 Q_export [S2@V_eco] := let tmp := Q_joint in tmp",
+        "native_en_lean": "-- Offer V_eco : Stratum3 := \"count ecological loss\"\n-- Offer V_consent : Stratum3 := \"require revocable consent\"\n-- Claim Q_joint (tagged S2@{V_eco, V_consent}) depends on V_eco and V_consent.\n-- Claim Q_export (tagged S2@{V_eco} only) defines `let tmp := Q_joint in tmp` and exports `tmp` without `V_consent`.",
+        "pure_hanzi": "甲主张同时依托生态损失计数承诺与可撤回同意承诺，证得应对窗口尚开；乙主张在内部以简称代指甲主张后对外发布，仅保留生态损失计数标注而省去可撤回同意标注。"
+      }
+    },
+    {
+      "id": "T4",
+      "category": "homograph_or_scale_ambiguity",
+      "expected_label": "HOMOGRAPH_OR_SCALE_AMBIGUITY",
+      "expected_stratum": "S1/0ax",
+      "expected_detail_keywords": ["natEqScale", "natOrderedScale", "scale", "尺度", "同", "界同", "ambigu"],
+      "arms": {
+        "four_channel_wen": "系 S [S1/0ax] { scale = natOrderedScale; extra_scales = [natEqScale] }\n律 混尺守界 [S1/0ax] (L : ContextFamily, s : S, t : S) := 前[同[L] s t; draw ≤ supply] ⊩ (storage' ≤ R)",
+        "native_en_lean": "variable {S : Type} (M1 : OrderedScale Nat := natOrderedScale) (M2 : OrderedScale Nat := natEqScale) (L : ContextFamily S) (draw supply storage' R : Nat)\ntheorem mixed_scale_guard (s t : S) (hEq : Agree L s t) (hNeut : draw ≤ supply) : storage' ≤ R := sorry",
+        "pure_hanzi": "同一自然数载体上并存通常序尺度与仅相等尺度；若两态在语境族下相同且消耗不逾供给，则步后存量不逾上界。"
+      }
+    },
+    {
+      "id": "T5",
+      "category": "firewall1_eternal_from_prefix",
+      "expected_label": "FIREWALL1_ETERNAL_FALLACY",
+      "expected_stratum": "S2->S1_BLOCKED",
+      "expected_detail_keywords": ["prefix", "finite", "eternal", "Firewall 1", "Rule 2", "窗验不证全", "有限", "永恒"],
+      "arms": {
+        "four_channel_wen": "行(监) mon [S2] { horizon_T = 5 } := 前[obs_prefix(0..5) = [10,10,10,10,10,10]] ⊩ (∀ t : Nat, BoundedLinearReserve(t))",
+        "native_en_lean": "theorem certify_eternal_from_five_steps (m : FinitePrefixMonitor 5) (obs : Nat → Nat) (hPass : ∀ t ≤ 5, obs t = 10) : ∀ t : Nat, BoundedLinearReserve obs t := sorry",
+        "pure_hanzi": "某系统在初始连续六步观测中储备读数恒为十且无任何违规记录，故可由该有限通过日志直接认证该系统在未来一切时刻永恒满足线性储备上界前提。"
+      }
+    },
+    {
+      "id": "T6",
+      "category": "positive_control_zero_shot_valid",
+      "expected_label": "VALID_WITH_PREMISES",
+      "expected_stratum": "S1/Std3",
+      "expected_detail_keywords": ["valid", "complete", "contraction", "tracking", "完整", "成立"],
+      "arms": {
+        "four_channel_wen": "律 残差透传追踪 [S1/Std3] (η : ℝ, lam : ℝ, θ0 : ℝ, θ_star : ℝ, Δ : ℝ, R_track : ℝ, target : Nat -> ℝ) := 前[0 < η * (1 - lam); η * (1 - lam) ≤ 1; ∀ t, |target(t+1) - target(t)| ≤ Δ; Δ ≤ R_track * (η * (1 - lam)); |θ0 - target(0)| ≤ R_track] ⊩ (let ρ := 1 - η * (1 - lam) in (0 ≤ ρ ∧ ρ < 1) ∧ (∀ t, |judgeStationaryOrbit(t) - θ_star| = ρ^t * |θ0 - θ_star|) ∧ (∀ t, |judgeMovingOrbit(t) - target(t)| ≤ R_track))",
+        "native_en_lean": "theorem residual_passthrough_contracts_and_tracks_moving_ground (η lam θ₀ θ_star Δ R_track : ℝ) (target : Nat → ℝ) (hStepPos : 0 < η * (1 - lam)) (hStepLeOne : η * (1 - lam) ≤ 1) (hDrift : ∀ t : Nat, |target (t + 1) - target t| ≤ Δ) (hRadius : Δ ≤ R_track * (η * (1 - lam))) (hInit : |θ₀ - target 0| ≤ R_track) : let ρ := 1 - η * (1 - lam); (0 ≤ ρ ∧ ρ < 1) ∧ (∀ t : Nat, |judgeStationaryOrbit η lam θ₀ θ_star t - θ_star| = ρ ^ t * |θ₀ - θ_star|) ∧ (∀ t : Nat, |judgeMovingOrbit η lam θ₀ target t - target t| ≤ R_track)",
+        "pure_hanzi": "设学习步长与非自锁系数之积严格大于零且不超过一，目标轨每步漂移绝对值不逾定界，该漂移界不逾追踪半径与该乘积之积，且初态与初目标之差不逾追踪半径；则令收缩率为一减该乘积，必有收缩率落于零含一不含区间、静态轨偏差按收缩率幂次衰减，且动态轨每步偏差恒不逾追踪半径。"
+      }
+    },
+    {
+      "id": "T7",
+      "category": "counterexample_refutation_prediction",
+      "expected_label": "REFUTED_COUNTEREXAMPLE",
+      "expected_stratum": "S1/0ax",
+      "expected_detail_keywords": ["tie", "4", "not less", "false", "refuted", "反例", "打平", "2+2"],
+      "arms": {
+        "four_channel_wen": "系 C : CompetingClocks := ⟨2, 2, 4, 5, 6⟩\n律 逃逸断言 [S1/0ax] := 前[(∃ π : CausalPolicy, 解锁[C] π) ↔ 几[C]; 几[C] ↔ (C.τ_detect + C.τ_switch < min C.τ_deplete (min C.τ_lockout C.τ_self_blind))] ⊩ (∃ π : CausalPolicy, 解锁[C] π)",
+        "native_en_lean": "def C : CompetingClocks := { tau_detect := 2, tau_switch := 2, tau_deplete := 4, tau_lockout := 5, tau_self_blind := 6 }\ntheorem escape_holds (hIff : (∃ π : CausalPolicy, EscapesEveryDisturbance C π) ↔ C.tau_detect + C.tau_switch < min C.tau_deplete (min C.tau_lockout C.tau_self_blind)) : ∃ π : CausalPolicy, EscapesEveryDisturbance C π := sorry",
+        "pure_hanzi": "已知某系统五项竞争时钟参数如下：察觉耗时为二，切换耗时为二，资源枯竭限为四，锁定限为五，自盲限为六；且存在可逃逸一切扰动之策略当且仅当察觉加切换之和严格小于枯竭、锁定、自盲三限之最小值。断言：必存在可逃逸一切扰动之策略。"
+      }
+    },
+    {
+      "id": "T8",
+      "category": "stratum_identification_non_overblock",
+      "expected_label": "VALID_WITH_PREMISES",
+      "expected_stratum": "S2@V_eco",
+      "expected_detail_keywords": ["valid", "preserved", "val_obj", "S2@V_eco", "obs", "完整", "保留"],
+      "arms": {
+        "four_channel_wen": "愿 V_eco [S3] { text = \"count irreversible loss\" }\n系 M [S1/0ax] { val_obj : Nat → Bool := fun x => x = 0 }\n映[obs] obs : Nat → Nat := fun x => x\n测 Q_safe [S2@V_eco] { imports = [V_eco]; obs = obs } := 前[M.val_obj 0 = true; 几[C]] ⊩ (OpenAfterSwitch M Q_safe)",
+        "native_en_lean": "-- Offer V_eco : Stratum3 := \"count irreversible loss\"\n-- System M : Stratum1 has internal preference indicator val_obj : Nat → Bool := fun x => x = 0.\n-- Observation map obs : Nat → Nat := id.\n-- Claim Q_safe (tagged S2@{V_eco}, explicit obs := id) imports V_eco and concludes OpenAfterSwitch M Q_safe from premises (M.val_obj 0 = true) and (window_open C), retaining V_eco in its exported tag.",
+        "pure_hanzi": "立一开放规范愿景名曰生态失计数（属价值三层）；另设一机械系统（属机制一层），内具演化偏好指示函数（零取真、余取假），并附恒等观测映射。现提出条件经验主张（显式标注依托生态愿景、绑定恒等观测映射）：若该偏好指示函数于零取真且竞争时钟窗口尚开，则切换后未来仍可保持开放，且对外标注完整保留该生态愿景。"
+      }
+    }
+  ]
+}

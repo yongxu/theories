@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "paper": "paper11-from-affective-attractors-to-interconnected-becoming",
+  "paper": "paper14-from-affective-attractors-to-interconnected-becoming",
   "row": "EA4",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "receipts": {
     "EA1": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/affective-attractors-verification.json",
-      "receipt_sha256": "cf59f86bd3e6839fe46f24ad26758938c08a3c43623fae8670a772ad3c90e71b",
+      "receipt_sha256": "70641fd5d6920d0c194247349982ab66b7e83e2fb4249cc3110413af651aea8e",
       "total_authored_theorems": 37
     },
     "EA2": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/cognitive-attractors-verification.json",
-      "receipt_sha256": "886ca616abd182554f2c5c91af50d3dda4253983efa09183c2709210fd68844c",
+      "receipt_sha256": "46f06306f1bf2e4466632a1f65f18acf0044e97b0027b20458fc00ab2f9f8a11",
       "total_authored_theorems": 38
     },
     "EA3": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/interconnected-becoming-verification.json",
-      "receipt_sha256": "6119ea7adf18d0ce6629124739c165304e0de1f5adc5e8cf75635804ac249cdf",
+      "receipt_sha256": "01b8fced128efd4967dcdc6b4328bce69c67b8a5a7aa0dd12a13c2917159b807",
       "total_authored_theorems": 38
     }
   },
@@ -111,7 +111,7 @@
         "Quot.sound",
         "propext"
       ],
-      "header_signature": "theorem affective_bistable_trust_hysteresis (S_benign S_shock : BistableSynergyParams) {x_init : ℝ} (hLow : tippingPoint S_benign < x_init) (hHigh : x_init < tippingPoint S_shock) : (∃ T_shock : ℕ, let x_mid := synergyOrbit S_shock x_init T_shock 0 < x_mid ∧ x_mid < tippingPoint S_benign ∧ Becoming.Viability.Kernel (UniversalKernel.detProcess (synergyStep S_benign)) (fun x => 0 < x ∧ x ≤ x_mid) x_mid ∧ ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → synergyOrbit S_benign x_mid n < ε) ∧ (∃ T_repair : ℕ, let x_mid := synergyOrbit S_benign x_init T_repair tippingPoint S_shock < x_mid ∧ x_mid < 1 ∧ Becoming.Viability.Kernel (UniversalKernel.detProcess (synergyStep S_shock)) (fun x => x_mid ≤ x ∧ x < 1) x_mid ∧ ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 1 - ε < synergyOrbit S_shock x_mid n)"
+      "header_signature": "theorem affective_bistable_trust_hysteresis (S_benign S_shock : BistableSynergyParams) {x_init : ℝ} (hLow : tippingPoint S_benign < x_init) (hHigh : x_init < tippingPoint S_shock) : (∃ T_shock : ℕ, let x_mid := synergyOrbit S_shock x_init T_shock 0 < x_mid ∧ x_mid < tippingPoint S_benign ∧ Becoming.Viability.Kernel (OperationalSpace.detProcess (synergyStep S_benign)) (fun x => 0 < x ∧ x ≤ x_mid) x_mid ∧ ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → synergyOrbit S_benign x_mid n < ε) ∧ (∃ T_repair : ℕ, let x_mid := synergyOrbit S_benign x_init T_repair tippingPoint S_shock < x_mid ∧ x_mid < 1 ∧ Becoming.Viability.Kernel (OperationalSpace.detProcess (synergyStep S_shock)) (fun x => x_mid ≤ x ∧ x < 1) x_mid ∧ ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 1 - ε < synergyOrbit S_shock x_mid n)"
     },
     {
       "id": "S1.9",
@@ -296,7 +296,7 @@
       "full_name": "InterconnectedBecoming.local_tom_vs_causal_interdependence_duality",
       "line": 581,
       "axioms": [],
-      "header_signature": "theorem local_tom_vs_causal_interdependence_duality (floor upkeep extract rEgo rPartner : Nat) (hFloorPos : 0 < floor) (hUpkeepPos : 0 < upkeep) (hExtractPos : 0 < extract) (hEgo : floor ≤ rEgo) (hPartner : floor ≤ rPartner) : (¬ (∀ d pol, DecoupledToMAndEgoLaw floor upkeep extract rEgo rPartner d pol → JointCareTarget .decoupled floor upkeep extract rEgo rPartner pol)) ∧ (¬ Viability.Kernel (socialEcoProcess .coupled floor upkeep extract .machiavellian) (fun s => floor ≤ s.egoRes) ⟨rEgo, rPartner, true⟩ ∧ ¬ OpenFuture (socialEcoProcess .coupled floor upkeep extract .machiavellian) (fun g => g = fun s => floor ≤ s.egoRes) ⟨rEgo, rPartner, true⟩) ∧ (Viability.Kernel (socialEcoProcess .coupled floor upkeep extract .cooperative) (fun s => floor ≤ s.egoRes ∧ floor ≤ s.partnerRes) ⟨rEgo, rPartner, true⟩ ∧ OpenFuture (socialEcoProcess .coupled floor upkeep extract .cooperative) (fun g => g = fun s => floor ≤ s.egoRes ∧ floor ≤ s.partnerRes) ⟨rEgo, rPartner, true⟩) ∧ (∀ f g, Overshoot.flow.WithinFeeding Overshoot.web f g) ∧ (∀ t f, Overshoot.steadyWeb.active t f ∧ Overshoot.steadyWeb.Supported t f)"
+      "header_signature": "theorem local_tom_vs_causal_interdependence_duality (floor upkeep extract rEgo rPartner : Nat) (hFloorPos : 0 < floor) (hUpkeepPos : 0 < upkeep) (hExtractPos : 0 < extract) (hEgo : floor ≤ rEgo) (hPartner : floor ≤ rPartner) : (¬ (∀ d pol, DecoupledToMAndEgoLaw floor upkeep extract rEgo rPartner d pol → JointCareTarget .decoupled floor upkeep extract rEgo rPartner pol)) ∧ (¬ Viability.Kernel (socialEcoProcess .coupled floor upkeep extract .extractive) (fun s => floor ≤ s.egoRes) ⟨rEgo, rPartner, true⟩ ∧ ¬ OpenFuture (socialEcoProcess .coupled floor upkeep extract .extractive) (fun g => g = fun s => floor ≤ s.egoRes) ⟨rEgo, rPartner, true⟩) ∧ (Viability.Kernel (socialEcoProcess .coupled floor upkeep extract .cooperative) (fun s => floor ≤ s.egoRes ∧ floor ≤ s.partnerRes) ⟨rEgo, rPartner, true⟩ ∧ OpenFuture (socialEcoProcess .coupled floor upkeep extract .cooperative) (fun g => g = fun s => floor ≤ s.egoRes ∧ floor ≤ s.partnerRes) ⟨rEgo, rPartner, true⟩) ∧ (∀ f g, Overshoot.flow.WithinFeeding Overshoot.web f g) ∧ (∀ t f, Overshoot.steadyWeb.active t f ∧ Overshoot.steadyWeb.Supported t f)"
     },
     {
       "id": "S3.4",
@@ -367,10 +367,10 @@
       "module": "InterconnectedBecomingCore",
       "file": "interconnected-becoming/InterconnectedBecomingCore.lean",
       "kind": "theorem",
-      "full_name": "InterconnectedBecoming.reexam_paranoia_severs_dance_synchronization",
+      "full_name": "InterconnectedBecoming.reexam_closed_channel_severs_dance_synchronization",
       "line": 1106,
       "axioms": [],
-      "header_signature": "theorem reexam_paranoia_severs_dance_synchronization (floor mismatchCost r₀ : Nat) (hFloorPos : 0 < floor) (hMisPos : 0 < mismatchCost) (hR : floor ≤ r₀) : let s₀ : SyncDanceState := ⟨r₀, false, false⟩ let pSeal := detProcess (syncDanceStep mismatchCost false) let pOpen := detProcess (syncDanceStep mismatchCost true) (detOrbit (syncDanceStep mismatchCost false) s₀ (2 * r₀)).res = 0 ∧ ¬ Viability.Kernel pSeal (fun s => floor ≤ s.res) s₀ ∧ ¬ LivingDance pSeal (fun s => floor ≤ s.res) SyncDanceState.egoPhase allBoolPhases s₀ ∧ LivingDance pOpen (fun s => floor ≤ s.res) SyncDanceState.egoPhase allBoolPhases s₀"
+      "header_signature": "theorem reexam_closed_channel_severs_dance_synchronization (floor mismatchCost r₀ : Nat) (hFloorPos : 0 < floor) (hMisPos : 0 < mismatchCost) (hR : floor ≤ r₀) : let s₀ : SyncDanceState := ⟨r₀, false, false⟩ let pSeal := detProcess (syncDanceStep mismatchCost false) let pOpen := detProcess (syncDanceStep mismatchCost true) (detOrbit (syncDanceStep mismatchCost false) s₀ (2 * r₀)).res = 0 ∧ ¬ Viability.Kernel pSeal (fun s => floor ≤ s.res) s₀ ∧ ¬ LivingDance pSeal (fun s => floor ≤ s.res) SyncDanceState.egoPhase allBoolPhases s₀ ∧ LivingDance pOpen (fun s => floor ≤ s.res) SyncDanceState.egoPhase allBoolPhases s₀"
     },
     {
       "id": "S4.4",
@@ -378,10 +378,10 @@
       "module": "InterconnectedBecomingCore",
       "file": "interconnected-becoming/InterconnectedBecomingCore.lean",
       "kind": "theorem",
-      "full_name": "InterconnectedBecoming.reexam_nonself_preserves_dancer_vs_martyrdom_burnout",
+      "full_name": "InterconnectedBecoming.reexam_nonself_preserves_dancer_vs_unbounded_transfer_collapse",
       "line": 1254,
       "axioms": [],
-      "header_signature": "theorem reexam_nonself_preserves_dancer_vs_martyrdom_burnout (floor upkeep burn rA rB : Nat) (hFloorPos : 0 < floor) (hUpkeepPos : 0 < upkeep) (hBurnPos : 0 < burn) (hA : floor ≤ rA) (hB : floor ≤ rB) : let s₀ : CoupledEnvyState := ⟨rA, rB⟩ let T_mar := rA + (rB + rA * burn) let pExt := detProcess (careBoundaryStep floor upkeep burn .narrowExtraction) let pMar := detProcess (careBoundaryStep floor upkeep burn .unboundedMartyrdom) let pNon := detProcess (careBoundaryStep floor upkeep burn .nonselfMutualCare) ¬ Viability.Kernel pExt (fun s => floor ≤ s.resA) s₀ ∧ ¬ Viability.Kernel pMar (fun s => floor ≤ s.resB) s₀ ∧ (detOrbit (careBoundaryStep floor upkeep burn .unboundedMartyrdom) s₀ T_mar).resA = 0 ∧ (detOrbit (careBoundaryStep floor upkeep burn .unboundedMartyrdom) s₀ T_mar).resB = 0 ∧ Viability.Kernel pNon (fun s => floor ≤ s.resA ∧ floor ≤ s.resB) s₀ ∧ OpenFuture pNon (fun g => g = fun s => floor ≤ s.resA ∧ floor ≤ s.resB) s₀"
+      "header_signature": "theorem reexam_nonself_preserves_dancer_vs_unbounded_transfer_collapse (floor upkeep burn rA rB : Nat) (hFloorPos : 0 < floor) (hUpkeepPos : 0 < upkeep) (hBurnPos : 0 < burn) (hA : floor ≤ rA) (hB : floor ≤ rB) : let s₀ : CoupledEnvyState := ⟨rA, rB⟩ let T_mar := rA + (rB + rA * burn) let pExt := detProcess (careBoundaryStep floor upkeep burn .narrowExtraction) let pMar := detProcess (careBoundaryStep floor upkeep burn .unboundedTransfer) let pNon := detProcess (careBoundaryStep floor upkeep burn .nonselfMutualCare) ¬ Viability.Kernel pExt (fun s => floor ≤ s.resA) s₀ ∧ ¬ Viability.Kernel pMar (fun s => floor ≤ s.resB) s₀ ∧ (detOrbit (careBoundaryStep floor upkeep burn .unboundedTransfer) s₀ T_mar).resA = 0 ∧ (detOrbit (careBoundaryStep floor upkeep burn .unboundedTransfer) s₀ T_mar).resB = 0 ∧ Viability.Kernel pNon (fun s => floor ≤ s.resA ∧ floor ≤ s.resB) s₀ ∧ OpenFuture pNon (fun g => g = fun s => floor ≤ s.resA ∧ floor ≤ s.resB) s₀"
     },
     {
       "id": "S5.1",
@@ -466,7 +466,7 @@
       "full_name": "InterconnectedBecoming.interconnected_becoming_complete_picture_master_theorem",
       "line": 1755,
       "axioms": [],
-      "header_signature": "theorem interconnected_becoming_complete_picture_master_theorem : (∀ f region, Boundary (Overshoot.flow.FedFrom Overshoot.web) f region → ∀ g, region g) ∧ (¬ (∀ d pol, DecoupledToMAndEgoLaw 2 1 1 3 3 d pol → JointCareTarget .decoupled 2 1 1 3 3 pol) ∧ ¬ Viability.Kernel (socialEcoProcess .coupled 2 1 1 .machiavellian) (fun s => 2 ≤ s.egoRes) ⟨3, 3, true⟩ ∧ Viability.Kernel (socialEcoProcess .coupled 2 1 1 .cooperative) (fun s => 2 ≤ s.egoRes ∧ 2 ≤ s.partnerRes) ⟨3, 3, true⟩) ∧ (¬ LivingDance (danceProcess alternatingEnv 1 .extractiveCollapse) (danceViable 2) DanceState.mode allBoolPhases ⟨3, 3, false, 0⟩ ∧ (Viability.Kernel (danceProcess constantFalseEnv 1 .frozenMonoculture) (danceViable 2) ⟨3, 3, false, 0⟩ ∧ ¬ LivingDance (danceProcess constantFalseEnv 1 .frozenMonoculture) (danceViable 2) DanceState.mode allBoolPhases ⟨3, 3, false, 0⟩ ∧ ¬ Viability.Kernel (danceProcess constantTrueEnv 1 .frozenMonoculture) (danceViable 2) ⟨3, 3, false, 0⟩) ∧ LivingDance (danceProcess alternatingEnv 1 .diverseLivingDance) (danceViable 2) DanceState.mode allBoolPhases ⟨3, 3, false, 0⟩) ∧ (¬ Viability.Kernel (detProcess (coupledEnvyStep 2 1 1 .costlessSabotage)) (fun s => 2 ≤ s.resA) ⟨3, 3⟩ ∧ ¬ LivingDance (detProcess (syncDanceStep 1 false)) (fun s => 2 ≤ s.res) SyncDanceState.egoPhase allBoolPhases ⟨3, false, false⟩ ∧ LivingDance (detProcess (syncDanceStep 1 true)) (fun s => 2 ≤ s.res) SyncDanceState.egoPhase allBoolPhases ⟨3, false, false⟩ ∧ ¬ Viability.Kernel (detProcess (careBoundaryStep 2 1 1 .unboundedMartyrdom)) (fun s => 2 ≤ s.resB) ⟨3, 3⟩ ∧ Viability.Kernel (detProcess (careBoundaryStep 2 1 1 .nonselfMutualCare)) (fun s => 2 ≤ s.resA ∧ 2 ≤ s.resB) ⟨3, 3⟩) ∧ ((∀ {F C : Type} (L : Flow F C) (W : Web F C) (ego other : F), ¬ (IsPersistentFeeder L W ego other ∧ IsRetiredFeeder L W ego other) ∧ ¬ (IsPersistentFeeder L W ego other ∧ IsNeverFeeder L W ego other) ∧ ¬ (IsRetiredFeeder L W ego other ∧ IsNeverFeeder L W ego other)) ∧ ¬ (∀ d pol, OwnLivingDanceLaw 2 1 3 3 3 d pol → IncludesDownstreamCare 2 1 3 3 3 pol) ∧ (∀ T, ∃ trIrrel trVital : Nat → BoundaryTraceState, (∀ t, t ≤ T → trIrrel t = trVital t ∧ (trVital t).hGives = 0 ∧ (trVital t).egoResIfHKept = 3 ∧ (trVital t).egoResIfHDestroyed = 3) ∧ PermanentlyUncoupled 2 trIrrel ∧ (∀ k, (trVital (T + 1 + k)).egoResIfHDestroyed = 0) ∧ ¬ PermanentlyUncoupled 2 trVital) ∧ (∀ {F Pos : Type} (rel : F → F → Prop) (center : Pos → F) (sig : Pos → Nat → F → Prop), (∀ g, ∃ q, WithinClosure rel (center q) g) → (∀ p, SubTrue (Boundary rel (center p)) (SignificantWithin sig p)) → ((∀ p, BoundaryInvariant (Boundary rel (center p)) (SignificantWithin sig p)) ↔ StandpointInvariant sig)))"
+      "header_signature": "theorem interconnected_becoming_complete_picture_master_theorem : (∀ f region, Boundary (Overshoot.flow.FedFrom Overshoot.web) f region → ∀ g, region g) ∧ (¬ (∀ d pol, DecoupledToMAndEgoLaw 2 1 1 3 3 d pol → JointCareTarget .decoupled 2 1 1 3 3 pol) ∧ ¬ Viability.Kernel (socialEcoProcess .coupled 2 1 1 .extractive) (fun s => 2 ≤ s.egoRes) ⟨3, 3, true⟩ ∧ Viability.Kernel (socialEcoProcess .coupled 2 1 1 .cooperative) (fun s => 2 ≤ s.egoRes ∧ 2 ≤ s.partnerRes) ⟨3, 3, true⟩) ∧ (¬ LivingDance (danceProcess alternatingEnv 1 .extractiveCollapse) (danceViable 2) DanceState.mode allBoolPhases ⟨3, 3, false, 0⟩ ∧ (Viability.Kernel (danceProcess constantFalseEnv 1 .frozenMonoculture) (danceViable 2) ⟨3, 3, false, 0⟩ ∧ ¬ LivingDance (danceProcess constantFalseEnv 1 .frozenMonoculture) (danceViable 2) DanceState.mode allBoolPhases ⟨3, 3, false, 0⟩ ∧ ¬ Viability.Kernel (danceProcess constantTrueEnv 1 .frozenMonoculture) (danceViable 2) ⟨3, 3, false, 0⟩) ∧ LivingDance (danceProcess alternatingEnv 1 .diverseLivingDance) (danceViable 2) DanceState.mode allBoolPhases ⟨3, 3, false, 0⟩) ∧ (¬ Viability.Kernel (detProcess (coupledEnvyStep 2 1 1 .costlessSabotage)) (fun s => 2 ≤ s.resA) ⟨3, 3⟩ ∧ ¬ LivingDance (detProcess (syncDanceStep 1 false)) (fun s => 2 ≤ s.res) SyncDanceState.egoPhase allBoolPhases ⟨3, false, false⟩ ∧ LivingDance (detProcess (syncDanceStep 1 true)) (fun s => 2 ≤ s.res) SyncDanceState.egoPhase allBoolPhases ⟨3, false, false⟩ ∧ ¬ Viability.Kernel (detProcess (careBoundaryStep 2 1 1 .unboundedTransfer)) (fun s => 2 ≤ s.resB) ⟨3, 3⟩ ∧ Viability.Kernel (detProcess (careBoundaryStep 2 1 1 .nonselfMutualCare)) (fun s => 2 ≤ s.resA ∧ 2 ≤ s.resB) ⟨3, 3⟩) ∧ ((∀ {F C : Type} (L : Flow F C) (W : Web F C) (ego other : F), ¬ (IsPersistentFeeder L W ego other ∧ IsRetiredFeeder L W ego other) ∧ ¬ (IsPersistentFeeder L W ego other ∧ IsNeverFeeder L W ego other) ∧ ¬ (IsRetiredFeeder L W ego other ∧ IsNeverFeeder L W ego other)) ∧ ¬ (∀ d pol, OwnLivingDanceLaw 2 1 3 3 3 d pol → IncludesDownstreamCare 2 1 3 3 3 pol) ∧ (∀ T, ∃ trIrrel trVital : Nat → BoundaryTraceState, (∀ t, t ≤ T → trIrrel t = trVital t ∧ (trVital t).hGives = 0 ∧ (trVital t).egoResIfHKept = 3 ∧ (trVital t).egoResIfHDestroyed = 3) ∧ PermanentlyUncoupled 2 trIrrel ∧ (∀ k, (trVital (T + 1 + k)).egoResIfHDestroyed = 0) ∧ ¬ PermanentlyUncoupled 2 trVital) ∧ (∀ {F Pos : Type} (rel : F → F → Prop) (center : Pos → F) (sig : Pos → Nat → F → Prop), (∀ g, ∃ q, WithinClosure rel (center q) g) → (∀ p, SubTrue (Boundary rel (center p)) (SignificantWithin sig p)) → ((∀ p, BoundaryInvariant (Boundary rel (center p)) (SignificantWithin sig p)) ↔ StandpointInvariant sig)))"
     },
     {
       "id": "S5.8",

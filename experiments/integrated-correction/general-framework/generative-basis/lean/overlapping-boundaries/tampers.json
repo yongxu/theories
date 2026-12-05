@@ -1,0 +1,68 @@
+{
+  "target": "OverlappingBoundaries",
+  "cases": [
+    {
+      "name": "olean_freshness",
+      "kind": "olean_freshness",
+      "modules": [
+        "OverlappingBoundaries.Core",
+        "OverlappingBoundaries.DynamicsAndRegimes",
+        "OverlappingBoundaries.StoppingConflictCore",
+        "OverlappingBoundaries.StoppingConflictDynamics",
+        "OverlappingBoundaries.ObservableInquiryAndException",
+        "OverlappingBoundaries"
+      ]
+    },
+    {
+      "name": "isolation_rejects_mathlib_in_core",
+      "kind": "source_mutation",
+      "module": "OverlappingBoundaries.Core",
+      "source_rel": "OverlappingBoundaries/Core.lean",
+      "check": "isolation",
+      "mutation": {
+        "op": "prepend",
+        "text": "import Mathlib.Data.Real.Basic\n"
+      },
+      "expect_error": "Zero-axiom"
+    },
+    {
+      "name": "scan_rejects_sorry",
+      "kind": "source_mutation",
+      "module": "OverlappingBoundaries.Core",
+      "check": "scan",
+      "mutation": {
+        "op": "inline_source",
+        "source": "import Becoming.Kernel.Modal\nnamespace T\ntheorem bad : False := by sorry\nend T\n"
+      },
+      "expect_error": "Disallowed token or declaration keyword"
+    },
+    {
+      "name": "scan_rejects_non_empty_root_barrel",
+      "kind": "source_mutation",
+      "module": "OverlappingBoundaries",
+      "check": "scan",
+      "mutation": {
+        "op": "inline_source",
+        "source": "import OverlappingBoundaries.Core\ndef extra : Nat := 0\n"
+      },
+      "expect_error": "Root umbrella must hold imports only"
+    },
+    {
+      "name": "positive_baseline",
+      "kind": "lean_positive",
+      "body": "import OverlappingBoundaries\n#check @OverlappingBoundaries.blind_sustenance_overlap_ends_both\n#check @OverlappingBoundaries.observable_consistency_not_entails_truth\n#check @OverlappingBoundaries.zhigePush_deters_of_gt\n"
+    },
+    {
+      "name": "drop_sustenance_overlap_breaks_blind_sustenance",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "OverlappingBoundaries/Core.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(sharedSustenance : sustenanceOverlap A B c = true)",
+        "new": "(_sharedSustenance : True)"
+      },
+      "allow_unknown_ident": true
+    }
+  ]
+}

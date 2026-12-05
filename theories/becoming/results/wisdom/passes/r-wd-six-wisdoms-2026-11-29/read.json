@@ -18,5 +18,8 @@
     "en": "117 sayings of this row in 4 languages and 7 system roots, 209 links to the six wisdoms, 7 terms keyed by headword; 79 links cite row WT's sayings. The link for s-mesoamerican-molina-nepantla was removed because Molina glosses an adverb without making a claim. WT holds its term as t-nci-mesoamerican-nahua-lexicography-nepantla.",
     "zh": "本行自有说法117条（4种语言、7个体系根），209条链接连至六种智慧，7个按词头立目的术语；79条链接引用WT行的说法。莫利纳仅释副词 nepantla，未作主张，故删去该链接；词条由WT行保存。"
   },
-  "recheck": []
+  "recheck": [],
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records"
 }

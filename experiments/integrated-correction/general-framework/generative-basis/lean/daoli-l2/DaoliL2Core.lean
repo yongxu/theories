@@ -29,12 +29,12 @@ abbrev dissStorage {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScal
 abbrev dissSupply {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
     {X : Type v} {U : Type w} {Y : Type z}
     (D : Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (u : U) (y : Y) : V :=
-  D.supply u y
+  D.outRate u y
 
 abbrev dissDraw {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
     {X : Type v} {U : Type w} {Y : Type z}
     (D : Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (u : U) (y : Y) : V :=
-  D.draw u y
+  D.inRate u y
 
 scoped notation:70 "闭[" R "] " P:max => Becoming.Kernel.Modal.Closed R P
 scoped notation:70 "界同[" live "] " s:max t:max => Becoming.Kernel.Modal.ContextEq live s t

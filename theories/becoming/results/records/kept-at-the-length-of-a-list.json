@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T12:21:29+00:00",
+  "reviewed_at_utc": "2026-12-05T03:45:00+00:00",
   "statement": {
     "en": "Where a list holds every member of a start that a monotone step takes into itself, what is in the iterate at the list's length is in every iterate, and is the largest class in the start the step preserves. Keeping under every course, along some course, by choice and through a reading are cases.",
     "zh": "单调之步把起始类带入其自身，且一列表容纳起始类的每个成员时：在列表长度处之迭代中的，就在每一迭代中，且它是起始类之内该步所保持的最大类。每条进程下的保持、沿某条进程的保持、凭选择的保持与经由读取的保持，皆为其例。"
@@ -272,7 +272,7 @@
     "en": "A law of the formal model. Reading it onto an actual situation asks two recognitions that the theorems do not give: that what lies within the guard is finitely many configurations that a list can hold, and that the keeping at hand is the iterate of a monotone step from the guard. The reading of the steps as keeping under every course, along some course, by a choice and through a reading is the package's own; the reading onto selections that use up what sustains them is the AI's and is not made here.",
     "zh": "此为形式模型之律。把它读到实际情形上，需要两项定理不给出的辨认：守卫之内者是有限多个可被一列表容纳的构形；手头的“保持”是自守卫起的单调之步的迭代。把这些步读作每条进程下的保持、沿某条进程的保持、凭选择的保持与经由读取的保持，是包内自有的读法；把它读到“耗尽其所赖以维持者”的选择上，是此处的读法，此处未作。"
   },
-  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PredicateIteration.lean",
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean",
   "aliases": [
     "kept at the length of a list",
     "what a list holds",
@@ -314,38 +314,6 @@
   ],
   "references": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PredicateIteration.lean",
-      "role": "proof",
-      "declarations": [
-        "Becoming.Iteration.CommutesWithImplication",
-        "Becoming.Iteration.MonotoneStep",
-        "Becoming.Iteration.extend_at_places",
-        "Becoming.Iteration.givesStep",
-        "Becoming.Iteration.imp_iff_iter_gives",
-        "Becoming.Iteration.iter",
-        "Becoming.Iteration.iter_gives_persists",
-        "Becoming.Iteration.iter_iff_all",
-        "Becoming.Iteration.iter_iff_stages",
-        "Becoming.Iteration.iter_largest",
-        "Becoming.Iteration.iter_persists",
-        "Becoming.Iteration.iter_persists_from_all",
-        "Becoming.Iteration.iter_postfixed",
-        "Becoming.Iteration.iter_pred",
-        "Becoming.Iteration.iter_shift",
-        "Becoming.Iteration.iter_shortens",
-        "Becoming.Iteration.iter_succ",
-        "Becoming.Iteration.iter_within",
-        "Becoming.Iteration.iter_within_length",
-        "Becoming.Iteration.iter_within_pred_length",
-        "Becoming.Iteration.not_iter_of_not_succ",
-        "Becoming.Iteration.postfixed_in_iter",
-        "Becoming.gather_listed",
-        "Becoming.remove_mem",
-        "Becoming.Iteration.iterDecidable"
-      ],
-      "sha256": "0a602332f4cdf846b01e755a2c549277c70066856c77ab5a17e1a7d0f6767516"
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RisingIteration.lean",
       "role": "proof",
       "declarations": [
@@ -354,25 +322,21 @@
         "Becoming.Iteration.rise_of_stable",
         "Becoming.Iteration.singleton_rise_needs_em"
       ],
-      "sha256": "27e5f7d96f23be517f61f96eb3406ec0967611d1d53986b52593a101b79ff573"
+      "sha256": "2d35db27b4856b15ef6addaeb8906c02d6263d5aece39d75d460795633425eed"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CommonResponse.lean",
       "role": "proof",
       "declarations": [
-        "Becoming.Iteration.iter_iff_gfp",
         "Becoming.closure_iff_reach_within",
         "Becoming.held_iff_iter",
         "Becoming.held_iff_iter_pred_length",
         "Becoming.reachStep",
         "Becoming.reach_commutes",
         "Becoming.reach_within_pred_length",
-        "Becoming.regionStep",
-        "Becoming.Iteration.iter_iff_gfp_of_bounded",
-        "Becoming.Iteration.iter_iff_gfp_iff_bounded",
-        "Becoming.Iteration.gfpDecidable"
+        "Becoming.regionStep"
       ],
-      "sha256": "feb9900107acd8b10740999fc6a980503fac04999294a4ce587cdc692a5409d9"
+      "sha256": "a8198b7a5d0a00b9d8889abdf613de26c6c60a9aa07bb193e1f81ae4ab4dc29b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean",
@@ -381,7 +345,7 @@
         "Becoming.Viability.kernel_iff_iter",
         "Becoming.Viability.kernel_iff_iter_pred_length"
       ],
-      "sha256": "1811fb7d6930627c57a1b4bd5d6c3fc0f03d820e2f7ef1f7f73afdc3d4b6a411"
+      "sha256": "25b4153efb4fff45c3ad40e6fdf018c14c0da1843f4962c23e012502e307c8bf"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Lasting.lean",
@@ -390,7 +354,7 @@
         "Becoming.Lasting.iter_region_iff_lasts",
         "Becoming.Lasting.kernel_iff_lasts_length"
       ],
-      "sha256": "4c9174a15c4b2d231adfaaca47a503c73b363a87711950c1ec5ee0db24ba9cb5"
+      "sha256": "0e5f014f4ceab265c38b0589b2367a8573088edc293246542ffb0229da65dc8c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Parting.lean",
@@ -432,7 +396,7 @@
         "Becoming.GuardHorizon.OneMoveKeeps.box_kernel_computed",
         "Becoming.GuardHorizon.OneMoveKeeps.unguarded"
       ],
-      "sha256": "89b3d573802e4d0f4f653603977ec90b38981060555519cb9f3658fe03ad55ea"
+      "sha256": "24ed5a6a53b2c45300944e36019a6799c9572d1c862793bdde6358433e45b7a8"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean",
@@ -454,7 +418,7 @@
         "Becoming.inquiry_iff_all",
         "Becoming.iter_iff_inquiry"
       ],
-      "sha256": "bd9bba7ad4e9a4d1901b41e9650d528c7209c8e8f350b26ad39ee241acf7233e"
+      "sha256": "263a8f369c5b95b5403d19454bef299425439ed026bb48e56f9f14631156b013"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Attraction.lean",
@@ -466,7 +430,7 @@
         "Becoming.Law.drawn_iff_not_reachable_count",
         "Becoming.Law.returns_iff_reachable_count"
       ],
-      "sha256": "3a2c1c3a431e96b6da8f5ddea9dfcccb60d56d08816d16d6ae778916af29c4fd"
+      "sha256": "bb01a6f9f7e353fd095657016a27f1735c4064aefc2938f23f99c6983ac4a0d8"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/KeepableStep.lean",
@@ -492,15 +456,14 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
       "role": "proof",
       "declarations": [
-        "Becoming.Kernel.Modal.Gfp",
-        "Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure"
+        "Becoming.Kernel.Modal.Gfp"
       ],
-      "sha256": "bb51bf137c8e6bf350b46a5a7d1423549676cf1361a437b18046eaff702c1f8f"
+      "sha256": "56dd9956a6e9474e0b25e81793c519284de668a2d3d8b5020813ae452080de6b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     },
     {
@@ -512,16 +475,53 @@
         "Becoming.ObservedControl.Fork.iterate_not_kernel",
         "Becoming.ObservedControl.Fork.iterate_at_all_states"
       ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure"
+      ],
+      "sha256": "25af391dd27b356ba590ac85dce37cd7e38f1f8ade80d738e4ad8203fedc8bcc"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Iteration.CommutesWithImplication",
+        "Becoming.Iteration.MonotoneStep",
+        "Becoming.Iteration.extend_at_places",
+        "Becoming.Iteration.givesStep",
+        "Becoming.Iteration.imp_iff_iter_gives",
+        "Becoming.Iteration.iter",
+        "Becoming.Iteration.iter_gives_persists",
+        "Becoming.Iteration.iter_iff_all",
+        "Becoming.Iteration.iter_iff_stages",
+        "Becoming.Iteration.iter_largest",
+        "Becoming.Iteration.iter_persists",
+        "Becoming.Iteration.iter_persists_from_all",
+        "Becoming.Iteration.iter_postfixed",
+        "Becoming.Iteration.iter_pred",
+        "Becoming.Iteration.iter_shift",
+        "Becoming.Iteration.iter_shortens",
+        "Becoming.Iteration.iter_succ",
+        "Becoming.Iteration.iter_within",
+        "Becoming.Iteration.iter_within_length",
+        "Becoming.Iteration.iter_within_pred_length",
+        "Becoming.Iteration.not_iter_of_not_succ",
+        "Becoming.Iteration.postfixed_in_iter",
+        "Becoming.gather_listed",
+        "Becoming.remove_mem",
+        "Becoming.Iteration.iterDecidable",
+        "Becoming.Iteration.iter_iff_gfp",
+        "Becoming.Iteration.iter_iff_gfp_of_bounded",
+        "Becoming.Iteration.iter_iff_gfp_iff_bounded",
+        "Becoming.Iteration.gfpDecidable"
+      ],
+      "sha256": "579cd2818f63ba6ddabae477793e43c63614152a99bc7a0408d19350efde7132"
     }
   ],
   "proof_bindings": [
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PredicateIteration.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "sha256_pointer": "/source_sha256/Becoming.PredicateIteration",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RisingIteration.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
@@ -605,6 +605,20 @@
       "sha256_pointer": "/source_sha256/Becoming.Kernel.Modal",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.GrammarLaws",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Kernel.PredicateIteration",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
@@ -627,6 +641,9 @@
     {
       "en": "30 November 2026 (row CL): iter_iff_gfp a call of iter_iff_gfp_of_bounded, with the exact boundary (iter_iff_gfp_iff_bounded), an evaluated instance and contrasts inside the guard and for a step that is not monotone.",
       "zh": "2026 年 11 月 30 日（CL 行）：iter_iff_gfp 成为对 iter_iff_gfp_of_bounded 的调用，并给出确切边界（iter_iff_gfp_iff_bounded）、一个求值实例，以及守卫之内与不单调之步的两个反例。"
+    },
+    {
+      "en": "2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: re-pointed 1 moved Lean file(s); added 2 split/target Lean module binding(s), and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts."
     }
   ]
 }

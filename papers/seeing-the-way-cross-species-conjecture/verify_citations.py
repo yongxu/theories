@@ -2,9 +2,9 @@
 """-O-safe citation & Lean-receipt verifier for Paper 8 (`PP5`).
 
 Verifies every anchored `SeeingTheWay` declaration cited in `paper-zh.md` against:
-1. `seeing-the-way-verification.json`: status, `-O`, 110-module closure header audit,
+1. `seeing-the-way-verification.json`: status, `-O`, 116-module closure header audit,
    acceptance contracts, `authored_axioms == []`, `compiler_inj_eq_propext_count == 6`,
-   and live SHA-256 of ALL 110 closure `.lean` sources listed in `source_sha256`;
+   and live SHA-256 of ALL 116 closure `.lean` sources listed in `source_sha256`;
 2. Live `.lean` sources: exact unique declaration kind, line number, COMPLETE untruncated
    normalized `header_signature` (capturing all conclusions up to top-level `:=` / `where` / `|`,
    never stopping at blank/comment lines or nested `let ... :=` / struct literals, and rejecting
@@ -25,7 +25,6 @@ Modes:
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -35,6 +34,10 @@ sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from papers.paperkit import lean as paperkit_lean  # noqa: E402
 LEAN_ROOT = REPO_ROOT / "experiments/integrated-correction/general-framework/generative-basis/lean"
 PAPER_PATH = HERE / "paper-zh.md"
 CITATIONS_PATH = HERE / "citations.json"
@@ -60,88 +63,14 @@ def require(cond: bool, msg: str) -> None:
 
 
 def sha256_bytes(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
+    return paperkit_lean.sha256_bytes(data)
 
 
 def strip_lean_comments(src: str) -> str:
-    out: list[str] = []
-    i, n = 0, len(src)
-    depth = 0
-    in_str = False
-    while i < n:
-        ch = src[i]
-        nxt = src[i + 1] if i + 1 < n else ""
-        if depth > 0:
-            if ch == "/" and nxt == "-":
-                depth += 1
-                i += 2
-            elif ch == "-" and nxt == "/":
-                depth -= 1
-                i += 2
-            else:
-                if ch == "\n":
-                    out.append("\n")
-                i += 1
-            continue
-        if in_str:
-            if ch == "\\" and i + 1 < n:
-                out.append("  ")
-                i += 2
-            elif ch == '"':
-                in_str = False
-                out.append(" ")
-                i += 1
-            else:
-                out.append("\n" if ch == "\n" else " ")
-                i += 1
-            continue
-        if ch == "/" and nxt == "-":
-            depth = 1
-            i += 2
-        elif ch == "-" and nxt == "-":
-            while i < n and src[i] != "\n":
-                i += 1
-        elif ch == '"':
-            in_str = True
-            out.append(" ")
-            i += 1
-        else:
-            out.append(ch)
-            i += 1
-    return "".join(out)
+    return paperkit_lean.mask(src, mask_strings=True)
 
 
-def _find_top_level_assign(text: str) -> int:
-    """Return index of the declaration-terminating `:=` at delimiter depth 0, skipping `let ... :=`."""
-    n = len(text)
-    depth = 0
-    in_let = False
-    i = 0
-    while i < n:
-        ch = text[i]
-        if ch in "([{":
-            depth += 1
-            i += 1
-            continue
-        if ch in ")]}":
-            depth = max(0, depth - 1)
-            i += 1
-            continue
-        if depth == 0:
-            if text[i : i + 3] == "let" and (i == 0 or not (text[i - 1].isalnum() or text[i - 1] == "_")) and (
-                i + 3 == n or text[i + 3].isspace()
-            ):
-                in_let = True
-                i += 3
-                continue
-            if text[i : i + 2] == ":=":
-                if in_let:
-                    in_let = False
-                    i += 2
-                    continue
-                return i
-        i += 1
-    return -1
+_find_top_level_assign = paperkit_lean.find_top_level_assign
 
 
 def extract_complete_header_signature(raw_src: str, start_line_1based: int, kind: str) -> str:
@@ -302,9 +231,9 @@ def build_lean_module_index() -> dict[str, Path]:
 
 
 def verify_all_receipt_source_hashes(receipt: dict) -> int:
-    """Re-hash ALL 110 closure modules recorded in `seeing-the-way-verification.json`."""
+    """Re-hash ALL 116 closure modules recorded in `seeing-the-way-verification.json`."""
     src_hashes: dict[str, str] = receipt.get("source_sha256", {})
-    require(len(src_hashes) == 110, f"Expected 110 source_sha256 entries in receipt, found {len(src_hashes)}")
+    require(len(src_hashes) == 116, f"Expected 116 source_sha256 entries in receipt, found {len(src_hashes)}")
     mod_index = build_lean_module_index()
     for mod, expected_hash in src_hashes.items():
         require(mod in mod_index, f"Receipt module {mod} could not be resolved under {LEAN_ROOT}")
@@ -362,8 +291,8 @@ def verify(mode: str) -> None:
     require(receipt.get("python_optimize") is True, "Receipt was not generated under python -O")
     require(receipt.get("acceptance_contracts_checked") is True, "Acceptance contracts not checked")
     require(
-        receipt.get("closure_header_imports_audited") == 110,
-        f"Expected 110 closure header imports audited, got {receipt.get('closure_header_imports_audited')}",
+        receipt.get("closure_header_imports_audited") == 116,
+        f"Expected 116 closure header imports audited, got {receipt.get('closure_header_imports_audited')}",
     )
     require(receipt.get("authored_axioms") == [], f"Non-empty authored_axioms: {receipt.get('authored_axioms')}")
     require(

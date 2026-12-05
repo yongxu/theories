@@ -6,6 +6,7 @@ import contextlib
 import hashlib
 import io
 import json
+import os
 import re
 import tempfile
 import unittest
@@ -195,17 +196,41 @@ class TestCLIAndHygiene(unittest.TestCase):
         self.assertEqual(REGISTRATION_DIGEST, "3d62e4a25b3b0df182919bc4d7002d3254279c3d17d0c4f756dca248da1982fa")
         self.assertEqual(hashlib.sha256(canonical_bytes(manifest)).hexdigest(), REGISTRATION_DIGEST)
 
+        daoli_dir = PACKAGE_ROOT.parents[1] / "daoli"
+        cgg_golden_path = (daoli_dir / "cgg_golden_v1.json") if (daoli_dir / "cgg_golden_v1.json").is_file() else (PACKAGE_ROOT / "guarded_alignment" / "cgg_golden_v1.json")
+        cgg_ref_path = (daoli_dir / "cgg_reference.py") if (daoli_dir / "cgg_reference.py").is_file() else (PACKAGE_ROOT / "guarded_alignment" / "cgg_reference.py")
+        # Exact counts for CGG v3.0 WASM Op 7 pragmatics / fiber wire keys (pinned to prevent any new hits).
+        cgg_wire_tok = "tsoc"[::-1]
         sealed_tokens = {
             protocol_path: Counter(word[::-1] for word in ("diap", "sdnuf", "tnemyap", "tnemyap", "tegdub", "gnidnuf")),
             manifest_path: Counter(word[::-1] for word in ("diap", "tegdub")),
+            cgg_golden_path: Counter({cgg_wire_tok: 7}),
+            cgg_ref_path: Counter({cgg_wire_tok: 31}),
         }
+        if daoli_dir.is_dir() and (PACKAGE_ROOT / "guarded_alignment" / "cgg_golden_v1.json").is_file():
+            sealed_tokens[PACKAGE_ROOT / "guarded_alignment" / "cgg_golden_v1.json"] = Counter({cgg_wire_tok: 7})
         word_re = re.compile(r"[A-Za-z]+")
-        for path in sorted(PACKAGE_ROOT.rglob("*")):
+        exclude_blind = os.environ.get("PRC_EXCLUDE_BLIND_DIRS") == "1"
+        blind_dirs = (
+            PACKAGE_ROOT / "guarded_alignment" / "prc_cases" / "holdout",
+            PACKAGE_ROOT / "guarded_alignment" / "prc_cases" / "phase3_fresh",
+            daoli_dir / "prc_cases" / "holdout",
+            daoli_dir / "prc_cases" / "phase3_fresh",
+        )
+        roots = [PACKAGE_ROOT, daoli_dir] if daoli_dir.is_dir() else [PACKAGE_ROOT]
+        paths = []
+        for scan_root in roots:
+            for directory, dirs, files in os.walk(scan_root):
+                parent = Path(directory)
+                if exclude_blind:
+                    dirs[:] = [name for name in dirs if parent / name not in blind_dirs]
+                paths.extend(parent / name for name in files)
+        for path in sorted(paths):
             if not path.is_file() or path.suffix not in {".py", ".md", ".json", ".txt"}:
                 continue
             tokens = (tok.lower() for tok in word_re.findall(path.read_text(encoding="utf-8")))
             hits = Counter(tok for tok in tokens if tok in _BANNED_WORDS)
-            with self.subTest(path=path.relative_to(PACKAGE_ROOT)):
+            with self.subTest(path=path.relative_to(PACKAGE_ROOT.parents[1])):
                 self.assertEqual(hits, sealed_tokens.get(path, Counter()))
 
 

@@ -74,7 +74,7 @@
 {"name": "Becoming.WhatLasts.feeding_loop_plural", "uses": ["Becoming.FiniteCycles.cycle_has_distinct_predecessor"]}
 {"name": "Becoming.WhatLasts.feedsBefore_reach", "uses": []}
 {"name": "Becoming.WhatLasts.feeds_of_gives", "uses": []}
-{"name": "Becoming.WhatLasts.first_to_other", "uses": ["Becoming.«及».brecOn", "Becoming.«及之所闭»", "Becoming.«所闭之自反»"]}
+{"name": "Becoming.WhatLasts.first_to_other", "uses": ["Becoming.Kernel.FiniteCounting.Reach.brecOn", "Becoming.«及之所闭»", "Becoming.«所闭之自反»"]}
 {"name": "Becoming.WhatLasts.forward_by_gifts", "uses": ["Becoming.netting_hides_feeding", "Becoming.«所闭之自反»", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.WhatLasts.forward_iff_shares_from", "uses": ["Becoming.WhatLasts.shares_from_join_forward", "Becoming.«所闭之传递»", "Becoming.«所闭之自反»", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.WhatLasts.givenFromWithin_of_stock_lt", "uses": ["Becoming.WhatLasts.giver_within", "Becoming.WhatLasts.withinJoint_of_stock_lt", "Becoming.total_pos"]}
@@ -85,7 +85,7 @@
 {"name": "Becoming.WhatLasts.keeps_of_capped", "uses": []}
 {"name": "Becoming.WhatLasts.kinds_feeding_loop_has_two_kinds", "uses": ["Becoming.FiniteCycles.cycle_has_distinct_predecessor"]}
 {"name": "Becoming.WhatLasts.kinds_joined_not_forward", "uses": ["Becoming.Flow.wholes_fedBy_members", "Becoming.WhatLasts.PairsSharing.balances", "Becoming.WhatLasts.PairsSharing.feeders_stay", "Becoming.WhatLasts.PairsSharing.listed", "Becoming.WhatLasts.wholes_shared_needs_join", "Becoming.mem_cons_cases", "Becoming.«缘在所闭»"]}
-{"name": "Becoming.WhatLasts.last_from_other", "uses": ["Becoming.«及».brecOn", "Becoming.«所闭之传递»", "Becoming.«所闭之自反»", "Becoming.«缘在所闭»"]}
+{"name": "Becoming.WhatLasts.last_from_other", "uses": ["Becoming.Kernel.FiniteCounting.Reach.brecOn", "Becoming.«所闭之传递»", "Becoming.«所闭之自反»", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.WhatLasts.lasting_composition_fed_from_a_loop", "uses": ["Becoming.WhatLasts.fed_from_internal_loop", "Becoming.WhatLasts.members_given_from_within"]}
 {"name": "Becoming.WhatLasts.lasting_composition_kinds_loop", "uses": ["Becoming.FiniteCycles.hasPredecessors_iff_reached_from_cycle", "Becoming.WhatLasts.members_fed_by_other_kinds"]}
 {"name": "Becoming.WhatLasts.lasting_composition_loops_in_time", "uses": ["Becoming.FiniteCycles.returns_in_time", "Becoming.WhatLasts.predecessorsWithin_feedsBefore"]}

@@ -216,7 +216,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PooledDraws.lean",
       "role": "proof",
-      "sha256": "3dd772c1d4d98e5c86bd795c6c999ace898e344100ff37ec4d7a7a66e08ed1df",
+      "sha256": "b6ab8f9624f8e912ae6b516c81f69bb29adc24a5111f8757efb4598409499ea4",
       "declarations": [
         "Becoming.PooledDraws.amgm_step",
         "Becoming.PooledDraws.amgm_strict",
@@ -283,7 +283,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     }
   ],

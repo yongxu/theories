@@ -48,7 +48,7 @@ Most important first. Every finding below was checked against the files; none is
 - **`next_delta`:** "a warrant … that says where it comes from beyond logic and the represented dynamics" assumes more than 07 shows. 07 says this only "where it would ground the condition". Fix: add "(for a warrant grounding the condition)".
 
 **4. A remaining second sense: plain 生生不息 meaning the theorem**
-- **File:** theories/becoming/COLLECTIVE-DIRECTION.md:102.
+- **File:** theories/becoming/topics/COLLECTIVE-DIRECTION.md:102.
 - **Current words:** "renewal without end holds from moment `0` (`RaisedEveryOther.both`): widening relative to what is held and 生生不息 can hold together."
 - **Why it is wrong:** the evidence named is `«生生» … 0 ∧ ¬«息» … 0`, so 生生不息 here is the theorem `«生生不息»`. 07's home section writes it with guillemets ("(`«生生»`, `«生生不息»`; `RaisedEveryOther.both`)"). 07 D5 uses plain 生生不息 for 生生 going on with more still able to form, which the same reading says the held possible keeping widening can be. Read that way, this sentence would be close to circular. The note's claim that every other plain use is the ethics' sense or a quotation is therefore false here.
 - **Fix:** "renewal without end holds of moment `0`, which so does not cease (`«生生»`, `«生生不息»`; `RaisedEveryOther.both`): widening relative to what is held and renewal without end can hold together."

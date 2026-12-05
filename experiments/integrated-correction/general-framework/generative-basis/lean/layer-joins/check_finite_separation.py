@@ -16,6 +16,7 @@ if __name__ == "__main__":
         retained_dir=HERE / "finite-separation-checks",
         scope="For finitely many points of a real vector space, a target is a nonnegative combination of the points or some functional nonnegative at the points is negative at it; with a functional equal to one at the points, each point is exposed exactly where none is a nonnegative combination of the others; every finite family has an irredundant subfamily with the same cone.",
         caller_file=Path(__file__),
-        layer="L0-universal",
-        package="BecomingUniversal",
+        layer="L3-operator",
+        package="BecomingOperator",
+        allow_empty_target=True,
     )

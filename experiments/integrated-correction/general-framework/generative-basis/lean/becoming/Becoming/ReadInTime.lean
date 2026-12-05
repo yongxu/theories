@@ -1,4 +1,5 @@
 import Becoming.DrawnShaping
+import Becoming.LegacyPrelude
 
 /-!
 # The loss read in time by the others, joined to the critical mass (board item MA4b)

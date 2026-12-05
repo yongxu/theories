@@ -11,6 +11,13 @@ import Becoming.Kernel.DissipativeOpen
 import Becoming.Kernel.Enriched
 import Becoming.Kernel.Diagonal
 import Becoming.Kernel.FiniteCounting
+import Becoming.LegacyPrelude
+import Becoming.PinwheelTwoThree
+import Becoming.DissipativeOpenWitnesses
+import Becoming.GrammarWitnesses
+import Becoming.GrammarMapWitnesses
+import Becoming.CommonResponseWitnesses
+import Becoming.RelSpanWitnesses
 import Becoming.GrammarConditionals
 import Becoming.CommonResponse
 import Becoming.GrammarTransport
@@ -86,7 +93,7 @@ import Becoming.Tower
 import Becoming.Openness
 import Becoming.Decidedness
 import Becoming.Refinement
-import Becoming.PredicateIteration
+import Becoming.Kernel.PredicateIteration
 import Becoming.RisingIteration
 import Becoming.CensusTable
 import Becoming.Counting

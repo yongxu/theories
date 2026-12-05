@@ -16,6 +16,7 @@ if __name__ == "__main__":
         retained_dir=HERE / "dual-closed-checks",
         scope="For a finite-dimensional base-norm space with bounded states, some nonzero positive functional is an atom of the cone of positive functionals; with a dual-closed cone as well, every functional attains its maximum on the states.",
         caller_file=Path(__file__),
-        layer="L0-universal",
-        package="BecomingUniversal",
+        layer="L3-operator",
+        package="BecomingOperator",
+        allow_empty_target=True,
     )

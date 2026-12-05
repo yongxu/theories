@@ -1,5 +1,5 @@
 import Becoming.Decidedness
-import Becoming.PredicateIteration
+import Becoming.Kernel.PredicateIteration
 import Becoming.Kernel.FiniteCounting
 import Becoming.Kernel.Enriched
 

@@ -81,7 +81,8 @@ def reviewed_version(path, sha256):
     if path not in _versions:
         try:
             from tools.research import moves
-            names = [path] + moves.former_paths(path, ROOT)
+            current = moves.current_path(path, ROOT)
+            names = list(dict.fromkeys([path, current] + moves.former_paths(path, ROOT) + moves.former_paths(current, ROOT)))
         except (ImportError, OSError, ValueError):
             names = [path]
         try:
@@ -131,12 +132,65 @@ def sections(lines):
     return out
 
 
-def changed_lines(path, sha256, current):
+_MOVE_MENTION_TOKEN = re.compile(r'(?<![\w.\-/])([\w.\-][\w.\-/]*)')
+
+
+def _normalize_move_line(line: str, referrer: str, root: Path) -> str:
+    """Normalize Markdown/HTML/refdef link targets and repo-relative path mentions across move receipts."""
+    from tools.research import moves
+
+    def norm_prose(segment: str) -> str:
+        def replace_token(m):
+            token = m.group(1)
+            core = token.rstrip('.,;:')
+            if '/' not in core.rstrip('/'):
+                return token
+            moved = moves.later_path(core, root)
+            return (moved + token[len(core):]) if moved is not None else token
+
+        return _MOVE_MENTION_TOKEN.sub(replace_token, segment)
+
+    out, last = [], 0
+    for start, end, raw in moves.links(line):
+        parts = moves.split_target(raw)
+        if not parts or not parts[0]:
+            continue
+        path, query, fragment = parts
+        target = moves.resolve(referrer, path)
+        if target is None:
+            continue
+        trailing = '/' if path.endswith('/') and target else ''
+        canonical = target
+        if target:
+            moved = moves.later_path(target + trailing, root)
+            if moved is not None:
+                canonical = moved.rstrip('/')
+        rep = canonical + trailing + (('?' + query) if query else '') + (('#' + fragment) if fragment else '')
+        if raw.startswith('<'):
+            rep = '<' + rep + '>'
+        out.append(norm_prose(line[last:start]) + rep)
+        last = end
+    out.append(norm_prose(line[last:]))
+    return ''.join(out)
+
+
+def _resolve_rel_path(path: str, current_path: Path | None) -> str:
+    from tools.research import moves
+    if current_path is not None:
+        try:
+            return current_path.relative_to(ROOT).as_posix()
+        except ValueError:
+            pass
+    return moves.current_path(path, ROOT)
+
+
+def changed_lines(path, sha256, current, current_path=None):
     """Compare the reviewed version with the current text. None: the reviewed version is not
     in HEAD's history. Otherwise (heading, removed lines, replacing lines) for each place a
-    line was removed or rewritten; lines only added are not listed. A Markdown paragraph,
-    list item or table row is one line."""
-    key = (path, sha256)
+    line was removed or rewritten; lines only added, and lines differing solely by move-receipt
+    path/link rewrites, are not listed. A Markdown paragraph, list item or table row is one line."""
+    cur_rel = _resolve_rel_path(path, current_path) if path.endswith('.md') else path
+    key = (path, sha256, cur_rel)
     if key not in _comparisons:
         old = reviewed_version(path, sha256)
         if old is None:
@@ -144,7 +198,36 @@ def changed_lines(path, sha256, current):
         else:
             a, b = old.splitlines(), current.splitlines()
             heads = sections(a)
-            _comparisons[key] = [(heads[i1], a[i1:i2], b[j1:j2]) for op, i1, i2, j1, j2 in rewrites(old, a, current, b)]
+            raw_ops = rewrites(old, a, current, b)
+            has_moves = False
+            if path.endswith('.md'):
+                try:
+                    from tools.research import moves
+                    _back, forward, dirs = moves.receipt_maps(ROOT)
+                    has_moves = bool(forward or dirs or cur_rel != path)
+                except (ImportError, OSError, ValueError):
+                    has_moves = False
+            if not has_moves:
+                _comparisons[key] = [(heads[i1], a[i1:i2], b[j1:j2]) for op, i1, i2, j1, j2 in raw_ops]
+            else:
+                import difflib
+                filtered = []
+                for op, i1, i2, j1, j2 in raw_ops:
+                    rem, add = a[i1:i2], b[j1:j2]
+                    if op == 'delete' or not add:
+                        filtered.append((heads[i1], rem, add))
+                    elif len(rem) == len(add):
+                        kept = [(r, c) for r, c in zip(rem, add)
+                                if _normalize_move_line(r, path, ROOT) != _normalize_move_line(c, cur_rel, ROOT)]
+                        if kept:
+                            filtered.append((heads[i1], [r for r, _ in kept], [c for _, c in kept]))
+                    else:
+                        norm_a = [_normalize_move_line(r, path, ROOT) for r in rem]
+                        norm_b = [_normalize_move_line(c, cur_rel, ROOT) for c in add]
+                        for sop, si1, si2, sj1, sj2 in difflib.SequenceMatcher(None, norm_a, norm_b, autojunk=False).get_opcodes():
+                            if sop in ('replace', 'delete'):
+                                filtered.append((heads[i1 + si1], rem[si1:si2], add[sj1:sj2]))
+                _comparisons[key] = filtered
     return _comparisons[key]
 
 
@@ -197,7 +280,7 @@ def scoped_drift(record, path, expected, current_path, current_text=None):
     if not path.endswith('.md'):
         return ['(not Markdown: exact bytes required)']
     current = current_path.read_text() if current_text is None else current_text
-    changes = changed_lines(path, expected, current)
+    changes = changed_lines(path, expected, current, current_path=current_path)
     if changes is None:
         return ['(reviewed version not in history)']
     anchors = cited_headings(record, path)
@@ -319,7 +402,13 @@ class Sources:
 
     def resolve_path(self, value):
         if value not in self.paths:
-            self.paths[value] = path_in_repo(value)
+            p = path_in_repo(value)
+            if p is None and isinstance(value, str) and value and not Path(value).is_absolute():
+                from tools.research import moves
+                moved = moves.current_path(value, ROOT)
+                if moved != value:
+                    p = path_in_repo(moved)
+            self.paths[value] = p
         return self.paths[value]
 
     def text(self, p):
@@ -478,6 +567,11 @@ MODELS = {'occurrence': "a World's occurrence model", 'process': "a process's mo
 
 def _review_text(path):
     p = path_in_repo(path)
+    if p is None and isinstance(path, str) and path and not Path(path).is_absolute():
+        from tools.research import moves
+        moved = moves.current_path(path, ROOT)
+        if moved != path:
+            p = path_in_repo(moved)
     try:
         return p.read_text() if p is not None and p.is_file() else None
     except (OSError, UnicodeDecodeError):
@@ -605,8 +699,11 @@ def validate_v2_fields(r, settings=None):
         file, _, anchor = source.partition('#') if isinstance(source, str) else ('', '', '')
         if file not in paths:
             errors.append(f'progress source must be a hashed reference: {source}')
-        elif anchor and file.endswith('.md') and anchor not in anchors(ROOT / file):
-            errors.append(f'progress anchor missing: {source}')
+        elif anchor and file.endswith('.md'):
+            from tools.research import moves
+            resolved_file = moves.current_path(file, ROOT)
+            if anchor not in anchors(ROOT / resolved_file):
+                errors.append(f'progress anchor missing: {source}')
     known = standard_boundaries(settings)
     keys = r.get('standard_boundaries', [])
     if len(keys) != len(set(map(str, keys))):
@@ -1261,6 +1358,8 @@ def mirrored(path):
 
 def link(path, base, label=None):
     file, sep, anchor = mirrored(path).partition('#')
+    from tools.research import moves
+    file = moves.current_path(file, ROOT)
     return f'[{label or Path(path).name}]({os.path.relpath(ROOT / file, base)}{sep}{anchor})'
 
 
@@ -1609,8 +1708,11 @@ def affected_ids(records, changed):
     touched = {r['id'] for r in records if str(record_path(r).relative_to(ROOT)) in changed}
     edge |= {d for d, x in rows_of(b).items() if isinstance(x.get('at_model'), list)
              and any(isinstance(i, dict) and i.get('record') in touched for i in x['at_model'])}
-    selected = {r['id'] for r in records if str(record_path(r).relative_to(ROOT)) in changed or any(x['path'] in changed for x in r['references'])
-                or any(v.get('path') in changed for v in r.get('text_versions', []) if isinstance(v, dict))
+    from tools.research import moves
+    selected = {r['id'] for r in records if str(record_path(r).relative_to(ROOT)) in changed
+                or any(x['path'] in changed or moves.current_path(x['path'], ROOT) in changed for x in r['references'])
+                or any(v.get('path') in changed or (isinstance(v.get('path'), str) and moves.current_path(v['path'], ROOT) in changed)
+                       for v in r.get('text_versions', []) if isinstance(v, dict))
                 or (shared and r.get('standard_boundaries')) or (families and r.get('_law_family'))
                 or (measured and (r.get('laws') or r['id'] in holders)) or (edge and any(d in edge for d in law_names(r)))}
     # A changed record's producers list it under "Used by" on their pages.

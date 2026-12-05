@@ -16,6 +16,6 @@ if __name__ == "__main__":
         retained_dir=HERE / "posterior-concentration-checks",
         scope="Positive-prior rivals with separating observation laws lose posterior weight in probability at an affinity-power rate under independent draws.",
         caller_file=Path(__file__),
-        layer="L2-continuous",
-        package="BecomingMath",
+        layer="bridges-domain",
+        package="BecomingBridges",
     )

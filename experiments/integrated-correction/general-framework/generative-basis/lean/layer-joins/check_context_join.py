@@ -16,6 +16,7 @@ if __name__ == "__main__":
         retained_dir=HERE / "context-join-checks",
         scope="For the core’s Mermin–Peres observables cast to complex matrices: each line’s joint spectral projectors are an orthogonal projection family whose Born distribution puts mass one on the core’s support of the line in every density state; two cells’ projector effects have a joint table exactly where a core line holds both; no distribution over deterministic context-free readouts on a finite type of points reproduces all six lines’ outcome distributions.",
         caller_file=Path(__file__),
-        layer="L0-universal",
-        package="BecomingUniversal",
+        layer="L3-operator",
+        package="BecomingOperator",
+        allow_empty_target=True,
     )

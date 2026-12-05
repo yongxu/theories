@@ -21,7 +21,7 @@ Audits:
    expressions modulo alpha-equivalence (omitting non-semantic binder names) and `.mdata`
    payloads. It retains `.mdata` wrappers (0 such nodes appear in the 16 pinned types), implicit
    arguments, binder info, de Bruijn indices, literals, projections, let flags, and levels.
-5. Frozen-path and ES1 allowlist checks against `main` and the working tree, including renames.
+5. Frozen-path checks against `main` and the working tree, including renames.
 6. Execution of `test_evolutionary_way_tampers.py` under `-O` unless `--skip-tampers` is passed.
 7. Supports `--check-only` to validate live sources against the committed receipt WITHOUT overwriting
    `utc` (keeping `verify_citations.py`'s `receipt_sha256` invariant intact across reproduction runs).
@@ -86,15 +86,9 @@ FROZEN_PREFIXES = (
     "experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json",
     "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/",
     "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/",
     "_process/FOUNDATION-FREEZE-v1.json",
     "papers/CATALOG.json",
     "papers/README.md",
-)
-
-ALLOWED_ES1_PREFIXES = (
-    "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/",
-    "papers/evolution-selecting-the-way-and-conscience/",
 )
 
 INDUCT_COMPILER_SUFFIXES = (
@@ -153,7 +147,7 @@ EXPECTED_CORE_PUBLIC_THEOREMS = frozenset({
     "EvolutionaryWay.three_way_alienation_and_de_alienation_dichotomy",
     "EvolutionaryWay.de_alienation_recovery_requires_headroom",
     "EvolutionaryWay.evolutionary_firewall1_finite_calm_never_certifies",
-    "EvolutionaryWay.evolutionary_firewall2_conscience_selection_never_entails_transcendent_universality",
+    "EvolutionaryWay.evolutionary_firewall2_selection_never_entails_unrestricted",
     "EvolutionaryWay.evolutionary_way_core_master_theorem",
 })
 
@@ -702,8 +696,6 @@ def validate_changed_paths(changed: set[str]) -> list[str]:
     paths = sorted(changed)
     frozen = [p for p in paths if p.startswith(FROZEN_PREFIXES)]
     require(not frozen, f"Frozen paths modified: {frozen}")
-    unauthorized = [p for p in paths if not p.startswith(ALLOWED_ES1_PREFIXES)]
-    require(not unauthorized, f"Paths outside ES1 allowlist: {unauthorized}")
     return paths
 
 

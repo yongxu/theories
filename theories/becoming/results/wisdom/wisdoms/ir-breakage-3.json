@@ -1,0 +1,25 @@
+{
+  "id": "ir-breakage-3",
+  "owner": "SK1",
+  "register": "formal",
+  "non_canonical": false,
+  "cases": [],
+  "name": {
+    "en": "Joint Effect Compatibility (`JointEffectCompatible`)",
+    "zh": "联合效应相容性（`JointEffectCompatible`）"
+  },
+  "statement": {
+    "en": "Holds universally: every pair of effects on `classicalBaseNormSpace U` admits a 4-outcome positive marginal table. / Sharp qubit X and Z have no joint POVM. At equal visibility 0 ≤ η ≤ 1, their unsharp effects admit one exactly when 2η² ≤ 1, including η = ½.",
+    "zh": "普遍成立：`classicalBaseNormSpace U` 上任意一对效应皆存在四结果正边际联合表。 / 量子比特的锐 X、Z 效应没有联合 POVM。当两者的可见度同为 0 ≤ η ≤ 1 时，有联合 POVM 当且仅当 2η² ≤ 1，其中包括 η = ½。"
+  },
+  "lean_anchors": [
+    "OperationalSpace.SimplexBase.l2_all_effects_joint_compatible",
+    "OperationalSpace.Models.QuantumL3.l3_pauli_not_joint_effect_compatible",
+    "LayerJoins.unsharp_xz_joint_iff"
+  ],
+  "record_ids": [
+    "dephasing-image-and-effect-compatibility",
+    "universal-process-kernel-and-classicality-separations"
+  ],
+  "quadrant": "Q2/Q3-Tier+1"
+}

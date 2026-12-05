@@ -1,0 +1,342 @@
+{
+  "axiom_audit": {
+    "TransitionEscape": {},
+    "TransitionEscape.CoalitionBasinDynamics": {
+      "TransitionEscape.CoalitionBasinDynamics.concrete_transition_separation_witness": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.criticalCoalitionMass": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.criticalCoalitionMass_eq_kmrResistToCoop": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.directUpPathProb": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.exitDeficit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.exitDeficit_anti_of_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.exitDeficit_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.exitDeficit_nonneg_of_le_tipping": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.exitDeficit_pos_of_lt_tipping": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.kmrTrans_up_step_above_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.kmrTrans_up_step_below_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.seedbedAssortCrit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.seedbedAssortCrit_mem_Ioo": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.seedbedCoopReturn": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.seedbedDefectReturn": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.seedbedReplicatorOrbit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.seedbedReplicatorStep": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.seedbedReturnGap_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.seedbedTipping": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.seedbedTipping_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.seedbed_invasion_and_hysteresis_survival": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.seedbed_strictly_lowers_tipping_threshold": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.stagedTipping": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.stagedTipping_eq_div": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.stagedTipping_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.staged_commitment_strictly_lowers_threshold_and_headroom": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.stochastic_basin_crossing_and_kmr_flip": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.subcriticalMatchedSynergy": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.subcriticalMatchedSynergy_tipping": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.subthresholdReserve": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.subthreshold_count_le_tipping": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.superthreshold_count_gt_tipping": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.unilateral_and_subthreshold_exit_eaten_wall": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.CoalitionBasinDynamics.unverified_staged_equivocation_collapses_gain": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "TransitionEscape.Core": {
+      "TransitionEscape.StepCommitPerfectBinding": [],
+      "TransitionEscape.ViableTransitionBridgeL1": [],
+      "TransitionEscape.anti_recapture_concrete_separation_witness": [],
+      "TransitionEscape.binding_blocks_stage_equivocation": [],
+      "TransitionEscape.closed_coalition_recapture_wall": [],
+      "TransitionEscape.concreteExitParams": [],
+      "TransitionEscape.concreteStagedLadder": [],
+      "TransitionEscape.concreteViableBridgeL1": [],
+      "TransitionEscape.concreteViableBridgeL1_holds": [],
+      "TransitionEscape.exitOrbit": [],
+      "TransitionEscape.exitOrbit_reach": [],
+      "TransitionEscape.exitOrbit_subthreshold_eq": [],
+      "TransitionEscape.exitProcess": [],
+      "TransitionEscape.exitStep": [],
+      "TransitionEscape.exitStep_subthreshold": [],
+      "TransitionEscape.exitStep_subthreshold_eq_sub": [],
+      "TransitionEscape.exitStep_superthreshold": [],
+      "TransitionEscape.external_loss_port_breaks_recapture": [],
+      "TransitionEscape.ladderInit": [],
+      "TransitionEscape.ladderTargets": [],
+      "TransitionEscape.nat_add_sub_add_cancel": [],
+      "TransitionEscape.nat_blt_eq_false_of_le": [],
+      "TransitionEscape.nat_blt_eq_true_of_lt": [],
+      "TransitionEscape.nat_lt_succ_div_mul": [],
+      "TransitionEscape.oneShotSwitchProcess": [],
+      "TransitionEscape.oneshot_switch_breaches_headroom_wall": [],
+      "TransitionEscape.stagedLadderProcess": [],
+      "TransitionEscape.stagedLadderStep": [],
+      "TransitionEscape.stagedLadder_reach_stage": [],
+      "TransitionEscape.stagedLadder_res_nondec": [],
+      "TransitionEscape.staged_ladder_concrete_separation_witness": [],
+      "TransitionEscape.staged_ladder_viability_and_openFuture": [],
+      "TransitionEscape.streamPrefix": [],
+      "TransitionEscape.streamPrefix_eq_of_agree": [],
+      "TransitionEscape.subthreshold_exit_drains_below_floor_wall": [],
+      "TransitionEscape.superthreshold_exit_viability_kernel": [],
+      "TransitionEscape.transition_firewall1_concrete_witness": [],
+      "TransitionEscape.transition_firewall1_finite_prefix_wall": [],
+      "TransitionEscape.transition_firewall2_not_entails_l1": [],
+      "TransitionEscape.unilateral_exit_eaten_witness": []
+    },
+    "TransitionEscape.SynthesisAndFirewalls": {
+      "TransitionEscape.SynthesisAndFirewalls.ViableTransitionBridgeFull": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.SynthesisAndFirewalls.concreteFullTransitionBridge": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.SynthesisAndFirewalls.concreteFullTransitionBridge_holds": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.SynthesisAndFirewalls.firewall2_viable_transition_declinable_witness": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.SynthesisAndFirewalls.fpc6_transition_escape_master_closure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.SynthesisAndFirewalls.transition_bridge_firewall2_not_entails": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "TransitionEscape.SynthesisAndFirewalls.transition_firewall1_empirical_humility": []
+    }
+  },
+  "declaration_count": 88,
+  "modules": {
+    "TransitionEscape": {
+      "declaration_count": 0,
+      "imports": [
+        "TransitionEscape.Core",
+        "TransitionEscape.CoalitionBasinDynamics",
+        "TransitionEscape.SynthesisAndFirewalls"
+      ],
+      "l2_no_l3_enforced": true,
+      "max_axioms": [],
+      "theorem_count": 0,
+      "zero_axiom_enforced": false
+    },
+    "TransitionEscape.CoalitionBasinDynamics": {
+      "declaration_count": 34,
+      "imports": [
+        "TransitionEscape.Core",
+        "ConstructiveSynthesis.APSSelfGeneration",
+        "OverlappingBoundaries.StoppingConflictDynamics",
+        "OpenConcern.ReplicatorThresholds",
+        "OpenFrontier.BasinSelectionFirewall",
+        "FrontierB.MarkovBasinStability",
+        "SocietalAllostasisDynamics"
+      ],
+      "l2_no_l3_enforced": true,
+      "max_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "theorem_count": 22,
+      "zero_axiom_enforced": false
+    },
+    "TransitionEscape.Core": {
+      "declaration_count": 46,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.CoreHelpers",
+        "Becoming.ClosedCapture",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Significance",
+        "GenerativeViability.NonPossessiveSupport",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "OverlappingBoundaries.StoppingConflictCore"
+      ],
+      "l2_no_l3_enforced": false,
+      "max_axioms": [],
+      "theorem_count": 26,
+      "zero_axiom_enforced": true
+    },
+    "TransitionEscape.SynthesisAndFirewalls": {
+      "declaration_count": 8,
+      "imports": [
+        "TransitionEscape.Core",
+        "TransitionEscape.CoalitionBasinDynamics",
+        "Becoming.Kernel.Modal",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.PremiseRecognition"
+      ],
+      "l2_no_l3_enforced": true,
+      "max_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "theorem_count": 5,
+      "zero_axiom_enforced": false
+    }
+  },
+  "package": "TransitionEscape",
+  "python_optimize": true,
+  "scope": "FPC6 Deep-Water 2 (TransitionEscape: Meta-Attractor Transition Dynamics & Coalition Basin Equilibrium Selection): L1 0-axiom Core + L2 Mathlib CoalitionBasinDynamics and SynthesisAndFirewalls proving staged commitment escape, KMR basin crossing, and reciprocal coalition thresholds. Limitations: holds under explicit finite-horizon/commitment/mixing premises; finite logs never certify eternal safety (Rule 2) and dynamics never entail ethics.",
+  "source_paths": {
+    "TransitionEscape": "transition-escape/TransitionEscape.lean",
+    "TransitionEscape.CoalitionBasinDynamics": "transition-escape/TransitionEscape/CoalitionBasinDynamics.lean",
+    "TransitionEscape.Core": "transition-escape/TransitionEscape/Core.lean",
+    "TransitionEscape.SynthesisAndFirewalls": "transition-escape/TransitionEscape/SynthesisAndFirewalls.lean"
+  },
+  "source_sha256": {
+    "TransitionEscape": "850740fa2e9f14bdb1445e1e2c428309f4f32515f3167a2268a9a1015ff380af",
+    "TransitionEscape.CoalitionBasinDynamics": "1b6d693444c38f3dc8018fbba4fd78486c4da07989ef556c3f99ef78b4565081",
+    "TransitionEscape.Core": "421bef07f95a11cd2959ffa45147b3381be74e423d54dbb783d92475351605c9",
+    "TransitionEscape.SynthesisAndFirewalls": "7bdb9b60b8967814fb323ee022a884732ba5c2395de216602df7f8775803f174"
+  },
+  "status": "passed",
+  "theorem_count": 53,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261205T091005.903188Z"
+}

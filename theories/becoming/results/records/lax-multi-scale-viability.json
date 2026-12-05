@@ -625,7 +625,7 @@
         "Becoming.PathLaxSim.advance_blocks",
         "Becoming.PathLaxSim.compTransport"
       ],
-      "sha256": "e1a4cf8b081e06506c1ebf8f9e131a11d48c73d0b689ef25dbb5fa5c724690a3"
+      "sha256": "f4c0a38dbc2385d8012ab00499eec60bae30bad4c54597b6a8a15dabfd1aff63"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean",
@@ -1025,7 +1025,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     }
   ],

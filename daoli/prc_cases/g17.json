@@ -1,0 +1,178 @@
+{
+  "case_id": "G17",
+  "title": "Replay a coupled storage leak",
+  "core_law": "coupledPair",
+  "boundaries": ["B1", "B3", "B4"],
+  "subcases": {
+    "G17.a_leak_refute": {
+      "case_id": "G17",
+      "sub_id": "G17.a_leak_refute",
+      "title": "An admitted joint step crosses the storage bound",
+      "stage": "refute",
+      "expected_verdict": "REFUTED",
+      "expected_exit_code": 3,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "D1",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale",
+          "storage": [0, 1, 2],
+          "relations": {
+            "step": [[1, 0, 1], [1, 1, 2]]
+          },
+          "n_inputs": 2,
+          "n_outputs": 1,
+          "out": [[0, 0], [0, 0], [0, 0]],
+          "draw": [[1], [2]],
+          "supply": [[1], [1]]
+        },
+        {
+          "kind": "sys",
+          "id": "D2",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale",
+          "storage": [0, 1, 2],
+          "relations": {
+            "step": [[1, 0, 1]]
+          },
+          "n_inputs": 1,
+          "n_outputs": 1,
+          "out": [[0], [0], [0]],
+          "draw": [[1]],
+          "supply": [[1]]
+        },
+        {
+          "kind": "pair",
+          "id": "D12",
+          "left_sys": "D1",
+          "right_sys": "D2",
+          "scale_sort": "natOrderedScale",
+          "bound_R": 2,
+          "allowed": {
+            "guard": "all",
+            "steps": [
+              {
+                "before": [1, 1],
+                "action": [1, 0],
+                "after": [2, 1]
+              }
+            ]
+          },
+          "interchange_proof": "natOrderedScale_interchange",
+          "right_cancellative_proof": "natOrderedScale_rightCancellative"
+        }
+      ],
+      "query": {
+        "kind": "coupled_pair",
+        "pair_id": "D12",
+        "goal": "storage_within_bound",
+        "before": [1, 1],
+        "action": [1, 0],
+        "after": [2, 1]
+      },
+      "metadata": {}
+    },
+    "G17.b_run_replay": {
+      "case_id": "G17",
+      "sub_id": "G17.b_run_replay",
+      "title": "Replay the transition from (1,1) to (2,1)",
+      "stage": "run",
+      "expected_verdict": "OBSTRUCTED",
+      "expected_exit_code": 3,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "D1",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale",
+          "storage": [0, 1, 2],
+          "relations": {
+            "step": [[1, 0, 1], [1, 1, 2]]
+          },
+          "n_inputs": 2,
+          "n_outputs": 1,
+          "out": [[0, 0], [0, 0], [0, 0]],
+          "draw": [[1], [2]],
+          "supply": [[1], [1]]
+        },
+        {
+          "kind": "sys",
+          "id": "D2",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale",
+          "storage": [0, 1, 2],
+          "relations": {
+            "step": [[1, 0, 1]]
+          },
+          "n_inputs": 1,
+          "n_outputs": 1,
+          "out": [[0], [0], [0]],
+          "draw": [[1]],
+          "supply": [[1]]
+        },
+        {
+          "kind": "pair",
+          "id": "D12",
+          "left_sys": "D1",
+          "right_sys": "D2",
+          "scale_sort": "natOrderedScale",
+          "bound_R": 2,
+          "allowed": {
+            "guard": "all",
+            "steps": [
+              {
+                "before": [1, 1],
+                "action": [1, 0],
+                "after": [2, 1]
+              }
+            ]
+          },
+          "interchange_proof": "natOrderedScale_interchange",
+          "right_cancellative_proof": "natOrderedScale_rightCancellative"
+        },
+        {
+          "kind": "run_monitor",
+          "id": "replay",
+          "pair_id": "D12",
+          "horizon_T": 1,
+          "trajectory": [
+            {
+              "t": 0,
+              "state": [1, 1],
+              "action": [1, 0]
+            },
+            {
+              "t": 1,
+              "state": [2, 1]
+            }
+          ]
+        }
+      ],
+      "query": {
+        "kind": "coupled_pair",
+        "pair_id": "D12",
+        "run_id": "replay",
+        "before": [1, 1],
+        "action": [1, 0],
+        "after": [2, 1]
+      },
+      "metadata": {
+        "storage_after": 3,
+        "bound_R": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "w-joint-overdraw",
+  "owner": "WS",
+  "aliases": [
+    "joint-overdraw"
+  ],
+  "cases": [],
+  "name": {
+    "en": "Individually Safe Draws Can Collapse the Whole",
+    "zh": "众小成溃"
+  },
+  "statement": {
+    "en": "Takers each staying within renewal can jointly exceed it and end what all depend on; concurrent actors reading stale snapshots crash shared reserves that live post-commit rereads keep safe.",
+    "zh": "每个参与者各自都守在安全限度内，合起来仍可能透支共有再生；若各看各的过期快照并行出手，人人自保反而一起坠毁。"
+  },
+  "crest": {
+    "text": "各守其分，合取过生则竭；据旧并行必溃，承后重读乃全。",
+    "coined": true
+  },
+  "order": 3,
+  "lean_anchors": [
+    "Becoming.Flow.joint_excess_ends",
+    "Becoming.PolyComposition.ConcurrentSerialWitness.concurrent_serial_dichotomy"
+  ],
+  "record_ids": [
+    "own-count-misses-joint-excess",
+    "unified-drawdown-overdraw-and-aliasing"
+  ],
+  "premises_en": "Shared threshold-gated renewal, sustained joint excess above renewal from a low enough level, or unserialized concurrent draws on a monotone reserve.",
+  "premises_zh": "共有且带阈值门控的再生基底、从足够低水平出发的持续联合超支，或共享单调储备上的未序列化并发取用。",
+  "failure_wall_en": "Empirical fisheries tests over 113 real stocks passed `0/4` on simple rigid threshold recruitment (whole frozen threshold suite `0/8`), showing real ecological renewal often has substitution/non-threshold recovery, while our concurrent neural lab confirmed `20/20` stale-snapshot crashes vs. `0/20` with live post-commit rereads.",
+  "failure_wall_zh": "在 113 组真实鱼群上的简单刚性阈值再生检验 `0/4` 失败（整项冻结检验 `0/8`），表明现实生态存在替代与非阈值恢复；同时并发神经网络实验实证了过期快照 `20/20` 崩塌对提交后实时重读 `0/20`。",
+  "true_overlap_en": "Local restraint alone certifies nothing about joint sustainability; concurrent actions require live serialization or reciprocal gating.",
+  "true_overlap_zh": "单看自身克制不能证明整体存续；并发取用必须具备实时序列化或互惠门控。",
+  "true_divergence_en": "Real ecosystems and markets have adaptive substitution and non-threshold recovery not captured by rigid `Nat` threshold drops.",
+  "true_divergence_zh": "现实生态与市场存在替代效应与非阈值恢复，不能照搬刚性的自然数阈值模型。",
+  "diagnostic_question_en": "If every actor runs a locally approved action at the same time on stale snapshots, does the shared reserve still hold?",
+  "diagnostic_question_zh": "如果所有参与者基于过期快照同时执行各自「合规」的动作，共有底线还守得住吗？",
+  "register": "formal",
+  "non_canonical": false
+}

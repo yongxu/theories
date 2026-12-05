@@ -4,7 +4,7 @@ import Becoming.Kernel.DissipativeOpen
 import Becoming.PremiseRecognition
 import Becoming.EvaluativeIndependence
 import OperationalSpace.Base
-import OperationalSpace.PureMarginalFactorization
+import QuantumOperatorLayer.PureMarginalFactorization
 import ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture
 import GenerativeViability.DynamicSubalgebraBoundary
 import QuantumOperatorLayer.IncompatibleObservables
@@ -37,8 +37,8 @@ L3-operator (`QuantumOperatorLayer`), `GenerativeViability`, Firewall 1, and Fir
 - `缓[a, s]`          := `Becoming.SlowingDown.stationaryVariance a s`
 - `裕[A, st, rm](d)`  := `GenerativeViability.subalgebraHeadroom A st rm d`
 - `储[D](x)`          := `D.storage x`
-- `补[D](u, y)`       := `D.supply u y`
-- `耗[D](u, y)`       := `D.draw u y`
+- `补[D](u, y)`       := `D.outRate u y`
+- `耗[D](u, y)`       := `D.inRate u y`
 - `前[H] ⊩ C`         := `H → C` (explicit Rule-2 premise gate)
 -/
 
@@ -57,12 +57,12 @@ abbrev dissStorage {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScal
 abbrev dissSupply {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
     {X : Type v} {U : Type w} {Y : Type z}
     (D : Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (u : U) (y : Y) : V :=
-  D.supply u y
+  D.outRate u y
 
 abbrev dissDraw {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
     {X : Type v} {U : Type w} {Y : Type z}
     (D : Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (u : U) (y : Y) : V :=
-  D.draw u y
+  D.inRate u y
 
 scoped notation:70 "闭[" R "] " P:max => Becoming.Kernel.Modal.Closed R P
 scoped notation:70 "界同[" live "] " s:max t:max => Becoming.Kernel.Modal.ContextEq live s t

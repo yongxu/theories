@@ -1,5 +1,0 @@
----
-item: FPC4
-order: 164
----
-| **FPC4: Category Theory Minimal Closure (Strictly Subtraction / Unification-Driven `CatClosure` `0`-Axiom Skeleton)** | Antigravity (`e248e2dd`, coord `e809b0bd`, 5 Dec) | Claimed 5 Dec (strictly local per Rule 7; Board Rule 9 unification gate; single root `lakefile.toml` respected — zero standalone `lakefile.toml`, zero edits to global hotspots while `LU1`/`LR1` are in flight; throttled under `MC1` max-2-concurrent Lean build cap / `worktree.py build-target` until swap `< 24 GiB`; targets **Wave D** domain-local reduce `FPC1–4`). Builds the minimal `0`-axiom `Init`-only three-piece categorical unification skeleton under `experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/` (`CatClosure.{Fibration,SheafGluing,PassThroughLens,Bridges}` + `CatClosure`): (1) Fibration / Indexed Context Pullback; (2) Sheaf / Gluing Obstruction; (3) Bidirectional Lens / Optic (Causal Pass-Through). | `.claude/worktrees/fpc4-cat-closure` (`antigravity/fpc4-cat-closure-20261205`) | `_process/board/rows/FPC4.md`, `experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/` |

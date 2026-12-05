@@ -1,5 +1,0 @@
----
-item: FPC7
-order: 167
----
-| **FPC7: Deep-Water 3 — Endogenous Self-Boundary, Scope & Order Formation (`ScopeOrderFormation`, Method §12 Open Item 12)** | Antigravity (`74b52822`, coord `e809b0bd`, 5 Dec) | Claimed 5 Dec (strictly local per Rule 7; single root `lakefile.toml` respected — zero standalone `lakefile.toml`, zero edits to global hotspots while `LU1`/`LR1` are in flight; throttled under `MC1` max-2-concurrent Lean build cap / `worktree.py build-target` until swap `< 24 GiB`; targets **Wave D** domain-local reduce `FPC5–7`). Builds the `0`-axiom `Init`-only L1 package `ScopeOrderFormation` (`EndogenousOrder`, `WideningAndFirewall`, `CrossTrackPullback` + `ScopeOrderFormation`) deriving revealed causal scope & partial preference inside one causal flow, widening vs. strict one-way firewall, and contravariant pullback alignment with `FPC4`/`FPC6`. | `.claude/worktrees/fpc7-scope-order-formation` (`antigravity/fpc7-scope-order-formation-20261205`) | `_process/board/rows/FPC7.md`, `experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/` |

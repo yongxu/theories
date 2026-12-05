@@ -15,6 +15,50 @@ from tools.research import daoli_glyph_dag as dgd
 
 
 class DaoliGlyphDagTests(unittest.TestCase):
+    def test_check20_detects_operator_role_and_golden_slot_drift(self):
+        data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
+        grammar_dir = dgd.ROOT / dgd.RUNTIME / "guarded_alignment"
+        self.assertEqual(dgd.check_grammar_contract(data, grammar_dir), [])
+        compound = next(row for row in data["compounds"]["structural_compounds"] if row["word"] == "界盲")
+        compound["op_type"] = "composition"
+        self.assertIn("narrowing compounds disagree with the glyph ledger", dgd.check_grammar_contract(data, grammar_dir))
+        token = next(row for row in data["roots"] + data["derived"] if row["char"] == "核")
+        token["role"] = "orientation"
+        self.assertIn("operator 核 has an orientation glyph", dgd.check_grammar_contract(data, grammar_dir))
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            schema = "prc_v3_adt_schema.json"
+            (target / schema).write_bytes((grammar_dir / schema).read_bytes())
+            filename = "zh_grammar_golden_v1.json"
+            corpus = json.loads((grammar_dir / filename).read_text(encoding="utf-8"))
+            for spelling in corpus["scopes"]["math"]["spellings"]:
+                if spelling["text"] == "通":
+                    spelling["index_roles"].reverse()
+                if spelling["text"] == "Directed":
+                    spelling["arg_roles"].reverse()
+            (target / filename).write_text(json.dumps(corpus), encoding="utf-8")
+            errors = dgd.check_grammar_contract(data, target)
+            self.assertIn("invalid ordered roles for 通", errors)
+            self.assertIn("invalid ordered roles for Directed", errors)
+
+    def test_live_decl_map_ignores_comments_and_strings(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            lean_base = root / dgd.LEAN_BASE.relative_to(dgd.ROOT)
+            lean_base.mkdir(parents=True)
+            (lean_base / "Sample.lean").write_text(
+                'def live := 1 -- trailing comment\n'
+                '-- def lineComment := 2\n'
+                '/- outer\nlemma outerComment : True := True.intro\n'
+                '/- nested\ndef innerComment := 3\n-/\n'
+                'def stillComment := 4\n-/\n'
+                'def literal := "text\ndef inString := 5\n"\n'
+                'theorem afterComments : True := True.intro\n',
+                encoding="utf-8",
+            )
+            self.assertEqual(dgd.build_live_lean_decl_map(root),
+                             {"Sample.lean": {"live", "literal", "afterComments"}})
+
     def test_live_full_picture_ssot_passes_all_checks(self):
         data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
         errors, metrics, _ = dgd.verify_data(data, dgd.ROOT)
@@ -101,6 +145,7 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertEqual(metrics["wisdom_mech"], 169)
         self.assertEqual(metrics["wisdom_eth"], 23)
         self.assertEqual(metrics["wisdom_dual"], 6)
+        self.assertNotIn("wisdom_firewall_theorems", data)
         self.assertEqual(metrics["wisdom_firewall_theorems"], 27)
         self.assertEqual(metrics["native_core_thms"], 41)
         self.assertEqual(metrics["native_periph_thms"], 10)
@@ -154,7 +199,7 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertTrue(any("Firewall-2 violation" in e for e in errs_fw2), errs_fw2)
 
         fw2_t = copy.deepcopy(data)
-        s3_cl = next(cl for cl in fw2_t["treatise_40"] if cl["module"].startswith("Stratum-3"))
+        s3_cl = next(cl for cl in fw2_t["treatise_40"] if cl["module"].startswith("Normative"))
         s3_cl["anchors"] = ["ShouldFail"]
         errs_fw2_t, _, _ = dgd.verify_data(fw2_t, dgd.ROOT, decl_map)
         self.assertTrue(any("Firewall-2 violation" in e for e in errs_fw2_t), errs_fw2_t)
@@ -237,11 +282,25 @@ class DaoliGlyphDagTests(unittest.TestCase):
         errs_w_oov, _, _ = dgd.verify_data(bad_w_oov, dgd.ROOT, decl_map)
         self.assertTrue(any("OOV chars ['锆']" in e for e in errs_w_oov), errs_w_oov)
 
-        # 10. Check 16 tamper rejection (dropped theorem in wisdom_firewall_theorems)
-        bad_wfb = copy.deepcopy(data)
-        bad_wfb["wisdom_firewall_theorems"] = bad_wfb["wisdom_firewall_theorems"][:-1]
-        errs_wfb, _, _ = dgd.verify_data(bad_wfb, dgd.ROOT, decl_map)
-        self.assertTrue(any("wisdom_firewall_theorems != WisdomFirewallBifurcation.lean decls" in e for e in errs_wfb), errs_wfb)
+        # 10. Check 16 tamper rejection (dropped theorem in results/wisdom/wisdoms/)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            tmp_lean = tmp_root / "experiments/integrated-correction/general-framework/generative-basis/lean"
+            shutil.copytree(dgd.LEAN_BASE / "daoli-l2", tmp_lean / "daoli-l2")
+            for sub in ("becoming", "generative-viability", "open-ontology", "constructive-synthesis",
+                        "scale-irreducibility", "deeper", "inquiry-root",
+                        "GenerativeCore.lean", "Depletion.lean"):
+                src_p = dgd.LEAN_BASE / sub
+                if src_p.exists():
+                    (tmp_lean / sub).symlink_to(src_p)
+            tmp_wdir = tmp_root / "theories/becoming/results/wisdom/wisdoms"
+            tmp_wdir.mkdir(parents=True)
+            wfb_path = dgd.ROOT / "theories/becoming/results/wisdom/wisdoms/w-firewall-2-bifurcation.json"
+            wfb_obj = json.loads(wfb_path.read_text(encoding="utf-8"))
+            wfb_obj["awaited_lean_anchors"] = wfb_obj["awaited_lean_anchors"][:-1]
+            (tmp_wdir / "w-firewall-2-bifurcation.json").write_text(json.dumps(wfb_obj), encoding="utf-8")
+            errs_wfb, _, _ = dgd.verify_data(copy.deepcopy(data), tmp_root, decl_map)
+            self.assertTrue(any("WisdomFirewallBifurcation.lean decls" in e for e in errs_wfb), errs_wfb)
 
         # 11. Check 17 & 18 tamper rejections (Stratum-3 glyph leak, OOV char, ASCII mirror mismatch, core axiom flip)
         bad_nat_s3 = copy.deepcopy(data)
@@ -564,6 +623,18 @@ class DaoliGlyphDagTests(unittest.TestCase):
             mod_path = dgd.LEAN_BASE / rel
             mod_sha = hashlib.sha256(mod_path.read_bytes()).hexdigest()
             self.assertEqual(cb.receipts_for(mod, mod_path, mod_sha, [(str(daoli_path), daoli)]), [])
+
+    def test_cli_subcommands_include_parse_and_roundtrip(self):
+        self.assertTrue({"parse", "roundtrip"}.issubset(dgd.VALID_DAOLI_CLI_SUBCOMMANDS))
+        data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
+        decl_map = dgd.build_live_lean_decl_map(dgd.ROOT)
+        for subcmd in ("parse", "roundtrip"):
+            mutated = copy.deepcopy(data)
+            mutated["situational_awareness_matrix"][0]["daoli_cli_hook"] = (
+                f"python3 tools/daoli.py {subcmd} sample.wen"
+            )
+            errs, _, _ = dgd.verify_data(mutated, dgd.ROOT, decl_map)
+            self.assertEqual(errs, [], f"{subcmd} should be valid in Check 13: {errs}")
 
 
 if __name__ == "__main__":

@@ -73,7 +73,7 @@ QUOTE = re.compile(r'(原文|引|Source|Quote)\s*[〔\[]([^〕\]]+)[〕\]]\s*[�
 
 # The repository's areas. A changed path outside all of them (a new top-level area) is placed by no rule, so it
 # selects every check until a rule says what reads it.
-AREAS = ('*', '.claude/**', '.github/**', '_process/**', 'daoli-wasm/**', 'drafts/**', 'experiments/**', 'output/**',
+AREAS = ('*', '.claude/**', '.github/**', '_process/**', 'daoli/**', 'daoli-wasm/**', 'drafts/**', 'experiments/**', 'output/**',
          'papers/**', 'sources/**', 'theories/**', 'tmp/**', 'tools/**', 'work/**', 'worldbuilding/**')
 
 
@@ -128,17 +128,19 @@ def timed_paths() -> tuple:
 
 
 def _record_paths(data: dict) -> set:
+    from tools.research import moves
     found = {r['path'] for r in data.get('references', []) if isinstance(r, dict) and isinstance(r.get('path'), str)}
     found |= {b['receipt'] for b in data.get('proof_bindings', []) if isinstance(b, dict) and isinstance(b.get('receipt'), str)}
     if isinstance(data.get('canonical_source'), str):
         found.add(data['canonical_source'])
-    return {p.split('#')[0] for p in found}
+    return {moves.current_path(p.split('#')[0], ROOT) for p in found}
 
 
 @lru_cache(maxsize=None)
 def registry_sources() -> tuple:
     """What test_registry reads beyond the records: the receipts any record's proof bindings name, and the
     canonical source of the first recorded-checked record by file name."""
+    from tools.research import moves
     out, first = set(), None
     for p in sorted(tracked('theories/becoming/results/records/*.json')):
         try:
@@ -147,7 +149,7 @@ def registry_sources() -> tuple:
             continue
         out |= {b['receipt'] for b in data.get('proof_bindings', []) if isinstance(b, dict) and isinstance(b.get('receipt'), str)}
         if first is None and data.get('status') == 'recorded-checked' and isinstance(data.get('canonical_source'), str):
-            first = data['canonical_source'].split('#')[0]
+            first = moves.current_path(data['canonical_source'].split('#')[0], ROOT)
     return tuple(sorted(out | ({first} if first else set())))
 
 
@@ -203,6 +205,23 @@ def proof_uses_sources() -> tuple:
 # imports below, and TOOLS covers the research tools. Live assertions already made by strict stay there.
 # A test file with no entry here reads every path until it gets one.
 TESTS = {
+    'test_daoli_package_and_becoming_discovery': ('pyproject.toml', 'daoli/**', 'tools/daoli.py',
+                                                  'experiments/guarded-alignment-runtime/guarded_alignment/**',
+                                                  BECOMING + '/check_becoming.py', BECOMING + '/Becoming.lean',
+                                                  LEAN + '/lakefile.toml', LEAN + '/lean-architecture.json'),
+    'test_daoli_compiler_runtime': ('tools/daoli.py', 'daoli/**', 'experiments/guarded-alignment-runtime/**',
+                                   LEAN + '/lean-toolchain', LEAN + '/lakefile.toml',
+                                   LEAN + '/compiler-target/check_compiler_target.py',
+                                   '?' + LEAN + '/compiler-target/**', 'daoli-wasm/**', DATA + 'daoli-glyph-dag.json',
+                                   LEAN + '/daoli-l2/DaoliNativeKernel.lean',
+                                   LEAN + '/daoli-l2/DaoliNativePeriphery.lean',
+                                   LEAN + '/daoli-l2/check_daoli_native.py',
+                                   BECOMING + '/Becoming/Kernel/**',
+                                   LEAN + '/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean',
+                                   LEAN + '/seeing-the-way/**',
+                                   LEAN + '/operational-space/**',
+                                   LEAN + '/umegaki-dpi/**',
+                                   LEAN + '/symbolic-flow/**'),
     'test_atlas': (),
     'test_anti_drift_gates': (LEAN + '/lakefile.toml', LEAN + '/periphery-manifest.json',
                               LEAN + '/*/*verification.json', LEAN + '/**/*.lean', LEAN + '/**/check_*.py'),
@@ -210,15 +229,15 @@ TESTS = {
     'test_connection_map': (DATA + 'shared-laws.json',),
     # the Chinese fronts' navigation line: the fronts, their English editions and the line's targets
     'test_chinese_fronts': ('README.zh.md', 'README.md', 'GLOSSARY.zh.md', 'GLOSSARY.md', 'theories/LINEAGE.zh.md', 'theories/LINEAGE.md',
-                            'theories/becoming/*.md', 'theories/becoming/review/README*.md',
-                            'theories/becoming/chapters/06-CLASSICAL-TEXTS.md'),
+                            'theories/becoming/*.md', 'theories/becoming/topics/*.md', 'theories/becoming/daoli/*.md',
+                            'theories/becoming/review/README*.md', 'theories/becoming/chapters/06-CLASSICAL-TEXTS.md'),
     # spine.json's phrases at their homes are checked by every render; the test's live check repeats that one
     'test_spine': (),
     # lineage.json's evidence is checked by every render; the test reads fixtures and the live data's shape
     'test_lineage': (),
     # the three diagrams built from their own SPECs with labels lengthened; architecture_map reads the live counts
     'test_diagram_fit': (BECOMING + '/becoming-verification.json', LEAN + '/periphery-manifest.json',
-                         'theories/becoming/results/atlas/entries/*.json', 'experiments/guarded-alignment-runtime/**',
+                         'theories/becoming/results/atlas/entries/*.json', 'daoli/**', 'experiments/guarded-alignment-runtime/**',
                          DATA + 'tests.json', RECORDS),
     # the Chiang Mai canvas built into a temporary folder from its draft; skipped where reportlab is not installed
     'test_chiang_mai_canvas': ('output/pdf/generative-chiang-mai-2045.md', 'tools/publishing/build_chiang_mai_canvas.py'),
@@ -245,7 +264,7 @@ TESTS = {
     'test_gate': (),
     'test_featured_results': (RECORDS, DATA + 'law-families.json', DATA + 'shared-laws.json', DATA + 'standard-boundaries.json',
                               '_process/navigation/REPOSITORY.md', '_process/navigation/README-FIRST-SCREEN.md', '_process/navigation/README-LEAD.md',
-                              'theories/becoming/OPENING.md', 'README.md', '?MAP.md', '?' + ROOTF + '/FOUNDATION-COMPOSITION.md',
+                              'theories/becoming/topics/OPENING.md', 'README.md', '?MAP.md', '?' + ROOTF + '/FOUNDATION-COMPOSITION.md',
                               '_process/architecture/moves/*.json', 'tools/publishing/build_site.py'),
     'test_history_notes': (),
     'test_indexes': (RECORDS, DATA + 'session-results.json', DATA + 'lean-index.json', DATA + 'source-index.json',
@@ -289,7 +308,7 @@ TESTS = {
                           ROOTF + '/development/ou2-candidates/outcomes.tsv', ROOTF + '/development/ou7-conditional-laws/data/groups.tsv',
                           REVIEW + '/*.md', 'theories/becoming/chapters/*.md', BECOMING + '/Becoming/**'),
     'test_atlas_index': (RECORDS, 'theories/becoming/results/atlas/**', DATA + 'tests.json', BECOMING + '/becoming-verification.json'),
-    'test_daoli_rosetta': (DATA + 'daoli-rosetta.json', '?' + DATA + 'wisdom-ir.json', 'theories/becoming/DAOLI-ROSETTA*.md',
+    'test_daoli_rosetta': ('theories/becoming/results/wisdom/**', '?' + DATA + 'wisdom-ir.json', 'theories/becoming/daoli/DAOLI-ROSETTA*.md',
                            BECOMING + '/becoming-verification.json', LEAN + '/periphery-manifest.json', LEAN + '/*/*verification.json'),
     'test_fast_check': ('tools/research/fast_check.py',),
     'test_foundation_freeze': ('tools/research/lean_receipts.py', '_process/FOUNDATION-FREEZE-*.json', '_process/FOUNDATION-FREEZE-*.md',
@@ -298,31 +317,36 @@ TESTS = {
                                LEAN + '/lean-toolchain', LEAN + '/*/*verification.json',
                                'theories/becoming/results/completion/**', 'theories/becoming/chapters/08-METHOD.md'),
     'test_front_consistency': (BECOMING + '/becoming-verification.json', LEAN + '/periphery-manifest.json',
-                               'theories/becoming/CANONICAL-MAP.md', 'theories/becoming/ALIGNMENT-FOUNDATION.md',
-                               'theories/becoming/HUMAN-AUDIT-GUIDE.md', 'theories/becoming/chapters/08-METHOD.md',
+                               'theories/becoming/topics/CANONICAL-MAP.md', 'theories/becoming/ALIGNMENT-FOUNDATION.md',
+                               'theories/becoming/topics/HUMAN-AUDIT-GUIDE.md', 'theories/becoming/chapters/08-METHOD.md',
                                '_process/navigation/REPOSITORY.md', 'README.md', '_process/BRIEF.md',
-                               'experiments/guarded-alignment-runtime/**'),
+                               'daoli/**', 'experiments/guarded-alignment-runtime/**'),
     'test_mirror': ('_process/research-config.json',),
     'test_paper_collection': ('papers/**', LEAN + '/**/*.lean', LEAN + '/**/*-verification.json'),
-    'test_site': ('_process/research-config.json', 'tools/publishing/**', 'theories/becoming/*.md', 'README*.md', '?THEWAY.md'),
+    'test_site': ('_process/research-config.json', 'tools/publishing/**', 'theories/becoming/*.md',
+                  'theories/becoming/topics/*.md', 'theories/becoming/daoli/*.md', 'README*.md', '?THEWAY.md'),
     'test_tests_page': (DATA + 'tests.json', DATA + 'tests.zh.json', 'TESTS.md', 'TESTS.zh.md', 'theories/becoming/chapters/08-METHOD.md'),
     'test_universal_kernel_tampers': (LEAN + '/universal-kernel/**', LEAN + '/operational-space/**',
                                       BECOMING + '/Becoming/Viability.lean', BECOMING + '/Becoming/Frame.lean',
                                       LEAN + '/quantum-operator-layer/**'),
-    'test_uses_pages': ('theories/becoming/USES*.md', 'theories/becoming/ONE-PAGE*.md', '_process/navigation/**'),
+    'test_uses_pages': ('theories/becoming/topics/USES*.md', 'theories/becoming/ONE-PAGE*.md', '_process/navigation/**'),
     'test_wave4_checkers': (LEAN + '/interface-bits/**', LEAN + '/moving-feature-cone/**', LEAN + '/periphery-manifest.json',
                             LEAN + '/module_checker.py', LEAN + '/audit_support.py', BECOMING + '/check_becoming.py'),
     'test_wisdom_ir': ('?' + DATA + 'wisdom-ir.json', DATA + 'tests.json', DATA + 'tests.zh.json',
-                       'theories/becoming/WISDOM-KERNEL*.md', 'theories/becoming/DAOLI-ROSETTA*.md',
-                       'theories/becoming/BREAKAGE-ATLAS*.md', BECOMING + '/becoming-verification.json',
+                       'theories/becoming/daoli/WISDOM-KERNEL*.md', 'theories/becoming/daoli/DAOLI-ROSETTA*.md',
+                       'theories/becoming/daoli/BREAKAGE-ATLAS*.md', BECOMING + '/becoming-verification.json',
                        LEAN + '/periphery-manifest.json', LEAN + '/*/*verification.json'),
     'test_board': ('tools/research/board.py', 'tools/research/moves.py', 'tools/research/stores.py'),
     'test_daoli_wasm_runner': ('daoli-wasm/tests/run_all.mjs', 'daoli-wasm/Cargo.toml'),
-    'test_daoli_glyph_dag': (DATA + 'daoli-glyph-dag.json', DATA + 'daoli-rosetta.json',
+    'test_daoli_glyph_dag': (DATA + 'daoli-glyph-dag.json',
+                             'theories/becoming/results/wisdom/wisdoms/*.json',
+                             'daoli/zh_grammar.py',
+                             'daoli/zh_grammar_golden_v1.json',
+                             'daoli/prc_v3_adt_schema.json',
                              'experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar.py',
                              'experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar_golden_v1.json',
                              'experiments/guarded-alignment-runtime/guarded_alignment/prc_v3_adt_schema.json',
-                             'theories/becoming/DAOLI-*.zh.md', LEAN + '/**/*.lean',
+                             'theories/becoming/daoli/DAOLI-*.zh.md', LEAN + '/**/*.lean',
                              LEAN + '/daoli-l2/**', 'daoli-wasm/**'),
     'test_index_render': (),
     'test_machine_disk': ('tools/machine/disk.py',),
@@ -330,15 +354,18 @@ TESTS = {
     'test_machine_worktree': ('tools/machine/worktree.py',),
     'test_migrate_wisdom': ('theories/becoming/results/atlas/entries/correspondences.json',
                             'theories/becoming/results/atlas/entries/correspondence_groups.json',
-                            DATA + 'daoli-rosetta.json', '?' + DATA + 'wisdom-ir.json',
-                            'theories/becoming/results/wisdom/**', 'theories/becoming/DAOLI-ROSETTA*.md'),
+                            'theories/becoming/results/wisdom/**', '?' + DATA + 'wisdom-ir.json',
+                            'theories/becoming/results/atlas/CROSSWALK*.md',
+                            'theories/becoming/daoli/DAOLI-ROSETTA*.md',
+                            'theories/becoming/daoli/WISDOM-KERNEL*.md',
+                            'theories/becoming/daoli/BREAKAGE-ATLAS*.md'),
     'test_scratch_prune': (BECOMING + '/scratch_build.py', BECOMING + '/check_becoming.py'),
     'test_stores': (),
     'test_wisdom': ('theories/becoming/results/wisdom/**', 'theories/becoming/results/records/*.json', 'sources/**'),
     'test_wisdom_pages': ('theories/becoming/results/wisdom/**', 'theories/becoming/results/records/*.json'),
     'test_systemic_root_causes': (BECOMING + '/check_becoming.py', BECOMING + '/scratch_build.py',
                                   LEAN + '/module_checker.py', LEAN + '/check_periphery.py',
-                                  LEAN + '/periphery-manifest.json',
+                                  LEAN + '/periphery-manifest.json', 'daoli/**',
                                   f'{TEST_DIR}/test_map_sheet.py', f'{TEST_DIR}/test_the_map.py',
                                   LEAN + '/audit_support.py', LEAN + '/universal-ethics/generative-capacity/check.py',
                                   'experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/situated-recovery/fetch_sources.py'),
@@ -449,6 +476,8 @@ CHECKS: tuple[Check, ...] = (
           note='the board: its files parse and assemble into the page; a row leaves only to closed/, a clause is never '
                'deleted and a landed one never changes; each commit changes only its own row; before the cut-over, '
                'the one page and its Queue line'),
+    Check('layout', (*PY, 'tools/research/gate.py', 'layout'), ('theories/becoming/*.md',), added=True,
+          note='enforces theories/becoming/ <= 4 top-level core entrypoints layout'),
     Check('frozen', (*PY, 'tools/research/gate.py', 'frozen'), (), derived='frozen_paths',
           note='every frozen file is the bytes its manifest names; nothing a pin froze has changed'),
     Check('receipt', (*PY, 'tools/research/gate.py', 'receipt'), (LEAN + '/**',),
@@ -1784,6 +1813,32 @@ def push(tip='HEAD', base=None) -> tuple[int, dict]:
                   'large_to_look_at': large_unacked, 'other_findings': other}
 
 
+ALLOWED_CORE_STEMS = frozenset({'ONE-PAGE', 'KERNEL', 'ALIGNMENT-FOUNDATION', 'THEWAY'})
+ALLOWED_STUB_FILES = frozenset({'README.md'})
+
+
+def layout_check(root: Path = ROOT) -> dict:
+    """Enforce theories/becoming/ top-level <= 4 core entrypoints + generated README.md stub."""
+    becoming_dir = Path(root) / 'theories/becoming'
+    if not becoming_dir.is_dir():
+        return {'errors': ['missing theories/becoming directory'], 'core_stems': [], 'files': []}
+    files = sorted(p for p in becoming_dir.glob('*.md') if p.is_file())
+    errors = []
+    core_stems = set()
+    for p in files:
+        if p.name in ALLOWED_STUB_FILES:
+            continue
+        stem = p.name[:-len('.zh.md')] if p.name.endswith('.zh.md') else p.name[:-len('.md')]
+        if stem not in ALLOWED_CORE_STEMS:
+            errors.append(
+                f'theories/becoming/{p.name}: stray top-level .md outside ALLOWED_CORE_STEMS {sorted(ALLOWED_CORE_STEMS)} / ALLOWED_STUB_FILES {sorted(ALLOWED_STUB_FILES)}'
+            )
+        core_stems.add(stem)
+    if len(core_stems) > 4:
+        errors.append(f'theories/becoming/: expected <= 4 core entrypoint stems, found {len(core_stems)}: {sorted(core_stems)}')
+    return {'errors': errors, 'core_stems': sorted(core_stems), 'files': [p.name for p in files]}
+
+
 def status() -> dict:
     d = state_dir()
     kept = {p.name: len(list(p.glob('*.json'))) for p in sorted((d / 'passes').glob('*'))} if (d / 'passes').is_dir() else {}
@@ -1809,6 +1864,7 @@ def main(argv=None):
     p.add_argument('--base', help='the remote main, where the remote cannot be read')
     p = sub.add_parser('hold')
     p.add_argument('cmd', nargs=argparse.REMAINDER)
+    sub.add_parser('layout')
     sub.add_parser('status')
     args = parser.parse_args(argv)
     if args.command == 'hold':
@@ -1840,6 +1896,9 @@ def main(argv=None):
         code = 1 if result['errors'] else 0
     elif args.command == 'proof-uses':
         result = proof_uses_check(args.base)
+        code = 1 if result['errors'] else 0
+    elif args.command == 'layout':
+        result = layout_check()
         code = 1 if result['errors'] else 0
     else:
         result, code = status(), 0

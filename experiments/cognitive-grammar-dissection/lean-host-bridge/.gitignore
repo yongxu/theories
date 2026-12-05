@@ -1,7 +1,0 @@
-build/
-.lake/
-*.olean
-*.ilean
-*.c
-*.hash
-*.trace

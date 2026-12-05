@@ -1,6 +1,9 @@
 """Check registry failure modes without changing sources or scientific receipts."""
 import copy
 import json
+from pathlib import Path
+import subprocess
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -187,6 +190,113 @@ class OneLanguageTests(unittest.TestCase):
         self.assertTrue(lines[2].startswith('- 2 rebinding entries (2026-10-12 to 2026-10-15): '))
         self.assertIn('[record](example.json)', lines[2])
         self.assertEqual(registry.history_lines({'id': 'x', 'history': r['history'][:1]}), ['- 2026-10-09: added as a result.'])
+
+
+class MoveReceiptDriftTests(unittest.TestCase):
+    """Pure move-receipt path/link rewrites produce zero drift; any substantive edit still triggers drift."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.root = Path(self.dir.name)
+        self.cache = self.root / 'cache.json'
+        self.comparisons = self.root / 'comparisons'
+        git = lambda *a: subprocess.run(['git', *a], cwd=self.root, check=True, capture_output=True)
+        self.git = git
+        git('init', '-q')
+        git('config', 'user.email', 't@t')
+        git('config', 'user.name', 't')
+        (self.root / 'theories/becoming').mkdir(parents=True)
+        (self.root / 'README.md').write_text('# Home\n')
+        (self.root / 'theories/becoming/ONE-PAGE.md').write_text('# One\n')
+        (self.root / 'theories/becoming/OPENING.md').write_text(
+            '[Home](../../README.md) · [One](ONE-PAGE.md) · [Theory](THE-THEORY.md#start)\n\n'
+            '## 1. First\n\nBody text [one](results/records/one.md).\n'
+        )
+        (self.root / 'theories/becoming/THE-THEORY.md').write_text('# Theory\n\n## Start\n\nText.\n')
+        (self.root / 'theories/becoming/CHAPTER.md').write_text(
+            '# Chapter\n\n## 1. First\n\nSee [Open](OPENING.md) and `theories/becoming/OPENING.md`.\n'
+        )
+        git('add', '.')
+        git('commit', '-qm', 'initial')
+        self.opening_sha = registry.digest(self.root / 'theories/becoming/OPENING.md')
+        self.chapter_sha = registry.digest(self.root / 'theories/becoming/CHAPTER.md')
+
+        (self.root / 'theories/becoming/topics').mkdir(parents=True)
+        (self.root / '_process/architecture/moves').mkdir(parents=True)
+        git('mv', 'theories/becoming/OPENING.md', 'theories/becoming/topics/OPENING.md')
+        git('mv', 'theories/becoming/THE-THEORY.md', 'theories/becoming/topics/THE-THEORY.md')
+        (self.root / '_process/architecture/moves/test-batch.json').write_text(json.dumps({
+            'schema_version': 1,
+            'batch': 'test-batch',
+            'files': [
+                {'old_path': 'theories/becoming/OPENING.md', 'new_path': 'theories/becoming/topics/OPENING.md'},
+                {'old_path': 'theories/becoming/THE-THEORY.md', 'new_path': 'theories/becoming/topics/THE-THEORY.md'},
+            ],
+        }))
+        (self.root / 'theories/becoming/topics/OPENING.md').write_text(
+            '[Home](../../../README.md) · [One](../ONE-PAGE.md) · [Theory](THE-THEORY.md#start)\n\n'
+            '## 1. First\n\nBody text [one](../results/records/one.md).\n'
+        )
+        (self.root / 'theories/becoming/CHAPTER.md').write_text(
+            '# Chapter\n\n## 1. First\n\nSee [Open](topics/OPENING.md) and `theories/becoming/topics/OPENING.md`.\n'
+        )
+        git('add', '.')
+        git('commit', '-qm', 'move')
+
+        self.patches = [
+            patch.object(registry, 'ROOT', self.root),
+            patch.object(registry, 'VERSION_CACHE', self.cache),
+            patch.object(registry, 'DRIFT_CACHE', self.comparisons),
+        ]
+        for p in self.patches:
+            p.start()
+        registry._versions.clear()
+        registry._comparisons.clear()
+
+    def tearDown(self):
+        for p in self.patches:
+            p.stop()
+        registry._versions.clear()
+        registry._comparisons.clear()
+        self.dir.cleanup()
+
+    def test_pure_move_receipt_link_rewrites_produce_zero_drift(self):
+        opening_cur = self.root / 'theories/becoming/topics/OPENING.md'
+        chapter_cur = self.root / 'theories/becoming/CHAPTER.md'
+        self.assertEqual(
+            registry.changed_lines('theories/becoming/OPENING.md', self.opening_sha, opening_cur.read_text(), opening_cur),
+            [],
+        )
+        self.assertIsNone(
+            registry.scoped_drift({'id': 'one'}, 'theories/becoming/OPENING.md', self.opening_sha, opening_cur)
+        )
+        self.assertEqual(
+            registry.changed_lines('theories/becoming/CHAPTER.md', self.chapter_sha, chapter_cur.read_text(), chapter_cur),
+            [],
+        )
+        self.assertIsNone(
+            registry.scoped_drift({'id': 'x'}, 'theories/becoming/CHAPTER.md', self.chapter_sha, chapter_cur)
+        )
+
+    def test_substantive_edit_alongside_move_rewrite_still_triggers_drift(self):
+        opening_cur = self.root / 'theories/becoming/topics/OPENING.md'
+        chapter_cur = self.root / 'theories/becoming/CHAPTER.md'
+
+        # Single word edit on the move-rewritten line in CHAPTER.md triggers drift
+        registry._comparisons.clear()
+        edited_chapter = chapter_cur.read_text().replace('See [Open](topics/OPENING.md)', 'Read [Open](topics/OPENING.md)')
+        self.assertEqual(
+            registry.scoped_drift({'id': 'x'}, 'theories/becoming/CHAPTER.md', self.chapter_sha, chapter_cur, edited_chapter),
+            ['## 1. First'],
+        )
+
+        # Changing an anchor or link text before the first heading in a moved file still triggers drift
+        registry._comparisons.clear()
+        edited_anchor = opening_cur.read_text().replace('#start', '#changed')
+        self.assertEqual(
+            registry.scoped_drift({'id': 'one'}, 'theories/becoming/OPENING.md', self.opening_sha, opening_cur, edited_anchor),
+            ['(before the first heading)'],
+        )
 
 
 if __name__ == '__main__':

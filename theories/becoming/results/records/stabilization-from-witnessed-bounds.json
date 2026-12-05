@@ -88,7 +88,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean",
       "role": "proof",
-      "sha256": "f66f88a89f9b3624423c81b4175a6bbda0eb3198966a6c6ea36c5277adbb7532",
+      "sha256": "bb16326e013dca17a831161470394b2a2a6987ac8ae5f9644fce8a8a7f1731d7",
       "declarations": [
         "Becoming.Kernel.Enriched.witnessed_rank_steady_or_grown",
         "Becoming.Kernel.Enriched.witnessed_rank_stabilizes",
@@ -98,7 +98,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Refinement.lean",
       "role": "proof",
-      "sha256": "03a7efe1984755b25fd44efc94e3518f1c4655843737502e55f397f76f29f6e0",
+      "sha256": "a550b735d6a0910fb390d8e2f1889891fd67e7cb47bd60938e2918f332358f92",
       "declarations": [
         "Becoming.Refining.steady_or_grown",
         "Becoming.Refining.steady_within"
@@ -107,7 +107,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     }
   ],

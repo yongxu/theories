@@ -1,4 +1,5 @@
 import Becoming.Kernel.Modal
+import Becoming.GrammarLaws
 
 /-!
 # Erlangen Transformation-Invariance Hierarchy `G0`–`G5` (`StructuralBasis.ErlangenInvariance`)
@@ -300,7 +301,7 @@ theorem erlangen_g0_g3_polymorphic_laws {α : Type u}
     (∀ x, (cond (test x) 1 0) ≤ 1) ∧
     ExactSummary live q :=
   ⟨fun x hx => hClosed x hx,
-   fun _ _ hx hWithin => closed_closure hClosed hx hWithin,
+   fun _ _ hx hWithin => hWithin P (fun a b ha hr => hClosed a ha b hr) hx,
    fun x => by cases test x; exact Nat.zero_le 1; exact Nat.le_refl 1,
    (exactSummary_iff_fibers live q).mpr hFib⟩
 

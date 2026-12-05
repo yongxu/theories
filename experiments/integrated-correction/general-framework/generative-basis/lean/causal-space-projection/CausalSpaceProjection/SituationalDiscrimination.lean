@@ -3,7 +3,7 @@ import CausalSpaceProjection.RenouNetwork
 import CausalSpaceProjection.SpaceHierarchy
 import CausalSpaceProjection.ProjectionTaxonomy
 import FrontierB.PostQuantumUniversality
-import OperationalSpace.CommutingBroadcast
+import QuantumOperatorLayer.CommutingBroadcast
 import Becoming.Kernel.Modal
 import ProjectionAudit.Core
 
@@ -146,19 +146,19 @@ compatibility, non-disturbing projective readout, Bell–CHSH locality, and univ
 theorem rung2_classical_vs_quantum_four_criteria :
     ((∀ i : Fin 2, (diagDist ketPlusState).w i = classicalFairCoin.val i) ∧
       (∀ e f : Effect (classicalBaseNormSpace (Fin 2)),
-        JointEffectCompatible (classicalBaseNormSpace (Fin 2)) e f) ∧
-      ¬ JointEffectCompatible (quantumBaseNormSpace (Fin 2)) projZ0Effect projXPlusEffect) ∧
+        BinaryEffectCompatible (classicalBaseNormSpace (Fin 2)) e f) ∧
+      ¬ BinaryEffectCompatible (quantumBaseNormSpace (Fin 2)) projZ0Effect projXPlusEffect) ∧
     ((∀ obs : Fin 2 → Bool,
         InstrumentNonDisturbing (classicalBaseNormSpace (Fin 2)) (classicalReadoutInstrument obs)) ∧
       ¬ InstrumentNonDisturbing (quantumBaseNormSpace (Fin 2)) pauliZLudersInstrument) ∧
     (CHSHBounded (classicalBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) ∧
       ¬ CHSHBounded (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True)) ∧
-    ((∃ Φ : OperationalChannel (classicalBaseNormSpace (Fin 2))
+    ((∃ Φ : PositiveUnitMap (classicalBaseNormSpace (Fin 2))
           (classicalBaseNormSpace (Fin 2 × Fin 2)),
-        StateBroadcastable (classicalBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ) ∧
-      (∀ Φ : OperationalChannel (quantumBaseNormSpace (Fin 2))
+        Broadcasts (classicalBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ) ∧
+      (∀ Φ : PositiveUnitMap (quantumBaseNormSpace (Fin 2))
           (quantumBaseNormSpace (Fin 2 × Fin 2)),
-        ¬ StateBroadcastable (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ)) := by
+        ¬ Broadcasts (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ)) := by
   have hdiag : ∀ i : Fin 2, (diagDist ketPlusState).w i = classicalFairCoin.val i := by
     intro i
     fin_cases i <;> simp [diagDist, ketPlusState_mat_entry, classicalFairCoin]
@@ -232,13 +232,13 @@ theorem rung4_quantum_vs_postquantum_gpt
     {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
     (s : State (quantumBaseNormSpace (m × n)))
     (a₀ a₁ : Effect (quantumBaseNormSpace m)) (b₀ b₁ : Effect (quantumBaseNormSpace n)) :
-    ((∀ Φ : OperationalChannel gbitBaseNormSpace gbitBaseNormSpace,
-        ∀ x : GbitVec, gbitBaseNormSpace.baseNorm (Φ.map x) ≤ gbitBaseNormSpace.baseNorm x) ∧
-      (∀ Φ : OperationalChannel gbitBaseNormSpace gbitBipBaseNormSpace,
-        ¬ StateBroadcastable gbitBipartiteComposite (fun _ => True) Φ) ∧
-      (∀ Φ : OperationalChannel (quantumBaseNormSpace (Fin 2))
+    ((∀ Φ : PositiveUnitMap gbitBaseNormSpace gbitBaseNormSpace,
+        ∀ x : GbitVec, gbitBaseNormSpace.baseSeminorm (Φ.map x) ≤ gbitBaseNormSpace.baseSeminorm x) ∧
+      (∀ Φ : PositiveUnitMap gbitBaseNormSpace gbitBipBaseNormSpace,
+        ¬ Broadcasts gbitBipartiteComposite (fun _ => True) Φ) ∧
+      (∀ Φ : PositiveUnitMap (quantumBaseNormSpace (Fin 2))
           (quantumBaseNormSpace (Fin 2 × Fin 2)),
-        ¬ StateBroadcastable (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ)) ∧
+        ¬ Broadcasts (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ)) ∧
     (|(quantumBipartiteComposite m n).chshValue a₀ a₁ b₀ b₁ s| ≤ 2 * Real.sqrt 2 ∧
       gbitBipartiteComposite.chshValue gbitEffX gbitEffY gbitEffX gbitEffY prBoxState = 4 ∧
       2 * Real.sqrt 2 < gbitBipartiteComposite.chshValue gbitEffX gbitEffY gbitEffX gbitEffY prBoxState) := by

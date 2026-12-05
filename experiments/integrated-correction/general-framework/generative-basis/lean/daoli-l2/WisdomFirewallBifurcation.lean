@@ -321,7 +321,7 @@ within `guard` yields an eternal `Modal.Gfp` viability certificate and holds on 
 theorem jian_gfp_viability {X : Type u} {U : Type v} {Y : Type w}
     (D : DiscreteDissipative Nat natOrderedScale X U Y) {Allowed : X → U → Prop}
     {guard : X → Prop} (R : Nat)
-    (hNeutral : ∀ x u, Allowed x u → D.draw u (D.out x u) ≤ D.supply u (D.out x u))
+    (hNeutral : ∀ x u, Allowed x u → D.inRate u (D.out x u) ≤ D.outRate u (D.out x u))
     (hSound : ∀ x, D.sublevel R x → guard x)
     {x : X} (hx : D.sublevel R x) :
     Gfp (guardBoxOp (D.allowedStepRel Allowed) guard) x ∧
@@ -364,8 +364,8 @@ theorem ren_you_dual_splitting_witness {X₁ U₁ Y₁ X₂ U₂ Y₂ : Type}
     (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂)
     (Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop) (R : Nat) (x₁ : X₁) (x₂ : X₂)
     (hCyclic : ∀ a₁ a₂ u₁ u₂, Allowed (a₁, a₂) (u₁, u₂) →
-      D₁.draw u₁ (D₁.out a₁ u₁) + D₂.draw u₂ (D₂.out a₂ u₂) ≤
-      D₁.supply u₁ (D₁.out a₁ u₁) + D₂.supply u₂ (D₂.out a₂ u₂))
+      D₁.inRate u₁ (D₁.out a₁ u₁) + D₂.inRate u₂ (D₂.out a₂ u₂) ≤
+      D₁.outRate u₁ (D₁.out a₁ u₁) + D₂.outRate u₂ (D₂.out a₂ u₂))
     (hInit : D₁.storage x₁ + D₂.storage x₂ ≤ R) :
     let MutualGfp : Nat → Prop := fun bound =>
       D₁.storage x₁ + D₂.storage x₂ ≤ bound →
@@ -457,8 +457,8 @@ theorem zhong_yong_boundary_balance {X₁ U₁ Y₁ X₂ U₂ Y₂ : Type}
     (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂)
     (Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop) (R : Nat)
     (hWeightedNeutral : ∀ x₁ x₂ u₁ u₂, Allowed (x₁, x₂) (u₁, u₂) →
-      w₁ * D₁.draw u₁ (D₁.out x₁ u₁) + w₂ * D₂.draw u₂ (D₂.out x₂ u₂) ≤
-      w₁ * D₁.supply u₁ (D₁.out x₁ u₁) + w₂ * D₂.supply u₂ (D₂.out x₂ u₂)) :
+      w₁ * D₁.inRate u₁ (D₁.out x₁ u₁) + w₂ * D₂.inRate u₂ (D₂.out x₂ u₂) ≤
+      w₁ * D₁.outRate u₁ (D₁.out x₁ u₁) + w₂ * D₂.outRate u₂ (D₂.out x₂ u₂)) :
     Closed ((weightedCoupledPair w₁ w₂ D₁ D₂).allowedStepRel Allowed)
       (fun p => w₁ * D₁.storage p.1 + w₂ * D₂.storage p.2 ≤ R) ∧
     (∀ x₁ x₂, w₁ * D₁.storage x₁ + w₂ * D₂.storage x₂ ≤ R →

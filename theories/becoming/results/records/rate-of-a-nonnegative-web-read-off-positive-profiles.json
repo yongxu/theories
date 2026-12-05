@@ -250,7 +250,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean",
       "role": "proof",
-      "sha256": "f86d07c21541fc33bd8a40e6fa7648c5beb2495d9a98c477a6ba06e561955c01",
+      "sha256": "81ba0e6d3d4d8d11cdd2c7d441eb5a828ef2ada0b06c34862d27fac4d9eb0608",
       "declarations": [
         "OperationalSpace.Willems.RelDissipative",
         "OperationalSpace.Willems.RelDissipative.ofDet",
@@ -260,13 +260,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-verification.json",
       "role": "receipt",
-      "sha256": "2215ec36cda74c9d9e441670ecda491e85899136fd8f2ae55300ee59c4969786",
+      "sha256": "1b9eea44d1e9c6dfb2f3ba38a1c675026f8b36064642db6664515cece1ca179e",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json",
       "role": "receipt",
-      "sha256": "d7ed3653469652bdc97b3c0c747050aa64a667431938372c2537559d3f6d2b73",
+      "sha256": "8faf172415858836b44279c661d4382b3036c3aadd71c35cc37a79282516ec22",
       "declarations": []
     }
   ],

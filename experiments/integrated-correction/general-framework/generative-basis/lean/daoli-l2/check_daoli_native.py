@@ -66,7 +66,7 @@ STANDARD_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 STRATUM3_GLYPHS = frozenset({"生", "计", "愿"})
 FORBIDDEN_HIJACK_PREFIXES = ("Lean.", "Init.", "IO.", "Std.", "System.")
 FORBIDDEN_SOURCE_TOKENS_RE = re.compile(
-    r"\b(?:sorry|sorryAx|admit|axiom|unsafe|implemented_by|initialize|builtin_initialize|run_cmd)\b|#eval\b|#guard_msgs\b"
+    r"\b(?:sorry|sorryAx|admit|axiom|unsafe|implemented_by|initialize|builtin_initialize|run_cmd|run_elab|run_meta)\b|#eval\b|#guard_msgs\b"
 )
 MATCH_AUX_RE = re.compile(r"^(.+)\.match_\d+(?:_\d+)?$")
 CORE_PINNED_ABBREVS = (
@@ -150,9 +150,9 @@ PERIPH_NOTATION_TARGETS = PERIPH_PINNED_ABBREVS
 PERIPH_EXPECTED_MATCHERS: tuple[str, ...] = ()
 PERIPH_UNEXP_ROUNDTRIPS: tuple[tuple[str, str, str, str], ...] = (
     ("unexpandDist", "距", "fun (V : Type) [AddCommGroup V] [Module _root_.Real V] (B : _root_.OperationalSpace.BaseNormSpace V) (x y : V)", "_root_.Daoli.NativePeriphery.«距» B x y"),
-    ("unexpandChannel", "渠", "fun (V₁ V₂ : Type) [AddCommGroup V₁] [Module _root_.Real V₁] [AddCommGroup V₂] [Module _root_.Real V₂] (B₁ : _root_.OperationalSpace.BaseNormSpace V₁) (B₂ : _root_.OperationalSpace.BaseNormSpace V₂) (Φ : _root_.OperationalSpace.OperationalChannel B₁ B₂) (ρ : _root_.OperationalSpace.State B₁)", "_root_.Daoli.NativePeriphery.«渠» Φ ρ"),
+    ("unexpandChannel", "渠", "fun (V₁ V₂ : Type) [AddCommGroup V₁] [Module _root_.Real V₁] [AddCommGroup V₂] [Module _root_.Real V₂] (B₁ : _root_.OperationalSpace.BaseNormSpace V₁) (B₂ : _root_.OperationalSpace.BaseNormSpace V₂) (Φ : _root_.OperationalSpace.PositiveUnitMap B₁ B₂) (ρ : _root_.OperationalSpace.State B₁)", "_root_.Daoli.NativePeriphery.«渠» Φ ρ"),
     ("unexpandComm", "易", "fun (n : Type) [_root_.Fintype n] (A B : _root_.Matrix n n _root_.Complex)", "_root_.Daoli.NativePeriphery.«易» A B"),
-    ("unexpandRecover", "挽", "fun (X Y : Type) [_root_.Fintype X] [_root_.Fintype Y] (q : _root_.ObservationalFidelity.FinDist X) (K : _root_.ObservationalFidelity.FinKernel X Y) (p : _root_.ObservationalFidelity.FinDist Y)", "_root_.Daoli.NativePeriphery.«挽» q K p"),
+    ("unexpandRecover", "挽", "fun (X Y : Type) [_root_.Fintype X] [_root_.Fintype Y] (q : _root_.FiniteProb.FinDist X) (K : _root_.FiniteProb.FinKernel X Y) (p : _root_.FiniteProb.FinDist Y)", "_root_.Daoli.NativePeriphery.«挽» q K p"),
     ("unexpandEntropy", "熵", "fun (ι : Type) (S : _root_.Finset ι) (q p : ι → _root_.Real)", "_root_.Daoli.NativePeriphery.«熵» S q p"),
     ("unexpandFreeEnergy", "潜", "fun (ι : Type) (S : _root_.Finset ι) (q p : ι → _root_.Real)", "_root_.Daoli.NativePeriphery.«潜» S q p"),
     ("unexpandRiskSensitive", "险", "fun (U : Type) (S : _root_.Finset U) (π ℓ : U → _root_.Real) (θ : _root_.Real)", "_root_.Daoli.NativePeriphery.«险» S π ℓ θ"),
@@ -201,9 +201,22 @@ ALLOWED_ZERO_AXIOM_CORE_IMPORTS = (
     "RelationalRenewal",
     "InquirySufficiency",
     "ScaleIrreducibility.Core",
+    "ScaleIrreducibility.CoreTheory",
+    "ScaleIrreducibility.CoreCatalytic",
+    "ScaleIrreducibility.CoreWitnesses",
     "GenerativeViability.Core",
+    "GenerativeViability.CoreTheory",
+    "GenerativeViability.CoreComposition",
+    "GenerativeViability.CoreWitnesses",
     "OpenOntology.Core",
+    "OpenOntology.CoreTheory",
+    "OpenOntology.CoreBridges",
+    "OpenOntology.CoreWitnesses",
     "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses",
     "Init",
     "Std",
 )
@@ -240,10 +253,10 @@ example : @_root_.Daoli.Native.«储».{u, v, w, z} =
       (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (x : X) => D.storage x) := rfl
 example : @_root_.Daoli.Native.«补».{u, v, w, z} =
     (fun {V : Type u} {M : _root_.Becoming.Kernel.DissipativeOpen.OrderedScale V} {X : Type v} {U : Type w} {Y : Type z}
-      (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (u : U) (y : Y) => D.supply u y) := rfl
+      (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (u : U) (y : Y) => D.outRate u y) := rfl
 example : @_root_.Daoli.Native.«耗».{u, v, w, z} =
     (fun {V : Type u} {M : _root_.Becoming.Kernel.DissipativeOpen.OrderedScale V} {X : Type v} {U : Type w} {Y : Type z}
-      (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (u : U) (y : Y) => D.draw u y) := rfl
+      (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (u : U) (y : Y) => D.inRate u y) := rfl
 example : @_root_.Daoli.Native.«窗同».{u} = (fun {S : Type u} (T : Nat) (tr₁ tr₂ : Nat → S) => ∀ t, t ≤ T → tr₁ t = tr₂ t) := rfl
 example : @_root_.Daoli.Native.«返».{u, v} = @_root_.ConstructiveSynthesis.ReflectiveCapture.OpenFuture.{u, v} := rfl
 example : @_root_.Daoli.Native.«几» =
@@ -378,7 +391,7 @@ example : ∀ {K C G A B : Type} {M : _root_.Becoming.Amounts A}
 example : ∀ {X : Type v} {U : Type w} {Y : Type z}
     (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative Nat _root_.Becoming.Kernel.DissipativeOpen.natOrderedScale X U Y)
     (Allowed : X → U → Prop) (R : Nat),
-    (∀ x u, Allowed x u → D.draw u (D.out x u) ≤ D.supply u (D.out x u)) →
+    (∀ x u, Allowed x u → D.inRate u (D.out x u) ≤ D.outRate u (D.out x u)) →
     let stepRel := D.allowedStepRel Allowed
     let guard := fun x => D.storage x ≤ R
     _root_.Becoming.Kernel.Modal.Closed stepRel guard ∧
@@ -458,7 +471,7 @@ example : @_root_.Daoli.NativePeriphery.«渠».{u, v} =
     (fun {V₁ : Type u} {V₂ : Type v}
       [AddCommGroup V₁] [Module _root_.Real V₁] [AddCommGroup V₂] [Module _root_.Real V₂]
       {B₁ : _root_.OperationalSpace.BaseNormSpace V₁} {B₂ : _root_.OperationalSpace.BaseNormSpace V₂}
-      (Φ : _root_.OperationalSpace.OperationalChannel B₁ B₂) (ρ : _root_.OperationalSpace.State B₁) =>
+      (Φ : _root_.OperationalSpace.PositiveUnitMap B₁ B₂) (ρ : _root_.OperationalSpace.State B₁) =>
       (Φ.applyState ρ).val) := rfl
 example : @_root_.Daoli.NativePeriphery.«易».{u} =
     (fun {n : Type u} [_root_.Fintype n] (A B : _root_.Matrix n n _root_.Complex) =>
@@ -466,9 +479,9 @@ example : @_root_.Daoli.NativePeriphery.«易».{u} =
 example : @_root_.Daoli.NativePeriphery.«挽».{u, v} = @_root_.QuantumOperatorLayer.bayesRecover.{u, v} := rfl
 example : @_root_.Daoli.NativePeriphery.«熵».{u} = @_root_.Becoming.FreeEnergy.divergence.{u} := rfl
 example : @_root_.Daoli.NativePeriphery.«潜».{u} = @_root_.Becoming.FreeEnergy.freeEnergy.{u} := rfl
-example : @_root_.Daoli.NativePeriphery.«险».{u} = @_root_.OperationalSpace.DonskerVaradhan.riskSensitiveValue.{u} := rfl
-example : @_root_.Daoli.NativePeriphery.«势».{u} = @_root_.OperationalSpace.DonskerVaradhan.dvObjective.{u} := rfl
-example : @_root_.Daoli.NativePeriphery.«倾».{u} = @_root_.OperationalSpace.DonskerVaradhan.tiltedLaw.{u} := rfl
+example : @_root_.Daoli.NativePeriphery.«险».{u} = @_root_.ProbabilityCore.DonskerVaradhan.riskSensitiveValue.{u} := rfl
+example : @_root_.Daoli.NativePeriphery.«势».{u} = @_root_.ProbabilityCore.DonskerVaradhan.dvObjective.{u} := rfl
+example : @_root_.Daoli.NativePeriphery.«倾».{u} = @_root_.ProbabilityCore.DonskerVaradhan.tiltedLaw.{u} := rfl
 example : @_root_.Daoli.NativePeriphery.«缓» = @_root_.Becoming.SlowingDown.stationaryVariance := rfl
 example : @_root_.Daoli.NativePeriphery.«维».{u, v} = @_root_.Becoming.Viability.Kernel.{u, v} := rfl
 example : @_root_.Daoli.NativePeriphery.«交耦».{u} =
@@ -487,7 +500,7 @@ example : @_root_.Daoli.NativePeriphery.«耦储».{u} =
 example : ∀ {V₁ : Type u} {V₂ : Type v}
     [AddCommGroup V₁] [Module _root_.Real V₁] [AddCommGroup V₂] [Module _root_.Real V₂]
     {B₁ : _root_.OperationalSpace.BaseNormSpace V₁} {B₂ : _root_.OperationalSpace.BaseNormSpace V₂}
-    (Φ : _root_.OperationalSpace.OperationalChannel B₁ B₂) (ρ σ : _root_.OperationalSpace.State B₁),
+    (Φ : _root_.OperationalSpace.PositiveUnitMap B₁ B₂) (ρ σ : _root_.OperationalSpace.State B₁),
     _root_.OperationalSpace.BaseNormSpace.baseDist B₂ (Φ.applyState ρ).val (Φ.applyState σ).val ≤
       _root_.OperationalSpace.BaseNormSpace.baseDist B₁ ρ.val σ.val :=
   @_root_.Daoli.NativePeriphery.«正渠不增距»
@@ -499,12 +512,12 @@ example {V : Type u} [AddCommGroup V] [Module _root_.Real V] (B : _root_.Operati
     (距[B](x, y)) = _root_.Daoli.NativePeriphery.«距» B x y := rfl
 example {V₁ : Type u} {V₂ : Type v} [AddCommGroup V₁] [Module _root_.Real V₁] [AddCommGroup V₂] [Module _root_.Real V₂]
     {B₁ : _root_.OperationalSpace.BaseNormSpace V₁} {B₂ : _root_.OperationalSpace.BaseNormSpace V₂}
-    (Φ : _root_.OperationalSpace.OperationalChannel B₁ B₂) (ρ : _root_.OperationalSpace.State B₁) :
+    (Φ : _root_.OperationalSpace.PositiveUnitMap B₁ B₂) (ρ : _root_.OperationalSpace.State B₁) :
     (渠[Φ](ρ)) = _root_.Daoli.NativePeriphery.«渠» Φ ρ := rfl
 example {n : Type u} [_root_.Fintype n] (A B : _root_.Matrix n n _root_.Complex) :
     (易[A, B]) = _root_.Daoli.NativePeriphery.«易» A B := rfl
 example {X : Type u} {Y : Type v} [_root_.Fintype X] [_root_.Fintype Y]
-    (q : _root_.ObservationalFidelity.FinDist X) (K : _root_.ObservationalFidelity.FinKernel X Y) (p : _root_.ObservationalFidelity.FinDist Y) :
+    (q : _root_.FiniteProb.FinDist X) (K : _root_.FiniteProb.FinKernel X Y) (p : _root_.FiniteProb.FinDist Y) :
     (挽[q, K](p)) = _root_.Daoli.NativePeriphery.«挽» q K p := rfl
 example {ι : Type u} (S : _root_.Finset ι) (q p : ι → _root_.Real) :
     (熵[S](q, p)) = _root_.Daoli.NativePeriphery.«熵» S q p := rfl
@@ -1060,7 +1073,8 @@ def verify_single_file(
         return [f"Missing Lean source: {rel_path}"], None
 
     # Pre-check 1: Reject interpolated/raw strings and forbidden metaprogram/initializer/sorry/axiom tokens
-    src_txt = fp.read_text(encoding="utf-8")
+    raw_bytes = fp.read_bytes()
+    src_txt = raw_bytes.decode("utf-8")
     code_no_str, lex_errors = strip_lean_comments_and_strings(src_txt)
     if lex_errors:
         return [f"{rel_path}: {e}" for e in lex_errors], None
@@ -1082,7 +1096,7 @@ def verify_single_file(
         tmp_p = Path(tmp)
         src_copy = tmp_p / f"{mod_name}.lean"
         olean_p = tmp_p / f"{mod_name}.olean"
-        shutil.copyfile(fp, src_copy)
+        src_copy.write_bytes(raw_bytes)
 
         env = os.environ.copy()
         env["LEAN_PATH"] = f"{tmp_p}:{lake_lean_path}"
@@ -1319,7 +1333,7 @@ def verify_single_file(
             errors.append(f"{rel_path}: «{thm}» uses non-standard axioms {axs}")
 
     report = {
-        "sha256": sha256_file(fp),
+        "sha256": hashlib.sha256(raw_bytes).hexdigest(),
         "namespace": ns_prefix,
         "expected_axiom_profile": expected_profile,
         "theorem_count": len(expected_thms),

@@ -1,6 +1,6 @@
 import OperationalSpace.Base
-import OperationalSpace.PureMarginalFactorization
-import OperationalSpace.DonskerVaradhan
+import QuantumOperatorLayer.PureMarginalFactorization
+import ProbabilityCore.DonskerVaradhan
 import OperationalSpace.WillemsDissipative
 import QuantumOperatorLayer.IncompatibleObservables
 import QuantumOperatorLayer.PetzRecovery
@@ -26,7 +26,7 @@ namespace NativePeriphery
 noncomputable section
 
 open OperationalSpace
-open OperationalSpace.DonskerVaradhan
+open ProbabilityCore.DonskerVaradhan
 open OperationalSpace.Willems
 open QuantumOperatorLayer
 
@@ -43,7 +43,7 @@ abbrev «距» {V : Type u} [AddCommGroup V] [Module ℝ V]
 abbrev «渠» {V₁ : Type u} {V₂ : Type v}
     [AddCommGroup V₁] [Module ℝ V₁] [AddCommGroup V₂] [Module ℝ V₂]
     {B₁ : BaseNormSpace V₁} {B₂ : BaseNormSpace V₂}
-    (Φ : OperationalChannel B₁ B₂) (ρ : State B₁) : V₂ :=
+    (Φ : PositiveUnitMap B₁ B₂) (ρ : State B₁) : V₂ :=
   (Φ.applyState ρ).val
 
 /-- 算子对易关系：`comm A B = 0`。 -/
@@ -179,7 +179,7 @@ def unexpandSmallGainStorage : Lean.PrettyPrinter.Unexpander
 theorem «正渠不增距» {V₁ : Type u} {V₂ : Type v}
     [AddCommGroup V₁] [Module ℝ V₁] [AddCommGroup V₂] [Module ℝ V₂]
     {B₁ : BaseNormSpace V₁} {B₂ : BaseNormSpace V₂}
-    (Φ : OperationalChannel B₁ B₂) (ρ σ : State B₁) :
+    (Φ : PositiveUnitMap B₁ B₂) (ρ σ : State B₁) :
     距[B₂](渠[Φ](ρ), 渠[Φ](σ)) ≤ 距[B₁](ρ.val, σ.val) :=
   Φ.baseDist_dpi ρ σ
 

@@ -1,6 +1,6 @@
 import QuantumOperatorLayer.BellBlindness
 import Becoming.EvaluativeIndependence
-import ObservationalFidelity
+import ObservationalChannels.ObservationalFidelity
 
 /-!
 # Cross-Layer Evaluative Independence Bridge (`EvaluativeFirewallBridge`)

@@ -1,5 +1,5 @@
 import OperationalSpace.Base
-import OperationalSpace.PureMarginalFactorization
+import QuantumOperatorLayer.PureMarginalFactorization
 import GenerativeViability.DynamicSubalgebraBoundary
 import QuantumOperatorLayer.IncompatibleObservables
 import QuantumOperatorLayer.PetzRecovery

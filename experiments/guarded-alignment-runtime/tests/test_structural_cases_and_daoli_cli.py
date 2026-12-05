@@ -281,7 +281,9 @@ class TestStructuralCasesAndDaoliCLI(unittest.TestCase):
     def test_lean_anchor_verification_uses_shared_resolver_pass_and_fail_closed(self) -> None:
         self._assert_anchor_line_says_names_found_not_premises_checked()
         # Ensure structural_cases.py delegates to tools/research/lean_anchors.py (no duplicate receipt parser)
-        sc_src = (PACKAGE_DIR / "guarded_alignment" / "structural_cases.py").read_text(encoding="utf-8")
+        daoli_sc = REPO_ROOT / "daoli" / "structural_cases.py"
+        sc_path = daoli_sc if daoli_sc.is_file() else (PACKAGE_DIR / "guarded_alignment" / "structural_cases.py")
+        sc_src = sc_path.read_text(encoding="utf-8")
         self.assertIn("lean_anchors.py", sc_src)
         self.assertNotIn("becoming-verification.json", sc_src)
         self.assertNotIn("periphery-manifest.json", sc_src)

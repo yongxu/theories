@@ -56,7 +56,7 @@ AI-written independent fourth-pass reading, 9 November 2026. I read AGENTS.md, R
 
 3. **The linked opening still announces the coordination outcome as achieved.**
 
-   “To achieve alignment, we need a foundation that makes coordination possible, and this foundation supplies that too. Coordination needs understanding to be shared first.” [OPENING](../../../../../../../theories/becoming/OPENING.md)
+   “To achieve alignment, we need a foundation that makes coordination possible, and this foundation supplies that too. Coordination needs understanding to be shared first.” [OPENING](../../../../../../../theories/becoming/topics/OPENING.md)
 
    Its own guardian note says the connection between shared understanding and coordination is untested here. The ability to check a derivation supplies a means of checking; it does not establish that the work supplies coordination or that shared understanding is a necessary first stage of every coordination.
 
@@ -64,11 +64,11 @@ AI-written independent fourth-pass reading, 9 November 2026. I read AGENTS.md, R
 
 4. **Two other opening claims still outrun their homes.**
 
-   “Counting the rest only after the reward saves nothing, and neither does looking further ahead: at its optimum, an optimizer of whole courses holds what it draws on at the level that renews most and breaks at once whatever needs more.” [OPENING](../../../../../../../theories/becoming/OPENING.md)
+   “Counting the rest only after the reward saves nothing, and neither does looking further ahead: at its optimum, an optimizer of whole courses holds what it draws on at the level that renews most and breaks at once whatever needs more.” [OPENING](../../../../../../../theories/becoming/topics/OPENING.md)
 
    The [horizon result](../../../../../../../theories/becoming/results/records/horizon-optima-hold-the-greatest-renewal.json) concerns an order rising with total extraction, specified renewal and reachability, and sufficient extraction capacity. It does not establish this for foresight or whole-course optimization generally. **Fix:** “Looking further ahead does not by itself protect what the objective leaves out. In the renewal model studied here, with the stated reachability and extraction capacity, maximizing total extraction over the horizon keeps the stock at levels of greatest renewal before the final extraction; dependents needing more than those levels lose support.” Retain the lexicographic claim separately with its room condition.
 
-   “Any system can be captured by such a rule, and the laws say exactly what holds it there.” [OPENING](../../../../../../../theories/becoming/OPENING.md)
+   “Any system can be captured by such a rule, and the laws say exactly what holds it there.” [OPENING](../../../../../../../theories/becoming/topics/OPENING.md)
 
    Its turn note calls universal capture a conviction and attributes exactness only to the model. **Fix:** “I believe any system can be captured by such a rule. The laws identify what keeps the modeled loop locked under stated conditions, and how a reading of its losses can turn it.” The first-person conviction can stand as such; the theorem should not silently authenticate its universality.
 
@@ -90,7 +90,7 @@ AI-written independent fourth-pass reading, 9 November 2026. I read AGENTS.md, R
 
 7. **The human-development section still ends by denying too much of what it just offered.**
 
-   “Of how a person develops or fares the account says nothing yet”; “一个人怎样发展、境况如何，本论还什么也没有说.” [USES](../../../../../../../theories/becoming/USES.md#human-development)
+   “Of how a person develops or fares the account says nothing yet”; “一个人怎样发展、境况如何，本论还什么也没有说.” [USES](../../../../../../../theories/becoming/topics/USES.md#human-development)
 
    The section supplies a comparison procedure, four questions about dispositions and T8's way of attending to consequences. Its homes do not establish an account of actual human development, but “nothing” wipes out the offered relevance instead of specifying the remaining work.
 
@@ -106,7 +106,7 @@ AI-written independent fourth-pass reading, 9 November 2026. I read AGENTS.md, R
 
 1. **The third joint-selection question changes the apparent mechanism.**
 
-   “控制是否回到控制者那里” ([USES.zh, 人与 AI 共处](../../../../../../../theories/becoming/USES.zh.md#people-and-ai)) sounds like regaining control. Its English, “whether control comes back,” is also too compressed. [02's shaping result](../../../../../../../theories/becoming/chapters/02-MAP.md#r-shaping-the-rule-selected-by-what-comes-back) asks what returns to the shapers and whether it covers the cost.
+   “控制是否回到控制者那里” ([USES.zh, 人与 AI 共处](../../../../../../../theories/becoming/topics/USES.zh.md#people-and-ai)) sounds like regaining control. Its English, “whether control comes back,” is also too compressed. [02's shaping result](../../../../../../../theories/becoming/chapters/02-MAP.md#r-shaping-the-rule-selected-by-what-comes-back) asks what returns to the shapers and whether it covers the cost.
 
    **Fix:** “塑造规则带来的收益回到谁那里，是否足以抵偿塑造者的成本？” English: “Who receives the returns from shaping the rule, and do those returns cover the shapers' costs?” The groups case can then explain why returns shared within a group matter too.
 
@@ -130,7 +130,7 @@ AI-written independent fourth-pass reading, 9 November 2026. I read AGENTS.md, R
 
 5. **“Spare all one waits on” becomes a vague choice not to wait.**
 
-   “对所等待的一切都可以不等……一个对它所等待的一切都可以不等的形成……” [USES.zh, 出路与设计之律](../../../../../../../theories/becoming/USES.zh.md#exits-and-design-laws)
+   “对所等待的一切都可以不等……一个对它所等待的一切都可以不等的形成……” [USES.zh, 出路与设计之律](../../../../../../../theories/becoming/topics/USES.zh.md#exits-and-design-laws)
 
    [05's tolerating law](../../../../../../../theories/becoming/chapters/05-COLLECTIVES.md#r-thresholds-of-waiting) supplies the missing meaning: the tolerance covers every member it waits on. **Fix:** “即使其他成员都不给予，也能先给予。在这个容忍模型中，如果一个形成能够容忍它所等待的所有成员都不给予，那么无论初始状态如何，它从第 1 步起都会给予；如果没有这样的形成，全体停止给予的状态一旦出现，就会持续。” This states the modeled response instead of suggesting mere willingness or a change in waiting time.
 

@@ -2,6 +2,7 @@ import Becoming.LineageRegions
 import Becoming.Continuation
 import Becoming.MutualDependence
 import Becoming.Population
+import Becoming.LegacyPrelude
 
 /-!
 # Regime, not level: what decides a lineage's region, and what the stock sets

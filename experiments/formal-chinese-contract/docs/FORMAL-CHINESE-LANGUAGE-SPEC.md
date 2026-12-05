@@ -140,16 +140,16 @@ Eliminating the intra-linguistic `Sidecar` gap via `"所读即所证，所证即
 
 ## 6. Verification & Empirical Receipts (`道言·契证` `CGG7`)
 
-1. **Lean 4 (`0`-axiom `Init`-only) Contract Semantics ([`lean/fcc-lean-verification.json`](../lean/fcc-lean-verification.json)):**
-   - Package `FormalChineseContract` (`leanprover/lean4:v4.30.0-rc2`, `init_only: true`, `mathlib: false`, `axioms: []`).
+1. **Lean 4 (`0`-axiom `Init`-only) Contract Semantics ([`daoli-grammar-verification.json`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json)):**
+   - Namespace `FormalChineseContract` hosted inside unified `DaoliGrammar` (`leanprover/lean4:v4.30.0-rc2`, `init_only: true`, `mathlib: false`, `axioms: []`).
    - **`5` modules**:
      - `FormalChineseContract.Syntax`: `29` decls / `9` thms / `284` constants (`axioms: []`)
      - `FormalChineseContract.ExecutableContract`: `25` decls / `7` thms / `118` constants (`axioms: []`)
      - `FormalChineseContract.XRayDichotomy`: `20` decls / `7` thms / `119` constants (`axioms: []`)
-     - `FormalChineseContract.ExportedShowcases` ([`ExportedShowcases.lean`](../lean/FormalChineseContract/ExportedShowcases.lean), SHA-256 `28c7c4c512d1042005a516c1959f6c0128f18ede2cda25ee3965090c185d67ac`): `60` decls / `30` thms / `60` constants (`axioms: []`, machine-generated directly from `lang.chinese_codec.export_lean4` for all `6` showcases `SHOWCASE-01..06` + `4` `BF1` Class 1 passages `CC07`, `CC12`, `SI06`, `MP03`)
-     - `FormalChineseContract` ([`FormalChineseContract.lean`](../lean/FormalChineseContract.lean), SHA-256 `4dea9df1aef068ce0d5139f243aa7011dc9bb35408c2ca7c64ece00b7ff75683`): `5` decls / `2` thms / `5` constants (`axioms: []`, proving `formal_chinese_contract_master_theorem` and `exported_showcases_all_verified_and_safe`)
-   - Totals: **`55` theorems** (including `42` required headline theorems), **`139` authored declarations**, **`586` environment constants**, **`0` axioms (`axioms: []`)**.
-   - Receipt `lean/fcc-lean-verification.json` SHA-256: `4533e8c69340a37fc7ea85bf2e7feed7c15abd2aa4b7009413144341cdeff3f7`; [`lean/test_fcc_lean_tampers.py`](../lean/test_fcc_lean_tampers.py) passes **`6/6` under `-B -O`**.
+     - `FormalChineseContract.ExportedShowcases` ([`ExportedShowcases.lean`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean)): `60` decls / `30` thms / `60` constants (`axioms: []`, machine-generated directly from `lang.chinese_codec.export_lean4` for all `6` showcases `SHOWCASE-01..06` + `4` `BF1` Class 1 passages `CC07`, `CC12`, `SI06`, `MP03`)
+     - `FormalChineseContract` root ([`Master.lean`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Master.lean)): `5` decls / `2` thms / `5` constants (`axioms: []`, proving `formal_chinese_contract_master_theorem` and `exported_showcases_all_verified_and_safe`)
+   - Totals: **`55` theorems** (including `42` required headline theorems), **`139` authored declarations**, **`586` environment constants**, **`0` axioms (`axioms: []`)** (folded into unified `daoli-grammar-verification.json` under Row `LU1`).
+   - Unified receipt & tamper suite: [`daoli-grammar-verification.json`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json); [`test_daoli_grammar_tampers.py`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py) passes under `-B -O`.
 2. **Formal Chinese Compiler, `【令】` Prose/Compact Codec, General Translator & Unified CLI ([`lang/`](../lang/), [`tools/daoli.py`](../../../tools/daoli.py)):**
    - Implements all **`30` `FormalTerm` constructs** and `5` X-Ray tags (`【隐前提】`, `【盲商化】`, `【窃义】`, `【越界一】`, `【越界二】`), pure Python stdlib with zero `assert` statements and zero raw `float`s (`int`/`Fraction`).
    - Supports default `style="prose"` (`【令】` sub-term hoisting) and `style="compact"`, compile-checked `export_lean4` (`symbolTable` + `_roundtrip` + `_verified` + `_no_self_replay`), zero-hardcoding `general_translator.py`, and unified CLI pass-through `python3 -B -O tools/daoli.py contract ...`.

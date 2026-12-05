@@ -68,6 +68,10 @@ ALLOWED_LOCAL_EXACT = frozenset({
     "InquirySufficiency",
     "RelationalRenewal",
     "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses",
 })
 ALLOWED_LOCAL_PREFIXES = ("SeeingTheWay.", "Becoming.")
 ALLOWED_INHERITED_EXTERNAL = frozenset({"Std"})

@@ -10780,7 +10780,7 @@
       "affected-party-local-truth-port": "definition"
     }
   },
-  "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom": {
+  "GenerativeViability.HoldBeforeSteering.inhibitory_hold_strictly_widens_steerable_headroom": {
     "family": "D",
     "source": "source text",
     "binders": [],
@@ -10789,7 +10789,7 @@
       "cf-inhibitory-hold-and-tension-refinement": "definition"
     }
   },
-  "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue": {
+  "GenerativeViability.HoldBeforeSteering.calibrated_hold_cap_and_two_tick_confirm_rescue": {
     "family": "D",
     "source": "source text",
     "binders": [],
@@ -10798,26 +10798,7 @@
       "cf-inhibitory-hold-and-tension-refinement": "definition"
     }
   },
-  "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank": {
-    "family": "D",
-    "source": "source text",
-    "binders": [],
-    "takes_unbound": {
-      "card-discrete-steps": "commitment",
-      "gv-inductive-renew-safe-and-monotone-iface": "definition",
-      "cf-inhibitory-hold-and-tension-refinement": "definition"
-    }
-  },
-  "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly": {
-    "family": "D",
-    "source": "source text",
-    "binders": [],
-    "takes_unbound": {
-      "card-discrete-steps": "commitment",
-      "cf-inhibitory-hold-and-tension-refinement": "definition"
-    }
-  },
-  "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction": {
+  "GenerativeViability.RefinedReadingPartitions.endogenous_residual_synthesis_splits_without_probe_bank": {
     "family": "D",
     "source": "source text",
     "binders": [],
@@ -10827,7 +10808,7 @@
       "cf-inhibitory-hold-and-tension-refinement": "definition"
     }
   },
-  "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit": {
+  "GenerativeViability.CoRegulationAndNetworks.dyadic_coregulation_scaffolds_and_withdraws_cleanly": {
     "family": "D",
     "source": "source text",
     "binders": [],
@@ -10836,7 +10817,26 @@
       "cf-inhibitory-hold-and-tension-refinement": "definition"
     }
   },
-  "GenerativeViability.duty_cycle_care_cone_viable_and_rescues": {
+  "GenerativeViability.RefinedReadingPartitions.flow_tension_metacog_births_concept_and_opens_correction": {
+    "family": "D",
+    "source": "source text",
+    "binders": [],
+    "takes_unbound": {
+      "card-discrete-steps": "commitment",
+      "gv-inductive-renew-safe-and-monotone-iface": "definition",
+      "cf-inhibitory-hold-and-tension-refinement": "definition"
+    }
+  },
+  "GenerativeViability.HoldBeforeSteering.inhibitory_hold_buys_reading_and_avoids_debit": {
+    "family": "D",
+    "source": "source text",
+    "binders": [],
+    "takes_unbound": {
+      "card-discrete-steps": "commitment",
+      "cf-inhibitory-hold-and-tension-refinement": "definition"
+    }
+  },
+  "GenerativeViability.NonPossessiveSupport.duty_cycle_care_cone_viable_and_rescues": {
     "family": "H",
     "source": "lister",
     "binders": [
@@ -10859,7 +10859,7 @@
     ],
     "takes_unbound": {}
   },
-  "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split": {
+  "GenerativeViability.NonPossessiveSupport.possessive_vs_enabling_coupled_reserve_fiber_split": {
     "family": "H",
     "source": "lister",
     "binders": [
@@ -10882,7 +10882,7 @@
     ],
     "takes_unbound": {}
   },
-  "GenerativeViability.assimilation_collapses_while_plurality_survives": {
+  "GenerativeViability.NonPossessiveSupport.assimilation_collapses_while_plurality_survives": {
     "family": "H",
     "source": "lister",
     "binders": [
@@ -10905,7 +10905,7 @@
     ],
     "takes_unbound": {}
   },
-  "GenerativeViability.indispensability_trap_vs_self_effacing_handoff": {
+  "GenerativeViability.NonPossessiveSupport.indispensability_trap_vs_self_effacing_handoff": {
     "family": "H",
     "source": "lister",
     "binders": [
@@ -10928,7 +10928,7 @@
     ],
     "takes_unbound": {}
   },
-  "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation": {
+  "GenerativeViability.NonPossessiveSupport.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation": {
     "family": "H",
     "source": "lister",
     "binders": [
@@ -10951,7 +10951,7 @@
     ],
     "takes_unbound": {}
   },
-  "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue": {
+  "GenerativeViability.NonPossessiveSupport.solo_carer_deficit_impossibility_and_coalition_rescue": {
     "family": "H",
     "source": "lister",
     "binders": [

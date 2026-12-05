@@ -1,4 +1,5 @@
 import Becoming.Kernel.Modal
+import Becoming.Grammar
 
 /-!
 # Three-Tier Boundary Law (`TierA`, `TierB`, `TierC`), Anti-Leakage, Anti-Hijack & Dual Firewalls (`StructuralBasis.ThreeTierBoundary`)

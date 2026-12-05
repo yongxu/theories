@@ -93,7 +93,7 @@ and their joint draw exceeds gated renewal across `n` steps from a level below `
 formations become inactive from step `T + n` on. -/
 theorem blind_sustenance_overlap_ends_both {F C : Type} {L : Flow F C} {W : Web F C}
     (A B : BoundarySystem C) (c : C) (fA fB : F) {m T n : Nat}
-    (_disjointPerceived : ∀ d, perceivedOverlap A B d = false)
+    (disjointPerceived : ∀ d, perceivedOverlap A B d = false)
     (sharedSustenance : sustenanceOverlap A B c = true)
     (balances : ∀ t c', L.BalancesOn W [c'] t)
     (acting : L.Acting W)
@@ -104,11 +104,12 @@ theorem blind_sustenance_overlap_ends_both {F C : Type} {L : Flow F C} {W : Web 
     (start : W.level T c < n + m)
     (reqA : ∀ k, W.requires (T + n + k) fA c ∧ m ≤ W.need (T + n + k) fA c)
     (reqB : ∀ k, W.requires (T + n + k) fB c ∧ m ≤ W.need (T + n + k) fB c) :
-    sustenanceOverlap A B c = true ∧
+    (∀ d, perceivedOverlap A B d = false) ∧
+      sustenanceOverlap A B c = true ∧
       (∀ k, ¬ W.active (T + n + k) fA ∧ ¬ W.active (T + n + k) fB) := by
   have hBal : L.Balances W := fun t d => balances t d d (.head [])
   have hEnds := fun k g => Flow.joint_excess_ends hBal acting dependent gated excess start k g
-  exact ⟨sharedSustenance, fun k =>
+  exact ⟨disjointPerceived, sharedSustenance, fun k =>
     ⟨hEnds k fA (reqA k).1 (reqA k).2, hEnds k fB (reqB k).1 (reqB k).2⟩⟩
 
 /-- First system in the blind-sustenance witness: perceives nothing (`perceived _ = false`),

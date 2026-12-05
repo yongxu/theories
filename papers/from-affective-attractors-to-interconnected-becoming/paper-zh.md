@@ -1,17 +1,17 @@
 # 从情绪与心智吸引子到缘起共舞：局部理性、无我边界与生生不息的完整形式化叙事
 
 > **英文副标题**　*From Affective and Cognitive Attractors to Interconnected Becoming: A Unified Machine-Checked Narrative of Local Rationality, Non-Self Boundaries, Living Dance, and 生生不息*  
-> **系列编号**　Paper 11（Row `EA4`，贯通 `EA1` Paper 9、`EA2` Paper 10 与 `EA3` `InterconnectedBecoming` 的三部曲综合论文）  
+> **系列编号**　Paper 14（贯通 `EA1` Paper 9、`EA2` Paper 10 与 `EA3` `InterconnectedBecoming` 的三部曲综合论文）  
 > **问题溯源**　[2026-12-03 缘起共舞与生生不息原话](../../sources/15-codex-theory-conversations/2026-12-03-interconnectedness-non-self-dance-and-shengsheng.md) · [2026-12-04 三部曲叙事总览与论文指令](../../sources/15-codex-theory-conversations/2026-12-04-ea123-unified-narrative-overview-and-paper.md)  
 > **共同署名**　[COMMONS.md](../../COMMONS.md)  
-> **面向读者的十分钟总览**　[中文总览](../../theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.zh.md) · [English Overview](../../theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.md)  
+> **面向读者的十分钟总览**　[中文总览](../../theories/becoming/topics/FROM-AFFECT-TO-LIVING-DANCE.zh.md) · [English Overview](../../theories/becoming/topics/FROM-AFFECT-TO-LIVING-DANCE.md)  
 > **本地状态**　按 `AGENTS.md` 规则 7，本文与全部校验工具仅存于本地 Mac，未推送、未外发。核验入口见 [README.md](README.md)。
 
 ---
 
 ## 摘要
 
-一个在有限资源与持续变化中行动的有限心智（人或人工智能），为什么同一套看似“局部精准”的策略，在一种动力学里能让自身安然无恙、在另一种动力学里却会反噬自身？把本仓库连续推进的三项机检研究——**`EA1`（`AffectiveAttractors`，37 条定理 + `v2.0.0` 压力实验室，[Paper 9](../affective-attractors-and-moral-alignment/paper-zh.md)）**、**`EA2`（`CognitiveAttractors`，38 条定理 + `v1.0.0` 压力实验室，[Paper 10](../cognitive-attractors-and-theory-of-mind/paper-zh.md)）** 与 **`EA3`（`InterconnectedBecoming`，38 条定理，[缘起共舞技术页](../../theories/becoming/INTERCONNECTED-BECOMING.zh.md)）**——合为一条完整叙事，正是在追问这条贯穿始终的主线：**当伙伴的再生供养一旦中断，“自我”的命运究竟会发生什么变化？**
+一个在有限资源与持续变化中行动的有限心智（人或人工智能），为什么同一套看似“局部精准”的策略，在一种动力学里能让自身安然无恙、在另一种动力学里却会反噬自身？把本仓库连续推进的三项机检研究——**`EA1`（`AffectiveAttractors`，37 条定理 + `v2.0.0` 压力实验室，[Paper 9](../affective-attractors-and-moral-alignment/paper-zh.md)）**、**`EA2`（`CognitiveAttractors`，38 条定理 + `v1.0.0` 压力实验室，[Paper 10](../cognitive-attractors-and-theory-of-mind/paper-zh.md)）** 与 **`EA3`（`InterconnectedBecoming`，38 条定理，[缘起共舞技术页](../../theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md)）**——合为一条完整叙事，正是在追问这条贯穿始终的主线：**当伙伴的再生供养一旦中断，“自我”的命运究竟会发生什么变化？**
 
 三部曲合计包含 **113 条 Lean 4（`v4.30.0-rc2`）自著定理**（`81` 条严格 `[]` 零公理 L1 核心定理 + `32` 条标准 Mathlib 三公理 L2 离散时间实数定理）与 **2,720 幕预注册合成压力实验**。两座冻结实验室的精确账目为 **`19/20` 项冻结判据吻合**（`8/9` 项正向机制分离 + `8/8` 面预期失败墙 + `1/1` 项设定反例防火墙见证 + `2/2` 项 `daoli.py` 日志审计锁；历史 `EA1 v1.1.0` 轮为 `7/10`，`v2.0.0` 诚实保留唯一未达标项 `H-A1-1` 与噪声线索墙 `72/80` 塌缩）。
 
@@ -34,7 +34,7 @@
 
 ## 1. 全剧总览：核心线索与三幕结构
 
-把 [Paper 9](../affective-attractors-and-moral-alignment/paper-zh.md)、[Paper 10](../cognitive-attractors-and-theory-of-mind/paper-zh.md) 与 [INTERCONNECTED-BECOMING.zh.md](../../theories/becoming/INTERCONNECTED-BECOMING.zh.md) 并置，一条清晰的问题轴把它们串成一体：**当行动改变下一次的储备、参照、信念，并且伙伴的存续直接耦合进己方的再生条件时，局部优化的成败究竟如何翻转？**
+把 [Paper 9](../affective-attractors-and-moral-alignment/paper-zh.md)、[Paper 10](../cognitive-attractors-and-theory-of-mind/paper-zh.md) 与 [INTERCONNECTED-BECOMING.zh.md](../../theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md) 并置，一条清晰的问题轴把它们串成一体：**当行动改变下一次的储备、参照、信念，并且伙伴的存续直接耦合进己方的再生条件时，局部优化的成败究竟如何翻转？**
 
 ```mermaid
 flowchart TD
@@ -55,7 +55,7 @@ flowchart TD
     subgraph ACT3["第三幕 · EA3（38 定理 · 完整图景闭环）"]
         C1["翻转一 · 无我边界与耦合供养前提（S3.1–S3.3, S3.5）：<br/>边界只是认知切分；加入 floor ≤ partnerRes 阈值再生前提后，<br/>榨取在 floor ≤ r₀B 下 t=1 先甜，伙伴破线触发 upkeep 失血并击穿双方底线"]
         C2["翻转二 · 像跳舞一样 LivingDance（S3.4, S3.6）：<br/>L1 跨任意 env 保可行域、交替节律下满足 LivingDance；L2 独立实数递推证充分漂移分离"]
-        C3["翻转三 · 站回耦合共舞重审旧模型（S4.1–S4.4）：<br/>静态定相 ≠ LivingDance · 零直接成本嫉妒反噬 · 零内在焦虑闭口脱节 · 无底线殉道拖垮伴侣"]
+        C3["翻转三 · 站回耦合共舞重审旧模型（S4.1–S4.4）：<br/>静态定相 ≠ LivingDance · 零直接成本嫉妒反噬 · 零内在焦虑闭口脱节 · 未设供方底线的单向转移拖垮伴侣"]
         C4["终幕 · 三类因果划分 + 视界临界墙 + 正交两道防火墙（S5.1–S5.8）：<br/>持续/退役/永不供养者 · pvCoop > pvExtract ⇔ β > β_crit · 单向下游天花板<br/>+ 防火墙 1 共享前缀未决 + 防火墙 2（全覆盖与各立场活体关切 SubTrue 前提下）<br/>(∀ p, BoundaryInvariant …) ↔ StandpointInvariant，配 SubTrue 恰等价于生生不息"]
         C1 --> C2 --> C3 --> C4
     end
@@ -69,7 +69,7 @@ flowchart TD
 
 ## 2. 第一幕（`EA1`）：单标量障碍、代谢甜点与情绪路由假说
 
-在日常直觉与不少传统决策理论中，人们倾向于把一切价值压成一条语境无关的一维标量尺，把恐惧、愤怒、内疚、羞耻、恻隐与好奇视作干扰理性的噪声。`EA1`（[Paper 9](../affective-attractors-and-moral-alignment/paper-zh.md) · [九族地图](../../theories/becoming/AFFECTIVE-ATTRACTORS.zh.md)）先在 Stratum 1 上证明一组精确的形式机制，再在 Stratum 2 提出**六族情绪路由假说（假说 `M`）**——认为情绪可被操作化地建模为低延迟、低功耗的多维存续路由接口（该生物解释属 Stratum 2 可证伪假说，而非关于人脑的纯数学定理）：
+在日常直觉与不少传统决策理论中，人们倾向于把一切价值压成一条语境无关的一维标量尺，把恐惧、愤怒、内疚、羞耻、恻隐与好奇视作干扰理性的噪声。`EA1`（[Paper 9](../affective-attractors-and-moral-alignment/paper-zh.md) · [九族地图](../../theories/becoming/topics/AFFECTIVE-ATTRACTORS.zh.md)）先在 Stratum 1 上证明一组精确的形式机制，再在 Stratum 2 提出**六族情绪路由假说（假说 `M`）**——认为情绪可被操作化地建模为低延迟、低功耗的多维存续路由接口（该生物解释属 Stratum 2 可证伪假说，而非关于人脑的纯数学定理）：
 
 1. **语境无关单标量障碍与 `4`-微态三划分比较**
    - [`scalar_valence_insufficient_for_crossed_regimes`](../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L123)（`S1.1`）证明：在交叉生态情境下，不存在任何**语境无关的全序**能在所有指定情境上单调保持模式可行（注：依赖语境的标量打分仍可能可行，且即便出现平局也可违反保序蕴涵）。
@@ -114,7 +114,7 @@ flowchart TD
 
 ## 4. 第三幕（上）（`EA3` 支柱 1–3）：引入耦合供养前提——无我边界与“像跳舞一样”的动态稳定
 
-第二幕的悬崖迫使我们追问最关键的一步：**在 `S2.7` 里，当伙伴归零时，为什么“自我”居然毫发无伤？** 答案极其朴素：因为 `S2.7` 采用了**解耦小我转移**。在真实生态与社会中，加入“伙伴跌破底线会切断己方再生”这一**额外的耦合模型前提**（单靠“处于同一因果流”的泛称并不能自动推出该耦合，必须在模型中显式写明），局面立刻翻转（[INTERCONNECTED-BECOMING.zh.md](../../theories/becoming/INTERCONNECTED-BECOMING.zh.md)）：
+第二幕的悬崖迫使我们追问最关键的一步：**在 `S2.7` 里，当伙伴归零时，为什么“自我”居然毫发无伤？** 答案极其朴素：因为 `S2.7` 采用了**解耦小我转移**。在真实生态与社会中，加入“伙伴跌破底线会切断己方再生”这一**额外的耦合模型前提**（单靠“处于同一因果流”的泛称并不能自动推出该耦合，必须在模型中显式写明），局面立刻翻转（[INTERCONNECTED-BECOMING.zh.md](../../theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md)）：
 
 ### 4.1 边界相对性与“无我”的几何含义
 
@@ -152,7 +152,7 @@ L2 离散时间实数二分 [`coupled_extraction_vs_cooperation_dichotomy`](../.
 | **知足（`够`）vs 贪欲** | 固定有界摄入保核；贪求棘轮耗竭。 | 形式定理区分定相平衡与变相共舞：在 `constantFalseEnv` 中的固定相态平衡虽保 `Viability.Kernel`，却**严格失败于 `LivingDance`**；响应式变相满足 `LivingDance`（即使在 `rA = rB = floor` 亦成立；盈余增长见独立 L2 递推）。将其读作“静态知足 ≠ 活的喜乐”属于 Stratum 2/3 诠释。 | [`S4.1`](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L935) |
 | **效法 vs 恶意嫉妒** | 恶意破坏因消耗直接自损 `sabotageSelfCost > 0` 而双输。 | 在 `0 < floor`、`0 < upkeep`、`0 < peerHit`、`floor ≤ rA, rB` 下，**即便直接自损为零**，持续削减不可替代的再生伙伴仍会令其破线并触发己方 `upkeep` 失血，至迟于 `rB + rA` 步双归零；无破坏的 `complementaryEmulation` 维持双方初始可行储备。 | [`S4.2`](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L977) |
 | **递归 ToM 与封闭猜疑** | 封闭猜疑因内在焦虑消耗 `stress > 0` 而枯竭。 | 在 `0 < floor`、`0 < mismatchCost`、`floor ≤ r₀` 及设定的“僵化闭通道 vs 同步开通道”转移下，**即便零内在焦虑**，面对交替变化的伙伴，闭通道单靠错位损耗便于 `2 * r₀` 步归零；同步开通道维系 `LivingDance`。 | [`S4.3`](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1106) |
-| **慈悲 vs 枯竭与无我** | 无底线透支撞上慈悲枯竭墙。 | 在 `0 < floor`、`0 < upkeep`、`0 < burn`、`floor ≤ rA, rB` 下，**狭隘榨取**与**无底线殉道**均毁掉双边可行性：后者虽在 `floor ≤ resA` 期间真实把 `gift = natMin resA burn` 守恒转给伙伴，但自身破线（至迟 `rA` 步归零）后伙伴失去反哺并按 `upkeep` 失血，至迟于 `T_mar = rA + (rB + rA * burn)` 双归零。`nonselfMutualCare` **原样保持双方初始可行储备**（保该底线目标的 `Viability.Kernel ∧ OpenFuture`，该模型本身不含相态变量或角色轮换）。 | [`S4.4`](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1254) |
+| **慈悲 vs 枯竭与无我** | 无底线透支撞上慈悲枯竭墙。 | 在 `0 < floor`、`0 < upkeep`、`0 < burn`、`floor ≤ rA, rB` 下，**狭隘榨取**与**未设供方底线的单向转移**均毁掉双边可行性：后者虽在 `floor ≤ resA` 期间真实把 `gift = natMin resA burn` 守恒转给伙伴，但自身破线（至迟 `rA` 步归零）后伙伴失去反哺并按 `upkeep` 失血，至迟于 `T_mar = rA + (rB + rA * burn)` 双归零。`nonselfMutualCare` **原样保持双方初始可行储备**（保该底线目标的 `Viability.Kernel ∧ OpenFuture`，该模型本身不含相态变量或角色轮换）。 | [`S4.4`](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1254) |
 
 ---
 
@@ -170,7 +170,7 @@ $$\beta_{\mathrm{crit}} = \frac{\mathrm{bonus}}{\mathrm{bonus} + (v_{\mathrm{coo
 
 精确满足代数排序 $\mathrm{pvCoop} > \mathrm{pvExtract} \iff \beta > \beta_{\mathrm{crit}}$（及 $\beta = \beta_{\mathrm{crit}}$ 时相等）。需明确两点前提：把该代数排序套用到耦合储量模型上，既须将两支收益流赋给对应策略，也须采用净现值最大化决策规则；在此前提下，**短视优化器（$\beta < \beta_{\mathrm{crit}}$）即便在真实耦合世界里仍会选择一次性榨取**。
 
-面对不回流给己方的他者，[`regime3_uncoupled_and_retired_feeder_limit`](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1462)（`S5.3`）把四项独立结论并置成纯自保动力的诚实天花板：（1）在指定的零回流单向下游模型里，`OwnLivingDanceLaw` 对下游策略 `ParamIndep`，永不蕴含 `IncludesDownstreamCare`；（2）在 `Flow Bool Bool` 上特化导出 `Flow.feedingFrom_parts`（需 `Unrestricted`、`p ≠ h`、自 `T` 起退出、差异限于 `T` 后的 `h` 与实际失却准入）；（3）调用 `Clearing.within_closure_yet_loses` 导出其两条保持性结论；（4）导出 `DownstreamConcernAndMediatedReturn.tripartite_leaves_cFull_cSafe_unranked`。L2 [`continuous_downstream_firewall_not_entails`](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L398)（`S5.4`）在实数单储量+交替相态的 `ContinuousOwnDanceLaw`（前提 `u_div < g_hi, floor ≤ r₀, floor ≤ rDown₀`）上复证同一下游防火墙。
+面对不回流给己方的他者，[`regime3_uncoupled_and_retired_feeder_limit`](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1462)（`S5.3`）把四项独立结论并置成纯自保动力的诚实天花板：（1）在指定的零回流单向下游模型里，`OwnLivingDanceLaw` 对下游策略 `ParamIndep`，不能推出下游储备在每一步均达到 `floor`（`IncludesDownstreamCare`）；（2）在 `Flow Bool Bool` 上特化导出 `Flow.feedingFrom_parts`（需 `Unrestricted`、`p ≠ h`、自 `T` 起退出、差异限于 `T` 后的 `h` 与实际失却准入）；（3）调用 `Clearing.within_closure_yet_loses` 导出其两条保持性结论；（4）导出 `DownstreamConcernAndMediatedReturn.tripartite_leaves_cFull_cSafe_unranked`。L2 [`continuous_downstream_firewall_not_entails`](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L398)（`S5.4`）在实数单储量+交替相态的 `ContinuousOwnDanceLaw`（前提 `u_div < g_hi, floor ≤ r₀, floor ≤ rDown₀`）上复证同一下游防火墙。
 
 ### 6.2 正交两道防火墙：有限认知未决与“生生不息”的条件落座
 
@@ -189,7 +189,7 @@ $$\beta_{\mathrm{crit}} = \frac{\mathrm{bonus}}{\mathrm{bonus} + (v_{\mathrm{coo
 |---|---|---|---|
 | **`EA1`（[Paper 9](../affective-attractors-and-moral-alignment/paper-zh.md)）** | `AffectiveAttractors`：**37 条**（`27` `[]` + `10` Std 3） | [`affective-attractors-lab`](../../experiments/affective-attractors-lab/RESULTS.md) `v2.0.0`：`1,360` 幕，**`9/10`**（`4/5` 正向分离 + `4/4` 预期失败墙含噪声线索墙 `72/80` 塌缩 + `1/1` `daoli.py` 审计锁；历史 `v1.1.0` 为 `7/10`；唯一未达标项 `H-A1-1` 中 `ScalarUtility` 存活 `31/80 = 0.3875`，未低于闭区间上限 `≤ 0.25`，但显著败于 `80/80`） | `F1–F6`；独立跨模型盲审 `ACCEPT` |
 | **`EA2`（[Paper 10](../cognitive-attractors-and-theory-of-mind/paper-zh.md)）** | `CognitiveAttractors`：**38 条**（`26` `[]` + `12` Std 3） | [`cognitive-attractors-lab`](../../experiments/cognitive-attractors-lab/RESULTS.md) `v1.0.0`：`1,360` 幕，**`10/10`**（`4/4` 正向分离 + `4/4` 预期失败墙 + `1/1` 设定防火墙见证 `H-C4-2` + `1/1` `daoli.py` 审计锁） | `F7–F10`；Astra R5 `ACCEPT` |
-| **`EA3`（[技术页](../../theories/becoming/INTERCONNECTED-BECOMING.zh.md)）** | `InterconnectedBecoming`：**38 条**（`28` `[]` + `10` Std 3） | 耦合共舞实证实验室待立项；下节先给出两项拟议实验方案 `F11–F12` | `F11–F12`（拟议）；Astra R4 `ACCEPT`（`d79f6a3395`） |
+| **`EA3`（[技术页](../../theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md)）** | `InterconnectedBecoming`：**38 条**（`28` `[]` + `10` Std 3） | 耦合共舞实证实验室待立项；下节先给出两项拟议实验方案 `F11–F12` | `F11–F12`（拟议）；Astra R4 `ACCEPT`（`d79f6a3395`） |
 | **三部曲合计** | **113 条自著定理（`81` `[]` + `32` Std 3）** | **2,720 幕留出实验：`19/20`**（`8/9` 正向分离 + `8/8` 预期失败墙 + `1/1` 设定防火墙见证 + `2/2` 日志审计锁 `NEVER_CERTIFIED_BY_FINITE_LOGS`） | `F1–F12` 完整可证伪研究纲领 |
 
 ### 7.2 承接 `F1–F10` 的两项拟议实验（`F11–F12`）
@@ -197,7 +197,7 @@ $$\beta_{\mathrm{crit}} = \frac{\mathrm{bonus}}{\mathrm{bonus} + (v_{\mathrm{coo
 下列两项为**拟议实验方案**（尚未冻结实施），沿用 Paper 9/10 的固定搭档聚类随机化、TOST 等效败据（单侧 $\alpha = 0.05$）与 Holm 多重校正：
 
 - **F11 · 贴现视界与耦合透明度的交互检验（对应 `S5.2`）：** 采用无限视界随机中止单边决策任务，其两端纯策略（永不榨取 vs 第 1 轮即榨取）精确复现 `S5.2` 的两条收益流——每对独立单位预先指定**唯一绑定决策者 `A`**，并配对遵循**固定合作策略的伴侣 `B`**（`B` 不能单方面触发榨取，仅随 `A` 所选机制领取对应收益流）。决策日程为逐轮平稳结构：在每轮 `t = 1, 2, …` 只要整对仍处稳态合作区，`A` 均在“继续合作”（当轮双方各得 `v_coop`，下轮续留稳态）与“一次性不可逆榨取”（`A` 当轮独占 `v_coop + bonus`、`bonus > 0`，并自**下一轮 `t + 1` 起**令整对永久锁定受损流 `v_post < v_coop`，此后不再可逆转；消除多轮延迟与双边抢跑扭曲）之间抉择。令 $C = \mathrm{pvCoop}$、$E = \mathrm{pvExtract}$，在完好区延迟 $k$ 轮后再榨取的期望现值恰为 $C + \beta^k(E - C)$，故按每轮续局概率 $\beta$ 在任意完好轮次上 `S5.2` 的精确阈值 $\beta_{\mathrm{crit}} = \mathrm{bonus}/(\mathrm{bonus} + (v_{\mathrm{coop}} - v_{\mathrm{post}}))$ 均给出一致的期望净现值分界（$\beta > \beta_{\mathrm{crit}}$ 时永不榨取占优，$\beta < \beta_{\mathrm{crit}}$ 时第 1 轮即榨取占优）。采用 **2×2 因子随机设计**：视界（$\beta_{\mathrm{low}} < \beta_{\mathrm{crit}}$ vs $\beta_{\mathrm{high}} > \beta_{\mathrm{crit}}$；若需精确定位拐点可追加贴近 $\beta_{\mathrm{crit}}$ 的中间臂）× 耦合反馈透明度（隐藏受损转移机制 vs 透明展示）。为避免续局概率与暴露时长混淆，**主要选择终点**固定为决策者 `A` 的第 1 轮榨取率，检验两个预定对比：（a）透明条件下高/低视界榨取率差 $\Delta_{\text{trans}} = p_{\text{trans,low}} - p_{\text{trans,high}}$；（b）**双重差分（DiD）交互项** $\Delta_{\text{DiD}} = \Delta_{\text{trans}} - \Delta_{\text{hidden}}$。**次要留存终点**将破线事件时点明确定义为决策者 `A` **首次选择榨取的轮次 `T_event ≥ 1`**，在固定评估窗 `H` 内以全部随机化单位（决策者 `A`）为初始风险集，按随机中止轮次（及 `H` 轮行政截尾）右删失并采用 Kaplan–Meier 估计截至第 `H` 轮仍保持稳态合作流的条件留存率。预测 $\Delta_{\text{trans}} > 0$ 且 $\Delta_{\text{DiD}} > 0$；若续局概率与透明度操纵检验均有效，而任一预定对比落入 TOST 等效界（±5 个百分点）或呈可靠反向效应，则撤回对应分支机制解释；沿用 Paper 10 规范，若数据既不支持方向性差异也不落入等效界，则保留**未决（undecided）**。
-- **F12 · 无底线自我透支 vs 单边攫取的臂别顺序双破线检验（对应 `S4.4` 及其动态扩展）：** 在固定时域 `H` 轮的双人互依协作任务中，先于随机化前**预先指定角色 `A` 与 `B`**，再将搭档随机分入三组：有底线互护组（`nonselfMutualCare` 对应）、无底线单向奉献组（鼓励 `A` 将储备无保留转给 `B` 而不设 `A` 自保底线）与单边攫取组（允许 `A` 持续抽取 `B` 储备）。针对两种机制相反的破线次序分别定义臂别主要终点（均以全部随机化搭档为**意向治疗 ITT 分母**，无破线搭档计 `0`）：（a）**殉道对照**比较无底线奉献组与有底线互护组的**`A` 先破线、随后 `B` 失供破线（`A → B`）**发生率；（b）**榨取对照**比较单边攫取组与有底线互护组的**`B` 先破线、随后 `A` 失供破线（`B → A`）**发生率；另报首破子集上的条件二次破线率、实际转移额与断供步数。*范围说明*：若实验额外加入交替环境冲击与角色轮换，属于对 `S4.4` 静态双储备模型向 `LivingDance` 的经验延伸。预测两项臂别顺序双破线率均显著高于有底线互护组；若转移量操纵检验有效，而任一对照的顺序双破线率差 TOST 等效于 ±5 个百分点内或反向，则撤回对应分支对人类互动的经验映射（既无方向证据亦无等效证据时保留**未决**）。
+- **F12 · 无底线自我透支 vs 单边攫取的臂别顺序双破线检验（对应 `S4.4` 及其动态扩展）：** 在固定时域 `H` 轮的双人互依协作任务中，先于随机化前**预先指定角色 `A` 与 `B`**，再将搭档随机分入三组：有底线互护组（`nonselfMutualCare` 对应）、无底线单向转移组（鼓励 `A` 将储备无保留转给 `B` 而不设 `A` 自保底线）与单边攫取组（允许 `A` 持续抽取 `B` 储备）。针对两种机制相反的破线次序分别定义臂别主要终点（均以全部随机化搭档为**意向治疗 ITT 分母**，无破线搭档计 `0`）：（a）**单向转移对照**比较无底线单向转移组与有底线互护组的**`A` 先破线、随后 `B` 失供破线（`A → B`）**发生率；（b）**榨取对照**比较单边攫取组与有底线互护组的**`B` 先破线、随后 `A` 失供破线（`B → A`）**发生率；另报首破子集上的条件二次破线率、实际转移额与断供步数。*范围说明*：若实验额外加入交替环境冲击与角色轮换，属于对 `S4.4` 静态双储备模型向 `LivingDance` 的经验延伸。预测两项臂别顺序双破线率均显著高于有底线互护组；若转移量操纵检验有效，而任一对照的顺序双破线率差 TOST 等效于 ±5 个百分点内或反向，则撤回对应分支对人类互动的经验映射（既无方向证据亦无等效证据时保留**未决**）。
 
 ### 7.3 面向 AI 对齐工程的五条可操作原则（Stratum 2 设计读解）
 
@@ -211,7 +211,7 @@ $$\beta_{\mathrm{crit}} = \frac{\mathrm{bonus}}{\mathrm{bonus} + (v_{\mathrm{coo
 
 ## 8. 机器可核查总账（Audit Table）
 
-下表锚定跨三部曲的 **38 条** 核心定理（`EA1` `10` 条 + `EA2` `10` 条 + `EA3` `18` 条；其中 `27` 条严格 `[]` 零公理、`11` 条精确使用 `{Classical.choice, Quot.sound, propext}` 即 `Std 3`），均由 [`verify_citations.py`](verify_citations.py) 在 `-O` 下与 [`citations.json`](citations.json)、3 份验证收据及 6 个 `.lean` 源文件做签名、公理与精确行号一致性核查（表中“前提与结论”栏文字由人工与跨模型审稿核对；其余 `75` 条伴随定理见 [Paper 9](../affective-attractors-and-moral-alignment/paper-zh.md)、[Paper 10](../cognitive-attractors-and-theory-of-mind/paper-zh.md) 与 [INTERCONNECTED-BECOMING.zh.md](../../theories/becoming/INTERCONNECTED-BECOMING.zh.md)）：
+下表锚定跨三部曲的 **38 条** 核心定理（`EA1` `10` 条 + `EA2` `10` 条 + `EA3` `18` 条；其中 `27` 条严格 `[]` 零公理、`11` 条精确使用 `{Classical.choice, Quot.sound, propext}` 即 `Std 3`），均由 [`verify_citations.py`](verify_citations.py) 在 `-O` 下与 [`citations.json`](citations.json)、3 份验证收据及 6 个 `.lean` 源文件做签名、公理与精确行号一致性核查（表中“前提与结论”栏文字由人工与跨模型审稿核对；其余 `75` 条伴随定理见 [Paper 9](../affective-attractors-and-moral-alignment/paper-zh.md)、[Paper 10](../cognitive-attractors-and-theory-of-mind/paper-zh.md) 与 [INTERCONNECTED-BECOMING.zh.md](../../theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md)）：
 
 | 编号 | 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |
 |---|---|---|---|---|---|
@@ -243,8 +243,8 @@ $$\beta_{\mathrm{crit}} = \frac{\mathrm{bonus}}{\mathrm{bonus} + (v_{\mathrm{coo
 | `S3.6` | `EA3` | `InterconnectedBecomingDynamics.monoculture_vs_diverse_dance_phase_transition` | `Std 3` | [InterconnectedBecomingPhaseTransitions.lean#L263](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L263) | 独立实数交替递推的充分漂移分离：`g_hi + g_lo < 2*upkeep` 单一种群有限周期破线 vs `u_div < g_hi` 且 `floor ≤ r₀` 多元递推步步变相保线。 |
 | `S4.1` | `EA3` | `InterconnectedBecoming.reexam_joy_static_sufficiency_vs_generative_dance` | `[]` | [InterconnectedBecomingCore.lean#L935](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L935) | 布尔相态分离：`constantFalseEnv` 中的固定相态平衡虽保 `Viability.Kernel` 却严格失败于 `LivingDance`，`alternatingEnv` 下的响应变相满足 `LivingDance`。 |
 | `S4.2` | `EA3` | `InterconnectedBecoming.reexam_costless_envy_sabotage_backfires_under_interdependence` | `[]` | [InterconnectedBecomingCore.lean#L977](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L977) | `0 < floor, upkeep, peerHit`、`floor ≤ rA, rB` 下：零直接自损持续伤害不可替代伙伴触发 `upkeep` 失血，至迟 `rB + rA` 步双归零；`complementaryEmulation` 维持双方初储。 |
-| `S4.3` | `EA3` | `InterconnectedBecoming.reexam_paranoia_severs_dance_synchronization` | `[]` | [InterconnectedBecomingCore.lean#L1106](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1106) | `0 < floor, mismatchCost`、`floor ≤ r₀` 及设定闭/开通道模型下：零内在焦虑的僵化闭通道于 `2 * r₀` 步归零；同步开通道维系 `LivingDance`。 |
-| `S4.4` | `EA3` | `InterconnectedBecoming.reexam_nonself_preserves_dancer_vs_martyrdom_burnout` | `[]` | [InterconnectedBecomingCore.lean#L1254](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1254) | `0 < floor, upkeep, burn`、`floor ≤ rA, rB` 下：守恒转移无底线殉道令己破线后亦致伴侣失血，至迟 `T_mar` 双归零；`nonselfMutualCare` 原样保持双初储并保该底线目标 `OpenFuture`。 |
+| `S4.3` | `EA3` | `InterconnectedBecoming.reexam_closed_channel_severs_dance_synchronization` | `[]` | [InterconnectedBecomingCore.lean#L1106](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1106) | `0 < floor, mismatchCost`、`floor ≤ r₀` 及设定闭/开通道模型下：仅扣除相位错配损耗的闭通道于 `2 * r₀` 步归零；同步开通道维系 `LivingDance`。 |
+| `S4.4` | `EA3` | `InterconnectedBecoming.reexam_nonself_preserves_dancer_vs_unbounded_transfer_collapse` | `[]` | [InterconnectedBecomingCore.lean#L1254](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1254) | `0 < floor, upkeep, burn`、`floor ≤ rA, rB` 下：未设供方底线的守恒单向转移令己破线后亦致伴侣失血，至迟 `T_mar` 双归零；`nonselfMutualCare` 原样保持双初储并保该底线目标 `OpenFuture`。 |
 | `S5.1` | `EA3` | `InterconnectedBecoming.causal_dependence_three_way_exhaustive_partition` | `[]` | [InterconnectedBecomingCore.lean#L1391](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1391) | 构造性三类因果划分（`IsPersistentFeeder` / `IsRetiredFeeder` / `IsNeverFeeder`）：无条件两两互斥，双可判定下穷尽。 |
 | `S5.2` | `EA3` | `InterconnectedBecomingDynamics.horizon_discount_phase_boundary_iff` | `Std 3` | [InterconnectedBecomingPhaseTransitions.lean#L299](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L299) | `0 ≤ β < 1`、`0 < bonus`、`v_post < v_coop` 下，闭式 `β_crit ∈ (0, 1)` 使代数净现值精确满足 `pvExtract < pvCoop ⇔ β_crit < β`。 |
 | `S5.3` | `EA3` | `InterconnectedBecoming.regime3_uncoupled_and_retired_feeder_limit` | `[]` | [InterconnectedBecomingCore.lean#L1462](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1462) | 零回流下游策略上 `OwnLivingDanceLaw` `ParamIndep` 不蕴含下游保护，并列导出 `Flow Bool Bool` 上 `feedingFrom_parts`、`tripartite` 与 `Clearing` 两保持结论。 |

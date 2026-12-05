@@ -205,13 +205,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-codes-verification.json",
       "role": "receipt",
-      "sha256": "c14d0acac201b47704dd065a311768080a3275fe6e519a3e7f4de6def48bb316",
+      "sha256": "6a7ff413b78389dff77a37d62a0a5e7db27511b3e036b2532643ba45bbb3884f",
       "declarations": []
     }
   ],

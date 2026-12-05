@@ -3,7 +3,7 @@
   "paper": "cognitive-attractors-and-theory-of-mind",
   "row": "EA2",
   "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/cognitive-attractors-verification.json",
-  "receipt_sha256": "886ca616abd182554f2c5c91af50d3dda4253983efa09183c2709210fd68844c",
+  "receipt_sha256": "46f06306f1bf2e4466632a1f65f18acf0044e97b0027b20458fc00ab2f9f8a11",
   "total_authored_theorems_in_package": 38,
   "anchors": [
     {
@@ -326,7 +326,7 @@
         "Quot.sound",
         "propext"
       ],
-      "header_signature": "theorem reality_anchored_tom_converges_to_true_intent {lam eta : ℝ} (hLamLt : lam < 1) (hEtaPos : 0 < eta) (hStepLe : eta * (1 - lam) ≤ 1) (w_true m₀ : ℝ) : let ρ := 1 - eta * (1 - lam) (∀ t : ℕ, tomOrbit 1 eta w_true m₀ t = m₀ ∧ |tomOrbit 1 eta w_true m₀ t - w_true| = |m₀ - w_true|) ∧ (m₀ ≠ w_true → ∀ t : ℕ, 0 < |tomOrbit 1 eta w_true m₀ t - w_true|) ∧ (0 ≤ ρ ∧ ρ < 1) ∧ (∀ t : ℕ, |tomOrbit lam eta w_true m₀ t - w_true| = ρ ^ t * |m₀ - w_true|) ∧ (∀ R : ℝ, |m₀ - w_true| ≤ R → Becoming.Viability.Kernel (OperationalSpace.detProcess (fun m => tomStep lam eta m w_true)) (fun m => |m - w_true| ≤ R) m₀) ∧ (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → |tomOrbit lam eta w_true m₀ n - w_true| < ε) ∧ (let B := OperationalSpace.Models.ClassicalL2.classicalBaseNormSpace Bool let idStack := composeResidualStack B [] let ρ₁ := idStack.applyState (PassThrough.boolDirac true) let ρ₀ := idStack.applyState (PassThrough.boolDirac false) B.baseDist ρ₁.val ρ₀.val = 1 ∧ ¬ Becoming.GuardHorizon.UniformPolicy (fun _ : OperationalSpace.State B => ()) (fun s (a : Bool) => s = idStack.applyState (PassThrough.boolDirac a)))"
+      "header_signature": "theorem reality_anchored_tom_converges_to_true_intent {lam eta : ℝ} (hLamLt : lam < 1) (hEtaPos : 0 < eta) (hStepLe : eta * (1 - lam) ≤ 1) (w_true m₀ : ℝ) : let ρ := 1 - eta * (1 - lam) (∀ t : ℕ, tomOrbit 1 eta w_true m₀ t = m₀ ∧ |tomOrbit 1 eta w_true m₀ t - w_true| = |m₀ - w_true|) ∧ (m₀ ≠ w_true → ∀ t : ℕ, 0 < |tomOrbit 1 eta w_true m₀ t - w_true|) ∧ (0 ≤ ρ ∧ ρ < 1) ∧ (∀ t : ℕ, |tomOrbit lam eta w_true m₀ t - w_true| = ρ ^ t * |m₀ - w_true|) ∧ (∀ R : ℝ, |m₀ - w_true| ≤ R → Becoming.Viability.Kernel (OperationalSpace.detProcess (fun m => tomStep lam eta m w_true)) (fun m => |m - w_true| ≤ R) m₀) ∧ (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → |tomOrbit lam eta w_true m₀ n - w_true| < ε) ∧ (let B := OperationalSpace.SimplexBase.classicalBaseNormSpace Bool let idStack := PassThrough.composeResidualStack B [] let ρ₁ := idStack.applyState (PassThrough.boolDirac true) let ρ₀ := idStack.applyState (PassThrough.boolDirac false) B.baseDist ρ₁.val ρ₀.val = 1 ∧ ¬ Becoming.GuardHorizon.UniformPolicy (fun _ : OperationalSpace.State B => ()) (fun s (a : Bool) => s = idStack.applyState (PassThrough.boolDirac a)))"
     },
     {
       "id": "C8.3",

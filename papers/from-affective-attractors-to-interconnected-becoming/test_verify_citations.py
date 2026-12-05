@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""-O-safe negative tamper & parser tests for Paper 11 `verify_citations.py` (zero bare `assert`)."""
+"""-O-safe negative tamper & parser tests for Paper 14 `verify_citations.py` (zero bare `assert`)."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -15,7 +15,7 @@ sys.path.insert(0, str(HERE))
 import verify_citations as vc  # noqa: E402
 
 
-class TestPaper11VerifyCitations(unittest.TestCase):
+class TestPaper14VerifyCitations(unittest.TestCase):
     def test_1_live_verification_passes(self) -> None:
         rc = vc.main(["--strict-lines"])
         self.assertEqual(rc, 0)
@@ -493,7 +493,7 @@ class TestPaper11VerifyCitations(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, r"Malformed Lean line fragment"):
                 vc.verify_markdown_links(md, min_lean_links=1)
 
-            md.write_text("---\ntitle: Paper 11\n---\n# Real\n", encoding="utf-8")
+            md.write_text("---\ntitle: Paper 14\n---\n# Real\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"Disallowed YAML/TOML front matter"):
                 vc.verify_markdown_links(md)
 

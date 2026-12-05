@@ -1,5 +1,6 @@
 import Becoming.Kernel.Modal
 import Becoming.Kernel.Diagonal
+import Becoming.Grammar
 
 /-!
 # Minimal Structural Generators, Padoa Independence & Classical Reductions (`StructuralBasis.MinimalGenerators`)

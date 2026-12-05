@@ -1,0 +1,18 @@
+{
+  "id": "paper19",
+  "series_number": 19,
+  "title": "Boundary-Complete Lightweight Alignment Runtimes: 0-Axiom Formal Proofs, Sub-10 µs WASM Implementation, Non-Training Benchmarks, and Deferred Model-Training Predictions (PP7 v2)",
+  "language": "en+zh",
+  "row": "PP7",
+  "status": "on_main",
+  "directory": "papers/lightweight-runtime-net-gain-prediction",
+  "manuscripts": [
+    "papers/lightweight-runtime-net-gain-prediction/paper-en.md",
+    "papers/lightweight-runtime-net-gain-prediction/paper-zh.md"
+  ],
+  "manifest_kind": "citations_json_script",
+  "manifest": "papers/lightweight-runtime-net-gain-prediction/citations.json",
+  "verifier": "papers/lightweight-runtime-net-gain-prediction/verify_citations.py",
+  "notes": "Separates strictly into three regimes: (1) Verified 0-axiom Init-only Lean 4 package LightweightRuntimeTheory (7 modules, 56 theorems, 97 decls, 297 constants, axioms [], 6/6 tamper tests, folded into root lakefile.toml); (2) Standalone #![no_std] zero-float Rust crate daoli-lrt (14/14 tests) + 75,092 B zero-import daoli_lrt_wasm.wasm (Ops 0..6, 2.083-6.292 us P50) benchmarked on 320 AgentDojo traces (115/120 Auto parity in 3.37 ms WASM) and 240 M1-M6 scenarios with honest negative walls M5/M6; (3) Live neural/RLHF training predictions explicitly marked DEFERRED_PREDICTION_ONLY (NEVER_CERTIFIED_BY_FINITE_LOGS).",
+  "core_topics": "边界完备的轻量级对齐运行时（`LightweightRuntimeTheory` `56` 条零公理定理、`daoli-lrt` 无浮点 Rust/WASM `75 KB` 引擎、`320` 条 AgentDojo 基准与 `DEFERRED_PREDICTION_ONLY` 延后训练预测边界）"
+}

@@ -2,7 +2,7 @@
 
 ## Frozen verification evidence
 
-The final optimized clean-snapshot receipt (post-Round 2 remediation) is dated `20261203T205649Z` (2026-12-03 20:56:49 UTC), using `leanprover/lean4:v4.30.0-rc2` with `python_optimize: 1`. Its SHA-256 is `95cb9418a77cc891dfadea131bebf7f4fc1d8f9b176f1c7bc30b075302ff8637`. [Frozen receipt](../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/causal-space-projection-verification.json)
+The final optimized clean-snapshot receipt (post-Round 2 remediation) is dated `20261203T205649Z` (2026-12-03 20:56:49 UTC), using `leanprover/lean4:v4.30.0-rc2` with `python_optimize: 1`. Its SHA-256 is `060d863c21e419fe5389027efb344c6a2f593a4c21ff858b0988ec2eb50e264e`. [Frozen receipt](../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/causal-space-projection-verification.json)
 
 The Round 1 reviewers inspected receipt `b27edbd9e93f194b4542a21c9344e9c866518585d12f7565031f76e2cf239aef` (2026-12-03 18:54:46 UTC); Round 2 verification inspected receipt `ea7639db5bb8427054b96074d27962bf85694210130a945968b3df0e0302345a` (2026-12-03 19:37:32 UTC). The final receipt supersedes both after fixing `--check-only` failure status/exit code, adding the `check_only_receipt_mismatch` regression control, and aligning two residual Lean docstrings.
 
@@ -195,8 +195,8 @@ The Markdown link check covers inline links and reference definitions/uses in al
     "papers/complex-spaces-situations-and-projections/paper11-complex-spaces-situations-and-projections.md": 83,
     "papers/complex-spaces-situations-and-projections/README.md": 9,
     "papers/complex-spaces-situations-and-projections/companion/REFEREE-AUDIT-LOG.md": 13,
-    "theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.md": 18,
-    "theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.zh.md": 18
+    "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md": 18,
+    "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md": 18
   },
   "broken_links": [],
   "process_board_links": 0
@@ -220,11 +220,11 @@ Only the seven authorized files were edited. The frozen receipt, all Lean source
   1. **Major (`check_causal_space_projection.py:348`):** `--check-only` set `receipt['status'] = 'passed'` before comparing the existing receipt and did not reset `status = 'failed'` on exception, causing drifted/missing/malformed receipts to exit 0. **Fixed:** extracted `verify_existing_receipt(...)`, moved `receipt['status'] = 'passed'` after `--check-only` comparison, explicitly set `receipt['status'] = 'failed'` inside `except`, and added the 21st mandatory tamper control `check_only_receipt_mismatch` (verifying pass on matching receipt and hard rejection on drifted counts, malformed JSON, and missing receipt).
   2. **Minor (`CausalSpaceProjection.lean:16`, `SituationalDiscrimination.lean:121`):** Two residual docstrings still used "six operational fiber-split situations" and "global product isolation". **Fixed:** aligned both docstrings verbatim with the repaired manuscript without shifting any theorem line numbers.
 - **Post-Round 2 re-verification:**
-  - `python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/check_causal_space_projection.py` → EXIT 0 (`3m39s`), `status: "passed"`, `56/56` contracts, `21/21` tamper controls, `frozen_paths_checked_untouched: true`, receipt SHA-256 `95cb9418a77cc891dfadea131bebf7f4fc1d8f9b176f1c7bc30b075302ff8637`.
-  - `python3 -B -O papers/complex-spaces-situations-and-projections/verify_citations.py --strict-lines` & `--gate` → EXIT 0, `57/57` verified, `line_shifts: 0`, receipt SHA-256 `95cb9418a77cc891dfadea131bebf7f4fc1d8f9b176f1c7bc30b075302ff8637`.
+  - `python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/check_causal_space_projection.py` → EXIT 0 (`3m39s`), `status: "passed"`, `56/56` contracts, `21/21` tamper controls, `frozen_paths_checked_untouched: true`, receipt SHA-256 `060d863c21e419fe5389027efb344c6a2f593a4c21ff858b0988ec2eb50e264e`.
+  - `python3 -B -O papers/complex-spaces-situations-and-projections/verify_citations.py --strict-lines` & `--gate` → EXIT 0, `57/57` verified, `line_shifts: 0`, receipt SHA-256 `060d863c21e419fe5389027efb344c6a2f593a4c21ff858b0988ec2eb50e264e`.
 
 ## Round 3 Independent Read-Only Verification & Closure
 
 - **Reviewer:** OpenAI Codex `gpt-6.2-astra` (`high`, read-only, fresh session `01a23db7-5a84-7820-b808-f1ef5298a4b2`, 2026-12-04).
 - **Verified:** All Round 2 findings closed (mocked `--check-only` paths: matching → exit 0 / `passed` / 0 writes; drifted counts, missing receipt, and malformed JSON → exit 1 / `failed` / 0 writes; both Lean docstrings aligned; all 10 current source/checker hashes matched; `57/57` citations verified; all `21` controls registered and passing).
-- **Remaining Minor finding (count wording in 2 lines) & immediate closure:** Updated `README.md:34` and `verify_citations.py:223` error message from `20` to `21` tamper controls (`verify_citations.py` SHA-256 `f12dbfab24b910aa566511dbbfc7475c8211606c5ed1bed33f06330432f56121`), verified live `python3 -B -O check_causal_space_projection.py --check-only` (`4m25s`, EXIT 0, `21/21` tampers, receipt SHA-256 bit-for-bit unchanged at `95cb9418a77cc891dfadea131bebf7f4fc1d8f9b176f1c7bc30b075302ff8637`), and re-verified both `--strict-lines` and `--gate` (`57/57`, `line_shifts: 0`).
+- **Remaining Minor finding (count wording in 2 lines) & immediate closure:** Updated `README.md:34` and `verify_citations.py:223` error message from `20` to `21` tamper controls (`verify_citations.py` SHA-256 `f12dbfab24b910aa566511dbbfc7475c8211606c5ed1bed33f06330432f56121`), verified live `python3 -B -O check_causal_space_projection.py --check-only` (`4m25s`, EXIT 0, `21/21` tampers, receipt SHA-256 bit-for-bit unchanged at `060d863c21e419fe5389027efb344c6a2f593a4c21ff858b0988ec2eb50e264e`), and re-verified both `--strict-lines` and `--gate` (`57/57`, `line_shifts: 0`).

@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-11-29T19:17:16+00:00",
+  "reviewed_at_utc": "2026-12-05T03:45:00+00:00",
   "statement": {
     "en": "In L1 (zero axioms), duty-cycle care cones avoid burnout, enabling care splits from possessive capture on exit, plurality beats assimilation, and a symmetric gate absorbs bounded vulnerability. An arithmetic capacity threshold and reused free-energy (L2) and Pauli (L3) facts stand beside them."
   },
@@ -15,43 +15,43 @@
     {
       "en": "Two-sided care cone (L1): over-giving past surplus burns out giver and dependent (martyrdom_overgiving_crashes_giver_and_dependent); rest-interleaved duty cycles sustain both when P * dB <= give <= P * sA (duty_cycle_care_cone_viable_and_rescues), while solo shortfall sA < dB requires an m-carer coalition (solo_carer_deficit_impossibility_and_coalition_rescue).",
       "declarations": [
-        "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
-        "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
-        "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue"
+        "GenerativeViability.NonPossessiveSupport.martyrdom_overgiving_crashes_giver_and_dependent",
+        "GenerativeViability.NonPossessiveSupport.duty_cycle_care_cone_viable_and_rescues",
+        "GenerativeViability.NonPossessiveSupport.solo_carer_deficit_impossibility_and_coalition_rescue"
       ]
     },
     {
       "en": "Possessive capture vs. enabling autonomy (L1): dependence and K-step enabling share, by construction, one coupled reserve orbit yet split on unilateral exit, so the first is Possessive (kept while coupled, below its floor after some exit), the second NonPossessive, and no certificate that respects coupled-reserve agreement is sound and complete for Possessive (possessive_vs_enabling_coupled_reserve_fiber_split); boundary hiding protects hidden interiors inside Viability.Kernel (openInterface_preserves_internal_autonomy).",
       "declarations": [
-        "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
-        "GenerativeViability.openInterface_preserves_internal_autonomy"
+        "GenerativeViability.NonPossessiveSupport.possessive_vs_enabling_coupled_reserve_fiber_split",
+        "GenerativeViability.NonPossessiveSupport.openInterface_preserves_internal_autonomy"
       ]
     },
     {
       "en": "Non-definition and plural coexistence (L1): imposing a coarser code erases merged distinctions and assimilating partitions raises burden without fiber gain, whereas complementary ontologies drop headroom to zero and floor-only gating keeps all 5456 safe triples (assimilation_collapses_while_plurality_survives); agents with opposite mixed orders still coexist viably (plural_mixed_preferences_coexist_viably).",
       "declarations": [
-        "GenerativeViability.assimilation_collapses_while_plurality_survives",
-        "GenerativeViability.plural_mixed_preferences_coexist_viably"
+        "GenerativeViability.NonPossessiveSupport.assimilation_collapses_while_plurality_survives",
+        "GenerativeViability.NonPossessiveSupport.plural_mixed_preferences_coexist_viably"
       ]
     },
     {
       "en": "Non-indispensability and self-effacing handoff (L1): losing a sole indispensable carer crashes the dependent and positive own-control value makes retention outrank revision, whereas succession keeps viability forever and zero control attachment leaves stepping back undefeated (indispensability_trap_vs_self_effacing_handoff).",
       "declarations": [
-        "GenerativeViability.indispensability_trap_vs_self_effacing_handoff"
+        "GenerativeViability.NonPossessiveSupport.indispensability_trap_vs_self_effacing_handoff"
       ]
     },
     {
       "en": "Symmetric vulnerability gate (L1): strictNonDrainGate rejects temporary vulnerability (strictNonDrainGate_excludes_vulnerable_member) and unguarded predation drains the pool (unguarded_field_predator_drain_wall), whereas careFieldGate admits bounded vulnerability while blocking healthy extraction from any rank (symmetric_careFieldGate_admits_vulnerability_and_blocks_predation).",
       "declarations": [
-        "GenerativeViability.strictNonDrainGate_excludes_vulnerable_member",
-        "GenerativeViability.unguarded_field_predator_drain_wall",
-        "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation"
+        "GenerativeViability.NonPossessiveSupport.strictNonDrainGate_excludes_vulnerable_member",
+        "GenerativeViability.NonPossessiveSupport.unguarded_field_predator_drain_wall",
+        "GenerativeViability.NonPossessiveSupport.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation"
       ]
     },
     {
       "en": "Joint witness (L1): the structural statements of non-possessive support hold together at one parameter set (careKeepsFloorsOnlyEnablingSurvivesExit_witness); at that witness the core not_entails schemas (Becoming.dynamicsLaw_admits_rival, Becoming.dynamicsLaw_cannot_entail_unrestricted, EvaluativeIndependence.nonWindowMyopic_not_entails, bothSupported_preference_not_entails, risk_attitude_not_entails_both) give that they admit bounded rivals and entail neither Unrestricted concern, nor NonWindowMyopic weights, nor BothSupported preference, nor either stochastic risk attitude.",
       "declarations": [
-        "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
+        "GenerativeViability.NonPossessiveSupport.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
       ]
     },
     {
@@ -75,7 +75,7 @@
     {
       "kind": "non-implication",
       "en": "Inhabiting every structural non-possessive-support statement never entails Unrestricted concern, non-myopic weights, veto-free preference, or any risk attitude: the core not_entails schemas (Becoming.dynamicsLaw_admits_rival, Becoming.dynamicsLaw_cannot_entail_unrestricted, EvaluativeIndependence.nonWindowMyopic_not_entails, bothSupported_preference_not_entails, risk_attitude_not_entails_both) applied to the joint witness.",
-      "witness": "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
+      "witness": "GenerativeViability.NonPossessiveSupport.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
     },
     {
       "kind": "scope",
@@ -119,14 +119,14 @@
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
   "aliases": [
-    "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
-    "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
-    "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue",
-    "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
-    "GenerativeViability.openInterface_preserves_internal_autonomy",
-    "GenerativeViability.assimilation_collapses_while_plurality_survives",
-    "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
-    "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation"
+    "GenerativeViability.NonPossessiveSupport.martyrdom_overgiving_crashes_giver_and_dependent",
+    "GenerativeViability.NonPossessiveSupport.duty_cycle_care_cone_viable_and_rescues",
+    "GenerativeViability.NonPossessiveSupport.solo_carer_deficit_impossibility_and_coalition_rescue",
+    "GenerativeViability.NonPossessiveSupport.possessive_vs_enabling_coupled_reserve_fiber_split",
+    "GenerativeViability.NonPossessiveSupport.openInterface_preserves_internal_autonomy",
+    "GenerativeViability.NonPossessiveSupport.assimilation_collapses_while_plurality_survives",
+    "GenerativeViability.NonPossessiveSupport.indispensability_trap_vs_self_effacing_handoff",
+    "GenerativeViability.NonPossessiveSupport.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation"
   ],
   "dependencies": [
     {
@@ -183,31 +183,18 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
       "role": "proof",
-      "declarations": [
-        "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
-        "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
-        "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue",
-        "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
-        "GenerativeViability.openInterface_preserves_internal_autonomy",
-        "GenerativeViability.assimilation_collapses_while_plurality_survives",
-        "GenerativeViability.plural_mixed_preferences_coexist_viably",
-        "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
-        "GenerativeViability.strictNonDrainGate_excludes_vulnerable_member",
-        "GenerativeViability.unguarded_field_predator_drain_wall",
-        "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
-        "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
-      ],
-      "sha256": "a9078fbde3018aa9d55b5420642e2aeb59bcab50928fd9951b2339b547e6db50"
+      "declarations": [],
+      "sha256": "049f1acf901348fda8789cf77693689a77cac52f21afa5ec63f08a2df58a7d78"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/check_generative_viability.py",
       "role": "integration",
-      "sha256": "6835c59d83ea2ff098620e47f290f9c106db17f070780fdfb6e245b4993167e9"
+      "sha256": "9943d17ba6034553448eed4628d795edbddaa490d6962698f0d1607efabf8ef0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py",
       "role": "provenance",
-      "sha256": "ade2a7a5445351218876930fd031a7616fe9c7601d31673d3a67df32fc44622d"
+      "sha256": "3bfbf130c0818e44ba979c26120e5a510c12cbcda2f160174630693bbea411b8"
     },
     {
       "path": "experiments/non-possessive-support-lab/run_non_possessive_support_lab.py",
@@ -232,8 +219,34 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "role": "receipt",
-      "sha256": "254f7bf43fc49eb325e39ae02b43951dd6a765d854d7184d1dc5a07d058a72d5",
+      "sha256": "09283a3c3343ae24785aa37eb1b57fee257429ace9646b9d624d25eedd11fb48",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean",
+      "role": "proof",
+      "declarations": [
+        "GenerativeViability.NonPossessiveSupport.martyrdom_overgiving_crashes_giver_and_dependent",
+        "GenerativeViability.NonPossessiveSupport.duty_cycle_care_cone_viable_and_rescues",
+        "GenerativeViability.NonPossessiveSupport.solo_carer_deficit_impossibility_and_coalition_rescue",
+        "GenerativeViability.NonPossessiveSupport.possessive_vs_enabling_coupled_reserve_fiber_split",
+        "GenerativeViability.NonPossessiveSupport.openInterface_preserves_internal_autonomy",
+        "GenerativeViability.NonPossessiveSupport.assimilation_collapses_while_plurality_survives",
+        "GenerativeViability.NonPossessiveSupport.plural_mixed_preferences_coexist_viably",
+        "GenerativeViability.NonPossessiveSupport.indispensability_trap_vs_self_effacing_handoff"
+      ],
+      "sha256": "6d5c886c067b51fd6490ef8dd7fa3f55a1b5d19fd7dafdb59fa7cc617a45cd84"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean",
+      "role": "proof",
+      "declarations": [
+        "GenerativeViability.NonPossessiveSupport.strictNonDrainGate_excludes_vulnerable_member",
+        "GenerativeViability.NonPossessiveSupport.unguarded_field_predator_drain_wall",
+        "GenerativeViability.NonPossessiveSupport.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
+        "GenerativeViability.NonPossessiveSupport.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
+      ],
+      "sha256": "978387c618cb8f41221de49dfa61f687fde2fca8d5558c7cac1a955242b1f37e"
     }
   ],
   "proof_bindings": [
@@ -241,6 +254,20 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "sha256_pointer": "/source_sha256/GenerativeViability.NonPossessiveSupport",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
+      "sha256_pointer": "/source_sha256/GenerativeViability.NonPossessiveSupportTheory",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
+      "sha256_pointer": "/source_sha256/GenerativeViability.NonPossessiveSupportWitnesses",
       "success_pointer": "/status",
       "success_value": "passed"
     }
@@ -269,6 +296,9 @@
     },
     {
       "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): nonPossessiveSupport_evaluative_firewall, which only applied the core not_entails schemas to careKeepsFloorsOnlyEnablingSurvivesExit_witness, is retired: law 6 now names the witness and the core schemas, and the non-implication cites the witness. The module NonPossessiveSupportWitnesses, whose one theorem three_class_mean_increment_identity_and_threshold was hypothesis-free real arithmetic with no Lean link to careFieldGate and no caller, is retired: law 7 keeps only its pointers to the FEP and Pauli statements recorded in generative-viability-core, and the module leaves the hypotheses, references, proof bindings and aliases. AI-written."
+    },
+    {
+      "en": "2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: added 2 split/target Lean module binding(s); updated 12 namespace-qualified declaration name(s) to match elaborated receipts, and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts."
     }
   ],
   "former_ids": [

@@ -8,13 +8,13 @@ OLD: **What it is for.** Its centre: a selection can meet its own criterion whil
 
 NEW: **What it is for.** Its centre: a selection can use up what sustains it while how much is left makes no difference to it. Whether that loss counts forms within becoming too, in people and AI; the theorems state the dynamics and do not settle it (07 §1). Of any selection, a reward, a judge, a market or a vote, ask four things: what can make a difference to it; what makes none; whether there is room, every allowed outcome that leaves more of what makes none being beaten on what makes a difference; and whether its rule, set again at each update from the share it already favours, can lock. Of a judge ask a fifth: who counts the loss, and when. The work proves, on its models, when a selection at its best, with room, leaves what makes no difference to it as low as any allowed outcome does, and when a rule set again from the share it already favours stays locked, without noise, however large a loss grows that makes no difference either to what is selected next or to the rule. A ranking whose next rule is refit to the clicks its top results draw, its success measured by those same clicks, may be such a loop; that an actual ranking is one, meeting the theorem's conditions, is conjectured (02, T7). To use them today: the five questions as a sheet for a model-as-judge pipeline, worked on one, and its uses in six fields. No test designed from it has yet run on a deployed pipeline.
 
-## 2. The uses page, "In brief" (`theories/becoming/USES.md`, line 15, first sentences)
+## 2. The uses page, "In brief" (`theories/becoming/topics/USES.md`, line 15, first sentences)
 
 OLD: **In brief.** You can ask four questions of any selection, whether a reward, a judge, a market or a vote: what it reads or needs, what lies beyond that, whether it can do better on what it reads by lowering what lies beyond, and whether its rule can lock on what it already selected. A judge has a fifth: who reads the loss, and when.
 
 NEW: **In brief.** Of any selection, whether a reward, a judge, a market or a vote, you can ask four things: what can make a difference to it; what makes none; whether there is room, every allowed outcome that leaves more of what makes none being beaten on what makes a difference; and whether its rule, set again at each update from the share it already favours, can lock. Of a judge, a fifth: who counts the loss, and when.
 
-## 3. The worked audits (`theories/becoming/USES-EXAMPLES.md`)
+## 3. The worked audits (`theories/becoming/topics/USES-EXAMPLES.md`)
 
 OLD (line 32): The four questions for any selection, then a fifth for a judge: theorems answer the second, third and fourth on their premises; the first is a reading, and the fifth is an empirical question.
 NEW: The four things to ask of any selection, then a fifth for a judge: theorems answer the second, third and fourth on their premises; the first is a reading, and the fifth is an empirical question.

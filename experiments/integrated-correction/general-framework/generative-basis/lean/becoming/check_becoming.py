@@ -61,6 +61,7 @@ of each source and checker file that `main` does not hold byte for byte. A file 
 holds is named by the receipt's `source_commit` and its sha256; a reused step's log stays
 in the cache under its key.
 """
+import argparse
 import ast
 from collections import namedtuple
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
@@ -94,30 +95,23 @@ import audit_support  # noqa: E402
 # The foundation the core builds on: three modules, checked with the core and not counted in it, in
 # no layer (08 §3).
 FOUNDATION = ["GenerativeCore", "InquirySufficiency", "RelationalRenewal"]
-# L0 closed relational kernel (16 Init-only modules: Grammar, Core Kernel I, Frame, CommonResponse, PredicateIteration, RelSpan, Viability).
+# L0 closed relational Core Kernel I (9 Init-only modules: GenerativeCore, Prelude, CoreHelpers, and Becoming.Kernel.*).
 KERNEL = [
     "GenerativeCore",
     "Becoming.Prelude",
     "Becoming.CoreHelpers",
-    "Becoming.Grammar",
-    "Becoming.GrammarMap",
-    "Becoming.GrammarLaws",
     "Becoming.Kernel.Modal",
+    "Becoming.Kernel.PredicateIteration",
     "Becoming.Kernel.DissipativeOpen",
     "Becoming.Kernel.Enriched",
     "Becoming.Kernel.Diagonal",
     "Becoming.Kernel.FiniteCounting",
-    "Becoming.Frame",
-    "Becoming.CommonResponse",
-    "Becoming.PredicateIteration",
-    "Becoming.RelSpan",
-    "Becoming.Viability",
 ]
 # The core: the root `Becoming` and its three layers. L0 is the base, `Becoming.World` (the one
 # unfolding's records, a world being a run of the frame) with every module of the package it
 # imports; then L1 and L2. With the foundation's `import Std` removed, the core compiles from the
 # prelude alone. Compile order comes from the imports.
-CORE = ["Becoming.Grammar", "Becoming.GrammarReadings", "Becoming.GrammarMap", "Becoming.GrammarTesting", "Becoming.GrammarCandidates", "Becoming.MapInstances", "Becoming.MapRegions", "Becoming.Prelude", "Becoming.CoreHelpers", "Becoming.GrammarLaws", "Becoming.Kernel.Modal", "Becoming.Kernel.DissipativeOpen", "Becoming.Kernel.Enriched", "Becoming.Kernel.Diagonal", "Becoming.Kernel.FiniteCounting", "Becoming.GrammarConditionals", "Becoming.CommonResponse", "Becoming.GrammarTransport", "Becoming.ShownOrder", "Becoming.World", "Becoming.Witnesses", "Becoming.Frame", "Becoming.Laws", "Becoming.Labelled", "Becoming.Inquiry", "Becoming.Derivation", "Becoming.ClassifiedBeliefProcesses", "Becoming.MoveOutcomeProcesses", "Becoming.Recurrence", "Becoming.Diagonal", "Becoming.Context", "Becoming.ContextArrivalTraces", "Becoming.Quantum", "Becoming.Renewal", "Becoming.Dependence",
+CORE = ["Becoming.Grammar", "Becoming.GrammarWitnesses", "Becoming.GrammarReadings", "Becoming.GrammarMap", "Becoming.GrammarMapWitnesses", "Becoming.GrammarTesting", "Becoming.GrammarCandidates", "Becoming.MapInstances", "Becoming.MapRegions", "Becoming.Prelude", "Becoming.LegacyPrelude", "Becoming.CoreHelpers", "Becoming.GrammarLaws", "Becoming.Kernel.Modal", "Becoming.Kernel.PredicateIteration", "Becoming.Kernel.DissipativeOpen", "Becoming.DissipativeOpenWitnesses", "Becoming.Kernel.Enriched", "Becoming.Kernel.Diagonal", "Becoming.Kernel.FiniteCounting", "Becoming.PinwheelTwoThree", "Becoming.GrammarConditionals", "Becoming.CommonResponse", "Becoming.CommonResponseWitnesses", "Becoming.GrammarTransport", "Becoming.ShownOrder", "Becoming.World", "Becoming.Witnesses", "Becoming.Frame", "Becoming.Laws", "Becoming.Labelled", "Becoming.Inquiry", "Becoming.Derivation", "Becoming.ClassifiedBeliefProcesses", "Becoming.MoveOutcomeProcesses", "Becoming.Recurrence", "Becoming.Diagonal", "Becoming.Context", "Becoming.ContextArrivalTraces", "Becoming.Quantum", "Becoming.Renewal", "Becoming.Dependence",
         "Becoming.Restoration", "Becoming.Horizon", "Becoming.Joint", "Becoming.Experiment", "Becoming.Mechanism", "Becoming.Unfolding", "Becoming.Irreversibility", "Becoming.LawAlongRun", "Becoming.Histories", "Becoming.Branching", "Becoming.Listing", "Becoming.Stuttering", "Becoming.Reordering", "Becoming.IdleRemoval", "Becoming.OrderNormal", "Becoming.OneStep", "Becoming.Weighted", "Becoming.Transmission", "Becoming.Succession", "Becoming.Attraction",
         "Becoming.SurvivingDraws", "Becoming.UnseenOnAverage", "Becoming.FreeMass", "Becoming.SeekingOffSupport", "Becoming.VotedElimination",
         "Becoming.Substitution",
@@ -126,12 +120,12 @@ CORE = ["Becoming.Grammar", "Becoming.GrammarReadings", "Becoming.GrammarMap", "
         "Becoming.Seeking", "Becoming.Roles", "Becoming.LabelledRoles",
         "Becoming.Reserve", "Becoming.Evolution", "Becoming.Capture", "Becoming.SelectionTerm", "Becoming.Reproduction", "Becoming.SelectionLevels", "Becoming.GroupEnding", "Becoming.RootForms", "Becoming.Founding", "Becoming.Drift", "Becoming.Space",
         "Becoming.Premises", "Becoming.Sampling", "Becoming.Tower",
-        "Becoming.Openness", "Becoming.Decidedness", "Becoming.Refinement", "Becoming.PredicateIteration", "Becoming.ControlKernel", "Becoming.ObservedControl", "Becoming.RisingIteration", "Becoming.CensusTable", "Becoming.Counting", "Becoming.Standing", "Becoming.Resolution", "Becoming.Amounts", "Becoming.LeastLoss", "Becoming.WholeAmounts", "Becoming.InAmounts", "Becoming.Entropy", "Becoming.SelectionPace", "Becoming.Units", "Becoming.Imbalance", "Becoming.Continuity",
+        "Becoming.Openness", "Becoming.Decidedness", "Becoming.Refinement", "Becoming.ControlKernel", "Becoming.ObservedControl", "Becoming.RisingIteration", "Becoming.CensusTable", "Becoming.Counting", "Becoming.Standing", "Becoming.Resolution", "Becoming.Amounts", "Becoming.LeastLoss", "Becoming.WholeAmounts", "Becoming.InAmounts", "Becoming.Entropy", "Becoming.SelectionPace", "Becoming.Units", "Becoming.Imbalance", "Becoming.Continuity",
         "Becoming.Continuation", "Becoming.RenewalFlow", "Becoming.Admission", "Becoming.Exclusion", "Becoming.Exhaustion",
         "Becoming.Regions", "Becoming.EventualWidening", "Becoming.ReachableRanges", "Becoming.HeldPossible", "Becoming.Tasks", "Becoming.CausalGrowth", "Becoming.Presence", "Becoming.ReorderingGrowth", "Becoming.FreeEnergyGuarantees", "Becoming.Blanket", "Becoming.BlanketWeights", "Becoming.BlanketCouplings", "Becoming.LumpedSeeking", "Becoming.FreeEnergyCounting", "Becoming.ModelStatements", "Becoming.Growth", "Becoming.Retaining", "Becoming.OwnWidening", "Becoming.Clearing", "Becoming.Extension",
         "Becoming.Metaethics", "Becoming.Lifting", "Becoming.Ranking", "Becoming.ActiveReading", "Becoming.LossMatching", "Becoming.StrictTransport", "Becoming.MatchedCourses",
         "Becoming.Correspondence", "Becoming.Descent", "Becoming.Standpoints", "Becoming.ListingRefutations",
-        "Becoming.EvaluativeIndependence", "Becoming.Significance", "Becoming.ValuationFrames", "Becoming.RelativePosition", "Becoming.PositionTerms", "Becoming.Interdependence", "Becoming.Feeding", "Becoming.Feedback", "Becoming.BoundedSignificance", "Becoming.Cuts", "Becoming.EdgeClosure", "Becoming.Testing", "Becoming.Runaway", "Becoming.Response", "Becoming.TimedResponse", "Becoming.Latency", "Becoming.Centers", "Becoming.Counterfactual", "Becoming.Regrouping", "Becoming.Selection", "Becoming.SelectionGap", "Becoming.SelectionReach", "Becoming.DrawnBeyond", "Becoming.JointDraw", "Becoming.Optimum", "Becoming.OptimumSeason", "Becoming.CoupledDrawers", "Becoming.SelectionPool", "Becoming.SampledSelection", "Becoming.PoolResponse", "Becoming.Training", "Becoming.PoolCourse", "Becoming.Rejoining", "Becoming.Learning", "Becoming.Unread", "Becoming.Cascade", "Becoming.ReachedCascade", "Becoming.RevisionRoutes", "Becoming.ReadStages", "Becoming.PropositionIdentity", "Becoming.Withholding", "Becoming.LoopReturn", "Becoming.Pace", "Becoming.RuleCapture", "Becoming.ClosedCapture", "Becoming.RuleShaping", "Becoming.ChoiceCountCapture", "Becoming.DrawnShaping", "Becoming.DrawnReplacement", "Becoming.ReadInTime", "Becoming.PoolFromCourse", "Becoming.PatternPassing", "Becoming.JointKeeping", "Becoming.KeepableStep", "Becoming.Undecided", "Becoming.UnitMatchings", "Becoming.UnreadStandings", "Becoming.Junctures", "Becoming.Commuting", "Becoming.WeightedCommuting", "Becoming.Tolerance", "Becoming.Revision", "Becoming.Contacts", "Becoming.RegroupingSelection", "Becoming.ReferencePlan", "Becoming.ContinuingRevision", "Becoming.Description", "Becoming.Identification", "Becoming.Learnable", "Becoming.Assurance", "Becoming.AssurancePlans", "Becoming.Integers", "Becoming.Segmentation", "Becoming.Readout", "Becoming.SummaryFutures", "Becoming.Dephasing", "Becoming.ProjectedLaws", "Becoming.JointPhase", "Becoming.Gated", "Becoming.Viability", "Becoming.Keeping", "Becoming.ReflexivePrediction", "Becoming.Ideals", "Becoming.ContingentPlans", "Becoming.Actuation", "Becoming.TreeSearch", "Becoming.FaultEnvelopes", "Becoming.Transactions", "Becoming.Reconfiguration", "Becoming.PooledEnvelopes", "Becoming.WitnessRefinement", "Becoming.WitnessRefinementRuns", "Becoming.ChanceFloors", "Becoming.IntegerOrder", "Becoming.Acceptance", "Becoming.Countdown", "Becoming.Lasting", "Becoming.Copying", "Becoming.Retrodiction", "Becoming.CrossSituational", "Becoming.SharedCodes", "Becoming.CountedCodes", "Becoming.Likeness", "Becoming.Distinguishing", "Becoming.JointPlans", "Becoming.Composition", "Becoming.Joining", "Becoming.Granularity", "Becoming.HistoryLanguages", "Becoming.HistoryIdeals", "Becoming.HistoryIdealsTraces", "Becoming.Verification", "Becoming.Presentations", "Becoming.Carriers", "Becoming.BranchingCorrespondence", "Becoming.JointCorrespondence", "Becoming.ListFootprints", "Becoming.Fragments", "Becoming.LocalUnits", "Becoming.JoiningContexts", "Becoming.JoiningCodes", "Becoming.JoiningRoles", "Becoming.Postponement", "Becoming.Boundaries", "Becoming.ConveyanceBoundaries", "Becoming.BalanceRegions", "Becoming.SelectionShift", "Becoming.LineageRegions", "Becoming.LineageRegimes", "Becoming.LineageDrawdown", "Becoming.WindowedWaiting", "Becoming.PairSelection", "Becoming.PairFlow", "Becoming.PairChance", "Becoming.Weightings", "Becoming.Novelty", "Becoming.Reading", "Becoming.ExchangePremises", "Becoming.OverExchange", "Becoming.Readings", "Becoming.MoveFormation", "Becoming.Sensitivity", "Becoming.Tail", "Becoming.Courses", "Becoming.Parting", "Becoming.Onward", "Becoming.Typicality", "Becoming.ConditionalWeights", "Becoming.Situations", "Becoming.Propagation", "Becoming.Regulation", "Becoming.ReadingSchedule", "Becoming.BandRest", "Becoming.RegimeMargin", "Becoming.RunTurns", "Becoming.DrawHistory", "Becoming.SetPointOptimum", "Becoming.Loops", "Becoming.Remainder", "Becoming.Routes", "Becoming.Closing", "Becoming.Thresholds", "Becoming.Observation", "Becoming.LevelCoupling", "Becoming.Interleavings", "Becoming.CensusCounts", "Becoming.CensusBinding", "Becoming.Frequency", "Becoming.MutualDependence", "Becoming.Gain", "Becoming.KeepingWidening", "Becoming.WideningOnTheMap", "Becoming.Gluing", "Becoming.Relevance", "Becoming.Lexical", "Becoming.Frontier", "Becoming.FrontierFrames", "Becoming.FrontierWorlds", "Becoming.Direction", "Becoming.ScoreRepresentation", "Becoming.Alternatives", "Becoming.Bundles", "Becoming.ActivationCapacity", "Becoming.Narrowing", "Becoming.NarrowingRuns", "Becoming.ReadingLoop", "Becoming.RevisionPlans", "Becoming.HeldForReading", "Becoming.ListingValuation", "Becoming.SecuredContent", "Becoming.ProfileReach", "Becoming.RenewalBound", "Becoming.Handoff", "Becoming.RuleHandoff", "Becoming.Runs", "Becoming.CourseWorlds", "Becoming.LearnableRuns", "Becoming.PartialReadout", "Becoming.CodeAcquisition", "Becoming.RouteFormation", "Becoming.LearnedGrouping", "Becoming.Unrolling", "Becoming.Labels", "Becoming.ParityReadings", "Becoming.FinerTraces", "Becoming.HistorySums", "Becoming.FormedLoops", "Becoming.AttractionRuns", "Becoming.ContactCourses", "Becoming.ContextualRuns", "Becoming.ContinuingRuns", "Becoming.CopyCourses", "Becoming.CounterfactualRuns", "Becoming.CouplingTraces", "Becoming.CourseRoles", "Becoming.HorizonWebs", "Becoming.IdentificationRuns", "Becoming.LastingRuns", "Becoming.LearningRuns", "Becoming.ListedWebs", "Becoming.ReferencePlanTraces", "Becoming.RouteTraces", "Becoming.SeekingRuns", "Becoming.Enough", "Becoming.Settling", "Becoming.LastChange", "Becoming.LimitVerification", "Becoming.SelectionRuns", "Becoming.SensitivityWebs", "Becoming.SituationTraces", "Becoming.StrengthFlows", "Becoming.TypicalRuns", "Becoming.WeightedTraces", "Becoming.GrammarCourse", "Becoming.GrammarRegularity", "Becoming.GrammarScope", "Becoming.GrammarCases", "Becoming.PremiseWitnesses", "Becoming.RoutesToC", "Becoming.BeyondCoupling", "Becoming.FlowCenters", "Becoming.PersistingChoices", "Becoming.OwnClass", "Becoming.ReadingsPersist", "Becoming.ConditionInTime", "Becoming.FromTheDynamics", "Becoming.ReadingsSpread", "Becoming.ReadOffInTime", "Becoming.TurningInTime", "Becoming.LevelAlone", "Becoming.WayUnderARule", "Becoming.LineOnAStock", "Becoming.WayOfUnits", "Becoming.LineOnAStockCases", "Becoming.PremisesTogether", "Becoming.GrammarCrossing", "Becoming.GrammarPath", "Becoming.GuardedStep", "Becoming.SignificanceStatements", "Becoming.AdaptiveLoops", "Becoming.PacedStock", "Becoming.MultiScaleViability", "Becoming.OpenComposition", "Becoming.PolyComposition", "Becoming.CausalAbstraction", "Becoming.ActiveInquiryLoop", "Becoming.TransformativeViability", "Becoming.StockFlowBridge", "Becoming.EndogenousTurning", "Becoming.UnifiedDrawdown", "Becoming.EvolutionaryDrawdown", "Becoming.ScopeDynamics", "Becoming.EndogenousOrder", "Becoming.AlignmentSpine", "Becoming.LockedReserve", "Becoming.LockedReserveCases", "Becoming.SpineLockedReserve", "Becoming.MasterSpine", "Becoming.RelSpan", "Becoming.OplaxHistory", "Becoming.DoubleKernel", "Becoming.EndogenousEmergence", "Becoming.EndogenousDetectionRace", "Becoming.OpenEndedComposition", "Becoming.PremiseRecognition", "Becoming.PerformativeRecognition", "Becoming.CausalConeDownstream", "Becoming.HandoffOptionEntry", "Becoming.SeamLoop", "Becoming.SeamLoopSwitchoverBridge", "Becoming.EndogenousHeadroomDP", "Becoming.PulseSiteCapDiscovery", "Becoming.AffectedPartyVerification", "Becoming.DynamicSiteCapDiscovery", "Becoming.DownstreamConcernAndMediatedReturn", "Becoming.EvaluativeBridge", "Becoming.MultiScaleTowerBridge", "Becoming.LaxChain", "Becoming.LaxChainWitness", "Becoming.OplaxHistoryBridges", "Becoming.PolyCompositionCore", "Becoming.OpenLaxComposition", "Becoming.SealedLaxComposition", "Becoming.StridedLaxComposition", "Becoming.LaxCoarsening", "Becoming.StrideTube", "Becoming.OpenEndedTransformBridge", "Becoming.UnifiedDrawdownBridges", "Becoming.RecognitionRaceBridges", "Becoming.StrainWorldConeBridge", "Becoming.DownstreamFirewall", "Becoming.CausalConeScopeBridge", "Becoming.StrainWorldCore", "Becoming.PaceCore", "Becoming.LumpingCore", "Becoming.WayStepCore", "Becoming.StockFlowCore", "Becoming.SelectionPoolCore", "Becoming.DeadlineCore", "Becoming.ExtensionOverExchange", "Becoming.SelectionHorizon", "Becoming.RuinAndTime", "Becoming.JudgingTogether", "Becoming.ArrowAggregation", "Becoming.Reversal", "Becoming.Measure", "Becoming.PairForgiveness", "Becoming.PassingOn", "Becoming.Soundness", "Becoming.FiniteCycles", "Becoming.WhatLasts", "Becoming.CensusFirewall", "Becoming.RecordExtension", "Becoming.EventualWideningInstances", "Becoming.ComparingCourses", "Becoming.WideningOrder", "Becoming.OpeningCarrier", "Becoming.ReadingAge", "Becoming.FixedShareReading", "Becoming.ReadingNoise", "Becoming.ReadingWindow", "Becoming.RenewalOpening", "Becoming.RuleAndWeighing", "Becoming.FormedKinds", "Becoming.DivisionAcrossConditions", "Becoming.StandpointReports", "Becoming.NamesLostInATotal", "Becoming.TwoCycles", "Becoming.DeliveryThroughBranches", "Becoming.LobFrame", "Becoming.LobDerivability", "Becoming.ModalAgents", "Becoming.StrategyProof", "Becoming.RightsAndUnanimity", "Becoming.ScaleTypes", "Becoming.LevelComparability", "Becoming.PooledShares", "Becoming.PooledSelection", "Becoming.Unilateral", "Becoming.Equilibria", "Becoming.RequisiteVariety", "Becoming.ShareMixing", "Becoming.Hysteresis", "Becoming.Correlation", "Becoming.WebEnsembles", "Becoming.OpenGames", "Becoming.OpenGamesOneShot", "Becoming.PerfectInTurn", "Becoming.RobustReading", "Becoming.ShortDescriptions", "Becoming.LinearGluing", "Becoming.FieldElimination", "Becoming.LinearGluingCases", "Becoming.CircleAggregation", "Becoming.ConleySplit", "Becoming.NoFreeSearch", "Becoming.OneEndWhateverOrder", "Becoming.FamilyLaxViability", "Becoming.InternalModel", "Becoming.ConleyResolution", "Becoming.TreeThreshold", "Becoming.GridFixedPoint", "Becoming.DescriptionComplexity", "Becoming.WholeFlows", "Becoming.InternalModelSufficiency", "Becoming.ConleyListed", "Becoming.TreeSubcritical", "Becoming.GridSperner", "Becoming.DescriptionPairing", "Becoming.UnreadUnderExchange", "Becoming.LeftOfRenewal", "Becoming.HaltingGap", "Becoming.SchemeFamily", "Becoming.SchemeUniversal", "Becoming.WebSubcritical", "Becoming.TreeWeb", "Becoming.TurnsBothWays", "Becoming.PerfectStopping", "Becoming.RingTurns", "Becoming.CascadeError", "Becoming.AnsweredBreach", "Becoming.ExcessElsewhere", "Becoming.BalancedRuin", "Becoming.PooledDraws", "Becoming.KeptAllAlong", "Becoming.ListedReadings",
+        "Becoming.EvaluativeIndependence", "Becoming.Significance", "Becoming.ValuationFrames", "Becoming.RelativePosition", "Becoming.PositionTerms", "Becoming.Interdependence", "Becoming.Feeding", "Becoming.Feedback", "Becoming.BoundedSignificance", "Becoming.Cuts", "Becoming.EdgeClosure", "Becoming.Testing", "Becoming.Runaway", "Becoming.Response", "Becoming.TimedResponse", "Becoming.Latency", "Becoming.Centers", "Becoming.Counterfactual", "Becoming.Regrouping", "Becoming.Selection", "Becoming.SelectionGap", "Becoming.SelectionReach", "Becoming.DrawnBeyond", "Becoming.JointDraw", "Becoming.Optimum", "Becoming.OptimumSeason", "Becoming.CoupledDrawers", "Becoming.SelectionPool", "Becoming.SampledSelection", "Becoming.PoolResponse", "Becoming.Training", "Becoming.PoolCourse", "Becoming.Rejoining", "Becoming.Learning", "Becoming.Unread", "Becoming.Cascade", "Becoming.ReachedCascade", "Becoming.RevisionRoutes", "Becoming.ReadStages", "Becoming.PropositionIdentity", "Becoming.Withholding", "Becoming.LoopReturn", "Becoming.Pace", "Becoming.RuleCapture", "Becoming.ClosedCapture", "Becoming.RuleShaping", "Becoming.ChoiceCountCapture", "Becoming.DrawnShaping", "Becoming.DrawnReplacement", "Becoming.ReadInTime", "Becoming.PoolFromCourse", "Becoming.PatternPassing", "Becoming.JointKeeping", "Becoming.KeepableStep", "Becoming.Undecided", "Becoming.UnitMatchings", "Becoming.UnreadStandings", "Becoming.Junctures", "Becoming.Commuting", "Becoming.WeightedCommuting", "Becoming.Tolerance", "Becoming.Revision", "Becoming.Contacts", "Becoming.RegroupingSelection", "Becoming.ReferencePlan", "Becoming.ContinuingRevision", "Becoming.Description", "Becoming.Identification", "Becoming.Learnable", "Becoming.Assurance", "Becoming.AssurancePlans", "Becoming.Integers", "Becoming.Segmentation", "Becoming.Readout", "Becoming.SummaryFutures", "Becoming.Dephasing", "Becoming.ProjectedLaws", "Becoming.JointPhase", "Becoming.Gated", "Becoming.Viability", "Becoming.Keeping", "Becoming.ReflexivePrediction", "Becoming.Ideals", "Becoming.ContingentPlans", "Becoming.Actuation", "Becoming.TreeSearch", "Becoming.FaultEnvelopes", "Becoming.Transactions", "Becoming.Reconfiguration", "Becoming.PooledEnvelopes", "Becoming.WitnessRefinement", "Becoming.WitnessRefinementRuns", "Becoming.ChanceFloors", "Becoming.IntegerOrder", "Becoming.Acceptance", "Becoming.Countdown", "Becoming.Lasting", "Becoming.Copying", "Becoming.Retrodiction", "Becoming.CrossSituational", "Becoming.SharedCodes", "Becoming.CountedCodes", "Becoming.Likeness", "Becoming.Distinguishing", "Becoming.JointPlans", "Becoming.Composition", "Becoming.Joining", "Becoming.Granularity", "Becoming.HistoryLanguages", "Becoming.HistoryIdeals", "Becoming.HistoryIdealsTraces", "Becoming.Verification", "Becoming.Presentations", "Becoming.Carriers", "Becoming.BranchingCorrespondence", "Becoming.JointCorrespondence", "Becoming.ListFootprints", "Becoming.Fragments", "Becoming.LocalUnits", "Becoming.JoiningContexts", "Becoming.JoiningCodes", "Becoming.JoiningRoles", "Becoming.Postponement", "Becoming.Boundaries", "Becoming.ConveyanceBoundaries", "Becoming.BalanceRegions", "Becoming.SelectionShift", "Becoming.LineageRegions", "Becoming.LineageRegimes", "Becoming.LineageDrawdown", "Becoming.WindowedWaiting", "Becoming.PairSelection", "Becoming.PairFlow", "Becoming.PairChance", "Becoming.Weightings", "Becoming.Novelty", "Becoming.Reading", "Becoming.ExchangePremises", "Becoming.OverExchange", "Becoming.Readings", "Becoming.MoveFormation", "Becoming.Sensitivity", "Becoming.Tail", "Becoming.Courses", "Becoming.Parting", "Becoming.Onward", "Becoming.Typicality", "Becoming.ConditionalWeights", "Becoming.Situations", "Becoming.Propagation", "Becoming.Regulation", "Becoming.ReadingSchedule", "Becoming.BandRest", "Becoming.RegimeMargin", "Becoming.RunTurns", "Becoming.DrawHistory", "Becoming.SetPointOptimum", "Becoming.Loops", "Becoming.Remainder", "Becoming.Routes", "Becoming.Closing", "Becoming.Thresholds", "Becoming.Observation", "Becoming.LevelCoupling", "Becoming.Interleavings", "Becoming.CensusCounts", "Becoming.CensusBinding", "Becoming.Frequency", "Becoming.MutualDependence", "Becoming.Gain", "Becoming.KeepingWidening", "Becoming.WideningOnTheMap", "Becoming.Gluing", "Becoming.Relevance", "Becoming.Lexical", "Becoming.Frontier", "Becoming.FrontierFrames", "Becoming.FrontierWorlds", "Becoming.Direction", "Becoming.ScoreRepresentation", "Becoming.Alternatives", "Becoming.Bundles", "Becoming.ActivationCapacity", "Becoming.Narrowing", "Becoming.NarrowingRuns", "Becoming.ReadingLoop", "Becoming.RevisionPlans", "Becoming.HeldForReading", "Becoming.ListingValuation", "Becoming.SecuredContent", "Becoming.ProfileReach", "Becoming.RenewalBound", "Becoming.Handoff", "Becoming.RuleHandoff", "Becoming.Runs", "Becoming.CourseWorlds", "Becoming.LearnableRuns", "Becoming.PartialReadout", "Becoming.CodeAcquisition", "Becoming.RouteFormation", "Becoming.LearnedGrouping", "Becoming.Unrolling", "Becoming.Labels", "Becoming.ParityReadings", "Becoming.FinerTraces", "Becoming.HistorySums", "Becoming.FormedLoops", "Becoming.AttractionRuns", "Becoming.ContactCourses", "Becoming.ContextualRuns", "Becoming.ContinuingRuns", "Becoming.CopyCourses", "Becoming.CounterfactualRuns", "Becoming.CouplingTraces", "Becoming.CourseRoles", "Becoming.HorizonWebs", "Becoming.IdentificationRuns", "Becoming.LastingRuns", "Becoming.LearningRuns", "Becoming.ListedWebs", "Becoming.ReferencePlanTraces", "Becoming.RouteTraces", "Becoming.SeekingRuns", "Becoming.Enough", "Becoming.Settling", "Becoming.LastChange", "Becoming.LimitVerification", "Becoming.SelectionRuns", "Becoming.SensitivityWebs", "Becoming.SituationTraces", "Becoming.StrengthFlows", "Becoming.TypicalRuns", "Becoming.WeightedTraces", "Becoming.GrammarCourse", "Becoming.GrammarRegularity", "Becoming.GrammarScope", "Becoming.GrammarCases", "Becoming.PremiseWitnesses", "Becoming.RoutesToC", "Becoming.BeyondCoupling", "Becoming.FlowCenters", "Becoming.PersistingChoices", "Becoming.OwnClass", "Becoming.ReadingsPersist", "Becoming.ConditionInTime", "Becoming.FromTheDynamics", "Becoming.ReadingsSpread", "Becoming.ReadOffInTime", "Becoming.TurningInTime", "Becoming.LevelAlone", "Becoming.WayUnderARule", "Becoming.LineOnAStock", "Becoming.WayOfUnits", "Becoming.LineOnAStockCases", "Becoming.PremisesTogether", "Becoming.GrammarCrossing", "Becoming.GrammarPath", "Becoming.GuardedStep", "Becoming.SignificanceStatements", "Becoming.AdaptiveLoops", "Becoming.PacedStock", "Becoming.MultiScaleViability", "Becoming.OpenComposition", "Becoming.PolyComposition", "Becoming.CausalAbstraction", "Becoming.ActiveInquiryLoop", "Becoming.TransformativeViability", "Becoming.StockFlowBridge", "Becoming.EndogenousTurning", "Becoming.UnifiedDrawdown", "Becoming.EvolutionaryDrawdown", "Becoming.ScopeDynamics", "Becoming.EndogenousOrder", "Becoming.AlignmentSpine", "Becoming.LockedReserve", "Becoming.LockedReserveCases", "Becoming.SpineLockedReserve", "Becoming.MasterSpine", "Becoming.RelSpan", "Becoming.RelSpanWitnesses", "Becoming.OplaxHistory", "Becoming.DoubleKernel", "Becoming.EndogenousEmergence", "Becoming.EndogenousDetectionRace", "Becoming.OpenEndedComposition", "Becoming.PremiseRecognition", "Becoming.PerformativeRecognition", "Becoming.CausalConeDownstream", "Becoming.HandoffOptionEntry", "Becoming.SeamLoop", "Becoming.SeamLoopSwitchoverBridge", "Becoming.EndogenousHeadroomDP", "Becoming.PulseSiteCapDiscovery", "Becoming.AffectedPartyVerification", "Becoming.DynamicSiteCapDiscovery", "Becoming.DownstreamConcernAndMediatedReturn", "Becoming.EvaluativeBridge", "Becoming.MultiScaleTowerBridge", "Becoming.LaxChain", "Becoming.LaxChainWitness", "Becoming.OplaxHistoryBridges", "Becoming.PolyCompositionCore", "Becoming.OpenLaxComposition", "Becoming.SealedLaxComposition", "Becoming.StridedLaxComposition", "Becoming.LaxCoarsening", "Becoming.StrideTube", "Becoming.OpenEndedTransformBridge", "Becoming.UnifiedDrawdownBridges", "Becoming.RecognitionRaceBridges", "Becoming.StrainWorldConeBridge", "Becoming.DownstreamFirewall", "Becoming.CausalConeScopeBridge", "Becoming.StrainWorldCore", "Becoming.PaceCore", "Becoming.LumpingCore", "Becoming.WayStepCore", "Becoming.StockFlowCore", "Becoming.SelectionPoolCore", "Becoming.DeadlineCore", "Becoming.ExtensionOverExchange", "Becoming.SelectionHorizon", "Becoming.RuinAndTime", "Becoming.JudgingTogether", "Becoming.ArrowAggregation", "Becoming.Reversal", "Becoming.Measure", "Becoming.PairForgiveness", "Becoming.PassingOn", "Becoming.Soundness", "Becoming.FiniteCycles", "Becoming.WhatLasts", "Becoming.CensusFirewall", "Becoming.RecordExtension", "Becoming.EventualWideningInstances", "Becoming.ComparingCourses", "Becoming.WideningOrder", "Becoming.OpeningCarrier", "Becoming.ReadingAge", "Becoming.FixedShareReading", "Becoming.ReadingNoise", "Becoming.ReadingWindow", "Becoming.RenewalOpening", "Becoming.RuleAndWeighing", "Becoming.FormedKinds", "Becoming.DivisionAcrossConditions", "Becoming.StandpointReports", "Becoming.NamesLostInATotal", "Becoming.TwoCycles", "Becoming.DeliveryThroughBranches", "Becoming.LobFrame", "Becoming.LobDerivability", "Becoming.ModalAgents", "Becoming.StrategyProof", "Becoming.RightsAndUnanimity", "Becoming.ScaleTypes", "Becoming.LevelComparability", "Becoming.PooledShares", "Becoming.PooledSelection", "Becoming.Unilateral", "Becoming.Equilibria", "Becoming.RequisiteVariety", "Becoming.ShareMixing", "Becoming.Hysteresis", "Becoming.Correlation", "Becoming.WebEnsembles", "Becoming.OpenGames", "Becoming.OpenGamesOneShot", "Becoming.PerfectInTurn", "Becoming.RobustReading", "Becoming.ShortDescriptions", "Becoming.LinearGluing", "Becoming.FieldElimination", "Becoming.LinearGluingCases", "Becoming.CircleAggregation", "Becoming.ConleySplit", "Becoming.NoFreeSearch", "Becoming.OneEndWhateverOrder", "Becoming.FamilyLaxViability", "Becoming.InternalModel", "Becoming.ConleyResolution", "Becoming.TreeThreshold", "Becoming.GridFixedPoint", "Becoming.DescriptionComplexity", "Becoming.WholeFlows", "Becoming.InternalModelSufficiency", "Becoming.ConleyListed", "Becoming.TreeSubcritical", "Becoming.GridSperner", "Becoming.DescriptionPairing", "Becoming.UnreadUnderExchange", "Becoming.LeftOfRenewal", "Becoming.HaltingGap", "Becoming.SchemeFamily", "Becoming.SchemeUniversal", "Becoming.WebSubcritical", "Becoming.TreeWeb", "Becoming.TurnsBothWays", "Becoming.PerfectStopping", "Becoming.RingTurns", "Becoming.CascadeError", "Becoming.AnsweredBreach", "Becoming.ExcessElsewhere", "Becoming.BalancedRuin", "Becoming.PooledDraws", "Becoming.KeptAllAlong", "Becoming.ListedReadings",
         "Becoming.MovingWholes", "Becoming.JoinedInTime", "Becoming.WholesLasting", "Becoming.WholesLastingChecks",
         "Becoming.FoundedWholes", "Becoming.FoundedWholesEnding", "Becoming.NeededParts", "Becoming.FoundedWholesCases",
         "Becoming.FoundedWholesLimits", "Becoming.UnitsOfSelection", "Becoming.GroupMixing", "Becoming.GroupReturns",
@@ -4326,9 +4320,10 @@ ARCHIVE = re.compile(r"(-checks|-runs|-history|-development|verification.*)$"
                      r"|^(checks|runs|sources|revalidation|retained.*|history|archive.*)$")
 
 
-def module_index():
+def module_index(lean_root=LEAN_ROOT, here=None):
+    here_dir = here if here is not None else (HERE if lean_root == LEAN_ROOT else lean_root / "becoming")
     index = {}
-    for root, dirs, files in os.walk(LEAN_ROOT):
+    for root, dirs, files in os.walk(lean_root):
         root_path = Path(root)
         dirs[:] = sorted(
             d for d in dirs
@@ -4338,11 +4333,11 @@ def module_index():
             if not fname.endswith(".lean"):
                 continue
             path = root_path / fname
-            name = ".".join(path.relative_to(HERE).with_suffix("").parts) if HERE in path.parents else path.stem
+            name = ".".join(path.relative_to(here_dir).with_suffix("").parts) if here_dir in path.parents else path.stem
             index.setdefault(name, []).append(path)
-            if HERE not in path.parents:
-                for package in reversed(path.relative_to(LEAN_ROOT).parents):
-                    folder = LEAN_ROOT / package
+            if here_dir not in path.parents:
+                for package in reversed(path.relative_to(lean_root).parents):
+                    folder = lean_root / package
                     if package.name and folder.with_suffix(".lean").is_file():
                         dotted = ".".join(path.relative_to(folder.parent).with_suffix("").parts)
                         index.setdefault(dotted, []).append(path)
@@ -4366,14 +4361,16 @@ def _imports(data):
     return tuple(m.strip() for m in re.findall(r"^import\s+(.+)$", code, re.M) if m.strip() != "Std")
 
 
-def ring_direction(index):
+def ring_direction(index, core=CORE, instances=INSTANCES, applications=APPLICATIONS):
     """Imports that cross the ring the wrong way: a core module (the root aside) importing a ring
     module, or an instance importing an application."""
+    ring = list(instances) + list(applications)
+    core_set = set(core)
     wrong = []
-    for name in CORE + INSTANCES:
+    for name in list(core) + list(instances):
         if name == "Becoming":
             continue
-        outside = RING if name in CORE else APPLICATIONS
+        outside = ring if name in core_set else applications
         wrong += [(name, d) for d in imports_of(index[name][0].read_bytes()) if d in outside]
     return wrong
 
@@ -4404,6 +4401,137 @@ def closure(index, roots=CHECKED):
     for name in roots:
         visit(name, [])
     return order
+
+
+def parse_lakefile_libs(lakefile_path=LEAN_ROOT / "lakefile.toml"):
+    """Parse `[[lean_lib]]` blocks from `lakefile.toml` without third-party TOML libs."""
+    if not lakefile_path.is_file():
+        raise VerificationError(f"missing lakefile.toml: {lakefile_path}")
+    try:
+        raw = lakefile_path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        raise VerificationError(f"failed to read lakefile.toml ({lakefile_path}): {exc}") from exc
+    libs = {}
+    for block in raw.split("[[lean_lib]]")[1:]:
+        name_m = re.search(r'(?m)^name\s*=\s*"([^"]+)"', block)
+        src_m = re.search(r'(?m)^srcDir\s*=\s*"([^"]+)"', block)
+        roots_m = re.search(r'(?s)roots\s*=\s*\[(.*?)\]', block)
+        globs_m = re.search(r'(?s)globs\s*=\s*\[(.*?)\]', block)
+        if name_m:
+            libs[name_m.group(1)] = {
+                "srcDir": src_m.group(1) if src_m else ".",
+                "roots": re.findall(r'"([^"]+)"', roots_m.group(1)) if roots_m else [],
+                "globs": re.findall(r'"([^"]+)"', globs_m.group(1)) if globs_m else [],
+            }
+    if not libs:
+        raise VerificationError(f"no [[lean_lib]] entries found in {lakefile_path}")
+    return libs
+
+
+def load_lean_architecture(arch_path=LEAN_ROOT / "lean-architecture.json"):
+    if not arch_path.is_file():
+        raise VerificationError(f"missing lean-architecture.json: {arch_path}")
+    try:
+        data = json.loads(arch_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, ValueError) as exc:
+        raise VerificationError(f"failed to parse lean-architecture.json ({arch_path}): {exc}") from exc
+    if not isinstance(data, dict):
+        raise VerificationError(f"lean-architecture.json must decode to a JSON object: {arch_path}")
+    return data
+
+
+def discover_tamper_tests(becoming_dir=HERE):
+    """Dynamically discover tamper/Rule-9 verification test suites beside `check_becoming.py`."""
+    return sorted(
+        p for p in becoming_dir.glob("test_*.py")
+        if "tamper" in p.name or "rule9" in p.name
+    )
+
+
+def discover_spine_graph(index, lean_root=LEAN_ROOT):
+    """Derive foundation, L0 kernel, core, and ring modules dynamically from `lakefile.toml`,
+    `lean-architecture.json`, and `Becoming.lean` imports without static fallbacks."""
+    libs = parse_lakefile_libs(lean_root / "lakefile.toml")
+    arch = load_lean_architecture(lean_root / "lean-architecture.json")
+
+    layers = arch.get("layers")
+    l1_layer = layers.get("L1-discrete") if isinstance(layers, dict) else None
+    l1_libs = l1_layer.get("lake_libs") if isinstance(l1_layer, dict) else None
+    if not isinstance(l1_libs, list) or not l1_libs:
+        raise VerificationError(
+            f"lean-architecture.json missing layers['L1-discrete'].lake_libs in {lean_root}"
+        )
+    foundation = [lib for lib in l1_libs if lib not in {"Becoming", "BecomingKernel", "BecomingSpine"}]
+    if not foundation:
+        raise VerificationError(
+            f"lean-architecture.json layers['L1-discrete'].lake_libs yielded no foundation modules in {lean_root}"
+        )
+
+    kernel_entry = libs.get("BecomingKernel")
+    kernel_roots = kernel_entry.get("roots") if isinstance(kernel_entry, dict) else None
+    if not isinstance(kernel_roots, list) or not kernel_roots:
+        raise VerificationError(f"lakefile.toml missing BecomingKernel roots in {lean_root}")
+    missing_kernel = [r for r in kernel_roots if r not in index]
+    if missing_kernel:
+        raise VerificationError(f"BecomingKernel roots missing from module index: {missing_kernel}")
+    kernel = closure(index, kernel_roots)
+
+    becoming_entry = libs.get("Becoming")
+    becoming_roots = becoming_entry.get("roots") if isinstance(becoming_entry, dict) else None
+    if not isinstance(becoming_roots, list) or not becoming_roots:
+        raise VerificationError(f"lakefile.toml missing Becoming roots in {lean_root}")
+    missing_becoming = [r for r in becoming_roots if r not in index]
+    if missing_becoming:
+        raise VerificationError(f"Becoming roots missing from module index: {missing_becoming}")
+    full_closure = closure(index, becoming_roots)
+    becoming_imports = imports_of(index[becoming_roots[0]][0].read_bytes())
+
+    foundation_set = set(foundation)
+    instances = [m for m in INSTANCES if m in full_closure]
+    applications = [m for m in APPLICATIONS if m in full_closure]
+    ring = instances + applications
+    ring_set = set(ring)
+
+    core = [m for m in full_closure if m not in foundation_set and m not in ring_set]
+    spine = core + ring + list(BRIDGE)
+    pure = foundation + core + ring
+    checked = spine + list(PERIPHERY_JOINS)
+    tamper_dir = HERE if lean_root == LEAN_ROOT else (lean_root / "becoming")
+
+    return {
+        "lakefile_libs": sorted(libs),
+        "foundation": foundation,
+        "kernel": kernel,
+        "core": core,
+        "instances": instances,
+        "applications": applications,
+        "ring": ring,
+        "bridge": list(BRIDGE),
+        "spine": spine,
+        "periphery_joins": list(PERIPHERY_JOINS),
+        "checked": checked,
+        "pure": pure,
+        "full_closure": full_closure,
+        "becoming_imports": becoming_imports,
+        "tamper_tests": discover_tamper_tests(tamper_dir),
+        "static_core_matches_dynamic": set(core) == set(CORE),
+    }
+
+
+def run_tamper_tests(tamper_files):
+    """Run discovered core tamper suites under `-B -O`."""
+    results = []
+    for tf in tamper_files:
+        proc = subprocess.run(
+            [sys.executable, "-B", "-O", str(tf)],
+            cwd=str(tf.parent),
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+        )
+        _require(proc.returncode == 0, ("core tamper suite failed", tf.name, proc.stdout))
+        results.append({"suite": str(tf.relative_to(LEAN_ROOT)), "returncode": proc.returncode})
+    return results
 
 
 # Lean steps that passed, kept outside the repository so that every worktree shares them.
@@ -5239,14 +5367,51 @@ RUNNER_FUNCTIONS = (_require, resolve_lean, source_file, imports_of, _imports, s
 RUNNER = code_digest(RUNNER_FUNCTIONS)
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Dynamic Lake + Becoming.lean core spine checker.")
+    parser.add_argument("--with-tampers", action="store_true",
+                        help="Also run discovered core tamper/Rule-9 suites beside check_becoming.py.")
+    parser.add_argument("--discover-only", action="store_true",
+                        help="Print the dynamically discovered module graph and tamper suites without running Lean.")
+    args = parser.parse_args(argv)
+
+    index = module_index()
+    graph = discover_spine_graph(index)
+    foundation = graph["foundation"]
+    kernel = graph["kernel"]
+    core = graph["core"]
+    instances = graph["instances"]
+    applications = graph["applications"]
+    ring = graph["ring"]
+    bridge = graph["bridge"]
+    spine = graph["spine"]
+    periphery_joins = graph["periphery_joins"]
+    checked = graph["checked"]
+    pure = graph["pure"]
+
+    if args.discover_only:
+        print(json.dumps({
+            "discovery": "dynamic-lakefile-and-becoming-lean",
+            "lakefile_libs_count": len(graph["lakefile_libs"]),
+            "foundation_modules": foundation,
+            "kernel_modules": sorted(kernel),
+            "core_count": len(core),
+            "instances_count": len(instances),
+            "applications_count": len(applications),
+            "closure_count": len(graph["full_closure"]),
+            "becoming_imports_count": len(graph["becoming_imports"]),
+            "superseded_count": len(SUPERSEDED),
+            "tamper_suites": [str(p.relative_to(LEAN_ROOT)) for p in graph["tamper_tests"]],
+            "static_core_matches_dynamic": graph["static_core_matches_dynamic"],
+        }, indent=2))
+        return 0
+
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
     receipt_path, runs = output_paths(RECEIPT, RETAINED)
     retained = runs / stamp
     retained.mkdir(parents=True, exist_ok=False)
-    index = module_index()
-    order = closure(index)
-    core_closure = closure(index, CORE)
+    order = closure(index, checked)
+    core_closure = closure(index, core)
     paths = {name: index[name][0] for name in order}
     sources = {name: paths[name].read_bytes() for name in order}
     helper_paths = [Path(__file__).resolve(), LEAN_ROOT / "audit_support.py"]
@@ -5259,12 +5424,13 @@ def main():
         (retained / name).write_bytes(data)
     receipt = {
         "status": "checking", "utc": stamp, "toolchain": TOOLCHAIN,
+        "module_discovery": "dynamic-lakefile-and-becoming-lean",
         "retained_run": shown(retained),
-        "spine_modules": SPINE,
-        "kernel_modules": sorted(KERNEL),
-        "core_modules": CORE, "foundation_modules": FOUNDATION, "bridge_modules": BRIDGE,
-        "instance_modules": INSTANCES, "application_modules": APPLICATIONS,
-        "periphery_join_modules": PERIPHERY_JOINS,
+        "spine_modules": spine,
+        "kernel_modules": sorted(kernel),
+        "core_modules": core, "foundation_modules": foundation, "bridge_modules": bridge,
+        "instance_modules": instances, "application_modules": applications,
+        "periphery_join_modules": periphery_joins,
         "core_closure": core_closure,
         "compile_order": order,
         "source_paths": {name: str(paths[name].relative_to(LEAN_ROOT)) for name in order},
@@ -5280,25 +5446,25 @@ def main():
     steps = receipt["lean_steps"] = {"cache": str(CACHE), "fresh": FRESH, "ran": [], "reused": {}, "keys": {},
                                      "seconds": {}}
     try:
-        kernel_closure = closure(index, KERNEL)
-        _require(sorted(kernel_closure) == sorted(KERNEL), ("L0 kernel imports outside KERNEL", kernel_closure))
-        _require(sorted(core_closure) == sorted(PURE), ("core imports outside the core", core_closure))
-        overlap = set(CORE) & set(RING)
-        _require(not overlap and len(set(RING)) == len(RING), ("overlapping or duplicate ring modules", sorted(overlap)))
-        wrong = ring_direction(index)
+        kernel_closure = closure(index, kernel)
+        _require(sorted(kernel_closure) == sorted(kernel), ("L0 kernel imports outside KERNEL", kernel_closure))
+        _require(sorted(core_closure) == sorted(pure), ("core imports outside the core", core_closure))
+        overlap = set(core) & set(ring)
+        _require(not overlap and len(set(ring)) == len(ring), ("overlapping or duplicate ring modules", sorted(overlap)))
+        wrong = ring_direction(index, core=core, instances=instances, applications=applications)
         _require(not wrong, ("import against the ring's direction", wrong))
         # A superseded module stays out of the run, and the core modules said to state it are core.
         superseded = set(SUPERSEDED) & set(order)
         _require(not superseded, ("superseded module in the run", sorted(superseded)))
         for name, stated_by in SUPERSEDED.items():
             _require(len(index.get(name, [])) == 1, ("superseded module not found once", name))
-            _require(stated_by and all(m in PURE for m in stated_by), ("superseded module not stated by the core", name, stated_by))
+            _require(stated_by and all(m in pure for m in stated_by), ("superseded module not stated by the core", name, stated_by))
         receipt["superseded_modules"] = {
             name: {"source_path": str(index[name][0].relative_to(LEAN_ROOT)),
                    "source_sha256": audit_support.digest(index[name][0].read_bytes()),
                    "stated_by": stated_by}
             for name, stated_by in SUPERSEDED.items()}
-        inherited = [name for name in order if name not in CHECKED]
+        inherited = [name for name in order if name not in checked]
         # A record of history, not a check: inherited modules are compiled and audited below.
         # A receipt counts where it maps the module to its current bytes and has passed.
         receipts = passed_receipts(exclude=(RECEIPT, RETAINED, receipt_path, runs))
@@ -5316,8 +5482,8 @@ def main():
             name: {"private": [item["name"] for item in scans[name]["private"]],
                    "unnamed_instance_lines": scans[name]["unnamed_instances"],
                    "covered_by": ("core environment audit" if name in core_closure
-                                  else "bridge environment audit" if name in BRIDGE
-                                  else "none (periphery join)" if name in PERIPHERY_JOINS else "none (inherited)")}
+                                  else "bridge environment audit" if name in bridge
+                                  else "none (periphery join)" if name in periphery_joins else "none (inherited)")}
             for name in order if scans[name]["private"] or scans[name]["unnamed_instances"]}
         receipt["market_names"] = market_names(registry)
         command, binary, found_by = resolve_lean()
@@ -5354,14 +5520,14 @@ def main():
             extra = [("environment", "EnvironmentAudit.lean", ENVIRONMENT_AUDIT.format(
                 imports="\n".join("import " + name for name in core_closure),
                 modules=", ".join("`" + name for name in core_closure)))]
-            if BRIDGE:
+            if bridge:
                 extra.append(("bridge environment", "BridgeEnvironmentAudit.lean", ENVIRONMENT_AUDIT.format(
-                    imports="\n".join("import " + name for name in BRIDGE),
-                    modules=", ".join("`" + name for name in BRIDGE))))
+                    imports="\n".join("import " + name for name in bridge),
+                    modules=", ".join("`" + name for name in bridge))))
             extra.append(("controls", "Controls.lean", CONTROLS))
             # The core needs nothing beyond Lean's prelude: it is compiled again from the prelude alone.
             plan, files = lean_plan(context, sources, keys, registry, order, audited=order,
-                                    signed=[name for name in order if name in CHECKED], prelude=core_closure, extra=extra)
+                                    signed=[name for name in order if name in checked], prelude=core_closure, extra=extra)
             write_files(work, files)
             # Each Lean step waits for the compiles of the modules it imports (run_graph);
             # `sequence` is the order of a one-at-a-time run, which the receipt keeps.
@@ -5384,14 +5550,14 @@ def main():
                         _require(match, ("missing axiom report", full, output))
                         axioms = [a.strip() for a in match[1].split(",") if a.strip()]
                     _require(set(axioms) <= {"propext", "Quot.sound", "Classical.choice"}, (full, axioms))
-                    _require(name not in SPINE + PURE or not axioms, (full, axioms))
+                    _require(name not in spine + pure or not axioms, (full, axioms))
                     dependencies[full] = axioms
                 records.append({
-                    "module": name, "spine": name in SPINE,
-                    "layer": ("foundation" if name in FOUNDATION else "core" if name in CORE
-                              else "instance" if name in INSTANCES else "application" if name in APPLICATIONS
-                              else "bridge" if name in BRIDGE
-                              else "periphery join" if name in PERIPHERY_JOINS else "inherited"),
+                    "module": name, "spine": name in spine,
+                    "layer": ("foundation" if name in foundation else "core" if name in core
+                              else "instance" if name in instances else "application" if name in applications
+                              else "bridge" if name in bridge
+                              else "periphery join" if name in periphery_joins else "inherited"),
                     "theorems": sum(x["kind"] == "theorem" for x in registry[name]),
                     "declarations": registry[name], "axiom_dependencies": dependencies,
                     "kernel_checked": True,
@@ -5412,8 +5578,8 @@ def main():
             constants, generated = environment_audit(outputs["environment"], core_closure)
             receipt["core_closure_constants"] = constants
             receipt["generated_axiom_dependencies"] = generated
-            constants, generated = (environment_audit(outputs["bridge environment"], BRIDGE)
-                                    if BRIDGE else ({}, {}))
+            constants, generated = (environment_audit(outputs["bridge environment"], bridge)
+                                    if bridge else ({}, {}))
             receipt["bridge_constants"] = constants
             receipt["bridge_generated_axiom_dependencies"] = generated
             receipt["core_compiles_from_prelude"] = True
@@ -5424,6 +5590,10 @@ def main():
                 {"claim": "a run with a common condition is connected under the relational reading", "kernel_checked": True, "counted_as_new_theorem": False},
                 {"claim": "the stepwise reading is connected by a common condition and includes a living event", "kernel_checked": True, "counted_as_new_theorem": False},
             ]
+        tamper_results = run_tamper_tests(graph["tamper_tests"]) if args.with_tampers else []
+        if args.with_tampers:
+            receipt["tampers_checked"] = True
+            receipt["tamper_suites"] = tamper_results
         receipt["source_unchanged_during_check"] = all(
             paths[name].read_bytes() == data for name, data in sources.items())
         _require(receipt["source_unchanged_during_check"], "Source changed; only snapshot checked")
@@ -5440,14 +5610,17 @@ def main():
         raise
     finally:
         publish_receipt(receipt_path, retained, receipt)
-    spine = [r for r in records if r["spine"]]
+    spine_records = [r for r in records if r["spine"]]
     print(json.dumps({
         "status": receipt["status"],
+        "module_discovery": receipt["module_discovery"],
+        "tampers_checked": bool(args.with_tampers),
+        "tamper_suites": [t["suite"] for t in receipt.get("tamper_suites", [])],
         "core_closure": core_closure,
         "core_axioms": sorted({a for r in records if r["layer"] in ("foundation", "core", "instance", "application")
                                for aa in r["axiom_dependencies"].values() for a in aa}),
-        "spine_theorems": {r["module"]: r["theorems"] for r in spine},
-        "spine_declaration_audits": sum(len(r["declarations"]) for r in spine),
+        "spine_theorems": {r["module"]: r["theorems"] for r in spine_records},
+        "spine_declaration_audits": sum(len(r["declarations"]) for r in spine_records),
         "generated_with_axioms": len(receipt.get("generated_axiom_dependencies", {})),
         "bridge_constants": sum(receipt.get("bridge_constants", {}).values()),
         "bridge_generated_with_axioms": len(receipt.get("bridge_generated_axiom_dependencies", {})),
@@ -5466,7 +5639,8 @@ def main():
         "lean": receipt.get("lean_resolution"),
         "receipt": str(receipt_path),
     }))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

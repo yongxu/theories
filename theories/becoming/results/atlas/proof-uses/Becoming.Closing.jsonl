@@ -22,7 +22,7 @@
 {"name": "Becoming.Closing.split", "uses": ["Becoming.couples_before_iff"]}
 {"name": "Becoming.Coupled.append", "uses": ["Becoming.Closing.join_below", "Becoming.Closing.join_from", "Becoming.Naturals.le_of_add_le_add_left", "Becoming.le_dest"]}
 {"name": "Becoming.Coupled.lift", "uses": []}
-{"name": "Becoming.Coupled.of_reach", "uses": ["Becoming.Closing.join_below", "Becoming.Closing.join_from", "Becoming.Coupled.append", "Becoming.Coupled.one", "Becoming.«及».brecOn"]}
+{"name": "Becoming.Coupled.of_reach", "uses": ["Becoming.Closing.join_below", "Becoming.Closing.join_from", "Becoming.Coupled.append", "Becoming.Coupled.one", "Becoming.Kernel.FiniteCounting.Reach.brecOn"]}
 {"name": "Becoming.Coupled.one", "uses": []}
 {"name": "Becoming.ExchangeLaw.carryingRead_nonanticipating", "uses": ["Becoming.carriedGive_congr", "Becoming.carriedGive_congr_strength"]}
 {"name": "Becoming.OnLoop.lift", "uses": ["Becoming.Coupled.lift"]}

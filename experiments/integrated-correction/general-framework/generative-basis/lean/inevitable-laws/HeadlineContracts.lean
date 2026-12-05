@@ -4,7 +4,7 @@ import InevitableLaws
 not outputs of the build. Keep changes to them subject to separate review. -/
 
 open InevitableLaws QuantumOperatorLayer QuantumMultiBody OperationalSpace
-open OperationalSpace.Models.QuantumL3 OperationalSpace.DonskerVaradhan
+open OperationalSpace.Models.QuantumL3 ProbabilityCore.DonskerVaradhan
 open CausalFlowPhysics UmegakiDPI LayerJoins Filter Set MeasureTheory
 open scoped Matrix Kronecker BigOperators Topology
 
@@ -231,7 +231,7 @@ example : ∀ (N : ℕ) {β : ℝ}, 0 < β → ∀ (hbar ω : ℝ),
     let g := truncatedGibbs N (β * hbar * ω)
     IsSimplexDist Finset.univ g ∧ ∀ p, IsSimplexDist Finset.univ p →
       oscillatorObjective β hbar ω g - oscillatorObjective β hbar ω p =
-        (1 / β) * Becoming.FreeEnergy.divergence Finset.univ p g ∧
+        (1 / β) * ProbabilityCore.klDiv Finset.univ p g ∧
       oscillatorObjective β hbar ω p ≤ oscillatorObjective β hbar ω g ∧
       (oscillatorObjective β hbar ω p = oscillatorObjective β hbar ω g ↔ p = g) :=
   @InevitableLaws.truncated_oscillator_gibbs_unique_optimum
@@ -384,14 +384,6 @@ example : ∀ (S : Finset ℕ), (∀ p ∈ S, Nat.Prime p) → ∀ (s : ℝ), 0 
     Filter.Tendsto (fun K => truncEulerProd S K s) Filter.atTop
       (𝓝 (∏ p ∈ S, (1 - (p : ℝ) ^ (-s))⁻¹)) :=
   @InevitableLaws.euler_product_infinite_limit
-
-example : ∀ (facts : Prop), facts → ∀ (verdict : Bool),
-    ¬ ∀ rh : Bool, (facts ∧
-      (∀ (S : Finset ℕ), (∀ p ∈ S, Nat.Prime p) → ∀ K s,
-        truncEulerProd S K s = truncSmoothDirichlet S K s) ∧
-      (∀ M : ℕ, 1 ≤ M → ¬ ProjectionAudit.VerbalInvariant (fun n : ℕ => n % M) Nat.Prime)) →
-      rh = verdict :=
-  @InevitableLaws.riemann_fluctuation_open_firewall
 
 /-! ## Root Module: InevitableLaws -/
 

@@ -16,6 +16,7 @@ if __name__ == "__main__":
         retained_dir=HERE / "pauli-compatibility-checks",
         scope="For qubit X and Z effects with equal visibility η in [0,1], a joint table exists exactly when 2η² ≤ 1.",
         caller_file=Path(__file__),
-        layer="L0-universal",
-        package="BecomingUniversal",
+        layer="L3-operator",
+        package="BecomingOperator",
+        allow_empty_target=True,
     )

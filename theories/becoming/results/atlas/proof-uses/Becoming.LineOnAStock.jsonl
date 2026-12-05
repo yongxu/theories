@@ -64,7 +64,7 @@
 {"name": "Becoming.LineOnAStock.line_or_none", "uses": ["Becoming.gather_listed"]}
 {"name": "Becoming.LineOnAStock.met_of_alike_le", "uses": ["Becoming.LineOnAStock.after_length_lt"]}
 {"name": "Becoming.LineOnAStock.need_in_after", "uses": ["Becoming.LineOnAStock.mem_after_iff"]}
-{"name": "Becoming.LineOnAStock.need_unmet", "uses": ["Becoming.LineOnAStock.course_asItWas", "Becoming.LineOnAStock.generation_mem", "Becoming.LineOnAStock.generations_rise", "Becoming.LineOnAStock.kids_of_grows", "Becoming.LineOnAStock.mem_of_ne_nil", "Becoming.LineOnAStock.met_or_unmet", "Becoming.LineOnAStock.way_while_met", "Becoming.TurningInTime.rising_takes_all", "Becoming.first_of_decided"]}
+{"name": "Becoming.LineOnAStock.need_unmet", "uses": ["Becoming.LineOnAStock.course_asItWas", "Becoming.LineOnAStock.generation_mem", "Becoming.LineOnAStock.generations_rise", "Becoming.LineOnAStock.kids_of_grows", "Becoming.LineOnAStock.mem_of_ne_nil", "Becoming.LineOnAStock.met_or_unmet", "Becoming.LineOnAStock.way_while_met", "Becoming.TurningInTime.rising_takes_all"]}
 {"name": "Becoming.LineOnAStock.needs_after_iff", "uses": ["Becoming.LineOnAStock.mem_after_iff", "Becoming.LineOnAStock.mem_of_ne_nil"]}
 {"name": "Becoming.LineOnAStock.needs_kept", "uses": ["Becoming.LineOnAStock.needs_after_iff"]}
 {"name": "Becoming.LineOnAStock.never_in", "uses": ["Becoming.LineOnAStock.family_eq", "Becoming.LineOnAStock.mem_cond", "Becoming.SelectionTerm.Generations.kept_of_descent"]}

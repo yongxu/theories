@@ -399,7 +399,7 @@
         "Becoming.FreeEnergy.total_pos_of_counts",
         "Becoming.FreeEnergy.weight_zero_of_jointShare_zero"
       ],
-      "sha256": "829be4a72850ec218e919547c2bec124b8d13a78b14a0c34c891a4a0903f16d5"
+      "sha256": "4298106eb6f836ff5c8ef9453b5ea2655e931373aa84943789b0d6a83c76fa89"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConditionalWeights.lean",
@@ -454,13 +454,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "role": "receipt",
-      "sha256": "6fb4ecaba593024c36918e597e15b9130cb532d3bb5d6b8968e6bc3977bfc914",
+      "sha256": "2f598832930b254c9b3b7a89a7782aa58054b33e529781cc914eca53506a9816",
       "declarations": []
     }
   ],

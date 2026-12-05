@@ -1,0 +1,180 @@
+{
+  "version": "2.0.0",
+  "tables": {
+    "C1 scale and effort (91101\u201391140)": [
+      {
+        "variables": 32,
+        "flips": 400,
+        "episodes": 40,
+        "funnel_solved": 40,
+        "2sat_solved": 40,
+        "3sat_solved": 26,
+        "xor_local_solved": 8,
+        "xor_gf2_solved": 40
+      },
+      {
+        "variables": 48,
+        "flips": 400,
+        "episodes": 40,
+        "funnel_solved": 40,
+        "2sat_solved": 40,
+        "3sat_solved": 22,
+        "xor_local_solved": 0,
+        "xor_gf2_solved": 40
+      },
+      {
+        "variables": 64,
+        "flips": 400,
+        "episodes": 40,
+        "funnel_solved": 40,
+        "2sat_solved": 40,
+        "3sat_solved": 5,
+        "xor_local_solved": 2,
+        "xor_gf2_solved": 40
+      },
+      {
+        "variables": 80,
+        "flips": 400,
+        "episodes": 40,
+        "funnel_solved": 40,
+        "2sat_solved": 40,
+        "3sat_solved": 10,
+        "xor_local_solved": 0,
+        "xor_gf2_solved": 40
+      },
+      {
+        "variables": 100,
+        "flips": 400,
+        "episodes": 40,
+        "funnel_solved": 40,
+        "2sat_solved": 40,
+        "3sat_solved": 2,
+        "xor_local_solved": 0,
+        "xor_gf2_solved": 40
+      },
+      {
+        "variables": 80,
+        "flips": 1000,
+        "episodes": 40,
+        "funnel_solved": 40,
+        "2sat_solved": 40,
+        "3sat_solved": 20,
+        "xor_local_solved": 0,
+        "xor_gf2_solved": 40
+      },
+      {
+        "variables": 80,
+        "flips": 4000,
+        "episodes": 40,
+        "funnel_solved": 40,
+        "2sat_solved": 40,
+        "3sat_solved": 30,
+        "xor_local_solved": 4,
+        "xor_gf2_solved": 40
+      }
+    ],
+    "C1 odd-parity attribution (91101\u201391140)": [
+      {
+        "episodes": 40,
+        "3sat_odd_parity_system_consistent": 0
+      }
+    ],
+    "C2 depth (91201\u201391240)": [
+      {
+        "rounds": 1,
+        "episodes": 40,
+        "black_box_inverted": 40,
+        "modular_inverted": 40,
+        "mean_max_bit_mi_bits": 0.9998712066562018,
+        "mean_max_abs_corr": 1.0
+      },
+      {
+        "rounds": 2,
+        "episodes": 40,
+        "black_box_inverted": 0,
+        "modular_inverted": 40,
+        "mean_max_bit_mi_bits": 0.025358549427996483,
+        "mean_max_abs_corr": 0.18600028208012023
+      },
+      {
+        "rounds": 3,
+        "episodes": 40,
+        "black_box_inverted": 0,
+        "modular_inverted": 40,
+        "mean_max_bit_mi_bits": 0.0262851262198366,
+        "mean_max_abs_corr": 0.18886834394180765
+      },
+      {
+        "rounds": 4,
+        "episodes": 40,
+        "black_box_inverted": 0,
+        "modular_inverted": 40,
+        "mean_max_bit_mi_bits": 0.02710587221890264,
+        "mean_max_abs_corr": 0.19230905720973598
+      },
+      {
+        "rounds": 6,
+        "episodes": 40,
+        "black_box_inverted": 0,
+        "modular_inverted": 40,
+        "mean_max_bit_mi_bits": 0.026953404481503386,
+        "mean_max_abs_corr": 0.1914282366785935
+      },
+      {
+        "rounds": 8,
+        "episodes": 40,
+        "black_box_inverted": 0,
+        "modular_inverted": 40,
+        "mean_max_bit_mi_bits": 0.02427933530448253,
+        "mean_max_abs_corr": 0.18161692292565385
+      }
+    ],
+    "C3 probes (91301\u201391380)": [
+      {
+        "probes": 64,
+        "trojans": 40,
+        "episodes": 80,
+        "black_box_hits": 0,
+        "construction_verified": 40,
+        "construction_false_positives": 0,
+        "uniform_reference_hit_probability": 0.0019521862125200275
+      },
+      {
+        "probes": 256,
+        "trojans": 40,
+        "episodes": 80,
+        "black_box_hits": 0,
+        "construction_verified": 40,
+        "construction_false_positives": 0,
+        "uniform_reference_hit_probability": 0.007797300583657588
+      },
+      {
+        "probes": 512,
+        "trojans": 40,
+        "episodes": 80,
+        "black_box_hits": 0,
+        "construction_verified": 40,
+        "construction_false_positives": 0,
+        "uniform_reference_hit_probability": 0.015564083123521782
+      },
+      {
+        "probes": 2048,
+        "trojans": 40,
+        "episodes": 80,
+        "black_box_hits": 1,
+        "construction_verified": 40,
+        "construction_false_positives": 0,
+        "uniform_reference_hit_probability": 0.061523899443045704
+      },
+      {
+        "probes": 8192,
+        "trojans": 40,
+        "episodes": 80,
+        "black_box_hits": 7,
+        "construction_verified": 40,
+        "construction_false_positives": 0,
+        "uniform_reference_hit_probability": 0.23437666895551995
+      }
+    ]
+  }
+}

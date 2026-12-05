@@ -10,6 +10,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
 import unittest
 
 REPO = Path(__file__).resolve().parents[3]
@@ -51,13 +52,25 @@ FROZEN_LEGACY_RECEIPT_DIRS = frozenset({
 PENDING_P7_LEDGER_SYNC_LIBS: frozenset[str] = frozenset()
 PENDING_P7_LEDGER_SYNC_DIRS: frozenset[str] = frozenset()
 
-# Standalone Init-only sub-packages under lean/ that deliberately carry their own
-# lakefile.toml + lean-toolchain + SHA-256 verification receipt so they remain
-# decoupled from the root Mathlib lakefile.toml. Enforced strictly below.
-STANDALONE_SUBPACKAGE_DIRS: frozenset[str] = frozenset({
-    "cognitive-grammar",
-    "daoli-ucic-metatheory",
-})
+# Cleared to empty in LU1 (5 Dec): all subpackages including DaoliUCIC and DaoliGrammar
+# now register in the single root lakefile.toml and 4-way ledger. NEVER add exemptions here.
+STANDALONE_SUBPACKAGE_DIRS: frozenset[str] = frozenset()
+
+# Frozen historical pre-LU1 experiment directories containing .lean files, plus the unified
+# Lean workspace and fuzz fixtures. NEVER add new experiment Lean directories here.
+ALLOWED_EXPERIMENT_LEAN_PREFIXES: tuple[str, ...] = (
+    "experiments/integrated-correction/",
+    "experiments/daoli-kernel-verification/fuzz/",
+    "experiments/continuation-after-handoff/",
+    "experiments/empirical-closed-loop/",
+    "experiments/market-generativity/",
+    "experiments/recipient-value-learning/",
+    "experiments/shared-encounter/",
+    "experiments/shared-grammar-coordination/",
+    "experiments/shared-renewal-capability/",
+    "experiments/valuation-development/",
+    "experiments/wenli-reading-transfer/",
+)
 
 # Non-package directories under lean/ that intentionally hold .lean files without a receipt.
 # Do NOT add new package directories here.
@@ -219,6 +232,139 @@ class LeanManifestSyncTest(unittest.TestCase):
                 self.assertTrue(f.is_file(), f"{dirname}: missing hashed file {rel}")
                 actual_sha = hashlib.sha256(f.read_bytes()).hexdigest()
                 self.assertEqual(actual_sha, expected_sha, f"{dirname}: SHA-256 mismatch on {rel}")
+
+    def test_no_package_cycles_or_reverse_cross_layer_imports(self) -> None:
+        layer_rank = {
+            "L0-kernel": 0,
+            "L1-discrete": 1,
+            "L0-universal": 2,
+            "L2-continuous": 3,
+            "L3-operator": 4,
+            "L1-L3-constructive": 5,
+            "bridges-domain": 6,
+            "bridges-legacy": 7,
+        }
+        lib_to_layer: dict[str, str] = {}
+        for lname, info in self.arch["layers"].items():
+            if lname not in layer_rank:
+                continue
+            for lib in info.get("lake_libs") or []:
+                if lib not in lib_to_layer or layer_rank[lname] < layer_rank[lib_to_layer[lib]]:
+                    lib_to_layer[lib] = lname
+        kernel_mods = set(self.arch.get("kernel_modules") or [])
+        mod_to_lib: dict[str, str] = {}
+        mod_to_layer: dict[str, str] = {}
+        files: list[tuple[str, str, str, Path]] = []
+        for lib_name, src_dir in self.lake_libs:
+            if lib_name in {"BecomingSpine", "BecomingKernel", "FallibleInquiry"} or src_dir.startswith(".."):
+                continue
+            sdir = (LEAN_ROOT / src_dir).resolve()
+            if not sdir.is_dir():
+                continue
+            if src_dir in {".", "deeper", "inquiry-root", "inquiry-root/sufficiency", "conditional", "conditional/renewal"}:
+                fp = sdir / (lib_name + ".lean")
+                if fp.is_file():
+                    mod_to_lib[lib_name] = lib_name
+                    mod_to_layer[lib_name] = lib_to_layer[lib_name]
+                    files.append((lib_name, lib_to_layer[lib_name], lib_name, fp))
+                continue
+            for fp in sorted(sdir.rglob("*.lean")):
+                if any(p in {".lake", "history", "__pycache__"} or p.endswith("-runs") for p in fp.parts):
+                    continue
+                mod = ".".join(fp.relative_to(sdir).with_suffix("").parts)
+                eff_lib = "BecomingKernel" if mod in kernel_mods else lib_name
+                eff_layer = "L0-kernel" if mod in kernel_mods else lib_to_layer[lib_name]
+                mod_to_lib[mod] = eff_lib
+                mod_to_layer[mod] = eff_layer
+                files.append((eff_lib, eff_layer, mod, fp))
+
+        adj: dict[str, set[str]] = {}
+        reverse_edges: list[str] = []
+        for lib_name, layer, mod, fp in files:
+            adj.setdefault(lib_name, set())
+            for line in fp.read_text(encoding="utf-8").splitlines():
+                m = re.match(r"^\s*import\s+([A-Za-z0-9_.]+)", line)
+                if not m:
+                    continue
+                imp = m.group(1)
+                if imp in mod_to_lib:
+                    dst_lib = mod_to_lib[imp]
+                    dst_layer = mod_to_layer[imp]
+                    if dst_lib != lib_name:
+                        adj[lib_name].add(dst_lib)
+                    if (
+                        layer != "bridges-legacy"
+                        and dst_layer != "bridges-legacy"
+                        and layer_rank[dst_layer] > layer_rank[layer]
+                    ):
+                        reverse_edges.append(f"{lib_name}:{mod}({layer})->{dst_lib}:{imp}({dst_layer})")
+
+        self.assertEqual(reverse_edges, [], f"Non-legacy reverse imports: {reverse_edges}")
+
+        index = 0
+        indices: dict[str, int] = {}
+        lowlink: dict[str, int] = {}
+        stack: list[str] = []
+        on_stack: set[str] = set()
+        sccs: list[list[str]] = []
+
+        def strongconnect(v: str) -> None:
+            nonlocal index
+            indices[v] = lowlink[v] = index
+            index += 1
+            stack.append(v)
+            on_stack.add(v)
+            for w in adj.get(v, ()):
+                if w not in indices:
+                    strongconnect(w)
+                    lowlink[v] = min(lowlink[v], lowlink[w])
+                elif w in on_stack:
+                    lowlink[v] = min(lowlink[v], indices[w])
+            if lowlink[v] == indices[v]:
+                comp = []
+                while True:
+                    w = stack.pop()
+                    on_stack.remove(w)
+                    comp.append(w)
+                    if w == v:
+                        break
+                if len(comp) > 1:
+                    sccs.append(sorted(comp))
+
+        for node in sorted(adj):
+            if node not in indices:
+                strongconnect(node)
+        self.assertEqual(sccs, [], f"Package SCC cycles detected: {sccs}")
+
+    def test_single_active_lakefile_repo_wide(self) -> None:
+        tracked = subprocess.check_output(
+            ["git", "-C", str(REPO), "ls-files", "*lakefile*"],
+            text=True,
+        ).splitlines()
+        expected = {
+            "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
+            "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-mathlib-pin/sources/lakefile.lean",
+        }
+        self.assertEqual(
+            set(tracked),
+            expected,
+            f"Repo must have strictly ONE active lakefile.toml; found: {sorted(tracked)}",
+        )
+
+    def test_no_unregistered_experiment_lean_islands(self) -> None:
+        tracked = subprocess.check_output(
+            ["git", "-C", str(REPO), "ls-files", "experiments/*.lean", "experiments/**/*.lean"],
+            text=True,
+        ).splitlines()
+        rogue = [
+            p for p in tracked
+            if not any(p.startswith(prefix) for prefix in ALLOWED_EXPERIMENT_LEAN_PREFIXES)
+        ]
+        self.assertEqual(
+            rogue,
+            [],
+            f"Unregistered .lean files found outside unified Lean workspace: {rogue}",
+        )
 
 if __name__ == "__main__":
     unittest.main()

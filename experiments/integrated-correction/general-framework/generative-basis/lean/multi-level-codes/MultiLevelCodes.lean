@@ -11,4 +11,8 @@ import MultiLevelCodes.Dynamics
    understanding vs. memorization, iterated learning bottleneck, reflective symbol refinement)
 3. `MultiLevelCodes.Dynamics` (`L2`, Mathlib quantitative rate, logarithmic bit separation,
    and continuous Crawford–Sobel (1982) strategic communication ceiling)
+
+## Scope & Limitations (Rule 2 Admission Card)
+- **Scope:** Formalizes multi-level code separation, compositional generalization vs. memorization under iterated-learning bottlenecks (`Core`, `Learning`), and continuous Crawford–Sobel interval partition ceilings with probed sender thresholds (`Dynamics`).
+- **Limitations / What Is Not Proved:** Does not establish empirical sample-complexity bounds for finite neural architectures beyond the explicit iterated-learning and quadratic-loss Crawford–Sobel models (Rule 2), nor derive communicative honesty norms from channel capacity alone (Firewall 2).
 -/

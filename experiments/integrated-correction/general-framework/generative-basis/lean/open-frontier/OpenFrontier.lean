@@ -21,4 +21,8 @@ plus the cross-track `OpenFrontier.Synthesis` bridge covering every open questio
 - `OpenFrontier.InfiniteDimAndRecovery` (`OF5`, L2 standard Lean axioms),
 - `OpenFrontier.AsymmetricZhige` (`OF6`, L2 standard Lean axioms),
 - `OpenFrontier.Synthesis` (cross-track `PT1` × `OF5`, `OF2` L1 ↔ L2, & unified `OF1`–`OF6` witness).
+
+## Scope & Limitations (Rule 2 Admission Card)
+- **Scope:** Formalizes concern morphogenesis (`ConcernMorphogenesis`), evolving certificates and hysteretic asynchronous small-gain (`EvolvingCertificatesCore`, `EvolvingCertificates`), drift-deflated anytime Ville supermartingales (`NonMarkovRobustness`), basin selection under Firewall 2 (`BasinSelectionFirewall`), infinite-dimensional Petz recovery (`InfiniteDimAndRecovery`), and asymmetric `zhige` power horizons (`AsymmetricZhige`).
+- **Limitations / What Is Not Proved:** Each frontier result holds strictly under its stated drift-radius, Lipschitz/contraction, or Markov/non-Markov model hypotheses; finite passing prefixes never establish eternal premise satisfaction (Rule 2), and dynamical basin separation never entails normative preference rankings (Firewall 2).
 -/

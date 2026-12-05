@@ -133,7 +133,7 @@ Even when both pre-upgrade `(k1, k2)` and post-upgrade `(k1', k2')` satisfy stri
 theorem naive_async_cyclic_small_gain_breach
     {k1 k2 k1' k2' : ℝ}
     (hk1 : 0 ≤ k1) (hk2 : 0 ≤ k2) (hk1' : 0 ≤ k1') (hk2' : 0 ≤ k2')
-    (hPre : k1 * k2 < 1) (_hPost : k1' * k2' < 1) :
+    (hPre : k1 * k2 < 1) :
     ((1 ≤ k1' * k2 ∨ 1 ≤ k1 * k2') →
       ((¬ (k1' * k2 < 1) ∧
         0 ≤ 1 * (k1' ^ 2 * (1 : ℝ) ^ 2 - (1 : ℝ) ^ 2) +
@@ -208,7 +208,7 @@ theorem naive_async_cyclic_small_gain_breach_witness
      smallGainStorage (gainComp (1 / 2)) (gainComp 2) (1 / 2) 2 (4, 0) = 16) := by
   have hBreach := (naive_async_cyclic_small_gain_breach (k1 := 1 / 2) (k2 := 3 / 2)
     (k1' := 3 / 2) (k2' := 1 / 2) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num)).2 hx₀ zero_lt_one (smallGainWeight₂_pos (3 / 2) (3 / 2)) R
+    (by norm_num)).2 hx₀ zero_lt_one (smallGainWeight₂_pos (3 / 2) (3 / 2)) R
   obtain ⟨⟨k, hReach, hGt⟩, _⟩ := hBreach.1 (by norm_num)
   have hBnd := asynchronous_boundary_step
   exact ⟨⟨by norm_num, by norm_num⟩,

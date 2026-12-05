@@ -1,6 +1,3 @@
-{"name": "Becoming.Iteration.iter_iff_gfp", "uses": ["Becoming.Iteration.iter_iff_gfp_of_bounded"]}
-{"name": "Becoming.Iteration.iter_iff_gfp_iff_bounded", "uses": ["Becoming.Iteration.iter_iff_gfp_of_bounded", "Becoming.Iteration.iter_largest"]}
-{"name": "Becoming.Iteration.iter_iff_gfp_of_bounded", "uses": ["Becoming.Iteration.iter_largest"]}
 {"name": "Becoming.closure_iff_reach_within", "uses": ["Becoming.closure_of_reach", "Becoming.reach_within_pred_length"]}
 {"name": "Becoming.closure_of_reach", "uses": ["Becoming.«所闭之传递»", "Becoming.«所闭之自反»", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.held_iff_iter", "uses": ["Becoming.Iteration.iter_iff_gfp", "Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure", "Becoming.region_mono"]}
@@ -13,23 +10,6 @@
 {"name": "Becoming.«一之共应当且仅当一应遍»", "uses": []}
 {"name": "Becoming.«传递则承闭»", "uses": []}
 {"name": "Becoming.«依读而应则共应»", "uses": []}
-{"name": "Becoming.«共应之例».EachNotCommon.each", "uses": []}
-{"name": "Becoming.«共应之例».EachNotCommon.none", "uses": ["Becoming.«一之共应当且仅当一应遍»"]}
-{"name": "Becoming.«共应之例».NotCovering.fixed", "uses": []}
-{"name": "Becoming.«共应之例».NotCovering.none", "uses": []}
-{"name": "Becoming.«共应之例».NotOne.common", "uses": []}
-{"name": "Becoming.«共应之例».NotOne.differ", "uses": []}
-{"name": "Becoming.«共应之例».NotReflexive.held_each", "uses": []}
-{"name": "Becoming.«共应之例».NotReflexive.none", "uses": []}
-{"name": "Becoming.«共应之例».NotReflexive.trans", "uses": []}
-{"name": "Becoming.«共应之例».NotTransitive.held_each", "uses": []}
-{"name": "Becoming.«共应之例».NotTransitive.none", "uses": []}
-{"name": "Becoming.«共应之例».NotTransitive.refl", "uses": []}
-{"name": "Becoming.«共应之例».NotTransitive.symm", "uses": []}
-{"name": "Becoming.«共应之例».OneCarrier.fixed", "uses": []}
-{"name": "Becoming.«共应之例».OneCarrier.none", "uses": []}
-{"name": "Becoming.«共应之例».PairsNotCommon.none", "uses": ["Becoming.«一之共应当且仅当一应遍»"]}
-{"name": "Becoming.«共应之例».PairsNotCommon.pairs", "uses": []}
 {"name": "Becoming.«共应之细»", "uses": []}
 {"name": "Becoming.«共应当且仅当所闭之承遍»", "uses": ["Becoming.«所闭之承在内»", "Becoming.«所闭之承闭»", "Becoming.«闭在内则在所闭之承»"]}
 {"name": "Becoming.«应际同行当且仅当同读同应»", "uses": ["Becoming.«同行之逐点»"]}

@@ -1,6 +1,6 @@
 # 第一优先级突破：必然长出来的结构与分层之下的本质统一（`CognitiveSubstrate`）
 
-> **实编与零公理核验（`AGENTS.md` Rule 1）：** 已在独立 `Init`-only Lean 4（`v4.30.0-rc2`）包 [`lean/CognitiveSubstrate.lean`](lean/CognitiveSubstrate.lean) 中完成全部形式化证明，并经 [`verify_cognitive_substrate.py`](lean/verify_cognitive_substrate.py) 独立进程 `Lean.collectAxioms` 验真，收据存放在 [`lean/cognitive-substrate-verification.json`](lean/cognitive-substrate-verification.json)：**`status: PASS`**，**`240` 条声明**，**`82` 条定理**，**`28/28` 旗舰定理命中**，**`0` 公理（全包 `[]`，零 `propext`、零 `Classical.choice`、零 `Quot.sound`）**，**`3/3` 对抗篡改测试拒绝**。
+> **实编与零公理核验（`AGENTS.md` Rule 1）：** 已在独立 `Init`-only Lean 4（`v4.30.0-rc2`）包 [`../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean) 中完成全部形式化证明，并经 [`verify_cognitive_substrate.py`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py) 独立进程 `Lean.collectAxioms` 验真，收据存放在 [`../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json)：**`status: PASS`**，**`240` 条声明**，**`82` 条定理**，**`28/28` 旗舰定理命中**，**`0` 公理（全包 `[]`，零 `propext`、零 `Classical.choice`、零 `Quot.sound`）**，**`3/3` 对抗篡改测试拒绝**。
 
 ---
 
@@ -10,7 +10,7 @@
 
 **第一优先级突破直接挖穿了这五层的共同地基：**
 
-[`CognitiveSubstrate/ValueBase.lean`](lean/CognitiveSubstrate/ValueBase.lean) 只定义了 **一个 `8` 字段的极小零公理基底 `ValueBase V`**（`zero`、`combine`、`le` 及 `le_refl`/`le_trans`/`zero_combine`/`combine_zero`/`combine_mono`），仓里横跨各层的六种核心代数对象全都是这 **同一个** `ValueBase` 的实例：
+[`CognitiveSubstrate/ValueBase.lean`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Substrate.lean) 只定义了 **一个 `8` 字段的极小零公理基底 `ValueBase V`**（`zero`、`combine`、`le` 及 `le_refl`/`le_trans`/`zero_combine`/`combine_zero`/`combine_mono`），仓里横跨各层的六种核心代数对象全都是这 **同一个** `ValueBase` 的实例：
 1. `boolAndBase : ValueBase Bool`（$\mathcal{A}_0$ 关系逻辑与不可分辨性）
 2. `natAddBase : ValueBase Nat`（$\mathcal{A}_1$ 可加资源耗散）
 3. `natEqBase : ValueBase Nat`（$\mathcal{A}_1$ 精确守恒平衡）
@@ -22,7 +22,7 @@
 
 ## 二、四条必然相变劈裂定理（为什么系统“不得不”分层？）
 
-[`CognitiveSubstrate/PhaseSplits.lean`](lean/CognitiveSubstrate/PhaseSplits.lean) 从 `ValueBase V` 直接用 `0` 公理证明：**分层不是我们手写出来的，而是数学公理互相冲突时必然发生的四次结构劈裂**：
+[`CognitiveSubstrate/PhaseSplits.lean`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/PhaseSplits.lean) 从 `ValueBase V` 直接用 `0` 公理证明：**分层不是我们手写出来的，而是数学公理互相冲突时必然发生的四次结构劈裂**：
 
 1. **相变劈裂 1 · 可复制（幂等 `Idempotent`）与可抵消资源（右可消 `RightCancellative`）不可兼得：**
    - **`idempotent_and_cancellative_collapses_preorder`**：任何同时满足幂等（$a \oplus a = a$）与右消去（$a \oplus c \le b \oplus c \to a \le b$）的 `ValueBase`，**必然坍塌为全平庸预序 `∀ a b, M.le a b`**（仅 4 行构造性证明！）。
@@ -40,7 +40,7 @@
 
 ## 三、一套统一组合子代数同时管住所有层（`UniversalCombinators.lean`）
 
-[`CognitiveSubstrate/UniversalCombinators.lean`](lean/CognitiveSubstrate/UniversalCombinators.lean) 在任意 `ValueBase V` 上**只写一遍**核心组合子：
+[`CognitiveSubstrate/UniversalCombinators.lean`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/UniversalCombinators.lean) 在任意 `ValueBase V` 上**只写一遍**核心组合子：
 - 度量与非扩张：`VQuasiDist`、`VDPI`（`vdpi_id`, `vdpi_comp`, `vdpi_iter`）
 - 凝聚与不动点：`VClosed`、`VReach`、`VGfp`（`vclosed_along_reach`, `vgfp_greatest`, `vgfp_fixed`）
 - 广义储耗守恒：`VStorage`（`vstorage_neutral_sublevel_closed`, `vstorage_neutral_gfp`, `vstoragePair`）

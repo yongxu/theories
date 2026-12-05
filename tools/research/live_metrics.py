@@ -1,30 +1,37 @@
 #!/usr/bin/env python3
 """Single-source live metrics for repository fronts and architecture diagrams.
 
-Reads live verified receipts, manifests, atlas entries, and runtime sources directly
-(pure Python stdlib, zero bytecode imports, deterministic output) so front-door
-templates ({{lean:...}}, {{periphery:...}}, {{runtime:...}}, {{atlas:...}}) and
-architecture_map.py never drift on hand-typed counts.
+Reads verified receipts, manifests, runtime sources, records, papers and tests
+for navigation templates, the wisdom IR and architecture diagrams.
 """
 from __future__ import annotations
 
 import ast
+from collections import Counter
 import json
 from pathlib import Path
 import re
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from tools.research import tests_page
+
+PAPERS = 'papers/CATALOG.json'
+RECORDS = 'theories/becoming/results/records'
+WISDOMS_DIR = 'theories/becoming/results/wisdom/wisdoms'
 BECOMING_RECEIPT = 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json'
 PERIPHERY_MANIFEST = 'experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json'
 ATLAS_DYNAMICS = 'theories/becoming/results/atlas/entries/dynamics.json'
 ATLAS_CORRESPONDENCES = 'theories/becoming/results/atlas/entries/correspondences.json'
 ATLAS_BINDINGS = 'theories/becoming/results/atlas/entries/bindings.json'
 ATLAS_SITUATIONS = 'theories/becoming/results/atlas/entries/situations.json'
-RUNTIME_DIR = 'experiments/guarded-alignment-runtime'
-RUNTIME_PROPOSAL = f'{RUNTIME_DIR}/guarded_alignment/proposal_audit.py'
-RUNTIME_EXAMPLES = f'{RUNTIME_DIR}/guarded_alignment/examples.py'
-RUNTIME_TESTS_DIR = f'{RUNTIME_DIR}/tests'
+RUNTIME_DIR = 'daoli'
+RUNTIME_PROPOSAL = f'{RUNTIME_DIR}/proposal_audit.py'
+RUNTIME_EXAMPLES = f'{RUNTIME_DIR}/examples.py'
+RUNTIME_TESTS_DIR = 'experiments/guarded-alignment-runtime/tests'
 
 
 def _fmt(n: int) -> str:
@@ -186,19 +193,63 @@ def atlas_metrics(root: Path = ROOT) -> dict[str, str]:
 
 
 def record_metrics(root: Path = ROOT) -> dict[str, str]:
-    rec_dir = root / 'theories/becoming/results/records'
+    rec_dir = root / RECORDS
     if not rec_dir.is_dir():
         raise ValueError('missing records directory')
-    total = 0
-    checked = 0
-    for p in sorted(rec_dir.glob('*.json')):
-        r = json.loads(p.read_text(encoding='utf-8'))
-        total += 1
-        if r.get('status') == 'recorded-checked':
-            checked += 1
+    counts = Counter(json.loads(path.read_bytes())['status'] for path in rec_dir.glob('*.json'))
     return {
-        'registered': str(total),
-        'checked': str(checked),
+        'registered': str(sum(counts.values())),
+        'checked': str(counts['recorded-checked']),
+        'reviewed_scoped': str(counts['reviewed-scoped']),
+        'open': str(counts['open']),
+        'superseded': str(counts['superseded']),
+        'withdrawn': str(counts['withdrawn']),
+        'completed': str(counts['recorded-checked'] + counts['reviewed-scoped']),
+    }
+
+
+def papers_metrics(root: Path = ROOT) -> dict[str, str]:
+    papers = json.loads((root / PAPERS).read_bytes())['papers']
+    langs = Counter(p['language'] for p in papers)
+    return {
+        'total': str(len(papers)),
+        'on_main': str(sum(p['status'] == 'on_main' for p in papers)),
+        'en': str(langs['en']),
+        'zh': str(langs['zh']),
+        'bilingual': str(langs['en+zh']),
+        'manuscripts': str(sum(len(p['manuscripts']) for p in papers)),
+    }
+
+
+def tests_metrics(root: Path = ROOT) -> dict[str, str]:
+    rows = json.loads((root / tests_page.DATA).read_bytes())['tests']
+    counts = Counter(row['outcome'] for row in rows if row['thesis'].strip())
+    total = sum(counts.values())
+    unrun = sum(counts[k] for k in tests_page.NEVER_RAN)
+    ran = total - unrun
+    other = ran - sum(counts[k] for k in ('passed', 'failed', 'mixed'))
+    return {'total': str(total), 'ran': str(ran), 'unrun': str(unrun), 'other': str(other),
+            'all_rows': str(len(rows)), **{k: str(counts[k]) for k in tests_page.CLASS_KEYS}}
+
+
+def wisdom_metrics(root: Path = ROOT) -> dict[str, str]:
+    wdir = root / WISDOMS_DIR
+    if not wdir.is_dir():
+        raise ValueError(f'missing wisdoms directory: {WISDOMS_DIR}')
+    counts = Counter()
+    total = 0
+    for path in sorted(wdir.glob('*.json')):
+        data = json.loads(path.read_bytes())
+        total += 1
+        reg = data.get('register')
+        if isinstance(reg, str):
+            counts[reg] += 1
+    return {
+        'total': str(total),
+        'formal': str(counts['formal']),
+        'empirical': str(counts['empirical']),
+        'normative': str(counts['normative']),
+        'translation': str(counts['translation']),
     }
 
 
@@ -212,7 +263,13 @@ def input_paths(root: Path = ROOT) -> list[Path]:
         root / ATLAS_SITUATIONS,
         root / RUNTIME_PROPOSAL,
         root / RUNTIME_EXAMPLES,
+        root / PAPERS,
+        root / tests_page.DATA,
+        *sorted((root / RECORDS).glob('*.json')),
     ]
+    wd = root / WISDOMS_DIR
+    if wd.is_dir():
+        paths.extend(sorted(wd.glob('*.json')))
     td = root / RUNTIME_TESTS_DIR
     if td.is_dir():
         paths.extend(sorted(td.glob('test_*.py')))
@@ -224,6 +281,10 @@ PROVIDERS = {
     'periphery': periphery_metrics,
     'runtime': runtime_metrics,
     'atlas': atlas_metrics,
+    'records': record_metrics,
+    'papers': papers_metrics,
+    'tests': tests_metrics,
+    'wisdom': wisdom_metrics,
 }
 
 
@@ -231,19 +292,50 @@ def metric(kind: str, key: str, root: Path = ROOT) -> str:
     if kind not in PROVIDERS:
         raise ValueError(f'unknown live metric group: {kind}')
     table = PROVIDERS[kind](root)
+    return _lookup(kind, key, table)
+
+
+def _lookup(kind, key, table):
     if key not in table:
         raise ValueError(f'unknown {kind} metric key: {key} (known: {", ".join(sorted(table))})')
     return table[key]
 
 
 def snapshot(root: Path = ROOT) -> dict[str, dict[str, str]]:
-    return {
-        'lean': lean_metrics(root),
-        'periphery': periphery_metrics(root),
-        'runtime': runtime_metrics(root),
-        'atlas': atlas_metrics(root),
-        'records': record_metrics(root),
-    }
+    return {kind: provider(root) for kind, provider in PROVIDERS.items()}
+
+
+FIELD = re.compile(r'\{\{([a-z]+):([a-z0-9_-]+)\}\}')
+
+
+def template_renderer(root: Path = ROOT, *, strict: bool = False):
+    """Read each referenced provider once per render, including multi-field documents."""
+    tables = {}
+
+    def fill(match):
+        kind, key = match.groups()
+        if kind not in PROVIDERS:
+            if strict:
+                raise ValueError(f'unknown live metric group: {kind}')
+            return match.group()
+        if kind not in tables:
+            tables[kind] = PROVIDERS[kind](root)
+        if not strict and key not in tables[kind]:
+            return match.group()
+        return _lookup(kind, key, tables[kind])
+
+    def render(text):
+        filled = FIELD.sub(fill, text)
+        if strict and '{{' in filled:
+            raise ValueError('malformed live metric field: {{' + filled.split('{{', 1)[1][:60])
+        return filled
+
+    return render
+
+
+def fill_templates(text: str, root: Path = ROOT, *, strict: bool = False) -> str:
+    """Fill known live fields. Strict mode rejects unknown and malformed fields."""
+    return template_renderer(root, strict=strict)(text)
 
 
 if __name__ == '__main__':

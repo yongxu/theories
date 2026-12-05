@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T11:59:44+00:00",
+  "reviewed_at_utc": "2026-12-05T03:45:00+00:00",
   "statement": {
     "en": "Over a scale whose addition has four-term interchange, parts that each keep their own storage inequality across a joint step pool into one dissipative part, so every law of one part holds of the network; stock balance and stock fall along a course are cases of its trace law.",
     "zh": "在加法具四项互换的标度上，各自在联合一步中保持其储存不等式的诸部分，汇成一个耗散部分，故单一部分的每条律皆对此网成立；沿进程的存量平衡与存量下降，是其沿进程之律的例。"
@@ -235,16 +235,14 @@
         "Becoming.Kernel.DissipativeOpen.coupledPair",
         "Becoming.Kernel.DissipativeOpen.coupledPair_le",
         "Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant",
-        "Becoming.Kernel.DissipativeOpen.cyclic_pair_nonvacuous_witness",
         "Becoming.Kernel.DissipativeOpen.natEqScale",
         "Becoming.Kernel.DissipativeOpen.natWeight",
         "Becoming.Kernel.DissipativeOpen.neutral_pair_invariant",
         "Becoming.Kernel.DissipativeOpen.pairNetwork",
-        "Becoming.Kernel.DissipativeOpen.ring_network_witness",
         "Becoming.Kernel.DissipativeOpen.weightedCoupledPair",
         "Becoming.Kernel.DissipativeOpen.weighted_cyclic_pair_dissipative_invariant"
       ],
-      "sha256": "c7172beb5950b3f8fe05df7537f3c8e7a8f6ddf38f66c2e897d48237e37df25e"
+      "sha256": "1fec9d5814bb72a5406cfd12bcb63dd6cac72adbae7f65c219d00b715c50b376"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Stock.lean",
@@ -259,7 +257,7 @@
         "Becoming.Stock.trace_balance",
         "Becoming.Stock.trace_falls"
       ],
-      "sha256": "37efefc4afdd4ea21c31e60422ea63a4e8d74ce58e28bba1743512f1842bfa2c"
+      "sha256": "17f9e85bfb7ad02fde57270d9459843230621211df085b5a2ba38b302ded162b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean",
@@ -272,13 +270,13 @@
         "Becoming.Viability.iterMap",
         "Becoming.Viability.natOrderedScale"
       ],
-      "sha256": "1811fb7d6930627c57a1b4bd5d6c3fc0f03d820e2f7ef1f7f73afdc3d4b6a411"
+      "sha256": "25b4153efb4fff45c3ad40e6fdf018c14c0da1843f4962c23e012502e307c8bf"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a"
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean",
@@ -296,7 +294,7 @@
         "OperationalSpace.Willems.realScale",
         "OperationalSpace.Willems.realScale_interchange"
       ],
-      "sha256": "f86d07c21541fc33bd8a40e6fa7648c5beb2495d9a98c477a6ba06e561955c01"
+      "sha256": "81ba0e6d3d4d8d11cdd2c7d441eb5a828ef2ada0b06c34862d27fac4d9eb0608"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/RealScale.lean",
@@ -311,7 +309,16 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "a01e195e8490db7dada3a0114a84f380254b37fba8f5fe6bf658d0db82805d4f"
+      "sha256": "0651945b9efd9cfc754e084edd1fc41438f01af11ecb4f65744f07479dc81bb5"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DissipativeOpenWitnesses.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Kernel.DissipativeOpen.cyclic_pair_nonvacuous_witness",
+        "Becoming.Kernel.DissipativeOpen.ring_network_witness"
+      ],
+      "sha256": "cca4a686a048135cd5aeb1a4013b40383af8aec016270e88ee553ddba44e8f08"
     }
   ],
   "proof_bindings": [
@@ -349,6 +356,13 @@
       "sha256_pointer": "/source_sha256/OperationalSpace.RealScale",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DissipativeOpenWitnesses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.DissipativeOpenWitnesses",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
@@ -359,6 +373,9 @@
     {
       "en": "29 November 2026, second round of row KJ. Declarations added, no statement changed: the neutrality law now names the kernel's neutral_pair_invariant, and a new law states that Willems' real-valued components and cyclic networks are cases of this network, each of its bounds a call of a kernel law (WillemsDissipative.lean). The three real ordered scales (Willems.realScale, StochasticDissipativity.realOrderedScale and OperationalSpace.Base's literal) are now one, OperationalSpace.realOrderedScale in RealScale.lean, with one right-cancellation proof.",
       "zh": "2026年11月29日，KJ 行第二轮。增列声明，陈述不变：中性律今列核心的 neutral_pair_invariant；新增一律，言 Willems 的实值部分与环形网是此网的情形，其每一界皆为对核心律的调用（WillemsDissipative.lean）。三个实数有序标度（Willems.realScale、StochasticDissipativity.realOrderedScale 与 OperationalSpace.Base 中的字面量）今为一个，即 RealScale.lean 中的 OperationalSpace.realOrderedScale，右消去只证一次。"
+    },
+    {
+      "en": "2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: added 1 split/target Lean module binding(s), and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts."
     }
   ]
 }

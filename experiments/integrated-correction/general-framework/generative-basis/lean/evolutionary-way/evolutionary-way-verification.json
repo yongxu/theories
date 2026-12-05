@@ -5,13 +5,13 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261203T192603.701032Z",
+  "utc": "20261204T080951.939155Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "modules": {
     "EvolutionaryWayCore": {
       "file": "evolutionary-way/EvolutionaryWayCore.lean",
-      "sha256": "17f8b67ee41e5c29ee837c8c64d56e9bac722fd7499ce77400dc8c5a75c47a50",
+      "sha256": "e1547ff34d2039f358df561e48acebcdc84ff3652308a3e93ce8c19529f87f14",
       "axiom_policy": "zero-axiom-authored (verified transitive import roots subset of {Becoming, ConstructiveSynthesis, GenerativeCore, Init, InquirySufficiency, RelationalRenewal, Std}; zero Mathlib/QuantumOperatorLayer/UniversalKernel/GenerativeViability; 8 pinned .mk.injEq [propext] helpers verified by structural Expr)",
       "header_imports": [
         "Becoming.Boundaries",
@@ -26,7 +26,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 1265,
+      "transitive_import_count": 825,
       "total_env_constants": 299,
       "public_theorem_count": 28,
       "authored_theorem_count": 34,
@@ -49,7 +49,7 @@
         "EvolutionaryWay.det_orbit_shift": [],
         "EvolutionaryWay.diverse_keystone_survives_changing_shocks_vs_monoculture": [],
         "EvolutionaryWay.evolutionary_firewall1_finite_calm_never_certifies": [],
-        "EvolutionaryWay.evolutionary_firewall2_conscience_selection_never_entails_transcendent_universality": [],
+        "EvolutionaryWay.evolutionary_firewall2_selection_never_entails_unrestricted": [],
         "EvolutionaryWay.evolutionary_screening_paramIndep_of_uncoupled_stranger": [],
         "EvolutionaryWay.evolutionary_way_core_master_theorem": [],
         "EvolutionaryWay.evolved_conscience_internalizes_long_horizon_viability": [],
@@ -273,7 +273,7 @@
         "Mathlib.Tactic.Ring",
         "OperationalSpace.Base"
       ],
-      "transitive_import_count": 5606,
+      "transitive_import_count": 5607,
       "total_env_constants": 25,
       "public_theorem_count": 11,
       "authored_theorem_count": 11,

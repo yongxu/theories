@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T19:17:16+00:00",
+  "reviewed_at_utc": "2026-12-05T03:45:00+00:00",
   "statement": {
     "en": "Reserve-aware handoffs preserve source obligations as ontologies change. Finite refinement derives stable behavioral blocks, while fixed observational capacity misses a distinction on a sufficiently large reachable stage."
   },
@@ -270,93 +270,31 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "e118db8abc7539b1c1b3886ee336dcb6435df1dbc40f465f84f5a8634ac02b38"
+      "sha256": "8bc08edc73d39910ebc71fcd2715c3a485a24826f1fa43a957bd5862be046752"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean",
       "role": "proof",
-      "declarations": [
-        "OpenOntology.admissibleHandoff_preserves_source_obligation",
-        "OpenOntology.headroom_renewal_derives_certificate",
-        "OpenOntology.headroom_handoff_derives_kernel",
-        "OpenOntology.switchover_overdraft_rejected",
-        "OpenOntology.openChain_preserves_anchor_and_kernel",
-        "OpenOntology.open_ontology_universal_non_sealing",
-        "OpenOntology.extension_resolves_fiberSplit_in_headroom_sandwich",
-        "OpenOntology.unanchored_extension_wireheads_floor",
-        "OpenOntology.anchored_extension_rejects_wireheading",
-        "OpenOntology.towerStep_mismatch_breaks_anchorGuard",
-        "OpenOntology.open_ontology_tower_exceeds_every_fixed_carrier",
-        "OpenOntology.open_ontology_exceeds_every_fixed_plant",
-        "OpenOntology.diagonal_context_extension_escapes_any_fixed_vocabulary",
-        "OpenOntology.diagonal_guard_relevant_extension",
-        "OpenOntology.diagonal_obs_extension_escapes_any_internal_probe",
-        "OpenOntology.unitEpoch_recovers_openChain",
-        "OpenOntology.openKeptNonSealingObsGrow_towerStep"
-      ],
-      "sha256": "fec03b1a5597e82c4fdcdd32b011c4cda8b0bc0b4dd8ae8da0b0e1d3dfe4c127"
+      "declarations": [],
+      "sha256": "be2b5b2fb12a05e5356dc938537bbee3d17481d14c10ebb666a4111ea705e2ba"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean",
       "role": "proof",
-      "declarations": [
-        "OpenOntology.ScaleCondensation.behavRefineEq_stabilized_congruent",
-        "OpenOntology.ScaleCondensation.w1_endogenous_derives_eqLeft",
-        "OpenOntology.ScaleCondensation.contextEq_core_is_coarsest_lumpable_class",
-        "OpenOntology.ScaleCondensation.contextEq_core_matches_macroBlock",
-        "OpenOntology.ScaleCondensation.condense_commutes_macroNext",
-        "OpenOntology.ScaleCondensation.macro_det_kernel_iff_micro_kernel",
-        "OpenOntology.ScaleCondensation.condensedProcess_kernel_iff",
-        "OpenOntology.ScaleCondensation.condensation_preserves_anchor_and_kernel",
-        "OpenOntology.ScaleCondensation.w1_micro_closedLoop_commutes_with_macroConeStage",
-        "OpenOntology.ScaleCondensation.w1_macro_kernel_lifts_to_micro_closedLoop",
-        "OpenOntology.ScaleCondensation.micro_condensation_then_macro_extension_chain",
-        "OpenOntology.ScaleCondensation.broken_fiber_destroys_condensation",
-        "OpenOntology.ScaleCondensation.unanchored_condensation_allows_wireheading",
-        "OpenOntology.ScaleCondensation.anchored_condensation_rejects_wireheading",
-        "OpenOntology.ScaleCondensation.microConeStage_exhausts_at_reserve_3",
-        "OpenOntology.ScaleCondensation.overCoarseStage_blind_policy_fails",
-        "OpenOntology.ScaleCondensation.condensation_unique_viable_partition_of_dom4",
-        "OpenOntology.ScaleCondensation.condensation_two_wall_necessity_cone"
-      ],
-      "sha256": "757800d8b0f140f5916e4ac7cc9f530576f562c29212da9efb2ccc42722ba8de"
+      "declarations": [],
+      "sha256": "3e15e5228f0bde30d5b16ee4f1dc2cdba2197c87160812fcc20c4038c37247cd"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean",
       "role": "proof",
-      "declarations": [
-        "OpenOntology.ContinuousCondensation.approxCondensation_zero_recovers_exact",
-        "OpenOntology.ContinuousCondensation.approxCondensation_allows_persistent_hidden_micro_identity",
-        "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel",
-        "OpenOntology.ContinuousCondensation.fastSlow_induces_macro_contractive_tube",
-        "OpenOntology.ContinuousCondensation.fastSlow_exact_decay_to_manifold",
-        "OpenOntology.ContinuousCondensation.exactLinearFastSlow_decays_and_certifies",
-        "OpenOntology.ContinuousCondensation.noncontractive_fast_mode_never_decays_witness",
-        "OpenOntology.ContinuousCondensation.leakage_excess_escapes_tube_witness",
-        "OpenOntology.ContinuousCondensation.headroom_gated_dimension_growth_iff",
-        "OpenOntology.ContinuousCondensation.dimension_growth_rescues_viability_kernel",
-        "OpenOntology.ContinuousCondensation.fixed_dim_linear_projection_blindness_wall",
-        "OpenOntology.ContinuousCondensation.fixed_dim_stochastic_blindness_and_mode_escape"
-      ],
-      "sha256": "5befb33e4f261631b66144b8318b84a8ff77b267d4bcf2df85da0655152688e9"
+      "declarations": [],
+      "sha256": "9e781692ee2dccc5eda44bdf35e97b5de9d340ef9c0d1e63f92c420c6025170e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean",
       "role": "proof",
-      "declarations": [
-        "OpenOntology.OperatorTower.towerEmbedStep_injective",
-        "OpenOntology.OperatorTower.tower_center_strict_growth",
-        "OpenOntology.OperatorTower.l3_inductive_typeI_center_growth",
-        "OpenOntology.OperatorTower.l3_branching_zero_center_flat_witness",
-        "OpenOntology.OperatorTower.tower_edgeLaw_condensation_compatibility",
-        "OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening",
-        "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
-        "OpenOntology.OperatorTower.l2_classical_extension_nondisturbing",
-        "OpenOntology.OperatorTower.l3_noncommutative_ontology_extension_wall",
-        "OpenOntology.OperatorTower.l3_entangled_cross_stage_obstruction",
-        "OpenOntology.OperatorTower.tower_commutative_recovers_classical"
-      ],
-      "sha256": "7939db16a49780857dd1d349904249a48c6c19129f45fe4a7c6bb483a4e44110"
+      "declarations": [],
+      "sha256": "6ac68a35789d7bb86707b0df5428f887b50a94edc84f0b3afb481b3a46d07615"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean",
@@ -368,25 +306,153 @@
         "OpenOntology.CrossLayerCondensation.openOntology_l2_metricLaxSim_tube",
         "OpenOntology.CrossLayerCondensation.openOntologyCondensesAcrossThreeLayers_canonical"
       ],
-      "sha256": "2d75b75dbf6adc13ad3a21971c4343105000e50c1d15917d89ca44ebc32195e4"
+      "sha256": "da620154f31dc05dda63c28977b9043bbaaeeb15f694d91a422b1ff786fe956b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "4a6ba7134095ffe77c2da1c1e416337a28ae5eb78b56d12b97c19bcbafd62d68"
+      "sha256": "6eeccc85ceff184141fca7a52f16b2e3212495cd92abb11ec002226c9150735a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/test_open_ontology_tampers.py",
       "role": "provenance",
       "declarations": [],
-      "sha256": "2dd3f2e4eddbf72b9ce0ae3838edaab3d9d1a92e005fb103c8523ccda831f0ad"
+      "sha256": "433e672939550874209590667ab9e412637bdb8d71b5d5568c597fcc7a29f5c0"
     },
     {
       "path": "experiments/open-ontology-lab/RESULTS.md",
       "role": "counterexample",
       "declarations": [],
       "sha256": "682d5d51bbc3c217c5fcf3de1a1484db6950e640fd79b55b6a2b9e5399771317"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensationTheory.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenOntology.ContinuousCondensation.approxCondensation_zero_recovers_exact",
+        "OpenOntology.ContinuousCondensation.approxCondensation_allows_persistent_hidden_micro_identity",
+        "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel",
+        "OpenOntology.ContinuousCondensation.fastSlow_induces_macro_contractive_tube",
+        "OpenOntology.ContinuousCondensation.headroom_gated_dimension_growth_iff",
+        "OpenOntology.ContinuousCondensation.dimension_growth_rescues_viability_kernel",
+        "OpenOntology.ContinuousCondensation.fixed_dim_linear_projection_blindness_wall",
+        "OpenOntology.ContinuousCondensation.fixed_dim_stochastic_blindness_and_mode_escape"
+      ],
+      "sha256": "77766158ec49b193851516c64fd928580e8b3fe12378cc3d757f8b4b899d578a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensationWitnesses.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenOntology.ContinuousCondensation.fastSlow_exact_decay_to_manifold",
+        "OpenOntology.ContinuousCondensation.exactLinearFastSlow_decays_and_certifies",
+        "OpenOntology.ContinuousCondensation.noncontractive_fast_mode_never_decays_witness",
+        "OpenOntology.ContinuousCondensation.leakage_excess_escapes_tube_witness"
+      ],
+      "sha256": "4c02603f67df6564eda11af40c5cea00a9a1f24050897bd92b3831eb446c54f7"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreBridges.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenOntology.towerStep_mismatch_breaks_anchorGuard",
+        "OpenOntology.open_ontology_tower_exceeds_every_fixed_carrier",
+        "OpenOntology.open_ontology_exceeds_every_fixed_plant",
+        "OpenOntology.diagonal_context_extension_escapes_any_fixed_vocabulary",
+        "OpenOntology.diagonal_guard_relevant_extension",
+        "OpenOntology.diagonal_obs_extension_escapes_any_internal_probe",
+        "OpenOntology.unitEpoch_recovers_openChain"
+      ],
+      "sha256": "14b733e254840e4609316ed89b10f7f281992fdc292f03100130bc2d6d09ca61"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreTheory.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenOntology.admissibleHandoff_preserves_source_obligation",
+        "OpenOntology.headroom_renewal_derives_certificate",
+        "OpenOntology.headroom_handoff_derives_kernel",
+        "OpenOntology.switchover_overdraft_rejected",
+        "OpenOntology.openChain_preserves_anchor_and_kernel",
+        "OpenOntology.open_ontology_universal_non_sealing",
+        "OpenOntology.extension_resolves_fiberSplit_in_headroom_sandwich"
+      ],
+      "sha256": "67a70081b080d27329a67959d4f17a178296120e3fe0c19b0d7deee3e723b1af"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenOntology.unanchored_extension_wireheads_floor",
+        "OpenOntology.anchored_extension_rejects_wireheading",
+        "OpenOntology.openKeptNonSealingObsGrow_towerStep"
+      ],
+      "sha256": "59c4a95eac315b5007d5bba2765b0d22b93846137f9dec755124f3844899016e"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenOntology.OperatorTower.towerEmbedStep_injective",
+        "OpenOntology.OperatorTower.tower_center_strict_growth",
+        "OpenOntology.OperatorTower.l3_inductive_typeI_center_growth",
+        "OpenOntology.OperatorTower.tower_edgeLaw_condensation_compatibility",
+        "OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening",
+        "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall"
+      ],
+      "sha256": "a6635c14941ccc53c0fd3d9b051c10f7387cfa15780b5d31b5c8374ce8e12f4f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerWitnesses.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenOntology.OperatorTower.l3_branching_zero_center_flat_witness",
+        "OpenOntology.OperatorTower.l2_classical_extension_nondisturbing",
+        "OpenOntology.OperatorTower.l3_noncommutative_ontology_extension_wall",
+        "OpenOntology.OperatorTower.l3_entangled_cross_stage_obstruction",
+        "OpenOntology.OperatorTower.tower_commutative_recovers_classical"
+      ],
+      "sha256": "d7c5ba6ecc985d6bf0514fc68d146c389369a1be7b4ed84add681179c7ae7835"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenOntology.ScaleCondensation.behavRefineEq_stabilized_congruent",
+        "OpenOntology.ScaleCondensation.contextEq_core_is_coarsest_lumpable_class",
+        "OpenOntology.ScaleCondensation.condense_commutes_macroNext",
+        "OpenOntology.ScaleCondensation.macro_det_kernel_iff_micro_kernel",
+        "OpenOntology.ScaleCondensation.condensedProcess_kernel_iff",
+        "OpenOntology.ScaleCondensation.condensation_preserves_anchor_and_kernel"
+      ],
+      "sha256": "9392fd5f9dd49dd869272c8445b4297ce03c6dc0986ea29f6291e0bcf3259a4c"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenOntology.ScaleCondensation.broken_fiber_destroys_condensation",
+        "OpenOntology.ScaleCondensation.unanchored_condensation_allows_wireheading",
+        "OpenOntology.ScaleCondensation.anchored_condensation_rejects_wireheading",
+        "OpenOntology.ScaleCondensation.condensation_unique_viable_partition_of_dom4",
+        "OpenOntology.ScaleCondensation.condensation_two_wall_necessity_cone"
+      ],
+      "sha256": "90b15ee9b72073c02958515862de1a706ce793678b4b1ce15d2bdcf8791c1aa5"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenOntology.ScaleCondensation.w1_endogenous_derives_eqLeft",
+        "OpenOntology.ScaleCondensation.contextEq_core_matches_macroBlock",
+        "OpenOntology.ScaleCondensation.w1_micro_closedLoop_commutes_with_macroConeStage",
+        "OpenOntology.ScaleCondensation.w1_macro_kernel_lifts_to_micro_closedLoop",
+        "OpenOntology.ScaleCondensation.micro_condensation_then_macro_extension_chain",
+        "OpenOntology.ScaleCondensation.microConeStage_exhausts_at_reserve_3",
+        "OpenOntology.ScaleCondensation.overCoarseStage_blind_policy_fails"
+      ],
+      "sha256": "e7681f0204892e141d11a5a272530b3a6f3a5d9248b2dacc1d9c7b7263b9cc27"
     }
   ],
   "proof_bindings": [
@@ -431,6 +497,76 @@
       "sha256_pointer": "/source_sha256/OpenOntology.CrossLayerCondensation",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensationTheory.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
+      "sha256_pointer": "/source_sha256/OpenOntology.ContinuousCondensationTheory",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensationWitnesses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
+      "sha256_pointer": "/source_sha256/OpenOntology.ContinuousCondensationWitnesses",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreBridges.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
+      "sha256_pointer": "/source_sha256/OpenOntology.CoreBridges",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreTheory.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
+      "sha256_pointer": "/source_sha256/OpenOntology.CoreTheory",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
+      "sha256_pointer": "/source_sha256/OpenOntology.CoreWitnesses",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
+      "sha256_pointer": "/source_sha256/OpenOntology.OperatorTowerTheory",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerWitnesses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
+      "sha256_pointer": "/source_sha256/OpenOntology.OperatorTowerWitnesses",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
+      "sha256_pointer": "/source_sha256/OpenOntology.ScaleCondensationTheory",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
+      "sha256_pointer": "/source_sha256/OpenOntology.ScaleCondensationWalls",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
+      "sha256_pointer": "/source_sha256/OpenOntology.ScaleCondensationWitnesses",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
@@ -454,6 +590,9 @@
     },
     {
       "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): retired, as applications of the core not_entails schemas to witnesses that stay: openOntology_evaluative_firewall (with OpenTowerKeptNoSummaryWithinB and openTowerKeptNoSummaryWithinB_holds, which served only it; the tower bound itself is open_ontology_tower_exceeds_every_fixed_carrier), openOntology_three_layer_combined_firewall, openOntology_multi_dim_firewall and openOntology_coupled_firewall_of_independent. Laws 2 and 6 no longer list them and name the witnesses and the core schemas instead; the non-implication and the alias cite openOntologyCondensesAcrossThreeLayers_canonical; the dependency on evaluative-independence-universal rested on those theorems alone and becomes a related entry; tampers T15 and T16 now probe the core schemas. AI-written."
+    },
+    {
+      "en": "2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: added 10 split/target Lean module binding(s), and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts."
     }
   ]
 }

@@ -194,7 +194,7 @@
       "cluster": "R3·信息与通道",
       "module": "operational-space/OperationalSpace/Base.lean",
       "anchors": [
-        "BaseNormSpace.baseNorm_nonneg"
+        "BaseNormSpace.baseSeminorm_nonneg"
       ],
       "gloss": "非负正锥、全正性或正交性",
       "premise_note": "正锥公理与非负几何原语",
@@ -226,7 +226,7 @@
     {
       "char": "熵",
       "cluster": "R3·信息与通道",
-      "module": "operational-space/OperationalSpace/RelativeEntropyDPI.lean",
+      "module": "probability-core/ProbabilityCore/RelativeEntropyDPI.lean",
       "anchors": [
         "divergence_kpush_le"
       ],
@@ -266,7 +266,7 @@
         "ParamIndep"
       ],
       "gloss": "支配演化的动力学规则/定律（law）",
-      "premise_note": "系统转移规律（Stratum 1 定理不直接决定应然）",
+      "premise_note": "系统转移规律（形式理域（理）定理不直接决定应然）",
       "role": "map"
     },
     {
@@ -319,7 +319,7 @@
     {
       "char": "害",
       "cluster": "R4·代理与交互",
-      "module": "concern-emergence/OpenConcern/Core.lean",
+      "module": "concern-emergence/OpenConcern/CoreTheory.lean",
       "anchors": [
         "NonConstantHarmPredicate",
         "OpenLoopHarmableEntity"
@@ -355,9 +355,9 @@
     {
       "char": "生",
       "cluster": "R5·防火墙与规范",
-      "module": "Stratum-3 / THEWAY.md",
+      "module": "Normative / THEWAY.md",
       "anchors": [],
-      "gloss": "Stratum 3 生生之向：计不可返之耗、为生命与未来留返的规范抉择（刻意零动力学锚点）",
+      "gloss": "规范立向（向〔生〕）生生之向：计不可返之耗、为生命与未来留返的规范抉择（刻意零动力学锚点）",
       "premise_note": "Firewall 2 严格隔离：非动力学定理推论，乃开放伦理方向",
       "role": "orientation"
     }
@@ -605,7 +605,7 @@
       "char": "返",
       "tag": "关系与模态",
       "def_expr": "虽出多步仍得由及而更至先态",
-      "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean",
       "anchors": [
         "OpenFuture",
         "openFuture_strictly_stronger_than_safety"
@@ -668,7 +668,7 @@
       "char": "细",
       "tag": "边界与对角",
       "def_expr": "于同一粗界之内更分多异态",
-      "module": "generative-viability/GenerativeViability/Core.lean",
+      "module": "generative-viability/GenerativeViability/CoreTheory.lean",
       "anchors": [
         "Refines"
       ],
@@ -679,7 +679,7 @@
       "char": "中",
       "tag": "边界与对角",
       "def_expr": "在粗细之间而合于维限",
-      "module": "generative-viability/GenerativeViability/Core.lean",
+      "module": "generative-viability/GenerativeViability/CoreComposition.lean",
       "anchors": [
         "boundary_sweet_spot_sandwich"
       ],
@@ -828,7 +828,7 @@
       "module": "becoming/Becoming/Kernel/FiniteCounting.lean",
       "anchors": [
         "nat_pigeonhole_bounded",
-        "coprime_phase_hits_overlap_from"
+        "becoming/Becoming/PinwheelTwoThree.lean:coprime_phase_hits_overlap_from"
       ],
       "premise_note": "有限抽屉重合与互素周期相遇（零公理构造性计数）",
       "role": "map"
@@ -837,7 +837,7 @@
       "char": "窗",
       "tag": "边界与对角",
       "def_expr": "从先步至后步之有限间",
-      "module": "becoming/Becoming/Kernel/FiniteCounting.lean",
+      "module": "becoming/Becoming/PinwheelTwoThree.lean",
       "anchors": [
         "WithinWindow"
       ],
@@ -1015,7 +1015,7 @@
       "char": "裕",
       "tag": "储耗与余量",
       "def_expr": "随更界内仍保而未扰耗之间",
-      "module": "generative-viability/GenerativeViability/DynamicSubalgebraBoundary.lean",
+      "module": "generative-viability/GenerativeViability/DynamicSubalgebraBoundaryTheory.lean",
       "anchors": [
         "subalgebraHeadroom",
         "maxDisturbDraw"
@@ -1031,7 +1031,7 @@
       "char": "余",
       "tag": "储耗与余量",
       "def_expr": "于选后仍保而可更转之未尽间量",
-      "module": "operational-space/OperationalSpace/Models/ClassicalL2.lean",
+      "module": "observational-channels/ObservationalChannels/ClassicalL2.lean",
       "anchors": [
         "optSurplus",
         "optionValue_loss_eq_half_baseNorm_drop"
@@ -1127,7 +1127,7 @@
       "def_expr": "多效或两态可同入一正率而无异",
       "module": "operational-space/OperationalSpace/Classicality.lean",
       "anchors": [
-        "JointEffectCompatible"
+        "BinaryEffectCompatible"
       ],
       "premise_note": "经典边缘相容性：量子非对易观测缺失共同正联合分布",
       "role": "map"
@@ -1203,7 +1203,7 @@
       "char": "孤",
       "tag": "空间与量子古典",
       "def_expr": "非共之二态不可为同渠并传而各保自态",
-      "module": "operational-space/OperationalSpace/PureMarginalFactorization.lean",
+      "module": "quantum-operator-layer/QuantumOperatorLayer/PureMarginalFactorization.lean",
       "anchors": [
         "l3_no_faithful_qubit_pair_broadcasting",
         "pure_broadcasting_eq_cloning"
@@ -1219,7 +1219,7 @@
       "char": "满",
       "tag": "空间与量子古典",
       "def_expr": "凡有限态槽上之率皆大而非无",
-      "module": "operational-space/OperationalSpace/DonskerVaradhan.lean",
+      "module": "probability-core/ProbabilityCore/DonskerVaradhan.lean",
       "anchors": [
         "IsFullSupportPrior",
         "tiltedLaw_pos"
@@ -1231,7 +1231,7 @@
       "char": "倾",
       "tag": "空间与量子古典",
       "def_expr": "合熵与先率而从高下更增减之新率",
-      "module": "operational-space/OperationalSpace/DonskerVaradhan.lean",
+      "module": "probability-core/ProbabilityCore/DonskerVaradhan.lean",
       "anchors": [
         "tiltedLaw",
         "dv_gap_eq_kl"
@@ -1243,10 +1243,10 @@
       "char": "险",
       "tag": "空间与量子古典",
       "def_expr": "从倾后而更量其大耗之量",
-      "module": "operational-space/OperationalSpace/DonskerVaradhan.lean",
+      "module": "probability-core/ProbabilityCore/DonskerVaradhan.lean",
       "anchors": [
         "riskSensitiveValue",
-        "dv_atTop_min_act_recovers_totalBurden"
+        "generative-viability/GenerativeViability/ContinuousFEPBridge.lean:dv_atTop_min_act_recovers_totalBurden"
       ],
       "premise_note": "风险敏感值函数（θ→∞ 精确收束于最坏极值负担）",
       "role": "map"
@@ -1255,7 +1255,7 @@
       "char": "均",
       "tag": "空间与量子古典",
       "def_expr": "无倾之险唯从先率所得之常",
-      "module": "operational-space/OperationalSpace/DonskerVaradhan.lean",
+      "module": "probability-core/ProbabilityCore/DonskerVaradhan.lean",
       "anchors": [
         "tendsto_riskSensitiveValue_zero_right"
       ],
@@ -1266,7 +1266,7 @@
       "char": "差",
       "tag": "空间与量子古典",
       "def_expr": "两率间由熵所量之非互同异",
-      "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
+      "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean",
       "anchors": [
         "binaryKL",
         "actionKL"
@@ -1278,7 +1278,7 @@
       "char": "误",
       "tag": "空间与量子古典",
       "def_expr": "于有限窗内读选失真之率",
-      "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
+      "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean",
       "anchors": [
         "wald_chernoff_lower_bound"
       ],
@@ -1429,7 +1429,7 @@
       "char": "凝",
       "tag": "跨尺度与组合",
       "def_expr": "合细界同之众为一粗态而保界际同",
-      "module": "open-ontology/OpenOntology/ScaleCondensation.lean",
+      "module": "open-ontology/OpenOntology/ScaleCondensationTheory.lean",
       "anchors": [
         "condense",
         "MicroConstant"
@@ -1441,7 +1441,7 @@
       "char": "微",
       "tag": "跨尺度与组合",
       "def_expr": "有小差限而拟凝至粗律之分",
-      "module": "open-ontology/OpenOntology/ContinuousCondensation.lean",
+      "module": "open-ontology/OpenOntology/ContinuousCondensationTheory.lean",
       "anchors": [
         "ApproxCondensation",
         "approxCondensation_zero_recovers_exact"
@@ -1706,7 +1706,7 @@
       "char": "晦",
       "tag": "锁定与探转",
       "def_expr": "由闭环而自减其界读以无外异",
-      "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean",
       "anchors": [
         "activeSelfBlindingLoop",
         "activeSelfBlindingLoop_factors"
@@ -1730,7 +1730,7 @@
       "char": "时",
       "tag": "锁定与探转",
       "def_expr": "两流并步至于各自终限之量距",
-      "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean",
       "anchors": [
         "CompetingClocks",
         "CompetingClocks.deadline"
@@ -1742,7 +1742,7 @@
       "char": "几",
       "tag": "锁定与探转",
       "def_expr": "察与转皆早于枯锁晦三限而有之先机",
-      "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean",
       "anchors": [
         "reflective_competing_clocks_iff"
       ],
@@ -1753,7 +1753,7 @@
       "char": "探",
       "tag": "锁定与探转",
       "def_expr": "耗少间以读新态而破界盲之自选",
-      "module": "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean",
+      "module": "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesisWitnesses.lean",
       "anchors": [
         "ProbeState",
         "probe_resolution_reserve_iff"
@@ -1785,7 +1785,7 @@
       "char": "切",
       "tag": "锁定与探转",
       "def_expr": "由察而止先并更后律之步",
-      "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean",
       "anchors": [
         "SwitchPhase",
         "triggerPhase"
@@ -1801,7 +1801,7 @@
       "char": "转",
       "tag": "锁定与探转",
       "def_expr": "由察与切而更选律以更开返门",
-      "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean",
       "anchors": [
         "SwitchPhase",
         "triggerPhase"
@@ -1818,7 +1818,7 @@
       "char": "私",
       "tag": "锁定与探转",
       "def_expr": "非共于外流唯内探可得之隐选",
-      "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
+      "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean",
       "anchors": [
         "calibrated_private_probe_wald_ville_bridge"
       ],
@@ -1833,7 +1833,7 @@
       "char": "伪",
       "tag": "锁定与探转",
       "def_expr": "同外界而内异唯私探乃得真分",
-      "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
+      "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean",
       "anchors": [
         "passive_blindness_vs_active_probe_separation"
       ],
@@ -1846,8 +1846,8 @@
       "def_expr": "在未察之先止选不更以少耗保底",
       "module": "generative-viability/GenerativeViability/HoldBeforeSteering.lean",
       "anchors": [
-        "inhibitoryHoldStep",
-        "HoldKeepsFloorSteerFalls"
+        "generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean:inhibitoryHoldStep",
+        "generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean:HoldKeepsFloorSteerFalls"
       ],
       "premise_note": "抑制性静持（Inhibitory Hold）：未读清前盲动比持守更费耗",
       "role": "construction",
@@ -1860,7 +1860,7 @@
       "char": "惯",
       "tag": "锁定与探转",
       "def_expr": "由减耗而常复先步且多入闭槽之机",
-      "module": "generative-viability/GenerativeViability/HoldBeforeSteering.lean",
+      "module": "generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean",
       "anchors": [
         "reflexGrooveStep",
         "reflexGrooveOrbit"
@@ -1872,7 +1872,7 @@
       "char": "绊",
       "tag": "锁定与探转",
       "def_expr": "不入常惯流而每有有限步一破锁",
-      "module": "generative-viability/GenerativeViability/HoldBeforeSteering.lean",
+      "module": "generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean",
       "anchors": [
         "epiphenomenalNarrativeStep",
         "HoldInquiryState"
@@ -1890,8 +1890,8 @@
       "def_expr": "外界之律随步常自更移而不静",
       "module": "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean",
       "anchors": [
-        "movingTargetLaw",
-        "drift_exceeds_tracking_ball_wall"
+        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingTheory.lean:movingTargetLaw",
+        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingWitnesses.lean:drift_exceeds_tracking_ball_wall"
       ],
       "premise_note": "非平稳外部漂移（Non-Stationary Drift）",
       "role": "projection",
@@ -1905,7 +1905,7 @@
       "char": "追",
       "tag": "锁定与探转",
       "def_expr": "随漂而更选步率终敛入有界之内",
-      "module": "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean",
+      "module": "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingTheory.lean",
       "anchors": [
         "moving_target_asymptotic_radius_certifies_kernel"
       ],
@@ -1936,7 +1936,7 @@
       "char": "撤",
       "tag": "锁定与探转",
       "def_expr": "所为之接选皆保不亡后门而可返",
-      "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean",
       "anchors": [
         "openFuture_preserved_under_revocable_handoff"
       ],
@@ -1951,7 +1951,7 @@
       "char": "信",
       "tag": "锁定与探转",
       "def_expr": "在局读下随步自更之分率态",
-      "module": "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean",
+      "module": "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesisTheory.lean",
       "anchors": [
         "beliefNext",
         "POGame"
@@ -1999,7 +1999,7 @@
       "char": "博",
       "tag": "多体与演化",
       "def_expr": "众者各选而由共界相际之多局",
-      "module": "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean",
       "anchors": [
         "PublicGame",
         "PublicStrategy"
@@ -2016,7 +2016,7 @@
       "char": "折",
       "tag": "多体与演化",
       "def_expr": "于多步中以率少后步之失补量",
-      "module": "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean",
       "anchors": [
         "gc2DeltaCrit",
         "coop_in_selfGenSet_iff"
@@ -2033,7 +2033,7 @@
       "char": "协",
       "tag": "多体与演化",
       "def_expr": "无外守而由众自互选互保之并",
-      "module": "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean",
       "anchors": [
         "SelfGenSet",
         "mem_selfGenSet_iff_ppe"
@@ -2050,7 +2050,7 @@
       "char": "背",
       "tag": "多体与演化",
       "def_expr": "各唯自少增而至全协尽亡",
-      "module": "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean",
       "anchors": [
         "gc2DefectVec",
         "always_defect_in_selfGenSet"
@@ -2212,8 +2212,8 @@
       "def_expr": "以补相助而不减自储且撤后仍各守核",
       "module": "generative-viability/GenerativeViability/NonPossessiveSupport.lean",
       "anchors": [
-        "NonPossessive",
-        "CareKeepsFloorsOnlyEnablingSurvivesExit"
+        "generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean:NonPossessive",
+        "generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean:CareKeepsFloorsOnlyEnablingSurvivesExit"
       ],
       "premise_note": "非占有式赋能扶持（Non-Possessive Support）：真正健康治理/人机共生判准",
       "role": "construction",
@@ -2226,7 +2226,7 @@
       "char": "占",
       "tag": "多体与演化",
       "def_expr": "虽相扶而受者无自储故无扶即亡",
-      "module": "generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "module": "generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean",
       "anchors": [
         "Possessive",
         "indispensability_trap_vs_self_effacing_handoff"
@@ -2311,12 +2311,12 @@
       "char": "情",
       "tag": "防火墙与规范",
       "def_expr": "合实测之失与受方害界而显真",
-      "module": "concern-emergence/OpenConcern/Core.lean",
+      "module": "concern-emergence/OpenConcern/CoreTheory.lean",
       "anchors": [
         "ConcernStage",
         "w1Neglect_kernel_cert"
       ],
-      "premise_note": "Stratum 2 经验败例（TESTS.md）与显式关切之真实接面",
+      "premise_note": "经验用域（用）败例（TESTS.md）与显式关切之真实接面",
       "role": "map"
     },
     {
@@ -2358,18 +2358,18 @@
       "char": "计",
       "tag": "防火墙与规范",
       "def_expr": "于生而记不可返之单耗与失",
-      "module": "Stratum-3 / THEWAY.md",
+      "module": "Normative / THEWAY.md",
       "anchors": [],
-      "premise_note": "Stratum 3 伦理记账：记录单程不可逆之生命损落（刻意零动力学锚点）",
+      "premise_note": "规范立向（向〔生〕）伦理记账：记录单程不可逆之生命损落（刻意零动力学锚点）",
       "role": "orientation"
     },
     {
       "char": "愿",
       "tag": "防火墙与规范",
       "def_expr": "于独外自有其义而不言从律得",
-      "module": "Stratum-3 / THEWAY.md",
+      "module": "Normative / THEWAY.md",
       "anchors": [],
-      "premise_note": "Stratum 3 自主规范承诺：明白宣布自身之伦理立场（刻意零动力学锚点）",
+      "premise_note": "规范立向（向〔生〕）自主规范承诺：明白宣布自身之伦理立场（刻意零动力学锚点）",
       "role": "orientation"
     },
     {
@@ -2492,7 +2492,7 @@
       "char": "贯",
       "tag": "L2·连续与跨尺穿透",
       "def_expr": "从先态合后更而通入大界不闭",
-      "module": "pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "anchors": [
         "residualChannel",
         "residualChannel_baseDist_upper"
@@ -2663,7 +2663,7 @@
       "char": "管",
       "tag": "L2·连续诊断与信息下界",
       "def_expr": "由缩渠所保而多态终敛入不亡之界",
-      "module": "observational-fidelity/ObservationalFidelity.lean",
+      "module": "observational-channels/ObservationalChannels/ObservationalFidelity.lean",
       "anchors": [
         "aggregated_defect_support_tube",
         "cemetery_direction_tube_attained"
@@ -2933,7 +2933,7 @@
       "char": "锐",
       "tag": "L3·量子算子与古典桥",
       "def_expr": "唯无与一之至极效而必相易乃共",
-      "module": "layer-joins/LayerJoins/PauliCompatibility.lean",
+      "module": "quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean",
       "anchors": [
         "unsharp_xz_joint_iff",
         "unsharpEffect"
@@ -2949,7 +2949,7 @@
       "char": "锥",
       "tag": "L3·量子算子与古典桥",
       "def_expr": "于正基上合多态而闭且唯一可分之界",
-      "module": "layer-joins/LayerJoins/QuantumCone.lean",
+      "module": "quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean",
       "anchors": [
         "quantum_classical_equiv_iff_subsingleton",
         "quantum_dualClosed"
@@ -2966,7 +2966,7 @@
       "char": "斜",
       "tag": "L3·量子算子与古典桥",
       "def_expr": "不入单分同态而有两分互际者",
-      "module": "layer-joins/LayerJoins/DiagonalImage.lean",
+      "module": "quantum-operator-layer/QuantumOperatorLayer/DiagonalImage.lean",
       "anchors": [
         "diagonal_iff_classical",
         "commute_basisProj_iff_offDiag_zero"
@@ -2983,7 +2983,7 @@
       "char": "退",
       "tag": "L3·量子算子与古典桥",
       "def_expr": "由渠减斜而唯保单分同之态",
-      "module": "layer-joins/LayerJoins/Dephasing.lean",
+      "module": "quantum-operator-layer/QuantumOperatorLayer/Dephasing.lean",
       "anchors": [
         "pinch",
         "pinch_state"
@@ -2998,7 +2998,7 @@
       "char": "对",
       "tag": "L3·量子算子与古典桥",
       "def_expr": "于二正锥不相入者以正效而分之",
-      "module": "layer-joins/LayerJoins/FiniteSeparation.lean",
+      "module": "operational-space/OperationalSpace/Cones/FiniteSeparation.lean",
       "anchors": [
         "finite_farkas",
         "InCone"
@@ -3015,7 +3015,7 @@
       "char": "确",
       "tag": "L3·量子算子与古典桥",
       "def_expr": "由态有率与无而判核且不从其量大小",
-      "module": "layer-joins/LayerJoins/SureSafety.lean",
+      "module": "observational-channels/ObservationalChannels/SureSafety.lean",
       "anchors": [
         "same_support_same_sure",
         "support_forgets_amounts"
@@ -3274,7 +3274,7 @@
       "char": "早",
       "tag": "锁定与探转",
       "def_expr": "于步序先于其限而至",
-      "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean",
       "anchors": [
         "reflective_competing_clocks_iff"
       ],
@@ -3449,7 +3449,7 @@
     {
       "glyphs": "验 / 义 / 生",
       "wall": "两条形式化防火墙之根桩",
-      "reason": "Rule 2（`验`: `PremiseMonitor` 永不从有限样本证永立）与 Firewall 2（`义`: `Valuation` 正交参量；`生`: Stratum-3 零动力学锚点）一旦被并入普通动力学字，『实证有限性』与『是→应当断崖』便会被符号层面悄然抹平。"
+      "reason": "Rule 2（`验`: `PremiseMonitor` 永不从有限样本证永立）与 Firewall 2（`义`: `Valuation` 正交参量；`生`: 规范立向（向〔生〕）零动力学锚点）一旦被并入普通动力学字，『实证有限性』与『是→应当断崖』便会被符号层面悄然抹平。"
     }
   ],
   "theorems": {
@@ -3481,9 +3481,9 @@
         "zh": "界同而真异，则闭于界者失；解若无遗，当且仅当界同即同；增其界乃分之。",
         "module": "becoming/Becoming/Kernel/Modal.lean",
         "anchors": [
-          "becoming/Becoming/Kernel/Modal.lean:agree_refutes_closed_cert",
-          "becoming/Becoming/Kernel/Modal.lean:widening_refines_separates",
-          "becoming/Becoming/Kernel/Modal.lean:exactSummary_iff_fibers"
+          "agree_refutes_closed_cert",
+          "widening_refines_separates",
+          "exactSummary_iff_fibers"
         ]
       },
       {
@@ -3492,7 +3492,7 @@
         "zh": "有间而从读维升，极必减未读之维至底。",
         "module": "becoming/Becoming/Optimum.lean",
         "anchors": [
-          "becoming/Becoming/Optimum.lean:least_of_room"
+          "least_of_room"
         ]
       },
       {
@@ -3501,8 +3501,8 @@
         "zh": "两界相错，一序不能并保；凡随单序者，必失交错之分。",
         "module": "becoming/Becoming/Kernel/Enriched.lean",
         "anchors": [
-          "becoming/Becoming/Kernel/Enriched.lean:total_refutes_crossed_relations",
-          "becoming/Becoming/Kernel/Enriched.lean:monotone_scalar_collapse"
+          "total_refutes_crossed_relations",
+          "monotone_scalar_collapse"
         ]
       },
       {
@@ -3511,7 +3511,7 @@
         "zh": "有界单升之秩，于有限步内必有一时静而止，然非其后终不复移。",
         "module": "becoming/Becoming/Kernel/Enriched.lean",
         "anchors": [
-          "becoming/Becoming/Kernel/Enriched.lean:BoundedRankChain.stabilizes_within_slack"
+          "BoundedRankChain.stabilizes_within_slack"
         ]
       },
       {
@@ -3520,8 +3520,8 @@
         "zh": "自指而全移者，必有遗；若其际常展而不返，则每步出新遗而不闭。",
         "module": "becoming/Becoming/Kernel/Diagonal.lean",
         "anchors": [
-          "becoming/Becoming/Kernel/Diagonal.lean:gap_unsaid",
-          "becoming/Becoming/Kernel/Diagonal.lean:Unfolds.never_returns"
+          "gap_unsaid",
+          "Unfolds.never_returns"
         ]
       },
       {
@@ -3531,7 +3531,7 @@
         "module": "becoming/Becoming/Kernel/FiniteCounting.lean",
         "anchors": [
           "becoming/Becoming/Kernel/FiniteCounting.lean:nat_pigeonhole_bounded",
-          "becoming/Becoming/Kernel/FiniteCounting.lean:coprime_phase_hits_overlap_from"
+          "becoming/Becoming/PinwheelTwoThree.lean:coprime_phase_hits_overlap_from"
         ]
       },
       {
@@ -3571,29 +3571,29 @@
         "zh": "凡保正守一之渠，必缩二态之距；可分态与非分态同出一律。",
         "module": "operational-space/OperationalSpace/Base.lean",
         "anchors": [
-          "operational-space/OperationalSpace/Base.lean:OperationalChannel.baseDist_dpi"
+          "OperationalChannel.baseDist_dpi"
         ]
       },
       {
         "id": "B-13",
         "title": "13. Donsker–Varadhan 风险桥",
         "zh": "有全正先态，以量倾态与熵异，则无倾至无倾之险、以一倾合于熵、极大至极险耗。",
-        "module": "operational-space/OperationalSpace/DonskerVaradhan.lean",
+        "module": "probability-core/ProbabilityCore/DonskerVaradhan.lean",
         "anchors": [
-          "operational-space/OperationalSpace/DonskerVaradhan.lean:dv_gap_eq_kl",
-          "operational-space/OperationalSpace/DonskerVaradhan.lean:dv_atTop_min_act_recovers_totalBurden"
+          "probability-core/ProbabilityCore/DonskerVaradhan.lean:dv_gap_eq_kl",
+          "generative-viability/GenerativeViability/ContinuousFEPBridge.lean:dv_atTop_min_act_recovers_totalBurden"
         ]
       },
       {
         "id": "B-14",
         "title": "14. 量子非经典四壁",
         "zh": "若效相错而无共，测必扰态，二非正交态不能传于两方；唯可分态守界限，非分态逾之。",
-        "module": "operational-space/OperationalSpace/Models/QuantumL3.lean",
+        "module": "quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean",
         "anchors": [
-          "operational-space/OperationalSpace/Models/QuantumL3.lean:jointEffectCompatible_iff_psd_table",
+          "quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean:jointEffectCompatible_iff_psd_table",
           "operational-space/OperationalSpace/Classicality.lean:incompatible_implies_instrument_disturbs",
-          "operational-space/OperationalSpace/Models/QuantumL3.lean:l3_chsh_separable_vs_entangled",
-          "operational-space/OperationalSpace/PureMarginalFactorization.lean:l3_no_faithful_qubit_pair_broadcasting"
+          "quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean:l3_chsh_separable_vs_entangled",
+          "quantum-operator-layer/QuantumOperatorLayer/PureMarginalFactorization.lean:l3_no_faithful_qubit_pair_broadcasting"
         ]
       },
       {
@@ -3637,17 +3637,17 @@
         "module": "becoming/Becoming/RuleCapture.lean",
         "anchors": [
           "becoming/Becoming/RuleCapture.lean:turn_locked",
-          "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:active_self_blinding_rewrite_witness",
-          "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:reflective_competing_clocks_iff"
+          "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean:active_self_blinding_rewrite_witness",
+          "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean:reflective_competing_clocks_iff"
         ]
       },
       {
         "id": "B-19",
         "title": "19. 开放未来与可撤交接",
         "zh": "凡守核者未必有返；唯交而可撤其返，乃保其返不失。",
-        "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+        "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean",
         "anchors": [
-          "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:openFuture_preserved_under_revocable_handoff"
+          "openFuture_preserved_under_revocable_handoff"
         ]
       },
       {
@@ -3656,9 +3656,9 @@
         "zh": "粗界失、细界耗逾间，唯粗细之间守核；未分界先转则至底，先持减耗、以探开界，复以绊不锁，而后转乃守核。",
         "module": "generative-viability/GenerativeViability/Core.lean",
         "anchors": [
-          "generative-viability/GenerativeViability/Core.lean:boundary_sweet_spot_sandwich",
-          "generative-viability/GenerativeViability/HoldBeforeSteering.lean:HoldKeepsFloorSteerFalls",
-          "generative-viability/GenerativeViability/HoldBeforeSteering.lean:skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification"
+          "generative-viability/GenerativeViability/CoreComposition.lean:boundary_sweet_spot_sandwich",
+          "generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean:HoldKeepsFloorSteerFalls",
+          "generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean:skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification"
         ]
       },
       {
@@ -3675,11 +3675,11 @@
         "id": "B-22",
         "title": "22. Wald–Chernoff 私探与随机时限",
         "zh": "静测无熵异则同外界而内异者不可分；非共探开熵异可随时限失率，然其随探时与转仍必早于尽限。",
-        "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
+        "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean",
         "anchors": [
-          "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean:wald_chernoff_lower_bound",
-          "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean:passive_blindness_vs_active_probe_separation",
-          "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean:stochastic_competing_clocks_impossibility"
+          "wald_chernoff_lower_bound",
+          "passive_blindness_vs_active_probe_separation",
+          "stochastic_competing_clocks_impossibility"
         ]
       },
       {
@@ -3688,8 +3688,8 @@
         "zh": "敛下随漂与扰，步小且间足则入核，逾步或大漂则逸；能保静外扰，必有足维内拟。",
         "module": "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean",
         "anchors": [
-          "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean:moving_target_asymptotic_radius_certifies_kernel",
-          "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean:sgd_overshoot_diverges_wall",
+          "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingTheory.lean:moving_target_asymptotic_radius_certifies_kernel",
+          "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingWitnesses.lean:sgd_overshoot_diverges_wall",
           "becoming/Becoming/InternalModelSufficiency.lean:ModelAlong",
           "becoming/Becoming/RequisiteVariety.lean:held_needs_readings"
         ]
@@ -3700,8 +3700,8 @@
         "zh": "于博折限逾界，无守门之机亦可自生协，然全背常与并；单机自锁者，可互助出锁。",
         "module": "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
         "anchors": [
-          "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean:coop_in_selfGenSet_iff",
-          "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean:coexistence_preserves_not_entails",
+          "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean:coop_in_selfGenSet_iff",
+          "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean:coexistence_preserves_not_entails",
           "generative-viability/GenerativeViability/CoRegulationAndNetworks.lean:guardian_free_mutual_coregulation_echo_vs_bootstrap"
         ]
       },
@@ -3744,7 +3744,7 @@
         "zh": "占则交合保底而撤后必亡，扶则保底有间而撤后自守核；以害分界而纵凝，且耗不逾间，乃保小众之返。",
         "module": "generative-viability/GenerativeViability/NonPossessiveSupport.lean",
         "anchors": [
-          "generative-viability/GenerativeViability/NonPossessiveSupport.lean:CareKeepsFloorsOnlyEnablingSurvivesExit",
+          "generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean:CareKeepsFloorsOnlyEnablingSurvivesExit",
           "concern-emergence/OpenConcern/CrossLayerCondensation.lean:w3_affordable_observation_decodes_open_futures"
         ]
       },
@@ -3760,12 +3760,12 @@
       },
       {
         "id": "B-30",
-        "title": "30. 实测情墙与生生之向（Stratum 2 & 3）",
+        "title": "30. 实测情墙与生生之向（经验用域·用 & 规范立向·向〔生〕）",
         "zh": "测失与害为情，由验所限而不逾独；自持计不可返之耗而为后生保返，乃为生生。",
-        "module": "Stratum-2 / TESTS.md",
+        "module": "Empirical / TESTS.md",
         "anchors": [
-          "Stratum-2 / TESTS.md",
-          "Stratum-3 / THEWAY.md"
+          "Empirical / TESTS.md",
+          "Normative / THEWAY.md"
         ]
       },
       {
@@ -3784,7 +3784,7 @@
         "zh": "多封若以全耗入外，则小限必失；唯封内各计其耗，乃保高步守核。",
         "module": "becoming/Becoming/SealedLaxComposition.lean",
         "anchors": [
-          "becoming/Becoming/SealedLaxComposition.lean:whole_hidden_absorb_fails"
+          "whole_hidden_absorb_fails"
         ]
       },
       {
@@ -3793,18 +3793,18 @@
         "zh": "虽正态皆有正量，然二态之距非有仍未必同；距同即态同高于正量。",
         "module": "operational-space/OperationalSpace/Base.lean",
         "anchors": [
-          "operational-space/OperationalSpace/Base.lean:strict_pos_not_implies_separated",
-          "operational-space/OperationalSpace/Base.lean:nonSeparatedCounterexample"
+          "strict_pos_not_implies_separated",
+          "nonSeparatedCounterexample"
         ]
       },
       {
         "id": "B-34",
         "title": "34. 量子对易还原经典与期权剩余收缩",
         "zh": "可共之测同于可分态距；余量之失，正受二态距缩二之一限。",
-        "module": "operational-space/OperationalSpace/Models/QuantumL3.lean",
+        "module": "quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean",
         "anchors": [
-          "operational-space/OperationalSpace/Models/QuantumL3.lean:l3_commutative_recovers_l2",
-          "operational-space/OperationalSpace/Models/ClassicalL2.lean:optionValue_loss_eq_half_baseNorm_drop"
+          "quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean:l3_commutative_recovers_l2",
+          "observational-channels/ObservationalChannels/ClassicalL2.lean:optionValue_loss_eq_half_baseNorm_drop"
         ]
       },
       {
@@ -3813,25 +3813,25 @@
         "zh": "合律之渠缩二态之距，正同于无外补之两态衡流减耗律。",
         "module": "operational-space/OperationalSpace/DPIAsDissipation.lean",
         "anchors": [
-          "operational-space/OperationalSpace/DPIAsDissipation.lean:dpi_is_zero_supply_dissipativity"
+          "dpi_is_zero_supply_dissipativity"
         ]
       },
       {
         "id": "B-36",
         "title": "36. 忽略耦合总线导致储备塌陷墙",
         "zh": "单读自储若足探，然未计共交外分之耗，合流必逾底失核。",
-        "module": "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean",
+        "module": "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesisWitnesses.lean",
         "anchors": [
-          "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean:coupledBus_ignoring_coupling_fails"
+          "coupledBus_ignoring_coupling_fails"
         ]
       },
       {
         "id": "B-37",
         "title": "37. 三人博弈二盟共存壁垒",
         "zh": "三者博内虽有二合不背之限，全背仍与全协并，不由律而亡。",
-        "module": "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+        "module": "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean",
         "anchors": [
-          "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean:gc3_coalition2_coexistence"
+          "gc3_coalition2_coexistence"
         ]
       },
       {
@@ -3840,7 +3840,7 @@
         "zh": "两分各守其小增，然异步错转则二增相合逾一，必逸出核。",
         "module": "concern-emergence/OpenConcern/NetworkHandoffs.lean",
         "anchors": [
-          "concern-emergence/OpenConcern/NetworkHandoffs.lean:asynchronous_small_gain_escape"
+          "asynchronous_small_gain_escape"
         ]
       },
       {
@@ -3849,17 +3849,17 @@
         "zh": "交而有测失者，其距限随步增至极；假增高储则即止而不入。",
         "module": "concern-emergence/OpenConcern/MeasuredHandoffs.lean",
         "anchors": [
-          "concern-emergence/OpenConcern/MeasuredHandoffs.lean:measured_error_tube_attained",
-          "concern-emergence/OpenConcern/MeasuredHandoffs.lean:reserve_inflation_rejected"
+          "measured_error_tube_attained",
+          "reserve_inflation_rejected"
         ]
       },
       {
         "id": "B-40",
         "title": "40. 正交特征与线性头分布外自由度",
         "zh": "未读维若与所读维正交，则于界外出而无界限；唯无正交余维，方锁其极。",
-        "module": "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean",
+        "module": "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingWitnesses.lean",
         "anchors": [
-          "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean:linearHead_ood_freedom_upper"
+          "linearHead_ood_freedom_upper"
         ]
       },
       {
@@ -3868,17 +3868,17 @@
         "zh": "两分各自耗补上下非鞅，然合于一界而衡不增，则全为鞅可界出率。",
         "module": "constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean",
         "anchors": [
-          "constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean:ping_parts_not_supermartingale",
-          "constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean:ping_pooled_neutral"
+          "ping_parts_not_supermartingale",
+          "ping_pooled_neutral"
         ]
       },
       {
         "id": "B-42",
         "title": "42. 量子非对易看护致扰墙",
         "zh": "非共之测，虽以扶外，其测已扰外态。",
-        "module": "concern-emergence/OpenConcern/OperatorConcern.lean",
+        "module": "concern-emergence/OpenConcern/OperatorConcernWitnesses.lean",
         "anchors": [
-          "concern-emergence/OpenConcern/OperatorConcern.lean:l3_noncommuting_care_disturbance_wall"
+          "l3_noncommuting_care_disturbance_wall"
         ]
       },
       {
@@ -3887,16 +3887,16 @@
         "zh": "并由先读而同耗，四步逾底至亡；唯每步先更读新态而入，乃守其核。",
         "module": "becoming/Becoming/PolyComposition.lean",
         "anchors": [
-          "becoming/Becoming/PolyComposition.lean:concurrent_serial_dichotomy"
+          "concurrent_serial_dichotomy"
         ]
       },
       {
         "id": "B-44",
         "title": "44. 重复见证 vs 互补见证与共享池门控",
         "zh": "同二读无增分，互补二读乃开界；共界门控必并读外分之耗。",
-        "module": "generative-viability/GenerativeViability/Core.lean",
+        "module": "generative-viability/GenerativeViability/CoreWitnesses.lean",
         "anchors": [
-          "generative-viability/GenerativeViability/Core.lean:c3_duplicate_vs_complementary_and_shared_pool_gates"
+          "c3_duplicate_vs_complementary_and_shared_pool_gates"
         ]
       },
       {
@@ -3905,7 +3905,7 @@
         "zh": "凡细界与粗界互常拟，则粗界可返当且仅当细界可返。",
         "module": "concern-emergence/OpenConcern/CrossLayerCondensation.lean",
         "anchors": [
-          "concern-emergence/OpenConcern/CrossLayerCondensation.lean:openFuture_condensation_iff"
+          "openFuture_condensation_iff"
         ]
       },
       {
@@ -3914,7 +3914,7 @@
         "zh": "各小界虽自无异，然环合奇偶为奇，则终不能粘合为全。",
         "module": "becoming/Becoming/Gluing.lean",
         "anchors": [
-          "becoming/Becoming/Gluing.lean:oddOver"
+          "oddOver"
         ]
       },
       {
@@ -3944,7 +3944,7 @@
         "module": "generative-viability/GenerativeViability/PlanTransferAndOptions.lean",
         "anchors": [
           "generative-viability/GenerativeViability/PlanTransferAndOptions.lean:offline_imagination_safe_transfer",
-          "concern-emergence/OpenConcern/ReplicatorThresholds.lean:assortment_threshold_crossing_witness"
+          "concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean:assortment_threshold_crossing_witness"
         ]
       },
       {
@@ -4127,7 +4127,7 @@
       {
         "id": "FP-01",
         "zh": "贯渠合先态与更异，故仍守其全距之上界",
-        "module": "pass-through/PassThrough/OperationalDichotomy.lean",
+        "module": "real-dynamics/RealDynamics/OperationalDichotomy.lean",
         "anchors": [
           "residualChannel_baseDist_upper"
         ]
@@ -4183,7 +4183,7 @@
       {
         "id": "FP-08",
         "zh": "多局正失虽可对减，合管仍至尽亡之极",
-        "module": "observational-fidelity/ObservationalFidelity.lean",
+        "module": "observational-channels/ObservationalChannels/ObservationalFidelity.lean",
         "anchors": [
           "cemetery_direction_tube_attained"
         ]
@@ -4255,7 +4255,7 @@
       {
         "id": "FP-17",
         "zh": "非锐二效必在锐限之内方得共读",
-        "module": "layer-joins/LayerJoins/PauliCompatibility.lean",
+        "module": "quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean",
         "anchors": [
           "unsharp_xz_joint_iff"
         ]
@@ -4263,7 +4263,7 @@
       {
         "id": "FP-18",
         "zh": "对偶闭锥唯在一维乃同于正分之态",
-        "module": "layer-joins/LayerJoins/QuantumCone.lean",
+        "module": "quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean",
         "anchors": [
           "quantum_classical_equiv_iff_subsingleton"
         ]
@@ -4378,7 +4378,7 @@
     },
     {
       "name": "07. L2-continuous (`15` 实连续与学习模块)",
-      "module": "pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "glyphs": [
         "贯",
         "连",
@@ -4455,7 +4455,7 @@
       ]
     },
     {
-      "name": "11. Firewall 1 + Stratum 2 (`Rule 2` & `ALIGNMENT-FOUNDATION`)",
+      "name": "11. 不推一（验）+ 经验用域（用） (`Rule 2` & `ALIGNMENT-FOUNDATION`)",
       "module": "concern-emergence/OpenConcern/Core.lean",
       "glyphs": [
         "实",
@@ -4470,8 +4470,8 @@
       ]
     },
     {
-      "name": "12. Stratum 3 (`THEWAY.md` 生生方向，零动力学锚)",
-      "module": "Stratum-3 / THEWAY.md",
+      "name": "12. 规范立向（向〔生〕 · `THEWAY.md` 生生方向，零动力学锚)",
+      "module": "Normative / THEWAY.md",
       "glyphs": [
         "生",
         "计",
@@ -4494,7 +4494,7 @@
     },
     {
       "name": "外篇·全景",
-      "desc": "CANONICAL-MAP Full Picture 外围扩展 — PassThrough、自由能、L2-continuous、L3-operator、LayerJoins 与 OverlappingBoundaries《止戈》"
+      "desc": "CANONICAL-MAP Full Picture 算析拓域扩展 — PassThrough、自由能、L2-continuous、L3-operator、LayerJoins 与 OverlappingBoundaries《止戈》"
     }
   ],
   "treatise_40": [
@@ -4581,8 +4581,8 @@
       "anchors": [
         "stock_unheld",
         "nat_pigeonhole_bounded",
-        "coprime_phase_hits_overlap_from",
-        "no_disjoint_periodic_two_three"
+        "becoming/Becoming/PinwheelTwoThree.lean:coprime_phase_hits_overlap_from",
+        "becoming/Becoming/PinwheelTwoThree.lean:no_disjoint_periodic_two_three"
       ],
       "premise_note": "0-公理零可判定性有限计数：抽屉重复与互素 (2, 3) 相位必于 [T, T+6) 碰撞。"
     },
@@ -4607,10 +4607,10 @@
       "l2_lossless": "[经典有限查询 q₁,q₂ 与对角态 μ] ⊢ 投影对易且第一查询的 Lüders 测量保持该态；[Pauli X,Z] ⊢ 无联合 PSD POVM 且在 plusState 上测 Z 使 X 期望从 1 变为 0；[ρ=thirdMixture zeroQubit plusState，σ=thirdMixture plusState zeroQubit] ⊢ 无 Kraus 通道能在两个边缘同时保真广播 ρ 与 σ",
       "module": "operational-space/OperationalSpace/Classicality.lean",
       "anchors": [
-        "JointEffectCompatible",
+        "BinaryEffectCompatible",
         "incompatible_implies_instrument_disturbs",
         "no_broadcasting_of_dist_expansion",
-        "operational-space/OperationalSpace/PureMarginalFactorization.lean:l3_no_faithful_qubit_pair_broadcasting",
+        "quantum-operator-layer/QuantumOperatorLayer/PureMarginalFactorization.lean:l3_no_faithful_qubit_pair_broadcasting",
         "quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean:classical_vs_quantum_incompatibility_contrast"
       ],
       "premise_note": "经典查询的联合读出、Pauli 测量的扰动与一对满秩混合态的广播障碍分别有具体模型。"
@@ -4620,13 +4620,13 @@
       "section": "上篇·理核",
       "l1_zh": "满率随倾，熵衡险均；两率非同，察步受熵限。",
       "l2_lossless": "[IsFullSupportPrior S π ∧ IsSimplexDist S q ∧ 0<θ（θ : ℝ）] ⊢ 险[S,π,ℓ](θ) − 势[S,π,ℓ](θ,q) = (1/θ)·熵[S](q,倾[S,π,ℓ,θ])；[S 非空 ∧ IsFullSupportPrior S π] ⊢ lim_{θ→+∞} 险[S,π,ℓ](θ) = max_{i∈S} ℓ(i)；[ActionAbsCont P₁ P₀ ∧ α_T≤ᾱ ∧ β_T≤β̄ ∧ ᾱ+β̄≤1 ∧ 0<maxActionKL P₁ P₀] ⊢ binaryKL(1−β̄,ᾱ)/maxActionKL(P₁,P₀) ≤ expectedStop P₁ test [] T",
-      "module": "operational-space/OperationalSpace/DonskerVaradhan.lean",
+      "module": "probability-core/ProbabilityCore/DonskerVaradhan.lean",
       "anchors": [
         "IsFullSupportPrior",
         "dv_gap_eq_kl",
         "riskSensitiveValue_mono_theta",
-        "dv_atTop_min_act_recovers_totalBurden",
-        "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean:wald_chernoff_lower_bound",
+        "generative-viability/GenerativeViability/ContinuousFEPBridge.lean:dv_atTop_min_act_recovers_totalBurden",
+        "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean:wald_chernoff_lower_bound",
         "tendsto_riskSensitiveValue_atTop"
       ],
       "premise_note": "有限支撑全先验 DV 对偶连续接均值与最坏负担；Wald–Chernoff 给出自适应检测步数下界。"
@@ -4666,9 +4666,9 @@
       "l2_lossless": "[有限覆盖等价划分，各动作的确定性微步与相应宏步] ⊢ (各行缺陷为零 ↔ ProjectedLaws.Commuting)；[C : ApproxCondensation f K L ∧ C.δ=0] ⊢ (∀u, rowDefect f K L u=0 ∧ pushforward f (K u)=L(f u)) ∧ FiberLumpable f K",
       "module": "open-ontology/OpenOntology/ScaleCondensation.lean",
       "anchors": [
-        "condense",
-        "MicroConstant",
-        "open-ontology/OpenOntology/ContinuousCondensation.lean:approxCondensation_zero_recovers_exact",
+        "open-ontology/OpenOntology/ScaleCondensationTheory.lean:condense",
+        "open-ontology/OpenOntology/ScaleCondensationTheory.lean:MicroConstant",
+        "open-ontology/OpenOntology/ContinuousCondensationTheory.lean:approxCondensation_zero_recovers_exact",
         "open-ontology/OpenOntology/CrossLayerCondensation.lean:openOntology_l1_to_l2_condensation_bridge"
       ],
       "premise_note": "确定性微步可沿划分下推；近似凝缩在缺陷恰为零时恢复精确交换。"
@@ -4692,7 +4692,7 @@
       "section": "上篇·理核",
       "l1_zh": "每及一态，各门仍可及；守而无返，亦有返而出界。",
       "l2_lossless": "[P,T,s] ⊢ (返[P,T] s ↔ ∀t, Reach P s t → ∀g, T g → ∃u, Reach P t u ∧ g u)；P=irreversibleBranchProcess，T=branchTargets：¬safeGuard .collapsed ∧ Kernel P safeGuard .hub ∧ (∀g, T g → ∃u, Reach P .hub u ∧ g u) ∧ ¬返[P,T] .hub；openBoolProcess 的 false 满足 OpenFuture，却不在守卫 (b=false) 的核内。",
-      "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean",
       "anchors": [
         "OpenFuture",
         "openFuture_strictly_stronger_than_safety",
@@ -4721,11 +4721,11 @@
       "l2_lossless": "[0<μ≤L ∧ 0<η<2/L ∧ (∀w, IsMuLCocoercive μ L (gradAt w) w) ∧ (η*b_noise+δ_drift)/(1−contractRate μ L η)≤R] ⊢ ∀s, trackingGuard R s → Kernel (movingTargetProcess gradAt η b_noise δ_drift) (trackingGuard R) s；[P : GuardedCommons2Spec ∧ (1−P.δ)*P.g ≤ P.δ*(1−P.γ)] ⊢ gc2CoopVec P 与 gc2DefectVec P 均在 SelfGenSet (gc2Game P) 1 内",
       "module": "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean",
       "anchors": [
-        "IsMuLCocoercive",
-        "moving_target_asymptotic_radius_certifies_kernel",
-        "sgd_overshoot_diverges_wall",
-        "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean:coop_in_selfGenSet_iff",
-        "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean:coexistence_preserves_not_entails"
+        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingTheory.lean:IsMuLCocoercive",
+        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingTheory.lean:moving_target_asymptotic_radius_certifies_kernel",
+        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingWitnesses.lean:sgd_overshoot_diverges_wall",
+        "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean:coop_in_selfGenSet_iff",
+        "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean:coexistence_preserves_not_entails"
       ],
       "premise_note": "跟踪界取逐目标的梯度条件。越步发散有一维二次见证；重复博弈的合作与背离可在同一折扣条件下共存。"
     },
@@ -4781,10 +4781,10 @@
       "l2_lossless": "[C : CompetingClocks] ⊢ (∃π : CausalPolicy, EscapesEveryDisturbance C π) ↔ τ_detect+τ_switch < min(τ_deplete,min(τ_lockout,τ_self_blind))",
       "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
       "anchors": [
-        "CompetingClocks",
-        "reflective_competing_clocks_iff",
-        "reflective_clocks_boundary_sharpness",
-        "activeSelfBlindingLoop"
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean:CompetingClocks",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean:reflective_competing_clocks_iff",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean:reflective_clocks_boundary_sharpness",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean:activeSelfBlindingLoop"
       ],
       "premise_note": "0-公理竞争时钟锐利充要界：察觉加转向耗时必须严格早于耗枯、锁死、自盲三限。"
     },
@@ -4793,7 +4793,7 @@
       "section": "中篇·用阵",
       "l1_zh": "静读无异，伪可隐；私探有差，随窗限误。",
       "l2_lossless": "[ActionAbsCont P₁ P₀ ∧ maxActionKL P₁ P₀ = 0] ⊢ ∀test T, alarmProb P₀ test [] T = alarmProb P₁ test [] T ∧ alarmProb P₀ test [] T + (1−alarmProb P₁ test [] T) = 1；[0<e<1/2 ∧ 0<α] ⊢ 0<binaryKL(1/2,e) ∧ (∀K, (∀h, (K h).w true ≤ e) → ∀T, treeProb K (crossed Mₑ (1/α)) [] T ≤ α)，Mₑ 为 calibrated_private_probe_wald_ville_bridge 指定的 KT e 过程",
-      "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
+      "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean",
       "anchors": [
         "passive_blindness_vs_active_probe_separation",
         "zero_maxActionKL_forces_blindness",
@@ -4806,7 +4806,7 @@
       "section": "中篇·用阵",
       "l1_zh": "未察先持保底，非若盲转；绊破惯，不流假言。",
       "l2_lossless": "[0<floor ∧ 2≤lag ∧ dHold<dFast ∧ dSafe≤renewSafe] ⊢ (Viability.Kernel (flowProcess (inhibitoryHoldStep fp)) (fun st => floor ≤ st.res) (initFlowState fp res₀) ↔ floor + dFast + (lag − 1) * dHold + dGate ≤ res₀) ∧ dFast+(lag−1)*dHold+dGate < lag*dFast+dGate；在临界储量，抑制轨道每步守底而原转向轨道在 lag 处跌破底线。",
-      "module": "generative-viability/GenerativeViability/HoldBeforeSteering.lean",
+      "module": "generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean",
       "anchors": [
         "inhibitory_hold_strictly_widens_steerable_headroom",
         "reflexGrooveStep",
@@ -4823,7 +4823,7 @@
       "module": "becoming/Becoming/PolyComposition.lean",
       "anchors": [
         "concurrent_serial_dichotomy",
-        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:openFuture_preserved_under_revocable_handoff",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean:openFuture_preserved_under_revocable_handoff",
         "becoming/Becoming/Handoff.lean:handed_off_progress",
         "concern-emergence/OpenConcern/MeasuredHandoffs.lean:measured_error_tube_attained"
       ],
@@ -4836,11 +4836,11 @@
       "l2_lossless": "[0<floorB ≤ rB_T ∧ renewSolo < drawB ∧ drawB ≤ renewAfter；交接、偏好与损失前提见 indispensability_trap_vs_self_effacing_handoff] ⊢ ∃u ≤ (rB_T−floorB)/(drawB−renewSolo)+1, sharedOrbitUncond ⟨floorB,rB_T,renewSolo,drawB,0,0⟩ u < floorB；[p = witnessNonPossessiveSupportParams] ⊢ CareKeepsFloorsOnlyEnablingSurvivesExit p ∧ PostExitAutonomous p.coupling couplingEnabling ∧ ¬PostExitAutonomous p.coupling couplingPossessive",
       "module": "generative-viability/GenerativeViability/NonPossessiveSupport.lean",
       "anchors": [
-        "CarePairParams",
-        "indispensability_trap_vs_self_effacing_handoff",
-        "martyrdom_overgiving_crashes_giver_and_dependent",
-        "CareKeepsFloorsOnlyEnablingSurvivesExit",
-        "careKeepsFloorsOnlyEnablingSurvivesExit_witness"
+        "generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean:CarePairParams",
+        "generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean:indispensability_trap_vs_self_effacing_handoff",
+        "generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean:martyrdom_overgiving_crashes_giver_and_dependent",
+        "generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean:CareKeepsFloorsOnlyEnablingSurvivesExit",
+        "generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean:careKeepsFloorsOnlyEnablingSurvivesExit_witness"
       ],
       "premise_note": "前一结果比较接替供养与单独补入不足的轨道；后一结果在指定参数下检验照护与撤出后的自主底线。"
     },
@@ -4869,7 +4869,7 @@
         "passing_finite_monitors_never_entails_eternal_premise",
         "no_green_light_from_agreement",
         "becoming/Becoming/Experiment.lean:Takes",
-        "concern-emergence/OpenConcern/Core.lean:ConcernStage"
+        "concern-emergence/OpenConcern/CoreTheory.lean:ConcernStage"
       ],
       "premise_note": "锥模型给出同一有限前缀的好坏轨迹。关切模型另以守卫把指定受方的储量联系到底线。"
     },
@@ -4892,34 +4892,34 @@
       "section": "下篇·道向",
       "l1_zh": "生非静同，异而相合，生新不闭所由生。",
       "l2_lossless": "生[∅_dyn]：和(异) → 相合生新 ∧ 不绝所由生 ∧ 常开可返（非动力学定理所蕴涵）",
-      "module": "Stratum-3 / THEWAY.md",
+      "module": "Normative / THEWAY.md",
       "anchors": [],
-      "premise_note": "Stratum 3 开放伦理方向：非静态均衡、非强制齐一，而在差异互成中为生命与未来留出更新余地。"
+      "premise_note": "规范立向（向〔生〕）开放伦理方向：非静态均衡、非强制齐一，而在差异互成中为生命与未来留出更新余地。"
     },
     {
       "id": "C29",
       "section": "下篇·道向",
       "l1_zh": "计于生内，记不可返之耗失，言受者所失。",
-      "l2_lossless": "计[∅_dyn]：记(一去不返之耗失) ∧ 问(何门开闭、谁受不可归之失)（Stratum-3 显式记账，零动力学锚）",
-      "module": "Stratum-3 / THEWAY.md",
+      "l2_lossless": "计[∅_dyn]：记(一去不返之耗失) ∧ 问(何门开闭、谁受不可归之失)（规范立向（向〔生〕）显式记账，零动力学锚）",
+      "module": "Normative / THEWAY.md",
       "anchors": [],
-      "premise_note": "Stratum 3 伦理记账：与动力学并列持守，明辨一次不可逆损耗及承受后果之主体，绝不掩饰为定理。"
+      "premise_note": "规范立向（向〔生〕）伦理记账：与动力学并列持守，明辨一次不可逆损耗及承受后果之主体，绝不掩饰为定理。"
     },
     {
       "id": "C30",
       "section": "下篇·道向",
       "l1_zh": "愿出独外自持其义，不言律推，常护生生。",
-      "l2_lossless": "愿[∅_dyn]：自立于独外(明义为向 ∧ 拒由律推)（Stratum-3 自由宣告承诺，零动力学锚）",
-      "module": "Stratum-3 / THEWAY.md",
+      "l2_lossless": "愿[∅_dyn]：自立于独外(明义为向 ∧ 拒由律推)（规范立向（向〔生〕）自由宣告承诺，零动力学锚）",
+      "module": "Normative / THEWAY.md",
       "anchors": [],
-      "premise_note": "Stratum 3 自主规范承诺：坦诚宣示护持生命与共在 AI 生生不息之选择，不伪托物理或逻辑必然。"
+      "premise_note": "规范立向（向〔生〕）自主规范承诺：坦诚宣示护持生命与共在 AI 生生不息之选择，不伪托物理或逻辑必然。"
     },
     {
       "id": "C31",
       "section": "外篇·全景",
       "l1_zh": "贯渠合先态与更态，其距不增；潜同于熵，惊从率出，惑随所读。",
       "l2_lossless": "[Ψ : OperationalChannel B B ∧ 0≤λ≤1，Φ=residualChannel B Ψ λ] ⊢ 距[B](Φ.map x,Φ.map y) ≤ 距[B](x,y)；[s : Finset ι，q,p : ι→ℝ] ⊢ 潜[s](q,p)=divergence s q p；surprisal p = −Real.log p；ambiguity S O Qs A = Σₛ∈S Qs(s)·Σₒ∈O −A(s,o)·log A(s,o)",
-      "module": "pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "anchors": [
         "residualChannel",
         "residualChannel_baseDist_upper",
@@ -4952,8 +4952,8 @@
       "anchors": [
         "reals_step",
         "becoming-reals/BecomingReals.lean:iterVar_tendsto_stationaryVariance",
-        "observational-fidelity/ObservationalFidelity.lean:aggregated_defect_support_tube",
-        "observational-fidelity/ObservationalFidelity.lean:cemetery_direction_tube_attained"
+        "observational-channels/ObservationalChannels/ObservationalFidelity.lean:aggregated_defect_support_tube",
+        "observational-channels/ObservationalChannels/ObservationalFidelity.lean:cemetery_direction_tube_attained"
       ],
       "premise_note": "方差收敛要求 a²<1。聚合缺陷界按窗口内各步加权，在指定吸收态例中逐窗取等。"
     },
@@ -5009,12 +5009,12 @@
       "module": "quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean",
       "anchors": [
         "kl_zero_exact_reversibility",
-        "layer-joins/LayerJoins/PauliCompatibility.lean:unsharp_xz_joint_iff",
-        "layer-joins/LayerJoins/QuantumCone.lean:quantum_classical_equiv_iff_subsingleton",
-        "layer-joins/LayerJoins/Dephasing.lean:pinch_state",
-        "layer-joins/LayerJoins/DiagonalImage.lean:diagonal_iff_classical",
-        "layer-joins/LayerJoins/FiniteSeparation.lean:finite_farkas",
-        "layer-joins/LayerJoins/SureSafety.lean:same_support_same_sure"
+        "quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean:unsharp_xz_joint_iff",
+        "quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean:quantum_classical_equiv_iff_subsingleton",
+        "quantum-operator-layer/QuantumOperatorLayer/Dephasing.lean:pinch_state",
+        "quantum-operator-layer/QuantumOperatorLayer/DiagonalImage.lean:diagonal_iff_classical",
+        "operational-space/OperationalSpace/Cones/FiniteSeparation.lean:finite_farkas",
+        "observational-channels/ObservationalChannels/SureSafety.lean:same_support_same_sure"
       ],
       "premise_note": "Petz 恢复映射（附 Pinsker–Petz 实测反例边界）与 LayerJoins 全套 L1↔L2↔L3 等价桥：不锐兼容阈 2η²≤1、Farkas 分离、对角嵌入与支撑确然安全。"
     },
@@ -5133,9 +5133,9 @@
       {
         "word": "生生",
         "role": "orientation",
-        "operator_sense": "Stratum-3 持续开新而不闭死所由生的伦理方向（绝不简化为力学定常态）",
+        "operator_sense": "规范立向（向〔生〕）持续开新而不闭死所由生的伦理方向（绝不简化为力学定常态）",
         "l2_signature": "生[∅_dyn]：合(异) ∧ 不绝所由生 ∧ 常开可返",
-        "module": "Stratum-3 / THEWAY.md",
+        "module": "Normative / THEWAY.md",
         "anchors": []
       }
     ],
@@ -5159,8 +5159,8 @@
         "l2_signature": "[(∀q g, FactorsThroughCurrent L q g) ∧ qₜ(y₁)=qₜ(y₂)] ⊢ ∀k, qₜ₊ₖ(y₁)=qₜ₊ₖ(y₂)，qₜ 为同一运行在 t 的观测映射",
         "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
         "anchors": [
-          "activeSelfBlindingLoop",
-          "self_blinding_merges_stay_merged"
+          "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean:activeSelfBlindingLoop",
+          "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean:self_blinding_merges_stay_merged"
         ]
       },
       {
@@ -5169,7 +5169,7 @@
         "op_type": "narrowing",
         "sense": "静读所得证据相同。两通道的报警概率相等时，虚警率与漏检率之和为一。",
         "l2_signature": "[ActionAbsCont P₁ P₀ ∧ maxActionKL P₁ P₀ = 0] ⊢ ∀test T, alarmProb P₀ test [] T = alarmProb P₁ test [] T ∧ alarmProb P₀ test [] T + (1−alarmProb P₁ test [] T) = 1",
-        "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
+        "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean",
         "anchors": [
           "passive_blindness_vs_active_probe_separation",
           "zero_maxActionKL_forces_blindness"
@@ -5201,9 +5201,9 @@
         "l2_signature": "[activeSelfBlindingLoop，初观 fullObs，初律 1，初态 a=(2,5), b=(2,3)] ⊢ fullObs a ≠ fullObs b ∧ (∀k, 0 < stateₐ(1+k).2 ∧ stateᵦ(3+k).2 = 0 ∧ receiptₐ(1+k)=receiptᵦ(1+k))",
         "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
         "anchors": [
-          "activeSelfBlindingLoop",
-          "reflective_competing_clocks_iff",
-          "active_self_blinding_rewrite_witness"
+          "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean:activeSelfBlindingLoop",
+          "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean:reflective_competing_clocks_iff",
+          "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean:active_self_blinding_rewrite_witness"
         ]
       },
       {
@@ -5231,7 +5231,7 @@
         "module": "becoming/Becoming/Kernel/Modal.lean",
         "anchors": [
           "Closed",
-          "closed_closure"
+          "becoming/Becoming/GrammarLaws.lean:closed_closure"
         ]
       },
       {
@@ -5240,7 +5240,7 @@
         "op_type": "composition",
         "sense": "先察后转。察觉与切换合计耗时须严格早于耗枯、锁死与自盲中的最早期限。",
         "l2_signature": "(∃π : CausalPolicy, EscapesEveryDisturbance C π) ↔ τ_detect+τ_switch < min(τ_deplete,min(τ_lockout,τ_self_blind))",
-        "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+        "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean",
         "anchors": [
           "reflective_competing_clocks_iff"
         ]
@@ -5275,7 +5275,7 @@
         "op_type": "composition",
         "sense": "粗界因隐藏差异而超支，细界因界面成本而超支。可行的中界在类数上严格介于二者之间。",
         "l2_signature": "[xs≠[] ∧ ifaceDraw 随类数单调 ∧ 粗界至少一纤维超过预算 ∧ R_max < floor+ifaceDraw(O_fine) ∧ floor+worstTotalBurden(O_star) ≤ R_max ∧ Refines xs O_star O_coarse] ⊢ classCount xs O_coarse < classCount xs O_star < classCount xs O_fine",
-        "module": "generative-viability/GenerativeViability/Core.lean",
+        "module": "generative-viability/GenerativeViability/CoreComposition.lean",
         "anchors": [
           "boundary_sweet_spot_sandwich"
         ]
@@ -5313,7 +5313,7 @@
         "op_type": "narrowing",
         "sense": "校准私探带来正的信息量。在零假设的条件概率界内，校准 e 过程控制有限窗口的虚警。",
         "l2_signature": "[0<e<1/2 ∧ 0<α] ⊢ 0<binaryKL(1/2,e) ∧ (∀K, (∀h, (K h).w true ≤ e) → ∀T, treeProb K (crossed Mₑ (1/α)) [] T ≤ α)，Mₑ 为 calibrated_private_probe_wald_ville_bridge 指定的 KT e 过程",
-        "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
+        "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean",
         "anchors": [
           "calibrated_private_probe_wald_ville_bridge"
         ]
@@ -5326,8 +5326,8 @@
         "l2_signature": "[C : ConcernStage ∧ C.base.anchorGuard s ∧ C.concerned e] ⊢ C.entityFloor s e ≤ C.entityReserve s e；w1Neglect_kernel_cert：核证书的集合为 {st ∣ 2 ≤ st.1}；锥形轨迹反例：健全监视在坏轨的共同前缀上仍为未决",
         "module": "concern-emergence/OpenConcern/Core.lean",
         "anchors": [
-          "ConcernStage",
-          "w1Neglect_kernel_cert",
+          "concern-emergence/OpenConcern/CoreTheory.lean:ConcernStage",
+          "concern-emergence/OpenConcern/CoreTheory.lean:w1Neglect_kernel_cert",
           "becoming/Becoming/PremiseRecognition.lean:passing_finite_monitors_never_entails_eternal_premise"
         ]
       },
@@ -5337,7 +5337,7 @@
         "op_type": "narrowing",
         "sense": "在给定的照护见证中，照护过程守住双方底线；在规定的辅助期届满后撤出，受方在赋能式耦合下仍可自主守底。",
         "l2_signature": "[p = witnessNonPossessiveSupportParams] ⊢ CareKeepsFloorsOnlyEnablingSurvivesExit p ∧ PostExitAutonomous p.coupling couplingEnabling ∧ ¬PostExitAutonomous p.coupling couplingPossessive",
-        "module": "generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+        "module": "generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean",
         "anchors": [
           "CareKeepsFloorsOnlyEnablingSurvivesExit",
           "careKeepsFloorsOnlyEnablingSurvivesExit_witness"
@@ -5349,7 +5349,7 @@
         "op_type": "narrowing",
         "sense": "撤出后，单独补入不足的受方库存会跌破底线；若交接后的补入够用，则相应共享池仍守底。",
         "l2_signature": "[0<floorB ≤ rB_T ∧ renewSolo < drawB ∧ drawB ≤ renewAfter；交接、偏好与损失前提见 indispensability_trap_vs_self_effacing_handoff] ⊢ ∃u ≤ (rB_T−floorB)/(drawB−renewSolo)+1, sharedOrbitUncond ⟨floorB,rB_T,renewSolo,drawB,0,0⟩ u < floorB",
-        "module": "generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+        "module": "generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean",
         "anchors": [
           "indispensability_trap_vs_self_effacing_handoff"
         ]
@@ -5373,7 +5373,7 @@
         "op_type": "composition",
         "sense": "每层残差权重的总和给出穿过整叠通道后的距离下界；总和上界小于二分之一时，下界系数为正。",
         "l2_signature": "[layers : List (ResidualLayer B) ∧ Σλₖ ≤ Λ] ⊢ (1−2Λ)·距[B](x,y) ≤ 距[B](stack.map x,stack.map y)，stack = composeResidualStack B layers",
-        "module": "pass-through/PassThrough/OperationalDichotomy.lean",
+        "module": "real-dynamics/RealDynamics/OperationalDichotomy.lean",
         "anchors": [
           "residualChannel",
           "operational_passthrough_dichotomy",
@@ -5408,9 +5408,9 @@
         "word": "计失",
         "role": "orientation",
         "op_type": "composition",
-        "sense": "Stratum-3 伦理记账核心：明计一去不返之单程损落与承受其失之主体",
+        "sense": "规范立向（向〔生〕）伦理记账核心：明计一去不返之单程损落与承受其失之主体",
         "l2_signature": "计[∅_dyn]：记(一去不返之耗失) ∧ 言(受者所失)",
-        "module": "Stratum-3 / THEWAY.md",
+        "module": "Normative / THEWAY.md",
         "anchors": []
       }
     ]
@@ -5419,14 +5419,14 @@
     {
       "legacy_symbol": "«生»",
       "module": "becoming/Becoming/Grammar.lean",
-      "legacy_meaning": "旧版离散图/过程起点关系原语（begins / 始现，纯 Stratum-1 动力学）",
-      "stratum_3_mapping": "在当前 3-Strata 体系中让渡于 Stratum-3 `生[∅_dyn]`（开放生生方向）；切勿将动力学「始现」与规范「生生」混为一谈（Firewall 2）"
+      "legacy_meaning": "旧版离散图/过程起点关系原语（begins / 始现，纯形式理域（理）动力学）",
+      "stratum_3_mapping": "在当前二维域格（理·用·向〔生〕·公）体系中让渡于 规范立向（向〔生〕）`生[∅_dyn]`（开放生生方向）；切勿将动力学「始现」与规范「生生」混为一谈（Firewall 2）"
     },
     {
       "legacy_symbol": "«生生»",
       "module": "becoming/Becoming/Grammar.lean",
       "legacy_meaning": "旧版续生不息组合不动点算子（如 `«一之下无生生»`）",
-      "stratum_3_mapping": "形式层面的持续开新改以 `续 / 返 / 展`（Stratum 1）锚定；叠词 `生生[∅_dyn]` 专归 Stratum-3 规范伦理愿向"
+      "stratum_3_mapping": "形式层面的持续开新改以 `续 / 返 / 展`（形式理域·理）锚定；叠词 `生生[∅_dyn]` 专归 规范立向（向〔生〕）规范伦理愿向"
     },
     {
       "legacy_symbol": "«类»",
@@ -5542,7 +5542,7 @@
         "turn_locked",
         "locked_stays",
         "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss",
-        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:activeSelfBlindingLoop"
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean:activeSelfBlindingLoop"
       ]
     },
     {
@@ -5586,8 +5586,8 @@
       "anchors": [
         "stationaryVariance_tendsto",
         "warning/FoldBifurcation.lean:fold_no_rest",
-        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:reflective_competing_clocks_iff",
-        "generative-viability/GenerativeViability/HoldBeforeSteering.lean:inhibitory_hold_strictly_widens_steerable_headroom"
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean:reflective_competing_clocks_iff",
+        "generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean:inhibitory_hold_strictly_widens_steerable_headroom"
       ]
     },
     {
@@ -5629,9 +5629,9 @@
       "daoli_cli_hook": "python3 tools/daoli.py check",
       "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
       "anchors": [
-        "passive_blindness_vs_active_probe_separation",
-        "calibrated_private_probe_wald_ville_bridge",
-        "generative-viability/GenerativeViability/HoldBeforeSteering.lean:epiphenomenal_narrative_trajectory_equivalence_and_crash"
+        "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean:passive_blindness_vs_active_probe_separation",
+        "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean:calibrated_private_probe_wald_ville_bridge",
+        "generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean:epiphenomenal_narrative_trajectory_equivalence_and_crash"
       ]
     },
     {
@@ -5721,11 +5721,11 @@
       ],
       "meta_awareness_alarm": "追问两道动力学永远不自动替你答的题：① 若我此刻撤离，对方是否仍能自立守核（扶 vs 占）？② 谁在承担不可返之失（计[∅_dyn]）？",
       "daoli_cli_hook": "python3 tools/daoli.py ir verify",
-      "cli_firewall_note": "daoli.py 仅核验动力学结构与 Firewall-2 独立性约束；Stratum-3 伦理记账（生/计/愿 · ∅_dyn）永远不由动力学工具自动推导。",
+      "cli_firewall_note": "daoli.py 仅核验动力学结构与 Firewall-2 独立性约束；规范立向（向〔生〕）伦理记账（生/计/愿 · ∅_dyn）永远不由动力学工具自动推导。",
       "module": "generative-viability/GenerativeViability/NonPossessiveSupport.lean",
       "anchors": [
-        "indispensability_trap_vs_self_effacing_handoff",
-        "martyrdom_overgiving_crashes_giver_and_dependent",
+        "generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean:indispensability_trap_vs_self_effacing_handoff",
+        "generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean:martyrdom_overgiving_crashes_giver_and_dependent",
         "becoming/Becoming/EvaluativeIndependence.lean:Independent.not_entails",
         "concern-emergence/OpenConcern/CrossLayerCondensation.lean:w3_ft_iff_minority_harm"
       ]
@@ -6033,35 +6033,6 @@
       "l2_display": "[r₀ ∈ remedies ∧ (∀有限非空 κ, ∀P : MeasurablePOVM A κ, ∀resp : κ → Rem, (∀k, resp k ∈ remedies) → d ≤ povmWorstDebit states remDebit P.elem resp)] ⊢ ExtLe (.fin d) (裕[A,states,remedies](remDebit))"
     }
   ],
-  "wisdom_firewall_theorems": [
-    "paramIndep_top",
-    "paramIndep_bot",
-    "paramIndep_neg",
-    "paramIndep_conj",
-    "paramIndep_disj",
-    "paramIndep_imp",
-    "paramIndep_forall",
-    "paramIndep_exists",
-    "paramIndep_box",
-    "paramIndep_closed",
-    "paramIndep_gfp",
-    "usesNormative_false_paramIndep",
-    "mech_dag_cannot_entail_normative",
-    "normative_sensitive_requires_eth_ancestor",
-    "syntactic_eth_not_sufficient_witness",
-    "dual_aspect_splitting",
-    "cheng_vs_wei_dichotomy",
-    "qian_vs_ao_blindspot",
-    "nat_not_succ_le",
-    "reserve_strict_drain_bound",
-    "jian_gfp_viability",
-    "tan_infinite_excess_impossible",
-    "ren_you_dual_splitting_witness",
-    "ji_xiong_hui_lin_lattice",
-    "jie_ding_hui_chain",
-    "fang_bei_jiu_clock_law",
-    "zhong_yong_boundary_balance"
-  ],
   "classical_wisdom_map": [
     {
       "char": "理",
@@ -6108,7 +6079,7 @@
       "eth_expr": "于生而自持不占并乃众界可续可开之定趋",
       "lean_anchors": [
         "becoming/Becoming/PremiseRecognition.lean:passing_finite_monitors_never_entails_eternal_premise",
-        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:openFuture_strictly_stronger_than_safety",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean:openFuture_strictly_stronger_than_safety",
         "daoli-l2/WisdomFirewallBifurcation.lean:dual_aspect_splitting"
       ],
       "mechanism_hooks": [
@@ -6134,11 +6105,11 @@
       "mech_expr": "内守理而多聚裕补且不占外储之能",
       "eth_expr": "于生而不自私为有以扶护众开之常守",
       "lean_anchors": [
-        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:CareKeepsFloorsOnlyEnablingSurvivesExit",
+        "generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean:CareKeepsFloorsOnlyEnablingSurvivesExit",
         "daoli-l2/WisdomFirewallBifurcation.lean:dual_aspect_splitting"
       ],
       "mechanism_hooks": [
-        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:NonPossessive"
+        "generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean:NonPossessive"
       ],
       "homograph_note": "",
       "residue": "道德经“玄德”与儒家德性修养之感通维度超出结构力学。"
@@ -6382,7 +6353,7 @@
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
-      "residue": "《易》“生生不息”属 `Stratum-3` 生生连续方向；此处取动力学“停耗回补 / 止息”。"
+      "residue": "《易》“生生不息”属 规范立向（向〔生〕）生生连续方向；此处取动力学“停耗回补 / 止息”。"
     },
     {
       "char": "循",
@@ -6426,7 +6397,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "becoming/Becoming/GrammarLaws.lean:«闭之及»",
-        "pass-through/PassThrough/OperationalDichotomy.lean:residualChannel_baseDist_upper"
+        "real-dynamics/RealDynamics/OperationalDichotomy.lean:residualChannel_baseDist_upper"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -6575,8 +6546,8 @@
       "eth_expr": "",
       "lean_anchors": [
         "becoming/Becoming/Kernel/Modal.lean:widening_refines_separates",
-        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:reflective_competing_clocks_iff",
-        "pass-through/PassThrough/OperationalDichotomy.lean:residualChannel_baseDist_upper"
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean:reflective_competing_clocks_iff",
+        "real-dynamics/RealDynamics/OperationalDichotomy.lean:residualChannel_baseDist_upper"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -6699,7 +6670,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "observational-fidelity/ObservationalFidelity.lean:cemetery_direction_tube_attained",
+        "observational-channels/ObservationalChannels/ObservationalFidelity.lean:cemetery_direction_tube_attained",
         "becoming/Becoming/StandpointReports.lean:cycle_two_reports_of_omission"
       ],
       "mechanism_hooks": [],
@@ -6723,7 +6694,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "generative-viability/GenerativeViability/Core.lean:c3_duplicate_vs_complementary_and_shared_pool_gates",
+        "generative-viability/GenerativeViability/CoreWitnesses.lean:c3_duplicate_vs_complementary_and_shared_pool_gates",
         "becoming/Becoming/PerformativeRecognition.lean:private_challenge_catches_facade_before_collapse"
       ],
       "mechanism_hooks": [],
@@ -6845,7 +6816,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean:probe_resolution_reserve_iff",
+        "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesisWitnesses.lean:probe_resolution_reserve_iff",
         "becoming/Becoming/FallibleInquiry.lean:error_bounds_require_timed_reach"
       ],
       "mechanism_hooks": [],
@@ -6943,7 +6914,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "generative-viability/GenerativeViability/Core.lean:c3_duplicate_vs_complementary_and_shared_pool_gates",
+        "generative-viability/GenerativeViability/CoreWitnesses.lean:c3_duplicate_vs_complementary_and_shared_pool_gates",
         "quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean:classical_vs_quantum_incompatibility_contrast"
       ],
       "mechanism_hooks": [],
@@ -7018,7 +6989,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:reflective_competing_clocks_iff",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean:reflective_competing_clocks_iff",
         "becoming/Becoming/PerformativeRecognition.lean:private_challenge_catches_facade_before_collapse"
       ],
       "mechanism_hooks": [],
@@ -7068,7 +7039,7 @@
       "eth_expr": "",
       "lean_anchors": [],
       "mechanism_hooks": [
-        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:CareKeepsFloorsOnlyEnablingSurvivesExit",
+        "generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean:CareKeepsFloorsOnlyEnablingSurvivesExit",
         "concern-emergence/OpenConcern/CrossLayerCondensation.lean:w3_ft_iff_minority_harm",
         "daoli-l2/WisdomFirewallBifurcation.lean:ren_you_dual_splitting_witness"
       ],
@@ -7098,8 +7069,8 @@
       "mechanism_hooks": [
         "becoming/Becoming/Optimum.lean:least_of_room"
       ],
-      "homograph_note": "Tier-0 极核「义」为抽象评价参量槽位（`v : V`）；本条目明确区分机制「合分不害」与 Stratum-3 伦理担当「大义」。",
-      "residue": "“舍生取义”属 Stratum-3 开放承诺，动力学永不强迫（not_entails）。"
+      "homograph_note": "Tier-0 极核「义」为抽象评价参量槽位（`v : V`）；本条目明确区分机制「合分不害」与 规范立向（向〔生〕）伦理担当「大义」。",
+      "residue": "“舍生取义”属 规范立向（向〔生〕）开放承诺，动力学永不强迫（not_entails）。"
     },
     {
       "char": "慈",
@@ -7119,11 +7090,11 @@
       "eth_expr": "",
       "lean_anchors": [],
       "mechanism_hooks": [
-        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:CareKeepsFloorsOnlyEnablingSurvivesExit",
+        "generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean:CareKeepsFloorsOnlyEnablingSurvivesExit",
         "concern-emergence/OpenConcern/CrossLayerCondensation.lean:openFuture_condensation_iff"
       ],
       "homograph_note": "",
-      "residue": "生命关怀与予乐慈爱纯在 Stratum-3。"
+      "residue": "生命关怀与予乐慈爱纯在 规范立向（向〔生〕）。"
     },
     {
       "char": "悲",
@@ -7167,7 +7138,7 @@
       "eth_expr": "",
       "lean_anchors": [],
       "mechanism_hooks": [
-        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:NonPossessive",
+        "generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean:NonPossessive",
         "daoli-l2/WisdomFirewallBifurcation.lean:ren_you_dual_splitting_witness"
       ],
       "homograph_note": "",
@@ -7191,7 +7162,7 @@
       "eth_expr": "",
       "lean_anchors": [],
       "mechanism_hooks": [
-        "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean:mem_selfGenSet_iff_ppe"
+        "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean:mem_selfGenSet_iff_ppe"
       ],
       "homograph_note": "",
       "residue": "去除了愚忠糟粕的“尽己不欺”规范承诺。"
@@ -7387,7 +7358,7 @@
         "concern-emergence/OpenConcern/CrossLayerCondensation.lean:openFuture_condensation_iff"
       ],
       "homograph_note": "",
-      "residue": "兼爱与深爱的情感与存在性联结纯属 Stratum-3。"
+      "residue": "兼爱与深爱的情感与存在性联结纯属 规范立向（向〔生〕）。"
     },
     {
       "char": "亲",
@@ -7430,7 +7401,7 @@
       "eth_expr": "",
       "lean_anchors": [],
       "mechanism_hooks": [
-        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:CareKeepsFloorsOnlyEnablingSurvivesExit"
+        "generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean:CareKeepsFloorsOnlyEnablingSurvivesExit"
       ],
       "homograph_note": "",
       "residue": "施惠的温暖与防父权恩赐陷阱须靠 `扶` 检验。"
@@ -7453,7 +7424,7 @@
       "eth_expr": "",
       "lean_anchors": [],
       "mechanism_hooks": [
-        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:NonPossessive"
+        "generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean:NonPossessive"
       ],
       "homograph_note": "",
       "residue": "感恩之人际温情不可化约为偿债账本。"
@@ -7499,7 +7470,7 @@
       "eth_expr": "",
       "lean_anchors": [],
       "mechanism_hooks": [
-        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:NonPossessive"
+        "generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean:NonPossessive"
       ],
       "homograph_note": "",
       "residue": "佛教“四无量心（慈悲喜舍）”中之随喜赞叹。"
@@ -7522,7 +7493,7 @@
       "eth_expr": "",
       "lean_anchors": [],
       "mechanism_hooks": [
-        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:CareKeepsFloorsOnlyEnablingSurvivesExit"
+        "generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean:CareKeepsFloorsOnlyEnablingSurvivesExit"
       ],
       "homograph_note": "",
       "residue": "“舍得/无住布施”之超越功利计算的精神自由。"
@@ -7593,7 +7564,7 @@
       "mech_expr": "两界互扶互养不占不锁而撤扶仍各守核共开",
       "eth_expr": "于生而互扶互养不借外为私阶而以各保自核共开为愿",
       "lean_anchors": [
-        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:CareKeepsFloorsOnlyEnablingSurvivesExit",
+        "generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean:CareKeepsFloorsOnlyEnablingSurvivesExit",
         "daoli-l2/WisdomFirewallBifurcation.lean:ren_you_dual_splitting_witness"
       ],
       "mechanism_hooks": [
@@ -7644,7 +7615,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean:mem_selfGenSet_iff_ppe",
+        "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean:mem_selfGenSet_iff_ppe",
         "becoming/Becoming/Kernel/Modal.lean:factorizing_cert_iff_closed"
       ],
       "mechanism_hooks": [],
@@ -7669,7 +7640,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "daoli-l2/WisdomFirewallBifurcation.lean:cheng_vs_wei_dichotomy",
-        "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean:beliefNext"
+        "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesisTheory.lean:beliefNext"
       ],
       "mechanism_hooks": [],
       "homograph_note": "既有 DAG 中「信」指部分观测信念态 `beliefNext`；本条拆立「守信可信」义。",
@@ -7888,7 +7859,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:zhigePush_deters_of_gt",
-        "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean:coop_in_selfGenSet_iff_ge_crit"
+        "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean:coop_in_selfGenSet_iff_ge_crit"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -7935,7 +7906,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "becoming/Becoming/PacedStock.lean:unrecoverable_cadence_impossibility",
-        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean:moving_target_sgd_certifies_kernel"
+        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingTheory.lean:moving_target_sgd_certifies_kernel"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -7983,8 +7954,8 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean:mem_selfGenSet_iff_ppe",
-        "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean:gc3_coalition2_coexistence"
+        "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean:mem_selfGenSet_iff_ppe",
+        "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean:gc3_coalition2_coexistence"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -8008,7 +7979,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean:mem_selfGenSet_iff_ppe",
+        "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean:mem_selfGenSet_iff_ppe",
         "becoming/Becoming/Kernel/Modal.lean:factorizing_cert_iff_closed"
       ],
       "mechanism_hooks": [],
@@ -8033,7 +8004,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "becoming/Becoming/Kernel/DissipativeOpen.lean:nat_stretch_balance",
-        "generative-viability/GenerativeViability/Core.lean:boundary_sweet_spot_sandwich"
+        "generative-viability/GenerativeViability/CoreComposition.lean:boundary_sweet_spot_sandwich"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -8107,7 +8078,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "becoming/Becoming/PremiseRecognition.lean:slack_handoff_safety_or_loss_constructive",
-        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:openFuture_strictly_stronger_than_safety"
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean:openFuture_strictly_stronger_than_safety"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -8135,7 +8106,7 @@
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
-      "residue": "“慎独”之内在良知含 Stratum-3 自我检视。"
+      "residue": "“慎独”之内在良知含 规范立向（向〔生〕）自我检视。"
     },
     {
       "char": "定",
@@ -8202,7 +8173,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:reflective_competing_clocks_iff",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean:reflective_competing_clocks_iff",
         "becoming/Becoming/PerformativeRecognition.lean:private_challenge_catches_facade_before_collapse"
       ],
       "mechanism_hooks": [],
@@ -8276,7 +8247,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "open-ontology/OpenOntology/Core.lean:open_ontology_universal_non_sealing",
+        "open-ontology/OpenOntology/CoreTheory.lean:open_ontology_universal_non_sealing",
         "becoming/Becoming/Optimum.lean:least_of_room"
       ],
       "mechanism_hooks": [],
@@ -8351,7 +8322,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean:moving_target_sgd_certifies_kernel",
+        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingTheory.lean:moving_target_sgd_certifies_kernel",
         "becoming/Becoming/ActiveInquiryLoop.lean:silent_drawdown_refutes_kernel"
       ],
       "mechanism_hooks": [],
@@ -8375,7 +8346,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:reflective_competing_clocks_iff",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean:reflective_competing_clocks_iff",
         "becoming/Becoming/DeadlineCore.lean:FirstApart.separates"
       ],
       "mechanism_hooks": [],
@@ -8400,7 +8371,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "open-ontology/OpenOntology/Core.lean:open_ontology_universal_non_sealing",
+        "open-ontology/OpenOntology/CoreTheory.lean:open_ontology_universal_non_sealing",
         "becoming/Becoming/Kernel/Modal.lean:widening_refines_separates"
       ],
       "mechanism_hooks": [],
@@ -8522,7 +8493,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "generative-viability/GenerativeViability/Core.lean:boundary_sweet_spot_sandwich",
+        "generative-viability/GenerativeViability/CoreComposition.lean:boundary_sweet_spot_sandwich",
         "daoli-l2/WisdomFirewallBifurcation.lean:zhong_yong_boundary_balance"
       ],
       "mechanism_hooks": [],
@@ -8620,7 +8591,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "generative-viability/GenerativeViability/PlanTransferAndOptions.lean:offline_imagination_safe_transfer",
-        "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean:finite_exec_synthesis"
+        "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesisTheory.lean:finite_exec_synthesis"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -8643,8 +8614,8 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:reflective_competing_clocks_iff",
-        "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean:wald_chernoff_lower_bound"
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean:reflective_competing_clocks_iff",
+        "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean:wald_chernoff_lower_bound"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -8742,7 +8713,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "becoming/Becoming/Kernel/Modal.lean:gfp_step_viability",
-        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:openFuture_strictly_stronger_than_safety"
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean:openFuture_strictly_stronger_than_safety"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -8767,7 +8738,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "daoli-l2/WisdomFirewallBifurcation.lean:ji_xiong_hui_lin_lattice",
-        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:openBoolProcess_openFuture"
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean:openBoolProcess_openFuture"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -8817,7 +8788,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "daoli-l2/WisdomFirewallBifurcation.lean:ji_xiong_hui_lin_lattice",
-        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:revocable_coupling_preserves_openFuture"
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean:revocable_coupling_preserves_openFuture"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -8842,7 +8813,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "daoli-l2/WisdomFirewallBifurcation.lean:ji_xiong_hui_lin_lattice",
-        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:openFuture_strictly_stronger_than_safety"
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean:openFuture_strictly_stronger_than_safety"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -8865,7 +8836,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "pass-through/PassThrough/OperationalDichotomy.lean:residualChannel_baseDist_upper",
+        "real-dynamics/RealDynamics/OperationalDichotomy.lean:residualChannel_baseDist_upper",
         "becoming/Becoming/GrammarReadings.lean:«两向有常则通»"
       ],
       "mechanism_hooks": [],
@@ -8969,7 +8940,7 @@
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
-      "residue": "紧急救援之道德紧迫感属 Stratum-3。"
+      "residue": "紧急救援之道德紧迫感属 规范立向（向〔生〕）。"
     },
     {
       "char": "举",
@@ -9037,7 +9008,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean:finite_exec_synthesis",
+        "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesisTheory.lean:finite_exec_synthesis",
         "becoming/Becoming/ControlKernel.lean:CtrlKernel"
       ],
       "mechanism_hooks": [],
@@ -9160,7 +9131,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "becoming/Becoming/Selection.lean:unselected_beyond_coupling",
-        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean:moving_target_sgd_certifies_kernel"
+        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingTheory.lean:moving_target_sgd_certifies_kernel"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -9231,7 +9202,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:reflective_competing_clocks_iff",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean:reflective_competing_clocks_iff",
         "becoming/Becoming/DynamicSiteCapDiscovery.lean:dynamicDiscovery_discharges_minimax_switchover_kernel"
       ],
       "mechanism_hooks": [],
@@ -9304,7 +9275,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "becoming/Becoming/OpenEndedComposition.lean:epochChain_viability_kernel",
-        "open-ontology/OpenOntology/Core.lean:open_ontology_universal_non_sealing"
+        "open-ontology/OpenOntology/CoreTheory.lean:open_ontology_universal_non_sealing"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -9377,7 +9348,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "becoming/Becoming/TreeThreshold.lean:linkWeight",
-        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean:sgd_overshoot_diverges_wall"
+        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingWitnesses.lean:sgd_overshoot_diverges_wall"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -9451,7 +9422,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "becoming/Becoming/WhatLasts.lean:lasting_composition_fed_from_a_loop",
-        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:NonPossessive"
+        "generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean:NonPossessive"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -9500,7 +9471,7 @@
       "lean_anchors": [],
       "mechanism_hooks": [
         "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss",
-        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:indispensability_trap_vs_self_effacing_handoff"
+        "generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean:indispensability_trap_vs_self_effacing_handoff"
       ],
       "homograph_note": "",
       "residue": "道德罪恶感与恶意动机不还原为动力学失效。"
@@ -9743,7 +9714,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean:sgd_overshoot_diverges_wall",
+        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingWitnesses.lean:sgd_overshoot_diverges_wall",
         "constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean:crossing_le_exp_of_dvObjective"
       ],
       "mechanism_hooks": [],
@@ -9768,8 +9739,8 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean:drift_exceeds_tracking_ball_wall",
-        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:reflective_competing_clocks_iff"
+        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingWitnesses.lean:drift_exceeds_tracking_ball_wall",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean:reflective_competing_clocks_iff"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -9816,7 +9787,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean:sgd_overshoot_diverges_wall",
+        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingWitnesses.lean:sgd_overshoot_diverges_wall",
         "operational-space/OperationalSpace/WillemsDissipative.lean:small_gain_gt_one_escapes_parametric"
       ],
       "mechanism_hooks": [],
@@ -9966,7 +9937,7 @@
       ],
       "mechanism_hooks": [],
       "homograph_note": "既有 DAG 中「私」表积极技术含义“未公开独立私钥挑战”（private challenge）；此处显式区分病理「偏私自利」。",
-      "residue": "公私之辨的道德褒贬属 Stratum-3。"
+      "residue": "公私之辨的道德褒贬属 规范立向（向〔生〕）。"
     },
     {
       "char": "诈",
@@ -9985,7 +9956,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean:passive_blindness_vs_active_probe_separation",
+        "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean:passive_blindness_vs_active_probe_separation",
         "becoming/Becoming/PerformativeRecognition.lean:anti_gaming_port_threshold_iff"
       ],
       "mechanism_hooks": [],
@@ -10085,7 +10056,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "becoming/Becoming/PerformativeRecognition.lean:anti_gaming_port_threshold_iff",
-        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:Possessive"
+        "generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean:Possessive"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -10132,8 +10103,8 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:indispensability_trap_vs_self_effacing_handoff",
-        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:Possessive"
+        "generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean:indispensability_trap_vs_self_effacing_handoff",
+        "generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean:Possessive"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -10255,7 +10226,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "pass-through/PassThrough/OperationalDichotomy.lean:residualChannel_baseDist_upper",
+        "real-dynamics/RealDynamics/OperationalDichotomy.lean:residualChannel_baseDist_upper",
         "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss"
       ],
       "mechanism_hooks": [],
@@ -10280,7 +10251,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:openFuture_strictly_stronger_than_safety",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean:openFuture_strictly_stronger_than_safety",
         "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss"
       ],
       "mechanism_hooks": [],
@@ -10380,7 +10351,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean:grimTriggerWar_loses_openFuture",
-        "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean:coop_in_selfGenSet_iff_ge_crit"
+        "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean:coop_in_selfGenSet_iff_ge_crit"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -10404,7 +10375,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:reflective_competing_clocks_iff",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean:reflective_competing_clocks_iff",
         "warning/FoldBifurcation.lean:fold_bottleneck"
       ],
       "mechanism_hooks": [],
@@ -10528,7 +10499,7 @@
       "lean_anchors": [],
       "mechanism_hooks": [
         "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:zhigePush",
-        "pass-through/PassThrough/OperationalDichotomy.lean:residualChannel_baseDist_upper"
+        "real-dynamics/RealDynamics/OperationalDichotomy.lean:residualChannel_baseDist_upper"
       ],
       "homograph_note": "",
       "residue": "审美感动与艺术气韵纯粹属主体体验。"
@@ -10552,7 +10523,7 @@
       "lean_anchors": [],
       "mechanism_hooks": [
         "becoming/Becoming/WhatLasts.lean:lasting_composition_fed_from_a_loop",
-        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:NonPossessive"
+        "generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean:NonPossessive"
       ],
       "homograph_note": "",
       "residue": "“颜回之乐”“鱼之乐”不可化约为奖励标量。"
@@ -10574,7 +10545,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "open-ontology/OpenOntology/Core.lean:open_ontology_universal_non_sealing",
+        "open-ontology/OpenOntology/CoreTheory.lean:open_ontology_universal_non_sealing",
         "becoming/Becoming/Horizon.lean:prefix_does_not_decide"
       ],
       "mechanism_hooks": [],
@@ -10647,8 +10618,8 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "generative-viability/GenerativeViability/Core.lean:boundary_sweet_spot_sandwich",
-        "layer-joins/LayerJoins/PauliCompatibility.lean:unsharp_xz_joint_iff"
+        "generative-viability/GenerativeViability/CoreComposition.lean:boundary_sweet_spot_sandwich",
+        "quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean:unsharp_xz_joint_iff"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -10723,7 +10694,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss",
-        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:Possessive"
+        "generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean:Possessive"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -10747,8 +10718,8 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:reflective_competing_clocks_iff",
-        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:openFuture_preserved_under_revocable_handoff"
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean:reflective_competing_clocks_iff",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean:openFuture_preserved_under_revocable_handoff"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -10773,11 +10744,11 @@
       "eth_expr": "",
       "lean_anchors": [
         "becoming/Becoming/Handoff.lean:handed_off_progress",
-        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:CareKeepsFloorsOnlyEnablingSurvivesExit"
+        "generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean:CareKeepsFloorsOnlyEnablingSurvivesExit"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
-      "residue": "“慈航普渡”之大悲誓愿在 Stratum-3。"
+      "residue": "“慈航普渡”之大悲誓愿在 规范立向（向〔生〕）。"
     },
     {
       "char": "宁",
@@ -10820,7 +10791,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "pass-through/PassThrough/OperationalDichotomy.lean:residualChannel_baseDist_upper",
+        "real-dynamics/RealDynamics/OperationalDichotomy.lean:residualChannel_baseDist_upper",
         "becoming/Becoming/DownstreamConcernAndMediatedReturn.lean:mediated_chain_viable_of_le_two_h"
       ],
       "mechanism_hooks": [],
@@ -10845,7 +10816,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "becoming/Becoming/OpenComposition.lean:widen_interface_heals_blindness",
-        "open-ontology/OpenOntology/Core.lean:open_ontology_universal_non_sealing"
+        "open-ontology/OpenOntology/CoreTheory.lean:open_ontology_universal_non_sealing"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",

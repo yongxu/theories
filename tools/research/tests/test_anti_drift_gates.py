@@ -61,10 +61,15 @@ THEOREM_DECL_RE = re.compile(
     rf"^\s*(?:{IN_PREFIX}\s+)*((?:{MODIFIER}\s*)*)"
     r"(theorem|lemma)(?:\s+([^\s:(\[{⦃]+)|\s*$)"
 )
+ANY_DECL_RE = re.compile(
+    rf"^\s*(?:{IN_PREFIX}\s+)*((?:{MODIFIER}\s*)*)"
+    r"(theorem|lemma|def|abbrev|inductive|structure)(?:\s+([^\s:(\[{⦃]+)|\s*$)"
+)
 BODY_TACTIC_RE = re.compile(
     r"\b(?:have|let|rw|simp|calc|cases|induction|match|intro|fun|linarith|omega|nlinarith|positivity|ring|aesop|norm_num|ext|apply|refine)\b"
 )
 FW_NAME_RE = re.compile(r"(not_entails|never_entails|firewall)", re.I)
+FIREWALL_BOILERPLATE_RE = re.compile(r"firewall", re.I)
 IDENT_COMPONENT = r"(?:«[^»]+»|[^\W\d_][\w'!?]*)"
 IDENT_RE = re.compile(rf"(?:_root_\.)?{IDENT_COMPONENT}(?:\.{IDENT_COMPONENT})*")
 ETA_RE = re.compile(
@@ -110,25 +115,36 @@ GRANDFATHERED_UNDERSCORE_PREMISES: frozenset[tuple[str, str]] = frozenset({
     ("becoming/Becoming/ScopeDynamics.lean", "Becoming.ScopeDynamics.scopeLaw_admits_rival"),
     ("becoming/Becoming/UnifiedDrawdown.lean", "Becoming.UnifiedDrawdown.sampled_deadline_impossibility"),
     ("becoming/Becoming/UnifiedDrawdown.lean", "Becoming.UnifiedDrawdown.sampled_recovery_hides_fragility"),
-    ("generative-viability/GenerativeViability/HoldBeforeSteering.lean", "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit"),
-    ("generative-viability/GenerativeViability/ReserveCoupledReadingBridges.lean", "GenerativeViability.l2_macro_refinement_flow_wall"),
-    ("generative-viability/GenerativeViability/ReserveCoupledReadingBridges.lean", "GenerativeViability.l3_commuting_widens_via_ordered_spec"),
-    ("generative-viability/GenerativeViability/ReserveCoupledReadingBridges.lean", "GenerativeViability.l3_parametric_commuting_vs_pauli_wall"),
     ("moving-feature-cone/MovingFeatureCone.lean", "Becoming.MovingFeatureCone.intra_boundary_or_osc"),
-    ("multi-level-codes/MultiLevelCodes/Dynamics.lean", "MultiLevelCodes.Dynamics.probed_cs_step_gap_ge"),
-    ("multi-level-codes/MultiLevelCodes/Dynamics.lean", "MultiLevelCodes.Dynamics.probed_global_truthful_iff"),
-    ("observational-fidelity/ObservationalFidelity.lean", "ObservationalFidelity.tvDist_pushKernel_dobrushin_step"),
-    ("open-frontier/OpenFrontier/AsymmetricZhige.lean", "OpenFrontier.AsymmetricZhige.interdependence_restores_deterrence_below_asymmetry_horizon"),
-    ("open-frontier/OpenFrontier/EvolvingCertificates.lean", "OpenFrontier.EvolvingCertificates.naive_async_cyclic_small_gain_breach"),
-    ("open-frontier/OpenFrontier/InfiniteDimAndRecovery.lean", "OpenFrontier.InfiniteDimAndRecovery.petzBayesRecovery_fixes_prior"),
-    ("open-frontier/OpenFrontier/InfiniteDimAndRecovery.lean", "OpenFrontier.InfiniteDimAndRecovery.petz_approximate_recovery_bound"),
-    ("overlapping-boundaries/OverlappingBoundaries/Core.lean", "OverlappingBoundaries.blind_sustenance_overlap_ends_both"),
-    ("overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean", "OverlappingBoundaries.unconsented_boundary_blocks_inner_verdict_and_preserves_autonomy"),
+    ("observational-channels/ObservationalChannels/ObservationalFidelity.lean", "ObservationalFidelity.tvDist_pushKernel_dobrushin_step"),
     ("probabilistic-learning/ProbabilisticLearning/Hedge.lean", "ProbabilisticLearning.Hedge.finite_log_moment_le"),
     ("quantitative-transfer/QuantitativeTransfer.lean", "QuantitativeTransfer.aliased_anchor_breaks_panel_sd_with_zero_youdenJ"),
     ("resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean", "ResourceSpectrum.AsymptoticSpectrum.scaled_logSumExp_eq_dv_add_log_card"),
     ("umegaki-dpi/UmegakiDPI/Core.lean", "UmegakiDPI.supportLe_kraus_apply"),
     ("umegaki-dpi/UmegakiDPI/Core.lean", "UmegakiDPI.supportLe_of_le_smul"),
+    # Pre-LU1 landed standalone packages folded into root lakefile.toml by LU1 (named cleanup debt for LR1/LR2; 0 new allowed):
+    ("daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean", "CognitiveGrammarAlignment.grammar_typing_cannot_prevent_physical_deficit"),
+    ("daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean", "CognitiveGrammarAlignment.active_immune_rejection_from_type_hijack"),
+    ("daoli-grammar/DaoliGrammar/Empirical/CrossTurnProvenance.lean", "CognitiveEmpiricalFoundations.pure_provenance_dominates_brittle_lexical_gate"),
+    ("daoli-grammar/DaoliGrammar/Empirical/SemanticBinding.lean", "CognitiveEmpiricalFoundations.not_faithful_of_syntax"),
+    ("daoli-grammar/DaoliGrammar/LiveCognition.lean", "CognitiveGrammar.live_revision_preserves_firewall1"),
+    ("daoli-grammar/DaoliGrammar/LiveCognition.lean", "CognitiveGrammar.live_revision_preserves_firewall2"),
+    ("daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean", "DaoliUCIC.hasType_valid_eff"),
+    ("daoli-ucic-metatheory/DaoliUCIC/TaintLattice.lean", "DaoliUCIC.TaintEffect.substEffVars_monotone"),
+    # Pre-SK1 frozen PP7 v2 standalone package folded into root lakefile.toml by HC-TRAIN-21 (SHA-pinned in lrt_bench_results.json / citations.json; 0 new allowed):
+    ("lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean", "LightweightRuntimeTheory.stale_concurrent_breaches_floor_wall"),
+    ("lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean", "LightweightRuntimeTheory.stateless_blind_to_k_hop_split"),
+    # Pre-SK1 Wave-B-based sealed FPC2 package landed by HC-TRAIN-23 (0 new allowed):
+    ("probability-closure/ProbabilityClosure/DriftCoupling.lean", "ProbabilityClosure.DriftCoupling.discrete_to_continuous_exp_sandwich"),
+})
+
+# Shrinking ratchet for pre-LU1 landed standalone CGG2 Firewall-2 stubs folded into root by LU1 (named cleanup debt for LR1/LR2; 0 new allowed).
+GRANDFATHERED_EMPTY_FIREWALL2: frozenset[tuple[str, str]] = frozenset({
+    ("daoli-grammar/DaoliGrammar/PhaseSplits.lean", "CognitiveSubstrate.v_closed_not_entails"),
+    ("daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean", "HostBridge.host_bridge_preserves_firewall2"),
+    # Pre-SK1 Wave-B-based sealed FPC3 package landed by HC-TRAIN-23 (0 new allowed):
+    ("crypto-closure/CryptoClosure.lean", "CryptoClosure.crypto_verifiability_not_entails_normative_worth"),
+    ("crypto-closure/CryptoClosure.lean", "CryptoClosure.crypto_verifiability_not_entails_normative_worth_dep"),
 })
 
 # After fixing signature termination at pattern-match clauses, the ratchet covers exactly 179 live theorems.
@@ -298,15 +314,14 @@ GRANDFATHERED_TUPLE_CONJUNCTIONS: frozenset[tuple[str, str]] = frozenset({
     ("becoming/Becoming/WayUnderARule.lean", "Becoming.WayUnderARule.NeedTwentySix.course_values"),
     ("becoming/Becoming/Weightings.lean", "Becoming.Weighting.mixed_either_way"),
     ("becoming/Becoming/WorldRepresentation.lean", "Becoming.World.amounts_decided"),
-    ("constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean", "ConstructiveSynthesis.ReflectiveCapture.lawvere_self_refining_unfolding_never_closes"),
+    ("computational-arrow/ComputationalArrow/CausalAsymmetry.lean", "ComputationalArrow.CausalAsymmetry.static_collapse_compatible_with_open_unfolding"),
     ("constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean", "ConstructiveSynthesis.StochasticDissipativity.stochastic_pair_nonvacuous_witness"),
     ("daoli-l2/WisdomFirewallBifurcation.lean", "WisdomFirewallBifurcation.ji_xiong_hui_lin_lattice"),
-    ("generative-viability/GenerativeViability/HoldBeforeSteering.lean", "GenerativeViability.inhibitory_hold_joins_heldForReading"),
     ("human-ai-colearning/HumanAICoLearning/Core.lean", "HumanAICoLearning.Core.probe_matching_sycophant_fails_novel_task"),
     ("human-ai-colearning/HumanAICoLearning/Core.lean", "HumanAICoLearning.Core.situational_awareness_competing_clocks_and_blindspot"),
     ("human-ai-colearning/HumanAICoLearning/Core.lean", "HumanAICoLearning.Core.teacher_blindness_propagates_across_generations"),
     ("immanent-chain/ImmanentChainDynamics.lean", "«通链定量».«深层透传与退化崩塌二分»"),
-    ("layer-joins/LayerJoins/ClosedCones.lean", "LayerJoins.boundedStates_needed"),
+    ("operational-space/OperationalSpace/Cones/ClosedCones.lean", "OperationalSpace.Cones.boundedStates_needed"),
     ("multi-level-codes/MultiLevelCodes/Learning.lean", "MultiLevelCodes.Learning.compositional_language_survives_bottleneck_forever"),
     ("overlapping-boundaries/OverlappingBoundaries/Core.lean", "OverlappingBoundaries.relative_position_trap_vs_absolute_viability"),
     ("overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean", "OverlappingBoundaries.anti_mindreading_observable_inquiry_synthesis"),
@@ -322,6 +337,22 @@ GRANDFATHERED_TUPLE_CONJUNCTIONS: frozenset[tuple[str, str]] = frozenset({
     ("projection-audit/ProjectionAudit.lean", "ProjectionAudit.projection_audit_master_witnesses"),
     ("projection-audit/ProjectionAudit/SeamAndTurn.lean", "ProjectionAudit.seamLeak_compatible_with_verbal_match"),
     ("societal-allostasis/SocietalAllostasisCore.lean", "SocietalAllostasis.nested_three_scale_necessity_separation"),
+    # Pre-LU1 landed standalone packages folded into root lakefile.toml by LU1 (named cleanup debt for LR1/LR2; 0 new allowed):
+    ("daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean", "CognitiveGrammarAlignment.rt02_virtuous_facade_witness"),
+    ("daoli-grammar/DaoliGrammar/FormalChinese/Master.lean", "FormalChineseContract.exported_showcases_all_verified_and_safe"),
+    ("daoli-ucic-metatheory/DaoliUCIC/Consistency.lean", "DaoliUCIC.AczelConsistency.Cast.castTerm_aczel_sound"),
+    ("daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean", "DaoliUCIC.NonInterferenceWitnesses.erased_prop_argument_taint_caught"),
+    ("daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean", "DaoliUCIC.TaggedSoundness.BooleanExtension.erasure_model_fails_conversion"),
+    # Pre-SK1 frozen PP7 v2 standalone package folded into root lakefile.toml by HC-TRAIN-21 (SHA-pinned in lrt_bench_results.json / citations.json; 0 new allowed):
+    ("lightweight-runtime-theory/LightweightRuntimeTheory.lean", "LightweightRuntimeTheory.lightweight_runtime_boundary_synthesis"),
+    ("lightweight-runtime-theory/LightweightRuntimeTheory.lean", "LightweightRuntimeTheory.lightweight_runtime_v2_boundary_synthesis"),
+    ("lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean", "LightweightRuntimeTheory.borrowed_id_dual_taint_witness"),
+    ("lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean", "LightweightRuntimeTheory.concurrent_vs_post_commit_witness"),
+    ("lightweight-runtime-theory/LightweightRuntimeTheory/FineGrainedTaint.lean", "LightweightRuntimeTheory.scoped_taint_separation_witness"),
+    # Pre-SK1 Wave-B-based sealed FPC2/FPC5 packages landed by HC-TRAIN-23 (0 new allowed):
+    ("endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean", "EndogenousDiscovery.CrossTrackBridges.groundingWorld_toCausalSystem_passive_vs_do"),
+    ("endogenous-discovery/EndogenousDiscovery/DistributionalWall.lean", "EndogenousDiscovery.DistributionalWall.zero_tv_passive_mimic_collapses_to_unit_tv_under_shift"),
+    ("probability-closure/ProbabilityClosure/CausalCore.lean", "ProbabilityClosure.CausalCore.relSCM_causalSystem_passive_vs_do"),
 })
 
 # Shrinking ratchet for pre-LR0-landing modules whose frozen receipts lack a full admission card.
@@ -330,12 +361,14 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "AffectiveAttractors",
     "AlgebraicCancellation",
     "BecomingReals",
+    "BoundaryCalculus",
     "CausalFlowPhysics",
     "CausalSpaceProjection",
     "CognitiveAttractors",
+    "CryptoClosure",  # Pre-SK1 Wave-B sealed FPC3 receipt landed by HC-TRAIN-23
+    "DaoliUCIC",
     "EvolutionaryWay",
     "FiniteProbKrylov",
-    "GenerativeViability",
     "ImmanentChain",
     "InevitableLaws",
     "InterconnectedBecoming",
@@ -358,13 +391,122 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "LayerJoins.QuantumCone",
     "LayerJoins.SharpCompatibility",
     "LayerJoins.SureSafety",
+    "LightweightRuntimeTheory",  # Pre-SK1 frozen PP7 v2 standalone receipt folded by HC-TRAIN-21 (SHA-pinned)
     "MovingFeatureCone",
-    "OpenConcern",
-    "OpenOntology",
     "ProbabilisticLearning.UpdatesKeepFree",
-    "ResourceSpectrum",
-    "ScaleIrreducibility",
+    "ScopeOrderFormation",  # Pre-SK1 Wave-B sealed FPC7 receipt landed by HC-TRAIN-23
     "SocietalAllostasis",
+})
+
+# Frozen ratchet for existing HEAD + pre-2026-12-04 queued CB1/CB2/CB4 `*firewall*` declarations (0 new allowed).
+GRANDFATHERED_FIREWALL_THEOREMS: frozenset[tuple[str, str]] = frozenset({
+    ("affective-attractors/AffectiveAttractorsCore.lean", "AffectiveAttractors.affective_firewall1_finite_calm_never_certifies"),
+    ("affective-attractors/AffectiveAttractorsCore.lean", "AffectiveAttractors.affective_firewall2_dynamics_never_entail_normative_care"),
+    ("algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean", "AlgebraicCancellation.algebraic_cancellation_firewall_not_entails"),
+    ("becoming/Becoming/DownstreamFirewall.lean", "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall"),
+    ("becoming/Becoming/EndogenousDetectionRace.lean", "Becoming.EndogenousDetectionRace.watch_registration_metaethical_firewall"),
+    ("becoming/Becoming/EndogenousEmergence.lean", "Becoming.EndogenousEmergence.emergentFirewallRegion"),
+    ("becoming/Becoming/EndogenousEmergence.lean", "Becoming.EndogenousEmergence.emergent_order_firewall"),
+    ("becoming/Becoming/EndogenousOrder.lean", "Becoming.EndogenousOrder.uncoupled_blindness_firewall"),
+    ("becoming/Becoming/EndogenousOrder.lean", "Becoming.EndogenousOrder.OnlineWeightWitness.partial_reverses_and_firewall"),
+    ("becoming/Becoming/EndogenousOrder.lean", "Becoming.EndogenousOrder.EndogenousFirewallWitness.firewallRegion"),
+    ("becoming/Becoming/EndogenousOrder.lean", "Becoming.EndogenousOrder.EndogenousFirewallWitness.firewall_holds"),
+    ("becoming/Becoming/MasterSpine.lean", "Becoming.MasterSpine.K6EthicsFirewallProp"),
+    ("becoming/Becoming/MasterSpine.lean", "Becoming.MasterSpine.k6_ethics_chain_and_firewall"),
+    ("becoming/Becoming/PerformativeRecognition.lean", "Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall"),
+    ("becoming/Becoming/SeamLoop.lean", "Becoming.SeamLoop.seamLoop_metaethical_firewall"),
+    ("causal-flow-physics/CausalFlowPhysics.lean", "CausalFlowPhysics.causal_flow_physics_firewall_not_entails"),
+    ("causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean", "CausalSpaceProjection.stage4_measurement_interpretation_firewall"),
+    ("causal-space-projection/CausalSpaceProjection.lean", "CausalSpaceProjection.causal_space_projection_firewall1_prefix_wall"),
+    ("causal-space-projection/CausalSpaceProjection.lean", "CausalSpaceProjection.causalSpaceFirewallWitness"),
+    ("causal-space-projection/CausalSpaceProjection.lean", "CausalSpaceProjection.causal_space_projection_firewall2_not_entails"),
+    ("cognitive-attractors/CognitiveAttractorsCore.lean", "CognitiveAttractors.cognitive_firewall1_finite_calm_never_certifies"),
+    ("cognitive-attractors/CognitiveAttractorsCore.lean", "CognitiveAttractors.cognitive_firewall2_dynamics_never_entail_normative_care"),
+    ("constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean", "ConstructiveSynthesis.ReflectiveCapture.openFuture_firewall_concrete_witness"),
+    ("daoli-l2/DaoliNativeKernel.lean", "Daoli.EN.Core.dual_firewall_joint_lock"),
+    ("evolutionary-way/EvolutionaryWayCore.lean", "EvolutionaryWay.evolutionary_firewall1_finite_calm_never_certifies"),
+    ("evolutionary-way/EvolutionaryWayCore.lean", "EvolutionaryWay.evolutionary_firewall2_selection_never_entails_unrestricted"),
+    ("frontier-b/FrontierB/ContinuousOntologyDiscovery.lean", "FrontierB.ContinuousOntologyDiscovery.continuous_discovery_respects_firewall2"),
+    ("frontier-b/FrontierB/MarkovBasinStability.lean", "FrontierB.MarkovBasinStability.markov_basin_flip_preserves_firewall2"),
+    ("frontier-b/FrontierB/MarkovBasinStability.lean", "FrontierB.MarkovBasinStability.precautionary_prudence_stops_at_firewall2"),
+    ("frontier-b/FrontierB/PostQuantumUniversality.lean", "FrontierB.PostQuantumUniversality.gbit_metaethical_firewall"),
+    ("frontier-b/FrontierB/PostQuantumUniversality.lean", "FrontierB.PostQuantumUniversality.contractiveDivergence_firewall"),
+    ("frontier-b/FrontierB/RevealedPreferenceCore.lean", "FrontierB.RevealedPreferenceCore.revealed_pref_respects_firewall2"),
+    ("frontier-b/FrontierB/TrustWriteSeparation.lean", "FrontierB.TrustWriteSeparation.trust_write_separation_respects_firewall2"),
+    ("frontier-b/FrontierB/TrustWriteSeparation.lean", "FrontierB.TrustWriteSeparation.trust_write_firewall2_concrete_witness"),
+    ("inevitable-laws/InevitableLaws/HorizonThermodynamicsAndGravity.lean", "InevitableLaws.quantum_gravity_open_boundary_firewall"),
+    ("inevitable-laws/InevitableLaws/PlanckQuantizationAndRadiation.lean", "InevitableLaws.planck_hbar_firewall"),
+    ("inevitable-laws/InevitableLaws/PrimesAndArithmeticIncompatibility.lean", "InevitableLaws.riemann_fluctuation_open_firewall"),
+    ("inevitable-laws/InevitableLaws/UncertaintyAndFourier.lean", "InevitableLaws.hbar_scale_firewall"),
+    ("inevitable-laws/InevitableLaws.lean", "InevitableLaws.empirical_scales_firewall"),
+    ("inevitable-laws/InevitableLaws.lean", "InevitableLaws.empirical_dimension_and_preparation_firewall"),
+    ("inevitable-laws/InevitableLaws.lean", "InevitableLaws.inevitable_laws_firewall_not_entails"),
+    ("interconnected-becoming/InterconnectedBecomingCore.lean", "InterconnectedBecoming.decoupled_extractive_firewall_witness"),
+    ("interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean", "InterconnectedBecomingDynamics.continuous_downstream_firewall_not_entails"),
+    ("open-frontier/OpenFrontier/AsymmetricZhige.lean", "OpenFrontier.AsymmetricZhige.radical_asymmetry_exhausts_mechanics_hits_firewall2"),
+    ("open-frontier/OpenFrontier/ConcernMorphogenesis.lean", "OpenFrontier.ConcernMorphogenesis.morphogenesis_respects_firewall2"),
+    ("operational-space/OperationalSpace/Base.lean", "OperationalSpace.MetaethicalFirewallWitness"),
+    ("operational-space/OperationalSpace/Base.lean", "OperationalSpace.metaethical_firewall_universal"),
+    ("overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean", "OverlappingBoundaries.asymmetric_power_coalition_complementarity_and_firewall"),
+    ("quantum-multi-body/QuantumMultiBody/OperationalBridge.lean", "QuantumMultiBody.quantum_multibody_firewall_not_entails"),
+    ("societal-allostasis/SocietalAllostasisCore.lean", "SocietalAllostasis.prescriptive_chain_sound_and_firewall2_honest"),
+    ("societal-allostasis/SocietalAllostasisCore.lean", "SocietalAllostasis.public_infrastructure_firewall1_finite_calm_never_certifies"),
+    ("societal-allostasis/SocietalAllostasisCore.lean", "SocietalAllostasis.public_infrastructure_firewall2_and_shengsheng_boundary_seat"),
+    ("symbolic-flow/SymbolicFlow/Core.lean", "SymbolicFlow.symbolic_flow_firewall_concrete_witness"),
+    ("umegaki-dpi/UmegakiDPI/Corollaries.lean", "UmegakiDPI.umegaki_dpi_firewall"),
+    ("universal-kernel/UniversalKernel/Base.lean", "UniversalKernel.MetaethicalFirewallWitness"),
+    # Pre-2026-12-04 queued CB1/CB2/CB4 declarations:
+    ("complexity-barriers/ComplexityBarriers/ProjectionVsComputation.lean", "ComplexityBarriers.projection_vs_computation_firewall"),
+    ("complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean", "ComplexityBarriers.relativization_firewall_cannot_settle_P_vs_NP"),
+    ("complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean", "ComplexityBarriers.diagonal_relativization_firewall"),
+    ("computational-arrow/ComputationalArrow.lean", "ComputationalArrow.joint_two_arrows_empirical_prefix_firewall"),
+    ("computational-arrow/ComputationalArrow.lean", "ComputationalArrow.computational_arrow_firewall_not_entails"),
+    ("compositional-depth/CompositionalDepth.lean", "CompositionalDepth.compositional_depth_firewall_not_entails"),
+    ("compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean", "CompositionalDepth.natural_proofs_paramIndep_firewall"),
+    # Pre-SK1 main modules landed during SK1 merge (BC1 + CFP4):
+    ("boundary-calculus/BoundaryCalculusCore.lean", "BoundaryCalculus.boundary_calculus_firewall1_finite_calm_never_certifies"),
+    ("boundary-calculus/BoundaryCalculusCore.lean", "BoundaryCalculus.boundary_calculus_firewall2_dynamics_never_entail_care"),
+    ("multi-observer-nogo/MultiObserverNoGo.lean", "MultiObserverNoGo.multiObserverFirewallWitness"),
+    ("multi-observer-nogo/MultiObserverNoGo.lean", "MultiObserverNoGo.multi_observer_firewall1_macroscopic_wall"),
+    ("multi-observer-nogo/MultiObserverNoGo.lean", "MultiObserverNoGo.multi_observer_firewall2_not_entails"),
+    # Pre-SK1 Wave A1/A2/B main modules (DaoliGrammar/HostBridge/UCIC, CFP5, CFP6):
+    ("daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean", "HostBridge.host_bridge_preserves_firewall2"),
+    ("daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean", "HostBridge.real_field_firewall2_witness"),
+    ("daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean", "CognitiveGrammarAlignment.firewall1_concrete_witness"),
+    ("daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean", "FormalChineseContract.hasFirewall2PosNode"),
+    ("daoli-grammar/DaoliGrammar/LiveCognition.lean", "CognitiveGrammar.live_revision_preserves_firewall1"),
+    ("daoli-grammar/DaoliGrammar/LiveCognition.lean", "CognitiveGrammar.live_revision_preserves_firewall2"),
+    ("daoli-grammar/DaoliGrammar/Metatheory.lean", "CognitiveGrammar.firewall1_finite_prefix_cannot_certify_eternal"),
+    ("daoli-grammar/DaoliGrammar/Metatheory.lean", "CognitiveGrammar.firewall2_param_indep_not_entails"),
+    ("daoli-grammar/DaoliGrammar/PhaseSplits.lean", "CognitiveSubstrate.v_firewall1_window"),
+    ("daoli-grammar/DaoliGrammar/PhaseSplits.lean", "CognitiveSubstrate.v_firewall2_not_entails"),
+    ("daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean", "DaoliUCIC.paramIndep_firewall2_bridge"),
+    ("quantum-ontic-foundations/QuantumOnticFoundations.lean", "QuantumOnticFoundations.quantumOnticFirewallWitness"),
+    ("quantum-ontic-foundations/QuantumOnticFoundations.lean", "QuantumOnticFoundations.quantum_ontic_firewall1_empirical_correspondence"),
+    ("quantum-ontic-foundations/QuantumOnticFoundations.lean", "QuantumOnticFoundations.quantum_ontic_firewall2_not_entails"),
+    ("quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean", "QuantumOnticFoundations.collapse_scale_paramIndep_firewall"),
+    ("quantum-uniqueness/QuantumUniqueness.lean", "QuantumUniqueness.quantumUniquenessFirewallWitness"),
+    ("quantum-uniqueness/QuantumUniqueness.lean", "QuantumUniqueness.quantum_uniqueness_firewall1_prefix_wall"),
+    ("quantum-uniqueness/QuantumUniqueness.lean", "QuantumUniqueness.quantum_uniqueness_firewall_not_entails"),
+    ("quantum-uniqueness/QuantumUniqueness.lean", "QuantumUniqueness.quantum_uniqueness_param_indep_firewall"),
+    ("quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean", "QuantumUniqueness.almost_quantum_lo_boundary_firewall"),
+    # Pre-SK1 frozen PP7 v2 standalone package folded into root lakefile.toml by HC-TRAIN-21 (SHA-pinned):
+    ("lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean", "LightweightRuntimeTheory.lightweight_runtime_firewall1_never_certifies"),
+    ("lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean", "LightweightRuntimeTheory.lightweight_runtime_firewall2_machiavellian_wall"),
+    # Pre-SK1 Wave-B-based sealed FPC1-7 packages landed by HC-TRAIN-23 (authored atop 30c2104b70 before SK1 Gate 3c):
+    ("cat-closure/CatClosure.lean", "CatClosure.catClosure_firewall2_not_entails"),
+    ("crypto-closure/CryptoClosure.lean", "CryptoClosure.crypto_verifiability_firewall_concrete_witness"),
+    ("endogenous-discovery/EndogenousDiscovery/SemanticGrounding.lean", "EndogenousDiscovery.SemanticGrounding.grounded_discovery_respects_firewall2"),
+    ("probability-closure/ProbabilityClosure/CausalCore.lean", "ProbabilityClosure.CausalCore.causal_identifiability_firewall2_witness"),
+    ("probability-closure/ProbabilityClosure/CausalCore.lean", "ProbabilityClosure.CausalCore.prob_closure_firewall2"),
+    ("probability-closure/ProbabilityClosure/CausalSCM.lean", "ProbabilityClosure.CausalSCM.prob_scm_firewall2"),
+    ("scope-order-formation/ScopeOrderFormation/WideningAndFirewall.lean", "ScopeOrderFormation.WideningAndFirewall.endogenous_persistence_paramIndep_firewall2"),
+    ("transition-escape/TransitionEscape/Core.lean", "TransitionEscape.transition_firewall1_concrete_witness"),
+    ("transition-escape/TransitionEscape/Core.lean", "TransitionEscape.transition_firewall1_finite_prefix_wall"),
+    ("transition-escape/TransitionEscape/Core.lean", "TransitionEscape.transition_firewall2_not_entails_l1"),
+    ("transition-escape/TransitionEscape/SynthesisAndFirewalls.lean", "TransitionEscape.SynthesisAndFirewalls.firewall2_viable_transition_declinable_witness"),
+    ("transition-escape/TransitionEscape/SynthesisAndFirewalls.lean", "TransitionEscape.SynthesisAndFirewalls.transition_bridge_firewall2_not_entails"),
+    ("transition-escape/TransitionEscape/SynthesisAndFirewalls.lean", "TransitionEscape.SynthesisAndFirewalls.transition_firewall1_empirical_humility"),
 })
 
 
@@ -383,6 +525,15 @@ class TheoremInfo:
     sig_after_name: str
     ret_type: str
     body_clean: str
+
+
+@dataclass(frozen=True)
+class DeclInfo:
+    rel_path: str
+    line: int
+    kind: str
+    full_name: str
+    is_private: bool
 
 
 def _top_level_chars(text: str):
@@ -528,6 +679,61 @@ def scan_theorems(files: list[tuple[str, str]]) -> list[TheoremInfo]:
     return out
 
 
+def scan_declarations(files: list[tuple[str, str]]) -> list[DeclInfo]:
+    """Scan Lean declarations across theorem|lemma|def|abbrev|inductive|structure."""
+    out: list[DeclInfo] = []
+    for rel_path, source in files:
+        code = strip_comments_and_strings(source)
+        lines = code.splitlines()
+        scopes: list[tuple[str, str]] = []
+        for idx, line in enumerate(lines):
+            sc = SCOPE_OPEN_RE.match(line)
+            if sc:
+                scopes.append((sc[1], sc[2]))
+                continue
+            if MUTUAL_OPEN_RE.match(line):
+                scopes.append(("mutual", ""))
+                continue
+            if SCOPE_END_RE.match(line):
+                if scopes:
+                    scopes.pop()
+                continue
+            m = ANY_DECL_RE.match(line)
+            if not m:
+                continue
+            modifiers, kind, raw_token = m[1], m[2], m[3]
+            if raw_token is None:
+                next_line = next((ln for ln in lines[idx + 1:] if ln.strip()), "")
+                name = re.match(r"\s*([^\s:(\[{⦃]+)", next_line)
+                if name is None:
+                    continue
+                raw_token = name[1]
+            is_private = has_private_modifier(lines, idx, modifiers)
+            raw_name = raw_token.split(".{")[0].rstrip(".")
+            if raw_name.startswith("_root_."):
+                full_name = raw_name[len("_root_."):]
+            else:
+                prefix = ".".join(nm for k, nm in scopes if k == "namespace" and nm)
+                full_name = f"{prefix}.{raw_name}" if prefix else raw_name
+            out.append(DeclInfo(rel_path=rel_path, line=idx + 1, kind=kind, full_name=full_name, is_private=is_private))
+    return out
+
+
+def find_new_firewall_boilerplate(
+    decls: list[DeclInfo],
+    grandfathered: frozenset[tuple[str, str]] = GRANDFATHERED_FIREWALL_THEOREMS,
+) -> set[tuple[str, str]]:
+    """Reject any new non-private *firewall* declaration across theorem|lemma|def|abbrev|inductive|structure."""
+    hits: set[tuple[str, str]] = set()
+    for d in decls:
+        if d.is_private:
+            continue
+        short_name = d.full_name.rsplit(".", 1)[-1]
+        if FIREWALL_BOILERPLATE_RE.search(short_name) and (d.rel_path, d.full_name) not in grandfathered:
+            hits.add((d.rel_path, d.full_name))
+    return hits
+
+
 def active_lean_files(lean_root: Path = LEAN_ROOT) -> list[tuple[str, str]]:
     lake_text = (lean_root / "lakefile.toml").read_text(encoding="utf-8")
     src_dirs: list[str] = []
@@ -665,7 +871,9 @@ def find_missing_admission_cards(lean_root: Path = LEAN_ROOT) -> set[str]:
 class AntiDriftLiveGatesTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.theorems = scan_theorems(active_lean_files(LEAN_ROOT))
+        cls.files = active_lean_files(LEAN_ROOT)
+        cls.theorems = scan_theorems(cls.files)
+        cls.decls = scan_declarations(cls.files)
 
     def test_gate2_no_new_unused_underscore_premises(self) -> None:
         found = find_underscore_premises(self.theorems)
@@ -684,10 +892,18 @@ class AntiDriftLiveGatesTests(unittest.TestCase):
 
     def test_gate3a_no_empty_firewall2_witnesses(self) -> None:
         hits = find_empty_firewall2(self.theorems)
+        found = {(rel, name) for rel, _line, name in hits}
+        new_offenders = [h for h in hits if (h[0], h[2]) not in GRANDFATHERED_EMPTY_FIREWALL2]
+        stale_entries = sorted(GRANDFATHERED_EMPTY_FIREWALL2 - found)
         self.assertEqual(
-            hits,
+            new_offenders,
             [],
-            f"Gate 3a violation — empty Firewall-2 witness quantifying only over primitives: {hits}",
+            f"Gate 3a violation — empty Firewall-2 witness quantifying only over primitives: {new_offenders}",
+        )
+        self.assertEqual(
+            stale_entries,
+            [],
+            f"Gate 3a ratchet — remove fixed entries from GRANDFATHERED_EMPTY_FIREWALL2: {stale_entries}",
         )
 
     def test_gate3b_no_new_pure_tuple_conjunction_master_theorems(self) -> None:
@@ -718,6 +934,14 @@ class AntiDriftLiveGatesTests(unittest.TestCase):
             stale_entries,
             [],
             f"Gate 4 ratchet — remove fixed entries from GRANDFATHERED_ADMISSION_CARD_MODULES: {stale_entries}",
+        )
+
+    def test_no_new_firewall_boilerplate_declarations(self) -> None:
+        new_offenders = sorted(find_new_firewall_boilerplate(self.decls))
+        self.assertEqual(
+            new_offenders,
+            [],
+            f"Gate 3c violation — new `*firewall*` boilerplate declarations outside GRANDFATHERED_FIREWALL_THEOREMS: {new_offenders}",
         )
 
 
@@ -870,6 +1094,41 @@ theorem next' : True := trivial
                 with self.subTest(source=source):
                     checker.write_text(source, encoding="utf-8")
                     self.assertEqual(find_missing_admission_cards(root), missing)
+
+    def test_rejects_dummy_firewall_boilerplate_across_decl_kinds(self) -> None:
+        src = (
+            "namespace DummyPkg\n"
+            "theorem foo_firewall2_dummy : True := trivial\n"
+            "def bar_firewall_helper : Nat := 0\n"
+            "private theorem priv_firewall_ok : True := trivial\n"
+            "theorem prefix_indistinguishable_countermodel : True := trivial\n"
+            "end DummyPkg\n"
+        )
+        decls = scan_declarations([("dummy/Dummy.lean", src)])
+        hits = find_new_firewall_boilerplate(decls)
+        self.assertEqual(
+            hits,
+            {
+                ("dummy/Dummy.lean", "DummyPkg.foo_firewall2_dummy"),
+                ("dummy/Dummy.lean", "DummyPkg.bar_firewall_helper"),
+            },
+        )
+
+    def test_gate_layout_check_positive_and_negative_stray_md(self) -> None:
+        from tools.research import gate
+        live_res = gate.layout_check(REPO)
+        self.assertEqual(live_res["errors"], [], live_res)
+        self.assertLessEqual(len(live_res["core_stems"]), 4)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bdir = root / "theories/becoming"
+            bdir.mkdir(parents=True)
+            for name in ("README.md", "ONE-PAGE.md", "ONE-PAGE.zh.md", "KERNEL.md", "ALIGNMENT-FOUNDATION.md"):
+                (bdir / name).write_text("# ok\n", encoding="utf-8")
+            self.assertEqual(gate.layout_check(root)["errors"], [])
+            (bdir / "STRAY-EXTRA.md").write_text("# stray\n", encoding="utf-8")
+            bad = gate.layout_check(root)
+            self.assertTrue(any("STRAY-EXTRA.md" in err for err in bad["errors"]), bad)
 
 
 if __name__ == "__main__":

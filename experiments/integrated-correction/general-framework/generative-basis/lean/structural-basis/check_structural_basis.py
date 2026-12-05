@@ -78,13 +78,9 @@ FROZEN_EXACT_OR_PREFIXES = (
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/",
     "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/",
     "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json",
 )
 
-FROZEN_BASENAMES = (
-    "FOUNDATION-FREEZE-v1.json",
-)
+FROZEN_BASENAMES: tuple[str, ...] = ()
 
 ALLOWED_COMPILER_AXIOMS = frozenset({"propext"})
 

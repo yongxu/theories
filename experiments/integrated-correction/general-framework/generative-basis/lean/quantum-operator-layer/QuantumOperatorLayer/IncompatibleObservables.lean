@@ -1,5 +1,5 @@
 import QuantumOperatorLayer.QuantumOperatorBase
-import ObservationalFidelity
+import ObservationalChannels.ObservationalFidelity
 
 /-!
 # Incompatible Observables, Lüders Disturbance, Robertson Uncertainty, & Commuting Joint Laws (`IncompatibleObservables`)
@@ -986,5 +986,52 @@ theorem classical_vs_quantum_incompatibility_contrast :
   · simp [Prod.ext_iff, h1, h2]
   · simp [Prod.ext_iff, h1, h2]
   · simp [Prod.ext_iff, h1, h2]
+
+/-! ## Joint POVM Compatibility & Universal Projective Non-Disturbance (from `UniversalKernel`) -/
+
+/-- Two binary/projected observables `(P₀, P₁)` and `(Q₀, Q₁)` form a `JointPOVMCompatiblePair`
+when a single 4-outcome positive semidefinite POVM recovers all four operator marginals. -/
+def JointPOVMCompatiblePair {n : Type*} [Fintype n] (P₀ P₁ Q₀ Q₁ : Matrix n n ℂ) : Prop :=
+  ∃ G : Bool × Bool → Matrix n n ℂ,
+    (∀ ab, IsPosSemidef (G ab)) ∧
+    G (true, true) + G (true, false) = P₀ ∧
+    G (false, true) + G (false, false) = P₁ ∧
+    G (true, true) + G (false, true) = Q₀ ∧
+    G (true, false) + G (false, false) = Q₁
+
+/-- Any two commuting orthogonal projections admit a joint PSD operator table and exact joint
+state marginals on every `ρ`. -/
+theorem l3_commuting_joint_compatible {n ι κ : Type*} [Fintype n] [DecidableEq n]
+    [Fintype ι] [Fintype κ]
+    (P : ι → Matrix n n ℂ) (hP : IsOrthoProjFamily P)
+    (Q : κ → Matrix n n ℂ) (hQ : IsOrthoProjFamily Q)
+    (hcomm : ∀ a b, P a * Q b = Q b * P a)
+    (ρ : DensityState n) :
+    ObservationalFidelity.pushforward Prod.fst (commutingJointDist P hP Q hQ hcomm ρ) =
+      orthoProjDist P hP ρ ∧
+    ObservationalFidelity.pushforward Prod.snd (commutingJointDist P hP Q hQ hcomm ρ) =
+      orthoProjDist Q hQ ρ :=
+  let h := commuting_observables_joint_dist P hP Q hQ hcomm ρ
+  ⟨h.1, h.2.1⟩
+
+/-- **Tier +1 Separation 1 (`l3_pauli_not_joint_povm_compatible`):**
+Non-commuting Pauli observables `Z` and `X` violate `JointPOVMCompatiblePair`. -/
+theorem l3_pauli_not_joint_povm_compatible :
+    ¬ JointPOVMCompatiblePair projZ0 projZ1 projXPlus projXMinus :=
+  pauli_xz_no_joint_povm
+
+/-- A projective family `(P, hP)` is universally `ProjectiveNonDisturbing` when its Lüders
+instrument leaves every Hermitian observable's expectation invariant on every state `ρ`. -/
+def ProjectiveNonDisturbing {n κ : Type*} [Fintype n] [DecidableEq n] [Fintype κ] [DecidableEq κ]
+    (P : κ → Matrix n n ℂ) (hP : IsOrthoProjFamily P) : Prop :=
+  ∀ (B : Matrix n n ℂ), IsHermitian B → ∀ ρ : DensityState n,
+    (B * (ludersChannel P hP).apply ρ.mat).trace = (B * ρ.mat).trace
+
+/-- A single Hermitian observable `B` is left undisturbed by `P` iff `B` commutes with all `P k`. -/
+theorem l3_nondisturb_iff_commutes {n κ : Type*} [Fintype n] [DecidableEq n] [Fintype κ] [DecidableEq κ]
+    (P : κ → Matrix n n ℂ) (hP : IsOrthoProjFamily P) (B : Matrix n n ℂ) (hB : IsHermitian B) :
+    (∀ ρ : DensityState n, (B * (ludersChannel P hP).apply ρ.mat).trace = (B * ρ.mat).trace) ↔
+      (∀ k, P k * B = B * P k) :=
+  luders_nondisturb_iff_commute P hP B hB
 
 end QuantumOperatorLayer

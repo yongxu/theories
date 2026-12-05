@@ -1,4 +1,4 @@
-import Becoming.PredicateIteration
+import Becoming.Kernel.PredicateIteration
 import Becoming.Decidedness
 
 /-!

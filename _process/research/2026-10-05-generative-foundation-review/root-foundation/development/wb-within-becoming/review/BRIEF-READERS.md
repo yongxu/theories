@@ -25,7 +25,7 @@ Two corrections from astra's inventory hold over UNDERSTANDING's own wording:
 6. **Clear.** Any sentence a reader would stumble on, or that reads as AI hedging.
 7. **Missed.** Lines the revision should have changed and did not, among them restatements of T8, "two premises", "warrant open" and "a ranking needs C or a premise in its place".
 
-The opening (`theories/becoming/OPENING.md`) is Ren's first person, revised in place on argument. Its heading names each revised passage. Check that the names match what changed.
+The opening (`theories/becoming/topics/OPENING.md`) is Ren's first person, revised in place on argument. Its heading names each revised passage. Check that the names match what changed.
 
 **Report:** a table, one row per finding: file; line; quoted (25 words at most); severity (high, medium, low); what is wrong; the exact replacement. High first. Then at most 300 words on patterns. Say what you read in full.
 

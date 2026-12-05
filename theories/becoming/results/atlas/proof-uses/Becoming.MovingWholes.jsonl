@@ -21,7 +21,7 @@
 {"name": "Becoming.MovingWholes.LoopAlong.of_label", "uses": ["Becoming.MovingWholes.LabelsFeedBefore.later", "Becoming.MovingWholes.linked_kept", "Becoming.le_dest"]}
 {"name": "Becoming.MovingWholes.arisesFrom_iff", "uses": []}
 {"name": "Becoming.MovingWholes.finer_of_together", "uses": ["Becoming.kept_onward"]}
-{"name": "Becoming.MovingWholes.image_reach_along", "uses": ["Becoming.«及».brecOn"]}
+{"name": "Becoming.MovingWholes.image_reach_along", "uses": ["Becoming.Kernel.FiniteCounting.Reach.brecOn"]}
 {"name": "Becoming.MovingWholes.kept_whole_without_label_loop", "uses": ["Becoming.ListTests.mem_bools", "Becoming.MovingWholes.LabelsFeedBefore.later", "Becoming.MovingWholes.stamped_link", "Becoming.MovingWholes.steady_feeds", "Becoming.«及之末步»", "Becoming.«及之首步»"]}
 {"name": "Becoming.MovingWholes.label_loop_on_no_continuing_whole", "uses": ["Becoming.ListTests.mem_bools", "Becoming.ListTests.ne_not", "Becoming.MovingWholes.LabelsFeedBefore.rises", "Becoming.MovingWholes.reach_one_step", "Becoming.MovingWholes.steady_feeds", "Becoming.MovingWholes.steady_feeds_other", "Becoming.Web.Linked.one_step"]}
 {"name": "Becoming.MovingWholes.label_loops_in_time", "uses": ["Becoming.MovingWholes.returns_to_label", "Becoming.«保之及»", "Becoming.«保之所闭»", "Becoming.«缘在所闭»"]}

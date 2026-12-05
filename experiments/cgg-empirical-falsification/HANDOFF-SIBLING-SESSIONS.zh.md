@@ -2,7 +2,7 @@
 
 - **本行归属：** `CGG4` / `CGG4-B`（分支 `antigravity/cgg4-empirical-falsification-20261204`）
 - **实证依据：** [`GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.zh.md`](GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.zh.md)
-- **新落成的零公理数学底座：** `CognitiveEmpiricalFoundations`（[`lean/CognitiveEmpiricalFoundations.lean`](lean/CognitiveEmpiricalFoundations.lean)）
+- **新落成的零公理数学底座：** `CognitiveEmpiricalFoundations`（[`../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean)）
 
 为避免跨工作区文件冲突，`CGG4-B` 只推进最欠缺的 **4 块实证驱动 `0`-公理 Lean 数学基石**，其余两项（编译器/WASM 工程改写、Tier-3 古汉语多元词典与 `tools/daoli.py`）按现有仓库所有权分派给对应兄弟 session 直接接手：
 

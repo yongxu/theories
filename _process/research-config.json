@@ -157,8 +157,8 @@
   },
   "move_receipts": "_process/architecture/moves",
   "move_pinned": [
-    "theories/becoming/OPENING.md",
-    "theories/becoming/THE-THEORY-OF-BECOMING.md",
+    "theories/becoming/topics/OPENING.md",
+    "theories/becoming/topics/THE-THEORY-OF-BECOMING.md",
     "theories/becoming/ONE-PAGE.md",
     "theories/becoming/chapters/0[1-8]-*.md",
     "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
@@ -172,7 +172,6 @@
     "**/*prereg*.json"
   ],
   "move_rewrite_json": [
-    "theories/becoming/results/records/*.json",
     "_process/research-config.json",
     "_process/goals/*.json",
     "theories/becoming/results/data/*.json",
@@ -228,14 +227,14 @@
       "MAP.md",
       "theories/becoming/ONE-PAGE.md",
       "theories/becoming/ONE-PAGE.zh.md",
-      "theories/becoming/USES.md",
-      "theories/becoming/USES-EXAMPLES.md",
-      "theories/becoming/USES.zh.md",
-      "theories/becoming/USES-EXAMPLES.zh.md",
-      "theories/becoming/THE-THEORY-OF-BECOMING.md",
-      "theories/becoming/THE-THEORY-OF-BECOMING.zh.md",
-      "theories/becoming/OPENING.md",
-      "theories/becoming/OPENING.zh.md",
+      "theories/becoming/topics/USES.md",
+      "theories/becoming/topics/USES-EXAMPLES.md",
+      "theories/becoming/topics/USES.zh.md",
+      "theories/becoming/topics/USES-EXAMPLES.zh.md",
+      "theories/becoming/topics/THE-THEORY-OF-BECOMING.md",
+      "theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md",
+      "theories/becoming/topics/OPENING.md",
+      "theories/becoming/topics/OPENING.zh.md",
       "theories/becoming/chapters/README.md",
       "theories/becoming/chapters/01-ROOT.md",
       "theories/becoming/chapters/02-MAP.md",
@@ -279,9 +278,9 @@
       "theories/becoming/review/BUDDHIST-THOUGHT.md",
       "TESTS.md",
       "TESTS.zh.md",
-      "theories/becoming/COLLECTIVE-DIRECTION.md",
-      "theories/becoming/ONE-ARGUMENT.md",
-      "theories/becoming/FREE-ENERGY-PRINCIPLE.md",
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md",
+      "theories/becoming/topics/ONE-ARGUMENT.md",
+      "theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md",
       "theories/becoming/results/records/*.md",
       "experiments/*/README.md",
       "experiments/neural-alignment-stress-lab/RESULTS.md",
@@ -296,26 +295,26 @@
       "theories/becoming/results/atlas/premises/*.md",
       "theories/becoming/results/atlas/PREMISE-FAMILIES.md",
       "theories/becoming/results/atlas/TERRAIN.md",
-      "theories/becoming/CANONICAL-MAP.md",
-      "theories/becoming/CANONICAL-MAP.zh.md",
+      "theories/becoming/topics/CANONICAL-MAP.md",
+      "theories/becoming/topics/CANONICAL-MAP.zh.md",
       "theories/becoming/ALIGNMENT-FOUNDATION.md",
       "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-      "theories/becoming/HUMAN-AUDIT-GUIDE.md",
-      "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
+      "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
+      "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
       "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md",
       "GOALS.md",
       "THEWAY.md",
       "theories/meta-attractor/README.md",
       "theories/becoming/KERNEL.md",
       "theories/becoming/KERNEL.zh.md",
-      "theories/becoming/WISDOM-KERNEL.md",
-      "theories/becoming/WISDOM-KERNEL.zh.md",
-      "theories/becoming/BREAKAGE-ATLAS.md",
-      "theories/becoming/BREAKAGE-ATLAS.zh.md",
-      "theories/becoming/DAOLI-ROSETTA.md",
-      "theories/becoming/DAOLI-ROSETTA.zh.md",
-      "theories/becoming/THE-MAP-OF-WISDOM.md",
-      "theories/becoming/THE-MAP-OF-WISDOM.zh.md"
+      "theories/becoming/daoli/WISDOM-KERNEL.md",
+      "theories/becoming/daoli/WISDOM-KERNEL.zh.md",
+      "theories/becoming/daoli/BREAKAGE-ATLAS.md",
+      "theories/becoming/daoli/BREAKAGE-ATLAS.zh.md",
+      "theories/becoming/daoli/DAOLI-ROSETTA.md",
+      "theories/becoming/daoli/DAOLI-ROSETTA.zh.md",
+      "theories/becoming/daoli/THE-MAP-OF-WISDOM.md",
+      "theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md"
     ],
     "chapters": {
       "pages": "theories/becoming/chapters/0*.md",
@@ -383,7 +382,7 @@
       {
         "page": "theories/becoming/chapters/06-CLASSICAL-TEXTS.md",
         "pattern": "(?m)^# .*$",
-        "to": "\\g<0>\n\n<p lang=\"en\"><em>In English: this chapter is in Chinese. [Section 6 of the overview](../THE-THEORY-OF-BECOMING.md#6-the-classical-texts) summarizes it in English; [the reviewers' dossier on the classical texts](../review/CLASSICAL-TEXTS.md), also in Chinese, asks scholars of classical Chinese texts to judge its readings.</em></p>",
+        "to": "\\g<0>\n\n<p lang=\"en\"><em>In English: this chapter is in Chinese. [Section 6 of the overview](../topics/THE-THEORY-OF-BECOMING.md#6-the-classical-texts) summarizes it in English; [the reviewers' dossier on the classical texts](../review/CLASSICAL-TEXTS.md), also in Chinese, asks scholars of classical Chinese texts to judge its readings.</em></p>",
         "count": 1
       }
     ],
@@ -405,7 +404,7 @@
       "theories/lineage.zh.svg"
     ],
     "aliases": {
-      "README.md#truth-exists": "theories/becoming/OPENING.md#truth-exists",
+      "README.md#truth-exists": "theories/becoming/topics/OPENING.md#truth-exists",
       "README.md": "index.html",
       "theories/becoming/results/atlas/map.html": "connections.html"
     },
@@ -423,7 +422,7 @@
         "Foundation"
       ],
       [
-        "theories/becoming/THE-THEORY-OF-BECOMING.md",
+        "theories/becoming/topics/THE-THEORY-OF-BECOMING.md",
         "Overview"
       ],
       [
@@ -431,7 +430,7 @@
         "Chapters"
       ],
       [
-        "theories/becoming/USES.md",
+        "theories/becoming/topics/USES.md",
         "Uses"
       ],
       [
@@ -455,7 +454,7 @@
         "Reviewers"
       ],
       [
-        "theories/becoming/HUMAN-AUDIT-GUIDE.md",
+        "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "Audit guide"
       ],
       [
@@ -463,7 +462,7 @@
         "See"
       ],
       [
-        "theories/becoming/CANONICAL-MAP.md",
+        "theories/becoming/topics/CANONICAL-MAP.md",
         "Map"
       ],
       [
@@ -518,15 +517,15 @@
         "group": "Read"
       },
       {
-        "path": "theories/becoming/USES.md",
+        "path": "theories/becoming/topics/USES.md",
         "label": "What it is for, and how far",
         "text": "Alignment, coordination, people and AI, wisdom traditions, human development and the sciences: what can be done with it today, and how far each part has been seen.",
-        "zh": "theories/becoming/USES.zh.md",
+        "zh": "theories/becoming/topics/USES.zh.md",
         "group": "Read"
       },
       {
-        "path": "theories/becoming/THE-THEORY-OF-BECOMING.md",
-        "zh": "theories/becoming/THE-THEORY-OF-BECOMING.zh.md",
+        "path": "theories/becoming/topics/THE-THEORY-OF-BECOMING.md",
+        "zh": "theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md",
         "label": "The overview",
         "text": "The whole argument in one account, each paragraph linked to the chapter that states it.",
         "group": "Read"
@@ -539,7 +538,7 @@
         "group": "Read"
       },
       {
-        "path": "theories/becoming/OPENING.md",
+        "path": "theories/becoming/topics/OPENING.md",
         "label": "The opening",
         "text": "Why the work is being made, in its author's first person; its notes say how far each sentence has been seen.",
         "time": "{body}, without its notes",
@@ -581,22 +580,22 @@
         "group": "Check"
       },
       {
-        "path": "theories/becoming/HUMAN-AUDIT-GUIDE.md",
-        "zh": "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
+        "path": "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
+        "zh": "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "label": "Human audit guide",
         "text": "One-hour independent verification guide covering retained core hashes, the 23+2 periphery, stylised runtime checks, and failure-first empirical bounds.",
         "group": "Check"
       },
       {
-        "path": "theories/becoming/WISDOM-KERNEL.md",
-        "zh": "theories/becoming/WISDOM-KERNEL.zh.md",
+        "path": "theories/becoming/daoli/WISDOM-KERNEL.md",
+        "zh": "theories/becoming/daoli/WISDOM-KERNEL.zh.md",
         "label": "Wisdom kernel",
         "group": "See",
         "text": "Ten entries pair the shared mathematical laws with their Lean proofs and Chinese readings. The brief also explains how empirical tests bear on the premises and where the ethics of 生生 enters."
       },
       {
-        "path": "theories/becoming/CANONICAL-MAP.md",
-        "zh": "theories/becoming/CANONICAL-MAP.zh.md",
+        "path": "theories/becoming/topics/CANONICAL-MAP.md",
+        "zh": "theories/becoming/topics/CANONICAL-MAP.zh.md",
         "label": "The canonical map",
         "group": "See",
         "text": "Two worked examples introduce the map. Trace what carries across relations, classical probability and quantum operators, then follow the links to empirical tests and the ethics of 生生."
@@ -670,15 +669,15 @@
         "对齐基础"
       ],
       [
-        "theories/becoming/USES.zh.md",
+        "theories/becoming/topics/USES.zh.md",
         "用途"
       ],
       [
-        "theories/becoming/USES-EXAMPLES.zh.md",
+        "theories/becoming/topics/USES-EXAMPLES.zh.md",
         "实例"
       ],
       [
-        "theories/becoming/THE-THEORY-OF-BECOMING.zh.md",
+        "theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md",
         "总览"
       ],
       [
@@ -690,7 +689,7 @@
         "怎样长成"
       ],
       [
-        "theories/becoming/CANONICAL-MAP.zh.md",
+        "theories/becoming/topics/CANONICAL-MAP.zh.md",
         "规范地图"
       ],
       [
@@ -714,7 +713,7 @@
         "审查包"
       ],
       [
-        "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
+        "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "人工审计指南"
       ],
       [

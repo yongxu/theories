@@ -1,0 +1,51 @@
+{
+  "id": "w-firewall-2-bifurcation",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "evaluative-independence-universal",
+  "cases": [],
+  "name": {
+    "en": "Firewall-2 Automatic Bifurcation & Classical Wisdom Mechanism Index (Awaits Lake Root Receipt)",
+    "zh": "防火墙 2 自动双分与古典智慧机制索引（待接 `DaoliL2` 根回执）"
+  },
+  "statement": {
+    "en": "Translation-layer pointer summarizing the 27 Init-only theorems in daoli-l2/WisdomFirewallBifurcation.lean (closure of ParamIndep across connectives/modalities, DAG non-entailment, and classical wisdom dichotomies). Note: daoli-l2/WisdomFirewallBifurcation.lean currently awaits a verified Lake root receipt in DaoliL2; the verified canonical formal anchor is record evaluative-independence-universal.",
+    "zh": "公共桥面翻译索引，概括位于 daoli-l2/WisdomFirewallBifurcation.lean 的 27 条 Init 定理（参数独立性 ParamIndep 对联结词与模态算子的封闭性、DAG 自动不蕴含与古典智慧双分机制）。注：daoli-l2/WisdomFirewallBifurcation.lean 尚待接入 DaoliL2 经核验的 Lake 根回执；已核验的形式记录见 evaluative-independence-universal。"
+  },
+  "lean_anchors": [],
+  "awaited_lean_anchors": [
+    "WisdomFirewallBifurcation.paramIndep_top",
+    "WisdomFirewallBifurcation.paramIndep_bot",
+    "WisdomFirewallBifurcation.paramIndep_neg",
+    "WisdomFirewallBifurcation.paramIndep_conj",
+    "WisdomFirewallBifurcation.paramIndep_disj",
+    "WisdomFirewallBifurcation.paramIndep_imp",
+    "WisdomFirewallBifurcation.paramIndep_forall",
+    "WisdomFirewallBifurcation.paramIndep_exists",
+    "WisdomFirewallBifurcation.paramIndep_box",
+    "WisdomFirewallBifurcation.paramIndep_closed",
+    "WisdomFirewallBifurcation.paramIndep_gfp",
+    "WisdomFirewallBifurcation.usesNormative_false_paramIndep",
+    "WisdomFirewallBifurcation.mech_dag_cannot_entail_normative",
+    "WisdomFirewallBifurcation.normative_sensitive_requires_eth_ancestor",
+    "WisdomFirewallBifurcation.syntactic_eth_not_sufficient_witness",
+    "WisdomFirewallBifurcation.dual_aspect_splitting",
+    "WisdomFirewallBifurcation.cheng_vs_wei_dichotomy",
+    "WisdomFirewallBifurcation.qian_vs_ao_blindspot",
+    "WisdomFirewallBifurcation.nat_not_succ_le",
+    "WisdomFirewallBifurcation.reserve_strict_drain_bound",
+    "WisdomFirewallBifurcation.jian_gfp_viability",
+    "WisdomFirewallBifurcation.tan_infinite_excess_impossible",
+    "WisdomFirewallBifurcation.ren_you_dual_splitting_witness",
+    "WisdomFirewallBifurcation.ji_xiong_hui_lin_lattice",
+    "WisdomFirewallBifurcation.jie_ding_hui_chain",
+    "WisdomFirewallBifurcation.fang_bei_jiu_clock_law",
+    "WisdomFirewallBifurcation.zhong_yong_boundary_balance"
+  ],
+  "record_ids": [],
+  "aliases": [
+    "wisdom-firewall-bifurcation"
+  ],
+  "source_module": "daoli-l2/WisdomFirewallBifurcation.lean"
+}

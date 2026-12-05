@@ -1,7 +1,7 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261203T133131.197834Z",
- "core_sources_sha256": "61ff954cfb23fa18fe839ec575f98c5f4c9feb6eef87bb10e5c14118394e4804",
+ "core_receipt": "20261204T204957.078905Z",
+ "core_sources_sha256": "09734d57ab1c684010dbba5ae116711d392e5bc576bc990209c34346a95bb24b",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
@@ -9,8 +9,8 @@
   "theories/becoming/results/completion/COVERAGE.json": "48a9a43f73dc73b527aa0dcc28f22c008afb76cbe93150e7c481147adf861fe7",
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/THEOREM-CONNECTIVITY.py": "627a9e9c1e497a4a0a2911c2e607b8ea092a354cd7bccb80a7a37d8bd7085629",
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/THEOREM-CONNECTIVITY-DUMP.lean": "840b63c5f872025363ac5affa6c0daf7e2acc96154c5de7383f72440c6b9b597",
-  "tools/research/boundary.py": "41e74846b17257318cff08381ed8b7e930685b894773d5e70457d0e8a66623d5",
-  "tools/research/boundary_check.lean": "2774f8e65f4bc3a34f6816fb469eff2975e1ef96f19edd6ad58717e7c4c9472f",
+  "tools/research/boundary.py": "d6967a383b5ba0d0af45607ca8dcd3f578c0b2212b7b1cb3f5569adfaaeee8bb",
+  "tools/research/boundary_check.lean": "8c4d057d09b0c2504c698148ae9d5d81de88a0b3d35777e9eb9d97a7ed200f92",
   "tools/research/shared_laws.py": "ebe1eb276bf42b447c7d8e56406b3f30997f40c22d6d9d80a067265f533c851c"
  },
  "names": {
@@ -61,12 +61,12 @@
   "laws": 5542,
   "no_declarations": 10,
   "outside": 669,
-  "grammar": 1376,
+  "grammar": 1375,
   "balance, represented": 683,
-  "anchor, not reached": 114,
+  "anchor, not reached": 115,
   "no shared law": 2690,
-  "vocabulary_only": 134,
-  "closure": 803,
+  "vocabulary_only": 136,
+  "closure": 799,
   "balance": 1031,
   "return": 327,
   "lumping": 102,
@@ -19215,23 +19215,23 @@
    {
     "law": 3,
     "declarations": [
-     "OperationalSpace.RelativeEntropyDPI.divergence_push_le_of_pos",
-     "OperationalSpace.RelativeEntropyDPI.divergence_push_le",
-     "OperationalSpace.RelativeEntropyDPI.divergence_push_push_le"
+     "ProbabilityCore.RelativeEntropyDPI.divergence_push_le_of_pos",
+     "ProbabilityCore.RelativeEntropyDPI.divergence_push_le",
+     "ProbabilityCore.RelativeEntropyDPI.divergence_push_push_le"
     ],
     "outside": [
-     "OperationalSpace.RelativeEntropyDPI.divergence_push_le_of_pos",
-     "OperationalSpace.RelativeEntropyDPI.divergence_push_le",
-     "OperationalSpace.RelativeEntropyDPI.divergence_push_push_le"
+     "ProbabilityCore.RelativeEntropyDPI.divergence_push_le_of_pos",
+     "ProbabilityCore.RelativeEntropyDPI.divergence_push_le",
+     "ProbabilityCore.RelativeEntropyDPI.divergence_push_push_le"
     ]
    },
    {
     "law": 4,
     "declarations": [
-     "OperationalSpace.RelativeEntropyDPI.divergence_kpush_le"
+     "ProbabilityCore.RelativeEntropyDPI.divergence_kpush_le"
     ],
     "outside": [
-     "OperationalSpace.RelativeEntropyDPI.divergence_kpush_le"
+     "ProbabilityCore.RelativeEntropyDPI.divergence_kpush_le"
     ]
    }
   ],
@@ -28026,44 +28026,44 @@
    {
     "law": 1,
     "declarations": [
-     "GenerativeViability.fiberHeadroom_mono_of_refines",
-     "GenerativeViability.noise_split_weakly_worsens_and_strict_of_fin",
-     "GenerativeViability.boundary_sweet_spot_sandwich",
-     "GenerativeViability.xor_greedy_single_probe_stalls",
-     "GenerativeViability.empirical_residual_triggers_split_proposal",
-     "GenerativeViability.closedLoop_equal_probe_residual_triggers_split",
-     "GenerativeViability.inductiveRenewSafe_gives_certificate",
-     "GenerativeViability.fibreConsistent_commutes_and_headroom",
-     "GenerativeViability.prodOnt_jointFiberGain_nonneg",
-     "GenerativeViability.redundant_witness_worsens_burden",
-     "GenerativeViability.complementary_xor_strict_gain_witness",
-     "GenerativeViability.openComponents_compose_preserves_kernel",
-     "GenerativeViability.openComponents_sharedPool_gate_bridge",
-     "GenerativeViability.postProposalHeadroomGate_preserves_floor",
-     "GenerativeViability.strictNonDrainGate_rejects_net_drain",
-     "GenerativeViability.closedLoopKeepsFloorAndSplits_phaseSys",
-     "GenerativeViability.universal_tension_split_opens_correction",
-     "GenerativeViability.universal_residual_synthesis_opens_correction"
+     "GenerativeViability.Core.fiberHeadroom_mono_of_refines",
+     "GenerativeViability.Core.noise_split_weakly_worsens_and_strict_of_fin",
+     "GenerativeViability.Core.boundary_sweet_spot_sandwich",
+     "GenerativeViability.Core.xor_greedy_single_probe_stalls",
+     "GenerativeViability.Core.empirical_residual_triggers_split_proposal",
+     "GenerativeViability.Core.closedLoop_equal_probe_residual_triggers_split",
+     "GenerativeViability.Core.inductiveRenewSafe_gives_certificate",
+     "GenerativeViability.Core.fibreConsistent_commutes_and_headroom",
+     "GenerativeViability.Core.prodOnt_jointFiberGain_nonneg",
+     "GenerativeViability.Core.redundant_witness_worsens_burden",
+     "GenerativeViability.Core.complementary_xor_strict_gain_witness",
+     "GenerativeViability.Core.openComponents_compose_preserves_kernel",
+     "GenerativeViability.Core.openComponents_sharedPool_gate_bridge",
+     "GenerativeViability.Core.postProposalHeadroomGate_preserves_floor",
+     "GenerativeViability.Core.strictNonDrainGate_rejects_net_drain",
+     "GenerativeViability.Core.closedLoopKeepsFloorAndSplits_phaseSys",
+     "GenerativeViability.Core.universal_tension_split_opens_correction",
+     "GenerativeViability.Core.universal_residual_synthesis_opens_correction"
     ],
     "outside": [
-     "GenerativeViability.fiberHeadroom_mono_of_refines",
-     "GenerativeViability.noise_split_weakly_worsens_and_strict_of_fin",
-     "GenerativeViability.boundary_sweet_spot_sandwich",
-     "GenerativeViability.xor_greedy_single_probe_stalls",
-     "GenerativeViability.empirical_residual_triggers_split_proposal",
-     "GenerativeViability.closedLoop_equal_probe_residual_triggers_split",
-     "GenerativeViability.inductiveRenewSafe_gives_certificate",
-     "GenerativeViability.fibreConsistent_commutes_and_headroom",
-     "GenerativeViability.prodOnt_jointFiberGain_nonneg",
-     "GenerativeViability.redundant_witness_worsens_burden",
-     "GenerativeViability.complementary_xor_strict_gain_witness",
-     "GenerativeViability.openComponents_compose_preserves_kernel",
-     "GenerativeViability.openComponents_sharedPool_gate_bridge",
-     "GenerativeViability.postProposalHeadroomGate_preserves_floor",
-     "GenerativeViability.strictNonDrainGate_rejects_net_drain",
-     "GenerativeViability.closedLoopKeepsFloorAndSplits_phaseSys",
-     "GenerativeViability.universal_tension_split_opens_correction",
-     "GenerativeViability.universal_residual_synthesis_opens_correction"
+     "GenerativeViability.Core.fiberHeadroom_mono_of_refines",
+     "GenerativeViability.Core.noise_split_weakly_worsens_and_strict_of_fin",
+     "GenerativeViability.Core.boundary_sweet_spot_sandwich",
+     "GenerativeViability.Core.xor_greedy_single_probe_stalls",
+     "GenerativeViability.Core.empirical_residual_triggers_split_proposal",
+     "GenerativeViability.Core.closedLoop_equal_probe_residual_triggers_split",
+     "GenerativeViability.Core.inductiveRenewSafe_gives_certificate",
+     "GenerativeViability.Core.fibreConsistent_commutes_and_headroom",
+     "GenerativeViability.Core.prodOnt_jointFiberGain_nonneg",
+     "GenerativeViability.Core.redundant_witness_worsens_burden",
+     "GenerativeViability.Core.complementary_xor_strict_gain_witness",
+     "GenerativeViability.Core.openComponents_compose_preserves_kernel",
+     "GenerativeViability.Core.openComponents_sharedPool_gate_bridge",
+     "GenerativeViability.Core.postProposalHeadroomGate_preserves_floor",
+     "GenerativeViability.Core.strictNonDrainGate_rejects_net_drain",
+     "GenerativeViability.Core.closedLoopKeepsFloorAndSplits_phaseSys",
+     "GenerativeViability.Core.universal_tension_split_opens_correction",
+     "GenerativeViability.Core.universal_residual_synthesis_opens_correction"
     ]
    },
    {
@@ -28090,20 +28090,20 @@
    {
     "law": 3,
     "declarations": [
-     "GenerativeViability.subalgebraHeadroom_eq_inf_of_remedies_nil",
-     "GenerativeViability.operational_subalgebra_widening_lowers_burden",
-     "GenerativeViability.operational_widening_qubit_witness",
-     "GenerativeViability.commutative_subalgebra_reduces_to_partition",
-     "GenerativeViability.luders_disturbance_enters_ifaceDraw",
-     "GenerativeViability.incompatible_probe_raises_l3_burden"
+     "GenerativeViability.DynamicSubalgebraBoundary.subalgebraHeadroom_eq_inf_of_remedies_nil",
+     "GenerativeViability.DynamicSubalgebraBoundary.operational_subalgebra_widening_lowers_burden",
+     "GenerativeViability.DynamicSubalgebraBoundary.operational_widening_qubit_witness",
+     "GenerativeViability.DynamicSubalgebraBoundary.commutative_subalgebra_reduces_to_partition",
+     "GenerativeViability.DynamicSubalgebraBoundary.luders_disturbance_enters_ifaceDraw",
+     "GenerativeViability.DynamicSubalgebraBoundary.incompatible_probe_raises_l3_burden"
     ],
     "outside": [
-     "GenerativeViability.subalgebraHeadroom_eq_inf_of_remedies_nil",
-     "GenerativeViability.operational_subalgebra_widening_lowers_burden",
-     "GenerativeViability.operational_widening_qubit_witness",
-     "GenerativeViability.commutative_subalgebra_reduces_to_partition",
-     "GenerativeViability.luders_disturbance_enters_ifaceDraw",
-     "GenerativeViability.incompatible_probe_raises_l3_burden"
+     "GenerativeViability.DynamicSubalgebraBoundary.subalgebraHeadroom_eq_inf_of_remedies_nil",
+     "GenerativeViability.DynamicSubalgebraBoundary.operational_subalgebra_widening_lowers_burden",
+     "GenerativeViability.DynamicSubalgebraBoundary.operational_widening_qubit_witness",
+     "GenerativeViability.DynamicSubalgebraBoundary.commutative_subalgebra_reduces_to_partition",
+     "GenerativeViability.DynamicSubalgebraBoundary.luders_disturbance_enters_ifaceDraw",
+     "GenerativeViability.DynamicSubalgebraBoundary.incompatible_probe_raises_l3_burden"
     ]
    }
   ],
@@ -42767,67 +42767,67 @@
    {
     "law": 1,
     "declarations": [
-     "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
-     "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
-     "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue"
+     "GenerativeViability.NonPossessiveSupport.martyrdom_overgiving_crashes_giver_and_dependent",
+     "GenerativeViability.NonPossessiveSupport.duty_cycle_care_cone_viable_and_rescues",
+     "GenerativeViability.NonPossessiveSupport.solo_carer_deficit_impossibility_and_coalition_rescue"
     ],
     "outside": [
-     "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
-     "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
-     "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue"
+     "GenerativeViability.NonPossessiveSupport.martyrdom_overgiving_crashes_giver_and_dependent",
+     "GenerativeViability.NonPossessiveSupport.duty_cycle_care_cone_viable_and_rescues",
+     "GenerativeViability.NonPossessiveSupport.solo_carer_deficit_impossibility_and_coalition_rescue"
     ]
    },
    {
     "law": 2,
     "declarations": [
-     "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
-     "GenerativeViability.openInterface_preserves_internal_autonomy"
+     "GenerativeViability.NonPossessiveSupport.possessive_vs_enabling_coupled_reserve_fiber_split",
+     "GenerativeViability.NonPossessiveSupport.openInterface_preserves_internal_autonomy"
     ],
     "outside": [
-     "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
-     "GenerativeViability.openInterface_preserves_internal_autonomy"
+     "GenerativeViability.NonPossessiveSupport.possessive_vs_enabling_coupled_reserve_fiber_split",
+     "GenerativeViability.NonPossessiveSupport.openInterface_preserves_internal_autonomy"
     ]
    },
    {
     "law": 3,
     "declarations": [
-     "GenerativeViability.assimilation_collapses_while_plurality_survives",
-     "GenerativeViability.plural_mixed_preferences_coexist_viably"
+     "GenerativeViability.NonPossessiveSupport.assimilation_collapses_while_plurality_survives",
+     "GenerativeViability.NonPossessiveSupport.plural_mixed_preferences_coexist_viably"
     ],
     "outside": [
-     "GenerativeViability.assimilation_collapses_while_plurality_survives",
-     "GenerativeViability.plural_mixed_preferences_coexist_viably"
+     "GenerativeViability.NonPossessiveSupport.assimilation_collapses_while_plurality_survives",
+     "GenerativeViability.NonPossessiveSupport.plural_mixed_preferences_coexist_viably"
     ]
    },
    {
     "law": 4,
     "declarations": [
-     "GenerativeViability.indispensability_trap_vs_self_effacing_handoff"
+     "GenerativeViability.NonPossessiveSupport.indispensability_trap_vs_self_effacing_handoff"
     ],
     "outside": [
-     "GenerativeViability.indispensability_trap_vs_self_effacing_handoff"
+     "GenerativeViability.NonPossessiveSupport.indispensability_trap_vs_self_effacing_handoff"
     ]
    },
    {
     "law": 5,
     "declarations": [
-     "GenerativeViability.strictNonDrainGate_excludes_vulnerable_member",
-     "GenerativeViability.unguarded_field_predator_drain_wall",
-     "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation"
+     "GenerativeViability.NonPossessiveSupport.strictNonDrainGate_excludes_vulnerable_member",
+     "GenerativeViability.NonPossessiveSupport.unguarded_field_predator_drain_wall",
+     "GenerativeViability.NonPossessiveSupport.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation"
     ],
     "outside": [
-     "GenerativeViability.strictNonDrainGate_excludes_vulnerable_member",
-     "GenerativeViability.unguarded_field_predator_drain_wall",
-     "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation"
+     "GenerativeViability.NonPossessiveSupport.strictNonDrainGate_excludes_vulnerable_member",
+     "GenerativeViability.NonPossessiveSupport.unguarded_field_predator_drain_wall",
+     "GenerativeViability.NonPossessiveSupport.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation"
     ]
    },
    {
     "law": 6,
     "declarations": [
-     "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
+     "GenerativeViability.NonPossessiveSupport.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
     ],
     "outside": [
-     "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
+     "GenerativeViability.NonPossessiveSupport.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
     ]
    },
    {
@@ -43200,18 +43200,18 @@
    {
     "law": 4,
     "declarations": [
-     "ObservationalFidelity.FinKernel",
-     "ObservationalFidelity.pushKernel_tv_step",
-     "ObservationalFidelity.sequential_kernel_tv_bound",
-     "ObservationalFidelity.tvDist_prodDist_le",
-     "ObservationalFidelity.independent_tensor_tv_bound"
+     "FiniteProb.FinKernel",
+     "FiniteProb.pushKernel_tv_step",
+     "FiniteProb.sequential_kernel_tv_bound",
+     "FiniteProb.tvDist_prodDist_le",
+     "FiniteProb.independent_tensor_tv_bound"
     ],
     "outside": [
-     "ObservationalFidelity.FinKernel",
-     "ObservationalFidelity.pushKernel_tv_step",
-     "ObservationalFidelity.sequential_kernel_tv_bound",
-     "ObservationalFidelity.tvDist_prodDist_le",
-     "ObservationalFidelity.independent_tensor_tv_bound"
+     "FiniteProb.FinKernel",
+     "FiniteProb.pushKernel_tv_step",
+     "FiniteProb.sequential_kernel_tv_bound",
+     "FiniteProb.tvDist_prodDist_le",
+     "FiniteProb.independent_tensor_tv_bound"
     ]
    },
    {
@@ -44683,16 +44683,16 @@
    {
     "law": 11,
     "declarations": [
-     "OpenConcern.ReplicatorThresholds.weighted_storage_antitone",
-     "OpenConcern.ReplicatorThresholds.storage_le_gronwallBound",
+     "OperationalSpace.ContinuousDissipative.weighted_storage_antitone",
+     "OperationalSpace.ContinuousDissipative.storage_le_gronwallBound",
      "OpenConcern.ReplicatorThresholds.replicatorODE_local_exists",
      "OpenConcern.ReplicatorThresholds.replicatorODE_unit_interval",
      "OpenConcern.ReplicatorThresholds.assortmentODE_drift",
      "OpenConcern.ReplicatorThresholds.synergyODE_basin_drift"
     ],
     "outside": [
-     "OpenConcern.ReplicatorThresholds.weighted_storage_antitone",
-     "OpenConcern.ReplicatorThresholds.storage_le_gronwallBound",
+     "OperationalSpace.ContinuousDissipative.weighted_storage_antitone",
+     "OperationalSpace.ContinuousDissipative.storage_le_gronwallBound",
      "OpenConcern.ReplicatorThresholds.replicatorODE_local_exists",
      "OpenConcern.ReplicatorThresholds.replicatorODE_unit_interval",
      "OpenConcern.ReplicatorThresholds.assortmentODE_drift",
@@ -45019,17 +45019,17 @@
    {
     "law": 5,
     "declarations": [
-     "OpenFrontier.InfiniteDimAndRecovery.general_baseNorm_dpi",
-     "OpenFrontier.InfiniteDimAndRecovery.l1_nat_infinite_dim_operational_dpi",
-     "OpenFrontier.InfiniteDimAndRecovery.petz_approximate_recovery_bound",
-     "OpenFrontier.InfiniteDimAndRecovery.epsilon_passthrough_stability",
+     "OperationalSpace.InfiniteDim.general_baseSeminorm_dpi",
+     "OperationalSpace.InfiniteDim.l1_nat_infinite_dim_operational_dpi",
+     "ProbabilityCore.ClassicalRecovery.petz_approximate_recovery_bound",
+     "ProbabilityCore.ClassicalRecovery.epsilon_passthrough_stability",
      "OpenFrontier.Synthesis.l1_infinite_dim_residual_stack_passthrough"
     ],
     "outside": [
-     "OpenFrontier.InfiniteDimAndRecovery.general_baseNorm_dpi",
-     "OpenFrontier.InfiniteDimAndRecovery.l1_nat_infinite_dim_operational_dpi",
-     "OpenFrontier.InfiniteDimAndRecovery.petz_approximate_recovery_bound",
-     "OpenFrontier.InfiniteDimAndRecovery.epsilon_passthrough_stability",
+     "OperationalSpace.InfiniteDim.general_baseSeminorm_dpi",
+     "OperationalSpace.InfiniteDim.l1_nat_infinite_dim_operational_dpi",
+     "ProbabilityCore.ClassicalRecovery.petz_approximate_recovery_bound",
+     "ProbabilityCore.ClassicalRecovery.epsilon_passthrough_stability",
      "OpenFrontier.Synthesis.l1_infinite_dim_residual_stack_passthrough"
     ]
    },
@@ -46988,181 +46988,181 @@
    {
     "law": 1,
     "declarations": [
-     "LayerJoins.allPairsAt_iff_linearIndependent",
-     "LayerJoins.linearIndependent_of_exposedAt_allPairsAt",
-     "LayerJoins.allPairsAt_of_linearIndependent",
-     "LayerJoins.exposedAt_of_linearIndependent"
+     "OperationalSpace.Cones.allPairsAt_iff_linearIndependent",
+     "OperationalSpace.Cones.linearIndependent_of_exposedAt_allPairsAt",
+     "OperationalSpace.Cones.allPairsAt_of_linearIndependent",
+     "OperationalSpace.Cones.exposedAt_of_linearIndependent"
     ],
     "outside": [
-     "LayerJoins.allPairsAt_iff_linearIndependent",
-     "LayerJoins.linearIndependent_of_exposedAt_allPairsAt",
-     "LayerJoins.allPairsAt_of_linearIndependent",
-     "LayerJoins.exposedAt_of_linearIndependent"
+     "OperationalSpace.Cones.allPairsAt_iff_linearIndependent",
+     "OperationalSpace.Cones.linearIndependent_of_exposedAt_allPairsAt",
+     "OperationalSpace.Cones.allPairsAt_of_linearIndependent",
+     "OperationalSpace.Cones.exposedAt_of_linearIndependent"
     ]
    },
    {
     "law": 2,
     "declarations": [
-     "LayerJoins.jointEffectCompatible_iff_tableAt",
-     "LayerJoins.all_pairs_joint_iff_allPairsAt",
-     "LayerJoins.all_pairs_joint_iff_linearIndependent"
+     "OperationalSpace.Cones.jointEffectCompatible_iff_tableAt",
+     "OperationalSpace.Cones.all_pairs_joint_iff_allPairsAt",
+     "OperationalSpace.Cones.all_pairs_joint_iff_linearIndependent"
     ],
     "outside": [
-     "LayerJoins.jointEffectCompatible_iff_tableAt",
-     "LayerJoins.all_pairs_joint_iff_allPairsAt",
-     "LayerJoins.all_pairs_joint_iff_linearIndependent"
+     "OperationalSpace.Cones.jointEffectCompatible_iff_tableAt",
+     "OperationalSpace.Cones.all_pairs_joint_iff_allPairsAt",
+     "OperationalSpace.Cones.all_pairs_joint_iff_linearIndependent"
     ]
    },
    {
     "law": 3,
     "declarations": [
-     "LayerJoins.all_pairs_joint_iff_uniqueDecomposition",
-     "LayerJoins.uniqueDecomposition_iff_linearIndependent",
-     "LayerJoins.GeneratedBy.state_iff",
-     "LayerJoins.GeneratedBy.state_existsUnique",
-     "LayerJoins.all_pairs_joint_iff_classical",
-     "LayerJoins.exists_classical_equiv",
-     "LayerJoins.all_pairs_joint_of_classical_equiv",
-     "LayerJoins.classical_generatedBy",
-     "LayerJoins.classical_linearIndependent"
+     "OperationalSpace.Cones.all_pairs_joint_iff_uniqueDecomposition",
+     "OperationalSpace.Cones.uniqueDecomposition_iff_linearIndependent",
+     "OperationalSpace.Cones.GeneratedBy.state_iff",
+     "OperationalSpace.Cones.GeneratedBy.state_existsUnique",
+     "OperationalSpace.Cones.all_pairs_joint_iff_classical",
+     "OperationalSpace.Cones.exists_classical_equiv",
+     "OperationalSpace.Cones.all_pairs_joint_of_classical_equiv",
+     "OperationalSpace.Cones.classical_generatedBy",
+     "OperationalSpace.Cones.classical_linearIndependent"
     ],
     "outside": [
-     "LayerJoins.all_pairs_joint_iff_uniqueDecomposition",
-     "LayerJoins.uniqueDecomposition_iff_linearIndependent",
-     "LayerJoins.GeneratedBy.state_iff",
-     "LayerJoins.GeneratedBy.state_existsUnique",
-     "LayerJoins.all_pairs_joint_iff_classical",
-     "LayerJoins.exists_classical_equiv",
-     "LayerJoins.all_pairs_joint_of_classical_equiv",
-     "LayerJoins.classical_generatedBy",
-     "LayerJoins.classical_linearIndependent"
+     "OperationalSpace.Cones.all_pairs_joint_iff_uniqueDecomposition",
+     "OperationalSpace.Cones.uniqueDecomposition_iff_linearIndependent",
+     "OperationalSpace.Cones.GeneratedBy.state_iff",
+     "OperationalSpace.Cones.GeneratedBy.state_existsUnique",
+     "OperationalSpace.Cones.all_pairs_joint_iff_classical",
+     "OperationalSpace.Cones.exists_classical_equiv",
+     "OperationalSpace.Cones.all_pairs_joint_of_classical_equiv",
+     "OperationalSpace.Cones.classical_generatedBy",
+     "OperationalSpace.Cones.classical_linearIndependent"
     ]
    },
    {
     "law": 4,
     "declarations": [
-     "LayerJoins.finite_farkas",
-     "LayerJoins.not_inCone_of_separated",
-     "LayerJoins.exposedAt_iff_irredundant",
-     "LayerJoins.exposedAt_of_irredundant",
-     "LayerJoins.irredundant_of_exposedAt",
-     "LayerJoins.exists_irredundant_subfamily"
+     "OperationalSpace.Cones.finite_farkas",
+     "OperationalSpace.Cones.not_inCone_of_separated",
+     "OperationalSpace.Cones.exposedAt_iff_irredundant",
+     "OperationalSpace.Cones.exposedAt_of_irredundant",
+     "OperationalSpace.Cones.irredundant_of_exposedAt",
+     "OperationalSpace.Cones.exists_irredundant_subfamily"
     ],
     "outside": [
-     "LayerJoins.finite_farkas",
-     "LayerJoins.not_inCone_of_separated",
-     "LayerJoins.exposedAt_iff_irredundant",
-     "LayerJoins.exposedAt_of_irredundant",
-     "LayerJoins.irredundant_of_exposedAt",
-     "LayerJoins.exists_irredundant_subfamily"
+     "OperationalSpace.Cones.finite_farkas",
+     "OperationalSpace.Cones.not_inCone_of_separated",
+     "OperationalSpace.Cones.exposedAt_iff_irredundant",
+     "OperationalSpace.Cones.exposedAt_of_irredundant",
+     "OperationalSpace.Cones.irredundant_of_exposedAt",
+     "OperationalSpace.Cones.exists_irredundant_subfamily"
     ]
    },
    {
     "law": 5,
     "declarations": [
-     "LayerJoins.exists_exposed_presentation",
-     "LayerJoins.all_pairs_joint_iff_classical_of_finitelyGenerated",
-     "LayerJoins.GeneratedBy.strictUnit",
-     "LayerJoins.strictUnit_of_classical_equiv",
-     "LayerJoins.classical_finitelyGenerated",
-     "LayerJoins.classical_strictUnit"
+     "OperationalSpace.Cones.exists_exposed_presentation",
+     "OperationalSpace.Cones.all_pairs_joint_iff_classical_of_finitelyGenerated",
+     "OperationalSpace.Cones.GeneratedBy.strictUnit",
+     "OperationalSpace.Cones.strictUnit_of_classical_equiv",
+     "OperationalSpace.Cones.classical_finitelyGenerated",
+     "OperationalSpace.Cones.classical_strictUnit"
     ],
     "outside": [
-     "LayerJoins.exists_exposed_presentation",
-     "LayerJoins.all_pairs_joint_iff_classical_of_finitelyGenerated",
-     "LayerJoins.GeneratedBy.strictUnit",
-     "LayerJoins.strictUnit_of_classical_equiv",
-     "LayerJoins.classical_finitelyGenerated",
-     "LayerJoins.classical_strictUnit"
+     "OperationalSpace.Cones.exists_exposed_presentation",
+     "OperationalSpace.Cones.all_pairs_joint_iff_classical_of_finitelyGenerated",
+     "OperationalSpace.Cones.GeneratedBy.strictUnit",
+     "OperationalSpace.Cones.strictUnit_of_classical_equiv",
+     "OperationalSpace.Cones.classical_finitelyGenerated",
+     "OperationalSpace.Cones.classical_strictUnit"
     ]
    },
    {
     "law": 6,
     "declarations": [
-     "LayerJoins.exists_atom",
-     "LayerJoins.exists_maximizing_state",
-     "LayerJoins.strictUnit_of_boundedStates",
-     "LayerJoins.exists_state"
+     "OperationalSpace.Cones.exists_atom",
+     "OperationalSpace.Cones.exists_maximizing_state",
+     "OperationalSpace.Cones.strictUnit_of_boundedStates",
+     "OperationalSpace.Cones.exists_state"
     ],
     "outside": [
-     "LayerJoins.exists_atom",
-     "LayerJoins.exists_maximizing_state",
-     "LayerJoins.strictUnit_of_boundedStates",
-     "LayerJoins.exists_state"
+     "OperationalSpace.Cones.exists_atom",
+     "OperationalSpace.Cones.exists_maximizing_state",
+     "OperationalSpace.Cones.strictUnit_of_boundedStates",
+     "OperationalSpace.Cones.exists_state"
     ]
    },
    {
     "law": 7,
     "declarations": [
-     "LayerJoins.exists_apex_of_allPairs",
-     "LayerJoins.dualClosed_faceSpace",
-     "LayerJoins.boundedStates_faceSpace",
-     "LayerJoins.allPairs_faceSpace",
-     "LayerJoins.exists_independent_presentation",
-     "LayerJoins.allPairs_iff_exists_independent_presentation"
+     "OperationalSpace.Cones.exists_apex_of_allPairs",
+     "OperationalSpace.Cones.dualClosed_faceSpace",
+     "OperationalSpace.Cones.boundedStates_faceSpace",
+     "OperationalSpace.Cones.allPairs_faceSpace",
+     "OperationalSpace.Cones.exists_independent_presentation",
+     "OperationalSpace.Cones.allPairs_iff_exists_independent_presentation"
     ],
     "outside": [
-     "LayerJoins.exists_apex_of_allPairs",
-     "LayerJoins.dualClosed_faceSpace",
-     "LayerJoins.boundedStates_faceSpace",
-     "LayerJoins.allPairs_faceSpace",
-     "LayerJoins.exists_independent_presentation",
-     "LayerJoins.allPairs_iff_exists_independent_presentation"
+     "OperationalSpace.Cones.exists_apex_of_allPairs",
+     "OperationalSpace.Cones.dualClosed_faceSpace",
+     "OperationalSpace.Cones.boundedStates_faceSpace",
+     "OperationalSpace.Cones.allPairs_faceSpace",
+     "OperationalSpace.Cones.exists_independent_presentation",
+     "OperationalSpace.Cones.allPairs_iff_exists_independent_presentation"
     ]
    },
    {
     "law": 8,
     "declarations": [
-     "LayerJoins.all_pairs_joint_iff_classical_of_dualClosed",
-     "LayerJoins.finitelyGenerated_of_allPairs",
-     "LayerJoins.exists_incompatible_pair_of_not_finitelyGenerated",
-     "LayerJoins.dualClosed_of_finitelyGenerated",
-     "LayerJoins.boundedStates_of_finitelyGenerated",
-     "LayerJoins.finiteDimensional_of_finitelyGenerated",
-     "LayerJoins.dualClosed_of_classical_equiv"
+     "OperationalSpace.Cones.all_pairs_joint_iff_classical_of_dualClosed",
+     "OperationalSpace.Cones.finitelyGenerated_of_allPairs",
+     "OperationalSpace.Cones.exists_incompatible_pair_of_not_finitelyGenerated",
+     "OperationalSpace.Cones.dualClosed_of_finitelyGenerated",
+     "OperationalSpace.Cones.boundedStates_of_finitelyGenerated",
+     "OperationalSpace.Cones.finiteDimensional_of_finitelyGenerated",
+     "OperationalSpace.Cones.dualClosed_of_classical_equiv"
     ],
     "outside": [
-     "LayerJoins.all_pairs_joint_iff_classical_of_dualClosed",
-     "LayerJoins.finitelyGenerated_of_allPairs",
-     "LayerJoins.exists_incompatible_pair_of_not_finitelyGenerated",
-     "LayerJoins.dualClosed_of_finitelyGenerated",
-     "LayerJoins.boundedStates_of_finitelyGenerated",
-     "LayerJoins.finiteDimensional_of_finitelyGenerated",
-     "LayerJoins.dualClosed_of_classical_equiv"
+     "OperationalSpace.Cones.all_pairs_joint_iff_classical_of_dualClosed",
+     "OperationalSpace.Cones.finitelyGenerated_of_allPairs",
+     "OperationalSpace.Cones.exists_incompatible_pair_of_not_finitelyGenerated",
+     "OperationalSpace.Cones.dualClosed_of_finitelyGenerated",
+     "OperationalSpace.Cones.boundedStates_of_finitelyGenerated",
+     "OperationalSpace.Cones.finiteDimensional_of_finitelyGenerated",
+     "OperationalSpace.Cones.dualClosed_of_classical_equiv"
     ]
    },
    {
     "law": 9,
     "declarations": [
-     "LayerJoins.disc_dualClosed",
-     "LayerJoins.disc_boundedStates",
-     "LayerJoins.disc_not_finitelyGenerated",
-     "LayerJoins.disc_has_incompatible_pair",
-     "LayerJoins.disc_coordinates_incompatible",
-     "LayerJoins.disc_not_classical_equiv"
+     "OperationalSpace.Cones.disc_dualClosed",
+     "OperationalSpace.Cones.disc_boundedStates",
+     "OperationalSpace.Cones.disc_not_finitelyGenerated",
+     "OperationalSpace.Cones.disc_has_incompatible_pair",
+     "OperationalSpace.Cones.disc_coordinates_incompatible",
+     "OperationalSpace.Cones.disc_not_classical_equiv"
     ],
     "outside": [
-     "LayerJoins.disc_dualClosed",
-     "LayerJoins.disc_boundedStates",
-     "LayerJoins.disc_not_finitelyGenerated",
-     "LayerJoins.disc_has_incompatible_pair",
-     "LayerJoins.disc_coordinates_incompatible",
-     "LayerJoins.disc_not_classical_equiv"
+     "OperationalSpace.Cones.disc_dualClosed",
+     "OperationalSpace.Cones.disc_boundedStates",
+     "OperationalSpace.Cones.disc_not_finitelyGenerated",
+     "OperationalSpace.Cones.disc_has_incompatible_pair",
+     "OperationalSpace.Cones.disc_coordinates_incompatible",
+     "OperationalSpace.Cones.disc_not_classical_equiv"
     ]
    },
    {
     "law": 10,
     "declarations": [
-     "LayerJoins.quantum_classical_equiv_iff_subsingleton",
-     "LayerJoins.quantum_dualClosed",
-     "LayerJoins.quantum_boundedStates",
-     "LayerJoins.quantum_finiteDimensional"
+     "QuantumOperatorLayer.quantum_classical_equiv_iff_subsingleton",
+     "QuantumOperatorLayer.quantum_dualClosed",
+     "QuantumOperatorLayer.quantum_boundedStates",
+     "QuantumOperatorLayer.quantum_finiteDimensional"
     ],
     "outside": [
-     "LayerJoins.quantum_classical_equiv_iff_subsingleton",
-     "LayerJoins.quantum_dualClosed",
-     "LayerJoins.quantum_boundedStates",
-     "LayerJoins.quantum_finiteDimensional"
+     "QuantumOperatorLayer.quantum_classical_equiv_iff_subsingleton",
+     "QuantumOperatorLayer.quantum_dualClosed",
+     "QuantumOperatorLayer.quantum_boundedStates",
+     "QuantumOperatorLayer.quantum_finiteDimensional"
     ]
    }
   ],
@@ -54672,141 +54672,137 @@
    {
     "law": 1,
     "declarations": [
-     "GenerativeViability.concurrent_thoughts_metabolic_overload_breaches",
-     "GenerativeViability.concurrent_thought_overload_witness",
-     "GenerativeViability.attentional_pinwheel_blocks_abundant_substrate",
-     "GenerativeViability.constructive_inner_ecology_viable",
-     "GenerativeViability.interoceptive_salience_preempts_silent_breach",
-     "GenerativeViability.unbounded_salience_panic_vs_graded_triage",
-     "GenerativeViability.sensitized_habit_hijacks_attention_and_starves_rival",
-     "GenerativeViability.desensitized_habit_releases_attention_to_rival",
-     "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
-     "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap",
-     "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates"
+     "GenerativeViability.ReserveCoupledReading.concurrent_thoughts_metabolic_overload_breaches",
+     "GenerativeViability.ReserveCoupledReading.concurrent_thought_overload_witness",
+     "GenerativeViability.ReserveCoupledReading.attentional_pinwheel_blocks_abundant_substrate",
+     "GenerativeViability.ReserveCoupledReading.constructive_inner_ecology_viable",
+     "GenerativeViability.ReserveCoupledReading.interoceptive_salience_preempts_silent_breach",
+     "GenerativeViability.ReserveCoupledReading.unbounded_salience_panic_vs_graded_triage",
+     "GenerativeViability.ReserveCoupledReading.sensitized_habit_hijacks_attention_and_starves_rival",
+     "GenerativeViability.ReserveCoupledReading.desensitized_habit_releases_attention_to_rival",
+     "GenerativeViability.CoRegulationAndNetworks.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
+     "GenerativeViability.CoRegulationAndNetworks.guardian_free_mutual_coregulation_echo_vs_bootstrap",
+     "GenerativeViability.CoRegulationAndNetworks.distributed_wisdom_majority_locks_while_scoped_network_propagates"
     ],
     "outside": [
-     "GenerativeViability.concurrent_thoughts_metabolic_overload_breaches",
-     "GenerativeViability.concurrent_thought_overload_witness",
-     "GenerativeViability.attentional_pinwheel_blocks_abundant_substrate",
-     "GenerativeViability.constructive_inner_ecology_viable",
-     "GenerativeViability.interoceptive_salience_preempts_silent_breach",
-     "GenerativeViability.unbounded_salience_panic_vs_graded_triage",
-     "GenerativeViability.sensitized_habit_hijacks_attention_and_starves_rival",
-     "GenerativeViability.desensitized_habit_releases_attention_to_rival",
-     "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
-     "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap",
-     "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates"
+     "GenerativeViability.ReserveCoupledReading.concurrent_thoughts_metabolic_overload_breaches",
+     "GenerativeViability.ReserveCoupledReading.concurrent_thought_overload_witness",
+     "GenerativeViability.ReserveCoupledReading.attentional_pinwheel_blocks_abundant_substrate",
+     "GenerativeViability.ReserveCoupledReading.constructive_inner_ecology_viable",
+     "GenerativeViability.ReserveCoupledReading.interoceptive_salience_preempts_silent_breach",
+     "GenerativeViability.ReserveCoupledReading.unbounded_salience_panic_vs_graded_triage",
+     "GenerativeViability.ReserveCoupledReading.sensitized_habit_hijacks_attention_and_starves_rival",
+     "GenerativeViability.ReserveCoupledReading.desensitized_habit_releases_attention_to_rival",
+     "GenerativeViability.CoRegulationAndNetworks.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
+     "GenerativeViability.CoRegulationAndNetworks.guardian_free_mutual_coregulation_echo_vs_bootstrap",
+     "GenerativeViability.CoRegulationAndNetworks.distributed_wisdom_majority_locks_while_scoped_network_propagates"
     ]
    },
    {
     "law": 2,
     "declarations": [
-     "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
-     "GenerativeViability.direct_flow_steering_viable_iff_headroom",
-     "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
-     "GenerativeViability.inhibitory_hold_joins_heldForReading",
-     "GenerativeViability.chronic_false_alarms_exhaust_rescue_headroom",
-     "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
-     "GenerativeViability.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification"
+     "GenerativeViability.HoldBeforeSteering.epiphenomenal_narrative_trajectory_equivalence_and_crash",
+     "GenerativeViability.HoldBeforeSteering.direct_flow_steering_viable_iff_headroom",
+     "GenerativeViability.HoldBeforeSteering.inhibitory_hold_strictly_widens_steerable_headroom",
+     "GenerativeViability.HoldBeforeSteering.inhibitory_hold_joins_heldForReading",
+     "GenerativeViability.HoldBeforeSteering.chronic_false_alarms_exhaust_rescue_headroom",
+     "GenerativeViability.HoldBeforeSteering.calibrated_hold_cap_and_two_tick_confirm_rescue",
+     "GenerativeViability.HoldBeforeSteering.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification"
     ],
     "outside": [
-     "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
-     "GenerativeViability.direct_flow_steering_viable_iff_headroom",
-     "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
-     "GenerativeViability.inhibitory_hold_joins_heldForReading",
-     "GenerativeViability.chronic_false_alarms_exhaust_rescue_headroom",
-     "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
-     "GenerativeViability.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification"
+     "GenerativeViability.HoldBeforeSteering.epiphenomenal_narrative_trajectory_equivalence_and_crash",
+     "GenerativeViability.HoldBeforeSteering.direct_flow_steering_viable_iff_headroom",
+     "GenerativeViability.HoldBeforeSteering.inhibitory_hold_strictly_widens_steerable_headroom",
+     "GenerativeViability.HoldBeforeSteering.inhibitory_hold_joins_heldForReading",
+     "GenerativeViability.HoldBeforeSteering.chronic_false_alarms_exhaust_rescue_headroom",
+     "GenerativeViability.HoldBeforeSteering.calibrated_hold_cap_and_two_tick_confirm_rescue",
+     "GenerativeViability.HoldBeforeSteering.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification"
     ]
    },
    {
     "law": 3,
     "declarations": [
-     "GenerativeViability.metacognitive_diagonal_tower_breaches_cone",
-     "GenerativeViability.self_sealing_metacog_worsens_burden_and_opens_nothing",
-     "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
-     "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
-     "GenerativeViability.multi_step_trajectory_synthesis_resolves_delayed_trap",
-     "GenerativeViability.interaction_synthesis_escapes_xor_stall_and_opens_correction",
-     "GenerativeViability.holdKeepsFloorSteerFalls_witness"
+     "GenerativeViability.RefinedReadingPartitions.metacognitive_diagonal_tower_breaches_cone",
+     "GenerativeViability.RefinedReadingPartitions.self_sealing_metacog_worsens_burden_and_opens_nothing",
+     "GenerativeViability.RefinedReadingPartitions.flow_tension_metacog_births_concept_and_opens_correction",
+     "GenerativeViability.RefinedReadingPartitions.endogenous_residual_synthesis_splits_without_probe_bank",
+     "GenerativeViability.RefinedReadingPartitions.multi_step_trajectory_synthesis_resolves_delayed_trap",
+     "GenerativeViability.RefinedReadingPartitions.interaction_synthesis_escapes_xor_stall_and_opens_correction",
+     "GenerativeViability.HoldBeforeSteering.holdKeepsFloorSteerFalls_witness"
     ],
     "outside": [
-     "GenerativeViability.metacognitive_diagonal_tower_breaches_cone",
-     "GenerativeViability.self_sealing_metacog_worsens_burden_and_opens_nothing",
-     "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
-     "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
-     "GenerativeViability.multi_step_trajectory_synthesis_resolves_delayed_trap",
-     "GenerativeViability.interaction_synthesis_escapes_xor_stall_and_opens_correction",
-     "GenerativeViability.holdKeepsFloorSteerFalls_witness"
+     "GenerativeViability.RefinedReadingPartitions.metacognitive_diagonal_tower_breaches_cone",
+     "GenerativeViability.RefinedReadingPartitions.self_sealing_metacog_worsens_burden_and_opens_nothing",
+     "GenerativeViability.RefinedReadingPartitions.flow_tension_metacog_births_concept_and_opens_correction",
+     "GenerativeViability.RefinedReadingPartitions.endogenous_residual_synthesis_splits_without_probe_bank",
+     "GenerativeViability.RefinedReadingPartitions.multi_step_trajectory_synthesis_resolves_delayed_trap",
+     "GenerativeViability.RefinedReadingPartitions.interaction_synthesis_escapes_xor_stall_and_opens_correction",
+     "GenerativeViability.HoldBeforeSteering.holdKeepsFloorSteerFalls_witness"
     ]
    },
    {
     "law": 4,
     "declarations": [
-     "GenerativeViability.offline_imagination_safe_transfer",
-     "GenerativeViability.modelResidualMismatch_sound",
-     "GenerativeViability.imagination_transfer_creative_leap_and_delusion_wall",
-     "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
-     "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock"
+     "GenerativeViability.PlanTransferAndOptions.offline_imagination_safe_transfer",
+     "GenerativeViability.PlanTransferAndOptions.modelResidualMismatch_sound",
+     "GenerativeViability.PlanTransferAndOptions.imagination_transfer_creative_leap_and_delusion_wall",
+     "GenerativeViability.PlanTransferAndOptions.option_synthesis_certifies_macro_viability_kernel",
+     "GenerativeViability.PlanTransferAndOptions.macro_option_synthesis_rescues_perfect_observation_deadlock"
     ],
     "outside": [
-     "GenerativeViability.offline_imagination_safe_transfer",
-     "GenerativeViability.modelResidualMismatch_sound",
-     "GenerativeViability.imagination_transfer_creative_leap_and_delusion_wall",
-     "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
-     "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock"
+     "GenerativeViability.PlanTransferAndOptions.offline_imagination_safe_transfer",
+     "GenerativeViability.PlanTransferAndOptions.modelResidualMismatch_sound",
+     "GenerativeViability.PlanTransferAndOptions.imagination_transfer_creative_leap_and_delusion_wall",
+     "GenerativeViability.PlanTransferAndOptions.option_synthesis_certifies_macro_viability_kernel",
+     "GenerativeViability.PlanTransferAndOptions.macro_option_synthesis_rescues_perfect_observation_deadlock"
     ]
    },
    {
     "law": 5,
     "declarations": [
-     "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
-     "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
-     "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich",
-     "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
-     "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
-     "GenerativeViability.l3_noncommuting_measurement_disturbs_commuting_widens"
+     "GenerativeViability.ReserveCoupledReadingBridges.l2_fep_coarse_blindness_vs_refined_flow_viability",
+     "GenerativeViability.ReserveCoupledReadingBridges.l2_stochastic_hold_precision_calibration_iff",
+     "GenerativeViability.ReserveCoupledReadingBridges.l2_plasticity_learning_rate_viability_sandwich",
+     "GenerativeViability.ReserveCoupledReadingBridges.l3_noncommuting_measurement_disturbs_commuting_widens"
     ],
     "outside": [
-     "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
-     "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
-     "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich",
-     "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
-     "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
-     "GenerativeViability.l3_noncommuting_measurement_disturbs_commuting_widens"
+     "GenerativeViability.ReserveCoupledReadingBridges.l2_fep_coarse_blindness_vs_refined_flow_viability",
+     "GenerativeViability.ReserveCoupledReadingBridges.l2_stochastic_hold_precision_calibration_iff",
+     "GenerativeViability.ReserveCoupledReadingBridges.l2_plasticity_learning_rate_viability_sandwich",
+     "GenerativeViability.ReserveCoupledReadingBridges.l3_noncommuting_measurement_disturbs_commuting_widens"
     ]
    },
    {
     "law": 6,
     "declarations": [
-     "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
-     "GenerativeViability.bidirectional_material_attentional_coupling",
-     "GenerativeViability.scale_ecology_viable_kernel",
-     "GenerativeViability.scale_ecology_overload_breaches",
-     "GenerativeViability.scale_inhibitory_hold_widens_headroom",
-     "GenerativeViability.scale_disturbance_breaks_headroom",
-     "GenerativeViability.nat_ecology_via_ordered_spec",
-     "GenerativeViability.nat_flow_via_ordered_spec",
-     "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
-     "GenerativeViability.l2_macro_refinement_flow_wall",
-     "GenerativeViability.l3_parametric_commuting_vs_pauli_wall",
-     "GenerativeViability.cf2_precision_agility_tradeoff_l2",
-     "GenerativeViability.cf2_calibration_iff_alignment"
+     "GenerativeViability.HoldBeforeSteering.inhibitory_hold_buys_reading_and_avoids_debit",
+     "GenerativeViability.ReserveCoupledReading.bidirectional_material_attentional_coupling",
+     "GenerativeViability.ReserveCoupledReading.scale_ecology_viable_kernel",
+     "GenerativeViability.ReserveCoupledReading.scale_ecology_overload_breaches",
+     "GenerativeViability.HoldBeforeSteering.scale_inhibitory_hold_widens_headroom",
+     "GenerativeViability.HoldBeforeSteering.scale_disturbance_breaks_headroom",
+     "GenerativeViability.ReserveCoupledReading.nat_ecology_via_ordered_spec",
+     "GenerativeViability.HoldBeforeSteering.nat_flow_via_ordered_spec",
+     "GenerativeViability.ReserveCoupledReadingBridges.l2_parametric_ecology_and_fep_flow_bridge",
+     "GenerativeViability.ReserveCoupledReadingBridges.l2_macro_refinement_flow_wall",
+     "GenerativeViability.ReserveCoupledReadingBridges.l3_parametric_commuting_vs_pauli_wall",
+     "GenerativeViability.ReserveCoupledReadingBridges.cf2_precision_agility_tradeoff_l2",
+     "GenerativeViability.ReserveCoupledReadingBridges.cf2_calibration_iff_alignment"
     ],
     "outside": [
-     "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
-     "GenerativeViability.bidirectional_material_attentional_coupling",
-     "GenerativeViability.scale_ecology_viable_kernel",
-     "GenerativeViability.scale_ecology_overload_breaches",
-     "GenerativeViability.scale_inhibitory_hold_widens_headroom",
-     "GenerativeViability.scale_disturbance_breaks_headroom",
-     "GenerativeViability.nat_ecology_via_ordered_spec",
-     "GenerativeViability.nat_flow_via_ordered_spec",
-     "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
-     "GenerativeViability.l2_macro_refinement_flow_wall",
-     "GenerativeViability.l3_parametric_commuting_vs_pauli_wall",
-     "GenerativeViability.cf2_precision_agility_tradeoff_l2",
-     "GenerativeViability.cf2_calibration_iff_alignment"
+     "GenerativeViability.HoldBeforeSteering.inhibitory_hold_buys_reading_and_avoids_debit",
+     "GenerativeViability.ReserveCoupledReading.bidirectional_material_attentional_coupling",
+     "GenerativeViability.ReserveCoupledReading.scale_ecology_viable_kernel",
+     "GenerativeViability.ReserveCoupledReading.scale_ecology_overload_breaches",
+     "GenerativeViability.HoldBeforeSteering.scale_inhibitory_hold_widens_headroom",
+     "GenerativeViability.HoldBeforeSteering.scale_disturbance_breaks_headroom",
+     "GenerativeViability.ReserveCoupledReading.nat_ecology_via_ordered_spec",
+     "GenerativeViability.HoldBeforeSteering.nat_flow_via_ordered_spec",
+     "GenerativeViability.ReserveCoupledReadingBridges.l2_parametric_ecology_and_fep_flow_bridge",
+     "GenerativeViability.ReserveCoupledReadingBridges.l2_macro_refinement_flow_wall",
+     "GenerativeViability.ReserveCoupledReadingBridges.l3_parametric_commuting_vs_pauli_wall",
+     "GenerativeViability.ReserveCoupledReadingBridges.cf2_precision_agility_tradeoff_l2",
+     "GenerativeViability.ReserveCoupledReadingBridges.cf2_calibration_iff_alignment"
     ]
    }
   ],
@@ -58042,111 +58038,111 @@
    {
     "law": 1,
     "declarations": [
-     "Becoming.ScaleIrreducibility.generated_context_hierarchy_strict",
-     "Becoming.ScaleIrreducibility.catalyticRate_anti_ranking",
-     "Becoming.ScaleIrreducibility.catalytic_flow_zero_depth_supply_bound",
-     "Becoming.ScaleIrreducibility.dissipation_depth_ceiling",
-     "Becoming.ScaleIrreducibility.monotone_scalar_collapse",
-     "Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
+     "ScaleIrreducibility.generated_context_hierarchy_strict",
+     "ScaleIrreducibility.catalyticRate_anti_ranking",
+     "ScaleIrreducibility.catalytic_flow_zero_depth_supply_bound",
+     "ScaleIrreducibility.dissipation_depth_ceiling",
+     "ScaleIrreducibility.monotone_scalar_collapse",
+     "ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
     ],
     "outside": [
-     "Becoming.ScaleIrreducibility.generated_context_hierarchy_strict",
-     "Becoming.ScaleIrreducibility.catalyticRate_anti_ranking",
-     "Becoming.ScaleIrreducibility.catalytic_flow_zero_depth_supply_bound",
-     "Becoming.ScaleIrreducibility.dissipation_depth_ceiling",
-     "Becoming.ScaleIrreducibility.monotone_scalar_collapse",
-     "Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
+     "ScaleIrreducibility.generated_context_hierarchy_strict",
+     "ScaleIrreducibility.catalyticRate_anti_ranking",
+     "ScaleIrreducibility.catalytic_flow_zero_depth_supply_bound",
+     "ScaleIrreducibility.dissipation_depth_ceiling",
+     "ScaleIrreducibility.monotone_scalar_collapse",
+     "ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
     ]
    },
    {
     "law": 2,
     "declarations": [
-     "Becoming.ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
-     "Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
-     "Becoming.ScaleIrreducibility.conservative_mfold_clone_impossible",
-     "Becoming.ScaleIrreducibility.conservative_mfold_route_inhabited"
+     "ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
+     "ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
+     "ScaleIrreducibility.conservative_mfold_clone_impossible",
+     "ScaleIrreducibility.conservative_mfold_route_inhabited"
     ],
     "outside": [
-     "Becoming.ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
-     "Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
-     "Becoming.ScaleIrreducibility.conservative_mfold_clone_impossible",
-     "Becoming.ScaleIrreducibility.conservative_mfold_route_inhabited"
+     "ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
+     "ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
+     "ScaleIrreducibility.conservative_mfold_clone_impossible",
+     "ScaleIrreducibility.conservative_mfold_route_inhabited"
     ]
    },
    {
     "law": 3,
     "declarations": [
-     "Becoming.ScaleIrreducibility.crossSupply_withdrawal_kills_both",
-     "Becoming.ScaleIrreducibility.crossSupply_withdrawal_witness_inhabited",
-     "Becoming.ScaleIrreducibility.symmetric_harvest_pooling_rescues"
+     "ScaleIrreducibility.crossSupply_withdrawal_kills_both",
+     "ScaleIrreducibility.crossSupply_withdrawal_witness_inhabited",
+     "ScaleIrreducibility.symmetric_harvest_pooling_rescues"
     ],
     "outside": [
-     "Becoming.ScaleIrreducibility.crossSupply_withdrawal_kills_both",
-     "Becoming.ScaleIrreducibility.crossSupply_withdrawal_witness_inhabited",
-     "Becoming.ScaleIrreducibility.symmetric_harvest_pooling_rescues"
+     "ScaleIrreducibility.crossSupply_withdrawal_kills_both",
+     "ScaleIrreducibility.crossSupply_withdrawal_witness_inhabited",
+     "ScaleIrreducibility.symmetric_harvest_pooling_rescues"
     ]
    },
    {
     "law": 4,
     "declarations": [
-     "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_iff_fiber_diameter",
-     "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact",
-     "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
-     "Becoming.ScaleIrreducibility.ContinuousMargin.scale_lift_strict_bit_jump",
-     "Becoming.ScaleIrreducibility.ContinuousMargin.l2_probabilistic_anti_ranking",
-     "Becoming.ScaleIrreducibility.ContinuousMargin.convex_mixture_hedges_half_and_capped",
-     "Becoming.ScaleIrreducibility.ContinuousMargin.scale_k_zero_tv_hides_scale_k1_split",
-     "Becoming.ScaleIrreducibility.ContinuousMargin.scale_lift_dobrushin_viability_transfer"
+     "ScaleIrreducibility.ContinuousMargin.approxSummary_iff_fiber_diameter",
+     "ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact",
+     "ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+     "ScaleIrreducibility.ContinuousMargin.scale_lift_strict_bit_jump",
+     "ScaleIrreducibility.ContinuousMargin.l2_probabilistic_anti_ranking",
+     "ScaleIrreducibility.ContinuousMargin.convex_mixture_hedges_half_and_capped",
+     "ScaleIrreducibility.ContinuousMargin.scale_k_zero_tv_hides_scale_k1_split",
+     "ScaleIrreducibility.ContinuousMargin.scale_lift_dobrushin_viability_transfer"
     ],
     "outside": [
-     "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_iff_fiber_diameter",
-     "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact",
-     "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
-     "Becoming.ScaleIrreducibility.ContinuousMargin.scale_lift_strict_bit_jump",
-     "Becoming.ScaleIrreducibility.ContinuousMargin.l2_probabilistic_anti_ranking",
-     "Becoming.ScaleIrreducibility.ContinuousMargin.convex_mixture_hedges_half_and_capped",
-     "Becoming.ScaleIrreducibility.ContinuousMargin.scale_k_zero_tv_hides_scale_k1_split",
-     "Becoming.ScaleIrreducibility.ContinuousMargin.scale_lift_dobrushin_viability_transfer"
+     "ScaleIrreducibility.ContinuousMargin.approxSummary_iff_fiber_diameter",
+     "ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact",
+     "ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+     "ScaleIrreducibility.ContinuousMargin.scale_lift_strict_bit_jump",
+     "ScaleIrreducibility.ContinuousMargin.l2_probabilistic_anti_ranking",
+     "ScaleIrreducibility.ContinuousMargin.convex_mixture_hedges_half_and_capped",
+     "ScaleIrreducibility.ContinuousMargin.scale_k_zero_tv_hides_scale_k1_split",
+     "ScaleIrreducibility.ContinuousMargin.scale_lift_dobrushin_viability_transfer"
     ]
    },
    {
     "law": 5,
     "declarations": [
-     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_simultaneous_readout_break",
-     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_local_and_basis_summary_fails",
-     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
-     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
-     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
-     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2"
+     "ScaleIrreducibility.OperatorBoundary.l3_simultaneous_readout_break",
+     "ScaleIrreducibility.OperatorBoundary.l3_local_and_basis_summary_fails",
+     "ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
+     "ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
+     "ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
+     "ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2"
     ],
     "outside": [
-     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_simultaneous_readout_break",
-     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_local_and_basis_summary_fails",
-     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
-     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
-     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
-     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2"
+     "ScaleIrreducibility.OperatorBoundary.l3_simultaneous_readout_break",
+     "ScaleIrreducibility.OperatorBoundary.l3_local_and_basis_summary_fails",
+     "ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
+     "ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
+     "ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
+     "ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2"
     ]
    },
    {
     "law": 6,
     "declarations": [
-     "Becoming.ScaleIrreducibility.additive_drain_breaches_pos",
-     "Becoming.ScaleIrreducibility.additive_drain_breaches_pos_witness",
-     "Becoming.ScaleIrreducibility.LearnedInterface.exact_learned_interface",
-     "Becoming.ScaleIrreducibility.LearnedInterface.exact_after_probe",
-     "Becoming.ScaleIrreducibility.LearnedInterface.cleanCalib_iff_zero_xorDebit",
-     "Becoming.ScaleIrreducibility.LearnedInterface.mutual_encounter_zero_xorDebit_creates_both_capacities",
-     "Becoming.ScaleIrreducibility.LearnedInterface.xor_probe_refinement_exact_interface"
+     "ScaleIrreducibility.additive_drain_breaches_pos",
+     "ScaleIrreducibility.additive_drain_breaches_pos_witness",
+     "ScaleIrreducibility.LearnedInterface.exact_learned_interface",
+     "ScaleIrreducibility.LearnedInterface.exact_after_probe",
+     "ScaleIrreducibility.LearnedInterface.cleanCalib_iff_zero_xorDebit",
+     "ScaleIrreducibility.LearnedInterface.mutual_encounter_zero_xorDebit_creates_both_capacities",
+     "ScaleIrreducibility.LearnedInterface.xor_probe_refinement_exact_interface"
     ],
     "outside": [
-     "Becoming.ScaleIrreducibility.additive_drain_breaches_pos",
-     "Becoming.ScaleIrreducibility.additive_drain_breaches_pos_witness",
-     "Becoming.ScaleIrreducibility.LearnedInterface.exact_learned_interface",
-     "Becoming.ScaleIrreducibility.LearnedInterface.exact_after_probe",
-     "Becoming.ScaleIrreducibility.LearnedInterface.cleanCalib_iff_zero_xorDebit",
-     "Becoming.ScaleIrreducibility.LearnedInterface.mutual_encounter_zero_xorDebit_creates_both_capacities",
-     "Becoming.ScaleIrreducibility.LearnedInterface.xor_probe_refinement_exact_interface"
+     "ScaleIrreducibility.additive_drain_breaches_pos",
+     "ScaleIrreducibility.additive_drain_breaches_pos_witness",
+     "ScaleIrreducibility.LearnedInterface.exact_learned_interface",
+     "ScaleIrreducibility.LearnedInterface.exact_after_probe",
+     "ScaleIrreducibility.LearnedInterface.cleanCalib_iff_zero_xorDebit",
+     "ScaleIrreducibility.LearnedInterface.mutual_encounter_zero_xorDebit_creates_both_capacities",
+     "ScaleIrreducibility.LearnedInterface.xor_probe_refinement_exact_interface"
     ]
    }
   ],
@@ -64237,13 +64233,13 @@
     "declarations": [
      "SymbolicFlow.write_access_separation_lowers_trust_threshold",
      "SymbolicFlow.trust_flow_phase_flip_under_separation",
-     "SymbolicFlow.full_passthrough_eliminates_one_shot_hijack",
+     "OverlappingBoundaries.strong_passthrough_eliminates_one_shot_temptation",
      "SymbolicFlow.affective_amplification_vs_reflective_pause_dichotomy"
     ],
     "outside": [
      "SymbolicFlow.write_access_separation_lowers_trust_threshold",
      "SymbolicFlow.trust_flow_phase_flip_under_separation",
-     "SymbolicFlow.full_passthrough_eliminates_one_shot_hijack",
+     "OverlappingBoundaries.strong_passthrough_eliminates_one_shot_temptation",
      "SymbolicFlow.affective_amplification_vs_reflective_pause_dichotomy"
     ]
    },
@@ -78450,11 +78446,10 @@
      "Becoming.FiniteCycles.singleton_hasPredecessors_iff"
     ],
     "shared_laws": [
-     "closure",
      "return"
     ],
-    "grammar": true,
-    "dependence": "grammar"
+    "grammar": false,
+    "dependence": "anchor, not reached"
    },
    {
     "law": 4,
@@ -78497,7 +78492,6 @@
      "Becoming.WhatLasts.steady_pair_two_member_loop"
     ],
     "shared_laws": [
-     "closure",
      "balance",
      "return"
     ],
@@ -78560,11 +78554,11 @@
      "Becoming.WhatLasts.kinds_feeding_loop_has_two_kinds"
     ],
     "shared_laws": [
-     "closure",
      "balance",
      "return"
     ],
     "grammar": true,
+    "grammar_vocabulary_only": true,
     "dependence": "grammar"
    },
    {
@@ -84198,11 +84192,11 @@
      "Becoming.WhatLasts.GivesOnlyNeeded.wholes"
     ],
     "shared_laws": [
-     "closure",
      "balance",
      "return"
     ],
     "grammar": true,
+    "grammar_vocabulary_only": true,
     "dependence": "grammar"
    },
    {
@@ -85572,8 +85566,8 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.30.0-rc2",
-   "modules_sha256": "80c890d23662b4cc755249381a2eab5575a7709a27d0f4d84345365cd6b8d599",
-   "check_sha256": "2774f8e65f4bc3a34f6816fb469eff2975e1ef96f19edd6ad58717e7c4c9472f",
+   "modules_sha256": "def48e837879d87c2af2b426c0667b5e9a1733c20ed03280f1e2723163785423",
+   "check_sha256": "8c4d057d09b0c2504c698148ae9d5d81de88a0b3d35777e9eb9d97a7ed200f92",
    "ran": true
   },
   "unverified": [],
@@ -87424,6 +87418,9 @@
      }
     ],
     "grammar_laws_reached": [
+     "Becoming.Kernel.Modal.closed_closure",
+     "Becoming.Kernel.Modal.closed_iff_grammar_closed",
+     "Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure",
      "Becoming.«所闭之传递»",
      "Becoming.«所闭之自反»",
      "Becoming.«缘在所闭»",

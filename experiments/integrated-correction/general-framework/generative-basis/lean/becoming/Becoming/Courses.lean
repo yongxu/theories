@@ -10,6 +10,7 @@ import Becoming.Feedback
 import Becoming.Decidedness
 import Becoming.Parting
 import Becoming.Extension
+import Becoming.LegacyPrelude
 
 /-!
 # Courses: the apart laws read on the shared base

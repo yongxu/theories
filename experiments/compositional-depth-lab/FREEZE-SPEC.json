@@ -1,0 +1,18 @@
+{
+  "lab_id": "CB4-COMPOSITIONAL-DEPTH-v1.1",
+  "version": "1.1.0",
+  "row": "CB4",
+  "package": "CompositionalDepth",
+  "seed_base": 20261203,
+  "criteria": [
+    "H1_KW_KHRAP_PARITY: Exact De Morgan/KW minimal leaves for Parity_2..4 (4, 10, 16) and non-monotone Khrapchenko quadratic bound == n^2 for Parity_2..8",
+    "H2_BALANCED_COMPOSE_EXACT: Multiplicative Khrapchenko ratio == 1.0000 on all 6 balanced inner compositions (XOR/MAJ_3/MUX_3/XOR_3)",
+    "W1_UNBALANCED_SKEW_WALL: Unbalanced inner compositions (XOR_2 ⋄ AND_2, XOR_2 ⋄ NAE_3) strictly drop below 1.0 (exact ratio 0.8000), showing why balance/reweighting is required",
+    "H3_DV_THETA_DRIFT_AND_BRANCH_WALL: One-sided Donsker-Varadhan drift bound holds (slack >= 0) on BOTH branches {2,3} and {0,1} across theta in {0.25, 0.5, 1.0, 2.0, 5.0, 10.0}; high-loss branch {2,3} tightens monotonically (5.512614 -> 0.000000), while low-loss branch {0,1} explicitly exhibits the non-monotone branch-asymmetry wall (rising from 2.774104 at theta=5 to 2.890118 at theta=10)",
+    "W2_KRW_CORRELATION_WALL: Conditioning product blocks on XOR_2(MAJ_3(X_1), MAJ_3(X_2)) = 1 creates strictly positive cross-block mutual information I(X_1; X_2 | outer = 1) = log(2) > 0, pinpointing the open non-monotone KRW wall",
+    "H4_FISCHER_INVERTER_EXACT: Constructive Fischer n-bit inverter uses exactly ceil(log2(n+1)) NOT gates and matches ~x identically across all 2^n inputs for n = 1..8",
+    "H5_NO_PRF_VACUUM_WINDOW: Single-chain (n+1)-query distinguisher exceeds the proven Reverse-Markov advantage floor (n - 4*(2^r - 1)) / (2*(n+1)) for all 8 tested (n, r) in the sufficient vacuum window 4*(2^r - 1) < n",
+    "H6_COOK_EXTRES_PHP_POLY: Constructive Cook (1976) Extended-Resolution refutation of PHP_n is syntactically sound on every extension and resolution step and satisfies total primitive steps (ext_defs + res_steps) <= 20 * n^4 for n = 1..7",
+    "H7_DAOLI_FIREWALL_LOCK: tools/daoli.py audit-trajectory overall_certification == NEVER_CERTIFIED_BY_FINITE_LOGS using the exact TV=0 finite-prefix tail-switch witness from CompositionalDepth.finite_depth_prefix_cannot_certify_asymptotic_krw"
+  ]
+}

@@ -178,7 +178,7 @@
         "Becoming.RouteFormation.repair_course_further",
         "Becoming.RouteFormation.repair_course_no_parts"
       ],
-      "sha256": "133b6db078fb0ef2dd4213d43a56bd36e2a571b3c689f17fc88dffdeb40fc900"
+      "sha256": "6da8d1216621fadb3f37e4d5295e4379a4355cdae7adcb44e0603c144dc4de31"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/CompositionalAcquisition.lean",
@@ -212,7 +212,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     }
   ],

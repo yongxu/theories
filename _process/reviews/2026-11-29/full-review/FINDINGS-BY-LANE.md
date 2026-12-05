@@ -263,13 +263,13 @@ Rule 1 holds well on the formal pages: of 67 load-bearing claims compared with L
   - Suggested: Reword the column to the verdicts chapter 08 §8 already holds (restated / near-definitional / new as an artefact, plus the join each row adds); mark rows 3 and 5 as concrete witnesses and move their general premises to the bracketed general theorems; soften line 7 to 'can fail where…' with the premise pointer.
 
 - **CANONICAL-MAP's viability-cone telling runs ahead of the Lean: static witness told as dynamic fate, two premises dropped** — minor; second reader: confirmed.
-  - Where: `theories/becoming/CANONICAL-MAP.md:37`
+  - Where: `theories/becoming/topics/CANONICAL-MAP.md:37`
   - As verified: CANONICAL-MAP Example A's Fate column ('Collapses / Viable forever / Collapses') reads a dynamic fate into a static witness. `c1_coarse_viable_fine_sandwich` proves only the one-step burden inequalities and class-count ordering, and it has no renewal term. The §3.1 cells cite `boundary_sweet_spot_sandwich` without its assumed coarse failure, fine failure and viable middle. They cite `headroom_gated_refinement_bound_and_kernel` without its assumed `InductiveRenewSafe` invariant.
   - Already stated in the repo: theories/becoming/results/records/generative-viability-core.md:31 ('static sweet-spot'); wisdom-ir.json K3 plain_en (sandwich assumptions)
   - Suggested: Label the Fate column as the one-step worst-case reading of the static inequality (or switch Example A to the `phasePlant` numbers that the Lean runs dynamically), and add the two premises in the §3.1 cells: 'given a failing coarse and fine partition and a viable middle' and 'given an inductive renew-safe invariant'.
 
 - **CANONICAL-MAP cites `Frame.widening_heals_iff` as the widening law; its refinement hypothesis is unused** — minor; second reader: confirmed.
-  - Where: `theories/becoming/CANONICAL-MAP.md:88`
+  - Where: `theories/becoming/topics/CANONICAL-MAP.md:88`
   - As verified: `widening_heals_iff` (Frame.lean:347-351) binds its refinement hypothesis as `_hRefines` and proves only that an exact certificate respecting `AgreeWide` exists iff `PropU` respects `AgreeWide`, by `factorizing_cert_iff_respects`. Nothing about the coarse relation or about widening enters. Its own docstring says 'Retained for backward compatibility; see `widening_refines_separates` for the strict separation form that genuinely consumes `hRefines`'. The map names it three times as the constructive counterpart to blindness (lines 68, 88 and the periodic-table row 'Quotient Blindness & Widening Iff', line 101). KERNEL.md cites the right theorem (`widening_refines_separates`, Modal.lean:154), whose conclusion does include strict refinement and separation of the witnessed pair.
   - Already stated in the repo: Frame.lean:345-346 docstring (backward compatibility note); KERNEL.md cites the correct theorem
   - Suggested: Cite `Becoming.Kernel.Modal.widening_refines_separates` on the map in all three places, as KERNEL.md does.
@@ -316,7 +316,7 @@ Both firewalls are correct Lean, and the Lean states its own reach exactly; the 
   - Suggested: Anchor Firewall 1 on `agree_refutes_closed_cert` with Agree := observation-prefix equality (a few lines give the general no-acceptor law), keep the cone plant as its witness, split the Clearing conjunct into its own theorem, and change 'machine-checked epistemic boundaries' to say the boundary is a practice with a checked illustration.
 
 - **Stratum 3 is told as loss-counting plus negations, and cites THEWAY.md for a step that page does not contain** — minor; second reader: partly.
-  - Where: `theories/becoming/CANONICAL-MAP.md:119`
+  - Where: `theories/becoming/topics/CANONICAL-MAP.md:119`
   - As verified: Stratum-3 bullets (CANONICAL-MAP.md:119, README Stratum 3) define the offer as counting one-way losses and link THEWAY.md for it, but THEWAY.md never speaks of one-way losses or counting. That step is chapter 07's step of invariance (T8). THEWAY's own direction, the mutual generation of difference and togetherness, is told in controlled prose in THE-MAP-OF-WISDOM.md:54-67 and chapters 03/06. It is missing from the Stratum-3 bullets themselves.
   - Already stated in the repo: not found by the second reader
   - Suggested: Cite chapter 07 section 4.2 (and OPENING) for the step of invariance, and give THEWAY's direction one positive sentence in the Stratum-3 bullet; whether to seat it as a second normative entry in wisdom-ir is Ren's call under Rule 3.
@@ -368,7 +368,7 @@ No Lean was run; compile evidence is the owners' receipts.
   - Suggested: Make the Frame, Viability, EvaluativeIndependence and Diagonal names abbrevs or exports of the Kernel.* constants. Delete the toKernel* conversions and the wrapper theorems, and repoint users. The theorems keep their names through `export`.
 
 - **Flagship Spine and Extended Ledger interleave in the import graph; 'sits cleanly above' is false** — major; second reader: partly.
-  - Where: `theories/becoming/CANONICAL-MAP.md:60`
+  - Where: `theories/becoming/topics/CANONICAL-MAP.md:60`
   - As verified: CANONICAL-MAP.md:60 says the Flagship Spine 'sits cleanly above the Extended Ledger', but the 22 core spine modules' import closure is 263 of 471 Becoming modules (about 251k of 379k lines), and ledger modules sit between spine pillars (e.g. #16 OpenEndedComposition -> PolyCompositionCore (ledger) -> #15 OpenComposition; #9 UnifiedDrawdown -> SampledSelection/SelectionPoolCore (ledger) -> #7 Selection). The number of such in-between ledger modules is at least 88 by transitive imports (the '22' figure was not reproduced). The linked spec does list 235 'supporting core in spine closure' modules as ledger, so the mismatch is in the map's sentence, and the spec is one receipt behind (27 Nov; 466 files, Frame 555 lines).
   - Already stated in the repo: Partly in FLAGSHIP-SPINE-SPEC.json itself (extended_ledger.groups.L0_L1_supporting_core_in_spine_closure = 235; summary.core_transitive_closure_union = 258); not on CANONICAL-MAP.md.
   - Suggested: Either promote the 22 sandwiched modules into the spine, or fold them into the pillars they sit between, so the spine is import-closed above a ledger it does not re-enter. Regenerate FLAGSHIP-SPINE-SPEC.json against the current tree, and change 'cleanly above' to the computed closure figures.
@@ -594,13 +594,13 @@ What most blocks the plane's goal is the join between its two halves. No crosswa
 Two things outside the findings: THE-MAP-OF-WISDOM.md lines 3 and 134 still advertise a "12-Invariant Rosetta Map" while the linked page has K1–K10; and the worktree HEAD moved from 104ab7c9a to 46fbf84a5 during the review (not by me), so every quote and line number below was re-verified with `git show 104ab7c9a:`.
 
 - **Rosetta cross-paradigm strips are unchecked free text; the crosswalk entries they cite target other theorems, and no entry targets the new kernel** — major; second reader: confirmed.
-  - Where: `theories/becoming/DAOLI-ROSETTA.md:175`
+  - Where: `theories/becoming/daoli/DAOLI-ROSETTA.md:175`
   - As verified: Each strip is the `crosswalk_en` string in wisdom-ir.json, printed as-is by tools/research/wisdom_ir.py:513-514; nothing compares it with the entry it links. The relation labels do match the entries, but the entries were read against older spine records, not the slot's anchors. (a) K5 (diagonal, counting, pace) cites HOT, whose only carried target is what-an-optimum-does-beyond-what-couples-in (K1's law) and whose reading says 'Fragility to rare events differs ... which this law does not state' (crosswalk/dynamics-physics-complexity.md:176): the half the Rosetta reports as agreement. (b) K5 cites Ashby as agreement-of-law; the entry carries it to the covering law and says the pace law 'count[s] other things' (systems-cybernetics.md:182). (c) K3 (line 121) glosses cx-rsd-he-not-tong as 'exact differentiation vs. upkeep trade-off'; the entry has no upkeep trade-off. (d) K8 (line 268) puts Ostrom's 'agreement, reading' on APS repeated games; the entry's target is a-rule-rebuilt-from-the-members-it-limits. (e) K7 (line 241) links '[Laozi Ch. 77]' to chinese-classical.md, which has no such entry (0 hits for 七十七, 损不足, Ch. 77). (f) K6 and K10 link no entry. Across all 1,183 entries the strings GenerativeViability, ConstructiveSynthesis, OperationalSpace, SelfGen, Ville, Willems, small-gain and 'Kernel.' occur 0 times; crosswalk-checks.json dates the last check 2026-11-07.
   - Already stated in the repo: not found by the second reader
   - Suggested: Generate each strip from correspondences.json (entries whose targets include the slot's records) or label it 'proposed, not yet read against these theorems'. Write and check new entries for the Core II and ConstructiveSynthesis theorems before printing agreement labels on them. Move HOT to K1, drop or repair the Laozi 77 link.
 
 - **和实生物，同则不继 is seated on three unrelated theorems, while its only checked entry says no law gives it** — minor; second reader: partly.
-  - Where: `theories/becoming/THE-MAP-OF-WISDOM.md:67`
+  - Where: `theories/becoming/daoli/THE-MAP-OF-WISDOM.md:67`
   - As verified: The same 史伯 line is seated on three different theorems (pooled coupling in Rosetta K9 matching the checked entry; the two-wall cone in the Map and Rosetta K3; the echo chamber / co-regulation result in 06:586, tagged [待登记]). Only the pooled-coupling seat is backed by the checked crosswalk entry, which says no law gives sameness ending generation. The Map hedges with 'a close structural insight' and links only THEWAY, not the crosswalk, so it does not claim a checked correspondence. Still, it heads the cone section with a line that at most bears on the sameness (too-coarse) wall and has nothing on the upkeep wall. The K3 mislabel overlaps finding 0(c).
   - Already stated in the repo: 06-CLASSICAL-TEXTS.md:586 tags its own reading [待登记]; relational-self-and-datong.md:183 records scope and 'No law gives sameness ending generation'
   - Suggested: On the Map, say what the line reaches (the sameness wall, as scope) and what it does not (the upkeep wall is the map's own). Keep one seat, the pooled-coupling one the checked entry gives, or register separate entries for the cone and echo-chamber readings, each with its relation and what would count against it, and update the entry's 'No law gives' sentence if a law now does.
@@ -612,19 +612,19 @@ Two things outside the findings: THE-MAP-OF-WISDOM.md lines 3 and 134 still adve
   - Suggested: Either state that the cycle is the chapter's own composition from 止观 and 习, or supply passages with locators and add them to the corpus; register the reading under a D-number with 相合/定域/相分 per mapping. Correct the three items in daoli-rosetta.json or retire the file.
 
 - **K10 'Kramers metastability' names a one-sided exponential supermartingale bound** — minor; second reader: confirmed.
-  - Where: `theories/becoming/DAOLI-ROSETTA.md:326`
+  - Where: `theories/becoming/daoli/DAOLI-ROSETTA.md:326`
   - As verified: kramers_exit_from_dv_variational (signature at line 311) gives treeProb(crossed V U) [] T ≤ exp(−β(U − V [])) for every horizon T, under the premise that the exponential of βV is a supermartingale at every uncrossed history. That is Ville's maximal inequality on an exponential supermartingale, a Cramér–Lundberg or gambler's-ruin type bound (the module's own witness yields (p/(1−p))^k). Because the bound does not grow with T, the premise allows a process that never exits, which is the opposite of metastability (eventual exit on an exponentially long time scale). Kramers' law and Freidlin–Wentzell are two-sided asymptotics for exit time or rate. Not found in the module's theorem list (26 theorems read by name, header read in full): any lower bound on exit, exit-time law or small-noise limit; the additive-slack variant is still an upper bound. KERNEL.md:102 and 112 state the inequality exactly, so the mathematics is told correctly; the name and the phrase 'discrete exact ... formulation' are what overreach.
   - Already stated in the repo: KERNEL.md:114, 124 state the exact one-sided inequality (without disclaiming exit-time asymptotics)
   - Suggested: Call it an exponential barrier exit bound (Ville / Cramér–Lundberg type) and list Kramers and Freidlin–Wentzell as continuous-time relatives it does not recover; add to the strip that it is an upper bound with no exit-time asymptotics.
 
 - **WISDOM-KERNEL brief pairs a 0-axiom anchor with statements and crest proved by other, Mathlib-axiom theorems** — minor; second reader: confirmed.
-  - Where: `theories/becoming/WISDOM-KERNEL.md:23`
+  - Where: `theories/becoming/daoli/WISDOM-KERNEL.md:23`
   - As verified: The page says each row points to a theorem whose Lean declaration gives its exact premises. For K2 the named declaration (Nat storages; pooled draw ≤ supply keeps a sublevel closed; DAOLI-ROSETTA.md:69-72) is not what the row states: 'unfed tails' is Becoming.Flow.fed_from_beyond, and 'gain ≤ 1 / > 1' are the OperationalSpace.Willems theorems over ℝ, badged Mathlib [Classical.choice, Quot.sound, propext] on the Rosetta (lines 73-80). The crest's 若环益不逾一可守 likewise has no counterpart in the row's anchor. So a 0-axiom badge sits beside a statement whose second half needs Mathlib axioms, and the tier order (crest ≤ controlled statement ≤ the row's Lean signature) fails for this row. The same pairing occurs in K3 (line 24: belief-policy and probeGame iffs are Mathlib; anchor gfp_step_viability is 0-axiom) and K4 (line 25: the (m+1)^k code bound is Mathlib; anchor is 0-axiom). The detailed Rosetta lists every signature with its own badge, so the facts are available there, not in the brief.
   - Already stated in the repo: DAOLI-ROSETTA.md K2-K4 detailed entries list each signature with its own axiom badge
   - Suggested: Give each clause of a brief statement its own anchor and badge, or restrict the brief statement and crest to what the row's primary anchor proves.
 
 - **Chinese brief's 'controlled Chinese' tier is the crest telegraphese, and several crest clauses are not readable Chinese** — minor; second reader: confirmed.
-  - Where: `theories/becoming/WISDOM-KERNEL.zh.md:22`
+  - Where: `theories/becoming/daoli/WISDOM-KERNEL.zh.md:22`
   - As verified: This sits in the column headed 核心命题（受控中文）, the Tier-2 slot, yet its second clause is character-for-character the Tier-3 crest in the same row (若商合异，闭证莫能两全；具升序余易，极界取未读之低。). All ten zh brief rows are written this way (brief_zh in wisdom-ir.json lines 13, 52, 89, …), so the Chinese brief has no explaining tier although its header says 中英文陈述解释其含义. On the 文言 itself: the crests are consistently marked 非规范 and none poses as a quotation, and their modal words follow the signatures. But several clauses are neither idiomatic Classical Chinese nor readable modern Chinese; they are character calques of Lean hypothesis names and English terms: 具升序余易 (Rising, Room, Frontier), 势障满支 ('full support'), 星协强制 (star-cocoercive), 正基催化升阶须增码, 限库莫尽异列. A reader of Chinese cannot recover the theorem from them, so they do not work as mnemonics. 'Lexical modal-checked' means only that banned modal strings are absent (wisdom_ir.py:61-62); it checks no sense.
   - Already stated in the repo: Crests are labelled 非规范 / Non-Canonical and 'lexical modal-checked' on every page
   - Suggested: Fill the zh brief column with shortened plain_zh. Rewrite crests in words a reader already has (for K1's second clause, something like 有余可易，极其所计，则尽抑其所不读), and drop a crest where no honest short form exists.
@@ -641,13 +641,13 @@ Read cold from README, the project shows a real idea in its first screen: how a 
   - Suggested: One pass generated from the record JSON and the page sources: drop authorship labels and model or session names everywhere except COMMONS.md:11, and keep model names only where they identify a studied subject. Replace 'audited by <model> session <uuid>' with the check itself (receipt, tamper suite). Start THEWAY.md with the ideas, and keep the 'personal agent' framing in sources/ where Ren's verbatim words belong.
 
 - **CANONICAL-MAP's opening example claims 'Viable forever', but its Lean witness is a static one-step budget** — minor; second reader: partly.
-  - Where: `theories/becoming/CANONICAL-MAP.md:37`
+  - Where: `theories/becoming/topics/CANONICAL-MAP.md:37`
   - As verified: Example A's Fate column ('Collapses' / 'Viable forever') is an uncited illustration on a page titled a verification ledger. The Lean with the same numbers (c1_coarse_viable_fine_sandwich) proves only the one-step budget comparison and class-count sandwich; no C1 plant with renewal or kernel instance was found in what I read (the kernel proof in the same file is for phasePlant, a different plant). The 'forever' reading is plausible from the stated renewal but is not a proved statement and the example does not give the dynamics needed to state it. Either label the column as a one-step budget and cite c1_coarse_viable_fine_sandwich, or switch the example to phaseSys, whose kernel is proved.
   - Already stated in the repo: theories/becoming/results/records/generative-viability-core.md 'Does not show' calls the c1 to c3 witnesses 'static sweet-spot … boundaries'; CANONICAL-MAP itself does not say so.
   - Suggested: Either reword the Fate column as a one-step budget ('budget 6 > 4 fails / 3 ≤ 4 fits') and cite c1_coarse_viable_fine_sandwich, or prove and cite the C1 kernel instance with renewal 2.
 
 - **Count walls on the front pages are offered as legitimacy, and the canonical map's per-module counts disagree with the receipt it claims** — major; second reader: confirmed.
-  - Where: `theories/becoming/CANONICAL-MAP.md:42`
+  - Where: `theories/becoming/topics/CANONICAL-MAP.md:42`
   - As verified: CANONICAL-MAP says it is synced to core receipt 20261128T235219.484476Z, and its headline totals (474 / 22,829 / 32,560) match, but its per-module theorem counts do not: 19 of the 24 core modules in the Flagship table disagree with that receipt, and SeamLoop's '24 thms / 39 decls' is 32 / 50 in the receipt. The numbers look hand-typed from an earlier state. README:27 and :36 and the page's scope note lead with these totals before any result.
   - Already stated in the repo: not found by the second reader
   - Suggested: Move module and theorem counts out of README and CANONICAL-MAP prose into a generated ledger rendered from the receipt, and lead each stratum with one result and one 'check it' link.
@@ -659,7 +659,7 @@ Read cold from README, the project shows a real idea in its first screen: how a 
   - Suggested: Generate the line anchors from the receipt or the source rather than typing them, and name the theorem that actually proves each half of Example B.
 
 - **CANONICAL-MAP is still hard to read cold: internal process tokens and package numbers carry its structure** — minor; second reader: confirmed.
-  - Where: `theories/becoming/CANONICAL-MAP.md:78`
+  - Where: `theories/becoming/topics/CANONICAL-MAP.md:78`
   - As verified: As stated, with one softening: the Q1 to Q3 cells give a short plain clause per mechanism before each identifier; the difficulty is density (8 to 12 identifiers a cell), not total absence of statement.
   - Already stated in the repo: not found by the second reader
   - Suggested: Split the page: a reader map (hook, the two examples with correct citations, Q1–Q3 each stated as one sentence plus one theorem) and a generated maintainer ledger. Drop process tokens from the reader map.
@@ -682,7 +682,7 @@ The Chinese editions mostly follow the English. Numbers in the stress-lab tables
   - Suggested: Rewrite both sentences with two explicit lists, 'a 0-axiom core (Frame, EvaluativeIndependence, …)' and 'an isolated Mathlib periphery (OperationalSpace, UniversalKernel, GenerativeViability, …, QuantumOperatorLayer)', and break the Chinese into short sentences.
 
 - **Chinese sentences stronger than their English on axioms and scope** — minor; second reader: partly.
-  - Where: `theories/becoming/THE-MAP-OF-WISDOM.zh.md:24`
+  - Where: `theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md:24`
   - As verified: Several Chinese sentences differ in content from their English: MAP-OF-WISDOM.zh:24 adds 零公理 (defensible only if read as Core Kernel I; the English does not say it); ALIGNMENT-FOUNDATION.zh:47 drops the injEq/propext audit qualifier on '0 authored core axioms'; ALIGNMENT-FOUNDATION.zh:101 renders 'multi-agent folk equilibria' as '无穷视界均衡' and drops 'constructive'; ONE-PAGE.zh:13 carries an alignment-aim sentence absent from ONE-PAGE.md:13. The '113 stocks' item (b) is a mild intensifier of an already loose English sentence, not a clear overclaim. The zh-editions stamp records freshness of each side, not parity. All still present at HEAD.
   - Already stated in the repo: README.zh.md:65 '各译本的文义以英文版为准' and CANONICAL-MAP.zh.md:5 state that English prevails; the parity gaps themselves are not recorded.
   - Suggested: Remove 零公理 from MAP-OF-WISDOM.zh:24, or scope it to Core Kernel I. Restore the injEq qualifier. Say '4 项冻结预测在 113 组鱼群上无一通过'. Translate folk equilibria as 多智能体无名氏定理均衡. Either add the alignment sentence to the English or drop it from the Chinese.
@@ -694,13 +694,13 @@ The Chinese editions mostly follow the English. Numbers in the stress-lab tables
   - Suggested: Write '弱于全局光滑强凸性', and restore '初值位于球内' and '单步'.
 
 - **WISDOM-KERNEL.zh 'controlled Chinese' column is classical shorthand close to the crest; K3/K4 names stale** — minor; second reader: partly.
-  - Where: `theories/becoming/WISDOM-KERNEL.zh.md:24`
+  - Where: `theories/becoming/daoli/WISDOM-KERNEL.zh.md:24`
   - As verified: On the compiled WISDOM-KERNEL pages the column headed 'Controlled Statement' / '核心命题（受控中文）' renders the compressed brief_en/brief_zh, not the Tier-2 controlled statement plain_en/plain_zh (which is complete and correct in wisdom-ir.json and on DAOLI-ROSETTA). In Chinese the brief is in classical register, in K1 half of it is verbatim the crest, and in K3 it drops the iff condition that brief_en keeps. zh_name for K1, K3 and K4 does not match en_name. This is a mislabelled summary column and stale names, not a loss of the Tier-2 statement.
   - Already stated in the repo: not found by the second reader
   - Suggested: Relabel the column 精要, or render tier2_zh in modern controlled Chinese (for example '探测博弈中，存活当且仅当 底线+探测消耗 ≤ 储备'). Regenerate the zh_name entries for K1, K3 and K4 from the English names.
 
 - **Core terms inconsistent with GLOSSARY.zh and with each other** — minor; second reader: confirmed.
-  - Where: `theories/becoming/THE-MAP-OF-WISDOM.zh.md:96`
+  - Where: `theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md:96`
   - As verified: As stated. One nuance: GLOSSARY.zh is the glossary of the Theory of Becoming chapters and has no entry for guardian/steward at all, so 守护者 vs 守门人 breaks consistency between pages rather than a glossary rule; 锁死 vs 锁定 and 演化 vs 生灭变化 do depart from the glossary.
   - Already stated in the repo: not found by the second reader
   - Suggested: Fix guardian=守门人 and steward=看守者/在地维护者. Use 生灭变化 for becoming and 锁定 for lock. Add a GLOSSARY.zh row for 存活性 (viability). Use 选择 consistently in the three questions.
@@ -817,7 +817,7 @@ Verdict: the meta-attractor is a family of conditional laws plus witnesses joine
   - Suggested: Point the exit at `master_alignment_spine_viable` (and the upgrade/hide theorems) with its premises listed; mark `alignment_spine_end_to_end` and `master_alignment_dichotomy` as strength "witness"; reword `forbids` to what the eleven counter-models show; correct the CE range in dynamics.json and the Lean README.
 
 - **Two fronts tell the lock as causing the drain of what feeds it; `lock_outlives_loss` has an exogenous counter that cannot feed the loop and concludes the loop never ends** — minor; second reader: partly.
-  - Where: `theories/becoming/CANONICAL-MAP.md:22`
+  - Where: `theories/becoming/topics/CANONICAL-MAP.md:22`
   - As verified: Both fronts are stronger than their cited theorem. CANONICAL-MAP:22 says the lock 'drains what feeds it', and ALIGNMENT-FOUNDATION:7 says evaluations fail 'whenever' a rule resets from the share it favours. ClosedCapture proves that a locked share-read loop stays locked while an unread, separately accruing loss grows, and RuleCapture shows that self-refit alone need not lock. Drain caused by the lock is shown only on the EndogenousDetectionRace witness, where it comes from the gate's definition; TurningInTime takes the draw as an assumption. Row 2's 'turns lock-in (Arthur) into a theorem' matches 02-MAP:465's own 'exactness for a simplified model' framing and should carry that qualifier.
   - Already stated in the repo: TurningInTime.lean:1411 docstring; 02-MAP.md:448 (T7), 461, 465
   - Suggested: Reword CANONICAL-MAP:22 and ALIGNMENT-FOUNDATION:7 to the conditional form ONE-PAGE uses. In row 2, replace "Turns capture/lock-in (Arthur; Stigler) into a … theorem" with what is proved (a locked share-read loop is invariant under an unread, separately growing coordinate; exact reading windows on counts), and cite `locked_turns_in_time_on_window_iff` and `race_late_after_registration` for the drain-and-too-late part.
