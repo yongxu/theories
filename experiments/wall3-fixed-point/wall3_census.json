@@ -4,7 +4,7 @@
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "lakefile": "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
   "single_lakefile_verified": true,
-  "periphery_manifest_module_count": 114,
+  "periphery_manifest_module_count": 115,
   "becoming_dir_total_lean_files": 610,
   "totals": {
     "censused_lean_modules": 97,
@@ -16,7 +16,7 @@
     "total_theorems": 4381,
     "dependency_edges": 962,
     "duplicate_clusters": 5,
-    "daoli_wasm_crates": 12
+    "daoli_wasm_crates": 13
   },
   "packages": [
     {
@@ -625,10 +625,11 @@
       "crates/daoli-smt-wasm",
       "crates/daoli-elab",
       "crates/daoli-elab-wasm",
+      "crates/daoli-goal",
       "cgg/daoli-cgg",
       "cgg/daoli-cgg-wasm"
     ],
-    "crate_count": 12,
+    "crate_count": 13,
     "frozen_kernel_wasm_seal": {
       "bytes": 155753,
       "sha256": "ed668410e1ad01cec9e37883c45215913d46d58f8e87087c58f1d6e3435745aa",
@@ -1132,15 +1133,16 @@
         "member": "crates/daoli-elab",
         "name": "daoli-elab",
         "dependencies": [
+          "daoli-goal",
           "daoli-kernel"
         ],
         "src_files": 10,
-        "src_bytes": 284267,
+        "src_bytes": 283087,
         "file_sha256": {
           "daoli-wasm/crates/daoli-elab/src/ast.rs": "73c4a68a9cddf66463de99c8f09ed4df5c50a0af96e49faebf607efe288dad09",
-          "daoli-wasm/crates/daoli-elab/src/bundle.rs": "6049bdced88f3897b386c7edf57fe5bbebd65b5d9edc6f03c55d42cc5e05a25a",
+          "daoli-wasm/crates/daoli-elab/src/bundle.rs": "89632009f3bfff32d8b7ae7e841ac1974339eca11a7d7dbdf7ad2a9b4ec943b0",
           "daoli-wasm/crates/daoli-elab/src/cgg_hooks.rs": "d394ed463e8089561a3ffa6b6b89905ac82d3b5c566fe137944db55ae780d9de",
-          "daoli-wasm/crates/daoli-elab/src/elab.rs": "b76cc895d42cc8b82e6e08f93139a43fb34ad23ae40a655f36b3640c9d589835",
+          "daoli-wasm/crates/daoli-elab/src/elab.rs": "f55fce1fca7fa0419a381658baefa2e9b536622a03b34c8b7ac6b8d508d3d53c",
           "daoli-wasm/crates/daoli-elab/src/error.rs": "119805007e851c80eb6b73ef0ed9c433b7de469b4e3d1182c2c963621b8ca8b8",
           "daoli-wasm/crates/daoli-elab/src/lib.rs": "47ef589dc79a46f3cf023e2733dd795e3ea9168f6573b1c91ea187fbc5c6a13a",
           "daoli-wasm/crates/daoli-elab/src/surface.rs": "77e7e7508e2d8190c642018ac7890b21e09717c826d95fe3724cb3c302e15eae",
@@ -1351,6 +1353,64 @@
         },
         "pub_enums": {},
         "pub_structs": [],
+        "frozen": false
+      },
+      {
+        "member": "crates/daoli-goal",
+        "name": "daoli-goal",
+        "dependencies": [
+          "daoli-kernel"
+        ],
+        "src_files": 3,
+        "src_bytes": 55428,
+        "file_sha256": {
+          "daoli-wasm/crates/daoli-goal/src/lex.rs": "1f0ab3ffc8091a38048abd7a6a6680547edbae966cc4e97cb7cb36454d71eea2",
+          "daoli-wasm/crates/daoli-goal/src/lib.rs": "42add0f258617d5693d23cf272839d16dde78dc1d58bd4d5f3f3c055871d207f",
+          "daoli-wasm/crates/daoli-goal/src/prelude.rs": "77b00133fb2019581c7d5066f39ad26458c8eb2d2555706fe2e2f81ded4d913e"
+        },
+        "pub_enums": {
+          "Sym": [
+            "LP",
+            "RP",
+            "LB",
+            "RB",
+            "LS",
+            "RS",
+            "Col",
+            "ColEq",
+            "Com",
+            "Semi",
+            "Arr",
+            "FatArr",
+            "Iff",
+            "And",
+            "Or",
+            "Not",
+            "Eq",
+            "Turn",
+            "Pipe",
+            "At",
+            "DotLB",
+            "AtLB",
+            "Plus",
+            "Und"
+          ],
+          "Tok": [
+            "Id",
+            "Num",
+            "Str",
+            "S",
+            "Eof"
+          ],
+          "GuituKind": [
+            "CompositionalDef",
+            "DomainStub"
+          ]
+        },
+        "pub_structs": [
+          "GoalError",
+          "GuituEntry"
+        ],
         "frozen": false
       },
       {
