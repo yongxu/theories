@@ -1573,6 +1573,19 @@
       "source": "statistical-learning-bounds/StatisticalLearningBounds.lean",
       "receipt": "statistical-learning-bounds/statistical-learning-bounds-verification.json",
       "checker": "statistical-learning-bounds/check_statistical_learning_bounds.py"
+    },
+    {
+      "module": "InfiniteDimOperational",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "infinite-dimensional-signed-measure-and-cstar-base-norm-dpi-measure-dv-no-broadcasting-and-exergy-willems-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "infinite-dim-operational/InfiniteDimOperational.lean",
+      "receipt": "infinite-dim-operational/infinite-dim-operational-verification.json",
+      "checker": "infinite-dim-operational/check_infinite_dim_operational.py"
     }
   ]
 }
