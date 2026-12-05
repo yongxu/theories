@@ -11,156 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 4 of 5
 
-<a id="module-faea6a3ebb58"></a>
-
-<details>
-<summary>InterfaceBits.lean — 86 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean`
-
-Imports: `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Data.Fin.VecNotation`, `Mathlib.Tactic`, `Becoming.RelSpan`, `Becoming.RelSpanWitnesses`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [Becoming.InterfaceBits.c7_iff_diff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L58) | 58 |
-| [Becoming.InterfaceBits.c7_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L59) | 59 |
-| [Becoming.InterfaceBits.c7BitVal_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L60) | 60 |
-| [Becoming.InterfaceBits.c7BitVal_adj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L61) | 61 |
-| [Becoming.InterfaceBits.c7Indep_ok](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L62) | 62 |
-| [Becoming.InterfaceBits.c7Color_ok](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L63) | 63 |
-| [Becoming.InterfaceBits.c7CC2_ok](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L64) | 64 |
-| [Becoming.InterfaceBits.c7_triangleFree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L65) | 65 |
-| [Becoming.InterfaceBits.c7SqPts_nodup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L66) | 66 |
-| [Becoming.InterfaceBits.c7SqPts_ok](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L67) | 67 |
-| [Becoming.InterfaceBits.c7SqColor_offsets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L68) | 68 |
-| [Becoming.InterfaceBits.c7SqCC2_offsets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L70) | 70 |
-| [Becoming.InterfaceBits.le_indepNum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L85) | 85 |
-| [Becoming.InterfaceBits.indepNum_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L87) | 87 |
-| [Becoming.InterfaceBits.exists_maxIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L89) | 89 |
-| [Becoming.InterfaceBits.equivFin_isColoring](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L94) | 94 |
-| [Becoming.InterfaceBits.coloring_isCC2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L96) | 96 |
-| [Becoming.InterfaceBits.coloring_isK3Free](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L98) | 98 |
-| [Becoming.InterfaceBits.chi_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L101) | 101 |
-| [Becoming.InterfaceBits.chiCC2_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L103) | 103 |
-| [Becoming.InterfaceBits.chiK3Free_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L105) | 105 |
-| [Becoming.InterfaceBits.card_le_mul_of_fiber](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L108) | 108 |
-| [Becoming.InterfaceBits.indep_strongProd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L115) | 115 |
-| [Becoming.InterfaceBits.clique_strongProd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L119) | 119 |
-| [Becoming.InterfaceBits.coloring_strongProd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L122) | 122 |
-| [Becoming.InterfaceBits.chi_strongProd_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L125) | 125 |
-| [Becoming.InterfaceBits.indep_times_triangleFree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L128) | 128 |
-| [Becoming.InterfaceBits.k3free_strongProd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L137) | 137 |
-| [Becoming.InterfaceBits.strongProd_indep_times_degLeOne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L148) | 148 |
-| [Becoming.InterfaceBits.cc2_is_two_colorable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L161) | 161 |
-| [Becoming.InterfaceBits.cc_sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L179) | 179 |
-| [Becoming.InterfaceBits.cc_pow_log_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L183) | 183 |
-| [Becoming.InterfaceBits.indep_strongProd_K2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L197) | 197 |
-| [Becoming.InterfaceBits.chi_le_of_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L206) | 206 |
-| [Becoming.InterfaceBits.chiK3Free_le_of_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L209) | 209 |
-| [Becoming.InterfaceBits.cyclic_translate_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L224) | 224 |
-| [Becoming.InterfaceBits.c7_indep_adjacent_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L237) | 237 |
-| [Becoming.InterfaceBits.c7Pow_k3free_card_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L264) | 264 |
-| [Becoming.InterfaceBits.c7_indepNum_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L279) | 279 |
-| [Becoming.InterfaceBits.c7_chi_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L290) | 290 |
-| [Becoming.InterfaceBits.c7_chiCC2_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L295) | 295 |
-| [Becoming.InterfaceBits.c7_chiK3Free_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L296) | 296 |
-| [Becoming.InterfaceBits.c7Sq_indepNum_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L299) | 299 |
-| [Becoming.InterfaceBits.c7Sq_chi_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L311) | 311 |
-| [Becoming.InterfaceBits.c7Sq_chiCC2_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L322) | 322 |
-| [Becoming.InterfaceBits.c7Sq_chiK3Free_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L332) | 332 |
-| [Becoming.InterfaceBits.c7Cube_indepNum_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L344) | 344 |
-| [Becoming.InterfaceBits.c7Cube_chiK3Free_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L364) | 364 |
-| [Becoming.InterfaceBits.c7Pow_chi_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L380) | 380 |
-| [Becoming.InterfaceBits.c7Pow_log_rate_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L392) | 392 |
-| [Becoming.InterfaceBits.powTwo_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L410) | 410 |
-| [Becoming.InterfaceBits.c2_collapse_clique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L411) | 411 |
-| [Becoming.InterfaceBits.c2_collapse_indep_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L424) | 424 |
-| [Becoming.InterfaceBits.c2_collapse_k3Free_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L434) | 434 |
-| [Becoming.InterfaceBits.c2_collapse_degLeOne_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L451) | 451 |
-
-Definitions and types:
-
-- `structure` [Becoming.InterfaceBits.Conf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L20) (L20)
-- `def` [Becoming.InterfaceBits.confOfRaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L25) (L25)
-- `def` [Becoming.InterfaceBits.strongProd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L27) (L27)
-- `def` [Becoming.InterfaceBits.strongPow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L29) (L29)
-- `def` [Becoming.InterfaceBits.IsIndepSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L32) (L32)
-- `def` [Becoming.InterfaceBits.IsClique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L33) (L33)
-- `def` [Becoming.InterfaceBits.IsColoring](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L34) (L34)
-- `def` [Becoming.InterfaceBits.IsCC2Partition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L35) (L35)
-- `def` [Becoming.InterfaceBits.IsK3FreePartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L37) (L37)
-- `def` [Becoming.InterfaceBits.K2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L40) (L40)
-- `def` [Becoming.InterfaceBits.c7Adj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L41) (L41)
-- `def` [Becoming.InterfaceBits.C7](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L42) (L42)
-- `def` [Becoming.InterfaceBits.c7Diffs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L47) (L47)
-- `def` [Becoming.InterfaceBits.c7BitVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L48) (L48)
-- `def` [Becoming.InterfaceBits.c7Indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L49) (L49)
-- `def` [Becoming.InterfaceBits.c7Color](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L50) (L50)
-- `def` [Becoming.InterfaceBits.c7CC2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L51) (L51)
-- `def` [Becoming.InterfaceBits.c7SqPts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L52) (L52)
-- `def` [Becoming.InterfaceBits.c7SqColorVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L53) (L53)
-- `def` [Becoming.InterfaceBits.c7SqCC2Vec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L55) (L55)
-- `def` [Becoming.InterfaceBits.indepNum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L78) (L78)
-- `def` [Becoming.InterfaceBits.minColors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L80) (L80)
-- `abbrev` [Becoming.InterfaceBits.chi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L81) (L81)
-- `abbrev` [Becoming.InterfaceBits.chiCC2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L82) (L82)
-- `abbrev` [Becoming.InterfaceBits.chiK3Free](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L83) (L83)
-- `def` [Becoming.InterfaceBits.log2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L177) (L177)
-- `def` [Becoming.InterfaceBits.finAddEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L217) (L217)
-- `def` [Becoming.InterfaceBits.finOneEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L221) (L221)
-- `def` [Becoming.InterfaceBits.finTwoEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L222) (L222)
-- `def` [Becoming.InterfaceBits.rep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L409) (L409)
-- `def` [Becoming.InterfaceBits.c2PhaseConf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean#L419) (L419)
-
-</details>
-
-<a id="module-01d78e1e953b"></a>
-
-<details>
-<summary>LearnedInternalModel.lean — 26 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean`
-
-Imports: `RobustInternalModel`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [Becoming.LearnedInternalModel.augment_carries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L51) | 51 |
-| [Becoming.LearnedInternalModel.augment_companion_carries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L58) | 58 |
-| [Becoming.LearnedInternalModel.shift_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L65) | 65 |
-| [Becoming.LearnedInternalModel.zero_of_zero_start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L70) | 70 |
-| [Becoming.LearnedInternalModel.annihilates_of_check](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L94) | 94 |
-| [Becoming.LearnedInternalModel.recordResidual_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L110) | 110 |
-| [Becoming.LearnedInternalModel.check_eq_of_prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L117) | 117 |
-| [Becoming.LearnedInternalModel.exists_least_passing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L125) | 125 |
-| [Becoming.LearnedInternalModel.delayed_impulse_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L142) | 142 |
-| [Becoming.LearnedInternalModel.shift_orbitOutput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L163) | 163 |
-| [Becoming.LearnedInternalModel.orbit_annihilates_of_start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L168) | 168 |
-| [Becoming.LearnedInternalModel.orbit_annihilates_of_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L175) | 175 |
-| [Becoming.LearnedInternalModel.orbit_annihilates_iff_start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L180) | 180 |
-| [Becoming.LearnedInternalModel.orbit_annihilates_iff_restrict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L188) | 188 |
-| [Becoming.LearnedInternalModel.orbit_annihilates_iff_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L194) | 194 |
-| [Becoming.LearnedInternalModel.minpoly_signal_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L205) | 205 |
-| [Becoming.LearnedInternalModel.learned_internal_model](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L228) | 228 |
-| [Becoming.LearnedInternalModel.learned_regulates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L238) | 238 |
-| [Becoming.LearnedInternalModel.least_dvd_iff_annihilates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L251) | 251 |
-| [Becoming.LearnedInternalModel.exists_passing_generator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L275) | 275 |
-| [Becoming.LearnedInternalModel.delayed_impulse_refutes_closed_prefix_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L291) | 291 |
-
-Definitions and types:
-
-- `def` [Becoming.LearnedInternalModel.augmentStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L40) (L40)
-- `def` [Becoming.LearnedInternalModel.augmentInput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L46) (L46)
-- `def` [Becoming.LearnedInternalModel.HasBoundedAnnihilator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L89) (L89)
-- `def` [Becoming.LearnedInternalModel.recordResidual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L103) (L103)
-- `abbrev` [Becoming.LearnedInternalModel.orbitOutput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L159) (L159)
-
-</details>
-
 <a id="module-162002c10e80"></a>
 
 <details>
@@ -1439,6 +1289,182 @@ Definitions and types:
 - `def` [MultiObserverNoGo.twoFriendQuantumCorr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/WignerDecoherencePhase.lean#L804) (L804)
 - `def` [MultiObserverNoGo.twoFriendQuantumCHSH](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/WignerDecoherencePhase.lean#L812) (L812)
 - `def` [MultiObserverNoGo.twoFriendQuantumProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/WignerDecoherencePhase.lean#L1003) (L1003)
+
+</details>
+
+<a id="module-683c549ac8c6"></a>
+
+<details>
+<summary>NeuralCognitiveDynamics.lean — 1 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean) · [Theory](../../topics/DL-NEUROSCIENCE-BRIDGE.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean`
+
+Imports: `NeuralCognitiveDynamics.Core`, `NeuralCognitiveDynamics.DualTimescalePlasticity`, `NeuralCognitiveDynamics.SuperpositionInterference`, `NeuralCognitiveDynamics.PrecisionAndEoS`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean#L74) | 74 |
+
+</details>
+
+<a id="module-23427b73aa70"></a>
+
+<details>
+<summary>Core.lean — 35 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean) · [Theory](../../topics/DL-NEUROSCIENCE-BRIDGE.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean`
+
+Imports: `Becoming.Viability`, `Becoming.Kernel.Modal`, `Becoming.PremiseRecognition`, `Becoming.EvaluativeIndependence`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [NeuralCognitiveDynamics.natBle_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L54) | 54 |
+| [NeuralCognitiveDynamics.nat_sub_one_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L57) | 57 |
+| [NeuralCognitiveDynamics.viableStep_preserves_guard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L94) | 94 |
+| [NeuralCognitiveDynamics.dualTimescale_viable_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L125) | 125 |
+| [NeuralCognitiveDynamics.runaway_history_fast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L142) | 142 |
+| [NeuralCognitiveDynamics.frozen_history_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L154) | 154 |
+| [NeuralCognitiveDynamics.nat_lt_add_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L164) | 164 |
+| [NeuralCognitiveDynamics.dualTimescale_runaway_vs_freeze_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L176) | 176 |
+| [NeuralCognitiveDynamics.superposition_aliasing_refutes_closed_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L266) | 266 |
+| [NeuralCognitiveDynamics.unaliased_probe_restores_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L280) | 280 |
+| [NeuralCognitiveDynamics.neural_finite_monitors_never_entail_eternal_premise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L309) | 309 |
+| [NeuralCognitiveDynamics.neural_mechanics_never_entail_orientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L355) | 355 |
+| [NeuralCognitiveDynamics.neural_core_l1_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L372) | 372 |
+
+Definitions and types:
+
+- `inductive` [NeuralCognitiveDynamics.DualRegime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L34) (L34)
+- `structure` [NeuralCognitiveDynamics.DualState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L42) (L42)
+- `def` [NeuralCognitiveDynamics.DualGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L51) (L51)
+- `def` [NeuralCognitiveDynamics.viableStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L64) (L64)
+- `def` [NeuralCognitiveDynamics.runawayStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L76) (L76)
+- `def` [NeuralCognitiveDynamics.frozenStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L80) (L80)
+- `def` [NeuralCognitiveDynamics.dualStepFun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L84) (L84)
+- `def` [NeuralCognitiveDynamics.dualProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L90) (L90)
+- `structure` [NeuralCognitiveDynamics.SuperposedPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L237) (L237)
+- `def` [NeuralCognitiveDynamics.coarseReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L243) (L243)
+- `def` [NeuralCognitiveDynamics.AliasedCoarse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L247) (L247)
+- `def` [NeuralCognitiveDynamics.TargetFeatureActive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L251) (L251)
+- `def` [NeuralCognitiveDynamics.WideProbe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L255) (L255)
+- `def` [NeuralCognitiveDynamics.sTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L258) (L258)
+- `def` [NeuralCognitiveDynamics.sDistractor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L259) (L259)
+- `structure` [NeuralCognitiveDynamics.NeuralMechConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L324) (L324)
+- `structure` [NeuralCognitiveDynamics.NeuralNormativeOrient](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L332) (L332)
+- `def` [NeuralCognitiveDynamics.NeuralMechLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L338) (L338)
+- `def` [NeuralCognitiveDynamics.OpenEthicalOrient](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L343) (L343)
+- `def` [NeuralCognitiveDynamics.mechWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L346) (L346)
+- `def` [NeuralCognitiveDynamics.orientOpen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L347) (L347)
+- `def` [NeuralCognitiveDynamics.orientBlind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L348) (L348)
+
+</details>
+
+<a id="module-63a67838f9d7"></a>
+
+<details>
+<summary>DualTimescalePlasticity.lean — 16 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean) · [Theory](../../topics/DL-NEUROSCIENCE-BRIDGE.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean`
+
+Imports: `OperationalSpace.WillemsDissipative`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [NeuralCognitiveDynamics.DualTimescale.dualSupplyLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L62) | 62 |
+| [NeuralCognitiveDynamics.DualTimescale.dualTimescale_willems_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L111) | 111 |
+| [NeuralCognitiveDynamics.DualTimescale.dualColOfStrict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L148) | 148 |
+| [NeuralCognitiveDynamics.DualTimescale.dualTimescale_exp_decay_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L158) | 158 |
+| [NeuralCognitiveDynamics.DualTimescale.dualTimescale_moving_target_tracking_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L218) | 218 |
+| [NeuralCognitiveDynamics.DualTimescale.dualTimescale_runaway_escape_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L283) | 283 |
+| [NeuralCognitiveDynamics.DualTimescale.frozen_history_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L296) | 296 |
+| [NeuralCognitiveDynamics.DualTimescale.const_drift_history_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L310) | 310 |
+| [NeuralCognitiveDynamics.DualTimescale.dualTimescale_frozen_plasticity_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L329) | 329 |
+
+Definitions and types:
+
+- `def` [NeuralCognitiveDynamics.DualTimescale.absCoupledComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L38) (L38)
+- `def` [NeuralCognitiveDynamics.DualTimescale.dualGainMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L51) (L51)
+- `def` [NeuralCognitiveDynamics.DualTimescale.dualCompFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L58) (L58)
+- `abbrev` [NeuralCognitiveDynamics.DualTimescale.dualTimescaleNetwork](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L78) (L78)
+- `abbrev` [NeuralCognitiveDynamics.DualTimescale.DualTrackingState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L198) (L198)
+- `def` [NeuralCognitiveDynamics.DualTimescale.dualTrackingStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L201) (L201)
+- `def` [NeuralCognitiveDynamics.DualTimescale.dualTrackingEnergy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L208) (L208)
+
+</details>
+
+<a id="module-64f9fd87262a"></a>
+
+<details>
+<summary>PrecisionAndEoS.lean — 19 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean) · [Theory](../../topics/DL-NEUROSCIENCE-BRIDGE.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean`
+
+Imports: `ProbabilityCore.DonskerVaradhan`, `ConstructiveSynthesis.NonStationarySGDTrackingTheory`, `Becoming.Viability`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [NeuralCognitiveDynamics.PrecisionEoS.hierPC_one_step_contract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L66) | 66 |
+| [NeuralCognitiveDynamics.PrecisionEoS.calibrated_precision_tracking_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L225) | 225 |
+| [NeuralCognitiveDynamics.PrecisionEoS.over_precision_delusion_lock_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L261) | 261 |
+| [NeuralCognitiveDynamics.PrecisionEoS.zero_precision_blindness_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L332) | 332 |
+| [NeuralCognitiveDynamics.PrecisionEoS.precision_donsker_varadhan_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L384) | 384 |
+| [NeuralCognitiveDynamics.PrecisionEoS.eos_step_norm_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L408) | 408 |
+| [NeuralCognitiveDynamics.PrecisionEoS.eos_local_overshoot_near_origin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L422) | 422 |
+| [NeuralCognitiveDynamics.PrecisionEoS.eos_bounded_oscillation_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L443) | 443 |
+| [NeuralCognitiveDynamics.PrecisionEoS.ema_closed_form](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L497) | 497 |
+| [NeuralCognitiveDynamics.PrecisionEoS.adaptive_ema_lag_delays_alarm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L512) | 512 |
+| [NeuralCognitiveDynamics.PrecisionEoS.cocoercive_grad_norm_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L533) | 533 |
+| [NeuralCognitiveDynamics.PrecisionEoS.momentum_tracking_viability_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L555) | 555 |
+
+Definitions and types:
+
+- `abbrev` [NeuralCognitiveDynamics.PrecisionEoS.HierPCState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L49) (L49)
+- `def` [NeuralCognitiveDynamics.PrecisionEoS.hierPCStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L53) (L53)
+- `def` [NeuralCognitiveDynamics.PrecisionEoS.hierPCError](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L63) (L63)
+- `def` [NeuralCognitiveDynamics.PrecisionEoS.eosGrad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L405) (L405)
+- `def` [NeuralCognitiveDynamics.PrecisionEoS.emaStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L494) (L494)
+- `abbrev` [NeuralCognitiveDynamics.PrecisionEoS.MomentumState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L523) (L523)
+- `def` [NeuralCognitiveDynamics.PrecisionEoS.momentumStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L527) (L527)
+
+</details>
+
+<a id="module-85d76f5d06ec"></a>
+
+<details>
+<summary>SuperpositionInterference.lean — 13 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean) · [Theory](../../topics/DL-NEUROSCIENCE-BRIDGE.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean`
+
+Imports: `RealDynamics.FrobeniusResidual`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [NeuralCognitiveDynamics.Superposition.eucDot_sum_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L44) | 44 |
+| [NeuralCognitiveDynamics.Superposition.eucDot_superpose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L58) | 58 |
+| [NeuralCognitiveDynamics.Superposition.superposition_interference_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L73) | 73 |
+| [NeuralCognitiveDynamics.Superposition.sparse_superposition_interference_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L98) | 98 |
+| [NeuralCognitiveDynamics.Superposition.sparse_linear_readout_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L128) | 128 |
+| [NeuralCognitiveDynamics.Superposition.cross_task_interference_update_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L149) | 149 |
+| [NeuralCognitiveDynamics.Superposition.nonorthogonal_em1_leakage_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L168) | 168 |
+| [NeuralCognitiveDynamics.Superposition.superposition_aliasing_blindness_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L211) | 211 |
+
+Definitions and types:
+
+- `def` [NeuralCognitiveDynamics.Superposition.IsCoherentDictionary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L36) (L36)
+- `def` [NeuralCognitiveDynamics.Superposition.superpose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L41) (L41)
+- `def` [NeuralCognitiveDynamics.Superposition.aliasDict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L195) (L195)
+- `def` [NeuralCognitiveDynamics.Superposition.aliasActiveCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L201) (L201)
+- `def` [NeuralCognitiveDynamics.Superposition.aliasDistractorCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L204) (L204)
 
 </details>
 

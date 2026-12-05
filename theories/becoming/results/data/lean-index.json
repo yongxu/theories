@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2885,
-    "distinct_byte_contents": 2505,
+    "lean_paths": 2890,
+    "distinct_byte_contents": 2510,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1691
+      "working-source": 1696
     },
-    "working_named_theorem_lemma_occurrences": 49517,
-    "working_explicit_named_declaration_occurrences": 75576,
+    "working_named_theorem_lemma_occurrences": 49560,
+    "working_explicit_named_declaration_occurrences": 75660,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 593,
-      "becoming-periphery": 427,
+      "becoming-periphery": 432,
       "becoming-ring": 19,
       "concern": 15,
       "core": 175,
@@ -23619,6 +23619,61 @@
       "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/naturalism/README.md",
       "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean",
+      "sha256": "5eced465cc700dfbe725fd4349d592b0279047b16185582c4309ce331e91b0ba",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean",
+      "sha256": "2cfa425f1860f2a398896a15bab8229a5588acecbe5ad5cfb97766d364febb18",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean",
+      "sha256": "e6d6a9cae5203de65bcbca7cc430c4b7ab045913f988120f9e7def1c644f09f1",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean",
+      "sha256": "0799b18cb7d9ee661b2c5cc08c162662a6237a08a9e144873f41f3dbba768719",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean",
+      "sha256": "cb7016a65355a504152970e89843fe200197a8e681131844612b94e17127d894",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -51140,6 +51195,145 @@
         "unsafe": []
       },
       "print_axioms_commands": 15
+    },
+    "0799b18cb7d9ee661b2c5cc08c162662a6237a08a9e144873f41f3dbba768719": {
+      "byte_size": 33697,
+      "line_count": 617,
+      "imports": [
+        "ProbabilityCore.DonskerVaradhan",
+        "ConstructiveSynthesis.NonStationarySGDTrackingTheory",
+        "Becoming.Viability",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "HierPCState",
+          "qualified_name_hint": "NeuralCognitiveDynamics.PrecisionEoS.HierPCState",
+          "line": 49
+        },
+        {
+          "kind": "def",
+          "name": "hierPCStep",
+          "qualified_name_hint": "NeuralCognitiveDynamics.PrecisionEoS.hierPCStep",
+          "line": 53
+        },
+        {
+          "kind": "def",
+          "name": "hierPCError",
+          "qualified_name_hint": "NeuralCognitiveDynamics.PrecisionEoS.hierPCError",
+          "line": 63
+        },
+        {
+          "kind": "theorem",
+          "name": "hierPC_one_step_contract",
+          "qualified_name_hint": "NeuralCognitiveDynamics.PrecisionEoS.hierPC_one_step_contract",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "calibrated_precision_tracking_tube",
+          "qualified_name_hint": "NeuralCognitiveDynamics.PrecisionEoS.calibrated_precision_tracking_tube",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "over_precision_delusion_lock_wall",
+          "qualified_name_hint": "NeuralCognitiveDynamics.PrecisionEoS.over_precision_delusion_lock_wall",
+          "line": 261
+        },
+        {
+          "kind": "theorem",
+          "name": "zero_precision_blindness_wall",
+          "qualified_name_hint": "NeuralCognitiveDynamics.PrecisionEoS.zero_precision_blindness_wall",
+          "line": 332
+        },
+        {
+          "kind": "theorem",
+          "name": "precision_donsker_varadhan_bridge",
+          "qualified_name_hint": "NeuralCognitiveDynamics.PrecisionEoS.precision_donsker_varadhan_bridge",
+          "line": 384
+        },
+        {
+          "kind": "def",
+          "name": "eosGrad",
+          "qualified_name_hint": "NeuralCognitiveDynamics.PrecisionEoS.eosGrad",
+          "line": 405
+        },
+        {
+          "kind": "theorem",
+          "name": "eos_step_norm_eq",
+          "qualified_name_hint": "NeuralCognitiveDynamics.PrecisionEoS.eos_step_norm_eq",
+          "line": 408
+        },
+        {
+          "kind": "theorem",
+          "name": "eos_local_overshoot_near_origin",
+          "qualified_name_hint": "NeuralCognitiveDynamics.PrecisionEoS.eos_local_overshoot_near_origin",
+          "line": 422
+        },
+        {
+          "kind": "theorem",
+          "name": "eos_bounded_oscillation_tube",
+          "qualified_name_hint": "NeuralCognitiveDynamics.PrecisionEoS.eos_bounded_oscillation_tube",
+          "line": 443
+        },
+        {
+          "kind": "def",
+          "name": "emaStep",
+          "qualified_name_hint": "NeuralCognitiveDynamics.PrecisionEoS.emaStep",
+          "line": 494
+        },
+        {
+          "kind": "theorem",
+          "name": "ema_closed_form",
+          "qualified_name_hint": "NeuralCognitiveDynamics.PrecisionEoS.ema_closed_form",
+          "line": 497
+        },
+        {
+          "kind": "theorem",
+          "name": "adaptive_ema_lag_delays_alarm",
+          "qualified_name_hint": "NeuralCognitiveDynamics.PrecisionEoS.adaptive_ema_lag_delays_alarm",
+          "line": 512
+        },
+        {
+          "kind": "abbrev",
+          "name": "MomentumState",
+          "qualified_name_hint": "NeuralCognitiveDynamics.PrecisionEoS.MomentumState",
+          "line": 523
+        },
+        {
+          "kind": "def",
+          "name": "momentumStep",
+          "qualified_name_hint": "NeuralCognitiveDynamics.PrecisionEoS.momentumStep",
+          "line": 527
+        },
+        {
+          "kind": "theorem",
+          "name": "cocoercive_grad_norm_le",
+          "qualified_name_hint": "NeuralCognitiveDynamics.PrecisionEoS.cocoercive_grad_norm_le",
+          "line": 533
+        },
+        {
+          "kind": "theorem",
+          "name": "momentum_tracking_viability_tube",
+          "qualified_name_hint": "NeuralCognitiveDynamics.PrecisionEoS.momentum_tracking_viability_tube",
+          "line": 555
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 2,
+        "def": 5,
+        "theorem": 12
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "079e9f03629f9f89e7fc3ade05045b319a6406dd6f69d2363beee83990683970": {
       "byte_size": 11958,
@@ -164516,6 +164710,242 @@
         "unsafe": []
       },
       "print_axioms_commands": 21
+    },
+    "2cfa425f1860f2a398896a15bab8229a5588acecbe5ad5cfb97766d364febb18": {
+      "byte_size": 20501,
+      "line_count": 404,
+      "imports": [
+        "Becoming.Viability",
+        "Becoming.Kernel.Modal",
+        "Becoming.PremiseRecognition",
+        "Becoming.EvaluativeIndependence"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "DualRegime",
+          "qualified_name_hint": "NeuralCognitiveDynamics.DualRegime",
+          "line": 34
+        },
+        {
+          "kind": "structure",
+          "name": "DualState",
+          "qualified_name_hint": "NeuralCognitiveDynamics.DualState",
+          "line": 42
+        },
+        {
+          "kind": "def",
+          "name": "DualGuard",
+          "qualified_name_hint": "NeuralCognitiveDynamics.DualGuard",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "natBle_true_iff",
+          "qualified_name_hint": "NeuralCognitiveDynamics.natBle_true_iff",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_one_le",
+          "qualified_name_hint": "NeuralCognitiveDynamics.nat_sub_one_le",
+          "line": 57
+        },
+        {
+          "kind": "def",
+          "name": "viableStep",
+          "qualified_name_hint": "NeuralCognitiveDynamics.viableStep",
+          "line": 64
+        },
+        {
+          "kind": "def",
+          "name": "runawayStep",
+          "qualified_name_hint": "NeuralCognitiveDynamics.runawayStep",
+          "line": 76
+        },
+        {
+          "kind": "def",
+          "name": "frozenStep",
+          "qualified_name_hint": "NeuralCognitiveDynamics.frozenStep",
+          "line": 80
+        },
+        {
+          "kind": "def",
+          "name": "dualStepFun",
+          "qualified_name_hint": "NeuralCognitiveDynamics.dualStepFun",
+          "line": 84
+        },
+        {
+          "kind": "def",
+          "name": "dualProcess",
+          "qualified_name_hint": "NeuralCognitiveDynamics.dualProcess",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "viableStep_preserves_guard",
+          "qualified_name_hint": "NeuralCognitiveDynamics.viableStep_preserves_guard",
+          "line": 94
+        },
+        {
+          "kind": "theorem",
+          "name": "dualTimescale_viable_kernel",
+          "qualified_name_hint": "NeuralCognitiveDynamics.dualTimescale_viable_kernel",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "runaway_history_fast",
+          "qualified_name_hint": "NeuralCognitiveDynamics.runaway_history_fast",
+          "line": 142
+        },
+        {
+          "kind": "theorem",
+          "name": "frozen_history_eq",
+          "qualified_name_hint": "NeuralCognitiveDynamics.frozen_history_eq",
+          "line": 154
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_lt_add_succ",
+          "qualified_name_hint": "NeuralCognitiveDynamics.nat_lt_add_succ",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "dualTimescale_runaway_vs_freeze_separation",
+          "qualified_name_hint": "NeuralCognitiveDynamics.dualTimescale_runaway_vs_freeze_separation",
+          "line": 176
+        },
+        {
+          "kind": "structure",
+          "name": "SuperposedPair",
+          "qualified_name_hint": "NeuralCognitiveDynamics.SuperposedPair",
+          "line": 237
+        },
+        {
+          "kind": "def",
+          "name": "coarseReadout",
+          "qualified_name_hint": "NeuralCognitiveDynamics.coarseReadout",
+          "line": 243
+        },
+        {
+          "kind": "def",
+          "name": "AliasedCoarse",
+          "qualified_name_hint": "NeuralCognitiveDynamics.AliasedCoarse",
+          "line": 247
+        },
+        {
+          "kind": "def",
+          "name": "TargetFeatureActive",
+          "qualified_name_hint": "NeuralCognitiveDynamics.TargetFeatureActive",
+          "line": 251
+        },
+        {
+          "kind": "def",
+          "name": "WideProbe",
+          "qualified_name_hint": "NeuralCognitiveDynamics.WideProbe",
+          "line": 255
+        },
+        {
+          "kind": "def",
+          "name": "sTarget",
+          "qualified_name_hint": "NeuralCognitiveDynamics.sTarget",
+          "line": 258
+        },
+        {
+          "kind": "def",
+          "name": "sDistractor",
+          "qualified_name_hint": "NeuralCognitiveDynamics.sDistractor",
+          "line": 259
+        },
+        {
+          "kind": "theorem",
+          "name": "superposition_aliasing_refutes_closed_cert",
+          "qualified_name_hint": "NeuralCognitiveDynamics.superposition_aliasing_refutes_closed_cert",
+          "line": 266
+        },
+        {
+          "kind": "theorem",
+          "name": "unaliased_probe_restores_cert",
+          "qualified_name_hint": "NeuralCognitiveDynamics.unaliased_probe_restores_cert",
+          "line": 280
+        },
+        {
+          "kind": "theorem",
+          "name": "neural_finite_monitors_never_entail_eternal_premise",
+          "qualified_name_hint": "NeuralCognitiveDynamics.neural_finite_monitors_never_entail_eternal_premise",
+          "line": 309
+        },
+        {
+          "kind": "structure",
+          "name": "NeuralMechConfig",
+          "qualified_name_hint": "NeuralCognitiveDynamics.NeuralMechConfig",
+          "line": 324
+        },
+        {
+          "kind": "structure",
+          "name": "NeuralNormativeOrient",
+          "qualified_name_hint": "NeuralCognitiveDynamics.NeuralNormativeOrient",
+          "line": 332
+        },
+        {
+          "kind": "def",
+          "name": "NeuralMechLaw",
+          "qualified_name_hint": "NeuralCognitiveDynamics.NeuralMechLaw",
+          "line": 338
+        },
+        {
+          "kind": "def",
+          "name": "OpenEthicalOrient",
+          "qualified_name_hint": "NeuralCognitiveDynamics.OpenEthicalOrient",
+          "line": 343
+        },
+        {
+          "kind": "def",
+          "name": "mechWitness",
+          "qualified_name_hint": "NeuralCognitiveDynamics.mechWitness",
+          "line": 346
+        },
+        {
+          "kind": "def",
+          "name": "orientOpen",
+          "qualified_name_hint": "NeuralCognitiveDynamics.orientOpen",
+          "line": 347
+        },
+        {
+          "kind": "def",
+          "name": "orientBlind",
+          "qualified_name_hint": "NeuralCognitiveDynamics.orientBlind",
+          "line": 348
+        },
+        {
+          "kind": "theorem",
+          "name": "neural_mechanics_never_entail_orientation",
+          "qualified_name_hint": "NeuralCognitiveDynamics.neural_mechanics_never_entail_orientation",
+          "line": 355
+        },
+        {
+          "kind": "theorem",
+          "name": "neural_core_l1_master_theorem",
+          "qualified_name_hint": "NeuralCognitiveDynamics.neural_core_l1_master_theorem",
+          "line": 372
+        }
+      ],
+      "declaration_counts": {
+        "def": 17,
+        "inductive": 1,
+        "structure": 4,
+        "theorem": 13
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "2d045f686742f6e11b0e6bf37fbfa4fb652eb1f34ea71ebccb79734fbf25ebd8": {
       "byte_size": 21662,
@@ -309826,6 +310256,35 @@
         "unsafe": []
       },
       "print_axioms_commands": 30
+    },
+    "5eced465cc700dfbe725fd4349d592b0279047b16185582c4309ce331e91b0ba": {
+      "byte_size": 7679,
+      "line_count": 129,
+      "imports": [
+        "NeuralCognitiveDynamics.Core",
+        "NeuralCognitiveDynamics.DualTimescalePlasticity",
+        "NeuralCognitiveDynamics.SuperpositionInterference",
+        "NeuralCognitiveDynamics.PrecisionAndEoS"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "neural_cognitive_dynamics_master_theorem",
+          "qualified_name_hint": "NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem",
+          "line": 74
+        }
+      ],
+      "declaration_counts": {
+        "theorem": 1
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "5ee32a11bbf1511777ab196d9826a10b9c9dd1d25db11aee59557f7cdba2fb4d": {
       "byte_size": 4470,
@@ -618340,6 +618799,106 @@
       },
       "print_axioms_commands": 0
     },
+    "cb7016a65355a504152970e89843fe200197a8e681131844612b94e17127d894": {
+      "byte_size": 12633,
+      "line_count": 235,
+      "imports": [
+        "RealDynamics.FrobeniusResidual",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "IsCoherentDictionary",
+          "qualified_name_hint": "NeuralCognitiveDynamics.Superposition.IsCoherentDictionary",
+          "line": 36
+        },
+        {
+          "kind": "def",
+          "name": "superpose",
+          "qualified_name_hint": "NeuralCognitiveDynamics.Superposition.superpose",
+          "line": 41
+        },
+        {
+          "kind": "theorem",
+          "name": "eucDot_sum_right",
+          "qualified_name_hint": "NeuralCognitiveDynamics.Superposition.eucDot_sum_right",
+          "line": 44
+        },
+        {
+          "kind": "theorem",
+          "name": "eucDot_superpose",
+          "qualified_name_hint": "NeuralCognitiveDynamics.Superposition.eucDot_superpose",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "superposition_interference_bound",
+          "qualified_name_hint": "NeuralCognitiveDynamics.Superposition.superposition_interference_bound",
+          "line": 73
+        },
+        {
+          "kind": "theorem",
+          "name": "sparse_superposition_interference_bound",
+          "qualified_name_hint": "NeuralCognitiveDynamics.Superposition.sparse_superposition_interference_bound",
+          "line": 98
+        },
+        {
+          "kind": "theorem",
+          "name": "sparse_linear_readout_separates",
+          "qualified_name_hint": "NeuralCognitiveDynamics.Superposition.sparse_linear_readout_separates",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "cross_task_interference_update_bound",
+          "qualified_name_hint": "NeuralCognitiveDynamics.Superposition.cross_task_interference_update_bound",
+          "line": 149
+        },
+        {
+          "kind": "theorem",
+          "name": "nonorthogonal_em1_leakage_wall",
+          "qualified_name_hint": "NeuralCognitiveDynamics.Superposition.nonorthogonal_em1_leakage_wall",
+          "line": 168
+        },
+        {
+          "kind": "def",
+          "name": "aliasDict",
+          "qualified_name_hint": "NeuralCognitiveDynamics.Superposition.aliasDict",
+          "line": 195
+        },
+        {
+          "kind": "def",
+          "name": "aliasActiveCode",
+          "qualified_name_hint": "NeuralCognitiveDynamics.Superposition.aliasActiveCode",
+          "line": 201
+        },
+        {
+          "kind": "def",
+          "name": "aliasDistractorCode",
+          "qualified_name_hint": "NeuralCognitiveDynamics.Superposition.aliasDistractorCode",
+          "line": 204
+        },
+        {
+          "kind": "theorem",
+          "name": "superposition_aliasing_blindness_wall",
+          "qualified_name_hint": "NeuralCognitiveDynamics.Superposition.superposition_aliasing_blindness_wall",
+          "line": 211
+        }
+      ],
+      "declaration_counts": {
+        "def": 5,
+        "theorem": 8
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "cb845b7bea4c99793d0d1bd983604ce0802305933da8256f92449185ff775624": {
       "byte_size": 10888,
       "line_count": 153,
@@ -697372,6 +697931,125 @@
         "def": 5,
         "structure": 1,
         "theorem": 7
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "e6d6a9cae5203de65bcbca7cc430c4b7ab045913f988120f9e7def1c644f09f1": {
+      "byte_size": 19784,
+      "line_count": 365,
+      "imports": [
+        "OperationalSpace.WillemsDissipative",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "absCoupledComp",
+          "qualified_name_hint": "NeuralCognitiveDynamics.DualTimescale.absCoupledComp",
+          "line": 38
+        },
+        {
+          "kind": "def",
+          "name": "dualGainMatrix",
+          "qualified_name_hint": "NeuralCognitiveDynamics.DualTimescale.dualGainMatrix",
+          "line": 51
+        },
+        {
+          "kind": "def",
+          "name": "dualCompFamily",
+          "qualified_name_hint": "NeuralCognitiveDynamics.DualTimescale.dualCompFamily",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "dualSupplyLe",
+          "qualified_name_hint": "NeuralCognitiveDynamics.DualTimescale.dualSupplyLe",
+          "line": 62
+        },
+        {
+          "kind": "abbrev",
+          "name": "dualTimescaleNetwork",
+          "qualified_name_hint": "NeuralCognitiveDynamics.DualTimescale.dualTimescaleNetwork",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "dualTimescale_willems_kernel",
+          "qualified_name_hint": "NeuralCognitiveDynamics.DualTimescale.dualTimescale_willems_kernel",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "dualColOfStrict",
+          "qualified_name_hint": "NeuralCognitiveDynamics.DualTimescale.dualColOfStrict",
+          "line": 148
+        },
+        {
+          "kind": "theorem",
+          "name": "dualTimescale_exp_decay_run",
+          "qualified_name_hint": "NeuralCognitiveDynamics.DualTimescale.dualTimescale_exp_decay_run",
+          "line": 158
+        },
+        {
+          "kind": "abbrev",
+          "name": "DualTrackingState",
+          "qualified_name_hint": "NeuralCognitiveDynamics.DualTimescale.DualTrackingState",
+          "line": 198
+        },
+        {
+          "kind": "def",
+          "name": "dualTrackingStep",
+          "qualified_name_hint": "NeuralCognitiveDynamics.DualTimescale.dualTrackingStep",
+          "line": 201
+        },
+        {
+          "kind": "def",
+          "name": "dualTrackingEnergy",
+          "qualified_name_hint": "NeuralCognitiveDynamics.DualTimescale.dualTrackingEnergy",
+          "line": 208
+        },
+        {
+          "kind": "theorem",
+          "name": "dualTimescale_moving_target_tracking_tube",
+          "qualified_name_hint": "NeuralCognitiveDynamics.DualTimescale.dualTimescale_moving_target_tracking_tube",
+          "line": 218
+        },
+        {
+          "kind": "theorem",
+          "name": "dualTimescale_runaway_escape_wall",
+          "qualified_name_hint": "NeuralCognitiveDynamics.DualTimescale.dualTimescale_runaway_escape_wall",
+          "line": 283
+        },
+        {
+          "kind": "theorem",
+          "name": "frozen_history_eq",
+          "qualified_name_hint": "NeuralCognitiveDynamics.DualTimescale.frozen_history_eq",
+          "line": 296
+        },
+        {
+          "kind": "theorem",
+          "name": "const_drift_history_target",
+          "qualified_name_hint": "NeuralCognitiveDynamics.DualTimescale.const_drift_history_target",
+          "line": 310
+        },
+        {
+          "kind": "theorem",
+          "name": "dualTimescale_frozen_plasticity_wall",
+          "qualified_name_hint": "NeuralCognitiveDynamics.DualTimescale.dualTimescale_frozen_plasticity_wall",
+          "line": 329
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 2,
+        "def": 5,
+        "theorem": 9
       },
       "textual_markers": {
         "sorry": [],
