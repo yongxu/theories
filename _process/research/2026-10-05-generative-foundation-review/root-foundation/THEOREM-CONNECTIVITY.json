@@ -1,11 +1,11 @@
 {
- "commit": "7ac631e6a9aa01c035866b8fa3ae32012e30b6f8",
+ "commit": "d127bbe99680933f2461b82a23c12c5556949d40",
  "sources_match_commit": true,
- "core_receipt_at_commit": "20261204T204957.078905Z",
+ "core_receipt_at_commit": "20261205T111018.802869Z",
  "lean": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
  "tracked_modules": 612,
- "constants": 90094,
- "spine_theorems": 27845,
+ "constants": 90124,
+ "spine_theorems": 27860,
  "base": {
   "Process family": [
    "Generative.Process",
@@ -26,21 +26,21 @@
   "Process reaches World family": false
  },
  "classes": {
-  "statement on both families": 1278,
-  "statement on Process/Frame/Run/Trace": 5045,
+  "statement on both families": 1279,
+  "statement on Process/Frame/Run/Trace": 5047,
   "statement on World/Flow/Web": 5601,
   "statement on the base only through a law of its own module": 348,
   "proof through a base family": 416,
-  "used by a theorem on the base": 7975,
+  "used by a theorem on the base": 7977,
   "instance on the base recorded": 163,
-  "apart: own vocabulary": 6529,
-  "apart: prelude-only statement": 490
+  "apart: own vocabulary": 6537,
+  "apart: prelude-only statement": 492
  },
- "apart": 7019,
+ "apart": 7029,
  "apart_general_structure_by_design": 1476,
- "apart_otherwise": 5543,
+ "apart_otherwise": 5553,
  "pure_forwarders": {
-  "spine theorems that are pure forwarders": 353,
+  "spine theorems that are pure forwarders": 355,
   "of them on the base": 129,
   "their targets, by class": {
    "statement on World/Flow/Web": 31,
@@ -83,8 +83,8 @@
   "Becoming.AdaptiveLoops": 1,
   "Becoming.ConleyResolution": 1
  },
- "apart_used_by_nothing": 2832,
- "apart_roots": 2849,
+ "apart_used_by_nothing": 2840,
+ "apart_roots": 2857,
  "apart_roots_by_category": {
   "model-witness": 940,
   "general-structure": 804,
@@ -181,6 +181,9 @@
   "Becoming.CovariationUnits.recounted",
   "Becoming.CovariationUnits.weight_recounted",
   "Becoming.CovariationUnits.whole_coefficients_not_meaningful",
+  "Becoming.CutAt.late_turn_fails",
+  "Becoming.CutAt.turn_in_time_iff",
+  "Becoming.CutAt.unique",
   "Becoming.DeliveryThroughBranches.Fork.second_inlet_supplies_shortfall",
   "Becoming.DeliveryThroughBranches.Fork.three_farms_supplied",
   "Becoming.DeliveryThroughBranches.Fork.two_farms_exceed_inlet",
@@ -944,8 +947,13 @@
   "Becoming.WebSubcritical.sourceEvent_iff",
   "Becoming.WebSubcritical.source_bound",
   "Becoming.Weights.totalOf_amounts",
+  "Becoming.cutAt_of_past",
   "Becoming.dropStep_mono",
   "Becoming.fixed_no_twin",
+  "Becoming.late_margin_breach",
+  "Becoming.monotone_drain_antitone",
+  "Becoming.monotone_reserve_antitone",
+  "Becoming.noReturnAt_iff_cutAt",
   "Becoming.not_tracks_of_alike",
   "Becoming.orbit_law_needs_held",
   "Becoming.slack_two_contrast",
@@ -1036,7 +1044,7 @@
   "Becoming.MasterSpine": 18,
   "Becoming.CensusTable": 17,
   "Becoming.Relevance": 17,
-  "Becoming.Runs": 16,
+  "Becoming.Runs": 17,
   "Becoming.Labelled": 15,
   "Becoming.Sampling": 15,
   "Becoming.Descent": 15,
@@ -1749,6 +1757,10 @@
    12,
    32
   ],
+  "Becoming.DeadlineCore": [
+   12,
+   24
+  ],
   "Becoming.ReadingNoise": [
    12,
    12
@@ -2417,10 +2429,6 @@
    2,
    18
   ],
-  "Becoming.DeadlineCore": [
-   2,
-   14
-  ],
   "Becoming.FiniteCycles": [
    2,
    13
@@ -2581,18 +2589,18 @@
  "rings": {
   "core": {
    "modules": 590,
-   "theorems": 26757,
-   "apart": 6661,
+   "theorems": 26772,
+   "apart": 6671,
    "classes": {
-    "statement on both families": 1264,
-    "statement on Process/Frame/Run/Trace": 4776,
+    "statement on both families": 1265,
+    "statement on Process/Frame/Run/Trace": 4778,
     "statement on World/Flow/Web": 5576,
     "statement on the base only through a law of its own module": 302,
     "proof through a base family": 405,
-    "used by a theorem on the base": 7610,
+    "used by a theorem on the base": 7612,
     "instance on the base recorded": 163,
-    "apart: own vocabulary": 6189,
-    "apart: prelude-only statement": 472
+    "apart: own vocabulary": 6197,
+    "apart: prelude-only statement": 474
    }
   },
   "instances": {
@@ -21982,6 +21990,11 @@
   "Becoming.ExchangeLaw.process_runs": "statement on Process/Frame/Run/Trace",
   "Becoming.ExchangeLaw.courseWorld_process": "statement on both families",
   "Becoming.carriedRun_level": "statement on both families",
+  "Becoming.exchangeAt_trace_stock_balance": "statement on Process/Frame/Run/Trace",
+  "Becoming.natGeScale_rightCancellative": "used by a theorem on the base",
+  "Becoming.natGeScale_interchange": "used by a theorem on the base",
+  "Becoming.exchangeAt_nondepleting_gfp_viability": "statement on Process/Frame/Run/Trace",
+  "Becoming.World.balancedRun_nondepleting_floor": "statement on both families",
   "Becoming.CourseWorlds.cond_left": "used by a theorem on the base",
   "Becoming.CourseWorlds.cond_right": "used by a theorem on the base",
   "Becoming.CourseWorlds.cond_of_true": "used by a theorem on the base",
@@ -26454,6 +26467,16 @@
   "Becoming.NoReturnAt.unique": "apart: own vocabulary",
   "Becoming.NoReturnAt.parts": "apart: own vocabulary",
   "Becoming.noReturnAt_of_past": "used by a theorem on the base",
+  "Becoming.noReturnAt_iff_cutAt": "apart: own vocabulary",
+  "Becoming.CutAt.iff_lt": "apart: own vocabulary",
+  "Becoming.CutAt.unique": "apart: own vocabulary",
+  "Becoming.cutAt_of_past": "apart: own vocabulary",
+  "Becoming.CutAt.turn_in_time_iff": "apart: own vocabulary",
+  "Becoming.CutAt.late_turn_fails": "apart: own vocabulary",
+  "Becoming.reserve_margin_viable_iff": "apart: prelude-only statement",
+  "Becoming.late_margin_breach": "apart: prelude-only statement",
+  "Becoming.monotone_drain_antitone": "apart: own vocabulary",
+  "Becoming.monotone_reserve_antitone": "apart: own vocabulary",
   "Becoming.Web.readableInTime_iff": "statement on World/Flow/Web",
   "Becoming.Web.ReadsInTime.readable": "statement on World/Flow/Web",
   "Becoming.Web.too_late_of_alike": "statement on World/Flow/Web",
