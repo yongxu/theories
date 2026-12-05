@@ -131,6 +131,9 @@ GRANDFATHERED_UNDERSCORE_PREMISES: frozenset[tuple[str, str]] = frozenset({
     ("daoli-grammar/DaoliGrammar/LiveCognition.lean", "CognitiveGrammar.live_revision_preserves_firewall2"),
     ("daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean", "DaoliUCIC.hasType_valid_eff"),
     ("daoli-ucic-metatheory/DaoliUCIC/TaintLattice.lean", "DaoliUCIC.TaintEffect.substEffVars_monotone"),
+    # Pre-SK1 frozen PP7 v2 standalone package folded into root lakefile.toml by HC-TRAIN-21 (SHA-pinned in lrt_bench_results.json / citations.json; 0 new allowed):
+    ("lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean", "LightweightRuntimeTheory.stale_concurrent_breaches_floor_wall"),
+    ("lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean", "LightweightRuntimeTheory.stateless_blind_to_k_hop_split"),
 })
 
 # Shrinking ratchet for pre-LU1 landed standalone CGG2 Firewall-2 stubs folded into root by LU1 (named cleanup debt for LR1/LR2; 0 new allowed).
@@ -335,6 +338,12 @@ GRANDFATHERED_TUPLE_CONJUNCTIONS: frozenset[tuple[str, str]] = frozenset({
     ("daoli-ucic-metatheory/DaoliUCIC/Consistency.lean", "DaoliUCIC.AczelConsistency.Cast.castTerm_aczel_sound"),
     ("daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean", "DaoliUCIC.NonInterferenceWitnesses.erased_prop_argument_taint_caught"),
     ("daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean", "DaoliUCIC.TaggedSoundness.BooleanExtension.erasure_model_fails_conversion"),
+    # Pre-SK1 frozen PP7 v2 standalone package folded into root lakefile.toml by HC-TRAIN-21 (SHA-pinned in lrt_bench_results.json / citations.json; 0 new allowed):
+    ("lightweight-runtime-theory/LightweightRuntimeTheory.lean", "LightweightRuntimeTheory.lightweight_runtime_boundary_synthesis"),
+    ("lightweight-runtime-theory/LightweightRuntimeTheory.lean", "LightweightRuntimeTheory.lightweight_runtime_v2_boundary_synthesis"),
+    ("lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean", "LightweightRuntimeTheory.borrowed_id_dual_taint_witness"),
+    ("lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean", "LightweightRuntimeTheory.concurrent_vs_post_commit_witness"),
+    ("lightweight-runtime-theory/LightweightRuntimeTheory/FineGrainedTaint.lean", "LightweightRuntimeTheory.scoped_taint_separation_witness"),
 })
 
 # Shrinking ratchet for pre-LR0-landing modules whose frozen receipts lack a full admission card.
@@ -372,6 +381,7 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "LayerJoins.QuantumCone",
     "LayerJoins.SharpCompatibility",
     "LayerJoins.SureSafety",
+    "LightweightRuntimeTheory",  # Pre-SK1 frozen PP7 v2 standalone receipt folded by HC-TRAIN-21 (SHA-pinned)
     "MovingFeatureCone",
     "ProbabilisticLearning.UpdatesKeepFree",
     "SocietalAllostasis",
@@ -469,6 +479,9 @@ GRANDFATHERED_FIREWALL_THEOREMS: frozenset[tuple[str, str]] = frozenset({
     ("quantum-uniqueness/QuantumUniqueness.lean", "QuantumUniqueness.quantum_uniqueness_firewall_not_entails"),
     ("quantum-uniqueness/QuantumUniqueness.lean", "QuantumUniqueness.quantum_uniqueness_param_indep_firewall"),
     ("quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean", "QuantumUniqueness.almost_quantum_lo_boundary_firewall"),
+    # Pre-SK1 frozen PP7 v2 standalone package folded into root lakefile.toml by HC-TRAIN-21 (SHA-pinned):
+    ("lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean", "LightweightRuntimeTheory.lightweight_runtime_firewall1_never_certifies"),
+    ("lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean", "LightweightRuntimeTheory.lightweight_runtime_firewall2_machiavellian_wall"),
 })
 
 
