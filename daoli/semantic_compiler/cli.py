@@ -32,6 +32,7 @@ from .evaluator import (
     ablate_sentence_premises,
     compare_verb_interventions,
     define_verb_from_chinese,
+    derive_binding_lexicon,
     judge_sentence_in_situation,
 )
 from .parser import ParseResult, compile_chinese_sentence
@@ -657,7 +658,12 @@ def handle_zh_judge(args: argparse.Namespace) -> int:
     except ValueError as exc:
         return _emit_error(f"Invalid --define specification: {exc}", as_json=args.as_json, exit_code=2)
 
-    compiled = compile_chinese_sentence(text, context_school=eff_school, registry=reg)
+    compiled = compile_chinese_sentence(
+        text,
+        context_school=eff_school,
+        custom_lexicon=derive_binding_lexicon(bind),
+        registry=reg,
+    )
     judgment: SituationalJudgment = judge_sentence_in_situation(
         text,
         sit,
@@ -740,7 +746,11 @@ def handle_zh_target_b(args: argparse.Namespace) -> int:
     except ValueError as exc:
         return _emit_error(f"Invalid --define specification: {exc}", as_json=args.as_json, exit_code=2)
 
-    compiled = compile_chinese_sentence(text, registry=reg)
+    compiled = compile_chinese_sentence(
+        text,
+        custom_lexicon=derive_binding_lexicon(bind),
+        registry=reg,
+    )
     rule2_diags = _collect_rule2_diagnostics(compiled.expr, compiled.unmapped_glyphs)
 
     if compiled.expr is None:

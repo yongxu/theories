@@ -168,6 +168,20 @@ def _derive_binding_lexicon(
     return derived or None
 
 
+def derive_binding_lexicon(
+    binding: SituationBinding | None,
+    *,
+    custom_lexicon: dict[str, LexEntry] | None = None,
+) -> dict[str, LexEntry] | None:
+    """Public form of the binding-derived supplemental lexicon used by ``judge_sentence_in_situation``.
+
+    Callers that compile a sentence separately from judging it (CLI, bridges)
+    use this so both passes see the same glyph-to-entry map; ``LEXICON`` is
+    never mutated and glyphs absent from ``binding`` stay ``UNMAPPED_YET``.
+    """
+    return _derive_binding_lexicon(binding, custom_lexicon=custom_lexicon)
+
+
 def _unwrap_compiled_expr(
     text_or_expr: str | Any,
     *,
@@ -2221,5 +2235,6 @@ __all__ = [
     "ablate_sentence_premises",
     "compare_verb_interventions",
     "define_verb_from_chinese",
+    "derive_binding_lexicon",
     "judge_sentence_in_situation",
 ]

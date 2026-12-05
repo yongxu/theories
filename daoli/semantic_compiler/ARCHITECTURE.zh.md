@@ -1,4 +1,6 @@
-# 见道全句中文语义编译器与开放关系情境引擎架构（`daoli.semantic_compiler` — `PRC8 v2`）
+# 见道全句中文语义编译器与开放关系情境引擎架构（`daoli.semantic_compiler` — `PRC8 v2` / `v3`）
+
+> `v3` 增量（第六节）：情境绑定自动派生词库、`verb_schemas.py` 定义式编译泛化、否定意动视角、`bridge_zh_grammar.py`、`tools/daoli.py zh-compile|zh-judge|zh-target-b`、`daoli-cgg` 中 23 个互异 μCIC 组合子与 `bridge_cgg.py`。
 
 > 定位：以**开放关系图变换（`GraphOp` + `VerbSchema`）**、**开放类型化关系状态（`RelationalState(E, A, R, V, T)`）**、**古典句法算子真实归约**、**二道不推护栏（`验 ⊭` / `独 ⊭`）**与**零关键词作弊的组合求值器**，建立整句中文直接编译并接入跨领域情境的统一语义引擎。
 
@@ -90,3 +92,51 @@
 - **有限窗口边界与因果欠定（`Becoming.PremiseRecognition` / `Becoming`）**：
   - `Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise`、`coarsening_gap_survives_misspec`
   - `Becoming.mechanism_intervention_underdetermined`
+
+---
+
+## 六、`PRC8 v3` 增量：零配置新域、定义式泛化与三座桥
+
+本节只记源码中可直接读到的结构；各项行为由第六节末列出的测试检验（运行状态见 [`CONVERGENCE-ROADMAP.zh.md`](CONVERGENCE-ROADMAP.zh.md) 第二节）。
+
+### 6.1 情境绑定自动派生词库（[`evaluator.py`](evaluator.py)）
+
+- `derive_binding_lexicon(binding, *, custom_lexicon=None)`（公开；内部实现 `_derive_binding_lexicon`）从 `SituationBinding` 的 `direction_deltas`、`entity_map`、`pred_map`、`attr_map`、`edge_map` 键生成**临时**补充 `LexEntry` 表：实体/属性/关系键 → `CARRIER`，谓词键 → `PRED`（`quotient` 型 → `QUOTIENT`），层级一律 `S1`。
+- 只补 `LEXICON` 中不存在或为 `UNMAPPED_YET` 的键，已登记字（如 `稳`）不被遮蔽；**从不写入全局 `LEXICON`**；绑定之外的字（如 `鲲`）不进入派生表，照旧编译为 `UNMAPPED_YET`（`依然未知`）并使裁决停在 `UNDECIDED`。
+- `judge_sentence_in_situation` 与 `ablate_sentence_premises` 在编译字符串时自动使用该派生表，因此新域（如 `thermodynamics`：`阀`、`过热` 仅出现在绑定中）无需传 `custom_lexicon`。
+- `cli.py` 的 `zh-judge` / `zh-target-b` 在为报告单独编译句子时也使用同一派生表，使 `unmapped_glyphs` / `rule2_diagnostics` 与裁决所见一致。
+
+### 6.2 定义式编译泛化（[`verb_schemas.py`](verb_schemas.py) · `compile_verb_definition`）
+
+- **去除 `"止还"` 子串特判**：`止` 节点（作为 `使` 的效果或独立出现）经 `_resolve_halted_action` 取被止动作——若该动作在注册表中有 `AllowTransitions`，即封锁这些迁移（`动` → `move`）；否则查 `_ACTION_TRANSITION_BY_VERB`（`还/返/归` → `free_return`，`行` → `free_move`，`进`、`流`、`出`、`入`）；否定（`不止`）则改为 `AllowTransitions`。
+- **使役者槽位传播**：`使/令 彼 …` 的受使者（`彼` → `$recipient`）成为内层动作的施事；内层已注册动词经 `_apply_sub_schema` 代入（如 `失` 的 `$agent` → `$recipient`）。
+- **指示与命题槽位**：定义右侧含 `实/事/言/辞` 时，`此` 解析为 `$prop`（`_resolve_slot(..., prop_for_deictic=True)`），`实闭` 等成分随之落在 `$prop` 上。
+- 新增内置 `失`（`RemoveEdge("possesses", "$agent", "$target")`、`RemoveEdge("held_by", "$target", "$agent")`）。
+- 按源码追踪的编译结果（由测试核对）：`遮者，使彼以为开而实闭也。` → `SetView("$recipient", "$prop", "open", True)` + `闭` 子模式作用于 `$prop`；`夺者，使彼失其物也。` → 两条以 `$recipient` 为原主的 `RemoveEdge`；`劫者，使彼止还也。` → `RestrictTransitions("$target", ("free_return",))`；`禁者，止动也。` → `RestrictTransitions("$target", ("move",))`。
+
+### 6.3 否定意动视角（`彼不以为真`）
+
+- 解析器把 `彼不以为真` 编为 `NOT(PERSPECTIVE(...))`；求值器的 `PERSPECTIVE` 分支另行处理视角谓词本身为 `NOT` 的情形（`expected_view` 取反）。在 `诳` 现场定义后，`甲诳彼，则彼不以为真。` 应为 `REFUTED`，与 `甲诳彼，则彼以为真而实非真。` 的 `HOLD_WITHIN_WINDOW` 相对。
+
+### 6.4 `bridge_zh_grammar.py`：自 `daoli.zh_grammar` 的单向适配
+
+- `role_kind_to_semantic_slot` / `role_kind_to_operator_kind`、`role_slot_to_semantic_role`（23 槽 `RoleSlot` 与 11 槽 `CggRoleSlot` → `SemExpr` 角色）、`map_zh_grammar_roles`、`check_verb_schema_role_alignment`、`zh_expr_to_sem_expr`、`compare_zh_grammar_and_semantic_compiler`（并列比较 FW2 检出与 Rule 2 未知字）。只读 `zh_grammar`，不改其文件与表。
+
+### 6.5 统一 CLI（[`cli.py`](cli.py) → `daoli/daoli_cli.py` → `tools/daoli.py`）
+
+- `zh-compile`（`--school daoist|mohist|cgg|legalist|zuozhuan|neutral`、`--define`、`--compare-zh-grammar`、`--json`）；`zh-judge`（`--situation` 内置情境或 `--spec` JSON，`--define`、`--ablate`、`--compare-verbs`、`--school`、`--json`）；`zh-target-b`（`--situation`/`--spec`、`--define`、`--verify-lean`、`--json`）。
+- JSON 规格以 `json.loads(..., parse_float=Fraction, parse_constant=拒绝)` 读入，小数成 `Fraction`，`NaN`/`Infinity` 与 `float` 值均拒收（退出码 `2`）。
+- 退出码：`zh-judge` 中 `REFUTED` → `3`，`FIREWALL_BLOCKED` → `4`，其余（含 `HOLD_WITHIN_WINDOW` 与 `UNDECIDED`）→ `0`；`zh-compile` 遇 `E-FW2*` / `E-READ*` → `4`；`zh-target-b` 取 `daoli.target_b` 的退出码（`WITNESS_FOUND` → `0`，`REFUTED` → `3`），FW2 阻断 → `4`。
+
+### 6.6 `daoli-cgg` 的 23 个互异 μCIC 组合子与 `bridge_cgg.py`
+
+- [`daoli-wasm/cgg/daoli-cgg/src/lower_ucic.rs`](../../daoli-wasm/cgg/daoli-cgg/src/lower_ucic.rs) 的 `combinator_decl_spec` 为 `CombinatorSymbol` 的 23 个成员（`ConstId 1..=23`：`Core.Root`，`K1.Pi/Lam/App/Let`，`K2.SigmaRefine/Restrict/ProjDom/ProjCod`，`K3.Prod/Meet/Swap`，`K4.ContextEq/ExactSummary/FiberPin/OpSeq`，`K5.Lfp/Gfp/Box/Reach`，`K6a.MonitorFW1`，`K6b.OfferFW2`，`K6c.QuoteWall4`）各给出一个类型与项体，`lower_expr_proof` 按同一 23 分支降维；`cgg_prelude_decls` / `build_cgg_kernel_env` 交由未改动的 `daoli-kernel` 检查。`tests/cgg_suite.rs` 的 `cgg_lower_ucic_23_distinct_combinators_and_fw2_kernel_invariants` 断言 23 个类型两两不同、项体两两不同，并在内核中检验 `K2_ProjDom(K3_Swap(K3_Prod x y)) ≡ y`、`K2_ProjCod(K3_Swap(K3_Prod x y)) id ≡ x`、`S1→S3` 偷渡拒收、否定元声明保持 `S3`、`U` 层被内核拒收。
+- [`bridge_cgg.py`](bridge_cgg.py)：`expr_to_cgg_wire`（`SemExpr` → `cgg-wall3-v1` JSON 线格式，保留 `S1/S2/S3/U` 与污点，`UNMAPPED_YET` 记为 `依然未知`，`Fraction` 序列化为 `"p/q"`，`float` 拒收）、`verb_schema_to_cgg_spec`（`S3`/`U` 层带 `lean_anchors` 的模式拒收）、`check_cgg_fw2` / `map_fw2_error`（`E-FW2-SMUGGLE` / `E-READ-IMPORT` → `E-CGG-FW2-TAINT`，`FW2_OFFER` 带锚 → `E-CGG-FW2-OFFER-BODY`）、`operator_to_combinator`（`OperatorKind` → `ConstId`，与 Rust `CombinatorSymbol::of_const_id` 同表）。
+- 角色收缩 `SemExpr` 角色 → 11 槽 → 8 槽：`target`（受事）→ `patient` → `Value`，`recipient`（去向）→ `target` → `Motive`，使动 `effect` → `result` → `Elim`；与 `bridge_zh_grammar.CGG11_TO_SEMANTIC_ROLE` 互逆，8 槽投影与 `zh_grammar.CGG11_TO_KERNEL8` 一致。
+- 现状边界：`bridge_cgg.py` 的线格式目前**尚无 Rust 侧消费者**；Python `SemExpr` 尚未经 `daoli-cgg` 检查器与 `compile_and_verify_kernel` 往返。
+
+### 6.7 检验这些增量的测试
+
+- [`tests/test_semantic_compiler.py`](tests/test_semantic_compiler.py)：`TestZeroConfigUnseenDomainV3`、`TestNegatedPutativePerspectiveV3`、`TestGeneralizedVerbSchemasV3`。
+- [`tests/test_cli_and_bridges.py`](tests/test_cli_and_bridges.py)：`TestZhCompileCli`、`TestZhJudgeCli`、`TestZhTargetBCli`、`TestToolsDaoliSubprocess`、`TestBridgeZhGrammar`、`TestBridgeCgg`。
+- `daoli-wasm/cgg/daoli-cgg/tests/cgg_suite.rs`：`cgg_lower_ucic_23_distinct_combinators_and_fw2_kernel_invariants`。

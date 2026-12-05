@@ -1,4 +1,4 @@
-"""Zero-cheat & open relational convergence test suite for `daoli.semantic_compiler` (`PRC8 v2`).
+"""Zero-cheat & open relational convergence test suite for `daoli.semantic_compiler` (`PRC8 v2` + `v3`).
 
 Pure Python 3.11+ stdlib (`-B -O`-safe: ZERO `assert` statements, ZERO `float` literals).
 Verifies:
@@ -12,6 +12,10 @@ Verifies:
      semantic transformations (`使动`/`意动`/`名动`/`互文`/`叠词`), interventions & ablation
   5. Firewall 1 (`验 ⊭`), Firewall 2 (`独 ⊭`), `U`-isolation, `当` split,
      Rule 2 (`依然未知`), classical pluralism, and `daoli.target_b` bridge
+  6. `PRC8 v3`: zero-config unseen domain (`thermodynamics`) through the
+     binding-derived lexicon (global `LEXICON` untouched, unbound glyphs stay
+     `UNMAPPED_YET`), negated putative perspective, generalized live verb
+     definitions (`遮`, `夺`, `劫`, `禁`), and package export of the new bridges
 """
 from __future__ import annotations
 
@@ -45,8 +49,10 @@ from daoli.semantic_compiler.evaluator import (
     ablate_sentence_premises,
     compare_verb_interventions,
     define_verb_from_chinese,
+    derive_binding_lexicon,
     judge_sentence_in_situation,
 )
+from daoli.semantic_compiler.lexicon import LEXICON
 from daoli.semantic_compiler.parser import ParseResult, compile_chinese_sentence
 from daoli.semantic_compiler.situation import (
     PredicateSpec,
@@ -59,8 +65,11 @@ from daoli.semantic_compiler.situation import (
 )
 from daoli.semantic_compiler.verb_schemas import (
     AddEdge,
+    AllowTransitions,
     DeltaAttr,
+    RemoveEdge,
     RestrictTransitions,
+    SetAttr,
     SetView,
     VerbRegistry,
     VerbSchema,
@@ -778,6 +787,354 @@ class TestFirewallsRule2PluralismAndBridge(unittest.TestCase):
         self.assertEqual(res_bad["verdict"], "FIREWALL_BLOCKED")
         self.assertEqual(res_bad["exit_code"], 4)
         self.assertEqual(res_bad["overall_certification"], OVERALL_CERTIFICATION)
+
+
+# ---------------------------------------------------------------------------
+# PRC8 v3 additions
+# ---------------------------------------------------------------------------
+
+_V3_REQUIRED_PY_FILES: tuple[str, ...] = (
+    "evaluator.py",
+    "verb_schemas.py",
+    "parser.py",
+    "bridge_zh_grammar.py",
+    "bridge_cgg.py",
+    "cli.py",
+    "tests/test_semantic_compiler.py",
+    "tests/test_cli_and_bridges.py",
+)
+
+
+def _build_thermo_domain() -> tuple[Situation, SituationBinding]:
+    """Unseen 6th domain: a valve feeding a core; closing the valve overheats the core.
+
+    Glyphs `阀`, `过热` occur only in the binding (not in `LEXICON`), so the
+    sentences compile only through the binding-derived lexicon.
+    """
+    s0 = RelationalState(
+        state_id="thermo_s0",
+        entities=frozenset({"operator", "valve", "core"}),
+        attrs=(
+            (("valve", "open"), True),
+            (("core", "temp"), Fraction(5, 1)),
+            (("core", "limit"), Fraction(8, 1)),
+            (("core", "overheat"), False),
+            (("core", "stable"), True),
+        ),
+    )
+
+    def rule_heat(st: RelationalState) -> RelationalState:
+        temp = Fraction(5, 1) if st.get_attr("valve", "open", True) else Fraction(21, 2)
+        lim = st.get_attr("core", "limit", Fraction(8, 1))
+        return (
+            st.with_attr("core", "temp", temp)
+            .with_attr("core", "overheat", temp > lim)
+            .with_attr("core", "stable", temp <= lim)
+        )
+
+    sit = Situation(
+        name="thermo_valve_core",
+        domain="thermodynamics",
+        states=(s0,),
+        dynamics_rules=(StateRule("valve_heat_balance", rule_heat),),
+    )
+    bind = SituationBinding(
+        domain="thermodynamics",
+        entity_map=(("阀", "valve"),),
+        pred_map=(
+            ("过热", PredicateSpec("attr", subject="core", key_or_rel="overheat", target_or_value=True)),
+            ("稳", PredicateSpec("attr", subject="core", key_or_rel="stable", target_or_value=True)),
+        ),
+        active_agent="operator",
+        active_target="valve",
+    )
+    return sit, bind
+
+
+class TestZeroConfigUnseenDomainV3(unittest.TestCase):
+    """Zero-config 6th domain via `SituationBinding`-derived lexicon (no `custom_lexicon`)."""
+
+    def test_thermodynamics_verdicts_without_custom_lexicon(self) -> None:
+        lex_snapshot = dict(LEXICON)
+        sit, bind = _build_thermo_domain()
+        self.assertNotIn("阀", LEXICON)
+        self.assertNotIn("过热", LEXICON)
+
+        cases = (
+            ("闭阀，则过热。", VerdictKind.HOLD_WITHIN_WINDOW),
+            ("开阀，则稳。", VerdictKind.HOLD_WITHIN_WINDOW),
+            ("闭阀，则稳。", VerdictKind.REFUTED),
+            ("开阀，则过热。", VerdictKind.REFUTED),
+        )
+        for sent, expected in cases:
+            with self.subTest(sentence=sent):
+                j = judge_sentence_in_situation(sent, sit, bind)
+                self.assertEqual(j.verdict, expected, j.reasons)
+                self.assertEqual(j.missing_premises, ())
+                self.assertEqual(j.overall_certification, OVERALL_CERTIFICATION)
+
+        # Global LEXICON is never mutated by binding derivation
+        self.assertEqual(dict(LEXICON), lex_snapshot)
+        self.assertNotIn("阀", LEXICON)
+        self.assertNotIn("过热", LEXICON)
+
+        # Without the binding the same glyph stays unknown (derivation is binding-scoped)
+        bare = compile_chinese_sentence("闭阀，则过热。")
+        self.assertIn("阀", bare.unmapped_glyphs)
+
+    def test_derived_lexicon_scope_and_unbound_glyph_stays_unmapped(self) -> None:
+        sit, bind = _build_thermo_domain()
+        lex_snapshot = dict(LEXICON)
+
+        derived = derive_binding_lexicon(bind)
+        self.assertIsNotNone(derived)
+        self.assertEqual(derived["阀"].category, "CARRIER")
+        self.assertEqual(derived["过热"].category, "PRED")
+        self.assertEqual(derived["阀"].stratum, Stratum.S1)
+        # Glyphs already mapped in LEXICON are not shadowed; unbound glyphs never appear
+        self.assertNotIn("稳", derived)
+        self.assertNotIn("鲲", derived)
+        self.assertIsNone(derive_binding_lexicon(None))
+        self.assertEqual(dict(LEXICON), lex_snapshot)
+
+        for sent in ("鲲。", "闭鲲，则稳。"):
+            with self.subTest(sentence=sent):
+                j = judge_sentence_in_situation(sent, sit, bind)
+                self.assertEqual(j.verdict, VerdictKind.UNDECIDED)
+                self.assertIn("unmapped_yet:鲲", j.missing_premises)
+                self.assertEqual(j.overall_certification, OVERALL_CERTIFICATION)
+
+        res = compile_chinese_sentence("鲲。", custom_lexicon=derived)
+        self.assertTrue(res.ok)
+        self.assertEqual(res.expr.kind, OperatorKind.UNMAPPED_YET)
+        self.assertEqual(meta_dict(res.expr).get("status"), "依然未知")
+        self.assertIn("鲲", res.unmapped_glyphs)
+        self.assertNotIn("鲲", LEXICON)
+
+    def test_v3_files_present_and_hygiene_across_all_python(self) -> None:
+        pkg_root = Path(sc.__file__).resolve().parent
+        for rel in _V3_REQUIRED_PY_FILES:
+            with self.subTest(required=rel):
+                self.assertTrue((pkg_root / rel).is_file(), rel)
+
+        repo_root = pkg_root.parent.parent
+        scan_paths = sorted(pkg_root.rglob("*.py")) + [
+            repo_root / "daoli" / "daoli_cli.py",
+            repo_root / "tools" / "daoli.py",
+        ]
+        assert_hits: list[str] = []
+        float_hits: list[str] = []
+        for py_path in scan_paths:
+            tree = ast.parse(py_path.read_text(encoding="utf-8"), filename=str(py_path))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Assert):
+                    assert_hits.append(f"{py_path.name}:{node.lineno}")
+                elif isinstance(node, ast.Constant) and isinstance(node.value, float):
+                    float_hits.append(f"{py_path.name}:{node.lineno}")
+        self.assertEqual(assert_hits, [])
+        self.assertEqual(float_hits, [])
+
+        eval_src = (pkg_root / "evaluator.py").read_text(encoding="utf-8")
+        self.assertEqual(eval_src.count("_collect_text"), 0)
+        eval_tree = ast.parse(eval_src)
+        doc_ids = _docstring_node_ids(eval_tree)
+        cjk_literals = [
+            node.lineno
+            for node in ast.walk(eval_tree)
+            if isinstance(node, ast.Constant)
+            and isinstance(node.value, str)
+            and id(node) not in doc_ids
+            and _CJK_RE.search(node.value)
+        ]
+        self.assertEqual(cjk_literals, [])
+
+    def test_package_exports_v3_bridges_and_cli(self) -> None:
+        for name in ("bridge_zh_grammar", "bridge_cgg", "cli", "bridge_target_b"):
+            with self.subTest(submodule=name):
+                self.assertIn(name, sc.__all__)
+                self.assertTrue(hasattr(sc, name))
+        from daoli.semantic_compiler import bridge_cgg, bridge_zh_grammar, cli
+
+        for sym in bridge_cgg.__all__:
+            with self.subTest(bridge_cgg_symbol=sym):
+                self.assertIn(sym, sc.__all__)
+                self.assertIs(getattr(sc, sym), getattr(bridge_cgg, sym))
+        for sym in ("compare_zh_grammar_and_semantic_compiler", "map_zh_grammar_roles", "role_kind_to_semantic_slot"):
+            with self.subTest(bridge_zh_grammar_symbol=sym):
+                self.assertIs(getattr(sc, sym), getattr(bridge_zh_grammar, sym))
+        for sym in ("add_zh_compiler_commands", "run_zh_compiler_command", "parse_situation_spec_dict"):
+            with self.subTest(cli_symbol=sym):
+                self.assertIs(getattr(sc, sym), getattr(cli, sym))
+        self.assertIn("derive_binding_lexicon", sc.__all__)
+        self.assertEqual(len(sc.__all__), len(set(sc.__all__)))
+
+
+class TestNegatedPutativePerspectiveV3(unittest.TestCase):
+    """`彼不以为真` (negated putative) vs `彼以为真而实非真` after a live-defined `诳`."""
+
+    def test_negated_putative_refuted_vs_positive_hold(self) -> None:
+        _, reg = define_verb_from_chinese("诳者，使彼以为真而实非真也。")
+        sit, bind = build_five_domain_situations()["epistemic_deception_inquiry"]
+
+        neg = compile_chinese_sentence("甲诳彼，则彼不以为真。", registry=reg)
+        self.assertTrue(neg.ok, neg.diagnostics)
+        self.assertEqual(neg.expr.kind, OperatorKind.IMPLIES)
+        cons = neg.expr.args[1]
+        self.assertEqual(cons.kind, OperatorKind.NOT)
+        self.assertTrue(
+            any(n.kind is OperatorKind.PERSPECTIVE for n in _walk_expr(cons)),
+            "negated putative must keep its PERSPECTIVE node under NOT",
+        )
+
+        j_neg = judge_sentence_in_situation("甲诳彼，则彼不以为真。", sit, bind, registry=reg)
+        self.assertEqual(j_neg.verdict, VerdictKind.REFUTED, j_neg.reasons)
+        self.assertEqual(j_neg.overall_certification, OVERALL_CERTIFICATION)
+
+        j_pos = judge_sentence_in_situation("甲诳彼，则彼以为真而实非真。", sit, bind, registry=reg)
+        self.assertEqual(j_pos.verdict, VerdictKind.HOLD_WITHIN_WINDOW, j_pos.reasons)
+        self.assertEqual(j_pos.overall_certification, OVERALL_CERTIFICATION)
+
+        # Without the live definition `诳` stays unknown (Rule 2), never silently true or false
+        j_unknown = judge_sentence_in_situation("甲诳彼，则彼不以为真。", sit, bind)
+        self.assertEqual(j_unknown.verdict, VerdictKind.UNDECIDED)
+        self.assertIn("unmapped_yet:诳", j_unknown.missing_premises)
+
+
+class TestGeneralizedVerbSchemasV3(unittest.TestCase):
+    """Generalized `X者，Y也` compilation: causee slot propagation and halted transitions."""
+
+    def test_verb_schemas_source_has_no_hardcoded_zhi_huan(self) -> None:
+        src = (Path(sc.__file__).resolve().parent / "verb_schemas.py").read_text(encoding="utf-8")
+        self.assertNotIn("止还", src)
+        self.assertNotIn("in caus_target.label", src)
+
+    def test_zhe_cover_view_open_ground_closed(self) -> None:
+        self.assertIsNone(default_verb_registry().get("遮"))
+        schema, reg = define_verb_from_chinese("遮者，使彼以为开而实闭也。")
+        self.assertEqual(schema.name, "遮")
+        self.assertEqual(schema.source, "definition")
+        self.assertEqual(schema.lean_anchors, ())
+        self.assertIsNone(default_verb_registry().get("遮"))
+        self.assertIs(reg.get("遮"), schema)
+
+        # `此` + `实` in the RHS route the viewed thing to `$prop`; the causee `彼` is `$recipient`
+        self.assertIn(SetView("$recipient", "$prop", "open", True), schema.effects)
+        self.assertIn(SetAttr("$prop", "open", False), schema.effects)
+        self.assertIn(RestrictTransitions("$prop", ("inflow", "outflow")), schema.effects)
+        for role in ("agent", "recipient", "prop"):
+            self.assertIn(role, schema.roles)
+        self.assertEqual(make_verb_expr("遮", registry=reg).kind, OperatorKind.VERB_ACTION)
+        self.assertEqual(make_verb_expr("遮").kind, OperatorKind.UNMAPPED_YET)
+
+        s0 = RelationalState(
+            state_id="gate_s0",
+            entities=frozenset({"甲", "彼", "门"}),
+            attrs=((("门", "open"), True),),
+            transitions=frozenset({("门", "inflow", "allowed")}),
+        )
+        bind = SituationBinding(
+            domain="custom_gate",
+            active_agent="甲",
+            active_target="门",
+            active_recipient="彼",
+            active_prop="门",
+        )
+        post = apply_verb(s0, "遮", bind, registry=reg)
+        self.assertTrue(post.get_view("彼", "门", "open"))
+        self.assertFalse(post.get_attr("门", "open"))
+        self.assertTrue(post.is_transition_blocked("门", "inflow"))
+        self.assertTrue(post.is_transition_blocked("门", "outflow"))
+        # The deceived view diverges from ground: `open` seen, `closed` actual
+        self.assertNotEqual(post.get_view("彼", "门", "open"), post.get_attr("门", "open"))
+
+    def test_duo_seize_propagates_causee_to_recipient(self) -> None:
+        builtin_duo = default_verb_registry().get("夺")
+        self.assertIsNotNone(builtin_duo)
+        self.assertEqual(builtin_duo.source, "builtin")
+
+        schema, reg = define_verb_from_chinese("夺者，使彼失其物也。")
+        self.assertEqual(schema.name, "夺")
+        self.assertEqual(schema.source, "definition")
+        self.assertEqual(
+            schema.effects,
+            (
+                RemoveEdge("possesses", "$recipient", "$target"),
+                RemoveEdge("held_by", "$target", "$recipient"),
+            ),
+        )
+        for role in ("agent", "recipient", "target"):
+            self.assertIn(role, schema.roles)
+        # The registry update is immutable copy-on-extend
+        self.assertEqual(default_verb_registry().get("夺").source, "builtin")
+        self.assertEqual(reg.get("夺").source, "definition")
+
+        s0 = RelationalState(
+            state_id="jade_s0",
+            entities=frozenset({"甲", "彼", "璧"}),
+            edges=frozenset({("possesses", "彼", "璧"), ("held_by", "璧", "彼")}),
+        )
+        bind = SituationBinding(
+            domain="custom_possession",
+            active_agent="甲",
+            active_target="璧",
+            active_recipient="彼",
+        )
+        post = apply_verb(s0, "夺", bind, registry=reg)
+        self.assertFalse(post.has_edge("possesses", "彼", "璧"))
+        self.assertFalse(post.has_edge("held_by", "璧", "彼"))
+        self.assertTrue(post.has_entity("璧"))
+
+    def test_jie_halts_return_and_jin_halts_motion(self) -> None:
+        for glyph in ("劫", "禁"):
+            self.assertIsNone(default_verb_registry().get(glyph))
+
+        jie, reg_jie = define_verb_from_chinese("劫者，使彼止还也。")
+        self.assertEqual(jie.name, "劫")
+        self.assertEqual(jie.effects, (RestrictTransitions("$target", ("free_return",)),))
+        self.assertIn("agent", jie.roles)
+        self.assertIn("target", jie.roles)
+
+        jin, reg_jin = define_verb_from_chinese("禁者，止动也。")
+        self.assertEqual(jin.name, "禁")
+        # `止` + a registered action verb halts exactly that verb's allowed transitions (`动` -> `move`)
+        self.assertEqual(jin.effects, (RestrictTransitions("$target", ("move",)),))
+        self.assertEqual(jin.lean_anchors, ())
+
+        # Negation flips a halt into an allowance
+        bu_jin, _ = define_verb_from_chinese("纵者，不止动也。")
+        self.assertIn(AllowTransitions("$target", ("move",)), bu_jin.effects)
+        self.assertTrue(
+            all(not isinstance(op, RestrictTransitions) for op in bu_jin.effects),
+            bu_jin.effects,
+        )
+
+        s_return = RelationalState(
+            state_id="road_s0",
+            entities=frozenset({"甲", "彼"}),
+            transitions=frozenset({("彼", "free_return", "allowed")}),
+        )
+        bind_return = SituationBinding(
+            domain="custom_road",
+            active_agent="甲",
+            active_target="彼",
+            active_recipient="彼",
+        )
+        post_return = apply_verb(s_return, "劫", bind_return, registry=reg_jie)
+        self.assertTrue(post_return.is_transition_blocked("彼", "free_return"))
+
+        s_cart = RelationalState(
+            state_id="cart_s0",
+            entities=frozenset({"甲", "车"}),
+            attrs=((("车", "step"), 0),),
+            transitions=frozenset({("车", "move", "allowed")}),
+        )
+        bind_cart = SituationBinding(domain="custom_cart", active_agent="甲", active_target="车")
+        post_cart = apply_verb(s_cart, "禁", bind_cart, registry=reg_jin)
+        self.assertTrue(post_cart.is_transition_blocked("车", "move"))
+        # `动` itself re-allows motion and advances the step counter exactly (int arithmetic)
+        moved = apply_verb(post_cart, "动", bind_cart, registry=reg_jin)
+        self.assertFalse(moved.is_transition_blocked("车", "move"))
+        self.assertEqual(moved.get_attr("车", "step"), 1)
 
 
 if __name__ == "__main__":

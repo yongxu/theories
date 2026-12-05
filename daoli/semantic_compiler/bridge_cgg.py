@@ -147,36 +147,48 @@ _OPERATOR_TO_CGG_KIND: dict[OperatorKind, str] = {
     OperatorKind.UNMAPPED_YET: "UnmappedYet",
 }
 
-# Retraction matching `daoli-cgg::ir::ZhRoleSlot::project_to_cgg11` and `RoleSlot::to_kernel`
+# Retraction matching `daoli-cgg::ir::ZhRoleSlot::project_to_cgg11` and `RoleSlot::to_kernel`.
+# `SemExpr` role names are mapped so that they invert
+# `bridge_zh_grammar.CGG11_TO_SEMANTIC_ROLE`: the semantic-compiler `target`
+# is the affected object (cgg11 `patient`), and `recipient` is the goal
+# (cgg11 `target`). Raw zh23 names (`patient`, `src`, `dst`, ...) keep
+# `daoli.zh_grammar.ZH23_TO_CGG11`.
 _ROLE_TO_CGG11: dict[str, str] = {
     "subject": "subject",
     "head": "subject",
     "agent": "agent",
     "src": "agent",
+    "source": "agent",
     "left": "agent",
+    "lhs": "agent",
     "observer": "agent",
     "patient": "patient",
+    "target": "patient",
+    "observed": "patient",
     "dst": "patient",
     "right": "patient",
+    "rhs": "patient",
     "arg": "patient",
     "value": "patient",
-    "recipient": "patient",
     "prop": "patient",
     "owner": "patient",
     "means": "means",
-    "target": "target",
+    "recipient": "target",
     "direction": "target",
     "live": "context",
     "ctx": "context",
     "context": "context",
     "mod": "context",
+    "modifier": "context",
     "rel": "rel",
     "step_rel": "rel",
     "scale": "scale",
     "domain": "domain",
     "summary": "result",
     "result": "result",
+    "effect": "result",
     "pred": "body",
+    "predicate": "body",
     "body": "body",
 }
 
@@ -254,8 +266,16 @@ def operator_to_combinator(
 
 
 def map_fw2_error(error_message: str) -> dict[str, str]:
-    """Map Python ``algebra.py`` FW2/U error strings onto ``daoli-cgg`` error codes."""
+    """Map Python ``algebra.py`` FW2/U error strings onto ``daoli-cgg`` error codes.
+
+    Accepts both the ``"CODE: detail"`` strings returned by
+    ``polarity_check_fw2`` and the ``"[CODE] detail"`` form of a raised
+    ``FirewallError``.
+    """
     text = error_message.strip()
+    if text.startswith("[") and "]" in text:
+        code_part, _, detail_part = text[1:].partition("]")
+        text = f"{code_part.strip()}: {detail_part.strip()}"
     if "lean_anchors" in text and "FW2_OFFER" in text:
         python_code = "E-FW2-SMUGGLE"
         cgg_code = "E-CGG-FW2-OFFER-BODY"
@@ -301,9 +321,14 @@ def _contains_fw2_denial(expr: SemExpr) -> bool:
 
 
 def check_cgg_fw2(expr: SemExpr) -> dict[str, Any]:
-    """Run polarity-aware Firewall 2 verification and map diagnostics to CGG codes."""
-    _enforce_no_forbidden_anchors(expr)
+    """Run polarity-aware Firewall 2 verification and map diagnostics to CGG codes.
+
+    Anchor smuggling (``lean_anchors`` on ``S3`` / ``U`` / ``FW2_OFFER``) is
+    reported as ``ok == False`` here; ``expr_to_cgg_wire(raise_on_fw2=True)``
+    turns any reported error into a ``FirewallError``.
+    """
     try:
+        _enforce_no_forbidden_anchors(expr)
         fw_ok, raw_errors = polarity_check_fw2(expr)
     except FirewallError as exc:
         mapped = map_fw2_error(str(exc))
