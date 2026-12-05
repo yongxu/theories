@@ -7710,6 +7710,7 @@
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
+        "theories/becoming/topics/POLYTIME-OVERSIGHT.md",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.md",
@@ -7807,6 +7808,7 @@
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md",
+        "theories/becoming/topics/POLYTIME-OVERSIGHT.zh.md",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.zh.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md",
@@ -12773,6 +12775,7 @@
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
+        "theories/becoming/topics/POLYTIME-OVERSIGHT.md",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.md",
@@ -12838,6 +12841,7 @@
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md",
+        "theories/becoming/topics/POLYTIME-OVERSIGHT.zh.md",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.zh.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md",
@@ -13226,6 +13230,7 @@
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
+        "theories/becoming/topics/POLYTIME-OVERSIGHT.md",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.md",
@@ -13277,6 +13282,7 @@
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md",
+        "theories/becoming/topics/POLYTIME-OVERSIGHT.zh.md",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.zh.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md",
@@ -13545,6 +13551,36 @@
         "experiments/pnp-frontier-lab",
         "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md"
+      ]
+    },
+    "theories/becoming/topics/POLYTIME-OVERSIGHT.md": {
+      "title": "Polynomial-Time Oversight: What a Bounded Overseer Can and Cannot Secure",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/HeadlineContracts.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/AsymptoticIndistinguishability.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/DelegatedVerification.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/OversightBlindnessAndDelegation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/check_polytime_oversight.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/test_polytime_oversight_tampers.py",
+        "experiments/polytime-oversight-lab/run_pto_lab.py",
+        "experiments/polytime-oversight-lab/test_pto_lab.py",
+        "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md"
+      ]
+    },
+    "theories/becoming/topics/POLYTIME-OVERSIGHT.zh.md": {
+      "title": "多项式时间监督：有界监督者能守住什么、守不住什么",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/HeadlineContracts.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/AsymptoticIndistinguishability.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/DelegatedVerification.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/OversightBlindnessAndDelegation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/check_polytime_oversight.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/test_polytime_oversight_tampers.py",
+        "experiments/polytime-oversight-lab/run_pto_lab.py",
+        "experiments/polytime-oversight-lab/test_pto_lab.py",
+        "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md"
       ]
     },
     "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md": {

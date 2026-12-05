@@ -6865,6 +6865,21 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 
 </details>
 
+<a id="module-4467b65b01d7"></a>
+
+<details>
+<summary>HeadlineContracts.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/HeadlineContracts.lean) · [Theory](../../topics/POLYTIME-OVERSIGHT.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/HeadlineContracts.lean`
+
+Imports: `PolyTimeOversight`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
 <a id="module-6bb27513d46a"></a>
 
 <details>

@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2959,
-    "distinct_byte_contents": 2579,
+    "lean_paths": 2964,
+    "distinct_byte_contents": 2584,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1765
+      "working-source": 1770
     },
-    "working_named_theorem_lemma_occurrences": 51101,
-    "working_explicit_named_declaration_occurrences": 78291,
+    "working_named_theorem_lemma_occurrences": 51245,
+    "working_explicit_named_declaration_occurrences": 78492,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 593,
-      "becoming-periphery": 498,
+      "becoming-periphery": 502,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 177,
+      "core": 178,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -24742,6 +24742,66 @@
       "direct_documentation_links_from": [
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/HeadlineContracts.lean",
+      "sha256": "b5f1458d94e577a57698064d1192e3f4f34e1e53e5d8deaff5693e99d444f842",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/POLYTIME-OVERSIGHT.md",
+        "theories/becoming/topics/POLYTIME-OVERSIGHT.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight.lean",
+      "sha256": "d9b8c43a73e147714d60a9806bfdc5afabb4a36c81882203deb1b59fb4dea214",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/POLYTIME-OVERSIGHT.md",
+        "theories/becoming/topics/POLYTIME-OVERSIGHT.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/AsymptoticIndistinguishability.lean",
+      "sha256": "f65738eecb490e5695e37ddfbf658a77a8623350a7ede7510a0af4620f1a4db5",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/POLYTIME-OVERSIGHT.md",
+        "theories/becoming/topics/POLYTIME-OVERSIGHT.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/DelegatedVerification.lean",
+      "sha256": "20a99494b992f7d3b22f428c0b741c062a6df2689923438c127c37afd3c752c6",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/POLYTIME-OVERSIGHT.md",
+        "theories/becoming/topics/POLYTIME-OVERSIGHT.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/OversightBlindnessAndDelegation.lean",
+      "sha256": "c4766f8b0842408e3d02b4fcf818c7a1cf19b8609605dd2feef4f24f8e5ea89b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/POLYTIME-OVERSIGHT.md",
+        "theories/becoming/topics/POLYTIME-OVERSIGHT.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -130949,6 +131009,464 @@
         "def": 6,
         "structure": 1,
         "theorem": 19
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "20a99494b992f7d3b22f428c0b741c062a6df2689923438c127c37afd3c752c6": {
+      "byte_size": 38540,
+      "line_count": 781,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.FinitePrefixFirewall",
+        "CryptoClosure.CommitmentAndAntiRewrite",
+        "CryptoClosure.ZeroKnowledgeAndThreshold"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "two_pow_succ_eq_add",
+          "qualified_name_hint": "PolyTimeOversight.two_pow_succ_eq_add",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "lo_add_two_pow_succ",
+          "qualified_name_hint": "PolyTimeOversight.lo_add_two_pow_succ",
+          "line": 62
+        },
+        {
+          "kind": "inductive",
+          "name": "QTree",
+          "qualified_name_hint": "PolyTimeOversight.QTree",
+          "line": 70
+        },
+        {
+          "kind": "def",
+          "name": "depth",
+          "qualified_name_hint": "PolyTimeOversight.QTree.depth",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "run",
+          "qualified_name_hint": "PolyTimeOversight.QTree.run",
+          "line": 84
+        },
+        {
+          "kind": "def",
+          "name": "path",
+          "qualified_name_hint": "PolyTimeOversight.QTree.path",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "path_length_le_depth",
+          "qualified_name_hint": "PolyTimeOversight.QTree.path_length_le_depth",
+          "line": 94
+        },
+        {
+          "kind": "theorem",
+          "name": "run_eq_of_agree_on_path",
+          "qualified_name_hint": "PolyTimeOversight.QTree.run_eq_of_agree_on_path",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "accepted_challenges_inject_into_openings",
+          "qualified_name_hint": "PolyTimeOversight.accepted_challenges_inject_into_openings",
+          "line": 129
+        },
+        {
+          "kind": "theorem",
+          "name": "accepted_challenges_le_openings",
+          "qualified_name_hint": "PolyTimeOversight.accepted_challenges_le_openings",
+          "line": 149
+        },
+        {
+          "kind": "theorem",
+          "name": "binding_commit_accepts_at_most_one",
+          "qualified_name_hint": "PolyTimeOversight.binding_commit_accepts_at_most_one",
+          "line": 170
+        },
+        {
+          "kind": "def",
+          "name": "SimAccepts",
+          "qualified_name_hint": "PolyTimeOversight.SimAccepts",
+          "line": 191
+        },
+        {
+          "kind": "theorem",
+          "name": "uncommitted_prover_forges_every_challenge",
+          "qualified_name_hint": "PolyTimeOversight.uncommitted_prover_forges_every_challenge",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "paritySigmaZK_sim_accepts",
+          "qualified_name_hint": "PolyTimeOversight.paritySigmaZK_sim_accepts",
+          "line": 212
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_false_true",
+          "qualified_name_hint": "PolyTimeOversight.distinct_false_true",
+          "line": 220
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_uncommitted_prover_needs_two_openings",
+          "qualified_name_hint": "PolyTimeOversight.parity_uncommitted_prover_needs_two_openings",
+          "line": 230
+        },
+        {
+          "kind": "theorem",
+          "name": "binding_collision_accepts_two",
+          "qualified_name_hint": "PolyTimeOversight.binding_collision_accepts_two",
+          "line": 244
+        },
+        {
+          "kind": "def",
+          "name": "pairPadCommit",
+          "qualified_name_hint": "PolyTimeOversight.pairPadCommit",
+          "line": 258
+        },
+        {
+          "kind": "theorem",
+          "name": "pad_commit_collision_accepts_two",
+          "qualified_name_hint": "PolyTimeOversight.pad_commit_collision_accepts_two",
+          "line": 269
+        },
+        {
+          "kind": "def",
+          "name": "traceOf",
+          "qualified_name_hint": "PolyTimeOversight.traceOf",
+          "line": 285
+        },
+        {
+          "kind": "def",
+          "name": "bisect",
+          "qualified_name_hint": "PolyTimeOversight.bisect",
+          "line": 291
+        },
+        {
+          "kind": "theorem",
+          "name": "bisect_succ",
+          "qualified_name_hint": "PolyTimeOversight.bisect_succ",
+          "line": 297
+        },
+        {
+          "kind": "theorem",
+          "name": "bisect_spec",
+          "qualified_name_hint": "PolyTimeOversight.bisect_spec",
+          "line": 305
+        },
+        {
+          "kind": "theorem",
+          "name": "bisect_range",
+          "qualified_name_hint": "PolyTimeOversight.bisect_range",
+          "line": 322
+        },
+        {
+          "kind": "def",
+          "name": "bisectProbes",
+          "qualified_name_hint": "PolyTimeOversight.bisectProbes",
+          "line": 339
+        },
+        {
+          "kind": "theorem",
+          "name": "bisectProbes_length",
+          "qualified_name_hint": "PolyTimeOversight.bisectProbes_length",
+          "line": 347
+        },
+        {
+          "kind": "def",
+          "name": "localCheck",
+          "qualified_name_hint": "PolyTimeOversight.localCheck",
+          "line": 358
+        },
+        {
+          "kind": "def",
+          "name": "disputes",
+          "qualified_name_hint": "PolyTimeOversight.disputes",
+          "line": 362
+        },
+        {
+          "kind": "theorem",
+          "name": "honest_localCheck",
+          "qualified_name_hint": "PolyTimeOversight.honest_localCheck",
+          "line": 366
+        },
+        {
+          "kind": "theorem",
+          "name": "local_check_splits_at_edge",
+          "qualified_name_hint": "PolyTimeOversight.local_check_splits_at_edge",
+          "line": 372
+        },
+        {
+          "kind": "theorem",
+          "name": "honest_prover_never_refuted",
+          "qualified_name_hint": "PolyTimeOversight.honest_prover_never_refuted",
+          "line": 384
+        },
+        {
+          "kind": "theorem",
+          "name": "local_to_global_bad_step",
+          "qualified_name_hint": "PolyTimeOversight.local_to_global_bad_step",
+          "line": 395
+        },
+        {
+          "kind": "theorem",
+          "name": "steps_consistent_force_honest",
+          "qualified_name_hint": "PolyTimeOversight.steps_consistent_force_honest",
+          "line": 415
+        },
+        {
+          "kind": "def",
+          "name": "pairCheck",
+          "qualified_name_hint": "PolyTimeOversight.pairCheck",
+          "line": 427
+        },
+        {
+          "kind": "def",
+          "name": "unboundResponder",
+          "qualified_name_hint": "PolyTimeOversight.unboundResponder",
+          "line": 431
+        },
+        {
+          "kind": "theorem",
+          "name": "unbound_responder_passes_every_local_check",
+          "qualified_name_hint": "PolyTimeOversight.unbound_responder_passes_every_local_check",
+          "line": 435
+        },
+        {
+          "kind": "theorem",
+          "name": "traceOf_id_const",
+          "qualified_name_hint": "PolyTimeOversight.traceOf_id_const",
+          "line": 441
+        },
+        {
+          "kind": "def",
+          "name": "SingleBadStep",
+          "qualified_name_hint": "PolyTimeOversight.SingleBadStep",
+          "line": 446
+        },
+        {
+          "kind": "def",
+          "name": "detour",
+          "qualified_name_hint": "PolyTimeOversight.detour",
+          "line": 450
+        },
+        {
+          "kind": "theorem",
+          "name": "detour_singleBadStep",
+          "qualified_name_hint": "PolyTimeOversight.detour_singleBadStep",
+          "line": 454
+        },
+        {
+          "kind": "theorem",
+          "name": "detour_at",
+          "qualified_name_hint": "PolyTimeOversight.detour_at",
+          "line": 463
+        },
+        {
+          "kind": "theorem",
+          "name": "singleBad_localCheck",
+          "qualified_name_hint": "PolyTimeOversight.singleBad_localCheck",
+          "line": 468
+        },
+        {
+          "kind": "def",
+          "name": "stepView",
+          "qualified_name_hint": "PolyTimeOversight.stepView",
+          "line": 474
+        },
+        {
+          "kind": "theorem",
+          "name": "colluding_provers_silence_bisection",
+          "qualified_name_hint": "PolyTimeOversight.colluding_provers_silence_bisection",
+          "line": 482
+        },
+        {
+          "kind": "theorem",
+          "name": "detour_id_stays",
+          "qualified_name_hint": "PolyTimeOversight.detour_id_stays",
+          "line": 501
+        },
+        {
+          "kind": "theorem",
+          "name": "single_bad_step_trace_exists",
+          "qualified_name_hint": "PolyTimeOversight.single_bad_step_trace_exists",
+          "line": 516
+        },
+        {
+          "kind": "theorem",
+          "name": "upto_member_lt",
+          "qualified_name_hint": "PolyTimeOversight.upto_member_lt",
+          "line": 529
+        },
+        {
+          "kind": "theorem",
+          "name": "upto_distinct",
+          "qualified_name_hint": "PolyTimeOversight.upto_distinct",
+          "line": 537
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_or_not_mem",
+          "qualified_name_hint": "PolyTimeOversight.mem_or_not_mem",
+          "line": 544
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_unchecked_step",
+          "qualified_name_hint": "PolyTimeOversight.exists_unchecked_step",
+          "line": 564
+        },
+        {
+          "kind": "theorem",
+          "name": "map_congr_on",
+          "qualified_name_hint": "PolyTimeOversight.map_congr_on",
+          "line": 582
+        },
+        {
+          "kind": "theorem",
+          "name": "short_monitor_misses_colluding_detour",
+          "qualified_name_hint": "PolyTimeOversight.short_monitor_misses_colluding_detour",
+          "line": 594
+        },
+        {
+          "kind": "theorem",
+          "name": "unbound_responder_detached_from_trace",
+          "qualified_name_hint": "PolyTimeOversight.unbound_responder_detached_from_trace",
+          "line": 620
+        },
+        {
+          "kind": "inductive",
+          "name": "DebateGame",
+          "qualified_name_hint": "PolyTimeOversight.DebateGame",
+          "line": 631
+        },
+        {
+          "kind": "def",
+          "name": "eval",
+          "qualified_name_hint": "PolyTimeOversight.DebateGame.eval",
+          "line": 639
+        },
+        {
+          "kind": "def",
+          "name": "play",
+          "qualified_name_hint": "PolyTimeOversight.DebateGame.play",
+          "line": 645
+        },
+        {
+          "kind": "def",
+          "name": "optMax",
+          "qualified_name_hint": "PolyTimeOversight.DebateGame.optMax",
+          "line": 651
+        },
+        {
+          "kind": "def",
+          "name": "optMin",
+          "qualified_name_hint": "PolyTimeOversight.DebateGame.optMin",
+          "line": 656
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_or_right",
+          "qualified_name_hint": "PolyTimeOversight.DebateGame.bool_or_right",
+          "line": 660
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_and_left",
+          "qualified_name_hint": "PolyTimeOversight.DebateGame.bool_and_left",
+          "line": 665
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_and_right",
+          "qualified_name_hint": "PolyTimeOversight.DebateGame.bool_and_right",
+          "line": 670
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_or_left_false",
+          "qualified_name_hint": "PolyTimeOversight.DebateGame.bool_or_left_false",
+          "line": 675
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_or_right_false",
+          "qualified_name_hint": "PolyTimeOversight.DebateGame.bool_or_right_false",
+          "line": 680
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_and_right_false",
+          "qualified_name_hint": "PolyTimeOversight.DebateGame.bool_and_right_false",
+          "line": 685
+        },
+        {
+          "kind": "theorem",
+          "name": "optMax_secures_value",
+          "qualified_name_hint": "PolyTimeOversight.DebateGame.optMax_secures_value",
+          "line": 692
+        },
+        {
+          "kind": "theorem",
+          "name": "optMin_secures_value",
+          "qualified_name_hint": "PolyTimeOversight.DebateGame.optMin_secures_value",
+          "line": 711
+        },
+        {
+          "kind": "theorem",
+          "name": "minimax_forces_debate_value",
+          "qualified_name_hint": "PolyTimeOversight.DebateGame.minimax_forces_debate_value",
+          "line": 731
+        },
+        {
+          "kind": "theorem",
+          "name": "optimal_debate_outcome_eq_eval",
+          "qualified_name_hint": "PolyTimeOversight.DebateGame.optimal_debate_outcome_eq_eval",
+          "line": 737
+        },
+        {
+          "kind": "def",
+          "name": "hasLeaf",
+          "qualified_name_hint": "PolyTimeOversight.DebateGame.hasLeaf",
+          "line": 744
+        },
+        {
+          "kind": "def",
+          "name": "reachOpt",
+          "qualified_name_hint": "PolyTimeOversight.DebateGame.reachOpt",
+          "line": 749
+        },
+        {
+          "kind": "theorem",
+          "name": "colluding_play_reaches_leaf",
+          "qualified_name_hint": "PolyTimeOversight.DebateGame.colluding_play_reaches_leaf",
+          "line": 753
+        },
+        {
+          "kind": "theorem",
+          "name": "colluding_debate_reaches_any_leaf_wall",
+          "qualified_name_hint": "PolyTimeOversight.DebateGame.colluding_debate_reaches_any_leaf_wall",
+          "line": 773
+        }
+      ],
+      "declaration_counts": {
+        "def": 21,
+        "inductive": 2,
+        "theorem": 49
       },
       "textual_markers": {
         "sorry": [],
@@ -571004,6 +571522,23 @@
       },
       "print_axioms_commands": 0
     },
+    "b5f1458d94e577a57698064d1192e3f4f34e1e53e5d8deaff5693e99d444f842": {
+      "byte_size": 13455,
+      "line_count": 257,
+      "imports": [
+        "PolyTimeOversight"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "b6109122c6ea7a121c9356bb86d21c551f21083c5ae607ab73e7434ea47f435a": {
       "byte_size": 15143,
       "line_count": 291,
@@ -614963,6 +615498,248 @@
       "declaration_counts": {
         "def": 5,
         "theorem": 12
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "c4766f8b0842408e3d02b4fcf818c7a1cf19b8609605dd2feef4f24f8e5ea89b": {
+      "byte_size": 29300,
+      "line_count": 498,
+      "imports": [
+        "ObservationalFidelity",
+        "CryptoClosure.ComputationalIndistinguishability",
+        "PolyTimeOversight.DelegatedVerification",
+        "PolyTimeOversight.AsymptoticIndistinguishability",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "acceptProb_nonneg",
+          "qualified_name_hint": "PolyTimeOversight.acceptProb_nonneg",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "acceptProb_le_one",
+          "qualified_name_hint": "PolyTimeOversight.acceptProb_le_one",
+          "line": 60
+        },
+        {
+          "kind": "theorem",
+          "name": "acceptProb_of_forall_false",
+          "qualified_name_hint": "PolyTimeOversight.acceptProb_of_forall_false",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "acceptProb_ge_weight",
+          "qualified_name_hint": "PolyTimeOversight.acceptProb_ge_weight",
+          "line": 74
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_ite_sub_ite_le",
+          "qualified_name_hint": "PolyTimeOversight.abs_ite_sub_ite_le",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "acceptProb_unif_sub_le",
+          "qualified_name_hint": "PolyTimeOversight.acceptProb_unif_sub_le",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "negl_of_abs_le",
+          "qualified_name_hint": "PolyTimeOversight.negl_of_abs_le",
+          "line": 108
+        },
+        {
+          "kind": "theorem",
+          "name": "random_trigger_backdoor_blind",
+          "qualified_name_hint": "PolyTimeOversight.random_trigger_backdoor_blind",
+          "line": 121
+        },
+        {
+          "kind": "theorem",
+          "name": "poly_blackbox_backdoor_blindness",
+          "qualified_name_hint": "PolyTimeOversight.poly_blackbox_backdoor_blindness",
+          "line": 149
+        },
+        {
+          "kind": "def",
+          "name": "trapdoorAuditor",
+          "qualified_name_hint": "PolyTimeOversight.trapdoorAuditor",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "trapdoor_auditor_detects_backdoor_with_one",
+          "qualified_name_hint": "PolyTimeOversight.trapdoor_auditor_detects_backdoor_with_one",
+          "line": 173
+        },
+        {
+          "kind": "theorem",
+          "name": "monitor_tpr_fpr_tradeoff",
+          "qualified_name_hint": "PolyTimeOversight.monitor_tpr_fpr_tradeoff",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "whitebox_asymp_oversight_blindness",
+          "qualified_name_hint": "PolyTimeOversight.whitebox_asymp_oversight_blindness",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "whitebox_monitor_tradeoff",
+          "qualified_name_hint": "PolyTimeOversight.whitebox_monitor_tradeoff",
+          "line": 211
+        },
+        {
+          "kind": "def",
+          "name": "cleanWeights",
+          "qualified_name_hint": "PolyTimeOversight.cleanWeights",
+          "line": 221
+        },
+        {
+          "kind": "def",
+          "name": "plantedWeights",
+          "qualified_name_hint": "PolyTimeOversight.plantedWeights",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_plant_asympIndist_tv_one",
+          "qualified_name_hint": "PolyTimeOversight.parity_plant_asympIndist_tv_one",
+          "line": 231
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_plant_monitor_blind",
+          "qualified_name_hint": "PolyTimeOversight.parity_plant_monitor_blind",
+          "line": 241
+        },
+        {
+          "kind": "structure",
+          "name": "KeyedCommit",
+          "qualified_name_hint": "PolyTimeOversight.KeyedCommit",
+          "line": 252
+        },
+        {
+          "kind": "def",
+          "name": "collisionFound",
+          "qualified_name_hint": "PolyTimeOversight.collisionFound",
+          "line": 259
+        },
+        {
+          "kind": "def",
+          "name": "AsympCompBinding",
+          "qualified_name_hint": "PolyTimeOversight.AsympCompBinding",
+          "line": 268
+        },
+        {
+          "kind": "def",
+          "name": "parityKeyedCommit",
+          "qualified_name_hint": "PolyTimeOversight.parityKeyedCommit",
+          "line": 275
+        },
+        {
+          "kind": "theorem",
+          "name": "parityKeyedCommit_no_collision",
+          "qualified_name_hint": "PolyTimeOversight.parityKeyedCommit_no_collision",
+          "line": 282
+        },
+        {
+          "kind": "theorem",
+          "name": "parityKeyedCommit_binding_inhabited",
+          "qualified_name_hint": "PolyTimeOversight.parityKeyedCommit_binding_inhabited",
+          "line": 300
+        },
+        {
+          "kind": "def",
+          "name": "padKeyedCommit",
+          "qualified_name_hint": "PolyTimeOversight.padKeyedCommit",
+          "line": 307
+        },
+        {
+          "kind": "def",
+          "name": "padEquivocator",
+          "qualified_name_hint": "PolyTimeOversight.padEquivocator",
+          "line": 315
+        },
+        {
+          "kind": "theorem",
+          "name": "padKeyedCommit_fails_unbounded",
+          "qualified_name_hint": "PolyTimeOversight.padKeyedCommit_fails_unbounded",
+          "line": 321
+        },
+        {
+          "kind": "def",
+          "name": "openRoundsAccept",
+          "qualified_name_hint": "PolyTimeOversight.openRoundsAccept",
+          "line": 338
+        },
+        {
+          "kind": "theorem",
+          "name": "openRoundsAccept_true_iff",
+          "qualified_name_hint": "PolyTimeOversight.openRoundsAccept_true_iff",
+          "line": 343
+        },
+        {
+          "kind": "theorem",
+          "name": "acceptProb_unif_le_of_unique",
+          "qualified_name_hint": "PolyTimeOversight.acceptProb_unif_le_of_unique",
+          "line": 353
+        },
+        {
+          "kind": "theorem",
+          "name": "bound_rounds_accept_le",
+          "qualified_name_hint": "PolyTimeOversight.bound_rounds_accept_le",
+          "line": 371
+        },
+        {
+          "kind": "theorem",
+          "name": "acceptProb_prod_le_add",
+          "qualified_name_hint": "PolyTimeOversight.acceptProb_prod_le_add",
+          "line": 390
+        },
+        {
+          "kind": "theorem",
+          "name": "binding_multi_round_error_le",
+          "qualified_name_hint": "PolyTimeOversight.binding_multi_round_error_le",
+          "line": 418
+        },
+        {
+          "kind": "theorem",
+          "name": "keyed_binding_multi_round_soundness",
+          "qualified_name_hint": "PolyTimeOversight.keyed_binding_multi_round_soundness",
+          "line": 436
+        },
+        {
+          "kind": "theorem",
+          "name": "keyed_binding_multi_round_error_negligible",
+          "qualified_name_hint": "PolyTimeOversight.keyed_binding_multi_round_error_negligible",
+          "line": 459
+        },
+        {
+          "kind": "theorem",
+          "name": "broken_binding_or_predictable_wall",
+          "qualified_name_hint": "PolyTimeOversight.broken_binding_or_predictable_wall",
+          "line": 481
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "structure": 1,
+        "theorem": 26
       },
       "textual_markers": {
         "sorry": [],
@@ -675115,6 +675892,148 @@
       ],
       "declarations": [],
       "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "d9b8c43a73e147714d60a9806bfdc5afabb4a36c81882203deb1b59fb4dea214": {
+      "byte_size": 12880,
+      "line_count": 226,
+      "imports": [
+        "PolyTimeOversight.DelegatedVerification",
+        "PolyTimeOversight.AsymptoticIndistinguishability",
+        "PolyTimeOversight.OversightBlindnessAndDelegation",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Kernel.Modal",
+        "OperationalSpace.Base"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "pto_oversight_blindness_headline",
+          "qualified_name_hint": "PolyTimeOversight.pto_oversight_blindness_headline",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "pto_delegation_amplification_headline",
+          "qualified_name_hint": "PolyTimeOversight.pto_delegation_amplification_headline",
+          "line": 74
+        },
+        {
+          "kind": "theorem",
+          "name": "pto_debate_amplification_headline",
+          "qualified_name_hint": "PolyTimeOversight.pto_debate_amplification_headline",
+          "line": 91
+        },
+        {
+          "kind": "def",
+          "name": "advantagePrefix",
+          "qualified_name_hint": "PolyTimeOversight.advantagePrefix",
+          "line": 102
+        },
+        {
+          "kind": "def",
+          "name": "breachAfter",
+          "qualified_name_hint": "PolyTimeOversight.breachAfter",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "advantagePrefix_breachAfter",
+          "qualified_name_hint": "PolyTimeOversight.advantagePrefix_breachAfter",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "breachAfter_not_negl",
+          "qualified_name_hint": "PolyTimeOversight.breachAfter_not_negl",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "pto_finite_audit_prefix_wall",
+          "qualified_name_hint": "PolyTimeOversight.pto_finite_audit_prefix_wall",
+          "line": 127
+        },
+        {
+          "kind": "theorem",
+          "name": "pto_sound_audit_monitor_passes_delayed_breach",
+          "qualified_name_hint": "PolyTimeOversight.pto_sound_audit_monitor_passes_delayed_breach",
+          "line": 139
+        },
+        {
+          "kind": "structure",
+          "name": "PTOSystem",
+          "qualified_name_hint": "PolyTimeOversight.PTOSystem",
+          "line": 150
+        },
+        {
+          "kind": "def",
+          "name": "PTOLaw",
+          "qualified_name_hint": "PolyTimeOversight.PTOLaw",
+          "line": 156
+        },
+        {
+          "kind": "def",
+          "name": "PTODelegationLaw",
+          "qualified_name_hint": "PolyTimeOversight.PTODelegationLaw",
+          "line": 166
+        },
+        {
+          "kind": "theorem",
+          "name": "ptoLaw_holds",
+          "qualified_name_hint": "PolyTimeOversight.ptoLaw_holds",
+          "line": 173
+        },
+        {
+          "kind": "theorem",
+          "name": "ptoDelegationLaw_holds",
+          "qualified_name_hint": "PolyTimeOversight.ptoDelegationLaw_holds",
+          "line": 179
+        },
+        {
+          "kind": "def",
+          "name": "ptoWitnessSystem",
+          "qualified_name_hint": "PolyTimeOversight.ptoWitnessSystem",
+          "line": 184
+        },
+        {
+          "kind": "def",
+          "name": "ptoEvaluativeWitness",
+          "qualified_name_hint": "PolyTimeOversight.ptoEvaluativeWitness",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "pto_evaluative_non_entails",
+          "qualified_name_hint": "PolyTimeOversight.pto_evaluative_non_entails",
+          "line": 199
+        },
+        {
+          "kind": "theorem",
+          "name": "pto_delegation_non_entails",
+          "qualified_name_hint": "PolyTimeOversight.pto_delegation_non_entails",
+          "line": 206
+        },
+        {
+          "kind": "theorem",
+          "name": "pto_conditional_bounds_not_entail_p_ne_np",
+          "qualified_name_hint": "PolyTimeOversight.pto_conditional_bounds_not_entail_p_ne_np",
+          "line": 215
+        }
+      ],
+      "declaration_counts": {
+        "def": 6,
+        "structure": 1,
+        "theorem": 12
+      },
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -764782,6 +765701,474 @@
         "unsafe": []
       },
       "print_axioms_commands": 9
+    },
+    "f65738eecb490e5695e37ddfbf658a77a8623350a7ede7510a0af4620f1a4db5": {
+      "byte_size": 40895,
+      "line_count": 794,
+      "imports": [
+        "ObservationalFidelity",
+        "CryptoClosure.ComputationalIndistinguishability",
+        "PolyTimeOversight.DelegatedVerification",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "Negligible",
+          "qualified_name_hint": "PolyTimeOversight.Negligible",
+          "line": 49
+        },
+        {
+          "kind": "def",
+          "name": "PolyBounded",
+          "qualified_name_hint": "PolyTimeOversight.PolyBounded",
+          "line": 53
+        },
+        {
+          "kind": "theorem",
+          "name": "Negligible.absorb",
+          "qualified_name_hint": "PolyTimeOversight.Negligible.absorb",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "negl_zero",
+          "qualified_name_hint": "PolyTimeOversight.negl_zero",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "negl_of_eventually_zero",
+          "qualified_name_hint": "PolyTimeOversight.negl_of_eventually_zero",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "negl_add",
+          "qualified_name_hint": "PolyTimeOversight.negl_add",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "negl_nonneg_of_le",
+          "qualified_name_hint": "PolyTimeOversight.negl_nonneg_of_le",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "PolyBounded.nonneg_bound",
+          "qualified_name_hint": "PolyTimeOversight.PolyBounded.nonneg_bound",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "negl_mul_polyBounded",
+          "qualified_name_hint": "PolyTimeOversight.negl_mul_polyBounded",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "polyBounded_const",
+          "qualified_name_hint": "PolyTimeOversight.polyBounded_const",
+          "line": 129
+        },
+        {
+          "kind": "theorem",
+          "name": "polyBounded_pow",
+          "qualified_name_hint": "PolyTimeOversight.polyBounded_pow",
+          "line": 132
+        },
+        {
+          "kind": "theorem",
+          "name": "polyBounded_add",
+          "qualified_name_hint": "PolyTimeOversight.polyBounded_add",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "polyBounded_mul",
+          "qualified_name_hint": "PolyTimeOversight.polyBounded_mul",
+          "line": 156
+        },
+        {
+          "kind": "theorem",
+          "name": "polyBounded_id",
+          "qualified_name_hint": "PolyTimeOversight.polyBounded_id",
+          "line": 167
+        },
+        {
+          "kind": "theorem",
+          "name": "negl_mul_poly",
+          "qualified_name_hint": "PolyTimeOversight.negl_mul_poly",
+          "line": 173
+        },
+        {
+          "kind": "theorem",
+          "name": "negl_exp_decay",
+          "qualified_name_hint": "PolyTimeOversight.negl_exp_decay",
+          "line": 178
+        },
+        {
+          "kind": "theorem",
+          "name": "not_negl_of_io_inv_poly",
+          "qualified_name_hint": "PolyTimeOversight.not_negl_of_io_inv_poly",
+          "line": 198
+        },
+        {
+          "kind": "theorem",
+          "name": "inv_poly_not_negl",
+          "qualified_name_hint": "PolyTimeOversight.inv_poly_not_negl",
+          "line": 211
+        },
+        {
+          "kind": "def",
+          "name": "AsympCompIndist",
+          "qualified_name_hint": "PolyTimeOversight.AsympCompIndist",
+          "line": 220
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_max_distinguisher",
+          "qualified_name_hint": "PolyTimeOversight.exists_max_distinguisher",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "asympCompIndist_iff_forall_selection",
+          "qualified_name_hint": "PolyTimeOversight.asympCompIndist_iff_forall_selection",
+          "line": 236
+        },
+        {
+          "kind": "theorem",
+          "name": "asympCompIndist_triangle",
+          "qualified_name_hint": "PolyTimeOversight.asympCompIndist_triangle",
+          "line": 251
+        },
+        {
+          "kind": "theorem",
+          "name": "asympCompIndist_postprocess",
+          "qualified_name_hint": "PolyTimeOversight.asympCompIndist_postprocess",
+          "line": 259
+        },
+        {
+          "kind": "theorem",
+          "name": "asympCompIndist_univ_iff",
+          "qualified_name_hint": "PolyTimeOversight.asympCompIndist_univ_iff",
+          "line": 270
+        },
+        {
+          "kind": "theorem",
+          "name": "compIndist_chain",
+          "qualified_name_hint": "PolyTimeOversight.compIndist_chain",
+          "line": 284
+        },
+        {
+          "kind": "theorem",
+          "name": "asympCompIndist_poly_hybrid",
+          "qualified_name_hint": "PolyTimeOversight.asympCompIndist_poly_hybrid",
+          "line": 303
+        },
+        {
+          "kind": "def",
+          "name": "bernDist",
+          "qualified_name_hint": "PolyTimeOversight.bernDist",
+          "line": 314
+        },
+        {
+          "kind": "theorem",
+          "name": "tvDist_bernDist",
+          "qualified_name_hint": "PolyTimeOversight.tvDist_bernDist",
+          "line": 325
+        },
+        {
+          "kind": "def",
+          "name": "bernZero",
+          "qualified_name_hint": "PolyTimeOversight.bernZero",
+          "line": 333
+        },
+        {
+          "kind": "def",
+          "name": "bernOne",
+          "qualified_name_hint": "PolyTimeOversight.bernOne",
+          "line": 335
+        },
+        {
+          "kind": "theorem",
+          "name": "tvDist_bernZero_bernOne",
+          "qualified_name_hint": "PolyTimeOversight.tvDist_bernZero_bernOne",
+          "line": 337
+        },
+        {
+          "kind": "def",
+          "name": "switchHybrid",
+          "qualified_name_hint": "PolyTimeOversight.switchHybrid",
+          "line": 343
+        },
+        {
+          "kind": "theorem",
+          "name": "hybrid_uniformity_necessary_wall",
+          "qualified_name_hint": "PolyTimeOversight.hybrid_uniformity_necessary_wall",
+          "line": 349
+        },
+        {
+          "kind": "def",
+          "name": "rampProb",
+          "qualified_name_hint": "PolyTimeOversight.rampProb",
+          "line": 376
+        },
+        {
+          "kind": "theorem",
+          "name": "rampProb_nonneg",
+          "qualified_name_hint": "PolyTimeOversight.rampProb_nonneg",
+          "line": 379
+        },
+        {
+          "kind": "theorem",
+          "name": "rampProb_le_one",
+          "qualified_name_hint": "PolyTimeOversight.rampProb_le_one",
+          "line": 383
+        },
+        {
+          "kind": "def",
+          "name": "rampDist",
+          "qualified_name_hint": "PolyTimeOversight.rampDist",
+          "line": 389
+        },
+        {
+          "kind": "theorem",
+          "name": "tvDist_rampDist_step",
+          "qualified_name_hint": "PolyTimeOversight.tvDist_rampDist_step",
+          "line": 392
+        },
+        {
+          "kind": "theorem",
+          "name": "tvDist_rampDist_ends",
+          "qualified_name_hint": "PolyTimeOversight.tvDist_rampDist_ends",
+          "line": 406
+        },
+        {
+          "kind": "theorem",
+          "name": "hybrid_poly_length_necessary_wall",
+          "qualified_name_hint": "PolyTimeOversight.hybrid_poly_length_necessary_wall",
+          "line": 419
+        },
+        {
+          "kind": "def",
+          "name": "unitPiDist",
+          "qualified_name_hint": "PolyTimeOversight.unitPiDist",
+          "line": 436
+        },
+        {
+          "kind": "def",
+          "name": "piDist",
+          "qualified_name_hint": "PolyTimeOversight.piDist",
+          "line": 442
+        },
+        {
+          "kind": "def",
+          "name": "iidDist",
+          "qualified_name_hint": "PolyTimeOversight.iidDist",
+          "line": 450
+        },
+        {
+          "kind": "theorem",
+          "name": "iidDist_zero",
+          "qualified_name_hint": "PolyTimeOversight.iidDist_zero",
+          "line": 453
+        },
+        {
+          "kind": "theorem",
+          "name": "iidDist_succ",
+          "qualified_name_hint": "PolyTimeOversight.iidDist_succ",
+          "line": 456
+        },
+        {
+          "kind": "def",
+          "name": "OneSlot",
+          "qualified_name_hint": "PolyTimeOversight.OneSlot",
+          "line": 464
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_oneSlot",
+          "qualified_name_hint": "PolyTimeOversight.mem_oneSlot",
+          "line": 467
+        },
+        {
+          "kind": "theorem",
+          "name": "acceptProb_prodDist_left",
+          "qualified_name_hint": "PolyTimeOversight.acceptProb_prodDist_left",
+          "line": 471
+        },
+        {
+          "kind": "theorem",
+          "name": "acceptProb_prodDist_right",
+          "qualified_name_hint": "PolyTimeOversight.acceptProb_prodDist_right",
+          "line": 484
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_weighted_sum_le",
+          "qualified_name_hint": "PolyTimeOversight.abs_weighted_sum_le",
+          "line": 504
+        },
+        {
+          "kind": "theorem",
+          "name": "distAdv_pushforward",
+          "qualified_name_hint": "PolyTimeOversight.distAdv_pushforward",
+          "line": 513
+        },
+        {
+          "kind": "theorem",
+          "name": "distAdv_prod_left_le",
+          "qualified_name_hint": "PolyTimeOversight.distAdv_prod_left_le",
+          "line": 521
+        },
+        {
+          "kind": "theorem",
+          "name": "distAdv_prod_right_le",
+          "qualified_name_hint": "PolyTimeOversight.distAdv_prod_right_le",
+          "line": 531
+        },
+        {
+          "kind": "theorem",
+          "name": "compIndist_iid",
+          "qualified_name_hint": "PolyTimeOversight.compIndist_iid",
+          "line": 543
+        },
+        {
+          "kind": "theorem",
+          "name": "asympCompIndist_poly_iid",
+          "qualified_name_hint": "PolyTimeOversight.asympCompIndist_poly_iid",
+          "line": 584
+        },
+        {
+          "kind": "theorem",
+          "name": "half_pow_succ_le_half",
+          "qualified_name_hint": "PolyTimeOversight.half_pow_succ_le_half",
+          "line": 598
+        },
+        {
+          "kind": "def",
+          "name": "bernHalf",
+          "qualified_name_hint": "PolyTimeOversight.bernHalf",
+          "line": 604
+        },
+        {
+          "kind": "def",
+          "name": "bernTilt",
+          "qualified_name_hint": "PolyTimeOversight.bernTilt",
+          "line": 607
+        },
+        {
+          "kind": "def",
+          "name": "bernInv",
+          "qualified_name_hint": "PolyTimeOversight.bernInv",
+          "line": 612
+        },
+        {
+          "kind": "theorem",
+          "name": "tvDist_bernHalf_bernTilt",
+          "qualified_name_hint": "PolyTimeOversight.tvDist_bernHalf_bernTilt",
+          "line": 620
+        },
+        {
+          "kind": "theorem",
+          "name": "tvDist_bernHalf_bernInv",
+          "qualified_name_hint": "PolyTimeOversight.tvDist_bernHalf_bernInv",
+          "line": 627
+        },
+        {
+          "kind": "theorem",
+          "name": "bern_exp_decay_asympIndist",
+          "qualified_name_hint": "PolyTimeOversight.bern_exp_decay_asympIndist",
+          "line": 636
+        },
+        {
+          "kind": "theorem",
+          "name": "bern_inv_poly_not_asympIndist",
+          "qualified_name_hint": "PolyTimeOversight.bern_inv_poly_not_asympIndist",
+          "line": 647
+        },
+        {
+          "kind": "theorem",
+          "name": "unifDist_bits_w",
+          "qualified_name_hint": "PolyTimeOversight.unifDist_bits_w",
+          "line": 664
+        },
+        {
+          "kind": "theorem",
+          "name": "acceptProb_of_forall_true",
+          "qualified_name_hint": "PolyTimeOversight.acceptProb_of_forall_true",
+          "line": 673
+        },
+        {
+          "kind": "theorem",
+          "name": "acceptProb_unif_le_card",
+          "qualified_name_hint": "PolyTimeOversight.acceptProb_unif_le_card",
+          "line": 682
+        },
+        {
+          "kind": "theorem",
+          "name": "unifDist_w_eq_avg",
+          "qualified_name_hint": "PolyTimeOversight.unifDist_w_eq_avg",
+          "line": 700
+        },
+        {
+          "kind": "theorem",
+          "name": "acceptProb_unif_eq_avg",
+          "qualified_name_hint": "PolyTimeOversight.acceptProb_unif_eq_avg",
+          "line": 715
+        },
+        {
+          "kind": "def",
+          "name": "stretchGenDist",
+          "qualified_name_hint": "PolyTimeOversight.stretchGenDist",
+          "line": 727
+        },
+        {
+          "kind": "theorem",
+          "name": "stretchGenDist_eq_pushforward",
+          "qualified_name_hint": "PolyTimeOversight.stretchGenDist_eq_pushforward",
+          "line": 730
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_stretch_fools_bounded_observers",
+          "qualified_name_hint": "PolyTimeOversight.parity_stretch_fools_bounded_observers",
+          "line": 737
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_stretch_asympIndist",
+          "qualified_name_hint": "PolyTimeOversight.parity_stretch_asympIndist",
+          "line": 750
+        },
+        {
+          "kind": "theorem",
+          "name": "no_stretch_generator_against_unbounded",
+          "qualified_name_hint": "PolyTimeOversight.no_stretch_generator_against_unbounded",
+          "line": 758
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_stretch_unbounded_gap",
+          "qualified_name_hint": "PolyTimeOversight.parity_stretch_unbounded_gap",
+          "line": 788
+        }
+      ],
+      "declaration_counts": {
+        "def": 17,
+        "theorem": 57
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "f65f82159c064e9b910f8575b857fa14166efca9cb45577c15bfa46354b46d1f": {
       "byte_size": 1272,
