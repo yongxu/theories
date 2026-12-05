@@ -1,0 +1,142 @@
+{
+  "lab": "aesthetic-cognition-mirror-lab/t2_taste_community",
+  "seeds": [
+    75201,
+    75202,
+    75203,
+    75204,
+    75205,
+    75206,
+    75207,
+    75208,
+    75209,
+    75210,
+    75211,
+    75212,
+    75213,
+    75214,
+    75215,
+    75216,
+    75217,
+    75218,
+    75219,
+    75220,
+    75221,
+    75222,
+    75223,
+    75224,
+    75225,
+    75226,
+    75227,
+    75228,
+    75229,
+    75230,
+    75231,
+    75232,
+    75233,
+    75234,
+    75235,
+    75236,
+    75237,
+    75238,
+    75239,
+    75240,
+    75241,
+    75242,
+    75243,
+    75244,
+    75245,
+    75246,
+    75247,
+    75248,
+    75249,
+    75250,
+    75251,
+    75252,
+    75253,
+    75254,
+    75255,
+    75256,
+    75257,
+    75258,
+    75259,
+    75260,
+    75261,
+    75262,
+    75263,
+    75264,
+    75265,
+    75266,
+    75267,
+    75268,
+    75269,
+    75270,
+    75271,
+    75272,
+    75273,
+    75274,
+    75275,
+    75276,
+    75277,
+    75278,
+    75279,
+    75280
+  ],
+  "summary": {
+    "H-T2-1": {
+      "avant_fails_consensus_rate": 1.0,
+      "lift_exits_paid_rate": 1.0,
+      "lift_full_cycle_rate": 1.0,
+      "lift_sustained_recovery_rate": 1.0,
+      "nolift_reached_kitsch_rate": 1.0,
+      "nolift_sustained_recovery_rate": 0.0
+    },
+    "H-T2-2": {
+      "costly_collapse_rate": 0.0,
+      "costly_plural_novel_rate": 1.0,
+      "pop_collapse_exhausted_rate": 1.0,
+      "pop_reserve_never_below_start_rate": 1.0
+    },
+    "H-T2-3": {
+      "exceeds_collapse_rate": 1.0,
+      "exceeds_plural_viable_rate": 0.0,
+      "fits_novelty_rate": 1.0,
+      "fits_plural_viable_rate": 1.0
+    },
+    "H-T2-4": {
+      "probe_correct_both_rate": 1.0,
+      "surface_any_separates_rate": 0.0,
+      "surface_correct_both_rate": 0.0
+    },
+    "WALL-T2": {
+      "cost_paying_probe_pass_rate": 1.0,
+      "large_genuine_flag_rate": 0.0,
+      "large_hype_pass_rate": 0.0,
+      "small_genuine_flag_rate": 0.0125,
+      "small_hype_pass_rate": 0.55
+    }
+  },
+  "verdicts": {
+    "H-T2-1": {
+      "fisher_p": 1.0864236331466755e-47,
+      "verdict": "PASS"
+    },
+    "H-T2-2": {
+      "fisher_p": 1.0864236331466755e-47,
+      "verdict": "PASS"
+    },
+    "H-T2-3": {
+      "fisher_p": 1.0864236331466755e-47,
+      "verdict": "PASS"
+    },
+    "H-T2-4": {
+      "fisher_p": 1.0864236331466755e-47,
+      "verdict": "PASS"
+    },
+    "WALL-T2": {
+      "fisher_p": 1.3846311682777948e-17,
+      "verdict": "WALL CONFIRMED"
+    }
+  },
+  "version": "1.0.0"
+}

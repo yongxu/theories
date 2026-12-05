@@ -553,3 +553,8 @@ roots = ["OverlapGapGluing"]
 name = "CrossScaleUnification"
 srcDir = "cross-scale-unification"
 roots = ["CrossScaleUnification"]
+
+[[lean_lib]]
+name = "AestheticCognitionMirror"
+srcDir = "aesthetic-cognition-mirror"
+roots = ["AestheticCognitionMirror"]

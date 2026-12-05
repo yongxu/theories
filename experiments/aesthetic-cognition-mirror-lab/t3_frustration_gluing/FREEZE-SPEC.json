@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "lab": "t3_frustration_gluing",
+  "row": "HA2-T3",
+  "version": "1.0.0",
+  "frozen_utc": "2026-12-05T19:48:29Z",
+  "n_per_arm": 80,
+  "seeds": {
+    "held_out_start": 75301,
+    "held_out_count": 80,
+    "dev_unit_test_seeds_disjoint": [
+      98301,
+      98302,
+      98303,
+      98304
+    ],
+    "dev_calibration_start_disjoint": 98305,
+    "dev_calibration_count": 40
+  },
+  "frozen_file_sha256": {
+    "PROTOCOL.md": "1a799a3a1721809f5c1cf7a102046be8a78bcc082c8084ae13097a2e00154958",
+    "sim.py": "693b0389e75791951405c9869fb1c8f8bd50f039d7cf7eebf4a45894033e2f94",
+    "run_lab.py": "4e73a0f958d6ba15d3965a62ca42defe9d3141efc25293a290bd1e8ed09367df",
+    "test_lab.py": "2438988cd1f5e6e74e63bcab56d99b922015d1fdf6e43ca625507d45f76a6df2"
+  },
+  "pre_registered_criteria": {
+    "H-T3-1": {
+      "statement": "For every cycle length L in {3, 5, 7, 12, 19, 31} and every seed: no closing step-error vector, and no point on a closure-preserving descent path, has worst-edge error below |h|/L; the equal spread attains |h|/L; the wolf vector carries exactly L times |h|/L; the descent ends at the floor; and the median ratio of a random closing vector's worst edge to the floor is strictly increasing in L.",
+      "thresholds": {
+        "floor_violations_max": 0,
+        "equal_attains_rate_min": 1.0,
+        "wolf_ratio_is_length_rate_min": 1.0,
+        "descent_reaches_floor_rate_min": 1.0,
+        "median_random_ratio_strictly_increasing": true
+      }
+    },
+    "H-T3-2": {
+      "statement": "On connected random 3-regular graphs with 14 vertices: an assignment meeting every edge exists exactly when no fundamental cycle has odd holonomy (all three arms); gauge-planted defects always have one; all-disagreement defects are frustrated in at least 95% of graphs; the exact minimum never exceeds the number of frustrated fundamental cycles; and the mean exact unmet fraction of the all-disagreement arm lies in the calibrated band.",
+      "thresholds": {
+        "holonomy_potential_agreement_min": 1.0,
+        "planted_potential_rate_min": 1.0,
+        "antiferro_frustrated_rate_min": 0.95,
+        "min_le_cycles_rate_min": 1.0,
+        "antiferro_mean_unsat_fraction_band": [
+          0.09,
+          0.16
+        ]
+      }
+    },
+    "H-T3-3": {
+      "statement": "The mean-field energy of the midpoint of two exact ground states (the second taken as its nearer copy under the global flip) exceeds the ground energy by exactly (e_in - 2 u_in) / 2 and is never below it, on the all-disagreement cubic instances and on odd-holonomy cycles of every length L in {3, 5, 7, 12, 19, 31}. On the cubic instances with two ground states at least two flips apart (at least half of the seeds), the midpoint of the farthest pair is strictly worse than both endpoints in at least 80% of them. On the cycles the farthest pair has spike exactly (floor(L/2) - 1) / 2, and ground states whose unmet edges are neighbours are one flip apart and interpolate at no cost (the declared flat-valley wall; at L = 3 every pair is such a pair).",
+      "thresholds": {
+        "formula_agreement_rate_min": 1.0,
+        "min_spike_floor": -1e-09,
+        "eligible_far_min": 40,
+        "far_dead_zone_rate_min": 0.8,
+        "cycle_far_law_rate_min": 1.0,
+        "cycle_adjacent_flat_rate_min": 1.0
+      }
+    },
+    "H-T3-4": {
+      "statement": "WALL-T3. On the frustrated block ring (13 blocks of 5 spins, exact minimum 1): single-flip greedy descent reaches the minimum in at most 10% of seeds; descent with block-run cluster moves up to half the ring reaches it in at least 95%; descent with single-block cluster moves only (the declared failure arm) reaches it in at most 60%, and each of its failures ends with at least three unmet ring bonds no two of which are adjacent; no arm ever ends below energy 1; and the paired difference between full cluster moves and greedy descent has exact McNemar p below 0.001. Second declared failure wall, on the 14-vertex cubic all-disagreement graphs where no block structure is given: single-flip greedy descent stays above the exact minimum in at least 20% of seeds, and edge-pair cluster moves rescue none of them.",
+      "thresholds": {
+        "greedy_ground_rate_max": 0.1,
+        "cluster_full_ground_rate_min": 0.95,
+        "bounded_ground_rate_max": 0.6,
+        "bounded_failure_structure_rate_min": 1.0,
+        "energy_floor_rate_min": 1.0,
+        "mcnemar_p_max": 0.001,
+        "natural_greedy_trap_rate_min": 0.2,
+        "natural_pair_rescues_max": 0
+      }
+    }
+  }
+}
