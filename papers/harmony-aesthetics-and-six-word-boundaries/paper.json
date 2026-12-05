@@ -1,0 +1,16 @@
+{
+  "title": "和谐、美与六字边界：跨尺度相容性、粘合障碍及人机对齐的不可压缩结构",
+  "language": "zh+en",
+  "row": "HA1",
+  "status": "in_progress",
+  "directory": "papers/harmony-aesthetics-and-six-word-boundaries",
+  "manuscripts": [
+    "papers/harmony-aesthetics-and-six-word-boundaries/paper-zh.md",
+    "papers/harmony-aesthetics-and-six-word-boundaries/paper-en.md"
+  ],
+  "manifest_kind": "citations_json_script",
+  "manifest": "papers/harmony-aesthetics-and-six-word-boundaries/citations.json",
+  "verifier": "papers/harmony-aesthetics-and-six-word-boundaries/verify_citations.py",
+  "notes": "HA1 HarmonyAesthetics & Six-Word Boundary (真·谐·和·好·美·善) bilingual paper; Lean Gap 1-10 modules + harmony-aesthetics-lab v1.0.0 (7/8 matched, WALL-1 H-HA6 preserved verbatim) staged in worktree awaiting post-Wave-D seal slot and Wave C integration.",
+  "core_topics": "`HarmonyAesthetics`（`Gap 1`–`Gap 10`：`5` 零公理 L1 模块 + `2` Mathlib L2 模块）、音差粘合障碍、`乱/和/同`、留白`空/止`、对角演化、崇高、节律同步、`真·谐·和·好·美·善` 六字边界矩阵与 `v1.0.0` 压力实验室（`HA1`）"
+}
