@@ -16,6 +16,7 @@ if __name__ == "__main__":
         retained_dir=HERE / "global-tables-checks",
         scope="Sharp single-claim marginals on a finite classical model give a global table for the averaged context tables. Specker’s triangle separates support from probability. A separate result gives explicit weights for three cyclic ranking rates whose sum lies in [1, 2], with each rate in [0, 1].",
         caller_file=Path(__file__),
-        layer="L0-universal",
-        package="BecomingUniversal",
+        layer="L3-operator",
+        package="BecomingOperator",
+        allow_empty_target=True,
     )

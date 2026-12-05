@@ -3,7 +3,7 @@
   "paper": "affective-attractors-and-moral-alignment",
   "row": "EA1",
   "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/affective-attractors-verification.json",
-  "receipt_sha256": "cf59f86bd3e6839fe46f24ad26758938c08a3c43623fae8670a772ad3c90e71b",
+  "receipt_sha256": "70641fd5d6920d0c194247349982ab66b7e83e2fb4249cc3110413af651aea8e",
   "total_authored_theorems_in_package": 37,
   "anchors": [
     {
@@ -188,7 +188,7 @@
         "Quot.sound",
         "propext"
       ],
-      "header_signature": "theorem affective_bistable_trust_hysteresis (S_benign S_shock : BistableSynergyParams) {x_init : ℝ} (hLow : tippingPoint S_benign < x_init) (hHigh : x_init < tippingPoint S_shock) : (∃ T_shock : ℕ, let x_mid := synergyOrbit S_shock x_init T_shock 0 < x_mid ∧ x_mid < tippingPoint S_benign ∧ Becoming.Viability.Kernel (UniversalKernel.detProcess (synergyStep S_benign)) (fun x => 0 < x ∧ x ≤ x_mid) x_mid ∧ ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → synergyOrbit S_benign x_mid n < ε) ∧ (∃ T_repair : ℕ, let x_mid := synergyOrbit S_benign x_init T_repair tippingPoint S_shock < x_mid ∧ x_mid < 1 ∧ Becoming.Viability.Kernel (UniversalKernel.detProcess (synergyStep S_shock)) (fun x => x_mid ≤ x ∧ x < 1) x_mid ∧ ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 1 - ε < synergyOrbit S_shock x_mid n)"
+      "header_signature": "theorem affective_bistable_trust_hysteresis (S_benign S_shock : BistableSynergyParams) {x_init : ℝ} (hLow : tippingPoint S_benign < x_init) (hHigh : x_init < tippingPoint S_shock) : (∃ T_shock : ℕ, let x_mid := synergyOrbit S_shock x_init T_shock 0 < x_mid ∧ x_mid < tippingPoint S_benign ∧ Becoming.Viability.Kernel (OperationalSpace.detProcess (synergyStep S_benign)) (fun x => 0 < x ∧ x ≤ x_mid) x_mid ∧ ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → synergyOrbit S_benign x_mid n < ε) ∧ (∃ T_repair : ℕ, let x_mid := synergyOrbit S_benign x_init T_repair tippingPoint S_shock < x_mid ∧ x_mid < 1 ∧ Becoming.Viability.Kernel (OperationalSpace.detProcess (synergyStep S_shock)) (fun x => x_mid ≤ x ∧ x < 1) x_mid ∧ ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 1 - ε < synergyOrbit S_shock x_mid n)"
     },
     {
       "id": "E7.2",
@@ -266,7 +266,7 @@
         "Quot.sound",
         "propext"
       ],
-      "header_signature": "theorem affective_recalibration_sharp_dichotomy {lam eta Δ : ℝ} (hLamLt : lam < 1) (hEtaPos : 0 < eta) (hStepLe : eta * (1 - lam) ≤ 1) (hΔ : 0 < Δ) (theta₀ : ℝ) : (∀ t : ℕ, |appraisalOrbit 1 eta (fun n => theta₀ + (n : ℝ) * Δ) theta₀ t - (theta₀ + (t : ℝ) * Δ)| = (t : ℝ) * Δ) ∧ (∀ t : ℕ, |appraisalOrbit lam eta (fun n => theta₀ + (n : ℝ) * Δ) theta₀ t - (theta₀ + (t : ℝ) * Δ)| ≤ Δ / (eta * (1 - lam))) ∧ (let B := OperationalSpace.Models.ClassicalL2.classicalBaseNormSpace Bool let idStack := composeResidualStack B [] let ρ₁ := idStack.applyState (PassThrough.boolDirac true) let ρ₀ := idStack.applyState (PassThrough.boolDirac false) B.baseDist ρ₁.val ρ₀.val = 1 ∧ ¬ Becoming.GuardHorizon.UniformPolicy (fun _ : OperationalSpace.State B => ()) (fun s (a : Bool) => s = idStack.applyState (PassThrough.boolDirac a)))"
+      "header_signature": "theorem affective_recalibration_sharp_dichotomy {lam eta Δ : ℝ} (hLamLt : lam < 1) (hEtaPos : 0 < eta) (hStepLe : eta * (1 - lam) ≤ 1) (hΔ : 0 < Δ) (theta₀ : ℝ) : (∀ t : ℕ, |appraisalOrbit 1 eta (fun n => theta₀ + (n : ℝ) * Δ) theta₀ t - (theta₀ + (t : ℝ) * Δ)| = (t : ℝ) * Δ) ∧ (∀ t : ℕ, |appraisalOrbit lam eta (fun n => theta₀ + (n : ℝ) * Δ) theta₀ t - (theta₀ + (t : ℝ) * Δ)| ≤ Δ / (eta * (1 - lam))) ∧ (let B := OperationalSpace.SimplexBase.classicalBaseNormSpace Bool let idStack := composeResidualStack B [] let ρ₁ := idStack.applyState (PassThrough.boolDirac true) let ρ₀ := idStack.applyState (PassThrough.boolDirac false) B.baseDist ρ₁.val ρ₀.val = 1 ∧ ¬ Becoming.GuardHorizon.UniformPolicy (fun _ : OperationalSpace.State B => ()) (fun s (a : Bool) => s = idStack.applyState (PassThrough.boolDirac a)))"
     },
     {
       "id": "E8.3",

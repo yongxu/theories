@@ -1,7 +1,8 @@
 """The periphery driver (check_periphery.py) against what it promises, on a made-up manifest in a temporary folder:
-checkers run side by side, each after the ones whose changed files its last receipt reads; a circle does not stop
-the run; a checker that failed is run once more after the others; a tamper suite is run wherever the receipt being
-replaced says it ran, and a refresh that drops that evidence fails unless it was asked to. No Lean runs here."""
+checkers run side by side, each after the ones whose changed files its last receipt reads; a circle fails fast
+with a cyclic dependency error; failures are reported directly without retrying; a tamper suite is run wherever
+the receipt being replaced says it ran, and a refresh that drops that evidence fails unless it was asked to.
+No Lean runs here."""
 import contextlib
 import hashlib
 import importlib.util
@@ -150,7 +151,7 @@ class OrderTests(Case):
         self.assertEqual(code, 0)
         self.assertEqual(self.log(), [(word, name) for name in ('a', 'b', 'c') for word in ('start', 'end')])
 
-    def test_a_circle_runs_first_the_one_the_manifest_lists_first(self):
+    def test_a_circle_raises_cyclic_dependency_error(self):
         self.package('a', reads=['b/Part.lean'], receipt=False)
         self.package('b', reads=['a/Part.lean'], receipt=False)
         for name in ('a', 'b'):
@@ -161,18 +162,16 @@ class OrderTests(Case):
                 'status': 'passed', 'toolchain': TOOLCHAIN, 'source_paths': named,
                 'source_sha256': {m: 'old' for m in named}}))
         self.assertEqual(self.driver.read_before(self.entries), {'a': {'b'}, 'b': {'a'}})
-        code, out = self.run_driver('--stale-only', '--jobs', '2')
-        self.assertEqual((code, out['ran']), (0, ['a', 'b']))
-        self.assertEqual(self.log(), [('start', 'a'), ('end', 'a'), ('start', 'b'), ('end', 'b')])
+        with self.assertRaisesRegex(ValueError, 'Cyclic read_before dependency'):
+            self.run_driver('--stale-only', '--jobs', '2')
 
-    def test_a_checker_that_failed_is_run_once_more_after_the_others(self):
+    def test_a_checker_that_failed_does_not_retry(self):
         self.package('a', fail_first=True)
         self.package('b')
         code, out = self.run_driver('--all', '--jobs', '2')
-        self.assertEqual((code, out['failed'], out['failed_first_then_passed']), (0, [], ['a']))
-        self.assertEqual([f['returncode'] for f in out['first_failures']], [1])
-        self.assertEqual(self.log().count(('start', 'a')), 2)
-        self.assertEqual(self.log()[-2:], [('start', 'a'), ('end', 'a')])
+        self.assertEqual((code, out['failed'], out['failed_first_then_passed']), (1, ['a'], []))
+        self.assertEqual(out['first_failures'], [])
+        self.assertEqual(self.log().count(('start', 'a')), 1)
 
     def test_a_single_checker_that_fails_is_not_run_again(self):
         self.package('a', fail_first=True)

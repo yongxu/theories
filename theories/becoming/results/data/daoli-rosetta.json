@@ -238,9 +238,9 @@
       "plain_zh": "切分太粗会被盲区害死（同则不继），切分太细又会被观测与协调开销拖垮；唯有在「保留必要差异」与「控制接口代价」之间的锥体里，开放系统才能延续。",
       "plain_en": "Partitions too coarse collapse from blindness; partitions too fine collapse from observation and coordination upkeep. In the modeled cone, viability requires `floor + V_O(b) + ifaceDraw(O) ≤ reserve`.",
       "lean_anchors": [
-        "GenerativeViability.boundary_sweet_spot_sandwich",
-        "GenerativeViability.headroom_gated_refinement_bound_and_kernel",
-        "GenerativeViability.inductiveRenewSafe_gives_certificate"
+        "GenerativeViability.Core.boundary_sweet_spot_sandwich",
+        "GenerativeViability.Core.headroom_gated_refinement_bound_and_kernel",
+        "GenerativeViability.Core.inductiveRenewSafe_gives_certificate"
       ],
       "record_ids": [
         "generative-viability-core"

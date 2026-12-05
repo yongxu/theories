@@ -99,8 +99,8 @@ example : ∀ {s e κ : Type*}
     (U : κ → Matrix (s × e) (s × e) ℂ) (hU : ∀ k, (U k)ᴴ * (U k) = 1)
     (ω : κ → DensityState e) (ε : ℝ) (ρ σ : DensityState s)
     (_ : traceDist ρ σ ≤ ε),
-    let Φ : κ → OperationalChannel (quantumBaseNormSpace s) (quantumBaseNormSpace s) :=
-      fun k => krausOperationalChannel (stinespringLocalChannel (U k) (hU k) (ω k))
+    let Φ : κ → PositiveUnitMap (quantumBaseNormSpace s) (quantumBaseNormSpace s) :=
+      fun k => krausPositiveUnitMap (stinespringLocalChannel (U k) (hU k) (ω k))
     Becoming.Viability.Kernel ((statePairSystem Φ).toProcess allInputs)
       (fun q => (quantumBaseNormSpace s).baseDist q.1.val q.2.val ≤ ε)
       (densityToState ρ, densityToState σ) :=
@@ -174,10 +174,10 @@ example : ∀ {s e : Type*}
     (V : s → Matrix e e ℂ) (hV : ∀ i : s, IsUnitary (V i))
     (ω : DensityState e) (_ : OrthogonalEnvRecords V ω)
     (e₁ e₂ : Effect (quantumBaseNormSpace s)),
-    let Φ := krausOperationalChannel
+    let Φ := krausPositiveUnitMap
       (stinespringLocalChannel (pointerControlledUnitary V)
         (pointerControlledUnitary_isUnitary V hV).1 ω)
-    JointEffectCompatible (quantumBaseNormSpace s) (e₁.pullback Φ) (e₂.pullback Φ) :=
+    BinaryEffectCompatible (quantumBaseNormSpace s) (e₁.pullback Φ) (e₂.pullback Φ) :=
   @CausalFlowPhysics.orthogonal_records_effects_joint_compatible
 
 example : ∀ {s e : Type*}

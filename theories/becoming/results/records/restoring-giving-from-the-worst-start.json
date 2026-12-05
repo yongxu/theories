@@ -247,7 +247,7 @@
         "Becoming.Tolerance.withheld_kept",
         "Becoming.Tolerance.worst_start"
       ],
-      "sha256": "6a8715dd3905909667e4db07f8f6f2f38515c5dd6b82024d0c10eadb7766c45e"
+      "sha256": "4550d8e0c0289eb7b666556054a15663c12f4b95b8f92a64dbb7f28c78802e4c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
@@ -277,7 +277,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     }
   ],

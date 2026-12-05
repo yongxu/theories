@@ -1,5 +1,6 @@
 import QuantumOperatorLayer.QuantumOperatorBase
-import ObservationalFidelity
+import ObservationalChannels.ObservationalFidelity
+import ProbabilityCore.ClassicalRecovery
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
@@ -1746,250 +1747,43 @@ theorem log_sum_ineq {U : Type*} (s : Finset U) (p q : U → ℝ)
     rw [hMul'] at hMul
     exact hMul
 
-/-- Binary Pinsker inequality `2 (a - b)² ≤ D_KL(a ‖ b)` via second-derivative convexity on `(0, 1)`. -/
+/-- Binary Pinsker inequality `2 (a - b)² ≤ D_KL(a ‖ b)` (delegated to `ProbabilityCore.ClassicalRecovery.binary_pinsker_ineq`). -/
 theorem binary_pinsker (a b : ℝ) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) (hb1 : b ≤ 1)
     (hac0 : 0 < a → 0 < b) (hac1 : 0 < 1 - a → 0 < 1 - b) :
     2 * (a - b) ^ 2 ≤
       (if a = 0 then 0 else a * Real.log (a / b)) +
         (if 1 - a = 0 then 0 else (1 - a) * Real.log ((1 - a) / (1 - b))) := by
-  have hSimpl : ∀ x y : ℝ, (if x = 0 then 0 else x * Real.log (x / y)) = x * Real.log (x / y) :=
-    fun x y => by split_ifs with hx <;> simp [hx]
-  rw [hSimpl, hSimpl]
-  by_cases hb0' : b = 0
-  · subst hb0'
-    have ha0' : a = 0 := by
-      by_contra hne
-      have := hac0 (lt_of_le_of_ne ha0 (Ne.symm hne))
-      linarith
-    subst ha0'
-    simp
-  · by_cases hb1' : b = 1
-    · subst hb1'
-      have ha1' : a = 1 := by
-        by_contra hne
-        have := hac1 (sub_pos.mpr (lt_of_le_of_ne ha1 hne))
-        linarith
-      subst ha1'
-      simp
-    · have hb_pos : 0 < b := lt_of_le_of_ne hb0 (Ne.symm hb0')
-      have hb_lt1 : b < 1 := lt_of_le_of_ne hb1 hb1'
-      have h1b_pos : 0 < 1 - b := sub_pos.mpr hb_lt1
-      let φ : ℝ → ℝ := fun x =>
-        x * Real.log (x / b) + (1 - x) * Real.log ((1 - x) / (1 - b)) - 2 * (x - b) ^ 2
-      let φ' : ℝ → ℝ := fun x =>
-        Real.log (x / b) - Real.log ((1 - x) / (1 - b)) - 4 * (x - b)
-      have hCont : Continuous φ := by
-        have hEq : φ = fun x : ℝ =>
-            (x * Real.log x - x * Real.log b) +
-              ((1 - x) * Real.log (1 - x) - (1 - x) * Real.log (1 - b)) - 2 * (x - b) ^ 2 := by
-          ext x
-          have h1 : x * Real.log (x / b) = x * Real.log x - x * Real.log b := by
-            by_cases hx : x = 0
-            · simp [hx]
-            · rw [Real.log_div hx (ne_of_gt hb_pos)]; ring
-          have h2 : (1 - x) * Real.log ((1 - x) / (1 - b)) =
-              (1 - x) * Real.log (1 - x) - (1 - x) * Real.log (1 - b) := by
-            by_cases hx : 1 - x = 0
-            · simp [hx]
-            · rw [Real.log_div hx (ne_of_gt h1b_pos)]; ring
-          dsimp [φ]
-          rw [h1, h2]
-        rw [hEq]
-        have hc1 : Continuous (fun x : ℝ => x * Real.log x - x * Real.log b) :=
-          Real.continuous_mul_log.sub (continuous_id.mul continuous_const)
-        have hc2 : Continuous (fun x : ℝ => (1 - x) * Real.log (1 - x) - (1 - x) * Real.log (1 - b)) :=
-          (Real.continuous_mul_log.comp (continuous_const.sub continuous_id)).sub
-            ((continuous_const.sub continuous_id).mul continuous_const)
-        exact (hc1.add hc2).sub (continuous_const.mul ((continuous_id.sub continuous_const).pow 2))
-      have hDeriv1 : ∀ x ∈ Set.Ioo (0 : ℝ) 1, HasDerivAt φ (φ' x) x := fun x ⟨hx0, hx1⟩ => by
-        have hx_ne : x ≠ 0 := ne_of_gt hx0
-        have h1x_pos : 0 < 1 - x := sub_pos.mpr hx1
-        have h1x_ne : 1 - x ≠ 0 := ne_of_gt h1x_pos
-        have d1 : HasDerivAt (fun t : ℝ => t * Real.log (t / b)) (1 * Real.log (x / b) + x * (x⁻¹)) x := by
-          have dl : HasDerivAt (fun t : ℝ => Real.log (t / b)) ((x / b)⁻¹ * (1 / b)) x := by
-            have := (Real.hasDerivAt_log (div_ne_zero hx_ne (ne_of_gt hb_pos))).comp x
-              ((hasDerivAt_id x).div_const b)
-            simpa using this
-          convert (hasDerivAt_id x).mul dl using 1
-          dsimp
-          field_simp [hx_ne, ne_of_gt hb_pos]
-        have d2 : HasDerivAt (fun t : ℝ => (1 - t) * Real.log ((1 - t) / (1 - b)))
-            ((-1) * Real.log ((1 - x) / (1 - b)) + (1 - x) * (-(1 - x)⁻¹)) x := by
-          have d1t : HasDerivAt (fun t : ℝ => 1 - t) (-1) x := by
-            simpa using (hasDerivAt_const x (1 : ℝ)).sub (hasDerivAt_id x)
-          have dl : HasDerivAt (fun t : ℝ => Real.log ((1 - t) / (1 - b)))
-              (((1 - x) / (1 - b))⁻¹ * (-1 / (1 - b))) x := by
-            have := (Real.hasDerivAt_log (div_ne_zero h1x_ne (ne_of_gt h1b_pos))).comp x (d1t.div_const (1 - b))
-            simpa [div_eq_mul_inv] using this
-          convert d1t.mul dl using 1
-          field_simp [h1x_ne, ne_of_gt h1b_pos]
-        have d3 : HasDerivAt (fun t : ℝ => 2 * (t - b) ^ 2) (2 * (2 * (x - b) ^ 1 * 1)) x := by
-          exact ((hasDerivAt_id x).sub_const b |>.pow 2).const_mul 2
-        have dAll := (d1.add d2).sub d3
-        convert dAll using 1
-        field_simp [hx_ne, h1x_ne]
-        ring
-      have hDeriv2 : ∀ x ∈ Set.Ioo (0 : ℝ) 1, HasDerivAt φ' (x⁻¹ + (1 - x)⁻¹ - 4) x := fun x ⟨hx0, hx1⟩ => by
-        have hx_ne : x ≠ 0 := ne_of_gt hx0
-        have h1x_ne : 1 - x ≠ 0 := ne_of_gt (sub_pos.mpr hx1)
-        have d1 : HasDerivAt (fun t : ℝ => Real.log (t / b)) x⁻¹ x := by
-          have := (Real.hasDerivAt_log (div_ne_zero hx_ne (ne_of_gt hb_pos))).comp x ((hasDerivAt_id x).div_const b)
-          convert this using 1
-          field_simp [hx_ne, ne_of_gt hb_pos]
-        have d2 : HasDerivAt (fun t : ℝ => Real.log ((1 - t) / (1 - b))) (-(1 - x)⁻¹) x := by
-          have d1t : HasDerivAt (fun t : ℝ => 1 - t) (-1) x := by
-            simpa using (hasDerivAt_const x (1 : ℝ)).sub (hasDerivAt_id x)
-          have := (Real.hasDerivAt_log (div_ne_zero h1x_ne (ne_of_gt h1b_pos))).comp x (d1t.div_const (1 - b))
-          convert this using 1
-          field_simp [h1x_ne, ne_of_gt h1b_pos]
-        have d3 : HasDerivAt (fun t : ℝ => 4 * (t - b)) 4 x := by
-          simpa using ((hasDerivAt_id x).sub_const b).const_mul 4
-        convert (d1.sub d2).sub d3 using 1
-        ring
-      have hMono_φ' : MonotoneOn φ' (Set.Ioo 0 1) := by
-        apply monotoneOn_of_deriv_nonneg (convex_Ioo 0 1)
-        · exact fun x hx => (hDeriv2 x hx).continuousAt.continuousWithinAt
-        · exact fun x hx => (hDeriv2 x (interior_subset hx)).differentiableAt.differentiableWithinAt
-        · intro x hx
-          have hx' := interior_subset hx
-          rw [(hDeriv2 x hx').deriv]
-          have hx0 : 0 < x := hx'.1
-          have h1x : 0 < 1 - x := sub_pos.mpr hx'.2
-          have hcalc : x⁻¹ + (1 - x)⁻¹ - 4 = (1 - 2 * x) ^ 2 / (x * (1 - x)) := by
-            field_simp [ne_of_gt hx0, ne_of_gt h1x]
-            ring
-          rw [hcalc]
-          exact div_nonneg (sq_nonneg _) (mul_nonneg (le_of_lt hx0) (le_of_lt h1x))
-      have hφb : φ b = 0 := by
-        simp [φ, div_self (ne_of_gt hb_pos), div_self (ne_of_gt h1b_pos)]
-      have hφ'b : φ' b = 0 := by
-        simp [φ', div_self (ne_of_gt hb_pos), div_self (ne_of_gt h1b_pos)]
-      have hAntitone : AntitoneOn φ (Set.Icc 0 b) := by
-        apply antitoneOn_of_deriv_nonpos (convex_Icc 0 b) hCont.continuousOn
-        · intro x hx
-          rw [interior_Icc] at hx
-          exact (hDeriv1 x ⟨hx.1, hx.2.trans hb_lt1⟩).differentiableAt.differentiableWithinAt
-        · intro x hx
-          rw [interior_Icc] at hx
-          have hx_in : x ∈ Set.Ioo (0 : ℝ) 1 := ⟨hx.1, hx.2.trans hb_lt1⟩
-          rw [(hDeriv1 x hx_in).deriv, ← hφ'b]
-          exact hMono_φ' hx_in ⟨hb_pos, hb_lt1⟩ (le_of_lt hx.2)
-      have hMonotone : MonotoneOn φ (Set.Icc b 1) := by
-        apply monotoneOn_of_deriv_nonneg (convex_Icc b 1) hCont.continuousOn
-        · intro x hx
-          rw [interior_Icc] at hx
-          exact (hDeriv1 x ⟨hb_pos.trans hx.1, hx.2⟩).differentiableAt.differentiableWithinAt
-        · intro x hx
-          rw [interior_Icc] at hx
-          have hx_in : x ∈ Set.Ioo (0 : ℝ) 1 := ⟨hb_pos.trans hx.1, hx.2⟩
-          rw [(hDeriv1 x hx_in).deriv, ← hφ'b]
-          exact hMono_φ' ⟨hb_pos, hb_lt1⟩ hx_in (le_of_lt hx.1)
-      have hφa : 0 ≤ φ a := by
-        rw [← hφb]
-        rcases le_total a b with hab | hba
-        · exact hAntitone ⟨ha0, hab⟩ ⟨le_of_lt hb_pos, le_rfl⟩ hab
-        · exact hMonotone ⟨le_rfl, le_of_lt hb_lt1⟩ ⟨hba, ha1⟩ hba
-      dsimp [φ] at hφa
-      linarith
+  have h := ProbabilityCore.ClassicalRecovery.binary_pinsker_ineq a b ha0 ha1 hb0 hb1 hac0 hac1
+  have hEq1 : (if a = 0 then (0 : ℝ) else a * Real.log (a / b)) = a * (Real.log a - Real.log b) := by
+    by_cases ha : a = 0
+    · simp [ha]
+    · have hb : b ≠ 0 := (hac0 (lt_of_le_of_ne ha0 (Ne.symm ha))).ne'
+      simp [ha, Real.log_div ha hb]
+  have hEq2 : (if 1 - a = 0 then (0 : ℝ) else (1 - a) * Real.log ((1 - a) / (1 - b))) =
+      (1 - a) * (Real.log (1 - a) - Real.log (1 - b)) := by
+    by_cases h1a : 1 - a = 0
+    · simp [h1a]
+    · have h1b : 1 - b ≠ 0 := (hac1 (lt_of_le_of_ne (sub_nonneg.mpr ha1) (Ne.symm h1a))).ne'
+      simp [h1a, Real.log_div h1a h1b]
+  rw [hEq1, hEq2]
+  exact h
 
 /-- **Classical Pinsker's Inequality (`classical_pinsker`):**
-`2 * (tvDist p q)² ≤ klDiv p q` whenever `p ≪ q`. -/
+`2 * (tvDist p q)² ≤ klDiv p q` whenever `p ≪ q` (delegated to `ProbabilityCore.ClassicalRecovery`). -/
 theorem classical_pinsker {U : Type*} [Fintype U]
     (p q : ObservationalFidelity.FinDist U)
     (hac : ∀ u, 0 < p.w u → 0 < q.w u) :
     2 * (ObservationalFidelity.tvDist p q) ^ 2 ≤ klDiv p q := by
-  classical
-  let sPos : Finset U := Finset.univ.filter (fun u => q.w u ≤ p.w u)
-  let sNeg : Finset U := Finset.univ.filter (fun u => p.w u < q.w u)
-  let a : ℝ := ∑ u ∈ sPos, p.w u
-  let b : ℝ := ∑ u ∈ sPos, q.w u
-  have hDisj : Disjoint sPos sNeg := by
-    rw [Finset.disjoint_filter]
-    intro u _ h1 h2; linarith
-  have hUnion : sPos ∪ sNeg = Finset.univ := by
-    ext u
-    simp only [Finset.mem_union, sPos, sNeg, Finset.mem_filter, Finset.mem_univ, true_and]
-    exact iff_of_true (le_or_gt (q.w u) (p.w u)) trivial
-  have hNegP : ∑ u ∈ sNeg, p.w u = 1 - a := by
-    have hs := Finset.sum_union hDisj (f := p.w)
-    rw [hUnion, p.sum_eq_one] at hs
-    linarith
-  have hNegQ : ∑ u ∈ sNeg, q.w u = 1 - b := by
-    have hs := Finset.sum_union hDisj (f := q.w)
-    rw [hUnion, q.sum_eq_one] at hs
-    linarith
-  have ha0 : 0 ≤ a := Finset.sum_nonneg fun u _ => p.nonneg u
-  have hb0 : 0 ≤ b := Finset.sum_nonneg fun u _ => q.nonneg u
-  have ha1 : a ≤ 1 := by
-    rw [← p.sum_eq_one]
-    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun u _ _ => p.nonneg u
-  have hb1 : b ≤ 1 := by
-    rw [← q.sum_eq_one]
-    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun u _ _ => q.nonneg u
-  have hTV : ObservationalFidelity.tvDist p q = a - b := by
-    unfold ObservationalFidelity.tvDist FiniteProb.tvDist
-    rw [← hUnion, Finset.sum_union hDisj]
-    have hPos_abs : ∑ u ∈ sPos, |p.w u - q.w u| = a - b := by
-      calc
-        ∑ u ∈ sPos, |p.w u - q.w u| = ∑ u ∈ sPos, (p.w u - q.w u) := by
-          refine Finset.sum_congr rfl fun u hu => ?_
-          exact abs_of_nonneg (sub_nonneg.mpr (Finset.mem_filter.mp hu).2)
-        _ = a - b := by rw [Finset.sum_sub_distrib]
-    have hNeg_abs : ∑ u ∈ sNeg, |p.w u - q.w u| = (1 - b) - (1 - a) := by
-      calc
-        ∑ u ∈ sNeg, |p.w u - q.w u| = ∑ u ∈ sNeg, (q.w u - p.w u) := by
-          refine Finset.sum_congr rfl fun u hu => ?_
-          exact (abs_of_neg (sub_neg.mpr (Finset.mem_filter.mp hu).2)).trans (by ring)
-        _ = (1 - b) - (1 - a) := by rw [Finset.sum_sub_distrib, hNegQ, hNegP]
-    rw [hPos_abs, hNeg_abs]
-    ring
-  have hac0 : 0 < a → 0 < b := fun ha => by
-    by_contra hb_le
-    have hb_eq : b = 0 := le_antisymm (not_lt.mp hb_le) hb0
-    have hq_zero : ∀ u ∈ sPos, q.w u = 0 := (Finset.sum_eq_zero_iff_of_nonneg fun u _ => q.nonneg u).mp hb_eq
-    have hp_zero : ∀ u ∈ sPos, p.w u = 0 := fun u hu => by
-      by_contra hpne
-      have hqpos := hac u (lt_of_le_of_ne (p.nonneg u) (Ne.symm hpne))
-      linarith [hq_zero u hu]
-    have ha_eq : a = 0 := Finset.sum_eq_zero hp_zero
-    linarith
-  have hac1 : 0 < 1 - a → 0 < 1 - b := fun h1a => by
-    by_contra h1b_le
-    have h1b_eq : 1 - b = 0 := le_antisymm (not_lt.mp h1b_le) (sub_nonneg.mpr hb1)
-    rw [← hNegQ] at h1b_eq
-    have hq_zero : ∀ u ∈ sNeg, q.w u = 0 := (Finset.sum_eq_zero_iff_of_nonneg fun u _ => q.nonneg u).mp h1b_eq
-    have hp_zero : ∀ u ∈ sNeg, p.w u = 0 := fun u hu => by
-      by_contra hpne
-      have hqpos := hac u (lt_of_le_of_ne (p.nonneg u) (Ne.symm hpne))
-      linarith [hq_zero u hu]
-    have h1a_eq : 1 - a = 0 := by rw [← hNegP]; exact Finset.sum_eq_zero hp_zero
-    linarith
-  have hBin := binary_pinsker a b ha0 ha1 hb0 hb1 hac0 hac1
-  have hKL_split : klDiv p q =
-      (∑ u ∈ sPos, if p.w u = 0 then 0 else p.w u * Real.log (p.w u / q.w u)) +
-      (∑ u ∈ sNeg, if p.w u = 0 then 0 else p.w u * Real.log (p.w u / q.w u)) := by
-    unfold klDiv
-    rw [← hUnion, Finset.sum_union hDisj]
-  have hPos_ineq : (if a = 0 then 0 else a * Real.log (a / b)) ≤
-      ∑ u ∈ sPos, if p.w u = 0 then 0 else p.w u * Real.log (p.w u / q.w u) := by
-    by_cases ha_eq : a = 0
-    · rw [if_pos ha_eq]
-      have hp_zero : ∀ u ∈ sPos, p.w u = 0 := (Finset.sum_eq_zero_iff_of_nonneg fun u _ => p.nonneg u).mp ha_eq
-      rw [Finset.sum_eq_zero fun u hu => by rw [if_pos (hp_zero u hu)]]
-    · exact log_sum_ineq sPos p.w q.w (fun u _ => p.nonneg u) (fun u _ => q.nonneg u)
-        (fun u _ => hac u) (hac0 (lt_of_le_of_ne ha0 (Ne.symm ha_eq)))
-  have hNeg_ineq : (if 1 - a = 0 then 0 else (1 - a) * Real.log ((1 - a) / (1 - b))) ≤
-      ∑ u ∈ sNeg, if p.w u = 0 then 0 else p.w u * Real.log (p.w u / q.w u) := by
-    by_cases h1a_eq : 1 - a = 0
-    · rw [if_pos h1a_eq]
-      have h1a_eq' : ∑ u ∈ sNeg, p.w u = 0 := by rw [hNegP, h1a_eq]
-      have hp_zero : ∀ u ∈ sNeg, p.w u = 0 := (Finset.sum_eq_zero_iff_of_nonneg fun u _ => p.nonneg u).mp h1a_eq'
-      rw [Finset.sum_eq_zero fun u hu => by rw [if_pos (hp_zero u hu)]]
-    · have h1b_pos : 0 < 1 - b := hac1 (lt_of_le_of_ne (sub_nonneg.mpr ha1) (Ne.symm h1a_eq))
-      simpa [hNegP, hNegQ] using log_sum_ineq sNeg p.w q.w (fun u _ => p.nonneg u) (fun u _ => q.nonneg u)
-        (fun u _ => hac u) (by rw [hNegQ]; exact h1b_pos)
-  rw [hTV, hKL_split]
-  linarith [hBin, hPos_ineq, hNeg_ineq]
+  have h := ProbabilityCore.ClassicalRecovery.classical_pinsker_divergence p q hac
+  have hEq : klDiv p q = ProbabilityCore.klDiv Finset.univ p.w q.w := by
+    unfold klDiv ProbabilityCore.klDiv
+    refine Finset.sum_congr rfl fun u _ => ?_
+    by_cases hp : p.w u = 0
+    · simp [hp]
+    · have hq : q.w u ≠ 0 := (hac u (lt_of_le_of_ne (p.nonneg u) (Ne.symm hp))).ne'
+      simp [hp, Real.log_div hp hq]
+  rw [hEq]
+  exact h
 
 /-- Classical Bayesian retrodiction kernel `R_{q, K}(y, x) = q(x) K(x, y) / (K q)(y)`. -/
 noncomputable def bayesKernel {X Y : Type*} [Fintype X] [Fintype Y]

@@ -4,7 +4,7 @@ import QuantumOperatorLayer.SubalgebraBoundary
 import QuantumOperatorLayer.BellBlindness
 import QuantumOperatorLayer.PetzRecovery
 import Becoming.OpenComposition
-import ObservationalFidelity
+import ObservationalChannels.ObservationalFidelity
 
 /-!
 # Commutative Degeneration Bridges (`QuantumCommutativeBridge`)

@@ -19,4 +19,8 @@ barrel (`0` declarations, `0` commands) re-exporting the seven submodules:
 - `OpenConcern.OperatorConcern` (`L3`, native `QuantumConcernStage` + operator-tower bridges),
 - `OpenConcern.CrossLayerCondensation` (`L1 ↔ L2` W3 condensation bridge, `NonConstantCondensesAcrossThreeLayers`,
   and W3 open futures at an affordable resolution).
+
+## Scope & Limitations (Rule 2 Admission Card)
+- **Scope:** Formalizes minority-harm-aware endogenous condensation (`Core`, `HarmAwareCondensation`), replicator assortment and bistable hysteresis thresholds (`ReplicatorThresholds`), measured and network reserve handoffs (`MeasuredHandoffs`, `NetworkHandoffs`), and operator-algebraic concern (`OperatorConcern`, `CrossLayerCondensation`).
+- **Limitations / What Is Not Proved:** Does not verify empirically that real biological or institutional populations follow two-type replicator dynamics or finite-partition harm schedules (Rule 2), nor derive moral duties from survival thresholds or condensation structure (Firewall 2).
 -/

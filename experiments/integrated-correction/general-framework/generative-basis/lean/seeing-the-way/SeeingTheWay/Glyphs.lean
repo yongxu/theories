@@ -148,8 +148,8 @@ theorem «耗散入道» {X₁ : Type u} {U₁ : Type v} {Y₁ : Type w}
     (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂)
     (Allow : (X₁ × X₂) → (U₁ × U₂) → Prop) (R : Nat) :
     前[∀ x₁ x₂ u₁ u₂, Allow (x₁, x₂) (u₁, u₂) →
-        D₁.draw u₁ (D₁.out x₁ u₁) + D₂.draw u₂ (D₂.out x₂ u₂) ≤
-        D₁.supply u₁ (D₁.out x₁ u₁) + D₂.supply u₂ (D₂.out x₂ u₂)] ⊩
+        D₁.inRate u₁ (D₁.out x₁ u₁) + D₂.inRate u₂ (D₂.out x₂ u₂) ≤
+        D₁.outRate u₁ (D₁.out x₁ u₁) + D₂.outRate u₂ (D₂.out x₂ u₂)] ⊩
       let F : «道场» (X₁ × X₂) Unit :=
         { «缘» := (coupledPair D₁ D₂).allowedStepRel Allow
           «活» := fun _ p => D₁.storage p.1 + D₂.storage p.2 ≤ R }

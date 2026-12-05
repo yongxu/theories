@@ -123,8 +123,8 @@ Ren, 15 October 2026: “"What this line doesn’t reach" is also worth doing”
 | provenance | [2026-10-16-the-situation-makes-it-true.md](../../../../sources/15-codex-theory-conversations/2026-10-16-the-situation-makes-it-true.md) | — |
 | proof | [Lasting.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Lasting.lean) | `Becoming.Lasting.Continues`, `Becoming.Lasting.Unbounded` |
 | provenance | [2026-10-16-finite-name-and-open-proofs.md](../../../../sources/15-codex-theory-conversations/2026-10-16-finite-name-and-open-proofs.md) | — |
-| proof | [PredicateIteration.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PredicateIteration.lean) | `Becoming.Iteration.iter_iff_all`, `Becoming.Iteration.iter_persists` |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
+| proof | [PredicateIteration.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean) | `Becoming.Iteration.iter_iff_all`, `Becoming.Iteration.iter_persists` |
 
 Aliases: `Becoming.Parting.after`, `Becoming.Parting.before`, `Becoming.Parting.joinAt`, `Becoming.Parting.joinAt_before`, `Becoming.Parting.joinAt_after`, `Becoming.Parting.course`, `Becoming.Parting.PartAt`, `Becoming.Parting.Unparted`, `Becoming.Parting.RightAt`, `Becoming.Parting.not_right_on_both`, `Becoming.Parting.not_parting_of_right`, `Becoming.Parting.unparted_iff`, `Becoming.Parting.Unparted.along`, `Becoming.Parting.course_statesBelow`, `Becoming.Parting.leastBound_right`, `Becoming.Parting.states_agree`, `Becoming.Parting.unparted_of_determined`, `Becoming.Parting.rest_earliest_runs`, `Becoming.Parting.free`, `Becoming.Parting.freeRun`, `Becoming.Parting.freeRun_course`, `Becoming.Parting.free_unparted_const`, `Becoming.Parting.free_parts_after`, `Becoming.Parting.free_open`, `Becoming.Parting.free_never_right`, `Becoming.Parting.free_held`, `Becoming.Parting.free_unbounded`
 
@@ -144,6 +144,7 @@ Aliases: `Becoming.Parting.after`, `Becoming.Parting.before`, `Becoming.Parting.
 - 25 October 2026, board item DF (study section 418): the law on free branching names the two distinct values and the decided values its parts take, and says an extrapolation has a run on which it is right at no step (silence counting as not right), not one on which it is wrong at every step; the declarations are unchanged.
 - 6 November 2026, board item LM: the helper lemmas this record lists are stated once now, in Prelude, Flow, Change or Laws, or are Lean's own and dropped from the lists; the names changed and no law did.
 - 22 November 2026, board row FM (one law of what a list holds, and its cases): the ninth law re-told. Parting.continues_persists and continues_any keep their statements; their proofs are now calls of the law of a monotone step applied as many times as a list is long (Becoming.Iteration.iter_persists and iter_iff_all, in the new module Becoming.PredicateIteration), through Parting.courseStep, course_mono and iter_iff_continues, which join the law's declarations. Parting.continues_cycle is deleted and leaves the lists. The law no longer says that the course repeats a configuration and can go round, which told the former proof. The other laws, the statement and the hypotheses are unchanged. Bound to core run 20261121T212524.793950Z.
+- 2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: re-pointed 1 moved Lean file(s); added 1 split/target Lean module binding(s), and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts.
 - 1 rebinding entry (2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](identification-where-runs-part.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -154,4 +155,4 @@ Aliases: `Becoming.Parting.after`, `Becoming.Parting.before`, `Becoming.Parting.
 
 </details>
 
-Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-12-05T03:45:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

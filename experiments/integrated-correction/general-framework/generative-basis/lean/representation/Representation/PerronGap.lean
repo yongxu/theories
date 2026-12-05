@@ -1,5 +1,5 @@
 import Representation.Perron
-import ObservationalFidelity
+import ObservationalChannels.ObservationalFidelity
 
 /-!
 # Dominance of the Perron root and the settling of `n` kinds

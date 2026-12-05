@@ -2,6 +2,7 @@ import Becoming.Commuting
 import Becoming.CrossSituational
 import Becoming.IdentificationRuns
 import Becoming.Mechanism
+import Becoming.LegacyPrelude
 
 /-!
 # Shared codes: a code formed between formations, imposed on them, and written back

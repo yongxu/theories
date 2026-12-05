@@ -1,4 +1,4 @@
-import OperationalSpace.DonskerVaradhan
+import ProbabilityCore.DonskerVaradhan
 import Becoming.Kernel.Modal
 import QuantumOperatorLayer
 import Mathlib.Analysis.SpecificLimits.Normed
@@ -13,6 +13,7 @@ namespace InevitableLaws
 noncomputable section
 
 open Filter Set MeasureTheory
+open ProbabilityCore.DonskerVaradhan
 open scoped Topology BigOperators
 
 /-- Diagonal time evolution in a frequency eigenbasis. -/
@@ -87,8 +88,6 @@ def truncatedGibbs (N : ℕ) (x : ℝ) (i : Fin (N + 1)) : ℝ :=
 def oscillatorObjective {N : ℕ} (β hbar ω : ℝ) (p : Fin (N + 1) → ℝ) : ℝ :=
   (∑ i, p i * (-(hbar * ω * i.val))) - (1 / β) * ∑ i, p i * Real.log (p i)
 
-open OperationalSpace.DonskerVaradhan
-
 /-- The normalized Boltzmann weights maximize the physical objective, including over
 simplex boundary points. The objective gap is exactly the scaled relative entropy. -/
 theorem truncated_oscillator_gibbs_unique_optimum (N : ℕ) {β : ℝ} (hb : 0 < β)
@@ -96,7 +95,7 @@ theorem truncated_oscillator_gibbs_unique_optimum (N : ℕ) {β : ℝ} (hb : 0 <
     let g := truncatedGibbs N (β * hbar * ω)
     IsSimplexDist Finset.univ g ∧ ∀ p, IsSimplexDist Finset.univ p →
       oscillatorObjective β hbar ω g - oscillatorObjective β hbar ω p =
-        (1 / β) * Becoming.FreeEnergy.divergence Finset.univ p g ∧
+        (1 / β) * ProbabilityCore.klDiv Finset.univ p g ∧
       oscillatorObjective β hbar ω p ≤ oscillatorObjective β hbar ω g ∧
       (oscillatorObjective β hbar ω p = oscillatorObjective β hbar ω g ↔ p = g) := by
   let S : Finset (Fin (N + 1)) := Finset.univ
@@ -114,7 +113,7 @@ theorem truncated_oscillator_gibbs_unique_optimum (N : ℕ) {β : ℝ} (hb : 0 <
     exact mul_div_mul_left _ _ hc.ne'
   have hshift (p : Fin (N + 1) → ℝ) (hp : IsSimplexDist S p) :
       dvObjective S π ℓ β p = oscillatorObjective β hbar ω p + (1 / β) * Real.log c := by
-    simp only [dvObjective, Becoming.FreeEnergy.divergence, π, mul_sub, Finset.sum_sub_distrib,
+    simp only [dvObjective, ProbabilityCore.klDiv, π, mul_sub, Finset.sum_sub_distrib,
       ← Finset.sum_mul, hp.2, one_mul, oscillatorObjective, S, ℓ]
     ring
   have hg := tiltedLaw_isSimplexDist S π ℓ β hπ

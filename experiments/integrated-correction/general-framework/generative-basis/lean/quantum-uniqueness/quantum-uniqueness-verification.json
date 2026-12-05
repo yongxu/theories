@@ -15,8 +15,8 @@
   },
   "bridge_module": "QuantumUniqueness",
   "checker_files": {
-    "HeadlineContracts.lean": "2be31ce6feff571ce6d52e401e06e9523c40d8e5a6b25bd5ca6bfd2c97ee7443",
-    "check_quantum_uniqueness.py": "ce1fe90236aaf895439e2edfdf527613440629192d668e930580a13f5a909ff6",
+    "HeadlineContracts.lean": "d638089815fecb5211e6c9b05168c9836fc87e0e3eb3c4bbc26cbcb49ac38e2a",
+    "check_quantum_uniqueness.py": "c5732abfe935308748584478cc139d9aaa0163f84559c21915ad7b524115e08b",
     "test_quantum_uniqueness_tampers.py": "e4dce440de4068eb6a331eb42d96016014287a8e8ed5b90205f07ebd85b8f854"
   },
   "counts": {
@@ -26,44 +26,27 @@
   },
   "frozen": {
     "anchor_sha256": {
-      "becoming/Becoming/Kernel/Modal.lean": "bb51bf137c8e6bf350b46a5a7d1423549676cf1361a437b18046eaff702c1f8f",
-      "frontier-b/FrontierB/PostQuantumUniversality.lean": "9941446661db85bdfe7fbefe9c896e95d4375bd881cc209056a3d91c0c98b76f",
-      "lakefile.toml": "b265f7cddc5af90bba283daa14c02ea6895f8171958d5ef2d17d967d7b0eb4aa",
-      "operational-space/OperationalSpace/Base.lean": "1896f4ebffe9bcdfd74c8df92c18be5168b4e2693769a7845bed0fa60bf66fa6",
-      "papers/CATALOG.json": "74104775852e77c3f5aa8fce2f234bc8f8e138fe30b062f52f75dd86d7a7671b",
-      "papers/README.md": "78cc7c8502adf076f3a6dac6e45ca2e33c7574e92481f7f516f3890693f1abb2",
-      "periphery-manifest.json": "e4cc94844955dc81b018ee8f2fc88e28df30970915e9374b6c6bbcdd81efe637",
+      "becoming/Becoming/Kernel/Modal.lean": "56dd9956a6e9474e0b25e81793c519284de668a2d3d8b5020813ae452080de6b",
+      "frontier-b/FrontierB/PostQuantumUniversality.lean": "dd6b86760ccf161e433445e41999f2ee4f0da457fdff3d7880ad1d887d2bab42",
+      "lakefile.toml": "6f0c19c8945f6701fa53dceaeb96275662d266377e623f66454161920b338df2",
+      "operational-space/OperationalSpace/Base.lean": "ea0d90bfd9ef5285226f06a4beb541ff5df345ca2456556aed016e461dbe56ed",
+      "papers/CATALOG.json": "b4a08a9cf6609435360ab446800b595a98a04ffd58b7a43d9e6bfbcb576fafd8",
+      "papers/README.md": "1bb1259f72c4b7333f63b6f488e73a99be203e2f68da75ea46fcae1f7e98975c",
+      "periphery-manifest.json": "bcc225792f92625aac40d778a22560c7a555bba85a4d9878f4572b4ff19827cb",
       "projection-audit/ProjectionAudit/Core.lean": "9ad84dfb1ef8ee20ec55779079a214f23a2784940b271e4edbf010c12efea1e3"
     },
-    "diff_main_tip": [
-      "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json",
-      "papers/CATALOG.json",
-      "papers/README.md"
-    ],
+    "diff_main_tip": [],
     "diff_merge_base": [],
     "frozen_lean_paths": [
-      "becoming/Becoming/Kernel",
-      "operational-space/OperationalSpace",
-      "umegaki-dpi",
-      "quantum-operator-layer",
-      "quantum-multi-body",
-      "layer-joins",
-      "causal-flow-physics",
-      "causal-space-projection",
-      "inevitable-laws",
-      "frontier-b",
-      "projection-audit",
-      "lakefile.toml",
-      "periphery-manifest.json"
+      "GenerativeCore.lean"
     ],
     "frozen_repo_paths": [
       "papers/CATALOG.json",
       "papers/README.md"
     ],
-    "head": "6f49e880745fe6b69d881525f6e34e32fe490dfb",
-    "main": "1e419d8b81f5f3d2c72a9e0262d6acb70bb5471f",
-    "repo_root": "/Users/ren/theories/.claude/worktrees/cfp5-quantum-uniqueness",
+    "head": "6949e2e431d7a25e0adde65f0056cda3a36bfbac",
+    "main": "1e76271063e3e089eddf03992ad1cfedb4fd45ee",
+    "repo_root": "/Users/ren/theories/.claude/worktrees/lr2-math-frontiers",
     "status": []
   },
   "frozen_paths_checked_untouched": true,
@@ -1441,15 +1424,15 @@
         "Init",
         "OperationalSpace.Base",
         "OperationalSpace.Classicality",
-        "OperationalSpace.Models.ClassicalL2",
-        "OperationalSpace.Models.QuantumL3",
+        "ObservationalChannels.ClassicalL2",
+        "QuantumOperatorLayer.QuantumL3",
         "CausalSpaceProjection.ComplexNecessity",
         "CausalSpaceProjection.SpaceHierarchy",
         "InevitableLaws.UncertaintyAndFourier",
         "Mathlib.Tactic"
       ],
       "other_constants": {
-        "OperationalSpace.BaseNormSpace.mk.congr_simp": {
+        "OperationalSpace.PositiveUnitMap.applyState.eq_1": {
           "axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -1457,7 +1440,7 @@
           ],
           "kind": "theorem"
         },
-        "OperationalSpace.Models.ClassicalL2.classicalBaseNormSpace.eq_1": {
+        "OperationalSpace.PositiveUnitMap.comp.eq_1": {
           "axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -1465,7 +1448,7 @@
           ],
           "kind": "theorem"
         },
-        "OperationalSpace.Models.ClassicalL2.classicalUnit.eq_1": {
+        "OperationalSpace.PositiveUnitMap.id.eq_1": {
           "axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -1473,7 +1456,7 @@
           ],
           "kind": "theorem"
         },
-        "OperationalSpace.OperationalChannel.applyState.eq_1": {
+        "OperationalSpace.SimplexBase.classicalBaseNormSpace.eq_1": {
           "axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -1481,15 +1464,7 @@
           ],
           "kind": "theorem"
         },
-        "OperationalSpace.OperationalChannel.comp.eq_1": {
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ],
-          "kind": "theorem"
-        },
-        "OperationalSpace.OperationalChannel.id.eq_1": {
+        "OperationalSpace.SimplexBase.classicalUnit.eq_1": {
           "axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -2510,7 +2485,7 @@
           "kind": "def"
         }
       },
-      "sha256": "64686b03b37aa722daafc7fed88ff6b4392d5fa03594119dc8dfbeec1a590b61",
+      "sha256": "24122a1ba1dbbab5a13129f942b138c4f6d8aa4741255f5ac5047344115b53c9",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -3282,7 +3257,7 @@
         "FrontierB.PostQuantumUniversality",
         "OperationalSpace.Base",
         "OperationalSpace.Classicality",
-        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer.QuantumL3",
         "CausalFlowPhysics.DecoherenceAndClassicality",
         "Mathlib.Analysis.Convex.Cone.InnerDual",
         "Mathlib.Analysis.InnerProductSpace.PiL2",
@@ -4420,7 +4395,7 @@
           "kind": "def"
         }
       },
-      "sha256": "24139984f5030243e4d3318e3e48c3cc6dd56d9b0e55d532fd5945b7923362de",
+      "sha256": "deb9dfa1d4a3e7a75b4e719d6c60e1aa9e4f6f6d6f284f6f2e5e87a02e8e15ec",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -4815,7 +4790,7 @@
         "CausalFlowPhysics.InternalEntropyProduction",
         "CausalFlowPhysics.DecoherenceAndClassicality",
         "InevitableLaws.UncertaintyAndFourier",
-        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer.QuantumL3",
         "Mathlib.Tactic"
       ],
       "other_constants": {
@@ -5217,7 +5192,7 @@
           "kind": "theorem"
         }
       },
-      "sha256": "1dbc7edc37948c3368e676a3ac68760d346c337766967af1c5919a6c593b42f0",
+      "sha256": "1d29aeadeff6b36b4137a9226e6b983549fe67e72bcb668a53f900545e479092",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -6766,7 +6741,7 @@
         "Init",
         "Init",
         "QuantumOperatorLayer",
-        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer.QuantumL3",
         "Becoming.Kernel.Modal",
         "Mathlib.Tactic"
       ],
@@ -7046,7 +7021,7 @@
           "kind": "def"
         }
       },
-      "sha256": "f3120d2b7315fd842ed011a14d83ad8d5072cbc347e398c423a2d0de9d559d5a",
+      "sha256": "988475068fe239d3f038acff47dbdda3d144d66de4535a8fb8d34e6ab5c6de6a",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -7069,11 +7044,11 @@
   },
   "source_sha256": {
     "QuantumUniqueness": "8e04e92335723532a23553d8bebf12c44e90eb4ae386818b6835e3ee0a29bf54",
-    "QuantumUniqueness.BlochBallUniqueness": "64686b03b37aa722daafc7fed88ff6b4392d5fa03594119dc8dfbeec1a590b61",
-    "QuantumUniqueness.BoxworldDynamicalTriviality": "24139984f5030243e4d3318e3e48c3cc6dd56d9b0e55d532fd5945b7923362de",
-    "QuantumUniqueness.EntropicObstruction": "1dbc7edc37948c3368e676a3ac68760d346c337766967af1c5919a6c593b42f0",
+    "QuantumUniqueness.BlochBallUniqueness": "24122a1ba1dbbab5a13129f942b138c4f6d8aa4741255f5ac5047344115b53c9",
+    "QuantumUniqueness.BoxworldDynamicalTriviality": "deb9dfa1d4a3e7a75b4e719d6c60e1aa9e4f6f6d6f284f6f2e5e87a02e8e15ec",
+    "QuantumUniqueness.EntropicObstruction": "1d29aeadeff6b36b4137a9226e6b983549fe67e72bcb668a53f900545e479092",
     "QuantumUniqueness.InformationCausality": "75f3f334c589308e3381143c01337f98a8e2ee181a39969cb93a2ee23ef7b09b",
-    "QuantumUniqueness.LocalOrthogonality": "f3120d2b7315fd842ed011a14d83ad8d5072cbc347e398c423a2d0de9d559d5a"
+    "QuantumUniqueness.LocalOrthogonality": "988475068fe239d3f038acff47dbdda3d144d66de4535a8fb8d34e6ab5c6de6a"
   },
   "status": "passed",
   "tampers_checked": true,
@@ -7111,7 +7086,7 @@
     "unused_variable_warning": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261204T220438Z",
+  "utc": "20261205T013756Z",
   "zero_axiom_theorems": [
     "QuantumUniqueness.almost_quantum_static_law_cannot_separate",
     "QuantumUniqueness.quantum_uniqueness_open_frontier_wall"

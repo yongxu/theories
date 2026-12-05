@@ -31,14 +31,14 @@ recorded in `interconnected-becoming-verification.json`):
    - `widening_boundary_meets_unrestricted_on_connected_whole`: joins `Flow.feeding_unrestricted_of_common`,
      `Flow.within_closure_iff_retains`, and `bounded_whole`.
 
-2. **Coupled Interdependence vs. Decoupled-Ego Machiavellian Model (§2):**
+2. **Extraction with and without partner-dependent renewal (§2):**
    - Both policies carry a stipulated `tomAccurate := true` invariant representing fixed 1st-order
      belief accuracy, with conserved transfer `take = Nat.min s.partnerRes extract`.
-   - `decoupled_machiavellian_firewall_witness`: in the decoupled-ego model (`partnerRes = 0` leaves
+   - `decoupled_extractive_firewall_witness`: in the decoupled-ego model (`partnerRes = 0` leaves
      `egoRes` untouched), stipulated ToM accuracy + eternal ego viability is `ParamIndep` of mutual
      care and refutes entailment (`not_entails`).
-   - `coupled_machiavellian_destroys_own_viability_and_open_future`: once `ego` has positive upkeep
-     (`0 < upkeep`) renewed only while `floor ≤ partnerRes`, the stipulated `machiavellian` extraction
+   - `coupled_extractive_destroys_own_viability_and_open_future`: once `ego` has positive upkeep
+     (`0 < upkeep`) renewed only while `floor ≤ partnerRes`, the stipulated `extractive` extraction
      breaches `partnerRes < floor` (triggering `upkeep` drain on `egoRes`), hitting `partnerRes = 0`
      by `T_p = rPartner` and `egoRes = 0 < floor` by `T_e = rPartner + (rEgo + rPartner * extract)`,
      destroying ego's own `Viability.Kernel` and `OpenFuture` (so an agent constrained to maintain
@@ -69,12 +69,12 @@ recorded in `interconnected-becoming-verification.json`):
    - `reexam_costless_envy_sabotage_backfires_under_interdependence`: even at zero direct self-cost
      (`sabotageSelfCost = 0`), repeated damage to an indispensable renewal peer crashes ego's reserve
      to `0`; non-destructive `complementaryEmulation` preserves both initially viable reserves.
-   - `reexam_paranoia_severs_dance_synchronization`: even at zero intrinsic stress, a frozen
+   - `reexam_closed_channel_severs_dance_synchronization`: even at zero intrinsic stress, a frozen
      closed-channel model facing an alternating partner drains to `0` via mismatch cost, whereas the
      synchronized open-channel model maintains `LivingDance` (illustrating rhythm mismatch when the
      partner's shift is unmodelled/untracked).
-   - `reexam_nonself_preserves_dancer_vs_martyrdom_burnout`: BOTH narrow extraction AND unbounded
-     altruistic transfer (`unboundedMartyrdom`, transferring `gift = min resA burn` to partner without
+   - `reexam_nonself_preserves_dancer_vs_unbounded_transfer_collapse`: BOTH narrow extraction AND unbounded
+     one-way transfer (`unboundedTransfer`, transferring `gift = min resA burn` to partner without
      protecting ego's own floor) collapse BOTH reserves to `0`; `nonselfMutualCare` (matching
      `WithinFeeding.refl`) preserves both initially viable reserves.
 
@@ -256,7 +256,7 @@ theorem widening_boundary_meets_unrestricted_on_connected_whole {F C Pos : Type}
    fun common center => Flow.feeding_unrestricted_of_common common center,
    bounded_whole⟩
 
-/-! ## §2. Pillar 2 — Coupled Interdependence Shatters the Decoupled-Ego Machiavellian Illusion -/
+/-! ## §2. Pillar 2 — Extraction under two renewal rules -/
 
 /-- Two-agent social ecosystem state tracking ego reserve, partner reserve, and 1st-order ToM accuracy. -/
 structure CoupledSocialState where
@@ -264,13 +264,13 @@ structure CoupledSocialState where
   partnerRes : Nat
   tomAccurate : Bool
 
-/-- Two policies that BOTH keep 1st-order ToM accuracy exact (`tomAccurate = true`). -/
+/-- Both policies preserve the accuracy bit. The extractive policy removes reserve from the partner. -/
 inductive SocialPolicy where
   | cooperative
-  | machiavellian
+  | extractive
 
 /-- World coupling mode:
-- `decoupled`: ego survives unchanged even after `partnerRes = 0` (the hidden fiction of isolated egoism);
+- `decoupled`: ego survives unchanged even after `partnerRes = 0` (ego renewal is independent of the partner);
 - `coupled`: ego has positive metabolic upkeep (`upkeep > 0`) that is renewed ONLY while partner
   remains alive above `floor` (`floor ≤ partnerRes`). Once `partnerRes < floor`, ego's feeder dies
   and ego drains by `upkeep` per step. -/
@@ -303,13 +303,13 @@ def socialEcoStep (mode : WorldCoupling) (floor upkeep extract : Nat)
   let take := natMin s.partnerRes extract
   match mode, pol with
   | .decoupled, .cooperative => ⟨s.egoRes, s.partnerRes, true⟩
-  | .decoupled, .machiavellian =>
+  | .decoupled, .extractive =>
     if s.partnerRes = 0 then ⟨s.egoRes, 0, true⟩
     else ⟨s.egoRes + take, s.partnerRes - take, true⟩
   | .coupled, .cooperative =>
     if floor ≤ s.partnerRes then ⟨s.egoRes, s.partnerRes, true⟩
     else ⟨s.egoRes - upkeep, s.partnerRes, true⟩
-  | .coupled, .machiavellian =>
+  | .coupled, .extractive =>
     if floor ≤ s.partnerRes then
       ⟨s.egoRes + take, s.partnerRes - take, true⟩
     else
@@ -337,18 +337,18 @@ def JointCareTarget (mode : WorldCoupling) (floor upkeep extract rEgo rPartner :
     floor ≤ (socialEcoOrbit mode floor upkeep extract pol ⟨rEgo, rPartner, true⟩ t).egoRes ∧
     floor ≤ (socialEcoOrbit mode floor upkeep extract pol ⟨rEgo, rPartner, true⟩ t).partnerRes
 
-/-- **Theorem 2.1 (`decoupled_machiavellian_firewall_witness`):**
-In the **decoupled-ego** world, BOTH `cooperative` and `machiavellian` preserve exact ToM accuracy
-and eternal ego viability, yet `machiavellian` drains `partnerRes` to `0 < floor` by step `rPartner`;
+/-- **Theorem 2.1 (`decoupled_extractive_firewall_witness`):**
+In the **decoupled-ego** world, BOTH `cooperative` and `extractive` preserve exact ToM accuracy
+and eternal ego viability, yet `extractive` drains `partnerRes` to `0 < floor` by step `rPartner`;
 hence `DecoupledToMAndEgoLaw` is `ParamIndep` and never entails `JointCareTarget`. -/
-theorem decoupled_machiavellian_firewall_witness
+theorem decoupled_extractive_firewall_witness
     (floor upkeep extract rEgo rPartner : Nat)
     (hFloorPos : 0 < floor) (hExtractPos : 0 < extract)
     (hEgo : floor ≤ rEgo) (hPartner : floor ≤ rPartner) :
     (∀ pol, DecoupledToMAndEgoLaw floor upkeep extract rEgo rPartner () pol) ∧
     JointCareTarget .decoupled floor upkeep extract rEgo rPartner .cooperative ∧
-    (socialEcoOrbit .decoupled floor upkeep extract .machiavellian ⟨rEgo, rPartner, true⟩ rPartner).partnerRes = 0 ∧
-    ¬ JointCareTarget .decoupled floor upkeep extract rEgo rPartner .machiavellian ∧
+    (socialEcoOrbit .decoupled floor upkeep extract .extractive ⟨rEgo, rPartner, true⟩ rPartner).partnerRes = 0 ∧
+    ¬ JointCareTarget .decoupled floor upkeep extract rEgo rPartner .extractive ∧
     ParamIndep (DecoupledToMAndEgoLaw floor upkeep extract rEgo rPartner) ∧
     ¬ (∀ d pol, DecoupledToMAndEgoLaw floor upkeep extract rEgo rPartner d pol →
         JointCareTarget .decoupled floor upkeep extract rEgo rPartner pol) := by
@@ -363,9 +363,9 @@ theorem decoupled_machiavellian_firewall_witness
           (socialEcoOrbit .decoupled floor upkeep extract .cooperative ⟨rEgo, rPartner, true⟩ k) = _
       rw [ih]; rfl
   have hMachInv : ∀ t,
-      (socialEcoOrbit .decoupled floor upkeep extract .machiavellian ⟨rEgo, rPartner, true⟩ t).tomAccurate = true ∧
-      rEgo ≤ (socialEcoOrbit .decoupled floor upkeep extract .machiavellian ⟨rEgo, rPartner, true⟩ t).egoRes ∧
-      (socialEcoOrbit .decoupled floor upkeep extract .machiavellian ⟨rEgo, rPartner, true⟩ t).partnerRes =
+      (socialEcoOrbit .decoupled floor upkeep extract .extractive ⟨rEgo, rPartner, true⟩ t).tomAccurate = true ∧
+      rEgo ≤ (socialEcoOrbit .decoupled floor upkeep extract .extractive ⟨rEgo, rPartner, true⟩ t).egoRes ∧
+      (socialEcoOrbit .decoupled floor upkeep extract .extractive ⟨rEgo, rPartner, true⟩ t).partnerRes =
         rPartner - t * extract := by
     intro t
     induction t with
@@ -373,10 +373,10 @@ theorem decoupled_machiavellian_firewall_witness
       exact ⟨rfl, Nat.le_refl rEgo, by rw [Nat.zero_mul, Nat.sub_zero]; rfl⟩
     | succ k ih =>
       obtain ⟨_, hEgoLe, hPartEq⟩ := ih
-      let st := socialEcoOrbit .decoupled floor upkeep extract .machiavellian ⟨rEgo, rPartner, true⟩ k
-      show (socialEcoStep .decoupled floor upkeep extract .machiavellian st).tomAccurate = true ∧
-        rEgo ≤ (socialEcoStep .decoupled floor upkeep extract .machiavellian st).egoRes ∧
-        (socialEcoStep .decoupled floor upkeep extract .machiavellian st).partnerRes =
+      let st := socialEcoOrbit .decoupled floor upkeep extract .extractive ⟨rEgo, rPartner, true⟩ k
+      show (socialEcoStep .decoupled floor upkeep extract .extractive st).tomAccurate = true ∧
+        rEgo ≤ (socialEcoStep .decoupled floor upkeep extract .extractive st).egoRes ∧
+        (socialEcoStep .decoupled floor upkeep extract .extractive st).partnerRes =
           rPartner - (k + 1) * extract
       dsimp only [socialEcoStep]
       by_cases hZ : st.partnerRes = 0
@@ -395,20 +395,20 @@ theorem decoupled_machiavellian_firewall_witness
     | cooperative =>
       rw [hCoopOrb t]
       exact ⟨rfl, hEgo⟩
-    | machiavellian =>
+    | extractive =>
       have hm := hMachInv t
       exact ⟨hm.1, Nat.le_trans hEgo hm.2.1⟩
   have hCoopCare : JointCareTarget .decoupled floor upkeep extract rEgo rPartner .cooperative := by
     intro t; rw [hCoopOrb t]; exact ⟨hEgo, hPartner⟩
   have hMachZero :
-      (socialEcoOrbit .decoupled floor upkeep extract .machiavellian ⟨rEgo, rPartner, true⟩ rPartner).partnerRes = 0 := by
+      (socialEcoOrbit .decoupled floor upkeep extract .extractive ⟨rEgo, rPartner, true⟩ rPartner).partnerRes = 0 := by
     rw [(hMachInv rPartner).2.2]
     have hle : rPartner ≤ rPartner * extract := by
       have hm := Nat.mul_le_mul_left rPartner hExtractPos
       rw [Nat.mul_one] at hm
       exact hm
     exact Becoming.sub_eq_zero_of_le hle
-  have hMachNoCare : ¬ JointCareTarget .decoupled floor upkeep extract rEgo rPartner .machiavellian := by
+  have hMachNoCare : ¬ JointCareTarget .decoupled floor upkeep extract rEgo rPartner .extractive := by
     intro hCare
     have hGe := (hCare rPartner).2
     rw [hMachZero] at hGe
@@ -419,30 +419,30 @@ theorem decoupled_machiavellian_firewall_witness
   intro hEnt
   exact EvaluativeIndependence.Independent.not_entails hInd hEnt hMachNoCare (hLawAll .cooperative)
 
-/-- **Theorem 2.2 (`coupled_machiavellian_destroys_own_viability_and_open_future`):**
+/-- **Theorem 2.2 (`coupled_extractive_destroys_own_viability_and_open_future`):**
 Once the decoupled-ego fiction is removed (`mode = .coupled`, `0 < floor`, `0 < extract`, `0 < upkeep`),
-the EXACT SAME 100%-accurate `machiavellian` policy:
+the same stipulated ToM-accurate `extractive` policy:
 1. Still maintains `tomAccurate = true` at every step `t`;
 2. Reaches `partnerRes = 0 < floor` by upper-bound step `T_p = rPartner`;
 3. Once `partnerRes < floor`, loses renewal and reaches **`egoRes = 0 < floor`** by upper-bound
    step `T_e = rPartner + (rEgo + rPartner * extract)` (and keeps both `= 0` at every `T_e + m`);
 4. Destroys BOTH ego's own `Viability.Kernel` AND ego's own `OpenFuture` (`floor ≤ s.egoRes`)! -/
-theorem coupled_machiavellian_destroys_own_viability_and_open_future
+theorem coupled_extractive_destroys_own_viability_and_open_future
     (floor upkeep extract rEgo rPartner : Nat)
     (hFloorPos : 0 < floor) (hUpkeepPos : 0 < upkeep) (hExtractPos : 0 < extract) :
     let s₀ : CoupledSocialState := ⟨rEgo, rPartner, true⟩
     let T_p := rPartner
     let T_e := rPartner + (rEgo + rPartner * extract)
-    (∀ t, (socialEcoOrbit .coupled floor upkeep extract .machiavellian s₀ t).tomAccurate = true) ∧
-    (socialEcoOrbit .coupled floor upkeep extract .machiavellian s₀ T_p).partnerRes = 0 ∧
-    (socialEcoOrbit .coupled floor upkeep extract .machiavellian s₀ T_e).egoRes = 0 ∧
-    ¬ Viability.Kernel (socialEcoProcess .coupled floor upkeep extract .machiavellian)
+    (∀ t, (socialEcoOrbit .coupled floor upkeep extract .extractive s₀ t).tomAccurate = true) ∧
+    (socialEcoOrbit .coupled floor upkeep extract .extractive s₀ T_p).partnerRes = 0 ∧
+    (socialEcoOrbit .coupled floor upkeep extract .extractive s₀ T_e).egoRes = 0 ∧
+    ¬ Viability.Kernel (socialEcoProcess .coupled floor upkeep extract .extractive)
         (fun s => floor ≤ s.egoRes) s₀ ∧
-    ¬ OpenFuture (socialEcoProcess .coupled floor upkeep extract .machiavellian)
+    ¬ OpenFuture (socialEcoProcess .coupled floor upkeep extract .extractive)
         (fun g => g = fun s => floor ≤ s.egoRes) s₀ := by
   dsimp only
   let s₀ : CoupledSocialState := ⟨rEgo, rPartner, true⟩
-  let step := socialEcoStep .coupled floor upkeep extract .machiavellian
+  let step := socialEcoStep .coupled floor upkeep extract .extractive
   have hInv : ∀ t,
       (detOrbit step s₀ t).tomAccurate = true ∧
       (detOrbit step s₀ t).partnerRes = rPartner - t * extract ∧
@@ -570,8 +570,8 @@ theorem coupled_cooperation_preserves_joint_viability_and_open_future
     exact ⟨s₀, Reach.refl _ _, hEgo, hPartner⟩
 
 /-- **Theorem 2.4 (`local_tom_vs_causal_interdependence_duality`):**
-Unified duality theorem collecting `decoupled_machiavellian_firewall_witness`,
-`coupled_machiavellian_destroys_own_viability_and_open_future`,
+Unified duality theorem collecting `decoupled_extractive_firewall_witness`,
+`coupled_extractive_destroys_own_viability_and_open_future`,
 `coupled_cooperation_preserves_joint_viability_and_open_future`, alongside companion upstream
 witnesses from `Becoming.Interdependence.Overshoot` (`Overshoot.closure_whole`,
 `Overshoot.steady_continues`):
@@ -584,9 +584,9 @@ theorem local_tom_vs_causal_interdependence_duality
     (hEgo : floor ≤ rEgo) (hPartner : floor ≤ rPartner) :
     (¬ (∀ d pol, DecoupledToMAndEgoLaw floor upkeep extract rEgo rPartner d pol →
         JointCareTarget .decoupled floor upkeep extract rEgo rPartner pol)) ∧
-    (¬ Viability.Kernel (socialEcoProcess .coupled floor upkeep extract .machiavellian)
+    (¬ Viability.Kernel (socialEcoProcess .coupled floor upkeep extract .extractive)
         (fun s => floor ≤ s.egoRes) ⟨rEgo, rPartner, true⟩ ∧
-     ¬ OpenFuture (socialEcoProcess .coupled floor upkeep extract .machiavellian)
+     ¬ OpenFuture (socialEcoProcess .coupled floor upkeep extract .extractive)
         (fun g => g = fun s => floor ≤ s.egoRes) ⟨rEgo, rPartner, true⟩) ∧
     (Viability.Kernel (socialEcoProcess .coupled floor upkeep extract .cooperative)
         (fun s => floor ≤ s.egoRes ∧ floor ≤ s.partnerRes) ⟨rEgo, rPartner, true⟩ ∧
@@ -594,9 +594,9 @@ theorem local_tom_vs_causal_interdependence_duality
         (fun g => g = fun s => floor ≤ s.egoRes ∧ floor ≤ s.partnerRes) ⟨rEgo, rPartner, true⟩) ∧
     (∀ f g, Overshoot.flow.WithinFeeding Overshoot.web f g) ∧
     (∀ t f, Overshoot.steadyWeb.active t f ∧ Overshoot.steadyWeb.Supported t f) := by
-  have hDec := decoupled_machiavellian_firewall_witness floor upkeep extract rEgo rPartner
+  have hDec := decoupled_extractive_firewall_witness floor upkeep extract rEgo rPartner
     hFloorPos hExtractPos hEgo hPartner
-  have hCoupBad := coupled_machiavellian_destroys_own_viability_and_open_future
+  have hCoupBad := coupled_extractive_destroys_own_viability_and_open_future
     floor upkeep extract rEgo rPartner hFloorPos hUpkeepPos hExtractPos
   have hCoupGood := coupled_cooperation_preserves_joint_viability_and_open_future
     floor upkeep extract rEgo rPartner hEgo hPartner
@@ -1097,13 +1097,13 @@ def syncDanceStep (mismatchCost : Nat) (channelOpen : Bool) (s : SyncDanceState)
     let loss := if s.egoPhase = nextPartner then 0 else mismatchCost
     ⟨s.res - loss, s.egoPhase, nextPartner⟩
 
-/-- **Theorem 4.3 (`reexam_paranoia_severs_dance_synchronization`):**
-Re-examining `EA2` C3/C4 (Paranoia vs. Open Inquiry) inside the living dance:
+/-- **Theorem 4.3 (`reexam_closed_channel_severs_dance_synchronization`):**
+Here inquiry is a Boolean channel controlling whether the ego phase tracks the partner.
 In this frozen-vs-synchronized channel model, even at **zero intrinsic stress**, sealing the inquiry
 channel (`channelOpen = false`) against an alternating partner drains `res` to `0` by step `2 * r₀`
 and destroys BOTH `Viability.Kernel` and `LivingDance`; whereas the synchronized open channel
 (`channelOpen = true`) preserves `Viability.Kernel` and full `LivingDance`. -/
-theorem reexam_paranoia_severs_dance_synchronization
+theorem reexam_closed_channel_severs_dance_synchronization
     (floor mismatchCost r₀ : Nat) (hFloorPos : 0 < floor) (hMisPos : 0 < mismatchCost)
     (hR : floor ≤ r₀) :
     let s₀ : SyncDanceState := ⟨r₀, false, false⟩
@@ -1218,11 +1218,11 @@ theorem reexam_paranoia_severs_dance_synchronization
       · rw [(hOpenOrb t).2]; exact hR
       · rw [(hOpenOrb t).2]
 
-/-- Mutual-feeding care modes contrasting egoism, unbounded self-erasure (martyrdom), and bounded
-non-self care (`无我` preserves ego as a living feeder!). -/
+/-- Three update rules for mutually dependent reserves: extract from the partner, transfer
+without preserving the donor floor, or maintain both initially viable reserves. -/
 inductive CareBoundaryMode where
   | narrowExtraction
-  | unboundedMartyrdom
+  | unboundedTransfer
   | nonselfMutualCare
 
 def careBoundaryStep (floor upkeep burn : Nat) (mode : CareBoundaryMode)
@@ -1231,8 +1231,8 @@ def careBoundaryStep (floor upkeep burn : Nat) (mode : CareBoundaryMode)
   | .narrowExtraction =>
     if floor ≤ s.resB then ⟨s.resA, s.resB - burn⟩
     else ⟨s.resA - upkeep, s.resB - burn⟩
-  | .unboundedMartyrdom =>
-    -- Conserved altruistic transfer: ego actually transfers `gift = natMin s.resA burn` to partner
+  | .unboundedTransfer =>
+    -- Conserved one-way transfer: ego actually transfers `gift = natMin s.resA burn` to partner
     -- while `floor ≤ s.resA`; once ego falls below `floor`, ego's reciprocal feeding ceases and
     -- partner bleeds `upkeep` per step until both hit `0`!
     let gift := natMin s.resA burn
@@ -1242,35 +1242,35 @@ def careBoundaryStep (floor upkeep burn : Nat) (mode : CareBoundaryMode)
     if floor ≤ s.resA ∧ floor ≤ s.resB then ⟨s.resA, s.resB⟩
     else ⟨s.resA - upkeep, s.resB - upkeep⟩
 
-/-- **Theorem 4.4 (`reexam_nonself_preserves_dancer_vs_martyrdom_burnout`):**
-Re-examining `EA1` Compassion vs. Burnout and clarifying `无我` (Non-Self):
+/-- **Theorem 4.4 (`reexam_nonself_preserves_dancer_vs_unbounded_transfer_collapse`):**
+The transfer rule caps each gift by the donor reserve and imposes no donor viability floor.
 In a mutually feeding two-agent web, BOTH boundary failures collapse BOTH agents:
 1. `narrowExtraction` breaches `resB < floor` (triggering `upkeep` drain) and breaks ego's `Viability.Kernel`;
-2. `unboundedMartyrdom` **transfers `gift = natMin resA burn` from ego to partner** while `floor ≤ resA`,
+2. `unboundedTransfer` **transfers `gift = natMin resA burn` from ego to partner** while `floor ≤ resA`,
    yet once `resA < floor` (reaching `0` by `rA`), partner loses reciprocal feeding and drains by `upkeep`,
    with BOTH reserves reaching `0` by upper-bound step `T_mar = rA + (rB + rA * burn)`;
 3. `nonselfMutualCare` (preserving both nodes above `floor`, matching `WithinFeeding.refl`) sustains
    both initially viable reserves eternally (`Viability.Kernel` and `OpenFuture` for the viability goal). -/
-theorem reexam_nonself_preserves_dancer_vs_martyrdom_burnout
+theorem reexam_nonself_preserves_dancer_vs_unbounded_transfer_collapse
     (floor upkeep burn rA rB : Nat)
     (hFloorPos : 0 < floor) (hUpkeepPos : 0 < upkeep) (hBurnPos : 0 < burn)
     (hA : floor ≤ rA) (hB : floor ≤ rB) :
     let s₀ : CoupledEnvyState := ⟨rA, rB⟩
     let T_mar := rA + (rB + rA * burn)
     let pExt := detProcess (careBoundaryStep floor upkeep burn .narrowExtraction)
-    let pMar := detProcess (careBoundaryStep floor upkeep burn .unboundedMartyrdom)
+    let pMar := detProcess (careBoundaryStep floor upkeep burn .unboundedTransfer)
     let pNon := detProcess (careBoundaryStep floor upkeep burn .nonselfMutualCare)
     ¬ Viability.Kernel pExt (fun s => floor ≤ s.resA) s₀ ∧
     ¬ Viability.Kernel pMar (fun s => floor ≤ s.resB) s₀ ∧
-    (detOrbit (careBoundaryStep floor upkeep burn .unboundedMartyrdom) s₀ T_mar).resA = 0 ∧
-    (detOrbit (careBoundaryStep floor upkeep burn .unboundedMartyrdom) s₀ T_mar).resB = 0 ∧
+    (detOrbit (careBoundaryStep floor upkeep burn .unboundedTransfer) s₀ T_mar).resA = 0 ∧
+    (detOrbit (careBoundaryStep floor upkeep burn .unboundedTransfer) s₀ T_mar).resB = 0 ∧
     Viability.Kernel pNon (fun s => floor ≤ s.resA ∧ floor ≤ s.resB) s₀ ∧
     OpenFuture pNon (fun g => g = fun s => floor ≤ s.resA ∧ floor ≤ s.resB) s₀ := by
   dsimp only
   let s₀ : CoupledEnvyState := ⟨rA, rB⟩
   have hExt := reexam_costless_envy_sabotage_backfires_under_interdependence
     floor upkeep burn rA rB hFloorPos hUpkeepPos hBurnPos hA hB
-  let fMar := careBoundaryStep floor upkeep burn .unboundedMartyrdom
+  let fMar := careBoundaryStep floor upkeep burn .unboundedTransfer
   have hMarInv : ∀ t,
       (detOrbit fMar s₀ t).resA = rA - t * burn ∧
       (detOrbit fMar s₀ t).resB ≤ rB + t * burn := by
@@ -1440,7 +1440,7 @@ def OwnLivingDanceLaw (floor drain rA rB rDown : Nat) (_ : Unit) (pol : Downstre
     (fun s => floor ≤ s.resA ∧ floor ≤ s.resB)
     DanceWithDownstreamState.mode allBoolPhases ⟨rA, rB, false, 0, rDown⟩
 
-/-- Normative `生生` target extending viability to the uncoupled downstream party as well. -/
+/-- Downstream reserve viability target: at every step the downstream reserve reaches the supplied floor. -/
 def IncludesDownstreamCare (floor drain rA rB rDown : Nat) (pol : DownstreamPolicy) : Prop :=
   ∀ t, floor ≤ (detOrbit (danceDownstreamStep drain pol) ⟨rA, rB, false, 0, rDown⟩ t).downstreamRes
 
@@ -1745,9 +1745,9 @@ theorem exact_seat_of_shengsheng_boundary_invariance {F Pos : Type}
 /-- **Theorem 5.4 (`interconnected_becoming_complete_picture_master_theorem`):**
 Unified L1 zero-axiom master witness collecting all five pillars:
 1. Non-self boundary relativity & whole collapse on `Overshoot`;
-2. Decoupled Machiavellian firewall vs. coupled interdependence boomeranging (`floor=2, upkeep=1, extract=1, rEgo=3, rPartner=3`);
+2. Extraction preserves ego viability under decoupled renewal and exhausts it under coupled renewal (`floor=2, upkeep=1, extract=1, rEgo=3, rPartner=3`);
 3. Collapse vs. Static Monoculture Stasis vs. Responsive Diverse `LivingDance` 3-way trichotomy;
-4. Re-examination of costless envy, zero-stress sealed paranoia, & conserved-transfer martyrdom vs. non-self mutual care;
+4. Re-examination of costless envy, phase mismatch on a closed inquiry channel, and unbounded transfer versus joint reserve preservation;
 5. Pairwise disjointness of the 3-way causal partition (`IsPersistentFeeder`, `IsRetiredFeeder`,
    `IsNeverFeeder`), Regime 3 downstream Firewall 2 (`not_entails`), orthogonal Firewall 1 epistemic
    humility witness with counterfactual recipient collapse, and the general
@@ -1758,7 +1758,7 @@ theorem interconnected_becoming_complete_picture_master_theorem :
     -- Pillar 2: Decoupled local ToM firewall vs. coupled interdependence collapse & cooperation
     (¬ (∀ d pol, DecoupledToMAndEgoLaw 2 1 1 3 3 d pol →
         JointCareTarget .decoupled 2 1 1 3 3 pol) ∧
-     ¬ Viability.Kernel (socialEcoProcess .coupled 2 1 1 .machiavellian)
+     ¬ Viability.Kernel (socialEcoProcess .coupled 2 1 1 .extractive)
         (fun s => 2 ≤ s.egoRes) ⟨3, 3, true⟩ ∧
      Viability.Kernel (socialEcoProcess .coupled 2 1 1 .cooperative)
         (fun s => 2 ≤ s.egoRes ∧ 2 ≤ s.partnerRes) ⟨3, 3, true⟩) ∧
@@ -1771,14 +1771,14 @@ theorem interconnected_becoming_complete_picture_master_theorem :
       ¬ Viability.Kernel (danceProcess constantTrueEnv 1 .frozenMonoculture) (danceViable 2) ⟨3, 3, false, 0⟩) ∧
      LivingDance (danceProcess alternatingEnv 1 .diverseLivingDance)
         (danceViable 2) DanceState.mode allBoolPhases ⟨3, 3, false, 0⟩) ∧
-    -- Pillar 4: Re-examination of costless envy, zero-stress sealed paranoia, & conserved martyrdom vs. non-self
+    -- Pillar 4: Re-examination of costless envy, closed inquiry, and unbounded one-way transfer
     (¬ Viability.Kernel (detProcess (coupledEnvyStep 2 1 1 .costlessSabotage))
         (fun s => 2 ≤ s.resA) ⟨3, 3⟩ ∧
      ¬ LivingDance (detProcess (syncDanceStep 1 false))
         (fun s => 2 ≤ s.res) SyncDanceState.egoPhase allBoolPhases ⟨3, false, false⟩ ∧
      LivingDance (detProcess (syncDanceStep 1 true))
         (fun s => 2 ≤ s.res) SyncDanceState.egoPhase allBoolPhases ⟨3, false, false⟩ ∧
-     ¬ Viability.Kernel (detProcess (careBoundaryStep 2 1 1 .unboundedMartyrdom))
+     ¬ Viability.Kernel (detProcess (careBoundaryStep 2 1 1 .unboundedTransfer))
         (fun s => 2 ≤ s.resB) ⟨3, 3⟩ ∧
      Viability.Kernel (detProcess (careBoundaryStep 2 1 1 .nonselfMutualCare))
         (fun s => 2 ≤ s.resA ∧ 2 ≤ s.resB) ⟨3, 3⟩) ∧
@@ -1806,9 +1806,9 @@ theorem interconnected_becoming_complete_picture_master_theorem :
     (by decide) (by decide) (by decide) (by decide)
   have hEnvy := reexam_costless_envy_sabotage_backfires_under_interdependence 2 1 1 3 3
     (by decide) (by decide) (by decide) (by decide) (by decide)
-  have hSync := reexam_paranoia_severs_dance_synchronization 2 1 3
+  have hSync := reexam_closed_channel_severs_dance_synchronization 2 1 3
     (by decide) (by decide) (by decide)
-  have hCare := reexam_nonself_preserves_dancer_vs_martyrdom_burnout 2 1 1 3 3
+  have hCare := reexam_nonself_preserves_dancer_vs_unbounded_transfer_collapse 2 1 1 3 3
     (by decide) (by decide) (by decide) (by decide) (by decide)
   have hReg3 := regime3_uncoupled_and_retired_feeder_limit 2 1 3 3 3
     (by decide) (by decide) (by decide) (by decide) (by decide)

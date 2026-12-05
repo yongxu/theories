@@ -62,6 +62,10 @@ ALLOWED_ZERO_AXIOM_PREFIXES = (
     "RelationalRenewal",
     "GenerativeViability",
     "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses",
     "OverlappingBoundaries.Core",
     "OverlappingBoundaries.StoppingConflictCore",
     "SymbolicFlow.Core",
@@ -72,6 +76,9 @@ FORBIDDEN_ZERO_AXIOM_PREFIXES = (
     "Lean",
     "Mathlib",
     "OperationalSpace",
+    "ProbabilityCore",
+    "ObservationalChannels",
+    "RealDynamics",
     "ObservationalFidelity",
     "FreeEnergyReals",
     "ExpectedFreeEnergyReals",
@@ -151,10 +158,17 @@ def module_index(require_all: bool = True) -> dict[str, list[Path]]:
         for mod in SF_MODULES:
             expected = HERE / (mod.replace(".", "/") + ".lean")
             require(expected.is_file(), ("Missing SymbolicFlow module file", mod, str(expected)))
+            # Ignore nested submodules of other packages (e.g. DaoliGrammar.Alignment.SymbolicFlow)
+            # that `core.module_index()` also registers under their bare file stem.
+            root_matches = [
+                p for p in index.get(mod, [])
+                if p == expected or p.parent.parent == LEAN_ROOT
+            ]
             require(
-                index.get(mod) == [expected],
-                ("SymbolicFlow module resolution mismatch", mod, [str(p) for p in index.get(mod, [])]),
+                root_matches == [expected],
+                ("SymbolicFlow module resolution mismatch", mod, [str(p) for p in root_matches]),
             )
+            index[mod] = [expected]
     return index
 
 
@@ -513,7 +527,6 @@ def main() -> None:
             {
                 "checker": digest(helpers["check_symbolic_flow.py"]),
                 "engine": digest(helpers["module_checker.py"]),
-                "check_becoming": digest(helpers["check_becoming.py"]),
                 "scanner": digest(helpers["audit_support.py"]),
                 "core_runner": core.RUNNER,
             },
@@ -629,7 +642,7 @@ def main() -> None:
                     t0 = time.perf_counter()
                     with core.lean_slot(beat):
                         proc = subprocess.run(
-                            command + lean_args,
+                            core.with_lean_threads(command + lean_args),
                             cwd=work,
                             env=env,
                             text=True,

@@ -4,8 +4,8 @@ import OverlappingBoundaries.StoppingConflictDynamics
 import ConstructiveSynthesis.APSSelfGeneration
 import ConstructiveSynthesis.WaldChernoffDetection
 import ConstructiveSynthesis.VilleSupermartingale
-import PassThrough.OperationalDichotomy
-import PassThrough.WaldChernoffBridge
+import RealDynamics.OperationalDichotomy
+import ConstructiveSynthesis.PassThroughWaldBridge
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 
@@ -107,13 +107,13 @@ theorem affective_bistable_trust_hysteresis
     (∃ T_shock : ℕ,
       let x_mid := synergyOrbit S_shock x_init T_shock
       0 < x_mid ∧ x_mid < tippingPoint S_benign ∧
-      Becoming.Viability.Kernel (UniversalKernel.detProcess (synergyStep S_benign))
+      Becoming.Viability.Kernel (OperationalSpace.detProcess (synergyStep S_benign))
         (fun x => 0 < x ∧ x ≤ x_mid) x_mid ∧
       ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → synergyOrbit S_benign x_mid n < ε) ∧
     (∃ T_repair : ℕ,
       let x_mid := synergyOrbit S_benign x_init T_repair
       tippingPoint S_shock < x_mid ∧ x_mid < 1 ∧
-      Becoming.Viability.Kernel (UniversalKernel.detProcess (synergyStep S_shock))
+      Becoming.Viability.Kernel (OperationalSpace.detProcess (synergyStep S_shock))
         (fun x => x_mid ≤ x ∧ x < 1) x_mid ∧
       ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 1 - ε < synergyOrbit S_shock x_mid n) :=
   bistable_hysteresis_basin_kept_after_parameter_return S_benign S_shock hLow hHigh
@@ -339,7 +339,7 @@ theorem affective_recalibration_sharp_dichotomy
     (∀ t : ℕ,
       |appraisalOrbit lam eta (fun n => theta₀ + (n : ℝ) * Δ) theta₀ t -
         (theta₀ + (t : ℝ) * Δ)| ≤ Δ / (eta * (1 - lam))) ∧
-    (let B := OperationalSpace.Models.ClassicalL2.classicalBaseNormSpace Bool
+    (let B := OperationalSpace.SimplexBase.classicalBaseNormSpace Bool
      let idStack := composeResidualStack B []
      let ρ₁ := idStack.applyState (PassThrough.boolDirac true)
      let ρ₀ := idStack.applyState (PassThrough.boolDirac false)

@@ -16,6 +16,7 @@ if __name__ == "__main__":
         retained_dir=HERE / "pairwise-tables-checks",
         scope="For finitely many points of a real vector space, all equal to one under one linear functional and each exposed, every pair of functionals with values between zero and one at the points has a table functional exactly where the points are linearly independent.",
         caller_file=Path(__file__),
-        layer="L0-universal",
-        package="BecomingUniversal",
+        layer="L3-operator",
+        package="BecomingOperator",
+        allow_empty_target=True,
     )

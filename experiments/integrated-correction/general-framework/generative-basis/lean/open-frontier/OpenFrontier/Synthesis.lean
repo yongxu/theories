@@ -5,7 +5,7 @@ import OpenFrontier.NonMarkovRobustness
 import OpenFrontier.BasinSelectionFirewall
 import OpenFrontier.InfiniteDimAndRecovery
 import OpenFrontier.AsymmetricZhige
-import PassThrough.OperationalDichotomy
+import RealDynamics.OperationalDichotomy
 
 /-!
 # Open Frontier Cross-Track Synthesis (`OpenFrontier.Synthesis`)

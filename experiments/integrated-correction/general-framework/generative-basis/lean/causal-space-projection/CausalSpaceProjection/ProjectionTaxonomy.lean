@@ -1,6 +1,6 @@
 import OperationalSpace.Base
-import OperationalSpace.Models.QuantumL3
-import LayerJoins.Dephasing
+import QuantumOperatorLayer.QuantumL3
+import QuantumOperatorLayer.Dephasing
 import CausalFlowPhysics
 import ProjectionAudit
 import Becoming.Kernel.Modal
@@ -171,8 +171,8 @@ theorem stage3_orthogonal_records_classical_interface
     let x := Φ.applyDensity ρ
     let y := Φ.applyDensity σ
     x = pinch.applyDensity ρ ∧ Φ.applyDensity x = x ∧
-    JointEffectCompatible _ (a.pullback (krausOperationalChannel Φ))
-      (b.pullback (krausOperationalChannel Φ)) ∧
+    BinaryEffectCompatible _ (a.pullback (krausPositiveUnitMap Φ))
+      (b.pullback (krausPositiveUnitMap Φ)) ∧
     ∃ B : KrausChannel (Fin (Fintype.card n)) n (n × n),
       partialTraceB_density (B.applyDensity x) = x ∧ partialTraceA_density (B.applyDensity x) = x ∧
       partialTraceB_density (B.applyDensity y) = y ∧ partialTraceA_density (B.applyDensity y) = y := by

@@ -1,6 +1,6 @@
 import Becoming.GrammarReadings
 import Becoming.GrammarTesting
-import Becoming.PredicateIteration
+import Becoming.Kernel.PredicateIteration
 
 /-!
 # The corpus's candidate theorems of the grammar, tested (文法之候选定理，检验)

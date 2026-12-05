@@ -1,33 +1,39 @@
 {
   "status": "passed",
-  "utc": "20261203T225110.833343Z",
+  "utc": "20261204T180738.003611Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "L2-continuous",
   "package": "BecomingMath",
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/finite-prob-krylov-checks/20261203T225110.833343Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/finite-prob-krylov-checks/20261204T180738.003611Z",
   "bridge_module": "FiniteProbKrylov",
   "compile_order": [
+    "ProbabilityCore.FiniteProbKrylov",
     "FiniteProbKrylov"
   ],
   "source_paths": {
+    "ProbabilityCore.FiniteProbKrylov": "probability-core/ProbabilityCore/FiniteProbKrylov.lean",
     "FiniteProbKrylov": "finite-prob-krylov/FiniteProbKrylov.lean"
   },
   "source_sha256": {
-    "FiniteProbKrylov": "b186b2c44be91e202630fa9f86c0a5610ee1b9eca95aad7f9000d755f615e99e"
+    "ProbabilityCore.FiniteProbKrylov": "819dbe7e3924cfa497d5ad81952d63d6b7117cad6ec9f11ebcac85bfd52467a6",
+    "FiniteProbKrylov": "5848fb932ae9606260e5951dcea85a26feceb8f305de8561bc4bad733a85d352"
   },
   "checker_sha256": {
-    "check_finite_prob_krylov.py": "ce481bd4836719fb7d931d9f3ba834838c0a057a6b07b47cc36c48e594595874",
-    "module_checker.py": "17f20b6c49325808e9e93810efa94747c7b1e569fe7941be580e2f7f999f301e",
-    "check_becoming.py": "ce7e06c1c7065923532a46d37e231724d9a6eb0bf31c257d5f8557e0f157bf52",
-    "audit_support.py": "b163c3588a19da7ee0d5debe003f99f07b3c1d608e63f3b1a2b5775e0dbd5f21"
+    "check_finite_prob_krylov.py": "65fb7e5e9ce90fb60e14d9457fdf90cdafb72947e681e2aa962da0c4b25418e0",
+    "module_checker.py": "e172733e025f1f3d80a3ec2a7fc962796b7968f8f99ec0d7f82716d75b3c4ea4",
+    "check_becoming.py": "08509f15ed418c34150a9cd44145e1b68f0e3ddf0d437d7db98dd755987edbf2",
+    "audit_support.py": "4e8775f072580fca12d33c19ab66a71e62f3d39699df33789aa6acee5976e79f"
   },
-  "runner_sha256": "9b22fd6cfbc1ee7dd36b18c94ef8b680ea4482dcbae66d5ec77c87bdea67e83c",
+  "runner_sha256": "6b9ba70fc57d5206de2c4e1f617affccc3197cbdbab004fe4163fdf14ad8bfb5",
   "source_commit": {
-    "main": "ac8a86ad1749d3267b38515c1e1c38b03ffb7af5",
+    "main": "7bfa4bf829f54ad36dfac649dea2a731ec4a0e31",
     "copied": [
+      "FiniteProbKrylov.lean",
+      "ProbabilityCore.FiniteProbKrylov.lean",
       "audit_support.py",
       "check_becoming.py",
+      "check_finite_prob_krylov.py",
       "module_checker.py"
     ]
   },
@@ -37,28 +43,56 @@
     "fresh": false,
     "ran": [
       "version.log",
+      "ProbabilityCore.FiniteProbKrylov.log",
+      "FiniteProbKrylov.log",
       "FiniteProbKrylovAxiomAudit.log",
       "FiniteProbKrylovSignatures.log"
     ],
-    "reused": {
-      "FiniteProbKrylov.log": {
-        "utc": "20261203T224754.525871Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261203T224754.525871Z"
-      }
-    },
+    "reused": {},
     "keys": {
-      "FiniteProbKrylov.log": "b4fc6fd0254eb28454e7b0e0dd7ddc7fb197ce511b3134c47c8eee50c6196ad6",
-      "FiniteProbKrylovAxiomAudit.log": "8d367016c76edd6ed58edd2a942d601df919e78e419911c90dffb6e9d80a99e6",
-      "FiniteProbKrylovSignatures.log": "dbccb832af8c0f918f0ae6cc1f28477860dac62b475005ac7a1ed3cacef40b00"
+      "ProbabilityCore.FiniteProbKrylov.log": "5676772f8030566d15ad226038afad73d8ba87bec6b690a1fffa2c90643b75ad",
+      "FiniteProbKrylov.log": "2cefa763d6461a9182f5de298740c9aa8c63cc746ec84a7df97f48d6d8d22709",
+      "FiniteProbKrylovAxiomAudit.log": "ee48d6edb96d56d71e0b391650843edcf5fc5eb87972ab2aef083dc6c72ab2fc",
+      "FiniteProbKrylovSignatures.log": "c99a0141239b4588186460e599d173f73f1ed6a9d20050d3664e75347dd0303a"
     },
     "seconds": {
-      "version.log": 0.049,
-      "FiniteProbKrylovAxiomAudit.log": 8.216,
-      "FiniteProbKrylovSignatures.log": 3.028
+      "version.log": 0.116,
+      "ProbabilityCore.FiniteProbKrylov.log": 126.249,
+      "FiniteProbKrylov.log": 30.867,
+      "FiniteProbKrylovAxiomAudit.log": 18.687,
+      "FiniteProbKrylovSignatures.log": 109.627
     },
-    "wall_seconds": 11.304
+    "wall_seconds": 285.615
   },
-  "inherited_receipts": {},
+  "inherited_receipts": {
+    "ProbabilityCore.FiniteProbKrylov": [
+      "becoming-reals/becoming-reals-verification.json",
+      "constructive-synthesis/constructive-synthesis-verification.json",
+      "free-energy/expected-free-energy-reals-verification.json",
+      "free-energy/free-energy-reals-verification.json",
+      "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "probabilistic-learning/hedge-verification.json",
+      "probabilistic-learning/posterior-concentration-verification.json",
+      "probabilistic-learning/updates-keep-free-verification.json",
+      "probability-core/probability-core-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
+      "scale-irreducibility/scale-irreducibility-verification.json",
+      "umegaki-dpi/umegaki-dpi-verification.json"
+    ]
+  },
   "not_audited_by_name": {
     "private": [],
     "unnamed_instance_lines": []
@@ -71,320 +105,25 @@
     {
       "module": "FiniteProbKrylov",
       "layer": "L2-continuous",
-      "theorems": 21,
-      "declarations": [
-        {
-          "kind": "structure",
-          "name": "FiniteProb.FinDist"
-        },
-        {
-          "kind": "theorem",
-          "name": "FiniteProb.FinDist.ext"
-        },
-        {
-          "kind": "def",
-          "name": "FiniteProb.diracDist"
-        },
-        {
-          "kind": "def",
-          "name": "FiniteProb.pushforward"
-        },
-        {
-          "kind": "theorem",
-          "name": "FiniteProb.pushforward_comp"
-        },
-        {
-          "kind": "def",
-          "name": "FiniteProb.tvDist"
-        },
-        {
-          "kind": "theorem",
-          "name": "FiniteProb.tvDist_nonneg"
-        },
-        {
-          "kind": "theorem",
-          "name": "FiniteProb.tvDist_self"
-        },
-        {
-          "kind": "theorem",
-          "name": "FiniteProb.tvDist_symm"
-        },
-        {
-          "kind": "theorem",
-          "name": "FiniteProb.tvDist_eq_zero_iff"
-        },
-        {
-          "kind": "theorem",
-          "name": "FiniteProb.tvDist_triangle"
-        },
-        {
-          "kind": "theorem",
-          "name": "FiniteProb.tvDist_pushforward_le"
-        },
-        {
-          "kind": "def",
-          "name": "FiniteProb.massOutside"
-        },
-        {
-          "kind": "theorem",
-          "name": "FiniteProb.massOutside_nonneg"
-        },
-        {
-          "kind": "theorem",
-          "name": "FiniteProb.optimal_query_tv_floor"
-        },
-        {
-          "kind": "theorem",
-          "name": "FiniteProb.empty_source_infeasible"
-        },
-        {
-          "kind": "def",
-          "name": "FiniteKrylov.stepOp"
-        },
-        {
-          "kind": "def",
-          "name": "FiniteKrylov.stepLinearMap"
-        },
-        {
-          "kind": "def",
-          "name": "FiniteKrylov.wordVec"
-        },
-        {
-          "kind": "def",
-          "name": "FiniteKrylov.survVec"
-        },
-        {
-          "kind": "def",
-          "name": "FiniteKrylov.krylovSub"
-        },
-        {
-          "kind": "theorem",
-          "name": "FiniteKrylov.krylovSub_mono"
-        },
-        {
-          "kind": "theorem",
-          "name": "FiniteKrylov.stepLinearMap_mem_krylovSub_succ"
-        },
-        {
-          "kind": "theorem",
-          "name": "FiniteKrylov.krylovSub_step_eq_of_eq"
-        },
-        {
-          "kind": "theorem",
-          "name": "FiniteKrylov.krylovSub_stabilizes_from"
-        },
-        {
-          "kind": "theorem",
-          "name": "FiniteKrylov.krylovSub_stabilizes_before_rank"
-        },
-        {
-          "kind": "theorem",
-          "name": "FiniteKrylov.krylovSub_stabilizes_before_card"
-        },
-        {
-          "kind": "theorem",
-          "name": "FiniteKrylov.wordVec_mem_krylovSub_pred"
-        },
-        {
-          "kind": "def",
-          "name": "FiniteKrylov.FiberLumpable"
-        },
-        {
-          "kind": "def",
-          "name": "FiniteKrylov.pullbackLinear"
-        },
-        {
-          "kind": "theorem",
-          "name": "FiniteKrylov.mem_range_pullbackLinear_iff"
-        },
-        {
-          "kind": "theorem",
-          "name": "FiniteKrylov.survival_indistinguishable_iff_le_obs_pred"
-        },
-        {
-          "kind": "theorem",
-          "name": "FiniteKrylov.lumpable_obs_horizon_one_witness"
-        }
-      ],
-      "axiom_dependencies": {
-        "FiniteProb.FinDist": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteProb.FinDist.ext": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteProb.diracDist": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteProb.pushforward": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteProb.pushforward_comp": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteProb.tvDist": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteProb.tvDist_nonneg": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteProb.tvDist_self": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteProb.tvDist_symm": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteProb.tvDist_eq_zero_iff": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteProb.tvDist_triangle": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteProb.tvDist_pushforward_le": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteProb.massOutside": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteProb.massOutside_nonneg": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteProb.optimal_query_tv_floor": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteProb.empty_source_infeasible": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteKrylov.stepOp": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteKrylov.stepLinearMap": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteKrylov.wordVec": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteKrylov.survVec": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteKrylov.krylovSub": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteKrylov.krylovSub_mono": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteKrylov.stepLinearMap_mem_krylovSub_succ": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteKrylov.krylovSub_step_eq_of_eq": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteKrylov.krylovSub_stabilizes_from": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteKrylov.krylovSub_stabilizes_before_rank": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteKrylov.krylovSub_stabilizes_before_card": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteKrylov.wordVec_mem_krylovSub_pred": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteKrylov.FiberLumpable": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteKrylov.pullbackLinear": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteKrylov.mem_range_pullbackLinear_iff": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteKrylov.survival_indistinguishable_iff_le_obs_pred": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "FiniteKrylov.lumpable_obs_horizon_one_witness": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "theorems": 0,
+      "declarations": [],
+      "axiom_dependencies": {},
       "kernel_checked": true
     }
   ],
   "artifact_sha256": {
+    "FiniteProbKrylov.lean": "5848fb932ae9606260e5951dcea85a26feceb8f305de8561bc4bad733a85d352",
     "FiniteProbKrylov.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "FiniteProbKrylovAxiomAudit.lean": "17547d0b04eda696530461690e5f5293b05521437deda1cf1e9357a76e8b932e",
-    "FiniteProbKrylovAxiomAudit.log": "53415dffb8286e70859a59a290f3cd0ce8bbb36deb5e92c8217fcc77856b0323",
-    "FiniteProbKrylovSignatures.lean": "3a6112039229ee32c0f45ad99ddacee8a3997e22d2e0498c126093b0a39a8948",
-    "FiniteProbKrylovSignatures.log": "603e3fc3b5127f94fbf5c9e97c8359dbd90edbf7a6308c0e9a30e0e1f316a2db",
-    "audit_support.py": "b163c3588a19da7ee0d5debe003f99f07b3c1d608e63f3b1a2b5775e0dbd5f21",
-    "check_becoming.py": "ce7e06c1c7065923532a46d37e231724d9a6eb0bf31c257d5f8557e0f157bf52",
-    "module_checker.py": "17f20b6c49325808e9e93810efa94747c7b1e569fe7941be580e2f7f999f301e",
+    "FiniteProbKrylovAxiomAudit.lean": "bd2af89cf67618f856072caef5749116876d8aa4b9cbc877545b81b2e66be9ed",
+    "FiniteProbKrylovAxiomAudit.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "FiniteProbKrylovSignatures.lean": "bd2af89cf67618f856072caef5749116876d8aa4b9cbc877545b81b2e66be9ed",
+    "FiniteProbKrylovSignatures.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ProbabilityCore.FiniteProbKrylov.lean": "819dbe7e3924cfa497d5ad81952d63d6b7117cad6ec9f11ebcac85bfd52467a6",
+    "ProbabilityCore.FiniteProbKrylov.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "audit_support.py": "4e8775f072580fca12d33c19ab66a71e62f3d39699df33789aa6acee5976e79f",
+    "check_becoming.py": "08509f15ed418c34150a9cd44145e1b68f0e3ddf0d437d7db98dd755987edbf2",
+    "check_finite_prob_krylov.py": "65fb7e5e9ce90fb60e14d9457fdf90cdafb72947e681e2aa962da0c4b25418e0",
+    "module_checker.py": "e172733e025f1f3d80a3ec2a7fc962796b7968f8f99ec0d7f82716d75b3c4ea4",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

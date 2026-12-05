@@ -1,6 +1,8 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Real.Archimedean
 import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -129,16 +131,16 @@ def RelDissipative.toProcess {X : Type u} {U : Type v} {Y : Type w}
     (C : RelDissipative X U Y) (Allowed : X → U → Prop) : Generative.Process X U :=
   ⟨fun x u x' => Allowed x u ∧ C.step x u x'⟩
 
-/-- A Willems component as a kernel component: the signed supply rate is the kernel's `draw`, and
-the kernel's `supply` is zero. Kernel neutrality `draw ≤ supply` is then `supplyRate ≤ 0`. -/
+/-- A Willems component as a kernel component: the signed supply rate is the kernel's `inRate`, and
+the kernel's `outRate` is zero. Kernel neutrality `inRate ≤ outRate` is then `supplyRate ≤ 0`. -/
 noncomputable def RelDissipative.toKernel {X : Type u} {U : Type v} {Y : Type w}
     (C : RelDissipative X U Y) :
     Becoming.Kernel.DissipativeOpen.DiscreteDissipative ℝ realScale X U Y where
   step := C.step
   out := C.out
   storage := C.storage
-  draw := C.supplyRate
-  supply := fun _ _ => 0
+  inRate := C.supplyRate
+  outRate := fun _ _ => 0
   dissipative := fun x u x' h => by
     have hd := C.dissipative x u x' h
     show C.storage x' + 0 ≤ C.storage x + C.supplyRate u (C.out x u)
@@ -835,5 +837,142 @@ theorem reserve_headroom_certifies_kernel {Allowed : Nat → Nat × Nat → Prop
   exact ⟨reserveComponent.sublevel_to_viability_certificate (-(floor : ℝ)) hSupply hGuard,
     reserveComponent.sublevel_certifies_kernel (-(floor : ℝ)) hSupply hGuard
       ((reserve_sublevel_iff_floor res floor).mpr hFloor)⟩
+
+/-! ## 5. General `n`-Node M-Matrix Small-Gain Theorem & Linear Exponential Convergence -/
+
+/-- **General `n`-Node M-Matrix Small-Gain Supply Bound (`nNode_mMatrix_supply_le`):**
+Given any finite index set `[Fintype ι]`, nonnegative energy readouts `φ i ≥ 0`, nonnegative
+weights `v i ≥ 0`, and a nonnegative coupling gain matrix `G : ι → ι → ℝ` obeying the column-wise
+M-matrix / Perron–Frobenius contraction margin `∀ j, ∑ i, v i * G i j ≤ (1 - δ) * v j`, the
+weighted aggregate dissipation supply satisfies
+`∑ i, v i * ((∑ j, G i j * φ j) - φ i) ≤ -δ * ∑ j, v j * φ j`. -/
+theorem nNode_mMatrix_supply_le {ι : Type q} [Fintype ι]
+    (G : ι → ι → ℝ) (v φ : ι → ℝ) (δ : ℝ)
+    (hφ : ∀ j, 0 ≤ φ j)
+    (hCol : ∀ j, ∑ i : ι, v i * G i j ≤ (1 - δ) * v j) :
+    ∑ i : ι, v i * ((∑ j : ι, G i j * φ j) - φ i) ≤ -δ * ∑ j : ι, v j * φ j := by
+  have hReorg :
+      ∑ i : ι, v i * ((∑ j : ι, G i j * φ j) - φ i) =
+        ∑ j : ι, ((∑ i : ι, v i * G i j) - v j) * φ j := by
+    calc ∑ i : ι, v i * ((∑ j : ι, G i j * φ j) - φ i)
+        = (∑ i : ι, v i * ∑ j : ι, G i j * φ j) - ∑ i : ι, v i * φ i := by
+          simp only [mul_sub, Finset.sum_sub_distrib]
+      _ = (∑ i : ι, ∑ j : ι, (v i * G i j) * φ j) - ∑ j : ι, v j * φ j := by
+          congr 1
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [Finset.mul_sum]
+          exact Finset.sum_congr rfl fun j _ => by ring
+      _ = (∑ j : ι, ∑ i : ι, (v i * G i j) * φ j) - ∑ j : ι, v j * φ j := by
+          rw [Finset.sum_comm]
+      _ = (∑ j : ι, (∑ i : ι, v i * G i j) * φ j) - ∑ j : ι, v j * φ j := by
+          congr 1
+          exact Finset.sum_congr rfl fun j _ => (Finset.sum_mul _ _ _).symm
+      _ = ∑ j : ι, ((∑ i : ι, v i * G i j) - v j) * φ j := by
+          rw [← Finset.sum_sub_distrib]
+          exact Finset.sum_congr rfl fun j _ => by ring
+  rw [hReorg, Finset.mul_sum]
+  refine Finset.sum_le_sum fun j _ => ?_
+  have hDiff : (∑ i : ι, v i * G i j) - v j ≤ -δ * v j := by
+    have hc := hCol j
+    linarith
+  have hMul := mul_le_mul_of_nonneg_right hDiff (hφ j)
+  linarith
+
+/-- **General `n`-Node M-Matrix Small-Gain Cyclic Network (`nNodeSmallGainNetwork`):**
+Constructs a `CyclicNetwork ι` directly from any finite family of `RelDissipative` components
+coupled through a gain matrix `G : ι → ι → ℝ` and Lyapunov weight vector `v : ι → ℝ` satisfying
+`vᵀ (I - G) ≥ 0` (`∀ j, ∑ i, v i * G i j ≤ v j`), generalizing the 2-node `Bool` small-gain
+theorem to arbitrary finite cyclic networks without upward imports. -/
+noncomputable def nNodeSmallGainNetwork {ι : Type q} [Fintype ι]
+    {X : ι → Type u} {U : ι → Type v} {Y : ι → Type w}
+    (comp : ∀ i, RelDissipative (X i) (U i) (Y i))
+    (Allowed : (∀ i, X i) → (∀ i, U i) → Prop)
+    (φ : ∀ i, Y i → ℝ) (hφ : ∀ i y, 0 ≤ φ i y)
+    (G : ι → ι → ℝ) (v : ι → ℝ) (hv : ∀ i, 0 ≤ v i)
+    (hCol : ∀ j, ∑ i : ι, v i * G i j ≤ v j)
+    (hSup : ∀ x u, Allowed x u → ∀ i,
+      (comp i).supplyRate (u i) ((comp i).out (x i) (u i)) ≤
+        (∑ j : ι, G i j * φ j ((comp j).out (x j) (u j))) -
+          φ i ((comp i).out (x i) (u i))) :
+    CyclicNetwork ι where
+  X := X
+  U := U
+  Y := Y
+  comp := comp
+  Allowed := Allowed
+  weight := v
+  weight_nonneg := hv
+  neutral_supply := fun x u hAllow => by
+    have hBound :
+        ∑ i : ι, v i * (comp i).supplyRate (u i) ((comp i).out (x i) (u i)) ≤
+          ∑ i : ι, v i * ((∑ j : ι, G i j * φ j ((comp j).out (x j) (u j))) -
+            φ i ((comp i).out (x i) (u i))) :=
+      Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (hSup x u hAllow i) (hv i)
+    have hZero := nNode_mMatrix_supply_le G v (fun j => φ j ((comp j).out (x j) (u j))) 0
+      (fun j => hφ j _)
+      (fun j => by simpa using hCol j)
+    simpa using le_trans hBound hZero
+
+/-- **General `n`-Node M-Matrix Small-Gain Eternal Viability Kernel
+(`nNode_small_gain_certifies_kernel`):**
+Under the M-matrix small-gain condition `∀ j, ∑ i, v i * G i j ≤ v j` (`v ≥ 0`), any sound
+weighted storage sublevel `∑ i, v i * Vᵢ(xᵢ) ≤ R` certifies eternal `Becoming.Viability.Kernel`
+for the coupled `n`-node cyclic network. -/
+theorem nNode_small_gain_certifies_kernel {ι : Type q} [Fintype ι]
+    {X : ι → Type u} {U : ι → Type v} {Y : ι → Type w}
+    (comp : ∀ i, RelDissipative (X i) (U i) (Y i))
+    (Allowed : (∀ i, X i) → (∀ i, U i) → Prop)
+    (φ : ∀ i, Y i → ℝ) (hφ : ∀ i y, 0 ≤ φ i y)
+    (G : ι → ι → ℝ) (v : ι → ℝ) (hv : ∀ i, 0 ≤ v i)
+    (hCol : ∀ j, ∑ i : ι, v i * G i j ≤ v j)
+    (hSup : ∀ x u, Allowed x u → ∀ i,
+      (comp i).supplyRate (u i) ((comp i).out (x i) (u i)) ≤
+        (∑ j : ι, G i j * φ j ((comp j).out (x j) (u j))) -
+          φ i ((comp i).out (x i) (u i)))
+    (R : ℝ) {guard : (∀ i, X i) → Prop}
+    (hGuard : ∀ x, (∑ i : ι, v i * (comp i).storage (x i)) ≤ R → guard x)
+    {x : ∀ i, X i} (hx : (∑ i : ι, v i * (comp i).storage (x i)) ≤ R) :
+    Becoming.Viability.Kernel
+      (nNodeSmallGainNetwork comp Allowed φ hφ G v hv hCol hSup).networkProcess guard x :=
+  (nNodeSmallGainNetwork comp Allowed φ hφ G v hv hCol hSup).sublevel_certifies_kernel R hGuard hx
+
+/-- **Linear Dissipative Exponential Convergence (`RelDissipative.storage_exp_decay_run`):**
+Whenever every allowed step of a `RelDissipative` component has linear dissipation
+`supplyRate u (out x u) ≤ -γ * storage x` with `0 ≤ γ ≤ 1`, storage decays exponentially along
+every `Becoming.Run`: `storage (r.state n) ≤ (1 - γ) ^ n * storage (r.state 0)`. -/
+theorem RelDissipative.storage_exp_decay_run {X : Type u} {U : Type v} {Y : Type w}
+    (C : RelDissipative X U Y) {Allowed : X → U → Prop} {γ : ℝ}
+    (hγ1 : γ ≤ 1)
+    (hDecay : ∀ x u, Allowed x u → C.supplyRate u (C.out x u) ≤ -γ * C.storage x)
+    (r : Becoming.Run (C.toProcess Allowed)) :
+    ∀ n : Nat, C.storage (r.state n) ≤ (1 - γ) ^ n * C.storage (r.state 0)
+  | 0 => by simp
+  | n + 1 => by
+    have ih := C.storage_exp_decay_run hγ1 hDecay r n
+    have hstep := C.dissipative (r.state n) (r.act n) (r.state (n + 1)) (r.step n).2
+    have hdec := hDecay (r.state n) (r.act n) (r.step n).1
+    have h1 : C.storage (r.state (n + 1)) ≤ (1 - γ) * C.storage (r.state n) := by linarith
+    have hnn : 0 ≤ 1 - γ := sub_nonneg.mpr hγ1
+    calc C.storage (r.state (n + 1))
+        ≤ (1 - γ) * C.storage (r.state n) := h1
+      _ ≤ (1 - γ) * ((1 - γ) ^ n * C.storage (r.state 0)) :=
+          mul_le_mul_of_nonneg_left ih hnn
+      _ = (1 - γ) ^ (n + 1) * C.storage (r.state 0) := by
+          rw [pow_succ']
+          ring
+
+/-- **Exponential Convergence for `n`-Node Cyclic Networks (`CyclicNetwork.totalStorage_exp_decay_run`):**
+When an `n`-node `CyclicNetwork` has strict linear dissipation margin
+`∑ i, weight i * supplyRateᵢ ≤ -γ * totalStorage` (`γ ≤ 1`), aggregate storage decays at rate
+`(1 - γ) ^ n` along every network run. -/
+theorem CyclicNetwork.totalStorage_exp_decay_run {ι : Type q} [Fintype ι]
+    (N : CyclicNetwork ι) {γ : ℝ} (hγ1 : γ ≤ 1)
+    (hDecay : ∀ x u, N.Allowed x u →
+      ∑ i : ι, N.weight i * (N.comp i).supplyRate (u i) ((N.comp i).out (x i) (u i)) ≤
+        -γ * N.totalStorage x)
+    (r : Becoming.Run N.networkProcess) (n : Nat) :
+    N.totalStorage (r.state n) ≤ (1 - γ) ^ n * N.totalStorage (r.state 0) :=
+  N.toRelDissipative.storage_exp_decay_run (Allowed := N.Allowed) hγ1 hDecay
+    ⟨r.state, r.act, fun k => ⟨(r.step k).1, r.step k⟩⟩ n
 
 end OperationalSpace.Willems

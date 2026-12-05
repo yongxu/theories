@@ -292,7 +292,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "14118817befdb54c88bba2dadc13459430019654a29af76c336d328ccbcfdc66",
+      "sha256": "a07c54114328aa71e799987ddc65af080d175717c0aba32b33ccf29a387b599d",
       "declarations": [
         "Becoming.WhatLasts.FeedsBefore",
         "Becoming.WhatLasts.LoopInTime",
@@ -339,7 +339,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean",
       "role": "proof",
-      "sha256": "3c5088d5c3868c128700b86fd4cc6aa3364094b12a65c342d5e43db34a53b479",
+      "sha256": "956768a45b271f4c9f094387285870b5a36177c4a3ab95d9ad736bef5b99af23",
       "declarations": [
         "Becoming.FiniteCycles.PredecessorsWithin",
         "Becoming.FiniteCycles.trace_back",
@@ -350,7 +350,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     }
   ],

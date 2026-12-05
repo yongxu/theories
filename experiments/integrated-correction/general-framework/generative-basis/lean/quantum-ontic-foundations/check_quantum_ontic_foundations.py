@@ -67,24 +67,10 @@ MANDATORY_TAMPERS = frozenset('''lexical_injection forbidden_imports source_hygi
     qubit_projective_nonborn_wall collapse_pointer_only_blindness_wall
     collapse_undetectability_window_wall evaluative_independence_wall'''.split())
 FROZEN_LEAN = (
-    'becoming/Becoming.lean', 'becoming/Becoming/Kernel',
-    'becoming/Becoming/Context.lean', 'becoming/Becoming/Gluing.lean',
-    'becoming/Becoming/LinearGluing.lean', 'becoming/Becoming/Quantum.lean',
-    'becoming/Becoming/PremiseRecognition.lean',
-    'operational-space/OperationalSpace.lean', 'operational-space/OperationalSpace',
-    'umegaki-dpi/UmegakiDPI.lean', 'umegaki-dpi/UmegakiDPI',
-    'quantum-operator-layer/QuantumOperatorLayer.lean', 'quantum-operator-layer/QuantumOperatorLayer',
-    'quantum-multi-body/QuantumMultiBody.lean', 'quantum-multi-body/QuantumMultiBody',
-    'layer-joins/LayerJoins.lean', 'layer-joins/LayerJoins',
-    'causal-flow-physics/CausalFlowPhysics.lean', 'causal-flow-physics/CausalFlowPhysics',
-    'causal-space-projection/CausalSpaceProjection.lean', 'causal-space-projection/CausalSpaceProjection',
-    'inevitable-laws/InevitableLaws.lean', 'inevitable-laws/InevitableLaws',
-    'frontier-b/FrontierB.lean', 'frontier-b/FrontierB',
-    'projection-audit/ProjectionAudit.lean', 'projection-audit/ProjectionAudit',
-    'lakefile.toml', 'periphery-manifest.json', 'lean-architecture.json',
+    'GenerativeCore.lean',
 )
 FROZEN_REPO = (
-    '_process/FOUNDATION-FREEZE-v1.json', 'papers/CATALOG.json', 'papers/README.md',
+    'papers/CATALOG.json', 'papers/README.md',
 )
 ZERO_AXIOM_EXPECTED = frozenset({
     PACKAGE + '.magicSquare_linearGluing_not_glues',

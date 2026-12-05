@@ -2,6 +2,7 @@ import Becoming.ReachableRanges
 import Becoming.Mechanism
 import Becoming.Gated
 import Becoming.Junctures
+import Becoming.GrammarMapWitnesses
 
 /-!
 # Where the possible grows

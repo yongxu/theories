@@ -72,8 +72,8 @@ theorem catalytic_block_return {V : Type u} {M : DissipativeOpen.OrderedScale V}
     (D : DiscreteDissipative V M X U Y) (hI : DissipativeOpen.Interchange M)
     (hCancel : RightCancellative M) {P : Process X U} (s d : U → V)
     (hStep : ∀ x u x', P.step x u x' → D.step x u x')
-    (hs : ∀ x u x', P.step x u x' → M.le (s u) (D.supply u (D.out x u)))
-    (hd : ∀ x u x', P.step x u x' → M.le (D.draw u (D.out x u)) (d u))
+    (hs : ∀ x u x', P.step x u x' → M.le (s u) (D.outRate u (D.out x u)))
+    (hd : ∀ x u x', P.step x u x' → M.le (D.inRate u (D.out x u)) (d u))
     {x x' : X} {us : List U} (hTr : Trace P x us x')
     (hReturn : M.le (M.sum us d) (M.sum us s)) :
     M.le (D.storage x') (D.storage x) :=
@@ -90,8 +90,8 @@ theorem catalytic_block_excursion {V : Type u} {M : DissipativeOpen.OrderedScale
     (D : DiscreteDissipative V M X U Y) (hI : DissipativeOpen.Interchange M)
     (hCancel : RightCancellative M) {P : Process X U} (s d : U → V)
     (hStep : ∀ x u x', P.step x u x' → D.step x u x')
-    (hs : ∀ x u x', P.step x u x' → M.le (s u) (D.supply u (D.out x u)))
-    (hd : ∀ x u x', P.step x u x' → M.le (D.draw u (D.out x u)) (d u))
+    (hs : ∀ x u x', P.step x u x' → M.le (s u) (D.outRate u (D.out x u)))
+    (hd : ∀ x u x', P.step x u x' → M.le (D.inRate u (D.out x u)) (d u))
     {B : V} {x u : X} {us : List U} (hTr : Trace P x us u)
     (hBorrow : M.le (M.sum us d) (M.add B (M.sum us s))) :
     M.le (D.storage u) (M.add (D.storage x) B) :=
@@ -128,8 +128,8 @@ theorem catalyticBlockSet_closed {V : Type u} {M : DissipativeOpen.OrderedScale 
     {Epoch : Nat → X → Prop}
     (hEpochStep : ∀ t x u x', Epoch t x → (D.toProcess Allowed).step x u x' → Epoch (t + 1) x')
     (s d : U → V)
-    (hs : ∀ x u x', (D.toProcess Allowed).step x u x' → M.le (s u) (D.supply u (D.out x u)))
-    (hd : ∀ x u x', (D.toProcess Allowed).step x u x' → M.le (D.draw u (D.out x u)) (d u))
+    (hs : ∀ x u x', (D.toProcess Allowed).step x u x' → M.le (s u) (D.outRate u (D.out x u)))
+    (hd : ∀ x u x', (D.toProcess Allowed).step x u x' → M.le (D.inRate u (D.out x u)) (d u))
     (R : V)
     (hReturn : ∀ k x₀ w x', Epoch (σ k) x₀ → w.length = σ (k + 1) - σ k →
       Trace (D.toProcess Allowed) x₀ w x' → M.le (M.sum w d) (M.sum w s)) :
@@ -165,8 +165,8 @@ theorem catalytic_block_gfp_viability {V : Type u} {M : DissipativeOpen.OrderedS
     {Epoch : Nat → X → Prop}
     (hEpochStep : ∀ t x u x', Epoch t x → (D.toProcess Allowed).step x u x' → Epoch (t + 1) x')
     (s d : U → V)
-    (hs : ∀ x u x', (D.toProcess Allowed).step x u x' → M.le (s u) (D.supply u (D.out x u)))
-    (hd : ∀ x u x', (D.toProcess Allowed).step x u x' → M.le (D.draw u (D.out x u)) (d u))
+    (hs : ∀ x u x', (D.toProcess Allowed).step x u x' → M.le (s u) (D.outRate u (D.out x u)))
+    (hd : ∀ x u x', (D.toProcess Allowed).step x u x' → M.le (D.inRate u (D.out x u)) (d u))
     (R B : V)
     (hReturn : ∀ k x₀ w x', Epoch (σ k) x₀ → w.length = σ (k + 1) - σ k →
       Trace (D.toProcess Allowed) x₀ w x' → M.le (M.sum w d) (M.sum w s))
@@ -207,9 +207,9 @@ theorem network_catalytic_block_gfp_viability {V : Type u} {M : DissipativeOpen.
       ((N.pooled hI).toProcess Allowed).step x u x' → Epoch (t + 1) x')
     (s d : U → V)
     (hs : ∀ x u x', ((N.pooled hI).toProcess Allowed).step x u x' →
-      M.le (s u) ((N.pooled hI).supply u ((N.pooled hI).out x u)))
+      M.le (s u) ((N.pooled hI).outRate u ((N.pooled hI).out x u)))
     (hd : ∀ x u x', ((N.pooled hI).toProcess Allowed).step x u x' →
-      M.le ((N.pooled hI).draw u ((N.pooled hI).out x u)) (d u))
+      M.le ((N.pooled hI).inRate u ((N.pooled hI).out x u)) (d u))
     (R B : V)
     (hReturn : ∀ k x₀ w x', Epoch (σ k) x₀ → w.length = σ (k + 1) - σ k →
       Trace ((N.pooled hI).toProcess Allowed) x₀ w x' → M.le (M.sum w d) (M.sum w s))
@@ -251,8 +251,8 @@ def catalytic_block_to_laxSim {X : Type v} {U : Type w} {Y : Type z}
     (Epoch : Nat → X → Prop)
     (hEpochStep : ∀ t x u x', Epoch t x → (D.toProcess Allowed).step x u x' → Epoch (t + 1) x')
     (s d : U → Nat)
-    (hs : ∀ x u x', (D.toProcess Allowed).step x u x' → s u ≤ D.supply u (D.out x u))
-    (hd : ∀ x u x', (D.toProcess Allowed).step x u x' → D.draw u (D.out x u) ≤ d u)
+    (hs : ∀ x u x', (D.toProcess Allowed).step x u x' → s u ≤ D.outRate u (D.out x u))
+    (hd : ∀ x u x', (D.toProcess Allowed).step x u x' → D.inRate u (D.out x u) ≤ d u)
     (B : Nat)
     (hReturn : ∀ k x₀ w x', Epoch (σ k) x₀ → w.length = σ (k + 1) - σ k →
       Trace (D.toProcess Allowed) x₀ w x' →
@@ -303,8 +303,8 @@ theorem catalytic_block_lax_kernel {X : Type v} {U : Type w} {Y : Type z}
     (Epoch : Nat → X → Prop)
     (hEpochStep : ∀ t x u x', Epoch t x → (D.toProcess Allowed).step x u x' → Epoch (t + 1) x')
     (s d : U → Nat)
-    (hs : ∀ x u x', (D.toProcess Allowed).step x u x' → s u ≤ D.supply u (D.out x u))
-    (hd : ∀ x u x', (D.toProcess Allowed).step x u x' → D.draw u (D.out x u) ≤ d u)
+    (hs : ∀ x u x', (D.toProcess Allowed).step x u x' → s u ≤ D.outRate u (D.out x u))
+    (hd : ∀ x u x', (D.toProcess Allowed).step x u x' → D.inRate u (D.out x u) ≤ d u)
     (R B : Nat)
     (hReturn : ∀ k x₀ w x', Epoch (σ k) x₀ → w.length = σ (k + 1) - σ k →
       Trace (D.toProcess Allowed) x₀ w x' →
@@ -338,8 +338,8 @@ def catBuf (B : Nat) :
     | true => x'.1 + B = x.1 ∧ x'.2 = false
   out x _ := x.1
   storage x := x.1
-  draw u _ := match u with | false => B | true => 0
-  supply u _ := match u with | false => 0 | true => B
+  inRate u _ := match u with | false => B | true => 0
+  outRate u _ := match u with | false => 0 | true => B
   dissipative x u _ hStep := match u, hStep with
     | false, ⟨hLvl, _⟩ => Nat.le_of_eq (hLvl ▸ Nat.add_zero (x.1 + B))
     | true, ⟨hLvl, _⟩ => Nat.le_of_eq (hLvl.trans (Nat.add_zero x.1).symm)
@@ -421,8 +421,8 @@ theorem catEpoch_step (B : Nat) :
 theorem catBuf_block_return (B : Nat) :
     ∀ k x₀ w x', catEpoch (strideTwo k) x₀ → w.length = strideTwo (k + 1) - strideTwo k →
       Trace ((catBuf B).toProcess catAllowed) x₀ w x' →
-      DissipativeOpen.natOrderedScale.sum w (fun u => (catBuf B).draw u 0) ≤
-        DissipativeOpen.natOrderedScale.sum w (fun u => (catBuf B).supply u 0) :=
+      DissipativeOpen.natOrderedScale.sum w (fun u => (catBuf B).inRate u 0) ≤
+        DissipativeOpen.natOrderedScale.sum w (fun u => (catBuf B).outRate u 0) :=
   fun k x₀ w x' hEp hLen hTr => by
     have hMod0 : strideTwo k % 2 = 0 := two_mul_mod2 k
     have hPh0 : x₀.2 = false := match hEp with
@@ -453,8 +453,8 @@ theorem catBuf_block_return (B : Nat) :
 theorem catBuf_block_borrow (B : Nat) :
     ∀ k x₀ w u, catEpoch (strideTwo k) x₀ → w.length < strideTwo (k + 1) - strideTwo k →
       Trace ((catBuf B).toProcess catAllowed) x₀ w u →
-      DissipativeOpen.natOrderedScale.sum w (fun a => (catBuf B).draw a 0) ≤
-        B + DissipativeOpen.natOrderedScale.sum w (fun a => (catBuf B).supply a 0) :=
+      DissipativeOpen.natOrderedScale.sum w (fun a => (catBuf B).inRate a 0) ≤
+        B + DissipativeOpen.natOrderedScale.sum w (fun a => (catBuf B).outRate a 0) :=
   fun k x₀ w u hEp hLt hTr => by
     have hMod0 : strideTwo k % 2 = 0 := two_mul_mod2 k
     have hPh0 : x₀.2 = false := match hEp with
@@ -675,7 +675,7 @@ theorem catalytic_stride_two_strict_separation (R B : Nat) (hB : 0 < B) :
     let D := catBuf B
     let guard : (Nat × Bool) → Prop := fun x => D.storage x ≤ R + B
     -- (1) 1-step neutrality fails
-    (∃ x u, catAllowed x u ∧ D.supply u (D.out x u) < D.draw u (D.out x u)) ∧
+    (∃ x u, catAllowed x u ∧ D.outRate u (D.out x u) < D.inRate u (D.out x u)) ∧
     -- (2) NO storage sublevel is closed
     (∀ R', ¬ Closed (D.allowedStepRel catAllowed) (D.sublevel R')) ∧
     -- (3) NO storage-only 1-step invariant certifies `guard` from `(R, false)`
@@ -768,7 +768,7 @@ theorem catalytic_stride_two_strict_separation (R B : Nat) (hB : 0 < B) :
       DissipativeOpen.natOrderedScale_interchange
       DissipativeOpen.natOrderedScale_rightCancellative
       strideTwo_strict (catEpoch_step B)
-      (fun u => (catBuf B).supply u 0) (fun u => (catBuf B).draw u 0)
+      (fun u => (catBuf B).outRate u 0) (fun u => (catBuf B).inRate u 0)
       (fun _ _ _ _ => Nat.le_refl _) (fun _ _ _ _ => Nat.le_refl _)
       R B (catBuf_block_return B) (catBuf_block_borrow B)
       (guard := fun x => (catBuf B).storage x ≤ R + B)
@@ -809,14 +809,14 @@ def handoffNet (B : Nat) :
   storage j x := match j with
     | false => x.1
     | true => x.2.1
-  draw j _ u := match j, u with
+  inRate j _ u := match j, u with
     | false, .p0 => B
     | false, .p1 => 0
     | false, .p2 => 0
     | true, .p0 => 0
     | true, .p1 => B
     | true, .p2 => 0
-  supply j _ u := match j, u with
+  outRate j _ u := match j, u with
     | false, .p0 => 0
     | false, .p1 => B
     | false, .p2 => 0
@@ -922,14 +922,14 @@ def handoffPoolSupply (B : Nat) : Phase3 → Nat
   | .p2 => B
 
 theorem handoff_pool_draw_eq (B : Nat) (x : Nat × Nat × Phase3) (u : Phase3) :
-    ((handoffNet B).pooled DissipativeOpen.natOrderedScale_interchange).draw u x = handoffPoolDraw B u :=
+    ((handoffNet B).pooled DissipativeOpen.natOrderedScale_interchange).inRate u x = handoffPoolDraw B u :=
   match u with
   | .p0 => Nat.add_zero _
   | .p1 => Nat.zero_add _
   | .p2 => rfl
 
 theorem handoff_pool_supply_eq (B : Nat) (x : Nat × Nat × Phase3) (u : Phase3) :
-    ((handoffNet B).pooled DissipativeOpen.natOrderedScale_interchange).supply u x = handoffPoolSupply B u :=
+    ((handoffNet B).pooled DissipativeOpen.natOrderedScale_interchange).outRate u x = handoffPoolSupply B u :=
   match u with
   | .p0 => rfl
   | .p1 => Nat.add_zero _
@@ -1026,7 +1026,7 @@ theorem catalytic_handoff_network_strict_separation (R B : Nat) (hB : 0 < B) :
     let D := N.pooled DissipativeOpen.natOrderedScale_interchange
     let guard : (Nat × Nat × Phase3) → Prop := fun x => D.storage x ≤ R + B
     -- (1) Pooled 1-step neutrality fails at phase 0
-    (∃ x u, handoffAllowed x u ∧ D.supply u (D.out x u) < D.draw u (D.out x u)) ∧
+    (∃ x u, handoffAllowed x u ∧ D.outRate u (D.out x u) < D.inRate u (D.out x u)) ∧
     -- (2) NO pooled storage sublevel is closed
     (∀ R', ¬ Closed (D.allowedStepRel handoffAllowed) (D.sublevel R')) ∧
     -- (3) `network_catalytic_block_gfp_viability` certifies eternal `Gfp`

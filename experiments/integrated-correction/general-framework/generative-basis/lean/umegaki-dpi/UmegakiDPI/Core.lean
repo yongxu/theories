@@ -1,5 +1,5 @@
 import QuantumOperatorLayer.QuantumOperatorBase
-import OperationalSpace.Models.QuantumL3
+import QuantumOperatorLayer.QuantumL3
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Calculus.MeanValue

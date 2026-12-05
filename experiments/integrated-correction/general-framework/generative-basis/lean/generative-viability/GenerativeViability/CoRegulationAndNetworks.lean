@@ -29,7 +29,10 @@ Proves L1 laws in which a count-captured selection is unlocked by another's unca
    member on every domain (while `hops = 1` leaves 2-hop members locked).
 -/
 
-namespace GenerativeViability
+namespace GenerativeViability.CoRegulationAndNetworks
+
+open GenerativeViability.Core
+open GenerativeViability.ReserveCoupledReading
 
 open Becoming
 open Becoming.EndogenousHeadroomDP
@@ -467,4 +470,16 @@ theorem distributed_wisdom_majority_locks_while_scoped_network_propagates
   exact ⟨⟨hStepV, hPostV⟩, hPoolLock,
     ⟨hWisdomExists, hSocPoolLocks, ⟨hShortHopFalse, hShortHopLocked⟩, hRingPropagates⟩⟩
 
+end GenerativeViability.CoRegulationAndNetworks
+
+namespace GenerativeViability
+export GenerativeViability.CoRegulationAndNetworks (
+  scaffoldCounts coregTrajectory coregFocus natBlt_add_self_false
+  coregTrajectory_after_withdrawal deepLockedCounts
+  dyadic_coregulation_scaffolds_and_withdraws_cleanly peerCanUnlock peerCoregTrajectory
+  peerCoregFocus guardian_free_mutual_coregulation_echo_vs_bootstrap pooledSocietyCounts
+  anyNode anyNode_true_of_mem networkUnlockedAt networkUnlockedAt_mono
+  networkUnlockedAt_step_edge networkNodeFocus ringAdj3 specialistCounts3 societyNodes3
+  distributed_wisdom_majority_locks_while_scoped_network_propagates
+)
 end GenerativeViability

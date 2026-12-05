@@ -6,7 +6,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261203T071823.825369Z",
+  "utc": "20261205T004855.945384Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "source_paths": {
@@ -17,7 +17,7 @@
   "source_sha256": {
     "ImmanentChain": "fb508d88fbedd71660d8121e106a820126be7cd97294a816f511ecc48de62959",
     "ImmanentChainCore": "fb508d88fbedd71660d8121e106a820126be7cd97294a816f511ecc48de62959",
-    "ImmanentChainDynamics": "03d223ae0a232f50a50f2dd219087de407557cb8e6c5e6b7ca1fadda96ff3cc9"
+    "ImmanentChainDynamics": "d92c6309320aa9bc88699c3a8d9825cb03558acbf2a23e8c399e3a99070a1f7c"
   },
   "modules": {
     "ImmanentChainCore": {
@@ -131,7 +131,7 @@
     },
     "ImmanentChainDynamics": {
       "file": "immanent-chain/ImmanentChainDynamics.lean",
-      "sha256": "03d223ae0a232f50a50f2dd219087de407557cb8e6c5e6b7ca1fadda96ff3cc9",
+      "sha256": "d92c6309320aa9bc88699c3a8d9825cb03558acbf2a23e8c399e3a99070a1f7c",
       "axiom_policy": "standard-mathlib",
       "total_env_constants": 17,
       "authored_theorem_count": 6,

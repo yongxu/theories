@@ -1,4 +1,5 @@
 import Becoming.GrammarLaws
+import Becoming.LegacyPrelude
 
 /-!
 # A rule rebuilt from the members it limits (OG2)

@@ -14,7 +14,7 @@ import check_causal_space_projection as check
 
 PRELUDE = '''import CausalSpaceProjection
 open CausalSpaceProjection OperationalSpace OperationalSpace.Models.ClassicalL2
-open OperationalSpace.Models.QuantumL3 QuantumOperatorLayer QuantumMultiBody LayerJoins CausalFlowPhysics UmegakiDPI
+open OperationalSpace.Models.QuantumL3 QuantumOperatorLayer QuantumMultiBody CausalFlowPhysics UmegakiDPI LayerJoins
 open scoped Matrix Kronecker BigOperators
 '''
 WALLS = {

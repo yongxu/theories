@@ -25,10 +25,10 @@ Pure `0`-axiom `L1` constructive frontier join uniting `ScaleIrreducibility.Core
    `exact_learned_interface`).
 -/
 
-namespace Becoming.ScaleIrreducibility.LearnedInterface
+namespace ScaleIrreducibility.LearnedInterface
 
 open Becoming
-open Becoming.ScaleIrreducibility
+open ScaleIrreducibility
 open GenerativeViability
 
 /-- Exactness of a learned partition `O` over a `PairwiseContextDistinct` list `xs` forces its
@@ -146,4 +146,4 @@ theorem xor_probe_refinement_exact_interface :
   exact ⟨hNotA, hExactAB,
     exact_learned_interface liveXor [(false, false), (false, true)] oAB hPairDist hExactAB⟩
 
-end Becoming.ScaleIrreducibility.LearnedInterface
+end ScaleIrreducibility.LearnedInterface

@@ -1,5 +1,6 @@
 import Becoming.GrammarCandidates
 import Becoming.GrammarLaws
+import Becoming.GrammarMapWitnesses
 
 /-!
 # The corpus's conditional laws in the grammar (丙一之律)

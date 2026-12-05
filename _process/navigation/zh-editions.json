@@ -21,15 +21,15 @@
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-12-05",
-   "english": "c21338c4ae160979205b1bff2c20b9b3a5214dd16a5427e2e89e9962e25dacf8",
-   "chinese": "4fe9e5d22dbc4785d309c792fd32afff4f0e61dd2db5d694095c0207b1045e07",
-   "english_commit": "16ae3f74a4"
+   "english": "aeb45102108511d5fc89f5489fbd3eeec46a83a84c1182aaf7b536d5a54058ab",
+   "chinese": "aff617b77b0363b8b0204e4ab568af9117a743e98498196ef55a21b15c2e5c91",
+   "english_commit": "2e784de3a4"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-12-05",
-   "english": "52539a7b5016e0107a6f78b66470f518b81052bfedc0a60bffdbedfdc271a529",
-   "chinese": "8d9933f6c505b8a92a69a9fa52251f7f39b8cf777062205bc23003a77d277ce1",
-   "english_commit": "16ae3f74a4"
+   "english": "d7abd49580393df0b765390472c908d2bbf8aef88c9c9f3651217b4f8c4ea35c",
+   "chinese": "2801e5b0a13645deefd580d57e8db86712fa6c3ebb528fbb4ebab61c001ae6e5",
+   "english_commit": "2e784de3a4"
   },
   "theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.zh.md": {
    "revised": "2026-12-04",
@@ -39,9 +39,9 @@
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-12-05",
-   "english": "ae4f50be19c5b9db27d7630483a846259065b6aeb23463d1f50c39b3ac8e1468",
-   "chinese": "a4b83e1db57925512cbfd7d9ede7879ab9af54a9c807b23e2607591952a097c3",
-   "english_commit": "16ae3f74a4"
+   "english": "cf7a932dd67c198228c736cd6c263a9dc3b5a560f60f2affe038a641dcd1adf1",
+   "chinese": "91b71ab0268857641461e04313c37785f22b64cf3887ddf2d677d7578ddefe78",
+   "english_commit": "2e784de3a4"
   },
   "theories/becoming/INEVITABLE-LAWS-AND-LOSS.zh.md": {
    "revised": "2026-12-04",
@@ -56,10 +56,10 @@
    "english_commit": "d79f6a3395"
   },
   "theories/becoming/KERNEL.zh.md": {
-   "revised": "2026-12-03",
-   "english": "a5af642ebf2b5850ebbb57ce73e5fa32a57a4fb884ee6c1fb406f4c2cc78c752",
-   "chinese": "1ec847ae5ab22a3382aeef375385fe686df8cf2551923ec38bcbe5ff55181d9e",
-   "english_commit": "e201538d76"
+   "revised": "2026-12-05",
+   "english": "8a3e4512b3739e1bea101ee68b9952c6b481feeaa5d3c6fc50b5b5a4609240e7",
+   "chinese": "714555f645bb5a03fb6aaab0027fa4d38dc4017f3e6e34c2d13bb3de16ad9188",
+   "english_commit": "2e784de3a4"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
    "revised": "2026-12-03",

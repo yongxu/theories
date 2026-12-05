@@ -174,24 +174,4 @@ theorem euler_product_infinite_limit (S : Finset ℕ) (hS : ∀ p ∈ S, Nat.Pri
   exact (hasSum_geometric_of_lt_one (Real.rpow_nonneg (Nat.cast_nonneg p) _) hr).tendsto_sum_nat.comp
     (Filter.tendsto_add_atTop_nat 1)
 
-/-- Even together with further established arithmetic facts, the exact Euler identities
-and primality splits permit both values of a freely assigned RH label. This concerns the
-label and makes no assertion of logical independence for the analytic RH proposition. -/
-theorem riemann_fluctuation_open_firewall (facts : Prop) (hfacts : facts) (verdict : Bool) :
-    ¬ ∀ rh : Bool, (facts ∧
-      (∀ (S : Finset ℕ), (∀ p ∈ S, Nat.Prime p) → ∀ K s,
-        truncEulerProd S K s = truncSmoothDirichlet S K s) ∧
-      (∀ M : ℕ, 1 ≤ M → ¬ ProjectionAudit.VerbalInvariant (fun n : ℕ => n % M) Nat.Prime)) →
-      rh = verdict := by
-  have firewall (evidence : Prop) (known : evidence) :
-      ¬ ∀ rh : Bool, evidence → rh = verdict := by
-    let law (_ : Unit) (_ : Bool) := evidence
-    have independent : Becoming.Kernel.Modal.ParamIndep law := fun _ _ _ h => h
-    have opposite : (!verdict) ≠ verdict := by cases verdict <;> decide
-    exact fun h => independent.cannot_entail (Target := fun rh => rh = verdict)
-      (d := ()) (v := verdict) known opposite (fun _ => h)
-  apply firewall
-  exact ⟨hfacts, finite_euler_product_exact,
-    fun M hM => (periodic_additive_projection_blind_to_primality M hM).2.2.1⟩
-
 end InevitableLaws

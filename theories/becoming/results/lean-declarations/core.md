@@ -1018,7 +1018,7 @@ Contains 32 textual `#print axioms` commands; their results belong to the origin
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean`
 
-Imports: `OpenConcern.ReplicatorThresholds`, `OperationalSpace.WillemsDissipative`, `OverlappingBoundaries.StoppingConflictDynamics`, `ConstructiveSynthesis.APSSelfGeneration`, `ConstructiveSynthesis.WaldChernoffDetection`, `ConstructiveSynthesis.VilleSupermartingale`, `PassThrough.OperationalDichotomy`, `PassThrough.WaldChernoffBridge`, `Mathlib.Data.Real.Basic`, `Mathlib.Tactic`
+Imports: `OpenConcern.ReplicatorThresholds`, `OperationalSpace.WillemsDissipative`, `OverlappingBoundaries.StoppingConflictDynamics`, `ConstructiveSynthesis.APSSelfGeneration`, `ConstructiveSynthesis.WaldChernoffDetection`, `ConstructiveSynthesis.VilleSupermartingale`, `RealDynamics.OperationalDichotomy`, `ConstructiveSynthesis.PassThroughWaldBridge`, `Mathlib.Data.Real.Basic`, `Mathlib.Tactic`
 
 | Theorem or lemma | Line |
 |---|---:|
@@ -1108,116 +1108,116 @@ Imports: `BecomingSpec.V1.Targets`, `BecomingSpec.V2.Targets`, `BecomingSpec.Rev
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean`
 
-Imports: `BecomingSpec.V1.Targets`, `BecomingSpec.V2.Targets`, `BecomingSpec.Revision.IN1`, `BecomingSpec.Extensions.OplaxTargets`, `BecomingSpec.Extensions.EntryTargets`, `BecomingSpec.Extensions.SpineTargets`, `Becoming.RegimeMargin`, `Becoming.OpenComposition`, `Becoming.PacedStock`, `Becoming.Assurance`, `Becoming.GuardHorizon`, `Becoming.Significance`, `Becoming.OplaxHistory`, `Becoming.DoubleKernel`, `Becoming.MasterSpine`, `EncounterEntry`
+Imports: `BecomingSpec.V1.Targets`, `BecomingSpec.V2.Targets`, `BecomingSpec.Revision.IN1`, `BecomingSpec.Extensions.OplaxTargets`, `BecomingSpec.Extensions.EntryTargets`, `BecomingSpec.Extensions.SpineTargets`, `Becoming.RegimeMargin`, `Becoming.OpenComposition`, `Becoming.PacedStock`, `Becoming.Assurance`, `Becoming.GuardHorizon`, `Becoming.Significance`, `Becoming.OplaxHistory`, `Becoming.RelSpanWitnesses`, `Becoming.DoubleKernel`, `Becoming.MasterSpine`, `EncounterEntry`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [BecomingSpecCheck.adapter_stock_eq_regimeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L32) | 32 |
-| [BecomingSpecCheck.bool_ite_eq_prop_ite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L46) | 46 |
-| [BecomingSpecCheck.adapter_margin_closedStep_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L52) | 52 |
-| [BecomingSpecCheck.v1_prefixMargin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L68) | 68 |
-| [BecomingSpecCheck.liveG_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L108) | 108 |
-| [BecomingSpecCheck.v1_live](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L119) | 119 |
-| [BecomingSpecCheck.adapter_live_openComposition_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L124) | 124 |
-| [BecomingSpecCheck.iter_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L142) | 142 |
-| [BecomingSpecCheck.adapter_cycleStep_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L147) | 147 |
-| [BecomingSpecCheck.adapter_cycleStep_reach6](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L174) | 174 |
-| [BecomingSpecCheck.cycleStep_pos_of_ge5](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L191) | 191 |
-| [BecomingSpecCheck.adapter_cycleStep2_reach5](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L206) | 206 |
-| [BecomingSpecCheck.v1_cycleBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L233) | 233 |
-| [BecomingSpecCheck.adapter_sameView_to_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L247) | 247 |
-| [BecomingSpecCheck.v1_sameViewObstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L254) | 254 |
-| [BecomingSpecCheck.v1_in1SameViewWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L262) | 262 |
-| [BecomingSpecCheck.hasObs_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L273) | 273 |
-| [BecomingSpecCheck.hasObs_complete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L285) | 285 |
-| [BecomingSpecCheck.adapter_commonAction_via_guardHorizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L301) | 301 |
-| [BecomingSpecCheck.v1_commonAction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L320) | 320 |
-| [BecomingSpecCheck.adapter_trace_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L330) | 330 |
-| [BecomingSpecCheck.adapter_safeTrace_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L344) | 344 |
-| [BecomingSpecCheck.adapter_completes_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L359) | 359 |
-| [BecomingSpecCheck.adapter_determined_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L370) | 370 |
-| [BecomingSpecCheck.adapter_branchStep_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L374) | 374 |
-| [BecomingSpecCheck.v1_completes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L378) | 378 |
-| [BecomingSpecCheck.v1_branchStuck](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L400) | 400 |
-| [BecomingSpecCheck.adapter_unrestricted_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L413) | 413 |
-| [BecomingSpecCheck.v1_significanceFree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L417) | 417 |
-| [BecomingSpecCheck.v2_eraseCommutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L429) | 429 |
-| [BecomingSpecCheck.v2_pass2RefinesPass1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L432) | 432 |
-| [BecomingSpecCheck.v2_v1Blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L435) | 435 |
-| [BecomingSpecCheck.adapter_in1_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L438) | 438 |
-| [BecomingSpecCheck.in1_sameView](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L446) | 446 |
-| [BecomingSpecCheck.in1_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L449) | 449 |
-| [BecomingSpecCheck.in1_decisionDefeat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L453) | 453 |
-| [BecomingSpecCheck.in1_seed3FaithfulHarm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L456) | 456 |
-| [BecomingSpecCheck.in1_seed7RevisionSaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L463) | 463 |
-| [BecomingSpecCheck.pbToFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L494) | 494 |
-| [BecomingSpecCheck.pbFromTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L498) | 498 |
-| [BecomingSpecCheck.pbInj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L502) | 502 |
-| [BecomingSpecCheck.adapter_chi_bijective_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L508) | 508 |
-| [BecomingSpecCheck.bcMap_const_bijective_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L587) | 587 |
-| [BecomingSpecCheck.pbExt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L702) | 702 |
-| [BecomingSpecCheck.bcRightValEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L708) | 708 |
-| [BecomingSpecCheck.bcLeftMkExt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L720) | 720 |
-| [BecomingSpecCheck.bcRightMkExt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L732) | 732 |
-| [BecomingSpecCheck.ext_allFibers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L745) | 745 |
-| [BecomingSpecCheck.adapter_oplax_chi_iff_bc_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L797) | 797 |
-| [BecomingSpecCheck.ext_missingLift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L806) | 806 |
-| [BecomingSpecCheck.fromToSpecSlotProbe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L840) | 840 |
-| [BecomingSpecCheck.toFromSpecSlotProbe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L844) | 844 |
-| [BecomingSpecCheck.toFromSpecPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L848) | 848 |
-| [BecomingSpecCheck.fromToSpecPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L849) | 849 |
-| [BecomingSpecCheck.adapter_slotOracle_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L851) | 851 |
-| [BecomingSpecCheck.toSpecTree_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L871) | 871 |
-| [BecomingSpecCheck.runTree_toSpecTree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L878) | 878 |
-| [BecomingSpecCheck.runTree_fromSpecTree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L891) | 891 |
-| [BecomingSpecCheck.runTree_ofFixed_adapter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L904) | 904 |
-| [BecomingSpecCheck.entry_adaptiveBeatsFixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L920) | 920 |
-| [BecomingSpecCheck.toFromSpecBranchState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L989) | 989 |
-| [BecomingSpecCheck.fromToSpecBranchState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L993) | 993 |
-| [BecomingSpecCheck.branchStateEq_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L997) | 997 |
-| [BecomingSpecCheck.sumNatList_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1007) | 1007 |
-| [BecomingSpecCheck.map_toSpec_pathsFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1012) | 1012 |
-| [BecomingSpecCheck.adapter_pathsFrom_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1044) | 1044 |
-| [BecomingSpecCheck.mem_map_toSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1058) | 1058 |
-| [BecomingSpecCheck.mem_of_mem_map_toSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1063) | 1063 |
-| [BecomingSpecCheck.adapter_completesPostBranch_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1070) | 1070 |
-| [BecomingSpecCheck.entry_branchingVsPathCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1105) | 1105 |
-| [BecomingSpecCheck.adapter_encounterEntryInterface_openGate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1147) | 1147 |
-| [BecomingSpecCheck.adapter_encounterEntryInterface_runOps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1151) | 1151 |
-| [BecomingSpecCheck.entry_openSecondEntry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1155) | 1155 |
-| [BecomingSpecCheck.adapter_specOrbit_eq_lawOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1176) | 1176 |
-| [BecomingSpecCheck.adapter_specRegimeStep_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1181) | 1181 |
-| [BecomingSpecCheck.spine_hiddenCouplingCollapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1185) | 1185 |
-| [BecomingSpecCheck.spine_widenHealsBlindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1204) | 1204 |
-| [BecomingSpecCheck.spine_directed3DNonCollapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1245) | 1245 |
-| [BecomingSpecCheck.spine_masterSpineEthicsFirewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1265) | 1265 |
+| [BecomingSpecCheck.adapter_stock_eq_regimeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L33) | 33 |
+| [BecomingSpecCheck.bool_ite_eq_prop_ite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L47) | 47 |
+| [BecomingSpecCheck.adapter_margin_closedStep_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L53) | 53 |
+| [BecomingSpecCheck.v1_prefixMargin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L69) | 69 |
+| [BecomingSpecCheck.liveG_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L109) | 109 |
+| [BecomingSpecCheck.v1_live](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L120) | 120 |
+| [BecomingSpecCheck.adapter_live_openComposition_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L125) | 125 |
+| [BecomingSpecCheck.iter_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L143) | 143 |
+| [BecomingSpecCheck.adapter_cycleStep_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L148) | 148 |
+| [BecomingSpecCheck.adapter_cycleStep_reach6](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L175) | 175 |
+| [BecomingSpecCheck.cycleStep_pos_of_ge5](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L192) | 192 |
+| [BecomingSpecCheck.adapter_cycleStep2_reach5](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L207) | 207 |
+| [BecomingSpecCheck.v1_cycleBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L234) | 234 |
+| [BecomingSpecCheck.adapter_sameView_to_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L248) | 248 |
+| [BecomingSpecCheck.v1_sameViewObstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L255) | 255 |
+| [BecomingSpecCheck.v1_in1SameViewWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L263) | 263 |
+| [BecomingSpecCheck.hasObs_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L274) | 274 |
+| [BecomingSpecCheck.hasObs_complete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L286) | 286 |
+| [BecomingSpecCheck.adapter_commonAction_via_guardHorizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L302) | 302 |
+| [BecomingSpecCheck.v1_commonAction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L321) | 321 |
+| [BecomingSpecCheck.adapter_trace_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L331) | 331 |
+| [BecomingSpecCheck.adapter_safeTrace_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L345) | 345 |
+| [BecomingSpecCheck.adapter_completes_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L360) | 360 |
+| [BecomingSpecCheck.adapter_determined_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L371) | 371 |
+| [BecomingSpecCheck.adapter_branchStep_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L375) | 375 |
+| [BecomingSpecCheck.v1_completes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L379) | 379 |
+| [BecomingSpecCheck.v1_branchStuck](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L401) | 401 |
+| [BecomingSpecCheck.adapter_unrestricted_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L414) | 414 |
+| [BecomingSpecCheck.v1_significanceFree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L418) | 418 |
+| [BecomingSpecCheck.v2_eraseCommutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L430) | 430 |
+| [BecomingSpecCheck.v2_pass2RefinesPass1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L433) | 433 |
+| [BecomingSpecCheck.v2_v1Blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L436) | 436 |
+| [BecomingSpecCheck.adapter_in1_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L439) | 439 |
+| [BecomingSpecCheck.in1_sameView](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L447) | 447 |
+| [BecomingSpecCheck.in1_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L450) | 450 |
+| [BecomingSpecCheck.in1_decisionDefeat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L454) | 454 |
+| [BecomingSpecCheck.in1_seed3FaithfulHarm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L457) | 457 |
+| [BecomingSpecCheck.in1_seed7RevisionSaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L464) | 464 |
+| [BecomingSpecCheck.pbToFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L495) | 495 |
+| [BecomingSpecCheck.pbFromTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L499) | 499 |
+| [BecomingSpecCheck.pbInj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L503) | 503 |
+| [BecomingSpecCheck.adapter_chi_bijective_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L509) | 509 |
+| [BecomingSpecCheck.bcMap_const_bijective_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L588) | 588 |
+| [BecomingSpecCheck.pbExt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L703) | 703 |
+| [BecomingSpecCheck.bcRightValEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L709) | 709 |
+| [BecomingSpecCheck.bcLeftMkExt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L721) | 721 |
+| [BecomingSpecCheck.bcRightMkExt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L733) | 733 |
+| [BecomingSpecCheck.ext_allFibers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L746) | 746 |
+| [BecomingSpecCheck.adapter_oplax_chi_iff_bc_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L798) | 798 |
+| [BecomingSpecCheck.ext_missingLift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L807) | 807 |
+| [BecomingSpecCheck.fromToSpecSlotProbe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L841) | 841 |
+| [BecomingSpecCheck.toFromSpecSlotProbe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L845) | 845 |
+| [BecomingSpecCheck.toFromSpecPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L849) | 849 |
+| [BecomingSpecCheck.fromToSpecPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L850) | 850 |
+| [BecomingSpecCheck.adapter_slotOracle_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L852) | 852 |
+| [BecomingSpecCheck.toSpecTree_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L872) | 872 |
+| [BecomingSpecCheck.runTree_toSpecTree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L879) | 879 |
+| [BecomingSpecCheck.runTree_fromSpecTree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L892) | 892 |
+| [BecomingSpecCheck.runTree_ofFixed_adapter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L905) | 905 |
+| [BecomingSpecCheck.entry_adaptiveBeatsFixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L921) | 921 |
+| [BecomingSpecCheck.toFromSpecBranchState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L990) | 990 |
+| [BecomingSpecCheck.fromToSpecBranchState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L994) | 994 |
+| [BecomingSpecCheck.branchStateEq_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L998) | 998 |
+| [BecomingSpecCheck.sumNatList_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1008) | 1008 |
+| [BecomingSpecCheck.map_toSpec_pathsFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1013) | 1013 |
+| [BecomingSpecCheck.adapter_pathsFrom_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1045) | 1045 |
+| [BecomingSpecCheck.mem_map_toSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1059) | 1059 |
+| [BecomingSpecCheck.mem_of_mem_map_toSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1064) | 1064 |
+| [BecomingSpecCheck.adapter_completesPostBranch_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1071) | 1071 |
+| [BecomingSpecCheck.entry_branchingVsPathCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1106) | 1106 |
+| [BecomingSpecCheck.adapter_encounterEntryInterface_openGate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1148) | 1148 |
+| [BecomingSpecCheck.adapter_encounterEntryInterface_runOps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1152) | 1152 |
+| [BecomingSpecCheck.entry_openSecondEntry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1156) | 1156 |
+| [BecomingSpecCheck.adapter_specOrbit_eq_lawOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1177) | 1177 |
+| [BecomingSpecCheck.adapter_specRegimeStep_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1182) | 1182 |
+| [BecomingSpecCheck.spine_hiddenCouplingCollapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1186) | 1186 |
+| [BecomingSpecCheck.spine_widenHealsBlindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1205) | 1205 |
+| [BecomingSpecCheck.spine_directed3DNonCollapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1246) | 1246 |
+| [BecomingSpecCheck.spine_masterSpineEthicsFirewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1266) | 1266 |
 
 Definitions and types:
 
-- `def` [BecomingSpecCheck.toCountdownComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L36) (L36)
-- `def` [BecomingSpecCheck.toCountdownContract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L40) (L40)
-- `def` [BecomingSpecCheck.toSlackState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L140) (L140)
-- `def` [BecomingSpecCheck.hasObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L267) (L267)
-- `def` [BecomingSpecCheck.choiceFin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L298) (L298)
-- `def` [BecomingSpecCheck.toProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L328) (L328)
-- `def` [BecomingSpecCheck.toOplaxSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L473) (L473)
-- `def` [BecomingSpecCheck.toOplaxFunctor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L479) (L479)
-- `def` [BecomingSpecCheck.pbToOplax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L486) (L486)
-- `def` [BecomingSpecCheck.pbFromOplax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L490) (L490)
-- `def` [BecomingSpecCheck.toSpecSlotProbe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L827) (L827)
-- `def` [BecomingSpecCheck.fromSpecSlotProbe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L832) (L832)
-- `def` [BecomingSpecCheck.toSpecPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L837) (L837)
-- `def` [BecomingSpecCheck.fromSpecPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L838) (L838)
-- `def` [BecomingSpecCheck.toSpecTree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L859) (L859)
-- `def` [BecomingSpecCheck.fromSpecTree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L865) (L865)
-- `def` [BecomingSpecCheck.toSpecBranchState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L959) (L959)
-- `def` [BecomingSpecCheck.fromSpecBranchState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L965) (L965)
-- `def` [BecomingSpecCheck.toSpecBranchLabel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L971) (L971)
-- `def` [BecomingSpecCheck.fromSpecBranchLabel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L976) (L976)
-- `def` [BecomingSpecCheck.fromSpecPostReq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L981) (L981)
-- `def` [BecomingSpecCheck.toSpecPostReq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L985) (L985)
-- `def` [BecomingSpecCheck.toSpecEdges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1002) (L1002)
-- `def` [BecomingSpecCheck.encounterEntryInterface](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1118) (L1118)
+- `def` [BecomingSpecCheck.toCountdownComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L37) (L37)
+- `def` [BecomingSpecCheck.toCountdownContract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L41) (L41)
+- `def` [BecomingSpecCheck.toSlackState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L141) (L141)
+- `def` [BecomingSpecCheck.hasObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L268) (L268)
+- `def` [BecomingSpecCheck.choiceFin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L299) (L299)
+- `def` [BecomingSpecCheck.toProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L329) (L329)
+- `def` [BecomingSpecCheck.toOplaxSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L474) (L474)
+- `def` [BecomingSpecCheck.toOplaxFunctor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L480) (L480)
+- `def` [BecomingSpecCheck.pbToOplax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L487) (L487)
+- `def` [BecomingSpecCheck.pbFromOplax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L491) (L491)
+- `def` [BecomingSpecCheck.toSpecSlotProbe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L828) (L828)
+- `def` [BecomingSpecCheck.fromSpecSlotProbe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L833) (L833)
+- `def` [BecomingSpecCheck.toSpecPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L838) (L838)
+- `def` [BecomingSpecCheck.fromSpecPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L839) (L839)
+- `def` [BecomingSpecCheck.toSpecTree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L860) (L860)
+- `def` [BecomingSpecCheck.fromSpecTree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L866) (L866)
+- `def` [BecomingSpecCheck.toSpecBranchState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L960) (L960)
+- `def` [BecomingSpecCheck.fromSpecBranchState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L966) (L966)
+- `def` [BecomingSpecCheck.toSpecBranchLabel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L972) (L972)
+- `def` [BecomingSpecCheck.fromSpecBranchLabel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L977) (L977)
+- `def` [BecomingSpecCheck.fromSpecPostReq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L982) (L982)
+- `def` [BecomingSpecCheck.toSpecPostReq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L986) (L986)
+- `def` [BecomingSpecCheck.toSpecEdges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1003) (L1003)
+- `def` [BecomingSpecCheck.encounterEntryInterface](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean#L1119) (L1119)
 
 </details>
 
@@ -1472,7 +1472,7 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean`
 
-Imports: `OperationalSpace.WillemsDissipative`, `OverlappingBoundaries.StoppingConflictDynamics`, `ConstructiveSynthesis.WaldChernoffDetection`, `ConstructiveSynthesis.VilleSupermartingale`, `PassThrough.OperationalDichotomy`, `PassThrough.WaldChernoffBridge`, `Mathlib.Data.Real.Basic`, `Mathlib.Tactic`
+Imports: `OperationalSpace.WillemsDissipative`, `OverlappingBoundaries.StoppingConflictDynamics`, `ConstructiveSynthesis.WaldChernoffDetection`, `ConstructiveSynthesis.VilleSupermartingale`, `RealDynamics.OperationalDichotomy`, `ConstructiveSynthesis.PassThroughWaldBridge`, `Mathlib.Data.Real.Basic`, `Mathlib.Tactic`
 
 | Theorem or lemma | Line |
 |---|---:|
@@ -1506,6 +1506,87 @@ Definitions and types:
 
 </details>
 
+<a id="module-c5fd635222c6"></a>
+
+<details>
+<summary>DaoliDSL.lean — 18 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean`
+
+Imports: `CompilerTarget`, `Lean`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+Definitions and types:
+
+- `abbrev` [Daoli.DSL.CausalPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L17) (L17)
+- `structure` [Daoli.DSL.Reading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L19) (L19)
+- `structure` [Daoli.DSL.Offer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L25) (L25)
+- `structure` [Daoli.DSL.CheckedMonitor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L29) (L29)
+- `def` [Daoli.DSL.CheckedMonitor.atTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L34) (L34)
+- `inductive` [Daoli.DSL.Grade](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L60) (L60)
+- `structure` [Daoli.DSL.Origin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L64) (L64)
+- `abbrev` [Daoli.DSL.Marks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L69) (L69)
+- `abbrev` [Daoli.DSL.Entry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L70) (L70)
+- `def` [Daoli.DSL.insertMark](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L72) (L72)
+- `def` [Daoli.DSL.closeMarks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L78) (L78)
+- `def` [Daoli.DSL.termRefs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L113) (L113)
+- `def` [Daoli.DSL.collectAdoptedOffers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L123) (L123)
+- `inductive` [Daoli.DSL.Check](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L143) (L143)
+- `def` [Daoli.DSL.declareChecked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L152) (L152)
+- `def` [Daoli.DSL.suffixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L252) (L252)
+- `def` [Daoli.DSL.sectionRef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L257) (L257)
+- `def` [Daoli.DSL.atomicDecls](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L268) (L268)
+
+</details>
+
+<a id="module-1af2173c9ccb"></a>
+
+<details>
+<summary>HeadlineContracts.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/HeadlineContracts.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/HeadlineContracts.lean`
+
+Imports: `ComplexityBarriers`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-bef32a0fc4c0"></a>
+
+<details>
+<summary>HeadlineContracts.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/HeadlineContracts.lean) · [Theory](../../topics/COMPOSITIONAL-DEPTH.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/HeadlineContracts.lean`
+
+Imports: `CompositionalDepth`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-fff9fd59cb23"></a>
+
+<details>
+<summary>HeadlineContracts.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/HeadlineContracts.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/HeadlineContracts.lean`
+
+Imports: `ComputationalArrow`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
 <a id="module-cb48109db1d1"></a>
 
 <details>
@@ -1515,7 +1596,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean`
 
-Imports: `Mathlib.Analysis.LocallyConvex.Separation`, `Mathlib.Analysis.Convex.StdSimplex`, `Mathlib.Analysis.Normed.Module.FiniteDimension`, `Mathlib.Tactic`, `FiniteProbKrylov`
+Imports: `Mathlib.Analysis.LocallyConvex.Separation`, `Mathlib.Analysis.Convex.StdSimplex`, `Mathlib.Analysis.Normed.Module.FiniteDimension`, `Mathlib.Tactic`, `ProbabilityCore.FiniteProbKrylov`
 
 | Theorem or lemma | Line |
 |---|---:|
@@ -1584,7 +1665,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityBridges.lean`
 
-Imports: `Mathlib.Analysis.LocallyConvex.Separation`, `Mathlib.Analysis.Convex.StdSimplex`, `Mathlib.Analysis.Normed.Module.FiniteDimension`, `Mathlib.Tactic`, `FiniteProbKrylov`, `ConsequenceDuality`
+Imports: `Mathlib.Analysis.LocallyConvex.Separation`, `Mathlib.Analysis.Convex.StdSimplex`, `Mathlib.Analysis.Normed.Module.FiniteDimension`, `Mathlib.Tactic`, `ProbabilityCore.FiniteProbKrylov`, `ConsequenceDuality`
 
 | Theorem or lemma | Line |
 |---|---:|
@@ -1700,7 +1781,7 @@ Imports: `DualityBridges`, `SurvivalDistinguishability`
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2.lean`
 
-Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.PremiseRecognition`, `Becoming.EvaluativeIndependence`, `OperationalSpace.Base`, `OperationalSpace.PureMarginalFactorization`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`, `GenerativeViability.DynamicSubalgebraBoundary`, `QuantumOperatorLayer.IncompatibleObservables`, `QuantumOperatorLayer.PetzRecovery`, `FreeEnergyReals`, `SlowingDown`
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.PremiseRecognition`, `Becoming.EvaluativeIndependence`, `OperationalSpace.Base`, `QuantumOperatorLayer.PureMarginalFactorization`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`, `GenerativeViability.DynamicSubalgebraBoundary`, `QuantumOperatorLayer.IncompatibleObservables`, `QuantumOperatorLayer.PetzRecovery`, `FreeEnergyReals`, `SlowingDown`
 
 | Theorem or lemma | Line |
 |---|---:|
@@ -1782,7 +1863,7 @@ Contains 12 textual `#print axioms` commands; their results belong to the origin
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Periphery.lean`
 
-Imports: `OperationalSpace.Base`, `OperationalSpace.PureMarginalFactorization`, `GenerativeViability.DynamicSubalgebraBoundary`, `QuantumOperatorLayer.IncompatibleObservables`, `QuantumOperatorLayer.PetzRecovery`, `FreeEnergyReals`, `SlowingDown`
+Imports: `OperationalSpace.Base`, `QuantumOperatorLayer.PureMarginalFactorization`, `GenerativeViability.DynamicSubalgebraBoundary`, `QuantumOperatorLayer.IncompatibleObservables`, `QuantumOperatorLayer.PetzRecovery`, `FreeEnergyReals`, `SlowingDown`
 
 | Theorem or lemma | Line |
 |---|---:|
@@ -1808,7 +1889,7 @@ Contains 8 textual `#print axioms` commands; their results belong to the origina
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean`
 
-Imports: `OperationalSpace.Base`, `OperationalSpace.PureMarginalFactorization`, `OperationalSpace.DonskerVaradhan`, `OperationalSpace.WillemsDissipative`, `QuantumOperatorLayer.IncompatibleObservables`, `QuantumOperatorLayer.PetzRecovery`, `FreeEnergyReals`, `SlowingDown`
+Imports: `OperationalSpace.Base`, `QuantumOperatorLayer.PureMarginalFactorization`, `ProbabilityCore.DonskerVaradhan`, `OperationalSpace.WillemsDissipative`, `QuantumOperatorLayer.IncompatibleObservables`, `QuantumOperatorLayer.PetzRecovery`, `FreeEnergyReals`, `SlowingDown`
 
 | Theorem or lemma | Line |
 |---|---:|
@@ -6195,7 +6276,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/ImmanentChainDynamics.lean`
 
-Imports: `ConstructiveSynthesis.APSSelfGeneration`, `ConstructiveSynthesis.WaldChernoffDetection`, `ConstructiveSynthesis.VilleSupermartingale`, `OperationalSpace.WillemsDissipative`, `PassThrough.OperationalDichotomy`, `PassThrough.WaldChernoffBridge`, `Becoming.Continuation`
+Imports: `ConstructiveSynthesis.APSSelfGeneration`, `ConstructiveSynthesis.WaldChernoffDetection`, `ConstructiveSynthesis.VilleSupermartingale`, `OperationalSpace.WillemsDissipative`, `RealDynamics.OperationalDichotomy`, `ConstructiveSynthesis.PassThroughWaldBridge`, `Becoming.Continuation`
 
 | Theorem or lemma | Line |
 |---|---:|

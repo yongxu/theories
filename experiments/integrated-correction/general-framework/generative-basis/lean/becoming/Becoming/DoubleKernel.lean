@@ -1,4 +1,5 @@
 import Becoming.OplaxHistory
+import Becoming.RelSpanWitnesses
 import Becoming.CoreHelpers
 
 /-!

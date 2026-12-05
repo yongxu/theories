@@ -97,7 +97,7 @@
         "ConstructiveSynthesis.PartialObs.winningBelief_iff_exists_safe_obs_policy",
         "ConstructiveSynthesis.PartialObs.finite_exec_synthesis",
         "ConstructiveSynthesis.PartialObs.probe_resolution_reserve_iff",
-        "GenerativeViability.boundary_sweet_spot_sandwich"
+        "GenerativeViability.Core.boundary_sweet_spot_sandwich"
       ],
       "test_ids": [
         "MQ4",
@@ -133,8 +133,8 @@
         "Becoming.Kernel.Enriched.total_refutes_crossed_relations",
         "Becoming.Kernel.Enriched.monotone_scalar_collapse",
         "Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_within_slack",
-        "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
-        "Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
+        "ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+        "ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
       ],
       "test_ids": [
         "VD1",
@@ -168,7 +168,7 @@
       "lean_anchors": [
         "Becoming.Kernel.Diagonal.gap_unsaid",
         "Becoming.Kernel.FiniteCounting.indexed_stock_unheld",
-        "Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap_from",
+        "Becoming.PinwheelTwoThree.coprime_phase_hits_overlap_from",
         "Becoming.Pace.pace_law"
       ],
       "test_ids": [
@@ -202,11 +202,11 @@
       "rule2_empirical_caveat_zh": "普适 DPI 适用于保正、线性且保单位泛函的信道（并不逆称非保正映射必增距），而 `L2` 经典性在 `L3` 非对易处破缺（见 `BREAKAGE-ATLAS.zh.md`）；DV 对偶要求有限支集、归一化满支集先验与有限 `θ > 0`（端点极限分立证明），且朴素非对易 Pinsker–Petz 已在 `2×2` `Z`-退相干反例上被证伪（`0.379793 > 0.357628`）。",
       "lean_anchors": [
         "OperationalSpace.OperationalChannel.baseDist_dpi",
-        "OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm",
+        "ProbabilityCore.ClassicalRecovery.l2_kernel_tv_dpi_via_baseSeminorm",
         "OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm",
-        "OperationalSpace.DonskerVaradhan.dv_gap_eq_kl",
-        "OperationalSpace.DonskerVaradhan.dvObjective_eq_riskSensitiveValue_iff",
-        "OperationalSpace.DonskerVaradhan.tendsto_riskSensitiveValue_atTop"
+        "ProbabilityCore.DonskerVaradhan.dv_gap_eq_kl",
+        "ProbabilityCore.DonskerVaradhan.dvObjective_eq_riskSensitiveValue_iff",
+        "ProbabilityCore.DonskerVaradhan.tendsto_riskSensitiveValue_atTop"
       ],
       "test_ids": [
         "WL-B123",
@@ -522,9 +522,9 @@
       "lean_anchors": [
         "Becoming.Kernel.Modal.agree_refutes_closed_cert",
         "Becoming.Kernel.Modal.factorizing_cert_iff_closed",
-        "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+        "ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
         "QuantumOperatorLayer.commutant_drain_blind_to_local",
-        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
+        "ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
         "OperationalSpace.incompatible_implies_instrument_disturbs"
       ]
     },
@@ -538,7 +538,7 @@
       "l3_zh": "CPTP Kraus 信道（保正、线性、保迹）直接经由同一条 `baseDist_dpi` 收缩量子迹距，无须谱分解或 Cholesky 绕道。",
       "lean_anchors": [
         "OperationalSpace.OperationalChannel.baseDist_dpi",
-        "OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm",
+        "ProbabilityCore.ClassicalRecovery.l2_kernel_tv_dpi_via_baseSeminorm",
         "OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm"
       ]
     },
@@ -551,7 +551,7 @@
       "l3_en": "Sharp qubit X and Z have no joint POVM. At equal visibility 0 ≤ η ≤ 1, their unsharp effects admit one exactly when 2η² ≤ 1, including η = ½.",
       "l3_zh": "量子比特的锐 X、Z 效应没有联合 POVM。当两者的可见度同为 0 ≤ η ≤ 1 时，有联合 POVM 当且仅当 2η² ≤ 1，其中包括 η = ½。",
       "lean_anchors": [
-        "OperationalSpace.Models.ClassicalL2.l2_all_effects_joint_compatible",
+        "OperationalSpace.SimplexBase.l2_all_effects_joint_compatible",
         "OperationalSpace.Models.QuantumL3.l3_pauli_not_joint_effect_compatible",
         "LayerJoins.unsharp_xz_joint_iff"
       ]
@@ -605,8 +605,8 @@
       "l3_en": "No separate non-commutative quantum DV instance is proved here; Willems cyclic small-gain (`γ₁γ₂ <= 1` invariant vs. `gainComp` escape for `γ₁γ₂ > 1`) lives over real-valued relational dissipative networks.",
       "l3_zh": "此处未另行形式化非对易量子 DV 实例；Willems 循环小增益（`γ₁γ₂ <= 1` 守核对照 `gainComp` 在 `γ₁γ₂ > 1` 逃逸）建立在实值关系耗散网络之上。",
       "lean_anchors": [
-        "OperationalSpace.DonskerVaradhan.dv_at_one_recovers_freeEnergy",
-        "OperationalSpace.DonskerVaradhan.dv_atTop_min_act_recovers_totalBurden",
+        "Becoming.FreeEnergy.dv_at_one_recovers_freeEnergy",
+        "GenerativeViability.dv_atTop_min_act_recovers_totalBurden",
         "OperationalSpace.Willems.reserve_headroom_is_willems"
       ]
     },

@@ -1,5 +1,6 @@
 import Becoming.Routes
 import Becoming.FinerTraces
+import Becoming.LegacyPrelude
 
 /-!
 # History sums: support, splitting, exact orders and the steps between

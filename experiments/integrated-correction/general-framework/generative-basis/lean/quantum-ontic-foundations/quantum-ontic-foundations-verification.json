@@ -7,7 +7,7 @@
   "bridge_module": "QuantumOnticFoundations",
   "checker_files": {
     "HeadlineContracts.lean": "39102901eb812a867a531ace8d924ef4234b4f8277fe7d73504139a14c42d8ce",
-    "check_quantum_ontic_foundations.py": "0b0f4a964e379d90add6c58566e5ba671e3de3bfdc1cb63d3259ab388373cc99",
+    "check_quantum_ontic_foundations.py": "fc11a9f3f36af48c995368c48c9ec7d6794c7eee909d041884f42cbcf8097666",
     "test_quantum_ontic_foundations_tampers.py": "0f9c18d78cbd1815259f4667b60f042d86681112c7589308261ea4db87b4e00c"
   },
   "counts": {
@@ -16,50 +16,17 @@
     "type": 9
   },
   "frozen": {
-    "diff_main_tip": [
-      "papers/CATALOG.json",
-      "papers/README.md"
-    ],
+    "diff_main_tip": [],
     "diff_merge_base": [],
     "frozen_lean_paths": [
-      "becoming/Becoming.lean",
-      "becoming/Becoming/Kernel",
-      "becoming/Becoming/Context.lean",
-      "becoming/Becoming/Gluing.lean",
-      "becoming/Becoming/LinearGluing.lean",
-      "becoming/Becoming/Quantum.lean",
-      "becoming/Becoming/PremiseRecognition.lean",
-      "operational-space/OperationalSpace.lean",
-      "operational-space/OperationalSpace",
-      "umegaki-dpi/UmegakiDPI.lean",
-      "umegaki-dpi/UmegakiDPI",
-      "quantum-operator-layer/QuantumOperatorLayer.lean",
-      "quantum-operator-layer/QuantumOperatorLayer",
-      "quantum-multi-body/QuantumMultiBody.lean",
-      "quantum-multi-body/QuantumMultiBody",
-      "layer-joins/LayerJoins.lean",
-      "layer-joins/LayerJoins",
-      "causal-flow-physics/CausalFlowPhysics.lean",
-      "causal-flow-physics/CausalFlowPhysics",
-      "causal-space-projection/CausalSpaceProjection.lean",
-      "causal-space-projection/CausalSpaceProjection",
-      "inevitable-laws/InevitableLaws.lean",
-      "inevitable-laws/InevitableLaws",
-      "frontier-b/FrontierB.lean",
-      "frontier-b/FrontierB",
-      "projection-audit/ProjectionAudit.lean",
-      "projection-audit/ProjectionAudit",
-      "lakefile.toml",
-      "periphery-manifest.json",
-      "lean-architecture.json"
+      "GenerativeCore.lean"
     ],
     "frozen_repo_paths": [
-      "_process/FOUNDATION-FREEZE-v1.json",
       "papers/CATALOG.json",
       "papers/README.md"
     ],
-    "head": "bfa8796dcb66471f817940955244ccb61ebb95e2",
-    "main": "46823838804a8d67fc2bdacbbc2e76c6f35635b0",
+    "head": "6949e2e431d7a25e0adde65f0056cda3a36bfbac",
+    "main": "1e76271063e3e089eddf03992ad1cfedb4fd45ee",
     "status": []
   },
   "frozen_paths_checked_untouched": true,
@@ -1025,17 +992,9 @@
         "QuantumOperatorLayer",
         "OperationalSpace.Base",
         "OperationalSpace.Classicality",
-        "OperationalSpace.Models.QuantumL3"
+        "QuantumOperatorLayer.QuantumL3"
       ],
       "other_constants": {
-        "OperationalSpace.Models.QuantumL3.rieszHerm.congr_simp": {
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ],
-          "kind": "theorem"
-        },
         "QuantumOnticFoundations.EffectProbabilityMeasure._sizeOf_1": {
           "axioms": [
             "Classical.choice",
@@ -1734,6 +1693,14 @@
           ],
           "kind": "theorem"
         },
+        "QuantumOnticFoundations.hermExtLinearMap._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
         "QuantumOnticFoundations.isEffectMatrix_sub_of_le._abel_1_1": {
           "axioms": [
             "Classical.choice",
@@ -1751,7 +1718,7 @@
           "kind": "theorem"
         }
       },
-      "sha256": "70198177f6fd64bbeb3034b44b16791df4c5b13e70f1e4e576fa54b2fcd46d45",
+      "sha256": "505f4ad7fe44fe9a48f357ed71b5a359e671a4a94f23a01b6cb06d761830e028",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2286,22 +2253,10 @@
         "Becoming.LinearGluing",
         "Becoming.Quantum",
         "QuantumOperatorLayer",
-        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer.QuantumL3",
         "CausalSpaceProjection.SituationalDiscrimination"
       ],
       "other_constants": {
-        "Becoming.Square.Mat4.mul.eq_1": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "Becoming.Square.Mat4.neg.eq_1": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "Becoming.Square.Mat4.one.eq_1": {
-          "axioms": [],
-          "kind": "theorem"
-        },
         "Becoming.Square.at_.eq_1": {
           "axioms": [],
           "kind": "theorem"
@@ -2785,7 +2740,7 @@
           "kind": "def"
         }
       },
-      "sha256": "7738418a26565e131bbac17258f4449983456f563956b5f056d2387cc7a840b4",
+      "sha256": "62fcede4460ef8d5de31937476c854e5cb259762e8e596d1c97ccf541ae63d5a",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -3095,7 +3050,7 @@
         "Init",
         "Init",
         "QuantumOperatorLayer",
-        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer.QuantumL3",
         "CausalFlowPhysics.InternalEntropyProduction",
         "CausalFlowPhysics.DecoherenceAndClassicality",
         "CausalSpaceProjection.ProjectionTaxonomy",
@@ -3588,7 +3543,7 @@
           "kind": "def"
         }
       },
-      "sha256": "7f74610489facefa1e62761cfa8a28487009396f4923f4ff034f7ef2c489362e",
+      "sha256": "7a58f4ca730508ee6820bb2515e3973328ed8b1bfec86b709796ab72a4795740",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -4193,7 +4148,7 @@
         "Init",
         "Init",
         "QuantumOperatorLayer",
-        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer.QuantumL3",
         "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
         "Mathlib.Topology.Order.IntermediateValue"
       ],
@@ -4895,7 +4850,7 @@
           "kind": "def"
         }
       },
-      "sha256": "7df005825374c05c2edd03f478ae6b5b3a180865ddbb2255922a96c5b1a1f38c",
+      "sha256": "d53ae39bf6399e2b96631d1235ec9379080328351ac4c90a3e059190354b8276",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -4916,10 +4871,10 @@
   },
   "source_sha256": {
     "QuantumOnticFoundations": "98b659c11782a60d028fb0aeabfb1eec57d6da372bd1717ae41c9a8d61311491",
-    "QuantumOnticFoundations.BornRuleUniqueness": "70198177f6fd64bbeb3034b44b16791df4c5b13e70f1e4e576fa54b2fcd46d45",
-    "QuantumOnticFoundations.ContextualityMagicSquare": "7738418a26565e131bbac17258f4449983456f563956b5f056d2387cc7a840b4",
-    "QuantumOnticFoundations.ObjectiveCollapseBounds": "7f74610489facefa1e62761cfa8a28487009396f4923f4ff034f7ef2c489362e",
-    "QuantumOnticFoundations.PBRTheorem": "7df005825374c05c2edd03f478ae6b5b3a180865ddbb2255922a96c5b1a1f38c"
+    "QuantumOnticFoundations.BornRuleUniqueness": "505f4ad7fe44fe9a48f357ed71b5a359e671a4a94f23a01b6cb06d761830e028",
+    "QuantumOnticFoundations.ContextualityMagicSquare": "62fcede4460ef8d5de31937476c854e5cb259762e8e596d1c97ccf541ae63d5a",
+    "QuantumOnticFoundations.ObjectiveCollapseBounds": "7a58f4ca730508ee6820bb2515e3973328ed8b1bfec86b709796ab72a4795740",
+    "QuantumOnticFoundations.PBRTheorem": "d53ae39bf6399e2b96631d1235ec9379080328351ac4c90a3e059190354b8276"
   },
   "status": "passed",
   "tampers_checked": true,
@@ -4950,9 +4905,9 @@
   "upstream_cache": {
     "direct_upstream_digests": {
       "Becoming.Context": {
-        "lake_uint64_hash": "01497598579fe2e1",
+        "lake_uint64_hash": "962ccc52a6cc99e9",
         "lean_sha256": "5c9abd8e7826e62410c02e25f3c2f329415875898d183373e8328d172db28758",
-        "olean_sha256": "88442e3bc34b42f1214806330102cfb412a8a38fcbe9e0852cf9ae7dce9a0419"
+        "olean_sha256": "8cbe57e822e58056195ae6869db7d87130ee493e66ef95c5df37dd4db3e7965e"
       },
       "Becoming.Gluing": {
         "lake_uint64_hash": "857890c2145171d8",
@@ -4960,9 +4915,9 @@
         "olean_sha256": "6fcd041dd1540c65411f18321b102a50b92d096c4773ebcdb50fa885655cf709"
       },
       "Becoming.Kernel.Modal": {
-        "lake_uint64_hash": "938639995eb5c81c",
-        "lean_sha256": "bb51bf137c8e6bf350b46a5a7d1423549676cf1361a437b18046eaff702c1f8f",
-        "olean_sha256": "196263965b42a8db4f705f258db2bd0167c1afbaea8c5739303c06de018f40d0"
+        "lake_uint64_hash": "35e1bdadad58fc0d",
+        "lean_sha256": "56dd9956a6e9474e0b25e81793c519284de668a2d3d8b5020813ae452080de6b",
+        "olean_sha256": "f9defd456d258a2d958f6868276a32283b7415cdd8f746d4682d9213fba056fb"
       },
       "Becoming.LinearGluing": {
         "lake_uint64_hash": "8770d65d9860ba38",
@@ -4975,14 +4930,14 @@
         "olean_sha256": "1e215c78318758f3c456147a2637ce0c635778593114b1a1e325e16a9b5dfa82"
       },
       "CausalFlowPhysics.DecoherenceAndClassicality": {
-        "lake_uint64_hash": "7718949c0fc79a79",
-        "lean_sha256": "5e5cc2c144886362e7ecc2262e2adb6c98c28fee931479f07d92f5d52a8476f7",
-        "olean_sha256": "32a2f2076915e01cebfe58869ab24c8db59d2a833f195163650d29a5febda637"
+        "lake_uint64_hash": "0173ef3f93c4fcc7",
+        "lean_sha256": "44398c70852977cba7b64d3df37da789836a41e4b1427f8c5e365ee7a2947c5c",
+        "olean_sha256": "fedf8d055babb1a078a93f25142906a476d946cd9b4d1555554041d8445d0fdf"
       },
       "CausalFlowPhysics.InternalEntropyProduction": {
-        "lake_uint64_hash": "86fb86d668cb9a0b",
-        "lean_sha256": "4f1750ec8de60a7774792a3208d9772352438fd4089462f3da67386ca5f1adca",
-        "olean_sha256": "612b7909b4cdf477a2c31664f416c8377408d39514abe0c4ef77cdf29bf554c7"
+        "lake_uint64_hash": "753ffff60e5a9042",
+        "lean_sha256": "fff2b362f9ae5adf4f85ea8359399aa63cc52452754fab81e58561feb2216d68",
+        "olean_sha256": "4b84d37d2d3c82194e7fcd108c5113bae83e9a3b90f80ebf3b8f1ff6b03f51c3"
       },
       "CausalSpaceProjection": {
         "lake_uint64_hash": "2f73d3b94d940b79",
@@ -4990,39 +4945,34 @@
         "olean_sha256": "b8a62f051bfedb530eef3e3466627b23f6b6d6117902d7e04792271d38c2087e"
       },
       "CausalSpaceProjection.ProjectionTaxonomy": {
-        "lake_uint64_hash": "ecb13f974c0f3538",
-        "lean_sha256": "5028a3253bea75a8c3e764b93132c836391d91119c5955d1adc81125a4bf2aba",
-        "olean_sha256": "c2a368a508836ddc788b8781b2a737bf551535d5601de6984b44ef9dd6b05f76"
+        "lake_uint64_hash": "35675df2663ed53d",
+        "lean_sha256": "031b887aab473f7cb0078d7f49d975650e4ae361e07c03ba46658fd1938109c4",
+        "olean_sha256": "c6cfbd4f7d9c60e89e56557b50a2e4cb3789ce249361cdbecdc63352b9f00f7d"
       },
       "CausalSpaceProjection.SituationalDiscrimination": {
-        "lake_uint64_hash": "b2085825feb95de0",
-        "lean_sha256": "17dca0d5f997faecfda3115ac6e7e096cd6f4374176c8a023a9705aa621c1818",
-        "olean_sha256": "f2c8928dd1f1ef1c2e927ba6239cf9c179502a69c944984b7266a56c26a599c6"
+        "lake_uint64_hash": "ee370bfcbe800079",
+        "lean_sha256": "9813646cfacb9cc019515c9b9df55e2cd52fd8a2ad76352868615a89f8ef2b7b",
+        "olean_sha256": "daebc3c43a8f86a64ec06c10aa7beb84f184be407d52022e67a2c76009de70b1"
       },
       "InevitableLaws.HorizonThermodynamicsAndGravity": {
-        "lake_uint64_hash": "cf0202b9ae325c9d",
-        "lean_sha256": "50ab09d577edfcda8ffe8abd4d2705578a93179218c6e48bad048f004f935cb6",
-        "olean_sha256": "51b1f52e970dade24d68936586f6e39c90cd072d97a4889ec429f5c1bcfa555d"
+        "lake_uint64_hash": "353636c06c123ce6",
+        "lean_sha256": "c6af5ea8d9150a83d5581cc3dbe4b325e41917d4b3e5be9ae4f90b6e9df5649b",
+        "olean_sha256": "c5b1029caf24c057d1bb380066ba9e19428e4bbbd04a547395ceb02b804326a5"
       },
       "InevitableLaws.WaveParticleComplementarity": {
-        "lake_uint64_hash": "ad0a789e444b0f23",
-        "lean_sha256": "76b97b765e1bc6a55ee7127f342fc0201a54b721a05168cd4d0a060316a1b35b",
-        "olean_sha256": "1587e09352bd2563799be93d628103e1a805cf2c2e5f4c28647c04e7bd707276"
+        "lake_uint64_hash": "800e0c5e6dc0463e",
+        "lean_sha256": "3950fe241bd6a7b32a39913277b3b8c032683911a0b7d86613125da87111d3b3",
+        "olean_sha256": "0945478437ddbe59ab2c263e90821a2f009f5ce8d4a63a30b04badf12fe1efbb"
       },
       "OperationalSpace.Base": {
-        "lake_uint64_hash": "02d7b891394cd20c",
-        "lean_sha256": "1896f4ebffe9bcdfd74c8df92c18be5168b4e2693769a7845bed0fa60bf66fa6",
-        "olean_sha256": "fbd24d09a738ffe87787e53bd55c4f86b6c63f591c83d8df19e92bac47fa4ccc"
+        "lake_uint64_hash": "0cf38f6a5e6b1905",
+        "lean_sha256": "ea0d90bfd9ef5285226f06a4beb541ff5df345ca2456556aed016e461dbe56ed",
+        "olean_sha256": "34923a4fdb41aebd1f4bf44262ce581b9dee4c0b19909756f732053ac69ca8ec"
       },
       "OperationalSpace.Classicality": {
-        "lake_uint64_hash": "a6b5bc598cc87d8f",
-        "lean_sha256": "86b6d01d9c8a3fd2eac35bbbe9d1f1e8282c959ecacb56ea48cecc2f1ad91fbe",
-        "olean_sha256": "42a5acd0d01639febd9f64ad9ba68789ff74bb93c07a8b51f55998a237e021d0"
-      },
-      "OperationalSpace.Models.QuantumL3": {
-        "lake_uint64_hash": "123e93734ec5f5d0",
-        "lean_sha256": "0b7a2d95460ace1ca50063ff903a28a00bae1902398187ff1d8c6d16e5ab6a81",
-        "olean_sha256": "ddf1c9771b8747267c3965162f44a74a1ba75aa4c0591a8171ea597bc3f3d32f"
+        "lake_uint64_hash": "ab37938f1eb55bb6",
+        "lean_sha256": "942ad378665ca6b7762769fb0f7c9c0ec32047161147a59df33912994cfb04f1",
+        "olean_sha256": "818faba888ab6cb0d2187a95b20d76a9f6d2f6f82b29647a5badf77628068313"
       },
       "ProjectionAudit.Core": {
         "lake_uint64_hash": "e3765f61abcf9d26",
@@ -5030,9 +4980,14 @@
         "olean_sha256": "7c62d3c9a95dd38ced33fbf8d118273ec86636b4019e4534f9cee34646ca7cce"
       },
       "QuantumOperatorLayer": {
-        "lake_uint64_hash": "33b743a04c3d13f7",
-        "lean_sha256": "9456a672e7d59f7c83a3cc094d05df7cb5c2cf8355be4f90518f59d5b2b3d2f0",
-        "olean_sha256": "f5610714ac57a8db00f9a94182360745b274f3f00bf0c63b946f7563f90ef4b9"
+        "lake_uint64_hash": "1ca2a5decb753d92",
+        "lean_sha256": "e829b9f749474255e0c4a57333a0d54df91e0c8a580d62458b6d6059f2ad4cce",
+        "olean_sha256": "00c52330f3c53e9b54c22ed9d2471dfbf379fe2a5029180aadfcbfff8e58d7ae"
+      },
+      "QuantumOperatorLayer.QuantumL3": {
+        "lake_uint64_hash": "bbff78adc28ea1cf",
+        "lean_sha256": "8409be5d6ae4a5e59a18059141bb93b92b83ba05a0de94d03bb7dbfaf5cc6340",
+        "olean_sha256": "57ea14d4eb02a3565159252ff539fa73eced4064f2a68153ca769e2806cb468e"
       }
     },
     "direct_upstream_targets": [
@@ -5050,14 +5005,14 @@
       "InevitableLaws.WaveParticleComplementarity",
       "OperationalSpace.Base",
       "OperationalSpace.Classicality",
-      "OperationalSpace.Models.QuantumL3",
       "ProjectionAudit.Core",
-      "QuantumOperatorLayer"
+      "QuantumOperatorLayer",
+      "QuantumOperatorLayer.QuantumL3"
     ],
     "hash_kind": "lake_uint64_trace_plus_sha256_recorded",
     "leaf_olean_bytes_matched_trace": true,
     "mode": "lake_no_build_and_leaf_trace_verified",
     "rehash_enabled": false
   },
-  "utc": "20261204T153414Z"
+  "utc": "20261205T014219Z"
 }

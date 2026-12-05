@@ -2,6 +2,7 @@ import Becoming.Frequency
 import Becoming.Lasting
 import Becoming.Prelude
 import Becoming.Rejoining
+import Becoming.LegacyPrelude
 
 /-!
 # LoopReturn: whether a loop closes, keeps or widens a difference

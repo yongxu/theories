@@ -24,7 +24,7 @@ Bilingual repository guides:
 
 - **Modules (`4`):** `MultiObserverNoGo.LocalFriendliness`, `MultiObserverNoGo.WignerDecoherencePhase`, `MultiObserverNoGo.FrauchigerRenner`, `MultiObserverNoGo`
 - **Verified Counts:** `105` authored theorems, `59` definitions, `9` inductive/structure types (`30` `HeadlineContracts` examples, `21/21` tamper controls passed, `0` custom axioms)
-- **Receipt SHA-256:** `6d90eb8b25b1533456832eb14919ce0653b2091526dcf865dc3eae39ca29fbe5` (`6d90eb8b25b1`)
+- **Receipt SHA-256:** `7f6c56f4095a349a5d4667e52f044429fdb492a3ce0e579276d24a2afa659d7d` (`7f6c56f4095a`)
 
 ## Local Verification
 

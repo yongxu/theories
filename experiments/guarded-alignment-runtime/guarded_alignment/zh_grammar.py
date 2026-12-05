@@ -505,6 +505,10 @@ def _encode(obj):
     return root[0]
 
 
+def diagnostic_to_dict(diagnostic: GrammarDiagnostic) -> dict[str, Any]:
+    return _encode(diagnostic)
+
+
 def scope_from_dict(raw: dict[str, Any]) -> Scope:
     return _decode("Scope", raw)
 

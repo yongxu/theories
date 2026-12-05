@@ -1,4 +1,5 @@
 import Becoming.Reconfiguration
+import Becoming.LegacyPrelude
 
 /-!
 # Pooled envelopes: certificates under several causal models, and inquiry that narrows them

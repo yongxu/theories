@@ -16,6 +16,7 @@ if __name__ == "__main__":
         retained_dir=HERE / "dephasing-checks",
         scope="Complete basis dephasing has the diagonal distributions as its image and makes every pair of pulled-back effects compatible. Partial basis dephasing scales the trace distance of states with equal diagonals by the retained fraction.",
         caller_file=Path(__file__),
-        layer="L0-universal",
-        package="BecomingUniversal",
+        layer="L3-operator",
+        package="BecomingOperator",
+        allow_empty_target=True,
     )

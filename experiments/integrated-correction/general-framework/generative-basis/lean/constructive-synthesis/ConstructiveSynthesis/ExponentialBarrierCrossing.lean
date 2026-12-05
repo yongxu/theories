@@ -1,8 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
-import ObservationalFidelity
-import OperationalSpace.DonskerVaradhan
+import ObservationalChannels.ObservationalFidelity
+import ProbabilityCore.DonskerVaradhan
 import ConstructiveSynthesis.VilleSupermartingale
 
 /-!
@@ -11,7 +11,7 @@ import ConstructiveSynthesis.VilleSupermartingale
 Wave 3B Pillar 5c, 28 November 2026.
 
 Combines `ConstructiveSynthesis.Ville` (anytime-valid finite-tree Ville maximal inequalities)
-and `OperationalSpace.DonskerVaradhan` (risk-sensitive certainty equivalent and variational
+and `ProbabilityCore.DonskerVaradhan` (risk-sensitive certainty equivalent and variational
 KL duality) into an exponential-supermartingale (Cramér–Lundberg-type) bound on the
 probability that a storage process crosses a barrier. No exit-time asymptotics are proved.
 
@@ -25,7 +25,7 @@ probability that a storage process crosses a barrier. No exit-time asymptotics a
 2. **Donsker–Varadhan form of the premise (`exp_barrier_from_donsker_varadhan`,
    `crossing_le_exp_of_riskSensitiveValue`, `crossing_le_exp_of_dvObjective`):**
    Nonpositive risk-sensitive increment value
-   `OperationalSpace.DonskerVaradhan.riskSensitiveValue Finset.univ (K h).w (fun o => V (o :: h) - V h) β ≤ 0`
+   `ProbabilityCore.DonskerVaradhan.riskSensitiveValue Finset.univ (K h).w (fun o => V (o :: h) - V h) β ≤ 0`
    at every live history (or, under full-support kernels, the variational bound
    `E_q[V(o :: h) - V(h)] ≤ (1 / β) * D_KL(q ‖ K h)` for every simplex law `q`) implies
    `ExpSupermartingaleBarrier` and hence the exponential bound on crossing.
@@ -178,7 +178,7 @@ theorem exp_bound_lt_one {Obs : Type*}
 Donsker–Varadhan partition function, even when `p` puts zero weight on some observations. -/
 theorem partitionFn_pos_of_finDist {Obs : Type*} [Fintype Obs]
     (p : ObservationalFidelity.FinDist Obs) (ℓ : Obs → ℝ) (β : ℝ) :
-    0 < OperationalSpace.DonskerVaradhan.partitionFn Finset.univ p.w ℓ β := by
+    0 < ProbabilityCore.DonskerVaradhan.partitionFn Finset.univ p.w ℓ β := by
   have hex : ∃ o₀ : Obs, 0 < p.w o₀ := by
     by_contra hno
     have hzero : ∀ o : Obs, p.w o = 0 :=
@@ -195,34 +195,34 @@ theorem partitionFn_pos_of_finDist {Obs : Type*} [Fintype Obs]
 and the unit exponential-moment supermartingale condition. -/
 theorem riskSensitiveValue_nonpos_iff_exp_moment_le_one {Obs : Type*} [Fintype Obs]
     (p : ObservationalFidelity.FinDist Obs) (ℓ : Obs → ℝ) {β : ℝ} (hβ : 0 < β) :
-    OperationalSpace.DonskerVaradhan.riskSensitiveValue Finset.univ p.w ℓ β ≤ 0 ↔
+    ProbabilityCore.DonskerVaradhan.riskSensitiveValue Finset.univ p.w ℓ β ≤ 0 ↔
       ∑ o : Obs, p.w o * Real.exp (β * ℓ o) ≤ 1 := by
-  have hZpos : 0 < OperationalSpace.DonskerVaradhan.partitionFn Finset.univ p.w ℓ β :=
+  have hZpos : 0 < ProbabilityCore.DonskerVaradhan.partitionFn Finset.univ p.w ℓ β :=
     partitionFn_pos_of_finDist p ℓ β
   have hinvpos : 0 < 1 / β := one_div_pos.mpr hβ
-  unfold OperationalSpace.DonskerVaradhan.riskSensitiveValue
+  unfold ProbabilityCore.DonskerVaradhan.riskSensitiveValue
   constructor
   · intro hle
-    have hlog : Real.log (OperationalSpace.DonskerVaradhan.partitionFn Finset.univ p.w ℓ β) ≤ 0 :=
+    have hlog : Real.log (ProbabilityCore.DonskerVaradhan.partitionFn Finset.univ p.w ℓ β) ≤ 0 :=
       nonpos_of_mul_nonpos_right hle hinvpos
     have hexp := Real.exp_le_exp.mpr hlog
     rw [Real.exp_log hZpos, Real.exp_zero] at hexp
     exact hexp
   · intro hsum
     have hlog :
-        Real.log (OperationalSpace.DonskerVaradhan.partitionFn Finset.univ p.w ℓ β) ≤ 0 := by
+        Real.log (ProbabilityCore.DonskerVaradhan.partitionFn Finset.univ p.w ℓ β) ≤ 0 := by
       have hle := Real.log_le_log hZpos hsum
       simpa only [Real.log_one] using hle
     exact mul_nonpos_of_nonneg_of_nonpos hinvpos.le hlog
 
 /-- **Donsker–Varadhan Premise Verification:**
-Nonpositive `OperationalSpace.DonskerVaradhan.riskSensitiveValue` of the storage increment
+Nonpositive `ProbabilityCore.DonskerVaradhan.riskSensitiveValue` of the storage increment
 at every live history implies `ExpSupermartingaleBarrier`. -/
 theorem exp_barrier_from_donsker_varadhan {Obs : Type*} [Fintype Obs]
     (K : List Obs → ObservationalFidelity.FinDist Obs)
     (V : List Obs → ℝ) {U β : ℝ} (hβ : 0 < β)
     (hdv : ∀ h, ¬ Ville.crossed V U h →
-      OperationalSpace.DonskerVaradhan.riskSensitiveValue
+      ProbabilityCore.DonskerVaradhan.riskSensitiveValue
         Finset.univ (fun o => (K h).w o) (fun o => V (o :: h) - V h) β ≤ 0) :
     ExpSupermartingaleBarrier K V U β :=
   fun h hlive =>
@@ -236,7 +236,7 @@ theorem crossing_le_exp_of_riskSensitiveValue {Obs : Type*} [Fintype Obs]
     (K : List Obs → ObservationalFidelity.FinDist Obs)
     (V : List Obs → ℝ) {U β : ℝ} (hβ : 0 < β)
     (hdv : ∀ h, ¬ Ville.crossed V U h →
-      OperationalSpace.DonskerVaradhan.riskSensitiveValue
+      ProbabilityCore.DonskerVaradhan.riskSensitiveValue
         Finset.univ (fun o => (K h).w o) (fun o => V (o :: h) - V h) β ≤ 0)
     (T : ℕ) :
     Ville.treeProb K (Ville.crossed V U) [] T ≤ Real.exp (-β * (U - V [])) :=
@@ -246,24 +246,24 @@ theorem crossing_le_exp_of_riskSensitiveValue {Obs : Type*} [Fintype Obs]
 /-- **Variational Donsker–Varadhan form of the premise:**
 If at every live full-support history `h`, every alternative simplex law `q` satisfies
 `E_q[V(o :: h) - V(h)] ≤ (1 / β) * D_KL(q ‖ K h)` (equivalently `dvObjective ≤ 0`), then
-`OperationalSpace.DonskerVaradhan.dvObjective_tiltedLaw` certifies `riskSensitiveValue ≤ 0`,
+`ProbabilityCore.DonskerVaradhan.dvObjective_tiltedLaw` certifies `riskSensitiveValue ≤ 0`,
 giving the bound `Real.exp (-β * (U - V []))` on crossing within every horizon `T`. -/
 theorem crossing_le_exp_of_dvObjective {Obs : Type*} [Fintype Obs]
     (K : List Obs → ObservationalFidelity.FinDist Obs)
     (V : List Obs → ℝ) {U β : ℝ} (hβ : 0 < β)
     (hfull : ∀ h, ¬ Ville.crossed V U h →
-      OperationalSpace.DonskerVaradhan.IsFullSupportPrior Finset.univ (fun o => (K h).w o))
+      ProbabilityCore.DonskerVaradhan.IsFullSupportPrior Finset.univ (fun o => (K h).w o))
     (hvar : ∀ h, ¬ Ville.crossed V U h →
-      ∀ q : Obs → ℝ, OperationalSpace.DonskerVaradhan.IsSimplexDist Finset.univ q →
-        OperationalSpace.DonskerVaradhan.dvObjective
+      ∀ q : Obs → ℝ, ProbabilityCore.DonskerVaradhan.IsSimplexDist Finset.univ q →
+        ProbabilityCore.DonskerVaradhan.dvObjective
           Finset.univ (fun o => (K h).w o) (fun o => V (o :: h) - V h) β q ≤ 0)
     (T : ℕ) :
     Ville.treeProb K (Ville.crossed V U) [] T ≤ Real.exp (-β * (U - V [])) := by
   refine crossing_le_exp_of_riskSensitiveValue K V hβ (fun h hlive => ?_) T
   have hπ := hfull h hlive
-  have hEq := OperationalSpace.DonskerVaradhan.dvObjective_tiltedLaw
+  have hEq := ProbabilityCore.DonskerVaradhan.dvObjective_tiltedLaw
     Finset.univ (fun o => (K h).w o) (fun o => V (o :: h) - V h) hπ hβ
-  have hTilt := OperationalSpace.DonskerVaradhan.tiltedLaw_isSimplexDist
+  have hTilt := ProbabilityCore.DonskerVaradhan.tiltedLaw_isSimplexDist
     Finset.univ (fun o => (K h).w o) (fun o => V (o :: h) - V h) β hπ
   rw [← hEq]
   exact hvar h hlive _ hTilt
@@ -452,18 +452,18 @@ theorem biasedWalk_riskSensitiveValue_eq_zero {p : ℝ} (hp0 : 0 < p) (hpHalf : 
     let K : List Bool → ObservationalFidelity.FinDist Bool :=
       fun _ => Ville.bernoulliDist p hp0.le (by linarith)
     let β : ℝ := Real.log ((1 - p) / p)
-    OperationalSpace.DonskerVaradhan.riskSensitiveValue
+    ProbabilityCore.DonskerVaradhan.riskSensitiveValue
       Finset.univ (fun o => (K h).w o)
       (fun o => biasedWalkStorage (o :: h) - biasedWalkStorage h) β = 0 := by
   dsimp only
   have h1mp : 0 < 1 - p := by linarith
   have hratio_pos : 0 < (1 - p) / p := div_pos h1mp hp0
   have hpart :
-      OperationalSpace.DonskerVaradhan.partitionFn Finset.univ
+      ProbabilityCore.DonskerVaradhan.partitionFn Finset.univ
         (fun o => (Ville.bernoulliDist p hp0.le (by linarith)).w o)
         (fun o => biasedWalkStorage (o :: h) - biasedWalkStorage h)
         (Real.log ((1 - p) / p)) = 1 := by
-    unfold OperationalSpace.DonskerVaradhan.partitionFn
+    unfold ProbabilityCore.DonskerVaradhan.partitionFn
     simp only [Fintype.sum_bool, Ville.bernoulliDist, biasedWalkStorage_true,
       biasedWalkStorage_false, ↓reduceIte, Bool.false_eq_true]
     have hpos_step : biasedWalkStorage h + 1 - biasedWalkStorage h = 1 := by ring
@@ -473,7 +473,7 @@ theorem biasedWalk_riskSensitiveValue_eq_zero {p : ℝ} (hp0 : 0 < p) (hpHalf : 
     have h1mpne : 1 - p ≠ 0 := h1mp.ne'
     field_simp [hpne, h1mpne]
     ring
-  unfold OperationalSpace.DonskerVaradhan.riskSensitiveValue
+  unfold ProbabilityCore.DonskerVaradhan.riskSensitiveValue
   rw [hpart, Real.log_one, mul_zero]
 
 /-- **A ±1 walk instance:**

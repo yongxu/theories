@@ -150,7 +150,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ControlKernel.lean",
       "role": "proof",
-      "sha256": "7de1e2c081057d5bad7eed59217a844e16b4316c050a9b563cee7f4f6564c160",
+      "sha256": "0422717369661900526d94d2e0b634dcdf6489992bae9048d09b0d0f1686d46c",
       "declarations": [
         "Becoming.ControlKernel.ctrlOp_mono",
         "Becoming.ControlKernel.ctrlKernel_unfold",
@@ -179,7 +179,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean",
       "role": "proof",
-      "sha256": "89b3d573802e4d0f4f653603977ec90b38981060555519cb9f3658fe03ad55ea",
+      "sha256": "24ed5a6a53b2c45300944e36019a6799c9572d1c862793bdde6358433e45b7a8",
       "declarations": [
         "Becoming.GuardHorizon.viable_iff_closed",
         "Becoming.GuardHorizon.choice_mono"
@@ -211,13 +211,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "role": "receipt",
-      "sha256": "e18418a7dda5026d67abf3ca87c5e342b50c7620e35c3a0d3fc4596fb9065f71",
+      "sha256": "52ab6cdd98b97df71401b9b5be8660398b4b56939cdd15e383c2e3575a67ba0e",
       "declarations": []
     }
   ],

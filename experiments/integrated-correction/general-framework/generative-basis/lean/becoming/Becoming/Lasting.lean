@@ -1,6 +1,7 @@
 import Becoming.Viability
 import Becoming.Recurrence
 import Becoming.Likeness
+import Becoming.LegacyPrelude
 
 /-!
 # Lasting: a number of steps, exhaustion, never reaching and reaching

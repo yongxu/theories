@@ -364,7 +364,7 @@
         "Becoming.mechanism_intervention_underdetermined",
         "Becoming.exactCausal_refuted_of_confound_varied"
       ],
-      "sha256": "b55f881c9b255abb84543e08aad75eb0f56a9c19e93a2e2cb76978471fe8130e"
+      "sha256": "3892733f72902efc2c9df331d944a51f605c4003388a9ff0e72bf122f3444586"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u3-2026-11-24/NOTE.md",
@@ -374,7 +374,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     }
   ],

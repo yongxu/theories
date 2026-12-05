@@ -295,6 +295,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Labelled.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Labels.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LastChange.lean",
@@ -384,7 +385,6 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PooledSelection.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PooledShares.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Population.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PredicateIteration.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseWitnesses.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Premises.lean",
@@ -4693,6 +4693,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/KeepingWidening.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/KeptAllAlong.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Labelled.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LabelledRoles.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Labels.lean",
@@ -4818,7 +4819,6 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Population.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PositionTerms.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Postponement.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PredicateIteration.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseWitnesses.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Premises.lean",
@@ -5317,6 +5317,32 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/InternalEntropyProduction.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/HeadlineContracts.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/causal-flow-physics-verification.json"
+      ]
+    },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/README.md": {
+      "title": "Compositional depth · CB4",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KarchmerWigderson.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NegationSeamsAndPhaseTransition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/HeadlineContracts.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/compositional-depth-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/test_compositional_depth_tampers.py"
+      ]
+    },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/README.md": {
+      "title": "ComputationalArrow (CB2)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CompositionalScaffolding.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/DescriptionBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/TwoArrowsOfTime.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/HeadlineContracts.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/computational-arrow-verification.json"
       ]
     },
     "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md": {
@@ -7930,13 +7956,16 @@
       "local_links": [
         "README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/SimplexBase.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/ClassicalRecovery.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/OperatorBoundary.lean",
@@ -7951,13 +7980,16 @@
       "local_links": [
         "README.zh.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/SimplexBase.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/ClassicalRecovery.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/OperatorBoundary.lean",
@@ -8272,6 +8304,13 @@
         "theories/becoming/ONE-PAGE.zh.md"
       ]
     },
+    "theories/becoming/HUMAN-AI-COLEARNING-SA.zh.md": {
+      "title": "反异化人–AI 共学与态势感知：5 分钟动态前门指南（`HumanAICoLearning` × `tools/daoli.py`）",
+      "local_links": [
+        "experiments/human-ai-colearning-lab/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/HumanAICoLearning/Core.lean"
+      ]
+    },
     "theories/becoming/HUMAN-AUDIT-GUIDE.md": {
       "title": "Independent 60-Minute External Audit Guide",
       "local_links": [
@@ -8531,17 +8570,17 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/CommutingBroadcast.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/DonskerVaradhan.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PureMarginalFactorization.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
         "sources/15-codex-theory-conversations/2026-11-29-the-kernel-is-laws-with-cases.md",
         "sources/15-codex-theory-conversations/2026-11-30-the-kernel-page-read-land-it.md",
@@ -8586,17 +8625,17 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/CommutingBroadcast.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/DonskerVaradhan.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PureMarginalFactorization.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
         "sources/15-codex-theory-conversations/2026-11-29-the-kernel-is-laws-with-cases.md",
         "sources/15-codex-theory-conversations/2026-11-30-the-kernel-page-read-land-it.md",
@@ -13170,6 +13209,84 @@
         "theories/becoming/CANONICAL-MAP.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/ONE-PAGE.md"
+      ]
+    },
+    "theories/becoming/topics/COMPOSITIONAL-DEPTH.md": {
+      "title": "Compositional Depth, Negation Seams, and Natural Proofs (`CB4`)",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "experiments/compositional-depth-lab/README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/HeadlineContracts.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/compositional-depth-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/DonskerVaradhan.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean",
+        "theories/becoming/CANONICAL-MAP.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/COMPOSITIONAL-DEPTH.zh.md"
+      ]
+    },
+    "theories/becoming/topics/COMPOSITIONAL-DEPTH.zh.md": {
+      "title": "组合深度、否定接缝与自然证明防火墙（`CB4`）",
+      "local_links": [
+        "README.zh.md",
+        "TESTS.zh.md",
+        "experiments/compositional-depth-lab/README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/HeadlineContracts.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/compositional-depth-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/DonskerVaradhan.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean",
+        "theories/becoming/CANONICAL-MAP.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/topics/COMPOSITIONAL-DEPTH.md"
+      ]
+    },
+    "theories/becoming/topics/COMPUTATIONAL-ARROW.md": {
+      "title": "The Second Arrow of Time: NP-Hardness Physical Postulate, Computational Causal Asymmetry, and Alignment Pass-Through",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CompositionalScaffolding.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/DescriptionBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/TwoArrowsOfTime.lean",
+        "sources/15-codex-theory-conversations/2026-12-03-complexity-barriers-p-vs-np-route-a.md",
+        "sources/15-codex-theory-conversations/2026-12-03-inevitable-laws-complementarity-planck-gravity-primes.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/CAUSAL-FLOW-PHYSICS.md",
+        "theories/becoming/IMMANENT-CAUSAL-CHAIN.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/COMPUTATIONAL-ARROW.zh.md"
+      ]
+    },
+    "theories/becoming/topics/COMPUTATIONAL-ARROW.zh.md": {
+      "title": "第二时间箭头：NP 难度的物理公设、计算因果不对称与对齐透传",
+      "local_links": [
+        "README.zh.md",
+        "TESTS.zh.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CompositionalScaffolding.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/DescriptionBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/TwoArrowsOfTime.lean",
+        "sources/15-codex-theory-conversations/2026-12-03-complexity-barriers-p-vs-np-route-a.md",
+        "sources/15-codex-theory-conversations/2026-12-03-inevitable-laws-complementarity-planck-gravity-primes.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/CAUSAL-FLOW-PHYSICS.zh.md",
+        "theories/becoming/IMMANENT-CAUSAL-CHAIN.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/topics/COMPUTATIONAL-ARROW.md"
       ]
     },
     "theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md": {

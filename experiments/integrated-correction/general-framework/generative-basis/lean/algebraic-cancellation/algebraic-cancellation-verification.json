@@ -4,34 +4,25 @@
     "Quot.sound",
     "propext"
   ],
-  "audit_digest": "eb0f0c4fa1debc1914cdae9a0d86343e3b4345980b7addca12c03fd3aab087ec",
+  "audit_digest": "38ae05921bb5113e7da7a1be02dbbc130d99632bca8f171bfc31cadf8cf79d47",
   "bridge_module": "AlgebraicCancellation",
   "checker_files": {
-    "HeadlineContracts.lean": "76a5abdc954c51a7d32f9c4700b615e71c41f67b9b818332a269f6ad9ebf5236",
-    "check_algebraic_cancellation.py": "0bb12bbcc336d2ef66dd8e513642c4a8a24eba594297f9f1f6d2f7092a479bcb",
-    "test_algebraic_cancellation_tampers.py": "9ed62bd552c4aed4d874593d2b0da1af8cda43814b3e0d58b891390cba387982"
+    "HeadlineContracts.lean": "93248beb6974594aa14275cd25213b5748d33dc0a21e10c8fdbe7a907d8cec3d",
+    "check_algebraic_cancellation.py": "5cf105ffe77938d15d754bcacabc93a754041985be57219bf9b8a298cd319896",
+    "test_algebraic_cancellation_tampers.py": "b1c7a6429ad1046fc97a47c58fa2f74bec5ab8d89ce1b2c3dda19d8d29a616fe"
   },
   "counts": {
-    "def": 63,
-    "theorem": 87,
-    "type": 11
+    "def": 62,
+    "theorem": 85,
+    "type": 10
   },
   "frozen": {
-    "branch": "antigravity/cb3-algebraic-cancellation-20261203",
+    "branch": "antigravity/lr2-math-frontiers-20261205",
     "diff_merge_base": [],
-    "head": "c5e5822d59ab492c514d52b40a2f0c64fbd589ae",
-    "main": "c59ee49f0d5d83b32cf1bf3743bbf73d06a48739",
+    "head": "6949e2e431d7a25e0adde65f0056cda3a36bfbac",
+    "main": "1e76271063e3e089eddf03992ad1cfedb4fd45ee",
     "paths": [
-      "becoming/Becoming",
-      "operational-space/OperationalSpace",
-      "umegaki-dpi/UmegakiDPI",
-      "quantum-operator-layer",
-      "quantum-multi-body/QuantumMultiBody",
-      "layer-joins/LayerJoins",
-      "causal-flow-physics",
-      "projection-audit",
-      "lakefile.toml",
-      "periphery-manifest.json"
+      "becoming/GenerativeCore.lean"
     ],
     "status": []
   },
@@ -207,7 +198,7 @@
       },
       "other_constants_count": 22,
       "other_constants_sha256": "8329e8242cec3ec2e970f88dd8b426499e0fc2708f18b96bbbd17410fa5485a1",
-      "sha256": "a7c64d605942b8c0d6742d97c7e9f3bdc3d1c0842d30c9a6f84583098c6567d9",
+      "sha256": "36efa8e2445239c85893c091e66a6c5fe7cccb7cbb58f786e1583dde3109e455",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -240,18 +231,10 @@
           ],
           "kind": "inductive"
         },
-        "AlgebraicCancellation.BurgisserImplication": {
-          "axioms": [],
-          "kind": "def"
-        },
         "AlgebraicCancellation.CancellationExperiment": {
           "axioms": [
             "propext"
           ],
-          "kind": "inductive"
-        },
-        "AlgebraicCancellation.ComplexityWorld": {
-          "axioms": [],
           "kind": "inductive"
         },
         "AlgebraicCancellation.FormalProofArtifact": {
@@ -294,14 +277,6 @@
           ],
           "kind": "theorem"
         },
-        "AlgebraicCancellation.algebraic_sep_cannot_entail_boolean_sep": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "AlgebraicCancellation.burgisser_and_vp_ne_vnp_not_sufficient_for_boolean": {
-          "axioms": [],
-          "kind": "theorem"
-        },
         "AlgebraicCancellation.cancellationPrediction": {
           "axioms": [
             "Classical.choice",
@@ -331,12 +306,10 @@
           "kind": "theorem"
         }
       },
-      "authored_def_count": 7,
-      "authored_theorem_count": 8,
-      "authored_type_count": 5,
+      "authored_def_count": 6,
+      "authored_theorem_count": 6,
+      "authored_type_count": 4,
       "expected_theorems": [
-        "AlgebraicCancellation.algebraic_sep_cannot_entail_boolean_sep",
-        "AlgebraicCancellation.burgisser_and_vp_ne_vnp_not_sufficient_for_boolean",
         "AlgebraicCancellation.kernel_verdict_situational_for_interpreted_truth",
         "AlgebraicCancellation.machine_view_cannot_certify_interpreted_truth",
         "AlgebraicCancellation.machine_view_closed_classifier",
@@ -753,80 +726,6 @@
           ],
           "kind": "theorem"
         },
-        "AlgebraicCancellation.ComplexityWorld._sizeOf_1": {
-          "axioms": [],
-          "kind": "def"
-        },
-        "AlgebraicCancellation.ComplexityWorld._sizeOf_inst": {
-          "axioms": [],
-          "kind": "def"
-        },
-        "AlgebraicCancellation.ComplexityWorld.casesOn": {
-          "axioms": [],
-          "kind": "def"
-        },
-        "AlgebraicCancellation.ComplexityWorld.ctorIdx": {
-          "axioms": [],
-          "kind": "def"
-        },
-        "AlgebraicCancellation.ComplexityWorld.grh": {
-          "axioms": [],
-          "kind": "def"
-        },
-        "AlgebraicCancellation.ComplexityWorld.mk": {
-          "axioms": [],
-          "kind": "ctor"
-        },
-        "AlgebraicCancellation.ComplexityWorld.mk._flat_ctor": {
-          "axioms": [],
-          "kind": "def"
-        },
-        "AlgebraicCancellation.ComplexityWorld.mk.inj": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "AlgebraicCancellation.ComplexityWorld.mk.injEq": {
-          "axioms": [
-            "propext"
-          ],
-          "kind": "theorem"
-        },
-        "AlgebraicCancellation.ComplexityWorld.mk.noConfusion": {
-          "axioms": [],
-          "kind": "def"
-        },
-        "AlgebraicCancellation.ComplexityWorld.mk.sizeOf_spec": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "AlgebraicCancellation.ComplexityWorld.noConfusion": {
-          "axioms": [],
-          "kind": "def"
-        },
-        "AlgebraicCancellation.ComplexityWorld.noConfusionType": {
-          "axioms": [],
-          "kind": "def"
-        },
-        "AlgebraicCancellation.ComplexityWorld.npNotInPpoly": {
-          "axioms": [],
-          "kind": "def"
-        },
-        "AlgebraicCancellation.ComplexityWorld.pNeNp": {
-          "axioms": [],
-          "kind": "def"
-        },
-        "AlgebraicCancellation.ComplexityWorld.rec": {
-          "axioms": [],
-          "kind": "recursor"
-        },
-        "AlgebraicCancellation.ComplexityWorld.recOn": {
-          "axioms": [],
-          "kind": "def"
-        },
-        "AlgebraicCancellation.ComplexityWorld.vpNeVnp": {
-          "axioms": [],
-          "kind": "def"
-        },
         "AlgebraicCancellation.FormalProofArtifact._sizeOf_1": {
           "axioms": [],
           "kind": "def"
@@ -922,9 +821,9 @@
           "kind": "def"
         }
       },
-      "other_constants_count": 97,
-      "other_constants_sha256": "853c8494b9977ab4505b7c703fa98e975413601361be0dedfe794b4fdda341ec",
-      "sha256": "ca9c9dff77f8c0849c96f24354057b13458949966f2fb3ffa86db800870fe34b",
+      "other_constants_count": 79,
+      "other_constants_sha256": "42f43d895080ade673d436f8b15f4e40284ee87a8fd9e6cf2a4fc9c9194a7535",
+      "sha256": "a41560c93e67c5abd3210e97f566bbad029a9824575c7666efd3f484125ca4d4",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -1938,7 +1837,7 @@
         "Init",
         "AlgebraicCancellation.ArithmeticCircuits",
         "QuantumOperatorLayer",
-        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer.QuantumL3",
         "QuantumMultiBody.OperationalBridge"
       ],
       "other_constants": {
@@ -2007,7 +1906,7 @@
       },
       "other_constants_count": 8,
       "other_constants_sha256": "b5e74e5b376aaefc44ceb5992f87494de8845cc3a7f2e1faeff57a018e337bb2",
-      "sha256": "5df8046842ea015f062bac4c259c74859fdb807807c07f552b6bbb862b930945",
+      "sha256": "ec776b7fce61e495708fb17292c567bf56651704c6267f98ace1377ba24d032f",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -3251,16 +3150,15 @@
     "AlgebraicCancellation.SignImpossibilityAndLowerBounds": "algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean"
   },
   "source_sha256": {
-    "AlgebraicCancellation": "a7c64d605942b8c0d6742d97c7e9f3bdc3d1c0842d30c9a6f84583098c6567d9",
-    "AlgebraicCancellation.AlgebraicBooleanFirewall": "ca9c9dff77f8c0849c96f24354057b13458949966f2fb3ffa86db800870fe34b",
+    "AlgebraicCancellation": "36efa8e2445239c85893c091e66a6c5fe7cccb7cbb58f786e1583dde3109e455",
+    "AlgebraicCancellation.AlgebraicBooleanFirewall": "a41560c93e67c5abd3210e97f566bbad029a9824575c7666efd3f484125ca4d4",
     "AlgebraicCancellation.ArithmeticCircuits": "1cc433c39eec326861c190ab6c55ce07eaa8cd59f620e1348a1916a97d03e1dd",
-    "AlgebraicCancellation.BosonSamplingPermanent": "5df8046842ea015f062bac4c259c74859fdb807807c07f552b6bbb862b930945",
+    "AlgebraicCancellation.BosonSamplingPermanent": "ec776b7fce61e495708fb17292c567bf56651704c6267f98ace1377ba24d032f",
     "AlgebraicCancellation.SignImpossibilityAndLowerBounds": "2ad5ed52fcd28dba5a643d056a15053d23c0f632d5473b0474f13878e0f48aeb"
   },
   "status": "passed",
   "tampers_checked": true,
   "tests": {
-    "burgisser_converse_wall": "passed",
     "char_literal_positive_control": "passed",
     "char_two_permanent_equals_det": "passed",
     "dag_sharing_and_ordered_words": "passed",
@@ -3285,5 +3183,5 @@
     "unused_variable_warning": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261203T204354Z"
+  "utc": "20261205T001406Z"
 }

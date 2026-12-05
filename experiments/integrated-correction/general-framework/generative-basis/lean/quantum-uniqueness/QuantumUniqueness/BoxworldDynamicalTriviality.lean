@@ -1,7 +1,7 @@
 import FrontierB.PostQuantumUniversality
 import OperationalSpace.Base
 import OperationalSpace.Classicality
-import OperationalSpace.Models.QuantumL3
+import QuantumOperatorLayer.QuantumL3
 import CausalFlowPhysics.DecoherenceAndClassicality
 import Mathlib.Analysis.Convex.Cone.InnerDual
 import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -75,8 +75,8 @@ structure RevAuto {V : Type*} [AddCommGroup V] [Module ℝ V] (B : BaseNormSpace
 
 /-- Identity reversible automorphism on `B`. -/
 def RevAuto.id {V : Type*} [AddCommGroup V] [Module ℝ V] (B : BaseNormSpace V) : RevAuto B where
-  fwd := OperationalChannel.id B
-  inv := OperationalChannel.id B
+  fwd := PositiveUnitMap.id B
+  inv := PositiveUnitMap.id B
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -112,12 +112,12 @@ theorem RevAuto.applyState_right_inv {V : Type*} [AddCommGroup V] [Module ℝ V]
 
 theorem RevAuto.maps_pos_iff {V : Type*} [AddCommGroup V] [Module ℝ V]
     {B : BaseNormSpace V} (T : RevAuto B) (x : V) :
-    B.Pos (T.fwd.map x) ↔ B.Pos x := by
+    B.cone (T.fwd.map x) ↔ B.cone x := by
   constructor
   · intro h
-    have hinv := T.inv.maps_pos h
+    have hinv := T.inv.maps_cone h
     rwa [T.left_inv] at hinv
-  · exact T.fwd.maps_pos
+  · exact T.fwd.maps_cone
 
 theorem RevAuto.eval_pullback {V : Type*} [AddCommGroup V] [Module ℝ V]
     {B : BaseNormSpace V} (T : RevAuto B) (e : Effect B) (s : State B) :
@@ -268,8 +268,8 @@ def d4LinearMap (swap s₁ s₂ : Bool) : GbitVec →ₗ[ℝ] GbitVec where
   map_smul' c v := by
     cases swap <;> ext i <;> fin_cases i <;> simp <;> ring
 
-theorem d4LinearMap_pos (swap s₁ s₂ : Bool) {v : GbitVec} (hv : gbitBaseNormSpace.Pos v) :
-    gbitBaseNormSpace.Pos (d4LinearMap swap s₁ s₂ v) := by
+theorem d4LinearMap_pos (swap s₁ s₂ : Bool) {v : GbitVec} (hv : gbitBaseNormSpace.cone v) :
+    gbitBaseNormSpace.cone (d4LinearMap swap s₁ s₂ v) := by
   cases swap <;> refine ⟨?_, ?_⟩
   · change |signOf s₁ * v 1| ≤ v 0
     rw [abs_mul, signOf_abs, one_mul]; exact hv.1
@@ -284,15 +284,15 @@ theorem d4LinearMap_pos (swap s₁ s₂ : Bool) {v : GbitVec} (hv : gbitBaseNorm
 def d4RevAuto (swap s₁ s₂ : Bool) : RevAuto gbitBaseNormSpace where
   fwd :=
     { map := d4LinearMap swap s₁ s₂
-      maps_pos := fun hv => d4LinearMap_pos swap s₁ s₂ hv
-      preserves_unit := fun v => by cases swap <;> rfl }
+      maps_cone := fun hv => d4LinearMap_pos swap s₁ s₂ hv
+      preserves_trace := fun v => by cases swap <;> rfl }
   inv :=
     { map := if swap then d4LinearMap true s₂ s₁ else d4LinearMap false s₁ s₂
-      maps_pos := fun hv => by
+      maps_cone := fun hv => by
         cases swap
         · exact d4LinearMap_pos false s₁ s₂ hv
         · exact d4LinearMap_pos true s₂ s₁ hv
-      preserves_unit := fun v => by cases swap <;> rfl }
+      preserves_trace := fun v => by cases swap <;> rfl }
   left_inv v := by
     cases swap <;> cases s₁ <;> cases s₂ <;> ext i <;> fin_cases i <;>
       simp [d4LinearMap, signOf]
@@ -606,13 +606,13 @@ theorem gbitRayEff_coord (i : Fin 4) (k : Fin 3) :
     norm_num
 
 theorem gbitRayEff_pair_sum_01 (v : GbitVec) :
-    (gbitRayEff 0).form v + (gbitRayEff 1).form v = gbitBaseNormSpace.unit v := by
-  change gbitEffX.form v + (gbitBaseNormSpace.unit v - gbitEffX.form v) = gbitBaseNormSpace.unit v
+    (gbitRayEff 0).form v + (gbitRayEff 1).form v = gbitBaseNormSpace.trace v := by
+  change gbitEffX.form v + (gbitBaseNormSpace.trace v - gbitEffX.form v) = gbitBaseNormSpace.trace v
   ring
 
 theorem gbitRayEff_pair_sum_23 (v : GbitVec) :
-    (gbitRayEff 2).form v + (gbitRayEff 3).form v = gbitBaseNormSpace.unit v := by
-  change gbitEffY.form v + (gbitBaseNormSpace.unit v - gbitEffY.form v) = gbitBaseNormSpace.unit v
+    (gbitRayEff 2).form v + (gbitRayEff 3).form v = gbitBaseNormSpace.trace v := by
+  change gbitEffY.form v + (gbitBaseNormSpace.trace v - gbitEffY.form v) = gbitBaseNormSpace.trace v
   ring
 
 /-- Every single-`gbit` effect is a nonnegative combination of the four ray effects `gbitRayEff`. -/
@@ -686,17 +686,17 @@ noncomputable def gbitProdRay (i j : Fin 4) : Effect gbitBipBaseNormSpace where
     have h2 : 0 ≤ gbitProdForm (gbitRayEff i).complement.form
         (Effect.unitEff gbitBaseNormSpace).form M :=
       hM (gbitRayEff i).complement (Effect.unitEff gbitBaseNormSpace)
-    have hej : (gbitRayEff j).form + (gbitRayEff j).complement.form = gbitBaseNormSpace.unit := by
+    have hej : (gbitRayEff j).form + (gbitRayEff j).complement.form = gbitBaseNormSpace.trace := by
       ext v; simp [Effect.complement_form]
-    have hei : (gbitRayEff i).form + (gbitRayEff i).complement.form = gbitBaseNormSpace.unit := by
+    have hei : (gbitRayEff i).form + (gbitRayEff i).complement.form = gbitBaseNormSpace.trace := by
       ext v; simp [Effect.complement_form]
     have hsum : gbitProdForm (gbitRayEff i).form (gbitRayEff j).form M +
         gbitProdForm (gbitRayEff i).form (gbitRayEff j).complement.form M +
         gbitProdForm (gbitRayEff i).complement.form (Effect.unitEff gbitBaseNormSpace).form M =
-        gbitBipBaseNormSpace.unit M := by
+        gbitBipBaseNormSpace.trace M := by
       rw [← gbitProdForm_add_right, hej]
-      change gbitProdForm (gbitRayEff i).form gbitBaseNormSpace.unit M +
-          gbitProdForm (gbitRayEff i).complement.form gbitBaseNormSpace.unit M = _
+      change gbitProdForm (gbitRayEff i).form gbitBaseNormSpace.trace M +
+          gbitProdForm (gbitRayEff i).complement.form gbitBaseNormSpace.trace M = _
       rw [← gbitProdForm_add_left, hei]
       exact gbitBipartiteComposite.prodForm_unit M
     linarith
@@ -726,7 +726,7 @@ theorem gbitBip_pos_iff_sixteen_rays (M : GbitBip) :
         induction S using Finset.induction_on with
         | empty =>
           simp only [Finset.sum_empty]
-          have h0 : (0 : GbitVec →ₗ[ℝ] ℝ) = (0 : ℝ) • gbitBaseNormSpace.unit := by
+          have h0 : (0 : GbitVec →ₗ[ℝ] ℝ) = (0 : ℝ) • gbitBaseNormSpace.trace := by
             ext v; simp
           rw [h0, gbitProdForm_smul_left, zero_mul]
         | insert a S ha ih =>
@@ -740,7 +740,7 @@ theorem gbitBip_pos_iff_sixteen_rays (M : GbitBip) :
         induction S using Finset.induction_on with
         | empty =>
           simp only [Finset.sum_empty]
-          have h0 : (0 : GbitVec →ₗ[ℝ] ℝ) = (0 : ℝ) • gbitBaseNormSpace.unit := by
+          have h0 : (0 : GbitVec →ₗ[ℝ] ℝ) = (0 : ℝ) • gbitBaseNormSpace.trace := by
             ext v; simp
           rw [h0, gbitProdForm_smul_right, zero_mul]
         | insert b S hb ih =>
@@ -1835,8 +1835,8 @@ noncomputable def unitaryOperationalChannel {n : Type*} [Fintype n] [DecidableEq
         change U * (r • X).1 * Uᴴ =
           (r • (⟨U * X.1 * Uᴴ, (herm_isHermitian X).conj_right U⟩ : HermMat n)).1
         rw [herm_smul_val, herm_smul_val, Matrix.mul_smul, Matrix.smul_mul]) }
-  maps_pos hX := hX.conj_right U
-  preserves_unit X := by
+  maps_cone hX := hX.conj_right U
+  preserves_trace X := by
     change (U * X.1 * Uᴴ).trace.re = X.1.trace.re
     have htr : (U * X.1 * Uᴴ).trace = X.1.trace := by
       calc

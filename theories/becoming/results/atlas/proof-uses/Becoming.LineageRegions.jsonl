@@ -111,7 +111,7 @@
 {"name": "Becoming.LineageRegions.kids_of_census", "uses": []}
 {"name": "Becoming.LineageRegions.length_zero_of_no_mem", "uses": []}
 {"name": "Becoming.LineageRegions.line_ends", "uses": ["Becoming.LineageRegions.ListedDescendant.of_succ", "Becoming.LineageRegions.common_bound", "Becoming.ListTests.mem_flatMap_iff", "Becoming.le_dest"]}
-{"name": "Becoming.LineageRegions.line_listed", "uses": ["Becoming.«及».brecOn"]}
+{"name": "Becoming.LineageRegions.line_listed", "uses": ["Becoming.Kernel.FiniteCounting.Reach.brecOn"]}
 {"name": "Becoming.LineageRegions.listed_of_census", "uses": ["Becoming.LineageRegions.kids_of_census", "Becoming.LineageRegions.listed_of_kids"]}
 {"name": "Becoming.LineageRegions.listed_of_kids", "uses": ["Becoming.ListTests.mem_flatMap_iff"]}
 {"name": "Becoming.LineageRegions.nonempty_of_positive", "uses": ["Becoming.LineageRegions.reproducing_of_term", "Becoming.ListTests.mem_flatMap_iff", "Becoming.le_dest", "Becoming.length_pos_of_mem"]}
