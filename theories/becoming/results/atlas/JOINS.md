@@ -20,17 +20,17 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | Transitions that name what they lie between | 105 of 121 |
 | Exits that say which premise they drop (none, where they leave within the premises) | 335 of 497 |
 | Dynamics read for the premises their laws take | 262 of 262 |
-| Tests bound to the dynamics they bear on, by the atlas's bindings (only dynamics read for their premises are bound) | 68 of 132 |
-| Tests joined to records exactly: a record cites a file in a folder holding that test alone | 19 of 132 |
-| Tests joined to records only through a folder other tests share | 35 of 132 |
-| Tests joined to a dynamic (the atlas links their folder), exactly or through a shared folder | 60 of 132 |
-| Tests the index joins to no record and no dynamic by any route | 43 of 132 |
+| Tests bound to the dynamics they bear on, by the atlas's bindings (only dynamics read for their premises are bound) | 68 of 133 |
+| Tests joined to records exactly: a record cites a file in a folder holding that test alone | 19 of 133 |
+| Tests joined to records only through a folder other tests share | 35 of 133 |
+| Tests joined to a dynamic (the atlas links their folder), exactly or through a shared folder | 60 of 133 |
+| Tests the index joins to no record and no dynamic by any route | 44 of 133 |
 | Crosswalk targets that resolve to a record (named, or by its home anchor) | 2,234 of 3,806 |
 | Crosswalk entries none of whose targets resolves to a record (or with no target) | 273 of 1,187 |
 | Crosswalk entries that reach a dynamic through a record | 837 of 1,187 |
 | Live theorem records the atlas's dynamics do not cite | 244 of 723 |
 | Nodes of the theory graph that are a dynamic, exit, transition, test, premise or correspondence | 0 of 3,795 |
-| `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 1,905 of 9,333 |
+| `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 1,905 of 9,334 |
 | Live hypotheses, and their distinct wordings | 1,865, 1,781 |
 | Wisdoms with no law | 0 |
 | Teachings with no counterpart | 128 |
@@ -558,13 +558,13 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 
 ## Tests
 
-The tests table has 132 rows, and none of them names a record or a dynamic. 68 are bound to the dynamics they bear on by the atlas's own entries ([the bindings](BINDINGS.md)). Beside those, the index joins the rows by three routes, none of them a field of the table:
+The tests table has 133 rows, and none of them names a record or a dynamic. 68 are bound to the dynamics they bear on by the atlas's own entries ([the bindings](BINDINGS.md)). Beside those, the index joins the rows by three routes, none of them a field of the table:
 
 - *by the records*: a record cites a file in the test's folder (its references);
 - *by the atlas*: a dynamic's test link names the test's folder;
 - *by mention*: a record's text names the test's id as a whole word (a candidate only; short ids can be named for something else).
 
-Where a folder holds several tests, a join through it cannot tell which: 14 folders hold 60 rows. By the records, 19 tests join exactly, 35 only through a shared folder, 12 by mention alone, and 66 not at all. By the atlas, 21 join exactly and 39 through a shared folder; 72 join no dynamic. Of the atlas's 70 test links, 26 fall in a shared folder and 1 matches no row of the table.
+Where a folder holds several tests, a join through it cannot tell which: 14 folders hold 60 rows. By the records, 19 tests join exactly, 35 only through a shared folder, 12 by mention alone, and 67 not at all. By the atlas, 21 join exactly and 39 through a shared folder; 73 join no dynamic. Of the atlas's 70 test links, 26 fall in a shared folder and 1 matches no row of the table.
 
 | Test | Outcome | Folder | Records citing the folder | Dynamics linking it | Records naming the id |
 |---|---|---|---:|---:|---:|
@@ -700,6 +700,7 @@ Where a folder holds several tests, a join through it cannot tell which: 14 fold
 | PRC1-P3 | no-prediction | [prc-phase3-eval](../../../../experiments/prc-phase3-eval/BLIND-EVAL-REPORT.md) | 0 | 0 | 0 |
 | PP7 | no-prediction | [bench](../../../../experiments/lightweight-runtime-theory/bench/BENCH-RESULTS.md) | 0 | 0 | 0 |
 | HA1 | no-prediction | [harmony-aesthetics-lab](../../../../experiments/harmony-aesthetics-lab/RESULTS.md) | 1 | 0 | 1 |
+| WE1-PNG | passed | [prospective-daoli-neural-guard](../../../../experiments/prospective-daoli-neural-guard/README.md) | 0 | 0 | 0 |
 
 **Test links in the atlas that match no row:** [encounter-selection-and-revision](families/d.md#encounter-selection-and-revision) → `experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/contingent-learning`.
 
@@ -727,11 +728,11 @@ Where a folder holds several tests, a join through it cannot tell which: 14 fold
 
 The theory graph has 3,795 nodes (1,724 text, 753 result, 666 section, 608 module, 41 concept, 3 dossier), and none of them is a dynamic, exit, transition, test, premise or correspondence: the atlas and the graph share no node. They meet only through records: 252 of 262 dynamics cite a record that is a result node of the graph, and 10 cite no record ([four-routes-of-transition](families/a.md#four-routes-of-transition), reading; [joy-sufficiency-vs-craving-ratchet](families/b.md#joy-sufficiency-vs-craving-ratchet), argued; [capture-reaching-the-routes-of-correction](families/c.md#capture-reaching-the-routes-of-correction), reading; [selection-for-narrowing-what-couples-in](families/c.md#selection-for-narrowing-what-couples-in), reading; [self-reproducing-selection-across-carriers](families/c.md#self-reproducing-selection-across-carriers), open; [locked-seeking](families/d.md#locked-seeking), reading; [obscuration-and-reopening](families/d.md#obscuration-and-reopening), reading; [cooperation-read-as-giving-that-waits](families/e.md#cooperation-read-as-giving-that-waits), reading; [recursive-tom-paranoia-and-machiavellian-firewall](families/g.md#recursive-tom-paranoia-and-machiavellian-firewall), argued; [benign-emulation-vs-malicious-envy-red-queen](families/h.md#benign-emulation-vs-malicious-envy-red-queen), argued).
 
-> **Honesty warning (machine-generated):** `theory-graph.json` carries 0 of 3,795 atlas nodes (atlas entities live in `atlas.json` and meet the graph through records and chapter-section anchors) and 1,905 `formal-reuse` edges (of 9,333 total edges). Those `formal-reuse` edges are non-Lean-verified record metadata links (`dependencies` fields in record JSON), not checked against Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, read `THEOREM-CONNECTIVITY.json` and `theories/becoming/results/atlas/proof-uses/`.
+> **Honesty warning (machine-generated):** `theory-graph.json` carries 0 of 3,795 atlas nodes (atlas entities live in `atlas.json` and meet the graph through records and chapter-section anchors) and 1,905 `formal-reuse` edges (of 9,334 total edges). Those `formal-reuse` edges are non-Lean-verified record metadata links (`dependencies` fields in record JSON), not checked against Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, read `THEOREM-CONNECTIVITY.json` and `theories/becoming/results/atlas/proof-uses/`.
 
 ## Declarations
 
-The core run lists 39,767 declarations. The atlas's dynamics name 4,310, of which 3,590 are in the core run's list and the rest in the periphery (the atlas render checks that each is declared in a live Lean file). Of the 4,426 times a dynamic names a declaration, 38 name one that none of the dynamic's own records lists, so the declaration joins the dynamic to no record; 421 of the declarations named are listed by more than one record. The records list 32,664 declarations, 28,855 of them by the core run's name. The Lean catalogue (`lean-index.json`) is loaded in the index the command writes and not read here: the same render writes it later, so a page reading it would lag a render.
+The core run lists 39,790 declarations. The atlas's dynamics name 4,310, of which 3,590 are in the core run's list and the rest in the periphery (the atlas render checks that each is declared in a live Lean file). Of the 4,426 times a dynamic names a declaration, 38 name one that none of the dynamic's own records lists, so the declaration joins the dynamic to no record; 421 of the declarations named are listed by more than one record. The records list 32,664 declarations, 28,855 of them by the core run's name. The Lean catalogue (`lean-index.json`) is loaded in the index the command writes and not read here: the same render writes it later, so a page reading it would lag a render.
 
 ## Ambiguous joins
 

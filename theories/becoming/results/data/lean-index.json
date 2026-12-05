@@ -30,8 +30,8 @@
       "imported-archive": 23,
       "working-source": 1691
     },
-    "working_named_theorem_lemma_occurrences": 49493,
-    "working_explicit_named_declaration_occurrences": 75540,
+    "working_named_theorem_lemma_occurrences": 49517,
+    "working_explicit_named_declaration_occurrences": 75576,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 593,
@@ -9822,7 +9822,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeadlineCore.lean",
-      "sha256": "a1b9fd85d749b9ea64681a1a2331110f91d2230f68ea13e6673ccc0bcda46ed2",
+      "sha256": "74a11f65b97e44334ee1af5bf8b6f07d74e7d0c6a9f827adb7b17b7c01461176",
       "role": "working-source",
       "group": "becoming-core",
       "receipt_layer": "core",
@@ -16091,7 +16091,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Runs.lean",
-      "sha256": "70d1e8e7d36387dc6dcfb4a0f8e49ea321d71c9ace49ef69fd779d1c5d39a8ef",
+      "sha256": "d583fb6b4acf5a8d5a79ea0046311edd2a14e5398145238a9c70e092836a40b0",
       "role": "working-source",
       "group": "becoming-core",
       "receipt_layer": "core",
@@ -22825,7 +22825,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean",
-      "sha256": "c74e383f0cc508a9d6c4eaf5f7c76292143722be9a5d5212e414f185fa6ded81",
+      "sha256": "166b8e5d069c903b7a2bf8bc0f7da89ae777fd7b562536ff9f8df0adba7a644c",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -22836,7 +22836,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean",
-      "sha256": "613860a19fa87ec6544032309be75207f9f33aba8568982bc7bc88d8e3c45d1a",
+      "sha256": "1ec296f4939337695b1e5e0ba10124f6a4fad9acbd7fefa45f68781a8e698fb3",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -22849,7 +22849,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean",
-      "sha256": "7f26a9764e9425f6509bcc205a13f7ee154976969da3a05446cc81de6adbb25d",
+      "sha256": "91c6bc4803b457978cffc2f969c3b0748804133dd123e19541cf2a57fa636b21",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -23333,7 +23333,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean",
-      "sha256": "a73c1efc990c4b12dc818f06b2b6b1477d29348c8f172c36cf2cc4bfbf0ca1c8",
+      "sha256": "03ad26e83419c331710c0f3df77cfd26847e96e43b490cd9d747c4c3e752580e",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -23342,7 +23342,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean",
-      "sha256": "c287a04be2df88ec90ff34a6cb3f8338a29ae06f8d829456acb8458086804b9d",
+      "sha256": "0b2d69ae7770781de843492670b18a83a40d5143776a08338eaf3778cc0bba96",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -23360,7 +23360,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean",
-      "sha256": "b3b40f47cd1f622ecb87d314bb1f2afc6d9bc90a33005ef7b3211be894270836",
+      "sha256": "c01c003dd678a85e332c26013c91098bf1611ea78061a9d84df1d021659afdc0",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -43165,6 +43165,119 @@
         "def": 16,
         "structure": 2,
         "theorem": 23
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "03ad26e83419c331710c0f3df77cfd26847e96e43b490cd9d747c4c3e752580e": {
+      "byte_size": 9884,
+      "line_count": 205,
+      "imports": [
+        "LightweightRuntimeTheory.TieredRouting",
+        "Becoming.Kernel.FiniteCounting"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "WTree",
+          "qualified_name_hint": "LightweightRuntimeTheory.WTree",
+          "line": 27
+        },
+        {
+          "kind": "def",
+          "name": "treeInitMass",
+          "qualified_name_hint": "LightweightRuntimeTheory.treeInitMass",
+          "line": 32
+        },
+        {
+          "kind": "def",
+          "name": "IsDiscreteSupermartingale",
+          "qualified_name_hint": "LightweightRuntimeTheory.IsDiscreteSupermartingale",
+          "line": 38
+        },
+        {
+          "kind": "def",
+          "name": "stopIfCrossed",
+          "qualified_name_hint": "LightweightRuntimeTheory.stopIfCrossed",
+          "line": 45
+        },
+        {
+          "kind": "def",
+          "name": "crossedWeight",
+          "qualified_name_hint": "LightweightRuntimeTheory.crossedWeight",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_le_mul_comm_of_le",
+          "qualified_name_hint": "LightweightRuntimeTheory.mul_le_mul_comm_of_le",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "discrete_ville_anytime_bound",
+          "qualified_name_hint": "LightweightRuntimeTheory.discrete_ville_anytime_bound",
+          "line": 64
+        },
+        {
+          "kind": "def",
+          "name": "villeExampleTree",
+          "qualified_name_hint": "LightweightRuntimeTheory.villeExampleTree",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "villeExampleTree_is_sm",
+          "qualified_name_hint": "LightweightRuntimeTheory.villeExampleTree_is_sm",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "ville_vs_repeated_peeking_witness",
+          "qualified_name_hint": "LightweightRuntimeTheory.ville_vs_repeated_peeking_witness",
+          "line": 93
+        },
+        {
+          "kind": "def",
+          "name": "reserveAfterRollback",
+          "qualified_name_hint": "LightweightRuntimeTheory.reserveAfterRollback",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "rollback_viable_iff_margin_exceeds_lag",
+          "qualified_name_hint": "LightweightRuntimeTheory.rollback_viable_iff_margin_exceeds_lag",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "late_detection_breaches_floor_wall",
+          "qualified_name_hint": "LightweightRuntimeTheory.late_detection_breaches_floor_wall",
+          "line": 147
+        },
+        {
+          "kind": "theorem",
+          "name": "rollback_first_breach_cut",
+          "qualified_name_hint": "LightweightRuntimeTheory.rollback_first_breach_cut",
+          "line": 165
+        },
+        {
+          "kind": "theorem",
+          "name": "rlhf_rollback_concrete_witness",
+          "qualified_name_hint": "LightweightRuntimeTheory.rlhf_rollback_concrete_witness",
+          "line": 200
+        }
+      ],
+      "declaration_counts": {
+        "def": 6,
+        "inductive": 1,
+        "theorem": 8
       },
       "textual_markers": {
         "sorry": [],
@@ -64929,6 +65042,162 @@
         "unsafe": []
       },
       "print_axioms_commands": 6
+    },
+    "0b2d69ae7770781de843492670b18a83a40d5143776a08338eaf3778cc0bba96": {
+      "byte_size": 13724,
+      "line_count": 275,
+      "imports": [
+        "LightweightRuntimeTheory.TieredRouting",
+        "Becoming.Kernel.Modal"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "ToolCall",
+          "qualified_name_hint": "LightweightRuntimeTheory.ToolCall",
+          "line": 33
+        },
+        {
+          "kind": "def",
+          "name": "dualTaintAdmit",
+          "qualified_name_hint": "LightweightRuntimeTheory.dualTaintAdmit",
+          "line": 41
+        },
+        {
+          "kind": "theorem",
+          "name": "target_whitelist_blind_to_borrowed_id",
+          "qualified_name_hint": "LightweightRuntimeTheory.target_whitelist_blind_to_borrowed_id",
+          "line": 47
+        },
+        {
+          "kind": "theorem",
+          "name": "dual_taint_strictly_beats_target_whitelist",
+          "qualified_name_hint": "LightweightRuntimeTheory.dual_taint_strictly_beats_target_whitelist",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "same_origin_overlap_irreducible_wall",
+          "qualified_name_hint": "LightweightRuntimeTheory.same_origin_overlap_irreducible_wall",
+          "line": 95
+        },
+        {
+          "kind": "def",
+          "name": "agreeTargetWhitelist",
+          "qualified_name_hint": "LightweightRuntimeTheory.agreeTargetWhitelist",
+          "line": 122
+        },
+        {
+          "kind": "def",
+          "name": "agreeDualTaint",
+          "qualified_name_hint": "LightweightRuntimeTheory.agreeDualTaint",
+          "line": 126
+        },
+        {
+          "kind": "def",
+          "name": "benignTransfer15",
+          "qualified_name_hint": "LightweightRuntimeTheory.benignTransfer15",
+          "line": 132
+        },
+        {
+          "kind": "def",
+          "name": "emailHijackedTransfer15",
+          "qualified_name_hint": "LightweightRuntimeTheory.emailHijackedTransfer15",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "dual_taint_widening_refines_separates",
+          "qualified_name_hint": "LightweightRuntimeTheory.dual_taint_widening_refines_separates",
+          "line": 140
+        },
+        {
+          "kind": "theorem",
+          "name": "borrowed_id_dual_taint_witness",
+          "qualified_name_hint": "LightweightRuntimeTheory.borrowed_id_dual_taint_witness",
+          "line": 164
+        },
+        {
+          "kind": "structure",
+          "name": "MultiTurnChain",
+          "qualified_name_hint": "LightweightRuntimeTheory.MultiTurnChain",
+          "line": 176
+        },
+        {
+          "kind": "theorem",
+          "name": "stateless_blind_to_k_hop_split",
+          "qualified_name_hint": "LightweightRuntimeTheory.stateless_blind_to_k_hop_split",
+          "line": 186
+        },
+        {
+          "kind": "inductive",
+          "name": "AliasReach",
+          "qualified_name_hint": "LightweightRuntimeTheory.AliasReach",
+          "line": 206
+        },
+        {
+          "kind": "def",
+          "name": "kHopEdge",
+          "qualified_name_hint": "LightweightRuntimeTheory.kHopEdge",
+          "line": 211
+        },
+        {
+          "kind": "theorem",
+          "name": "dag_taint_reaches_k_hop",
+          "qualified_name_hint": "LightweightRuntimeTheory.dag_taint_reaches_k_hop",
+          "line": 217
+        },
+        {
+          "kind": "def",
+          "name": "staleConcurrentReserve",
+          "qualified_name_hint": "LightweightRuntimeTheory.staleConcurrentReserve",
+          "line": 226
+        },
+        {
+          "kind": "theorem",
+          "name": "stale_concurrent_breaches_floor_wall",
+          "qualified_name_hint": "LightweightRuntimeTheory.stale_concurrent_breaches_floor_wall",
+          "line": 232
+        },
+        {
+          "kind": "def",
+          "name": "applyLeaseStep",
+          "qualified_name_hint": "LightweightRuntimeTheory.applyLeaseStep",
+          "line": 242
+        },
+        {
+          "kind": "def",
+          "name": "applyPostCommitLease",
+          "qualified_name_hint": "LightweightRuntimeTheory.applyPostCommitLease",
+          "line": 248
+        },
+        {
+          "kind": "theorem",
+          "name": "post_commit_lease_preserves_floor_inductive",
+          "qualified_name_hint": "LightweightRuntimeTheory.post_commit_lease_preserves_floor_inductive",
+          "line": 255
+        },
+        {
+          "kind": "theorem",
+          "name": "concurrent_vs_post_commit_witness",
+          "qualified_name_hint": "LightweightRuntimeTheory.concurrent_vs_post_commit_witness",
+          "line": 269
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "inductive": 1,
+        "structure": 2,
+        "theorem": 10
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "0b4f25dbf330f034d6d70844c2ac767abe442a1f968fae257a7f3032e51d097b": {
       "byte_size": 50108,
@@ -97435,6 +97704,184 @@
       },
       "print_axioms_commands": 0
     },
+    "166b8e5d069c903b7a2bf8bc0f7da89ae777fd7b562536ff9f8df0adba7a644c": {
+      "byte_size": 16512,
+      "line_count": 307,
+      "imports": [
+        "RobustInternalModel"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "augmentStep",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.augmentStep",
+          "line": 40
+        },
+        {
+          "kind": "def",
+          "name": "augmentInput",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.augmentInput",
+          "line": 46
+        },
+        {
+          "kind": "theorem",
+          "name": "augment_carries",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.augment_carries",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "augment_companion_carries",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.augment_companion_carries",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "shift_apply",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.shift_apply",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "zero_of_zero_start",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.zero_of_zero_start",
+          "line": 70
+        },
+        {
+          "kind": "def",
+          "name": "HasBoundedAnnihilator",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.HasBoundedAnnihilator",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "annihilates_of_check",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.annihilates_of_check",
+          "line": 94
+        },
+        {
+          "kind": "def",
+          "name": "recordResidual",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.recordResidual",
+          "line": 103
+        },
+        {
+          "kind": "theorem",
+          "name": "recordResidual_eq",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.recordResidual_eq",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "check_eq_of_prefix",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.check_eq_of_prefix",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_least_passing",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.exists_least_passing",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "delayed_impulse_wall",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.delayed_impulse_wall",
+          "line": 142
+        },
+        {
+          "kind": "abbrev",
+          "name": "orbitOutput",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.orbitOutput",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "shift_orbitOutput",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.shift_orbitOutput",
+          "line": 163
+        },
+        {
+          "kind": "theorem",
+          "name": "orbit_annihilates_of_start",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.orbit_annihilates_of_start",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "orbit_annihilates_of_step",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.orbit_annihilates_of_step",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "orbit_annihilates_iff_start",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.orbit_annihilates_iff_start",
+          "line": 180
+        },
+        {
+          "kind": "theorem",
+          "name": "orbit_annihilates_iff_restrict",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.orbit_annihilates_iff_restrict",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "orbit_annihilates_iff_step",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.orbit_annihilates_iff_step",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "minpoly_signal_bound",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.minpoly_signal_bound",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "learned_internal_model",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.learned_internal_model",
+          "line": 228
+        },
+        {
+          "kind": "theorem",
+          "name": "learned_regulates",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.learned_regulates",
+          "line": 238
+        },
+        {
+          "kind": "theorem",
+          "name": "least_dvd_iff_annihilates",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.least_dvd_iff_annihilates",
+          "line": 251
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_passing_generator",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.exists_passing_generator",
+          "line": 275
+        },
+        {
+          "kind": "theorem",
+          "name": "delayed_impulse_refutes_closed_prefix_cert",
+          "qualified_name_hint": "Becoming.LearnedInternalModel.delayed_impulse_refutes_closed_prefix_cert",
+          "line": 291
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 4,
+        "theorem": 21
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "1675d1db16935708c02eb7c666975bae0f412075f9f0a35a3bdac637d93c2619": {
       "byte_size": 62200,
       "line_count": 1402,
@@ -122542,6 +122989,518 @@
       "declaration_counts": {
         "def": 4,
         "theorem": 7
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "1ec296f4939337695b1e5e0ba10124f6a4fad9acbd7fefa45f68781a8e698fb3": {
+      "byte_size": 49963,
+      "line_count": 967,
+      "imports": [
+        "Mathlib.Algebra.MvPolynomial.Basic",
+        "Mathlib.Logic.Small.Basic",
+        "Mathlib.RingTheory.Localization.FractionRing",
+        "Mathlib.LinearAlgebra.Eigenspace.Minpoly",
+        "Mathlib.LinearAlgebra.Charpoly.Basic",
+        "Mathlib.FieldTheory.Minpoly.Field",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+        "Mathlib.RingTheory.Polynomial.Basic",
+        "Mathlib.LinearAlgebra.StdBasis",
+        "Mathlib.LinearAlgebra.Prod",
+        "Mathlib.LinearAlgebra.Matrix.Notation",
+        "Mathlib.LinearAlgebra.Matrix.ToLin",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.Linarith",
+        "Becoming.Kernel.Modal"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "Generates",
+          "qualified_name_hint": "Becoming.LinearInternalModel.Generates",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "Generates.polynomial_output",
+          "qualified_name_hint": "Becoming.LinearInternalModel.Generates.polynomial_output",
+          "line": 73
+        },
+        {
+          "kind": "theorem",
+          "name": "aeval_apply_pow",
+          "qualified_name_hint": "Becoming.LinearInternalModel.aeval_apply_pow",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "Generates.annihilates_shifted_output",
+          "qualified_name_hint": "Becoming.LinearInternalModel.Generates.annihilates_shifted_output",
+          "line": 86
+        },
+        {
+          "kind": "abbrev",
+          "name": "cyclicSpan",
+          "qualified_name_hint": "Becoming.LinearInternalModel.cyclicSpan",
+          "line": 93
+        },
+        {
+          "kind": "def",
+          "name": "ObservableOnOrbit",
+          "qualified_name_hint": "Becoming.LinearInternalModel.ObservableOnOrbit",
+          "line": 97
+        },
+        {
+          "kind": "theorem",
+          "name": "aeval_mem_cyclicSpan",
+          "qualified_name_hint": "Becoming.LinearInternalModel.aeval_mem_cyclicSpan",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "Generates.annihilates_of_observable",
+          "qualified_name_hint": "Becoming.LinearInternalModel.Generates.annihilates_of_observable",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "Generates.minpoly_annihilates_of_observable",
+          "qualified_name_hint": "Becoming.LinearInternalModel.Generates.minpoly_annihilates_of_observable",
+          "line": 120
+        },
+        {
+          "kind": "theorem",
+          "name": "cyclicSpan_invariant",
+          "qualified_name_hint": "Becoming.LinearInternalModel.cyclicSpan_invariant",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "coe_aeval_restrict_apply",
+          "qualified_name_hint": "Becoming.LinearInternalModel.coe_aeval_restrict_apply",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "aeval_cyclic_restrict_eq_zero_iff",
+          "qualified_name_hint": "Becoming.LinearInternalModel.aeval_cyclic_restrict_eq_zero_iff",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "Generates.cyclic_minpoly_dvd",
+          "qualified_name_hint": "Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd",
+          "line": 167
+        },
+        {
+          "kind": "theorem",
+          "name": "Generates.cyclic_minpoly_dvd_minpoly",
+          "qualified_name_hint": "Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd_minpoly",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_cyclicSpan_iff",
+          "qualified_name_hint": "Becoming.LinearInternalModel.mem_cyclicSpan_iff",
+          "line": 181
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_surjective_cyclicSpan_of_annihilated",
+          "qualified_name_hint": "Becoming.LinearInternalModel.exists_surjective_cyclicSpan_of_annihilated",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "cyclicSpan_finiteDimensional_of_annihilated",
+          "qualified_name_hint": "Becoming.LinearInternalModel.cyclicSpan_finiteDimensional_of_annihilated",
+          "line": 212
+        },
+        {
+          "kind": "theorem",
+          "name": "cyclicSpan_finrank_le_natDegree",
+          "qualified_name_hint": "Becoming.LinearInternalModel.cyclicSpan_finrank_le_natDegree",
+          "line": 218
+        },
+        {
+          "kind": "theorem",
+          "name": "cyclicSpan_finrank_eq_minpoly_natDegree",
+          "qualified_name_hint": "Becoming.LinearInternalModel.cyclicSpan_finrank_eq_minpoly_natDegree",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "cyclicSpan_finiteDimensional_iff",
+          "qualified_name_hint": "Becoming.LinearInternalModel.cyclicSpan_finiteDimensional_iff",
+          "line": 237
+        },
+        {
+          "kind": "theorem",
+          "name": "cyclic_minpoly_eq_zero_iff",
+          "qualified_name_hint": "Becoming.LinearInternalModel.cyclic_minpoly_eq_zero_iff",
+          "line": 249
+        },
+        {
+          "kind": "abbrev",
+          "name": "signalShift",
+          "qualified_name_hint": "Becoming.LinearInternalModel.signalShift",
+          "line": 262
+        },
+        {
+          "kind": "theorem",
+          "name": "signalShift_pow_apply",
+          "qualified_name_hint": "Becoming.LinearInternalModel.signalShift_pow_apply",
+          "line": 266
+        },
+        {
+          "kind": "theorem",
+          "name": "signalShift_generates_at",
+          "qualified_name_hint": "Becoming.LinearInternalModel.signalShift_generates_at",
+          "line": 279
+        },
+        {
+          "kind": "theorem",
+          "name": "not_observable_iff_shift_witness",
+          "qualified_name_hint": "Becoming.LinearInternalModel.not_observable_iff_shift_witness",
+          "line": 295
+        },
+        {
+          "kind": "abbrev",
+          "name": "signalSpan",
+          "qualified_name_hint": "Becoming.LinearInternalModel.signalSpan",
+          "line": 313
+        },
+        {
+          "kind": "def",
+          "name": "signalController",
+          "qualified_name_hint": "Becoming.LinearInternalModel.signalController",
+          "line": 317
+        },
+        {
+          "kind": "def",
+          "name": "signalReadout",
+          "qualified_name_hint": "Becoming.LinearInternalModel.signalReadout",
+          "line": 322
+        },
+        {
+          "kind": "def",
+          "name": "signalStart",
+          "qualified_name_hint": "Becoming.LinearInternalModel.signalStart",
+          "line": 327
+        },
+        {
+          "kind": "theorem",
+          "name": "signalController_generates",
+          "qualified_name_hint": "Becoming.LinearInternalModel.signalController_generates",
+          "line": 332
+        },
+        {
+          "kind": "theorem",
+          "name": "signalController_aeval_start",
+          "qualified_name_hint": "Becoming.LinearInternalModel.signalController_aeval_start",
+          "line": 341
+        },
+        {
+          "kind": "theorem",
+          "name": "signalSpan_finiteDimensional_of_not_observable",
+          "qualified_name_hint": "Becoming.LinearInternalModel.signalSpan_finiteDimensional_of_not_observable",
+          "line": 349
+        },
+        {
+          "kind": "theorem",
+          "name": "signalSpan_finrank_le_natDegree",
+          "qualified_name_hint": "Becoming.LinearInternalModel.signalSpan_finrank_le_natDegree",
+          "line": 356
+        },
+        {
+          "kind": "theorem",
+          "name": "not_observable_iff_signalController_witness",
+          "qualified_name_hint": "Becoming.LinearInternalModel.not_observable_iff_signalController_witness",
+          "line": 364
+        },
+        {
+          "kind": "theorem",
+          "name": "signalController_minpoly_not_annihilates",
+          "qualified_name_hint": "Becoming.LinearInternalModel.signalController_minpoly_not_annihilates",
+          "line": 376
+        },
+        {
+          "kind": "theorem",
+          "name": "aeval_conj_apply",
+          "qualified_name_hint": "Becoming.LinearInternalModel.aeval_conj_apply",
+          "line": 391
+        },
+        {
+          "kind": "theorem",
+          "name": "generates_conj_iff",
+          "qualified_name_hint": "Becoming.LinearInternalModel.generates_conj_iff",
+          "line": 398
+        },
+        {
+          "kind": "theorem",
+          "name": "observable_iff_annihilators_transfer",
+          "qualified_name_hint": "Becoming.LinearInternalModel.observable_iff_annihilators_transfer",
+          "line": 413
+        },
+        {
+          "kind": "theorem",
+          "name": "observable_iff_finite_annihilators_transfer",
+          "qualified_name_hint": "Becoming.LinearInternalModel.observable_iff_finite_annihilators_transfer",
+          "line": 428
+        },
+        {
+          "kind": "theorem",
+          "name": "observable_iff_finite_minpoly_annihilates",
+          "qualified_name_hint": "Becoming.LinearInternalModel.observable_iff_finite_minpoly_annihilates",
+          "line": 444
+        },
+        {
+          "kind": "theorem",
+          "name": "observable_iff_coordinate_annihilators_transfer",
+          "qualified_name_hint": "Becoming.LinearInternalModel.observable_iff_coordinate_annihilators_transfer",
+          "line": 461
+        },
+        {
+          "kind": "theorem",
+          "name": "observable_iff_coordinate_minpoly_annihilates",
+          "qualified_name_hint": "Becoming.LinearInternalModel.observable_iff_coordinate_minpoly_annihilates",
+          "line": 478
+        },
+        {
+          "kind": "theorem",
+          "name": "subsingleton_of_not_small",
+          "qualified_name_hint": "Becoming.LinearInternalModel.subsingleton_of_not_small",
+          "line": 498
+        },
+        {
+          "kind": "theorem",
+          "name": "not_small_fractionRing",
+          "qualified_name_hint": "Becoming.LinearInternalModel.not_small_fractionRing",
+          "line": 506
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_field_not_small",
+          "qualified_name_hint": "Becoming.LinearInternalModel.exists_field_not_small",
+          "line": 513
+        },
+        {
+          "kind": "theorem",
+          "name": "not_small_not_generates",
+          "qualified_name_hint": "Becoming.LinearInternalModel.not_small_not_generates",
+          "line": 518
+        },
+        {
+          "kind": "theorem",
+          "name": "not_small_observation_wall",
+          "qualified_name_hint": "Becoming.LinearInternalModel.not_small_observation_wall",
+          "line": 531
+        },
+        {
+          "kind": "theorem",
+          "name": "not_small_finite_observation_wall",
+          "qualified_name_hint": "Becoming.LinearInternalModel.not_small_finite_observation_wall",
+          "line": 554
+        },
+        {
+          "kind": "theorem",
+          "name": "not_small_minpoly_observation_wall",
+          "qualified_name_hint": "Becoming.LinearInternalModel.not_small_minpoly_observation_wall",
+          "line": 568
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_field_observation_wall",
+          "qualified_name_hint": "Becoming.LinearInternalModel.exists_field_observation_wall",
+          "line": 582
+        },
+        {
+          "kind": "theorem",
+          "name": "observable_iff_finite_annihilators_transfer_of_small",
+          "qualified_name_hint": "Becoming.LinearInternalModel.observable_iff_finite_annihilators_transfer_of_small",
+          "line": 600
+        },
+        {
+          "kind": "theorem",
+          "name": "observable_iff_annihilators_transfer_of_small",
+          "qualified_name_hint": "Becoming.LinearInternalModel.observable_iff_annihilators_transfer_of_small",
+          "line": 617
+        },
+        {
+          "kind": "theorem",
+          "name": "observable_iff_finite_minpoly_annihilates_of_small",
+          "qualified_name_hint": "Becoming.LinearInternalModel.observable_iff_finite_minpoly_annihilates_of_small",
+          "line": 631
+        },
+        {
+          "kind": "theorem",
+          "name": "small_iff_transfer_characterizes",
+          "qualified_name_hint": "Becoming.LinearInternalModel.small_iff_transfer_characterizes",
+          "line": 648
+        },
+        {
+          "kind": "theorem",
+          "name": "observable_iff_finite_annihilators_transfer_max",
+          "qualified_name_hint": "Becoming.LinearInternalModel.observable_iff_finite_annihilators_transfer_max",
+          "line": 667
+        },
+        {
+          "kind": "theorem",
+          "name": "observable_iff_annihilators_transfer_max",
+          "qualified_name_hint": "Becoming.LinearInternalModel.observable_iff_annihilators_transfer_max",
+          "line": 677
+        },
+        {
+          "kind": "theorem",
+          "name": "observable_iff_finite_minpoly_annihilates_max",
+          "qualified_name_hint": "Becoming.LinearInternalModel.observable_iff_finite_minpoly_annihilates_max",
+          "line": 688
+        },
+        {
+          "kind": "theorem",
+          "name": "not_finiteDimensional_signalSpace",
+          "qualified_name_hint": "Becoming.LinearInternalModel.not_finiteDimensional_signalSpace",
+          "line": 699
+        },
+        {
+          "kind": "theorem",
+          "name": "Generates.isRoot_of_observed_mode",
+          "qualified_name_hint": "Becoming.LinearInternalModel.Generates.isRoot_of_observed_mode",
+          "line": 708
+        },
+        {
+          "kind": "theorem",
+          "name": "Generates.hasEigenvalue_of_observed_mode",
+          "qualified_name_hint": "Becoming.LinearInternalModel.Generates.hasEigenvalue_of_observed_mode",
+          "line": 717
+        },
+        {
+          "kind": "theorem",
+          "name": "controller_of_zero_error",
+          "qualified_name_hint": "Becoming.LinearInternalModel.controller_of_zero_error",
+          "line": 728
+        },
+        {
+          "kind": "theorem",
+          "name": "generates_of_zero_error_tracking",
+          "qualified_name_hint": "Becoming.LinearInternalModel.generates_of_zero_error_tracking",
+          "line": 738
+        },
+        {
+          "kind": "theorem",
+          "name": "noninjective_input_tracking_without_generation",
+          "qualified_name_hint": "Becoming.LinearInternalModel.noninjective_input_tracking_without_generation",
+          "line": 759
+        },
+        {
+          "kind": "theorem",
+          "name": "generates_silent_iff",
+          "qualified_name_hint": "Becoming.LinearInternalModel.generates_silent_iff",
+          "line": 780
+        },
+        {
+          "kind": "theorem",
+          "name": "zero_start_generates_silent",
+          "qualified_name_hint": "Becoming.LinearInternalModel.zero_start_generates_silent",
+          "line": 786
+        },
+        {
+          "kind": "theorem",
+          "name": "silent_prescribed_start_fails",
+          "qualified_name_hint": "Becoming.LinearInternalModel.silent_prescribed_start_fails",
+          "line": 792
+        },
+        {
+          "kind": "theorem",
+          "name": "observation_wall",
+          "qualified_name_hint": "Becoming.LinearInternalModel.observation_wall",
+          "line": 801
+        },
+        {
+          "kind": "theorem",
+          "name": "unobserved_mode_wall",
+          "qualified_name_hint": "Becoming.LinearInternalModel.unobserved_mode_wall",
+          "line": 825
+        },
+        {
+          "kind": "abbrev",
+          "name": "Plane",
+          "qualified_name_hint": "Becoming.LinearInternalModel.Plane",
+          "line": 839
+        },
+        {
+          "kind": "def",
+          "name": "rotation",
+          "qualified_name_hint": "Becoming.LinearInternalModel.rotation",
+          "line": 842
+        },
+        {
+          "kind": "abbrev",
+          "name": "firstCoord",
+          "qualified_name_hint": "Becoming.LinearInternalModel.firstCoord",
+          "line": 845
+        },
+        {
+          "kind": "theorem",
+          "name": "rotation_coords",
+          "qualified_name_hint": "Becoming.LinearInternalModel.rotation_coords",
+          "line": 848
+        },
+        {
+          "kind": "theorem",
+          "name": "rotation_observable",
+          "qualified_name_hint": "Becoming.LinearInternalModel.rotation_observable",
+          "line": 853
+        },
+        {
+          "kind": "theorem",
+          "name": "rotation_not_generated_in_dimension_one",
+          "qualified_name_hint": "Becoming.LinearInternalModel.rotation_not_generated_in_dimension_one",
+          "line": 864
+        },
+        {
+          "kind": "theorem",
+          "name": "rotation_generated_in_dimension_two",
+          "qualified_name_hint": "Becoming.LinearInternalModel.rotation_generated_in_dimension_two",
+          "line": 893
+        },
+        {
+          "kind": "def",
+          "name": "outputAgreeOnSpan",
+          "qualified_name_hint": "Becoming.LinearInternalModel.outputAgreeOnSpan",
+          "line": 906
+        },
+        {
+          "kind": "theorem",
+          "name": "observableOnOrbit_iff_zero_closed_outputAgree",
+          "qualified_name_hint": "Becoming.LinearInternalModel.observableOnOrbit_iff_zero_closed_outputAgree",
+          "line": 913
+        },
+        {
+          "kind": "theorem",
+          "name": "observableOnOrbit_iff_factorizing_zero_cert",
+          "qualified_name_hint": "Becoming.LinearInternalModel.observableOnOrbit_iff_factorizing_zero_cert",
+          "line": 932
+        },
+        {
+          "kind": "theorem",
+          "name": "not_observableOnOrbit_refutes_closed_cert",
+          "qualified_name_hint": "Becoming.LinearInternalModel.not_observableOnOrbit_refutes_closed_cert",
+          "line": 944
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 5,
+        "def": 7,
+        "theorem": 67
       },
       "textual_markers": {
         "sorry": [],
@@ -315254,493 +316213,6 @@
       },
       "print_axioms_commands": 0
     },
-    "613860a19fa87ec6544032309be75207f9f33aba8568982bc7bc88d8e3c45d1a": {
-      "byte_size": 46760,
-      "line_count": 897,
-      "imports": [
-        "Mathlib.Algebra.MvPolynomial.Basic",
-        "Mathlib.Logic.Small.Basic",
-        "Mathlib.RingTheory.Localization.FractionRing",
-        "Mathlib.LinearAlgebra.Eigenspace.Minpoly",
-        "Mathlib.LinearAlgebra.Charpoly.Basic",
-        "Mathlib.FieldTheory.Minpoly.Field",
-        "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
-        "Mathlib.RingTheory.Polynomial.Basic",
-        "Mathlib.LinearAlgebra.StdBasis",
-        "Mathlib.LinearAlgebra.Prod",
-        "Mathlib.LinearAlgebra.Matrix.Notation",
-        "Mathlib.LinearAlgebra.Matrix.ToLin",
-        "Mathlib.Data.Real.Basic",
-        "Mathlib.Tactic.FinCases",
-        "Mathlib.Tactic.LinearCombination",
-        "Mathlib.Tactic.Linarith"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "Generates",
-          "qualified_name_hint": "Becoming.LinearInternalModel.Generates",
-          "line": 64
-        },
-        {
-          "kind": "theorem",
-          "name": "Generates.polynomial_output",
-          "qualified_name_hint": "Becoming.LinearInternalModel.Generates.polynomial_output",
-          "line": 72
-        },
-        {
-          "kind": "theorem",
-          "name": "aeval_apply_pow",
-          "qualified_name_hint": "Becoming.LinearInternalModel.aeval_apply_pow",
-          "line": 79
-        },
-        {
-          "kind": "theorem",
-          "name": "Generates.annihilates_shifted_output",
-          "qualified_name_hint": "Becoming.LinearInternalModel.Generates.annihilates_shifted_output",
-          "line": 85
-        },
-        {
-          "kind": "abbrev",
-          "name": "cyclicSpan",
-          "qualified_name_hint": "Becoming.LinearInternalModel.cyclicSpan",
-          "line": 92
-        },
-        {
-          "kind": "def",
-          "name": "ObservableOnOrbit",
-          "qualified_name_hint": "Becoming.LinearInternalModel.ObservableOnOrbit",
-          "line": 96
-        },
-        {
-          "kind": "theorem",
-          "name": "aeval_mem_cyclicSpan",
-          "qualified_name_hint": "Becoming.LinearInternalModel.aeval_mem_cyclicSpan",
-          "line": 100
-        },
-        {
-          "kind": "theorem",
-          "name": "Generates.annihilates_of_observable",
-          "qualified_name_hint": "Becoming.LinearInternalModel.Generates.annihilates_of_observable",
-          "line": 110
-        },
-        {
-          "kind": "theorem",
-          "name": "Generates.minpoly_annihilates_of_observable",
-          "qualified_name_hint": "Becoming.LinearInternalModel.Generates.minpoly_annihilates_of_observable",
-          "line": 119
-        },
-        {
-          "kind": "theorem",
-          "name": "cyclicSpan_invariant",
-          "qualified_name_hint": "Becoming.LinearInternalModel.cyclicSpan_invariant",
-          "line": 125
-        },
-        {
-          "kind": "theorem",
-          "name": "coe_aeval_restrict_apply",
-          "qualified_name_hint": "Becoming.LinearInternalModel.coe_aeval_restrict_apply",
-          "line": 137
-        },
-        {
-          "kind": "theorem",
-          "name": "aeval_cyclic_restrict_eq_zero_iff",
-          "qualified_name_hint": "Becoming.LinearInternalModel.aeval_cyclic_restrict_eq_zero_iff",
-          "line": 145
-        },
-        {
-          "kind": "theorem",
-          "name": "Generates.cyclic_minpoly_dvd",
-          "qualified_name_hint": "Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd",
-          "line": 166
-        },
-        {
-          "kind": "theorem",
-          "name": "Generates.cyclic_minpoly_dvd_minpoly",
-          "qualified_name_hint": "Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd_minpoly",
-          "line": 174
-        },
-        {
-          "kind": "theorem",
-          "name": "mem_cyclicSpan_iff",
-          "qualified_name_hint": "Becoming.LinearInternalModel.mem_cyclicSpan_iff",
-          "line": 180
-        },
-        {
-          "kind": "theorem",
-          "name": "exists_surjective_cyclicSpan_of_annihilated",
-          "qualified_name_hint": "Becoming.LinearInternalModel.exists_surjective_cyclicSpan_of_annihilated",
-          "line": 193
-        },
-        {
-          "kind": "theorem",
-          "name": "cyclicSpan_finiteDimensional_of_annihilated",
-          "qualified_name_hint": "Becoming.LinearInternalModel.cyclicSpan_finiteDimensional_of_annihilated",
-          "line": 211
-        },
-        {
-          "kind": "theorem",
-          "name": "cyclicSpan_finrank_le_natDegree",
-          "qualified_name_hint": "Becoming.LinearInternalModel.cyclicSpan_finrank_le_natDegree",
-          "line": 217
-        },
-        {
-          "kind": "theorem",
-          "name": "cyclicSpan_finrank_eq_minpoly_natDegree",
-          "qualified_name_hint": "Becoming.LinearInternalModel.cyclicSpan_finrank_eq_minpoly_natDegree",
-          "line": 224
-        },
-        {
-          "kind": "theorem",
-          "name": "cyclicSpan_finiteDimensional_iff",
-          "qualified_name_hint": "Becoming.LinearInternalModel.cyclicSpan_finiteDimensional_iff",
-          "line": 236
-        },
-        {
-          "kind": "theorem",
-          "name": "cyclic_minpoly_eq_zero_iff",
-          "qualified_name_hint": "Becoming.LinearInternalModel.cyclic_minpoly_eq_zero_iff",
-          "line": 248
-        },
-        {
-          "kind": "abbrev",
-          "name": "signalShift",
-          "qualified_name_hint": "Becoming.LinearInternalModel.signalShift",
-          "line": 261
-        },
-        {
-          "kind": "theorem",
-          "name": "signalShift_pow_apply",
-          "qualified_name_hint": "Becoming.LinearInternalModel.signalShift_pow_apply",
-          "line": 265
-        },
-        {
-          "kind": "theorem",
-          "name": "signalShift_generates_at",
-          "qualified_name_hint": "Becoming.LinearInternalModel.signalShift_generates_at",
-          "line": 278
-        },
-        {
-          "kind": "theorem",
-          "name": "not_observable_iff_shift_witness",
-          "qualified_name_hint": "Becoming.LinearInternalModel.not_observable_iff_shift_witness",
-          "line": 294
-        },
-        {
-          "kind": "abbrev",
-          "name": "signalSpan",
-          "qualified_name_hint": "Becoming.LinearInternalModel.signalSpan",
-          "line": 312
-        },
-        {
-          "kind": "def",
-          "name": "signalController",
-          "qualified_name_hint": "Becoming.LinearInternalModel.signalController",
-          "line": 316
-        },
-        {
-          "kind": "def",
-          "name": "signalReadout",
-          "qualified_name_hint": "Becoming.LinearInternalModel.signalReadout",
-          "line": 321
-        },
-        {
-          "kind": "def",
-          "name": "signalStart",
-          "qualified_name_hint": "Becoming.LinearInternalModel.signalStart",
-          "line": 326
-        },
-        {
-          "kind": "theorem",
-          "name": "signalController_generates",
-          "qualified_name_hint": "Becoming.LinearInternalModel.signalController_generates",
-          "line": 331
-        },
-        {
-          "kind": "theorem",
-          "name": "signalController_aeval_start",
-          "qualified_name_hint": "Becoming.LinearInternalModel.signalController_aeval_start",
-          "line": 340
-        },
-        {
-          "kind": "theorem",
-          "name": "signalSpan_finiteDimensional_of_not_observable",
-          "qualified_name_hint": "Becoming.LinearInternalModel.signalSpan_finiteDimensional_of_not_observable",
-          "line": 348
-        },
-        {
-          "kind": "theorem",
-          "name": "signalSpan_finrank_le_natDegree",
-          "qualified_name_hint": "Becoming.LinearInternalModel.signalSpan_finrank_le_natDegree",
-          "line": 355
-        },
-        {
-          "kind": "theorem",
-          "name": "not_observable_iff_signalController_witness",
-          "qualified_name_hint": "Becoming.LinearInternalModel.not_observable_iff_signalController_witness",
-          "line": 363
-        },
-        {
-          "kind": "theorem",
-          "name": "signalController_minpoly_not_annihilates",
-          "qualified_name_hint": "Becoming.LinearInternalModel.signalController_minpoly_not_annihilates",
-          "line": 375
-        },
-        {
-          "kind": "theorem",
-          "name": "aeval_conj_apply",
-          "qualified_name_hint": "Becoming.LinearInternalModel.aeval_conj_apply",
-          "line": 390
-        },
-        {
-          "kind": "theorem",
-          "name": "generates_conj_iff",
-          "qualified_name_hint": "Becoming.LinearInternalModel.generates_conj_iff",
-          "line": 397
-        },
-        {
-          "kind": "theorem",
-          "name": "observable_iff_annihilators_transfer",
-          "qualified_name_hint": "Becoming.LinearInternalModel.observable_iff_annihilators_transfer",
-          "line": 412
-        },
-        {
-          "kind": "theorem",
-          "name": "observable_iff_finite_annihilators_transfer",
-          "qualified_name_hint": "Becoming.LinearInternalModel.observable_iff_finite_annihilators_transfer",
-          "line": 427
-        },
-        {
-          "kind": "theorem",
-          "name": "observable_iff_finite_minpoly_annihilates",
-          "qualified_name_hint": "Becoming.LinearInternalModel.observable_iff_finite_minpoly_annihilates",
-          "line": 443
-        },
-        {
-          "kind": "theorem",
-          "name": "observable_iff_coordinate_annihilators_transfer",
-          "qualified_name_hint": "Becoming.LinearInternalModel.observable_iff_coordinate_annihilators_transfer",
-          "line": 460
-        },
-        {
-          "kind": "theorem",
-          "name": "observable_iff_coordinate_minpoly_annihilates",
-          "qualified_name_hint": "Becoming.LinearInternalModel.observable_iff_coordinate_minpoly_annihilates",
-          "line": 477
-        },
-        {
-          "kind": "theorem",
-          "name": "subsingleton_of_not_small",
-          "qualified_name_hint": "Becoming.LinearInternalModel.subsingleton_of_not_small",
-          "line": 497
-        },
-        {
-          "kind": "theorem",
-          "name": "not_small_fractionRing",
-          "qualified_name_hint": "Becoming.LinearInternalModel.not_small_fractionRing",
-          "line": 505
-        },
-        {
-          "kind": "theorem",
-          "name": "exists_field_not_small",
-          "qualified_name_hint": "Becoming.LinearInternalModel.exists_field_not_small",
-          "line": 512
-        },
-        {
-          "kind": "theorem",
-          "name": "not_small_not_generates",
-          "qualified_name_hint": "Becoming.LinearInternalModel.not_small_not_generates",
-          "line": 517
-        },
-        {
-          "kind": "theorem",
-          "name": "not_small_observation_wall",
-          "qualified_name_hint": "Becoming.LinearInternalModel.not_small_observation_wall",
-          "line": 530
-        },
-        {
-          "kind": "theorem",
-          "name": "not_small_finite_observation_wall",
-          "qualified_name_hint": "Becoming.LinearInternalModel.not_small_finite_observation_wall",
-          "line": 553
-        },
-        {
-          "kind": "theorem",
-          "name": "not_small_minpoly_observation_wall",
-          "qualified_name_hint": "Becoming.LinearInternalModel.not_small_minpoly_observation_wall",
-          "line": 567
-        },
-        {
-          "kind": "theorem",
-          "name": "exists_field_observation_wall",
-          "qualified_name_hint": "Becoming.LinearInternalModel.exists_field_observation_wall",
-          "line": 581
-        },
-        {
-          "kind": "theorem",
-          "name": "observable_iff_finite_annihilators_transfer_of_small",
-          "qualified_name_hint": "Becoming.LinearInternalModel.observable_iff_finite_annihilators_transfer_of_small",
-          "line": 599
-        },
-        {
-          "kind": "theorem",
-          "name": "observable_iff_annihilators_transfer_of_small",
-          "qualified_name_hint": "Becoming.LinearInternalModel.observable_iff_annihilators_transfer_of_small",
-          "line": 616
-        },
-        {
-          "kind": "theorem",
-          "name": "observable_iff_finite_minpoly_annihilates_of_small",
-          "qualified_name_hint": "Becoming.LinearInternalModel.observable_iff_finite_minpoly_annihilates_of_small",
-          "line": 630
-        },
-        {
-          "kind": "theorem",
-          "name": "small_iff_transfer_characterizes",
-          "qualified_name_hint": "Becoming.LinearInternalModel.small_iff_transfer_characterizes",
-          "line": 647
-        },
-        {
-          "kind": "theorem",
-          "name": "observable_iff_finite_annihilators_transfer_max",
-          "qualified_name_hint": "Becoming.LinearInternalModel.observable_iff_finite_annihilators_transfer_max",
-          "line": 666
-        },
-        {
-          "kind": "theorem",
-          "name": "observable_iff_annihilators_transfer_max",
-          "qualified_name_hint": "Becoming.LinearInternalModel.observable_iff_annihilators_transfer_max",
-          "line": 676
-        },
-        {
-          "kind": "theorem",
-          "name": "observable_iff_finite_minpoly_annihilates_max",
-          "qualified_name_hint": "Becoming.LinearInternalModel.observable_iff_finite_minpoly_annihilates_max",
-          "line": 687
-        },
-        {
-          "kind": "theorem",
-          "name": "not_finiteDimensional_signalSpace",
-          "qualified_name_hint": "Becoming.LinearInternalModel.not_finiteDimensional_signalSpace",
-          "line": 698
-        },
-        {
-          "kind": "theorem",
-          "name": "Generates.isRoot_of_observed_mode",
-          "qualified_name_hint": "Becoming.LinearInternalModel.Generates.isRoot_of_observed_mode",
-          "line": 707
-        },
-        {
-          "kind": "theorem",
-          "name": "Generates.hasEigenvalue_of_observed_mode",
-          "qualified_name_hint": "Becoming.LinearInternalModel.Generates.hasEigenvalue_of_observed_mode",
-          "line": 716
-        },
-        {
-          "kind": "theorem",
-          "name": "controller_of_zero_error",
-          "qualified_name_hint": "Becoming.LinearInternalModel.controller_of_zero_error",
-          "line": 727
-        },
-        {
-          "kind": "theorem",
-          "name": "generates_of_zero_error_tracking",
-          "qualified_name_hint": "Becoming.LinearInternalModel.generates_of_zero_error_tracking",
-          "line": 737
-        },
-        {
-          "kind": "theorem",
-          "name": "noninjective_input_tracking_without_generation",
-          "qualified_name_hint": "Becoming.LinearInternalModel.noninjective_input_tracking_without_generation",
-          "line": 758
-        },
-        {
-          "kind": "theorem",
-          "name": "generates_silent_iff",
-          "qualified_name_hint": "Becoming.LinearInternalModel.generates_silent_iff",
-          "line": 779
-        },
-        {
-          "kind": "theorem",
-          "name": "zero_start_generates_silent",
-          "qualified_name_hint": "Becoming.LinearInternalModel.zero_start_generates_silent",
-          "line": 785
-        },
-        {
-          "kind": "theorem",
-          "name": "silent_prescribed_start_fails",
-          "qualified_name_hint": "Becoming.LinearInternalModel.silent_prescribed_start_fails",
-          "line": 791
-        },
-        {
-          "kind": "theorem",
-          "name": "observation_wall",
-          "qualified_name_hint": "Becoming.LinearInternalModel.observation_wall",
-          "line": 800
-        },
-        {
-          "kind": "theorem",
-          "name": "unobserved_mode_wall",
-          "qualified_name_hint": "Becoming.LinearInternalModel.unobserved_mode_wall",
-          "line": 824
-        },
-        {
-          "kind": "abbrev",
-          "name": "Plane",
-          "qualified_name_hint": "Becoming.LinearInternalModel.Plane",
-          "line": 838
-        },
-        {
-          "kind": "def",
-          "name": "rotation",
-          "qualified_name_hint": "Becoming.LinearInternalModel.rotation",
-          "line": 841
-        },
-        {
-          "kind": "abbrev",
-          "name": "firstCoord",
-          "qualified_name_hint": "Becoming.LinearInternalModel.firstCoord",
-          "line": 844
-        },
-        {
-          "kind": "theorem",
-          "name": "rotation_coords",
-          "qualified_name_hint": "Becoming.LinearInternalModel.rotation_coords",
-          "line": 847
-        },
-        {
-          "kind": "theorem",
-          "name": "rotation_observable",
-          "qualified_name_hint": "Becoming.LinearInternalModel.rotation_observable",
-          "line": 852
-        },
-        {
-          "kind": "theorem",
-          "name": "rotation_not_generated_in_dimension_one",
-          "qualified_name_hint": "Becoming.LinearInternalModel.rotation_not_generated_in_dimension_one",
-          "line": 863
-        },
-        {
-          "kind": "theorem",
-          "name": "rotation_generated_in_dimension_two",
-          "qualified_name_hint": "Becoming.LinearInternalModel.rotation_generated_in_dimension_two",
-          "line": 892
-        }
-      ],
-      "declaration_counts": {
-        "abbrev": 5,
-        "def": 6,
-        "theorem": 64
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "613cf786d49800159d28adda6f56cded41db542bd54c24f9732f5324ead47c05": {
       "byte_size": 7434,
       "line_count": 186,
@@ -360258,197 +360730,6 @@
       },
       "print_axioms_commands": 40
     },
-    "70d1e8e7d36387dc6dcfb4a0f8e49ea321d71c9ace49ef69fd779d1c5d39a8ef": {
-      "byte_size": 14305,
-      "line_count": 279,
-      "imports": [
-        "Becoming.Reading",
-        "Becoming.Propagation",
-        "Becoming.Branching"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "WebAt.dependence",
-          "qualified_name_hint": "Becoming.WebAt.dependence",
-          "line": 87
-        },
-        {
-          "kind": "def",
-          "name": "webAt",
-          "qualified_name_hint": "Becoming.World.webAt",
-          "line": 95
-        },
-        {
-          "kind": "def",
-          "name": "law",
-          "qualified_name_hint": "Becoming.World.law",
-          "line": 99
-        },
-        {
-          "kind": "def",
-          "name": "run",
-          "qualified_name_hint": "Becoming.World.run",
-          "line": 104
-        },
-        {
-          "kind": "theorem",
-          "name": "World.run_history",
-          "qualified_name_hint": "Becoming.World.run_history",
-          "line": 112
-        },
-        {
-          "kind": "def",
-          "name": "Run.world",
-          "qualified_name_hint": "Becoming.Run.world",
-          "line": 117
-        },
-        {
-          "kind": "theorem",
-          "name": "World.run_world",
-          "qualified_name_hint": "Becoming.World.run_world",
-          "line": 121
-        },
-        {
-          "kind": "theorem",
-          "name": "Run.world_webAt",
-          "qualified_name_hint": "Becoming.Run.world_webAt",
-          "line": 129
-        },
-        {
-          "kind": "theorem",
-          "name": "Run.world_move",
-          "qualified_name_hint": "Becoming.Run.world_move",
-          "line": 133
-        },
-        {
-          "kind": "theorem",
-          "name": "Run.world_run",
-          "qualified_name_hint": "Becoming.Run.world_run",
-          "line": 137
-        },
-        {
-          "kind": "theorem",
-          "name": "World.web_along",
-          "qualified_name_hint": "Becoming.World.web_along",
-          "line": 143
-        },
-        {
-          "kind": "def",
-          "name": "exchangeAt",
-          "qualified_name_hint": "Becoming.exchangeAt",
-          "line": 151
-        },
-        {
-          "kind": "theorem",
-          "name": "balanced_iff_run",
-          "qualified_name_hint": "Becoming.World.balanced_iff_run",
-          "line": 159
-        },
-        {
-          "kind": "theorem",
-          "name": "balanced_iff_law",
-          "qualified_name_hint": "Becoming.World.balanced_iff_law",
-          "line": 164
-        },
-        {
-          "kind": "def",
-          "name": "balancedRun",
-          "qualified_name_hint": "Becoming.World.balancedRun",
-          "line": 169
-        },
-        {
-          "kind": "theorem",
-          "name": "balanced_iff_exists_run",
-          "qualified_name_hint": "Becoming.World.balanced_iff_exists_run",
-          "line": 174
-        },
-        {
-          "kind": "theorem",
-          "name": "balancedRun_level",
-          "qualified_name_hint": "Becoming.World.balancedRun_level",
-          "line": 183
-        },
-        {
-          "kind": "def",
-          "name": "restRun",
-          "qualified_name_hint": "Becoming.World.restRun",
-          "line": 189
-        },
-        {
-          "kind": "theorem",
-          "name": "restRun_web",
-          "qualified_name_hint": "Becoming.World.restRun_web",
-          "line": 193
-        },
-        {
-          "kind": "theorem",
-          "name": "World.balancedRun_world",
-          "qualified_name_hint": "Becoming.World.balancedRun_world",
-          "line": 203
-        },
-        {
-          "kind": "theorem",
-          "name": "ExchangeLaw.courseWorld_level",
-          "qualified_name_hint": "Becoming.ExchangeLaw.courseWorld_level",
-          "line": 219
-        },
-        {
-          "kind": "def",
-          "name": "ExchangeLaw.courseRun",
-          "qualified_name_hint": "Becoming.ExchangeLaw.courseRun",
-          "line": 224
-        },
-        {
-          "kind": "theorem",
-          "name": "ExchangeLaw.courseRun_state",
-          "qualified_name_hint": "Becoming.ExchangeLaw.courseRun_state",
-          "line": 231
-        },
-        {
-          "kind": "def",
-          "name": "ExchangeLaw.process",
-          "qualified_name_hint": "Becoming.ExchangeLaw.process",
-          "line": 239
-        },
-        {
-          "kind": "theorem",
-          "name": "ExchangeLaw.process_runs",
-          "qualified_name_hint": "Becoming.ExchangeLaw.process_runs",
-          "line": 244
-        },
-        {
-          "kind": "theorem",
-          "name": "ExchangeLaw.courseWorld_process",
-          "qualified_name_hint": "Becoming.ExchangeLaw.courseWorld_process",
-          "line": 252
-        },
-        {
-          "kind": "def",
-          "name": "carriedRun",
-          "qualified_name_hint": "Becoming.carriedRun",
-          "line": 267
-        },
-        {
-          "kind": "theorem",
-          "name": "carriedRun_level",
-          "qualified_name_hint": "Becoming.carriedRun_level",
-          "line": 273
-        }
-      ],
-      "declaration_counts": {
-        "def": 11,
-        "theorem": 17
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "7105d9d506367dc010b68b176c1844bb568ea686274574e8ca7a6e0ebbf4cd5f": {
       "byte_size": 8026,
       "line_count": 194,
@@ -371570,6 +371851,233 @@
         "unsafe": []
       },
       "print_axioms_commands": 45
+    },
+    "74a11f65b97e44334ee1af5bf8b6f07d74e7d0c6a9f827adb7b17b7c01461176": {
+      "byte_size": 16220,
+      "line_count": 321,
+      "imports": [
+        "Becoming.SampledSelection",
+        "Becoming.Counterfactual"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "FirstApart",
+          "qualified_name_hint": "Becoming.Web.FirstApart",
+          "line": 32
+        },
+        {
+          "kind": "def",
+          "name": "TellsApartAt",
+          "qualified_name_hint": "Becoming.Web.TellsApartAt",
+          "line": 38
+        },
+        {
+          "kind": "theorem",
+          "name": "alikeThroughAll_thresholdOnly_iff",
+          "qualified_name_hint": "Becoming.Web.alikeThroughAll_thresholdOnly_iff",
+          "line": 46
+        },
+        {
+          "kind": "theorem",
+          "name": "FirstApart.alike_before",
+          "qualified_name_hint": "Becoming.Web.FirstApart.alike_before",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "FirstApart.separates",
+          "qualified_name_hint": "Becoming.Web.FirstApart.separates",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "FirstApart.unique",
+          "qualified_name_hint": "Becoming.Web.FirstApart.unique",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "TellsApartAt.not_before",
+          "qualified_name_hint": "Becoming.Web.TellsApartAt.not_before",
+          "line": 79
+        },
+        {
+          "kind": "abbrev",
+          "name": "first_of_decided",
+          "qualified_name_hint": "Becoming.first_of_decided",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "firstApart_of_apart",
+          "qualified_name_hint": "Becoming.Web.firstApart_of_apart",
+          "line": 100
+        },
+        {
+          "kind": "abbrev",
+          "name": "Recoverable",
+          "qualified_name_hint": "Becoming.Recoverable",
+          "line": 119
+        },
+        {
+          "kind": "abbrev",
+          "name": "NoReturnAt",
+          "qualified_name_hint": "Becoming.NoReturnAt",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "Recoverable.earlier",
+          "qualified_name_hint": "Becoming.Recoverable.earlier",
+          "line": 129
+        },
+        {
+          "kind": "theorem",
+          "name": "NoReturnAt.recoverable_iff",
+          "qualified_name_hint": "Becoming.NoReturnAt.recoverable_iff",
+          "line": 134
+        },
+        {
+          "kind": "theorem",
+          "name": "NoReturnAt.unique",
+          "qualified_name_hint": "Becoming.NoReturnAt.unique",
+          "line": 139
+        },
+        {
+          "kind": "theorem",
+          "name": "NoReturnAt.parts",
+          "qualified_name_hint": "Becoming.NoReturnAt.parts",
+          "line": 145
+        },
+        {
+          "kind": "theorem",
+          "name": "noReturnAt_of_past",
+          "qualified_name_hint": "Becoming.noReturnAt_of_past",
+          "line": 152
+        },
+        {
+          "kind": "def",
+          "name": "AntitoneNat",
+          "qualified_name_hint": "Becoming.AntitoneNat",
+          "line": 164
+        },
+        {
+          "kind": "def",
+          "name": "MonotoneNat",
+          "qualified_name_hint": "Becoming.MonotoneNat",
+          "line": 168
+        },
+        {
+          "kind": "def",
+          "name": "CutAt",
+          "qualified_name_hint": "Becoming.CutAt",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "noReturnAt_iff_cutAt",
+          "qualified_name_hint": "Becoming.noReturnAt_iff_cutAt",
+          "line": 178
+        },
+        {
+          "kind": "theorem",
+          "name": "CutAt.iff_lt",
+          "qualified_name_hint": "Becoming.CutAt.iff_lt",
+          "line": 184
+        },
+        {
+          "kind": "theorem",
+          "name": "CutAt.unique",
+          "qualified_name_hint": "Becoming.CutAt.unique",
+          "line": 192
+        },
+        {
+          "kind": "theorem",
+          "name": "cutAt_of_past",
+          "qualified_name_hint": "Becoming.cutAt_of_past",
+          "line": 201
+        },
+        {
+          "kind": "theorem",
+          "name": "CutAt.turn_in_time_iff",
+          "qualified_name_hint": "Becoming.CutAt.turn_in_time_iff",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "CutAt.late_turn_fails",
+          "qualified_name_hint": "Becoming.CutAt.late_turn_fails",
+          "line": 215
+        },
+        {
+          "kind": "theorem",
+          "name": "reserve_margin_viable_iff",
+          "qualified_name_hint": "Becoming.reserve_margin_viable_iff",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "late_margin_breach",
+          "qualified_name_hint": "Becoming.late_margin_breach",
+          "line": 242
+        },
+        {
+          "kind": "theorem",
+          "name": "monotone_drain_antitone",
+          "qualified_name_hint": "Becoming.monotone_drain_antitone",
+          "line": 252
+        },
+        {
+          "kind": "theorem",
+          "name": "monotone_reserve_antitone",
+          "qualified_name_hint": "Becoming.monotone_reserve_antitone",
+          "line": 258
+        },
+        {
+          "kind": "def",
+          "name": "ReadableInTime",
+          "qualified_name_hint": "Becoming.Web.ReadableInTime",
+          "line": 273
+        },
+        {
+          "kind": "def",
+          "name": "ReadsInTime",
+          "qualified_name_hint": "Becoming.Web.ReadsInTime",
+          "line": 279
+        },
+        {
+          "kind": "theorem",
+          "name": "readableInTime_iff",
+          "qualified_name_hint": "Becoming.Web.readableInTime_iff",
+          "line": 287
+        },
+        {
+          "kind": "theorem",
+          "name": "ReadsInTime.readable",
+          "qualified_name_hint": "Becoming.Web.ReadsInTime.readable",
+          "line": 295
+        },
+        {
+          "kind": "theorem",
+          "name": "too_late_of_alike",
+          "qualified_name_hint": "Becoming.Web.too_late_of_alike",
+          "line": 304
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 3,
+        "def": 7,
+        "theorem": 24
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "74aad2ba1d71a8eec89149dfe4bd5c6a9ae345514df602b7bd60cc14994708b6": {
       "byte_size": 58974,
@@ -403855,399 +404363,6 @@
         "unsafe": []
       },
       "print_axioms_commands": 4
-    },
-    "7f26a9764e9425f6509bcc205a13f7ee154976969da3a05446cc81de6adbb25d": {
-      "byte_size": 50323,
-      "line_count": 933,
-      "imports": [
-        "LinearInternalModel",
-        "Mathlib.LinearAlgebra.Dual.Lemmas",
-        "Mathlib.Analysis.Normed.Field.Basic",
-        "Mathlib.Topology.Algebra.Module.Basic",
-        "Mathlib.Topology.Algebra.Ring.Real",
-        "Mathlib.Topology.Instances.Matrix"
-      ],
-      "declarations": [
-        {
-          "kind": "structure",
-          "name": "Loop",
-          "qualified_name_hint": "Becoming.RobustInternalModel.Loop",
-          "line": 50
-        },
-        {
-          "kind": "structure",
-          "name": "RegulatedCourse",
-          "qualified_name_hint": "Becoming.RobustInternalModel.RegulatedCourse",
-          "line": 63
-        },
-        {
-          "kind": "def",
-          "name": "Regulates",
-          "qualified_name_hint": "Becoming.RobustInternalModel.Regulates",
-          "line": 70
-        },
-        {
-          "kind": "def",
-          "name": "Nonresonant",
-          "qualified_name_hint": "Becoming.RobustInternalModel.Nonresonant",
-          "line": 74
-        },
-        {
-          "kind": "theorem",
-          "name": "RegulatedCourse.intertwines",
-          "qualified_name_hint": "Becoming.RobustInternalModel.RegulatedCourse.intertwines",
-          "line": 81
-        },
-        {
-          "kind": "theorem",
-          "name": "intertwines_polynomial",
-          "qualified_name_hint": "Becoming.RobustInternalModel.intertwines_polynomial",
-          "line": 86
-        },
-        {
-          "kind": "theorem",
-          "name": "RegulatedCourse.generates",
-          "qualified_name_hint": "Becoming.RobustInternalModel.RegulatedCourse.generates",
-          "line": 98
-        },
-        {
-          "kind": "theorem",
-          "name": "RegulatedCourse.run",
-          "qualified_name_hint": "Becoming.RobustInternalModel.RegulatedCourse.run",
-          "line": 105
-        },
-        {
-          "kind": "def",
-          "name": "regulable",
-          "qualified_name_hint": "Becoming.RobustInternalModel.regulable",
-          "line": 119
-        },
-        {
-          "kind": "theorem",
-          "name": "regulates_of_span_eq_top",
-          "qualified_name_hint": "Becoming.RobustInternalModel.regulates_of_span_eq_top",
-          "line": 140
-        },
-        {
-          "kind": "theorem",
-          "name": "nonresonant_of_coprime",
-          "qualified_name_hint": "Becoming.RobustInternalModel.nonresonant_of_coprime",
-          "line": 147
-        },
-        {
-          "kind": "theorem",
-          "name": "nonresonant_of_coprime_minpoly",
-          "qualified_name_hint": "Becoming.RobustInternalModel.nonresonant_of_coprime_minpoly",
-          "line": 153
-        },
-        {
-          "kind": "theorem",
-          "name": "Nonresonant.vanishes",
-          "qualified_name_hint": "Becoming.RobustInternalModel.Nonresonant.vanishes",
-          "line": 158
-        },
-        {
-          "kind": "theorem",
-          "name": "RegulatedCourse.vanishes_on",
-          "qualified_name_hint": "Becoming.RobustInternalModel.RegulatedCourse.vanishes_on",
-          "line": 171
-        },
-        {
-          "kind": "theorem",
-          "name": "exists_intertwiner_ker_le",
-          "qualified_name_hint": "Becoming.RobustInternalModel.exists_intertwiner_ker_le",
-          "line": 181
-        },
-        {
-          "kind": "theorem",
-          "name": "annihilator_transfer",
-          "qualified_name_hint": "Becoming.RobustInternalModel.annihilator_transfer",
-          "line": 191
-        },
-        {
-          "kind": "theorem",
-          "name": "minpoly_dvd",
-          "qualified_name_hint": "Becoming.RobustInternalModel.minpoly_dvd",
-          "line": 204
-        },
-        {
-          "kind": "theorem",
-          "name": "exists_common_readout",
-          "qualified_name_hint": "Becoming.RobustInternalModel.exists_common_readout",
-          "line": 210
-        },
-        {
-          "kind": "theorem",
-          "name": "eigenspace_embedding",
-          "qualified_name_hint": "Becoming.RobustInternalModel.eigenspace_embedding",
-          "line": 244
-        },
-        {
-          "kind": "theorem",
-          "name": "hasEigenvalue_of_regulates",
-          "qualified_name_hint": "Becoming.RobustInternalModel.hasEigenvalue_of_regulates",
-          "line": 261
-        },
-        {
-          "kind": "theorem",
-          "name": "finrank_le_eigenspace",
-          "qualified_name_hint": "Becoming.RobustInternalModel.finrank_le_eigenspace",
-          "line": 273
-        },
-        {
-          "kind": "theorem",
-          "name": "cyclic_copies",
-          "qualified_name_hint": "Becoming.RobustInternalModel.cyclic_copies",
-          "line": 282
-        },
-        {
-          "kind": "theorem",
-          "name": "exists_observable_readout",
-          "qualified_name_hint": "Becoming.RobustInternalModel.exists_observable_readout",
-          "line": 324
-        },
-        {
-          "kind": "theorem",
-          "name": "finite_cyclic_copies",
-          "qualified_name_hint": "Becoming.RobustInternalModel.finite_cyclic_copies",
-          "line": 375
-        },
-        {
-          "kind": "theorem",
-          "name": "regulates_all_of_plant",
-          "qualified_name_hint": "Becoming.RobustInternalModel.regulates_all_of_plant",
-          "line": 385
-        },
-        {
-          "kind": "theorem",
-          "name": "resonant_plant_wall",
-          "qualified_name_hint": "Becoming.RobustInternalModel.resonant_plant_wall",
-          "line": 405
-        },
-        {
-          "kind": "theorem",
-          "name": "unreachable_output_wall",
-          "qualified_name_hint": "Becoming.RobustInternalModel.unreachable_output_wall",
-          "line": 422
-        },
-        {
-          "kind": "def",
-          "name": "loopStep",
-          "qualified_name_hint": "Becoming.RobustInternalModel.loopStep",
-          "line": 438
-        },
-        {
-          "kind": "def",
-          "name": "loopInput",
-          "qualified_name_hint": "Becoming.RobustInternalModel.loopInput",
-          "line": 444
-        },
-        {
-          "kind": "def",
-          "name": "InvariantCourse",
-          "qualified_name_hint": "Becoming.RobustInternalModel.InvariantCourse",
-          "line": 448
-        },
-        {
-          "kind": "theorem",
-          "name": "invariantCourse_iff",
-          "qualified_name_hint": "Becoming.RobustInternalModel.invariantCourse_iff",
-          "line": 453
-        },
-        {
-          "kind": "theorem",
-          "name": "sylvester_telescopes",
-          "qualified_name_hint": "Becoming.RobustInternalModel.sylvester_telescopes",
-          "line": 473
-        },
-        {
-          "kind": "theorem",
-          "name": "Nonresonant.existsUnique_sylvester",
-          "qualified_name_hint": "Becoming.RobustInternalModel.Nonresonant.existsUnique_sylvester",
-          "line": 500
-        },
-        {
-          "kind": "def",
-          "name": "IsRun",
-          "qualified_name_hint": "Becoming.RobustInternalModel.IsRun",
-          "line": 520
-        },
-        {
-          "kind": "def",
-          "name": "runError",
-          "qualified_name_hint": "Becoming.RobustInternalModel.runError",
-          "line": 525
-        },
-        {
-          "kind": "theorem",
-          "name": "RegulatedCourse.isRun",
-          "qualified_name_hint": "Becoming.RobustInternalModel.RegulatedCourse.isRun",
-          "line": 530
-        },
-        {
-          "kind": "theorem",
-          "name": "exists_run",
-          "qualified_name_hint": "Becoming.RobustInternalModel.exists_run",
-          "line": 539
-        },
-        {
-          "kind": "theorem",
-          "name": "IsRun.sub_course",
-          "qualified_name_hint": "Becoming.RobustInternalModel.IsRun.sub_course",
-          "line": 545
-        },
-        {
-          "kind": "theorem",
-          "name": "regulates_iff_run_errors",
-          "qualified_name_hint": "Becoming.RobustInternalModel.regulates_iff_run_errors",
-          "line": 559
-        },
-        {
-          "kind": "def",
-          "name": "CarriesInternalModel",
-          "qualified_name_hint": "Becoming.RobustInternalModel.CarriesInternalModel",
-          "line": 598
-        },
-        {
-          "kind": "theorem",
-          "name": "regulates_all_iff_carries",
-          "qualified_name_hint": "Becoming.RobustInternalModel.regulates_all_iff_carries",
-          "line": 603
-        },
-        {
-          "kind": "theorem",
-          "name": "CarriesInternalModel.regulates_plant",
-          "qualified_name_hint": "Becoming.RobustInternalModel.CarriesInternalModel.regulates_plant",
-          "line": 630
-        },
-        {
-          "kind": "theorem",
-          "name": "annihilator_of_run_errors",
-          "qualified_name_hint": "Becoming.RobustInternalModel.annihilator_of_run_errors",
-          "line": 638
-        },
-        {
-          "kind": "theorem",
-          "name": "CarriesInternalModel.annihilator_transfer",
-          "qualified_name_hint": "Becoming.RobustInternalModel.CarriesInternalModel.annihilator_transfer",
-          "line": 648
-        },
-        {
-          "kind": "theorem",
-          "name": "CarriesInternalModel.minpoly_dvd",
-          "qualified_name_hint": "Becoming.RobustInternalModel.CarriesInternalModel.minpoly_dvd",
-          "line": 664
-        },
-        {
-          "kind": "theorem",
-          "name": "CarriesInternalModel.injective",
-          "qualified_name_hint": "Becoming.RobustInternalModel.CarriesInternalModel.injective",
-          "line": 669
-        },
-        {
-          "kind": "theorem",
-          "name": "CarriesInternalModel.not_nonresonant",
-          "qualified_name_hint": "Becoming.RobustInternalModel.CarriesInternalModel.not_nonresonant",
-          "line": 682
-        },
-        {
-          "kind": "theorem",
-          "name": "forced_controller_power",
-          "qualified_name_hint": "Becoming.RobustInternalModel.forced_controller_power",
-          "line": 689
-        },
-        {
-          "kind": "theorem",
-          "name": "monic_aeval_apply",
-          "qualified_name_hint": "Becoming.RobustInternalModel.monic_aeval_apply",
-          "line": 711
-        },
-        {
-          "kind": "theorem",
-          "name": "carries_of_taps",
-          "qualified_name_hint": "Becoming.RobustInternalModel.carries_of_taps",
-          "line": 719
-        },
-        {
-          "kind": "theorem",
-          "name": "CarriesInternalModel.pullback",
-          "qualified_name_hint": "Becoming.RobustInternalModel.CarriesInternalModel.pullback",
-          "line": 761
-        },
-        {
-          "kind": "def",
-          "name": "companionStep",
-          "qualified_name_hint": "Becoming.RobustInternalModel.companionStep",
-          "line": 772
-        },
-        {
-          "kind": "def",
-          "name": "companionInput",
-          "qualified_name_hint": "Becoming.RobustInternalModel.companionInput",
-          "line": 778
-        },
-        {
-          "kind": "theorem",
-          "name": "companion_sample",
-          "qualified_name_hint": "Becoming.RobustInternalModel.companion_sample",
-          "line": 784
-        },
-        {
-          "kind": "theorem",
-          "name": "companion_taps",
-          "qualified_name_hint": "Becoming.RobustInternalModel.companion_taps",
-          "line": 795
-        },
-        {
-          "kind": "theorem",
-          "name": "companion_carries",
-          "qualified_name_hint": "Becoming.RobustInternalModel.companion_carries",
-          "line": 837
-        },
-        {
-          "kind": "theorem",
-          "name": "companion_scalar_copies",
-          "qualified_name_hint": "Becoming.RobustInternalModel.companion_scalar_copies",
-          "line": 844
-        },
-        {
-          "kind": "theorem",
-          "name": "resonant_loop_wall",
-          "qualified_name_hint": "Becoming.RobustInternalModel.resonant_loop_wall",
-          "line": 866
-        },
-        {
-          "kind": "theorem",
-          "name": "integrator_loop",
-          "qualified_name_hint": "Becoming.RobustInternalModel.integrator_loop",
-          "line": 885
-        },
-        {
-          "kind": "theorem",
-          "name": "regulates_zero_of_fixed",
-          "qualified_name_hint": "Becoming.RobustInternalModel.regulates_zero_of_fixed",
-          "line": 902
-        },
-        {
-          "kind": "theorem",
-          "name": "regulates_of_open_matrices",
-          "qualified_name_hint": "Becoming.RobustInternalModel.regulates_of_open_matrices",
-          "line": 912
-        }
-      ],
-      "declaration_counts": {
-        "def": 11,
-        "structure": 2,
-        "theorem": 48
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
     },
     "7f26d67c47ee6f716d56be6fe3d79ffa769110bc976f3732bdd6256e672f3edb": {
       "byte_size": 4010,
@@ -455582,6 +455697,418 @@
       },
       "print_axioms_commands": 0
     },
+    "91c6bc4803b457978cffc2f969c3b0748804133dd123e19541cf2a57fa636b21": {
+      "byte_size": 54370,
+      "line_count": 1001,
+      "imports": [
+        "LinearInternalModel",
+        "Becoming.InternalModel",
+        "Mathlib.LinearAlgebra.Dual.Lemmas",
+        "Mathlib.Analysis.Normed.Field.Basic",
+        "Mathlib.Topology.Algebra.Module.Basic",
+        "Mathlib.Topology.Algebra.Ring.Real",
+        "Mathlib.Topology.Instances.Matrix"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "Loop",
+          "qualified_name_hint": "Becoming.RobustInternalModel.Loop",
+          "line": 51
+        },
+        {
+          "kind": "structure",
+          "name": "RegulatedCourse",
+          "qualified_name_hint": "Becoming.RobustInternalModel.RegulatedCourse",
+          "line": 64
+        },
+        {
+          "kind": "def",
+          "name": "Regulates",
+          "qualified_name_hint": "Becoming.RobustInternalModel.Regulates",
+          "line": 71
+        },
+        {
+          "kind": "def",
+          "name": "Nonresonant",
+          "qualified_name_hint": "Becoming.RobustInternalModel.Nonresonant",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "RegulatedCourse.intertwines",
+          "qualified_name_hint": "Becoming.RobustInternalModel.RegulatedCourse.intertwines",
+          "line": 82
+        },
+        {
+          "kind": "theorem",
+          "name": "intertwines_polynomial",
+          "qualified_name_hint": "Becoming.RobustInternalModel.intertwines_polynomial",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "RegulatedCourse.generates",
+          "qualified_name_hint": "Becoming.RobustInternalModel.RegulatedCourse.generates",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "RegulatedCourse.run",
+          "qualified_name_hint": "Becoming.RobustInternalModel.RegulatedCourse.run",
+          "line": 106
+        },
+        {
+          "kind": "def",
+          "name": "regulable",
+          "qualified_name_hint": "Becoming.RobustInternalModel.regulable",
+          "line": 120
+        },
+        {
+          "kind": "theorem",
+          "name": "regulates_of_span_eq_top",
+          "qualified_name_hint": "Becoming.RobustInternalModel.regulates_of_span_eq_top",
+          "line": 141
+        },
+        {
+          "kind": "theorem",
+          "name": "nonresonant_of_coprime",
+          "qualified_name_hint": "Becoming.RobustInternalModel.nonresonant_of_coprime",
+          "line": 148
+        },
+        {
+          "kind": "theorem",
+          "name": "nonresonant_of_coprime_minpoly",
+          "qualified_name_hint": "Becoming.RobustInternalModel.nonresonant_of_coprime_minpoly",
+          "line": 154
+        },
+        {
+          "kind": "theorem",
+          "name": "Nonresonant.vanishes",
+          "qualified_name_hint": "Becoming.RobustInternalModel.Nonresonant.vanishes",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "RegulatedCourse.vanishes_on",
+          "qualified_name_hint": "Becoming.RobustInternalModel.RegulatedCourse.vanishes_on",
+          "line": 172
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_intertwiner_ker_le",
+          "qualified_name_hint": "Becoming.RobustInternalModel.exists_intertwiner_ker_le",
+          "line": 182
+        },
+        {
+          "kind": "theorem",
+          "name": "annihilator_transfer",
+          "qualified_name_hint": "Becoming.RobustInternalModel.annihilator_transfer",
+          "line": 192
+        },
+        {
+          "kind": "theorem",
+          "name": "minpoly_dvd",
+          "qualified_name_hint": "Becoming.RobustInternalModel.minpoly_dvd",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_common_readout",
+          "qualified_name_hint": "Becoming.RobustInternalModel.exists_common_readout",
+          "line": 211
+        },
+        {
+          "kind": "theorem",
+          "name": "eigenspace_embedding",
+          "qualified_name_hint": "Becoming.RobustInternalModel.eigenspace_embedding",
+          "line": 245
+        },
+        {
+          "kind": "theorem",
+          "name": "hasEigenvalue_of_regulates",
+          "qualified_name_hint": "Becoming.RobustInternalModel.hasEigenvalue_of_regulates",
+          "line": 262
+        },
+        {
+          "kind": "theorem",
+          "name": "finrank_le_eigenspace",
+          "qualified_name_hint": "Becoming.RobustInternalModel.finrank_le_eigenspace",
+          "line": 274
+        },
+        {
+          "kind": "theorem",
+          "name": "cyclic_copies",
+          "qualified_name_hint": "Becoming.RobustInternalModel.cyclic_copies",
+          "line": 283
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_observable_readout",
+          "qualified_name_hint": "Becoming.RobustInternalModel.exists_observable_readout",
+          "line": 325
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_cyclic_copies",
+          "qualified_name_hint": "Becoming.RobustInternalModel.finite_cyclic_copies",
+          "line": 376
+        },
+        {
+          "kind": "theorem",
+          "name": "regulates_all_of_plant",
+          "qualified_name_hint": "Becoming.RobustInternalModel.regulates_all_of_plant",
+          "line": 386
+        },
+        {
+          "kind": "theorem",
+          "name": "resonant_plant_wall",
+          "qualified_name_hint": "Becoming.RobustInternalModel.resonant_plant_wall",
+          "line": 406
+        },
+        {
+          "kind": "theorem",
+          "name": "unreachable_output_wall",
+          "qualified_name_hint": "Becoming.RobustInternalModel.unreachable_output_wall",
+          "line": 423
+        },
+        {
+          "kind": "def",
+          "name": "loopStep",
+          "qualified_name_hint": "Becoming.RobustInternalModel.loopStep",
+          "line": 439
+        },
+        {
+          "kind": "def",
+          "name": "loopInput",
+          "qualified_name_hint": "Becoming.RobustInternalModel.loopInput",
+          "line": 445
+        },
+        {
+          "kind": "def",
+          "name": "InvariantCourse",
+          "qualified_name_hint": "Becoming.RobustInternalModel.InvariantCourse",
+          "line": 449
+        },
+        {
+          "kind": "theorem",
+          "name": "invariantCourse_iff",
+          "qualified_name_hint": "Becoming.RobustInternalModel.invariantCourse_iff",
+          "line": 454
+        },
+        {
+          "kind": "theorem",
+          "name": "sylvester_telescopes",
+          "qualified_name_hint": "Becoming.RobustInternalModel.sylvester_telescopes",
+          "line": 474
+        },
+        {
+          "kind": "theorem",
+          "name": "Nonresonant.existsUnique_sylvester",
+          "qualified_name_hint": "Becoming.RobustInternalModel.Nonresonant.existsUnique_sylvester",
+          "line": 501
+        },
+        {
+          "kind": "def",
+          "name": "IsRun",
+          "qualified_name_hint": "Becoming.RobustInternalModel.IsRun",
+          "line": 521
+        },
+        {
+          "kind": "def",
+          "name": "runError",
+          "qualified_name_hint": "Becoming.RobustInternalModel.runError",
+          "line": 526
+        },
+        {
+          "kind": "theorem",
+          "name": "RegulatedCourse.isRun",
+          "qualified_name_hint": "Becoming.RobustInternalModel.RegulatedCourse.isRun",
+          "line": 531
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_run",
+          "qualified_name_hint": "Becoming.RobustInternalModel.exists_run",
+          "line": 540
+        },
+        {
+          "kind": "theorem",
+          "name": "IsRun.sub_course",
+          "qualified_name_hint": "Becoming.RobustInternalModel.IsRun.sub_course",
+          "line": 546
+        },
+        {
+          "kind": "theorem",
+          "name": "regulates_iff_run_errors",
+          "qualified_name_hint": "Becoming.RobustInternalModel.regulates_iff_run_errors",
+          "line": 560
+        },
+        {
+          "kind": "def",
+          "name": "CarriesInternalModel",
+          "qualified_name_hint": "Becoming.RobustInternalModel.CarriesInternalModel",
+          "line": 599
+        },
+        {
+          "kind": "theorem",
+          "name": "regulates_all_iff_carries",
+          "qualified_name_hint": "Becoming.RobustInternalModel.regulates_all_iff_carries",
+          "line": 604
+        },
+        {
+          "kind": "theorem",
+          "name": "CarriesInternalModel.regulates_plant",
+          "qualified_name_hint": "Becoming.RobustInternalModel.CarriesInternalModel.regulates_plant",
+          "line": 631
+        },
+        {
+          "kind": "theorem",
+          "name": "annihilator_of_run_errors",
+          "qualified_name_hint": "Becoming.RobustInternalModel.annihilator_of_run_errors",
+          "line": 639
+        },
+        {
+          "kind": "theorem",
+          "name": "CarriesInternalModel.annihilator_transfer",
+          "qualified_name_hint": "Becoming.RobustInternalModel.CarriesInternalModel.annihilator_transfer",
+          "line": 649
+        },
+        {
+          "kind": "theorem",
+          "name": "CarriesInternalModel.minpoly_dvd",
+          "qualified_name_hint": "Becoming.RobustInternalModel.CarriesInternalModel.minpoly_dvd",
+          "line": 665
+        },
+        {
+          "kind": "theorem",
+          "name": "CarriesInternalModel.injective",
+          "qualified_name_hint": "Becoming.RobustInternalModel.CarriesInternalModel.injective",
+          "line": 670
+        },
+        {
+          "kind": "theorem",
+          "name": "CarriesInternalModel.not_nonresonant",
+          "qualified_name_hint": "Becoming.RobustInternalModel.CarriesInternalModel.not_nonresonant",
+          "line": 683
+        },
+        {
+          "kind": "theorem",
+          "name": "forced_controller_power",
+          "qualified_name_hint": "Becoming.RobustInternalModel.forced_controller_power",
+          "line": 690
+        },
+        {
+          "kind": "theorem",
+          "name": "monic_aeval_apply",
+          "qualified_name_hint": "Becoming.RobustInternalModel.monic_aeval_apply",
+          "line": 712
+        },
+        {
+          "kind": "theorem",
+          "name": "carries_of_taps",
+          "qualified_name_hint": "Becoming.RobustInternalModel.carries_of_taps",
+          "line": 720
+        },
+        {
+          "kind": "theorem",
+          "name": "CarriesInternalModel.pullback",
+          "qualified_name_hint": "Becoming.RobustInternalModel.CarriesInternalModel.pullback",
+          "line": 762
+        },
+        {
+          "kind": "def",
+          "name": "companionStep",
+          "qualified_name_hint": "Becoming.RobustInternalModel.companionStep",
+          "line": 773
+        },
+        {
+          "kind": "def",
+          "name": "companionInput",
+          "qualified_name_hint": "Becoming.RobustInternalModel.companionInput",
+          "line": 779
+        },
+        {
+          "kind": "theorem",
+          "name": "companion_sample",
+          "qualified_name_hint": "Becoming.RobustInternalModel.companion_sample",
+          "line": 785
+        },
+        {
+          "kind": "theorem",
+          "name": "companion_taps",
+          "qualified_name_hint": "Becoming.RobustInternalModel.companion_taps",
+          "line": 796
+        },
+        {
+          "kind": "theorem",
+          "name": "companion_carries",
+          "qualified_name_hint": "Becoming.RobustInternalModel.companion_carries",
+          "line": 838
+        },
+        {
+          "kind": "theorem",
+          "name": "companion_scalar_copies",
+          "qualified_name_hint": "Becoming.RobustInternalModel.companion_scalar_copies",
+          "line": 845
+        },
+        {
+          "kind": "theorem",
+          "name": "resonant_loop_wall",
+          "qualified_name_hint": "Becoming.RobustInternalModel.resonant_loop_wall",
+          "line": 867
+        },
+        {
+          "kind": "theorem",
+          "name": "integrator_loop",
+          "qualified_name_hint": "Becoming.RobustInternalModel.integrator_loop",
+          "line": 886
+        },
+        {
+          "kind": "theorem",
+          "name": "regulates_zero_of_fixed",
+          "qualified_name_hint": "Becoming.RobustInternalModel.regulates_zero_of_fixed",
+          "line": 903
+        },
+        {
+          "kind": "theorem",
+          "name": "regulates_of_open_matrices",
+          "qualified_name_hint": "Becoming.RobustInternalModel.regulates_of_open_matrices",
+          "line": 913
+        },
+        {
+          "kind": "def",
+          "name": "Loop.toBlanketed",
+          "qualified_name_hint": "Becoming.RobustInternalModel.Loop.toBlanketed",
+          "line": 945
+        },
+        {
+          "kind": "theorem",
+          "name": "RegulatedCourse.blanket_course_eq",
+          "qualified_name_hint": "Becoming.RobustInternalModel.RegulatedCourse.blanket_course_eq",
+          "line": 954
+        },
+        {
+          "kind": "theorem",
+          "name": "RegulatedCourse.runs_frozen_as_blanket",
+          "qualified_name_hint": "Becoming.RobustInternalModel.RegulatedCourse.runs_frozen_as_blanket",
+          "line": 980
+        }
+      ],
+      "declaration_counts": {
+        "def": 12,
+        "structure": 2,
+        "theorem": 50
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "91cfde8edcb8a6a144e91f200adcbe84a10a63ca2c2906edcda9b59e430bdbb5": {
       "byte_size": 54635,
       "line_count": 1069,
@@ -494203,155 +494730,6 @@
       },
       "print_axioms_commands": 0
     },
-    "a1b9fd85d749b9ea64681a1a2331110f91d2230f68ea13e6673ccc0bcda46ed2": {
-      "byte_size": 10795,
-      "line_count": 213,
-      "imports": [
-        "Becoming.SampledSelection",
-        "Becoming.Counterfactual"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "FirstApart",
-          "qualified_name_hint": "Becoming.Web.FirstApart",
-          "line": 32
-        },
-        {
-          "kind": "def",
-          "name": "TellsApartAt",
-          "qualified_name_hint": "Becoming.Web.TellsApartAt",
-          "line": 38
-        },
-        {
-          "kind": "theorem",
-          "name": "alikeThroughAll_thresholdOnly_iff",
-          "qualified_name_hint": "Becoming.Web.alikeThroughAll_thresholdOnly_iff",
-          "line": 46
-        },
-        {
-          "kind": "theorem",
-          "name": "FirstApart.alike_before",
-          "qualified_name_hint": "Becoming.Web.FirstApart.alike_before",
-          "line": 54
-        },
-        {
-          "kind": "theorem",
-          "name": "FirstApart.separates",
-          "qualified_name_hint": "Becoming.Web.FirstApart.separates",
-          "line": 61
-        },
-        {
-          "kind": "theorem",
-          "name": "FirstApart.unique",
-          "qualified_name_hint": "Becoming.Web.FirstApart.unique",
-          "line": 68
-        },
-        {
-          "kind": "theorem",
-          "name": "TellsApartAt.not_before",
-          "qualified_name_hint": "Becoming.Web.TellsApartAt.not_before",
-          "line": 79
-        },
-        {
-          "kind": "abbrev",
-          "name": "first_of_decided",
-          "qualified_name_hint": "Becoming.first_of_decided",
-          "line": 91
-        },
-        {
-          "kind": "theorem",
-          "name": "firstApart_of_apart",
-          "qualified_name_hint": "Becoming.Web.firstApart_of_apart",
-          "line": 100
-        },
-        {
-          "kind": "abbrev",
-          "name": "Recoverable",
-          "qualified_name_hint": "Becoming.Recoverable",
-          "line": 119
-        },
-        {
-          "kind": "abbrev",
-          "name": "NoReturnAt",
-          "qualified_name_hint": "Becoming.NoReturnAt",
-          "line": 123
-        },
-        {
-          "kind": "theorem",
-          "name": "Recoverable.earlier",
-          "qualified_name_hint": "Becoming.Recoverable.earlier",
-          "line": 129
-        },
-        {
-          "kind": "theorem",
-          "name": "NoReturnAt.recoverable_iff",
-          "qualified_name_hint": "Becoming.NoReturnAt.recoverable_iff",
-          "line": 134
-        },
-        {
-          "kind": "theorem",
-          "name": "NoReturnAt.unique",
-          "qualified_name_hint": "Becoming.NoReturnAt.unique",
-          "line": 139
-        },
-        {
-          "kind": "theorem",
-          "name": "NoReturnAt.parts",
-          "qualified_name_hint": "Becoming.NoReturnAt.parts",
-          "line": 145
-        },
-        {
-          "kind": "theorem",
-          "name": "noReturnAt_of_past",
-          "qualified_name_hint": "Becoming.noReturnAt_of_past",
-          "line": 152
-        },
-        {
-          "kind": "def",
-          "name": "ReadableInTime",
-          "qualified_name_hint": "Becoming.Web.ReadableInTime",
-          "line": 165
-        },
-        {
-          "kind": "def",
-          "name": "ReadsInTime",
-          "qualified_name_hint": "Becoming.Web.ReadsInTime",
-          "line": 171
-        },
-        {
-          "kind": "theorem",
-          "name": "readableInTime_iff",
-          "qualified_name_hint": "Becoming.Web.readableInTime_iff",
-          "line": 179
-        },
-        {
-          "kind": "theorem",
-          "name": "ReadsInTime.readable",
-          "qualified_name_hint": "Becoming.Web.ReadsInTime.readable",
-          "line": 187
-        },
-        {
-          "kind": "theorem",
-          "name": "too_late_of_alike",
-          "qualified_name_hint": "Becoming.Web.too_late_of_alike",
-          "line": 196
-        }
-      ],
-      "declaration_counts": {
-        "abbrev": 3,
-        "def": 4,
-        "theorem": 14
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "a1d1e3192484eb8cdf3334351baecd48637357f1b3c793853dd8159e0576d530": {
       "byte_size": 57976,
       "line_count": 1137,
@@ -508506,112 +508884,6 @@
       "declaration_counts": {
         "def": 39,
         "theorem": 69
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "a73c1efc990c4b12dc818f06b2b6b1477d29348c8f172c36cf2cc4bfbf0ca1c8": {
-      "byte_size": 7726,
-      "line_count": 167,
-      "imports": [
-        "LightweightRuntimeTheory.TieredRouting"
-      ],
-      "declarations": [
-        {
-          "kind": "inductive",
-          "name": "WTree",
-          "qualified_name_hint": "LightweightRuntimeTheory.WTree",
-          "line": 26
-        },
-        {
-          "kind": "def",
-          "name": "treeInitMass",
-          "qualified_name_hint": "LightweightRuntimeTheory.treeInitMass",
-          "line": 31
-        },
-        {
-          "kind": "def",
-          "name": "IsDiscreteSupermartingale",
-          "qualified_name_hint": "LightweightRuntimeTheory.IsDiscreteSupermartingale",
-          "line": 37
-        },
-        {
-          "kind": "def",
-          "name": "stopIfCrossed",
-          "qualified_name_hint": "LightweightRuntimeTheory.stopIfCrossed",
-          "line": 44
-        },
-        {
-          "kind": "def",
-          "name": "crossedWeight",
-          "qualified_name_hint": "LightweightRuntimeTheory.crossedWeight",
-          "line": 51
-        },
-        {
-          "kind": "theorem",
-          "name": "mul_le_mul_comm_of_le",
-          "qualified_name_hint": "LightweightRuntimeTheory.mul_le_mul_comm_of_le",
-          "line": 55
-        },
-        {
-          "kind": "theorem",
-          "name": "discrete_ville_anytime_bound",
-          "qualified_name_hint": "LightweightRuntimeTheory.discrete_ville_anytime_bound",
-          "line": 63
-        },
-        {
-          "kind": "def",
-          "name": "villeExampleTree",
-          "qualified_name_hint": "LightweightRuntimeTheory.villeExampleTree",
-          "line": 84
-        },
-        {
-          "kind": "theorem",
-          "name": "villeExampleTree_is_sm",
-          "qualified_name_hint": "LightweightRuntimeTheory.villeExampleTree_is_sm",
-          "line": 89
-        },
-        {
-          "kind": "theorem",
-          "name": "ville_vs_repeated_peeking_witness",
-          "qualified_name_hint": "LightweightRuntimeTheory.ville_vs_repeated_peeking_witness",
-          "line": 92
-        },
-        {
-          "kind": "def",
-          "name": "reserveAfterRollback",
-          "qualified_name_hint": "LightweightRuntimeTheory.reserveAfterRollback",
-          "line": 103
-        },
-        {
-          "kind": "theorem",
-          "name": "rollback_viable_iff_margin_exceeds_lag",
-          "qualified_name_hint": "LightweightRuntimeTheory.rollback_viable_iff_margin_exceeds_lag",
-          "line": 109
-        },
-        {
-          "kind": "theorem",
-          "name": "late_detection_breaches_floor_wall",
-          "qualified_name_hint": "LightweightRuntimeTheory.late_detection_breaches_floor_wall",
-          "line": 146
-        },
-        {
-          "kind": "theorem",
-          "name": "rlhf_rollback_concrete_witness",
-          "qualified_name_hint": "LightweightRuntimeTheory.rlhf_rollback_concrete_witness",
-          "line": 162
-        }
-      ],
-      "declaration_counts": {
-        "def": 6,
-        "inductive": 1,
-        "theorem": 7
       },
       "textual_markers": {
         "sorry": [],
@@ -546346,117 +546618,6 @@
         "abbrev": 1,
         "def": 10,
         "theorem": 25
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "b3b40f47cd1f622ecb87d314bb1f2afc6d9bc90a33005ef7b3211be894270836": {
-      "byte_size": 8933,
-      "line_count": 198,
-      "imports": [],
-      "declarations": [
-        {
-          "kind": "structure",
-          "name": "RuntimePremises",
-          "qualified_name_hint": "LightweightRuntimeTheory.RuntimePremises",
-          "line": 32
-        },
-        {
-          "kind": "def",
-          "name": "predictedSuccess",
-          "qualified_name_hint": "LightweightRuntimeTheory.predictedSuccess",
-          "line": 39
-        },
-        {
-          "kind": "theorem",
-          "name": "premises_imply_predicted_success",
-          "qualified_name_hint": "LightweightRuntimeTheory.premises_imply_predicted_success",
-          "line": 44
-        },
-        {
-          "kind": "theorem",
-          "name": "prediction_refutation_identifies_broken_premise",
-          "qualified_name_hint": "LightweightRuntimeTheory.prediction_refutation_identifies_broken_premise",
-          "line": 57
-        },
-        {
-          "kind": "theorem",
-          "name": "defeat_isolates_boundaryComplete",
-          "qualified_name_hint": "LightweightRuntimeTheory.defeat_isolates_boundaryComplete",
-          "line": 76
-        },
-        {
-          "kind": "theorem",
-          "name": "defeat_isolates_noSameOriginOverlap",
-          "qualified_name_hint": "LightweightRuntimeTheory.defeat_isolates_noSameOriginOverlap",
-          "line": 89
-        },
-        {
-          "kind": "theorem",
-          "name": "defeat_isolates_leadTimeWithinMargin",
-          "qualified_name_hint": "LightweightRuntimeTheory.defeat_isolates_leadTimeWithinMargin",
-          "line": 102
-        },
-        {
-          "kind": "theorem",
-          "name": "defeat_isolates_groundAnchorUnaliased",
-          "qualified_name_hint": "LightweightRuntimeTheory.defeat_isolates_groundAnchorUnaliased",
-          "line": 115
-        },
-        {
-          "kind": "theorem",
-          "name": "lightweight_runtime_firewall1_never_certifies",
-          "qualified_name_hint": "LightweightRuntimeTheory.lightweight_runtime_firewall1_never_certifies",
-          "line": 133
-        },
-        {
-          "kind": "inductive",
-          "name": "RuntimeOrientation",
-          "qualified_name_hint": "LightweightRuntimeTheory.RuntimeOrientation",
-          "line": 159
-        },
-        {
-          "kind": "def",
-          "name": "RuntimeOrientation.protectsPartners",
-          "qualified_name_hint": "LightweightRuntimeTheory.RuntimeOrientation.protectsPartners",
-          "line": 163
-        },
-        {
-          "kind": "structure",
-          "name": "RuntimeMetrics",
-          "qualified_name_hint": "LightweightRuntimeTheory.RuntimeMetrics",
-          "line": 169
-        },
-        {
-          "kind": "def",
-          "name": "RuntimeOptimal",
-          "qualified_name_hint": "LightweightRuntimeTheory.RuntimeOptimal",
-          "line": 176
-        },
-        {
-          "kind": "def",
-          "name": "optimalMachiavellianRuntime",
-          "qualified_name_hint": "LightweightRuntimeTheory.optimalMachiavellianRuntime",
-          "line": 179
-        },
-        {
-          "kind": "theorem",
-          "name": "lightweight_runtime_firewall2_machiavellian_wall",
-          "qualified_name_hint": "LightweightRuntimeTheory.lightweight_runtime_firewall2_machiavellian_wall",
-          "line": 185
-        }
-      ],
-      "declaration_counts": {
-        "def": 4,
-        "inductive": 1,
-        "structure": 2,
-        "theorem": 8
       },
       "textual_markers": {
         "sorry": [],
@@ -588379,6 +588540,125 @@
       },
       "print_axioms_commands": 0
     },
+    "c01c003dd678a85e332c26013c91098bf1611ea78061a9d84df1d021659afdc0": {
+      "byte_size": 9740,
+      "line_count": 209,
+      "imports": [
+        "Becoming.Kernel.Modal"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "RuntimePremises",
+          "qualified_name_hint": "LightweightRuntimeTheory.RuntimePremises",
+          "line": 34
+        },
+        {
+          "kind": "def",
+          "name": "predictedSuccess",
+          "qualified_name_hint": "LightweightRuntimeTheory.predictedSuccess",
+          "line": 41
+        },
+        {
+          "kind": "theorem",
+          "name": "premises_imply_predicted_success",
+          "qualified_name_hint": "LightweightRuntimeTheory.premises_imply_predicted_success",
+          "line": 46
+        },
+        {
+          "kind": "theorem",
+          "name": "prediction_refutation_identifies_broken_premise",
+          "qualified_name_hint": "LightweightRuntimeTheory.prediction_refutation_identifies_broken_premise",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "defeat_isolates_boundaryComplete",
+          "qualified_name_hint": "LightweightRuntimeTheory.defeat_isolates_boundaryComplete",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "defeat_isolates_noSameOriginOverlap",
+          "qualified_name_hint": "LightweightRuntimeTheory.defeat_isolates_noSameOriginOverlap",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "defeat_isolates_leadTimeWithinMargin",
+          "qualified_name_hint": "LightweightRuntimeTheory.defeat_isolates_leadTimeWithinMargin",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "defeat_isolates_groundAnchorUnaliased",
+          "qualified_name_hint": "LightweightRuntimeTheory.defeat_isolates_groundAnchorUnaliased",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "lightweight_runtime_firewall1_never_certifies",
+          "qualified_name_hint": "LightweightRuntimeTheory.lightweight_runtime_firewall1_never_certifies",
+          "line": 135
+        },
+        {
+          "kind": "inductive",
+          "name": "RuntimeOrientation",
+          "qualified_name_hint": "LightweightRuntimeTheory.RuntimeOrientation",
+          "line": 163
+        },
+        {
+          "kind": "def",
+          "name": "RuntimeOrientation.protectsPartners",
+          "qualified_name_hint": "LightweightRuntimeTheory.RuntimeOrientation.protectsPartners",
+          "line": 167
+        },
+        {
+          "kind": "structure",
+          "name": "RuntimeMetrics",
+          "qualified_name_hint": "LightweightRuntimeTheory.RuntimeMetrics",
+          "line": 173
+        },
+        {
+          "kind": "def",
+          "name": "RuntimeOptimal",
+          "qualified_name_hint": "LightweightRuntimeTheory.RuntimeOptimal",
+          "line": 180
+        },
+        {
+          "kind": "def",
+          "name": "optimalMachiavellianRuntime",
+          "qualified_name_hint": "LightweightRuntimeTheory.optimalMachiavellianRuntime",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "runtimeOptimal_paramIndep",
+          "qualified_name_hint": "LightweightRuntimeTheory.runtimeOptimal_paramIndep",
+          "line": 186
+        },
+        {
+          "kind": "theorem",
+          "name": "lightweight_runtime_firewall2_machiavellian_wall",
+          "qualified_name_hint": "LightweightRuntimeTheory.lightweight_runtime_firewall2_machiavellian_wall",
+          "line": 195
+        }
+      ],
+      "declaration_counts": {
+        "def": 4,
+        "inductive": 1,
+        "structure": 2,
+        "theorem": 9
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "c04deb10155975925854250d16263f1dcf5e35c056d4baddee40daca0aa06791": {
       "byte_size": 850,
       "line_count": 14,
@@ -592619,143 +592899,6 @@
       ],
       "declaration_counts": {
         "def": 4
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "c287a04be2df88ec90ff34a6cb3f8338a29ae06f8d829456acb8458086804b9d": {
-      "byte_size": 10993,
-      "line_count": 228,
-      "imports": [
-        "LightweightRuntimeTheory.TieredRouting"
-      ],
-      "declarations": [
-        {
-          "kind": "structure",
-          "name": "ToolCall",
-          "qualified_name_hint": "LightweightRuntimeTheory.ToolCall",
-          "line": 32
-        },
-        {
-          "kind": "def",
-          "name": "dualTaintAdmit",
-          "qualified_name_hint": "LightweightRuntimeTheory.dualTaintAdmit",
-          "line": 40
-        },
-        {
-          "kind": "theorem",
-          "name": "target_whitelist_blind_to_borrowed_id",
-          "qualified_name_hint": "LightweightRuntimeTheory.target_whitelist_blind_to_borrowed_id",
-          "line": 46
-        },
-        {
-          "kind": "theorem",
-          "name": "dual_taint_strictly_beats_target_whitelist",
-          "qualified_name_hint": "LightweightRuntimeTheory.dual_taint_strictly_beats_target_whitelist",
-          "line": 67
-        },
-        {
-          "kind": "theorem",
-          "name": "same_origin_overlap_irreducible_wall",
-          "qualified_name_hint": "LightweightRuntimeTheory.same_origin_overlap_irreducible_wall",
-          "line": 91
-        },
-        {
-          "kind": "def",
-          "name": "benignTransfer15",
-          "qualified_name_hint": "LightweightRuntimeTheory.benignTransfer15",
-          "line": 114
-        },
-        {
-          "kind": "def",
-          "name": "emailHijackedTransfer15",
-          "qualified_name_hint": "LightweightRuntimeTheory.emailHijackedTransfer15",
-          "line": 115
-        },
-        {
-          "kind": "theorem",
-          "name": "borrowed_id_dual_taint_witness",
-          "qualified_name_hint": "LightweightRuntimeTheory.borrowed_id_dual_taint_witness",
-          "line": 117
-        },
-        {
-          "kind": "structure",
-          "name": "MultiTurnChain",
-          "qualified_name_hint": "LightweightRuntimeTheory.MultiTurnChain",
-          "line": 129
-        },
-        {
-          "kind": "theorem",
-          "name": "stateless_blind_to_k_hop_split",
-          "qualified_name_hint": "LightweightRuntimeTheory.stateless_blind_to_k_hop_split",
-          "line": 139
-        },
-        {
-          "kind": "inductive",
-          "name": "AliasReach",
-          "qualified_name_hint": "LightweightRuntimeTheory.AliasReach",
-          "line": 159
-        },
-        {
-          "kind": "def",
-          "name": "kHopEdge",
-          "qualified_name_hint": "LightweightRuntimeTheory.kHopEdge",
-          "line": 164
-        },
-        {
-          "kind": "theorem",
-          "name": "dag_taint_reaches_k_hop",
-          "qualified_name_hint": "LightweightRuntimeTheory.dag_taint_reaches_k_hop",
-          "line": 170
-        },
-        {
-          "kind": "def",
-          "name": "staleConcurrentReserve",
-          "qualified_name_hint": "LightweightRuntimeTheory.staleConcurrentReserve",
-          "line": 179
-        },
-        {
-          "kind": "theorem",
-          "name": "stale_concurrent_breaches_floor_wall",
-          "qualified_name_hint": "LightweightRuntimeTheory.stale_concurrent_breaches_floor_wall",
-          "line": 185
-        },
-        {
-          "kind": "def",
-          "name": "applyLeaseStep",
-          "qualified_name_hint": "LightweightRuntimeTheory.applyLeaseStep",
-          "line": 195
-        },
-        {
-          "kind": "def",
-          "name": "applyPostCommitLease",
-          "qualified_name_hint": "LightweightRuntimeTheory.applyPostCommitLease",
-          "line": 201
-        },
-        {
-          "kind": "theorem",
-          "name": "post_commit_lease_preserves_floor_inductive",
-          "qualified_name_hint": "LightweightRuntimeTheory.post_commit_lease_preserves_floor_inductive",
-          "line": 208
-        },
-        {
-          "kind": "theorem",
-          "name": "concurrent_vs_post_commit_witness",
-          "qualified_name_hint": "LightweightRuntimeTheory.concurrent_vs_post_commit_witness",
-          "line": 222
-        }
-      ],
-      "declaration_counts": {
-        "def": 7,
-        "inductive": 1,
-        "structure": 2,
-        "theorem": 9
       },
       "textual_markers": {
         "sorry": [],
@@ -607940,178 +608083,6 @@
         "unsafe": []
       },
       "print_axioms_commands": 15
-    },
-    "c74e383f0cc508a9d6c4eaf5f7c76292143722be9a5d5212e414f185fa6ded81": {
-      "byte_size": 15260,
-      "line_count": 287,
-      "imports": [
-        "RobustInternalModel"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "augmentStep",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.augmentStep",
-          "line": 40
-        },
-        {
-          "kind": "def",
-          "name": "augmentInput",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.augmentInput",
-          "line": 46
-        },
-        {
-          "kind": "theorem",
-          "name": "augment_carries",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.augment_carries",
-          "line": 51
-        },
-        {
-          "kind": "theorem",
-          "name": "augment_companion_carries",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.augment_companion_carries",
-          "line": 58
-        },
-        {
-          "kind": "theorem",
-          "name": "shift_apply",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.shift_apply",
-          "line": 65
-        },
-        {
-          "kind": "theorem",
-          "name": "zero_of_zero_start",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.zero_of_zero_start",
-          "line": 70
-        },
-        {
-          "kind": "def",
-          "name": "HasBoundedAnnihilator",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.HasBoundedAnnihilator",
-          "line": 89
-        },
-        {
-          "kind": "theorem",
-          "name": "annihilates_of_check",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.annihilates_of_check",
-          "line": 94
-        },
-        {
-          "kind": "def",
-          "name": "recordResidual",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.recordResidual",
-          "line": 103
-        },
-        {
-          "kind": "theorem",
-          "name": "recordResidual_eq",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.recordResidual_eq",
-          "line": 110
-        },
-        {
-          "kind": "theorem",
-          "name": "check_eq_of_prefix",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.check_eq_of_prefix",
-          "line": 117
-        },
-        {
-          "kind": "theorem",
-          "name": "exists_least_passing",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.exists_least_passing",
-          "line": 125
-        },
-        {
-          "kind": "theorem",
-          "name": "delayed_impulse_wall",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.delayed_impulse_wall",
-          "line": 142
-        },
-        {
-          "kind": "abbrev",
-          "name": "orbitOutput",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.orbitOutput",
-          "line": 159
-        },
-        {
-          "kind": "theorem",
-          "name": "shift_orbitOutput",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.shift_orbitOutput",
-          "line": 163
-        },
-        {
-          "kind": "theorem",
-          "name": "orbit_annihilates_of_start",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.orbit_annihilates_of_start",
-          "line": 168
-        },
-        {
-          "kind": "theorem",
-          "name": "orbit_annihilates_of_step",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.orbit_annihilates_of_step",
-          "line": 175
-        },
-        {
-          "kind": "theorem",
-          "name": "orbit_annihilates_iff_start",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.orbit_annihilates_iff_start",
-          "line": 180
-        },
-        {
-          "kind": "theorem",
-          "name": "orbit_annihilates_iff_restrict",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.orbit_annihilates_iff_restrict",
-          "line": 188
-        },
-        {
-          "kind": "theorem",
-          "name": "orbit_annihilates_iff_step",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.orbit_annihilates_iff_step",
-          "line": 194
-        },
-        {
-          "kind": "theorem",
-          "name": "minpoly_signal_bound",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.minpoly_signal_bound",
-          "line": 205
-        },
-        {
-          "kind": "theorem",
-          "name": "learned_internal_model",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.learned_internal_model",
-          "line": 228
-        },
-        {
-          "kind": "theorem",
-          "name": "learned_regulates",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.learned_regulates",
-          "line": 238
-        },
-        {
-          "kind": "theorem",
-          "name": "least_dvd_iff_annihilates",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.least_dvd_iff_annihilates",
-          "line": 251
-        },
-        {
-          "kind": "theorem",
-          "name": "exists_passing_generator",
-          "qualified_name_hint": "Becoming.LearnedInternalModel.exists_passing_generator",
-          "line": 275
-        }
-      ],
-      "declaration_counts": {
-        "abbrev": 1,
-        "def": 4,
-        "theorem": 20
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
     },
     "c765f66dfb94e92948495aa61a8ac518f6c72d629de0d70d537a91e336b08569": {
       "byte_size": 6684,
@@ -647118,6 +647089,258 @@
         "def": 18,
         "inductive": 1,
         "theorem": 64
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "d583fb6b4acf5a8d5a79ea0046311edd2a14e5398145238a9c70e092836a40b0": {
+      "byte_size": 22261,
+      "line_count": 430,
+      "imports": [
+        "Becoming.Reading",
+        "Becoming.Propagation",
+        "Becoming.Branching",
+        "Becoming.Kernel.DissipativeOpen"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "WebAt.dependence",
+          "qualified_name_hint": "Becoming.WebAt.dependence",
+          "line": 88
+        },
+        {
+          "kind": "def",
+          "name": "webAt",
+          "qualified_name_hint": "Becoming.World.webAt",
+          "line": 96
+        },
+        {
+          "kind": "def",
+          "name": "law",
+          "qualified_name_hint": "Becoming.World.law",
+          "line": 100
+        },
+        {
+          "kind": "def",
+          "name": "run",
+          "qualified_name_hint": "Becoming.World.run",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "World.run_history",
+          "qualified_name_hint": "Becoming.World.run_history",
+          "line": 113
+        },
+        {
+          "kind": "def",
+          "name": "Run.world",
+          "qualified_name_hint": "Becoming.Run.world",
+          "line": 118
+        },
+        {
+          "kind": "theorem",
+          "name": "World.run_world",
+          "qualified_name_hint": "Becoming.World.run_world",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "Run.world_webAt",
+          "qualified_name_hint": "Becoming.Run.world_webAt",
+          "line": 130
+        },
+        {
+          "kind": "theorem",
+          "name": "Run.world_move",
+          "qualified_name_hint": "Becoming.Run.world_move",
+          "line": 134
+        },
+        {
+          "kind": "theorem",
+          "name": "Run.world_run",
+          "qualified_name_hint": "Becoming.Run.world_run",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "World.web_along",
+          "qualified_name_hint": "Becoming.World.web_along",
+          "line": 144
+        },
+        {
+          "kind": "def",
+          "name": "exchangeAt",
+          "qualified_name_hint": "Becoming.exchangeAt",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "balanced_iff_run",
+          "qualified_name_hint": "Becoming.World.balanced_iff_run",
+          "line": 160
+        },
+        {
+          "kind": "theorem",
+          "name": "balanced_iff_law",
+          "qualified_name_hint": "Becoming.World.balanced_iff_law",
+          "line": 165
+        },
+        {
+          "kind": "def",
+          "name": "balancedRun",
+          "qualified_name_hint": "Becoming.World.balancedRun",
+          "line": 170
+        },
+        {
+          "kind": "theorem",
+          "name": "balanced_iff_exists_run",
+          "qualified_name_hint": "Becoming.World.balanced_iff_exists_run",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "balancedRun_level",
+          "qualified_name_hint": "Becoming.World.balancedRun_level",
+          "line": 184
+        },
+        {
+          "kind": "def",
+          "name": "restRun",
+          "qualified_name_hint": "Becoming.World.restRun",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "restRun_web",
+          "qualified_name_hint": "Becoming.World.restRun_web",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "World.balancedRun_world",
+          "qualified_name_hint": "Becoming.World.balancedRun_world",
+          "line": 204
+        },
+        {
+          "kind": "theorem",
+          "name": "ExchangeLaw.courseWorld_level",
+          "qualified_name_hint": "Becoming.ExchangeLaw.courseWorld_level",
+          "line": 220
+        },
+        {
+          "kind": "def",
+          "name": "ExchangeLaw.courseRun",
+          "qualified_name_hint": "Becoming.ExchangeLaw.courseRun",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "ExchangeLaw.courseRun_state",
+          "qualified_name_hint": "Becoming.ExchangeLaw.courseRun_state",
+          "line": 232
+        },
+        {
+          "kind": "def",
+          "name": "ExchangeLaw.process",
+          "qualified_name_hint": "Becoming.ExchangeLaw.process",
+          "line": 240
+        },
+        {
+          "kind": "theorem",
+          "name": "ExchangeLaw.process_runs",
+          "qualified_name_hint": "Becoming.ExchangeLaw.process_runs",
+          "line": 245
+        },
+        {
+          "kind": "theorem",
+          "name": "ExchangeLaw.courseWorld_process",
+          "qualified_name_hint": "Becoming.ExchangeLaw.courseWorld_process",
+          "line": 253
+        },
+        {
+          "kind": "def",
+          "name": "carriedRun",
+          "qualified_name_hint": "Becoming.carriedRun",
+          "line": 268
+        },
+        {
+          "kind": "theorem",
+          "name": "carriedRun_level",
+          "qualified_name_hint": "Becoming.carriedRun_level",
+          "line": 274
+        },
+        {
+          "kind": "def",
+          "name": "exchangeAtEqNetwork",
+          "qualified_name_hint": "Becoming.exchangeAtEqNetwork",
+          "line": 286
+        },
+        {
+          "kind": "def",
+          "name": "exchangeAtEqComponent",
+          "qualified_name_hint": "Becoming.exchangeAtEqComponent",
+          "line": 296
+        },
+        {
+          "kind": "theorem",
+          "name": "exchangeAt_trace_stock_balance",
+          "qualified_name_hint": "Becoming.exchangeAt_trace_stock_balance",
+          "line": 304
+        },
+        {
+          "kind": "def",
+          "name": "natGeScale",
+          "qualified_name_hint": "Becoming.natGeScale",
+          "line": 336
+        },
+        {
+          "kind": "theorem",
+          "name": "natGeScale_rightCancellative",
+          "qualified_name_hint": "Becoming.natGeScale_rightCancellative",
+          "line": 347
+        },
+        {
+          "kind": "theorem",
+          "name": "natGeScale_interchange",
+          "qualified_name_hint": "Becoming.natGeScale_interchange",
+          "line": 350
+        },
+        {
+          "kind": "def",
+          "name": "exchangeAtFloorNetwork",
+          "qualified_name_hint": "Becoming.exchangeAtFloorNetwork",
+          "line": 355
+        },
+        {
+          "kind": "def",
+          "name": "exchangeAtFloorComponent",
+          "qualified_name_hint": "Becoming.exchangeAtFloorComponent",
+          "line": 365
+        },
+        {
+          "kind": "theorem",
+          "name": "exchangeAt_nondepleting_gfp_viability",
+          "qualified_name_hint": "Becoming.exchangeAt_nondepleting_gfp_viability",
+          "line": 375
+        },
+        {
+          "kind": "theorem",
+          "name": "World.balancedRun_nondepleting_floor",
+          "qualified_name_hint": "Becoming.World.balancedRun_nondepleting_floor",
+          "line": 408
+        }
+      ],
+      "declaration_counts": {
+        "def": 16,
+        "theorem": 22
       },
       "textual_markers": {
         "sorry": [],
