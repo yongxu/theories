@@ -1,0 +1,45 @@
+AND_2  <> AND_2    std={'status': 'exact', 'depth': 2}  strong={'status': 'exact', 'depth': 2}  gap=False
+AND_2  <> XOR_2    std={'status': 'exact', 'depth': 3}  strong={'status': 'exact', 'depth': 3}  gap=False
+XOR_2  <> AND_2    std={'status': 'exact', 'depth': 3}  strong={'status': 'exact', 'depth': 3}  gap=False
+XOR_2  <> XOR_2    std={'status': 'exact', 'depth': 4}  strong={'status': 'exact', 'depth': 4}  gap=False
+AND_2  <> g3_0     std={'status': 'exact', 'depth': 3}  strong={'status': 'exact', 'depth': 3}  gap=False
+XOR_2  <> g3_0     std={'status': 'exact', 'depth': 4}  strong={'status': 'exact', 'depth': 4}  gap=False
+g3_0   <> AND_2    std={'status': 'exact', 'depth': 3}  strong={'status': 'exact', 'depth': 3}  gap=False
+g3_0   <> XOR_2    std={'status': 'exact', 'depth': 4}  strong={'status': 'exact', 'depth': 4}  gap=False
+AND_2  <> g3_1     std={'status': 'exact', 'depth': 4}  strong={'status': 'exact', 'depth': 4}  gap=False
+XOR_2  <> g3_1     std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 4477}  strong={'status': 'unknown', 'decided_gt': 4, 'layer_size': 19532}  gap=None
+g3_1   <> AND_2    std={'status': 'exact', 'depth': 4}  strong={'status': 'exact', 'depth': 4}  gap=False
+g3_1   <> XOR_2    std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 4391}  strong={'status': 'unknown', 'decided_gt': 4, 'layer_size': 31432}  gap=None
+AND_2  <> g3_2     std={'status': 'exact', 'depth': 3}  strong={'status': 'exact', 'depth': 3}  gap=False
+XOR_2  <> g3_2     std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 3029}  strong={'status': 'exact', 'depth': 4}  gap=None
+g3_2   <> AND_2    std={'status': 'exact', 'depth': 3}  strong={'status': 'exact', 'depth': 3}  gap=False
+g3_2   <> XOR_2    std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 3113}  strong={'status': 'exact', 'depth': 4}  gap=None
+AND_2  <> g3_3     std={'status': 'unknown', 'decided_gt': 4, 'layer_size': 89908}  strong={'status': 'unknown', 'decided_gt': 4, 'layer_size': 4582}  gap=None
+XOR_2  <> g3_3     std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 6428}  strong={'status': 'unknown', 'decided_gt': 3, 'layer_size': 2860}  gap=None
+g3_3   <> AND_2    std={'status': 'unknown', 'decided_gt': 4, 'layer_size': 10676}  strong={'status': 'exact', 'depth': 5}  gap=None
+g3_3   <> XOR_2    std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 6236}  strong={'status': 'unknown', 'decided_gt': 3, 'layer_size': 3318}  gap=None
+AND_2  <> g3_4     std={'status': 'exact', 'depth': 4}  strong={'status': 'exact', 'depth': 4}  gap=False
+XOR_2  <> g3_4     std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 4694}  strong={'status': 'unknown', 'decided_gt': 4, 'layer_size': 6768}  gap=None
+g3_4   <> AND_2    std={'status': 'exact', 'depth': 4}  strong={'status': 'exact', 'depth': 4}  gap=False
+g3_4   <> XOR_2    std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 4307}  strong={'status': 'unknown', 'decided_gt': 4, 'layer_size': 15078}  gap=None
+AND_2  <> g3_5     std={'status': 'exact', 'depth': 4}  strong={'status': 'exact', 'depth': 4}  gap=False
+XOR_2  <> g3_5     std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 5594}  strong={'status': 'unknown', 'decided_gt': 4, 'layer_size': 53838}  gap=None
+g3_5   <> AND_2    std={'status': 'exact', 'depth': 4}  strong={'status': 'exact', 'depth': 4}  gap=False
+g3_5   <> XOR_2    std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 6062}  strong={'status': 'unknown', 'decided_gt': 3, 'layer_size': 3270}  gap=None
+AND_2  <> g3_6     std={'status': 'exact', 'depth': 4}  strong={'status': 'exact', 'depth': 4}  gap=False
+XOR_2  <> g3_6     std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 5490}  strong={'status': 'unknown', 'decided_gt': 4, 'layer_size': 20761}  gap=None
+g3_6   <> AND_2    std={'status': 'exact', 'depth': 4}  strong={'status': 'exact', 'depth': 4}  gap=False
+g3_6   <> XOR_2    std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 5560}  strong={'status': 'unknown', 'decided_gt': 3, 'layer_size': 3302}  gap=None
+AND_2  <> g3_7     std={'status': 'exact', 'depth': 3}  strong={'status': 'exact', 'depth': 3}  gap=False
+XOR_2  <> g3_7     std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 4742}  strong={'status': 'exact', 'depth': 4}  gap=None
+g3_7   <> AND_2    std={'status': 'exact', 'depth': 3}  strong={'status': 'exact', 'depth': 3}  gap=False
+g3_7   <> XOR_2    std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 4528}  strong={'status': 'exact', 'depth': 4}  gap=None
+AND_2  <> g3_8     std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 2620}  strong={'status': 'exact', 'depth': 4}  gap=None
+XOR_2  <> g3_8     std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 5862}  strong={'status': 'unknown', 'decided_gt': 4, 'layer_size': 52344}  gap=None
+g3_8   <> AND_2    std={'status': 'exact', 'depth': 4}  strong={'status': 'exact', 'depth': 4}  gap=False
+g3_8   <> XOR_2    std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 5718}  strong={'status': 'unknown', 'decided_gt': 3, 'layer_size': 3654}  gap=None
+AND_2  <> g3_9     std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 5362}  strong={'status': 'unknown', 'decided_gt': 3, 'layer_size': 3022}  gap=None
+XOR_2  <> g3_9     std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 6722}  strong={'status': 'unknown', 'decided_gt': 3, 'layer_size': 5096}  gap=None
+g3_9   <> AND_2    std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 4594}  strong={'status': 'exact', 'depth': 5}  gap=None
+g3_9   <> XOR_2    std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 6722}  strong={'status': 'unknown', 'decided_gt': 3, 'layer_size': 6534}  gap=None
+pairs=44 gaps=0 unknown=23 t=1438.33s

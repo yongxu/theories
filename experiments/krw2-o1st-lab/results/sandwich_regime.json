@@ -1,0 +1,103 @@
+{
+  "schema": "krw2_o1st_sandwich_v1",
+  "parity": {
+    "nmax": 256,
+    "recursive_equals_closed_form": true,
+    "max_U_over_n2": 1.12499573,
+    "argmax_n": 171,
+    "nine_eighths": 1.125,
+    "bound_holds": true,
+    "U_samples": {
+      "3": 10,
+      "5": 28,
+      "6": 40,
+      "7": 52,
+      "9": 88,
+      "11": 136,
+      "21": 496,
+      "43": 2080
+    },
+    "Delta_parity_bound_bits": 0.33985
+  },
+  "gamma2_table": [
+    {
+      "g": "XOR_2",
+      "L_exact": 4,
+      "L_exact_certified": true,
+      "Adv2": 4.0,
+      "gamma2_bits": 0.0
+    },
+    {
+      "g": "AND_2",
+      "L_exact": 2,
+      "L_exact_certified": true,
+      "Adv2": 2.0,
+      "gamma2_bits": -0.0
+    },
+    {
+      "g": "MAJ_3",
+      "L_exact": 5,
+      "L_exact_certified": true,
+      "Adv2": 4.0,
+      "gamma2_bits": 0.321928
+    },
+    {
+      "g": "NAE_3",
+      "L_exact": 6,
+      "L_exact_certified": true,
+      "Adv2": 3.0,
+      "gamma2_bits": 1.0
+    },
+    {
+      "g": "Parity_3",
+      "L_exact": 10,
+      "L_exact_certified": true,
+      "Adv2": 9.0,
+      "gamma2_bits": 0.152003
+    },
+    {
+      "g": "MUX_3",
+      "L_exact": 4,
+      "L_exact_certified": true,
+      "Adv2": 2.618034,
+      "gamma2_bits": 0.611516
+    },
+    {
+      "g": "IP_4",
+      "L_exact": 8,
+      "L_exact_certified": true,
+      "Adv2": 8.0,
+      "gamma2_bits": -0.0
+    },
+    {
+      "g": "Res1_4",
+      "L_exact": null,
+      "L_exact_certified": false,
+      "Adv2": 11.656854,
+      "gamma2_bits": null
+    },
+    {
+      "g": "Parity_4",
+      "L_exact": 16,
+      "L_exact_certified": true,
+      "Adv2": 16.0,
+      "gamma2_bits": 0.0
+    }
+  ],
+  "killers": [
+    {
+      "pair": "Parity_3<>Parity_3",
+      "L_std_lower": 82,
+      "L_std_lower_source": "P3 one-step peel (KRW1, verified #34/#38)",
+      "L_strong_upper": 100,
+      "Delta_upper_bits": 0.286304
+    },
+    {
+      "pair": "XOR_2<>MAJ_3",
+      "L_std_lower": 16,
+      "L_std_lower_source": "P1 M_compat (KRW1, Lean FrontierBridge)",
+      "L_strong_upper": 20,
+      "Delta_upper_bits": 0.321928
+    }
+  ]
+}

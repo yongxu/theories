@@ -1,0 +1,966 @@
+{
+  "schema": "krw2_o1st_witness_search_v1",
+  "size_cap": 2500,
+  "num_pairs": 44,
+  "num_npn3_classes": 10,
+  "strict_gaps": [],
+  "num_unknown": 23,
+  "rows": [
+    {
+      "f": "AND_2",
+      "g": "AND_2",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "std": {
+        "status": "exact",
+        "depth": 2
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 2
+      },
+      "strict_gap": false
+    },
+    {
+      "f": "AND_2",
+      "g": "XOR_2",
+      "g_tt": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "std": {
+        "status": "exact",
+        "depth": 3
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 3
+      },
+      "strict_gap": false
+    },
+    {
+      "f": "XOR_2",
+      "g": "AND_2",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "std": {
+        "status": "exact",
+        "depth": 3
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 3
+      },
+      "strict_gap": false
+    },
+    {
+      "f": "XOR_2",
+      "g": "XOR_2",
+      "g_tt": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "std": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strict_gap": false
+    },
+    {
+      "f": "AND_2",
+      "g": "g3_0",
+      "g_tt": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "std": {
+        "status": "exact",
+        "depth": 3
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 3
+      },
+      "strict_gap": false
+    },
+    {
+      "f": "XOR_2",
+      "g": "g3_0",
+      "g_tt": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "std": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strict_gap": false
+    },
+    {
+      "f": "g3_0",
+      "g": "AND_2",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "std": {
+        "status": "exact",
+        "depth": 3
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 3
+      },
+      "strict_gap": false
+    },
+    {
+      "f": "g3_0",
+      "g": "XOR_2",
+      "g_tt": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "std": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strict_gap": false
+    },
+    {
+      "f": "AND_2",
+      "g": "g3_1",
+      "g_tt": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "std": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strict_gap": false
+    },
+    {
+      "f": "XOR_2",
+      "g": "g3_1",
+      "g_tt": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 4477
+      },
+      "strong": {
+        "status": "unknown",
+        "decided_gt": 4,
+        "layer_size": 19532
+      },
+      "strict_gap": null
+    },
+    {
+      "f": "g3_1",
+      "g": "AND_2",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "std": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strict_gap": false
+    },
+    {
+      "f": "g3_1",
+      "g": "XOR_2",
+      "g_tt": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 4391
+      },
+      "strong": {
+        "status": "unknown",
+        "decided_gt": 4,
+        "layer_size": 31432
+      },
+      "strict_gap": null
+    },
+    {
+      "f": "AND_2",
+      "g": "g3_2",
+      "g_tt": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "std": {
+        "status": "exact",
+        "depth": 3
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 3
+      },
+      "strict_gap": false
+    },
+    {
+      "f": "XOR_2",
+      "g": "g3_2",
+      "g_tt": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 3029
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strict_gap": null
+    },
+    {
+      "f": "g3_2",
+      "g": "AND_2",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "std": {
+        "status": "exact",
+        "depth": 3
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 3
+      },
+      "strict_gap": false
+    },
+    {
+      "f": "g3_2",
+      "g": "XOR_2",
+      "g_tt": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 3113
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strict_gap": null
+    },
+    {
+      "f": "AND_2",
+      "g": "g3_3",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 4,
+        "layer_size": 89908
+      },
+      "strong": {
+        "status": "unknown",
+        "decided_gt": 4,
+        "layer_size": 4582
+      },
+      "strict_gap": null
+    },
+    {
+      "f": "XOR_2",
+      "g": "g3_3",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 6428
+      },
+      "strong": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 2860
+      },
+      "strict_gap": null
+    },
+    {
+      "f": "g3_3",
+      "g": "AND_2",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 4,
+        "layer_size": 10676
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 5
+      },
+      "strict_gap": null
+    },
+    {
+      "f": "g3_3",
+      "g": "XOR_2",
+      "g_tt": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 6236
+      },
+      "strong": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 3318
+      },
+      "strict_gap": null
+    },
+    {
+      "f": "AND_2",
+      "g": "g3_4",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "std": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strict_gap": false
+    },
+    {
+      "f": "XOR_2",
+      "g": "g3_4",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 4694
+      },
+      "strong": {
+        "status": "unknown",
+        "decided_gt": 4,
+        "layer_size": 6768
+      },
+      "strict_gap": null
+    },
+    {
+      "f": "g3_4",
+      "g": "AND_2",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "std": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strict_gap": false
+    },
+    {
+      "f": "g3_4",
+      "g": "XOR_2",
+      "g_tt": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 4307
+      },
+      "strong": {
+        "status": "unknown",
+        "decided_gt": 4,
+        "layer_size": 15078
+      },
+      "strict_gap": null
+    },
+    {
+      "f": "AND_2",
+      "g": "g3_5",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "std": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strict_gap": false
+    },
+    {
+      "f": "XOR_2",
+      "g": "g3_5",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 5594
+      },
+      "strong": {
+        "status": "unknown",
+        "decided_gt": 4,
+        "layer_size": 53838
+      },
+      "strict_gap": null
+    },
+    {
+      "f": "g3_5",
+      "g": "AND_2",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "std": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strict_gap": false
+    },
+    {
+      "f": "g3_5",
+      "g": "XOR_2",
+      "g_tt": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 6062
+      },
+      "strong": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 3270
+      },
+      "strict_gap": null
+    },
+    {
+      "f": "AND_2",
+      "g": "g3_6",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "std": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strict_gap": false
+    },
+    {
+      "f": "XOR_2",
+      "g": "g3_6",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 5490
+      },
+      "strong": {
+        "status": "unknown",
+        "decided_gt": 4,
+        "layer_size": 20761
+      },
+      "strict_gap": null
+    },
+    {
+      "f": "g3_6",
+      "g": "AND_2",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "std": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strict_gap": false
+    },
+    {
+      "f": "g3_6",
+      "g": "XOR_2",
+      "g_tt": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 5560
+      },
+      "strong": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 3302
+      },
+      "strict_gap": null
+    },
+    {
+      "f": "AND_2",
+      "g": "g3_7",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "std": {
+        "status": "exact",
+        "depth": 3
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 3
+      },
+      "strict_gap": false
+    },
+    {
+      "f": "XOR_2",
+      "g": "g3_7",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 4742
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strict_gap": null
+    },
+    {
+      "f": "g3_7",
+      "g": "AND_2",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "std": {
+        "status": "exact",
+        "depth": 3
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 3
+      },
+      "strict_gap": false
+    },
+    {
+      "f": "g3_7",
+      "g": "XOR_2",
+      "g_tt": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 4528
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strict_gap": null
+    },
+    {
+      "f": "AND_2",
+      "g": "g3_8",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 2620
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strict_gap": null
+    },
+    {
+      "f": "XOR_2",
+      "g": "g3_8",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 5862
+      },
+      "strong": {
+        "status": "unknown",
+        "decided_gt": 4,
+        "layer_size": 52344
+      },
+      "strict_gap": null
+    },
+    {
+      "f": "g3_8",
+      "g": "AND_2",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "std": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 4
+      },
+      "strict_gap": false
+    },
+    {
+      "f": "g3_8",
+      "g": "XOR_2",
+      "g_tt": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 5718
+      },
+      "strong": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 3654
+      },
+      "strict_gap": null
+    },
+    {
+      "f": "AND_2",
+      "g": "g3_9",
+      "g_tt": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 5362
+      },
+      "strong": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 3022
+      },
+      "strict_gap": null
+    },
+    {
+      "f": "XOR_2",
+      "g": "g3_9",
+      "g_tt": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 6722
+      },
+      "strong": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 5096
+      },
+      "strict_gap": null
+    },
+    {
+      "f": "g3_9",
+      "g": "AND_2",
+      "g_tt": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 4594
+      },
+      "strong": {
+        "status": "exact",
+        "depth": 5
+      },
+      "strict_gap": null
+    },
+    {
+      "f": "g3_9",
+      "g": "XOR_2",
+      "g_tt": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "std": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 6722
+      },
+      "strong": {
+        "status": "unknown",
+        "decided_gt": 3,
+        "layer_size": 6534
+      },
+      "strict_gap": null
+    }
+  ],
+  "elapsed_sec": 1438.33
+}
