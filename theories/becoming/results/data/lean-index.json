@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2869,
-    "distinct_byte_contents": 2489,
+    "lean_paths": 2872,
+    "distinct_byte_contents": 2492,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1675
+      "working-source": 1678
     },
-    "working_named_theorem_lemma_occurrences": 49309,
-    "working_explicit_named_declaration_occurrences": 75142,
+    "working_named_theorem_lemma_occurrences": 49359,
+    "working_explicit_named_declaration_occurrences": 75238,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 593,
-      "becoming-periphery": 411,
+      "becoming-periphery": 414,
       "becoming-ring": 19,
       "concern": 15,
       "core": 175,
@@ -18333,6 +18333,42 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism.lean",
+      "sha256": "7725ae45abc4356c8590341e5b8bd93605d20dde267685ea112b0fbe2d10cc02",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/CHARACTER-POLYMORPHISM.md",
+        "theories/becoming/CHARACTER-POLYMORPHISM.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean",
+      "sha256": "57d227a1c8455593eff1037f8de49bdece087a22145dfb048b8f283d36d7b821",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/CHARACTER-POLYMORPHISM.md",
+        "theories/becoming/CHARACTER-POLYMORPHISM.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/InformationBounds.lean",
+      "sha256": "ca4db9bfdcc2ba7a8985b99a14a3918494cd3b76ebb2fba020408fe6564cd4a6",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/CHARACTER-POLYMORPHISM.md",
+        "theories/becoming/CHARACTER-POLYMORPHISM.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean",
       "sha256": "bec22a0be4342d611aeff47f632827ffa4c039d4fc4ab77ad829e724bd41a2ee",
       "role": "working-source",
@@ -19433,7 +19469,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/CHARACTER-POLYMORPHISM.md",
+        "theories/becoming/CHARACTER-POLYMORPHISM.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -25083,7 +25122,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/CHARACTER-POLYMORPHISM.md",
+        "theories/becoming/CHARACTER-POLYMORPHISM.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -287366,6 +287408,387 @@
       },
       "print_axioms_commands": 0
     },
+    "57d227a1c8455593eff1037f8de49bdece087a22145dfb048b8f283d36d7b821": {
+      "byte_size": 42377,
+      "line_count": 755,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.PremiseRecognition",
+        "Becoming.EvaluativeIndependence",
+        "GenerativeViability.Core"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "FiberContextDisjoint",
+          "qualified_name_hint": "CharacterPolymorphism.Core.FiberContextDisjoint",
+          "line": 68
+        },
+        {
+          "kind": "def",
+          "name": "ContextualDecodeExact",
+          "qualified_name_hint": "CharacterPolymorphism.Core.ContextualDecodeExact",
+          "line": 73
+        },
+        {
+          "kind": "def",
+          "name": "senseLive",
+          "qualified_name_hint": "CharacterPolymorphism.Core.senseLive",
+          "line": 78
+        },
+        {
+          "kind": "def",
+          "name": "charContextSummary",
+          "qualified_name_hint": "CharacterPolymorphism.Core.charContextSummary",
+          "line": 82
+        },
+        {
+          "kind": "theorem",
+          "name": "exactSummary_sense_join",
+          "qualified_name_hint": "CharacterPolymorphism.Core.exactSummary_sense_join",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "exactSummary_implies_fiberContextDisjoint",
+          "qualified_name_hint": "CharacterPolymorphism.Core.exactSummary_implies_fiberContextDisjoint",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "contextualDecodeExact_implies_fiberContextDisjoint",
+          "qualified_name_hint": "CharacterPolymorphism.Core.contextualDecodeExact_implies_fiberContextDisjoint",
+          "line": 126
+        },
+        {
+          "kind": "def",
+          "name": "decodeList",
+          "qualified_name_hint": "CharacterPolymorphism.Core.decodeList",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeList_exact_iff_fiber_disjoint",
+          "qualified_name_hint": "CharacterPolymorphism.Core.decodeList_exact_iff_fiber_disjoint",
+          "line": 152
+        },
+        {
+          "kind": "def",
+          "name": "PolysemyConf",
+          "qualified_name_hint": "CharacterPolymorphism.Core.PolysemyConf",
+          "line": 183
+        },
+        {
+          "kind": "def",
+          "name": "ProperPolysemyColoring",
+          "qualified_name_hint": "CharacterPolymorphism.Core.ProperPolysemyColoring",
+          "line": 187
+        },
+        {
+          "kind": "def",
+          "name": "PairwiseConfusable",
+          "qualified_name_hint": "CharacterPolymorphism.Core.PairwiseConfusable",
+          "line": 192
+        },
+        {
+          "kind": "theorem",
+          "name": "confusability_coloring_iff_disjoint",
+          "qualified_name_hint": "CharacterPolymorphism.Core.confusability_coloring_iff_disjoint",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "distinctUnder_not_ne_of_distinct",
+          "qualified_name_hint": "CharacterPolymorphism.Core.distinctUnder_not_ne_of_distinct",
+          "line": 207
+        },
+        {
+          "kind": "theorem",
+          "name": "confusable_clique_inventory_lower_bound",
+          "qualified_name_hint": "CharacterPolymorphism.Core.confusable_clique_inventory_lower_bound",
+          "line": 219
+        },
+        {
+          "kind": "abbrev",
+          "name": "OpDomSense",
+          "qualified_name_hint": "CharacterPolymorphism.Core.OpDomSense",
+          "line": 241
+        },
+        {
+          "kind": "structure",
+          "name": "HomonymTable",
+          "qualified_name_hint": "CharacterPolymorphism.Core.HomonymTable",
+          "line": 244
+        },
+        {
+          "kind": "def",
+          "name": "polyDescLen",
+          "qualified_name_hint": "CharacterPolymorphism.Core.polyDescLen",
+          "line": 248
+        },
+        {
+          "kind": "def",
+          "name": "homonymDescLen",
+          "qualified_name_hint": "CharacterPolymorphism.Core.homonymDescLen",
+          "line": 251
+        },
+        {
+          "kind": "theorem",
+          "name": "poly_compression_strict_saving",
+          "qualified_name_hint": "CharacterPolymorphism.Core.poly_compression_strict_saving",
+          "line": 256
+        },
+        {
+          "kind": "structure",
+          "name": "OperatorAction",
+          "qualified_name_hint": "CharacterPolymorphism.Core.OperatorAction",
+          "line": 266
+        },
+        {
+          "kind": "def",
+          "name": "FactorsThroughOp",
+          "qualified_name_hint": "CharacterPolymorphism.Core.FactorsThroughOp",
+          "line": 270
+        },
+        {
+          "kind": "def",
+          "name": "decodePoly",
+          "qualified_name_hint": "CharacterPolymorphism.Core.decodePoly",
+          "line": 275
+        },
+        {
+          "kind": "def",
+          "name": "CrossDomainTransfer",
+          "qualified_name_hint": "CharacterPolymorphism.Core.CrossDomainTransfer",
+          "line": 284
+        },
+        {
+          "kind": "theorem",
+          "name": "operator_transfer_sound",
+          "qualified_name_hint": "CharacterPolymorphism.Core.operator_transfer_sound",
+          "line": 295
+        },
+        {
+          "kind": "structure",
+          "name": "CharSystem",
+          "qualified_name_hint": "CharacterPolymorphism.Core.CharSystem",
+          "line": 319
+        },
+        {
+          "kind": "theorem",
+          "name": "polysemy_pareto_sweet_spot_sandwich",
+          "qualified_name_hint": "CharacterPolymorphism.Core.polysemy_pareto_sweet_spot_sandwich",
+          "line": 334
+        },
+        {
+          "kind": "def",
+          "name": "fourSenseList",
+          "qualified_name_hint": "CharacterPolymorphism.Core.fourSenseList",
+          "line": 363
+        },
+        {
+          "kind": "def",
+          "name": "fourSenseDebit",
+          "qualified_name_hint": "CharacterPolymorphism.Core.fourSenseDebit",
+          "line": 367
+        },
+        {
+          "kind": "def",
+          "name": "fourSenseInventoryDraw",
+          "qualified_name_hint": "CharacterPolymorphism.Core.fourSenseInventoryDraw",
+          "line": 371
+        },
+        {
+          "kind": "def",
+          "name": "fourSenseCharSystem",
+          "qualified_name_hint": "CharacterPolymorphism.Core.fourSenseCharSystem",
+          "line": 375
+        },
+        {
+          "kind": "def",
+          "name": "partCoarse",
+          "qualified_name_hint": "CharacterPolymorphism.Core.partCoarse",
+          "line": 384
+        },
+        {
+          "kind": "def",
+          "name": "partPolyStar",
+          "qualified_name_hint": "CharacterPolymorphism.Core.partPolyStar",
+          "line": 388
+        },
+        {
+          "kind": "def",
+          "name": "partFine",
+          "qualified_name_hint": "CharacterPolymorphism.Core.partFine",
+          "line": 392
+        },
+        {
+          "kind": "structure",
+          "name": "SweetSpotWitnessSummary",
+          "qualified_name_hint": "CharacterPolymorphism.Core.SweetSpotWitnessSummary",
+          "line": 396
+        },
+        {
+          "kind": "theorem",
+          "name": "polysemy_sweet_spot_witness",
+          "qualified_name_hint": "CharacterPolymorphism.Core.polysemy_sweet_spot_witness",
+          "line": 420
+        },
+        {
+          "kind": "theorem",
+          "name": "collision_refutes_deterministic_decoder",
+          "qualified_name_hint": "CharacterPolymorphism.Core.collision_refutes_deterministic_decoder",
+          "line": 460
+        },
+        {
+          "kind": "theorem",
+          "name": "collision_refutes_closed_cert",
+          "qualified_name_hint": "CharacterPolymorphism.Core.collision_refutes_closed_cert",
+          "line": 480
+        },
+        {
+          "kind": "theorem",
+          "name": "context_underdetermination_breaks_decoding",
+          "qualified_name_hint": "CharacterPolymorphism.Core.context_underdetermination_breaks_decoding",
+          "line": 501
+        },
+        {
+          "kind": "def",
+          "name": "StreamDisambiguated",
+          "qualified_name_hint": "CharacterPolymorphism.Core.StreamDisambiguated",
+          "line": 524
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_context_prefix_cannot_certify_disambiguation",
+          "qualified_name_hint": "CharacterPolymorphism.Core.finite_context_prefix_cannot_certify_disambiguation",
+          "line": 534
+        },
+        {
+          "kind": "theorem",
+          "name": "context_underdetermination_firewall1_join",
+          "qualified_name_hint": "CharacterPolymorphism.Core.context_underdetermination_firewall1_join",
+          "line": 552
+        },
+        {
+          "kind": "def",
+          "name": "RespectsTransfer",
+          "qualified_name_hint": "CharacterPolymorphism.Core.RespectsTransfer",
+          "line": 574
+        },
+        {
+          "kind": "theorem",
+          "name": "false_isomorphism_breaks_transfer",
+          "qualified_name_hint": "CharacterPolymorphism.Core.false_isomorphism_breaks_transfer",
+          "line": 581
+        },
+        {
+          "kind": "def",
+          "name": "accidentalHomonymTable",
+          "qualified_name_hint": "CharacterPolymorphism.Core.accidentalHomonymTable",
+          "line": 593
+        },
+        {
+          "kind": "def",
+          "name": "accidentalHomonymValid",
+          "qualified_name_hint": "CharacterPolymorphism.Core.accidentalHomonymValid",
+          "line": 598
+        },
+        {
+          "kind": "theorem",
+          "name": "accidental_homonym_decodable_yet_breaks_transfer",
+          "qualified_name_hint": "CharacterPolymorphism.Core.accidental_homonym_decodable_yet_breaks_transfer",
+          "line": 605
+        },
+        {
+          "kind": "structure",
+          "name": "LexicalEncodingDynamics",
+          "qualified_name_hint": "CharacterPolymorphism.Core.LexicalEncodingDynamics",
+          "line": 627
+        },
+        {
+          "kind": "def",
+          "name": "LexicalDisjointLaw",
+          "qualified_name_hint": "CharacterPolymorphism.Core.LexicalDisjointLaw",
+          "line": 632
+        },
+        {
+          "kind": "theorem",
+          "name": "lexical_law_not_entails_normative_target",
+          "qualified_name_hint": "CharacterPolymorphism.Core.lexical_law_not_entails_normative_target",
+          "line": 640
+        },
+        {
+          "kind": "def",
+          "name": "polysemyLexicalWitness",
+          "qualified_name_hint": "CharacterPolymorphism.Core.polysemyLexicalWitness",
+          "line": 650
+        },
+        {
+          "kind": "theorem",
+          "name": "polysemyLexicalWitness_disjoint",
+          "qualified_name_hint": "CharacterPolymorphism.Core.polysemyLexicalWitness_disjoint",
+          "line": 654
+        },
+        {
+          "kind": "theorem",
+          "name": "polysemy_firewall2_not_entails_evaluative_order",
+          "qualified_name_hint": "CharacterPolymorphism.Core.polysemy_firewall2_not_entails_evaluative_order",
+          "line": 669
+        },
+        {
+          "kind": "structure",
+          "name": "MultiSenseUtility",
+          "qualified_name_hint": "CharacterPolymorphism.Core.MultiSenseUtility",
+          "line": 685
+        },
+        {
+          "kind": "def",
+          "name": "CollisionLosesUtility",
+          "qualified_name_hint": "CharacterPolymorphism.Core.CollisionLosesUtility",
+          "line": 691
+        },
+        {
+          "kind": "def",
+          "name": "ControlledSuperpositionGain",
+          "qualified_name_hint": "CharacterPolymorphism.Core.ControlledSuperpositionGain",
+          "line": 698
+        },
+        {
+          "kind": "theorem",
+          "name": "collision_loses_utility",
+          "qualified_name_hint": "CharacterPolymorphism.Core.collision_loses_utility",
+          "line": 708
+        },
+        {
+          "kind": "def",
+          "name": "classicalSuperpositionModel",
+          "qualified_name_hint": "CharacterPolymorphism.Core.classicalSuperpositionModel",
+          "line": 722
+        },
+        {
+          "kind": "theorem",
+          "name": "controlled_superposition_vs_accidental_collision_separation",
+          "qualified_name_hint": "CharacterPolymorphism.Core.controlled_superposition_vs_accidental_collision_separation",
+          "line": 734
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 29,
+        "structure": 6,
+        "theorem": 23
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "57f2da7415c57688334698a1fd6411c2c69e959c18c591d84c27e7e74ae831cf": {
       "byte_size": 347,
       "line_count": 9,
@@ -381110,6 +381533,40 @@
       "declaration_counts": {
         "def": 3,
         "theorem": 2
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "7725ae45abc4356c8590341e5b8bd93605d20dde267685ea112b0fbe2d10cc02": {
+      "byte_size": 8066,
+      "line_count": 133,
+      "imports": [
+        "CharacterPolymorphism.Core",
+        "CharacterPolymorphism.InformationBounds"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "MasterSynthesisWitness",
+          "qualified_name_hint": "CharacterPolymorphism.MasterSynthesisWitness",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "character_polymorphism_master_synthesis",
+          "qualified_name_hint": "CharacterPolymorphism.character_polymorphism_master_synthesis",
+          "line": 99
+        }
+      ],
+      "declaration_counts": {
+        "structure": 1,
+        "theorem": 1
       },
       "textual_markers": {
         "sorry": [],
@@ -614061,6 +614518,240 @@
         "unsafe": []
       },
       "print_axioms_commands": 6
+    },
+    "ca4db9bfdcc2ba7a8985b99a14a3918494cd3b76ebb2fba020408fe6564cd4a6": {
+      "byte_size": 42143,
+      "line_count": 796,
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic",
+        "ProbabilityCore.RelativeEntropyDPI",
+        "CharacterPolymorphism.Core"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "marginalM",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.marginalM",
+          "line": 50
+        },
+        {
+          "kind": "def",
+          "name": "marginalC",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.marginalC",
+          "line": 54
+        },
+        {
+          "kind": "def",
+          "name": "charContextPush",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.charContextPush",
+          "line": 58
+        },
+        {
+          "kind": "def",
+          "name": "shannonEntropy",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.shannonEntropy",
+          "line": 63
+        },
+        {
+          "kind": "def",
+          "name": "condEntropy",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.condEntropy",
+          "line": 67
+        },
+        {
+          "kind": "def",
+          "name": "condEntropyGivenChar",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.condEntropyGivenChar",
+          "line": 73
+        },
+        {
+          "kind": "def",
+          "name": "mutualInfo",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.mutualInfo",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "activeFiber",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.activeFiber",
+          "line": 84
+        },
+        {
+          "kind": "def",
+          "name": "maxFiberCard",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.maxFiberCard",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_activeFiber_iff",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.mem_activeFiber_iff",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "marginalM_nonneg",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.marginalM_nonneg",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "marginalC_nonneg",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.marginalC_nonneg",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_marginalM",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.sum_marginalM",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_marginalC",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.sum_marginalC",
+          "line": 118
+        },
+        {
+          "kind": "theorem",
+          "name": "le_marginalM",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.le_marginalM",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "le_marginalC",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.le_marginalC",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "charContextPush_nonneg",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.charContextPush_nonneg",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "le_charContextPush",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.le_charContextPush",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "charContextPush_le_marginalC",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.charContextPush_le_marginalC",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_charContextPush_over_image",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.sum_charContextPush_over_image",
+          "line": 160
+        },
+        {
+          "kind": "theorem",
+          "name": "charContextPush_isSimplexDist",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.charContextPush_isSimplexDist",
+          "line": 166
+        },
+        {
+          "kind": "theorem",
+          "name": "push_encodePair_eq_charContextPush",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.push_encodePair_eq_charContextPush",
+          "line": 178
+        },
+        {
+          "kind": "theorem",
+          "name": "condEntropy_raw_nonneg",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.condEntropy_raw_nonneg",
+          "line": 198
+        },
+        {
+          "kind": "theorem",
+          "name": "condEntropy_nonneg",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.condEntropy_nonneg",
+          "line": 213
+        },
+        {
+          "kind": "theorem",
+          "name": "shannonEntropy_sub_condEntropy_eq_mutualInfo",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.shannonEntropy_sub_condEntropy_eq_mutualInfo",
+          "line": 228
+        },
+        {
+          "kind": "theorem",
+          "name": "mutualInfo_nonneg",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.mutualInfo_nonneg",
+          "line": 254
+        },
+        {
+          "kind": "theorem",
+          "name": "condEntropy_le_marginal",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.condEntropy_le_marginal",
+          "line": 282
+        },
+        {
+          "kind": "theorem",
+          "name": "condEntropy_given_char_le",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.condEntropy_given_char_le",
+          "line": 292
+        },
+        {
+          "kind": "theorem",
+          "name": "mutualInfo_char_le_sense",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.mutualInfo_char_le_sense",
+          "line": 320
+        },
+        {
+          "kind": "theorem",
+          "name": "slepian_wolf_zero_rate_iff_fiber_disjoint",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.slepian_wolf_zero_rate_iff_fiber_disjoint",
+          "line": 458
+        },
+        {
+          "kind": "theorem",
+          "name": "slepian_wolf_zero_rate_iff_core_fiber_disjoint",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.slepian_wolf_zero_rate_iff_core_fiber_disjoint",
+          "line": 518
+        },
+        {
+          "kind": "theorem",
+          "name": "slepian_wolf_fiber_rate_bound",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.slepian_wolf_fiber_rate_bound",
+          "line": 535
+        },
+        {
+          "kind": "theorem",
+          "name": "collision_implies_pos_condEntropy",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.collision_implies_pos_condEntropy",
+          "line": 661
+        },
+        {
+          "kind": "theorem",
+          "name": "binary_collision_pos_entropy_witness",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.binary_collision_pos_entropy_witness",
+          "line": 679
+        },
+        {
+          "kind": "theorem",
+          "name": "orthogonal_factorization_entropy_additivity",
+          "qualified_name_hint": "CharacterPolymorphism.InformationBounds.orthogonal_factorization_entropy_additivity",
+          "line": 723
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "theorem": 26
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "ca86bd879e469dff052ef6134789cc4755d64132c769e4db77b5889fa574b59d": {
       "byte_size": 6494,

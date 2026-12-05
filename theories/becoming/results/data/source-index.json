@@ -7794,6 +7794,62 @@
         "tools/daoli.py"
       ]
     },
+    "theories/becoming/CHARACTER-POLYMORPHISM.md": {
+      "title": "Character Polymorphism: Formal Laws, Empirical Extraction & Full-Picture Placement (`CP1`)",
+      "local_links": [
+        "README.md",
+        "THEWAY.md",
+        "experiments/character-polymorphism/NEON-LOG.md",
+        "experiments/character-polymorphism/corpus_loader.py",
+        "experiments/character-polymorphism/extract_polysemy.py",
+        "experiments/character-polymorphism/results/SUMMARY.md",
+        "experiments/character-polymorphism/results/polysemy_empirical_results.json",
+        "experiments/character-polymorphism/sense_annotations.json",
+        "experiments/character-polymorphism/test_character_polymorphism.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/InformationBounds.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/character-polymorphism-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/check_character_polymorphism.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/test_character_polymorphism_tampers.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/PluralClassicalGrammar.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay/Glyphs.lean",
+        "sources/15-codex-theory-conversations/2026-12-05-no-dead-characters-still-unknown.md",
+        "theories/becoming/CHARACTER-POLYMORPHISM.zh.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/daoli/DAOLI-ROSETTA.md",
+        "theories/becoming/daoli/WISDOM-KERNEL.md",
+        "theories/becoming/topics/BOUNDARY-CALCULUS-AND-WORDS.md"
+      ]
+    },
+    "theories/becoming/CHARACTER-POLYMORPHISM.zh.md": {
+      "title": "汉字多态与多义的形式律、经验提取与全图落位（`CP1`）",
+      "local_links": [
+        "README.md",
+        "THEWAY.md",
+        "experiments/character-polymorphism/NEON-LOG.md",
+        "experiments/character-polymorphism/corpus_loader.py",
+        "experiments/character-polymorphism/extract_polysemy.py",
+        "experiments/character-polymorphism/results/SUMMARY.md",
+        "experiments/character-polymorphism/results/polysemy_empirical_results.json",
+        "experiments/character-polymorphism/sense_annotations.json",
+        "experiments/character-polymorphism/test_character_polymorphism.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/InformationBounds.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/character-polymorphism-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/check_character_polymorphism.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/test_character_polymorphism_tampers.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/PluralClassicalGrammar.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay/Glyphs.lean",
+        "sources/15-codex-theory-conversations/2026-12-05-no-dead-characters-still-unknown.md",
+        "theories/becoming/CHARACTER-POLYMORPHISM.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/daoli/DAOLI-ROSETTA.zh.md",
+        "theories/becoming/daoli/WISDOM-KERNEL.zh.md",
+        "theories/becoming/topics/BOUNDARY-CALCULUS-AND-WORDS.zh.md"
+      ]
+    },
     "theories/becoming/KERNEL.md": {
       "title": "The formal mathematical kernel",
       "local_links": [

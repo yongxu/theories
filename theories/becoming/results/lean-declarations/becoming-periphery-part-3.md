@@ -11,6 +11,127 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 3 of 5
 
+<a id="module-668115ecbd92"></a>
+
+<details>
+<summary>NonInterference.lean — 102 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean`
+
+Imports: `DaoliUCIC.LevelAlgebra`, `DaoliUCIC.TaintLattice`, `DaoliUCIC.Syntax`, `DaoliUCIC.Typing`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [DaoliUCIC.taintBound_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L53) | 53 |
+| [DaoliUCIC.syntacticTaintsBounded_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L57) | 57 |
+| [DaoliUCIC.joinEffects_le_member](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L70) | 70 |
+| [DaoliUCIC.joinEffects_nonU](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L85) | 85 |
+| [DaoliUCIC.joinEffects_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L97) | 97 |
+| [DaoliUCIC.checkEffect_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L111) | 111 |
+| [DaoliUCIC.hasType_nonU](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L117) | 117 |
+| [DaoliUCIC.hasType_syntactic_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L132) | 132 |
+| [DaoliUCIC.hasType_syntactic_taints_bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L165) | 165 |
+| [DaoliUCIC.bounded_const_lookup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L184) | 184 |
+| [DaoliUCIC.typed_const_lookup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L193) | 193 |
+| [DaoliUCIC.hasType_transport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L200) | 200 |
+| [DaoliUCIC.defEq_transport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L307) | 307 |
+| [DaoliUCIC.nonInterference_typing_and_defEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L408) | 408 |
+| [DaoliUCIC.option_bind_some](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L416) | 416 |
+| [DaoliUCIC.scanCore_syntactic_taints_bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L422) | 422 |
+| [DaoliUCIC.scanTerm_syntactic_taints_bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L461) | 461 |
+| [DaoliUCIC.syntactic_mkApps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L469) | 469 |
+| [DaoliUCIC.mem_append_right_ni](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L482) | 482 |
+| [DaoliUCIC.step_nonInterference](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L488) | 488 |
+| [DaoliUCIC.reduces_nonInterference](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L516) | 516 |
+| [DaoliUCIC.step_lookup_transport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L525) | 525 |
+| [DaoliUCIC.reduces_lookup_transport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L547) | 547 |
+| [DaoliUCIC.metadata_change_nonInterference](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L556) | 556 |
+| [DaoliUCIC.s1_indep_of_s2_s3_offers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L572) | 572 |
+| [DaoliUCIC.paramIndep_firewall2_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L583) | 583 |
+| [DaoliUCIC.mem_append_left_ni](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L589) | 589 |
+| [DaoliUCIC.annotationProperty_of_members](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L595) | 595 |
+| [DaoliUCIC.annotationProperty_rename](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L612) | 612 |
+| [DaoliUCIC.annotationProperty_bind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L621) | 621 |
+| [DaoliUCIC.annotationProperty_subst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L640) | 640 |
+| [DaoliUCIC.substEffect_valid_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L647) | 647 |
+| [DaoliUCIC.mapOption_subst_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L656) | 656 |
+| [DaoliUCIC.instCore_effects_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L672) | 672 |
+| [DaoliUCIC.instantiated_type_effects_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L709) | 709 |
+| [DaoliUCIC.ctxValid_cons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L718) | 718 |
+| [DaoliUCIC.ctx_lookup_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L725) | 725 |
+| [DaoliUCIC.hasType_full_validity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L736) | 736 |
+| [DaoliUCIC.hasType_valid_eff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L808) | 808 |
+| [DaoliUCIC.defEq_nonU](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L813) | 813 |
+| [DaoliUCIC.defEq_valid_eff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L830) | 830 |
+| [DaoliUCIC.erasureTyping_hasType](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L993) | 993 |
+| [DaoliUCIC.erasureResult_exists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1004) | 1004 |
+| [DaoliUCIC.eraseInfer_complete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1010) | 1010 |
+| [DaoliUCIC.eraseWithTaint_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1112) | 1112 |
+| [DaoliUCIC.taint_preserved_across_erasure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1128) | 1128 |
+| [DaoliUCIC.clean_s1_preserved_across_erasure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1137) | 1137 |
+| [DaoliUCIC.NonInterferenceWitnesses.polySchema](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1151) | 1151 |
+| [DaoliUCIC.NonInterferenceWitnesses.polyEnv_wf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1171) | 1171 |
+| [DaoliUCIC.NonInterferenceWitnesses.poly_clean_typed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1180) | 1180 |
+| [DaoliUCIC.NonInterferenceWitnesses.raw_agreement_allows_poly_removal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1186) | 1186 |
+| [DaoliUCIC.NonInterferenceWitnesses.missing_poly_untypable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1195) | 1195 |
+| [DaoliUCIC.NonInterferenceWitnesses.raw_agreement_counterexample](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1202) | 1202 |
+| [DaoliUCIC.NonInterferenceWitnesses.raw_agreement_master_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1212) | 1212 |
+| [DaoliUCIC.NonInterferenceWitnesses.taintedEnv_wf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1226) | 1226 |
+| [DaoliUCIC.NonInterferenceWitnesses.tainted_const_supported](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1239) | 1239 |
+| [DaoliUCIC.NonInterferenceWitnesses.deadLet_supported](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1246) | 1246 |
+| [DaoliUCIC.NonInterferenceWitnesses.dead_let_taint_caught](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1250) | 1250 |
+| [DaoliUCIC.NonInterferenceWitnesses.capturingLambda_supported](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1259) | 1259 |
+| [DaoliUCIC.NonInterferenceWitnesses.closure_capture_taint_caught](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1264) | 1264 |
+| [DaoliUCIC.NonInterferenceWitnesses.ignoresProof_supported](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1282) | 1282 |
+| [DaoliUCIC.NonInterferenceWitnesses.proofApplication_supported](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1287) | 1287 |
+| [DaoliUCIC.NonInterferenceWitnesses.erased_prop_argument_taint_caught](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1293) | 1293 |
+| [DaoliUCIC.NonInterferenceWitnesses.u_in_binder_type_untypable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1306) | 1306 |
+| [DaoliUCIC.NonInterferenceWitnesses.u_in_binder_type_erasure_rejected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1311) | 1311 |
+| [DaoliUCIC.NonInterferenceWitnesses.u_in_binder_type_scan_rejected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1314) | 1314 |
+| [DaoliUCIC.NonInterferenceWitnesses.cleanIdentity_supported](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1319) | 1319 |
+| [DaoliUCIC.NonInterferenceWitnesses.clean_identity_not_overtainted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1323) | 1323 |
+
+Definitions and types:
+
+- `def` [DaoliUCIC.AnnotationProperty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L15) (L15)
+- `def` [DaoliUCIC.TermEffectsValid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L22) (L22)
+- `def` [DaoliUCIC.CtxValid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L26) (L26)
+- `def` [DaoliUCIC.TaintBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L29) (L29)
+- `def` [DaoliUCIC.SyntacticTaintsBounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L34) (L34)
+- `def` [DaoliUCIC.CtxBounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L48) (L48)
+- `def` [DaoliUCIC.EnvAgreeBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L173) (L173)
+- `def` [DaoliUCIC.EnvEquivBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L176) (L176)
+- `def` [DaoliUCIC.EnvAgreeBaseBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L181) (L181)
+- `def` [DaoliUCIC.S1Provable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L580) (L580)
+- `inductive` [DaoliUCIC.AnfAtom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L848) (L848)
+- `inductive` [DaoliUCIC.AnfCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L854) (L854)
+- `def` [DaoliUCIC.AnfCode.bind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L859) (L859)
+- `structure` [DaoliUCIC.AnfTerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L865) (L865)
+- `structure` [DaoliUCIC.ErasureResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L871) (L871)
+- `def` [DaoliUCIC.extendAnf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L876) (L876)
+- `def` [DaoliUCIC.erasureSortLevel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L882) (L882)
+- `def` [DaoliUCIC.eraseInfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L896) (L896)
+- `def` [DaoliUCIC.eraseWithTaint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L952) (L952)
+- `inductive` [DaoliUCIC.ErasureTyping](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L960) (L960)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.emptyEnv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1146) (L1146)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.polyDecl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1147) (L1147)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.polyEnv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1149) (L1149)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.taintedDecl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1223) (L1223)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.taintedEnv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1224) (L1224)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.deadLet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1244) (L1244)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.captureCtx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1256) (L1256)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.capturingLambda](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1257) (L1257)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.proofCtx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1277) (L1277)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.ignoresProof](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1278) (L1278)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.proofApplication](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1279) (L1279)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.proofApplicationEff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1280) (L1280)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.uBinderType](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1303) (L1303)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.cleanIdentity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1317) (L1317)
+
+</details>
+
 <a id="module-a8b46ba18fe9"></a>
 
 <details>
