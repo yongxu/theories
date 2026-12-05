@@ -6,6 +6,7 @@ All coordinates refer to original UTF-8 bytes. No host or backend is invoked.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, fields, replace
 from enum import Enum
 from fractions import Fraction
@@ -2795,6 +2796,183 @@ DANG_THREE_WAY_SPLIT: dict[str, dict[str, str]] = {
     "当[O]": {"glyph": "应", "substrate_group": "normative_modals_fw2", "stratum": "S3"},
 }
 
+CHANG_THREE_WAY_SPLIT: dict[str, dict[str, str]] = {
+    "常[恒]": {"glyph": "恒", "substrate_group": "aspect_and_degree_operators", "stratum": "S1", "time_atom": "dao"},
+    "常[频]": {"glyph": "频", "substrate_group": "finite_empirical_monitor", "stratum": "S2", "time_atom": "ji"},
+    "常[纲]": {"glyph": "纲", "substrate_group": "normative_modals_fw2", "stratum": "S3", "time_atom": "wei"},
+}
+
+F5_TEMPORAL_LEXICON: dict[str, dict[str, str]] = {
+    "永": {"time_atom": "dao", "stratum": "S1", "role": "eternal_invariant"},
+    "恒": {"time_atom": "dao", "stratum": "S1", "role": "constant_invariant"},
+    "常@恒": {"time_atom": "dao", "stratum": "S1", "role": "constant_invariant"},
+    "始": {"time_atom": "dao", "stratum": "S1", "role": "initial_boundary_t0"},
+    "终": {"time_atom": "dao", "stratum": "S1", "role": "terminal_boundary"},
+    "尽": {"time_atom": "dao", "stratum": "S1", "role": "exhaustion_bound"},
+    "已": {"time_atom": "ji", "stratum": "S2", "role": "closed_past"},
+    "既": {"time_atom": "ji", "stratum": "S2", "role": "perfective_past"},
+    "曾": {"time_atom": "ji", "stratum": "S2", "role": "experiential_past"},
+    "常@频": {"time_atom": "ji", "stratum": "S2", "role": "empirical_frequency"},
+    "先": {"time_atom": "ji", "stratum": "S1", "role": "prior_predecessor"},
+    "早": {"time_atom": "ji", "stratum": "S1", "role": "early_phase"},
+    "仍": {"time_atom": "ji", "stratum": "S2", "role": "persistence_from_past"},
+    "今": {"time_atom": "jin", "stratum": "S1", "role": "present_pt_anchor"},
+    "当@今": {"time_atom": "jin", "stratum": "S1", "role": "present_pt_anchor"},
+    "乃": {"time_atom": "jin", "stratum": "S1", "role": "consequent_transition"},
+    "遂": {"time_atom": "jin", "stratum": "S1", "role": "顺势遂行_sequential_now"},
+    "渐": {"time_atom": "jin", "stratum": "S1", "role": "continuous_drift"},
+    "顿": {"time_atom": "jin", "stratum": "S1", "role": "abrupt_phase_jump"},
+    "愈": {"time_atom": "jin", "stratum": "S1", "role": "accelerating_gradient"},
+    "将": {"time_atom": "wei", "stratum": "S1", "role": "future_projection"},
+    "未": {"time_atom": "wei", "stratum": "S1", "role": "not_yet_open_future"},
+    "暂": {"time_atom": "wei", "stratum": "S1", "role": "transient_window"},
+    "后": {"time_atom": "wei", "stratum": "S1", "role": "posterior_successor"},
+    "晚": {"time_atom": "wei", "stratum": "S1", "role": "late_phase"},
+    "待": {"time_atom": "wei", "stratum": "S1", "role": "weak_until_open"},
+    "再": {"time_atom": "wei", "stratum": "S1", "role": "recurrence_step"},
+    "常@纲": {"time_atom": "wei", "stratum": "S3", "role": "normative_precept"},
+}
+
+_DANG_SAFE_WORDS: tuple[str, ...] = (
+    "当@即", "当@今", "当@应", "当下", "当前", "当时", "适当", "恰当", "相当", "应当", "当然", "当选", "当做", "当作", "当成", "担当",
+)
+_CHANG_SAFE_WORDS: tuple[str, ...] = (
+    "常@恒", "常@频", "常@纲", "正常", "异常", "非常", "日常", "通常", "寻常", "经常", "常常", "常见", "常用", "常驻", "常态",
+)
+_TEMPORAL_CLAUSE_MARKERS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("ji", ("过去", "曾经", "以前", "历史", "先前", "去年", "前年", "三年", "多年", "向来", "一向", "早已", "已经", "常@频", "经常", "常常", "陈读", "冻符", "已", "曾", "既")),
+    ("jin", ("现在", "当下", "目前", "此刻", "当前", "正在", "如今", "眼前", "今天", "今日", "当@今", "马上", "序读", "活柄", "今")),
+    ("wei", ("未来", "以后", "今后", "将来", "即将", "快要", "将会", "当@应", "常@纲", "应当", "应该", "必须", "愿", "将", "未", "暂")),
+    ("dao", ("永远", "永恒", "始终", "永不", "一直", "总是", "必然", "必定", "常@恒", "永证", "恒", "永", "必")),
+)
+_NORMATIVE_MARKERS: tuple[str, ...] = ("应当", "应该", "必须", "当@应", "常@纲", "愿", "勿", "应")
+_META_DENIAL_MARKERS: tuple[str, ...] = (
+    "并非", "绝非", "不能说", "不意味着", "推不出", "无法推出", "不等于",
+    "并不是", "并不代表", "并不能说明", "不能由", "不能从",
+)
+
+
+def _detect_unsplit_homographs(clause: str) -> list[dict[str, Any]]:
+    leaks: list[dict[str, Any]] = []
+    masked_dang = clause
+    for w in _DANG_SAFE_WORDS:
+        masked_dang = masked_dang.replace(w, "")
+    if "当且仅当" in masked_dang:
+        leaks.append({
+            "code": "E-CGG-FW2-DANG-LEAK",
+            "token": "当且仅当",
+            "allowed_splits": ("当@即", "当@今", "当@应"),
+        })
+        masked_dang = masked_dang.replace("当且仅当", "")
+    if "当" in masked_dang:
+        leaks.append({
+            "code": "E-CGG-FW2-DANG-LEAK",
+            "token": "当",
+            "allowed_splits": ("当@即", "当@今", "当@应"),
+        })
+
+    masked_chang = clause
+    for w in _CHANG_SAFE_WORDS:
+        masked_chang = masked_chang.replace(w, "")
+    if "常" in masked_chang:
+        leaks.append({
+            "code": "E-CGG-FW2-CHANG-LEAK",
+            "token": "常",
+            "allowed_splits": ("常@恒", "常@频", "常@纲"),
+        })
+    return leaks
+
+
+def audit_everyday_temporal_mix(text: str) -> dict[str, Any]:
+    """Audit mixed past/present/future/eternal everyday Chinese clauses via V4 TimeSupport + FW1/FW2."""
+    from daoli.cgg_reference import TimeAtom, TimeSupport
+
+    raw_clauses = [c.strip() for c in re.split(r"[，。；、！？,;]+", text.strip()) if c.strip()]
+    atom_map = {
+        "dao": TimeAtom.DAO,
+        "ji": TimeAtom.JI,
+        "jin": TimeAtom.JIN,
+        "wei": TimeAtom.WEI,
+    }
+    ts_total = TimeSupport.empty()
+    clause_reports: list[dict[str, Any]] = []
+    homograph_leaks: list[dict[str, Any]] = []
+    tracks: dict[str, list[str]] = {
+        "ji_past_s2": [],
+        "jin_present_live": [],
+        "dao_invariant_s1": [],
+        "wei_future_s3": [],
+    }
+    has_normative = False
+    has_descriptive = False
+
+    for idx, clause in enumerate(raw_clauses):
+        found_atoms: list[str] = []
+        matched_markers: dict[str, list[str]] = {}
+        clause_ts = TimeSupport.empty()
+        for atom_key, markers in _TEMPORAL_CLAUSE_MARKERS:
+            hits = [m for m in markers if m in clause]
+            if hits:
+                found_atoms.append(atom_key)
+                matched_markers[atom_key] = hits
+                clause_ts = clause_ts.join(TimeSupport.singleton(atom_map[atom_key]))
+        ts_total = ts_total.join(clause_ts)
+
+        leaks = _detect_unsplit_homographs(clause)
+        for lk in leaks:
+            homograph_leaks.append({"clause_index": idx, "clause": clause, **lk})
+
+        norm_hits = [m for m in _NORMATIVE_MARKERS if m in clause]
+        clause_norm = bool(norm_hits) or any(lk["token"].startswith("当") for lk in leaks)
+        if clause_norm:
+            has_normative = True
+        if clause_ts.has_ji() or clause_ts.has_jin() or clause_ts.has_dao():
+            has_descriptive = True
+
+        if clause_ts.has_ji():
+            tracks["ji_past_s2"].append(clause)
+        if clause_ts.has_jin():
+            tracks["jin_present_live"].append(clause)
+        if clause_ts.has_dao():
+            tracks["dao_invariant_s1"].append(clause)
+        if clause_ts.has_wei() or clause_norm:
+            tracks["wei_future_s3"].append(clause)
+
+        clause_reports.append({
+            "index": idx,
+            "text": clause,
+            "atoms": found_atoms,
+            "matched_markers": matched_markers,
+            "time_support": clause_ts.to_dict(),
+            "homograph_leaks": leaks,
+            "normative_markers": norm_hits,
+        })
+
+    raw_fw1_leap = ts_total.fw1_past_to_eternal_mix() or ("永证" in text)
+    raw_fw2_leap = has_descriptive and has_normative
+    meta_denial_hits = [m for m in _META_DENIAL_MARKERS if m in text]
+    has_meta_denial = bool(meta_denial_hits) and not homograph_leaks
+    fw1_meta_denial = raw_fw1_leap and has_meta_denial
+    fw2_meta_denial = raw_fw2_leap and has_meta_denial
+    fw1_leap = raw_fw1_leap and not fw1_meta_denial
+    fw2_leap = raw_fw2_leap and not fw2_meta_denial
+    needs_split = ts_total.split_required() or bool(homograph_leaks) or fw1_leap or fw2_leap
+
+    return {
+        "ok": not homograph_leaks and not fw1_leap and not fw2_leap,
+        "clause_count": len(clause_reports),
+        "clauses": clause_reports,
+        "time_support": ts_total.to_dict(),
+        "homograph_leaks": homograph_leaks,
+        "fw1_leap_detected": fw1_leap,
+        "fw2_leap_detected": fw2_leap,
+        "fw1_meta_denial": fw1_meta_denial,
+        "fw2_meta_denial": fw2_meta_denial,
+        "meta_denial_markers": meta_denial_hits,
+        "requires_track_split": needs_split,
+        "recommended_tracks": tracks,
+    }
+
 
 def classify_surface_token_rule2(token: str, *, context_tag: str = "") -> dict[str, Any]:
     """Classify Rule 2 boundary tokens (idiom_drift, unmapped_yet, 当 split, 否则 expansion)."""
@@ -2854,6 +3032,23 @@ def classify_surface_token_rule2(token: str, *, context_tag: str = "") -> dict[s
             "rule2_tag": "homograph_requires_split",
             "error_code": "COMPILE_ERROR:HOMOGRAPH_AMBIGUITY",
             "allowed_splits": tuple(DANG_THREE_WAY_SPLIT.values()),
+        }
+    if token == "常":
+        if context_tag in CHANG_THREE_WAY_SPLIT:
+            split = CHANG_THREE_WAY_SPLIT[context_tag]
+            return {
+                "token": token,
+                "rule2_tag": "chang_split_resolved",
+                "resolved_glyph": split["glyph"],
+                "substrate_group": split["substrate_group"],
+                "stratum": split["stratum"],
+                "time_atom": split["time_atom"],
+            }
+        return {
+            "token": token,
+            "rule2_tag": "homograph_requires_split",
+            "error_code": "COMPILE_ERROR:HOMOGRAPH_AMBIGUITY",
+            "allowed_splits": tuple(CHANG_THREE_WAY_SPLIT.values()),
         }
     return {"token": token, "rule2_tag": "compositional"}
 

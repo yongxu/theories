@@ -11,7 +11,7 @@ use alloc::vec::Vec;
 
 use crate::ir::{
     AttitudeMode, CGGExpr, Diagnostic, FiberKind, RedupMode, RoleSlot, SenseTag, Stratum,
-    SurfaceLang, Taint, MAX_AST_DEPTH, MAX_SURFACE_BYTES,
+    SurfaceLang, Taint, TimeAtom, MAX_AST_DEPTH, MAX_SURFACE_BYTES,
 };
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -598,6 +598,9 @@ impl Parser {
             "当" | "当且仅当" => Some(CGGExpr::UnsplitDangClaim {
                 token: String::from(word),
             }),
+            "常" => Some(CGGExpr::UnsplitChangClaim {
+                token: String::from(word),
+            }),
             "界盲" => Some(CGGExpr::QuotPack {
                 proj: String::from("界盲"),
                 inner: Box::new(root("界")),
@@ -1093,12 +1096,64 @@ impl Parser {
                         predicates,
                     })
                 }
-                "止" | "若" | "用" | "读" | "引" | "假" | "当" | "Zhi" | "zhi" | "Ruo"
+                "止" | "若" | "用" | "读" | "引" | "假" | "当" | "常" | "Zhi" | "zhi" | "Ruo"
                 | "ruo" | "Zhe" | "zhe" | "Neng" | "neng" | "Yong" | "yong" | "Du" | "du"
-                | "Yin" | "yin" | "Jia" | "jia" | "Dang" | "dang"
+                | "Yin" | "yin" | "Jia" | "jia" | "Dang" | "dang" | "Chang" | "chang"
                     if *self.peek() == TokKind::At =>
                 {
                     self.parse_sense_after_at(&kw, depth)
+                }
+                "time" | "Time" | "时" if *self.peek() == TokKind::LBracket => {
+                    self.expect(&TokKind::LBracket)?;
+                    let atom_str = self.expect_ident()?;
+                    let atom = TimeAtom::from_str(&atom_str).ok_or_else(|| {
+                        Diagnostic::err("E-CGG-SYNTAX", format!("Unknown V4 time atom `{atom_str}`"))
+                    })?;
+                    self.expect(&TokKind::Comma)?;
+                    let marker = self.expect_ident()?;
+                    self.expect(&TokKind::RBracket)?;
+                    let inner = self.parse_paren1(depth)?;
+                    Ok(CGGExpr::TimeMark {
+                        atom,
+                        marker,
+                        inner: Box::new(inner),
+                    })
+                }
+                "已" | "曾" | "既"
+                    if self.lang == SurfaceLang::Zh && *self.peek() == TokKind::LParen =>
+                {
+                    let inner = self.parse_paren1(depth)?;
+                    Ok(CGGExpr::TimeMark {
+                        atom: TimeAtom::Ji,
+                        marker: kw,
+                        inner: Box::new(inner),
+                    })
+                }
+                "今" if self.lang == SurfaceLang::Zh && *self.peek() == TokKind::LParen => {
+                    let inner = self.parse_paren1(depth)?;
+                    Ok(CGGExpr::TimeMark {
+                        atom: TimeAtom::Jin,
+                        marker: kw,
+                        inner: Box::new(inner),
+                    })
+                }
+                "将" | "未" | "暂"
+                    if self.lang == SurfaceLang::Zh && *self.peek() == TokKind::LParen =>
+                {
+                    let inner = self.parse_paren1(depth)?;
+                    Ok(CGGExpr::TimeMark {
+                        atom: TimeAtom::Wei,
+                        marker: kw,
+                        inner: Box::new(inner),
+                    })
+                }
+                "永" if self.lang == SurfaceLang::Zh && *self.peek() == TokKind::LParen => {
+                    let inner = self.parse_paren1(depth)?;
+                    Ok(CGGExpr::TimeMark {
+                        atom: TimeAtom::Dao,
+                        marker: kw,
+                        inner: Box::new(inner),
+                    })
                 }
                 "quote" | "Quote" => {
                     self.expect(&TokKind::LBracket)?;
@@ -1177,6 +1232,12 @@ impl Parser {
                     let token = self.expect_ident()?;
                     self.expect(&TokKind::RParen)?;
                     Ok(CGGExpr::UnsplitDangClaim { token })
+                }
+                "unsplit_chang" | "UnsplitChang" => {
+                    self.expect(&TokKind::LParen)?;
+                    let token = self.expect_ident()?;
+                    self.expect(&TokKind::RParen)?;
+                    Ok(CGGExpr::UnsplitChangClaim { token })
                 }
                 _ => {
                     if *self.peek() == TokKind::At {
@@ -1712,6 +1773,22 @@ pub fn print(lang: SurfaceLang, expr: &CGGExpr) -> String {
         }
         (SurfaceLang::Ascii, CGGExpr::UnsplitDangClaim { token }) => {
             format!("unsplit_dang({token})")
+        }
+        (SurfaceLang::Zh, CGGExpr::TimeMark { atom, marker, inner }) => {
+            format!("时[{}, {}]({})", atom.as_zh(), marker, print(lang, inner))
+        }
+        (SurfaceLang::Math, CGGExpr::TimeMark { atom, marker, inner }) => {
+            format!("Time[{}, {}]({})", atom.as_math(), marker, print(lang, inner))
+        }
+        (SurfaceLang::Ascii, CGGExpr::TimeMark { atom, marker, inner }) => {
+            format!("time[{}, {}]({})", atom.as_str(), marker, print(lang, inner))
+        }
+        (SurfaceLang::Zh, CGGExpr::UnsplitChangClaim { token }) => token.clone(),
+        (SurfaceLang::Math, CGGExpr::UnsplitChangClaim { token }) => {
+            format!("UnsplitChang({token})")
+        }
+        (SurfaceLang::Ascii, CGGExpr::UnsplitChangClaim { token }) => {
+            format!("unsplit_chang({token})")
         }
     }
 }

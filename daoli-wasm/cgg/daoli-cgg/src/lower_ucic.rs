@@ -480,7 +480,8 @@ fn child_pair(expr: &CGGExpr) -> (Option<&CGGExpr>, Option<&CGGExpr>) {
         | CGGExpr::WitnessTag { inner, .. }
         | CGGExpr::LiveHandle { inner, .. }
         | CGGExpr::FrozenSymbol { inner, .. }
-        | CGGExpr::FiberCast { inner, .. } => (Some(inner), None),
+        | CGGExpr::FiberCast { inner, .. }
+        | CGGExpr::TimeMark { inner, .. } => (Some(inner), None),
         CGGExpr::MetaLift { body, .. } | CGGExpr::QuoteGate { body, .. } => (Some(body), None),
         CGGExpr::RolePred { role } => (Some(role), None),
         CGGExpr::Var(_)
@@ -490,7 +491,8 @@ fn child_pair(expr: &CGGExpr) -> (Option<&CGGExpr>, Option<&CGGExpr>) {
         | CGGExpr::EternalCertClaim { .. }
         | CGGExpr::UnmappedYet { .. }
         | CGGExpr::IdiomDrift { .. }
-        | CGGExpr::UnsplitDangClaim { .. } => (None, None),
+        | CGGExpr::UnsplitDangClaim { .. }
+        | CGGExpr::UnsplitChangClaim { .. } => (None, None),
     }
 }
 
