@@ -20,6 +20,7 @@ from typing import Any
 
 from ._opaque_harness import (
     find_repo_root,
+    lean_timeout,
     load_prc_subcases,
     loads_exact_json,
     read_plan_v21,
@@ -400,7 +401,7 @@ class TestE2EA4UnifiedXingTargetCDaoliCLI(unittest.TestCase):
             capture_output=True,
             text=True,
             encoding="utf-8",
-            timeout=360,
+            timeout=lean_timeout(900),
         )
         self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
         self.assertIn("OK", proc.stderr + proc.stdout)

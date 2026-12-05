@@ -1208,7 +1208,16 @@ class _SurfaceParser:
                                                 str(exc), span=val_tok.span) from exc
                     scale_sort = val_tok.value
                 elif k == "extra_scales":
-                    extra_scales.extend(self._parse_ident_list())
+                    for sc_name in self._parse_ident_list():
+                        try:
+                            ir.validate_scale_sort(sc_name, "extra_scales")
+                        except ValueError as exc:
+                            raise SurfaceParseError(
+                                ir.COMPILE_ERR_SCALE_AMBIGUITY,
+                                str(exc),
+                                span=key_tok.span,
+                            ) from exc
+                        extra_scales.append(sc_name)
                 elif k == "imports":
                     imports.extend(self._parse_ident_list())
                 elif k == "enums":
@@ -1266,7 +1275,17 @@ class _SurfaceParser:
                 elif k == "obs_map":
                     obs_map_id = self._consume_clause_ident()
                 elif k == "horizon_T":
-                    horizon_t = int(self.consume("NUMBER").value, 10)
+                    h_tok = self.consume("NUMBER")
+                    try:
+                        horizon_t = int(h_tok.value, 10)
+                    except ValueError as exc:
+                        raise SurfaceParseError(
+                            ir.COMPILE_ERR_PRECEDENCE,
+                            f"horizon_T requires a non-negative integer, got {h_tok.value!r}",
+                            span=h_tok.span,
+                            channel="channel_4",
+                            offending_token=h_tok.value,
+                        ) from exc
                 elif k == "let":
                     alias_name = self.consume("IDENT").value
                     self.consume("ASSIGN")
@@ -1737,6 +1756,34 @@ class _SurfaceParser:
         if tok.kind == "NOT":
             self.consume("NOT")
             return {"op": "not", "arg": self.parse_unary()}
+        if tok.kind == "MINUS":
+            m_tok = self.consume("MINUS")
+            nxt = self.peek()
+            if nxt is not None and nxt.kind == "NUMBER":
+                if nxt.value == "0" and self.peek(1) and self.peek(1).kind == "LBRACK":
+                    return {
+                        "op": "sub",
+                        "left": {"op": "zero", "_span": m_tok.span.to_dict()},
+                        "right": self.parse_primary(),
+                        "_span": m_tok.span.to_dict(),
+                    }
+                num_tok = self.consume("NUMBER")
+                span = SourceSpan(
+                    line=m_tok.span.line,
+                    col=m_tok.span.col,
+                    end_col=num_tok.span.end_col,
+                    end_line=num_tok.span.end_line,
+                    channel=num_tok.span.channel,
+                    offending_token=f"-{num_tok.value}",
+                    text=f"-{num_tok.value}",
+                )
+                return {"op": "num", "value": f"-{num_tok.value}", "_span": span.to_dict()}
+            return {
+                "op": "sub",
+                "left": {"op": "num", "value": "0", "_span": m_tok.span.to_dict()},
+                "right": self.parse_unary(),
+                "_span": m_tok.span.to_dict(),
+            }
         if tok.kind in {"FORALL", "EXISTS"}:
             q_tok = self.consume()
             vars_bound: list[str] = []
@@ -1837,7 +1884,15 @@ class _SurfaceParser:
                         self.consume("COMMA")
                         args.append(self.parse_expr())
                     self.consume("RPAREN")
-                while self.peek() and self.peek().kind in {"IDENT", "NUMBER", "DOT_TAG", "LPAREN"}:
+                while self.peek() and self.peek().kind in {"IDENT", "NUMBER", "DOT_TAG", "LPAREN", "MINUS"}:
+                    if self.peek().kind == "MINUS":
+                        m_tok = self.peek()
+                        a_tok = self.peek(1)
+                        attached = a_tok is not None and m_tok.span.end_col == a_tok.span.col
+                        if (canon_op == "zero"
+                                or (canon_op in {"agree", "ctx_eq"} and len(args) >= 2)
+                                or (len(args) >= 1 and not attached)):
+                            break
                     nxt = self.peek()
                     if nxt and nxt.kind == "IDENT" and (nxt.value in KEYWORD_WEN_TO_KIND or nxt.value in KEYWORD_ASCII_TO_KIND):
                         break
@@ -1897,6 +1952,8 @@ class _SurfaceParser:
         if tok.kind == "NUMBER":
             t = self.consume("NUMBER")
             return {"op": "num", "value": t.value, "_span": t.span.to_dict()}
+        if tok.kind == "MINUS":
+            return self.parse_unary()
         if tok.kind == "DOT_TAG":
             t = self.consume("DOT_TAG")
             return {"op": "enum", "tag": t.value, "_span": t.span.to_dict()}
@@ -1991,7 +2048,12 @@ def _walk_expr(node: Mapping[str, Any] | None, inherited_scale: str | None = Non
     if not isinstance(node, Mapping):
         return
     scale_op = node.get("op") in {"le", "lt", "ge", "gt", "eq", "add", "zero", "num", "const"}
-    marker = ir.resolve_node_scale(node) if scale_op else None
+    try:
+        marker = ir.resolve_node_scale(node) if scale_op else None
+    except ValueError as exc:
+        span_d = node.get("_span")
+        sp = SourceSpan(**span_d) if isinstance(span_d, dict) else None
+        raise SurfaceParseError(ir.COMPILE_ERR_SCALE_AMBIGUITY, str(exc), span=sp) from exc
     effective = (marker or inherited_scale) if node.get("op") in {"num", "const"} else marker
     yield {**node, "scale": effective} if effective is not None else node
     for key, value in node.items():
@@ -2031,6 +2093,8 @@ def _expr_references(node: Any, bound: set[str]) -> set[str]:
 def resolve_surface(
     module: SurfaceModule,
     manifest: OpenIdentifierManifest | None = None,
+    *,
+    _enforce_ir_metadata: bool = True,
 ) -> dict[str, Any]:
     """Resolve open identifiers against manifest and enforce PR2-PR5 + Firewall 2 taint rules."""
     mf = manifest if manifest is not None else load_import_manifest()
@@ -2059,7 +2123,10 @@ def resolve_surface(
         if d.kind == "pair" and d.conclusion and d.conclusion.get("scale"):
             known_scales.add(d.conclusion["scale"])
         for p_name, p_type in d.params:
-            if "Context" in p_type or "→ Prop" in p_type or p_name == "L":
+            arrow_count = p_type.count("→") + p_type.count("->")
+            if ("Context" in p_type
+                    or (arrow_count == 1 and ("→ Prop" in p_type or "-> Prop" in p_type))
+                    or p_name == "L"):
                 context_families.add(p_name)
 
     def declared_ref(name):
@@ -2067,18 +2134,28 @@ def resolve_surface(
 
     # Compute closure before checking any declaration, including forward references and cycles.
     def references(d: SurfaceDecl) -> set[str]:
-        refs = set(d.imports)
+        extra = d.ir_metadata.get("dependencies", ())
+        if not isinstance(extra, (list, tuple)) or not all(isinstance(name, str) for name in extra):
+            raise ValueError("Metadata dependencies must be a sequence of names")
+        refs = set(d.imports).union(extra)
         bound: set[str] = set()
         for name, typ in d.params:
             refs.update(_expr_references({"op": "ident", "name": typ}, bound))
             bound.add(ir._name_key(name))
         for alias, ref, _ in d.let_aliases:
+            if isinstance(ref, str):
+                raw_ref = ref.strip()
+                if raw_ref in by_id and not ir._QUALIFIED_IDENT_RE.fullmatch(raw_ref) and ir._name_key(raw_ref) not in bound:
+                    refs.add(raw_ref)
             refs.update(_expr_references({"op": "ident", "name": ref}, bound))
             bound.add(ir._name_key(alias))
         if d.conclusion and d.conclusion.get("op") == "pair_compose":
             refs.update((d.conclusion["left"], d.conclusion["right"]))
         for name in (d.resolved_ref, d.obs_map_id, d.map_source, d.map_target):
             if name:
+                raw_name = name.strip()
+                if raw_name in by_id and not ir._QUALIFIED_IDENT_RE.fullmatch(raw_name):
+                    refs.add(raw_name)
                 refs.update(_expr_references(name, set()))
         for expr in (*d.premises, d.conclusion, d.allowed_expr, d.ir_slot_ext, d.revocable_proof, d.right_cancellative_proof):
             refs.update(_expr_references(expr, bound))
@@ -2102,12 +2179,21 @@ def resolve_surface(
     for d in module.declarations:
         allowed_strata = (ir.S1_STRATA if d.kind in {"sys", "law", "pair", "map"} else
                           {"S2", "S2@V"} if d.kind in {"claim", "run_monitor"} else
+                          (ir.S1_STRATA | {"S2", "S2@V"}) if d.kind == "policy" else
                           {"offer": {"S3"}, "reading": {"U"}}.get(d.kind, ir.VALID_STRATA))
         if d.stratum not in allowed_strata:
             raise SurfaceParseError(ir.COMPILE_ERR_STRATUM, f"Invalid stratum {d.stratum!r} on {d.kind}", span=d.span)
+        counter_certificate = d.kind == "law" and isinstance(d.ir_metadata.get("param_indep_cert"), Mapping)
+        if (_enforce_ir_metadata and d.stratum in ir.S1_STRATA | {"S2"}
+                and d.ir_metadata.get("target_stratum") == "S3" and not counter_certificate):
+            raise SurfaceParseError(ir.COMPILE_ERR_SMUGGLE, "Normative target requires a counter-certificate",
+                                    span=d.span, offending_token="target_stratum")
         inventory = d.ir_metadata.get("V_set")
         if "V_set" in d.ir_metadata:
             metadata_values = set(map(declared_ref, ir._commitments(inventory)))
+            if _enforce_ir_metadata and metadata_values and not counter_certificate and d.stratum in ir.S1_STRATA | {"S2"}:
+                code = ir.COMPILE_ERR_TAINT_DROP if d.stratum == "S2" else ir.COMPILE_ERR_SMUGGLE
+                raise SurfaceParseError(code, "Commitments conflict with the declared stratum", span=d.span)
             if d.stratum == "S2@V" and metadata_values != set(map(declared_ref, d.v_set)):
                 raise SurfaceParseError(ir.COMPILE_ERR_TAINT_DROP, "Metadata disagrees with commitment tag", span=d.span)
         commitments = (*d.v_set, *ir._str_tuple((d.ir_slot_ext or {}).get("taint_set")), *(v for _, _, vs in d.let_aliases for v in vs))
@@ -2125,7 +2211,7 @@ def resolve_surface(
                 offending_token="lean_anchors",
             )
 
-        # Transitive E-READ-IMPORT check (B6)
+        # Transitive E-READ-IMPORT & S1->non-S1 dependency checks (B5/B6)
         if d.kind in {"law", "claim", "pair", "sys", "map", "run_monitor", "policy"}:
             for imp in dependencies[d.id]:
                 target_d = by_id.get(imp)
@@ -2133,6 +2219,15 @@ def resolve_surface(
                     raise SurfaceParseError(
                         ir.COMPILE_ERR_READ_IMPORT,
                         f"Declaration {d.id!r} cannot import untrusted reading {imp!r}",
+                        span=d.span,
+                        channel="channel_1",
+                        offending_token=imp,
+                    )
+                if d.stratum in ir.S1_STRATA and target_d is not None and target_d.stratum not in ir.S1_STRATA:
+                    code = ir.COMPILE_ERR_SMUGGLE if target_d.stratum in {"S3", "S2@V"} else ir.COMPILE_ERR_STRATUM
+                    raise SurfaceParseError(
+                        code,
+                        f"[S1] declaration {d.id!r} cannot import [{target_d.stratum}] {target_d.kind} {imp!r}",
                         span=d.span,
                         channel="channel_1",
                         offending_token=imp,
@@ -2220,9 +2315,27 @@ def resolve_surface(
             _check_quantifier_shadowing(expr, seen_p, d.span)
 
         if d.stratum in ir.S1_STRATA:
+            if _enforce_ir_metadata:
+                for vo in d.ir_metadata.get("val_obj_decls") or ():
+                    if isinstance(vo, Mapping):
+                        vo_stratum = str(vo.get("stratum", "S1"))
+                        if vo_stratum not in ir.S1_STRATA:
+                            raise SurfaceParseError(
+                                ir.COMPILE_ERR_SMUGGLE if vo_stratum in {"S3", "S2@V"} else ir.COMPILE_ERR_STRATUM,
+                                f"Internal val_obj {vo.get('id', '?')!r} requires S1, got {vo_stratum!r}",
+                                span=d.span,
+                                offending_token=vo_stratum,
+                            )
+            metadata = dict(d.ir_metadata) if _enforce_ir_metadata else {}
+            metadata.pop("param_indep_cert", None)
+            if isinstance(metadata.get("flat_tables"), Mapping):
+                metadata["flat_tables"] = tuple(metadata["flat_tables"])
+            if d.kind == "map" and d.map_kind == "obs" and "mapping" in metadata:
+                metadata["mapping"] = ir._observation_map_symbols(metadata["mapping"])
             structural = (d.id, d.params, d.imports, d.let_aliases, d.resolved_ref, d.map_source,
                           d.map_target, d.obs_map_id, d.revocable_proof, d.right_cancellative_proof,
-                          d.ir_slot_ext, *d.premises, d.conclusion, d.allowed_expr)
+                          d.ir_slot_ext, metadata,
+                          *d.premises, d.conclusion, d.allowed_expr)
             forbidden = ir.check_s1_forbidden_tokens(ir._collect_expr_symbols(structural, (), include_keys=True))
             if forbidden:
                 name = min(forbidden)
@@ -2613,12 +2726,24 @@ def _fmt_expr(node: Mapping[str, Any], style: str) -> str:
         if node["conclusion"].get("op") in {"and", "or", "imp", "iff", "pre_imp"}:
             conc = f"({conc})"
         return f"{head}[{pres}] {turn} {conc}"
+    if op == "pred_at":
+        if "state" in node:
+            return f"{node['predicate']}({_fmt_expr(node['state'], style)})"
+        return str(node["predicate"])
     raise ValueError(f"Unsupported surface AST op: {op!r}")
 
 
 def _fmt_stratum_tag(stratum: str, v_set: Sequence[str]) -> str:
     if stratum == "S2@V":
-        return f"[S2@{','.join(v_set)}]"
+        parts = []
+        for name in v_set:
+            if ir._QUALIFIED_IDENT_RE.fullmatch(name):
+                parts.append(name)
+            elif "«" not in name and "»" not in name and "\r" not in name and "\n" not in name:
+                parts.append(f"«{name}»")
+            else:
+                raise ValueError("Commitments require printable identifiers")
+        return f"[S2@{','.join(parts)}]"
     return f"[{stratum}]"
 
 
@@ -2781,26 +2906,41 @@ def _lean_comment(text: str) -> str:
     return text.replace("\r", "\\r").replace("\n", "\\n")
 
 
-def _fmt_lean_expr(node: Mapping[str, Any]) -> str:
+def _fmt_lean_expr(node: Mapping[str, Any], default_scale: str | None = None) -> str:
+    scale = node.get("scale") or default_scale
+
+    def fmt(child):
+        return _fmt_lean_expr(child, default_scale=scale)
+
     op = str(node["op"])
     if op == "bool":
         return "_root_.True" if node["value"] else "_root_.False"
     if op == "ident":
         return str(node["name"])
     if op == "num":
-        return str(node["value"])
+        value = str(node["value"])
+        if scale == "exactRational":
+            numerator, slash, denominator = value.partition("/")
+            literal = f"({numerator} : Rat)"
+            return f"({literal} / {denominator})" if slash else literal
+        if scale == "realPeriphery":
+            return f"({value} : Real)"
+        return f"({value})" if "/" in value else value
     if op == "enum":
         return f'"{_escape_lean_string(node["tag"])}"'
     if op == "zero":
-        sc = node.get("scale")
-        return f"零[{sc}]" if sc else "0"
+        if scale == "exactRational":
+            return "(0 : Rat)"
+        if scale == "realPeriphery":
+            return "(0 : Real)"
+        return f"零[{scale}]" if scale else "0"
     if op == "field":
-        return f"({_fmt_lean_expr(node['target'])}).{node['field']}"
+        return f"({fmt(node['target'])}).{node['field']}"
     if op == "call":
-        args_s = " ".join(f"({_fmt_lean_expr(a)})" for a in node.get("args", ()))
+        args_s = " ".join(f"({fmt(a)})" for a in node.get("args", ()))
         return f"({node['name']} {args_s})" if args_s else str(node["name"])
     if op == "pair_compose":
-        allow_s = _fmt_lean_expr(node["allowed"])
+        allow_s = fmt(node["allowed"])
         return f"({node['left']} ⊗[{allow_s}] {node['right']})"
     if op == "domain_op":
         cop = str(node["canon_op"])
@@ -2829,20 +2969,20 @@ def _fmt_lean_expr(node: Mapping[str, Any]) -> str:
             return f"{head}[{idxs}]"
         arg_parts: list[str] = []
         for a in args:
-            s = _fmt_lean_expr(a)
+            s = fmt(a)
             if a.get("op") not in {"ident", "num", "enum", "field"}:
                 s = f"({s})"
             arg_parts.append(s)
         return f"{head}[{idxs}] " + " ".join(arg_parts)
     if op == "not":
-        inner = _fmt_lean_expr(node["arg"])
-        return f"¬({inner})"
+        inner = fmt(node["arg"])
+        return f"(¬({inner}))"
     if op in {"forall", "exists"}:
         sym = "∀" if op == "forall" else "∃"
         types = node.get("var_types", {})
         vs = " ".join(f"({v} : {_validate_lean_type_fragment(types[v])})" if v in types else str(v)
                       for v in node.get("vars", ()))
-        return f"({sym} {vs}, {_fmt_lean_expr(node['body'])})"
+        return f"({sym} {vs}, {fmt(node['body'])})"
     if op in {"add", "sub", "mul", "div", "le", "lt", "ge", "gt", "eq", "ne"}:
         sym_map = {
             "add": "+",
@@ -2857,15 +2997,22 @@ def _fmt_lean_expr(node: Mapping[str, Any]) -> str:
             "ne": "≠",
         }
         sym = sym_map[op]
-        if node.get("scale"):
-            sym = f"{sym}[{node['scale']}]"
-        return f"({_fmt_lean_expr(node['left'])} {sym} {_fmt_lean_expr(node['right'])})"
+        left, right = fmt(node["left"]), fmt(node["right"])
+        if scale and scale not in {"exactRational", "realPeriphery"}:
+            if op in {"le", "ge", "lt", "gt"}:
+                if op in {"ge", "gt"}:
+                    left, right = right, left
+                le = f"({left} ≤[{scale}] {right})"
+                return f"({le} ∧ ¬ ({right} ≤[{scale}] {left}))" if op in {"lt", "gt"} else le
+            if op == "add":
+                sym = f"+[{scale}]"
+        return f"({left} {sym} {right})"
     if op in {"and", "or", "imp", "iff"}:
         sym = {"and": "∧", "or": "∨", "imp": "→", "iff": "↔"}[op]
-        return f"({_fmt_lean_expr(node['left'])} {sym} {_fmt_lean_expr(node['right'])})"
+        return f"({fmt(node['left'])} {sym} {fmt(node['right'])})"
     if op == "pre_imp":
-        pres = "; ".join(_fmt_lean_expr(p) for p in node.get("premises", ()))
-        conc = _fmt_lean_expr(node["conclusion"])
+        pres = "; ".join(fmt(p) for p in node.get("premises", ()))
+        conc = fmt(node["conclusion"])
         return f"前[{pres}] ⊩ ({conc})"
     raise ValueError(f"Unsupported AST op for Lean printing: {op!r}")
 
@@ -2903,7 +3050,9 @@ def to_lean(
     resolved = resolve_surface(ast, mf)
     modules = {entry["module"] for rd in resolved["declarations"] for entry in rd["manifest_bindings"]}
     needs_periphery = target_a.PERIPHERY_LIBRARY in modules or any(
-        d.stratum == "S1/Std3" or d.scale_sort == "realPeriphery" for d in ast.declarations
+        d.stratum == "S1/Std3" or d.scale_sort == "realPeriphery" or
+        any(node.get("scale") == "realPeriphery" for expr in (*d.premises, d.conclusion, d.allowed_expr)
+            for node in _walk_expr(expr)) for d in ast.declarations
     )
     needs_way = target_a.WAY_LIBRARY in modules
 
@@ -2943,7 +3092,7 @@ def to_lean(
         elif d.kind == "pair":
             if d.conclusion and d.conclusion.get("op") == "pair_compose":
                 pc = d.conclusion
-                allow_s = _fmt_lean_expr(pc["allowed"])
+                allow_s = _fmt_lean_expr(pc["allowed"], default_scale=d.scale_sort)
                 scale_s = pc.get("scale") or d.scale_sort or "natOrderedScale"
                 hi_s = pc.get("interchange") or ("natOrderedScale_interchange" if scale_s == "natOrderedScale" else None)
                 if hi_s is None:
@@ -2979,9 +3128,9 @@ def to_lean(
                 full_type = f"∀ {binders}, {signature}" if binders else signature
                 lines.append(f"variable ({d.id} : {full_type})")
             else:
-                lines.append(f"def {d.id} {binder_pfx}: {signature} := {_with_lean_lets(_fmt_lean_expr(body), d)}")
+                lines.append(f"def {d.id} {binder_pfx}: {signature} := {_with_lean_lets(_fmt_lean_expr(body, default_scale=d.scale_sort), d)}")
             if policy_spec:
-                lines.append(f"def {d.id}_spec {binder_pfx}: Prop := {_with_lean_lets(_fmt_lean_expr(body), d)}")
+                lines.append(f"def {d.id}_spec {binder_pfx}: Prop := {_with_lean_lets(_fmt_lean_expr(body, default_scale=d.scale_sort), d)}")
         elif d.kind == "offer":
             txt = _escape_lean_string(d.normative_text or "")
             if use_dsl:
@@ -3001,6 +3150,7 @@ def to_lean(
             me = _resolve_shorthand_entry(rd, mf)
             if me is not None:
                 spec = target_a._manifest_entry_to_theorem_spec(me.to_dict())
+                target_a._check_theorem_stratum(d.stratum, spec)
                 signature, proof = target_a._theorem_signature_and_proof(spec)
                 signature, proof = target_a._wrap_commitments(rd["v_set"], signature, proof)
                 lines.append(f"theorem {d.id} : {signature} := {proof}")
@@ -3019,10 +3169,10 @@ def to_lean(
                 prop_s = target_a._emit_prop_ast_lean(expanded)
                 binder_pfx = " ".join(f"({name} : Prop)" for name in names) + " " if names else ""
             elif d.premises and d.conclusion is not None:
-                pres = " → ".join(f"({_fmt_lean_expr(p)})" for p in d.premises)
-                prop_s = f"{pres} → ({_fmt_lean_expr(d.conclusion)})"
+                pres = " → ".join(f"({_fmt_lean_expr(p, default_scale=d.scale_sort)})" for p in d.premises)
+                prop_s = f"{pres} → ({_fmt_lean_expr(d.conclusion, default_scale=d.scale_sort)})"
             elif d.conclusion is not None:
-                prop_s = _fmt_lean_expr(d.conclusion)
+                prop_s = _fmt_lean_expr(d.conclusion, default_scale=d.scale_sort)
             else:
                 raise SurfaceParseError(ir.COMPILE_ERR_MISSING_PREMISE, f"Missing proposition for {d.id}", span=d.span)
             if not is_prop:
@@ -3035,6 +3185,8 @@ def to_lean(
             lines.append(f"def {d.id}_{suffix} {binder_pfx}: Prop := {prop_s}")
             if d.kind == "run_monitor" and d.horizon_T is not None:
                 lines.append(f"def {d.id}_horizon : Nat := {d.horizon_T}")
+    if any(re.search(r"\b(?:natOrderedScale|natEqScale)\b", line) for line in lines if not line.startswith("--")):
+        lines.insert(lines.index("open scoped Daoli.Target"), "open Becoming.Kernel.DissipativeOpen")
     return "\n".join(_lean_comment(line) if line.startswith("--") else line for line in lines).rstrip() + "\n"
 
 
@@ -3121,11 +3273,26 @@ def _surface_expr_to_ir(node: Mapping[str, Any] | None, bound=frozenset()) -> An
             "args": [child(a) for a in node.get("args", ())],
         }
     if op == "call":
+        call_name = node.get("name")
+        if call_name is None:
+            call_name = node.get("fn")
+        if call_name is None:
+            raise SurfaceParseError(ir.COMPILE_ERR_PRECEDENCE, "Call node requires 'name' or 'fn'")
         return {
             "op": "call",
-            "name": str(node["name"]),
+            "name": str(call_name),
             "args": [child(a) for a in node.get("args", ())],
         }
+    if op == "pred_at":
+        pred_name = node.get("predicate")
+        if pred_name is None:
+            pred_name = node.get("pred")
+        if pred_name is None:
+            raise SurfaceParseError(ir.COMPILE_ERR_PRECEDENCE, "pred_at node requires 'predicate' or 'pred'")
+        out_pred: dict[str, Any] = {"op": "pred_at", "predicate": str(pred_name)}
+        if "state" in node:
+            out_pred["state"] = child(node["state"])
+        return out_pred
     if op == "field":
         return {
             "op": "field",
@@ -3227,11 +3394,26 @@ def _ir_expr_to_surface(node: Any, bound=frozenset()) -> dict[str, Any] | None:
             "args": [child(a) for a in node.get("args", ())],
         }
     if op == "call":
+        call_name = node.get("name")
+        if call_name is None:
+            call_name = node.get("fn")
+        if call_name is None:
+            raise SurfaceParseError(ir.COMPILE_ERR_PRECEDENCE, "Call node requires 'name' or 'fn'")
         return {
             "op": "call",
-            "name": str(node["name"]),
+            "name": str(call_name),
             "args": [child(a) for a in node.get("args", ())],
         }
+    if op == "pred_at":
+        pred_name = node.get("predicate")
+        if pred_name is None:
+            pred_name = node.get("pred")
+        if pred_name is None:
+            raise SurfaceParseError(ir.COMPILE_ERR_PRECEDENCE, "pred_at node requires 'predicate' or 'pred'")
+        out_pred: dict[str, Any] = {"op": "pred_at", "predicate": str(pred_name)}
+        if "state" in node:
+            out_pred["state"] = child(node["state"])
+        return out_pred
     if op == "field":
         return {
             "op": "field",
@@ -3274,16 +3456,32 @@ def _legacy_aliases(rd: Mapping[str, Any]) -> dict[str, Any]:
     return result
 
 
-def _module_target(module, selected_id):
-    sources = [module.query or {}]
+_SELECTOR_GROUPS = (
+    ({"law", "claim"}, ("law_id", "claim_id", "target_claim_id")),
+    ({"run_monitor"}, ("monitor_id", "run_id")),
+    ({"pair"}, ("pair_id",)),
+    ({"sys"}, ("system_id", "sys_id")),
+)
+
+
+def _query_target(query, selected_id, kinds):
+    sources = [query or {}]
     sources.extend(sources[0].get(key, {}) for key in ("model", "problem"))
-    obligation = {source[key] for source in sources if isinstance(source, Mapping)
-                  for key in ("law_id", "claim_id", "target_claim_id") if key in source}
-    if selected_id is not None:
-        obligation.add(selected_id)
-    if len(obligation) > 1:
-        raise ValueError("Conflicting surface obligation selectors")
-    return next(iter(obligation), None)
+    # A system may supply context for a pair, monitor or law in the same query.
+    for group, keys in _SELECTOR_GROUPS:
+        if not group & kinds:
+            continue
+        names = {src[key] for src in sources if isinstance(src, Mapping) for key in keys if key in src}
+        if names:
+            if len(names) != 1 or selected_id is not None and selected_id not in names:
+                raise ValueError("Conflicting surface obligation selectors")
+            return names.pop()
+    return selected_id
+
+
+def _module_target(module, selected_id):
+    kinds = {d.kind for d in module.declarations if selected_id is None or d.id == selected_id}
+    return _query_target(module.query, selected_id, kinds)
 
 
 def ast_to_bundle(
@@ -3298,7 +3496,7 @@ def ast_to_bundle(
     if manifest is not None:
         from .target_a import _load_manifest_entries
         _load_manifest_entries(manifest=mf)
-    resolved = resolve_surface(ast, mf)
+    resolved = resolve_surface(ast, mf, _enforce_ir_metadata=False)
     primary = _select_target(resolved, _module_target(ast, selected_id), _LOWERABLE_TARGETS)
     ir_decls: list[dict[str, Any]] = []
     policies: list[dict[str, Any]] = []
@@ -3549,6 +3747,14 @@ def ast_to_bundle(
         metadata["manifest_entry"] = top_entry
         metadata["manifest_entry_id"] = top_entry["id"]
 
+    if ast.query is not None:
+        authored_query = dict(ast.query)
+        if selected_id is not None and primary:
+            selector = {"law": "law_id", "claim": "claim_id", "run_monitor": "monitor_id",
+                        "sys": "system_id", "pair": "pair_id"}[primary["kind"]]
+            authored_query[selector] = selected_id
+        query = authored_query
+
     target_id = primary["id"] if primary else None
     return {
         "case_id": f"SURFACE_{target_id or (ir_decls[0]['id'] if ir_decls else 'MODULE')}",
@@ -3556,7 +3762,7 @@ def ast_to_bundle(
         "title": "Surface AST lowered PRC bundle",
         "stage": stage,
         "declarations": ir_decls,
-        "query": dict(ast.query) if ast.query is not None else query,
+        "query": query,
         "metadata": metadata,
     }
 
@@ -3607,8 +3813,6 @@ def bundle_to_ast(bundle: Mapping[str, Any] | ir.PrcBundle) -> SurfaceModule:
         printable = all(ir._QUALIFIED_IDENT_RE.fullmatch(name) for name in v_set)
         if (stratum == "S2@V") != bool(v_set) or not printable or list(v_set) != sorted(set(v_set)):
             preserved["V_set"] = list(v_set)
-            if stratum == "S2@V" and not printable:
-                raise ValueError("Commitments require printable identifiers")
             v_set = v_set if stratum == "S2@V" else ()
         if kind in {"reading", "run_monitor", "offer"} and "conclusion" in item:
             preserved["conclusion"] = item["conclusion"]
@@ -3847,8 +4051,8 @@ def bundle_to_ast(bundle: Mapping[str, Any] | ir.PrcBundle) -> SurfaceModule:
                     premises=tuple(lift(p) for p in item.get("premises", ())),
                     conclusion=conc,
                     allowed_expr=None,
-                    reading_src_span=str(item.get("src_span", "")),
-                    reading_delta_premise=tuple(str(x) for x in item.get("delta_premise", ())),
+                    reading_src_span=str(item.get("src_span") or ""),
+                    reading_delta_premise=ir._str_tuple(item.get("delta_premise")),
                     reading_role=str(item.get("reading_role", "orthodox")),
                     normative_text=None,
                     lean_anchors_forbidden_attempt=tuple(item.get("lean_anchors", ())),
@@ -4187,20 +4391,6 @@ def build_manifest_bundle_from_surface(
     if entry is None:
         return {"verdict": "LOWERED_OK", "exit_code": 0,
                 "bundle_dict": base_bundle, "resolved": resolved}
-    _validate_backend_reasons(entry)
-    if stage == "refute" and "target_b" not in entry["supported_backends"]:
-        reason = entry.get("unsupported_backend_reasons", {}).get(
-            "target_b", ir.VERDICT_UNBOUNDED_DELEGATE
-        )
-        return {
-            "verdict": reason,
-            "exit_code": ir.verdict_exit_code(reason),
-            "manifest_entry": entry,
-            "noncomputable": entry["noncomputable"],
-            "supported_backends": entry["supported_backends"],
-            "resolved": resolved,
-        }
-
     is_periph = (
         entry["module"] == "CompilerTarget.Periphery"
         or entry["stratum"] == "S1/Std3"
@@ -4213,8 +4403,6 @@ def build_manifest_bundle_from_surface(
     if shorthand:
         if not law["params"]:
             law["params"] = {t["name"]: t["type"] for t in entry["telescope"]}
-        if target["kind"] == "law":
-            law["stratum"] = entry["stratum"]
     sys_id = "parameters"
     existing_system = next((d for d in declarations if d["id"] == base_bundle["query"].get("system_id")), None)
     if existing_system:
@@ -4232,6 +4420,22 @@ def build_manifest_bundle_from_surface(
     bundle_dict["query"]["system_id"] = sys_id
     bundle_dict["metadata"].update({"noncomputable": entry["noncomputable"], "zero_parser_edit": True})
     bundle_dict["title"] = f"Surface open-manifest obligation for {entry['wen_name']} ({entry['en_name']})"
+    _validate_backend_reasons(entry)
+    if stage == "refute" and "target_b" not in entry["supported_backends"]:
+        checked = ir.compile_check_bundle(ir.parse_prc_bundle(bundle_dict))
+        if not checked.ok:
+            return checked.to_dict()
+        reason = entry.get("unsupported_backend_reasons", {}).get(
+            "target_b", ir.VERDICT_UNBOUNDED_DELEGATE
+        )
+        return {
+            "verdict": reason,
+            "exit_code": ir.verdict_exit_code(reason),
+            "manifest_entry": entry,
+            "noncomputable": entry["noncomputable"],
+            "supported_backends": entry["supported_backends"],
+            "resolved": resolved,
+        }
     return {
         "verdict": "LOWERED_OK",
         "exit_code": 0,

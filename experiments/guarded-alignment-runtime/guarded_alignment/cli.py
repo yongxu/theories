@@ -88,6 +88,8 @@ def add_prc_commands(sub: argparse._SubParsersAction, *, builtin_run: bool = Fal
 def _select_subcase(data: Any, sub_id: str | None) -> dict[str, Any]:
     if not isinstance(data, dict):
         raise ValueError("Expected a PRC case object")
+    if data.get("stage") == "reading_lock" and sub_id in (None, data.get("sub_id", data.get("case_id"))):
+        return data
     cases = data.get("subcases")
     if cases is None:
         if sub_id and sub_id != data.get("sub_id", data.get("case_id")):
@@ -186,11 +188,14 @@ def _require_prc_typecheck(raw):
 
 
 def _resolve_cli_surface_target(command, resolved, sub_id):
+    from .prc_surface import _query_target
+
     declarations = resolved["declarations"]
     kinds = {"law", "claim", "pair"} if command in {"refute", "compile"} else {"run_monitor"}
     eligible = [d for d in declarations if d["kind"] in kinds]
     if command == "run" and not eligible:
         eligible = [d for d in declarations if d["kind"] in {"pair", "sys"}]
+    sub_id = _query_target(resolved.get("query"), sub_id, {d["kind"] for d in eligible})
     if sub_id is not None:
         for d in eligible:
             if d["id"] == sub_id:
@@ -391,13 +396,34 @@ def run_prc_command(args: argparse.Namespace, repo_root: Path = DEFAULT_REPO_ROO
                 if args.command == "refute" and target_decl is not None:
                     for entry in target_decl.get("manifest_bindings", ()):
                         if "target_b" not in entry.get("supported_backends", ()):
-                            report = {
-                                "verdict": prc_ir.VERDICT_UNBOUNDED_DELEGATE,
-                                "manifest_entry": entry,
-                                "noncomputable": entry.get("noncomputable", True),
-                                "supported_backends": entry.get("supported_backends", ()),
-                                "resolved": resolved,
-                            }
+                            if target_decl["kind"] in {"law", "claim"}:
+                                check_res = _call_surface_lowerer(
+                                    prc_surface.build_manifest_bundle_from_surface,
+                                    ast,
+                                    manifest,
+                                    "compile",
+                                    target_decl["id"],
+                                )
+                                base_dict = check_res["bundle_dict"]
+                            else:
+                                base_dict = _call_surface_lowerer(
+                                    prc_surface.ast_to_bundle,
+                                    ast,
+                                    manifest,
+                                    target_stage,
+                                    target_decl["id"],
+                                )
+                            checked = prc_ir.compile_check_bundle(prc_ir.parse_prc_bundle(base_dict))
+                            if not checked.ok:
+                                report = checked.to_dict()
+                            else:
+                                report = {
+                                    "verdict": prc_ir.VERDICT_UNBOUNDED_DELEGATE,
+                                    "manifest_entry": entry,
+                                    "noncomputable": entry.get("noncomputable", True),
+                                    "supported_backends": entry.get("supported_backends", ()),
+                                    "resolved": resolved,
+                                }
                             break
                 if report is None:
                     selected_id = target_decl["id"] if target_decl is not None else args.sub

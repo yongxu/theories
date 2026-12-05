@@ -316,10 +316,10 @@ class TestE2EA1Phase0AndWorktree(unittest.TestCase):
         lean_dir = find_lean_toolchain_dir(self.root)
         checks = (
             ("becoming/Becoming/Kernel/Modal.lean", "agree_refutes_closed_cert"),
-            ("constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean", "reflective_competing_clocks_iff"),
+            ("constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean", "reflective_competing_clocks_iff"),
             ("becoming/Becoming/Kernel/DissipativeOpen.lean", "cyclic_pair_dissipative_invariant"),
             ("becoming/Becoming/Kernel/DissipativeOpen.lean", "neutral_pair_invariant"),
-            ("operational-space/OperationalSpace/DonskerVaradhan.lean", "dv_gap_eq_kl"),
+            ("probability-core/ProbabilityCore/DonskerVaradhan.lean", "dv_gap_eq_kl"),
             ("seeing-the-way/SeeingTheWay/NonDualityAndWay.lean", "«跨种同道收敛»"),
             ("daoli-l2/DaoliNativeKernel.lean", "«同盲不可两全»"),
             ("daoli-l2/DaoliNativeKernel.lean", "«察转早于三限»"),
@@ -698,10 +698,16 @@ class TestE2EA1Phase0AndWorktree(unittest.TestCase):
         dag = json.loads(dag_path.read_text(encoding="utf-8"))
         roots = {entry["char"] for entry in dag["roots"]}
         derived = {entry["char"] for entry in dag["derived"]}
-        glue = set(dag["strict_glue"])
-        self.assertEqual(len(roots), 30)
-        self.assertEqual(len(derived), 203)
-        self.assertEqual(len(glue), 74)
+        if "lexical_substrate" in dag:
+            glue = {ch for text in dag["lexical_substrate"].values() for ch in text}
+            self.assertEqual(len(roots), 30)
+            self.assertEqual(len(derived), 223)
+            self.assertEqual(len(glue), 54)
+        else:
+            glue = set(dag["strict_glue"])
+            self.assertEqual(len(roots), 30)
+            self.assertEqual(len(derived), 203)
+            self.assertEqual(len(glue), 74)
         vocab_307 = roots | derived | glue
         self.assertEqual(len(vocab_307), 307)
 
@@ -744,10 +750,15 @@ class TestE2EA1Phase0AndWorktree(unittest.TestCase):
 
     def test_t2_f7_03_primer_sync_distinguishes_unregistered_surface_glyph(self) -> None:
         dag = json.loads((self.root / DAG_JSON_REL).read_text(encoding="utf-8"))
+        substrate = (
+            {ch for text in dag["lexical_substrate"].values() for ch in text}
+            if "lexical_substrate" in dag
+            else set(dag["strict_glue"])
+        )
         vocab_307 = (
             {e["char"] for e in dag["roots"]}
             | {e["char"] for e in dag["derived"]}
-            | set(dag["strict_glue"])
+            | substrate
         )
         unregistered = "玄"
         self.assertNotIn(unregistered, K_SURFACE)

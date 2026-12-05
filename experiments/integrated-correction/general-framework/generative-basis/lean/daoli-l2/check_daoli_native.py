@@ -66,7 +66,7 @@ STANDARD_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 STRATUM3_GLYPHS = frozenset({"生", "计", "愿"})
 FORBIDDEN_HIJACK_PREFIXES = ("Lean.", "Init.", "IO.", "Std.", "System.")
 FORBIDDEN_SOURCE_TOKENS_RE = re.compile(
-    r"\b(?:sorry|sorryAx|admit|axiom|unsafe|implemented_by|initialize|builtin_initialize|run_cmd)\b|#eval\b|#guard_msgs\b"
+    r"\b(?:sorry|sorryAx|admit|axiom|unsafe|implemented_by|initialize|builtin_initialize|run_cmd|run_elab|run_meta)\b|#eval\b|#guard_msgs\b"
 )
 MATCH_AUX_RE = re.compile(r"^(.+)\.match_\d+(?:_\d+)?$")
 CORE_PINNED_ABBREVS = (
@@ -1073,7 +1073,8 @@ def verify_single_file(
         return [f"Missing Lean source: {rel_path}"], None
 
     # Pre-check 1: Reject interpolated/raw strings and forbidden metaprogram/initializer/sorry/axiom tokens
-    src_txt = fp.read_text(encoding="utf-8")
+    raw_bytes = fp.read_bytes()
+    src_txt = raw_bytes.decode("utf-8")
     code_no_str, lex_errors = strip_lean_comments_and_strings(src_txt)
     if lex_errors:
         return [f"{rel_path}: {e}" for e in lex_errors], None
@@ -1095,7 +1096,7 @@ def verify_single_file(
         tmp_p = Path(tmp)
         src_copy = tmp_p / f"{mod_name}.lean"
         olean_p = tmp_p / f"{mod_name}.olean"
-        shutil.copyfile(fp, src_copy)
+        src_copy.write_bytes(raw_bytes)
 
         env = os.environ.copy()
         env["LEAN_PATH"] = f"{tmp_p}:{lake_lean_path}"
@@ -1332,7 +1333,7 @@ def verify_single_file(
             errors.append(f"{rel_path}: «{thm}» uses non-standard axioms {axs}")
 
     report = {
-        "sha256": sha256_file(fp),
+        "sha256": hashlib.sha256(raw_bytes).hexdigest(),
         "namespace": ns_prefix,
         "expected_axiom_profile": expected_profile,
         "theorem_count": len(expected_thms),

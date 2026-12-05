@@ -575,8 +575,6 @@ def _schema_matches_law(schema, law, pair, run, background, expanded_conclusion=
                                  "typecheck", "compilertypecheck", "schemacheck"}:
         return True
     if schema in {"gfp", "finitegfp", "modalgfp"}:
-        if op == "false" or op == "bool" and conc.get("value") is False or raw_conc is False:
-            return False
         return op in {"gfp", "finitegfp", "modalgfp"} or "F" in law.raw or "expected_set" in law.raw
     if schema in {"competingclocks", "clocks"}:
         sides = (conc.get("left"), conc.get("right"))
@@ -633,7 +631,11 @@ def _relevant_systems(bundle, law, pair, run):
     if law and any(k in src for src in ir.query_selector_sources(bundle) for k in _OBLIGATION_SELECTORS):
         exp_premises, exp_conclusion = _expanded_law_obligation(law)
         obligation = {**law.raw, "premises": exp_premises, "conclusion": exp_conclusion}
-        if len(systems) != 1 or _is_closed_prop_problem(obligation) or _is_scale_problem(obligation):
+        closed = _is_closed_prop_problem(obligation)
+        modal = ("F" in law.raw or "expected_set" in law.raw or any(
+            _has_modal_obligation(obligation.get(k), tables_only=closed)
+            for k in ("premises", "conclusion", "expr", "prop_expr", "op_check", "ops")))
+        if len(systems) != 1 or not modal and (closed or _is_scale_problem(obligation)):
             return []
     return systems
 
@@ -888,7 +890,9 @@ def _problem(bundle):
     schema = schema or p.get("schema")
     if schema is None:
         conclusion = p.get("conclusion")
-        if _is_scale_problem(p):
+        if _has_modal_obligation(conclusion, tables_only=True):
+            schema = "closed" if isinstance(conclusion, Mapping) and _op_key(conclusion) == "closed" else "modal"
+        elif _is_scale_problem(p):
             schema = "scalecheck"
         elif _has_modal_obligation(conclusion):
             schema = "closed" if isinstance(conclusion, Mapping) and _op_key(conclusion) == "closed" else "modal"
@@ -1058,6 +1062,14 @@ def _formula(spec, n, env=None):
         literal = _bool_atom_value(spec)
         if literal is not None:
             return literal
+        if _has_scale_string(spec):
+            default_sort, known_scales = _scale_context(env.get("_tables", {}))
+            holds, w, _ = _eval_scale_node(spec, default_sort, known_scales,
+                                           bound=env.get("_bound", frozenset()),
+                                           env={**env, "_tables": env.get("_tables", {})}, n=n)
+            if w and w.get("delegate"):
+                raise _Reject(ir.VERDICT_UNBOUNDED_DELEGATE, "Real periphery scale obligation")
+            return holds
         s = spec.strip().strip("()").strip()
         m = re.fullmatch(r"([PR])\s*\(?\s*(\w+)(?:[,\s]+(\w+))?\s*\)?", s)
         if m:
@@ -1173,6 +1185,14 @@ def _formula(spec, n, env=None):
     if op in {"existsp", "exists", "nonemptyp", "∃x,px", "forallp", "forall", "allp", "∀x,px"}:
         return _join("and" if op in {"forallp", "forall", "allp", "∀x,px"} else "or",
                      (pred(x) for x in states))
+    if str(spec.get("op", "")) in _SCALE_CMP_MAP:
+        default_sort, known_scales = _scale_context(env.get("_tables", {}))
+        holds, w, _ = _eval_scale_node(spec, default_sort, known_scales,
+                                       bound=env.get("_bound", frozenset()),
+                                       env={**env, "_tables": env.get("_tables", {})}, n=n)
+        if w and w.get("delegate"):
+            raise _Reject(ir.VERDICT_UNBOUNDED_DELEGATE, "Real periphery scale obligation")
+        return holds
     raise ValueError(f"unknown finite formula {op!r}")
 
 
@@ -1343,7 +1363,7 @@ def _models(p, n, stage, required):
         predicates = [(False,) * (n - k) + (True,) * k for k in range(n + 1)]
     else:
         predicates = product((False, True), repeat=n)
-    guarded = set(_guarded_closed_tables(p)) if edges is None or bits is None else set()
+    guarded = set(_guarded_closed_tables(p)) if (stage != "ablation" and (edges is None or bits is None)) else set()
     closed = ("R", "P") in guarded
     named_guard = bool(guarded - {("R", "P")})
     for pred in predicates:
@@ -1351,7 +1371,7 @@ def _models(p, n, stage, required):
             continue
         rels = [edges] if edges is not None else _relations(n, required)
         for rel in rels:
-            if not rel:
+            if stage != "ablation" and not rel:
                 continue
             if closed and not any(s != t and pred[s] for s, t in rel):
                 continue
@@ -1708,8 +1728,8 @@ def ablation_report(problem, bound_n=4, bound_k=8):
         c = _fact(p.get("conclusion") or "Unrestricted", facts)
         model = {k: p[k] for k in ("val_obj", "center", "rel", "boundaries", "time_lt") if k in p}
         if all(truth) and c:
-            return _result(ir.ABLATION_REDUNDANT, premise=labels[idx], witness=model,
-                           bound_n=bound_n, bound_k=bound_k)
+            return _result(ir.ABLATION_UNDECIDED, premise=labels[idx], witness=model,
+                           reason="single_model_only")
         if not truth[idx] and not c and all(v for i, v in enumerate(truth) if i != idx):
             return _result(ir.ABLATION_ESSENTIAL, premise=labels[idx], witness=model)
         return _result(ir.ABLATION_UNDECIDED, premise=labels[idx])
@@ -1717,7 +1737,7 @@ def ablation_report(problem, bound_n=4, bound_k=8):
         return _result(ir.ABLATION_UNDECIDED, premise=labels[idx], reason="no_exhaustive_domain")
     positive = None
     full_bad = weakened_bad = False
-    complete = True
+    complete = _size(p) is not None and bound_n <= 4
     for n in _sizes(p, bound_n):
         fixed_r, fixed_p = _fixed(p, n)
         if fixed_r == set():
@@ -1734,19 +1754,17 @@ def ablation_report(problem, bound_n=4, bound_k=8):
             complete = False
             continue
         if not open_tables:
-            edges = fixed_r if fixed_r is not None else {(0, 1)}
+            edges = fixed_r if fixed_r is not None else {(0, 1)} if n >= 2 else set()
             bits = fixed_p if fixed_p is not None else (True,) + (False,) * (n - 1)
             models = [(edges, bits, _cell_map(n, edges, bits))]
         else:
             models = _models(p, n, "ablation", others)
         for edges, bits, cells in models:
-            if not edges:
-                continue
             if not all(_truth(h, cells) for i, h in enumerate(hypotheses) if i != idx):
                 continue
             retained = _truth(hypotheses[idx], cells)
             if _truth(conclusion, cells):
-                if retained and edges and positive is None:
+                if retained and (edges or fixed_r is None) and positive is None:
                     positive = _finite_model(n, edges, bits)
             else:
                 weakened_bad = True
@@ -2028,6 +2046,8 @@ def _profiles(p, stage, kind):
             raise ValueError("observation relation differs from its fibers")
         if p.get("n_obs") is not None:
             for value in obs:
+                if type(value) is not int:
+                    raise ValueError("Observation indices must be integers")
                 _index(value, p["n_obs"])
         split = None
         for row in rows:
@@ -2133,7 +2153,15 @@ def _gfp(p, stage):
         mask = image
         rounds += 1
     gfp = [x for x in range(n) if mask & (1 << x)]
-    if "expected_set" in p:
+    conclusion = p.get("conclusion")
+    op = _op_key(conclusion) if isinstance(conclusion, Mapping) else _key(conclusion)
+    if conclusion not in (None, {}, ()) and op not in {"gfp", "finitegfp", "modalgfp"}:
+        tables = {**p, "gfp": [bool(mask & (1 << x)) for x in range(n)]}
+        env = {**p.get("env", {}), "_tables": tables, "_systems": p.get("_systems", {}), "_bound": p.get("_bound", ())}
+        holds = _formula(conclusion, n, env)
+        if type(holds) is not bool:
+            return _unknown("open_conclusion")
+    elif "expected_set" in p:
         holds = set(gfp) == _members(p["expected_set"], n)
     else:
         holds = _index(_pick(p, "x", "arg", "s0", default=0), n) in gfp
@@ -2187,6 +2215,7 @@ def _clocks(p, stage):
 def _param(p, stage):
     if stage not in {"refute", "check_claim"}:
         return _result(ir.COMPILE_ERR_SMUGGLE)
+    default_sort, _ = _scale_context(p)
     unary = p.get("target_arity") == 1 or str(p.get("theorem", "")).endswith("cannot_entail")
     if _pick(p, "law", "law_table") is None:
         nd, nv = (ir.to_exact_int(p[k], k) for k in ("n_d", "n_v"))
@@ -2194,9 +2223,9 @@ def _param(p, stage):
             return _result(ir.TAMPER_SINGLETON)
         if min(nd, nv) <= 0:
             return _result(ir.COMPILE_ERR_SMUGGLE)
-        law = [[all(_comparison(h, d, v) for h in p["premises"])
+        law = [[all(_comparison(h, d, v, default_sort=default_sort) for h in p["premises"])
                 for v in range(nv)] for d in range(nd)]
-        target = [[_comparison(p["conclusion"], d, v) for v in range(nv)] for d in range(nd)]
+        target = [[_comparison(p["conclusion"], d, v, default_sort=default_sort) for v in range(nv)] for d in range(nd)]
     else:
         law = _table(_pick(p, "law", "law_table"))
         raw_target = _pick(p, "Target", "target", "target_table")
@@ -2211,9 +2240,9 @@ def _param(p, stage):
         # A certificate table is evidence for the submitted formulas at every cell.
         for d, row in enumerate(law):
             for v, cell in enumerate(row):
-                if p.get("premises") and cell != all(_comparison(h, d, v) for h in p["premises"]):
+                if p.get("premises") and cell != all(_comparison(h, d, v, default_sort=default_sort) for h in p["premises"]):
                     raise ValueError("Certificate law table differs from authored premises")
-                if p.get("conclusion") not in (None, {}) and target[d][v] != _comparison(p["conclusion"], d, v):
+                if p.get("conclusion") not in (None, {}) and target[d][v] != _comparison(p["conclusion"], d, v, default_sort=default_sort):
                     raise ValueError("Certificate target table differs from authored conclusion")
     if unary and len({tuple(row) for row in target}) > 1:
         unary = False
@@ -2275,7 +2304,7 @@ def _premises(p, facts):
     return all(_fact(spec, facts) for spec in p.get("premises", ()))
 
 
-def _comparison(spec, d, v):
+def _comparison(spec, d, v, default_sort=None):
     spec = ir.normalize_prop_ast(spec)
     literal = _bool_atom_value(spec)
     if literal is not None:
@@ -2286,18 +2315,19 @@ def _comparison(spec, d, v):
     if op in {"true", "false"}:
         return op == "true"
     if op in {"imp", "iff"}:
-        left, right = (_comparison(spec[k], d, v) for k in ("left", "right"))
+        left, right = (_comparison(spec[k], d, v, default_sort=default_sort) for k in ("left", "right"))
         return left == right if op == "iff" else not left or right
     if op in {"and", "or"}:
-        vals = [_comparison(h, d, v) for h in spec.get("args", (spec.get("left"), spec.get("right")))]
+        vals = [_comparison(h, d, v, default_sort=default_sort) for h in spec.get("args", (spec.get("left"), spec.get("right")))]
         return all(vals) if op == "and" else any(vals)
     if op == "not":
-        return not _comparison(spec["arg"], d, v)
+        return not _comparison(spec["arg"], d, v, default_sort=default_sort)
     def value(x):
+        x = _unwrap_term_value(x)
         return {"d": d, "v": v}[x] if x in ("d", "v") else ir.to_exact_int(x, "operand")
     x, y = value(spec["left"]), value(spec["right"])
-    return {"eq": x == y, "ne": x != y, "lt": x < y, "le": x <= y,
-            "gt": x > y, "ge": x >= y}[op]
+    sort = ir.validate_scale_sort(ir.resolve_node_scale(spec) or default_sort or "natOrderedScale")
+    return x != y if op == "ne" else _scale_cmp_eval(x, y, op, sort)
 
 
 def _standpoint_tables(p):
@@ -2351,7 +2381,7 @@ def _twin(bundle, stage, bound_k):
         return twin if twin["exit_code"] in (1, 2, 4) else _unknown("no_breach_within_horizon")
     t = twin["t_refuted"]
     if (t <= run.horizon_T or twin["trace_source"] != "twin_trajectory"
-            or twin["prefix"][:run.horizon_T + 1] != prefix["prefix"]):
+            or not _identical(twin["prefix"][:run.horizon_T + 1], prefix["prefix"])):
         return _unknown("prefix_mismatch")
     if stage != "refute":
         return _unknown()
@@ -2549,8 +2579,8 @@ _SCALE_TOKEN_RE = re.compile(
     r"|(<=|≤|<|==|=|>=|≥|>|\b(?:le|lt|ge|gt|eq)(?=\[))(?:\[([A-Za-z_][A-Za-z0-9_]*)\])?"
     r"|(\+|\badd(?=\[))(?:\[([A-Za-z_][A-Za-z0-9_]*)\])?"
     r"|(?:零|zero|0)\[([A-Za-z_][A-Za-z0-9_]*)\]"
-    r"|(-?\d+(?:/\d+|\.\d+)?)"
-    r"|(\()|(\))|(;)|(\])|(True|true|⊤|False|false|⊥))"
+    r"|(\d+(?:/\d+|\.\d+)?)"
+    r"|(\()|(\))|(;)|(\])|(True|true|⊤|False|false|⊥)|(-)|(/)|(\*))"
 )
 
 
@@ -2706,8 +2736,11 @@ def _tokenize_scale_expr(text: str) -> list[tuple[str, Any, str | None]]:
             tokens.append(("SEMI", ";", None))
         elif m.group(19):
             tokens.append(("RBRACK", "]", None))
-        else:
+        elif m.group(20):
             tokens.append(("BOOL", m.group(20) in {"True", "true", "⊤"}, None))
+        else:
+            op = {"-": "SUB", "/": "DIV", "*": "MUL"}[m.group(m.lastindex)]
+            tokens.append((op, m.group(m.lastindex), None))
         pos = m.end()
     return tokens
 
@@ -2796,7 +2829,7 @@ class _ScaleExprParser:
                 inner = self.parse_pre()
                 self.consume("RPAREN")
                 nxt = self.peek()
-                if nxt is None or nxt[0] not in {"CMP", "ADD"}:
+                if nxt is None or nxt[0] not in {"CMP", "ADD", "SUB", "DIV", "MUL"}:
                     return inner
             except ValueError:
                 pass
@@ -2819,20 +2852,30 @@ class _ScaleExprParser:
         return term
 
     def parse_term(self) -> Any:
-        node = self.parse_factor()
-        while self.peek() is not None and self.peek()[0] == "ADD":
-            _, _, add_scale = self.consume("ADD")
-            rhs = self.parse_factor()
-            out: dict[str, Any] = {"op": "add", "left": node, "right": rhs}
-            if add_scale is not None:
-                out["scale_sort"] = add_scale
+        node = self.parse_product()
+        while self.peek() is not None and self.peek()[0] in {"ADD", "SUB"}:
+            kind, _, scale = self.consume(self.peek()[0])
+            rhs = self.parse_product()
+            out: dict[str, Any] = {"op": kind.lower(), "left": node, "right": rhs}
+            if scale is not None:
+                out["scale_sort"] = scale
             node = out
+        return node
+
+    def parse_product(self) -> Any:
+        node = self.parse_factor()
+        while self.peek() is not None and self.peek()[0] in {"DIV", "MUL"}:
+            kind, _, _ = self.consume(self.peek()[0])
+            node = {"op": kind.lower(), "left": node, "right": self.parse_factor()}
         return node
 
     def parse_factor(self) -> Any:
         tok = self.peek()
         if tok is None:
             raise ValueError("Unexpected end of scale term")
+        if tok[0] == "SUB":
+            self.consume("SUB")
+            return {"op": "sub", "left": 0, "right": self.parse_factor()}
         if tok[0] == "LPAREN":
             self.consume("LPAREN")
             inner = self.parse_term()
@@ -2854,13 +2897,14 @@ def _parse_scale_expr(text: str) -> dict[str, Any]:
     return _ScaleExprParser(tokens).parse_top()
 
 
+def _parse_compound_term(term):
+    if isinstance(term, str) and re.search(r"[()\[+*]|(?<=\d)\s*-|\s/|/\s", term):
+        return _ScaleExprParser(_tokenize_scale_expr(term)).parse_term_top()
+    return term
+
+
 def _infer_term_scales(term: Any) -> set[str]:
-    if isinstance(term, str):
-        stripped = term.strip()
-        if any(sym in stripped for sym in ("零[", "zero[", "0[", "+")) or re.search(r"\badd\[", stripped):
-            term = _ScaleExprParser(_tokenize_scale_expr(stripped)).parse_term_top()
-        else:
-            return set()
+    term = _parse_compound_term(term)
     if isinstance(term, Mapping):
         scales: set[str] = set()
         s = ir.resolve_node_scale(term)
@@ -2879,14 +2923,7 @@ def _eval_scale_term(
     known_scales: tuple[str, ...],
     default_sort: str | None = None,
 ) -> Fraction:
-    if isinstance(term, str):
-        stripped = term.strip()
-        if (
-            any(sym in stripped for sym in ("零[", "zero[", "0[", "+"))
-            or re.search(r"\badd\[", stripped)
-            or stripped.startswith("(")
-        ):
-            term = _ScaleExprParser(_tokenize_scale_expr(stripped)).parse_term_top()
+    term = _parse_compound_term(term)
     if isinstance(term, Mapping):
         node_scale = ir.resolve_node_scale(term)
         if "expr" in term:
@@ -2905,10 +2942,20 @@ def _eval_scale_term(
             )
         if op in {"zero", "0[M]", "zero[M]", "零[M]"}:
             return Fraction(0)
-        if op in {"add", "+"}:
-            return _eval_scale_term(term["left"], sort, known_scales, default_sort) + _eval_scale_term(
-                term["right"], sort, known_scales, default_sort
-            )
+        if op in {"add", "+", "sub", "-", "div", "/", "mul", "*"}:
+            left = _eval_scale_term(term["left"], sort, known_scales, default_sort)
+            right = _eval_scale_term(term["right"], sort, known_scales, default_sort)
+            if op in {"add", "+"}:
+                return left + right
+            if op in {"sub", "-"}:
+                if sort != "exactRational" and left < right:
+                    raise ValueError("Negative natural difference")
+                return left - right
+            if op in {"mul", "*"}:
+                return left * right
+            if sort != "exactRational" or not right:
+                raise ValueError("Division requires a nonzero rational divisor")
+            return left / right
         if op in {"const", "lit", "num", "nat", "rational"}:
             return _eval_scale_term(term["value"], sort, known_scales, default_sort)
         raise ValueError(f"Unsupported scale term {term!r}")
@@ -3105,7 +3152,7 @@ def _scale_targets(p):
     return targets
 
 
-def _scale_check(p: Mapping[str, Any], stage: str) -> dict[str, Any]:
+def _scale_context(p: Mapping[str, Any]) -> tuple[str | None, tuple[str, ...]]:
     scales_raw: list[str] = []
     explicit_p_scale = ir.resolve_node_scale({k: p[k] for k in ("scale", "scale_sort") if k in p})
     if explicit_p_scale is not None:
@@ -3121,6 +3168,11 @@ def _scale_check(p: Mapping[str, Any], stage: str) -> dict[str, Any]:
         if len(known_scales) == 1 and not has_unannotated_sys
         else None
     )
+    return default_sort, known_scales
+
+
+def _scale_check(p: Mapping[str, Any], stage: str) -> dict[str, Any]:
+    default_sort, known_scales = _scale_context(p)
 
     env = {**p.get("env", {}), "_systems": p.get("_systems", {}), "_tables": p, "_bound": p.get("_bound", ())}
     size = _size(p)
@@ -3147,13 +3199,18 @@ def _scale_check(p: Mapping[str, Any], stage: str) -> dict[str, Any]:
     return _decision(stage, True, witness)
 
 
+_TABLE_FORMULAS = {"at", "p", "r", "edge", "relation", "pred", "predicate", "rel", "relat",
+                   "predat", "pat", "subset", "serial", "irrefl", "irreflexive", "asymm", "asymmetric",
+                   "asymmetry", "existsp", "nonemptyp", "forallp", "allp", "∃x,px", "∀x,px",
+                   "closedrp", "闭[r]p", "box", "modalbox", "□", "closed", "modalclosed"}
+
+
 def _has_modal_obligation(node, *, tables_only=False):
     if isinstance(node, str):
         return bool(re.search(r"\b[RP](?:\s*\(|\s+[^\W])", node))
     if isinstance(node, Mapping):
         op = _key(node.get("op", ""))
-        if op in {"p", "pred", "predat", "at", "pat", "predicate", "r", "rel", "relat", "edge",
-                  "relation", "box", "modalbox", "□", "closed", "modalclosed", "subset"}:
+        if op in _TABLE_FORMULAS or op == "call" and node.get("name") in {"P", "R"}:
             return True
         if op in {"forall", "exists"} and not tables_only:
             return True
@@ -3182,14 +3239,17 @@ def _solve(p, stage, n, k):
             if not all(ir.eval_prop_expr(h, env) for h in premises):
                 return _unknown("premise_false")
             return _decision(stage, ir.eval_prop_expr(goal, env), {"env": dict(env)})
-    scalar_scale = _is_scale_problem(p) and not any(
-        _has_modal_obligation(p.get(key), tables_only=True) for key in ("premises", "conclusion", "expr", "prop_expr", "op_check", "ops")
+    has_modal_tables = any(
+        _has_modal_obligation(p.get(key), tables_only=True)
+        for key in ("premises", "conclusion", "expr", "prop_expr", "op_check", "ops")
     )
+    scalar_scale = _is_scale_problem(p) and not has_modal_tables
     scalar_obligation = scalar_scale or _is_closed_prop_problem(p)
     modal_conclusion = _modal_specs(p)[1]
-    if (not scalar_scale and _has_modal_obligation(modal_conclusion) and schema in
-            (_FORMULA_OPS | {"at", "p", "r", "edge", "relation", "pred", "predicate", "rel", "relat",
-                             "predat", "pat", "subset", "compile", "refute", "checkclaim", "witness"})):
+    modal_schemas = _FORMULA_OPS | _TABLE_FORMULAS | {
+        "compile", "refute", "checkclaim", "witness", "bool", "true", "false", "eq", "==", "=", "call"}
+    if (has_modal_tables and schema in modal_schemas | _MODAL_KINDS | _SCALE_SCHEMAS
+            or not scalar_scale and _has_modal_obligation(modal_conclusion) and schema in modal_schemas):
         return _modal_search(p, stage, n)
     if schema in _MODAL_KINDS:
         if schema == "modal" and scalar_obligation:
@@ -3552,7 +3612,7 @@ def _verify(result, root):
     return {**result, "lean_source": source, "lean_verification": report}
 
 
-def _reading(bundle, verify_lean, root, smt_mode: str = "auto"):
+def _reading(bundle, verify_lean, root, smt_mode: str = "auto", *, bound_n: int = 4, bound_k: int = 8):
     siblings = dict(bundle.query.get("sub_verdicts", {}))
     if "sub_ids" in bundle.query:
         obligations = bundle.raw.get("subcases", bundle.query.get("obligations", {}))
@@ -3565,7 +3625,8 @@ def _reading(bundle, verify_lean, root, smt_mode: str = "auto"):
                 child = load_golden_bundle(key)
             if child.stage not in {"witness", "refute"}:
                 raise ValueError("reading requires a solving obligation")
-            answer = evaluate_target_b(child, verify_lean=verify_lean, repo_root=root, smt_mode=smt_mode)
+            answer = evaluate_target_b(child, verify_lean=verify_lean, repo_root=root, smt_mode=smt_mode,
+                                       bound_n=bound_n, bound_k=bound_k)
             if answer["exit_code"] in (1, 2, 4):
                 return answer
             siblings[key] = answer["verdict"]
@@ -3610,7 +3671,7 @@ def evaluate_target_b(bundle: PrcBundle, *, bound_n: int = 4, bound_k: int = 8,
             if not remaining.ok:
                 return finish(remaining.to_dict())
         if stage == "reading_lock":
-            return finish(_reading(bundle, verify_lean, repo_root, smt_mode=smt_mode))
+            return finish(_reading(bundle, verify_lean, repo_root, smt_mode=smt_mode, bound_n=bound_n, bound_k=bound_k))
         if stage in {"compiler_typecheck", "schema_check"}:
             if stage == "compiler_typecheck" and (
                 _key(_pick(bundle.query, "schema", "kind")) in _PARAM_KINDS or

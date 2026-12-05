@@ -19,7 +19,7 @@ Valid inference, recognition, motivation, implementation and universal scope are
 <a id="覆盖范围--coverage"></a>
 ## Coverage
 
-The inventory contains **2,830 `.lean` paths and 2,450 distinct byte contents**, including 115 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
+The inventory contains **2,829 `.lean` paths and 2,449 distinct byte contents**, including 115 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
 
 | File role | Paths |
 |---|---:|
@@ -27,9 +27,9 @@ The inventory contains **2,830 `.lean` paths and 2,450 distinct byte contents**,
 | Development attempt | 1,150 |
 | Historical draft | 3 |
 | Imported archive | 23 |
-| Working source | 1,636 |
+| Working source | 1,635 |
 
-The working-source and audit entries contain **48,713 explicit theorem/lemma occurrences** and 74,099 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
+The working-source and audit entries contain **48,698 explicit theorem/lemma occurrences** and 74,076 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
 
 Hidden, ignored and untracked files are included; `.git`, `.lake`, `.build`, `node_modules`, `.venv`, `venv`, `__pycache__` and other sessions' worktrees (`.claude/worktrees`) are excluded, and directory symlinks are not followed. Archives and attempts remain in the JSON inventory without repeating them in the main table; saved copies in run, check, snapshot and history folders are neither read nor listed, each being bound by its own run's receipt, so a checker run leaves this catalogue unchanged. Working-source is a documentary role, not acceptance or verification status.
 
@@ -51,7 +51,7 @@ The scan lists explicit theorem, lemma, def, abbrev, structure, inductive, opaqu
 | [Abstraction, applicability and constitution](#group-abstraction) | 45 |
 | [Concern and shared activity](#group-concern) | 15 |
 | [Organizational formation through revisable evaluation](#group-shared) | 66 |
-| [Generative core and relational structure](#group-core) | 175 |
+| [Generative core and relational structure](#group-core) | 174 |
 | [Other formal studies](#group-other) | 77 |
 
 <a id="group-becoming-core"></a>
@@ -1637,7 +1637,6 @@ Conceptual entry: [GENERATIVE-CORE-LEAN](../history/GENERATIVE-CORE-LEAN.md) (ea
 | [IN1](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec/BecomingSpec/Revision/IN1.lean) · [Names](lean-declarations/core.md#module-19a55342722e) | 0 | 16 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
 | [Targets](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec/BecomingSpec/V1/Targets.lean) · [Names](lean-declarations/core.md#module-4de3829368f3) | 0 | 34 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
 | [Targets](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec/BecomingSpec/V2/Targets.lean) · [Names](lean-declarations/core.md#module-63f487b09b00) | 0 | 17 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
-| [AumannMutualKnowledge](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean) · [Names](lean-declarations/core.md#module-58c2bdcfe185) | 15 | 8 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · No direct module-documentation link found |
 | [HeadlineContracts](../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/HeadlineContracts.lean) · [Names](lean-declarations/core.md#module-dcca45f78005) | 0 | 0 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md) |
 | [HeadlineContracts](../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/HeadlineContracts.lean) · [Names](lean-declarations/core.md#module-fdeabe990248) | 0 | 0 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
 | [CognitiveAttractorsPhaseTransitions](../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean) · [Names](lean-declarations/core.md#module-22a062c95633) | 12 | 12 | [Theory](../AFFECTIVE-ATTRACTORS.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |

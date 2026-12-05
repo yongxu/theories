@@ -10,12 +10,16 @@ plus optional `DaoliDSL` (`use_dsl=True`) for surface macro elaboration.
 
 from __future__ import annotations
 
+import copy
+import hashlib
+import hmac
 import itertools
 import json
 import os
 import re
 import subprocess
 import tempfile
+import threading
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Collection, Mapping, Sequence
@@ -50,18 +54,18 @@ STANDARD_AXIOMS: frozenset[str] = frozenset(
 
 _FORBIDDEN_TARGET_A_CORE = re.compile(
     r"\b(?:sorry(?:Ax)?|axiom|propext|Classical\.choice|Quot\.sound|simp(?:a|_all)?|"
-    r"decide|native_decide|run_cmd|initialize|builtin_initialize|"
+    r"decide|native_decide|run_cmd|run_elab|run_meta|initialize|builtin_initialize|"
     r"Nat\.lt_of_sub_eq_succ|Lean\.ofReduceBool|unsafe|implemented_by|admit)\b|#eval\b"
 )
 
 _FORBIDDEN_TARGET_A_PERIPHERY = re.compile(
-    r"\b(?:sorry(?:Ax)?|axiom|decide|native_decide|run_cmd|initialize|builtin_initialize|"
+    r"\b(?:sorry(?:Ax)?|axiom|decide|native_decide|run_cmd|run_elab|run_meta|initialize|builtin_initialize|"
     r"Lean\.ofReduceBool|unsafe|implemented_by|admit)\b|#eval\b"
 )
 
 _FORBIDDEN_TARGET_A_SYNTAX = re.compile(
     r"(?:\b(?:local|scoped)\s+)?\b(?:notation3?|macro(?:_rules)?|syntax(?:_cat)?|"
-    r"declare_syntax_cat|elab(?:_rules)?|infix[lr]?|prefix|postfix|attribute)\b"
+    r"declare_syntax_cat|(?:command_|term_)?elab(?:_rules)?|infix[lr]?|prefix|postfix|attribute)\b"
     r"|\b(?:def|abbrev|opaque|structure|inductive|class|instance|theorem|lemma|axiom)\s+"
     r"(?:_root_\.)?(?:\b(?:False|True|Nat|Prop|Eq|And|Or|Not|Iff|Bool|Unit|Empty|Type|Sort)\b|"
     r"«(?:False|True|Nat|Prop|Eq|And|Or|Not|Iff|Bool|Unit|Empty|Type|Sort)»)"
@@ -742,6 +746,15 @@ def _find_target_decl(bundle: PrcBundle) -> LawDecl | ClaimDecl | PairDecl | Non
     return next(iter(pairs), None)
 
 
+def _check_theorem_stratum(stratum, spec):
+    entry = spec.manifest_entry or {}
+    if stratum == "S1/0ax" and (
+        spec.allowed_axioms or spec.target_lib == PERIPHERY_LIBRARY
+        or entry.get("stratum") == "S1/Std3" or entry.get("noncomputable")
+    ):
+        raise ir.PrcCompileError(ir.COMPILE_ERR_STRATUM, "The selected theorem exceeds the declared S1/0ax profile")
+
+
 def resolve_theorem_target(
     bundle: PrcBundle,
     decl: LawDecl | ClaimDecl | PairDecl | None = None,
@@ -822,6 +835,8 @@ def resolve_theorem_target(
             "resolved_theorem": str(q.get("theorem", "")),
         }
 
+    if isinstance(decl, (LawDecl, ClaimDecl)):
+        _check_theorem_stratum(decl.stratum, matched)
     return {
         "spec": matched,
         "target_lib": matched.target_lib,
@@ -993,7 +1008,7 @@ def _render_manifest_signature(entry: Mapping[str, Any]) -> tuple[str, str]:
         if (not text or any(x in text for x in ("#", "/-", "-/", "--"))
                 or _FORBIDDEN_TARGET_A_CORE.search(text)
                 or _FORBIDDEN_TARGET_A_SYNTAX.search(text)
-                or re.search(r"\b(?:import|namespace|section|end|set_option|command|example|theorem|lemma|def|abbrev|opaque|structure|inductive|class|instance)\b", text)):
+                or re.search(r"\b(?:import|namespace|section|end|set_option|command|example|theorem|lemma|def|abbrev|opaque|structure|inductive|class|instance|run_meta|run_elab)\b", text)):
             raise ValueError(f"Invalid manifest Lean fragment: {text!r}")
         return text
 
@@ -1970,6 +1985,132 @@ def _emit_theorem_obligation_lean(
 
 _DISALLOWED_DYNAMIC_PREFIXES: tuple[str, ...] = ("Lean", "Mathlib", "Init", "Std", "IO", "System")
 
+_TARGET_A_CACHE_LOCK = threading.Lock()
+_TARGET_A_CACHE: dict[str, dict[str, Any]] = {}
+_TARGET_A_CACHE_MAX = 2048
+
+
+def _target_a_cache_key(
+    binary: str,
+    lean_path: str,
+    thm_name: str,
+    expected_signature: str | None,
+    allowed_axioms: frozenset[str],
+    extra_allowed_imports: frozenset[str],
+    lean_source: str,
+) -> str:
+    binary_resolved, binary_mtime_ns, binary_size = lean_witness._binary_fingerprint(binary)
+    olean_fp = lean_witness._olean_fingerprint(lean_path)
+    payload = json.dumps(
+        [
+            "target_a_v1",
+            binary_resolved,
+            binary_mtime_ns,
+            binary_size,
+            lean_path,
+            olean_fp,
+            thm_name,
+            expected_signature,
+            sorted(allowed_axioms),
+            sorted(extra_allowed_imports),
+            lean_source,
+        ],
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _is_valid_target_a_cached_report(report: Any) -> bool:
+    if not isinstance(report, dict):
+        return False
+    required = {
+        "verified",
+        "verdict",
+        "exit_code",
+        "axioms",
+        "allowed_axioms",
+        "checked_signature",
+        "expected_signature",
+        "error",
+    }
+    if not required.issubset(report.keys()):
+        return False
+    return (
+        isinstance(report["verified"], bool)
+        and isinstance(report["verdict"], str)
+        and type(report["exit_code"]) is int
+        and isinstance(report["axioms"], list)
+        and all(isinstance(x, str) for x in report["axioms"])
+        and isinstance(report["allowed_axioms"], list)
+        and all(isinstance(x, str) for x in report["allowed_axioms"])
+        and isinstance(report["checked_signature"], str)
+        and isinstance(report["expected_signature"], str)
+        and (report["error"] is None or isinstance(report["error"], str))
+    )
+
+
+def _lookup_target_a_cache(cache_key: str, disk_path: Path) -> dict[str, Any] | None:
+    with _TARGET_A_CACHE_LOCK:
+        hit = _TARGET_A_CACHE.get(cache_key)
+        if hit is not None:
+            return copy.deepcopy(hit)
+    if disk_path.is_file():
+        auth_key = lean_witness._cache_hmac_key(disk_path.parent, create=False)
+        try:
+            payload = json.loads(disk_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError, TypeError):
+            payload = None
+        if (
+            auth_key is not None
+            and isinstance(payload, dict)
+            and payload.get("key") == cache_key
+            and isinstance(payload.get("mac"), str)
+            and _is_valid_target_a_cached_report(payload.get("report"))
+            and hmac.compare_digest(
+                payload["mac"],
+                lean_witness._cache_entry_mac(auth_key, cache_key, payload["report"]),
+            )
+        ):
+            cached = copy.deepcopy(payload["report"])
+            with _TARGET_A_CACHE_LOCK:
+                if len(_TARGET_A_CACHE) >= _TARGET_A_CACHE_MAX and cache_key not in _TARGET_A_CACHE:
+                    _TARGET_A_CACHE.pop(next(iter(_TARGET_A_CACHE)))
+                _TARGET_A_CACHE[cache_key] = copy.deepcopy(cached)
+            return cached
+    return None
+
+
+def _store_target_a_cache(cache_key: str, disk_path: Path, report: dict[str, Any]) -> None:
+    snapshot = copy.deepcopy(report)
+    with _TARGET_A_CACHE_LOCK:
+        if len(_TARGET_A_CACHE) >= _TARGET_A_CACHE_MAX and cache_key not in _TARGET_A_CACHE:
+            _TARGET_A_CACHE.pop(next(iter(_TARGET_A_CACHE)))
+        _TARGET_A_CACHE[cache_key] = snapshot
+    tmp_path = disk_path.with_name(f".{cache_key}.{os.getpid()}.{threading.get_ident()}.tmp")
+    try:
+        disk_path.parent.mkdir(parents=True, exist_ok=True)
+        auth_key = lean_witness._cache_hmac_key(disk_path.parent, create=True)
+        if auth_key is None:
+            return
+        mac = lean_witness._cache_entry_mac(auth_key, cache_key, snapshot)
+        tmp_path.write_text(
+            json.dumps(
+                {"key": cache_key, "report": snapshot, "mac": mac},
+                ensure_ascii=False,
+                separators=(",", ":"),
+                sort_keys=True,
+            ),
+            encoding="utf-8",
+        )
+        os.replace(tmp_path, disk_path)
+    except OSError:
+        try:
+            if tmp_path.exists():
+                tmp_path.unlink()
+        except OSError:
+            pass
+
 
 def verify_target_a_lean(
     lean_source: str,
@@ -2085,6 +2226,15 @@ def verify_target_a_lean(
         oracle_lines.append(f"#check @{oracle}")
     oracle_src = "\n".join(oracle_lines) + "\n"
 
+    cache_enabled = os.environ.get("DAOLI_LEAN_WITNESS_NO_CACHE") != "1"
+    cache_key: str | None = None
+    disk_path: Path | None = None
+
+    def _finish(result: dict[str, Any]) -> dict[str, Any]:
+        if cache_enabled and cache_key is not None and disk_path is not None:
+            _store_target_a_cache(cache_key, disk_path, result)
+        return result
+
     try:
         root = (
             Path(repo_root).resolve()
@@ -2092,22 +2242,33 @@ def verify_target_a_lean(
             else Path(__file__).resolve().parents[3]
         )
         binary, path = lean_witness._toolchain(root)
-        threads = lean_witness._lean_threads()
+        if cache_enabled:
+            cache_key = _target_a_cache_key(
+                binary,
+                path,
+                thm_name,
+                expected_signature,
+                allowed_axioms,
+                safe_extra,
+                lean_source,
+            )
+            disk_path = root / "tmp" / ".cache" / "prc-target-a" / f"{cache_key}.json"
+            cached = _lookup_target_a_cache(cache_key, disk_path)
+            if cached is not None:
+                return cached
         with tempfile.TemporaryDirectory() as td:
             td_path = Path(td)
             cand_file = td_path / "Candidate.lean"
             cand_olean = td_path / "Candidate.olean"
             cand_file.write_text(lean_source, encoding="utf-8")
-            env = {
-                **lean_witness.os.environ,
-                "LEAN_PATH": f"{td_path}:{path}",
-                "LEAN_NUM_THREADS": str(threads),
-            }
-            with lean_witness.lean_slot(timeout=effective_timeout):
+            env = {**lean_witness.os.environ, "LEAN_PATH": f"{td_path}:{path}"}
+            jobs = lean_witness._lean_jobs()
+            with lean_witness._lean_slot_context(root):
                 run1 = subprocess.run(
                     [
                         binary,
-                        f"-j{threads}",
+                        "-j",
+                        jobs,
                         "-DwarningAsError=true",
                         "--json",
                         "-R",
@@ -2129,13 +2290,13 @@ def verify_target_a_lean(
                 return _fail(run1.stderr or run1.stdout or "Unreadable candidate compiler output")
             if cand_errors or run1.returncode or run1.stderr.strip() or not cand_olean.is_file():
                 detail = "\n".join(f"Line {m['pos']['line']}: {m['data']}" for m in cand_errors)
-                return _fail(detail or run1.stderr or f"Lean exited with {run1.returncode}")
+                return _finish(_fail(detail or run1.stderr or f"Lean exited with {run1.returncode}"))
 
             oracle_file = td_path / "OracleCheck.lean"
             oracle_file.write_text(oracle_src, encoding="utf-8")
-            with lean_witness.lean_slot(timeout=effective_timeout):
+            with lean_witness._lean_slot_context(root):
                 run = subprocess.run(
-                    [binary, f"-j{threads}", "-DwarningAsError=true", "--json", oracle_file.name],
+                    [binary, "-j", jobs, "-DwarningAsError=true", "--json", oracle_file.name],
                     cwd=td,
                     env=env,
                     capture_output=True,
@@ -2173,20 +2334,22 @@ def verify_target_a_lean(
         ):
             verdict = "TYPE_ORACLE_MISMATCH"
         detail = "\n".join(f"Line {m['pos']['line']}: {m['data']}" for m in errors)
-        return _fail(detail or run.stderr or f"Lean exited with {run.returncode}", verdict)
+        return _finish(_fail(detail or run.stderr or f"Lean exited with {run.returncode}", verdict))
 
     if leak:
         disallowed = set(report["axioms"]) - set(allowed_axioms)
         if disallowed:
-            return _fail(
-                f"Disallowed axioms {sorted(disallowed)} in {receipt}",
-                "AXIOM_LEAK_DETECTED",
+            return _finish(
+                _fail(
+                    f"Disallowed axioms {sorted(disallowed)} in {receipt}",
+                    "AXIOM_LEAK_DETECTED",
+                )
             )
     elif receipt != f"'{thm_name}' does not depend on any axioms":
-        return _fail("Missing named compiler axiom receipt")
+        return _finish(_fail("Missing named compiler axiom receipt"))
 
     if not report["checked_signature"]:
-        return _fail("Missing named compiler signature receipt")
+        return _finish(_fail("Missing named compiler signature receipt"))
 
     if expected_signature is not None:
         wanted = infos.get(check_line + 3, "")
@@ -2194,10 +2357,10 @@ def verify_target_a_lean(
         if not oracle_match or report["checked_signature"] != " ".join(
             wanted[oracle_match.end() :].split()
         ):
-            return _fail("Checked type differs from the expected type", "TYPE_ORACLE_MISMATCH")
+            return _finish(_fail("Checked type differs from the expected type", "TYPE_ORACLE_MISMATCH"))
 
     report.update(verified=True, verdict=ir.VERDICT_PROVED, exit_code=0)
-    return report
+    return _finish(report)
 
 
 def _bundle_v_set(bundle: PrcBundle, checked: ir.CompileCheckResult) -> tuple[str, ...]:
@@ -2249,7 +2412,8 @@ def compile_target_a(
         if bundle.stage == "reading_lock":
             if not checked.ok:
                 return checked.to_dict()
-            return target_b._reading(bundle, verify_lean, repo_root, smt_mode=smt_mode)
+            bounds = {"bound_n": bound_n, "bound_k": bound_k} if "sub_ids" in bundle.query else {}
+            return target_b._reading(bundle, verify_lean, repo_root, smt_mode=smt_mode, **bounds)
         target_decl = _find_target_decl(bundle)
         _validate_query_obligation(bundle, target_decl)
         resolved = resolve_theorem_target(bundle, target_decl, manifest=manifest)

@@ -196,9 +196,15 @@ class TestCLIAndHygiene(unittest.TestCase):
         self.assertEqual(REGISTRATION_DIGEST, "3d62e4a25b3b0df182919bc4d7002d3254279c3d17d0c4f756dca248da1982fa")
         self.assertEqual(hashlib.sha256(canonical_bytes(manifest)).hexdigest(), REGISTRATION_DIGEST)
 
+        cgg_golden_path = PACKAGE_ROOT / "guarded_alignment" / "cgg_golden_v1.json"
+        cgg_ref_path = PACKAGE_ROOT / "guarded_alignment" / "cgg_reference.py"
+        # Exact counts for CGG v3.0 WASM Op 7 pragmatics / fiber wire keys (pinned to prevent any new hits).
+        cgg_wire_tok = "tsoc"[::-1]
         sealed_tokens = {
             protocol_path: Counter(word[::-1] for word in ("diap", "sdnuf", "tnemyap", "tnemyap", "tegdub", "gnidnuf")),
             manifest_path: Counter(word[::-1] for word in ("diap", "tegdub")),
+            cgg_golden_path: Counter({cgg_wire_tok: 7}),
+            cgg_ref_path: Counter({cgg_wire_tok: 31}),
         }
         word_re = re.compile(r"[A-Za-z]+")
         exclude_blind = os.environ.get("PRC_EXCLUDE_BLIND_DIRS") == "1"

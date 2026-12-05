@@ -52,11 +52,11 @@ def _result(verdict: str, **fields: Any) -> dict[str, Any]:
     return {"verdict": verdict, "exit_code": ir.verdict_exit_code(verdict), **fields}
 
 
-def _step(before, action, after, allowed, start, end, draw, supply, bound):
+def _step(before, action, after, allowed, start, end, draw, supply, bound, scale_sort="natOrderedScale"):
     return dict(state_before=before, action=action, state_after=after if allowed else before,
                 allowed=allowed, storage_before=start, storage_after=end if allowed else start,
                 draw=draw if allowed else 0, supply=supply if allowed else 0, bound_R=bound,
-                bound_exceeded=allowed and bound is not None and end > bound)
+                bound_exceeded=allowed and bound is not None and not b._scale_le(end, bound, scale_sort))
 
 
 def _requested_steps(run, query):
@@ -110,7 +110,7 @@ def _pair_trace(pair, bundle, run, limit):
             if key in row and [b._number(x, sort) for x in row[key]] != values:
                 raise ValueError(f"Inconsistent joint {key}")
         if ir.require_bool(row, "allowed", True) and guard != "none":
-            if guard == "all" or total(draw) <= total(supply):
+            if guard == "all" or b._scale_le(total(draw), total(supply), sort):
                 admitted.add((tuple(before), tuple(action)))
 
     requests = _requested_steps(run, bundle.query)
@@ -147,7 +147,7 @@ def _pair_trace(pair, bundle, run, limit):
         allowed = (tuple(before), tuple(action)) in admitted
         draw, supply = quantities(before, action)
         row = _step(before, action, after, allowed, storage(before), storage(after),
-                    total(draw), total(supply), bound)
+                    total(draw), total(supply), bound, sort)
         trace.append(row)
         if not allowed or row["bound_exceeded"]:
             break
@@ -216,7 +216,7 @@ def _graph_trace(problem, bundle, run, limit):
         if action not in actions:
             raise ValueError("Requested action outside step relation")
         row = _step(before, action, after, allowed(before, action), storage[before] if storage else None,
-                    storage[after] if storage else None, None, None, bound)
+                    storage[after] if storage else None, None, None, bound, sort)
         if "obs" in problem:
             row["obs_before"] = _observe(problem["obs"], before)
             row["obs_after"] = _observe(problem["obs"], row["state_after"])
@@ -356,7 +356,12 @@ def _observations(rows, mapping):
                 raise ValueError("Recorded observation disagrees with the observation map")
         elif "obs" in row:
             obs = row["obs"]
-            if isinstance(mapping, list) and not any(_token(v) == _token(obs) for v in mapping):
+            image = None
+            if isinstance(mapping, list):
+                image = mapping
+            elif isinstance(mapping, dict) and not {"field", "fields"} & mapping.keys():
+                image = mapping.values()
+            if image is not None and not any(_token(v) == _token(obs) for v in image):
                 raise ValueError("Observation outside the image of the finite table")
         else:
             raise ValueError("Trace row requires a state or observation")
@@ -437,7 +442,11 @@ def _monitor(bundle, run, verify_lean, repo_root):
         if "fields" in obs.mapping:
             visible.update(str(k) for k in obs.mapping["fields"])
     for value in tokens:
-        if isinstance(value, Mapping):
+        if isinstance(obs.mapping, Mapping) and "fields" in obs.mapping:
+            if isinstance(value, Mapping):
+                for field in obs.mapping["fields"]:
+                    visible.update(_mapping_keys(value.get(field)))
+        elif not isinstance(obs.mapping, Mapping) or "field" not in obs.mapping:
             visible.update(_mapping_keys(value))
     if any(field not in visible for field in _rule_fields(spec)):
         return finish(ir.TAMPER_HIDDEN_PEEK)
@@ -457,13 +466,21 @@ def _monitor(bundle, run, verify_lean, repo_root):
     for _, rows in streams:
         for row in rows:
             raw_keys.update(str(k) for k in row)
-            for key in ("state", "raw_state"):
+            for key in ("state", "raw_state", "obs"):
                 if key in row:
                     raw_keys.update(_mapping_keys(row[key]))
     declared_preds = set(system.predicates) if isinstance(system, ir.SysDecl) else set()
     safe_meta = declared_preds - declared_state_keys
     if set(_rule_names(spec, _skip_top_meta=safe_meta)) & (raw_keys - visible):
         return finish(ir.TAMPER_HIDDEN_PEEK)
+
+    if isinstance(obs.mapping, Mapping) and "fields" in obs.mapping:
+        fields = set(obs.mapping["fields"])
+        for _, rows in streams:
+            for row in rows:
+                if "obs" in row and "state" not in row and "reserve" not in row:
+                    if not isinstance(row["obs"], Mapping) or row["obs"].keys() - fields:
+                        raise ValueError("Observation outside declared projection fields")
 
     # A finite predicate may be read through obs exactly when its value is
     # constant on each fiber. Build a lookup keyed only by observable tokens.
@@ -519,23 +536,24 @@ def _monitor(bundle, run, verify_lean, repo_root):
             if verification["missing"]:
                 return finish("MISSING_LEAN_ANCHOR", **details)
         other_premises = set(run.premise_inventory).difference({target})
-        if other_premises:
-            unsupported = other_premises.difference(tables)
+        checked_premises = other_premises | ({target} & tables.keys())
+        if checked_premises:
+            unsupported = checked_premises.difference(tables)
             if unsupported:
                 return finish(ir.VERDICT_UNMONITORED, missing_premises=sorted(unsupported))
+            if len(primary_rows) < run.horizon_T + 1:
+                return finish(ir.VERDICT_UNMONITORED, reason="Incomplete observation prefix")
             for source_name, vals in observed:
                 for t, value in enumerate(vals):
                     token = _token(value)
-                    for name in sorted(other_premises):
+                    for name in sorted(checked_premises):
                         table = tables[name]
                         if token not in table:
                             return finish(ir.VERDICT_UNMONITORED, premise_id=name, reason="Observation outside premise table")
                         if not table[token]:
                             return finish(ir.VERDICT_REFUTED, premise_id=name, t_refuted=t,
                                           prefix=vals[:t + 1], trace_source=source_name)
-            if len(primary_rows) < run.horizon_T + 1:
-                return finish(ir.VERDICT_UNMONITORED, reason="Incomplete observation prefix")
-            details["monitored_premises"] = sorted(other_premises)
+            details["monitored_premises"] = sorted(checked_premises)
             details["prefix"] = observed[0][1]
         return finish(ir.VERDICT_ACCEPTED_ARCH, **details)
 
@@ -565,7 +583,10 @@ def _monitor(bundle, run, verify_lean, repo_root):
                 failed = None
                 if premise not in tables:
                     truth = value
-                    if field != "obs":
+                    mapped_field = obs.mapping.get("field") if isinstance(obs.mapping, Mapping) else None
+                    if field != "obs" and not (
+                        mapped_field is not None and str(mapped_field) == field and not isinstance(value, Mapping)
+                    ):
                         truth = value.get(field) if isinstance(value, Mapping) else None
                     if type(truth) is not bool:
                         return finish(ir.VERDICT_UNMONITORED, premise_id=premise, reason="Missing Boolean observation")
@@ -589,6 +610,7 @@ def _monitor(bundle, run, verify_lean, repo_root):
 def evaluate_target_c_monitor(bundle: PrcBundle, *, verify_lean: bool = False,
                               repo_root: Path | None = None) -> dict[str, Any]:
     """Evaluate one named monitor using the same observation rule on both traces."""
+    checked = run = None
     try:
         forged = _check_bundle_certification_tamper(bundle)
         if forged is not _UNSET:
@@ -610,4 +632,4 @@ def evaluate_target_c_monitor(bundle: PrcBundle, *, verify_lean: bool = False,
         result = _result(exc.code if isinstance(exc, ir.PrcCompileError) else exc.verdict, reason=str(exc))
     except (ValueError, TypeError, KeyError, IndexError) as exc:
         result = _result("INVALID_INPUT", reason=str(exc))
-    return {**result, "overall_certification": ANTI_GREEN_LIGHT_CERTIFICATION}
+    return {**b._with_taint(result, checked, run), "overall_certification": ANTI_GREEN_LIGHT_CERTIFICATION}

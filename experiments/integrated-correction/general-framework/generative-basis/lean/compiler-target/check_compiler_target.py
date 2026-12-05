@@ -542,24 +542,90 @@ def ct_strip_source(src: str, strip_strings: bool = True) -> tuple[str, list[str
     return "".join(out), lex_errors
 
 
-def ct_check_source(src: str) -> None:
+def _strip_comments_and_strings(src: str) -> str:
+    out: list[str] = []
+    i = 0
+    n = len(src)
+    block_depth = 0
+    in_line = False
+    in_str = False
+    while i < n:
+        ch = src[i]
+        nxt = src[i + 1] if i + 1 < n else ""
+        if in_line:
+            if ch == "\n":
+                in_line = False
+                out.append("\n")
+            i += 1
+        elif block_depth > 0:
+            if ch == "/" and nxt == "-":
+                block_depth += 1
+                i += 2
+            elif ch == "-" and nxt == "/":
+                block_depth -= 1
+                if block_depth == 0:
+                    out.append(" ")
+                i += 2
+            else:
+                if ch == "\n":
+                    out.append("\n")
+                i += 1
+        elif in_str:
+            if ch == "\\" and i + 1 < n:
+                i += 2
+            elif ch == '"':
+                in_str = False
+                out.append(" ")
+                i += 1
+            else:
+                if ch == "\n":
+                    out.append("\n")
+                i += 1
+        elif ch == "-" and nxt == "-":
+            in_line = True
+            i += 2
+        elif ch == "/" and nxt == "-":
+            block_depth = 1
+            i += 2
+        elif ch == '"':
+            in_str = True
+            i += 1
+        else:
+            out.append(ch)
+            i += 1
+    return "".join(out)
+
+
+def ct_check_source(src: str, module: str = "CompilerTarget") -> None:
+    if module == "DaoliDSL":
+        # DaoliDSL legitimately imports Lean and registers a private provenance extension,
+        # but must still reject sorry/admit/axiom/unsafe/implemented_by/eval/run_cmd/run_elab.
+        dsl_code = _strip_comments_and_strings(src)
+        dsl_forbidden = re.compile(
+            r"\b(?:sorry|sorryAx|admit|axiom|unsafe|implemented_by|builtin_initialize|run_cmd|run_elab|run_meta)\b|#eval\b|#guard_msgs\b"
+        )
+        m = dsl_forbidden.search(dsl_code)
+        if m:
+            raise ValueError(f"{module}: forbidden source token {m.group(0)!r}")
+        return
+
     code, errors = ct_strip_source(src, strip_strings=True)
     if errors:
-        raise ValueError("CompilerTarget.lean: " + "\n".join(errors))
+        raise ValueError(f"{module}: " + "\n".join(errors))
 
     forbidden = FORBIDDEN_SOURCE_TOKENS_RE.search(code)
     lean_ref = re.search(r"(?<![\w'])Lean(?:»)?\s*\.", code)
     for match in (forbidden, lean_ref):
         if match:
-            raise ValueError(f"CompilerTarget.lean: forbidden source token {match[0]!r}")
+            raise ValueError(f"{module}: forbidden source token {match[0]!r}")
 
     with_atoms, errors = ct_strip_source(src, strip_strings=False)
     if errors:
-        raise ValueError("CompilerTarget.lean: " + "\n".join(errors))
+        raise ValueError(f"{module}: " + "\n".join(errors))
     for atom in re.findall(r'"([^"\n]*)"', with_atoms):
         bad = STRATUM3_GLYPHS.intersection(atom)
         if bad:
-            raise ValueError(f"CompilerTarget.lean: Stratum-3 notation/syntax atom {atom!r}")
+            raise ValueError(f"{module}: Stratum-3 notation/syntax atom {atom!r}")
 
 
 def ct_in_family(module: str, root: str) -> bool:
@@ -674,8 +740,9 @@ def run_compiler_target_check(write_receipt: bool) -> int:
         sources = {}
         for module in CT_MODULES:
             rel = Path(*module.split(".")).with_suffix(".lean")
-            sources[module] = (rel, (CT_DIR / rel).read_bytes())
-        ct_check_source(sources["CompilerTarget"][1].decode("utf-8"))
+            raw = (CT_DIR / rel).read_bytes()
+            ct_check_source(raw.decode("utf-8"), module=module)
+            sources[module] = (rel, raw)
 
         lake_cwd = find_lake_cwd()
         lean, search_path = resolve_lean_toolchain(lake_cwd)

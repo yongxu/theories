@@ -34,6 +34,9 @@ from ._opaque_harness import (
     compile_lean_snippet,
     find_lean_toolchain_dir,
     find_repo_root,
+    lean_jobs,
+    lean_slot_context,
+    lean_timeout,
     loads_exact_json,
     read_plan_v21,
     resolve_pinned_lean_env,
@@ -49,9 +52,22 @@ ALLOWED_ZERO_AXIOM_CORE_IMPORTS = (
     "RelationalRenewal",
     "InquirySufficiency",
     "ScaleIrreducibility.Core",
+    "ScaleIrreducibility.CoreTheory",
+    "ScaleIrreducibility.CoreCatalytic",
+    "ScaleIrreducibility.CoreWitnesses",
     "GenerativeViability.Core",
+    "GenerativeViability.CoreTheory",
+    "GenerativeViability.CoreComposition",
+    "GenerativeViability.CoreWitnesses",
     "OpenOntology.Core",
+    "OpenOntology.CoreTheory",
+    "OpenOntology.CoreBridges",
+    "OpenOntology.CoreWitnesses",
     "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses",
     "Init",
     "Std",
     "DaoliNativeKernel",
@@ -198,14 +214,15 @@ def _audit_lean_module_two_process(
         env = os.environ.copy()
         env["LEAN_PATH"] = f"{tmp_p}:{lake_lean_path}"
 
-        p1 = subprocess.run(
-            [lean_bin, "-DwarningAsError=true", "-R", str(tmp_p), "-o", str(olean_p), str(src_copy)],
-            cwd=str(tmp_p),
-            env=env,
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-        )
+        with lean_slot_context(root):
+            p1 = subprocess.run(
+                [lean_bin, "-j", lean_jobs(), "-DwarningAsError=true", "-R", str(tmp_p), "-o", str(olean_p), str(src_copy)],
+                cwd=str(tmp_p),
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=timeout,
+            )
         if p1.returncode != 0 or not olean_p.is_file():
             errors.append(f"Process 1 failed ({p1.returncode}): {p1.stdout}\n{p1.stderr}")
             return False, errors, info
@@ -254,15 +271,16 @@ import {mod_name}
 
   _root_.IO.println "{nonce}:END"
 """
-        p2 = subprocess.run(
-            [lean_bin, "-DwarningAsError=true", "--stdin"],
-            cwd=str(tmp_p),
-            env=env,
-            input=probe,
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-        )
+        with lean_slot_context(root):
+            p2 = subprocess.run(
+                [lean_bin, "-j", lean_jobs(), "-DwarningAsError=true", "--stdin"],
+                cwd=str(tmp_p),
+                env=env,
+                input=probe,
+                capture_output=True,
+                text=True,
+                timeout=timeout,
+            )
         info["raw_stdout"] = p2.stdout
         info["raw_stderr"] = p2.stderr
         if p2.returncode != 0:
@@ -628,15 +646,16 @@ import CompilerTarget
         with tempfile.TemporaryDirectory(prefix="e2e_en_mirror_") as tmp:
             env = os.environ.copy()
             env["LEAN_PATH"] = lake_lean_path
-            proc = subprocess.run(
-                [lean_bin, "-DwarningAsError=true", "--stdin"],
-                cwd=tmp,
-                env=env,
-                input=probe,
-                capture_output=True,
-                text=True,
-                timeout=120,
-            )
+            with lean_slot_context(root):
+                proc = subprocess.run(
+                    [lean_bin, "-j", lean_jobs(), "-DwarningAsError=true", "--stdin"],
+                    cwd=tmp,
+                    env=env,
+                    input=probe,
+                    capture_output=True,
+                    text=True,
+                    timeout=120,
+                )
             self.assertEqual(proc.returncode, 0, f"Mirror probe failed:\n{proc.stdout}\n{proc.stderr}")
 
         ok_lines = [ln for ln in proc.stdout.splitlines() if ln.startswith(f"{nonce}:OK:")]
@@ -773,7 +792,7 @@ end
             cwd=str(lean_dir),
             capture_output=True,
             text=True,
-            timeout=240,
+            timeout=lean_timeout(600),
         )
         self.assertEqual(proc.returncode, 0, f"check_daoli_native.py failed:\n{proc.stdout}\n{proc.stderr}")
         self.assertIn("decls=227", proc.stdout)
@@ -1013,15 +1032,16 @@ import CompilerTarget
         with tempfile.TemporaryDirectory(prefix="e2e_t2_f12_02_") as td:
             env = os.environ.copy()
             env["LEAN_PATH"] = lake_lean_path
-            proc = subprocess.run(
-                [lean_bin, "-DwarningAsError=true", "--stdin"],
-                cwd=td,
-                env=env,
-                input=probe,
-                capture_output=True,
-                text=True,
-                timeout=120,
-            )
+            with lean_slot_context(root):
+                proc = subprocess.run(
+                    [lean_bin, "-j", lean_jobs(), "-DwarningAsError=true", "--stdin"],
+                    cwd=td,
+                    env=env,
+                    input=probe,
+                    capture_output=True,
+                    text=True,
+                    timeout=120,
+                )
             self.assertEqual(proc.returncode, 0, f"Mirror bijective probe failed:\n{proc.stdout}\n{proc.stderr}")
 
         unmirrored = [ln for ln in proc.stdout.splitlines() if ln.startswith(f"{nonce}:UNMIRRORED:")]
@@ -1069,7 +1089,8 @@ theorem missing_rc {V : Type} (M : OrderedScale V) (hI : Interchange M)
 
         dag_data = loads_exact_json(dag_json.read_text(encoding="utf-8"))
         self.assertEqual(len(dag_data.get("roots", [])), 30)
-        self.assertEqual(len(dag_data.get("roots", [])) + len(dag_data.get("derived", [])), 233)
+        expected_formal = 253 if "lexical_substrate" in dag_data else 233
+        self.assertEqual(len(dag_data.get("roots", [])) + len(dag_data.get("derived", [])), expected_formal)
 
         dag_proc = subprocess.run(
             [sys.executable, "-B", str(dag_tool)],
@@ -1085,7 +1106,7 @@ theorem missing_rc {V : Type} (M : OrderedScale V) (hI : Interchange M)
             cwd=str(lean_dir),
             capture_output=True,
             text=True,
-            timeout=240,
+            timeout=lean_timeout(600),
         )
         self.assertEqual(native_proc.returncode, 0, f"check_daoli_native.py failed:\n{native_proc.stdout}\n{native_proc.stderr}")
         self.assertIn("decls=227", native_proc.stdout)

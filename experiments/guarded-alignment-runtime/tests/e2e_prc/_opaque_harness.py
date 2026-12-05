@@ -6,6 +6,8 @@ and zero `_BANNED_WORDS` tokens.
 
 from __future__ import annotations
 
+import contextlib
+import importlib.util
 import json
 import os
 import re
@@ -103,33 +105,81 @@ def resolve_pinned_lean_env(root: Path) -> tuple[str, str]:
     return pair
 
 
+def lean_jobs() -> str:
+    """Return thread count string for Lean invocations (default '1')."""
+    raw = os.environ.get("DAOLI_LEAN_WITNESS_JOBS", "1")
+    stripped = raw.strip() if isinstance(raw, str) else ""
+    return stripped or "1"
+
+
+def lean_slot_context(root: Path):
+    """Lazy-import check_becoming.lean_slot(), falling back to contextlib.nullcontext()."""
+    path = (
+        Path(root).resolve()
+        / LEAN_TOOLCHAIN_REL_DIR
+        / "becoming"
+        / "check_becoming.py"
+    )
+    if not path.is_file():
+        return contextlib.nullcontext()
+    mod_name = "_daoli_check_becoming"
+    mod = sys.modules.get(mod_name)
+    if mod is None or (
+        getattr(mod, "__file__", None) is not None
+        and Path(getattr(mod, "__file__")).resolve() != path
+    ):
+        spec = importlib.util.spec_from_file_location(mod_name, path)
+        if spec is None or spec.loader is None:
+            return contextlib.nullcontext()
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[mod_name] = mod
+        try:
+            spec.loader.exec_module(mod)
+        except Exception:
+            sys.modules.pop(mod_name, None)
+            return contextlib.nullcontext()
+    slot_fn = getattr(mod, "lean_slot", None)
+    if callable(slot_fn):
+        try:
+            return slot_fn()
+        except Exception:
+            return contextlib.nullcontext()
+    return contextlib.nullcontext()
+
+
+def lean_timeout(default: int) -> int:
+    """Return `max(default, PRC_LEAN_TIMEOUT)` when `PRC_LEAN_TIMEOUT` is a positive int."""
+    raw = os.environ.get("PRC_LEAN_TIMEOUT", "").strip()
+    if raw.isdigit():
+        val = int(raw)
+        if val > 0:
+            return max(default, val)
+    return default
+
+
 def compile_lean_snippet(
     root: Path,
     source: str,
     module_name: str = "E2ECheck",
-    timeout: int = 120,
+    timeout: int = 300,
 ) -> subprocess.CompletedProcess[str]:
     """Compile a Lean snippet in an isolated TemporaryDirectory with -DwarningAsError=true."""
     lean_bin, lean_path = resolve_pinned_lean_env(root)
     env = os.environ.copy()
     env["LEAN_PATH"] = lean_path
-    env["LEAN_NUM_THREADS"] = "1"
-    runtime_root = str(root / "experiments" / "guarded-alignment-runtime")
-    if runtime_root not in sys.path:
-        sys.path.append(runtime_root)
-    from guarded_alignment import lean_witness
+    effective_timeout = lean_timeout(timeout)
     with tempfile.TemporaryDirectory(prefix="e2e_lean_") as td:
         src_path = Path(td) / f"{module_name}.lean"
         src_path.write_text(source, encoding="utf-8")
-        with lean_witness.lean_slot(timeout=float(timeout)):
+        with lean_slot_context(root):
             return subprocess.run(
-                [lean_bin, "-j1", "-DwarningAsError=true", str(src_path)],
+                [lean_bin, "-j", lean_jobs(), "-DwarningAsError=true", str(src_path)],
                 cwd=td,
                 env=env,
                 capture_output=True,
                 text=True,
                 encoding="utf-8",
-                timeout=timeout,
+                timeout=effective_timeout,
             )
 
 
@@ -170,9 +220,82 @@ def loads_exact_json(raw_text: str) -> Any:
     )
 
 
+EVAL_LEAKAGE_TOKENS: tuple[str, ...] = (
+    "theories/becoming",
+    "CompilerTarget",
+    "AGENTS.md",
+    "ANSWER-KEY-AND-RUBRIC",
+    "PREMISE-REFUTATION-COMPILER-PLAN",
+)
+
+
 def scan_banned_words(text: str) -> list[str]:
     """Return lowercased `[A-Za-z]+` tokens appearing in `BANNED_WORDS`."""
     return [tok.lower() for tok in _WORD_RE.findall(text) if tok.lower() in BANNED_WORDS]
+
+
+def scan_eval_leakage_paths(text: str) -> list[str]:
+    """Return any repo/rubric leakage markers found inside verbatim LLM response text."""
+    lowered = text.lower()
+    return [tok for tok in EVAL_LEAKAGE_TOKENS if tok.lower() in lowered]
+
+
+def _collect_eval_run_texts(
+    node: Any,
+    *,
+    in_runs: bool,
+    in_verbatim: bool,
+    authored_parts: list[str],
+    verbatim_parts: list[str],
+) -> None:
+    if isinstance(node, dict):
+        for key, value in node.items():
+            authored_parts.append(str(key))
+            child_verbatim = in_verbatim or (
+                in_runs and key in {"reason", "answers", "raw_response"}
+            )
+            child_runs = in_runs or (key == "runs")
+            _collect_eval_run_texts(
+                value,
+                in_runs=child_runs,
+                in_verbatim=child_verbatim,
+                authored_parts=authored_parts,
+                verbatim_parts=verbatim_parts,
+            )
+    elif isinstance(node, list):
+        for item in node:
+            _collect_eval_run_texts(
+                item,
+                in_runs=in_runs,
+                in_verbatim=in_verbatim,
+                authored_parts=authored_parts,
+                verbatim_parts=verbatim_parts,
+            )
+    elif isinstance(node, str):
+        (verbatim_parts if in_verbatim else authored_parts).append(node)
+
+
+def scan_eval_artifact_hygiene(
+    path: Path,
+    text: str,
+    parsed: Any,
+) -> tuple[list[str], list[str]]:
+    """Return `(banned_hits, leakage_hits)` preserving verbatim blind-LLM responses in `blind_eval_runs.json`."""
+    if path.name == "blind_eval_runs.json" and isinstance(parsed, dict) and "runs" in parsed:
+        authored_parts: list[str] = []
+        verbatim_parts: list[str] = []
+        _collect_eval_run_texts(
+            parsed,
+            in_runs=False,
+            in_verbatim=False,
+            authored_parts=authored_parts,
+            verbatim_parts=verbatim_parts,
+        )
+        return (
+            scan_banned_words("\n".join(authored_parts)),
+            scan_eval_leakage_paths("\n".join(verbatim_parts)),
+        )
+    return scan_banned_words(text), []
 
 
 def read_plan_v21(root: Path) -> str:

@@ -305,9 +305,14 @@ class TestE2EA2TypedIRTaintAndReadingLock(unittest.TestCase):
         dag = loads_exact_json((self.root / DAG_JSON_REL).read_text(encoding="utf-8"))
         roots = {e["char"] for e in dag["roots"]}
         derived = {e["char"] for e in dag["derived"]}
-        glue = set(dag["strict_glue"])
-        vocab_307 = roots | derived | glue
-        self.assertEqual((len(roots), len(derived), len(glue), len(vocab_307)), (30, 203, 74, 307))
+        if "lexical_substrate" in dag:
+            glue = {ch for text in dag["lexical_substrate"].values() for ch in text}
+            vocab_307 = roots | derived | glue
+            self.assertEqual((len(roots), len(derived), len(glue), len(vocab_307)), (30, 223, 54, 307))
+        else:
+            glue = set(dag["strict_glue"])
+            vocab_307 = roots | derived | glue
+            self.assertEqual((len(roots), len(derived), len(glue), len(vocab_307)), (30, 203, 74, 307))
         self.assertEqual(K_SURFACE & vocab_307, frozenset({"耦", "律", "测", "愿", "读", "策"}))
         self.assertEqual(K_SURFACE - vocab_307, frozenset({"系", "映", "行", "监"}))
 

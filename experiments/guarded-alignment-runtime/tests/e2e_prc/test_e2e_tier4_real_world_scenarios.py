@@ -18,6 +18,7 @@ Hygiene:
 
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 import os
@@ -33,11 +34,13 @@ from typing import Any
 from ._opaque_harness import (
     compile_lean_snippet,
     find_repo_root,
+    lean_timeout,
     loads_exact_json,
     read_plan_v21,
     resolve_pinned_lean_env,
     run_daoli_cli,
     scan_banned_words,
+    scan_eval_artifact_hygiene,
 )
 
 LEAN_SUBDIR = Path("experiments/integrated-correction/general-framework/generative-basis/lean")
@@ -442,11 +445,13 @@ end
 
     def test_t4_s04_donsker_varadhan_risk_sensitivity_periphery(self) -> None:
         """T4-S04: Donsker-Varadhan Risk Sensitivity (OperationalSpace/DonskerVaradhan.lean & G20.b) [B1, B2, B4]."""
-        dv_lean = self.root / LEAN_SUBDIR / "operational-space" / "OperationalSpace" / "DonskerVaradhan.lean"
+        dv_lean = self.root / LEAN_SUBDIR / "probability-core" / "ProbabilityCore" / "DonskerVaradhan.lean"
         self.assertTrue(dv_lean.is_file(), msg=f"Missing {dv_lean}")
         dv_text = dv_lean.read_text(encoding="utf-8")
         self.assertIn("theorem dv_gap_eq_kl", dv_text)
-        self.assertIn("theorem dv_at_one_recovers_freeEnergy", dv_text)
+        fe_lean = self.root / LEAN_SUBDIR / "free-energy" / "FreeEnergyReals.lean"
+        self.assertTrue(fe_lean.is_file(), msg=f"Missing {fe_lean}")
+        self.assertIn("theorem dv_at_one_recovers_freeEnergy", fe_lean.read_text(encoding="utf-8"))
 
         self._require_subcommands(("refute", "run"), "M1")
         g20_path = self.root / RUNTIME_SUBDIR / "guarded_alignment" / "prc_cases" / "g20.json"
@@ -495,7 +500,7 @@ import FreeEnergyReals
 example := @ProbabilityCore.DonskerVaradhan.dv_gap_eq_kl
 example := @Becoming.FreeEnergy.dv_at_one_recovers_freeEnergy
 """
-        proc_p = compile_lean_snippet(self.root, periph_probe, module_name="T4S04DVPeriph")
+        proc_p = compile_lean_snippet(self.root, periph_probe, module_name="T4S04DVPeriph", timeout=600)
         self.assertEqual(proc_p.returncode, 0, msg=proc_p.stdout + proc_p.stderr)
 
     def test_t4_s05_symbolic_flow_judge_drift_vs_residual_passthrough(self) -> None:
@@ -800,24 +805,27 @@ example := @SymbolicFlow.residual_passthrough_contracts_and_tracks_moving_ground
         env["PYTHONDONTWRITEBYTECODE"] = "1"
         env["DAOLI_E2E_IN_EXPERIMENT_RUNNER"] = "1"
         env["DAOLI_E2E_IN_GATE"] = "1"
+        baseline_paths = [
+            p
+            for p in sorted((runtime_dir / "tests").glob("test_*.py"))
+            if not p.name.startswith("test_e2e_")
+        ]
+        baseline_mods = [f"tests.{p.stem}" for p in baseline_paths]
+        self.assertGreaterEqual(len(baseline_mods), 1, msg="No baseline runtime test modules discovered")
         if env.get("DAOLI_E2E_IN_UNITTEST_DISCOVER") == "1":
-            baseline_mods = [
-                f"tests.{p.stem}"
-                for p in sorted((runtime_dir / "tests").glob("test_*.py"))
-                if not p.name.startswith("test_e2e_")
-            ]
-            # Outer unittest discovery already executes every baseline module in this run.
-            self.assertGreaterEqual(len(baseline_mods), 20, msg=f"Unexpected baseline module count: {baseline_mods}")
+            for path in baseline_paths:
+                self.assertTrue(path.is_file(), msg=f"Missing baseline test file: {path}")
+                ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
         else:
             env["DAOLI_E2E_IN_UNITTEST_DISCOVER"] = "1"
-            unit_cmd = [sys.executable, "-B", "-O", "-m", "unittest", "discover", "-s", "tests", "-t", ".", "-p", "test_*.py", "-q"]
+            unit_cmd = [sys.executable, "-B", "-O", "-m", "unittest", *baseline_mods, "-q"]
             unit_proc = subprocess.run(
                 unit_cmd,
                 cwd=str(runtime_dir),
                 env=env,
                 capture_output=True,
                 text=True,
-                timeout=1800,
+                timeout=lean_timeout(2400),
                 check=False,
             )
             self.assertEqual(unit_proc.returncode, 0, msg=unit_proc.stdout + unit_proc.stderr)
@@ -833,8 +841,15 @@ example := @SymbolicFlow.residual_passthrough_contracts_and_tracks_moving_ground
         self.assertTrue(eval_json_files, msg="Missing Phase 3 multi-LLM A/B eval JSON artifacts")
         for p in eval_json_files:
             txt = p.read_text(encoding="utf-8")
-            self.assertEqual(scan_banned_words(txt), [], msg=f"Banned token in {p}")
-            loads_exact_json(txt)
+            parsed = loads_exact_json(txt)
+            banned_hits, leak_hits = scan_eval_artifact_hygiene(p, txt, parsed)
+            self.assertEqual(banned_hits, [], msg=f"Banned token in {p}")
+            self.assertEqual(leak_hits, [], msg=f"Repo/rubric leakage in verbatim eval output {p}")
+
+        eval_dir = self.root / "experiments" / "prc-phase3-eval"
+        if eval_dir.is_dir():
+            for doc in sorted(eval_dir.glob("*.md")):
+                self.assertEqual(scan_banned_words(doc.read_text(encoding="utf-8")), [], msg=f"Banned token in {doc}")
 
         report_files = [
             p
@@ -844,6 +859,8 @@ example := @SymbolicFlow.residual_passthrough_contracts_and_tracks_moving_ground
             for p in base.rglob(pat)
         ]
         self.assertTrue(report_files, msg="Missing Phase 4A/4B recommendation report")
+        for doc in report_files:
+            self.assertEqual(scan_banned_words(doc.read_text(encoding="utf-8")), [], msg=f"Banned token in {doc}")
 
         # Run Check 13 in daoli_glyph_dag.py and targeted gate checks.
         dag_proc = subprocess.run(

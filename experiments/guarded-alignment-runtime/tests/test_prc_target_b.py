@@ -1,5 +1,6 @@
 """Independent propositions, finite model replay, and premise ablation."""
 
+import os
 import subprocess
 import unittest
 from copy import deepcopy
@@ -503,7 +504,10 @@ class TestIteration4TargetBOffline(OfflineTargetBCase):
 
 class TestTargetB(unittest.TestCase):
     def verify_refutation(self, bundle, template, signature):
-        with patch.object(subprocess, "run", wraps=subprocess.run) as calls:
+        with (
+            patch.dict(os.environ, {"DAOLI_LEAN_WITNESS_NO_CACHE": "1"}),
+            patch.object(subprocess, "run", wraps=subprocess.run) as calls,
+        ):
             result = target_b.evaluate_target_b(bundle, verify_lean=True, smt_mode="off")
         self.assertEqual(result["verdict"], "REFUTED", result)
         self.assertEqual(result["template_kind"], template)

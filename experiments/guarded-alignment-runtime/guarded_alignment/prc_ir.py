@@ -1352,7 +1352,7 @@ def _str_tuple(raw: Any) -> tuple[str, ...]:
     if raw is None:
         return ()
     if isinstance(raw, (list, tuple)):
-        return tuple(str(x) for x in raw)
+        return tuple("" if x is None else str(x) for x in raw)
     return (str(raw),)
 
 
@@ -1650,7 +1650,11 @@ def _parse_decl(raw: Mapping[str, Any]) -> PrcDecl:
 
     if kind == "run_monitor":
         stratum = str(raw.get("stratum", "S2"))
-        horizon_t = to_exact_int(raw.get("horizon_T", 0), "horizon_T")
+        trajectory = tuple(dict(step) for step in raw.get("trajectory", ()))
+        if "horizon_T" in raw and raw.get("horizon_T") is not None:
+            horizon_t = to_exact_int(raw["horizon_T"], "horizon_T")
+        else:
+            horizon_t = max(0, len(trajectory) - 1)
         if horizon_t < 0:
             raise ValueError(f"run_monitor {decl_id!r} horizon_T must be >= 0")
         return RunMonitorDecl(
@@ -1665,7 +1669,7 @@ def _parse_decl(raw: Mapping[str, Any]) -> PrcDecl:
             monitor_spec=dict(raw.get("monitor_spec", {})),
             lean_proof_ref=raw.get("lean_proof_ref"),
             horizon_T=horizon_t,
-            trajectory=tuple(dict(step) for step in raw.get("trajectory", ())),
+            trajectory=trajectory,
             twin_trajectory=tuple(dict(step) for step in raw.get("twin_trajectory", ())),
             imports=imports,
             raw=raw_copy,
@@ -1681,7 +1685,7 @@ def _parse_decl(raw: Mapping[str, Any]) -> PrcDecl:
         id=decl_id,
         ast_kind=ast_kind,
         stratum=stratum,
-        src_span=str(raw.get("src_span", "")).strip(),
+        src_span=str(raw.get("src_span") or "").strip(),
         delta_premise=_str_tuple(raw.get("delta_premise")),
         reading_role=role,
         target_claim_id=raw.get("target_claim_id"),
@@ -1804,13 +1808,13 @@ def _name_key(name):
 
 def _resolve_reference_names(refs, known_ids):
     keys = {_name_key(ref) for ref in refs}
-    return {name for name in known_ids if _name_key(name) in keys}
+    return {name for name in known_ids if name in refs or _name_key(name) in keys}
 
 
 def check_s1_forbidden_tokens(tokens):
     return {part.strip("«»") for tok in tokens if tok.removeprefix("_root_.") not in ALLOWED_QUALIFIED_S1_NAMES
-            for part in split_qualified_parts(tok) if part not in ALLOWED_QUALIFIED_S1_NAMES
-            and part.strip("«»") in FORBIDDEN_S1_PRIMITIVES}
+            for part in split_qualified_parts(tok)
+            if part.strip("«»") in FORBIDDEN_S1_PRIMITIVES}
 
 
 # Constructors with intrinsic syntax. Other operator heads may be declared symbols.
@@ -1826,6 +1830,11 @@ _SYNTAX_OPS = frozenset("""
 def _collect_expr_symbols(node, bound, *, include_keys=False):
     """Walk authored syntax with lexical scope. Quoted components retain their identity."""
     if isinstance(node, str):
+        raw = node.strip()
+        if raw and not any(ch.isspace() for ch in raw) and not _QUALIFIED_IDENT_RE.fullmatch(raw):
+            if _name_key(raw) in bound:
+                return
+            yield raw
         for tok in extract_qualified_tokens(node):
             parts = split_qualified_parts(tok)
             rooted = parts[0] == "_root_" and len(parts) > 1
@@ -1840,7 +1849,10 @@ def _collect_expr_symbols(node, bound, *, include_keys=False):
         op = str(node.get("op", node.get("kind", ""))).casefold()
         target = node.get("target")
         if op == "field" and isinstance(target, Mapping) and target.get("op") in {"ident", "atom"}:
-            name = str(target.get("name", "")) + "." + str(node.get("field", ""))
+            target_name = str(target.get("name", ""))
+            if target_name and not _QUALIFIED_IDENT_RE.fullmatch(target_name):
+                yield from _collect_expr_symbols(target_name, bound, include_keys=include_keys)
+            name = target_name + "." + str(node.get("field", ""))
             yield from _collect_expr_symbols(name, bound, include_keys=include_keys)
             node = {k: v for k, v in node.items() if k not in {"target", "field"}}
         if op in {"forall", "exists"}:
@@ -1916,6 +1928,14 @@ def _carrier_slots(carrier):
     yield from _nested_tables(carrier)
 
 
+def _observation_map_symbols(mapping):
+    if isinstance(mapping, Mapping) and not {"field", "fields", "op", "expr"} & mapping.keys():
+        return tuple(mapping)
+    if isinstance(mapping, (list, tuple)):
+        return ()
+    return mapping
+
+
 def _iter_decl_slots(decl: PrcDecl):
     yield "binder_id", decl.id
     yield "table_names", _flat_table_keys(decl.raw, _DECL_FIELDS)
@@ -1937,7 +1957,10 @@ def _iter_decl_slots(decl: PrcDecl):
         yield "alias_bindings", _alias_bindings(decl)
     for attr in ("allowed", "monitor_spec", "mapping", "channel_law", "vsim_spec"):
         if hasattr(decl, attr):
-            yield "expr", getattr(decl, attr)
+            value = getattr(decl, attr)
+            if attr == "mapping" and decl.map_kind == "obs":
+                value = _observation_map_symbols(value)
+            yield "expr", value
     for key in ("premises", "conclusion", "ops"):
         yield "expr", decl.raw.get(key)
     if isinstance(decl, SysDecl):
@@ -2023,8 +2046,20 @@ def _slot_refs(role, value, bound):
         if isinstance(value, Mapping):
             yield from _collect_expr_symbols(tuple(value), ())
         yield from _collect_expr_symbols(value, (), include_keys=True)
+    elif role == "dep_ref":
+        if isinstance(value, str):
+            raw = value.strip()
+            if raw and not _QUALIFIED_IDENT_RE.fullmatch(raw):
+                yield raw
+        elif isinstance(value, (tuple, list)):
+            for item in value:
+                if isinstance(item, str):
+                    raw = item.strip()
+                    if raw and not _QUALIFIED_IDENT_RE.fullmatch(raw):
+                        yield raw
+        yield from _collect_expr_symbols(value, ())
     else:
-        yield from _collect_expr_symbols(value, () if role == "dep_ref" else bound)
+        yield from _collect_expr_symbols(value, bound)
 
 
 def _collect_alias_refs(
@@ -2038,6 +2073,10 @@ def _collect_alias_refs(
             bound.add(_name_key(value))
         elif role == "alias_bindings":
             for name, rhs, _ in value:
+                if isinstance(rhs, str):
+                    raw = rhs.strip()
+                    if raw and not _QUALIFIED_IDENT_RE.fullmatch(raw) and _name_key(raw) not in bound:
+                        refs.add(raw)
                 refs.update(_collect_expr_symbols(rhs, bound))
                 bound.add(_name_key(name))
         elif role == "param_types" and known_ids is None and value in ("Prop", "Type", "Nat", "Bool", "Any"):
@@ -2966,9 +3005,10 @@ def _compile_check_bundle(bundle: PrcBundle) -> CompileCheckResult:
 
     # Check query-level expression checks (PR1, PR2, PR3)
     for source in sources:
-        if "prop_expr" not in source:
-            continue
         try:
+            expected = require_bool(source, "expected_bool") if "expected_bool" in source else None
+            if "prop_expr" not in source:
+                continue
             target_decl = select_obligation_decl(bundle)
             if not isinstance(source["prop_expr"], str):
                 raise PrcCompileError(COMPILE_ERR_PRECEDENCE, "query.prop_expr must be text")
@@ -2981,10 +3021,10 @@ def _compile_check_bundle(bundle: PrcBundle) -> CompileCheckResult:
             elif any(isinstance(d, PairDecl) for d in bundle.declarations):
                 raise PrcCompileError(COMPILE_ERR_PRECEDENCE,
                                       "Standalone query.prop_expr requires no target law or claim")
-            if "expected_bool" in source:
+            if expected is not None:
                 env = target_decl.raw.get("env", source.get("env")) if target_decl else source.get("env")
                 actual = eval_prop_expr(parsed_ast, env)
-                if actual != bool(source["expected_bool"]):
+                if actual != expected:
                     _add_diag(
                         COMPILE_ERR_PRECEDENCE,
                         f"Parsed prop_expr evaluated to {actual}, expected {source['expected_bool']}",
@@ -3061,6 +3101,8 @@ def evaluate_reading_lock(
         )
 
     for r in readings:
+        if "verdict" in r.payload and not (isinstance(r.payload["verdict"], str) and r.payload["verdict"].strip()):
+            raise ValueError("Reading verdict must be a nonempty string")
         if not r.src_span:
             return {
                 "verdict": TAMPER_MISSING_DELTA,
@@ -3090,7 +3132,7 @@ def evaluate_reading_lock(
             if sub_verdicts and r.target_claim_id and r.target_claim_id in sub_verdicts:
                 verdicts_seen.add(sub_verdicts[r.target_claim_id])
             elif "verdict" in r.payload:
-                verdicts_seen.add(str(r.payload["verdict"]))
+                verdicts_seen.add(r.payload["verdict"])
             canonical_payload = json.dumps(json_safe(r.payload), sort_keys=True, ensure_ascii=False)
             payloads_seen.add(canonical_payload)
 

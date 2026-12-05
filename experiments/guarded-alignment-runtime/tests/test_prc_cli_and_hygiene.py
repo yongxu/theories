@@ -110,4 +110,5 @@ class TestPrcHygiene(unittest.TestCase):
         self.assertEqual(diff.returncode, 0, diff.stderr + diff.stdout)
         data = json.loads(GLYPHS.read_text(encoding="utf-8"))
         formal = {row["char"] for row in data["roots"] + data["derived"]}
-        self.assertEqual(len(formal | set(data["strict_glue"])), 307)
+        substrate = {ch for text in data["lexical_substrate"].values() for ch in text}
+        self.assertEqual(len(formal | substrate), 307)

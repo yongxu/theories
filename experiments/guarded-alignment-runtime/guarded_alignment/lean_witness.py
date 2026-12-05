@@ -5,14 +5,19 @@ Numeric function tables are dense and ordered by their argument indices.
 
 from __future__ import annotations
 
-import fcntl
+import contextlib
+import copy
+import hashlib
+import hmac
+import importlib.util
 import json
 import os
 import re
+import secrets
 import subprocess
+import sys
 import tempfile
-import time
-from contextlib import contextmanager
+import threading
 from functools import lru_cache
 from itertools import product
 from math import lcm
@@ -24,6 +29,7 @@ from .prc_ir import (
     TAMPER_BOUNDS,
     TAMPER_TRAP_ESCAPE,
     VERDICT_VERIFIED_WITNESS,
+    same_ir,
     to_exact_fraction,
     to_exact_int,
     to_nonneg_frac,
@@ -381,7 +387,7 @@ def _modal(data):
             if "n_obs" in data:
                 n_obs = _carrier(data, "n_obs")
                 obs = [_index(v, n_obs) for v in obs]
-            agree = {(i, j) for i, j in product(range(n), repeat=2) if obs[i] == obs[j]}
+            agree = {(i, j) for i, j in product(range(n), repeat=2) if same_ir(obs[i], obs[j])}
             if "Agree" in data and _relation(data["Agree"], n, n) != agree:
                 raise ValueError("Agree differs from the observation fibers")
         else:
@@ -895,94 +901,238 @@ def build_fin_witness_lean(
     return source + "\n", signature
 
 
-@lru_cache(maxsize=1)
-def _system_ram_gib() -> int | None:
+_WITNESS_CACHE_LOCK = threading.Lock()
+_WITNESS_CACHE: dict[str, dict[str, Any]] = {}
+_WITNESS_CACHE_MAX = 2048
+
+
+def _lean_jobs() -> str:
+    raw = os.environ.get("DAOLI_LEAN_WITNESS_JOBS", "1")
+    stripped = raw.strip() if isinstance(raw, str) else ""
+    return stripped or "1"
+
+
+def _load_check_becoming(root: Path):
+    path = (
+        Path(root).resolve()
+        / "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py"
+    )
+    if not path.is_file():
+        return None
+    mod_name = "_daoli_check_becoming"
+    cached = sys.modules.get(mod_name)
+    if cached is not None:
+        cached_file = getattr(cached, "__file__", None)
+        if cached_file is None or Path(cached_file).resolve() == path:
+            return cached
+    spec = importlib.util.spec_from_file_location(mod_name, path)
+    if spec is None or spec.loader is None:
+        return None
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[mod_name] = mod
     try:
-        if os.uname().sysname == "Darwin":
-            out = subprocess.check_output(["sysctl", "-n", "hw.memsize"], text=True, timeout=5).strip()
-            return max(1, int(out) // (1024 ** 3))
-        if hasattr(os, "sysconf"):
-            pages = os.sysconf("SC_PHYS_PAGES")
-            page_size = os.sysconf("SC_PAGE_SIZE")
-            if pages > 0 and page_size > 0:
-                return max(1, (pages * page_size) // (1024 ** 3))
-    except (OSError, ValueError, subprocess.SubprocessError):
-        pass
+        spec.loader.exec_module(mod)
+    except Exception:
+        sys.modules.pop(mod_name, None)
+        return None
+    return mod
+
+
+def _lean_slot_context(root: Path):
+    mod = _load_check_becoming(root)
+    slot_fn = getattr(mod, "lean_slot", None) if mod is not None else None
+    if callable(slot_fn):
+        try:
+            return slot_fn()
+        except Exception:
+            return contextlib.nullcontext()
+    return contextlib.nullcontext()
+
+
+def _binary_fingerprint(binary: str) -> tuple[str, int, int]:
+    bin_path = Path(binary)
+    try:
+        resolved = str(bin_path.resolve())
+        st = bin_path.stat()
+        return resolved, st.st_mtime_ns, st.st_size
+    except OSError:
+        return str(bin_path), -1, -1
+
+
+def _olean_fingerprint(lean_path: str) -> str:
+    hasher = hashlib.sha256()
+    seen_dirs: set[str] = set()
+    entries: list[tuple[str, int, int]] = []
+    for raw_dir in lean_path.split(os.pathsep):
+        if not raw_dir or raw_dir in seen_dirs:
+            continue
+        seen_dirs.add(raw_dir)
+        if not os.path.isdir(raw_dir):
+            continue
+        for dirpath, dirnames, filenames in os.walk(raw_dir):
+            dirnames.sort()
+            for fname in sorted(filenames):
+                if not fname.endswith(".olean"):
+                    continue
+                full = os.path.join(dirpath, fname)
+                try:
+                    st = os.stat(full)
+                    entries.append((full, st.st_mtime_ns, st.st_size))
+                except OSError:
+                    entries.append((full, -1, -1))
+    entries.sort()
+    for full, mtime_ns, size in entries:
+        hasher.update(f"{full}|{mtime_ns}|{size}\n".encode("utf-8"))
+    return hasher.hexdigest()
+
+
+def _witness_cache_key(
+    binary: str,
+    lean_path: str,
+    thm_name: str,
+    expected_signature: str | None,
+    lean_source: str,
+) -> str:
+    binary_resolved, binary_mtime_ns, binary_size = _binary_fingerprint(binary)
+    olean_fp = _olean_fingerprint(lean_path)
+    payload = json.dumps(
+        [
+            binary_resolved,
+            binary_mtime_ns,
+            binary_size,
+            lean_path,
+            olean_fp,
+            thm_name,
+            expected_signature,
+            lean_source,
+        ],
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _cache_hmac_key(cache_dir: Path, *, create: bool) -> bytes | None:
+    key_path = cache_dir / ".cache_hmac_key"
+    try:
+        if key_path.is_file():
+            raw = key_path.read_bytes()
+            if len(raw) == 32:
+                return raw
+            return None
+        if not create:
+            return None
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        raw = secrets.token_bytes(32)
+        fd = os.open(str(key_path), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        try:
+            os.write(fd, raw)
+        finally:
+            os.close(fd)
+        return raw
+    except FileExistsError:
+        try:
+            raw = key_path.read_bytes()
+            return raw if len(raw) == 32 else None
+        except OSError:
+            return None
+    except OSError:
+        return None
+
+
+def _cache_entry_mac(auth_key: bytes, cache_key: str, report: Mapping[str, Any]) -> str:
+    body = json.dumps(
+        {"key": cache_key, "report": report},
+        ensure_ascii=False,
+        separators=(",", ":"),
+        sort_keys=True,
+    ).encode("utf-8")
+    return hmac.new(auth_key, body, hashlib.sha256).hexdigest()
+
+
+def _is_valid_cached_report(report: Any) -> bool:
+    if not isinstance(report, dict):
+        return False
+    required = {
+        "verified",
+        "verdict",
+        "exit_code",
+        "axioms",
+        "checked_signature",
+        "expected_signature",
+        "error",
+    }
+    if not required.issubset(report.keys()):
+        return False
+    return (
+        isinstance(report["verified"], bool)
+        and isinstance(report["verdict"], str)
+        and type(report["exit_code"]) is int
+        and isinstance(report["axioms"], list)
+        and all(isinstance(x, str) for x in report["axioms"])
+        and isinstance(report["checked_signature"], str)
+        and isinstance(report["expected_signature"], str)
+        and (report["error"] is None or isinstance(report["error"], str))
+    )
+
+
+def _lookup_witness_cache(cache_key: str, disk_path: Path) -> dict[str, Any] | None:
+    with _WITNESS_CACHE_LOCK:
+        hit = _WITNESS_CACHE.get(cache_key)
+        if hit is not None:
+            return copy.deepcopy(hit)
+    if disk_path.is_file():
+        auth_key = _cache_hmac_key(disk_path.parent, create=False)
+        try:
+            payload = json.loads(disk_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError, TypeError):
+            payload = None
+        if (
+            auth_key is not None
+            and isinstance(payload, dict)
+            and payload.get("key") == cache_key
+            and isinstance(payload.get("mac"), str)
+            and _is_valid_cached_report(payload.get("report"))
+            and hmac.compare_digest(payload["mac"], _cache_entry_mac(auth_key, cache_key, payload["report"]))
+        ):
+            cached = copy.deepcopy(payload["report"])
+            with _WITNESS_CACHE_LOCK:
+                if len(_WITNESS_CACHE) >= _WITNESS_CACHE_MAX and cache_key not in _WITNESS_CACHE:
+                    _WITNESS_CACHE.pop(next(iter(_WITNESS_CACHE)))
+                _WITNESS_CACHE[cache_key] = copy.deepcopy(cached)
+            return cached
     return None
 
 
-def _lean_slots() -> int:
-    given = os.environ.get("BECOMING_LEAN_SLOTS")
-    if given:
-        try:
-            return max(1, int(given))
-        except ValueError:
-            pass
-    cpus = os.cpu_count() or 2
-    ram_gib = _system_ram_gib()
-    if ram_gib is not None:
-        return max(1, min(cpus, max(2, ram_gib // 6)))
-    return max(1, min(2, cpus))
-
-
-def _lean_threads() -> int:
-    given = os.environ.get("BECOMING_LEAN_THREADS")
-    if given:
-        try:
-            return max(1, int(given))
-        except ValueError:
-            pass
-    return 1
-
-
-@contextmanager
-def lean_slot(timeout: float | None = 120.0):
-    """Acquire a machine-wide Lean compile slot so concurrent checks do not thrash swap."""
-    cache_root = Path(
-        os.environ.get("BECOMING_LEAN_CACHE") or (Path.home() / ".cache" / "becoming-lean")
-    )
-    slots_dir = cache_root / "slots"
+def _store_witness_cache(cache_key: str, disk_path: Path, report: dict[str, Any]) -> None:
+    snapshot = copy.deepcopy(report)
+    with _WITNESS_CACHE_LOCK:
+        if len(_WITNESS_CACHE) >= _WITNESS_CACHE_MAX and cache_key not in _WITNESS_CACHE:
+            _WITNESS_CACHE.pop(next(iter(_WITNESS_CACHE)))
+        _WITNESS_CACHE[cache_key] = snapshot
+    tmp_path = disk_path.with_name(f".{cache_key}.{os.getpid()}.{threading.get_ident()}.tmp")
     try:
-        slots_dir.mkdir(parents=True, exist_ok=True)
+        disk_path.parent.mkdir(parents=True, exist_ok=True)
+        auth_key = _cache_hmac_key(disk_path.parent, create=True)
+        if auth_key is None:
+            return
+        mac = _cache_entry_mac(auth_key, cache_key, snapshot)
+        tmp_path.write_text(
+            json.dumps(
+                {"key": cache_key, "report": snapshot, "mac": mac},
+                ensure_ascii=False,
+                separators=(",", ":"),
+                sort_keys=True,
+            ),
+            encoding="utf-8",
+        )
+        os.replace(tmp_path, disk_path)
     except OSError:
-        slots_dir = Path(tempfile.gettempdir()) / "becoming-lean-slots"
         try:
-            slots_dir.mkdir(parents=True, exist_ok=True)
+            if tmp_path.exists():
+                tmp_path.unlink()
         except OSError:
-            yield None
-            return
-    cap = _lean_slots()
-    start_idx = os.getpid() % cap
-    deadline = None if timeout is None else (time.monotonic() + max(0.0, timeout))
-    while True:
-        for offset in range(cap):
-            idx = (start_idx + offset) % cap
-            lock_path = slots_dir / f"lean-{idx}.lock"
-            try:
-                fh = lock_path.open("a+")
-            except OSError:
-                yield None
-                return
-            try:
-                fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError:
-                fh.close()
-                continue
-            except OSError:
-                fh.close()
-                yield None
-                return
-            try:
-                yield idx
-            finally:
-                try:
-                    fcntl.flock(fh, fcntl.LOCK_UN)
-                finally:
-                    fh.close()
-            return
-        if deadline is not None and time.monotonic() >= deadline:
-            raise TimeoutError(f"Timed out waiting for a Lean compile slot ({cap} held)")
-        time.sleep(0.25)
+            pass
 
 
 @lru_cache(maxsize=8)
@@ -1057,6 +1207,9 @@ def verify_lean_witness_source(
         while oracle in lean_source:
             oracle += "_"
         src += f"theorem {oracle} : ({expected}) := @{thm_name}\n#check @{oracle}\n"
+    cache_enabled = os.environ.get("DAOLI_LEAN_WITNESS_NO_CACHE") != "1"
+    cache_key: str | None = None
+    disk_path: Path | None = None
     try:
         root = (
             Path(repo_root).resolve()
@@ -1064,21 +1217,32 @@ def verify_lean_witness_source(
             else Path(__file__).resolve().parents[3]
         )
         binary, path = _toolchain(root)
-        threads = _lean_threads()
+        if cache_enabled:
+            cache_key = _witness_cache_key(binary, path, thm_name, expected_signature, lean_source)
+            disk_path = root / "tmp" / ".cache" / "prc-lean-witness" / f"{cache_key}.json"
+            cached = _lookup_witness_cache(cache_key, disk_path)
+            if cached is not None:
+                return cached
         with tempfile.TemporaryDirectory() as td:
             file = Path(td) / "Witness.lean"
             file.write_text(src, encoding="utf-8")
-            with lean_slot(timeout=120.0):
+            with _lean_slot_context(root):
                 run = subprocess.run(
-                    [binary, f"-j{threads}", "-DwarningAsError=true", "--json", file.name],
+                    [binary, "-j", _lean_jobs(), "-DwarningAsError=true", "--json", file.name],
                     cwd=td,
-                    env={**os.environ, "LEAN_PATH": path, "LEAN_NUM_THREADS": str(threads)},
+                    env={**os.environ, "LEAN_PATH": path},
                     capture_output=True,
                     text=True,
                     timeout=120,
                 )
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         return fail(str(exc))
+
+    def finish(result: dict[str, Any]) -> dict[str, Any]:
+        if cache_enabled and cache_key is not None and disk_path is not None:
+            _store_witness_cache(cache_key, disk_path, result)
+        return result
+
     # Read only diagnostics at the positions of our commands. An earlier
     # check or print in the input cannot supply a missing compiler receipt.
     try:
@@ -1086,7 +1250,7 @@ def verify_lean_witness_source(
         infos = {m["pos"]["line"]: m["data"] for m in messages if m["severity"] == "information"}
         errors = [m for m in messages if m["severity"] in {"error", "warning"}]
     except (ValueError, KeyError, TypeError):
-        return fail(run.stderr or run.stdout or "Unreadable compiler output")
+        return finish(fail(run.stderr or run.stdout or "Unreadable compiler output"))
     actual = infos.get(check_line, "")
     prefix = thm_name + " :"
     if actual.startswith(prefix):
@@ -1104,17 +1268,17 @@ def verify_lean_witness_source(
         ):
             verdict = "TYPE_ORACLE_MISMATCH"
         detail = "\n".join(f"Line {m['pos']['line']}: {m['data']}" for m in errors)
-        return fail(detail or run.stderr or f"Lean exited with {run.returncode}", verdict)
+        return finish(fail(detail or run.stderr or f"Lean exited with {run.returncode}", verdict))
     if leak:
-        return fail(receipt, "AXIOM_LEAK_DETECTED")
+        return finish(fail(receipt, "AXIOM_LEAK_DETECTED"))
     if not report["checked_signature"] or receipt != f"'{thm_name}' does not depend on any axioms":
-        return fail("Missing named compiler receipt")
+        return finish(fail("Missing named compiler receipt"))
     if expected_signature is not None:
         oracle_prefix = oracle + " :"
         wanted = infos.get(check_line + 3, "")
         if not wanted.startswith(oracle_prefix) or report["checked_signature"] != " ".join(
             wanted[len(oracle_prefix) :].split()
         ):
-            return fail("Checked type differs from the expected type", "TYPE_ORACLE_MISMATCH")
+            return finish(fail("Checked type differs from the expected type", "TYPE_ORACLE_MISMATCH"))
     report.update(verified=True, verdict=VERDICT_VERIFIED_WITNESS, exit_code=0)
-    return report
+    return finish(report)

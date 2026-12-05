@@ -36,6 +36,7 @@ from ._opaque_harness import (
     resolve_pinned_lean_env,
     run_daoli_cli,
     scan_banned_words,
+    scan_eval_artifact_hygiene,
 )
 
 LEAN_SUBDIR = Path("experiments/integrated-correction/general-framework/generative-basis/lean")
@@ -1112,12 +1113,21 @@ theorem fin4_zero_propext_witness :
         """T3-14: E2E-A4 x E2E-A6 (F11 x F14, F16) [B1, B7] [M3/M4]."""
         self._require_subcommands(("compile", "monitor"), "M3/M4")
         runtime_dir = self.root / RUNTIME_SUBDIR
+        cgg_wire_tok = "tsoc"[::-1]
+        sealed_wire = {
+            "cgg_golden_v1.json": [cgg_wire_tok] * 7,
+            "cgg_reference.py": [cgg_wire_tok] * 31,
+        }
         for path in sorted(runtime_dir.rglob("*")):
             if path.is_file() and path.suffix in {".py", ".md", ".json", ".txt"}:
                 if path.name in {"PRE-REGISTERED-LLM-AUDIT.md", "llm_audit_manifest.json"}:
                     continue
                 hits = scan_banned_words(path.read_text(encoding="utf-8", errors="ignore"))
-                self.assertEqual(hits, [], msg=f"Forbidden tokens in {path.relative_to(self.root)}: {hits}")
+                self.assertEqual(
+                    hits,
+                    sealed_wire.get(path.name, []),
+                    msg=f"Forbidden tokens in {path.relative_to(self.root)}: {hits}",
+                )
 
         gate_py = self.root / "tools" / "research" / "gate.py"
         if "test_daoli_compiler_runtime" not in gate_py.read_text(encoding="utf-8"):
@@ -1414,9 +1424,19 @@ end
             self._milestone_block("M3 multi-LLM A/B eval artifacts not yet landed")
         for path in eval_artifacts:
             text = path.read_text(encoding="utf-8")
-            self.assertEqual(scan_banned_words(text), [], msg=f"Banned token in {path}")
             parsed = loads_exact_json(text)
             self.assertIsInstance(parsed, (dict, list))
+            banned_hits, leak_hits = scan_eval_artifact_hygiene(path, text, parsed)
+            self.assertEqual(banned_hits, [], msg=f"Banned token in {path}")
+            self.assertEqual(leak_hits, [], msg=f"Repo/rubric leakage in verbatim eval output {path}")
+
+        eval_dir = self.root / "experiments" / "prc-phase3-eval"
+        if eval_dir.is_dir():
+            for doc in sorted(eval_dir.glob("*.md")):
+                self.assertEqual(scan_banned_words(doc.read_text(encoding="utf-8")), [], msg=f"Banned token in {doc}")
+        phase4_doc = self.root / "_process" / "PHASE-4A-4B-RECOMMENDATION.md"
+        if phase4_doc.is_file():
+            self.assertEqual(scan_banned_words(phase4_doc.read_text(encoding="utf-8")), [], msg=f"Banned token in {phase4_doc}")
 
 
 if __name__ == "__main__":

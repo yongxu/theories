@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2830,
-    "distinct_byte_contents": 2450,
+    "lean_paths": 2829,
+    "distinct_byte_contents": 2449,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1636
+      "working-source": 1635
     },
-    "working_named_theorem_lemma_occurrences": 48713,
-    "working_explicit_named_declaration_occurrences": 74099,
+    "working_named_theorem_lemma_occurrences": 48698,
+    "working_explicit_named_declaration_occurrences": 74076,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 593,
       "becoming-periphery": 372,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 175,
+      "core": 174,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -16846,15 +16846,6 @@
         "theories/becoming/history/THE-THEORY-OF-BECOMING-REFERENCE.md",
         "theories/becoming/history/THE-THEORY-OF-BECOMING.md"
       ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean",
-      "sha256": "d003d2728a93c6b92ce7918d0b561e23b79074683439ef69661b01a18cf04c3a",
-      "role": "working-source",
-      "group": "core",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
-      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -622088,166 +622079,6 @@
         "def": 7,
         "inductive": 2,
         "theorem": 20
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "d003d2728a93c6b92ce7918d0b561e23b79074683439ef69661b01a18cf04c3a": {
-      "byte_size": 12368,
-      "line_count": 240,
-      "imports": [
-        "Becoming.Kernel.Modal"
-      ],
-      "declarations": [
-        {
-          "kind": "structure",
-          "name": "IsObsEquiv",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.IsObsEquiv",
-          "line": 27
-        },
-        {
-          "kind": "def",
-          "name": "groupBox",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.groupBox",
-          "line": 33
-        },
-        {
-          "kind": "def",
-          "name": "groupGuardOp",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.groupGuardOp",
-          "line": 38
-        },
-        {
-          "kind": "def",
-          "name": "finiteTom",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.finiteTom",
-          "line": 43
-        },
-        {
-          "kind": "def",
-          "name": "CommonSight",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.CommonSight",
-          "line": 49
-        },
-        {
-          "kind": "theorem",
-          "name": "groupGuardOp_mono",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.groupGuardOp_mono",
-          "line": 54
-        },
-        {
-          "kind": "theorem",
-          "name": "commonSight_fixed",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.commonSight_fixed",
-          "line": 59
-        },
-        {
-          "kind": "theorem",
-          "name": "commonSight_implies_all_finiteTom",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.commonSight_implies_all_finiteTom",
-          "line": 65
-        },
-        {
-          "kind": "theorem",
-          "name": "commonSight_iff_joint_closed",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.commonSight_iff_joint_closed",
-          "line": 74
-        },
-        {
-          "kind": "theorem",
-          "name": "commonSight_iff_all_finiteTom",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.commonSight_iff_all_finiteTom",
-          "line": 88
-        },
-        {
-          "kind": "theorem",
-          "name": "individual_seeing_implies_commonSight",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.individual_seeing_implies_commonSight",
-          "line": 104
-        },
-        {
-          "kind": "def",
-          "name": "halfNat",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.halfNat",
-          "line": 126
-        },
-        {
-          "kind": "def",
-          "name": "alternatingObs",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.alternatingObs",
-          "line": 132
-        },
-        {
-          "kind": "def",
-          "name": "alternatingObsRel",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.alternatingObsRel",
-          "line": 137
-        },
-        {
-          "kind": "theorem",
-          "name": "alternatingObs_equiv",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.alternatingObs_equiv",
-          "line": 141
-        },
-        {
-          "kind": "theorem",
-          "name": "halfNat_bounds",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.halfNat_bounds",
-          "line": 147
-        },
-        {
-          "kind": "theorem",
-          "name": "same_halfNat_le_succ",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.same_halfNat_le_succ",
-          "line": 163
-        },
-        {
-          "kind": "theorem",
-          "name": "shifted_halfNat_le_succ",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.shifted_halfNat_le_succ",
-          "line": 170
-        },
-        {
-          "kind": "theorem",
-          "name": "alternatingObsRel_step_le_succ",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.alternatingObsRel_step_le_succ",
-          "line": 174
-        },
-        {
-          "kind": "theorem",
-          "name": "alternatingObsRel_has_step",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.alternatingObsRel_has_step",
-          "line": 181
-        },
-        {
-          "kind": "theorem",
-          "name": "alternatingObsRel_finiteTom_of_add_le",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.alternatingObsRel_finiteTom_of_add_le",
-          "line": 191
-        },
-        {
-          "kind": "theorem",
-          "name": "alternatingObsRel_finiteTom_bound",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.alternatingObsRel_finiteTom_bound",
-          "line": 204
-        },
-        {
-          "kind": "theorem",
-          "name": "finite_tom_insufficient_for_commonSight",
-          "qualified_name_hint": "Becoming.Spine.AumannMutualKnowledge.finite_tom_insufficient_for_commonSight",
-          "line": 219
-        }
-      ],
-      "declaration_counts": {
-        "def": 7,
-        "structure": 1,
-        "theorem": 15
       },
       "textual_markers": {
         "sorry": [],

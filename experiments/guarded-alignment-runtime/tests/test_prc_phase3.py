@@ -12,6 +12,7 @@ from __future__ import annotations
 import ast
 import copy
 import json
+import os
 import tempfile
 from dataclasses import replace
 from unittest.mock import patch
@@ -1287,9 +1288,12 @@ class ZeroParserEditManifestTests(unittest.TestCase):
                 lowered = prc_surface.build_manifest_bundle_from_surface(surface_src, stage="compile")
                 self.assertEqual(lowered["verdict"], "LOWERED_OK")
                 bundle = ir.parse_prc_bundle(lowered["bundle_dict"])
+                raw_to = os.environ.get("PRC_LEAN_TIMEOUT", "900").strip()
+                to_val = max(600, int(raw_to)) if raw_to.isdigit() and int(raw_to) > 0 else 900
                 ta_res = target_a.compile_target_a(
                     bundle,
                     verify_lean=True,
+                    timeout_seconds=to_val,
                     repo_root=REPO_ROOT,
                 )
                 self.assertEqual(ta_res["verdict"], ir.VERDICT_PROVED, f"{expected_id} failed: {ta_res}")

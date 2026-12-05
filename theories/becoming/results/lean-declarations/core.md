@@ -1433,48 +1433,6 @@ Definitions and types:
 
 </details>
 
-<a id="module-58c2bdcfe185"></a>
-
-<details>
-<summary>AumannMutualKnowledge.lean — 23 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean`
-
-Imports: `Becoming.Kernel.Modal`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [Becoming.Spine.AumannMutualKnowledge.groupGuardOp_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L54) | 54 |
-| [Becoming.Spine.AumannMutualKnowledge.commonSight_fixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L59) | 59 |
-| [Becoming.Spine.AumannMutualKnowledge.commonSight_implies_all_finiteTom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L65) | 65 |
-| [Becoming.Spine.AumannMutualKnowledge.commonSight_iff_joint_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L74) | 74 |
-| [Becoming.Spine.AumannMutualKnowledge.commonSight_iff_all_finiteTom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L88) | 88 |
-| [Becoming.Spine.AumannMutualKnowledge.individual_seeing_implies_commonSight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L104) | 104 |
-| [Becoming.Spine.AumannMutualKnowledge.alternatingObs_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L141) | 141 |
-| [Becoming.Spine.AumannMutualKnowledge.halfNat_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L147) | 147 |
-| [Becoming.Spine.AumannMutualKnowledge.same_halfNat_le_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L163) | 163 |
-| [Becoming.Spine.AumannMutualKnowledge.shifted_halfNat_le_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L170) | 170 |
-| [Becoming.Spine.AumannMutualKnowledge.alternatingObsRel_step_le_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L174) | 174 |
-| [Becoming.Spine.AumannMutualKnowledge.alternatingObsRel_has_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L181) | 181 |
-| [Becoming.Spine.AumannMutualKnowledge.alternatingObsRel_finiteTom_of_add_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L191) | 191 |
-| [Becoming.Spine.AumannMutualKnowledge.alternatingObsRel_finiteTom_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L204) | 204 |
-| [Becoming.Spine.AumannMutualKnowledge.finite_tom_insufficient_for_commonSight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L219) | 219 |
-
-Definitions and types:
-
-- `structure` [Becoming.Spine.AumannMutualKnowledge.IsObsEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L27) (L27)
-- `def` [Becoming.Spine.AumannMutualKnowledge.groupBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L33) (L33)
-- `def` [Becoming.Spine.AumannMutualKnowledge.groupGuardOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L38) (L38)
-- `def` [Becoming.Spine.AumannMutualKnowledge.finiteTom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L43) (L43)
-- `def` [Becoming.Spine.AumannMutualKnowledge.CommonSight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L49) (L49)
-- `def` [Becoming.Spine.AumannMutualKnowledge.halfNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L126) (L126)
-- `def` [Becoming.Spine.AumannMutualKnowledge.alternatingObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L132) (L132)
-- `def` [Becoming.Spine.AumannMutualKnowledge.alternatingObsRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Spine/AumannMutualKnowledge.lean#L137) (L137)
-
-</details>
-
 <a id="module-dcca45f78005"></a>
 
 <details>
