@@ -1,0 +1,184 @@
+{
+  "schema": "krw2_o1st_sandwich_v2",
+  "parity": {
+    "nmax": 256,
+    "recursive_equals_closed_form": true,
+    "max_U_over_n2": 1.12499573,
+    "argmax_n": 171,
+    "nine_eighths": 1.125,
+    "bound_holds": true,
+    "U_samples": {
+      "3": 10,
+      "5": 28,
+      "6": 40,
+      "7": 52,
+      "9": 88,
+      "11": 136,
+      "21": 496,
+      "43": 2080
+    },
+    "Delta_parity_bound_bits": 0.33985
+  },
+  "gamma2_table": [
+    {
+      "g": "XOR_2",
+      "L_exact": 4,
+      "L_exact_certified": true,
+      "L_certificate": "exhaustive formula search",
+      "L_bracket": [
+        4,
+        4
+      ],
+      "Adv2_lower": 4.0,
+      "Adv2_upper": 4.0,
+      "Adv2_exact_to_1e-4": true,
+      "Adv2_hamming1_spectral": 4.0,
+      "gamma2_bits_lower": 0.0,
+      "gamma2_bits_upper": 0.0
+    },
+    {
+      "g": "AND_2",
+      "L_exact": 2,
+      "L_exact_certified": true,
+      "L_certificate": "exhaustive formula search",
+      "L_bracket": [
+        2,
+        2
+      ],
+      "Adv2_lower": 2.0,
+      "Adv2_upper": 2.0,
+      "Adv2_exact_to_1e-4": true,
+      "Adv2_hamming1_spectral": 2.0,
+      "gamma2_bits_lower": 0.0,
+      "gamma2_bits_upper": 0.0
+    },
+    {
+      "g": "MAJ_3",
+      "L_exact": 5,
+      "L_exact_certified": true,
+      "L_certificate": "exhaustive formula search",
+      "L_bracket": [
+        5,
+        5
+      ],
+      "Adv2_lower": 4.0,
+      "Adv2_upper": 4.0,
+      "Adv2_exact_to_1e-4": true,
+      "Adv2_hamming1_spectral": 4.0,
+      "gamma2_bits_lower": 0.321928,
+      "gamma2_bits_upper": 0.321928
+    },
+    {
+      "g": "NAE_3",
+      "L_exact": 6,
+      "L_exact_certified": true,
+      "L_certificate": "exhaustive formula search",
+      "L_bracket": [
+        6,
+        6
+      ],
+      "Adv2_lower": 4.5,
+      "Adv2_upper": 4.5,
+      "Adv2_exact_to_1e-4": true,
+      "Adv2_hamming1_spectral": 3.0,
+      "gamma2_bits_lower": 0.415037,
+      "gamma2_bits_upper": 0.415037
+    },
+    {
+      "g": "Parity_3",
+      "L_exact": 10,
+      "L_exact_certified": true,
+      "L_certificate": "exhaustive formula search",
+      "L_bracket": [
+        10,
+        10
+      ],
+      "Adv2_lower": 9.0,
+      "Adv2_upper": 9.0,
+      "Adv2_exact_to_1e-4": true,
+      "Adv2_hamming1_spectral": 9.0,
+      "gamma2_bits_lower": 0.152003,
+      "gamma2_bits_upper": 0.152003
+    },
+    {
+      "g": "MUX_3",
+      "L_exact": 4,
+      "L_exact_certified": true,
+      "L_certificate": "exhaustive formula search",
+      "L_bracket": [
+        4,
+        4
+      ],
+      "Adv2_lower": 4.0,
+      "Adv2_upper": 4.0,
+      "Adv2_exact_to_1e-4": true,
+      "Adv2_hamming1_spectral": 2.618034,
+      "gamma2_bits_lower": 0.0,
+      "gamma2_bits_upper": 0.0
+    },
+    {
+      "g": "IP_4",
+      "L_exact": 8,
+      "L_exact_certified": true,
+      "L_certificate": "exhaustive formula search",
+      "L_bracket": [
+        8,
+        8
+      ],
+      "Adv2_lower": 8.0,
+      "Adv2_upper": 8.0,
+      "Adv2_exact_to_1e-4": true,
+      "Adv2_hamming1_spectral": 8.0,
+      "gamma2_bits_lower": 0.0,
+      "gamma2_bits_upper": 0.0
+    },
+    {
+      "g": "Res1_4",
+      "L_exact": 12,
+      "L_exact_certified": true,
+      "L_certificate": "formula search lower bound and L >= Adv^2",
+      "L_bracket": [
+        12,
+        12
+      ],
+      "Adv2_lower": 11.656854,
+      "Adv2_upper": 11.674777,
+      "Adv2_exact_to_1e-4": false,
+      "Adv2_hamming1_spectral": 11.656854,
+      "gamma2_bits_lower": 0.039639,
+      "gamma2_bits_upper": 0.041856
+    },
+    {
+      "g": "Parity_4",
+      "L_exact": 16,
+      "L_exact_certified": true,
+      "L_certificate": "exhaustive formula search",
+      "L_bracket": [
+        16,
+        16
+      ],
+      "Adv2_lower": 16.0,
+      "Adv2_upper": 16.0,
+      "Adv2_exact_to_1e-4": true,
+      "Adv2_hamming1_spectral": 16.0,
+      "gamma2_bits_lower": 0.0,
+      "gamma2_bits_upper": 0.0
+    }
+  ],
+  "killers": [
+    {
+      "pair": "Parity_3<>Parity_3",
+      "L_std_lower": 82,
+      "L_std_lower_source": "P3 one-step peel (KRW1, verified #34/#38)",
+      "L_strong_upper": 100,
+      "Delta_upper_bits": 0.286304
+    },
+    {
+      "pair": "XOR_2<>MAJ_3",
+      "L_std_lower": 16,
+      "L_std_lower_source": "P1 M_compat (KRW1, Lean FrontierBridge)",
+      "L_strong_upper": 20,
+      "Delta_upper_bits": 0.321928
+    }
+  ]
+}
