@@ -242,7 +242,8 @@
         "CompilerTarget.Way",
         "BoundaryCalculus",
         "DaoliGrammar",
-        "DaoliUCIC"
+        "DaoliUCIC",
+        "LightweightRuntimeTheory"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -275,7 +276,8 @@
         "CompilerTarget",
         "BoundaryCalculus",
         "DaoliGrammar",
-        "DaoliUCIC"
+        "DaoliUCIC",
+        "LightweightRuntimeTheory"
       ]
     }
   }
