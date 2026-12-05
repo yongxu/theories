@@ -30,7 +30,7 @@ To stop parallel wheel-reinvention across complexity and cross-scale tracks:
 - **Moratorium on new horizontal Lean packages:** No new standalone `Extended Domains` Lean packages may be opened until host swap drops sustainably below `24 GiB` and the active in-flight queue drains.
 - **Serialized landing order:**
   1. `HC-TRAIN-40` (`WF0` Wave 3: `WF1` `StatisticalLearningBounds #114` @ `ead0ddda0a`)
-  2. Non-Lean hygiene & runtime tracks: `CC2` (this payload) + `PRC7` `M5.1`–`M5.2` (pure Rust/Python/WASM, zero Lean builds)
+  2. Non-Lean hygiene & runtime tracks: `CC2` (this payload) + `PRC7 M5.2` (`daoli-goal` + `KernelSoundness.lean`) + `PRC8` (`daoli/semantic_compiler/`, superseding drifted `PRC7 M5.1`/`M5.3+` front-end; pure Rust/Python/WASM, zero Lean builds)
   3. `WF0` Wave 4 (`WH1` `InfiniteDimOperational`)
   4. `RG2` (`ScaleRenormalization` time-scale boundaries)
   5. `OGP1` (`OverlapGapGluing`)
