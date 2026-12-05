@@ -1,10 +1,10 @@
-# Complexity Boundary & Four-Wall Rejection Filter Charter
+# Complexity Boundary & Six-Wall Rejection Filter Charter
 
-[Home](../../../README.md) · [Master Complexity Map](COMPLEXITY-AND-OBSTRUCTIONS-MAP.md) · [中文总图](COMPLEXITY-AND-OBSTRUCTIONS-MAP.zh.md) · [Formal Kernel](../KERNEL.md) · [Canonical Map](CANONICAL-MAP.md) · [One Page](../ONE-PAGE.md) · [Alignment Foundation](../ALIGNMENT-FOUNDATION.md) · [Tests](../../../TESTS.md) · [Option 1 Decision Record](../../../sources/15-codex-theory-conversations/2026-12-04-complexity-route-option1-audit-and-charter.md)
+[Home](../../../README.md) · [Master Complexity Map](COMPLEXITY-AND-OBSTRUCTIONS-MAP.md) · [中文总图](COMPLEXITY-AND-OBSTRUCTIONS-MAP.zh.md) · [PnPFrontierBridge](PNP-FRONTIER-BRIDGE.md) · [中文前沿桥](PNP-FRONTIER-BRIDGE.zh.md) · [Formal Kernel](../KERNEL.md) · [Canonical Map](CANONICAL-MAP.md) · [One Page](../ONE-PAGE.md) · [Alignment Foundation](../ALIGNMENT-FOUNDATION.md) · [Tests](../../../TESTS.md) · [Option 1 Decision Record](../../../sources/15-codex-theory-conversations/2026-12-04-complexity-route-option1-audit-and-charter.md)
 
-*4 December 2026. Placed under `theories/becoming/topics/` per [`_process/RESTRUCTURING-PLAN.md`](../../../_process/RESTRUCTURING-PLAN.md) Layout Contract Rule 1. Authorized under Ren's Option 1 (`方案1`) decision following a four-agent read-only audit; strictly local per `AGENTS.md` Rule 7.*
+*4 December 2026 (calibrated 6 December 2026 to the Six-Wall Rejection Filter). Placed under `theories/becoming/topics/` per [`_process/RESTRUCTURING-PLAN.md`](../../../_process/RESTRUCTURING-PLAN.md) Layout Contract Rule 1. Authorized under Ren's Option 1 (`方案1`) decision following a four-agent read-only audit; strictly local per `AGENTS.md` Rule 7.*
 
-> **Epistemic floor (Rules 1 & 2):** This repository has **not** proved $P \neq NP$, and no theorem in the current formal kernel entails $P \neq NP$ or $P = NP$. This charter defines (1) what is already proved on `main`, (2) an explicit algebraic correction, (3) the single post-convergence surgical milestone that belongs to this repository's mission, and (4) the Four-Wall Rejection Filter governing any future `P vs NP` conjecture.
+> **Epistemic floor (Rules 1 & 2):** This repository has **not** proved $P \neq NP$, and no theorem in the current formal kernel entails $P \neq NP$ or $P = NP$. This charter defines (1) what is already proved on `main`, (2) an explicit algebraic correction, (3) the single post-convergence surgical milestone that belongs to this repository's mission, and (4) the Six-Wall Rejection Filter governing any future `P vs NP` or super-quadratic complexity conjecture.
 
 ---
 
@@ -50,16 +50,18 @@ After the 3 December wave converges and macOS swap stabilizes, complexity work i
 
 ---
 
-## 4. Route B — The Four-Wall Rejection Filter
+## 4. Route B — The Six-Wall Rejection Filter
 
-Route B is maintained strictly as a **rejection filter**, not an active proof-attempt track. Any conjecture toward $P \neq NP$ (or unconditional CSP non-collapse) is rejected before Lean investment unless it explicitly clears all four walls:
+Route B is maintained strictly as a **rejection filter**, not an active proof-attempt track. Any conjecture toward $P \neq NP$, $P \not\subseteq NC^1$, $L \neq P$, super-quadratic De Morgan formula size, or unconditional CSP non-collapse is rejected before Lean investment unless it explicitly clears all six walls:
 
-1. **Relativization Wall (Baker–Gill–Solovay 1975):** Fails if the argument relies only on black-box query/diagonalization properties that hold relative to every oracle.
-2. **Easy-Control Mirror Wall (`3-XOR` / Tardos 1988 / Lichter–Pago):** Fails if the proposed obstruction also triggers on tractable controls (`3-XOR` over $\mathbb{F}_2$, bipartite matching, or monotone-only gaps broken by non-monotone cancellation).
-3. **Natural Proofs Wall (Razborov–Rudich 1997):** Fails if the distinguishing circuit property is useful, $P/\mathrm{poly}$-constructive on truth tables, and large ($2^{-O(n)}$ density), which would break strong pseudorandom functions.
+1. **Relativization Wall (Baker–Gill–Solovay 1975):** Fails if the argument relies only on black-box query/diagonalization properties that hold relative to every oracle (`ParamIndep` over `Oracle`).
+2. **Easy-Control Mirror Wall (`3-XOR` / Tardos 1988 / Lichter–Pago):** Fails if the proposed obstruction also triggers on tractable controls (`3-XOR` over $\mathbb{F}_2$, Horn/2-SAT, bipartite matching, or monotone-only gaps broken by non-monotone cancellation).
+3. **Natural Proofs Wall (Razborov–Rudich 1997):** Fails if the distinguishing circuit/formula property is useful against the target class, $P/\mathrm{poly}$-constructive on truth tables, and large ($2^{-O(n)}$ density), which would break strong pseudorandom functions.
 4. **Algebrization & Cancellation Wall (Aaronson–Wigderson 2009; Bürgisser 2000):** Fails if the proof extends through low-degree algebraic oracles, or conflates algebraic separation (`VP ≠ VNP`) with Boolean separation (`P ≠ NP`). *(Unverified external context: November 2026 external preprints reported machine-checked arithmetic `VP ≠ VNP` proofs; this repository has neither audited those proofs nor verified their statement alignment, and Boolean $P$ vs. $NP$ remains open.)*
+5. **Convexity & Single-Phase Leaf-Sum Barrier (Hrubeš–Jukna–Kulikov–Pudlák 2010; `KRW1` `O1`–`O6`, `SC4`):** Fails if a De Morgan formula or Karchmer–Wigderson lower bound relies on a convex formal complexity measure (sub-additive, literal-normalized $\le 1$, and convex in function/weight space), a static linear DV partition function (`O1` $\le 2N$), a single-phase Rényi-$\gamma$ leaf-area measure (`O4`/`SC4`), or a uniform-fiber-mass / per-fiber diagonal-spectral leaf-sum hybrid (`O5`/`O6` $\Psi_{\mathrm{H2}}$)—all of which stall at $O(N^2)$. *(Note: sub-additivity + leaf $= 1$ alone does not trigger Wall 5, since exact leaf count $L(R)$ satisfies both; escaping Wall 5 requires a non-convex multi-stage measure switch such as CKM STACS 2025 or a $\theta = \infty$ single-trajectory adversarial walk dodging $R_{\mathrm{sh}}$.)*
+6. **Cook–Mertz Catalytic Reuse Mirror (Cook–Mertz STOC 2024):** Fails if a space, branching-program, non-tree DAG, or hierarchical tree-evaluation lower bound (`TreeEval` $\in \mathrm{SPACE}(O(\log n \cdot \log \log n))$) implicitly assumes clean/no-overwrite register semantics without proving why the target model forbids algebraic borrowing-and-restoration of auxiliary memory (or cross-block cancellation). *(Tree-only models such as De Morgan formulas and KW games satisfy Wall 6 natively, which simultaneously prevents lifting formula bounds to space or DAG models without a non-catalyticity proof.)*
 
-**Reopen bar:** Route B reopens only when a single concrete, new quantitative lemma is written down stating (a) its exact computational model, (b) why it spares the easy controls above, and (c) what known lower bound it strictly improves.
+**Reopen bar:** Route B reopens only when a single concrete, new quantitative lemma is written down stating (a) its exact computational model (including tree vs. catalytic/DAG register rules), (b) why it spares the easy controls and clears all six barriers above, and (c) what known lower bound it strictly improves.
 
 ---
 

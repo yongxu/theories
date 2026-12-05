@@ -563,3 +563,8 @@ roots = ["AestheticCognitionMirror"]
 name = "QuantumAC0Advantage"
 srcDir = "quantum-ac0-advantage"
 roots = ["QuantumAC0Advantage"]
+
+[[lean_lib]]
+name = "PnPFrontierBridge"
+srcDir = "pnp-frontier-bridge"
+roots = ["PnPFrontierBridge"]

@@ -1,0 +1,1471 @@
+{
+  "meta": {
+    "script": "experiments/krw-frontier-lab/cut3_meta_and_walls_probe.py",
+    "python_optimize_flag": 1,
+    "elapsed_seconds": 0.6667,
+    "status": "ALL_PROBES_VERIFIED"
+  },
+  "probe_a_meta_kt": {
+    "bijections_by_width": {
+      "n=8": {
+        "identity": {
+          "shannon_and_mi": {
+            "bijective": true,
+            "h_x_bits": 8.0,
+            "h_y_bits": 8.0,
+            "h_xy_bits": 8.0,
+            "h_y_given_x_bits": 0.0,
+            "h_x_given_y_bits": 0.0,
+            "max_single_bit_mi_bits": 1.0,
+            "max_mi_coord_pair": [
+              0,
+              0
+            ]
+          },
+          "chain_distinguisher": {
+            "per_bit_chain_decreases": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "max_chain_decreases": 0,
+            "r_checks": {
+              "r=0": {
+                "threshold_gt": 0,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.444444,
+                "triggered_any_bit": false,
+                "bits_triggering": 0
+              },
+              "r=1": {
+                "threshold_gt": 1,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.222222,
+                "triggered_any_bit": false,
+                "bits_triggering": 0
+              },
+              "r=2": {
+                "threshold_gt": 3,
+                "in_sufficient_window": false,
+                "vacuum_gap": 0.0,
+                "triggered_any_bit": false,
+                "bits_triggering": 0
+              }
+            }
+          },
+          "bounded_kt_inversion": {
+            "c_f_bits": 2,
+            "delta_bits": 4,
+            "candidate_seeds_tested": 16,
+            "black_box_recovered": 256,
+            "black_box_recovery_rate": 1.0,
+            "bounded_inverse_fails": false,
+            "kt_asymmetry_witness_x": null,
+            "kt_asymmetry_witness_fx": null,
+            "white_box_method": "identity_passthrough (O(1) ops)",
+            "white_box_recovered": 256,
+            "white_box_recovery_rate": 1.0
+          }
+        },
+        "gf2_linear": {
+          "shannon_and_mi": {
+            "bijective": true,
+            "h_x_bits": 8.0,
+            "h_y_bits": 8.0,
+            "h_xy_bits": 8.0,
+            "h_y_given_x_bits": 0.0,
+            "h_x_given_y_bits": 0.0,
+            "max_single_bit_mi_bits": 0.0,
+            "max_mi_coord_pair": [
+              0,
+              0
+            ]
+          },
+          "chain_distinguisher": {
+            "per_bit_chain_decreases": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "max_chain_decreases": 1,
+            "r_checks": {
+              "r=0": {
+                "threshold_gt": 0,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.444444,
+                "triggered_any_bit": true,
+                "bits_triggering": 8
+              },
+              "r=1": {
+                "threshold_gt": 1,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.222222,
+                "triggered_any_bit": false,
+                "bits_triggering": 0
+              },
+              "r=2": {
+                "threshold_gt": 3,
+                "in_sufficient_window": false,
+                "vacuum_gap": 0.0,
+                "triggered_any_bit": false,
+                "bits_triggering": 0
+              }
+            }
+          },
+          "bounded_kt_inversion": {
+            "c_f_bits": 2,
+            "delta_bits": 4,
+            "candidate_seeds_tested": 16,
+            "black_box_recovered": 16,
+            "black_box_recovery_rate": 0.0625,
+            "bounded_inverse_fails": true,
+            "kt_asymmetry_witness_x": 1,
+            "kt_asymmetry_witness_fx": 161,
+            "white_box_method": "GF(2) Gaussian inverse A^-1 (O(n^3) bit ops, verified 256/256)",
+            "white_box_recovered": 256,
+            "white_box_recovery_rate": 1.0
+          }
+        },
+        "feistel_1r": {
+          "shannon_and_mi": {
+            "bijective": true,
+            "h_x_bits": 8.0,
+            "h_y_bits": 8.0,
+            "h_xy_bits": 8.0,
+            "h_y_given_x_bits": 0.0,
+            "h_x_given_y_bits": 0.0,
+            "max_single_bit_mi_bits": 1.0,
+            "max_mi_coord_pair": [
+              4,
+              0
+            ]
+          },
+          "chain_distinguisher": {
+            "per_bit_chain_decreases": [
+              0,
+              0,
+              0,
+              0,
+              2,
+              2,
+              1,
+              2
+            ],
+            "max_chain_decreases": 2,
+            "r_checks": {
+              "r=0": {
+                "threshold_gt": 0,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.444444,
+                "triggered_any_bit": true,
+                "bits_triggering": 4
+              },
+              "r=1": {
+                "threshold_gt": 1,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.222222,
+                "triggered_any_bit": true,
+                "bits_triggering": 3
+              },
+              "r=2": {
+                "threshold_gt": 3,
+                "in_sufficient_window": false,
+                "vacuum_gap": 0.0,
+                "triggered_any_bit": false,
+                "bits_triggering": 0
+              }
+            }
+          },
+          "bounded_kt_inversion": {
+            "c_f_bits": 2,
+            "delta_bits": 4,
+            "candidate_seeds_tested": 16,
+            "black_box_recovered": 16,
+            "black_box_recovery_rate": 0.0625,
+            "bounded_inverse_fails": true,
+            "kt_asymmetry_witness_x": 0,
+            "kt_asymmetry_witness_fx": 224,
+            "white_box_method": "1-round R_in=L_out structural inversion (1 F_0 call, 256/256)",
+            "white_box_recovered": 256,
+            "white_box_recovery_rate": 1.0
+          }
+        },
+        "feistel_4r": {
+          "shannon_and_mi": {
+            "bijective": true,
+            "h_x_bits": 8.0,
+            "h_y_bits": 8.0,
+            "h_xy_bits": 8.0,
+            "h_y_given_x_bits": 0.0,
+            "h_x_given_y_bits": 0.0,
+            "max_single_bit_mi_bits": 0.045566,
+            "max_mi_coord_pair": [
+              0,
+              0
+            ]
+          },
+          "chain_distinguisher": {
+            "per_bit_chain_decreases": [
+              2,
+              2,
+              3,
+              1,
+              1,
+              2,
+              4,
+              1
+            ],
+            "max_chain_decreases": 4,
+            "r_checks": {
+              "r=0": {
+                "threshold_gt": 0,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.444444,
+                "triggered_any_bit": true,
+                "bits_triggering": 8
+              },
+              "r=1": {
+                "threshold_gt": 1,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.222222,
+                "triggered_any_bit": true,
+                "bits_triggering": 5
+              },
+              "r=2": {
+                "threshold_gt": 3,
+                "in_sufficient_window": false,
+                "vacuum_gap": 0.0,
+                "triggered_any_bit": true,
+                "bits_triggering": 1
+              }
+            }
+          },
+          "bounded_kt_inversion": {
+            "c_f_bits": 2,
+            "delta_bits": 4,
+            "candidate_seeds_tested": 16,
+            "black_box_recovered": 6,
+            "black_box_recovery_rate": 0.023438,
+            "bounded_inverse_fails": true,
+            "kt_asymmetry_witness_x": 0,
+            "kt_asymmetry_witness_fx": 100,
+            "white_box_method": "opaque multi-round Feistel (no shortcut within Delta=4 bits)",
+            "white_box_recovered": 6,
+            "white_box_recovery_rate": 0.023438
+          }
+        },
+        "feistel_8r": {
+          "shannon_and_mi": {
+            "bijective": true,
+            "h_x_bits": 8.0,
+            "h_y_bits": 8.0,
+            "h_xy_bits": 8.0,
+            "h_y_given_x_bits": 0.0,
+            "h_x_given_y_bits": 0.0,
+            "max_single_bit_mi_bits": 0.01768339,
+            "max_mi_coord_pair": [
+              2,
+              5
+            ]
+          },
+          "chain_distinguisher": {
+            "per_bit_chain_decreases": [
+              3,
+              2,
+              1,
+              2,
+              4,
+              4,
+              1,
+              1
+            ],
+            "max_chain_decreases": 4,
+            "r_checks": {
+              "r=0": {
+                "threshold_gt": 0,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.444444,
+                "triggered_any_bit": true,
+                "bits_triggering": 8
+              },
+              "r=1": {
+                "threshold_gt": 1,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.222222,
+                "triggered_any_bit": true,
+                "bits_triggering": 5
+              },
+              "r=2": {
+                "threshold_gt": 3,
+                "in_sufficient_window": false,
+                "vacuum_gap": 0.0,
+                "triggered_any_bit": true,
+                "bits_triggering": 2
+              }
+            }
+          },
+          "bounded_kt_inversion": {
+            "c_f_bits": 2,
+            "delta_bits": 4,
+            "candidate_seeds_tested": 16,
+            "black_box_recovered": 20,
+            "black_box_recovery_rate": 0.078125,
+            "bounded_inverse_fails": true,
+            "kt_asymmetry_witness_x": 0,
+            "kt_asymmetry_witness_fx": 51,
+            "white_box_method": "opaque multi-round Feistel (no shortcut within Delta=4 bits)",
+            "white_box_recovered": 20,
+            "white_box_recovery_rate": 0.078125
+          }
+        }
+      },
+      "n=10": {
+        "identity": {
+          "shannon_and_mi": {
+            "bijective": true,
+            "h_x_bits": 10.0,
+            "h_y_bits": 10.0,
+            "h_xy_bits": 10.0,
+            "h_y_given_x_bits": 0.0,
+            "h_x_given_y_bits": 0.0,
+            "max_single_bit_mi_bits": 1.0,
+            "max_mi_coord_pair": [
+              0,
+              0
+            ]
+          },
+          "chain_distinguisher": {
+            "per_bit_chain_decreases": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "max_chain_decreases": 0,
+            "r_checks": {
+              "r=0": {
+                "threshold_gt": 0,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.454545,
+                "triggered_any_bit": false,
+                "bits_triggering": 0
+              },
+              "r=1": {
+                "threshold_gt": 1,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.272727,
+                "triggered_any_bit": false,
+                "bits_triggering": 0
+              },
+              "r=2": {
+                "threshold_gt": 3,
+                "in_sufficient_window": false,
+                "vacuum_gap": 0.0,
+                "triggered_any_bit": false,
+                "bits_triggering": 0
+              }
+            }
+          },
+          "bounded_kt_inversion": {
+            "c_f_bits": 2,
+            "delta_bits": 4,
+            "candidate_seeds_tested": 16,
+            "black_box_recovered": 1024,
+            "black_box_recovery_rate": 1.0,
+            "bounded_inverse_fails": false,
+            "kt_asymmetry_witness_x": null,
+            "kt_asymmetry_witness_fx": null,
+            "white_box_method": "identity_passthrough (O(1) ops)",
+            "white_box_recovered": 1024,
+            "white_box_recovery_rate": 1.0
+          }
+        },
+        "gf2_linear": {
+          "shannon_and_mi": {
+            "bijective": true,
+            "h_x_bits": 10.0,
+            "h_y_bits": 10.0,
+            "h_xy_bits": 10.0,
+            "h_y_given_x_bits": 0.0,
+            "h_x_given_y_bits": 0.0,
+            "max_single_bit_mi_bits": 0.0,
+            "max_mi_coord_pair": [
+              0,
+              0
+            ]
+          },
+          "chain_distinguisher": {
+            "per_bit_chain_decreases": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "max_chain_decreases": 1,
+            "r_checks": {
+              "r=0": {
+                "threshold_gt": 0,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.454545,
+                "triggered_any_bit": true,
+                "bits_triggering": 10
+              },
+              "r=1": {
+                "threshold_gt": 1,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.272727,
+                "triggered_any_bit": false,
+                "bits_triggering": 0
+              },
+              "r=2": {
+                "threshold_gt": 3,
+                "in_sufficient_window": false,
+                "vacuum_gap": 0.0,
+                "triggered_any_bit": false,
+                "bits_triggering": 0
+              }
+            }
+          },
+          "bounded_kt_inversion": {
+            "c_f_bits": 2,
+            "delta_bits": 4,
+            "candidate_seeds_tested": 16,
+            "black_box_recovered": 16,
+            "black_box_recovery_rate": 0.015625,
+            "bounded_inverse_fails": true,
+            "kt_asymmetry_witness_x": 1,
+            "kt_asymmetry_witness_fx": 641,
+            "white_box_method": "GF(2) Gaussian inverse A^-1 (O(n^3) bit ops, verified 1024/1024)",
+            "white_box_recovered": 1024,
+            "white_box_recovery_rate": 1.0
+          }
+        },
+        "feistel_1r": {
+          "shannon_and_mi": {
+            "bijective": true,
+            "h_x_bits": 10.0,
+            "h_y_bits": 10.0,
+            "h_xy_bits": 10.0,
+            "h_y_given_x_bits": 0.0,
+            "h_x_given_y_bits": 0.0,
+            "max_single_bit_mi_bits": 1.0,
+            "max_mi_coord_pair": [
+              5,
+              0
+            ]
+          },
+          "chain_distinguisher": {
+            "per_bit_chain_decreases": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              3,
+              1,
+              1,
+              2
+            ],
+            "max_chain_decreases": 3,
+            "r_checks": {
+              "r=0": {
+                "threshold_gt": 0,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.454545,
+                "triggered_any_bit": true,
+                "bits_triggering": 5
+              },
+              "r=1": {
+                "threshold_gt": 1,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.272727,
+                "triggered_any_bit": true,
+                "bits_triggering": 3
+              },
+              "r=2": {
+                "threshold_gt": 3,
+                "in_sufficient_window": false,
+                "vacuum_gap": 0.0,
+                "triggered_any_bit": false,
+                "bits_triggering": 0
+              }
+            }
+          },
+          "bounded_kt_inversion": {
+            "c_f_bits": 2,
+            "delta_bits": 4,
+            "candidate_seeds_tested": 16,
+            "black_box_recovered": 13,
+            "black_box_recovery_rate": 0.012695,
+            "bounded_inverse_fails": true,
+            "kt_asymmetry_witness_x": 0,
+            "kt_asymmetry_witness_fx": 960,
+            "white_box_method": "1-round R_in=L_out structural inversion (1 F_0 call, 1024/1024)",
+            "white_box_recovered": 1024,
+            "white_box_recovery_rate": 1.0
+          }
+        },
+        "feistel_4r": {
+          "shannon_and_mi": {
+            "bijective": true,
+            "h_x_bits": 10.0,
+            "h_y_bits": 10.0,
+            "h_xy_bits": 10.0,
+            "h_y_given_x_bits": 0.0,
+            "h_x_given_y_bits": 0.0,
+            "max_single_bit_mi_bits": 0.045566,
+            "max_mi_coord_pair": [
+              0,
+              0
+            ]
+          },
+          "chain_distinguisher": {
+            "per_bit_chain_decreases": [
+              2,
+              2,
+              1,
+              2,
+              2,
+              3,
+              1,
+              3,
+              1,
+              3
+            ],
+            "max_chain_decreases": 3,
+            "r_checks": {
+              "r=0": {
+                "threshold_gt": 0,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.454545,
+                "triggered_any_bit": true,
+                "bits_triggering": 10
+              },
+              "r=1": {
+                "threshold_gt": 1,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.272727,
+                "triggered_any_bit": true,
+                "bits_triggering": 7
+              },
+              "r=2": {
+                "threshold_gt": 3,
+                "in_sufficient_window": false,
+                "vacuum_gap": 0.0,
+                "triggered_any_bit": false,
+                "bits_triggering": 0
+              }
+            }
+          },
+          "bounded_kt_inversion": {
+            "c_f_bits": 2,
+            "delta_bits": 4,
+            "candidate_seeds_tested": 16,
+            "black_box_recovered": 22,
+            "black_box_recovery_rate": 0.021484,
+            "bounded_inverse_fails": true,
+            "kt_asymmetry_witness_x": 0,
+            "kt_asymmetry_witness_fx": 904,
+            "white_box_method": "opaque multi-round Feistel (no shortcut within Delta=4 bits)",
+            "white_box_recovered": 22,
+            "white_box_recovery_rate": 0.021484
+          }
+        },
+        "feistel_8r": {
+          "shannon_and_mi": {
+            "bijective": true,
+            "h_x_bits": 10.0,
+            "h_y_bits": 10.0,
+            "h_xy_bits": 10.0,
+            "h_y_given_x_bits": 0.0,
+            "h_x_given_y_bits": 0.0,
+            "max_single_bit_mi_bits": 0.0048595,
+            "max_mi_coord_pair": [
+              8,
+              0
+            ]
+          },
+          "chain_distinguisher": {
+            "per_bit_chain_decreases": [
+              2,
+              2,
+              3,
+              3,
+              3,
+              3,
+              3,
+              5,
+              2,
+              4
+            ],
+            "max_chain_decreases": 5,
+            "r_checks": {
+              "r=0": {
+                "threshold_gt": 0,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.454545,
+                "triggered_any_bit": true,
+                "bits_triggering": 10
+              },
+              "r=1": {
+                "threshold_gt": 1,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.272727,
+                "triggered_any_bit": true,
+                "bits_triggering": 10
+              },
+              "r=2": {
+                "threshold_gt": 3,
+                "in_sufficient_window": false,
+                "vacuum_gap": 0.0,
+                "triggered_any_bit": true,
+                "bits_triggering": 2
+              }
+            }
+          },
+          "bounded_kt_inversion": {
+            "c_f_bits": 2,
+            "delta_bits": 4,
+            "candidate_seeds_tested": 16,
+            "black_box_recovered": 13,
+            "black_box_recovery_rate": 0.012695,
+            "bounded_inverse_fails": true,
+            "kt_asymmetry_witness_x": 0,
+            "kt_asymmetry_witness_fx": 544,
+            "white_box_method": "opaque multi-round Feistel (no shortcut within Delta=4 bits)",
+            "white_box_recovered": 13,
+            "white_box_recovery_rate": 0.012695
+          }
+        }
+      },
+      "n=12": {
+        "identity": {
+          "shannon_and_mi": {
+            "bijective": true,
+            "h_x_bits": 12.0,
+            "h_y_bits": 12.0,
+            "h_xy_bits": 12.0,
+            "h_y_given_x_bits": 0.0,
+            "h_x_given_y_bits": 0.0,
+            "max_single_bit_mi_bits": 1.0,
+            "max_mi_coord_pair": [
+              0,
+              0
+            ]
+          },
+          "chain_distinguisher": {
+            "per_bit_chain_decreases": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "max_chain_decreases": 0,
+            "r_checks": {
+              "r=0": {
+                "threshold_gt": 0,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.461538,
+                "triggered_any_bit": false,
+                "bits_triggering": 0
+              },
+              "r=1": {
+                "threshold_gt": 1,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.307692,
+                "triggered_any_bit": false,
+                "bits_triggering": 0
+              },
+              "r=2": {
+                "threshold_gt": 3,
+                "in_sufficient_window": false,
+                "vacuum_gap": 0.0,
+                "triggered_any_bit": false,
+                "bits_triggering": 0
+              }
+            }
+          },
+          "bounded_kt_inversion": {
+            "c_f_bits": 2,
+            "delta_bits": 4,
+            "candidate_seeds_tested": 16,
+            "black_box_recovered": 4096,
+            "black_box_recovery_rate": 1.0,
+            "bounded_inverse_fails": false,
+            "kt_asymmetry_witness_x": null,
+            "kt_asymmetry_witness_fx": null,
+            "white_box_method": "identity_passthrough (O(1) ops)",
+            "white_box_recovered": 4096,
+            "white_box_recovery_rate": 1.0
+          }
+        },
+        "gf2_linear": {
+          "shannon_and_mi": {
+            "bijective": true,
+            "h_x_bits": 12.0,
+            "h_y_bits": 12.0,
+            "h_xy_bits": 12.0,
+            "h_y_given_x_bits": 0.0,
+            "h_x_given_y_bits": 0.0,
+            "max_single_bit_mi_bits": 0.0,
+            "max_mi_coord_pair": [
+              0,
+              0
+            ]
+          },
+          "chain_distinguisher": {
+            "per_bit_chain_decreases": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "max_chain_decreases": 1,
+            "r_checks": {
+              "r=0": {
+                "threshold_gt": 0,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.461538,
+                "triggered_any_bit": true,
+                "bits_triggering": 12
+              },
+              "r=1": {
+                "threshold_gt": 1,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.307692,
+                "triggered_any_bit": false,
+                "bits_triggering": 0
+              },
+              "r=2": {
+                "threshold_gt": 3,
+                "in_sufficient_window": false,
+                "vacuum_gap": 0.0,
+                "triggered_any_bit": false,
+                "bits_triggering": 0
+              }
+            }
+          },
+          "bounded_kt_inversion": {
+            "c_f_bits": 2,
+            "delta_bits": 4,
+            "candidate_seeds_tested": 16,
+            "black_box_recovered": 16,
+            "black_box_recovery_rate": 0.003906,
+            "bounded_inverse_fails": true,
+            "kt_asymmetry_witness_x": 1,
+            "kt_asymmetry_witness_fx": 2561,
+            "white_box_method": "GF(2) Gaussian inverse A^-1 (O(n^3) bit ops, verified 4096/4096)",
+            "white_box_recovered": 4096,
+            "white_box_recovery_rate": 1.0
+          }
+        },
+        "feistel_1r": {
+          "shannon_and_mi": {
+            "bijective": true,
+            "h_x_bits": 12.0,
+            "h_y_bits": 12.0,
+            "h_xy_bits": 12.0,
+            "h_y_given_x_bits": 0.0,
+            "h_x_given_y_bits": 0.0,
+            "max_single_bit_mi_bits": 1.0,
+            "max_mi_coord_pair": [
+              6,
+              0
+            ]
+          },
+          "chain_distinguisher": {
+            "per_bit_chain_decreases": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              3,
+              2,
+              1,
+              1,
+              2
+            ],
+            "max_chain_decreases": 3,
+            "r_checks": {
+              "r=0": {
+                "threshold_gt": 0,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.461538,
+                "triggered_any_bit": true,
+                "bits_triggering": 6
+              },
+              "r=1": {
+                "threshold_gt": 1,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.307692,
+                "triggered_any_bit": true,
+                "bits_triggering": 4
+              },
+              "r=2": {
+                "threshold_gt": 3,
+                "in_sufficient_window": false,
+                "vacuum_gap": 0.0,
+                "triggered_any_bit": false,
+                "bits_triggering": 0
+              }
+            }
+          },
+          "bounded_kt_inversion": {
+            "c_f_bits": 2,
+            "delta_bits": 4,
+            "candidate_seeds_tested": 16,
+            "black_box_recovered": 13,
+            "black_box_recovery_rate": 0.003174,
+            "bounded_inverse_fails": true,
+            "kt_asymmetry_witness_x": 0,
+            "kt_asymmetry_witness_fx": 1920,
+            "white_box_method": "1-round R_in=L_out structural inversion (1 F_0 call, 4096/4096)",
+            "white_box_recovered": 4096,
+            "white_box_recovery_rate": 1.0
+          }
+        },
+        "feistel_4r": {
+          "shannon_and_mi": {
+            "bijective": true,
+            "h_x_bits": 12.0,
+            "h_y_bits": 12.0,
+            "h_xy_bits": 12.0,
+            "h_y_given_x_bits": 0.0,
+            "h_x_given_y_bits": 0.0,
+            "max_single_bit_mi_bits": 0.01130059,
+            "max_mi_coord_pair": [
+              0,
+              0
+            ]
+          },
+          "chain_distinguisher": {
+            "per_bit_chain_decreases": [
+              4,
+              3,
+              4,
+              4,
+              4,
+              2,
+              2,
+              3,
+              4,
+              1,
+              3,
+              2
+            ],
+            "max_chain_decreases": 4,
+            "r_checks": {
+              "r=0": {
+                "threshold_gt": 0,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.461538,
+                "triggered_any_bit": true,
+                "bits_triggering": 12
+              },
+              "r=1": {
+                "threshold_gt": 1,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.307692,
+                "triggered_any_bit": true,
+                "bits_triggering": 11
+              },
+              "r=2": {
+                "threshold_gt": 3,
+                "in_sufficient_window": false,
+                "vacuum_gap": 0.0,
+                "triggered_any_bit": true,
+                "bits_triggering": 5
+              }
+            }
+          },
+          "bounded_kt_inversion": {
+            "c_f_bits": 2,
+            "delta_bits": 4,
+            "candidate_seeds_tested": 16,
+            "black_box_recovered": 18,
+            "black_box_recovery_rate": 0.004395,
+            "bounded_inverse_fails": true,
+            "kt_asymmetry_witness_x": 0,
+            "kt_asymmetry_witness_fx": 1292,
+            "white_box_method": "opaque multi-round Feistel (no shortcut within Delta=4 bits)",
+            "white_box_recovered": 18,
+            "white_box_recovery_rate": 0.004395
+          }
+        },
+        "feistel_8r": {
+          "shannon_and_mi": {
+            "bijective": true,
+            "h_x_bits": 12.0,
+            "h_y_bits": 12.0,
+            "h_xy_bits": 12.0,
+            "h_y_given_x_bits": 0.0,
+            "h_x_given_y_bits": 0.0,
+            "max_single_bit_mi_bits": 0.00145615,
+            "max_mi_coord_pair": [
+              3,
+              3
+            ]
+          },
+          "chain_distinguisher": {
+            "per_bit_chain_decreases": [
+              2,
+              2,
+              3,
+              2,
+              3,
+              4,
+              1,
+              4,
+              2,
+              3,
+              3,
+              4
+            ],
+            "max_chain_decreases": 4,
+            "r_checks": {
+              "r=0": {
+                "threshold_gt": 0,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.461538,
+                "triggered_any_bit": true,
+                "bits_triggering": 12
+              },
+              "r=1": {
+                "threshold_gt": 1,
+                "in_sufficient_window": true,
+                "vacuum_gap": 0.307692,
+                "triggered_any_bit": true,
+                "bits_triggering": 11
+              },
+              "r=2": {
+                "threshold_gt": 3,
+                "in_sufficient_window": false,
+                "vacuum_gap": 0.0,
+                "triggered_any_bit": true,
+                "bits_triggering": 3
+              }
+            }
+          },
+          "bounded_kt_inversion": {
+            "c_f_bits": 2,
+            "delta_bits": 4,
+            "candidate_seeds_tested": 16,
+            "black_box_recovered": 16,
+            "black_box_recovery_rate": 0.003906,
+            "bounded_inverse_fails": true,
+            "kt_asymmetry_witness_x": 0,
+            "kt_asymmetry_witness_fx": 2805,
+            "white_box_method": "opaque multi-round Feistel (no shortcut within Delta=4 bits)",
+            "white_box_recovered": 16,
+            "white_box_recovery_rate": 0.003906
+          }
+        }
+      }
+    },
+    "missing_middle_to_p_vs_np": [
+      {
+        "link": "1. Time-unbounded Diagonal -> Clocked Uniform Polytime Simulator",
+        "proved_in_lean": "Becoming.Kernel.Diagonal.gap_unsaid & DescriptionComplexity.chaitin_limit (fuel-monotone Nat decoder without TM clock).",
+        "missing_bridge": "Explicit bit-level TM universal simulator with polynomial overhead (word'' + PolyClock) matching P != NP; without clock bounds, diagonalization relativizes (Wall 1)."
+      },
+      {
+        "link": "2. 2^Delta Seed Enumeration -> P^NP Prefix Search Inverter",
+        "proved_in_lean": "NaturalProofsAndMetaFirewall.no_fast_inverter_forces_kt_asymmetry enumerates 2^Delta seeds at fuel t'.",
+        "missing_bridge": "Cook-Levin + prefix-search witness extraction showing P = NP collapses reverse K^t to O(log n) for ALL poly-time forward maps (not just 2^Delta seed search)."
+      },
+      {
+        "link": "3. Pointwise Bounded Asymmetry -> Liu-Pass (2020) Average-Case K^t <-> OWF",
+        "proved_in_lean": "Exists input x with forward C_f <= c_f and reverse C_f > Delta at fixed fuel t'.",
+        "missing_bridge": "Full Liu-Pass equivalence (\u2203 OWF <-> average-case hardness of K^t), which sits on the HeurBPP vs AvgP cryptographic seam rather than worst-case P vs NP."
+      },
+      {
+        "link": "4. Average-Case OWF (K^t) -> Worst-Case P != NP (Bogdanov-Trevisan Wall)",
+        "proved_in_lean": "CB2 proves P = NP => not exists OWF (one-way implication only).",
+        "missing_bridge": "Converse worst-case-to-average-case reduction from NP-complete languages to OWF / Avg-K^t hardness; non-adaptive reductions are blocked by Bogdanov-Trevisan (2006)."
+      }
+    ]
+  },
+  "probe_b_six_walls": {
+    "wall_1_relativization": {
+      "wall": "Wall 1: Relativization Mirror (BGS 1975)",
+      "pa_eq_npa_verified": true,
+      "pb_neq_npb_diagonalized_machines": "24/24"
+    },
+    "wall_2_easy_controls": {
+      "wall": "Wall 2: Easy-Control Mirror",
+      "two_sat_solutions": 2,
+      "one_in_three_sat_maltsev_count": 0,
+      "three_xor_gf2_solved": true,
+      "three_xor_local_traps_on_8bit": 26,
+      "pythagorean_345_ok": true
+    },
+    "wall_3_natural_proofs": {
+      "wall": "Wall 3: Natural Proofs (Razborov-Rudich 1997)",
+      "n3_total_truth_tables": 256,
+      "n3_khrap_ge_4_fraction": 0.1875,
+      "n3_khrap_ge_6_fraction": 0.007812,
+      "n3_khrap_eq_9_count": 2,
+      "chain_n8_r1_exact_density": 0.746094,
+      "chain_n8_r1_vacuum_gap_lb": 0.222222
+    },
+    "wall_4_algebrization_cancellation": {
+      "wall": "Wall 4: Algebrization & Cancellation",
+      "grenet_det7_eq_perm3_verified": "10/10",
+      "polya_n3_valid_sign_matrices": "0/512"
+    },
+    "wall_5_convexity_hjkp": {
+      "wall": "Wall 5: Convexity Wall (HJKP 2010)",
+      "benchmarks": [
+        {
+          "function": "Parity_3",
+          "N_vars": 3,
+          "rect_area": 16,
+          "canonical_2N_cover_count": 6,
+          "canonical_nonempty_mono_leaves": 6,
+          "static_dv_alpha0_bound": 4.0,
+          "khrapchenko_bound": 9.0,
+          "m_compat_p1_bound": 9.0,
+          "convex_n2_ceiling": 9,
+          "true_formula_leaves_L": 10,
+          "leaves_note": "exact DP verified",
+          "exceeds_2N_cover_sum": true,
+          "exceeds_N2_ceiling": true
+        },
+        {
+          "function": "IP_4 (XOR_2 \u22c4 AND_2)",
+          "N_vars": 4,
+          "rect_area": 60,
+          "canonical_2N_cover_count": 8,
+          "canonical_nonempty_mono_leaves": 8,
+          "static_dv_alpha0_bound": 2.5,
+          "khrapchenko_bound": 4.2667,
+          "m_compat_p1_bound": 8.0,
+          "convex_n2_ceiling": 16,
+          "true_formula_leaves_L": 8,
+          "leaves_note": "exact DP verified",
+          "exceeds_2N_cover_sum": false,
+          "exceeds_N2_ceiling": false
+        },
+        {
+          "function": "XOR_2 \u22c4 MAJ_3",
+          "N_vars": 6,
+          "rect_area": 1024,
+          "canonical_2N_cover_count": 12,
+          "canonical_nonempty_mono_leaves": 12,
+          "static_dv_alpha0_bound": 4.0,
+          "khrapchenko_bound": 9.0,
+          "m_compat_p1_bound": 16.0,
+          "convex_n2_ceiling": 36,
+          "true_formula_leaves_L": 20,
+          "leaves_note": "exact D=5, L in [16,20]",
+          "exceeds_2N_cover_sum": true,
+          "exceeds_N2_ceiling": false
+        },
+        {
+          "function": "Parity_3 \u22c4 Parity_3 (Parity_9)",
+          "N_vars": 9,
+          "rect_area": 65536,
+          "canonical_2N_cover_count": 18,
+          "canonical_nonempty_mono_leaves": 18,
+          "static_dv_alpha0_bound": 4.0,
+          "khrapchenko_bound": 81.0,
+          "m_compat_p1_bound": 81.0,
+          "convex_n2_ceiling": 81,
+          "true_formula_leaves_L": 88,
+          "leaves_note": "88-leaf upper bound (Parity_5 ^ Parity_4); proved L >= 82 > 81 in two_phase_probe",
+          "exceeds_2N_cover_sum": true,
+          "exceeds_N2_ceiling": true
+        }
+      ],
+      "witness_summary": "On Parity_3 (N=3), 2N=6 canonical monochromatic rectangles cover 100% of A x B, capping any subadditive measure at <= 6 and squared norm at <= 9, while true non-convex formula size is L=10 > 9; on Parity_9 (N=9), convex bounds cap at 81 while L in [82, 88]."
+    },
+    "wall_6_cook_mertz_catalytic": {
+      "wall": "Wall 6: Cook-Mertz Catalytic Reuse Mirror (2024)",
+      "runs": [
+        {
+          "height_h": 2,
+          "modulus_m": 7,
+          "bits_per_Z_m_register": 3,
+          "num_tree_nodes": 7,
+          "expected_root_value": 2,
+          "catalytic_output_verified": true,
+          "catalytic_garbage_restored_all_trials": true,
+          "catalytic_registers_used": 5,
+          "catalytic_extra_clean_Zm_regs": 0,
+          "catalytic_extra_clean_data_bits": 0,
+          "naive_recursion_clean_Zm_regs": 2,
+          "naive_recursion_clean_data_bits": 6,
+          "catalytic_arithmetic_ops": 71
+        },
+        {
+          "height_h": 3,
+          "modulus_m": 7,
+          "bits_per_Z_m_register": 3,
+          "num_tree_nodes": 15,
+          "expected_root_value": 4,
+          "catalytic_output_verified": true,
+          "catalytic_garbage_restored_all_trials": true,
+          "catalytic_registers_used": 7,
+          "catalytic_extra_clean_Zm_regs": 0,
+          "catalytic_extra_clean_data_bits": 0,
+          "naive_recursion_clean_Zm_regs": 3,
+          "naive_recursion_clean_data_bits": 9,
+          "catalytic_arithmetic_ops": 421
+        },
+        {
+          "height_h": 4,
+          "modulus_m": 7,
+          "bits_per_Z_m_register": 3,
+          "num_tree_nodes": 31,
+          "expected_root_value": 6,
+          "catalytic_output_verified": true,
+          "catalytic_garbage_restored_all_trials": true,
+          "catalytic_registers_used": 9,
+          "catalytic_extra_clean_Zm_regs": 0,
+          "catalytic_extra_clean_data_bits": 0,
+          "naive_recursion_clean_Zm_regs": 4,
+          "naive_recursion_clean_data_bits": 12,
+          "catalytic_arithmetic_ops": 2555
+        }
+      ]
+    },
+    "candidate_matrix_12x6": [
+      {
+        "candidate": "Diagonal_BGS",
+        "W1_Relativization": "FAIL (holds identically relative to A and B)",
+        "W2_EasyControl": "PASS (gives P != EXP, spares 2-SAT/3-XOR)",
+        "W3_NaturalProofs": "PASS (not a large truth-table test)",
+        "W4_Algebrization": "FAIL (classic diagonalization algebrizes)",
+        "W5_Convexity": "PASS (non-matrix-subadditive)",
+        "W6_Catalytic": "PASS (time-hierarchy unaffected by catalytic space)",
+        "overall_p_vs_np": "REJECTED (Walls 1 & 4)"
+      },
+      {
+        "candidate": "LinearGluing_Maltsev",
+        "W1_Relativization": "PASS (white-box constraint polymorphism)",
+        "W2_EasyControl": "FAIL (1-in-3 SAT satisfies LinearGluing yet has 0 Maltsev ops)",
+        "W3_NaturalProofs": "PASS (CSP template property, not dense truth-table)",
+        "W4_Algebrization": "FAIL (conditional CSP dichotomy, does not separate P vs NP)",
+        "W5_Convexity": "PASS",
+        "W6_Catalytic": "PASS",
+        "overall_p_vs_np": "REJECTED (Walls 2 & 4)"
+      },
+      {
+        "candidate": "LocalEnergyTrap",
+        "W1_Relativization": "PASS (white-box energy graph)",
+        "W2_EasyControl": "FAIL (3-XOR has strict/plateau 1-flip traps yet is in P via GF(2))",
+        "W3_NaturalProofs": "PASS (instance-level landscape)",
+        "W4_Algebrization": "FAIL (misses algebraic cancellation like GF(2) elimination)",
+        "W5_Convexity": "PASS",
+        "W6_Catalytic": "PASS",
+        "overall_p_vs_np": "REJECTED (Walls 2 & 4)"
+      },
+      {
+        "candidate": "Static_DV_Alpha0",
+        "W1_Relativization": "PASS (KW combinatorial rectangle measure)",
+        "W2_EasyControl": "PASS (caps <= 2N, never overclaims on easy P functions)",
+        "W3_NaturalProofs": "FAIL if lifted to P/poly (fixed-measure rectangle property is large/constructive)",
+        "W4_Algebrization": "PASS (Boolean De Morgan)",
+        "W5_Convexity": "FAIL (Theorem O1: additive over 2N mono cover -> capped at <= 2N)",
+        "W6_Catalytic": "PASS (tree-structured formulas only)",
+        "overall_p_vs_np": "REJECTED (Wall 5 <= 2N cap & Wall 3)"
+      },
+      {
+        "candidate": "Khrapchenko",
+        "W1_Relativization": "PASS (KW bipartite edge bound)",
+        "W2_EasyControl": "CONDITIONAL (exact N^2 on Parity in P; FAIL if claimed as P != NP)",
+        "W3_NaturalProofs": "FAIL for general circuits (n=3 fraction 18.75% >= 4; poly(2^n) computable)",
+        "W4_Algebrization": "PASS (NOT is zero-cost swap)",
+        "W5_Convexity": "FAIL (squared subadditive norm caps at <= N^2; 4/5 drop on unbalanced IP_4)",
+        "W6_Catalytic": "PASS (tree formulas only)",
+        "overall_p_vs_np": "REJECTED for >N^2 & P!=NP (Walls 3 & 5)"
+      },
+      {
+        "candidate": "M_compat_P1",
+        "W1_Relativization": "PASS (Boolean KW spectral compatibility)",
+        "W2_EasyControl": "CONDITIONAL (dissolves CB4 4/5 drop on IP_4 -> 8; Parity in P hits N^2)",
+        "W3_NaturalProofs": "FAIL if lifted to general circuits (poly(2^n) spectral norm on truth tables)",
+        "W4_Algebrization": "PASS (Boolean De Morgan)",
+        "W5_Convexity": "FAIL (Theorem O4/O6: ||M||_2 <= sum ||M_{i,b}||_2 caps Adv^2 <= N^2)",
+        "W6_Catalytic": "PASS (tree formulas only)",
+        "overall_p_vs_np": "REJECTED for >N^2 & P!=NP (Walls 3 & 5)"
+      },
+      {
+        "candidate": "Nisan_ncABP",
+        "W1_Relativization": "PASS (non-commutative algebraic rank)",
+        "W2_EasyControl": "FAIL (even Det_n in P requires 2^n non-commutative ABP width)",
+        "W3_NaturalProofs": "PASS (formal non-commutative polynomial coefficients)",
+        "W4_Algebrization": "FAIL (blocked from commutative VP!=VNP and P!=NP by Grenet det_7=perm_3)",
+        "W5_Convexity": "PASS",
+        "W6_Catalytic": "PASS",
+        "overall_p_vs_np": "REJECTED (Walls 2 & 4)"
+      },
+      {
+        "candidate": "ChainNegationTest",
+        "W1_Relativization": "PASS (Boolean chain switching)",
+        "W2_EasyControl": "FAIL (Fischer inverter computes Parity & all P in O(log n) NOTs, escaping window)",
+        "W3_NaturalProofs": "FAIL (Theorem chain_test_natural_proofs_gap: exact density 74.61% >= 2/9 at n=8,r=1)",
+        "W4_Algebrization": "PASS",
+        "W5_Convexity": "PASS",
+        "W6_Catalytic": "PASS",
+        "overall_p_vs_np": "REJECTED (Walls 2 & 3)"
+      },
+      {
+        "candidate": "ExactFormulaLeaves",
+        "W1_Relativization": "PASS (Boolean formula tree size)",
+        "W2_EasyControl": "PASS within NC^1 (does not separate P from NP, only formulas)",
+        "W3_NaturalProofs": "CONDITIONAL (measure itself is well-defined; dense constructive lower bounds hit RR97)",
+        "W4_Algebrization": "PASS",
+        "W5_Convexity": "PASS (non-convex: L(Parity_3)=10 > 9 and L(Parity_9)>=82 > 81)",
+        "W6_Catalytic": "PASS (tree formulas forbid DAG reuse and catalytic space)",
+        "overall_p_vs_np": "FORMULA-ONLY (NC^1 target; does not separate P vs NP)"
+      },
+      {
+        "candidate": "NaiveSpaceAdditivity",
+        "W1_Relativization": "PASS",
+        "W2_EasyControl": "FAIL (TreeEval(h,m) is in o(h log m) space)",
+        "W3_NaturalProofs": "PASS",
+        "W4_Algebrization": "PASS",
+        "W5_Convexity": "PASS",
+        "W6_Catalytic": "FAIL (refuted by Cook-Mertz catalytic reuse: 0 extra clean Z_m regs for h=2,3,4)",
+        "overall_p_vs_np": "REJECTED (Walls 2 & 6)"
+      },
+      {
+        "candidate": "DynamicO1ST",
+        "W1_Relativization": "PASS (white-box composed KW protocol walk)",
+        "W2_EasyControl": "PASS (targets composed f \u22c4 g; respects O(N^2) on Parity)",
+        "W3_NaturalProofs": "CONDITIONAL (evades largeness ONLY if kept non-natural on explicit F_t in P; dense variant hits TC^0 PRFs)",
+        "W4_Algebrization": "PASS (Boolean KW)",
+        "W5_Convexity": "PASS (evades HJKP via single-trajectory theta=inf walk dodging R_sh)",
+        "W6_Catalytic": "PASS (targets De Morgan formulas NC^1, not catalytic DAGs)",
+        "overall_p_vs_np": "OPEN CONJECTURE FOR P !<= NC^1 ONLY (not P vs NP)"
+      },
+      {
+        "candidate": "ResourceBounded_Kt",
+        "W1_Relativization": "PASS (non-relativizing simulation / interactive proofs)",
+        "W2_EasyControl": "PASS (identity & GF(2) linear have short poly-time decoders)",
+        "W3_NaturalProofs": "CONDITIONAL SEAM (MKtP in P would break PRFs; Liu-Pass uses Avg-K^t <-> OWF)",
+        "W4_Algebrization": "PASS (uniform TM time-bounded simulation)",
+        "W5_Convexity": "PASS",
+        "W6_Catalytic": "PASS (charges time t explicitly)",
+        "overall_p_vs_np": "PARTIAL SURVIVOR (OWF <-> Avg-K^t; blocked from P!=NP by Probe A Missing Middle)"
+      }
+    ]
+  },
+  "probe_c_physical_bgk": {
+    "mermin_ghz_game": {
+      "classical_max_wins_of_4": 3,
+      "classical_win_rate_bound": 0.75,
+      "quantum_depth_5_win_probs": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "quantum_win_rate": 1.0
+    },
+    "bgk_2d_lattice_scaling": [
+      {
+        "L": 8,
+        "separated_triple_min_dist": 7,
+        "T_max_strictly_isolated": 3,
+        "manhattan_ball_size_at_T_max": 25,
+        "light_cones_verified_disjoint": true,
+        "classical_win_bound_at_T_max": 0.75,
+        "T_min_required_to_beat_3_4": 4,
+        "quantum_bgk_depth": 5,
+        "quantum_bgk_win_rate": 1.0,
+        "speedup_ratio_T_min_over_5": 0.8,
+        "LxL_grid_random_triple_win_bound_at_T_eq_2": 1.0,
+        "T_quarter_4T_lt_L": 1,
+        "LxL_grid_random_triple_win_bound_at_T_quarter": 0.902344,
+        "L_site_2D_sublinear_T": 1,
+        "L_site_2D_O_T2_over_L_win_bound": 1.0
+      },
+      {
+        "L": 16,
+        "separated_triple_min_dist": 15,
+        "T_max_strictly_isolated": 7,
+        "manhattan_ball_size_at_T_max": 113,
+        "light_cones_verified_disjoint": true,
+        "classical_win_bound_at_T_max": 0.75,
+        "T_min_required_to_beat_3_4": 8,
+        "quantum_bgk_depth": 5,
+        "quantum_bgk_win_rate": 1.0,
+        "speedup_ratio_T_min_over_5": 1.6,
+        "LxL_grid_random_triple_win_bound_at_T_eq_2": 0.870117,
+        "T_quarter_4T_lt_L": 3,
+        "LxL_grid_random_triple_win_bound_at_T_quarter": 0.999023,
+        "L_site_2D_sublinear_T": 1,
+        "L_site_2D_O_T2_over_L_win_bound": 1.0
+      },
+      {
+        "L": 32,
+        "separated_triple_min_dist": 31,
+        "T_max_strictly_isolated": 15,
+        "manhattan_ball_size_at_T_max": 481,
+        "light_cones_verified_disjoint": true,
+        "classical_win_bound_at_T_max": 0.75,
+        "T_min_required_to_beat_3_4": 16,
+        "quantum_bgk_depth": 5,
+        "quantum_bgk_win_rate": 1.0,
+        "speedup_ratio_T_min_over_5": 3.2,
+        "LxL_grid_random_triple_win_bound_at_T_eq_2": 0.780029,
+        "T_quarter_4T_lt_L": 7,
+        "LxL_grid_random_triple_win_bound_at_T_quarter": 1.0,
+        "L_site_2D_sublinear_T": 1,
+        "L_site_2D_O_T2_over_L_win_bound": 1.0
+      },
+      {
+        "L": 64,
+        "separated_triple_min_dist": 63,
+        "T_max_strictly_isolated": 31,
+        "manhattan_ball_size_at_T_max": 1985,
+        "light_cones_verified_disjoint": true,
+        "classical_win_bound_at_T_max": 0.75,
+        "T_min_required_to_beat_3_4": 32,
+        "quantum_bgk_depth": 5,
+        "quantum_bgk_win_rate": 1.0,
+        "speedup_ratio_T_min_over_5": 6.4,
+        "LxL_grid_random_triple_win_bound_at_T_eq_2": 0.757507,
+        "T_quarter_4T_lt_L": 15,
+        "LxL_grid_random_triple_win_bound_at_T_quarter": 1.0,
+        "L_site_2D_sublinear_T": 1,
+        "L_site_2D_O_T2_over_L_win_bound": 0.902344
+      },
+      {
+        "L": 128,
+        "separated_triple_min_dist": 127,
+        "T_max_strictly_isolated": 63,
+        "manhattan_ball_size_at_T_max": 8065,
+        "light_cones_verified_disjoint": true,
+        "classical_win_bound_at_T_max": 0.75,
+        "T_min_required_to_beat_3_4": 64,
+        "quantum_bgk_depth": 5,
+        "quantum_bgk_win_rate": 1.0,
+        "speedup_ratio_T_min_over_5": 12.8,
+        "LxL_grid_random_triple_win_bound_at_T_eq_2": 0.751877,
+        "T_quarter_4T_lt_L": 31,
+        "LxL_grid_random_triple_win_bound_at_T_quarter": 1.0,
+        "L_site_2D_sublinear_T": 1,
+        "L_site_2D_O_T2_over_L_win_bound": 0.826172
+      }
+    ],
+    "bekenstein_exponential_hardware_wall": [
+      {
+        "n": 8,
+        "log2_hardware_states": 8,
+        "r_3d_volume_bound_log2": 1.9778,
+        "t_signal_3d_log2": 2.9778,
+        "r_bekenstein_area_bound_log2": 2.1743,
+        "t_signal_bekenstein_log2": 3.1743,
+        "poly_1d_tm_n3_steps": 512,
+        "poly_1d_tm_3d_radius": 4.9628,
+        "poly_1d_tm_passes_bekenstein": true,
+        "note": "Bekenstein/3D packing blocks O(1)-time 2^n brute-force hardware, NOT poly(n) 1D TMs (analogous to Wall 2: physical symmetry != P != NP proof)."
+      },
+      {
+        "n": 16,
+        "log2_hardware_states": 16,
+        "r_3d_volume_bound_log2": 4.6445,
+        "t_signal_3d_log2": 5.6445,
+        "r_bekenstein_area_bound_log2": 6.1743,
+        "t_signal_bekenstein_log2": 7.1743,
+        "poly_1d_tm_n3_steps": 4096,
+        "poly_1d_tm_3d_radius": 9.9256,
+        "poly_1d_tm_passes_bekenstein": true,
+        "note": "Bekenstein/3D packing blocks O(1)-time 2^n brute-force hardware, NOT poly(n) 1D TMs (analogous to Wall 2: physical symmetry != P != NP proof)."
+      },
+      {
+        "n": 32,
+        "log2_hardware_states": 32,
+        "r_3d_volume_bound_log2": 9.9778,
+        "t_signal_3d_log2": 10.9778,
+        "r_bekenstein_area_bound_log2": 14.1743,
+        "t_signal_bekenstein_log2": 15.1743,
+        "poly_1d_tm_n3_steps": 32768,
+        "poly_1d_tm_3d_radius": 19.8512,
+        "poly_1d_tm_passes_bekenstein": true,
+        "note": "Bekenstein/3D packing blocks O(1)-time 2^n brute-force hardware, NOT poly(n) 1D TMs (analogous to Wall 2: physical symmetry != P != NP proof)."
+      },
+      {
+        "n": 64,
+        "log2_hardware_states": 64,
+        "r_3d_volume_bound_log2": 20.6445,
+        "t_signal_3d_log2": 21.6445,
+        "r_bekenstein_area_bound_log2": 30.1743,
+        "t_signal_bekenstein_log2": 31.1743,
+        "poly_1d_tm_n3_steps": 262144,
+        "poly_1d_tm_3d_radius": 39.7024,
+        "poly_1d_tm_passes_bekenstein": true,
+        "note": "Bekenstein/3D packing blocks O(1)-time 2^n brute-force hardware, NOT poly(n) 1D TMs (analogous to Wall 2: physical symmetry != P != NP proof)."
+      },
+      {
+        "n": 128,
+        "log2_hardware_states": 128,
+        "r_3d_volume_bound_log2": 41.9778,
+        "t_signal_3d_log2": 42.9778,
+        "r_bekenstein_area_bound_log2": 62.1743,
+        "t_signal_bekenstein_log2": 63.1743,
+        "poly_1d_tm_n3_steps": 2097152,
+        "poly_1d_tm_3d_radius": 79.4049,
+        "poly_1d_tm_passes_bekenstein": true,
+        "note": "Bekenstein/3D packing blocks O(1)-time 2^n brute-force hardware, NOT poly(n) 1D TMs (analogous to Wall 2: physical symmetry != P != NP proof)."
+      },
+      {
+        "n": 256,
+        "log2_hardware_states": 256,
+        "r_3d_volume_bound_log2": 84.6445,
+        "t_signal_3d_log2": 85.6445,
+        "r_bekenstein_area_bound_log2": 126.1743,
+        "t_signal_bekenstein_log2": 127.1743,
+        "poly_1d_tm_n3_steps": 16777216,
+        "poly_1d_tm_3d_radius": 158.8097,
+        "poly_1d_tm_passes_bekenstein": true,
+        "note": "Bekenstein/3D packing blocks O(1)-time 2^n brute-force hardware, NOT poly(n) 1D TMs (analogous to Wall 2: physical symmetry != P != NP proof)."
+      }
+    ]
+  }
+}

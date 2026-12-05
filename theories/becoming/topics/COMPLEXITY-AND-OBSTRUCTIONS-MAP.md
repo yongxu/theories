@@ -36,7 +36,7 @@ flowchart LR
    - In `ProjectionAudit` (`Ker ≠ 0`) and `QuantumOperatorLayer` (`(1/2)•1` marginal blindness), coarse single-site reads miss joint constraints.
    - In `BGK1`, bounded classical fan-in creates backward light cones (`≤ K^d`) that isolate endpoints on most grid geometries, locking classical shallow circuits into the `≤ 3/4` local ceiling while entangled Bell-swapping bridges them in depth `5`.
    - In `CB4` + `KRW1`, composing functions $f \diamond g$ preserves or loses depth depending on cross-block correlation (`TC`, `e^{-B}` KL-DPI decay, false-block leaves `Parity_3 ⋄ Parity_3` `88 < 100`).
-2. **Governance Under the Four-Wall Rejection Filter:** All conjecture work—especially in-flight tracks listed below—must clear the four walls in [`COMPLEXITY-BOUNDARY-CHARTER.md`](COMPLEXITY-BOUNDARY-CHARTER.md#4-route-b--the-four-wall-rejection-filter) (Relativization, Easy-Control `3-XOR` Mirror, Natural Proofs, Algebrization) and preserve both `Finite ⊭ Eternal` and `Dynamics ⊭ Orientation`.
+2. **Governance Under the Four-Wall Rejection Filter:** All conjecture work—especially in-flight tracks listed below—must clear the four walls in [`COMPLEXITY-BOUNDARY-CHARTER.md`](COMPLEXITY-BOUNDARY-CHARTER.md#4-route-b--the-six-wall-rejection-filter) (Relativization, Easy-Control `3-XOR` Mirror, Natural Proofs, Algebrization) and preserve both `Finite ⊭ Eternal` and `Dynamics ⊭ Orientation`.
 
 ---
 
