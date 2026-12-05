@@ -44,8 +44,8 @@ _LEAN_PKG_DIR = (
     / "lean"
     / "character-polymorphism"
 )
-_DOC_EN = _REPO_ROOT / "theories" / "becoming" / "CHARACTER-POLYMORPHISM.md"
-_DOC_ZH = _REPO_ROOT / "theories" / "becoming" / "CHARACTER-POLYMORPHISM.zh.md"
+_DOC_EN = _REPO_ROOT / "theories" / "becoming" / "topics" / "CHARACTER-POLYMORPHISM.md"
+_DOC_ZH = _REPO_ROOT / "theories" / "becoming" / "topics" / "CHARACTER-POLYMORPHISM.zh.md"
 _NEON_LOG = _THIS_DIR / "NEON-LOG.md"
 _BOARD_ROW = _REPO_ROOT / "_process" / "board" / "rows" / "CP1.md"
 

@@ -1,13 +1,13 @@
 # 汉字多态与多义的形式律、经验提取与全图落位（`CP1`）
 
-[首页](../../README.md) · [English](CHARACTER-POLYMORPHISM.md) · [形式核](KERNEL.zh.md) · [智慧极小核](daoli/WISDOM-KERNEL.zh.md) · [道理罗塞塔](daoli/DAOLI-ROSETTA.zh.md) · [边界演算](topics/BOUNDARY-CALCULUS-AND-WORDS.zh.md) · [生生之道](../../THEWAY.md)
+[首页](../../../README.md) · [English](CHARACTER-POLYMORPHISM.md) · [形式核](../KERNEL.zh.md) · [智慧极小核](../daoli/WISDOM-KERNEL.zh.md) · [道理罗塞塔](../daoli/DAOLI-ROSETTA.zh.md) · [边界演算](BOUNDARY-CALCULUS-AND-WORDS.zh.md) · [生生之道](../../../THEWAY.md)
 
 *2026 年 12 月 5 日（`CP1` 里程碑 3 — 全图落位文档与跨会话综合）。*
 
 > **核心发现：** 汉字“一字多义”并非只需靠庞大的一义一字词典消除的表面歧义。在表层多义复用之下，存在两类数学结构截然不同的机制：其一是**结构化的“算子 $\perp$ 载体域”多态（Polymorphism）**（`通、理、生、打、开、合、道`），即单个字形在不同领域之间携带同一个不变量算子，而由语境提供载体域坐标；其二是**偶然同形 / 简繁合并同音异源（Accidental Homonymy）**（`花、白、干、别`），即互无算子同构关系的多个义项偶然共用同一表层符号。只要共用同一表层字的各义项占据互不相交的语境纤维（`FiberContextDisjoint`），语境辅助解码即可达到零残余速率（$H(M \mid S, C) = 0$），且多态因子分解带来严格的 $O(k) \to O(1)$ 描述长度压缩——令自然语言词表严格落于破坏性单字塌缩与不可承受的一义一字爆炸之间的**帕累托甜蜜点（`1 < 2 < 4`）**。
 
 > **验证与证据分级（Rule 1 & Rule 2）：**
-> - **Stratum 1（Lean 4 形式模块）：** 已完成实时构建与核校验：[`CharacterPolymorphism.Core`](../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean)（`32` 条定理常量、`0` authored 公理 `[]`，仅依赖 `Init` + `Becoming.*` + `GenerativeViability.Core`，零 Mathlib）、[`CharacterPolymorphism.InformationBounds`](../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/InformationBounds.lean)（`28` 条定理常量，Mathlib + `ProbabilityCore.RelativeEntropyDPI`，仅标准三公理 `[Classical.choice, Quot.sound, propext]`）与根模块 [`CharacterPolymorphism.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism.lean)（`7` 条 authored 定理，含 `character_polymorphism_master_synthesis`）。`lake +leanprover/lean4:v4.30.0-rc2 build CharacterPolymorphism`（`3457` 项任务、`0` 错误、`0` 警告、`0` `sorry`）、`-O` 安全校验脚本 [`check_character_polymorphism.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/check_character_polymorphism.py) `--with-tampers`（`12/12` 篡改测试通过，`67` 条 authored 定理 / `166` 条 authored 声明）与 `--check-only` 均已**通过**，并签发 [`character-polymorphism-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/character-polymorphism-verification.json)（`status: "passed"`、`tampers_checked: true`；满足 Gate 2 / 3a / 3b / 4）。
+> - **Stratum 1（Lean 4 形式模块）：** 已完成实时构建与核校验：[`CharacterPolymorphism.Core`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean)（`32` 条定理常量、`0` authored 公理 `[]`，仅依赖 `Init` + `Becoming.*` + `GenerativeViability.Core`，零 Mathlib）、[`CharacterPolymorphism.InformationBounds`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/InformationBounds.lean)（`28` 条定理常量，Mathlib + `ProbabilityCore.RelativeEntropyDPI`，仅标准三公理 `[Classical.choice, Quot.sound, propext]`）与根模块 [`CharacterPolymorphism.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism.lean)（`7` 条 authored 定理，含 `character_polymorphism_master_synthesis`）。`lake +leanprover/lean4:v4.30.0-rc2 build CharacterPolymorphism`（`3457` 项任务、`0` 错误、`0` 警告、`0` `sorry`）、`-O` 安全校验脚本 [`check_character_polymorphism.py`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/check_character_polymorphism.py) `--with-tampers`（`12/12` 篡改测试通过，`67` 条 authored 定理 / `166` 条 authored 声明）与 `--check-only` 均已**通过**，并签发 [`character-polymorphism-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/character-polymorphism-verification.json)（`status: "passed"`、`tampers_checked: true`；满足 Gate 2 / 3a / 3b / 4）。
 > - **Stratum 2（本地语料实证流水线）：** 已在纯 Python `3.11.2` 标准库（`-B -O`，`seed=20261205`，零网络，`12/12` 单元测试通过，`--check` 退出码 `0`）下离线跑通，覆盖本地 `685` 份文献、`4,037,074` 个汉字（5 大领域），包含 `265` 条目标例句 + `24` 条 `如` 探针例句 + `10` 条失效边界原文（全部 100% 机检逐字匹配本地语料）。
 > - **跨会话合流：** 严格不触碰全局热点文件与冻结核目录，准备在 Wave A（`LU1`）与 Wave C（`SK1`）落主线后与 `NDB1` 一同于 **Wave D** 收拢。
 
@@ -27,7 +27,7 @@
 |---|---|---|---|---|
 | **真多态算子字**（`算子 ⊥ 领域`） | `通、理、生、打、开、合、道` | 同一个不变量过程/关系算子贯穿物理、认知、社会与形式领域 | **是**（`FiberContextDisjoint`，$H(M \mid S, C) = 0$） | **是**（`operator_transfer_sound`，SVD-32 低秩轴与平行漂移一致） |
 | **偶然同形 / 简繁合并字** | `花、白、干、别` | 无关词源或简体合并（`干/乾/幹`）偶然共享表层字形 | **是**（当语境分隔不同域时；Law 1 对称性） | **否**（`false_isomorphism_breaks_transfer`，同形碰撞破坏迁移） |
-| **`v2.5.0` 规则 2 探针（`unmapped_yet`）** | `如` | 结构相似（`如同`）、举例（`例如`）与条件框架；在 [`daoli-glyph-dag.json`](results/data/daoli-glyph-dag.json) 中归位为 `unmapped_yet`（`依然未知`），绝非“死字” | **是**（5 折 CV 准确率 `0.833`，全组最高；本地语料 `32,704` 次出现） | **强结构对齐**（`parallel_shift_alignment = 0.1307`，$\tilde{\rho}_{1,\text{SVD32}} = 0.2580$） |
+| **`v2.5.0` 规则 2 探针（`unmapped_yet`）** | `如` | 结构相似（`如同`）、举例（`例如`）与条件框架；在 [`daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) 中归位为 `unmapped_yet`（`依然未知`），绝非“死字” | **是**（5 折 CV 准确率 `0.833`，全组最高；本地语料 `32,704` 次出现） | **强结构对齐**（`parallel_shift_alignment = 0.1307`，$\tilde{\rho}_{1,\text{SVD32}} = 0.2580$） |
 
 ---
 
@@ -35,12 +35,12 @@
 
 | 架构席位 | 形式化锚点（`CharacterPolymorphism`） | 经验与工程产出（`experiments/character-polymorphism/`） | 在“见道”全图中的职责 |
 |---|---|---|---|
-| **Stratum 1 — 形式数学核** | [`Core.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean)（`0` 公理、`32` 定理）、[`InformationBounds.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/InformationBounds.lean)（标准三公理、`28` 定理）、[`CharacterPolymorphism.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism.lean)（`7` 定理） | [`check_character_polymorphism.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/check_character_polymorphism.py)、[`test_character_polymorphism_tampers.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/test_character_polymorphism_tampers.py)、[`character-polymorphism-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/character-polymorphism-verification.json) | 机检证明（`3457` Lake 任务、`67` authored 定理 / `166` 声明、`12/12` 篡改测试）语境解码、Slepian–Wolf 速率界、`算子 ⊥ 领域` 压缩与迁移、帕累托甜蜜点及四类失效边界 |
+| **Stratum 1 — 形式数学核** | [`Core.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean)（`0` 公理、`32` 定理）、[`InformationBounds.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/InformationBounds.lean)（标准三公理、`28` 定理）、[`CharacterPolymorphism.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism.lean)（`7` 定理） | [`check_character_polymorphism.py`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/check_character_polymorphism.py)、[`test_character_polymorphism_tampers.py`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/test_character_polymorphism_tampers.py)、[`character-polymorphism-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/character-polymorphism-verification.json) | 机检证明（`3457` Lake 任务、`67` authored 定理 / `166` 声明、`12/12` 篡改测试）语境解码、Slepian–Wolf 速率界、`算子 ⊥ 领域` 压缩与迁移、帕累托甜蜜点及四类失效边界 |
 | **Firewall 1 — Rule 2 经验对应** | `StreamDisambiguated`、`finite_context_prefix_cannot_certify_disambiguation`、`context_underdetermination_firewall1_join` | `FB05`–`FB10`、窗口消融（$w \in \{1,2,5,10\}$）、`干/乾/幹` 简繁消融、`unmapped_yet`（`打/花/如`）、稀疏 PPMI 诚实负结果与词频混杂检验 | 有限通过前缀永不认证永恒无歧义；零命中或低频层永远记为 `unmapped_yet`（`依然未知`），永不妄判“死字” |
-| **Stratum 2 — 经验提取与对齐工程** | `operator_transfer_sound` 对比 `accidental_homonym_decodable_yet_breaks_transfer` | [`corpus_loader.py`](../../experiments/character-polymorphism/corpus_loader.py)、[`sense_annotations.json`](../../experiments/character-polymorphism/sense_annotations.json)、[`extract_polysemy.py`](../../experiments/character-polymorphism/extract_polysemy.py)、[`test_character_polymorphism.py`](../../experiments/character-polymorphism/test_character_polymorphism.py)、[`polysemy_empirical_results.json`](../../experiments/character-polymorphism/results/polysemy_empirical_results.json)、[`SUMMARY.md`](../../experiments/character-polymorphism/results/SUMMARY.md) | 在 `401.6 万` 汉字语料上检验 Law 1 对称性与 Law 2 分离；区分合法 AI 跨域表征复用与同形伪同构误迁移 |
+| **Stratum 2 — 经验提取与对齐工程** | `operator_transfer_sound` 对比 `accidental_homonym_decodable_yet_breaks_transfer` | [`corpus_loader.py`](../../../experiments/character-polymorphism/corpus_loader.py)、[`sense_annotations.json`](../../../experiments/character-polymorphism/sense_annotations.json)、[`extract_polysemy.py`](../../../experiments/character-polymorphism/extract_polysemy.py)、[`test_character_polymorphism.py`](../../../experiments/character-polymorphism/test_character_polymorphism.py)、[`polysemy_empirical_results.json`](../../../experiments/character-polymorphism/results/polysemy_empirical_results.json)、[`SUMMARY.md`](../../../experiments/character-polymorphism/results/SUMMARY.md) | 在 `401.6 万` 汉字语料上检验 Law 1 对称性与 Law 2 分离；区分合法 AI 跨域表征复用与同形伪同构误迁移 |
 | **Firewall 2 — 评价独立性** | `LexicalEncodingDynamics`、`LexicalDisjointLaw`、`lexical_law_not_entails_normative_target`、`polysemy_firewall2_not_entails_evaluative_order` | 直接接合 `ParamIndep.cannot_entail` 与 `EvaluativeIndependence` | 哪怕具备完美语境消歧（$H(M \mid S, C)=0$）与最优算子压缩，也绝不蕴含 Stratum 3 的伦理关切或生生承诺 |
-| **Stratum 3 — 开放规范提议（`生生`）** | 严格零 `lean_anchors`（schema 锁定）；结构对照见 `controlled_superposition_vs_accidental_collision_separation` | `FB01`（`道可道，非常道`）、`FB02`、`FB03`（王阳明岩中花树）、`FB04`（庄子`吾生也有涯`） | 诗歌与古典智慧刻意保留受控多义叠加（`4 < 7`），不将语言焊死为封闭的一对一词典（[`THEWAY.md`](../../THEWAY.md)） |
-| **正交翻译面 — 映射 `道理` 与跨会话合流** | 接合 `Becoming.Kernel.Modal`、`FiniteCounting`、`GenerativeViability`、`ProbabilityCore.RelativeEntropyDPI`、`SeeingTheWay.Glyphs.«穿透明律»` | [`NEON-LOG.md`](../../experiments/character-polymorphism/NEON-LOG.md) | 与 `K1/K3/K5/K6`、`a3092101`（`v2.5.0`）、`CGG4/7`、`BC1`、`LU1` 及 `NDB1` 完成 Wave D 协同 |
+| **Stratum 3 — 开放规范提议（`生生`）** | 严格零 `lean_anchors`（schema 锁定）；结构对照见 `controlled_superposition_vs_accidental_collision_separation` | `FB01`（`道可道，非常道`）、`FB02`、`FB03`（王阳明岩中花树）、`FB04`（庄子`吾生也有涯`） | 诗歌与古典智慧刻意保留受控多义叠加（`4 < 7`），不将语言焊死为封闭的一对一词典（[`THEWAY.md`](../../../THEWAY.md)） |
+| **正交翻译面 — 映射 `道理` 与跨会话合流** | 接合 `Becoming.Kernel.Modal`、`FiniteCounting`、`GenerativeViability`、`ProbabilityCore.RelativeEntropyDPI`、`SeeingTheWay.Glyphs.«穿透明律»` | [`NEON-LOG.md`](../../../experiments/character-polymorphism/NEON-LOG.md) | 与 `K1/K3/K5/K6`、`a3092101`（`v2.5.0`）、`CGG4/7`、`BC1`、`LU1` 及 `NDB1` 完成 Wave D 协同 |
 
 ---
 
@@ -108,9 +108,9 @@
 
 ### 3.3 根模块 `CharacterPolymorphism.lean` 与校验门禁
 
-[`CharacterPolymorphism.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism.lean) 定义结构化记录 `MasterSynthesisWitness` 并证明 `character_polymorphism_master_synthesis`，以无扁平元组的方式联合帕累托甜蜜点见证（`1 < 2 < 4`）、严格 $O(k) \to O(1)$ 压缩、偶然同形分离、二元碰撞熵（$\log 2 > 0$）、防火墙 2 评价独立性、受控叠加间距、Slepian–Wolf 速率上界与零速率充要条件以及正交熵可加性。
+[`CharacterPolymorphism.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism.lean) 定义结构化记录 `MasterSynthesisWitness` 并证明 `character_polymorphism_master_synthesis`，以无扁平元组的方式联合帕累托甜蜜点见证（`1 < 2 < 4`）、严格 $O(k) \to O(1)$ 压缩、偶然同形分离、二元碰撞熵（$\log 2 > 0$）、防火墙 2 评价独立性、受控叠加间距、Slepian–Wolf 速率上界与零速率充要条件以及正交熵可加性。
 
-[`check_character_polymorphism.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/check_character_polymorphism.py) 强制执行 Gate 2（零未用 `_h...` 前提）、Gate 3a（禁止空壳防火墙签名）、Gate 3b（禁止裸 $n \ge 4$ 合取拼接证明）、Gate 4（`SCOPE >= 80` 且显式声明经验局限墙）、零本地路径泄漏、零禁用词/市场词、对 `Core` 传递依赖做 BFS 禁绝 Mathlib，以及核环境 `collectAxioms` 审计。实时 `lake +leanprover/lean4:v4.30.0-rc2 build CharacterPolymorphism`（`3457` 项任务、`0` 错误、`0` 警告、`0` `sorry`）、`--with-tampers`（`12/12` 篡改测试通过）与 `--check-only` 均已**通过**，生成核收据 [`character-polymorphism-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/character-polymorphism-verification.json)（`status: "passed"`、`tampers_checked: true`、`67` 条 authored 定理 / `166` 条 authored 声明：`Core` `32` 条定理常量且 `0` 公理 `[]`，`InformationBounds` `28` 条定理常量且仅 `[Classical.choice, Quot.sound, propext]`，`CharacterPolymorphism` `7` 条 authored 定理）。
+[`check_character_polymorphism.py`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/check_character_polymorphism.py) 强制执行 Gate 2（零未用 `_h...` 前提）、Gate 3a（禁止空壳防火墙签名）、Gate 3b（禁止裸 $n \ge 4$ 合取拼接证明）、Gate 4（`SCOPE >= 80` 且显式声明经验局限墙）、零本地路径泄漏、零禁用词/市场词、对 `Core` 传递依赖做 BFS 禁绝 Mathlib，以及核环境 `collectAxioms` 审计。实时 `lake +leanprover/lean4:v4.30.0-rc2 build CharacterPolymorphism`（`3457` 项任务、`0` 错误、`0` 警告、`0` `sorry`）、`--with-tampers`（`12/12` 篡改测试通过）与 `--check-only` 均已**通过**，生成核收据 [`character-polymorphism-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/character-polymorphism-verification.json)（`status: "passed"`、`tampers_checked: true`、`67` 条 authored 定理 / `166` 条 authored 声明：`Core` `32` 条定理常量且 `0` 公理 `[]`，`InformationBounds` `28` 条定理常量且仅 `[Classical.choice, Quot.sound, propext]`，`CharacterPolymorphism` `7` 条 authored 定理）。
 
 ---
 
@@ -118,7 +118,7 @@
 
 Stratum 1 的 Lean 定理只对满足前提的系统成立，定理本身从不担保现实中文语料或神经网络模型自动满足纤维互斥或严格 `Op × Dom` 独立性。形式上，`finite_context_prefix_cannot_certify_disambiguation` 与 `context_underdetermination_firewall1_join` 直接接合 `Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise`：有限通过前缀永不输出永恒绿灯 `.t`，只输出未决 `.u`。
 
-M2 实证结果（[`polysemy_empirical_results.json`](../../experiments/character-polymorphism/results/polysemy_empirical_results.json)、[`SUMMARY.md`](../../experiments/character-polymorphism/results/SUMMARY.md)）将所有失效墙与诚实负结果前置保留：
+M2 实证结果（[`polysemy_empirical_results.json`](../../../experiments/character-polymorphism/results/polysemy_empirical_results.json)、[`SUMMARY.md`](../../../experiments/character-polymorphism/results/SUMMARY.md)）将所有失效墙与诚实负结果前置保留：
 
 1. **语境欠决定与窗口消融（$w \in \{1, 2, 5, 10\}$）：**
    - 跨全部 11 个目标字，窄词组窗口（`w=1` 均值 5F 准确率 `0.6756`；`w=2` 为 `0.6712`）略高于宽词袋窗口（`w=5` 为 `0.6414`；`w=10` 为 `0.6229`），反映汉语复合词消歧高度集中于紧邻左右字（`L1/R1`），而在精炼文言中拉宽窗口会引入语域背景稀释。
@@ -127,7 +127,7 @@ M2 实证结果（[`polysemy_empirical_results.json`](../../experiments/characte
    - 规范化合并后的 `干`（`1,768` 次，`m=5`，$\tilde{\rho}_1 = 0.0444$）拆回原始字形后暴露严重语域偏斜：原始 `干`（`698` 次，`m=5`，$\tilde{\rho}_1 = 0.0444$）、原始 `乾`（`883` 次，`m=4`，$\tilde{\rho}_1 = 0.0367$，在 `vernacular_dialogue` 中为 `0` → `unmapped_yet`）、原始 `幹`（`187` 次，`m=3`，$\tilde{\rho}_1 = 0.0290$，在 `modern_formal_alignment` 与 `vernacular_dialogue` 中均为 `0` → `unmapped_yet`）。
    - 原文碰撞例 **`FB05_simplified_merger_gan_qian`**（`大哉干元，萬物資始，乃統天。`）与 **`FB06_simplified_merger_gan_trunk`**（`貞者，事之干也。`）记录了同一部《周易》文献中不同词源（`乾` 与 `幹`）被简体并为一字的直接冲突。
 3. **Rule 2 稀疏/零命中 `unmapped_yet`（`依然未知`）边界（`min_domain_count = 5`，绝不判“死字”）：**
-   - 严格遵循 Ren 12 月 5 日[无死字原则](../../sources/15-codex-theory-conversations/2026-12-05-no-dead-characters-still-unknown.md)，所有零命中或低于阈值层均显式标注为 `unmapped_yet`，绝不外推单样本质心或当垃圾删除：
+   - 严格遵循 Ren 12 月 5 日[无死字原则](../../../sources/15-codex-theory-conversations/2026-12-05-no-dead-characters-still-unknown.md)，所有零命中或低于阈值层均显式标注为 `unmapped_yet`，绝不外推单样本质心或当垃圾删除：
      - `打`：`classical_medicine_history = 0`、`classical_poetry_lit = 1`（有效域数 `m=3`）。
      - `花`：`vernacular_dialogue = 1`（有效域数 `m=4`）。
 4. **`如`（`daoli-glyph-dag.json` `v2.5.0 unmapped_yet`）实证探针：**
@@ -144,11 +144,11 @@ M2 实证结果（[`polysemy_empirical_results.json`](../../experiments/characte
 
 | 文件 / 产出 | 功能 | 验证状态 |
 |---|---|---|
-| [`corpus_loader.py`](../../experiments/character-polymorphism/corpus_loader.py) | 加载本地 5 域 `685` 份文献（`4,037,074` 汉字）；清洗 MediaWiki 转换标记与 CSS 噪点；处理双字体映射（`開→开`、`別→别`、`{乾,幹}→干`） | 纯 Python `3.11.2` 标准库（`-B -O`），零第三方包、零网络 |
-| [`sense_annotations.json`](../../experiments/character-polymorphism/sense_annotations.json) | 11 目标字 `265` 条 + `如` 探针 `24` 条 + 失效边界 `10` 条（共 `299` 条原文） | 100% 机检核实为所引本地文件的精确子串 |
-| [`extract_polysemy.py`](../../experiments/character-polymorphism/extract_polysemy.py) | 无监督 IDF + Gram SVD（`dim=32`），计算预测 1（5F/LOO CV、球面 k-means $\hat{H}$、置换零模型、$w \in \{1,2,5,10\}$）、预测 2（$\rho_1$、$\tilde{\rho}_1$、SVD-32 $\tilde{\rho}_1$、两两/LODO 余弦、平行漂移对齐、频域匹配零模型）及精确 $\binom{11}{4}=330$ 置换/MWU 检验 | `--seed 20261205 --check` **EXIT 0** |
-| [`test_character_polymorphism.py`](../../experiments/character-polymorphism/test_character_polymorphism.py) | 端到端 `-B -O` 测试集（零裸 `assert`）：原文锚定、零标签泄漏、简繁消融、`unmapped_yet` 卫生、确定性复现 | **12/12 通过（EXIT 0）** |
-| [`results/polysemy_empirical_results.json`](../../experiments/character-polymorphism/results/polysemy_empirical_results.json) 与 [`results/SUMMARY.md`](../../experiments/character-polymorphism/results/SUMMARY.md) | 冻结经验产出（`schema: character-polymorphism-empirical/1`）与结果总表 | `--check` 校验一致 |
+| [`corpus_loader.py`](../../../experiments/character-polymorphism/corpus_loader.py) | 加载本地 5 域 `685` 份文献（`4,037,074` 汉字）；清洗 MediaWiki 转换标记与 CSS 噪点；处理双字体映射（`開→开`、`別→别`、`{乾,幹}→干`） | 纯 Python `3.11.2` 标准库（`-B -O`），零第三方包、零网络 |
+| [`sense_annotations.json`](../../../experiments/character-polymorphism/sense_annotations.json) | 11 目标字 `265` 条 + `如` 探针 `24` 条 + 失效边界 `10` 条（共 `299` 条原文） | 100% 机检核实为所引本地文件的精确子串 |
+| [`extract_polysemy.py`](../../../experiments/character-polymorphism/extract_polysemy.py) | 无监督 IDF + Gram SVD（`dim=32`），计算预测 1（5F/LOO CV、球面 k-means $\hat{H}$、置换零模型、$w \in \{1,2,5,10\}$）、预测 2（$\rho_1$、$\tilde{\rho}_1$、SVD-32 $\tilde{\rho}_1$、两两/LODO 余弦、平行漂移对齐、频域匹配零模型）及精确 $\binom{11}{4}=330$ 置换/MWU 检验 | `--seed 20261205 --check` **EXIT 0** |
+| [`test_character_polymorphism.py`](../../../experiments/character-polymorphism/test_character_polymorphism.py) | 端到端 `-B -O` 测试集（零裸 `assert`）：原文锚定、零标签泄漏、简繁消融、`unmapped_yet` 卫生、确定性复现 | **12/12 通过（EXIT 0）** |
+| [`results/polysemy_empirical_results.json`](../../../experiments/character-polymorphism/results/polysemy_empirical_results.json) 与 [`results/SUMMARY.md`](../../../experiments/character-polymorphism/results/SUMMARY.md) | 冻结经验产出（`schema: character-polymorphism-empirical/1`）与结果总表 | `--check` 校验一致 |
 
 ### 5.2 实证结果：预测 1（Law 1 对称性）与预测 2（Law 2 分离）
 
@@ -187,7 +187,7 @@ M2 实证结果（[`polysemy_empirical_results.json`](../../experiments/characte
 
 > *Schema 铁律：* Stratum 3 规范提议在 `wisdom-ir.json` 中严格保留 **零 `lean_anchors`**；伦理方向公开立于动力学之旁，永不伪装为定理强制。
 
-古典汉语与哲学智慧为何拒绝把语言焊死成刚性的一义一字工程码表？[`THEWAY.md`](../../THEWAY.md) 写出了其中的生生方向：
+古典汉语与哲学智慧为何拒绝把语言焊死成刚性的一义一字工程码表？[`THEWAY.md`](../../../THEWAY.md) 写出了其中的生生方向：
 
 > 万物相异而相成，相成而复生其异。和非归一，异非相离。生其所未生，而不绝其所由生。
 
@@ -200,14 +200,14 @@ M2 实证结果（[`polysemy_empirical_results.json`](../../experiments/characte
 在正交翻译面（`WISDOM-KERNEL.zh.md` / `DAOLI-ROSETTA.zh.md`）上，`CP1` 严格遵守三层权威次序（**Tier 1** 已验 Lean 签名 $\succ$ **Tier 2** 受控中英陈述 $\succ$ **Tier 3** 非规范文言简铭），并与仓内六条并行主线精确咬合：
 
 1. **`WISDOM-KERNEL.md`、`DAOLI-ROSETTA.md` 与 `SeeingTheWay.Glyphs.«穿透明律»`：**
-   - `exactSummary_sense_join` 与 [`SeeingTheWay.Glyphs.«穿透明律»`](../../experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay/Glyphs.lean)（`通[q, L] ↔ ∀ s t, q s = q t → 同[L] s t`，即 `Becoming.Kernel.Modal.exactSummary_iff_fibers`）形成镜像对应。
+   - `exactSummary_sense_join` 与 [`SeeingTheWay.Glyphs.«穿透明律»`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay/Glyphs.lean)（`通[q, L] ↔ ∀ s t, q s = q t → 同[L] s t`，即 `Becoming.Kernel.Modal.exactSummary_iff_fibers`）形成镜像对应。
    - 在编译核槽位上，`CP1` 直接落位于 **`K1`**（商盲：`agree_refutes_closed_cert`、`exactSummary_iff_fibers`）、**`K3`**（`GenerativeViability.boundary_sweet_spot_sandwich`）、**`K5`**（有限计数下界：`card_lower_bound_of_pairwise_sep`）与 **`K6`**（`ProbabilityCore.RelativeEntropyDPI.divergence_push_le`）。
 2. **`a3092101`（`daoli-glyph-dag.json` `v2.5.0`，提交 `4acbaf003f` / `372db45a88`）：**
-   - 直接对齐 `v2.5.0` 的 `54` 字 `lexical_substrate` 中新增的 `"unmapped_yet": "如"`（[`daoli-glyph-dag.json`](results/data/daoli-glyph-dag.json)），以 `32,725` 次真实语料出现实证确认 `如`/`如同`/`例如` 具备强语境规则性与跨领域对齐，而非“死字”。
-3. **`CGG4`（[`PluralClassicalGrammar.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/PluralClassicalGrammar.lean)）与 `CGG7`（`FormalChineseContract`）：**
+   - 直接对齐 `v2.5.0` 的 `54` 字 `lexical_substrate` 中新增的 `"unmapped_yet": "如"`（[`daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json)），以 `32,725` 次真实语料出现实证确认 `如`/`如同`/`例如` 具备强语境规则性与跨领域对齐，而非“死字”。
+3. **`CGG4`（[`PluralClassicalGrammar.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/PluralClassicalGrammar.lean)）与 `CGG7`（`FormalChineseContract`）：**
    - `CGG4` 证明无语境单义绝对论在先秦诸子文献间必然矛盾（`single_mapping_inconsistent_across_traditions`、`ruo_single_mapping_inconsistent`），而按传统/语境索引 `(Tradition, CoreGlyph) → ClassicalSense` 可恢复完全健全性（`context_indexed_gloss_sound`），并区分了 `RolePred`、`GfpRedup`、`Putative` 与 `DistCross` 等古典句法算子。
    - `CP1` 为此补上一般性的信息论（Slepian–Wolf）、组合代数（`算子 × 领域`）与帕累托甜蜜点定律，说明语境索引多态不仅是历史事实，更是数学上最优的有限编码策略。
-4. **`BC1`（[`BOUNDARY-CALCULUS-AND-WORDS.zh.md`](topics/BOUNDARY-CALCULUS-AND-WORDS.zh.md)、`BoundaryCalculusCore`）：**
+4. **`BC1`（[`BOUNDARY-CALCULUS-AND-WORDS.zh.md`](BOUNDARY-CALCULUS-AND-WORDS.zh.md)、`BoundaryCalculusCore`）：**
    - `BC1` 将 65 个人类情感与关系核心词映射到 6 层边界 × 12 种边界算子，并借 `agree_refutes_closed_cert` 证明仅读底层余量的检查器对高阶崩塌必然失明（`reserve_only_checker_blind_to_higher_order_collapse`）。
    - `CP1` 在词法基底层面给出互补刻画：只要满足纤维互斥，单字即可无损承载跨领域算子；一旦发生纤维碰撞，表层封闭检查器同样必然失明（`collision_refutes_closed_cert`）。
 5. **`LU1`（`DaoliGrammar` 全仓单一 `lakefile.toml` 收拢）：**
