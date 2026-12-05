@@ -56,6 +56,7 @@ Each cell counts distinct independent lines, not readings or translations. A das
 | [Guardian-Free Open Common Ground](ir-s3-open-common-ground.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Ethics of Shengsheng (Counting One-Way Losses)](ir-s3-shengsheng-one-way-care.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Firewall-2 Automatic Bifurcation & Classical Wisdom Mechanism Index (Awaits Lake Root Receipt)](w-firewall-2-bifurcation.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Six-Word Confluence Lives Behind Four Asymmetric Cuts, Never in Partial Proxies](w-harmony-six-word-boundaries.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 ## Top law wisdoms by independent lines
 

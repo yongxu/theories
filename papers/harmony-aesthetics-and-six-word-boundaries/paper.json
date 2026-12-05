@@ -1,8 +1,10 @@
 {
+  "id": "paper20",
+  "series_number": 20,
   "title": "和谐、美与六字边界：跨尺度相容性、粘合障碍及人机对齐的不可压缩结构",
   "language": "zh+en",
   "row": "HA1",
-  "status": "ready_for_main",
+  "status": "on_main",
   "directory": "papers/harmony-aesthetics-and-six-word-boundaries",
   "manuscripts": [
     "papers/harmony-aesthetics-and-six-word-boundaries/paper-zh.md",
