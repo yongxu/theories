@@ -4,7 +4,7 @@
 
 ## 目录内容
 
-- **[paper-zh.md](paper-zh.md)** — 完整中文跨学科论文（系列编号 **Paper 7**，行 `PP4`），包含：
+- **[paper-zh.md](paper-zh.md)** — 完整中文跨学科论文（系列编号 **Paper 7**），包含：
   - **§1**：内在因果流（`08-METHOD.md`）与跨尺度因果穿透（`x + f(x)` 严格标注为说明性结构类比而非 Lean 定理）；
   - **§2–§4（Stratum 1）**：基于当前 `main` 上 **`12` 份 SHA-256 绑定验证收据、`39` 个 Lean 文件、`72` 条核心声明**（`Lean v4.30.0-rc2`，`44` 条零公理 `[]` + `28` 条标准三公理 `Std 3`，零 `sorryAx`）的三支柱形式证明体系；
   - **§5（Stratum 2 / Firewall 1）**：真实生物（`UE31b`、`MQ1/2/6`、`UE32`、`MQ3/7`）、状态系统（`ECL-B1..B4`、`R3_SUB_CADENCE_STEALTH_BURST`、`CAHR`、`LSO-TCLAB`、`RAD-GZIP-1`）、神经/大模型审计（`RT Stage 2`、`NASL-B5`、`PL-P1`、`LLM-AUDIT-RESULTS`）、前沿大模型因果接口基准（`AD1`–`AD3`）与本文配套 `EL1` 预注册计算压力实验室的经验记录、失败墙及同行评审勘误；

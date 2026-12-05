@@ -2,18 +2,22 @@
 """Negative tamper tests for Paper 9's `verify_citations.py` (`-O`-safe, zero bare `assert`)."""
 from __future__ import annotations
 
+import importlib.util
 import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+import uuid
 
 sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-
-import verify_citations as vc  # noqa: E402
+_spec = importlib.util.spec_from_file_location("paper9_verify_citations_" + uuid.uuid4().hex, HERE / "verify_citations.py")
+if _spec is None or _spec.loader is None:
+    raise RuntimeError("Cannot load Paper 9 verifier")
+vc = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(vc)
 
 
 class TestVerifyCitations(unittest.TestCase):

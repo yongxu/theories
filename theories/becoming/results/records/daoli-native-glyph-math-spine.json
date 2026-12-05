@@ -94,7 +94,7 @@
   "progress": [
     {
       "en": "Verified all 61 native theorems (41 zero-axiom Core + 10 Periphery + 10 Synthesis) covering 14/14 Rosetta slots (K1-K12 + F1 + F2) with 19/19 daoli_glyph_dag.py checks passing.",
-      "source": "theories/becoming/DAOLI-NATIVE-KERNEL.zh.md"
+      "source": "theories/becoming/daoli/DAOLI-NATIVE-KERNEL.zh.md"
     }
   ],
   "correspondence": {
@@ -130,7 +130,7 @@
   ],
   "references": [
     {
-      "path": "theories/becoming/DAOLI-NATIVE-KERNEL.zh.md",
+      "path": "theories/becoming/daoli/DAOLI-NATIVE-KERNEL.zh.md",
       "role": "statement",
       "declarations": [],
       "sha256": "8ed3e639911ab7d53c1aa435740974d6b2a230dfc685ed25000cade814a14ac4"

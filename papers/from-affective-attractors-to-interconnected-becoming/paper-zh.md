@@ -1,7 +1,7 @@
 # 从情绪与心智吸引子到缘起共舞：局部理性、无我边界与生生不息的完整形式化叙事
 
 > **英文副标题**　*From Affective and Cognitive Attractors to Interconnected Becoming: A Unified Machine-Checked Narrative of Local Rationality, Non-Self Boundaries, Living Dance, and 生生不息*  
-> **系列编号**　Paper 11（Row `EA4`，贯通 `EA1` Paper 9、`EA2` Paper 10 与 `EA3` `InterconnectedBecoming` 的三部曲综合论文）  
+> **系列编号**　Paper 14（贯通 `EA1` Paper 9、`EA2` Paper 10 与 `EA3` `InterconnectedBecoming` 的三部曲综合论文）  
 > **问题溯源**　[2026-12-03 缘起共舞与生生不息原话](../../sources/15-codex-theory-conversations/2026-12-03-interconnectedness-non-self-dance-and-shengsheng.md) · [2026-12-04 三部曲叙事总览与论文指令](../../sources/15-codex-theory-conversations/2026-12-04-ea123-unified-narrative-overview-and-paper.md)  
 > **共同署名**　[COMMONS.md](../../COMMONS.md)  
 > **面向读者的十分钟总览**　[中文总览](../../theories/becoming/topics/FROM-AFFECT-TO-LIVING-DANCE.zh.md) · [English Overview](../../theories/becoming/topics/FROM-AFFECT-TO-LIVING-DANCE.md)  

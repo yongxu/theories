@@ -1,6 +1,6 @@
-# Paper 11 / ES1 — Referee audit log
+# Paper 13 / ES1 — Referee audit log
 
-**Final verdict: ACCEPT** (`a1dfd0221dfe88a338b610eaae99b8ccef431dce`, Round 13, 0 Critical, 0 Moderate, 0 Minor — OpenAI Codex `gpt-6.2-astra/high`, session `01a23d21-60a4-72a1-88ef-674ad319a098`, read-only, log `/Users/ren/.cache/cx/runs/20261204-040851-1419`). Coordination belongs to Row `ES1` on the durable [workboard](../../../_process/BECOMING-WORKBOARD.md). Project authorship is recorded in [COMMONS.md](../../../COMMONS.md).
+**Final verdict: ACCEPT** (`a1dfd0221dfe88a338b610eaae99b8ccef431dce`, Round 13, 0 Critical, 0 Moderate, 0 Minor — OpenAI Codex `gpt-6.2-astra/high`, session `01a23d21-60a4-72a1-88ef-674ad319a098`, read-only, log `/Users/ren/.cache/cx/runs/20261204-040851-1419`). Coordination belongs to Row `ES1` on the [board](../../../_process/board/now.md). Project authorship is recorded in [COMMONS.md](../../../COMMONS.md).
 
 ## Pre-commit author-side check, 4 December 2026
 
@@ -383,3 +383,7 @@ Independently verified by the referee on `a1dfd0221dfe88a338b610eaae99b8ccef431d
 - `EvolutionaryWayCore.lean`, `EvolutionaryWayDynamics.lean`, `evolutionary-way-verification.json`, `paper-zh.md`, `citations.json`, and `README.md` remain byte-identical to Round 4 (`573ca5f8ea`); post-`ACCEPT` edit is strictly this Round 13 verdict entry in `companion/REFEREE-AUDIT-LOG.md`.
 
 The delivery records the byte hash of this completed audit log.
+
+## Post-Acceptance Series Renumbering & Provenance Scrub Addendum
+
+Following integration onto `main` after `CFP2` and `CFP3`, the pre-catalog working label was updated to **Paper 13**, broken references to `_process/BECOMING-WORKBOARD.md` were repaired, and engineering provenance tokens (`Row ES1`, `evolutionary-way-verification.json`) were moved out of `paper-zh.md` / `README.md` into [`PROVENANCE.md`](PROVENANCE.md) with zero changes to Lean proofs, theorem statements, or §8 citations (`paper-zh.md` SHA-256 updated from `97ca77885db5c7973defb7be9be96f245a12e7eaf04bb53e11b64d6e598e5265` to `07b7b083d7af7c5dbe2dfd79ee958218f175c9cf08cfc5498b11fac3bae41a6e`).

@@ -25,7 +25,6 @@ Modes:
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -35,6 +34,10 @@ sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from papers.paperkit import lean as paperkit_lean  # noqa: E402
 LEAN_ROOT = REPO_ROOT / "experiments/integrated-correction/general-framework/generative-basis/lean"
 PAPER_PATH = HERE / "paper-zh.md"
 CITATIONS_PATH = HERE / "citations.json"
@@ -60,88 +63,14 @@ def require(cond: bool, msg: str) -> None:
 
 
 def sha256_bytes(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
+    return paperkit_lean.sha256_bytes(data)
 
 
 def strip_lean_comments(src: str) -> str:
-    out: list[str] = []
-    i, n = 0, len(src)
-    depth = 0
-    in_str = False
-    while i < n:
-        ch = src[i]
-        nxt = src[i + 1] if i + 1 < n else ""
-        if depth > 0:
-            if ch == "/" and nxt == "-":
-                depth += 1
-                i += 2
-            elif ch == "-" and nxt == "/":
-                depth -= 1
-                i += 2
-            else:
-                if ch == "\n":
-                    out.append("\n")
-                i += 1
-            continue
-        if in_str:
-            if ch == "\\" and i + 1 < n:
-                out.append("  ")
-                i += 2
-            elif ch == '"':
-                in_str = False
-                out.append(" ")
-                i += 1
-            else:
-                out.append("\n" if ch == "\n" else " ")
-                i += 1
-            continue
-        if ch == "/" and nxt == "-":
-            depth = 1
-            i += 2
-        elif ch == "-" and nxt == "-":
-            while i < n and src[i] != "\n":
-                i += 1
-        elif ch == '"':
-            in_str = True
-            out.append(" ")
-            i += 1
-        else:
-            out.append(ch)
-            i += 1
-    return "".join(out)
+    return paperkit_lean.mask(src, mask_strings=True)
 
 
-def _find_top_level_assign(text: str) -> int:
-    """Return index of the declaration-terminating `:=` at delimiter depth 0, skipping `let ... :=`."""
-    n = len(text)
-    depth = 0
-    in_let = False
-    i = 0
-    while i < n:
-        ch = text[i]
-        if ch in "([{":
-            depth += 1
-            i += 1
-            continue
-        if ch in ")]}":
-            depth = max(0, depth - 1)
-            i += 1
-            continue
-        if depth == 0:
-            if text[i : i + 3] == "let" and (i == 0 or not (text[i - 1].isalnum() or text[i - 1] == "_")) and (
-                i + 3 == n or text[i + 3].isspace()
-            ):
-                in_let = True
-                i += 3
-                continue
-            if text[i : i + 2] == ":=":
-                if in_let:
-                    in_let = False
-                    i += 2
-                    continue
-                return i
-        i += 1
-    return -1
+_find_top_level_assign = paperkit_lean.find_top_level_assign
 
 
 def extract_complete_header_signature(raw_src: str, start_line_1based: int, kind: str) -> str:

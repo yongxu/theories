@@ -10,7 +10,6 @@ or external physics references; the Lean checker supplies kernel evidence.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -20,6 +19,10 @@ from urllib.parse import unquote, urlsplit
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from papers.paperkit import lean as paperkit_lean  # noqa: E402
 LEAN_DIR = REPO_ROOT / "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection"
 RECEIPT_PATH = LEAN_DIR / "causal-space-projection-verification.json"
 CITATIONS_PATH = HERE / "citations.json"
@@ -113,8 +116,7 @@ def require(condition: object, message: str) -> None:
         raise RuntimeError(f"PAPER11 VERIFICATION FAILURE: {message}")
 
 
-def sha256_file(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+sha256_file = paperkit_lean.sha256_file
 
 
 def read_json(path: Path) -> dict:
@@ -125,74 +127,18 @@ def read_json(path: Path) -> dict:
 
 
 def mask_lean(source: str, literals: bool = True) -> str:
-    """Blank nested comments and optionally literals, preserving offsets/newlines."""
-    out = list(source)
-    i, n = 0, len(source)
-    while i < n:
-        start = i
-        if source.startswith("/-", i):
-            i, depth = i + 2, 1
-            while i < n and depth:
-                pair = source[i:i + 2]
-                if pair in ("/-", "-/"):
-                    depth += 1 if pair == "/-" else -1
-                    i += 2
-                else:
-                    i += 1
-            require(depth == 0, "Unclosed Lean block comment")
-        elif source.startswith("--", i):
-            end = source.find("\n", i)
-            i = n if end < 0 else end
-        elif source[i] == '"' or CHAR_LITERAL.match(source, i):
-            char = CHAR_LITERAL.match(source, i)
-            if char:
-                i = char.end()
-            else:
-                i += 1
-                while i < n and source[i] != '"':
-                    i += 2 if source[i] == "\\" else 1
-                require(i < n, "Unclosed Lean string")
-                i += 1
-            if not literals:
-                continue
-        else:
-            i += 1
-            continue
-        out[start:i] = ["\n" if c == "\n" else " " for c in source[start:i]]
-    return "".join(out)
+    return paperkit_lean.mask(source, mask_strings=literals, strict=True, error_cls=RuntimeError)
 
 
 def extract_complete_header_signature(raw: str, line: int) -> str:
-    """Stop at the declaration assignment/where, not a binder or nested let."""
-    require(1 <= line <= len(raw.splitlines()), f"Invalid declaration line: {line}")
-    start = sum(len(s) for s in raw.splitlines(keepends=True)[:line - 1])
-    code = mask_lean(raw)[start:]
-    clean = mask_lean(raw, literals=False)[start:]
-    stack: list[str] = []
-    lets: dict[int, int] = {}
-    pairs = {")": "(", "]": "[", "}": "{", "⟩": "⟨"}
-    for token in TOKEN.finditer(code):
-        word, depth = token.group(), len(stack)
-        if word in ("(", "[", "{", "⟨"):
-            stack.append(word)
-        elif word in pairs:
-            require(stack and stack[-1] == pairs[word], f"Unbalanced header at L{line}")
-            lets.pop(depth, None)
-            stack.pop()
-        elif word == "let":
-            lets[depth] = lets.get(depth, 0) + 1
-        elif word == ":=" and lets.get(depth, 0):
-            lets[depth] -= 1
-        elif depth == 0 and (word == ":=" or (word == "where" and not lets.get(0))):
-            header = re.sub(r"\s+", " ", clean[:token.start()]).strip()
-            require(header.startswith("theorem ") and not header.endswith(":"),
-                    f"Truncated or unsupported header at L{line}: {header!r}")
-            return header
-        elif depth == 0 and word in {"theorem", "def", "end", "structure"}:
-            require(word == "theorem" and not code[:token.start()].strip(),
-                    f"No complete header terminator at L{line}")
-    require(False, f"No declaration assignment or where at L{line}")
-    return ""  # Unreachable; keeps the return type explicit.
+    return paperkit_lean.header_signature(
+        raw,
+        line,
+        allow_where=True,
+        allow_equation=False,
+        strict_delims=True,
+        error_cls=RuntimeError,
+    )
 
 
 def axiom_set(value: object, label: str) -> set[str]:

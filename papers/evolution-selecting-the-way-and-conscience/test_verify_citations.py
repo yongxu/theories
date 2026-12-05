@@ -12,9 +12,9 @@ from unittest.mock import patch
 import uuid
 
 HERE = Path(__file__).resolve().parent
-spec = importlib.util.spec_from_file_location('es1_paper11_citations_' + uuid.uuid4().hex, HERE / 'verify_citations.py')
+spec = importlib.util.spec_from_file_location('es1_paper13_citations_' + uuid.uuid4().hex, HERE / 'verify_citations.py')
 if spec is None or spec.loader is None:
-    raise RuntimeError('Cannot load Paper 11 verifier')
+    raise RuntimeError('Cannot load Paper 13 verifier')
 vc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(vc)
 
@@ -123,8 +123,8 @@ class CitationTests(unittest.TestCase):
 
     def test_paper_s0_receipt_digest_tamper(self):
         raw = vc.PAPER_PATH.read_text()
-        stmt = f'[既有机检收据](../../{vc.RECEIPT_REL})，文件 SHA-256 为 `{vc.RECEIPT_SHA256}`'
-        bad_stmt = f'[既有机检收据](../../{vc.RECEIPT_REL})，文件 SHA-256 为 `{"0" * 64}`'
+        stmt = f'[既有机检收据](companion/PROVENANCE.md)，文件 SHA-256 为 `{vc.RECEIPT_SHA256}`'
+        bad_stmt = f'[既有机检收据](companion/PROVENANCE.md)，文件 SHA-256 为 `{"0" * 64}`'
         self.assertIn(stmt, raw)
         relocated = raw.replace(stmt, '（收据移出）', 1).replace('## 1. ', f'## 1. \n\n{stmt}\n\n', 1)
         relocated_indented = raw.replace(stmt, '（收据移出）', 1).replace('## 1. ', f'  ## 1. \n\n{stmt}\n\n', 1)
@@ -154,8 +154,8 @@ class CitationTests(unittest.TestCase):
         multiline_code_span = raw.replace(stmt, f'``前缀\n{stmt}\n后缀``', 1)
         escaped_link_bracket = raw.replace(stmt, '\\' + stmt, 1)
         comment_spliced_link = raw.replace(
-            f'[既有机检收据](../../{vc.RECEIPT_REL})',
-            f'[既有机检收据]<!-- annotation -->(../../{vc.RECEIPT_REL})',
+            '[既有机检收据](companion/PROVENANCE.md)',
+            '[既有机检收据]<!-- annotation -->(companion/PROVENANCE.md)',
             1,
         )
         html_block_receipt = raw.replace(stmt, f'\n\n<pre>\n{stmt}\n</pre>\n\n', 1)
