@@ -1,6 +1,6 @@
 # AlgebraicCancellation (CB3)
 
-Which features of a permutation sum survive row operations, restrictions on arithmetic circuits, and exchange of identical particles? The package uses Mathlib’s matrix determinant and permanent, a monotone arithmetic DAG, and a layered noncommutative ABP. The optical model evaluates collision-free transition amplitudes on normalized states. [English guide](../../../../../../theories/becoming/ALGEBRAIC-CANCELLATION.md) · [中文全图](../../../../../../theories/becoming/ALGEBRAIC-CANCELLATION.zh.md)
+Which features of a permutation sum survive row operations, restrictions on arithmetic circuits, and exchange of identical particles? The package uses Mathlib’s matrix determinant and permanent, a monotone arithmetic DAG, and a layered noncommutative ABP. The optical model evaluates collision-free transition amplitudes on normalized states. [English guide](../../../../../../theories/becoming/topics/ALGEBRAIC-CANCELLATION.md) · [中文全图](../../../../../../theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md)
 
 ## Modules in build order
 

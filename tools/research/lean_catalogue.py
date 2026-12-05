@@ -47,7 +47,7 @@ ROLE_LABELS = {
 # repository path: the current chapter (section) that covers the group where that is
 # unambiguous, else the earlier chapter that introduced it, which `current` follows into history.
 # Former titles were bilingual; FORMER keeps their anchors on the index page.
-CANONICAL = "theories/becoming/THE-THEORY-OF-BECOMING.md"  # the overview (RA, 23 October 2026)
+CANONICAL = "theories/becoming/topics/THE-THEORY-OF-BECOMING.md"  # the overview (RA, 23 October 2026)
 METHOD = "theories/becoming/chapters/08-METHOD.md"
 SIGNIFICANCE = "theories/becoming/chapters/07-SIGNIFICANCE.md"
 GROUPS = {

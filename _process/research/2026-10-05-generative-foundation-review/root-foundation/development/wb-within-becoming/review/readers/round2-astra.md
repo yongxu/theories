@@ -34,14 +34,14 @@ The recurring problem remains scope during restatement: particular assumptions b
 [First screen]: ../../../../../../../navigation/README-FIRST-SCREEN.md
 [ZH screen]: ../../../../../../../navigation/README-ZH.md
 [One]: ../../../../../../../../theories/becoming/ONE-PAGE.md
-[Opening]: ../../../../../../../../theories/becoming/OPENING.md
+[Opening]: ../../../../../../../../theories/becoming/topics/OPENING.md
 [Atlas]: ../../../../../../../../theories/becoming/results/atlas/entries/correspondences.json
 [Philosophy]: ../../../../../../../../theories/becoming/review/PHILOSOPHY.md
 [Classical dossier]: ../../../../../../../../theories/becoming/review/CLASSICAL-TEXTS.md
 [AGENTS]: ../../../../../../../../AGENTS.md
-[Collective]: ../../../../../../../../theories/becoming/COLLECTIVE-DIRECTION.md
-[Uses]: ../../../../../../../../theories/becoming/USES.md
-[Uses ZH]: ../../../../../../../../theories/becoming/USES.zh.md
+[Collective]: ../../../../../../../../theories/becoming/topics/COLLECTIVE-DIRECTION.md
+[Uses]: ../../../../../../../../theories/becoming/topics/USES.md
+[Uses ZH]: ../../../../../../../../theories/becoming/topics/USES.zh.md
 
 ── cx · ok · session 01a1bcde-e62d-76b2-a2da-31c1715c1b42 · gpt-6-astra/xhigh · read-only · 800s · 5827.0k tokens · 45 cmds
 continue: cx -r 01a1bcde-e62d-76b2-a2da-31c1715c1b42 "…"

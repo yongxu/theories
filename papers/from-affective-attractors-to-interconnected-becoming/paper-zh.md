@@ -1,17 +1,17 @@
 # 从情绪与心智吸引子到缘起共舞：局部理性、无我边界与生生不息的完整形式化叙事
 
 > **英文副标题**　*From Affective and Cognitive Attractors to Interconnected Becoming: A Unified Machine-Checked Narrative of Local Rationality, Non-Self Boundaries, Living Dance, and 生生不息*  
-> **系列编号**　Paper 11（Row `EA4`，贯通 `EA1` Paper 9、`EA2` Paper 10 与 `EA3` `InterconnectedBecoming` 的三部曲综合论文）  
+> **系列编号**　Paper 14（贯通 `EA1` Paper 9、`EA2` Paper 10 与 `EA3` `InterconnectedBecoming` 的三部曲综合论文）  
 > **问题溯源**　[2026-12-03 缘起共舞与生生不息原话](../../sources/15-codex-theory-conversations/2026-12-03-interconnectedness-non-self-dance-and-shengsheng.md) · [2026-12-04 三部曲叙事总览与论文指令](../../sources/15-codex-theory-conversations/2026-12-04-ea123-unified-narrative-overview-and-paper.md)  
 > **共同署名**　[COMMONS.md](../../COMMONS.md)  
-> **面向读者的十分钟总览**　[中文总览](../../theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.zh.md) · [English Overview](../../theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.md)  
+> **面向读者的十分钟总览**　[中文总览](../../theories/becoming/topics/FROM-AFFECT-TO-LIVING-DANCE.zh.md) · [English Overview](../../theories/becoming/topics/FROM-AFFECT-TO-LIVING-DANCE.md)  
 > **本地状态**　按 `AGENTS.md` 规则 7，本文与全部校验工具仅存于本地 Mac，未推送、未外发。核验入口见 [README.md](README.md)。
 
 ---
 
 ## 摘要
 
-一个在有限资源与持续变化中行动的有限心智（人或人工智能），为什么同一套看似“局部精准”的策略，在一种动力学里能让自身安然无恙、在另一种动力学里却会反噬自身？把本仓库连续推进的三项机检研究——**`EA1`（`AffectiveAttractors`，37 条定理 + `v2.0.0` 压力实验室，[Paper 9](../affective-attractors-and-moral-alignment/paper-zh.md)）**、**`EA2`（`CognitiveAttractors`，38 条定理 + `v1.0.0` 压力实验室，[Paper 10](../cognitive-attractors-and-theory-of-mind/paper-zh.md)）** 与 **`EA3`（`InterconnectedBecoming`，38 条定理，[缘起共舞技术页](../../theories/becoming/INTERCONNECTED-BECOMING.zh.md)）**——合为一条完整叙事，正是在追问这条贯穿始终的主线：**当伙伴的再生供养一旦中断，“自我”的命运究竟会发生什么变化？**
+一个在有限资源与持续变化中行动的有限心智（人或人工智能），为什么同一套看似“局部精准”的策略，在一种动力学里能让自身安然无恙、在另一种动力学里却会反噬自身？把本仓库连续推进的三项机检研究——**`EA1`（`AffectiveAttractors`，37 条定理 + `v2.0.0` 压力实验室，[Paper 9](../affective-attractors-and-moral-alignment/paper-zh.md)）**、**`EA2`（`CognitiveAttractors`，38 条定理 + `v1.0.0` 压力实验室，[Paper 10](../cognitive-attractors-and-theory-of-mind/paper-zh.md)）** 与 **`EA3`（`InterconnectedBecoming`，38 条定理，[缘起共舞技术页](../../theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md)）**——合为一条完整叙事，正是在追问这条贯穿始终的主线：**当伙伴的再生供养一旦中断，“自我”的命运究竟会发生什么变化？**
 
 三部曲合计包含 **113 条 Lean 4（`v4.30.0-rc2`）自著定理**（`81` 条严格 `[]` 零公理 L1 核心定理 + `32` 条标准 Mathlib 三公理 L2 离散时间实数定理）与 **2,720 幕预注册合成压力实验**。两座冻结实验室的精确账目为 **`19/20` 项冻结判据吻合**（`8/9` 项正向机制分离 + `8/8` 面预期失败墙 + `1/1` 项设定反例防火墙见证 + `2/2` 项 `daoli.py` 日志审计锁；历史 `EA1 v1.1.0` 轮为 `7/10`，`v2.0.0` 诚实保留唯一未达标项 `H-A1-1` 与噪声线索墙 `72/80` 塌缩）。
 
@@ -34,7 +34,7 @@
 
 ## 1. 全剧总览：核心线索与三幕结构
 
-把 [Paper 9](../affective-attractors-and-moral-alignment/paper-zh.md)、[Paper 10](../cognitive-attractors-and-theory-of-mind/paper-zh.md) 与 [INTERCONNECTED-BECOMING.zh.md](../../theories/becoming/INTERCONNECTED-BECOMING.zh.md) 并置，一条清晰的问题轴把它们串成一体：**当行动改变下一次的储备、参照、信念，并且伙伴的存续直接耦合进己方的再生条件时，局部优化的成败究竟如何翻转？**
+把 [Paper 9](../affective-attractors-and-moral-alignment/paper-zh.md)、[Paper 10](../cognitive-attractors-and-theory-of-mind/paper-zh.md) 与 [INTERCONNECTED-BECOMING.zh.md](../../theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md) 并置，一条清晰的问题轴把它们串成一体：**当行动改变下一次的储备、参照、信念，并且伙伴的存续直接耦合进己方的再生条件时，局部优化的成败究竟如何翻转？**
 
 ```mermaid
 flowchart TD
@@ -69,7 +69,7 @@ flowchart TD
 
 ## 2. 第一幕（`EA1`）：单标量障碍、代谢甜点与情绪路由假说
 
-在日常直觉与不少传统决策理论中，人们倾向于把一切价值压成一条语境无关的一维标量尺，把恐惧、愤怒、内疚、羞耻、恻隐与好奇视作干扰理性的噪声。`EA1`（[Paper 9](../affective-attractors-and-moral-alignment/paper-zh.md) · [九族地图](../../theories/becoming/AFFECTIVE-ATTRACTORS.zh.md)）先在 Stratum 1 上证明一组精确的形式机制，再在 Stratum 2 提出**六族情绪路由假说（假说 `M`）**——认为情绪可被操作化地建模为低延迟、低功耗的多维存续路由接口（该生物解释属 Stratum 2 可证伪假说，而非关于人脑的纯数学定理）：
+在日常直觉与不少传统决策理论中，人们倾向于把一切价值压成一条语境无关的一维标量尺，把恐惧、愤怒、内疚、羞耻、恻隐与好奇视作干扰理性的噪声。`EA1`（[Paper 9](../affective-attractors-and-moral-alignment/paper-zh.md) · [九族地图](../../theories/becoming/topics/AFFECTIVE-ATTRACTORS.zh.md)）先在 Stratum 1 上证明一组精确的形式机制，再在 Stratum 2 提出**六族情绪路由假说（假说 `M`）**——认为情绪可被操作化地建模为低延迟、低功耗的多维存续路由接口（该生物解释属 Stratum 2 可证伪假说，而非关于人脑的纯数学定理）：
 
 1. **语境无关单标量障碍与 `4`-微态三划分比较**
    - [`scalar_valence_insufficient_for_crossed_regimes`](../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L123)（`S1.1`）证明：在交叉生态情境下，不存在任何**语境无关的全序**能在所有指定情境上单调保持模式可行（注：依赖语境的标量打分仍可能可行，且即便出现平局也可违反保序蕴涵）。
@@ -114,7 +114,7 @@ flowchart TD
 
 ## 4. 第三幕（上）（`EA3` 支柱 1–3）：引入耦合供养前提——无我边界与“像跳舞一样”的动态稳定
 
-第二幕的悬崖迫使我们追问最关键的一步：**在 `S2.7` 里，当伙伴归零时，为什么“自我”居然毫发无伤？** 答案极其朴素：因为 `S2.7` 采用了**解耦小我转移**。在真实生态与社会中，加入“伙伴跌破底线会切断己方再生”这一**额外的耦合模型前提**（单靠“处于同一因果流”的泛称并不能自动推出该耦合，必须在模型中显式写明），局面立刻翻转（[INTERCONNECTED-BECOMING.zh.md](../../theories/becoming/INTERCONNECTED-BECOMING.zh.md)）：
+第二幕的悬崖迫使我们追问最关键的一步：**在 `S2.7` 里，当伙伴归零时，为什么“自我”居然毫发无伤？** 答案极其朴素：因为 `S2.7` 采用了**解耦小我转移**。在真实生态与社会中，加入“伙伴跌破底线会切断己方再生”这一**额外的耦合模型前提**（单靠“处于同一因果流”的泛称并不能自动推出该耦合，必须在模型中显式写明），局面立刻翻转（[INTERCONNECTED-BECOMING.zh.md](../../theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md)）：
 
 ### 4.1 边界相对性与“无我”的几何含义
 
@@ -189,7 +189,7 @@ $$\beta_{\mathrm{crit}} = \frac{\mathrm{bonus}}{\mathrm{bonus} + (v_{\mathrm{coo
 |---|---|---|---|
 | **`EA1`（[Paper 9](../affective-attractors-and-moral-alignment/paper-zh.md)）** | `AffectiveAttractors`：**37 条**（`27` `[]` + `10` Std 3） | [`affective-attractors-lab`](../../experiments/affective-attractors-lab/RESULTS.md) `v2.0.0`：`1,360` 幕，**`9/10`**（`4/5` 正向分离 + `4/4` 预期失败墙含噪声线索墙 `72/80` 塌缩 + `1/1` `daoli.py` 审计锁；历史 `v1.1.0` 为 `7/10`；唯一未达标项 `H-A1-1` 中 `ScalarUtility` 存活 `31/80 = 0.3875`，未低于闭区间上限 `≤ 0.25`，但显著败于 `80/80`） | `F1–F6`；独立跨模型盲审 `ACCEPT` |
 | **`EA2`（[Paper 10](../cognitive-attractors-and-theory-of-mind/paper-zh.md)）** | `CognitiveAttractors`：**38 条**（`26` `[]` + `12` Std 3） | [`cognitive-attractors-lab`](../../experiments/cognitive-attractors-lab/RESULTS.md) `v1.0.0`：`1,360` 幕，**`10/10`**（`4/4` 正向分离 + `4/4` 预期失败墙 + `1/1` 设定防火墙见证 `H-C4-2` + `1/1` `daoli.py` 审计锁） | `F7–F10`；Astra R5 `ACCEPT` |
-| **`EA3`（[技术页](../../theories/becoming/INTERCONNECTED-BECOMING.zh.md)）** | `InterconnectedBecoming`：**38 条**（`28` `[]` + `10` Std 3） | 耦合共舞实证实验室待立项；下节先给出两项拟议实验方案 `F11–F12` | `F11–F12`（拟议）；Astra R4 `ACCEPT`（`d79f6a3395`） |
+| **`EA3`（[技术页](../../theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md)）** | `InterconnectedBecoming`：**38 条**（`28` `[]` + `10` Std 3） | 耦合共舞实证实验室待立项；下节先给出两项拟议实验方案 `F11–F12` | `F11–F12`（拟议）；Astra R4 `ACCEPT`（`d79f6a3395`） |
 | **三部曲合计** | **113 条自著定理（`81` `[]` + `32` Std 3）** | **2,720 幕留出实验：`19/20`**（`8/9` 正向分离 + `8/8` 预期失败墙 + `1/1` 设定防火墙见证 + `2/2` 日志审计锁 `NEVER_CERTIFIED_BY_FINITE_LOGS`） | `F1–F12` 完整可证伪研究纲领 |
 
 ### 7.2 承接 `F1–F10` 的两项拟议实验（`F11–F12`）
@@ -211,7 +211,7 @@ $$\beta_{\mathrm{crit}} = \frac{\mathrm{bonus}}{\mathrm{bonus} + (v_{\mathrm{coo
 
 ## 8. 机器可核查总账（Audit Table）
 
-下表锚定跨三部曲的 **38 条** 核心定理（`EA1` `10` 条 + `EA2` `10` 条 + `EA3` `18` 条；其中 `27` 条严格 `[]` 零公理、`11` 条精确使用 `{Classical.choice, Quot.sound, propext}` 即 `Std 3`），均由 [`verify_citations.py`](verify_citations.py) 在 `-O` 下与 [`citations.json`](citations.json)、3 份验证收据及 6 个 `.lean` 源文件做签名、公理与精确行号一致性核查（表中“前提与结论”栏文字由人工与跨模型审稿核对；其余 `75` 条伴随定理见 [Paper 9](../affective-attractors-and-moral-alignment/paper-zh.md)、[Paper 10](../cognitive-attractors-and-theory-of-mind/paper-zh.md) 与 [INTERCONNECTED-BECOMING.zh.md](../../theories/becoming/INTERCONNECTED-BECOMING.zh.md)）：
+下表锚定跨三部曲的 **38 条** 核心定理（`EA1` `10` 条 + `EA2` `10` 条 + `EA3` `18` 条；其中 `27` 条严格 `[]` 零公理、`11` 条精确使用 `{Classical.choice, Quot.sound, propext}` 即 `Std 3`），均由 [`verify_citations.py`](verify_citations.py) 在 `-O` 下与 [`citations.json`](citations.json)、3 份验证收据及 6 个 `.lean` 源文件做签名、公理与精确行号一致性核查（表中“前提与结论”栏文字由人工与跨模型审稿核对；其余 `75` 条伴随定理见 [Paper 9](../affective-attractors-and-moral-alignment/paper-zh.md)、[Paper 10](../cognitive-attractors-and-theory-of-mind/paper-zh.md) 与 [INTERCONNECTED-BECOMING.zh.md](../../theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md)）：
 
 | 编号 | 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |
 |---|---|---|---|---|---|

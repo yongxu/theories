@@ -55,7 +55,7 @@ fn static_check(c: &V) -> Result<()> {
         }
         if matches!(d.str("stratum"),Some("S1/0ax"|"S1/Std3")) &&
                 d.str("target_stratum") == Some("S3") {
-            return Err("COMPILE_ERROR:独不推义");
+            return Err("COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN");
         }
     }
     for d in ds.iter().filter(|d| matches!(d.str("kind"),Some("claim"|"law")))

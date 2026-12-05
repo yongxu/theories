@@ -4,7 +4,7 @@
 
 ## What we are doing
 
-The project maps 道理 / wisdom: invariants that were already there, like prime numbers. They concern how anything persists or drains what sustains it, where bounded selections go blind, why self-reinforcing races lock, when turning arrives too late, and how open systems compose across scales. Human traditions glimpsed these invariants, and the project proves them in Lean 4 so that traditions, disciplines, humans and AI share one checkable ground without a guardian. Read `AGENTS.md` (the seven rules) and `theories/becoming/THE-MAP-OF-WISDOM.md` before you start.
+The project maps 道理 / wisdom: invariants that were already there, like prime numbers. They concern how anything persists or drains what sustains it, where bounded selections go blind, why self-reinforcing races lock, when turning arrives too late, and how open systems compose across scales. Human traditions glimpsed these invariants, and the project proves them in Lean 4 so that traditions, disciplines, humans and AI share one checkable ground without a guardian. Read `AGENTS.md` (the seven rules) and `theories/becoming/daoli/THE-MAP-OF-WISDOM.md` before you start.
 
 If several traditions glimpsed the same invariant independently, that is the strongest evidence that it is not ours. Where a tradition denies the account's root, that is the strongest test of the account. Both belong on the map.
 

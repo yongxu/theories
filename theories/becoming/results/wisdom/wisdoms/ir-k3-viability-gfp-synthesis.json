@@ -1,0 +1,35 @@
+{
+  "id": "ir-k3-viability-gfp-synthesis",
+  "owner": "SK1",
+  "register": "formal",
+  "non_canonical": false,
+  "cases": [],
+  "name": {
+    "en": "Gfp Viability & Partial-Obs Policy Synthesis",
+    "zh": "不动点存活性与部分观测策略综合"
+  },
+  "statement": {
+    "en": "Four distinct results govern viability and observation boundaries: (1) impredicative `Modal.Gfp` characterizes universal safety over all finite reachable traces (`gfp_step_viability`, vacuously including guarded deadlocks); (2) in partial-observation games, `B₀ ∈ WinningBelief G` iff a non-blocking safe observation policy exists (`winningBelief_iff_exists_safe_obs_policy`, `noncomputable` witness; executable `≤ 2^|X|` synthesis `finite_exec_synthesis` additionally requires finite types, decidable guard/steps, exhaustive action list, and fallback); (3) in `probeGame` from `probeInitBelief`, survival holds iff `floor + probeDraw ≤ res` (`probe_resolution_reserve_iff`); (4) `boundary_sweet_spot_sandwich` proves strict class-count ordering `classCount O_coarse < classCount O* < classCount O_fine` assuming coarse failure, fine failure, a viable middle partition, refinement, and monotone upkeep on a nonempty state list.",
+    "zh": "四条分立定理刻画存活性与观测边界：（1）非直谓 `Modal.Gfp` 刻画一切有限可达迹上的全称安全（`gfp_step_viability`，空真包含受守卫死锁）；（2）在局部观测博弈中，`B₀ ∈ WinningBelief G` 当且仅当存在无死锁安全观测策略（`winningBelief_iff_exists_safe_obs_policy` 为非可计算存在性；可执行的 `≤ 2^|X|` 步有限综合 `finite_exec_synthesis` 另需有限类型、可判定守卫与步进、完备动作列表及保底动作）；（3）在 `probeGame` 从 `probeInitBelief` 出发时，存续当且仅当 `floor + probeDraw ≤ res`（`probe_resolution_reserve_iff`）；（4）在给定非空状态列表上假设过粗失败、过细失败、存在可行中间划分、精化关系与单调维护开销时，`boundary_sweet_spot_sandwich` 证得严格类数夹逼 `classCount O_coarse < classCount O* < classCount O_fine`。"
+  },
+  "lean_anchors": [
+    "Becoming.Kernel.Modal.gfp_step_viability",
+    "ConstructiveSynthesis.PartialObs.winningBelief_iff_exists_safe_obs_policy",
+    "ConstructiveSynthesis.PartialObs.finite_exec_synthesis",
+    "ConstructiveSynthesis.PartialObs.probe_resolution_reserve_iff",
+    "GenerativeViability.Core.boundary_sweet_spot_sandwich"
+  ],
+  "record_ids": [
+    "generative-viability-core"
+  ],
+  "aliases": [
+    "K3-viability-gfp-synthesis"
+  ],
+  "kernel_slot": "K3",
+  "modality_class": "conditional_universal",
+  "rule2_empirical_caveat": "Assumes every shared resource across composed components is declared on the interface (hidden coupling breaks composition) and upkeep is bounded; in our 880-episode generative-viability benchmark, conservative lag-floor gating under-explored (`H3` 0.550 < 0.700 and `H5` 27/40 remain recorded as defeated), and field handoff tests (`CAH`, `CAHR`) exposed urgent deadline misses under incomplete public fields.",
+  "crest": {
+    "text": "核为最大守卫不动点；若粗细俱败而中可行，则类居二界间；余足供探乃存。",
+    "coined": true
+  }
+}

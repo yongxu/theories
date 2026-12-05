@@ -1,0 +1,5 @@
+---
+item: TW1
+order: 159
+---
+| **TW1: Cross-Track Teamwork (`TW` M1–M5 & M7): `PRC1` Integration (`M1`), `R4` Hygiene (`M2`), Post-`LU1` Lean Convergence (`M3`), `RS-B1`/`RS-B4` (`M4`), `paperkit`/Provenance (`M5`), & `79/79` Experiment Catalog / Breakage-Atlas (`M7`)** | Antigravity (`c6d020c9`, Teamwork Coordinator) + `HC1` Wave C2 (`HC-TRAIN-22`), 4–5 Dec | **Closed (landed on `main` via Wave B `30c2104b70` + `HC-TRAIN-22` Wave C2).** `M1` (`a2ecbc3f6a`), `M2` (`89e4fbf3aa`), and `M3` (`3b7bb3cbdf`) landed in Wave B (`30c2104b70`); `M4` (`RS-B1` `daoli/` package promotion + `RS-B4` script archival), `M5` (`paperkit` + provenance across Papers 1–19), and `M7` (`79/79` active `experiments/*` cataloged incl. `PP7` + Breakage-Atlas & KERNEL crown jewels) converged cleanly in frozen `tw/wavec2-final` (`4f943e7927`, `refs/salvage/tw-wavec2-final-20261205`, dropping duplicate `tw-m6a`/`tw-m6b`/`RS-B3` per `MC1`/`CC1`). | `main` (`HC-TRAIN-22`) | `_process/board/closed/TW1.md`, `daoli/`, `papers/paperkit/`, `papers/`, `TESTS.md`, `TESTS.zh.md`, `theories/becoming/results/data/tests.json` |

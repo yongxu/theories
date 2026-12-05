@@ -26,7 +26,7 @@ from tools.research.reading_catalogue import english
 ROOT = path_roles.ROOT
 CHAPTERS = 'theories/becoming/chapters'
 RECORDS = 'theories/becoming/results/records'
-CANONICAL = 'theories/becoming/THE-THEORY-OF-BECOMING.md'  # the overview (RA, 23 October 2026)
+CANONICAL = 'theories/becoming/topics/THE-THEORY-OF-BECOMING.md'  # the overview (RA, 23 October 2026)
 NUMBERED = re.compile(r'^(\d\d)-[A-Z0-9-]+\.md$')  # the eight chapters, 01-ROOT.md … 08-METHOD.md
 STUDIES = '_process/research'
 ROOT_FOUNDATION = '_process/research/2026-10-05-generative-foundation-review/root-foundation'
@@ -179,7 +179,7 @@ def chapters_index(root: Path = ROOT, generated: set[str] | None = None) -> str:
     from tools.research import navigation
     lines = ['# Chapters of the Theory of Becoming', '', marker('Edit the chapters or the move receipts, not this page.'), '',
              navigation.nav_line(page), '',
-             f'The [overview](../THE-THEORY-OF-BECOMING.md) states the theory in one account, and [the one page](../ONE-PAGE.md) in a page. The eight numbered chapters below state every result once, in its home section, anchored by its record id; [the theory graph](../results/THEORY-GRAPH.md) joins sections, results, Lean modules and texts. The chapters they replace are in history (below), bytes unchanged.', '',
+             f'The [overview](../topics/THE-THEORY-OF-BECOMING.md) states the theory in one account, and [the one page](../ONE-PAGE.md) in a page. The eight numbered chapters below state every result once, in its home section, anchored by its record id; [the theory graph](../results/THEORY-GRAPH.md) joins sections, results, Lean modules and texts. The chapters they replace are in history (below), bytes unchanged.', '',
              ] + reader_list(root) + [
              'Status: **chapter** is one of the eight chapters of the theory; **canonical** is the entry that states the theory; **reference** keeps material moved out of a chapter; **kept** is a live chapter kept at its own scope; **generated** is written by `make research-render`; **Chinese edition** is a `NAME.zh.md` split from a bilingual original, not maintained in step with the English file, which governs.', '',
              '## Files in this directory', '',

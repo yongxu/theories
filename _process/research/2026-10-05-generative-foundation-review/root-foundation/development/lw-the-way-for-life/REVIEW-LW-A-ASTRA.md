@@ -132,7 +132,7 @@ The findings below are ranked by severity. References to A1–A8 mean the items 
 
    > 诸律各保留其陈明的基础与假设；在根上，对一切关系与一切类对，生成与退化都不重叠。
 
-   That matches the editions’ existing statement. [THE-THEORY-OF-BECOMING.zh.md:60](../../../../../../theories/becoming/THE-THEORY-OF-BECOMING.zh.md)
+   That matches the editions’ existing statement. [THE-THEORY-OF-BECOMING.zh.md:60](../../../../../../theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md)
 
 6. **Medium — The split is sound, but two formulations blur “not established” with “no longer sought.”**
 
@@ -164,7 +164,7 @@ The findings below are ranked by severity. References to A1–A8 mean the items 
 
      > 自身相续经由生命者之道
 
-     The glossary fixes technical “line” as **相续**, and both Chinese editions use it in this context. [GLOSSARY.md:13](../../../../../../GLOSSARY.md), [THE-THEORY-OF-BECOMING.zh.md:172](../../../../../../theories/becoming/THE-THEORY-OF-BECOMING.zh.md)
+     The glossary fixes technical “line” as **相续**, and both Chinese editions use it in this context. [GLOSSARY.md:13](../../../../../../GLOSSARY.md), [THE-THEORY-OF-BECOMING.zh.md:172](../../../../../../theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md)
 
    - **A5 and A6’s bare “§4.6”** appear outside chapter 7. Replace “§4.6’s path” with **“07 §4.6’s path”**, preferably linked. Likewise replace Chinese **“§4.6 之路以外的不变之步”** with:
 
@@ -188,7 +188,7 @@ There are three additional live passages worth accounting for:
 
   > Is T8's claim that the shared verdict of valuers who count everything binds those whose own line runs through life defensible, and what would refute it beyond the chapter's own criteria?
 
-- **COLLECTIVE-DIRECTION’s T8 sentence is omitted from the inventory.** Its surrounding scope/order account is sound, so this is synchronization rather than a contradiction. [COLLECTIVE-DIRECTION.md:24](../../../../../../theories/becoming/COLLECTIVE-DIRECTION.md)
+- **COLLECTIVE-DIRECTION’s T8 sentence is omitted from the inventory.** Its surrounding scope/order account is sound, so this is synchronization rather than a contradiction. [COLLECTIVE-DIRECTION.md:24](../../../../../../theories/becoming/topics/COLLECTIVE-DIRECTION.md)
 
   Replace:
 

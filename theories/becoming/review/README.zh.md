@@ -1,8 +1,17 @@
 # 审查包
 
-[English](README.md) · [首页](../../../README.zh.md) · [一页](../ONE-PAGE.zh.md) · [用途](../USES.zh.md) · [实例](../USES-EXAMPLES.zh.md) · [总览](../THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](../chapters/README.md) · [古文（第六章）](../chapters/06-CLASSICAL-TEXTS.md) · [检验](../../../TESTS.zh.md) · [图集（英文）](../results/atlas/ATLAS.md) · [对照表](../results/atlas/CROSSWALK.zh.md) · [怎样长成](../../LINEAGE.zh.md) · [术语表](../../../GLOSSARY.zh.md) · **审查包**
+[English](README.md) · [首页](../../../README.zh.md) · [一页](../ONE-PAGE.zh.md) · [用途](../topics/USES.zh.md) · [实例](../topics/USES-EXAMPLES.zh.md) · [总览](../topics/THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](../chapters/README.md) · [古文（第六章）](../chapters/06-CLASSICAL-TEXTS.md) · [检验](../../../TESTS.zh.md) · [图集（英文）](../results/atlas/ATLAS.md) · [对照表](../results/atlas/CROSSWALK.zh.md) · [怎样长成](../../LINEAGE.zh.md) · [术语表](../../../GLOSSARY.zh.md) · **审查包**
 
 从[自己熟悉的领域](#请审什么)选一条来看。定理用到的前提，正文有没有遗漏？回到古文的上下文，这样读还讲得通吗？两种解释都说得通时，怎样的观察能分出高下？每份材料都列出可供核对的原文、证明或观测。只答一条也欢迎。
+
+### 60 秒四域导览
+
+| 域 / 桥面 | 直接入口 | 所持内容（以二不推 `⊭` 隔断） |
+|---|---|---|
+| **1. 理（形式推演，`⊢`）** | [形式数学核](../KERNEL.zh.md) | 严格限定在明示 Lean 4 模型内证明：`605` 闭包（`583` 核心）`0` 公理 `Init` 模块（`27,874` 条定理），以及 `82/82` `v4.30.0-rc2` 算析拓域模块（`77` Mathlib + `5` 非 Mathlib；含 `OpenOntology` `6` 模块 / `169` 定理 / `331` 声明与 `OpenConcern` `8` 模块 / `165` 定理 / `363` 声明）。 |
+| **2. 用（实证与工程，`▷`）** | [检验（`TESTS.zh.md`）](../../../TESTS.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) | 跨过**模世之界**（`验 ⊭`：有限不证成永恒，失败前置公开）的真实系统与试界场；对齐护轨器（`tools/daoli.py`，`8` 项检查 / `138` 项 `-O` 单元测试）与 `B1`–`B5` 试界场。 |
+| **3. 向〔生〕（开放伦理立向，`∅_dyn`）** | [《道》（`THEWAY.md`）](../../../THEWAY.md) | **作者未删改的开放伦理立向随笔，隔着已证「律义之界」（`ParamIndep.not_entails`，零条 Lean 定理锚点）置于动力学之旁——是一项开放的伦理提议（生生），非数学定理或玄学。** |
+| **4. 公（公共桥面，`⇄`）** | [道理罗塞塔](../daoli/DAOLI-ROSETTA.zh.md) · [对照表](../results/atlas/CROSSWALK.zh.md) · [标准术语](../../../TERMINOLOGY.md) | 无执宰者（`无主 / 自协`）的跨传统与双语索引（`1,187` 条对照试读），严格遵循 `Lean 签名 ≻ 受控中英 ≻ 极简字与古典对照`。 |
 
 <a id="first-attempt"></a>
 ## 首次作答
@@ -30,11 +39,11 @@
 
 由此引出的[对齐问题](../../../GOALS.md#generative-alignment)是，人与 AI 赖以延续的条件发生变化时，这种变化能否及时影响他们怎样共同选择，赶在损失无法挽回之前？定理说的是满足所述条件的模型。拿它来看现实，还须查明实际的信号怎样传递、选择怎样作出、规则怎样改变。
 
-这张图也把不同传统的读法、各门科学的观察放在一起对读。在形式文法中，说两件事之间有「续」，既要有「缘」，也要在指定的一方面同「类」。名称取自古文。[逻辑材料 L-01](LOGIC.md#l-01)说明这些运算与塔斯基关系演算的关系，[古文材料](CLASSICAL-TEXTS.md)列出命名所据的文句。任何一项对应，都可从两头核对。[一页](../ONE-PAGE.zh.md) · [总览](../THE-THEORY-OF-BECOMING.zh.md) · [对照表](../results/atlas/CROSSWALK.zh.md)
+这张图也把不同传统的读法、各门科学的观察放在一起对读——即以一个**公**域（[名词标准](../../../TERMINOLOGY.md)）贯通三域（**理** · **用** · **向〔生〕**，其中[《道》](../../../THEWAY.md)为作者未删改的开放伦理立向随笔，隔着 `ParamIndep.not_entails` 与动力学并立、零条 Lean 定理锚点，非数学定理或玄学），并明立**二不推**（**验** `⊭` 与 **独** `⊭`，`not_entails`）。在形式文法中——[逻辑材料 L-01](LOGIC.md#l-01) 已阐明这些运算与塔斯基关系演算的联系——说两件事之间有「续」，既要有「缘」，也要在指定的一方面同「类」，名称取自古文（[古文材料](CLASSICAL-TEXTS.md)）。任何一项对应，都可从两头核对。[一页](../ONE-PAGE.zh.md) · [形式数学核](../KERNEL.zh.md) · [总览](../topics/THE-THEORY-OF-BECOMING.zh.md) · [对照表](../results/atlas/CROSSWALK.zh.md)
 
-[第六版](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/review-packet/FREEZE-STEPS.md#edition-6-of-10-november-2026)保留了较早的伦理表述，按两条道路各自让多少事物得以延续来排序（哲学 P-04、P-07、P-16，对齐 A-15、A-16）。[11 月 10 日的修订](../../../sources/15-codex-theory-conversations/2026-11-10-dynamics-connected-mapped-unified.md)从偏好如何形成说起。「扩大」说的是两条道路之间的关系。选择者把其中一条排在另一条之前，还需要一个前提，即这个生命在意什么。
+较早的审查稿曾按两条道路各自让多少事物得以延续来排序（[哲学](PHILOSOPHY.md#p-04)）。[11 月 10 日的修订](../../../sources/15-codex-theory-conversations/2026-11-10-dynamics-connected-mapped-unified.md)改从偏好如何形成说起：「扩大」说的是两条道路之间的关系，而选择者把其中一条排在另一条之前，还需要一个前提，即这个生命在意什么。
 
-*2026 年 11 月 23–25 日增补。* 第六版后对齐主轴、`16+2` 外围回执（`18` 模块）、守卫对齐运行时（风格化规范）、神经对齐压力实验室（`B1`–`B5`）、真实学习者、`16/16` 证据重放与 `not_entails` 见[对齐增补](ALIGNMENT-ADDENDUM-2026-11.md)、[规范地图](../CANONICAL-MAP.zh.md)（[架构图](../results/architecture.zh.svg)）、[对齐基础](../ALIGNMENT-FOUNDATION.zh.md)与[人工审计指南](../HUMAN-AUDIT-GUIDE.zh.md)。
+对齐拓展进展涵盖了 `82` 模块的**算析拓域**、`138` 项测试的**对齐护轨器**（`guarded-alignment-runtime`）、`B1`–`B5` **试界场**、训练学习者研究、`16/16` 证据重放与**独（律义之界）** `not_entails`：见[对齐增补（11 月 23–25 日）](ALIGNMENT-ADDENDUM-2026-11.md)、[道理总图](../topics/CANONICAL-MAP.zh.md)（[架构图](../results/architecture.zh.svg)）、[对齐基础](../ALIGNMENT-FOUNDATION.zh.md)与[人工审计指南](../topics/HUMAN-AUDIT-GUIDE.zh.md)。
 
 <a id="请审什么"></a>
 ## 请审什么
@@ -46,7 +55,7 @@
 | [逻辑](LOGIC.md) | 逻辑学者 | 英文 | 文法之定理、诸标定以及关于表示的主张，是否都放在确切的强度上；有没有未注明来处而重述的已知结果 | 读约四小时；逐条作答需数日 |
 | [哲学](PHILOSOPHY.md) | 伦理学者、研究人格同一性的哲学家、环境伦理学者 | 英文 | 给诸进程排序的结果所预设的范围与次序，以及伦理的枢纽（[P-16](PHILOSOPHY.md#p-16)），是否放对了位置、放在恰当的强度上；已知之说是否注明来处；以及它的开放问题：为自己的将来而行动时，你以为其延续要紧的那个自己，是会在死时终结的有机体，还是你的行动所延续的更大的样式？ | 读约一百六十七到二百一十七分钟；逐条作答需一天或更久 |
 | [对齐](ALIGNMENT.md) | AI 对齐研究者：智能体基础、合作式 AI 与多智能体风险、治理、评测 | 英文 | 选择所及之律、捕获之律与塑造规则之能力由回到它那里的东西来选择之律，是否放在确切的强度上并注明来处；对齐之读法是否由之而出；对训练出的系统的检验是否能作区分 | 读约二百到二百六十分钟；逐条作答需一天或更久 |
-| [对齐增补（11 月 23–25 日）](ALIGNMENT-ADDENDUM-2026-11.md) | 对齐研究者 | 英文 | 统一主轴、`16+2` 外围回执、守卫对齐运行时、神经对齐压力实验室 `B1`–`B5` 失败、真实学习者、`16/16` 证据重放与 `not_entails` | 二十至二十七分钟 |
+| [对齐增补（11 月 23–25 日）](ALIGNMENT-ADDENDUM-2026-11.md) | 对齐研究者 | 英文 | 统一主轴、算析拓域、对齐护轨器、试界场 `B1`–`B5` 与学习者失败、`16/16` 证据重放与 `not_entails` | 二十至二十七分钟 |
 | [诸科学](SCIENCES.md) | 研究热力学与随机热力学的物理学者，演化生物学者与群体遗传学者，生态学者与资源经济学者，研究主动推断与自由能原理的计算神经科学者，控制理论学者，研究复杂系统与开放式演化者 | 英文 | 对一个框架之包含是否陈述得正确，其前提是否列明，Lean 是否说出该条所说；重述已知工作处是否注明来处，是否放在恰当的强度上；其冻结之检验能否作区分；以及有什么缺漏 | 读约一百七十六到二百三十分钟；逐条作答需一天或更久 |
 | [重新归类](recoding/CODEBOOK.md) | 能读古文者，各自独立 | 中文 | 按编码手册为 237 个抽样之句归类，看不到 AI 所归之类，以便量出一致程度（[抽样之法](recoding/FREEZE.md)）；表为表格文件（[`SHEET.xlsx`](recoding/SHEET.xlsx)） | 约五到八小时，尚无人试过：请先从全表各处取二十句做并计时 |
 

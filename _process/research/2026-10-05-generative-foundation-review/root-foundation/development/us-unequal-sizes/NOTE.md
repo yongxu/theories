@@ -66,7 +66,7 @@ The third round read the new witness by hand (every number above checks) and fou
 
 ## 8. Restatements read
 
-Changed, as now shown false where read without a size: three restatements gave the group law with no size, and the witness has groups of unequal size with the same spreads and either verdict. Each now says "of equal size", the hypothesis of the law it states: [COLLECTIVE-DIRECTION](../../../../../../theories/becoming/COLLECTIVE-DIRECTION.md)'s loops paragraph, [the meta-attractor README](../../../../../../theories/meta-attractor/README.md)'s second-order note (both languages), and [02 §9](../../../../../../theories/becoming/chapters/02-MAP.md)'s summary of the second order. 02's other mentions name the law with its equal size or point to it.
+Changed, as now shown false where read without a size: three restatements gave the group law with no size, and the witness has groups of unequal size with the same spreads and either verdict. Each now says "of equal size", the hypothesis of the law it states: [COLLECTIVE-DIRECTION](../../../../../../theories/becoming/topics/COLLECTIVE-DIRECTION.md)'s loops paragraph, [the meta-attractor README](../../../../../../theories/meta-attractor/README.md)'s second-order note (both languages), and [02 §9](../../../../../../theories/becoming/chapters/02-MAP.md)'s summary of the second order. 02's other mentions name the law with its equal size or point to it.
 
 Only less exact, for the board's batched section:
 

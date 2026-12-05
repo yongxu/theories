@@ -435,17 +435,17 @@ Thus Bob's record changes which Alice signs enter the score. Neither Charlie's o
 [deco]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean
 [entropy]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/InternalEntropyProduction.lean
 [cw]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean
-[base-report]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json
-[front-report]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/frontier-b-verification.json
-[cf-report]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/causal-flow-physics-verification.json
-[audit-report]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/projection-audit-verification.json
+[base-report]: companion/PROVENANCE.md#base-report
+[front-report]: companion/PROVENANCE.md#front-report
+[cf-report]: companion/PROVENANCE.md#cf-report
+[audit-report]: companion/PROVENANCE.md#audit-report
 [m1]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean
 [m2]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/RenouNetwork.lean
 [m3]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/SpaceHierarchy.lean
 [m4]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean
 [m5]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/SituationalDiscrimination.lean
 [root]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection.lean
-[cfp2-report]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/causal-space-projection-verification.json
+[cfp2-report]: companion/PROVENANCE.md#cfp2-report
 
 [stueckelberg]: https://doi.org/10.5169/seals-113093
 [mckague]: https://doi.org/10.1103/PhysRevLett.102.020505

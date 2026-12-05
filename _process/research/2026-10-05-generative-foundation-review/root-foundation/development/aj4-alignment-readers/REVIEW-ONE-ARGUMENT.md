@@ -2,7 +2,7 @@
 
 *AI-written, 2 November 2026 (board item AJ7), kept beside AJ4's readers. No human has reviewed it.*
 
-An independent AI reader, with the draft and its sources and without the writer's reasons, read [the page](../../../../../../theories/becoming/ONE-ARGUMENT.md) before landing, at commit `c4d72addd` (kept at `refs/salvage/aj7/draft`). Its report stands below verbatim, apart from a first line naming a scratch directory; its paths start at the repository root. Then how each finding was taken, and the re-check of the revised page.
+An independent AI reader, with the draft and its sources and without the writer's reasons, read [the page](../../../../../../theories/becoming/topics/ONE-ARGUMENT.md) before landing, at commit `c4d72addd` (kept at `refs/salvage/aj7/draft`). Its report stands below verbatim, apart from a first line naming a scratch directory; its paths start at the repository root. Then how each finding was taken, and the re-check of the revised page.
 
 ## The report
 

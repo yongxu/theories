@@ -20,7 +20,7 @@ AI 撰写（Claude Opus 5.5，AG 审查的协调会话），2026 年 11 月 10 �
    - 同一段去掉 "a thesis about how coordination forms, not a theorem, and untested here"，这层意思改由脚注 [^guardian] 说明；
    - 正文前那段 374 词的修订账目换成一句话，原文移到 drafts/2026-10-10-opening/README.md。
 
-   撤回：`git diff main -- theories/becoming/OPENING.md` 里正文的这几处，逐处换回。
+   撤回：`git diff main -- theories/becoming/topics/OPENING.md` 里正文的这几处，逐处换回。
 
 ## 二、等你决定（都没有改）
 

@@ -262,29 +262,28 @@ class LandingPageTests(unittest.TestCase):
         self.assertIn(f'| 正文约 {zh_fronts.zh_time(body)}，注释另计 |', landing)
 
     def test_the_template_says_the_aim_and_its_governing_clauses_as_the_english_screen(self):
-        """The Chinese screen's template, reoriented 27 November 2026 around the four true objectives:
-        compositional theory across scales, AI alignment & escaping meta-attractor, no-guardian public map,
-        and wisdom & 生生 beside dynamics, keeping not_entails and Rule 2 as discipline floor."""
+        """The Chinese screen's template, consolidated 4 December 2026 to the canonical 2D skeleton and
+        18-term vocabulary: 见道 · 一脉、三域（理 ⊢ · 用 ▷ · 向〔生〕 ∅_dyn）、二不推（验 ⊭ · 独 ⊭），贯以 公（⇄）."""
         text = re.sub(r'<!--.*?-->', '', (ROOT / zh_fronts.TEMPLATE).read_text(encoding='utf-8'), flags=re.S)
         self.assertIn('人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的', text)
         for required in (
             'Lean 4 形式核',
             '给定关系模型',
-            '三层两墙一正交面',
-            '第 1 层',
-            '防火墙 1',
-            '第 2 层',
-            '防火墙 2',
-            '第 3 层',
-            '正交平面',
+            '见道 · 一脉、三域（`理 ⊢` · `用 ▷` · `向〔生〕 ∅_dyn`）、二不推（`验 ⊭` · `独 ⊭`），贯以 `公`（`⇄`）',
+            '理（形式推演',
+            '一不推 · 验',
+            '用（实证与工程',
+            '二不推 · 独',
+            '向〔生〕（开放伦理立向',
+            '公（公共桥面',
             'KERNEL.zh.md',
-            '「道理」的四面（理 · 用 · 公 · 道）',
-            '第 1 层 — [形式数学核](../../theories/becoming/KERNEL.zh.md)',
-            '不同尺度适应系统',
-            '跳出元吸引子',
-            '人机对齐',
-            '人人都能自行核验的公共地图',
-            '生生伦理',
+            '算析拓域',
+            '[形式数学核](../../theories/becoming/KERNEL.zh.md)',
+            '自盲吸锁',
+            '对齐护轨器',
+            '试界场',
+            'THEWAY.md',
+            'TERMINOLOGY.md',
             'not_entails',
             '生灭变化之外没有应当',
             '规则 2',
@@ -347,7 +346,7 @@ class EditionsTests(unittest.TestCase):
                     'chinese': zh_fronts.edition_digest((self.root / p).read_text(encoding='utf-8')), 'english_commit': 'abc1234'}
                 for p, e in zh_fronts.tracked().items()}
         self.write(zh_fronts.EDITIONS, json.dumps({'editions': held}))
-        self.page = 'theories/becoming/USES.zh.md'
+        self.page = 'theories/becoming/topics/USES.zh.md'
 
     def write(self, rel, body):
         (self.root / rel).parent.mkdir(parents=True, exist_ok=True)

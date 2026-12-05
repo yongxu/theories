@@ -17,7 +17,7 @@
 
 ### A.1 `CANONICAL-MAP.md` §1 Replacement Draft (EN)
 
-*Replaces lines 9–56 of `theories/becoming/CANONICAL-MAP.md` (currently ~48 lines with repeated summaries across §1's quote box, plain-language subsection, and 4-bullet recap) with one tighter ~28-line §1 that seats the 2 Dec immanent causal-flow foundation upfront.*
+*Replaces lines 9–56 of `theories/becoming/topics/CANONICAL-MAP.md` (currently ~48 lines with repeated summaries across §1's quote box, plain-language subsection, and 4-bullet recap) with one tighter ~28-line §1 that seats the 2 Dec immanent causal-flow foundation upfront.*
 
 ```markdown
 <a id="quick-tour"></a>

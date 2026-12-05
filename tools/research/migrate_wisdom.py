@@ -1,4 +1,4 @@
-"""Row WS Stage 4A: project, invert and check a staging store; never cut over.
+"""Row WS Stage 4B: project and verify staging exports from the live wisdom sources.
 
 A bundle maps relative filenames to JSON values (lists of rows for JSONL).
 The manifest carries order, not fallback copies of entries. Source-specific
@@ -6,7 +6,7 @@ fields kept for Stage 4B are inventoried by --report. No new case, identity
 between teachings, quotation, or verified source witness is inferred here.
 """
 import argparse
-from collections import Counter, defaultdict
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
@@ -20,17 +20,17 @@ from tools.research import atlas, connection_map, daoli_rosetta, registry, theor
 
 RESULTS = Path('theories/becoming/results')
 SOURCES = {'correspondences': RESULTS / 'atlas/entries/correspondences.json',
-           'rosetta': RESULTS / 'data/daoli-rosetta.json', 'ir': RESULTS / 'data/wisdom-ir.json'}
+           'ir': RESULTS / 'data/wisdom-ir.json'}
 GROUPS = RESULTS / 'atlas/entries/correspondence_groups.json'
 SECTIONS = ('invariants', 'atoms', 'firewalls', 'normative_commitments')
 ROSETTA_PASS = 'passes/r-rosetta'
 MANIFEST = 'migration.json'
 SCIENCES = {'systems-cybernetics', 'dynamics-physics-complexity', 'ecology-evolution',
             'economics-politics-sociology', 'psychology-alignment-logic'}
-LANGS = {'en': 'eng', 'zh': 'zho'}
+LANGS = daoli_rosetta.LANGS
 BASES = {'read-in-repo': 'cited', 'ai-knowledge': 'recalled',
          'unverified-recollection': 'recalled'}
-PAGES = (atlas.CROSSWALK, atlas.CROSSWALK_ZH, *(f'theories/becoming/{title}{suffix}.md'
+PAGES = (atlas.CROSSWALK, atlas.CROSSWALK_ZH, *(f'theories/becoming/daoli/{title}{suffix}.md'
          for title in ('DAOLI-ROSETTA', 'WISDOM-KERNEL', 'BREAKAGE-ATLAS') for suffix in ('', '.zh')))
 
 
@@ -44,6 +44,7 @@ def snapshot(root):
         raw = (root / path).read_bytes()
         data[key] = json.loads(raw)
         hashes[path.name] = hashlib.sha256(raw).hexdigest()
+    data['rosetta'] = daoli_rosetta.load_store_rosetta(root)
     return data, hashes
 
 
@@ -88,7 +89,7 @@ def except_fields(row, keys):
 
 def project(data):
     manifest = {'crosswalk_order': [], 'systems': [], 'wisdoms': {},
-                'rosetta': except_fields(data['rosetta'], {'invariants'}), 'ir': except_fields(data['ir'], SECTIONS[1:])}
+                'ir': except_fields(data['ir'], SECTIONS[1:])}
     bundle = {MANIFEST: manifest}
     passes = {}
     for group in data['groups']:
@@ -127,6 +128,7 @@ def project(data):
             ('id', 'name', 'sense', 'quote', 'source', 'domain', 'group'))})
 
     bundle[f'{ROSETTA_PASS}/read.json'] = {'id': 'r-rosetta', 'method': 'recalled',
+        'rosetta': except_fields(data['rosetta'], {'invariants'}),
         'scope': 'Rosetta paradigm glosses; historical wording and editions are owed.'}
     sayings = bundle[f'{ROSETTA_PASS}/sayings.jsonl'] = []
     links = bundle[f'{ROSETTA_PASS}/links.jsonl'] = []
@@ -146,7 +148,7 @@ def project(data):
                 node['crest'] = {'text': fields.pop('classical_zh'), 'coined': True}
                 for paradigm, versions in fields.pop('paradigms').items():
                     system = 'rosetta/' + slug(paradigm.replace('_', '-'))
-                    bundle[f'systems/{system}.json'] = {'id': system, 'kind': 'framing', 'paradigm': paradigm}
+                    bundle[f'systems/{system}.json'] = {'id': system, 'owner': 'WS', 'kind': 'framing', 'paradigm': paradigm}
                     for lang, text in versions.items():
                         for pos, piece in enumerate(fragments(text, list_style=paradigm == 'modern_science')):
                             sid = f's-{alias}-{paradigm.replace("_", "-")}-{lang}-{pos+1}'
@@ -212,52 +214,26 @@ def restore_entries(bundle):
     return [entries[ident] for ident in order]
 
 
-def restore_paradigms(bundle):
-    sayings = {row['id']: row for row in bundle[f'{ROSETTA_PASS}/sayings.jsonl']}
-    require(len(sayings) == len(bundle[f'{ROSETTA_PASS}/sayings.jsonl']), 'Duplicate Rosetta saying')
-    strings = defaultdict(list)
-    for link in bundle[f'{ROSETTA_PASS}/links.jsonl']:
-        wid, paradigm, lang = link['wisdom'], link['paradigm'], link['language']
-        row = sayings.pop(link['saying'])
-        system = bundle[f'systems/{row["system"]}.json']
-        require(wid in bundle[MANIFEST]['wisdoms']['invariants'] and row['lang'] == LANGS[lang] and
-                system['paradigm'] == paradigm and system['id'] == row['system'] and row['basis'] == 'recalled'
-                and row['text'] == '' and set(row['sense']) == {lang} and link['relation'] == 'paradigm-gloss', row['id'])
-        strings[wid, paradigm, lang].append((link['position'], row['sense'][lang]))
-    require(not sayings, 'Unlinked Rosetta saying')
-    paradigms = {}
-    for (wid, paradigm, lang), pieces in strings.items():
-        pieces.sort()
-        require([pos for pos, _ in pieces] == list(range(len(pieces))), f'{wid}/{paradigm}/{lang}: fragment order')
-        paradigms.setdefault(wid, {}).setdefault(paradigm, {})[lang] = ''.join(piece for _, piece in pieces)
-    return paradigms
-
-
-def restore_nodes(bundle, section, paradigms=None):
-    rows = []
-    for wid in bundle[MANIFEST]['wisdoms'][section]:
-        fields = dict(bundle[f'wisdoms/{wid}.json'])
-        require(fields.pop('id') == wid, wid)
-        require(fields.pop('owner') == 'WS' and fields.pop('cases') == [], f'{wid}: unexpected case or owner')
-        alias, = fields.pop('aliases')
-        name, statement, crest = fields.pop('name'), fields.pop('statement'), dict(fields.pop('crest'))
-        require(crest.pop('coined') is True, f'{alias}: unmarked crest')
-        row = {'id': alias, **{lang + '_name': name[lang] for lang in LANGS},
-               **{'plain_' + lang: statement[lang] for lang in LANGS}, **fields}
-        if section == 'invariants':
-            row.update(classical_zh=crest['text'], paradigms=paradigms[wid])
-        else:
-            row['crest'] = crest
-        rows.append(row)
-    return rows
-
-
 def restore_rosetta(bundle):
-    return dict(bundle[MANIFEST]['rosetta'], invariants=restore_nodes(bundle, 'invariants', restore_paradigms(bundle)))
+    nodes = {wid: bundle[f'wisdoms/{wid}.json'] for wid in bundle[MANIFEST]['wisdoms']['invariants']}
+    systems = {path[len('systems/'):-len('.json')]: value for path, value in bundle.items()
+               if path.startswith('systems/rosetta/') and path.endswith('.json')}
+    restored = daoli_rosetta.assemble_rosetta(
+        bundle[f'{ROSETTA_PASS}/read.json']['rosetta'], nodes, systems,
+        bundle[f'{ROSETTA_PASS}/sayings.jsonl'], bundle[f'{ROSETTA_PASS}/links.jsonl'])
+    order = ['w-' + row['id'] for row in restored['invariants']]
+    require(order == bundle[MANIFEST]['wisdoms']['invariants'], 'Rosetta manifest order differs')
+    return restored
 
 
 def restore_ir(bundle):
-    return {**bundle[MANIFEST]['ir'], **{section: restore_nodes(bundle, section) for section in SECTIONS[1:]}}
+    ir = dict(bundle[MANIFEST]['ir'])
+    for section in SECTIONS[1:]:
+        rows = ir[section] = []
+        for wid in bundle[MANIFEST]['wisdoms'][section]:
+            row, crest = daoli_rosetta.unpack_node(wid, bundle[f'wisdoms/{wid}.json'])
+            rows.append(dict(row, crest=crest))
+    return ir
 
 
 def reconstruct(bundle):
@@ -305,6 +281,8 @@ def verify(root=ROOT, bundle=None):
 
     def paradigms():
         restored = restore_rosetta(bundle)
+        errors = daoli_rosetta.verify_data(restored, root)
+        require(not errors, '; '.join(errors))
         pairs = [pair for row in restored['invariants'] for pair in row['paradigms'].values()]
         require(len(pairs) == 48 and all(pair.keys() == LANGS.keys() for pair in pairs), 'Expected 48 bilingual paradigms')
         require(restored == original['rosetta'], 'Rosetta fragments or wisdom metadata differ')
@@ -400,12 +378,13 @@ def report(bundle, checks):
             **{key: extensions((bundle[f'wisdoms/{wid}.json'] for wid in ids),
                                {'id', 'owner', 'name', 'statement', 'aliases', 'crest', 'cases'}) for key, ids in nodes.items()},
             'ir_crest': ['canonical'],
-            'store_headers': {key: field_paths([manifest[key]]) for key in ('rosetta', 'ir')},
+            'store_headers': {'ir': field_paths([manifest['ir']]),
+                              'rosetta': field_paths([bundle[f'{ROSETTA_PASS}/read.json']['rosetta']])},
             'representation': ['source.basis: read-in-repo maps to cited, not verified stored; ai-knowledge and unverified-recollection both map to recalled',
                 'relation: preserve null; targets can be multiple, non-record, or absent; no inferred wisdom or case role',
                 'same_as: retain unresolved pairs, not asserted parallel derivations',
                 'absent: preserve structured not_mapped items including why',
-                'register tradition and rosetta system roots, and paradigm-gloss link relation: ordered localized sense fragments, historical text owed',
+                'paradigm-gloss links order localized sense fragments in the Rosetta framing systems; historical text owed',
                 'preserve source section and array order; shared Lean anchors alone do not establish wisdom identity']},
         'checks': checks}
 
@@ -440,8 +419,11 @@ def main(argv=None):
     parser.add_argument('--report', action='store_true', help='include counts, input digests and schema gaps as JSON')
     parser.add_argument('--out', type=Path, help='export verified projection into a new or empty staging directory')
     args = parser.parse_args(argv)
-    bundle = migrate(ROOT)
-    checks = verify(ROOT, bundle)
+    try:
+        bundle = migrate(ROOT)
+        checks = verify(ROOT, bundle)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.exit(1, f'Invalid migration source: {error}\n')
     if args.report:
         print(json.dumps(report(bundle, checks), ensure_ascii=False, indent=2))
     else:

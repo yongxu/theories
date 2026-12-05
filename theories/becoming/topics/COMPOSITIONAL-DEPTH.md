@@ -1,6 +1,6 @@
 # Compositional Depth, Negation Seams, and Natural Proofs (`CB4`)
 
-[Home](../../../README.md) · [中文](COMPOSITIONAL-DEPTH.zh.md) · [Formal Kernel](../KERNEL.md) · [Canonical Map](../CANONICAL-MAP.md) · [Tests](../../../TESTS.md)
+[Home](../../../README.md) · [中文](COMPOSITIONAL-DEPTH.zh.md) · [Formal Kernel](../KERNEL.md) · [Canonical Map](CANONICAL-MAP.md) · [Tests](../../../TESTS.md)
 
 *3 December 2026. Machine-checked Lean 4 package [`CompositionalDepth`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/README.md) (`5` modules, `252` authored theorems, `188` definitions/abbreviations, `15` types, `60` standalone headline contracts, `22/22` live tamper controls) + empirical lab [`compositional-depth-lab`](../../../experiments/compositional-depth-lab/README.md) (`9/9` criteria, `7/7` `-O` live-recomputed & negative-tamper tests).*
 

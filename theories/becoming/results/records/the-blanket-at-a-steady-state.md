@@ -99,7 +99,7 @@ The principle's statistical blanket (Friston 2019; Friston, Da Costa, Sajid, Hei
 | integration | [RECHECK-UE26.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue26-blankets-at-a-steady-state/RECHECK-UE26.md) | — |
 | integration | [REVIEW-UE26-LANDING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue26-blankets-at-a-steady-state/REVIEW-UE26-LANDING.md) | — |
 | statement | [03-KNOWING.md](../../chapters/03-KNOWING.md) | — |
-| integration | [FREE-ENERGY-PRINCIPLE.md](../../FREE-ENERGY-PRINCIPLE.md) | — |
+| integration | [FREE-ENERGY-PRINCIPLE.md](../../topics/FREE-ENERGY-PRINCIPLE.md) | — |
 | proof | [Population.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Population.lean) | `Becoming.total_congr_on` |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 

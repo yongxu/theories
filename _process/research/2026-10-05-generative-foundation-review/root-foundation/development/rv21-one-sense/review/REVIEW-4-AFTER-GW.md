@@ -70,7 +70,7 @@ with
 
 ### S5 (should; owner gw; verdict keep; given to GW's owner)
 
-`theories/becoming/THE-THEORY-OF-BECOMING.zh.md`, line 62.
+`theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md`, line 62.
 
 **Finding.** GW rewrote the English overview §2 to say that keeping widening is the map's generation under the one that loses nothing. The Chinese edition still says that no law yet relates the map's 生成 to widening what can form. That is now false, and the two editions contradict each other on exactly the 生成–widening–生生 relation that item 13's §1 edit sits beside.
 
@@ -86,7 +86,7 @@ with
 
 ### S6 (should; owner gw; verdict revise; given to GW's owner)
 
-`theories/becoming/THE-THEORY-OF-BECOMING.zh.md`, line 60.
+`theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md`, line 60.
 
 **Finding.** The Chinese §2 still says that coverage by the three some-branch regions is open. GW's English now says that with excluded middle, and keeping read from some point on (后守), every point lies in one of the three regions, and that telling 后守 is deciding whether a line stops renewing. The open list at line 235 likewise still lists "地图的三个“某一分支”区域的覆盖，以及一条把其生成与扩大联系起来的律", where the English now reads "Keeping widening along a continuation other than by name, read as generation on a course's moments". Related: ONE-PAGE.md and ONE-PAGE.zh.md still say only that every course falling in one of the three is not shown. With strict 守, GW's Map.Once now refutes that at its start, and with 后守 it is shown.
 
@@ -186,7 +186,7 @@ with
 
 ### S5 (should; owner gw; verdict keep; given to GW's owner)
 
-`theories/becoming/THE-THEORY-OF-BECOMING.zh.md`, line 62.
+`theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md`, line 62.
 
 **Finding.** The Chinese edition of the overview's §2 still says that no law yet relates the map's generation to widening. GW changed the English ("no law yet relates it to widening what can form" became the link, with its premises and "what parts the two is exactly loss") but not this edition, which item 13 lands beside its own §1 edit. As it stands, the sentence is false of the combined state.
 
@@ -202,7 +202,7 @@ with
 
 ### S6 (should; owner gw; verdict revise; given to GW's owner)
 
-`theories/becoming/THE-THEORY-OF-BECOMING.zh.md`, line 60.
+`theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md`, line 60.
 
 **Finding.** The Chinese overview's §2 still calls coverage by the three some-branch regions open. GW1 and GW2 settled it: «三域之周» gives coverage with keeping from some point on and excluded middle, and Map.Once shows that strict 守 leaves a gap. The English overview was updated; this edition was not.
 
@@ -226,7 +226,7 @@ with
 
 ### S7 (should; owner gw; verdict keep; given to GW's owner)
 
-`theories/becoming/THE-THEORY-OF-BECOMING.zh.md`, line 235.
+`theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md`, line 235.
 
 **Finding.** The Chinese overview's Open list still names, as open particular laws, the coverage of the regions and a law relating generation to widening. GW landed both, and the English Open item now reads "Keeping widening along a continuation other than by name, read as generation on a course's moments".
 
@@ -334,7 +334,7 @@ with
 
 ### F3 (should; owner gw; verdict revise; given to GW's owner)
 
-`theories/becoming/THE-THEORY-OF-BECOMING.zh.md`, line 60.
+`theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md`, line 60.
 
 **Finding.** GW updated the English overview's §2: with keeping read from some point on, every point lies in one of the three regions, and telling 后守 is deciding whether a line stops renewing. The Chinese edition still says coverage is open (未决). After GW that is false: strict coverage is refuted (Map.Once), and coverage with 后守 is proved under excluded middle. The two editions now contradict each other.
 
@@ -358,7 +358,7 @@ with
 
 ### F4 (should; owner gw; verdict revise; given to GW's owner)
 
-`theories/becoming/THE-THEORY-OF-BECOMING.zh.md`, line 62.
+`theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md`, line 62.
 
 **Finding.** The Chinese edition's §2 still says no law yet relates the map's generation to widening. GW's English replaced that sentence with the landed result: on a course's moments, under premises of deciding, keeping widening is generation under the one that loses nothing, and what parts the two is exactly loss. The Chinese now contradicts the English and GW's new record.
 
@@ -382,7 +382,7 @@ with
 
 ### F5 (should; owner gw; verdict keep; given to GW's owner)
 
-`theories/becoming/THE-THEORY-OF-BECOMING.zh.md`, line 235.
+`theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md`, line 235.
 
 **Finding.** The Chinese edition's list of open laws still names the regions' coverage and a law relating generation to widening. GW closed both and changed the English item to "Keeping widening along a continuation other than by name, read as generation on a course's moments".
 

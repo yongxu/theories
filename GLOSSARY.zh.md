@@ -1,10 +1,8 @@
 # 术语表
 
-[English](GLOSSARY.md) · [首页](README.zh.md) · [一页](theories/becoming/ONE-PAGE.zh.md) · [用途](theories/becoming/USES.zh.md) · [实例](theories/becoming/USES-EXAMPLES.zh.md) · [总览](theories/becoming/THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](theories/becoming/chapters/README.md) · [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) · [检验](TESTS.zh.md) · [图集（英文）](theories/becoming/results/atlas/ATLAS.md) · [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) · [怎样长成](theories/LINEAGE.zh.md) · **术语表** · [审查包](theories/becoming/review/README.zh.md)
+[English](GLOSSARY.md) · [首页](README.zh.md) · [一页](theories/becoming/ONE-PAGE.zh.md) · [用途](theories/becoming/topics/USES.zh.md) · [实例](theories/becoming/topics/USES-EXAMPLES.zh.md) · [总览](theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](theories/becoming/chapters/README.md) · [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) · [检验](TESTS.zh.md) · [图集（英文）](theories/becoming/results/atlas/ATLAS.md) · [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) · [怎样长成](theories/LINEAGE.zh.md) · **术语表** · [审查包](theories/becoming/review/README.zh.md)
 
-*本版落后于英文版：它依 2026 年 11 月 29 日的[英文版](GLOSSARY.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
-
-生灭变化之论的词语，每一个只有一义、一个所属之处：定义它的那一章的那一节。别处用到一个词，都取这一义，并链接到那里。汉语术语在引入之处释义一次。除第六章外，各章与理论图皆为英文（理论图的各章一览有中文版）。文法的每一个概念及其 Lean 名称，都列在[理论图](theories/becoming/results/THEORY-GRAPH.md#the-grammars-concepts)中；较早文本所用的标签与现行术语的对照，见[方法一章](theories/becoming/chapters/08-METHOD.md#names)。本页所取代的术语表（规范章的 §10，连同其形式术语索引及其与语料词汇的对照）与该章一同保存在历史之中；九月的语料术语表（192 个词条）保存在[它自己的历史](_process/history/2026-09-consolidation/GLOSSARY.md)中。
+生灭变化之论的词语，每一个只有一义、一个所属之处：定义它的那一章的那一节。别处用到一个词，都取这一义，并链接到那里。全仓统一的**二维认识论×组合阶梯骨架**（`见道 · 一脉、三域（理 ⊢ · 用 ▷ · 向〔生〕 ∅_dyn）、二不推（验 ⊭ · 独 ⊭），贯以 公（⇄）`）与 **18 项标准术语表**（如 `自盲吸锁` 取代旧称 *元吸引子*、`算析拓域` 取代 *外围*、`验凭` 取代 *收据* 等，保留 1 行历史别名）见[下文总表](#二维骨架与-18-项标准术语表)与英文总表 [`TERMINOLOGY.md`](TERMINOLOGY.md)。汉语术语在引入之处释义一次。除第六章外，各章与理论图皆为英文（理论图的各章一览有中文版）。文法的每一个概念及其 Lean 名称，都列在[理论图](theories/becoming/results/THEORY-GRAPH.md#the-grammars-concepts)中；较早文本所用的标签与现行术语的对照，见[方法一章](theories/becoming/chapters/08-METHOD.md#names)。本页所取代的术语表（规范章的 §10，连同其形式术语索引及其与语料词汇的对照）与该章一同保存在历史之中；九月的语料术语表（192 个词条）保存在[它自己的历史](_process/history/2026-09-consolidation/GLOSSARY.md)中。
 
 ## 名称
 
@@ -39,7 +37,7 @@
 
 ## 地图
 
-*地图*在本论自己的话里有两义。**整幅地图**是这项工作的全体（[总览](theories/becoming/THE-THEORY-OF-BECOMING.zh.md)）：首先是一张为对齐而画的地图，画的是哪些不同对一个选择造成差别，它赖以延续的怎样能耗减下去而这耗减对它不造成差别，它又怎样能照旧延续直到所赖的耗尽，或者及时转向；也是一张智慧的地图，把各种传统与科学对这些动态的认识，与本论对照（[对照表](theories/becoming/results/atlas/CROSSWALK.zh.md)）。**第二章的地图**（总览中即称“第二章的地图”）是其中诸形成的地图：一个样式在诸分支上何处生成、守或退化，什么使一个形成终结或继续下去（[第二章](theories/becoming/chapters/02-MAP.md#the-map)）。各章说到*地图*时，指的是第二章的地图；下列诸词都是它自己的，“形成”取自第四章。在数学中，文（见下）中的映射，或一个选择*透过*它来读取的映射（[第三章 §1](theories/becoming/chapters/03-KNOWING.md#r-selection-through-a-model-of-the-options)），是一个函数。
+*地图*在本论自己的话里有两义。**整幅地图**是这项工作的全体（[总览](theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md)）：首先是一张为对齐而画的地图，画的是哪些不同对一个选择造成差别，它赖以延续的怎样能耗减下去而这耗减对它不造成差别，它又怎样能照旧延续直到所赖的耗尽，或者及时转向；也是一张智慧的地图，把各种传统与科学对这些动态的认识，与本论对照（[对照表](theories/becoming/results/atlas/CROSSWALK.zh.md)）。**第二章的地图**（总览中即称“第二章的地图”）是其中诸形成的地图：一个样式在诸分支上何处生成、守或退化，什么使一个形成终结或继续下去（[第二章](theories/becoming/chapters/02-MAP.md#the-map)）。各章说到*地图*时，指的是第二章的地图；下列诸词都是它自己的，“形成”取自第四章。在数学中，文（见下）中的映射，或一个选择*透过*它来读取的映射（[第三章 §1](theories/becoming/chapters/03-KNOWING.md#r-selection-through-a-model-of-the-options)），是一个函数。
 
 | 术语 | 义 | 出处 |
 |---|---|---|
@@ -116,3 +114,29 @@
 | 定理（theorem） | 本理论自己已证明的一个陈述：对其假设所容许的每一个关系、载体或模型都成立，从它所成立的对象上读出，而不是加于其上；只经由其假设而有内容。2026 年 11 月 13 日以前称为本理论的“律” | [第八章 §10](theories/becoming/chapters/08-METHOD.md#law) |
 | 律（law） | `Law` 是一个确定之步的脊柱之名，即一个关系（`next x = y`），不是其构形所遵从的一条规则；一类模型的律，是在该类每一个模型中都成立者；一门科学的律，冠以该科学之名。三者都不是*定理*，为人所执持的规则也不在其中 | [第八章 §10](theories/becoming/chapters/08-METHOD.md#law) |
 | 共律（shared law） | 许多核心结果共有、并经由它而证明的一条定理，在持有它的最低一层只陈述一次：闭包、平衡、有限运行、归并、扩大。它不给任何定理排序，也不统辖任何东西；旧称“master law”（主律），这一名称只保留在它被匹配而不被阅读之处（一个旧 id、旧锚点）以及历史之中。“共律”一名在诸名修订之前，仍用旧字称定理 | [第八章 §7](theories/becoming/chapters/08-METHOD.md#shared-laws-and-connectivity) |
+
+<a id="二维骨架与-18-项标准术语表"></a>
+## 二维骨架与 18 项标准术语表
+
+2026 年 12 月 4 日经 Ren 批准定本（[`TERMINOLOGY.md`](TERMINOLOGY.md)、[`2026-12-04-seeing-the-way-2d-skeleton-and-naming.md`](sources/15-codex-theory-conversations/2026-12-04-seeing-the-way-2d-skeleton-and-naming.md)）：**见道 · 一脉、三域（`理 ⊢` · `用 ▷` · `向〔生〕 ∅_dyn`）、二不推（`验 ⊭` · `独 ⊭`），贯以 `公`（`⇄`）**，横跨动力学内的组合三阶 **`本 · 影 · 构`**，废除“外围（Periphery）”，将依赖层级解耦为 **`零公理核（Init 0-ax）`** 与 **`算析拓域（Mathlib）`**。现有已封存记录路径与 Lean 定理标识符保持不变（见下表历史别名）。
+
+| # | 历史别名（旧术语） | 字 × 符号 | 中文定名 | 英文定名 |
+|:-:|:--|:--:|:--|:--|
+| 1 | `3 Strata`（第 1–3 层 / 地层） | `理 · 用 · 向〔生〕` | 三域（加 `公` 合称四面） | Three Registers (`Formal · Empirical · Normative`) |
+| 2 | `2 Firewalls`（两道防火墙） | `二不推（⊭）` | 二不推 | Two Non-Entailments (`⊭`) |
+| 3 | `Firewall 1` / `规则 2`（保留 Lean `FinitePrefixFirewall`） | `验（⊭）` | 验不推常 / 有限前验边界 | Model–World Boundary (`Finite-Prefix Non-Certification`) |
+| 4 | `Firewall 2`（保留 Lean `ParamIndep.cannot_entail`、`metaethical_firewall_universal`） | `独（律 ⊭ 义）` | 律义独立 / 律不推义 | Is–Ought Boundary (`Evaluative Independence`) |
+| 5 | `Orthogonal Plane`（正交平面） | `公（⇄）` | 公共桥面 / 公地 | Common Ground (`Translation & Index Layer`) |
+| 6 | `Core Kernel I / II`（核心内核 1/2） | `素核（⊢₀）· 算核（⊢_op）` | 关系素核 / 操作算核 | Relational Core (`Init`) / Operational Core |
+| 7 | `Periphery`（外围） | `拓` (`零公理` vs `算析`) | 算析拓域 / 域支 | Extended Domains (`Mathlib-Backed Modules`) |
+| 8 | `ConstructiveSynthesis`（保留 Lean 命名空间） | `构（∃）` | 构造法 / 构策篇 | Constructive Methods |
+| 9 | `Map`（角色）/ `Projection` / `Construction` / `Orientation` | `本 · 影 · 构 · 向` | 本律 · 影切 · 构策 · 立向 | Invariant · Projection · Construction · Orientation |
+| 10 | `Receipt`（收据 / 回执；`records/*.json` 路径不变） | `凭` (`印#`) | 验凭 / 核验记录 | Verification Record (`Attestation`) |
+| 11 | `Tamper Suite`（篡改套件） | `讹` (`试讹 ¬✓`) | 试讹检 / 负例校验 | Verifier Negative Tests (`Falsification Suite`) |
+| 12 | `Stress Lab`（压力实验室） | `试` (`试 ⚔`) | 试界场 / 失效边界实验 | Boundary Trials (`Failure-Boundary Lab`) |
+| 13 | `Meta-attractor`（元吸引子，留作历史别名） | `锁` / `晦锁` (`⟲`) | 自盲吸锁 / 自反闭锁 | Self-Sealing Capture / Reflective Capture |
+| 14 | `Pass-through`（穿透） | `贯` (`x + f(x)`) | 因果贯通 | Causal Pass-Through |
+| 15 | `Canonical Map`（规范地图） | `总图` (`图`) | 道理总图 / 理论总图 | Master Map / Theory Overview |
+| 16 | `Cold Read`（冷读） | `初读` (`初`) | 初读审阅 / 陌生人初读 | Fresh Read (`Unaided First Read`) |
+| 17 | `Guardian-free`（无守卫） | `无主` / `自协` | 无执宰 / 无需仲裁者 | Arbiter-Free (`Self-Enforcing`) |
+| 18 | `Guarded Alignment Runtime` 与各类 `XX Firewall`（保留 Lean `WisdomFirewallBifurcation`） | `护轨` · `阻` · `智 ⊭ 仁` | 对齐护轨器 · 证明阻障 · 察不推仁 | Alignment Guard (`daoli`) · Proof Barriers · Insight–Care Non-Entailment |

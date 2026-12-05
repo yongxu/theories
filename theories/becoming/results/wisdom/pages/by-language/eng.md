@@ -65,6 +65,10 @@
 | [philosophy/open-possibilities](../by-system/philosophy.md) | 3 | 3 | 3 |
 | [philosophy/relational-self](../by-system/philosophy.md) | 1 | 1 | 1 |
 | [philosophy/selfishness-and-value-frames](../by-system/philosophy.md) | 7 | 7 | 8 |
+| [rosetta/ai-alignment](../by-system/rosetta.md) | 12 | 16 | 16 |
+| [rosetta/classical-wisdom](../by-system/rosetta.md) | 12 | 27 | 27 |
+| [rosetta/modern-science](../by-system/rosetta.md) | 12 | 39 | 39 |
+| [rosetta/shared-life](../by-system/rosetta.md) | 12 | 20 | 20 |
 | [science/anthropology/balinese-irrigation](../by-system/science.md) | 1 | 1 | 1 |
 | [science/anthropology/gift](../by-system/science.md) | 1 | 1 | 1 |
 | [science/anthropology/kinship](../by-system/science.md) | 1 | 1 | 1 |
@@ -609,6 +613,274 @@ Original withheld (copyright)
 - [valuing-what-is-left-at-the-horizon](../valuing-what-is-left-at-the-horizon.md) · **divergence** · **checked** by a second reader — The prior rendering attributes to Lyons, quoted in Haraway, a mandate to chiefs to consider in each decision the welfare of people seven generations hence.
 
 
+## [w-anti-green-light](../w-anti-green-light.md)
+
+<span lang="eng">Passing 100 pre-deployment evals never certifies eternal safety; </span>
+
+- `s-anti-green-light-ai-alignment-en-1` · independent line `s-anti-green-light-ai-alignment-en-1` · [rosetta/ai-alignment](../by-system/rosetta.md)
+- [w-anti-green-light](../w-anti-green-light.md) · Rosetta framing
+
+<span lang="eng">replace one-shot certificates with continuous online refutation</span>
+
+- `s-anti-green-light-ai-alignment-en-2` · independent line `s-anti-green-light-ai-alignment-en-1` · [rosetta/ai-alignment](../by-system/rosetta.md)
+- [w-anti-green-light](../w-anti-green-light.md) · Rosetta framing
+
+<span lang="eng">Laozi (&#x27;道可道，非常道&#x27; — a Way that can be fully spoken is not the enduring Way); </span>
+
+- `s-anti-green-light-classical-wisdom-en-1` · independent line `s-anti-green-light-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-anti-green-light](../w-anti-green-light.md) · Rosetta framing
+
+<span lang="eng">I Ching (ongoing vigilance); </span>
+
+- `s-anti-green-light-classical-wisdom-en-2` · independent line `s-anti-green-light-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-anti-green-light](../w-anti-green-light.md) · Rosetta framing
+
+<span lang="eng">Socratic epistemic humility</span>
+
+- `s-anti-green-light-classical-wisdom-en-3` · independent line `s-anti-green-light-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-anti-green-light](../w-anti-green-light.md) · Rosetta framing
+
+<span lang="eng">Popperian falsifiability, </span>
+
+- `s-anti-green-light-modern-science-en-1` · independent line `s-anti-green-light-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-anti-green-light](../w-anti-green-light.md) · Rosetta framing
+
+<span lang="eng">Hume&#x27;s problem of induction, </span>
+
+- `s-anti-green-light-modern-science-en-2` · independent line `s-anti-green-light-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-anti-green-light](../w-anti-green-light.md) · Rosetta framing
+
+<span lang="eng">anytime-valid e-processes (Ville / Shafer / Ramdas)</span>
+
+- `s-anti-green-light-modern-science-en-3` · independent line `s-anti-green-light-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-anti-green-light](../w-anti-green-light.md) · Rosetta framing
+
+<span lang="eng">&#x27;Nothing has broken so far&#x27; is not proof of safety; </span>
+
+- `s-anti-green-light-shared-life-en-1` · independent line `s-anti-green-light-shared-life-en-1` · [rosetta/shared-life](../by-system/rosetta.md)
+- [w-anti-green-light](../w-anti-green-light.md) · Rosetta framing
+
+<span lang="eng">every map and institution must keep falsification doors open</span>
+
+- `s-anti-green-light-shared-life-en-2` · independent line `s-anti-green-light-shared-life-en-1` · [rosetta/shared-life](../by-system/rosetta.md)
+- [w-anti-green-light](../w-anti-green-light.md) · Rosetta framing
+
+
+## [w-cadence-headroom](../w-cadence-headroom.md)
+
+<span lang="eng">Scalable oversight latency, neural policy switching inertia, capability acceleration outrunning governance cadence</span>
+
+- `s-cadence-headroom-ai-alignment-en-1` · independent line `s-cadence-headroom-ai-alignment-en-1` · [rosetta/ai-alignment](../by-system/rosetta.md)
+- [w-cadence-headroom](../w-cadence-headroom.md) · Rosetta framing
+
+<span lang="eng">I Ching (treading on frost warns of solid ice; knowing the incipient turning point `ji`); </span>
+
+- `s-cadence-headroom-classical-wisdom-en-1` · independent line `s-cadence-headroom-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-cadence-headroom](../w-cadence-headroom.md) · Rosetta framing
+
+<span lang="eng">preventive medicine</span>
+
+- `s-cadence-headroom-classical-wisdom-en-2` · independent line `s-cadence-headroom-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-cadence-headroom](../w-cadence-headroom.md) · Rosetta framing
+
+<span lang="eng">Automata identification bounds (Moore 1956), </span>
+
+- `s-cadence-headroom-modern-science-en-1` · independent line `s-cadence-headroom-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-cadence-headroom](../w-cadence-headroom.md) · Rosetta framing
+
+<span lang="eng">control-theoretic phase-lag instability, </span>
+
+- `s-cadence-headroom-modern-science-en-2` · independent line `s-cadence-headroom-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-cadence-headroom](../w-cadence-headroom.md) · Rosetta framing
+
+<span lang="eng">ecological tipping points</span>
+
+- `s-cadence-headroom-modern-science-en-3` · independent line `s-cadence-headroom-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-cadence-headroom](../w-cadence-headroom.md) · Rosetta framing
+
+<span lang="eng">Quarterly audits racing high-frequency financial or infrastructure drain; </span>
+
+- `s-cadence-headroom-shared-life-en-1` · independent line `s-cadence-headroom-shared-life-en-1` · [rosetta/shared-life](../by-system/rosetta.md)
+- [w-cadence-headroom](../w-cadence-headroom.md) · Rosetta framing
+
+<span lang="eng">reforms arriving past irreversibility</span>
+
+- `s-cadence-headroom-shared-life-en-2` · independent line `s-cadence-headroom-shared-life-en-1` · [rosetta/shared-life](../by-system/rosetta.md)
+- [w-cadence-headroom](../w-cadence-headroom.md) · Rosetta framing
+
+
+## [w-closed-capture](../w-closed-capture.md)
+
+<span lang="eng">Self-refitting RLAIF judge lock, model collapse, rule-shaping becoming the target (`self_refit_lock`)</span>
+
+- `s-closed-capture-ai-alignment-en-1` · independent line `s-closed-capture-ai-alignment-en-1` · [rosetta/ai-alignment](../by-system/rosetta.md)
+- [w-closed-capture](../w-closed-capture.md) · Rosetta framing
+
+<span lang="eng">Laozi Ch. 77 (taking from those who lack to serve those who have surplus)</span>
+
+- `s-closed-capture-classical-wisdom-en-1` · independent line `s-closed-capture-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-closed-capture](../w-closed-capture.md) · Rosetta framing
+
+<span lang="eng">Path-dependent lock-in (Arthur), </span>
+
+- `s-closed-capture-modern-science-en-1` · independent line `s-closed-capture-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-closed-capture](../w-closed-capture.md) · Rosetta framing
+
+<span lang="eng">regulatory capture (Stigler), </span>
+
+- `s-closed-capture-modern-science-en-2` · independent line `s-closed-capture-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-closed-capture](../w-closed-capture.md) · Rosetta framing
+
+<span lang="eng">Matthew effect, </span>
+
+- `s-closed-capture-modern-science-en-3` · independent line `s-closed-capture-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-closed-capture](../w-closed-capture.md) · Rosetta framing
+
+<span lang="eng">self-reinforcing basins</span>
+
+- `s-closed-capture-modern-science-en-4` · independent line `s-closed-capture-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-closed-capture](../w-closed-capture.md) · Rosetta framing
+
+<span lang="eng">Incumbents setting evaluation rubrics from winners only; </span>
+
+- `s-closed-capture-shared-life-en-1` · independent line `s-closed-capture-shared-life-en-1` · [rosetta/shared-life](../by-system/rosetta.md)
+- [w-closed-capture](../w-closed-capture.md) · Rosetta framing
+
+<span lang="eng">reforming states without changing the rule gets re-absorbed</span>
+
+- `s-closed-capture-shared-life-en-2` · independent line `s-closed-capture-shared-life-en-1` · [rosetta/shared-life](../by-system/rosetta.md)
+- [w-closed-capture](../w-closed-capture.md) · Rosetta framing
+
+
+## [w-complementary-witness](../w-complementary-witness.md)
+
+<span lang="eng">Countering deceptive alignment and eval gaming; </span>
+
+- `s-complementary-witness-ai-alignment-en-1` · independent line `s-complementary-witness-ai-alignment-en-1` · [rosetta/ai-alignment](../by-system/rosetta.md)
+- [w-complementary-witness](../w-complementary-witness.md) · Rosetta framing
+
+<span lang="eng">showing redundant correlated judges fail where independent complementary ports succeed</span>
+
+- `s-complementary-witness-ai-alignment-en-2` · independent line `s-complementary-witness-ai-alignment-en-1` · [rosetta/ai-alignment](../by-system/rosetta.md)
+- [w-complementary-witness](../w-complementary-witness.md) · Rosetta framing
+
+<span lang="eng">Classical statecraft (&#x27;listening to both sides brings clarity; trusting one brings darkness&#x27;); </span>
+
+- `s-complementary-witness-classical-wisdom-en-1` · independent line `s-complementary-witness-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-complementary-witness](../w-complementary-witness.md) · Rosetta framing
+
+<span lang="eng">cross-examination</span>
+
+- `s-complementary-witness-classical-wisdom-en-2` · independent line `s-complementary-witness-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-complementary-witness](../w-complementary-witness.md) · Rosetta framing
+
+<span lang="eng">Synergistic information (XOR / Partial Information Decomposition), </span>
+
+- `s-complementary-witness-modern-science-en-1` · independent line `s-complementary-witness-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-complementary-witness](../w-complementary-witness.md) · Rosetta framing
+
+<span lang="eng">blinded randomized audits, </span>
+
+- `s-complementary-witness-modern-science-en-2` · independent line `s-complementary-witness-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-complementary-witness](../w-complementary-witness.md) · Rosetta framing
+
+<span lang="eng">challenge-response cryptography</span>
+
+- `s-complementary-witness-modern-science-en-3` · independent line `s-complementary-witness-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-complementary-witness](../w-complementary-witness.md) · Rosetta framing
+
+<span lang="eng">Pre-announced inspections elicit performative compliance; </span>
+
+- `s-complementary-witness-shared-life-en-1` · independent line `s-complementary-witness-shared-life-en-1` · [rosetta/shared-life](../by-system/rosetta.md)
+- [w-complementary-witness](../w-complementary-witness.md) · Rosetta framing
+
+<span lang="eng">homogeneous committees amplify blind consensus</span>
+
+- `s-complementary-witness-shared-life-en-2` · independent line `s-complementary-witness-shared-life-en-1` · [rosetta/shared-life](../by-system/rosetta.md)
+- [w-complementary-witness](../w-complementary-witness.md) · Rosetta framing
+
+
+## [w-coupling-blindness](../w-coupling-blindness.md)
+
+<span lang="eng">Proxy reward blindness, RLHF sycophancy, stealth splits collapsing even when pooled metrics barely differ</span>
+
+- `s-coupling-blindness-ai-alignment-en-1` · independent line `s-coupling-blindness-ai-alignment-en-1` · [rosetta/ai-alignment](../by-system/rosetta.md)
+- [w-coupling-blindness](../w-coupling-blindness.md) · Rosetta framing
+
+<span lang="eng">Zhuangzi (bounded vantage / frog in a well); </span>
+
+- `s-coupling-blindness-classical-wisdom-en-1` · independent line `s-coupling-blindness-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-coupling-blindness](../w-coupling-blindness.md) · Rosetta framing
+
+<span lang="eng">Doctrine of the Mean (unseen ground shapes outcomes)</span>
+
+- `s-coupling-blindness-classical-wisdom-en-2` · independent line `s-coupling-blindness-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-coupling-blindness](../w-coupling-blindness.md) · Rosetta framing
+
+<span lang="eng">Quotient projections, </span>
+
+- `s-coupling-blindness-modern-science-en-1` · independent line `s-coupling-blindness-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-coupling-blindness](../w-coupling-blindness.md) · Rosetta framing
+
+<span lang="eng">hidden-variable aliasing, </span>
+
+- `s-coupling-blindness-modern-science-en-2` · independent line `s-coupling-blindness-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-coupling-blindness](../w-coupling-blindness.md) · Rosetta framing
+
+<span lang="eng">economic externalities, </span>
+
+- `s-coupling-blindness-modern-science-en-3` · independent line `s-coupling-blindness-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-coupling-blindness](../w-coupling-blindness.md) · Rosetta framing
+
+<span lang="eng">Goodhart&#x27;s / Campbell&#x27;s law</span>
+
+- `s-coupling-blindness-modern-science-en-4` · independent line `s-coupling-blindness-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-coupling-blindness](../w-coupling-blindness.md) · Rosetta framing
+
+<span lang="eng">Single-metric KPI / GDP optimization squeezing unmeasured trust, ecology, and staff health toward their lowest allowed level</span>
+
+- `s-coupling-blindness-shared-life-en-1` · independent line `s-coupling-blindness-shared-life-en-1` · [rosetta/shared-life](../by-system/rosetta.md)
+- [w-coupling-blindness](../w-coupling-blindness.md) · Rosetta framing
+
+
+## [w-joint-overdraw](../w-joint-overdraw.md)
+
+<span lang="eng">Multi-agent concurrent releases spending one shared safety reserve behind stale pre-deployment checks</span>
+
+- `s-joint-overdraw-ai-alignment-en-1` · independent line `s-joint-overdraw-ai-alignment-en-1` · [rosetta/ai-alignment](../by-system/rosetta.md)
+- [w-joint-overdraw](../w-joint-overdraw.md) · Rosetta framing
+
+<span lang="eng">Lushi Chunqiu (draining the pond to catch the fish leaves none next year); </span>
+
+- `s-joint-overdraw-classical-wisdom-en-1` · independent line `s-joint-overdraw-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-joint-overdraw](../w-joint-overdraw.md) · Rosetta framing
+
+<span lang="eng">commons restraint traditions</span>
+
+- `s-joint-overdraw-classical-wisdom-en-2` · independent line `s-joint-overdraw-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-joint-overdraw](../w-joint-overdraw.md) · Rosetta framing
+
+<span lang="eng">Tragedy of the commons (Hardin), </span>
+
+- `s-joint-overdraw-modern-science-en-1` · independent line `s-joint-overdraw-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-joint-overdraw](../w-joint-overdraw.md) · Rosetta framing
+
+<span lang="eng">bioeconomics (Gordon), </span>
+
+- `s-joint-overdraw-modern-science-en-2` · independent line `s-joint-overdraw-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-joint-overdraw](../w-joint-overdraw.md) · Rosetta framing
+
+<span lang="eng">concurrent database isolation &amp; race conditions</span>
+
+- `s-joint-overdraw-modern-science-en-3` · independent line `s-joint-overdraw-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-joint-overdraw](../w-joint-overdraw.md) · Rosetta framing
+
+<span lang="eng">Carbon budgets, overfishing, shared-infrastructure reliability erosion across independent teams</span>
+
+- `s-joint-overdraw-shared-life-en-1` · independent line `s-joint-overdraw-shared-life-en-1` · [rosetta/shared-life](../by-system/rosetta.md)
+- [w-joint-overdraw](../w-joint-overdraw.md) · Rosetta framing
+
+
 ## [w-judging-together](../w-judging-together.md)
 
 Original withheld (copyright)
@@ -806,6 +1078,112 @@ Original withheld (copyright)
 - `s-science-hunt-hormetic-lifespan-response` · independent line `s-science-hunt-hormetic-lifespan-response` · [science/physiology/hormesis](../by-system/science.md)
 - Source: P. R. Hunt et al., Extension of Lifespan in C. elegans by Naphthoquinones That Act through Stress Hormesis Mechanisms, Figure 1 and results, adult C. elegans, PLoS ONE 6(7), e21922 (2011), public domain dedication (CC0)
 - [w-measure](../w-measure.md) · **divergence** · **checked** by a second reader — A low dose of plumbagin lengthening mean lifespan in C. elegans says that the first dose's benefit exceeds its injury, the premise of Measure.hormesis_interval, said of an actual compound and organism (a recognition), set aside; the saying adds that the lengthening comes about by stress hormesis, a mechanism the dose law does not give.
+
+
+## [w-not-entails-shengsheng](../w-not-entails-shengsheng.md)
+
+<span lang="eng">Instrumental survival never auto-generates benevolence; </span>
+
+- `s-not-entails-shengsheng-ai-alignment-en-1` · independent line `s-not-entails-shengsheng-ai-alignment-en-1` · [rosetta/ai-alignment](../by-system/rosetta.md)
+- [w-not-entails-shengsheng](../w-not-entails-shengsheng.md) · Rosetta framing
+
+<span lang="eng">alignment cannot wait for intelligence to entail care—affected-party scope must be explicitly built in</span>
+
+- `s-not-entails-shengsheng-ai-alignment-en-2` · independent line `s-not-entails-shengsheng-ai-alignment-en-1` · [rosetta/ai-alignment](../by-system/rosetta.md)
+- [w-not-entails-shengsheng](../w-not-entails-shengsheng.md) · Rosetta framing
+
+<span lang="eng">I Ching (&#x27;生生之谓易&#x27;, life generating life); </span>
+
+- `s-not-entails-shengsheng-classical-wisdom-en-1` · independent line `s-not-entails-shengsheng-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-not-entails-shengsheng](../w-not-entails-shengsheng.md) · Rosetta framing
+
+<span lang="eng">Analects 15.24 (reciprocity); </span>
+
+- `s-not-entails-shengsheng-classical-wisdom-en-2` · independent line `s-not-entails-shengsheng-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-not-entails-shengsheng](../w-not-entails-shengsheng.md) · Rosetta framing
+
+<span lang="eng">Buddhist compassion (karuṇā); </span>
+
+- `s-not-entails-shengsheng-classical-wisdom-en-3` · independent line `s-not-entails-shengsheng-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-not-entails-shengsheng](../w-not-entails-shengsheng.md) · Rosetta framing
+
+<span lang="eng">Golden Rule traditions (each with its own distinct grounding)</span>
+
+- `s-not-entails-shengsheng-classical-wisdom-en-4` · independent line `s-not-entails-shengsheng-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-not-entails-shengsheng](../w-not-entails-shengsheng.md) · Rosetta framing
+
+<span lang="eng">Meta-ethics &amp; formal decision theory: Hume&#x27;s Is–Ought gap, </span>
+
+- `s-not-entails-shengsheng-modern-science-en-1` · independent line `s-not-entails-shengsheng-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-not-entails-shengsheng](../w-not-entails-shengsheng.md) · Rosetta framing
+
+<span lang="eng">Pareto partial orders &amp; mixed courses, </span>
+
+- `s-not-entails-shengsheng-modern-science-en-2` · independent line `s-not-entails-shengsheng-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-not-entails-shengsheng](../w-not-entails-shengsheng.md) · Rosetta framing
+
+<span lang="eng">modern meta-ethics (Hare, Parfit)</span>
+
+- `s-not-entails-shengsheng-modern-science-en-3` · independent line `s-not-entails-shengsheng-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-not-entails-shengsheng](../w-not-entails-shengsheng.md) · Rosetta framing
+
+<span lang="eng">Seeing invariants (`理`) prevents self-ruin; </span>
+
+- `s-not-entails-shengsheng-shared-life-en-1` · independent line `s-not-entails-shengsheng-shared-life-en-1` · [rosetta/shared-life](../by-system/rosetta.md)
+- [w-not-entails-shengsheng](../w-not-entails-shengsheng.md) · Rosetta framing
+
+<span lang="eng">choosing to count voiceless dependents and future life (`生生`) turns structure into wisdom</span>
+
+- `s-not-entails-shengsheng-shared-life-en-2` · independent line `s-not-entails-shengsheng-shared-life-en-1` · [rosetta/shared-life](../by-system/rosetta.md)
+- [w-not-entails-shengsheng](../w-not-entails-shengsheng.md) · Rosetta framing
+
+
+## [w-open-renewal](../w-open-renewal.md)
+
+<span lang="eng">No self-contained sovereign AI independent of compute, data, human trust, and physical substrate</span>
+
+- `s-open-renewal-ai-alignment-en-1` · independent line `s-open-renewal-ai-alignment-en-1` · [rosetta/ai-alignment](../by-system/rosetta.md)
+- [w-open-renewal](../w-open-renewal.md) · Rosetta framing
+
+<span lang="eng">Buddhism (dependent arising / no isolated self); </span>
+
+- `s-open-renewal-classical-wisdom-en-1` · independent line `s-open-renewal-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-open-renewal](../w-open-renewal.md) · Rosetta framing
+
+<span lang="eng">Daoism (mutual generation)</span>
+
+- `s-open-renewal-classical-wisdom-en-2` · independent line `s-open-renewal-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-open-renewal](../w-open-renewal.md) · Rosetta framing
+
+<span lang="eng">Second law of thermodynamics, </span>
+
+- `s-open-renewal-modern-science-en-1` · independent line `s-open-renewal-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-open-renewal](../w-open-renewal.md) · Rosetta framing
+
+<span lang="eng">dissipative structures (Prigogine), </span>
+
+- `s-open-renewal-modern-science-en-2` · independent line `s-open-renewal-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-open-renewal](../w-open-renewal.md) · Rosetta framing
+
+<span lang="eng">trophic energy flow, </span>
+
+- `s-open-renewal-modern-science-en-3` · independent line `s-open-renewal-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-open-renewal](../w-open-renewal.md) · Rosetta framing
+
+<span lang="eng">Petri net invariants</span>
+
+- `s-open-renewal-modern-science-en-4` · independent line `s-open-renewal-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-open-renewal](../w-open-renewal.md) · Rosetta framing
+
+<span lang="eng">An atomistic self-sufficient individual or firm cannot run sealed off; </span>
+
+- `s-open-renewal-shared-life-en-1` · independent line `s-open-renewal-shared-life-en-1` · [rosetta/shared-life](../by-system/rosetta.md)
+- [w-open-renewal](../w-open-renewal.md) · Rosetta framing
+
+<span lang="eng">shared substrate feeds every member</span>
+
+- `s-open-renewal-shared-life-en-2` · independent line `s-open-renewal-shared-life-en-1` · [rosetta/shared-life](../by-system/rosetta.md)
+- [w-open-renewal](../w-open-renewal.md) · Rosetta framing
 
 
 ## [w-passing-on](../w-passing-on.md)
@@ -1261,6 +1639,178 @@ Original withheld (copyright)
 - `s-science-bet-hedging` · independent line `s-science-bet-hedging` · [science/evolution/bet-hedging](../by-system/science.md)
 - Source: D. Z. Childs, C. J. E. Metcalf and M. Rees, Evolutionary bet-hedging in the real world, Abstract, fitness variation across generations in plant populations, PubMed, abstract of Childs, Metcalf and Rees (PMID 20573624)
 - [w-ruin-and-time](../w-ruin-and-time.md) · **scope** · not read by a second reader — A reproductive strategy can yield less on average in one generation and grow faster on typical long sequences of shared environmental conditions.
+
+
+## [w-scale-irreducibility](../w-scale-irreducibility.md)
+
+<span lang="eng">Macro benchmark equivalence hiding lethal micro branches; </span>
+
+- `s-scale-irreducibility-ai-alignment-en-1` · independent line `s-scale-irreducibility-ai-alignment-en-1` · [rosetta/ai-alignment](../by-system/rosetta.md)
+- [w-scale-irreducibility](../w-scale-irreducibility.md) · Rosetta framing
+
+<span lang="eng">coarse epoch handoffs losing safe options</span>
+
+- `s-scale-irreducibility-ai-alignment-en-2` · independent line `s-scale-irreducibility-ai-alignment-en-1` · [rosetta/ai-alignment](../by-system/rosetta.md)
+- [w-scale-irreducibility](../w-scale-irreducibility.md) · Rosetta framing
+
+<span lang="eng">Zhuangzi (viewing the sky through a narrow tube); </span>
+
+- `s-scale-irreducibility-classical-wisdom-en-1` · independent line `s-scale-irreducibility-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-scale-irreducibility](../w-scale-irreducibility.md) · Rosetta framing
+
+<span lang="eng">Huayan (part-whole non-collapse); </span>
+
+- `s-scale-irreducibility-classical-wisdom-en-2` · independent line `s-scale-irreducibility-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-scale-irreducibility](../w-scale-irreducibility.md) · Rosetta framing
+
+<span lang="eng">Daoism (addressing the great in the fine)</span>
+
+- `s-scale-irreducibility-classical-wisdom-en-3` · independent line `s-scale-irreducibility-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-scale-irreducibility](../w-scale-irreducibility.md) · Rosetta framing
+
+<span lang="eng">Oplax functors &amp; fiber splits, </span>
+
+- `s-scale-irreducibility-modern-science-en-1` · independent line `s-scale-irreducibility-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-scale-irreducibility](../w-scale-irreducibility.md) · Rosetta framing
+
+<span lang="eng">renormalization group &amp; emergence, </span>
+
+- `s-scale-irreducibility-modern-science-en-2` · independent line `s-scale-irreducibility-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-scale-irreducibility](../w-scale-irreducibility.md) · Rosetta framing
+
+<span lang="eng">causal abstraction</span>
+
+- `s-scale-irreducibility-modern-science-en-3` · independent line `s-scale-irreducibility-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-scale-irreducibility](../w-scale-irreducibility.md) · Rosetta framing
+
+<span lang="eng">&#x27;Averages look healthy&#x27; masking local systemic collapse; </span>
+
+- `s-scale-irreducibility-shared-life-en-1` · independent line `s-scale-irreducibility-shared-life-en-1` · [rosetta/shared-life](../by-system/rosetta.md)
+- [w-scale-irreducibility](../w-scale-irreducibility.md) · Rosetta framing
+
+<span lang="eng">bureaucratic aggregation erasing frontline failure signals</span>
+
+- `s-scale-irreducibility-shared-life-en-2` · independent line `s-scale-irreducibility-shared-life-en-1` · [rosetta/shared-life](../by-system/rosetta.md)
+- [w-scale-irreducibility](../w-scale-irreducibility.md) · Rosetta framing
+
+
+## [w-shared-grammar](../w-shared-grammar.md)
+
+<span lang="eng">Guardian-free human–AI verifiable interfaces (Lean + runtime ledgers) paired with external dissent channels so the shared standard itself cannot capture stewardship</span>
+
+- `s-shared-grammar-ai-alignment-en-1` · independent line `s-shared-grammar-ai-alignment-en-1` · [rosetta/ai-alignment](../by-system/rosetta.md)
+- [w-shared-grammar](../w-shared-grammar.md) · Rosetta framing
+
+<span lang="eng">Origin of writing &amp; hexagrams as shared external traces; </span>
+
+- `s-shared-grammar-classical-wisdom-en-1` · independent line `s-shared-grammar-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-shared-grammar](../w-shared-grammar.md) · Rosetta framing
+
+<span lang="eng">Confucius&#x27;s rectification of names held in tension with &#x27;a Way that can be fully spoken is not the enduring Way&#x27;</span>
+
+- `s-shared-grammar-classical-wisdom-en-2` · independent line `s-shared-grammar-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-shared-grammar](../w-shared-grammar.md) · Rosetta framing
+
+<span lang="eng">Common knowledge, </span>
+
+- `s-shared-grammar-modern-science-en-1` · independent line `s-shared-grammar-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-shared-grammar](../w-shared-grammar.md) · Rosetta framing
+
+<span lang="eng">double-entry accounting &amp; metrology, </span>
+
+- `s-shared-grammar-modern-science-en-2` · independent line `s-shared-grammar-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-shared-grammar](../w-shared-grammar.md) · Rosetta framing
+
+<span lang="eng">formal proof assistants, </span>
+
+- `s-shared-grammar-modern-science-en-3` · independent line `s-shared-grammar-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-shared-grammar](../w-shared-grammar.md) · Rosetta framing
+
+<span lang="eng">distributed consensus protocols</span>
+
+- `s-shared-grammar-modern-science-en-4` · independent line `s-shared-grammar-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-shared-grammar](../w-shared-grammar.md) · Rosetta framing
+
+<span lang="eng">What makes public reasoning work: checkable shared invariants pooling complementary views, whose definitions no single winner can capture</span>
+
+- `s-shared-grammar-shared-life-en-1` · independent line `s-shared-grammar-shared-life-en-1` · [rosetta/shared-life](../by-system/rosetta.md)
+- [w-shared-grammar](../w-shared-grammar.md) · Rosetta framing
+
+
+## [w-substrate-periodic-table](../w-substrate-periodic-table.md)
+
+<span lang="eng">Classical AI auditing is not quantum, yet probe upkeep and observer-induced behavior shifts enter `ifaceDraw` as a modeling analogy (distinct from literal `L3` Lüders disturbance)</span>
+
+- `s-substrate-periodic-table-ai-alignment-en-1` · independent line `s-substrate-periodic-table-ai-alignment-en-1` · [rosetta/ai-alignment](../by-system/rosetta.md)
+- [w-substrate-periodic-table](../w-substrate-periodic-table.md) · Rosetta framing
+
+<span lang="eng">Distinguishing invariant principles (`常`) from context-bound expedients (`权` / skillful means)</span>
+
+- `s-substrate-periodic-table-classical-wisdom-en-1` · independent line `s-substrate-periodic-table-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-substrate-periodic-table](../w-substrate-periodic-table.md) · Rosetta framing
+
+<span lang="eng">Data-processing inequality (DPI), </span>
+
+- `s-substrate-periodic-table-modern-science-en-1` · independent line `s-substrate-periodic-table-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-substrate-periodic-table](../w-substrate-periodic-table.md) · Rosetta framing
+
+<span lang="eng">non-commutative quantum mechanics (CHSH `2√2`, Lüders measurement disturbance, no-cloning)</span>
+
+- `s-substrate-periodic-table-modern-science-en-2` · independent line `s-substrate-periodic-table-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-substrate-periodic-table](../w-substrate-periodic-table.md) · Rosetta framing
+
+<span lang="eng">Separating substrate-universal hard limits from local institutional shortcuts that fail when conditions shift</span>
+
+- `s-substrate-periodic-table-shared-life-en-1` · independent line `s-substrate-periodic-table-shared-life-en-1` · [rosetta/shared-life](../by-system/rosetta.md)
+- [w-substrate-periodic-table](../w-substrate-periodic-table.md) · Rosetta framing
+
+
+## [w-viability-cone](../w-viability-cone.md)
+
+<span lang="eng">Rejecting both single frozen proxies (too coarse) and unbounded total audits (too fine) via receipt-gated refinement</span>
+
+- `s-viability-cone-ai-alignment-en-1` · independent line `s-viability-cone-ai-alignment-en-1` · [rosetta/ai-alignment](../by-system/rosetta.md)
+- [w-viability-cone](../w-viability-cone.md) · Rosetta framing
+
+<span lang="eng">Guoyu (&#x27;Harmony brings things into being; uniformity stalls continuation&#x27;); </span>
+
+- `s-viability-cone-classical-wisdom-en-1` · independent line `s-viability-cone-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-viability-cone](../w-viability-cone.md) · Rosetta framing
+
+<span lang="eng">Mean (&#x27;excess equals deficiency&#x27;); </span>
+
+- `s-viability-cone-classical-wisdom-en-2` · independent line `s-viability-cone-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-viability-cone](../w-viability-cone.md) · Rosetta framing
+
+<span lang="eng">THEWAY.md</span>
+
+- `s-viability-cone-classical-wisdom-en-3` · independent line `s-viability-cone-classical-wisdom-en-1` · [rosetta/classical-wisdom](../by-system/rosetta.md)
+- [w-viability-cone](../w-viability-cone.md) · Rosetta framing
+
+<span lang="eng">Active inference / variational free energy (finite-support objective recovers `freeEnergy + ifaceDraw` at `τ = 1`), </span>
+
+- `s-viability-cone-modern-science-en-1` · independent line `s-viability-cone-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-viability-cone](../w-viability-cone.md) · Rosetta framing
+
+<span lang="eng">rate-distortion theory, </span>
+
+- `s-viability-cone-modern-science-en-2` · independent line `s-viability-cone-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-viability-cone](../w-viability-cone.md) · Rosetta framing
+
+<span lang="eng">biological membrane upkeep</span>
+
+- `s-viability-cone-modern-science-en-3` · independent line `s-viability-cone-modern-science-en-1` · [rosetta/modern-science](../by-system/rosetta.md)
+- [w-viability-cone](../w-viability-cone.md) · Rosetta framing
+
+<span lang="eng">Uniformity kills vitality while uncoordinated fragmentation burns reserves; </span>
+
+- `s-viability-cone-shared-life-en-1` · independent line `s-viability-cone-shared-life-en-1` · [rosetta/shared-life](../by-system/rosetta.md)
+- [w-viability-cone](../w-viability-cone.md) · Rosetta framing
+
+<span lang="eng">flourishing lives in adaptive bounded plurality</span>
+
+- `s-viability-cone-shared-life-en-2` · independent line `s-viability-cone-shared-life-en-1` · [rosetta/shared-life](../by-system/rosetta.md)
+- [w-viability-cone](../w-viability-cone.md) · Rosetta framing
 
 
 ## [what-decides-giving-against-keeping-on-a-flow](../what-decides-giving-against-keeping-on-a-flow.md)

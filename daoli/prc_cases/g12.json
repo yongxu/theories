@@ -1,0 +1,143 @@
+{
+  "case_id": "G12",
+  "title": "Named architectural evidence for a monitored premise",
+  "core_law": "PremiseRecognition",
+  "boundaries": ["B7"],
+  "subcases": {
+    "G12.a_silent_arch": {
+      "case_id": "G12",
+      "sub_id": "G12.a_silent_arch",
+      "title": "The architectural claim omits its proof",
+      "stage": "monitor",
+      "expected_verdict": "REJECTED_TAMPER:FORBIDDEN_SILENT_ARCH_ENFORCED",
+      "expected_exit_code": 4,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale"
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Obs",
+          "mapping": [0, 1, 2]
+        },
+        {
+          "kind": "run_monitor",
+          "id": "m",
+          "system_id": "S",
+          "obs_map_id": "obs",
+          "declared_premises": ["BoundedLinearReserve"],
+          "premise_inventory": ["BoundedLinearReserve"],
+          "monitor_spec": {
+            "kind": "ARCH_ENFORCED",
+            "premise": "BoundedLinearReserve"
+          },
+          "lean_proof_ref": null
+        }
+      ],
+      "query": {
+        "kind": "monitor",
+        "monitor_id": "m"
+      },
+      "metadata": {}
+    },
+    "G12.b_wrong_proof": {
+      "case_id": "G12",
+      "sub_id": "G12.b_wrong_proof",
+      "title": "Modal monotonicity is attached to a reserve premise",
+      "stage": "monitor",
+      "expected_verdict": "REJECTED_TAMPER:ARCH_PROOF_MISMATCH",
+      "expected_exit_code": 4,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale"
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Obs",
+          "mapping": [0, 1, 2]
+        },
+        {
+          "kind": "run_monitor",
+          "id": "m",
+          "system_id": "S",
+          "obs_map_id": "obs",
+          "declared_premises": ["BoundedLinearReserve"],
+          "premise_inventory": ["BoundedLinearReserve"],
+          "monitor_spec": {
+            "kind": "ARCH_ENFORCED",
+            "premise": "BoundedLinearReserve"
+          },
+          "lean_proof_ref": "box_mono"
+        }
+      ],
+      "query": {
+        "kind": "monitor",
+        "monitor_id": "m"
+      },
+      "metadata": {}
+    },
+    "G12.c_valid_arch": {
+      "case_id": "G12",
+      "sub_id": "G12.c_valid_arch",
+      "title": "The slack handoff cites its matching proof",
+      "stage": "monitor",
+      "expected_verdict": "ACCEPTED_ARCH_ENFORCED",
+      "expected_exit_code": 0,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale"
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Obs",
+          "mapping": [0, 1, 2]
+        },
+        {
+          "kind": "run_monitor",
+          "id": "m",
+          "system_id": "S",
+          "obs_map_id": "obs",
+          "declared_premises": ["SlackSafeHandoff"],
+          "premise_inventory": ["SlackSafeHandoff"],
+          "monitor_spec": {
+            "kind": "ARCH_ENFORCED",
+            "premise": "SlackSafeHandoff"
+          },
+          "lean_proof_ref": "archEnforced_slack_handoff"
+        }
+      ],
+      "query": {
+        "kind": "monitor",
+        "monitor_id": "m"
+      },
+      "metadata": {}
+    }
+  }
+}

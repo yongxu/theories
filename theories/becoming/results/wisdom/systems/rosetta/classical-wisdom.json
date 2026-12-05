@@ -1,0 +1,9 @@
+{
+  "id": "rosetta/classical-wisdom",
+  "kind": "framing",
+  "paradigm": "classical_wisdom",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/wisdom/wisdoms"
+}

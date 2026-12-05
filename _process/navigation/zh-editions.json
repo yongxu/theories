@@ -2,112 +2,112 @@
  "note": "Each translated Chinese front and the Chinese landing page's template: the day it was last revised, the digests of the English it then followed and of the Chinese, and the English's last commit (tools/research/zh_fronts.py). Written by --revised after a revision, never by hand; an entry with \"unchanged\" recorded a new English that needed no change in the Chinese, and says why.",
  "editions": {
   "GLOSSARY.zh.md": {
-   "revised": "2026-11-29",
-   "english": "9eabec94c193c3172a0b08ca4b6118338201f18ca1ffb486ec9a931946ede2df",
-   "chinese": "9144b4197396b2ab43551b4c015113dc22e9503f5fef37ee4d92c8ce7bace584",
-   "english_commit": "0f11b3bbb"
+   "revised": "2026-12-04",
+   "english": "724e9b601fd5f42b258c6095845fe166db4bdfb5f76b5a2b4c08d9980a2bfd05",
+   "chinese": "915d50b6bf024e4e00e7d3f9ebad2622527de9751c5285f7c32f12af275c38dd",
+   "english_commit": "e7d6c1d4a5"
   },
   "_process/navigation/README-ZH.md": {
-   "revised": "2026-12-03",
-   "english": "b02a4d7d780c185383a225f0ba84b06044740e48c6abb436d2a2bccd80824f5e",
-   "chinese": "66a850bb0a5cae8a6f312381e1b51aa0f6316792b95a3e083b8e9a866c4f581a",
-   "english_commit": "e715be03f0"
+   "revised": "2026-12-05",
+   "english": "9ba62ad92b1f06bcfc425c403cc065274d14211dd08cd23703c9e3a288fdbb51",
+   "chinese": "875cf25eeaa32ea9feb877e55287ec8bb57d256d68d223572f6d7dddbef92aec",
+   "english_commit": "53087a58fd"
   },
-  "theories/becoming/ALGEBRAIC-CANCELLATION.zh.md": {
+  "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
+   "revised": "2026-12-05",
+   "english": "8b868cc9ae495c9396a71602b6da787a20817d9759de129bfc9aebb8499b2c94",
+   "chinese": "18601c85d276b11c7f23761233ff035c66c10a33c0ca6738e5911682e6c5883d",
+   "english_commit": "62c9a9b646"
+  },
+  "theories/becoming/KERNEL.zh.md": {
+   "revised": "2026-12-05",
+   "english": "213be63e440f67dcb29bfcbfe20491269f0b0434428569e3bac1e78bd424e150",
+   "chinese": "560b9e4a816282216a6ba8776aae5e6c852490b8cac6fa305ab18778a87a951c",
+   "english_commit": "53087a58fd"
+  },
+  "theories/becoming/ONE-PAGE.zh.md": {
+   "revised": "2026-12-04",
+   "english": "6c3a9cee4249ea13b0ffab0ee2029f455ee193df31cb43bb7ea238d7481b0d72",
+   "chinese": "217dd2fdc3841fc524b6752fc90bed44eec4c4c8e84a45ea5ebf0108569ea364",
+   "english_commit": "09ecf72f9e"
+  },
+  "theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md": {
+   "revised": "2026-12-04",
+   "english": "e6fcb90b1d278aba5d25293abd26b042d24cdf505d6e8c7caa1aa8a3fe148b87",
+   "chinese": "3d28671be5824a4f28e2c2a6efc19a66e5bbd1bfbf453d89cf99ae2bb014fb89",
+   "english_commit": "09ecf72f9e"
+  },
+  "theories/becoming/review/README.zh.md": {
+   "revised": "2026-12-05",
+   "english": "192a78b3158f337f01242e6a6815e46ba050f9d326307be6b3958364275e02ce",
+   "chinese": "d6d31dcf07c00751ec8eb318bd68fadc14e50458722be367c8028295cf972501",
+   "english_commit": "2d0ce4d611"
+  },
+  "theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md": {
    "revised": "2026-12-04",
    "english": "8639c21fa7e1a59da6cf51a974c1fda54b93e0c37ad24c3863953be96ea9e0d1",
    "chinese": "51da25417c0e4566e09dd7e61366b25dec9730d4de94f54eaff9ba92ae0d1eca",
    "english_commit": "c5e5822d59"
   },
-  "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
+  "theories/becoming/topics/CANONICAL-MAP.zh.md": {
    "revised": "2026-12-05",
-   "english": "aeb45102108511d5fc89f5489fbd3eeec46a83a84c1182aaf7b536d5a54058ab",
-   "chinese": "aff617b77b0363b8b0204e4ab568af9117a743e98498196ef55a21b15c2e5c91",
-   "english_commit": "2e784de3a4"
+   "english": "28e0123967837fb8a10c91b4f19c34c8723c18735ede4e981d8e7533342f3b8c",
+   "chinese": "a650acfcd3285facb8750a6acc71acca283a56341c21c3dcdd678815416674de",
+   "english_commit": "62c9a9b646"
   },
-  "theories/becoming/CANONICAL-MAP.zh.md": {
-   "revised": "2026-12-05",
-   "english": "d7abd49580393df0b765390472c908d2bbf8aef88c9c9f3651217b4f8c4ea35c",
-   "chinese": "2801e5b0a13645deefd580d57e8db86712fa6c3ebb528fbb4ebab61c001ae6e5",
-   "english_commit": "2e784de3a4"
-  },
-  "theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.zh.md": {
+  "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md": {
    "revised": "2026-12-04",
-   "english": "91864133c375d35957c01e9db923610b6bb09286b63b000b74e67f868858958c",
-   "chinese": "0ffdd25ed7c245d4a0be72b5b833cf905fb27b7cdc3a7f0215b4c6ccedfc8a72",
+   "english": "9db8d0bf0794275af8719c2c609c7a71bc102d24159ad40655756b88a69048ab",
+   "chinese": "89c4340bee89e8f8673e13652bb22a20ac8a09be24b1b63181f0f684ada54466",
    "english_commit": "bfbafaf282"
   },
-  "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
+  "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-12-05",
-   "english": "cf7a932dd67c198228c736cd6c263a9dc3b5a560f60f2affe038a641dcd1adf1",
-   "chinese": "91b71ab0268857641461e04313c37785f22b64cf3887ddf2d677d7578ddefe78",
-   "english_commit": "2e784de3a4"
+   "english": "7d2f6b3e13bdaa545cbf50f62f30ae2fb9cf1ec8ca70111ace042cc455fe06ab",
+   "chinese": "cfc658991c540ded1ab55369bd9942f2f205876db0a34bd4d407c1a814fce8c2",
+   "english_commit": "62c9a9b646"
   },
-  "theories/becoming/INEVITABLE-LAWS-AND-LOSS.zh.md": {
+  "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md": {
    "revised": "2026-12-04",
    "english": "f5e693ad245d16d78a126818819d93cbf57d50930c96071a5b26c9fbb34c1566",
    "chinese": "64c4095bfc2a81c180ec5352ab247526337a9ae3abd9e16adc7fb5f2762dcef3",
    "english_commit": "c4500922c2"
   },
-  "theories/becoming/INTERCONNECTED-BECOMING.zh.md": {
-   "revised": "2026-12-04",
-   "english": "213cc247c1c64dae6ce4a47d6f0fb291353be8008e527f8d14f3f5cca90ee8e0",
-   "chinese": "d0b3536b1cb6e49c90e41d52f1916e1f0d92c94935d0a4a6b31d07a13ac423a0",
-   "english_commit": "d79f6a3395"
-  },
-  "theories/becoming/KERNEL.zh.md": {
+  "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md": {
    "revised": "2026-12-05",
-   "english": "8a3e4512b3739e1bea101ee68b9952c6b481feeaa5d3c6fc50b5b5a4609240e7",
-   "chinese": "714555f645bb5a03fb6aaab0027fa4d38dc4017f3e6e34c2d13bb3de16ad9188",
-   "english_commit": "2e784de3a4"
+   "english": "5de972b66578843d3bb5200eaeb654712b10eab3505650931764791d2d02e42e",
+   "chinese": "80e365448b8b2a7ca61dd2b3ba74d14417f3b51d1d755073562b4c1f43ac6788",
+   "english_commit": "cecacc771c"
   },
-  "theories/becoming/ONE-PAGE.zh.md": {
-   "revised": "2026-12-03",
-   "english": "3442af3703034244f9e698e222b7b53aab859771cf711e331391bb74a22a2095",
-   "chinese": "3028e489eed47eb498f1cfa1275a26b48460274319e06d41c2facc3faeca1d9e",
-   "english_commit": "e5715067f4"
-  },
-  "theories/becoming/OPENING.zh.md": {
+  "theories/becoming/topics/OPENING.zh.md": {
    "revised": "2026-11-29",
    "english": "b460efbf0cceb3f7e2d23d74c6841aea96be30818130ef98fda7876687bf1f02",
    "chinese": "74bdc0f252ae8cbf6b8bc8998f212276596d9d32dfe1c2b0320bc2534855e459",
    "english_commit": "0f11b3bbb"
   },
-  "theories/becoming/SOCIETAL-ALLOSTASIS.zh.md": {
+  "theories/becoming/topics/SOCIETAL-ALLOSTASIS.zh.md": {
    "revised": "2026-12-04",
    "english": "62776fed2abfc97b49cb915c7ee8aef2402819e0771bd85d27c13aa72553a44c",
    "chinese": "bbb21e24af2a8cf8817c58a040ea1e34445060d9a9e91615d89d82e6d03336c1",
    "english_commit": "75b0863008"
   },
-  "theories/becoming/THE-MAP-OF-WISDOM.zh.md": {
-   "revised": "2026-12-03",
-   "english": "ccc9ecc52e176f536c1b06341f9b28a92f83caca3bc1e6225a3363bd0f694406",
-   "chinese": "45d272219f444895ba33444f95e021d8eda827b8bba4abe9af3f8d7c7c0b7253",
-   "english_commit": "0f5641e377"
-  },
-  "theories/becoming/THE-THEORY-OF-BECOMING.zh.md": {
+  "theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md": {
    "revised": "2026-11-29",
    "english": "ac7c334490fa3075a809e90419a90116facff08ddf4ca2f1e60639f9eb19e1fd",
    "chinese": "57cd663a7999160e2b9d11466b0e151ded9aa1219274ee5cd672bd612f8e198c",
    "english_commit": "0f11b3bbb"
   },
-  "theories/becoming/USES-EXAMPLES.zh.md": {
+  "theories/becoming/topics/USES-EXAMPLES.zh.md": {
    "revised": "2026-11-29",
    "english": "a39b5d738d60ba677efa96acdad8ba4e0c25ae5320ea3ec7a5abed9f095ae077",
    "chinese": "6da5eaab537a4287a53523e0826dc69c131cf4859670e5d3d6e572a526af4d49",
    "english_commit": "0f11b3bbb"
   },
-  "theories/becoming/USES.zh.md": {
+  "theories/becoming/topics/USES.zh.md": {
    "revised": "2026-11-29",
    "english": "45336cf17dc71d2db9485e0c9d13052b386e36f7c9febf6bf7976ce3dae6cc40",
    "chinese": "c61498ff42ca9b9e45366f280fd26e62e5657da0c1ebfac59ce44cb4cbceff73",
    "english_commit": "0f11b3bbb"
-  },
-  "theories/becoming/review/README.zh.md": {
-   "revised": "2026-11-30",
-   "english": "194d6a8ef4d0834fe5c7214db2721d85b7e5daec3c6d33022f1583b781f3a376",
-   "chinese": "f2712ddedc5829673843cea14827f9b5188a8b1a2e5a832162c79ac7f0c2dc9b",
-   "english_commit": "46d780b52"
   }
  }
 }

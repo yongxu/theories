@@ -448,3 +448,8 @@ roots = ["DaoliUCIC"]
 name = "DaoliGrammarHostBridge"
 srcDir = "daoli-grammar-host-bridge"
 roots = ["DaoliGrammarHostBridge"]
+
+[[lean_lib]]
+name = "LightweightRuntimeTheory"
+srcDir = "lightweight-runtime-theory"
+roots = ["LightweightRuntimeTheory"]

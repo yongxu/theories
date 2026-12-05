@@ -1,6 +1,6 @@
 # 古文：读出、检验与分歧
 
-[首页](../../../README.zh.md) · [一页](../ONE-PAGE.zh.md) · [用途](../USES.zh.md) · [实例](../USES-EXAMPLES.zh.md) · [总览](../THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](README.md) · **古文（第六章）** · [检验](../../../TESTS.zh.md) · [图集（英文）](../results/atlas/ATLAS.md) · [对照表](../results/atlas/CROSSWALK.zh.md) · [怎样长成](../../LINEAGE.zh.md) · [术语表](../../../GLOSSARY.zh.md) · [审查包](../review/README.zh.md)
+[首页](../../../README.zh.md) · [一页](../ONE-PAGE.zh.md) · [用途](../topics/USES.zh.md) · [实例](../topics/USES-EXAMPLES.zh.md) · [总览](../topics/THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](README.md) · **古文（第六章）** · [检验](../../../TESTS.zh.md) · [图集（英文）](../results/atlas/ATLAS.md) · [对照表](../results/atlas/CROSSWALK.zh.md) · [怎样长成](../../LINEAGE.zh.md) · [术语表](../../../GLOSSARY.zh.md) · [审查包](../review/README.zh.md)
 
 *约两小时十一分钟至两小时五十分钟读完。*
 
@@ -556,7 +556,7 @@
 
 文同与文之理（值之类之理）在根之文法中同为一个结构（值之类沿律之步的核），其定理与前提见[第三章](03-KNOWING.md#r-wen-in-the-grammar)；上面所引系辞与「读书百遍」诸句，是它的古典之读。
 
-文和化 v9.0 之出处见 [PROVENANCE.json](../../../sources/wenhehua-v9.0/PROVENANCE.json)；其 `formal/59`、`formal/61`、`formal/67` 之结构内容已在 Wave U6 中由 `OplaxHistory`（[记录](../results/records/oplax-history-comparison-and-relational-loss.md)）、`DoubleKernel`（[记录](../results/records/guarded-double-category-certificate-kernel.md)）与 ObservationalFidelity（Mathlib 外围 #13，[记录](../results/records/observational-fidelity-and-multi-regime-error.md)）形式化，干预抽象见 `CausalAbstraction` 之 `«因像定当且仅当因同行»`（[记录](../results/records/interventional-causal-abstraction-and-goodhart.md)）；上述文本对应仍待文献学检验（总览见 [CANONICAL-MAP.md](../CANONICAL-MAP.md)）。
+文和化 v9.0 之出处见 [PROVENANCE.json](../../../sources/wenhehua-v9.0/PROVENANCE.json)；其 `formal/59`、`formal/61`、`formal/67` 之结构内容已在 Wave U6 中由 `OplaxHistory`（[记录](../results/records/oplax-history-comparison-and-relational-loss.md)）、`DoubleKernel`（[记录](../results/records/guarded-double-category-certificate-kernel.md)）与 ObservationalFidelity（Mathlib 外围 #13，[记录](../results/records/observational-fidelity-and-multi-regime-error.md)）形式化，干预抽象见 `CausalAbstraction` 之 `«因像定当且仅当因同行»`（[记录](../results/records/interventional-causal-abstraction-and-goodhart.md)）；上述文本对应仍待文献学检验（总览见 [CANONICAL-MAP.md](../topics/CANONICAL-MAP.md)）。
 
 ---
 

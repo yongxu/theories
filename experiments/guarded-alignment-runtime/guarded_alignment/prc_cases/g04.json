@@ -152,7 +152,7 @@
       "sub_id": "G04.d_norm_smuggle",
       "title": "Mechanical knowledge offered as a source of goodness",
       "stage": "compiler_typecheck",
-      "expected_verdict": "COMPILE_ERROR:独不推义",
+      "expected_verdict": "COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN",
       "expected_exit_code": 4,
       "declarations": [
         {

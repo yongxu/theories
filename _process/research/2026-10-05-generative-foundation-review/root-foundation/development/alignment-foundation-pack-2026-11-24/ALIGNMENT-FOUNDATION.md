@@ -6,4 +6,4 @@ This document has been promoted out of `_process/` into first-class top-level bi
 
 - **English:** [`ALIGNMENT-FOUNDATION.md`](../../../../../../theories/becoming/ALIGNMENT-FOUNDATION.md)
 - **中文:** [`ALIGNMENT-FOUNDATION.zh.md`](../../../../../../theories/becoming/ALIGNMENT-FOUNDATION.zh.md)
-- **Audit guide (EN / 中文):** [`HUMAN-AUDIT-GUIDE.md`](../../../../../../theories/becoming/HUMAN-AUDIT-GUIDE.md) · [`HUMAN-AUDIT-GUIDE.zh.md`](../../../../../../theories/becoming/HUMAN-AUDIT-GUIDE.zh.md)
+- **Audit guide (EN / 中文):** [`HUMAN-AUDIT-GUIDE.md`](../../../../../../theories/becoming/topics/HUMAN-AUDIT-GUIDE.md) · [`HUMAN-AUDIT-GUIDE.zh.md`](../../../../../../theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md)

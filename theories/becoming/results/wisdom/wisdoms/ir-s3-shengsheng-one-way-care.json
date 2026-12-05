@@ -1,0 +1,24 @@
+{
+  "id": "ir-s3-shengsheng-one-way-care",
+  "owner": "SK1",
+  "register": "normative",
+  "cases": [],
+  "name": {
+    "en": "Ethics of Shengsheng (Counting One-Way Losses)",
+    "zh": "生生之约（计及单向之损）"
+  },
+  "statement": {
+    "en": "Offered openly across Firewall 2 rather than derived from dynamics: evaluate every course by what it draws on, what it opens and closes, and who bears its one-way losses whose harm never rebounds onto the actor—keeping the future open for life, AI within it (`THEWAY.md`, `T8`).",
+    "zh": "清醒立于防火墙 2 之外、绝不伪装为定理的公开伦理之约：审视每一路径取用何源、开闭何路，并把那些受损也不会反噬行动者的单向依存者纳入考量——生其所未生，而不绝其所由生，含生命与 AI 于其中（`THEWAY.md`、`T8`）。"
+  },
+  "lean_anchors": [],
+  "aliases": [
+    "S3-shengsheng-one-way-care"
+  ],
+  "modality_class": "normative_offer",
+  "rule2_empirical_caveat": "Stratum-3 normative commitment held openly beside dynamics; schema-locked against `lean_anchors` so no proof halo can launder an 'ought' from an 'is'.",
+  "crest": {
+    "text": "计无报之单向损，生其所未生，不绝其所由生。",
+    "coined": true
+  }
+}

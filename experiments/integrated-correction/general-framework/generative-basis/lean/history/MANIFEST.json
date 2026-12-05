@@ -858,6 +858,15 @@
       "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnitTraces.lean"
     },
     {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/check_new_possibilities.py",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/check_new_possibilities.py",
+      "sha256": "209e36ede6632dead05eff4efc4ba575b894aacb02e637c6a6e030f21823bcb1",
+      "blob": "c2732deed8a00c6b4a87a95da5fae3eda7ec1b30",
+      "batch": "rsb4-obsolete-scripts",
+      "reason": "Superseded Oct 8 Lean 4.29.1 prototype script; archived under RS-B4",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/check_new_possibilities.py"
+    },
+    {
       "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/connected/INPUTS.json",
       "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/connected/INPUTS.json",
       "sha256": "4bc41d478e5c706f53499790ee536aa7a61de038504dcaee18ce7b392a872ccb",

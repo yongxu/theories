@@ -40,7 +40,7 @@ The board's clause also lacks the probability frame its first clause carries. F7
 
 ## XB3 (exactness, low, confirmed)
 
-**Location.** theories/becoming/THE-THEORY-OF-BECOMING.md:96 (§3, the reading clause added by S4's fix). Also theories/becoming/chapters/07-SIGNIFICANCE.md:651 (row "Which function is learned", from S2's fix).
+**Location.** theories/becoming/topics/THE-THEORY-OF-BECOMING.md:96 (§3, the reading clause added by S4's fix). Also theories/becoming/chapters/07-SIGNIFICANCE.md:651 (row "Which function is learned", from S2's fix).
 
 **Quoted.** “taking the selection's keeping to respond to the act read as evidence of the formation's law, the incentive deceptive alignment names”
 
@@ -104,7 +104,7 @@ The same paragraph (line 87) says the final check kept "gain" to its defined sen
 
 ## SB1 (sources, medium, confirmed)
 
-**Location.** theories/becoming/THE-THEORY-OF-BECOMING.md:96 (§3, the reading clause) and theories/becoming/chapters/07-SIGNIFICANCE.md:651 (row "Which function is learned"); the claim about them is in kit/round2/study_rf7.txt:87
+**Location.** theories/becoming/topics/THE-THEORY-OF-BECOMING.md:96 (§3, the reading clause) and theories/becoming/chapters/07-SIGNIFICANCE.md:651 (row "Which function is learned"); the claim about them is in kit/round2/study_rf7.txt:87
 
 **Quoted.** “Read as inner alignment, evaluation awareness and, taking the selection's keeping to respond to the act read as evidence of the formation's law, the incentive deceptive alignment names (overview); and, taking the selection's keeping to respond to the act read as evidence of the law and the prospects as the formation's own assessment, as the incentive deceptive alignment names (07)”
 

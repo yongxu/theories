@@ -1,6 +1,6 @@
 # What can a diagonal separate? Complexity barriers and restricted-model separations
 
-[Home](../../../README.md) · [中文](COMPLEXITY-BARRIERS.zh.md) · [Formal kernel](../KERNEL.md) · [Canonical map](../CANONICAL-MAP.md) · [CB1 workboard row][row]
+[Home](../../../README.md) · [中文](COMPLEXITY-BARRIERS.zh.md) · [Formal kernel](../KERNEL.md) · [Canonical map](CANONICAL-MAP.md) · [CB1 workboard row][row]
 
 **This repository has not proved P ≠ NP.** CB1 constructs a language outside polynomial time by making it disagree with each polynomially clocked machine on that machine’s own code. A second machine decides the language in exponential time. This gives $\mathrm P\subsetneq\mathrm{EXP}$, but supplies no polynomially checkable witness for membership in the diagonal language. There is a further obstacle. Give both deciders and verifiers the same oracle, and one choice of oracle makes their classes equal while another separates them. The abstract diagonal argument survives both choices. Any conclusion about P versus NP needs a step that distinguishes them or singles out computation without an oracle. [Ren’s question][route] · [Lean contracts][contracts] · [Clay problem statement][clay]
 

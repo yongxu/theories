@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "batch": "sk1-cgg-topics",
+  "date": "2026-12-04T14:18:31+00:00",
+  "base_commit": "634e928f88fd63cdf5aab7783681b731e55ba58e",
+  "tool": "tools/research/moves.py",
+  "files": [
+    {
+      "old_path": "theories/becoming/COGNITIVE-GENERATIVE-GRAMMAR.md",
+      "new_path": "theories/becoming/topics/COGNITIVE-GENERATIVE-GRAMMAR.md",
+      "sha256": "23da0487f688649955bdacab6ee2c5a026a1c3ff305811e89371e3b1ac5a1e4f",
+      "blob": "9d7d6459ab4e5aa9f8a4d1d2096a562f34fba160",
+      "reason": "RS-B2 consolidate top-level topic into topics/",
+      "plan_entry": "theories/becoming/COGNITIVE-GENERATIVE-GRAMMAR.md"
+    },
+    {
+      "old_path": "theories/becoming/COGNITIVE-GENERATIVE-GRAMMAR.zh.md",
+      "new_path": "theories/becoming/topics/COGNITIVE-GENERATIVE-GRAMMAR.zh.md",
+      "sha256": "25a0b6c525b44f919afecb44697808e8fd2df9c37f6a7ecffe5570e2b3552c1d",
+      "blob": "62e465a0915a79f8aac6fd97682344fabfd6aedb",
+      "reason": "RS-B2 consolidate top-level topic into topics/",
+      "plan_entry": "theories/becoming/COGNITIVE-GENERATIVE-GRAMMAR.zh.md"
+    }
+  ],
+  "keep_references": false,
+  "rewritten": [
+    {
+      "path": "_process/board/rows/CGG1.md",
+      "old_sha256": "3710bbf5f180256df54200859a026bb0a7af5ffb6d20eddfc2cefd9a8208ad97",
+      "new_sha256": "0c07198a9d05dd1f81209da3b0316765a33d3e3f462b3d479cc3b3b220bf9327",
+      "references": 2
+    }
+  ],
+  "history_roots": [],
+  "generated_pages_to_rerender": [],
+  "verification_errors": []
+}

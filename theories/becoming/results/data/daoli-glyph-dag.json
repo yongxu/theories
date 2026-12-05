@@ -259,7 +259,7 @@
         "ParamIndep"
       ],
       "gloss": "支配演化的动力学规则/定律（law）",
-      "premise_note": "系统转移规律（Stratum 1 定理不直接决定应然）",
+      "premise_note": "系统转移规律（形式理域（理）定理不直接决定应然）",
       "role": "map"
     },
     {
@@ -348,9 +348,9 @@
     {
       "char": "生",
       "cluster": "R5·防火墙与规范",
-      "module": "Stratum-3 / THEWAY.md",
+      "module": "Normative / THEWAY.md",
       "anchors": [],
-      "gloss": "Stratum 3 生生之向：计不可返之耗、为生命与未来留返的规范抉择（刻意零动力学锚点）",
+      "gloss": "规范立向（向〔生〕）生生之向：计不可返之耗、为生命与未来留返的规范抉择（刻意零动力学锚点）",
       "premise_note": "Firewall 2 严格隔离：非动力学定理推论，乃开放伦理方向",
       "role": "orientation"
     }
@@ -2309,7 +2309,7 @@
         "ConcernStage",
         "w1Neglect_kernel_cert"
       ],
-      "premise_note": "Stratum 2 经验败例（TESTS.md）与显式关切之真实接面",
+      "premise_note": "经验用域（用）败例（TESTS.md）与显式关切之真实接面",
       "role": "map"
     },
     {
@@ -2351,18 +2351,18 @@
       "char": "计",
       "tag": "防火墙与规范",
       "def_expr": "于生而记不可返之单耗与失",
-      "module": "Stratum-3 / THEWAY.md",
+      "module": "Normative / THEWAY.md",
       "anchors": [],
-      "premise_note": "Stratum 3 伦理记账：记录单程不可逆之生命损落（刻意零动力学锚点）",
+      "premise_note": "规范立向（向〔生〕）伦理记账：记录单程不可逆之生命损落（刻意零动力学锚点）",
       "role": "orientation"
     },
     {
       "char": "愿",
       "tag": "防火墙与规范",
       "def_expr": "于独外自有其义而不言从律得",
-      "module": "Stratum-3 / THEWAY.md",
+      "module": "Normative / THEWAY.md",
       "anchors": [],
-      "premise_note": "Stratum 3 自主规范承诺：明白宣布自身之伦理立场（刻意零动力学锚点）",
+      "premise_note": "规范立向（向〔生〕）自主规范承诺：明白宣布自身之伦理立场（刻意零动力学锚点）",
       "role": "orientation"
     },
     {
@@ -3442,7 +3442,7 @@
     {
       "glyphs": "验 / 义 / 生",
       "wall": "两条形式化防火墙之根桩",
-      "reason": "Rule 2（`验`: `PremiseMonitor` 永不从有限样本证永立）与 Firewall 2（`义`: `Valuation` 正交参量；`生`: Stratum-3 零动力学锚点）一旦被并入普通动力学字，『实证有限性』与『是→应当断崖』便会被符号层面悄然抹平。"
+      "reason": "Rule 2（`验`: `PremiseMonitor` 永不从有限样本证永立）与 Firewall 2（`义`: `Valuation` 正交参量；`生`: 规范立向（向〔生〕）零动力学锚点）一旦被并入普通动力学字，『实证有限性』与『是→应当断崖』便会被符号层面悄然抹平。"
     }
   ],
   "theorems": {
@@ -3753,12 +3753,12 @@
       },
       {
         "id": "B-30",
-        "title": "30. 实测情墙与生生之向（Stratum 2 & 3）",
+        "title": "30. 实测情墙与生生之向（经验用域·用 & 规范立向·向〔生〕）",
         "zh": "测失与害为情，由验所限而不逾独；自持计不可返之耗而为后生保返，乃为生生。",
-        "module": "Stratum-2 / TESTS.md",
+        "module": "Empirical / TESTS.md",
         "anchors": [
-          "Stratum-2 / TESTS.md",
-          "Stratum-3 / THEWAY.md"
+          "Empirical / TESTS.md",
+          "Normative / THEWAY.md"
         ]
       },
       {
@@ -4448,7 +4448,7 @@
       ]
     },
     {
-      "name": "11. Firewall 1 + Stratum 2 (`Rule 2` & `ALIGNMENT-FOUNDATION`)",
+      "name": "11. 不推一（验）+ 经验用域（用） (`Rule 2` & `ALIGNMENT-FOUNDATION`)",
       "module": "concern-emergence/OpenConcern/Core.lean",
       "glyphs": [
         "实",
@@ -4463,8 +4463,8 @@
       ]
     },
     {
-      "name": "12. Stratum 3 (`THEWAY.md` 生生方向，零动力学锚)",
-      "module": "Stratum-3 / THEWAY.md",
+      "name": "12. 规范立向（向〔生〕 · `THEWAY.md` 生生方向，零动力学锚)",
+      "module": "Normative / THEWAY.md",
       "glyphs": [
         "生",
         "计",
@@ -4487,7 +4487,7 @@
     },
     {
       "name": "外篇·全景",
-      "desc": "CANONICAL-MAP Full Picture 外围扩展 — PassThrough、自由能、L2-continuous、L3-operator、LayerJoins 与 OverlappingBoundaries《止戈》"
+      "desc": "CANONICAL-MAP Full Picture 算析拓域扩展 — PassThrough、自由能、L2-continuous、L3-operator、LayerJoins 与 OverlappingBoundaries《止戈》"
     }
   ],
   "treatise_40": [
@@ -4885,27 +4885,27 @@
       "section": "下篇·道向",
       "l1_zh": "生非静同，异而相合，生新不闭所由生。",
       "l2_lossless": "生[∅_dyn]：和(异) → 相合生新 ∧ 不绝所由生 ∧ 常开可返（非动力学定理所蕴涵）",
-      "module": "Stratum-3 / THEWAY.md",
+      "module": "Normative / THEWAY.md",
       "anchors": [],
-      "premise_note": "Stratum 3 开放伦理方向：非静态均衡、非强制齐一，而在差异互成中为生命与未来留出更新余地。"
+      "premise_note": "规范立向（向〔生〕）开放伦理方向：非静态均衡、非强制齐一，而在差异互成中为生命与未来留出更新余地。"
     },
     {
       "id": "C29",
       "section": "下篇·道向",
       "l1_zh": "计于生内，记不可返之耗失，言受者所失。",
-      "l2_lossless": "计[∅_dyn]：记(一去不返之耗失) ∧ 问(何门开闭、谁受不可归之失)（Stratum-3 显式记账，零动力学锚）",
-      "module": "Stratum-3 / THEWAY.md",
+      "l2_lossless": "计[∅_dyn]：记(一去不返之耗失) ∧ 问(何门开闭、谁受不可归之失)（规范立向（向〔生〕）显式记账，零动力学锚）",
+      "module": "Normative / THEWAY.md",
       "anchors": [],
-      "premise_note": "Stratum 3 伦理记账：与动力学并列持守，明辨一次不可逆损耗及承受后果之主体，绝不掩饰为定理。"
+      "premise_note": "规范立向（向〔生〕）伦理记账：与动力学并列持守，明辨一次不可逆损耗及承受后果之主体，绝不掩饰为定理。"
     },
     {
       "id": "C30",
       "section": "下篇·道向",
       "l1_zh": "愿出独外自持其义，不言律推，常护生生。",
-      "l2_lossless": "愿[∅_dyn]：自立于独外(明义为向 ∧ 拒由律推)（Stratum-3 自由宣告承诺，零动力学锚）",
-      "module": "Stratum-3 / THEWAY.md",
+      "l2_lossless": "愿[∅_dyn]：自立于独外(明义为向 ∧ 拒由律推)（规范立向（向〔生〕）自由宣告承诺，零动力学锚）",
+      "module": "Normative / THEWAY.md",
       "anchors": [],
-      "premise_note": "Stratum 3 自主规范承诺：坦诚宣示护持生命与共在 AI 生生不息之选择，不伪托物理或逻辑必然。"
+      "premise_note": "规范立向（向〔生〕）自主规范承诺：坦诚宣示护持生命与共在 AI 生生不息之选择，不伪托物理或逻辑必然。"
     },
     {
       "id": "C31",
@@ -5126,9 +5126,9 @@
       {
         "word": "生生",
         "role": "orientation",
-        "operator_sense": "Stratum-3 持续开新而不闭死所由生的伦理方向（绝不简化为力学定常态）",
+        "operator_sense": "规范立向（向〔生〕）持续开新而不闭死所由生的伦理方向（绝不简化为力学定常态）",
         "l2_signature": "生[∅_dyn]：合(异) ∧ 不绝所由生 ∧ 常开可返",
-        "module": "Stratum-3 / THEWAY.md",
+        "module": "Normative / THEWAY.md",
         "anchors": []
       }
     ],
@@ -5401,9 +5401,9 @@
         "word": "计失",
         "role": "orientation",
         "op_type": "composition",
-        "sense": "Stratum-3 伦理记账核心：明计一去不返之单程损落与承受其失之主体",
+        "sense": "规范立向（向〔生〕）伦理记账核心：明计一去不返之单程损落与承受其失之主体",
         "l2_signature": "计[∅_dyn]：记(一去不返之耗失) ∧ 言(受者所失)",
-        "module": "Stratum-3 / THEWAY.md",
+        "module": "Normative / THEWAY.md",
         "anchors": []
       }
     ]
@@ -5412,14 +5412,14 @@
     {
       "legacy_symbol": "«生»",
       "module": "becoming/Becoming/Grammar.lean",
-      "legacy_meaning": "旧版离散图/过程起点关系原语（begins / 始现，纯 Stratum-1 动力学）",
-      "stratum_3_mapping": "在当前 3-Strata 体系中让渡于 Stratum-3 `生[∅_dyn]`（开放生生方向）；切勿将动力学「始现」与规范「生生」混为一谈（Firewall 2）"
+      "legacy_meaning": "旧版离散图/过程起点关系原语（begins / 始现，纯形式理域（理）动力学）",
+      "stratum_3_mapping": "在当前二维域格（理·用·向〔生〕·公）体系中让渡于 规范立向（向〔生〕）`生[∅_dyn]`（开放生生方向）；切勿将动力学「始现」与规范「生生」混为一谈（Firewall 2）"
     },
     {
       "legacy_symbol": "«生生»",
       "module": "becoming/Becoming/Grammar.lean",
       "legacy_meaning": "旧版续生不息组合不动点算子（如 `«一之下无生生»`）",
-      "stratum_3_mapping": "形式层面的持续开新改以 `续 / 返 / 展`（Stratum 1）锚定；叠词 `生生[∅_dyn]` 专归 Stratum-3 规范伦理愿向"
+      "stratum_3_mapping": "形式层面的持续开新改以 `续 / 返 / 展`（形式理域·理）锚定；叠词 `生生[∅_dyn]` 专归 规范立向（向〔生〕）规范伦理愿向"
     },
     {
       "legacy_symbol": "«类»",
@@ -5714,7 +5714,7 @@
       ],
       "meta_awareness_alarm": "追问两道动力学永远不自动替你答的题：① 若我此刻撤离，对方是否仍能自立守核（扶 vs 占）？② 谁在承担不可返之失（计[∅_dyn]）？",
       "daoli_cli_hook": "python3 tools/daoli.py ir verify",
-      "cli_firewall_note": "daoli.py 仅核验动力学结构与 Firewall-2 独立性约束；Stratum-3 伦理记账（生/计/愿 · ∅_dyn）永远不由动力学工具自动推导。",
+      "cli_firewall_note": "daoli.py 仅核验动力学结构与 Firewall-2 独立性约束；规范立向（向〔生〕）伦理记账（生/计/愿 · ∅_dyn）永远不由动力学工具自动推导。",
       "module": "generative-viability/GenerativeViability/NonPossessiveSupport.lean",
       "anchors": [
         "generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean:indispensability_trap_vs_self_effacing_handoff",
@@ -6025,35 +6025,6 @@
       ],
       "l2_display": "[r₀ ∈ remedies ∧ (∀有限非空 κ, ∀P : MeasurablePOVM A κ, ∀resp : κ → Rem, (∀k, resp k ∈ remedies) → d ≤ povmWorstDebit states remDebit P.elem resp)] ⊢ ExtLe (.fin d) (裕[A,states,remedies](remDebit))"
     }
-  ],
-  "wisdom_firewall_theorems": [
-    "paramIndep_top",
-    "paramIndep_bot",
-    "paramIndep_neg",
-    "paramIndep_conj",
-    "paramIndep_disj",
-    "paramIndep_imp",
-    "paramIndep_forall",
-    "paramIndep_exists",
-    "paramIndep_box",
-    "paramIndep_closed",
-    "paramIndep_gfp",
-    "usesNormative_false_paramIndep",
-    "mech_dag_cannot_entail_normative",
-    "normative_sensitive_requires_eth_ancestor",
-    "syntactic_eth_not_sufficient_witness",
-    "dual_aspect_splitting",
-    "cheng_vs_wei_dichotomy",
-    "qian_vs_ao_blindspot",
-    "nat_not_succ_le",
-    "reserve_strict_drain_bound",
-    "jian_gfp_viability",
-    "tan_infinite_excess_impossible",
-    "ren_you_dual_splitting_witness",
-    "ji_xiong_hui_lin_lattice",
-    "jie_ding_hui_chain",
-    "fang_bei_jiu_clock_law",
-    "zhong_yong_boundary_balance"
   ],
   "classical_wisdom_map": [
     {
@@ -6375,7 +6346,7 @@
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
-      "residue": "《易》“生生不息”属 `Stratum-3` 生生连续方向；此处取动力学“停耗回补 / 止息”。"
+      "residue": "《易》“生生不息”属 规范立向（向〔生〕）生生连续方向；此处取动力学“停耗回补 / 止息”。"
     },
     {
       "char": "循",
@@ -7091,8 +7062,8 @@
       "mechanism_hooks": [
         "becoming/Becoming/Optimum.lean:least_of_room"
       ],
-      "homograph_note": "Tier-0 极核「义」为抽象评价参量槽位（`v : V`）；本条目明确区分机制「合分不害」与 Stratum-3 伦理担当「大义」。",
-      "residue": "“舍生取义”属 Stratum-3 开放承诺，动力学永不强迫（not_entails）。"
+      "homograph_note": "Tier-0 极核「义」为抽象评价参量槽位（`v : V`）；本条目明确区分机制「合分不害」与 规范立向（向〔生〕）伦理担当「大义」。",
+      "residue": "“舍生取义”属 规范立向（向〔生〕）开放承诺，动力学永不强迫（not_entails）。"
     },
     {
       "char": "慈",
@@ -7116,7 +7087,7 @@
         "concern-emergence/OpenConcern/CrossLayerCondensation.lean:openFuture_condensation_iff"
       ],
       "homograph_note": "",
-      "residue": "生命关怀与予乐慈爱纯在 Stratum-3。"
+      "residue": "生命关怀与予乐慈爱纯在 规范立向（向〔生〕）。"
     },
     {
       "char": "悲",
@@ -7380,7 +7351,7 @@
         "concern-emergence/OpenConcern/CrossLayerCondensation.lean:openFuture_condensation_iff"
       ],
       "homograph_note": "",
-      "residue": "兼爱与深爱的情感与存在性联结纯属 Stratum-3。"
+      "residue": "兼爱与深爱的情感与存在性联结纯属 规范立向（向〔生〕）。"
     },
     {
       "char": "亲",
@@ -8128,7 +8099,7 @@
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
-      "residue": "“慎独”之内在良知含 Stratum-3 自我检视。"
+      "residue": "“慎独”之内在良知含 规范立向（向〔生〕）自我检视。"
     },
     {
       "char": "定",
@@ -8962,7 +8933,7 @@
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
-      "residue": "紧急救援之道德紧迫感属 Stratum-3。"
+      "residue": "紧急救援之道德紧迫感属 规范立向（向〔生〕）。"
     },
     {
       "char": "举",
@@ -9959,7 +9930,7 @@
       ],
       "mechanism_hooks": [],
       "homograph_note": "既有 DAG 中「私」表积极技术含义“未公开独立私钥挑战”（private challenge）；此处显式区分病理「偏私自利」。",
-      "residue": "公私之辨的道德褒贬属 Stratum-3。"
+      "residue": "公私之辨的道德褒贬属 规范立向（向〔生〕）。"
     },
     {
       "char": "诈",
@@ -10770,7 +10741,7 @@
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
-      "residue": "“慈航普渡”之大悲誓愿在 Stratum-3。"
+      "residue": "“慈航普渡”之大悲誓愿在 规范立向（向〔生〕）。"
     },
     {
       "char": "宁",
