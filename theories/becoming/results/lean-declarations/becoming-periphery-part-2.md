@@ -11,86 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 2 of 5
 
-<a id="module-b58d07fbf781"></a>
-
-<details>
-<summary>HarmAwareCondensationWitnesses.lean — 27 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean`
-
-Imports: `OpenConcern.HarmAwareCondensationTheory`, `OpenConcern.HarmAwareCondensationW3`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [OpenConcern.HarmAwareCondensation.w3MicroRichStage_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L48) | 48 |
-| [OpenConcern.HarmAwareCondensation.w3NextScaleStage_kernel_of_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L146) | 146 |
-| [OpenConcern.HarmAwareCondensation.w3_micro_to_nextScale_concern_chain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L300) | 300 |
-| [OpenConcern.HarmAwareCondensation.careField_concern_handoff_admits_vulnerable_and_rejects_predator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L414) | 414 |
-| [OpenConcern.HarmAwareCondensation.w3_closed_paths_return](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L503) | 503 |
-| [OpenConcern.HarmAwareCondensation.w3_unique_successor_harm_profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L513) | 513 |
-| [OpenConcern.HarmAwareCondensation.hoareBetter_of_unanimous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L541) | 541 |
-| [OpenConcern.HarmAwareCondensation.HoareBetter.trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L549) | 549 |
-| [OpenConcern.HarmAwareCondensation.outcome_lifts_agree_on_singletons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L558) | 558 |
-| [OpenConcern.HarmAwareCondensation.mixed_high_separates_outcome_lifts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L575) | 575 |
-
-Definitions and types:
-
-- `def` [OpenConcern.HarmAwareCondensation.w3MicroRichStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L19) (L19)
-- `def` [OpenConcern.HarmAwareCondensation.w3MicroRichStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L25) (L25)
-- `def` [OpenConcern.HarmAwareCondensation.w3NextScaleAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L69) (L69)
-- `def` [OpenConcern.HarmAwareCondensation.w3NextScaleStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L73) (L73)
-- `def` [OpenConcern.HarmAwareCondensation.w3NextScaleStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L89) (L89)
-- `def` [OpenConcern.HarmAwareCondensation.w3NextScaleStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L137) (L137)
-- `def` [OpenConcern.HarmAwareCondensation.w3NextScaleEntities](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L140) (L140)
-- `def` [OpenConcern.HarmAwareCondensation.w2Entities](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L143) (L143)
-- `def` [OpenConcern.HarmAwareCondensation.w3MacroToNextRefining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L177) (L177)
-- `def` [OpenConcern.HarmAwareCondensation.w3RichToMacroHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L200) (L200)
-- `def` [OpenConcern.HarmAwareCondensation.w3MacroToNextHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L243) (L243)
-- `def` [OpenConcern.HarmAwareCondensation.w3MicroToNextScaleChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L279) (L279)
-- `def` [OpenConcern.HarmAwareCondensation.w3NextOpenProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L289) (L289)
-- `def` [OpenConcern.HarmAwareCondensation.careFieldSoloStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L344) (L344)
-- `def` [OpenConcern.HarmAwareCondensation.careFieldCoalitionStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L372) (L372)
-- `def` [OpenConcern.HarmAwareCondensation.careFieldOpenProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L400) (L400)
-- `def` [OpenConcern.HarmAwareCondensation.HoareBetter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L537) (L537)
-
-</details>
-
-<a id="module-24b6dea69558"></a>
-
-<details>
-<summary>MeasuredHandoffs.lean — 15 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean) · [Theory](../../KERNEL.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean`
-
-Imports: `OpenConcern.Core`, `Mathlib.Analysis.ODE.DiscreteGronwall`, `Mathlib.Data.Real.Basic`, `Mathlib.Algebra.BigOperators.Field`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [OpenConcern.MeasuredHandoffs.MeasuredReserveHandoff.floor_and_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L49) | 49 |
-| [OpenConcern.MeasuredHandoffs.verified_inflow_allows_reserve_growth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L123) | 123 |
-| [OpenConcern.MeasuredHandoffs.SlackConcernPullback.shared_inflow_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L157) | 157 |
-| [OpenConcern.MeasuredHandoffs.reserve_inflation_rejected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L169) | 169 |
-| [OpenConcern.MeasuredHandoffs.measured_error_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L181) | 181 |
-| [OpenConcern.MeasuredHandoffs.measured_error_tube_attained](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L188) | 188 |
-| [OpenConcern.MeasuredHandoffs.measured_handoff_product_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L203) | 203 |
-| [OpenConcern.MeasuredHandoffs.measured_handoff_invariant_radius](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L214) | 214 |
-
-Definitions and types:
-
-- `structure` [OpenConcern.MeasuredHandoffs.MeasuredReserveHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L41) (L41)
-- `structure` [OpenConcern.MeasuredHandoffs.SlackConcernPullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L58) (L58)
-- `def` [OpenConcern.MeasuredHandoffs.SlackConcernPullback.toExact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L75) (L75)
-- `def` [OpenConcern.MeasuredHandoffs.slackConcernPullback_zero_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L94) (L94)
-- `def` [OpenConcern.MeasuredHandoffs.replenishedConcernStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L128) (L128)
-- `def` [OpenConcern.MeasuredHandoffs.replenishedConcernPullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L135) (L135)
-- `def` [OpenConcern.MeasuredHandoffs.reserveErrorBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L175) (L175)
-
-</details>
-
 <a id="module-b773f0365e49"></a>
 
 <details>
@@ -1534,6 +1454,246 @@ Definitions and types:
 - `def` [ConstructiveSynthesis.WaldChernoff.oneStepProbeTest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean#L222) (L222)
 - `def` [ConstructiveSynthesis.WaldChernoff.calibratedProbeChannel0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean#L384) (L384)
 - `def` [ConstructiveSynthesis.WaldChernoff.calibratedProbeChannel1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean#L390) (L390)
+
+</details>
+
+<a id="module-b3387d9b530a"></a>
+
+<details>
+<summary>CryptoClosure.lean — 16 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean`
+
+Imports: `CryptoClosure.CommitmentAndAntiRewrite`, `CryptoClosure.ZeroKnowledgeAndThreshold`, `CryptoClosure.ComputationalIndistinguishability`, `CryptoClosure.ThresholdAndAPSBridge`, `Becoming.Kernel.Modal`, `Becoming.EvaluativeIndependence`, `Becoming.FinitePrefixFirewall`, `Mathlib.Algebra.Field.ZMod`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CryptoClosure.auditPrefix_delayedBreachTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L62) | 62 |
+| [CryptoClosure.finite_crypto_audit_prefix_cannot_certify_eternal_security](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L73) | 73 |
+| [CryptoClosure.sound_crypto_prefix_monitor_passes_delayed_breach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L91) | 91 |
+| [CryptoClosure.cryptoVerifiedSpec_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L119) | 119 |
+| [CryptoClosure.crypto_verifiability_paramIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L132) | 132 |
+| [CryptoClosure.crypto_verifiability_not_entails_normative_worth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L140) | 140 |
+| [CryptoClosure.crypto_verifiability_not_entails_normative_worth_dep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L150) | 150 |
+| [CryptoClosure.crypto_verifiability_firewall_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L162) | 162 |
+| [CryptoClosure.zmod5Points_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L179) | 179 |
+| [CryptoClosure.zmod5Points_nonzero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L183) | 183 |
+| [CryptoClosure.crypto_closure_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L205) | 205 |
+
+Definitions and types:
+
+- `def` [CryptoClosure.auditPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L55) (L55)
+- `def` [CryptoClosure.delayedBreachTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L59) (L59)
+- `def` [CryptoClosure.CryptoVerifiedSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L109) (L109)
+- `abbrev` [CryptoClosure.zmod5Field](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L172) (L172)
+- `def` [CryptoClosure.zmod5Points](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L176) (L176)
+
+</details>
+
+<a id="module-4bf9b9bfbcba"></a>
+
+<details>
+<summary>CommitmentAndAntiRewrite.lean — 28 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.SeamLoop`, `Becoming.PerformativeRecognition`, `Becoming.FinitePrefixFirewall`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CryptoClosure.PerfectBinding.commit_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L57) | 57 |
+| [CryptoClosure.perfectHiding_refutes_closed_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L65) | 65 |
+| [CryptoClosure.perfect_hiding_and_binding_incompatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L84) | 84 |
+| [CryptoClosure.xor_involutive_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L105) | 105 |
+| [CryptoClosure.bindingOnlyCommit_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L109) | 109 |
+| [CryptoClosure.xorHidingCommit_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L121) | 121 |
+| [CryptoClosure.binding_blocks_retroactive_rewrite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L136) | 136 |
+| [CryptoClosure.committed_prefix_preserves_monitor_refutation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L148) | 148 |
+| [CryptoClosure.natEqBool_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L162) | 162 |
+| [CryptoClosure.eq_of_natEqBool_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L166) | 166 |
+| [CryptoClosure.listNatEq_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L177) | 177 |
+| [CryptoClosure.eq_of_listNatEq_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L184) | 184 |
+| [CryptoClosure.listNatEq_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L198) | 198 |
+| [CryptoClosure.listNatBindingCommit_perfectBinding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L207) | 207 |
+| [CryptoClosure.sharedFacadePlant_committed_audit_saves_vs_equivocation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L225) | 225 |
+| [CryptoClosure.committed_initial_obs_blocks_retroactive_coarsening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L251) | 251 |
+| [CryptoClosure.hiding_challenge_enforces_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L283) | 283 |
+| [CryptoClosure.binding_response_prevents_adaptive_gaming](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L317) | 317 |
+| [CryptoClosure.non_hiding_challenge_enables_frontrunning](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L341) | 341 |
+
+Definitions and types:
+
+- `structure` [CryptoClosure.CommitScheme](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L42) (L42)
+- `def` [CryptoClosure.PerfectBinding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L48) (L48)
+- `def` [CryptoClosure.PerfectHiding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L53) (L53)
+- `def` [CryptoClosure.bindingOnlyCommit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L94) (L94)
+- `def` [CryptoClosure.xorHidingCommit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L100) (L100)
+- `def` [CryptoClosure.natEqBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L158) (L158)
+- `def` [CryptoClosure.listNatEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L173) (L173)
+- `def` [CryptoClosure.listNatBindingCommit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L202) (L202)
+- `def` [CryptoClosure.equivocableLogCommit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L213) (L213)
+
+</details>
+
+<a id="module-375be5e6a744"></a>
+
+<details>
+<summary>ComputationalIndistinguishability.lean — 39 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean`
+
+Imports: `ObservationalFidelity`, `OperationalSpace.Base`, `ObservationalChannels.ClassicalL2`, `Becoming.Kernel.Modal`, `CryptoClosure.CommitmentAndAntiRewrite`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CryptoClosure.distAdv_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L67) | 67 |
+| [CryptoClosure.distAdv_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L71) | 71 |
+| [CryptoClosure.distAdv_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L75) | 75 |
+| [CryptoClosure.distAdv_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L80) | 80 |
+| [CryptoClosure.compIndist_anti_class](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L86) | 86 |
+| [CryptoClosure.compIndist_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L92) | 92 |
+| [CryptoClosure.acceptProb_pushforward](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L99) | 99 |
+| [CryptoClosure.compIndist_postprocess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L128) | 128 |
+| [CryptoClosure.accept_diff_add_reject_diff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L142) | 142 |
+| [CryptoClosure.distAdv_le_tvDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L157) | 157 |
+| [CryptoClosure.distAdv_le_baseDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L195) | 195 |
+| [CryptoClosure.distAdv_optimalDistinguisher_eq_tvDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L211) | 211 |
+| [CryptoClosure.unbounded_compIndist_iff_tvDist_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L255) | 255 |
+| [CryptoClosure.flipBit_involutive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L284) | 284 |
+| [CryptoClosure.flipBit_other](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L291) | 291 |
+| [CryptoClosure.foldl_xor_init](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L295) | 295 |
+| [CryptoClosure.foldl_xor_eq_of_not_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L304) | 304 |
+| [CryptoClosure.foldl_xor_flip_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L316) | 316 |
+| [CryptoClosure.bitParity_flipBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L338) | 338 |
+| [CryptoClosure.card_parity_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L350) | 350 |
+| [CryptoClosure.tvDist_parityDist_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L401) | 401 |
+| [CryptoClosure.parity_steganography_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L425) | 425 |
+| [CryptoClosure.bitParity_parityBoundedCommit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L506) | 506 |
+| [CryptoClosure.parityBoundedCommit_perfectBinding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L528) | 528 |
+| [CryptoClosure.commitDist_parityBoundedCommit_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L538) | 538 |
+| [CryptoClosure.bounded_hiding_and_perfect_binding_coexist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L604) | 604 |
+
+Definitions and types:
+
+- `def` [CryptoClosure.acceptProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L52) (L52)
+- `def` [CryptoClosure.distAdv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L57) (L57)
+- `def` [CryptoClosure.CompIndist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L63) (L63)
+- `def` [CryptoClosure.optimalDistinguisher](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L205) (L205)
+- `def` [CryptoClosure.DependsOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L268) (L268)
+- `def` [CryptoClosure.QueryBounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L273) (L273)
+- `def` [CryptoClosure.bitParity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L277) (L277)
+- `def` [CryptoClosure.flipBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L281) (L281)
+- `def` [CryptoClosure.parityDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L389) (L389)
+- `def` [CryptoClosure.unifDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L479) (L479)
+- `def` [CryptoClosure.commitDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L488) (L488)
+- `def` [CryptoClosure.CompHiding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L494) (L494)
+- `def` [CryptoClosure.parityBoundedCommit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L500) (L500)
+
+</details>
+
+<a id="module-612a61cd6c1e"></a>
+
+<details>
+<summary>ThresholdAndAPSBridge.lean — 21 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean`
+
+Imports: `ObservationalFidelity`, `ConstructiveSynthesis.APSSelfGeneration`, `ConstructiveSynthesis.WaldChernoffDetection`, `CryptoClosure.ZeroKnowledgeAndThreshold`, `CryptoClosure.ComputationalIndistinguishability`, `Mathlib.LinearAlgebra.Lagrange`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CryptoClosure.pushforward_unifDist_eq_of_bij](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L53) | 53 |
+| [CryptoClosure.zk_bijective_sim_tv_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L77) | 77 |
+| [CryptoClosure.paritySigmaZK_tv_zero_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L96) | 96 |
+| [CryptoClosure.shamirPoly_eval_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L124) | 124 |
+| [CryptoClosure.shamirPoly_coeff_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L130) | 130 |
+| [CryptoClosure.shamirPoly_coeff_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L136) | 136 |
+| [CryptoClosure.shamirPoly_degree_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L169) | 169 |
+| [CryptoClosure.shamir_lagrange_reconstruct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L185) | 185 |
+| [CryptoClosure.shamirShiftPoly_eval_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L205) | 205 |
+| [CryptoClosure.shamirShiftPoly_eval_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L211) | 211 |
+| [CryptoClosure.shamirShiftPoly_natDegree_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L221) | 221 |
+| [CryptoClosure.shamirPoly_add_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L240) | 240 |
+| [CryptoClosure.shamir_lt_t_privacy_tv_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L272) | 272 |
+| [CryptoClosure.threshold_witness_preserves_aps_self_generation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L311) | 311 |
+| [CryptoClosure.threshold_collusion_destroys_aps_cooperation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L338) | 338 |
+| [CryptoClosure.pushforward_parityDist_eq_of_bounded_obs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L359) | 359 |
+| [CryptoClosure.budget_blind_projection_wald_chernoff_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L395) | 395 |
+
+Definitions and types:
+
+- `def` [CryptoClosure.shamirPoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L115) (L115)
+- `def` [CryptoClosure.shamirShare](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L120) (L120)
+- `def` [CryptoClosure.shamirShiftPoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L201) (L201)
+- `def` [CryptoClosure.coalitionShareDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L263) (L263)
+
+</details>
+
+<a id="module-7f2fdf46c648"></a>
+
+<details>
+<summary>ZeroKnowledgeAndThreshold.lean — 41 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `Becoming.PerformativeRecognition`, `Becoming.EndogenousDetectionRace`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CryptoClosure.special_soundness_catches_false_statement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L95) | 95 |
+| [CryptoClosure.special_soundness_binary_challenge_catch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L107) | 107 |
+| [CryptoClosure.bijective_sim_witness_hiding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L126) | 126 |
+| [CryptoClosure.diagXor_xor_and](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L179) | 179 |
+| [CryptoClosure.paritySigmaZK_complete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L186) | 186 |
+| [CryptoClosure.paritySigmaZK_special_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L196) | 196 |
+| [CryptoClosure.paritySigmaZK_bijective_sim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L213) | 213 |
+| [CryptoClosure.add4_swap_pairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L232) | 232 |
+| [CryptoClosure.add4_swap_halves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L236) | 236 |
+| [CryptoClosure.add4_reverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L240) | 240 |
+| [CryptoClosure.maskCount_shift_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L245) | 245 |
+| [CryptoClosure.maskCount_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L257) | 257 |
+| [CryptoClosure.paritySigmaZK_witness_summary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L267) | 267 |
+| [CryptoClosure.reveal_witness_breaks_zk_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L304) | 304 |
+| [CryptoClosure.predictable_challenge_forges_false_statement_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L316) | 316 |
+| [CryptoClosure.coalition_below_threshold_blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L352) | 352 |
+| [CryptoClosure.no_single_guardian_of_threshold_ge_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L371) | 371 |
+| [CryptoClosure.threshold_collusion_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L383) | 383 |
+| [CryptoClosure.fin2_distinct_len_ge_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L398) | 398 |
+| [CryptoClosure.xorTwoThreshold_reconstruct_and_private](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L439) | 439 |
+| [CryptoClosure.shamir23_pair_nat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L514) | 514 |
+| [CryptoClosure.shamir23_pair_correct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L533) | 533 |
+| [CryptoClosure.shamir23_shift_nat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L543) | 543 |
+| [CryptoClosure.shamir23Shift_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L581) | 581 |
+| [CryptoClosure.shamir23Mod5_reconstruct_and_private](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L590) | 590 |
+
+Definitions and types:
+
+- `structure` [CryptoClosure.SigmaZK](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L49) (L49)
+- `def` [CryptoClosure.SigmaZK.honestTrans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L58) (L58)
+- `def` [CryptoClosure.ZKComplete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L65) (L65)
+- `def` [CryptoClosure.ZKSpecialSound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L72) (L72)
+- `def` [CryptoClosure.ZKBijectiveSim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L83) (L83)
+- `def` [CryptoClosure.diagXor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L164) (L164)
+- `def` [CryptoClosure.paritySigmaZK](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L168) (L168)
+- `def` [CryptoClosure.maskCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L228) (L228)
+- `structure` [CryptoClosure.ThresholdScheme](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L325) (L325)
+- `def` [CryptoClosure.ThresholdReconstruct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L330) (L330)
+- `def` [CryptoClosure.ThresholdPrivate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L340) (L340)
+- `def` [CryptoClosure.xorTwoThreshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L394) (L394)
+- `def` [CryptoClosure.shamir23Mod5](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L491) (L491)
+- `def` [CryptoClosure.invMod5](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L495) (L495)
+- `def` [CryptoClosure.shamir23ReconstructPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L505) (L505)
+- `def` [CryptoClosure.shamir23Shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L538) (L538)
 
 </details>
 
@@ -4177,6 +4337,127 @@ Definitions and types:
 - `def` [DaoliUCIC.AczelBoundedUniverses.sort3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L658) (L658)
 - `def` [DaoliUCIC.AczelBoundedUniverses.SortDenotation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L669) (L669)
 - `def` [DaoliUCIC.BoundedExamples.standardInstances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L700) (L700)
+
+</details>
+
+<a id="module-668115ecbd92"></a>
+
+<details>
+<summary>NonInterference.lean — 102 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean`
+
+Imports: `DaoliUCIC.LevelAlgebra`, `DaoliUCIC.TaintLattice`, `DaoliUCIC.Syntax`, `DaoliUCIC.Typing`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [DaoliUCIC.taintBound_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L53) | 53 |
+| [DaoliUCIC.syntacticTaintsBounded_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L57) | 57 |
+| [DaoliUCIC.joinEffects_le_member](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L70) | 70 |
+| [DaoliUCIC.joinEffects_nonU](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L85) | 85 |
+| [DaoliUCIC.joinEffects_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L97) | 97 |
+| [DaoliUCIC.checkEffect_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L111) | 111 |
+| [DaoliUCIC.hasType_nonU](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L117) | 117 |
+| [DaoliUCIC.hasType_syntactic_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L132) | 132 |
+| [DaoliUCIC.hasType_syntactic_taints_bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L165) | 165 |
+| [DaoliUCIC.bounded_const_lookup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L184) | 184 |
+| [DaoliUCIC.typed_const_lookup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L193) | 193 |
+| [DaoliUCIC.hasType_transport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L200) | 200 |
+| [DaoliUCIC.defEq_transport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L307) | 307 |
+| [DaoliUCIC.nonInterference_typing_and_defEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L408) | 408 |
+| [DaoliUCIC.option_bind_some](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L416) | 416 |
+| [DaoliUCIC.scanCore_syntactic_taints_bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L422) | 422 |
+| [DaoliUCIC.scanTerm_syntactic_taints_bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L461) | 461 |
+| [DaoliUCIC.syntactic_mkApps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L469) | 469 |
+| [DaoliUCIC.mem_append_right_ni](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L482) | 482 |
+| [DaoliUCIC.step_nonInterference](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L488) | 488 |
+| [DaoliUCIC.reduces_nonInterference](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L516) | 516 |
+| [DaoliUCIC.step_lookup_transport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L525) | 525 |
+| [DaoliUCIC.reduces_lookup_transport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L547) | 547 |
+| [DaoliUCIC.metadata_change_nonInterference](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L556) | 556 |
+| [DaoliUCIC.s1_indep_of_s2_s3_offers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L572) | 572 |
+| [DaoliUCIC.paramIndep_firewall2_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L583) | 583 |
+| [DaoliUCIC.mem_append_left_ni](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L589) | 589 |
+| [DaoliUCIC.annotationProperty_of_members](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L595) | 595 |
+| [DaoliUCIC.annotationProperty_rename](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L612) | 612 |
+| [DaoliUCIC.annotationProperty_bind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L621) | 621 |
+| [DaoliUCIC.annotationProperty_subst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L640) | 640 |
+| [DaoliUCIC.substEffect_valid_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L647) | 647 |
+| [DaoliUCIC.mapOption_subst_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L656) | 656 |
+| [DaoliUCIC.instCore_effects_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L672) | 672 |
+| [DaoliUCIC.instantiated_type_effects_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L709) | 709 |
+| [DaoliUCIC.ctxValid_cons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L718) | 718 |
+| [DaoliUCIC.ctx_lookup_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L725) | 725 |
+| [DaoliUCIC.hasType_full_validity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L736) | 736 |
+| [DaoliUCIC.hasType_valid_eff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L808) | 808 |
+| [DaoliUCIC.defEq_nonU](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L813) | 813 |
+| [DaoliUCIC.defEq_valid_eff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L830) | 830 |
+| [DaoliUCIC.erasureTyping_hasType](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L993) | 993 |
+| [DaoliUCIC.erasureResult_exists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1004) | 1004 |
+| [DaoliUCIC.eraseInfer_complete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1010) | 1010 |
+| [DaoliUCIC.eraseWithTaint_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1112) | 1112 |
+| [DaoliUCIC.taint_preserved_across_erasure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1128) | 1128 |
+| [DaoliUCIC.clean_s1_preserved_across_erasure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1137) | 1137 |
+| [DaoliUCIC.NonInterferenceWitnesses.polySchema](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1151) | 1151 |
+| [DaoliUCIC.NonInterferenceWitnesses.polyEnv_wf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1171) | 1171 |
+| [DaoliUCIC.NonInterferenceWitnesses.poly_clean_typed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1180) | 1180 |
+| [DaoliUCIC.NonInterferenceWitnesses.raw_agreement_allows_poly_removal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1186) | 1186 |
+| [DaoliUCIC.NonInterferenceWitnesses.missing_poly_untypable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1195) | 1195 |
+| [DaoliUCIC.NonInterferenceWitnesses.raw_agreement_counterexample](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1202) | 1202 |
+| [DaoliUCIC.NonInterferenceWitnesses.raw_agreement_master_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1212) | 1212 |
+| [DaoliUCIC.NonInterferenceWitnesses.taintedEnv_wf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1226) | 1226 |
+| [DaoliUCIC.NonInterferenceWitnesses.tainted_const_supported](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1239) | 1239 |
+| [DaoliUCIC.NonInterferenceWitnesses.deadLet_supported](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1246) | 1246 |
+| [DaoliUCIC.NonInterferenceWitnesses.dead_let_taint_caught](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1250) | 1250 |
+| [DaoliUCIC.NonInterferenceWitnesses.capturingLambda_supported](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1259) | 1259 |
+| [DaoliUCIC.NonInterferenceWitnesses.closure_capture_taint_caught](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1264) | 1264 |
+| [DaoliUCIC.NonInterferenceWitnesses.ignoresProof_supported](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1282) | 1282 |
+| [DaoliUCIC.NonInterferenceWitnesses.proofApplication_supported](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1287) | 1287 |
+| [DaoliUCIC.NonInterferenceWitnesses.erased_prop_argument_taint_caught](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1293) | 1293 |
+| [DaoliUCIC.NonInterferenceWitnesses.u_in_binder_type_untypable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1306) | 1306 |
+| [DaoliUCIC.NonInterferenceWitnesses.u_in_binder_type_erasure_rejected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1311) | 1311 |
+| [DaoliUCIC.NonInterferenceWitnesses.u_in_binder_type_scan_rejected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1314) | 1314 |
+| [DaoliUCIC.NonInterferenceWitnesses.cleanIdentity_supported](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1319) | 1319 |
+| [DaoliUCIC.NonInterferenceWitnesses.clean_identity_not_overtainted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1323) | 1323 |
+
+Definitions and types:
+
+- `def` [DaoliUCIC.AnnotationProperty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L15) (L15)
+- `def` [DaoliUCIC.TermEffectsValid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L22) (L22)
+- `def` [DaoliUCIC.CtxValid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L26) (L26)
+- `def` [DaoliUCIC.TaintBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L29) (L29)
+- `def` [DaoliUCIC.SyntacticTaintsBounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L34) (L34)
+- `def` [DaoliUCIC.CtxBounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L48) (L48)
+- `def` [DaoliUCIC.EnvAgreeBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L173) (L173)
+- `def` [DaoliUCIC.EnvEquivBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L176) (L176)
+- `def` [DaoliUCIC.EnvAgreeBaseBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L181) (L181)
+- `def` [DaoliUCIC.S1Provable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L580) (L580)
+- `inductive` [DaoliUCIC.AnfAtom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L848) (L848)
+- `inductive` [DaoliUCIC.AnfCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L854) (L854)
+- `def` [DaoliUCIC.AnfCode.bind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L859) (L859)
+- `structure` [DaoliUCIC.AnfTerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L865) (L865)
+- `structure` [DaoliUCIC.ErasureResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L871) (L871)
+- `def` [DaoliUCIC.extendAnf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L876) (L876)
+- `def` [DaoliUCIC.erasureSortLevel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L882) (L882)
+- `def` [DaoliUCIC.eraseInfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L896) (L896)
+- `def` [DaoliUCIC.eraseWithTaint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L952) (L952)
+- `inductive` [DaoliUCIC.ErasureTyping](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L960) (L960)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.emptyEnv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1146) (L1146)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.polyDecl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1147) (L1147)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.polyEnv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1149) (L1149)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.taintedDecl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1223) (L1223)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.taintedEnv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1224) (L1224)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.deadLet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1244) (L1244)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.captureCtx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1256) (L1256)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.capturingLambda](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1257) (L1257)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.proofCtx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1277) (L1277)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.ignoresProof](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1278) (L1278)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.proofApplication](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1279) (L1279)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.proofApplicationEff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1280) (L1280)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.uBinderType](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1303) (L1303)
+- `def` [DaoliUCIC.NonInterferenceWitnesses.cleanIdentity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean#L1317) (L1317)
 
 </details>
 

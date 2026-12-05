@@ -5433,6 +5433,16 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/verification.json"
       ]
     },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/README.md": {
+      "title": "Cryptography Minimal Necessary Closure (`CryptoClosure` — Row `FPC3`)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean"
+      ]
+    },
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/DYNAMIC-SYMMETRY.md": {
       "title": "Symmetry does not select between static and toggle dynamics",
       "local_links": [
@@ -5907,6 +5917,15 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/LearnedInterface.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/OperatorBoundary.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json"
+      ]
+    },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/README.md": {
+      "title": "`ScopeOrderFormation` — Endogenous Self-Boundary, Scope & Order Formation (`FPC7`)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/EndogenousOrder.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/WideningAndFirewall.lean"
       ]
     },
     "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/CHAOS-LEAN-NOTES.md": {

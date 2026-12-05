@@ -667,6 +667,237 @@ Definitions and types:
 
 </details>
 
+<a id="module-9b0d68cfd9c9"></a>
+
+<details>
+<summary>CatClosure.lean — 2 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure.lean`
+
+Imports: `CatClosure.Fibration`, `CatClosure.SheafGluing`, `CatClosure.PassThroughLens`, `CatClosure.Bridges`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CatClosure.catClosure_firewall2_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure.lean#L49) | 49 |
+| [CatClosure.catClosure_master_closure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure.lean#L69) | 69 |
+
+</details>
+
+<a id="module-d44a7dcd2caa"></a>
+
+<details>
+<summary>Bridges.lean — 41 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean`
+
+Imports: `CatClosure.Fibration`, `CatClosure.SheafGluing`, `CatClosure.PassThroughLens`, `Becoming.Context`, `Becoming.Gluing`, `Becoming.LinearGluing`, `Becoming.OplaxHistory`, `Becoming.SeamLoop`, `Becoming.OpenComposition`, `Becoming.PassThroughDiscovery`, `OpenOntology.Core`, `OpenConcern.Core`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CatClosure.Bridges.modal_exactSummary_via_fibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L68) | 68 |
+| [CatClosure.Bridges.refiningExtension_comp_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L93) | 93 |
+| [CatClosure.Bridges.openOntology_exactSummary_via_fibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L104) | 104 |
+| [CatClosure.Bridges.openOntology_sealing_wall_via_fibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L111) | 111 |
+| [CatClosure.Bridges.anchorPullback_comp_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L152) | 152 |
+| [CatClosure.Bridges.openOntology_handoff_sandwich_via_fibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L164) | 164 |
+| [CatClosure.Bridges.concernPullback_comp_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L206) | 206 |
+| [CatClosure.Bridges.openConcern_handoff_sandwich_via_fibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L220) | 220 |
+| [CatClosure.Bridges.oplax_fiberSplit_via_fibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L263) | 263 |
+| [CatClosure.Bridges.c2_coupled_alignment_via_fibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L274) | 274 |
+| [CatClosure.Bridges.contextual_not_glues_via_obstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L303) | 303 |
+| [CatClosure.Bridges.specker_presheaf_via_sheaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L324) | 324 |
+| [CatClosure.Bridges.linearContradicts_gives_obstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L352) | 352 |
+| [CatClosure.Bridges.parity_contradicts_via_sheaf_pullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L375) | 375 |
+| [CatClosure.Bridges.parity_noGlobal_iff_contradicts_via_sheaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L384) | 384 |
+| [CatClosure.Bridges.merminPeres_square_obstructed_via_sheaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L393) | 393 |
+| [CatClosure.Bridges.seamLoop_passThrough_vs_severed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L427) | 427 |
+| [CatClosure.Bridges.openComponent_compose_lens_backedge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L482) | 482 |
+| [CatClosure.Bridges.openComponent_hide_lens_backedge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L497) | 497 |
+| [CatClosure.Bridges.openComponent_silent_alarm_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L512) | 512 |
+| [CatClosure.Bridges.applyStack_eq_lensStack_fwd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L538) | 538 |
+| [CatClosure.Bridges.passThrough_bottleneck_via_lens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L546) | 546 |
+| [CatClosure.Bridges.handoff_erasure_via_lens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L587) | 587 |
+
+Definitions and types:
+
+- `def` [CatClosure.Bridges.indexedContextOfModal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L59) (L59)
+- `def` [CatClosure.Bridges.indexedContextOfOntologyStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L75) (L75)
+- `def` [CatClosure.Bridges.contextPullbackOfRefiningExtension](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L83) (L83)
+- `def` [CatClosure.Bridges.obligationOfOntologyStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L130) (L130)
+- `def` [CatClosure.Bridges.obligationPullbackOfAnchor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L140) (L140)
+- `def` [CatClosure.Bridges.obligationOfConcernStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L184) (L184)
+- `def` [CatClosure.Bridges.obligationPullbackOfConcern](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L194) (L194)
+- `def` [CatClosure.Bridges.indexedContextOfFiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L253) (L253)
+- `def` [CatClosure.Bridges.presheafOfLocalSupport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L293) (L293)
+- `def` [CatClosure.Bridges.speckerPresheaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L314) (L314)
+- `def` [CatClosure.Bridges.speckerHome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L318) (L318)
+- `def` [CatClosure.Bridges.presheafOfLinearSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L346) (L346)
+- `def` [CatClosure.Bridges.presheafOfParitySystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L362) (L362)
+- `def` [CatClosure.Bridges.parityToLinearPresheafHom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L368) (L368)
+- `def` [CatClosure.Bridges.seamPlantLens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L414) (L414)
+- `def` [CatClosure.Bridges.openComponentAlarmLens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L474) (L474)
+- `def` [CatClosure.Bridges.layerToLens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L531) (L531)
+- `def` [CatClosure.Bridges.erasedHandoffLens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L576) (L576)
+
+</details>
+
+<a id="module-71633a354c19"></a>
+
+<details>
+<summary>Fibration.lean — 36 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean`
+
+Imports: `Becoming.Kernel.Modal`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CatClosure.Fibration.IndexedContext.isExact_iff_fibers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L69) | 69 |
+| [CatClosure.Fibration.IndexedContext.isExact_iff_closed_fibers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L74) | 74 |
+| [CatClosure.Fibration.IndexedContext.split_refutes_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L79) | 79 |
+| [CatClosure.Fibration.pullback_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L98) | 98 |
+| [CatClosure.Fibration.ContextPullback.comp_id_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L138) | 138 |
+| [CatClosure.Fibration.ContextPullback.comp_id_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L144) | 144 |
+| [CatClosure.Fibration.ContextPullback.comp_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L150) | 150 |
+| [CatClosure.Fibration.ContextPullback.preserves_exactSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L161) | 161 |
+| [CatClosure.Fibration.ContextPullback.sealing_propagates_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L179) | 179 |
+| [CatClosure.Fibration.FiberOperator.pullback_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L235) | 235 |
+| [CatClosure.Fibration.postprocess_cannot_heal_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L243) | 243 |
+| [CatClosure.Fibration.ObligationPullback.sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L310) | 310 |
+| [CatClosure.Fibration.ObligationPullback.sandwich_with_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L329) | 329 |
+| [CatClosure.Fibration.unanchored_pullback_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L369) | 369 |
+| [CatClosure.Fibration.fibration_paramIndep_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L382) | 382 |
+
+Definitions and types:
+
+- `structure` [CatClosure.Fibration.IndexedContext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L47) (L47)
+- `def` [CatClosure.Fibration.IndexedContext.FiberEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L55) (L55)
+- `def` [CatClosure.Fibration.IndexedContext.HasFiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L59) (L59)
+- `def` [CatClosure.Fibration.IndexedContext.IsExact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L63) (L63)
+- `def` [CatClosure.Fibration.reindexPred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L89) (L89)
+- `def` [CatClosure.Fibration.reindexRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L93) (L93)
+- `structure` [CatClosure.Fibration.ContextPullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L108) (L108)
+- `def` [CatClosure.Fibration.ContextPullback.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L116) (L116)
+- `def` [CatClosure.Fibration.ContextPullback.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L123) (L123)
+- `def` [CatClosure.Fibration.ContextPullback.PointwiseEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L133) (L133)
+- `def` [CatClosure.Fibration.ContextPullback.IsSealing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L172) (L172)
+- `structure` [CatClosure.Fibration.FiberOperator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L206) (L206)
+- `def` [CatClosure.Fibration.FiberOperator.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L212) (L212)
+- `def` [CatClosure.Fibration.FiberOperator.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L217) (L217)
+- `def` [CatClosure.Fibration.IndexedContext.postprocess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L224) (L224)
+- `structure` [CatClosure.Fibration.IndexedObligation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L262) (L262)
+- `structure` [CatClosure.Fibration.ObligationPullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L275) (L275)
+- `def` [CatClosure.Fibration.ObligationPullback.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L285) (L285)
+- `def` [CatClosure.Fibration.ObligationPullback.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L294) (L294)
+- `abbrev` [CatClosure.Fibration.baseFloorTwoObligation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L346) (L346)
+- `abbrev` [CatClosure.Fibration.loweredFloorZeroObligation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L356) (L356)
+
+</details>
+
+<a id="module-fdcdab6ee5ff"></a>
+
+<details>
+<summary>PassThroughLens.lean — 31 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean`
+
+Imports: `Becoming.Kernel.Modal`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CatClosure.PassThroughLens.CausalLens.comp_id_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L78) | 78 |
+| [CatClosure.PassThroughLens.CausalLens.comp_id_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L84) | 84 |
+| [CatClosure.PassThroughLens.CausalLens.comp_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L90) | 90 |
+| [CatClosure.PassThroughLens.CausalLens.tensor_comp_interchange](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L99) | 99 |
+| [CatClosure.PassThroughLens.composeLensStack_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L115) | 115 |
+| [CatClosure.PassThroughLens.id_admitsCorrection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L145) | 145 |
+| [CatClosure.PassThroughLens.comp_admitsCorrection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L152) | 152 |
+| [CatClosure.PassThroughLens.tensor_admitsCorrection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L166) | 166 |
+| [CatClosure.PassThroughLens.closeLoop_safe_of_admits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L182) | 182 |
+| [CatClosure.PassThroughLens.composeLensStack_admitsCorrection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L192) | 192 |
+| [CatClosure.PassThroughLens.bwd_severed_comp_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L212) | 212 |
+| [CatClosure.PassThroughLens.bwd_severed_comp_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L220) | 220 |
+| [CatClosure.PassThroughLens.bwd_severed_refutes_auditor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L230) | 230 |
+| [CatClosure.PassThroughLens.fwd_merge_propagates_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L247) | 247 |
+| [CatClosure.PassThroughLens.fwd_merge_propagates_stack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L256) | 256 |
+| [CatClosure.PassThroughLens.fwd_severed_refutes_auditor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L272) | 272 |
+| [CatClosure.PassThroughLens.copy_cannot_heal_merge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L305) | 305 |
+| [CatClosure.PassThroughLens.bypass_separates_conflict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L321) | 321 |
+| [CatClosure.PassThroughLens.lens_passThrough_vs_severed_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L342) | 342 |
+
+Definitions and types:
+
+- `structure` [CatClosure.PassThroughLens.CausalLens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L46) (L46)
+- `def` [CatClosure.PassThroughLens.CausalLens.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L52) (L52)
+- `def` [CatClosure.PassThroughLens.CausalLens.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L57) (L57)
+- `def` [CatClosure.PassThroughLens.CausalLens.tensor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L65) (L65)
+- `def` [CatClosure.PassThroughLens.CausalLens.PointwiseEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L73) (L73)
+- `def` [CatClosure.PassThroughLens.composeLensStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L110) (L110)
+- `def` [CatClosure.PassThroughLens.closeLoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L129) (L129)
+- `def` [CatClosure.PassThroughLens.AdmitsCorrection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L137) (L137)
+- `def` [CatClosure.PassThroughLens.BwdSevered](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L206) (L206)
+- `def` [CatClosure.PassThroughLens.FwdMerges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L241) (L241)
+- `def` [CatClosure.PassThroughLens.CausalLens.withCopy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L289) (L289)
+- `def` [CatClosure.PassThroughLens.CausalLens.withBypass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean#L296) (L296)
+
+</details>
+
+<a id="module-d7eaef68d2f5"></a>
+
+<details>
+<summary>SheafGluing.lean — 29 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean`
+
+Imports: `Becoming.Kernel.Modal`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CatClosure.SheafGluing.glueFamily_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L79) | 79 |
+| [CatClosure.SheafGluing.glues_iff_compatible_family](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L91) | 91 |
+| [CatClosure.SheafGluing.glued_section_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L100) | 100 |
+| [CatClosure.SheafGluing.PresheafHom.map_global](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L142) | 142 |
+| [CatClosure.SheafGluing.PresheafHom.pullback_noGlobal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L152) | 152 |
+| [CatClosure.SheafGluing.obstructionCert_iff_noGlobal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L164) | 164 |
+| [CatClosure.SheafGluing.obstruction_refutes_localFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L170) | 170 |
+| [CatClosure.SheafGluing.no_whole_of_obstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L184) | 184 |
+| [CatClosure.SheafGluing.triHome_covers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L231) | 231 |
+| [CatClosure.SheafGluing.even_triPresheaf_glues](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L240) | 240 |
+| [CatClosure.SheafGluing.odd_triPresheaf_locally_consistent_yet_obstructed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L251) | 251 |
+
+Definitions and types:
+
+- `structure` [CatClosure.SheafGluing.SectionPresheaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L37) (L37)
+- `def` [CatClosure.SheafGluing.SectionPresheaf.HasGlobalSection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L44) (L44)
+- `def` [CatClosure.SheafGluing.SectionPresheaf.NoGlobalSection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L49) (L49)
+- `def` [CatClosure.SheafGluing.SectionPresheaf.LocallyConsistent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L54) (L54)
+- `structure` [CatClosure.SheafGluing.LocalFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L60) (L60)
+- `def` [CatClosure.SheafGluing.global_to_localFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L67) (L67)
+- `def` [CatClosure.SheafGluing.glueFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L74) (L74)
+- `structure` [CatClosure.SheafGluing.PresheafHom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L114) (L114)
+- `def` [CatClosure.SheafGluing.PresheafHom.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L123) (L123)
+- `def` [CatClosure.SheafGluing.PresheafHom.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L130) (L130)
+- `def` [CatClosure.SheafGluing.ObstructionCert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L159) (L159)
+- `def` [CatClosure.SheafGluing.restrictWhole](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L177) (L177)
+- `abbrev` [CatClosure.SheafGluing.TriNode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L196) (L196)
+- `abbrev` [CatClosure.SheafGluing.TriEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L199) (L199)
+- `def` [CatClosure.SheafGluing.triFst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L202) (L202)
+- `def` [CatClosure.SheafGluing.triSnd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L208) (L208)
+- `def` [CatClosure.SheafGluing.triHome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L214) (L214)
+- `def` [CatClosure.SheafGluing.triPresheaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L221) (L221)
+
+</details>
+
 <a id="module-5d979104dad4"></a>
 
 <details>
@@ -3772,6 +4003,86 @@ Definitions and types:
 - `def` [OpenConcern.HarmAwareCondensation.w3HarmMacroStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L411) (L411)
 - `def` [OpenConcern.HarmAwareCondensation.w3CondensePair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L536) (L536)
 - `def` [OpenConcern.HarmAwareCondensation.w3MicroClosedProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L540) (L540)
+
+</details>
+
+<a id="module-b58d07fbf781"></a>
+
+<details>
+<summary>HarmAwareCondensationWitnesses.lean — 27 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean`
+
+Imports: `OpenConcern.HarmAwareCondensationTheory`, `OpenConcern.HarmAwareCondensationW3`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenConcern.HarmAwareCondensation.w3MicroRichStage_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L48) | 48 |
+| [OpenConcern.HarmAwareCondensation.w3NextScaleStage_kernel_of_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L146) | 146 |
+| [OpenConcern.HarmAwareCondensation.w3_micro_to_nextScale_concern_chain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L300) | 300 |
+| [OpenConcern.HarmAwareCondensation.careField_concern_handoff_admits_vulnerable_and_rejects_predator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L414) | 414 |
+| [OpenConcern.HarmAwareCondensation.w3_closed_paths_return](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L503) | 503 |
+| [OpenConcern.HarmAwareCondensation.w3_unique_successor_harm_profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L513) | 513 |
+| [OpenConcern.HarmAwareCondensation.hoareBetter_of_unanimous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L541) | 541 |
+| [OpenConcern.HarmAwareCondensation.HoareBetter.trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L549) | 549 |
+| [OpenConcern.HarmAwareCondensation.outcome_lifts_agree_on_singletons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L558) | 558 |
+| [OpenConcern.HarmAwareCondensation.mixed_high_separates_outcome_lifts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L575) | 575 |
+
+Definitions and types:
+
+- `def` [OpenConcern.HarmAwareCondensation.w3MicroRichStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L19) (L19)
+- `def` [OpenConcern.HarmAwareCondensation.w3MicroRichStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L25) (L25)
+- `def` [OpenConcern.HarmAwareCondensation.w3NextScaleAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L69) (L69)
+- `def` [OpenConcern.HarmAwareCondensation.w3NextScaleStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L73) (L73)
+- `def` [OpenConcern.HarmAwareCondensation.w3NextScaleStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L89) (L89)
+- `def` [OpenConcern.HarmAwareCondensation.w3NextScaleStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L137) (L137)
+- `def` [OpenConcern.HarmAwareCondensation.w3NextScaleEntities](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L140) (L140)
+- `def` [OpenConcern.HarmAwareCondensation.w2Entities](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L143) (L143)
+- `def` [OpenConcern.HarmAwareCondensation.w3MacroToNextRefining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L177) (L177)
+- `def` [OpenConcern.HarmAwareCondensation.w3RichToMacroHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L200) (L200)
+- `def` [OpenConcern.HarmAwareCondensation.w3MacroToNextHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L243) (L243)
+- `def` [OpenConcern.HarmAwareCondensation.w3MicroToNextScaleChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L279) (L279)
+- `def` [OpenConcern.HarmAwareCondensation.w3NextOpenProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L289) (L289)
+- `def` [OpenConcern.HarmAwareCondensation.careFieldSoloStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L344) (L344)
+- `def` [OpenConcern.HarmAwareCondensation.careFieldCoalitionStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L372) (L372)
+- `def` [OpenConcern.HarmAwareCondensation.careFieldOpenProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L400) (L400)
+- `def` [OpenConcern.HarmAwareCondensation.HoareBetter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L537) (L537)
+
+</details>
+
+<a id="module-24b6dea69558"></a>
+
+<details>
+<summary>MeasuredHandoffs.lean — 15 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean) · [Theory](../../KERNEL.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean`
+
+Imports: `OpenConcern.Core`, `Mathlib.Analysis.ODE.DiscreteGronwall`, `Mathlib.Data.Real.Basic`, `Mathlib.Algebra.BigOperators.Field`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenConcern.MeasuredHandoffs.MeasuredReserveHandoff.floor_and_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L49) | 49 |
+| [OpenConcern.MeasuredHandoffs.verified_inflow_allows_reserve_growth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L123) | 123 |
+| [OpenConcern.MeasuredHandoffs.SlackConcernPullback.shared_inflow_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L157) | 157 |
+| [OpenConcern.MeasuredHandoffs.reserve_inflation_rejected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L169) | 169 |
+| [OpenConcern.MeasuredHandoffs.measured_error_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L181) | 181 |
+| [OpenConcern.MeasuredHandoffs.measured_error_tube_attained](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L188) | 188 |
+| [OpenConcern.MeasuredHandoffs.measured_handoff_product_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L203) | 203 |
+| [OpenConcern.MeasuredHandoffs.measured_handoff_invariant_radius](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L214) | 214 |
+
+Definitions and types:
+
+- `structure` [OpenConcern.MeasuredHandoffs.MeasuredReserveHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L41) (L41)
+- `structure` [OpenConcern.MeasuredHandoffs.SlackConcernPullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L58) (L58)
+- `def` [OpenConcern.MeasuredHandoffs.SlackConcernPullback.toExact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L75) (L75)
+- `def` [OpenConcern.MeasuredHandoffs.slackConcernPullback_zero_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L94) (L94)
+- `def` [OpenConcern.MeasuredHandoffs.replenishedConcernStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L128) (L128)
+- `def` [OpenConcern.MeasuredHandoffs.replenishedConcernPullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L135) (L135)
+- `def` [OpenConcern.MeasuredHandoffs.reserveErrorBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L175) (L175)
 
 </details>
 

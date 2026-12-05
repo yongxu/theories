@@ -1772,6 +1772,21 @@ Imports: `DualityBridges`, `SurvivalDistinguishability`
 
 </details>
 
+<a id="module-d508b451b669"></a>
+
+<details>
+<summary>HeadlineContracts.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/HeadlineContracts.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/HeadlineContracts.lean`
+
+Imports: `CryptoClosure`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
 <a id="module-7d2aa15a8493"></a>
 
 <details>
