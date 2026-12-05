@@ -498,3 +498,8 @@ roots = ["CharacterPolymorphism"]
 name = "StructuralBasis"
 srcDir = "structural-basis"
 roots = ["StructuralBasis"]
+
+[[lean_lib]]
+name = "HarmonyAesthetics"
+srcDir = "harmony-aesthetics"
+roots = ["HarmonyAesthetics"]
