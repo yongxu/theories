@@ -4,9 +4,9 @@
 
 [English](TESTS.md) · [首页](README.zh.md) · [一页](theories/becoming/ONE-PAGE.zh.md) · [用途](theories/becoming/topics/USES.zh.md) · [实例](theories/becoming/topics/USES-EXAMPLES.zh.md) · [总览](theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](theories/becoming/chapters/README.md) · [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) · **检验** · [图集（英文）](theories/becoming/results/atlas/ATLAS.md) · [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) · [怎样长成](theories/LINEAGE.zh.md) · [术语表](GLOSSARY.zh.md) · [审查包](theories/becoming/review/README.zh.md)
 
-*约 56–72 分钟读完。*
+*约 58–75 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 80 项，未通过的在前（全部 133 项中：「未通过」12，「有通过，有未通过」42，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」14，「由登记的规则判定」2；此外「只作报告、没有判定」7，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 81 项，未通过的在前（全部 134 项中：「未通过」12，「有通过，有未通过」42，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」15，「由登记的规则判定」2；此外「只作报告、没有判定」7，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
 
 每行附检验记录（英文），可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见[方法一章的论题](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
 
@@ -16,7 +16,7 @@
 
 ## 按论题
 
-每个论题的检验各有多少项落入各类结局（一项检验涉及两个论题，就在两处各计一次，所以各论题行相加多于指明论题的检验数；「·」表示没有）。指明论题的检验共 36 项，[首页](README.zh.md)的计数只计这些；未指明论题的 97 项列在最后一行。论题名取自[总览](theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md)的论题表，各论题说什么、禁止什么，见[方法一章 §9](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
+每个论题的检验各有多少项落入各类结局（一项检验涉及两个论题，就在两处各计一次，所以各论题行相加多于指明论题的检验数；「·」表示没有）。指明论题的检验共 36 项，[首页](README.zh.md)的计数只计这些；未指明论题的 98 项列在最后一行。论题名取自[总览](theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md)的论题表，各论题说什么、禁止什么，见[方法一章 §9](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
 
 | 论题 | 未通过 | 有通过，有未通过 | 评分之前被拒绝 | 什么也没有判定 | 部分通过 | 未被拒绝 | 通过 | 由登记的规则判定 | 只作报告、没有判定 | 已冻结、尚未运行 | 暂缓、未冻结 | 运行之前放弃 | 并非本论的预测 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -27,7 +27,7 @@
 | [T5](theories/becoming/chapters/08-METHOD.md#theses) 次序为每一个把一切都计为正的评价者所共有 | 1 | 1 | · | · | · | · | · | · | · | · | · | · | · |
 | [T6](theories/becoming/chapters/08-METHOD.md#theses) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | [T7](theories/becoming/chapters/08-METHOD.md#theses) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 8 | 24 | · | · | 2 | 1 | 10 | 2 | 7 | 12 | 1 | · | 30 |
+| 未指明论题 | 8 | 24 | · | · | 2 | 1 | 11 | 2 | 7 | 12 | 1 | · | 30 |
 
 ## 未通过
 
@@ -155,6 +155,7 @@
 | [**SA1**](experiments/societal-allostasis-lab/RESULTS.md) Societal allostasis stress lab (SA1-v1 pre-registered held-out run, 4 regimes, 15 policies + 4 walls)（英文） | — | 2026-12-03 | 2026-12-03 | Synthetic societies in four regimes: 19 arms (15 comparison policies and 4 failure walls) × 80 paired held-out seeds, 1,520 stress episodes plus 320 matched benign replays. All 10 frozen criteria passed, every gap at 1.0000. The public-witness arm's benign alarm rate was 0.0250, under the 0.05 bar. The registered trace audit returned NEVER_CERTIFIED_BY_FINITE_LOGS. The page itself says the Firewall 2 pair is a stipulated countermodel and that these finite synthetic runs measure behavior under the frozen model. The protocol adds that use on a real society would need independent evidence for its axes, gains and timings.（英文） |
 | [**SF2 (v4.0.0)**](experiments/symbolic-flow-lab/RESULTS.md) Symbolic flow and live duality stress lab, fourth frozen protocol (v4.0.0, current)（英文） | — | 2026-12-03 | 2026-12-03 | Fresh seeds 9001–9040, 4 architectures × 7 regimes × 40 seeds plus 3 clean counterfactuals, 1,240 episodes: all 7 frozen criteria met. In R1–R4 the dual-path agent survived 40/40 against 0/40 for each comparator (sign test 40-0-0). In R4 the proxy ablation now separates: only the uncapped hijacked arm rejects hints. All three walls broke the dual-path agent as predicted (collapse 40/40, 35/40 and 40/40) while matched clean counterfactuals survived 40/40. Referee rounds 3–6 returned REVISE with no critical findings; round 7 ended with both reviewers at ACCEPT. Synthetic; the page certifies no human institution or deployed LLM pipeline.（英文） |
 | [**WE1-PNG**](experiments/prospective-daoli-neural-guard/README.md) Prospective real-PyTorch RLHF neural guard trial wired live to tools/daoli.py (6 arms, 30 held-out seeds, 2 failure walls)（英文） | — | 2026-12-05 | 2026-12-05 | Pre-registered SHA-256-frozen (ef5fc807cf) prospective local PyTorch 2.1 RLHF study (PolicyNet + RewardNet, Adam, 180 unseen runs across seeds 20001..20030) wiring daoli.trajectory_audit.VilleEProcess live in-loop and auditing read-only via tools/daoli.py (audit-trajectory and check --verify-lean, 9/9 Lean anchors verified). All four pre-registered hypotheses H1–H4 passed at p = 9.31e-10 (Bonferroni alpha = 0.0125) under NEVER_CERTIFIED_BY_FINITE_LOGS: R0 benign null incurred 0/30 false alarms, A2 dual-port Ville + rollback + external re-anchoring achieved 0/30 collapses (UNREFUTED_WITH_SLACK, e = 21875/52488) vs 30/30 collapses for A1 coarse proxy-only (72.0% stealth shift) and B1 weight-rollback-only with self-replay (110 rollbacks), while both failure walls held as predicted (C1 lag=10 collapsed 30/30 despite 30/30 pre-collapse alarms; D1 96%-aliased probe collapsed 30/30 with 0/30 alarms, CONE_UNREFUTABLE_BLIND_SPOT).（英文） |
+| [**HA2**](experiments/aesthetic-cognition-mirror-lab/t5_cognitive_learning/RESULTS.md) Aesthetic Mirror, High-Dimensional Frustration, Dynamic Six-Word Gate, & Tiny-MLP Cognitive-Learning Five-Lab Suite（英文） | — | 2026-12-06 | 2026-12-06 | Five independent N = 80/arm SHA-256-frozen pre-registered stress labs (five separate blocks spanning seeds 75101..75580; 99/99 unit tests pass under python3 -B -O) paired with AestheticCognitionMirror (177 explicit / 189 receipt-classified theorems, 597 decls): T1 negative aesthetics H1-H4 PASS + WALL-T1 (0.588 post-commit breach at sigma=3.0 rectified rounded Gaussian shocks, p=3.90e-19); T2 taste community H-T2-1..4 PASS (p=1.09e-47) + WALL-T2 (0.550 pass at k=12 correlated sybil shift 0.03..0.06, 1.000 self-reported purchasable-probe bypass); T3 cycle holonomy & cubic graphs 4/4 criteria matched (0/480 floor violations, 240/240 cubic holonomy agreement, 80/80 vs 1/80 block-ring ground escape, McNemar p=3.31e-24) + WALL-T3 (0/35 natural-glass pair rescues; 6160 adjacent cycle pairs interpolate flatly); T4 dynamic six-word white-box adversary 10/10 criteria PASS (dynamic arm: 0/80 captures, 0/1231 attacks accepted, 0/57168 false accept/reject) + WALL-T4 (80/80 breach at exact step 2N-1 when delta=-1 with 0 captures); T5 real 1->H->1 tanh MLPs (H=8 for H-T5-1/2/4, H=6 for H-T5-3/WALL-T5) H-T5-1..4 SUPPORTED (compression progress AUC 0.9995 vs MSE 0.550; calibrated best A+B 56/68=82.4% real shifts vs frozen/excessive or 42/68=61.8% incl. unanchored; closed 8-gen recursion true error x3.56 vs internal loss x0.96 with 4/80 open flagged; mixed-minibatch replay 67/80 vs B-only blocked 2/80, single uncapped 0/80 joint success and 3/80 sentinel hits) + WALL-T5 pre-update MSE 0.25 ONLINE_REFUTED on 80/80 seeds (79/80 after clean 5-stage prefix).（英文） |
 
 ## 由登记的规则判定
 

@@ -60,6 +60,8 @@ Grounds musical harmony, temporal cadence, creative renewal witnesses, and embod
 - **formal-reuse**: [premise-recognition-envelope-and-refutability](premise-recognition-envelope-and-refutability.md). Instantiates Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad in zhen_requires_open_port_and_finite_refutability.
 - **formal-reuse**: [what-the-dynamics-leave-open](what-the-dynamics-leave-open.md). Instantiates Becoming.EvaluativeIndependence in six_word_daoli_no_smuggling_witness.
 
+**Used by:** [aesthetic-mirror-frustration-and-cognitive-learning](aesthetic-mirror-frustration-and-cognitive-learning.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

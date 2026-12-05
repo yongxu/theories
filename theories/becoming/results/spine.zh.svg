@@ -216,7 +216,7 @@
 <text x="506" y="1372" font-size="14" text-anchor="start" fill="#1c1917">的那一章；曲线旁的数字为其使用次数，15 次</text>
 <text x="506" y="1390" font-size="14" text-anchor="start" fill="#1c1917">及以上才标出。结果记录标明这一类别。登记检</text>
 <text x="506" y="1408" font-size="14" text-anchor="start" fill="#1c1917">查核对接口具备其字段、且其所引是记录中带散</text>
-<text x="506" y="1426" font-size="14" text-anchor="start" fill="#1c1917">列的参考文献之一（全部 1905 条这样的边中有</text>
+<text x="506" y="1426" font-size="14" text-anchor="start" fill="#1c1917">列的参考文献之一（全部 1908 条这样的边中有</text>
 <text x="506" y="1444" font-size="14" text-anchor="start" fill="#1c1917">1018 条，所引的都是 Lean 文件）；这项检查</text>
 <text x="506" y="1462" font-size="14" text-anchor="start" fill="#1c1917">不验证所引结果是否用于 Lean 证明。</text>
 <line x1="470" y1="1479" x2="496" y2="1479" stroke="#1c1917" stroke-width="3.2" marker-end="url(#back)"/>
