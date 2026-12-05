@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2923,
-    "distinct_byte_contents": 2543,
+    "lean_paths": 2928,
+    "distinct_byte_contents": 2548,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1729
+      "working-source": 1734
     },
-    "working_named_theorem_lemma_occurrences": 50386,
-    "working_explicit_named_declaration_occurrences": 77162,
+    "working_named_theorem_lemma_occurrences": 50514,
+    "working_explicit_named_declaration_occurrences": 77342,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 593,
-      "becoming-periphery": 463,
+      "becoming-periphery": 468,
       "becoming-ring": 19,
       "concern": 15,
       "core": 176,
@@ -21972,6 +21972,51 @@
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational.lean",
+      "sha256": "27fff38ed633794876c46cbf2f32a4a0e7f2391c12c1402219ed33401896d274",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/ExergyWillemsBridge.lean",
+      "sha256": "f00f877836c164c45027f0df0a6d9280e33855490e7065e9dfcb70db88a348cb",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/InfiniteDimNoBroadcasting.lean",
+      "sha256": "c8cad2b3480f0346f5d8601480eb28f209c28f91f7b194cac865493d043d6281",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean",
+      "sha256": "63c6477a95c67ffe4693e2f4813e355c32b77167292767000866c36d74e429b9",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureDonskerVaradhan.lean",
+      "sha256": "693884f4f24235d881ca91a028ea7973988459744f6adeaee45473aed1659339",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -153844,6 +153889,26 @@
         "unsafe": []
       },
       "print_axioms_commands": 20
+    },
+    "27fff38ed633794876c46cbf2f32a4a0e7f2391c12c1402219ed33401896d274": {
+      "byte_size": 209,
+      "line_count": 4,
+      "imports": [
+        "InfiniteDimOperational.MeasureAndCStarBase",
+        "InfiniteDimOperational.MeasureDonskerVaradhan",
+        "InfiniteDimOperational.InfiniteDimNoBroadcasting",
+        "InfiniteDimOperational.ExergyWillemsBridge"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "280ad84ce0a068cf090ad1d8b193b60263170060842902e18072fbf0779c179b": {
       "byte_size": 5719,
@@ -325531,6 +325596,500 @@
       },
       "print_axioms_commands": 0
     },
+    "63c6477a95c67ffe4693e2f4813e355c32b77167292767000866c36d74e429b9": {
+      "byte_size": 58592,
+      "line_count": 1072,
+      "imports": [
+        "Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan",
+        "Mathlib.Probability.Kernel.Composition.MeasureComp",
+        "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic",
+        "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order",
+        "Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap",
+        "Mathlib.Analysis.InnerProductSpace.l2Space",
+        "Mathlib.Tactic",
+        "OperationalSpace.Base",
+        "OperationalSpace.InfiniteDim",
+        "OperationalSpace.SimplexBase"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "NormedBaseSpace",
+          "qualified_name_hint": "InfiniteDimOperational.NormedBaseSpace",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "NormedBaseSpace.isSeparated",
+          "qualified_name_hint": "InfiniteDimOperational.NormedBaseSpace.isSeparated",
+          "line": 67
+        },
+        {
+          "kind": "def",
+          "name": "signedMeasureTrace",
+          "qualified_name_hint": "InfiniteDimOperational.signedMeasureTrace",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "signedMeasureTrace_apply",
+          "qualified_name_hint": "InfiniteDimOperational.signedMeasureTrace_apply",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "signedMeasureBaseNormSpace",
+          "qualified_name_hint": "InfiniteDimOperational.signedMeasureBaseNormSpace",
+          "line": 88
+        },
+        {
+          "kind": "def",
+          "name": "probabilityMeasureToState",
+          "qualified_name_hint": "InfiniteDimOperational.probabilityMeasureToState",
+          "line": 112
+        },
+        {
+          "kind": "def",
+          "name": "signedMeasureDiracState",
+          "qualified_name_hint": "InfiniteDimOperational.signedMeasureDiracState",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "signedMeasure_baseSeminorm_eq_totalVariation",
+          "qualified_name_hint": "InfiniteDimOperational.signedMeasure_baseSeminorm_eq_totalVariation",
+          "line": 129
+        },
+        {
+          "kind": "theorem",
+          "name": "signedMeasure_isSeparated",
+          "qualified_name_hint": "InfiniteDimOperational.signedMeasure_isSeparated",
+          "line": 179
+        },
+        {
+          "kind": "def",
+          "name": "kernelAct",
+          "qualified_name_hint": "InfiniteDimOperational.kernelAct",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "toSignedMeasure_congr",
+          "qualified_name_hint": "InfiniteDimOperational.toSignedMeasure_congr",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "kernelAct_eq_of_split",
+          "qualified_name_hint": "InfiniteDimOperational.kernelAct_eq_of_split",
+          "line": 211
+        },
+        {
+          "kind": "theorem",
+          "name": "kernelAct_toSignedMeasure",
+          "qualified_name_hint": "InfiniteDimOperational.kernelAct_toSignedMeasure",
+          "line": 234
+        },
+        {
+          "kind": "theorem",
+          "name": "kernelAct_add",
+          "qualified_name_hint": "InfiniteDimOperational.kernelAct_add",
+          "line": 243
+        },
+        {
+          "kind": "theorem",
+          "name": "kernelAct_neg",
+          "qualified_name_hint": "InfiniteDimOperational.kernelAct_neg",
+          "line": 264
+        },
+        {
+          "kind": "theorem",
+          "name": "kernelAct_smul_nonneg",
+          "qualified_name_hint": "InfiniteDimOperational.kernelAct_smul_nonneg",
+          "line": 276
+        },
+        {
+          "kind": "theorem",
+          "name": "kernelAct_smul",
+          "qualified_name_hint": "InfiniteDimOperational.kernelAct_smul",
+          "line": 299
+        },
+        {
+          "kind": "def",
+          "name": "kernelActLinear",
+          "qualified_name_hint": "InfiniteDimOperational.kernelActLinear",
+          "line": 308
+        },
+        {
+          "kind": "theorem",
+          "name": "kernelAct_maps_cone",
+          "qualified_name_hint": "InfiniteDimOperational.kernelAct_maps_cone",
+          "line": 315
+        },
+        {
+          "kind": "theorem",
+          "name": "markovKernel_comp_univ",
+          "qualified_name_hint": "InfiniteDimOperational.markovKernel_comp_univ",
+          "line": 324
+        },
+        {
+          "kind": "theorem",
+          "name": "kernelAct_preserves_trace",
+          "qualified_name_hint": "InfiniteDimOperational.kernelAct_preserves_trace",
+          "line": 330
+        },
+        {
+          "kind": "def",
+          "name": "markovKernelPositiveUnitMap",
+          "qualified_name_hint": "InfiniteDimOperational.markovKernelPositiveUnitMap",
+          "line": 345
+        },
+        {
+          "kind": "theorem",
+          "name": "signedMeasure_markovKernel_tv_dpi",
+          "qualified_name_hint": "InfiniteDimOperational.signedMeasure_markovKernel_tv_dpi",
+          "line": 355
+        },
+        {
+          "kind": "theorem",
+          "name": "probabilityMeasure_markovKernel_tv_dpi",
+          "qualified_name_hint": "InfiniteDimOperational.probabilityMeasure_markovKernel_tv_dpi",
+          "line": 364
+        },
+        {
+          "kind": "def",
+          "name": "finiteToSignedMeasure",
+          "qualified_name_hint": "InfiniteDimOperational.finiteToSignedMeasure",
+          "line": 376
+        },
+        {
+          "kind": "def",
+          "name": "signedMeasureToFinite",
+          "qualified_name_hint": "InfiniteDimOperational.signedMeasureToFinite",
+          "line": 385
+        },
+        {
+          "kind": "theorem",
+          "name": "vectorMeasure_finset_sum_apply",
+          "qualified_name_hint": "InfiniteDimOperational.vectorMeasure_finset_sum_apply",
+          "line": 391
+        },
+        {
+          "kind": "theorem",
+          "name": "finiteToSignedMeasure_apply",
+          "qualified_name_hint": "InfiniteDimOperational.finiteToSignedMeasure_apply",
+          "line": 401
+        },
+        {
+          "kind": "theorem",
+          "name": "signedMeasureToFinite_finiteToSignedMeasure",
+          "qualified_name_hint": "InfiniteDimOperational.signedMeasureToFinite_finiteToSignedMeasure",
+          "line": 414
+        },
+        {
+          "kind": "theorem",
+          "name": "finiteToSignedMeasure_signedMeasureToFinite",
+          "qualified_name_hint": "InfiniteDimOperational.finiteToSignedMeasure_signedMeasureToFinite",
+          "line": 423
+        },
+        {
+          "kind": "theorem",
+          "name": "signedMeasure_finite_simplex_recovery",
+          "qualified_name_hint": "InfiniteDimOperational.signedMeasure_finite_simplex_recovery",
+          "line": 447
+        },
+        {
+          "kind": "def",
+          "name": "IsCStarNonneg",
+          "qualified_name_hint": "InfiniteDimOperational.IsCStarNonneg",
+          "line": 490
+        },
+        {
+          "kind": "def",
+          "name": "IsCStarLE",
+          "qualified_name_hint": "InfiniteDimOperational.IsCStarLE",
+          "line": 495
+        },
+        {
+          "kind": "theorem",
+          "name": "isCStarNonneg_iff_exists_star_mul_self",
+          "qualified_name_hint": "InfiniteDimOperational.isCStarNonneg_iff_exists_star_mul_self",
+          "line": 498
+        },
+        {
+          "kind": "theorem",
+          "name": "isCStarNonneg_star_mul_self",
+          "qualified_name_hint": "InfiniteDimOperational.isCStarNonneg_star_mul_self",
+          "line": 504
+        },
+        {
+          "kind": "theorem",
+          "name": "isCStarNonneg_zero",
+          "qualified_name_hint": "InfiniteDimOperational.isCStarNonneg_zero",
+          "line": 508
+        },
+        {
+          "kind": "theorem",
+          "name": "isCStarNonneg_one",
+          "qualified_name_hint": "InfiniteDimOperational.isCStarNonneg_one",
+          "line": 511
+        },
+        {
+          "kind": "theorem",
+          "name": "isCStarLE_iff_sub_nonneg",
+          "qualified_name_hint": "InfiniteDimOperational.isCStarLE_iff_sub_nonneg",
+          "line": 514
+        },
+        {
+          "kind": "theorem",
+          "name": "isCStarNonneg_add",
+          "qualified_name_hint": "InfiniteDimOperational.isCStarNonneg_add",
+          "line": 520
+        },
+        {
+          "kind": "theorem",
+          "name": "isCStarNonneg_smul_real",
+          "qualified_name_hint": "InfiniteDimOperational.isCStarNonneg_smul_real",
+          "line": 526
+        },
+        {
+          "kind": "theorem",
+          "name": "isCStarLE_star_mul_norm_sq",
+          "qualified_name_hint": "InfiniteDimOperational.isCStarLE_star_mul_norm_sq",
+          "line": 533
+        },
+        {
+          "kind": "theorem",
+          "name": "algebraMap_real_eq_complex_smul_one",
+          "qualified_name_hint": "InfiniteDimOperational.algebraMap_real_eq_complex_smul_one",
+          "line": 539
+        },
+        {
+          "kind": "def",
+          "name": "IsPositiveFunctional",
+          "qualified_name_hint": "InfiniteDimOperational.IsPositiveFunctional",
+          "line": 546
+        },
+        {
+          "kind": "theorem",
+          "name": "isPositiveFunctional_zero",
+          "qualified_name_hint": "InfiniteDimOperational.isPositiveFunctional_zero",
+          "line": 549
+        },
+        {
+          "kind": "theorem",
+          "name": "isPositiveFunctional_add",
+          "qualified_name_hint": "InfiniteDimOperational.isPositiveFunctional_add",
+          "line": 554
+        },
+        {
+          "kind": "theorem",
+          "name": "isPositiveFunctional_smul_real",
+          "qualified_name_hint": "InfiniteDimOperational.isPositiveFunctional_smul_real",
+          "line": 563
+        },
+        {
+          "kind": "theorem",
+          "name": "positive_functional_hermitian",
+          "qualified_name_hint": "InfiniteDimOperational.positive_functional_hermitian",
+          "line": 574
+        },
+        {
+          "kind": "theorem",
+          "name": "positive_functional_cauchy_schwarz",
+          "qualified_name_hint": "InfiniteDimOperational.positive_functional_cauchy_schwarz",
+          "line": 605
+        },
+        {
+          "kind": "theorem",
+          "name": "positive_functional_norm_eq_apply_one",
+          "qualified_name_hint": "InfiniteDimOperational.positive_functional_norm_eq_apply_one",
+          "line": 694
+        },
+        {
+          "kind": "theorem",
+          "name": "positive_functional_compress_of_proj_eq_one",
+          "qualified_name_hint": "InfiniteDimOperational.positive_functional_compress_of_proj_eq_one",
+          "line": 731
+        },
+        {
+          "kind": "def",
+          "name": "cstarHermSpanSubmodule",
+          "qualified_name_hint": "InfiniteDimOperational.cstarHermSpanSubmodule",
+          "line": 757
+        },
+        {
+          "kind": "structure",
+          "name": "CStarHermSpan",
+          "qualified_name_hint": "InfiniteDimOperational.CStarHermSpan",
+          "line": 782
+        },
+        {
+          "kind": "theorem",
+          "name": "CStarHermSpan.ext",
+          "qualified_name_hint": "InfiniteDimOperational.CStarHermSpan.ext",
+          "line": 786
+        },
+        {
+          "kind": "theorem",
+          "name": "CStarHermSpan.val_zero",
+          "qualified_name_hint": "InfiniteDimOperational.CStarHermSpan.val_zero",
+          "line": 831
+        },
+        {
+          "kind": "theorem",
+          "name": "CStarHermSpan.val_add",
+          "qualified_name_hint": "InfiniteDimOperational.CStarHermSpan.val_add",
+          "line": 834
+        },
+        {
+          "kind": "theorem",
+          "name": "CStarHermSpan.val_neg",
+          "qualified_name_hint": "InfiniteDimOperational.CStarHermSpan.val_neg",
+          "line": 837
+        },
+        {
+          "kind": "theorem",
+          "name": "CStarHermSpan.val_sub",
+          "qualified_name_hint": "InfiniteDimOperational.CStarHermSpan.val_sub",
+          "line": 840
+        },
+        {
+          "kind": "theorem",
+          "name": "CStarHermSpan.val_smul",
+          "qualified_name_hint": "InfiniteDimOperational.CStarHermSpan.val_smul",
+          "line": 843
+        },
+        {
+          "kind": "theorem",
+          "name": "CStarHermSpan.norm_def",
+          "qualified_name_hint": "InfiniteDimOperational.CStarHermSpan.norm_def",
+          "line": 846
+        },
+        {
+          "kind": "def",
+          "name": "CStarHermSpan.ofPositive",
+          "qualified_name_hint": "InfiniteDimOperational.CStarHermSpan.ofPositive",
+          "line": 850
+        },
+        {
+          "kind": "def",
+          "name": "cstarTrace",
+          "qualified_name_hint": "InfiniteDimOperational.cstarTrace",
+          "line": 855
+        },
+        {
+          "kind": "theorem",
+          "name": "cstarTrace_apply",
+          "qualified_name_hint": "InfiniteDimOperational.cstarTrace_apply",
+          "line": 864
+        },
+        {
+          "kind": "def",
+          "name": "cstarBaseNormSpace",
+          "qualified_name_hint": "InfiniteDimOperational.cstarBaseNormSpace",
+          "line": 870
+        },
+        {
+          "kind": "theorem",
+          "name": "cstar_norm_le_baseSeminorm",
+          "qualified_name_hint": "InfiniteDimOperational.cstar_norm_le_baseSeminorm",
+          "line": 885
+        },
+        {
+          "kind": "def",
+          "name": "cstarNormedBaseSpace",
+          "qualified_name_hint": "InfiniteDimOperational.cstarNormedBaseSpace",
+          "line": 897
+        },
+        {
+          "kind": "theorem",
+          "name": "cstarBaseNormSpace_isSeparated",
+          "qualified_name_hint": "InfiniteDimOperational.cstarBaseNormSpace_isSeparated",
+          "line": 903
+        },
+        {
+          "kind": "theorem",
+          "name": "cstarHermSpan_im_eq_zero_of_nonneg",
+          "qualified_name_hint": "InfiniteDimOperational.cstarHermSpan_im_eq_zero_of_nonneg",
+          "line": 908
+        },
+        {
+          "kind": "theorem",
+          "name": "cstar_effect_diff_le_baseDist",
+          "qualified_name_hint": "InfiniteDimOperational.cstar_effect_diff_le_baseDist",
+          "line": 918
+        },
+        {
+          "kind": "structure",
+          "name": "UnitalPositiveMap",
+          "qualified_name_hint": "InfiniteDimOperational.UnitalPositiveMap",
+          "line": 967
+        },
+        {
+          "kind": "theorem",
+          "name": "starAlgHom_norm_le",
+          "qualified_name_hint": "InfiniteDimOperational.starAlgHom_norm_le",
+          "line": 974
+        },
+        {
+          "kind": "def",
+          "name": "starAlgHomToUnitalPositiveMap",
+          "qualified_name_hint": "InfiniteDimOperational.starAlgHomToUnitalPositiveMap",
+          "line": 1000
+        },
+        {
+          "kind": "theorem",
+          "name": "UnitalPositiveMap.pullback_isPositive",
+          "qualified_name_hint": "InfiniteDimOperational.UnitalPositiveMap.pullback_isPositive",
+          "line": 1012
+        },
+        {
+          "kind": "def",
+          "name": "UnitalPositiveMap.pullbackUnitMap",
+          "qualified_name_hint": "InfiniteDimOperational.UnitalPositiveMap.pullbackUnitMap",
+          "line": 1020
+        },
+        {
+          "kind": "theorem",
+          "name": "cstar_unital_positive_baseDist_dpi",
+          "qualified_name_hint": "InfiniteDimOperational.cstar_unital_positive_baseDist_dpi",
+          "line": 1047
+        },
+        {
+          "kind": "abbrev",
+          "name": "L2Nat",
+          "qualified_name_hint": "InfiniteDimOperational.L2Nat",
+          "line": 1056
+        },
+        {
+          "kind": "abbrev",
+          "name": "BoundedOpL2",
+          "qualified_name_hint": "InfiniteDimOperational.BoundedOpL2",
+          "line": 1059
+        },
+        {
+          "kind": "theorem",
+          "name": "boundedOpL2_unital_positive_baseDist_dpi",
+          "qualified_name_hint": "InfiniteDimOperational.boundedOpL2_unital_positive_baseDist_dpi",
+          "line": 1064
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 2,
+        "def": 19,
+        "structure": 3,
+        "theorem": 53
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "63cf8cf2e03fc63b0dad4ec1fb29715e726ecbc6da73fd54cd487424ad42de56": {
       "byte_size": 3542,
       "line_count": 68,
@@ -337423,6 +337982,175 @@
       "declaration_counts": {
         "def": 1,
         "theorem": 9
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "693884f4f24235d881ca91a028ea7973988459744f6adeaee45473aed1659339": {
+      "byte_size": 42774,
+      "line_count": 747,
+      "imports": [
+        "Mathlib.InformationTheory.KullbackLeibler.Basic",
+        "Mathlib.MeasureTheory.Measure.Tilted",
+        "Mathlib.MeasureTheory.Measure.LogLikelihoodRatio",
+        "Mathlib.MeasureTheory.Integral.Bochner.SumMeasure",
+        "Mathlib.Probability.Kernel.Composition.MeasureComp",
+        "Mathlib.Probability.Kernel.Composition.IntegralCompProd",
+        "Mathlib.Probability.Kernel.MeasurableIntegral",
+        "Mathlib.Analysis.Convex.Integral",
+        "Mathlib.Analysis.Convex.SpecificFunctions.Basic",
+        "Mathlib.Tactic",
+        "ProbabilityCore.DonskerVaradhan"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "measureRiskSensitive",
+          "qualified_name_hint": "InfiniteDimOperational.measureRiskSensitive",
+          "line": 59
+        },
+        {
+          "kind": "def",
+          "name": "measureDVObjective",
+          "qualified_name_hint": "InfiniteDimOperational.measureDVObjective",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "integrable_of_measurable_bounded",
+          "qualified_name_hint": "InfiniteDimOperational.integrable_of_measurable_bounded",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "integrable_exp_of_measurable_bounded",
+          "qualified_name_hint": "InfiniteDimOperational.integrable_exp_of_measurable_bounded",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "measure_dv_gap_eq_kl",
+          "qualified_name_hint": "InfiniteDimOperational.measure_dv_gap_eq_kl",
+          "line": 94
+        },
+        {
+          "kind": "theorem",
+          "name": "measure_dvObjective_le_riskSensitive",
+          "qualified_name_hint": "InfiniteDimOperational.measure_dvObjective_le_riskSensitive",
+          "line": 130
+        },
+        {
+          "kind": "theorem",
+          "name": "measure_dv_gibbs_attained_of_integrable",
+          "qualified_name_hint": "InfiniteDimOperational.measure_dv_gibbs_attained_of_integrable",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "measure_dv_gibbs_attained",
+          "qualified_name_hint": "InfiniteDimOperational.measure_dv_gibbs_attained",
+          "line": 201
+        },
+        {
+          "kind": "theorem",
+          "name": "measure_riskSensitive_mono_theta",
+          "qualified_name_hint": "InfiniteDimOperational.measure_riskSensitive_mono_theta",
+          "line": 249
+        },
+        {
+          "kind": "def",
+          "name": "truncLogDensity",
+          "qualified_name_hint": "InfiniteDimOperational.truncLogDensity",
+          "line": 304
+        },
+        {
+          "kind": "theorem",
+          "name": "truncLogDensity_measurable",
+          "qualified_name_hint": "InfiniteDimOperational.truncLogDensity_measurable",
+          "line": 307
+        },
+        {
+          "kind": "theorem",
+          "name": "truncLogDensity_abs_le",
+          "qualified_name_hint": "InfiniteDimOperational.truncLogDensity_abs_le",
+          "line": 312
+        },
+        {
+          "kind": "theorem",
+          "name": "exp_truncLogDensity_le",
+          "qualified_name_hint": "InfiniteDimOperational.exp_truncLogDensity_le",
+          "line": 328
+        },
+        {
+          "kind": "theorem",
+          "name": "truncLogDensity_klFun_le_of_le_exp",
+          "qualified_name_hint": "InfiniteDimOperational.truncLogDensity_klFun_le_of_le_exp",
+          "line": 339
+        },
+        {
+          "kind": "theorem",
+          "name": "truncLogDensity_integrand_nonneg",
+          "qualified_name_hint": "InfiniteDimOperational.truncLogDensity_integrand_nonneg",
+          "line": 351
+        },
+        {
+          "kind": "theorem",
+          "name": "measure_klDiv_eq_iSup_bounded",
+          "qualified_name_hint": "InfiniteDimOperational.measure_klDiv_eq_iSup_bounded",
+          "line": 365
+        },
+        {
+          "kind": "theorem",
+          "name": "integral_measure_comp",
+          "qualified_name_hint": "InfiniteDimOperational.integral_measure_comp",
+          "line": 557
+        },
+        {
+          "kind": "theorem",
+          "name": "measure_klDiv_markovKernel_dpi",
+          "qualified_name_hint": "InfiniteDimOperational.measure_klDiv_markovKernel_dpi",
+          "line": 569
+        },
+        {
+          "kind": "def",
+          "name": "discreteProbMeasure",
+          "qualified_name_hint": "InfiniteDimOperational.discreteProbMeasure",
+          "line": 638
+        },
+        {
+          "kind": "theorem",
+          "name": "discreteProbMeasure_singleton",
+          "qualified_name_hint": "InfiniteDimOperational.discreteProbMeasure_singleton",
+          "line": 642
+        },
+        {
+          "kind": "theorem",
+          "name": "discreteProbMeasure_isProbabilityMeasure",
+          "qualified_name_hint": "InfiniteDimOperational.discreteProbMeasure_isProbabilityMeasure",
+          "line": 655
+        },
+        {
+          "kind": "theorem",
+          "name": "integral_discreteProbMeasure",
+          "qualified_name_hint": "InfiniteDimOperational.integral_discreteProbMeasure",
+          "line": 666
+        },
+        {
+          "kind": "theorem",
+          "name": "measure_dv_recovers_finite",
+          "qualified_name_hint": "InfiniteDimOperational.measure_dv_recovers_finite",
+          "line": 682
+        }
+      ],
+      "declaration_counts": {
+        "def": 4,
+        "theorem": 19
       },
       "textual_markers": {
         "sorry": [],
@@ -622786,6 +623514,376 @@
       },
       "print_axioms_commands": 0
     },
+    "c8cad2b3480f0346f5d8601480eb28f209c28f91f7b194cac865493d043d6281": {
+      "byte_size": 73012,
+      "line_count": 1292,
+      "imports": [
+        "InfiniteDimOperational.MeasureAndCStarBase",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        "Mathlib.Analysis.InnerProductSpace.LinearMap",
+        "Mathlib.Analysis.InnerProductSpace.l2Space",
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.LinearAlgebra.Dimension.Finite",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "vectorFunctionalCLM",
+          "qualified_name_hint": "InfiniteDimOperational.vectorFunctionalCLM",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "vectorFunctionalCLM_apply",
+          "qualified_name_hint": "InfiniteDimOperational.vectorFunctionalCLM_apply",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "vectorFunctionalCLM_isPositive",
+          "qualified_name_hint": "InfiniteDimOperational.vectorFunctionalCLM_isPositive",
+          "line": 84
+        },
+        {
+          "kind": "def",
+          "name": "vectorFunctional",
+          "qualified_name_hint": "InfiniteDimOperational.vectorFunctional",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "vectorFunctional_apply",
+          "qualified_name_hint": "InfiniteDimOperational.vectorFunctional_apply",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "vectorFunctional_trace",
+          "qualified_name_hint": "InfiniteDimOperational.vectorFunctional_trace",
+          "line": 103
+        },
+        {
+          "kind": "def",
+          "name": "pureState",
+          "qualified_name_hint": "InfiniteDimOperational.pureState",
+          "line": 110
+        },
+        {
+          "kind": "def",
+          "name": "rankOneProj",
+          "qualified_name_hint": "InfiniteDimOperational.rankOneProj",
+          "line": 118
+        },
+        {
+          "kind": "theorem",
+          "name": "rankOneProj_apply",
+          "qualified_name_hint": "InfiniteDimOperational.rankOneProj_apply",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "star_rankOneProj",
+          "qualified_name_hint": "InfiniteDimOperational.star_rankOneProj",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "rankOneProj_mul_self",
+          "qualified_name_hint": "InfiniteDimOperational.rankOneProj_mul_self",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "rankOneProj_sandwich",
+          "qualified_name_hint": "InfiniteDimOperational.rankOneProj_sandwich",
+          "line": 139
+        },
+        {
+          "kind": "theorem",
+          "name": "vectorFunctional_rankOneProj",
+          "qualified_name_hint": "InfiniteDimOperational.vectorFunctional_rankOneProj",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "vectorFunctional_rankOneProj_self",
+          "qualified_name_hint": "InfiniteDimOperational.vectorFunctional_rankOneProj_self",
+          "line": 151
+        },
+        {
+          "kind": "theorem",
+          "name": "rankOneProj_triple",
+          "qualified_name_hint": "InfiniteDimOperational.rankOneProj_triple",
+          "line": 157
+        },
+        {
+          "kind": "theorem",
+          "name": "two_proj_baseDist_lower_bound",
+          "qualified_name_hint": "InfiniteDimOperational.two_proj_baseDist_lower_bound",
+          "line": 172
+        },
+        {
+          "kind": "theorem",
+          "name": "pureState_baseDist_eq",
+          "qualified_name_hint": "InfiniteDimOperational.pureState_baseDist_eq",
+          "line": 338
+        },
+        {
+          "kind": "theorem",
+          "name": "pure_marginal_factorization",
+          "qualified_name_hint": "InfiniteDimOperational.pure_marginal_factorization",
+          "line": 588
+        },
+        {
+          "kind": "theorem",
+          "name": "infinite_dim_no_broadcasting",
+          "qualified_name_hint": "InfiniteDimOperational.infinite_dim_no_broadcasting",
+          "line": 626
+        },
+        {
+          "kind": "theorem",
+          "name": "orthogonal_broadcasting_of_product_states",
+          "qualified_name_hint": "InfiniteDimOperational.orthogonal_broadcasting_of_product_states",
+          "line": 800
+        },
+        {
+          "kind": "def",
+          "name": "l2BasisVec",
+          "qualified_name_hint": "InfiniteDimOperational.l2BasisVec",
+          "line": 879
+        },
+        {
+          "kind": "theorem",
+          "name": "l2BasisVec_apply",
+          "qualified_name_hint": "InfiniteDimOperational.l2BasisVec_apply",
+          "line": 882
+        },
+        {
+          "kind": "theorem",
+          "name": "l2BasisVec_norm",
+          "qualified_name_hint": "InfiniteDimOperational.l2BasisVec_norm",
+          "line": 886
+        },
+        {
+          "kind": "theorem",
+          "name": "l2BasisVec_inner",
+          "qualified_name_hint": "InfiniteDimOperational.l2BasisVec_inner",
+          "line": 889
+        },
+        {
+          "kind": "theorem",
+          "name": "l2BasisVec_linearIndependent",
+          "qualified_name_hint": "InfiniteDimOperational.l2BasisVec_linearIndependent",
+          "line": 898
+        },
+        {
+          "kind": "theorem",
+          "name": "l2Nat_infinite_dim",
+          "qualified_name_hint": "InfiniteDimOperational.l2Nat_infinite_dim",
+          "line": 911
+        },
+        {
+          "kind": "abbrev",
+          "name": "L2Composite",
+          "qualified_name_hint": "InfiniteDimOperational.L2Composite",
+          "line": 924
+        },
+        {
+          "kind": "theorem",
+          "name": "memℓp_two_iff",
+          "qualified_name_hint": "InfiniteDimOperational.memℓp_two_iff",
+          "line": 926
+        },
+        {
+          "kind": "theorem",
+          "name": "lp_two_norm_sq_eq_tsum",
+          "qualified_name_hint": "InfiniteDimOperational.lp_two_norm_sq_eq_tsum",
+          "line": 934
+        },
+        {
+          "kind": "def",
+          "name": "prodVec",
+          "qualified_name_hint": "InfiniteDimOperational.prodVec",
+          "line": 941
+        },
+        {
+          "kind": "theorem",
+          "name": "prodVec_apply",
+          "qualified_name_hint": "InfiniteDimOperational.prodVec_apply",
+          "line": 947
+        },
+        {
+          "kind": "theorem",
+          "name": "prodVec_inner",
+          "qualified_name_hint": "InfiniteDimOperational.prodVec_inner",
+          "line": 951
+        },
+        {
+          "kind": "theorem",
+          "name": "prodVec_norm",
+          "qualified_name_hint": "InfiniteDimOperational.prodVec_norm",
+          "line": 961
+        },
+        {
+          "kind": "theorem",
+          "name": "lp_single_eq_prodVec",
+          "qualified_name_hint": "InfiniteDimOperational.lp_single_eq_prodVec",
+          "line": 970
+        },
+        {
+          "kind": "def",
+          "name": "actLeftFun",
+          "qualified_name_hint": "InfiniteDimOperational.actLeftFun",
+          "line": 981
+        },
+        {
+          "kind": "def",
+          "name": "actLeftOp",
+          "qualified_name_hint": "InfiniteDimOperational.actLeftOp",
+          "line": 990
+        },
+        {
+          "kind": "def",
+          "name": "actLeftHom",
+          "qualified_name_hint": "InfiniteDimOperational.actLeftHom",
+          "line": 1018
+        },
+        {
+          "kind": "theorem",
+          "name": "actLeftHom_prodVec",
+          "qualified_name_hint": "InfiniteDimOperational.actLeftHom_prodVec",
+          "line": 1050
+        },
+        {
+          "kind": "theorem",
+          "name": "l2Composite_prod_sq_summable",
+          "qualified_name_hint": "InfiniteDimOperational.l2Composite_prod_sq_summable",
+          "line": 1056
+        },
+        {
+          "kind": "theorem",
+          "name": "l2Composite_swap_sq_summable",
+          "qualified_name_hint": "InfiniteDimOperational.l2Composite_swap_sq_summable",
+          "line": 1065
+        },
+        {
+          "kind": "def",
+          "name": "swapSlice",
+          "qualified_name_hint": "InfiniteDimOperational.swapSlice",
+          "line": 1070
+        },
+        {
+          "kind": "def",
+          "name": "swapUFun",
+          "qualified_name_hint": "InfiniteDimOperational.swapUFun",
+          "line": 1075
+        },
+        {
+          "kind": "theorem",
+          "name": "swapUFun_norm",
+          "qualified_name_hint": "InfiniteDimOperational.swapUFun_norm",
+          "line": 1082
+        },
+        {
+          "kind": "def",
+          "name": "swapU",
+          "qualified_name_hint": "InfiniteDimOperational.swapU",
+          "line": 1099
+        },
+        {
+          "kind": "theorem",
+          "name": "swapU_mul_self",
+          "qualified_name_hint": "InfiniteDimOperational.swapU_mul_self",
+          "line": 1107
+        },
+        {
+          "kind": "theorem",
+          "name": "star_swapU",
+          "qualified_name_hint": "InfiniteDimOperational.star_swapU",
+          "line": 1111
+        },
+        {
+          "kind": "theorem",
+          "name": "swapU_prodVec",
+          "qualified_name_hint": "InfiniteDimOperational.swapU_prodVec",
+          "line": 1141
+        },
+        {
+          "kind": "def",
+          "name": "actRightHom",
+          "qualified_name_hint": "InfiniteDimOperational.actRightHom",
+          "line": 1148
+        },
+        {
+          "kind": "theorem",
+          "name": "actRightHom_prodVec",
+          "qualified_name_hint": "InfiniteDimOperational.actRightHom_prodVec",
+          "line": 1172
+        },
+        {
+          "kind": "theorem",
+          "name": "actLeft_actRight_comm",
+          "qualified_name_hint": "InfiniteDimOperational.actLeft_actRight_comm",
+          "line": 1178
+        },
+        {
+          "kind": "def",
+          "name": "l2ProdState",
+          "qualified_name_hint": "InfiniteDimOperational.l2ProdState",
+          "line": 1199
+        },
+        {
+          "kind": "theorem",
+          "name": "l2ProdState_marginal_left",
+          "qualified_name_hint": "InfiniteDimOperational.l2ProdState_marginal_left",
+          "line": 1203
+        },
+        {
+          "kind": "theorem",
+          "name": "l2ProdState_marginal_right",
+          "qualified_name_hint": "InfiniteDimOperational.l2ProdState_marginal_right",
+          "line": 1209
+        },
+        {
+          "kind": "def",
+          "name": "l2PlusVec",
+          "qualified_name_hint": "InfiniteDimOperational.l2PlusVec",
+          "line": 1216
+        },
+        {
+          "kind": "theorem",
+          "name": "l2PlusVec_norm",
+          "qualified_name_hint": "InfiniteDimOperational.l2PlusVec_norm",
+          "line": 1219
+        },
+        {
+          "kind": "theorem",
+          "name": "l2Nat_no_broadcasting_witness",
+          "qualified_name_hint": "InfiniteDimOperational.l2Nat_no_broadcasting_witness",
+          "line": 1236
+        },
+        {
+          "kind": "theorem",
+          "name": "l2Nat_orthogonal_broadcasting_witness",
+          "qualified_name_hint": "InfiniteDimOperational.l2Nat_orthogonal_broadcasting_witness",
+          "line": 1269
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 15,
+        "theorem": 41
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "c8eb88aa005aba022950b8a4a21fad72dc1d8472ab136fc569da320305ce3a2a": {
       "byte_size": 19417,
       "line_count": 412,
@@ -742571,6 +743669,172 @@
         "inductive": 3,
         "structure": 3,
         "theorem": 34
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "f00f877836c164c45027f0df0a6d9280e33855490e7065e9dfcb70db88a348cb": {
+      "byte_size": 41946,
+      "line_count": 786,
+      "imports": [
+        "InfiniteDimOperational.MeasureAndCStarBase",
+        "InfiniteDimOperational.MeasureDonskerVaradhan",
+        "OperationalSpace.WillemsDissipative",
+        "EntropyProduction",
+        "Becoming.Viability",
+        "Mathlib.MeasureTheory.Measure.ProbabilityMeasure",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "rtotal_eq_sum_map",
+          "qualified_name_hint": "InfiniteDimOperational.rtotal_eq_sum_map",
+          "line": 64
+        },
+        {
+          "kind": "theorem",
+          "name": "rtotal_univ_toList",
+          "qualified_name_hint": "InfiniteDimOperational.rtotal_univ_toList",
+          "line": 69
+        },
+        {
+          "kind": "theorem",
+          "name": "rtotal_nonneg",
+          "qualified_name_hint": "InfiniteDimOperational.rtotal_nonneg",
+          "line": 73
+        },
+        {
+          "kind": "theorem",
+          "name": "rtotal_mono",
+          "qualified_name_hint": "InfiniteDimOperational.rtotal_mono",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "rtotal_swap",
+          "qualified_name_hint": "InfiniteDimOperational.rtotal_swap",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_of_nodup",
+          "qualified_name_hint": "InfiniteDimOperational.distinct_of_nodup",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_univ_toList",
+          "qualified_name_hint": "InfiniteDimOperational.distinct_univ_toList",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "closedAt_univ_toList",
+          "qualified_name_hint": "InfiniteDimOperational.closedAt_univ_toList",
+          "line": 114
+        },
+        {
+          "kind": "def",
+          "name": "takingCount",
+          "qualified_name_hint": "InfiniteDimOperational.takingCount",
+          "line": 121
+        },
+        {
+          "kind": "def",
+          "name": "exergyCyclicNetwork",
+          "qualified_name_hint": "InfiniteDimOperational.exergyCyclicNetwork",
+          "line": 127
+        },
+        {
+          "kind": "def",
+          "name": "exergyNetworkRun",
+          "qualified_name_hint": "InfiniteDimOperational.exergyNetworkRun",
+          "line": 177
+        },
+        {
+          "kind": "theorem",
+          "name": "exergyStoresToCyclicNetwork",
+          "qualified_name_hint": "InfiniteDimOperational.exergyStoresToCyclicNetwork",
+          "line": 200
+        },
+        {
+          "kind": "def",
+          "name": "pushProbabilityMeasure",
+          "qualified_name_hint": "InfiniteDimOperational.pushProbabilityMeasure",
+          "line": 333
+        },
+        {
+          "kind": "abbrev",
+          "name": "FiniteKLState",
+          "qualified_name_hint": "InfiniteDimOperational.FiniteKLState",
+          "line": 339
+        },
+        {
+          "kind": "def",
+          "name": "finiteKLStep",
+          "qualified_name_hint": "InfiniteDimOperational.finiteKLStep",
+          "line": 344
+        },
+        {
+          "kind": "def",
+          "name": "klExergyStorage",
+          "qualified_name_hint": "InfiniteDimOperational.klExergyStorage",
+          "line": 359
+        },
+        {
+          "kind": "def",
+          "name": "klExergyWillemsSystem",
+          "qualified_name_hint": "InfiniteDimOperational.klExergyWillemsSystem",
+          "line": 365
+        },
+        {
+          "kind": "theorem",
+          "name": "klExergy_willems_dissipative",
+          "qualified_name_hint": "InfiniteDimOperational.klExergy_willems_dissipative",
+          "line": 397
+        },
+        {
+          "kind": "theorem",
+          "name": "ift_tilted_kl_and_tail",
+          "qualified_name_hint": "InfiniteDimOperational.ift_tilted_kl_and_tail",
+          "line": 430
+        },
+        {
+          "kind": "theorem",
+          "name": "nonpositive_trace_preserving_expansion_wall",
+          "qualified_name_hint": "InfiniteDimOperational.nonpositive_trace_preserving_expansion_wall",
+          "line": 487
+        },
+        {
+          "kind": "theorem",
+          "name": "singular_measure_kl_top_wall",
+          "qualified_name_hint": "InfiniteDimOperational.singular_measure_kl_top_wall",
+          "line": 591
+        },
+        {
+          "kind": "theorem",
+          "name": "landauer_reversible_erasure_wall",
+          "qualified_name_hint": "InfiniteDimOperational.landauer_reversible_erasure_wall",
+          "line": 634
+        },
+        {
+          "kind": "theorem",
+          "name": "dense_halving_no_fixed_quantum_wall",
+          "qualified_name_hint": "InfiniteDimOperational.dense_halving_no_fixed_quantum_wall",
+          "line": 755
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 7,
+        "theorem": 15
       },
       "textual_markers": {
         "sorry": [],
