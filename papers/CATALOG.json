@@ -291,6 +291,23 @@
       "manifest": "papers/beyond-copenhagen-ontic-foundations/citations.json",
       "verifier": "papers/beyond-copenhagen-ontic-foundations/verify_citations.py",
       "notes": "Machine-checked Lean 4 package QuantumOnticFoundations (5 modules, 145 authored theorems, 62 defs, 9 types, 45/45 HeadlineContracts, 21/21 tamper controls, std 3 axioms + 0-axiom Becoming.Gluing/LinearGluing bridges, 0 Gate 2–4 violations, 45/45 strict-lines citations): arbitrary-angle PBR psi-onticity with Fin 3 single-copy countermodel, state-independent Peres–Mermin magic-square contextuality (6 vs <=4) bridged to LinearGluing, Busch finite-dimensional POVM Born-rule uniqueness with d=2 projective countermodel, and falsifiable two-Kraus pointer-dephasing collapse bounds with Reeb–Wolf entropy production and Firewalls 1–2."
+    },
+    {
+      "id": "paper19",
+      "series_number": 19,
+      "title": "Boundary-Complete Lightweight Alignment Runtimes: 0-Axiom Formal Proofs, Sub-10 µs WASM Implementation, Non-Training Benchmarks, and Deferred Model-Training Predictions (PP7 v2)",
+      "language": "en+zh",
+      "row": "PP7",
+      "status": "on_main",
+      "directory": "papers/lightweight-runtime-net-gain-prediction",
+      "manuscripts": [
+        "papers/lightweight-runtime-net-gain-prediction/paper-en.md",
+        "papers/lightweight-runtime-net-gain-prediction/paper-zh.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/lightweight-runtime-net-gain-prediction/citations.json",
+      "verifier": "papers/lightweight-runtime-net-gain-prediction/verify_citations.py",
+      "notes": "Separates strictly into three regimes: (1) Verified 0-axiom Init-only Lean 4 package LightweightRuntimeTheory (7 modules, 56 theorems, 97 decls, 297 constants, axioms [], 6/6 tamper tests, folded into root lakefile.toml); (2) Standalone #![no_std] zero-float Rust crate daoli-lrt (14/14 tests) + 75,092 B zero-import daoli_lrt_wasm.wasm (Ops 0..6, 2.083-6.292 us P50) benchmarked on 320 AgentDojo traces (115/120 Auto parity in 3.37 ms WASM) and 240 M1-M6 scenarios with honest negative walls M5/M6; (3) Live neural/RLHF training predictions explicitly marked DEFERRED_PREDICTION_ONLY (NEVER_CERTIFIED_BY_FINITE_LOGS)."
     }
   ]
 }

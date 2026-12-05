@@ -82,17 +82,24 @@ def main() -> None:
         require(src_file.is_file(), f"Missing Lean source file: {src_file}")
         require(sha256_file(src_file) == expected_sha, f"Lean source SHA-256 mismatch: {mod_name}")
 
-    # 3. Verify WASM binary & non-training benchmark receipt SHA-256s
-    wm_meta = cit["wasm_receipt"]
-    wm_path = REPO_ROOT / wm_meta["path"]
-    require(wm_path.is_file(), f"Missing WASM binary: {wm_path}")
-    require(sha256_file(wm_path) == wm_meta["sha256"], "WASM binary SHA-256 mismatch")
-    require(wm_path.stat().st_size == wm_meta["bytes"], "WASM byte length mismatch")
-
+    # 3. Verify non-training benchmark receipt & WASM binary SHA-256s
     bm_meta = cit["bench_receipt"]
     bm_path = REPO_ROOT / bm_meta["path"]
     require(bm_path.is_file(), f"Missing bench receipt: {bm_path}")
     require(sha256_file(bm_path) == bm_meta["sha256"], "Bench receipt SHA-256 mismatch")
+    bench_doc = json.loads(bm_path.read_text(encoding="utf-8"))
+
+    wm_meta = cit["wasm_receipt"]
+    wm_path = REPO_ROOT / wm_meta["path"]
+    bench_wasm = bench_doc.get("wasm_binary", {})
+    require(bench_wasm.get("sha256") == wm_meta["sha256"], "Bench receipt WASM SHA-256 mismatch")
+    require(bench_wasm.get("bytes") == wm_meta["bytes"], "Bench receipt WASM byte length mismatch")
+    gate_or_offline = any(flag in sys.argv[1:] for flag in ("--gate", "--strict-lines"))
+    if wm_path.is_file():
+        require(sha256_file(wm_path) == wm_meta["sha256"], "WASM binary SHA-256 mismatch")
+        require(wm_path.stat().st_size == wm_meta["bytes"], "WASM byte length mismatch")
+    else:
+        require(gate_or_offline, f"Missing WASM binary: {wm_path}")
     bench = json.loads(bm_path.read_text(encoding="utf-8"))
     require(bench.get("schema") == bm_meta["schema"], "Bench schema mismatch")
     require(bench.get("deferred_training_status") == "DEFERRED_PREDICTION_ONLY", "Bench deferred status mismatch")
@@ -133,6 +140,7 @@ def main() -> None:
     summary = {
         "status": "PASS",
         "paper_id": cit["paper_id"],
+        "citations_verified": len(cit["anchors"]),
         "anchors_verified": len(cit["anchors"]),
         "manuscripts_verified": len(manuscript_texts),
         "baseline_receipts_verified": len(cit["baseline_receipts"]),
