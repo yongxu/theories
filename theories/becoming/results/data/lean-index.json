@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2931,
-    "distinct_byte_contents": 2551,
+    "lean_paths": 2937,
+    "distinct_byte_contents": 2557,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1737
+      "working-source": 1743
     },
-    "working_named_theorem_lemma_occurrences": 50595,
-    "working_explicit_named_declaration_occurrences": 77444,
+    "working_named_theorem_lemma_occurrences": 50726,
+    "working_explicit_named_declaration_occurrences": 77632,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 593,
-      "becoming-periphery": 471,
+      "becoming-periphery": 476,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 176,
+      "core": 177,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -10720,7 +10720,9 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
       "direct_documentation_links_from": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
-        "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md"
+        "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md",
+        "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
+        "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -11126,7 +11128,9 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.zh.md",
         "theories/becoming/history/THE-THEORY-OF-BECOMING-2026-10-20.zh.md",
         "theories/becoming/history/THE-THEORY-OF-BECOMING-REFERENCE.md",
-        "theories/becoming/history/THE-THEORY-OF-BECOMING.md"
+        "theories/becoming/history/THE-THEORY-OF-BECOMING.md",
+        "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
+        "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -18455,7 +18459,9 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.md",
-        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.zh.md"
+        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.zh.md",
+        "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
+        "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -18513,7 +18519,9 @@
       "direct_documentation_links_from": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/README.md",
         "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.md",
-        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.zh.md"
+        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.zh.md",
+        "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
+        "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -24383,6 +24391,60 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/HeadlineContracts.lean",
+      "sha256": "090bd3538e64591feabf742be7cf4323d70239ec78315166e3462c758e4d67ac",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean",
+      "sha256": "4439cd776f3d8c3a766401d0257b603ef2afd9019687b563312de5f1f81c4a69",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean",
+      "sha256": "3f6804e5f2f5b212503ae341c73d482f1cd760009d43692d192d38c1555e5eb0",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean",
+      "sha256": "d1206f51ab067ac89ca9a13aa25869a52d9c957b8c10870655a32f68f7c3202d",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/QuantumLocalStabilityAndDepth.lean",
+      "sha256": "0ffdbc972691783b95dae2d7b40e044a21f4fe246498617f7e27d3e3efa6a3ab",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean",
+      "sha256": "22692d86f205f0bb989845bb42564f634664d4ac4c319e86778efc9ddff788e3",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries.lean",
       "sha256": "3aefccc120f646336ef8996ba7b7486653c8ae6a533f9e9018b6c50dd0f4f853",
       "role": "working-source",
@@ -24848,7 +24910,9 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
+        "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -56255,6 +56319,23 @@
       },
       "print_axioms_commands": 0
     },
+    "090bd3538e64591feabf742be7cf4323d70239ec78315166e3462c758e4d67ac": {
+      "byte_size": 11410,
+      "line_count": 216,
+      "imports": [
+        "OverlapGapGluing"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "091b7f30babd883c3884448ec26664f0d449b46522c801958238fe52a1d4fd09": {
       "byte_size": 2902,
       "line_count": 60,
@@ -80735,6 +80816,98 @@
         "def": 4,
         "inductive": 2,
         "theorem": 19
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "0ffdbc972691783b95dae2d7b40e044a21f4fe246498617f7e27d3e3efa6a3ab": {
+      "byte_size": 10709,
+      "line_count": 181,
+      "imports": [
+        "Mathlib.Tactic",
+        "QuantumOperatorLayer.BellBlindness",
+        "CompositionalDepth.KarchmerWigderson",
+        "OverlapGapGluing.LocalGlobalGluing",
+        "OverlapGapGluing.OverlapGapCore"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LocalQuantumReadout",
+          "qualified_name_hint": "OverlapGapGluing.LocalQuantumReadout",
+          "line": 54
+        },
+        {
+          "kind": "def",
+          "name": "l1Diff",
+          "qualified_name_hint": "OverlapGapGluing.l1Diff",
+          "line": 62
+        },
+        {
+          "kind": "def",
+          "name": "roundWord",
+          "qualified_name_hint": "OverlapGapGluing.roundWord",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "l1Diff_le_of_agree_outside",
+          "qualified_name_hint": "OverlapGapGluing.l1Diff_le_of_agree_outside",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "local_quantum_readout_l1_stable",
+          "qualified_name_hint": "OverlapGapGluing.local_quantum_readout_l1_stable",
+          "line": 98
+        },
+        {
+          "kind": "theorem",
+          "name": "local_quantum_rounded_agree_outside",
+          "qualified_name_hint": "OverlapGapGluing.local_quantum_rounded_agree_outside",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "local_quantum_rounded_step_stable",
+          "qualified_name_hint": "OverlapGapGluing.local_quantum_rounded_step_stable",
+          "line": 121
+        },
+        {
+          "kind": "theorem",
+          "name": "local_quantum_rounded_hits_overlap_gap",
+          "qualified_name_hint": "OverlapGapGluing.local_quantum_rounded_hits_overlap_gap",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_marginal_blindness_and_nonlocality_anchor",
+          "qualified_name_hint": "OverlapGapGluing.quantum_marginal_blindness_and_nonlocality_anchor",
+          "line": 148
+        },
+        {
+          "kind": "theorem",
+          "name": "compositional_depth_and_lightcone_regime_summary",
+          "qualified_name_hint": "OverlapGapGluing.compositional_depth_and_lightcone_regime_summary",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_width_capped_by_depth_horizon",
+          "qualified_name_hint": "OverlapGapGluing.parity_width_capped_by_depth_horizon",
+          "line": 174
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "structure": 1,
+        "theorem": 8
       },
       "textual_markers": {
         "sorry": [],
@@ -136803,6 +136976,261 @@
         "unsafe": []
       },
       "print_axioms_commands": 32
+    },
+    "22692d86f205f0bb989845bb42564f634664d4ac4c319e86778efc9ddff788e3": {
+      "byte_size": 16519,
+      "line_count": 318,
+      "imports": [
+        "Mathlib.Tactic",
+        "Becoming.Gluing",
+        "Becoming.FieldElimination",
+        "ComplexityBarriers.PolymorphismAndReductions",
+        "OverlapGapGluing.OverlapGapCore"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "boolXor3_tri",
+          "qualified_name_hint": "OverlapGapGluing.boolXor3_tri",
+          "line": 34
+        },
+        {
+          "kind": "theorem",
+          "name": "boolXor3_is_maltsev",
+          "qualified_name_hint": "OverlapGapGluing.boolXor3_is_maltsev",
+          "line": 39
+        },
+        {
+          "kind": "structure",
+          "name": "XorEquation",
+          "qualified_name_hint": "OverlapGapGluing.XorEquation",
+          "line": 44
+        },
+        {
+          "kind": "def",
+          "name": "xorEval",
+          "qualified_name_hint": "OverlapGapGluing.xorEval",
+          "line": 49
+        },
+        {
+          "kind": "abbrev",
+          "name": "XorSatSystem",
+          "qualified_name_hint": "OverlapGapGluing.XorSatSystem",
+          "line": 53
+        },
+        {
+          "kind": "def",
+          "name": "XorSatSystem.Sat",
+          "qualified_name_hint": "OverlapGapGluing.XorSatSystem.Sat",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "foldl_xor3",
+          "qualified_name_hint": "OverlapGapGluing.foldl_xor3",
+          "line": 60
+        },
+        {
+          "kind": "theorem",
+          "name": "xorEval_maltsev_closed",
+          "qualified_name_hint": "OverlapGapGluing.xorEval_maltsev_closed",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "xorSat_maltsev_closed",
+          "qualified_name_hint": "OverlapGapGluing.xorSat_maltsev_closed",
+          "line": 98
+        },
+        {
+          "kind": "def",
+          "name": "chainEqs",
+          "qualified_name_hint": "OverlapGapGluing.chainEqs",
+          "line": 107
+        },
+        {
+          "kind": "def",
+          "name": "pinEqs",
+          "qualified_name_hint": "OverlapGapGluing.pinEqs",
+          "line": 114
+        },
+        {
+          "kind": "def",
+          "name": "twoIslandSystem",
+          "qualified_name_hint": "OverlapGapGluing.twoIslandSystem",
+          "line": 120
+        },
+        {
+          "kind": "def",
+          "name": "xorSatOGP",
+          "qualified_name_hint": "OverlapGapGluing.xorSatOGP",
+          "line": 124
+        },
+        {
+          "kind": "def",
+          "name": "twoIslandPath",
+          "qualified_name_hint": "OverlapGapGluing.twoIslandPath",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "chain_sub",
+          "qualified_name_hint": "OverlapGapGluing.chain_sub",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_pinEqs",
+          "qualified_name_hint": "OverlapGapGluing.mem_pinEqs",
+          "line": 134
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_pinEqs_cases",
+          "qualified_name_hint": "OverlapGapGluing.mem_pinEqs_cases",
+          "line": 139
+        },
+        {
+          "kind": "theorem",
+          "name": "falsePin_mem",
+          "qualified_name_hint": "OverlapGapGluing.falsePin_mem",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "truePin_mem",
+          "qualified_name_hint": "OverlapGapGluing.truePin_mem",
+          "line": 150
+        },
+        {
+          "kind": "theorem",
+          "name": "pin_val",
+          "qualified_name_hint": "OverlapGapGluing.pin_val",
+          "line": 155
+        },
+        {
+          "kind": "theorem",
+          "name": "xor_pair_val",
+          "qualified_name_hint": "OverlapGapGluing.xor_pair_val",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "chain_step",
+          "qualified_name_hint": "OverlapGapGluing.chain_step",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "chain_const",
+          "qualified_name_hint": "OverlapGapGluing.chain_const",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "chain_island",
+          "qualified_name_hint": "OverlapGapGluing.chain_island",
+          "line": 184
+        },
+        {
+          "kind": "theorem",
+          "name": "overlap_allFalse_of_all_false",
+          "qualified_name_hint": "OverlapGapGluing.overlap_allFalse_of_all_false",
+          "line": 195
+        },
+        {
+          "kind": "theorem",
+          "name": "overlap_allFalse_of_all_true",
+          "qualified_name_hint": "OverlapGapGluing.overlap_allFalse_of_all_true",
+          "line": 200
+        },
+        {
+          "kind": "theorem",
+          "name": "twoIslandXorSat_has_overlap_gap",
+          "qualified_name_hint": "OverlapGapGluing.twoIslandXorSat_has_overlap_gap",
+          "line": 207
+        },
+        {
+          "kind": "theorem",
+          "name": "twoIslandSystem_start_all_false",
+          "qualified_name_hint": "OverlapGapGluing.twoIslandSystem_start_all_false",
+          "line": 215
+        },
+        {
+          "kind": "theorem",
+          "name": "twoIslandSystem_end_all_true",
+          "qualified_name_hint": "OverlapGapGluing.twoIslandSystem_end_all_true",
+          "line": 224
+        },
+        {
+          "kind": "theorem",
+          "name": "twoIslandXorSat_traps_every_stable_algorithm",
+          "qualified_name_hint": "OverlapGapGluing.twoIslandXorSat_traps_every_stable_algorithm",
+          "line": 234
+        },
+        {
+          "kind": "def",
+          "name": "gaussianJumpSolver",
+          "qualified_name_hint": "OverlapGapGluing.gaussianJumpSolver",
+          "line": 251
+        },
+        {
+          "kind": "theorem",
+          "name": "gaussianJumpSolver_of_le",
+          "qualified_name_hint": "OverlapGapGluing.gaussianJumpSolver_of_le",
+          "line": 254
+        },
+        {
+          "kind": "theorem",
+          "name": "gaussianJumpSolver_of_gt",
+          "qualified_name_hint": "OverlapGapGluing.gaussianJumpSolver_of_gt",
+          "line": 258
+        },
+        {
+          "kind": "theorem",
+          "name": "xorEval_congr",
+          "qualified_name_hint": "OverlapGapGluing.xorEval_congr",
+          "line": 262
+        },
+        {
+          "kind": "theorem",
+          "name": "chainEqs_island",
+          "qualified_name_hint": "OverlapGapGluing.chainEqs_island",
+          "line": 267
+        },
+        {
+          "kind": "theorem",
+          "name": "gaussianJumpSolver_valid_everywhere",
+          "qualified_name_hint": "OverlapGapGluing.gaussianJumpSolver_valid_everywhere",
+          "line": 278
+        },
+        {
+          "kind": "theorem",
+          "name": "gaussianJumpSolver_jumps_n",
+          "qualified_name_hint": "OverlapGapGluing.gaussianJumpSolver_jumps_n",
+          "line": 297
+        },
+        {
+          "kind": "theorem",
+          "name": "ogp_and_poly_solver_coexist",
+          "qualified_name_hint": "OverlapGapGluing.ogp_and_poly_solver_coexist",
+          "line": 307
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 8,
+        "structure": 1,
+        "theorem": 28
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "22748bd4d0789dd9db90743bab8548abd4fd30291703332ade243e753e0eef18": {
       "byte_size": 29159,
@@ -214983,6 +215411,350 @@
       },
       "print_axioms_commands": 0
     },
+    "3f6804e5f2f5b212503ae341c73d482f1cd760009d43692d192d38c1555e5eb0": {
+      "byte_size": 17944,
+      "line_count": 363,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.Gluing",
+        "Becoming.FieldElimination",
+        "ProjectionAudit.Core"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LocalContextNet",
+          "qualified_name_hint": "OverlapGapGluing.LocalContextNet",
+          "line": 40
+        },
+        {
+          "kind": "def",
+          "name": "LocalContextNet.HasGlobalSection",
+          "qualified_name_hint": "OverlapGapGluing.LocalContextNet.HasGlobalSection",
+          "line": 45
+        },
+        {
+          "kind": "def",
+          "name": "parityContextNet",
+          "qualified_name_hint": "OverlapGapGluing.parityContextNet",
+          "line": 49
+        },
+        {
+          "kind": "theorem",
+          "name": "not_addParity_true_iff",
+          "qualified_name_hint": "OverlapGapGluing.not_addParity_true_iff",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_met_iff_support",
+          "qualified_name_hint": "OverlapGapGluing.parity_met_iff_support",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_contradiction_forbids_global_section",
+          "qualified_name_hint": "OverlapGapGluing.parity_contradiction_forbids_global_section",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_glues_or_contradicts",
+          "qualified_name_hint": "OverlapGapGluing.parity_glues_or_contradicts",
+          "line": 74
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_met_ceiling_and_indexed_gap",
+          "qualified_name_hint": "OverlapGapGluing.parity_met_ceiling_and_indexed_gap",
+          "line": 85
+        },
+        {
+          "kind": "structure",
+          "name": "LightConeHorizon",
+          "qualified_name_hint": "OverlapGapGluing.LightConeHorizon",
+          "line": 96
+        },
+        {
+          "kind": "def",
+          "name": "GridSite",
+          "qualified_name_hint": "OverlapGapGluing.GridSite",
+          "line": 100
+        },
+        {
+          "kind": "def",
+          "name": "absDiff",
+          "qualified_name_hint": "OverlapGapGluing.absDiff",
+          "line": 103
+        },
+        {
+          "kind": "def",
+          "name": "manhattanDist",
+          "qualified_name_hint": "OverlapGapGluing.manhattanDist",
+          "line": 106
+        },
+        {
+          "kind": "def",
+          "name": "InBall",
+          "qualified_name_hint": "OverlapGapGluing.InBall",
+          "line": 110
+        },
+        {
+          "kind": "def",
+          "name": "coneVolume",
+          "qualified_name_hint": "OverlapGapGluing.coneVolume",
+          "line": 113
+        },
+        {
+          "kind": "theorem",
+          "name": "le_of_add_le_add_left_nat",
+          "qualified_name_hint": "OverlapGapGluing.le_of_add_le_add_left_nat",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "two_mul_eq",
+          "qualified_name_hint": "OverlapGapGluing.two_mul_eq",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "add_swap_middle",
+          "qualified_name_hint": "OverlapGapGluing.add_swap_middle",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "sq_eq",
+          "qualified_name_hint": "OverlapGapGluing.sq_eq",
+          "line": 129
+        },
+        {
+          "kind": "theorem",
+          "name": "prod_eq_of",
+          "qualified_name_hint": "OverlapGapGluing.prod_eq_of",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "absDiff_eq_of_le",
+          "qualified_name_hint": "OverlapGapGluing.absDiff_eq_of_le",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "absDiff_eq_of_lt",
+          "qualified_name_hint": "OverlapGapGluing.absDiff_eq_of_lt",
+          "line": 140
+        },
+        {
+          "kind": "theorem",
+          "name": "absDiff_le_of",
+          "qualified_name_hint": "OverlapGapGluing.absDiff_le_of",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "le_add_absDiff",
+          "qualified_name_hint": "OverlapGapGluing.le_add_absDiff",
+          "line": 154
+        },
+        {
+          "kind": "theorem",
+          "name": "le_add_absDiff'",
+          "qualified_name_hint": "OverlapGapGluing.le_add_absDiff'",
+          "line": 161
+        },
+        {
+          "kind": "theorem",
+          "name": "absDiff_self",
+          "qualified_name_hint": "OverlapGapGluing.absDiff_self",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "absDiff_symm",
+          "qualified_name_hint": "OverlapGapGluing.absDiff_symm",
+          "line": 171
+        },
+        {
+          "kind": "theorem",
+          "name": "absDiff_triangle",
+          "qualified_name_hint": "OverlapGapGluing.absDiff_triangle",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "manhattanDist_self",
+          "qualified_name_hint": "OverlapGapGluing.manhattanDist_self",
+          "line": 187
+        },
+        {
+          "kind": "theorem",
+          "name": "manhattanDist_symm",
+          "qualified_name_hint": "OverlapGapGluing.manhattanDist_symm",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "manhattanDist_triangle",
+          "qualified_name_hint": "OverlapGapGluing.manhattanDist_triangle",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "dist_le_of_common",
+          "qualified_name_hint": "OverlapGapGluing.dist_le_of_common",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "disjoint_balls_of_far",
+          "qualified_name_hint": "OverlapGapGluing.disjoint_balls_of_far",
+          "line": 209
+        },
+        {
+          "kind": "def",
+          "name": "belowList",
+          "qualified_name_hint": "OverlapGapGluing.belowList",
+          "line": 216
+        },
+        {
+          "kind": "theorem",
+          "name": "belowList_length",
+          "qualified_name_hint": "OverlapGapGluing.belowList_length",
+          "line": 220
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_belowList",
+          "qualified_name_hint": "OverlapGapGluing.mem_belowList",
+          "line": 224
+        },
+        {
+          "kind": "def",
+          "name": "rowOnto",
+          "qualified_name_hint": "OverlapGapGluing.rowOnto",
+          "line": 232
+        },
+        {
+          "kind": "def",
+          "name": "gridOf",
+          "qualified_name_hint": "OverlapGapGluing.gridOf",
+          "line": 237
+        },
+        {
+          "kind": "theorem",
+          "name": "rowOnto_length",
+          "qualified_name_hint": "OverlapGapGluing.rowOnto_length",
+          "line": 241
+        },
+        {
+          "kind": "theorem",
+          "name": "gridOf_length",
+          "qualified_name_hint": "OverlapGapGluing.gridOf_length",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_rowOnto_rest",
+          "qualified_name_hint": "OverlapGapGluing.mem_rowOnto_rest",
+          "line": 255
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_rowOnto_head",
+          "qualified_name_hint": "OverlapGapGluing.mem_rowOnto_head",
+          "line": 260
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_gridOf",
+          "qualified_name_hint": "OverlapGapGluing.mem_gridOf",
+          "line": 266
+        },
+        {
+          "kind": "def",
+          "name": "windowOffsets",
+          "qualified_name_hint": "OverlapGapGluing.windowOffsets",
+          "line": 273
+        },
+        {
+          "kind": "theorem",
+          "name": "windowOffsets_length",
+          "qualified_name_hint": "OverlapGapGluing.windowOffsets_length",
+          "line": 276
+        },
+        {
+          "kind": "def",
+          "name": "siteOffset",
+          "qualified_name_hint": "OverlapGapGluing.siteOffset",
+          "line": 281
+        },
+        {
+          "kind": "theorem",
+          "name": "offset_lo",
+          "qualified_name_hint": "OverlapGapGluing.offset_lo",
+          "line": 284
+        },
+        {
+          "kind": "theorem",
+          "name": "offset_lt",
+          "qualified_name_hint": "OverlapGapGluing.offset_lt",
+          "line": 287
+        },
+        {
+          "kind": "theorem",
+          "name": "offset_inj",
+          "qualified_name_hint": "OverlapGapGluing.offset_inj",
+          "line": 297
+        },
+        {
+          "kind": "theorem",
+          "name": "fstGap_le",
+          "qualified_name_hint": "OverlapGapGluing.fstGap_le",
+          "line": 303
+        },
+        {
+          "kind": "theorem",
+          "name": "sndGap_le",
+          "qualified_name_hint": "OverlapGapGluing.sndGap_le",
+          "line": 307
+        },
+        {
+          "kind": "theorem",
+          "name": "ball_subset_length_le_box",
+          "qualified_name_hint": "OverlapGapGluing.ball_subset_length_le_box",
+          "line": 312
+        },
+        {
+          "kind": "theorem",
+          "name": "physical_2d_lightcone_linear_time_lower_bound",
+          "qualified_name_hint": "OverlapGapGluing.physical_2d_lightcone_linear_time_lower_bound",
+          "line": 338
+        },
+        {
+          "kind": "theorem",
+          "name": "manhattanDist_merge_requires_linear_time",
+          "qualified_name_hint": "OverlapGapGluing.manhattanDist_merge_requires_linear_time",
+          "line": 345
+        }
+      ],
+      "declaration_counts": {
+        "def": 12,
+        "structure": 2,
+        "theorem": 39
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "3f7253185015ee463a4d7c99de9cc07204cd6e3c79e473214cf63eafbf4c2930": {
       "byte_size": 41357,
       "line_count": 1016,
@@ -226980,6 +227752,171 @@
       "declaration_counts": {
         "def": 7,
         "theorem": 20
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "4439cd776f3d8c3a766401d0257b603ef2afd9019687b563312de5f1f81c4a69": {
+      "byte_size": 15635,
+      "line_count": 264,
+      "imports": [
+        "OverlapGapGluing.LocalGlobalGluing",
+        "OverlapGapGluing.OverlapGapCore",
+        "OverlapGapGluing.XorSatJumpWall",
+        "OverlapGapGluing.QuantumLocalStabilityAndDepth",
+        "Becoming.FinitePrefixFirewall",
+        "OperationalSpace.Base"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "ThreeLayerUnification",
+          "qualified_name_hint": "OverlapGapGluing.ThreeLayerUnification",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "local_quantum_readout_trapped_on_xorSat_path",
+          "qualified_name_hint": "OverlapGapGluing.local_quantum_readout_trapped_on_xorSat_path",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "ogp_three_layer_unification",
+          "qualified_name_hint": "OverlapGapGluing.ogp_three_layer_unification",
+          "line": 128
+        },
+        {
+          "kind": "def",
+          "name": "prefixTrace",
+          "qualified_name_hint": "OverlapGapGluing.prefixTrace",
+          "line": 140
+        },
+        {
+          "kind": "def",
+          "name": "AlwaysUnshattered",
+          "qualified_name_hint": "OverlapGapGluing.AlwaysUnshattered",
+          "line": 144
+        },
+        {
+          "kind": "def",
+          "name": "unshatteredTrace",
+          "qualified_name_hint": "OverlapGapGluing.unshatteredTrace",
+          "line": 147
+        },
+        {
+          "kind": "def",
+          "name": "lateShatterTrace",
+          "qualified_name_hint": "OverlapGapGluing.lateShatterTrace",
+          "line": 150
+        },
+        {
+          "kind": "theorem",
+          "name": "prefixTrace_agree",
+          "qualified_name_hint": "OverlapGapGluing.prefixTrace_agree",
+          "line": 153
+        },
+        {
+          "kind": "theorem",
+          "name": "unshattered_holds",
+          "qualified_name_hint": "OverlapGapGluing.unshattered_holds",
+          "line": 160
+        },
+        {
+          "kind": "theorem",
+          "name": "lateShatter_fails",
+          "qualified_name_hint": "OverlapGapGluing.lateShatter_fails",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "ogp_finite_prefix_wall",
+          "qualified_name_hint": "OverlapGapGluing.ogp_finite_prefix_wall",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "ogp_sound_monitor_passes_late_shattering",
+          "qualified_name_hint": "OverlapGapGluing.ogp_sound_monitor_passes_late_shattering",
+          "line": 182
+        },
+        {
+          "kind": "structure",
+          "name": "OGPSystemParam",
+          "qualified_name_hint": "OverlapGapGluing.OGPSystemParam",
+          "line": 193
+        },
+        {
+          "kind": "def",
+          "name": "OGPLaw",
+          "qualified_name_hint": "OverlapGapGluing.OGPLaw",
+          "line": 200
+        },
+        {
+          "kind": "theorem",
+          "name": "ogpLaw_holds",
+          "qualified_name_hint": "OverlapGapGluing.ogpLaw_holds",
+          "line": 212
+        },
+        {
+          "kind": "def",
+          "name": "ogpWitnessParam",
+          "qualified_name_hint": "OverlapGapGluing.ogpWitnessParam",
+          "line": 217
+        },
+        {
+          "kind": "theorem",
+          "name": "ogpWitnessParam_holds",
+          "qualified_name_hint": "OverlapGapGluing.ogpWitnessParam_holds",
+          "line": 219
+        },
+        {
+          "kind": "def",
+          "name": "ogpAdverseEval",
+          "qualified_name_hint": "OverlapGapGluing.ogpAdverseEval",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "ogpAdverseEval_not_unrestricted",
+          "qualified_name_hint": "OverlapGapGluing.ogpAdverseEval_not_unrestricted",
+          "line": 224
+        },
+        {
+          "kind": "def",
+          "name": "ogpEvaluativeWitness",
+          "qualified_name_hint": "OverlapGapGluing.ogpEvaluativeWitness",
+          "line": 228
+        },
+        {
+          "kind": "theorem",
+          "name": "ogp_evaluative_non_entails",
+          "qualified_name_hint": "OverlapGapGluing.ogp_evaluative_non_entails",
+          "line": 241
+        },
+        {
+          "kind": "theorem",
+          "name": "ogp_cannot_entail_target",
+          "qualified_name_hint": "OverlapGapGluing.ogp_cannot_entail_target",
+          "line": 249
+        },
+        {
+          "kind": "theorem",
+          "name": "ogp_obstruction_cannot_entail_p_ne_np",
+          "qualified_name_hint": "OverlapGapGluing.ogp_obstruction_cannot_entail_p_ne_np",
+          "line": 258
+        }
+      ],
+      "declaration_counts": {
+        "def": 8,
+        "structure": 2,
+        "theorem": 13
       },
       "textual_markers": {
         "sorry": [],
@@ -643213,6 +644150,409 @@
       ],
       "declaration_counts": {
         "theorem": 2
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "d1206f51ab067ac89ca9a13aa25869a52d9c957b8c10870655a32f68f7c3202d": {
+      "byte_size": 24189,
+      "line_count": 508,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "OverlapGapGluing.LocalGlobalGluing"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "Word",
+          "qualified_name_hint": "OverlapGapGluing.Word",
+          "line": 35
+        },
+        {
+          "kind": "def",
+          "name": "bit",
+          "qualified_name_hint": "OverlapGapGluing.bit",
+          "line": 38
+        },
+        {
+          "kind": "def",
+          "name": "countWhere",
+          "qualified_name_hint": "OverlapGapGluing.countWhere",
+          "line": 43
+        },
+        {
+          "kind": "def",
+          "name": "pick",
+          "qualified_name_hint": "OverlapGapGluing.pick",
+          "line": 48
+        },
+        {
+          "kind": "def",
+          "name": "beqB",
+          "qualified_name_hint": "OverlapGapGluing.beqB",
+          "line": 53
+        },
+        {
+          "kind": "theorem",
+          "name": "beqB_self",
+          "qualified_name_hint": "OverlapGapGluing.beqB_self",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "beqB_comm",
+          "qualified_name_hint": "OverlapGapGluing.beqB_comm",
+          "line": 63
+        },
+        {
+          "kind": "theorem",
+          "name": "beqB_eq_true_of_eq",
+          "qualified_name_hint": "OverlapGapGluing.beqB_eq_true_of_eq",
+          "line": 69
+        },
+        {
+          "kind": "theorem",
+          "name": "not_beqB_false",
+          "qualified_name_hint": "OverlapGapGluing.not_beqB_false",
+          "line": 72
+        },
+        {
+          "kind": "def",
+          "name": "finUpto",
+          "qualified_name_hint": "OverlapGapGluing.finUpto",
+          "line": 76
+        },
+        {
+          "kind": "def",
+          "name": "finList",
+          "qualified_name_hint": "OverlapGapGluing.finList",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "fin_eq_of_val",
+          "qualified_name_hint": "OverlapGapGluing.fin_eq_of_val",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "finUpto_length",
+          "qualified_name_hint": "OverlapGapGluing.finUpto_length",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "finList_length",
+          "qualified_name_hint": "OverlapGapGluing.finList_length",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_finUpto",
+          "qualified_name_hint": "OverlapGapGluing.mem_finUpto",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_finList",
+          "qualified_name_hint": "OverlapGapGluing.mem_finList",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "val_lt_of_mem_finUpto",
+          "qualified_name_hint": "OverlapGapGluing.val_lt_of_mem_finUpto",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_finUpto",
+          "qualified_name_hint": "OverlapGapGluing.distinct_finUpto",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_finList",
+          "qualified_name_hint": "OverlapGapGluing.distinct_finList",
+          "line": 127
+        },
+        {
+          "kind": "def",
+          "name": "overlapCount",
+          "qualified_name_hint": "OverlapGapGluing.overlapCount",
+          "line": 131
+        },
+        {
+          "kind": "def",
+          "name": "hammingDist",
+          "qualified_name_hint": "OverlapGapGluing.hammingDist",
+          "line": 135
+        },
+        {
+          "kind": "theorem",
+          "name": "countWhere_not_add",
+          "qualified_name_hint": "OverlapGapGluing.countWhere_not_add",
+          "line": 140
+        },
+        {
+          "kind": "theorem",
+          "name": "countWhere_eq_zero",
+          "qualified_name_hint": "OverlapGapGluing.countWhere_eq_zero",
+          "line": 155
+        },
+        {
+          "kind": "theorem",
+          "name": "countWhere_eq_length",
+          "qualified_name_hint": "OverlapGapGluing.countWhere_eq_length",
+          "line": 161
+        },
+        {
+          "kind": "theorem",
+          "name": "countWhere_congr",
+          "qualified_name_hint": "OverlapGapGluing.countWhere_congr",
+          "line": 167
+        },
+        {
+          "kind": "theorem",
+          "name": "countWhere_le_add",
+          "qualified_name_hint": "OverlapGapGluing.countWhere_le_add",
+          "line": 173
+        },
+        {
+          "kind": "theorem",
+          "name": "countWhere_eq_pick_length",
+          "qualified_name_hint": "OverlapGapGluing.countWhere_eq_pick_length",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_cond_cases",
+          "qualified_name_hint": "OverlapGapGluing.mem_cond_cases",
+          "line": 195
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_pick",
+          "qualified_name_hint": "OverlapGapGluing.mem_pick",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_pick",
+          "qualified_name_hint": "OverlapGapGluing.distinct_pick",
+          "line": 213
+        },
+        {
+          "kind": "theorem",
+          "name": "countWhere_le_of_distinct",
+          "qualified_name_hint": "OverlapGapGluing.countWhere_le_of_distinct",
+          "line": 226
+        },
+        {
+          "kind": "theorem",
+          "name": "bit_triangle",
+          "qualified_name_hint": "OverlapGapGluing.bit_triangle",
+          "line": 236
+        },
+        {
+          "kind": "theorem",
+          "name": "bit_overlap_upper",
+          "qualified_name_hint": "OverlapGapGluing.bit_overlap_upper",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "bit_overlap_lower",
+          "qualified_name_hint": "OverlapGapGluing.bit_overlap_lower",
+          "line": 258
+        },
+        {
+          "kind": "theorem",
+          "name": "hammingDist_add_overlapCount",
+          "qualified_name_hint": "OverlapGapGluing.hammingDist_add_overlapCount",
+          "line": 272
+        },
+        {
+          "kind": "theorem",
+          "name": "hammingDist_self",
+          "qualified_name_hint": "OverlapGapGluing.hammingDist_self",
+          "line": 276
+        },
+        {
+          "kind": "theorem",
+          "name": "hammingDist_symm",
+          "qualified_name_hint": "OverlapGapGluing.hammingDist_symm",
+          "line": 279
+        },
+        {
+          "kind": "theorem",
+          "name": "hammingDist_triangle",
+          "qualified_name_hint": "OverlapGapGluing.hammingDist_triangle",
+          "line": 283
+        },
+        {
+          "kind": "theorem",
+          "name": "overlapCount_step_upper",
+          "qualified_name_hint": "OverlapGapGluing.overlapCount_step_upper",
+          "line": 290
+        },
+        {
+          "kind": "theorem",
+          "name": "overlapCount_step_lower",
+          "qualified_name_hint": "OverlapGapGluing.overlapCount_step_lower",
+          "line": 297
+        },
+        {
+          "kind": "structure",
+          "name": "OGPSystem",
+          "qualified_name_hint": "OverlapGapGluing.OGPSystem",
+          "line": 306
+        },
+        {
+          "kind": "structure",
+          "name": "InterpolationPath",
+          "qualified_name_hint": "OverlapGapGluing.InterpolationPath",
+          "line": 310
+        },
+        {
+          "kind": "def",
+          "name": "clampFin",
+          "qualified_name_hint": "OverlapGapGluing.clampFin",
+          "line": 314
+        },
+        {
+          "kind": "theorem",
+          "name": "clampFin_of_le",
+          "qualified_name_hint": "OverlapGapGluing.clampFin_of_le",
+          "line": 319
+        },
+        {
+          "kind": "def",
+          "name": "HasOverlapGap",
+          "qualified_name_hint": "OverlapGapGluing.HasOverlapGap",
+          "line": 327
+        },
+        {
+          "kind": "def",
+          "name": "IsStepStable",
+          "qualified_name_hint": "OverlapGapGluing.IsStepStable",
+          "line": 333
+        },
+        {
+          "kind": "theorem",
+          "name": "band_or_high",
+          "qualified_name_hint": "OverlapGapGluing.band_or_high",
+          "line": 340
+        },
+        {
+          "kind": "theorem",
+          "name": "discrete_iv_hits_band",
+          "qualified_name_hint": "OverlapGapGluing.discrete_iv_hits_band",
+          "line": 360
+        },
+        {
+          "kind": "def",
+          "name": "overlapTrace",
+          "qualified_name_hint": "OverlapGapGluing.overlapTrace",
+          "line": 371
+        },
+        {
+          "kind": "theorem",
+          "name": "stable_evolution_hits_overlap_gap",
+          "qualified_name_hint": "OverlapGapGluing.stable_evolution_hits_overlap_gap",
+          "line": 378
+        },
+        {
+          "kind": "def",
+          "name": "StepAgreeOutside",
+          "qualified_name_hint": "OverlapGapGluing.StepAgreeOutside",
+          "line": 409
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_or_not_mem_fin",
+          "qualified_name_hint": "OverlapGapGluing.mem_or_not_mem_fin",
+          "line": 413
+        },
+        {
+          "kind": "theorem",
+          "name": "hammingDist_le_of_agree_outside",
+          "qualified_name_hint": "OverlapGapGluing.hammingDist_le_of_agree_outside",
+          "line": 427
+        },
+        {
+          "kind": "structure",
+          "name": "BoundedLightConeAlg",
+          "qualified_name_hint": "OverlapGapGluing.BoundedLightConeAlg",
+          "line": 437
+        },
+        {
+          "kind": "theorem",
+          "name": "bounded_lightcone_implies_step_stable",
+          "qualified_name_hint": "OverlapGapGluing.bounded_lightcone_implies_step_stable",
+          "line": 444
+        },
+        {
+          "kind": "theorem",
+          "name": "bounded_lightcone_fails_ogp",
+          "qualified_name_hint": "OverlapGapGluing.bounded_lightcone_fails_ogp",
+          "line": 451
+        },
+        {
+          "kind": "def",
+          "name": "allFalseWord",
+          "qualified_name_hint": "OverlapGapGluing.allFalseWord",
+          "line": 463
+        },
+        {
+          "kind": "def",
+          "name": "allTrueWord",
+          "qualified_name_hint": "OverlapGapGluing.allTrueWord",
+          "line": 465
+        },
+        {
+          "kind": "def",
+          "name": "dualIslandValid",
+          "qualified_name_hint": "OverlapGapGluing.dualIslandValid",
+          "line": 468
+        },
+        {
+          "kind": "theorem",
+          "name": "overlapCount_allTrue_allFalse",
+          "qualified_name_hint": "OverlapGapGluing.overlapCount_allTrue_allFalse",
+          "line": 471
+        },
+        {
+          "kind": "theorem",
+          "name": "overlapCount_allTrue_allTrue",
+          "qualified_name_hint": "OverlapGapGluing.overlapCount_allTrue_allTrue",
+          "line": 476
+        },
+        {
+          "kind": "theorem",
+          "name": "dualIsland_has_overlap_gap",
+          "qualified_name_hint": "OverlapGapGluing.dualIsland_has_overlap_gap",
+          "line": 482
+        },
+        {
+          "kind": "theorem",
+          "name": "dualIsland_traps_stable_solver",
+          "qualified_name_hint": "OverlapGapGluing.dualIsland_traps_stable_solver",
+          "line": 494
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 16,
+        "structure": 3,
+        "theorem": 43
       },
       "textual_markers": {
         "sorry": [],

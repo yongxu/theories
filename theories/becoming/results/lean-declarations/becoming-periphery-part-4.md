@@ -9,7 +9,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 3](../lean-declarations/becoming-periphery-part-3.md) · [part 5](../lean-declarations/becoming-periphery-part-5.md)
 
-## Becoming active periphery, part 4 of 5
+## Becoming active periphery, part 4 of 6
 
 <a id="module-fc1049ffc8b8"></a>
 
@@ -2923,6 +2923,289 @@ Definitions and types:
 
 </details>
 
+<a id="module-c2c33155274b"></a>
+
+<details>
+<summary>OverlapGapGluing.lean — 23 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean`
+
+Imports: `OverlapGapGluing.LocalGlobalGluing`, `OverlapGapGluing.OverlapGapCore`, `OverlapGapGluing.XorSatJumpWall`, `OverlapGapGluing.QuantumLocalStabilityAndDepth`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OverlapGapGluing.local_quantum_readout_trapped_on_xorSat_path](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L114) | 114 |
+| [OverlapGapGluing.ogp_three_layer_unification](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L128) | 128 |
+| [OverlapGapGluing.prefixTrace_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L153) | 153 |
+| [OverlapGapGluing.unshattered_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L160) | 160 |
+| [OverlapGapGluing.lateShatter_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L162) | 162 |
+| [OverlapGapGluing.ogp_finite_prefix_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L168) | 168 |
+| [OverlapGapGluing.ogp_sound_monitor_passes_late_shattering](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L182) | 182 |
+| [OverlapGapGluing.ogpLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L212) | 212 |
+| [OverlapGapGluing.ogpWitnessParam_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L219) | 219 |
+| [OverlapGapGluing.ogpAdverseEval_not_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L224) | 224 |
+| [OverlapGapGluing.ogp_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L241) | 241 |
+| [OverlapGapGluing.ogp_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L249) | 249 |
+| [OverlapGapGluing.ogp_obstruction_cannot_entail_p_ne_np](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L258) | 258 |
+
+Definitions and types:
+
+- `structure` [OverlapGapGluing.ThreeLayerUnification](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L65) (L65)
+- `def` [OverlapGapGluing.prefixTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L140) (L140)
+- `def` [OverlapGapGluing.AlwaysUnshattered](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L144) (L144)
+- `def` [OverlapGapGluing.unshatteredTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L147) (L147)
+- `def` [OverlapGapGluing.lateShatterTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L150) (L150)
+- `structure` [OverlapGapGluing.OGPSystemParam](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L193) (L193)
+- `def` [OverlapGapGluing.OGPLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L200) (L200)
+- `def` [OverlapGapGluing.ogpWitnessParam](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L217) (L217)
+- `def` [OverlapGapGluing.ogpAdverseEval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L222) (L222)
+- `def` [OverlapGapGluing.ogpEvaluativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean#L228) (L228)
+
+</details>
+
+<a id="module-c99323cac61a"></a>
+
+<details>
+<summary>LocalGlobalGluing.lean — 53 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `Becoming.Gluing`, `Becoming.FieldElimination`, `ProjectionAudit.Core`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OverlapGapGluing.not_addParity_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L54) | 54 |
+| [OverlapGapGluing.parity_met_iff_support](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L61) | 61 |
+| [OverlapGapGluing.parity_contradiction_forbids_global_section](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L66) | 66 |
+| [OverlapGapGluing.parity_glues_or_contradicts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L74) | 74 |
+| [OverlapGapGluing.parity_met_ceiling_and_indexed_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L85) | 85 |
+| [OverlapGapGluing.le_of_add_le_add_left_nat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L117) | 117 |
+| [OverlapGapGluing.two_mul_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L122) | 122 |
+| [OverlapGapGluing.add_swap_middle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L125) | 125 |
+| [OverlapGapGluing.sq_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L129) | 129 |
+| [OverlapGapGluing.prod_eq_of](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L133) | 133 |
+| [OverlapGapGluing.absDiff_eq_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L138) | 138 |
+| [OverlapGapGluing.absDiff_eq_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L140) | 140 |
+| [OverlapGapGluing.absDiff_le_of](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L144) | 144 |
+| [OverlapGapGluing.le_add_absDiff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L154) | 154 |
+| [OverlapGapGluing.le_add_absDiff'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L161) | 161 |
+| [OverlapGapGluing.absDiff_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L168) | 168 |
+| [OverlapGapGluing.absDiff_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L171) | 171 |
+| [OverlapGapGluing.absDiff_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L175) | 175 |
+| [OverlapGapGluing.manhattanDist_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L187) | 187 |
+| [OverlapGapGluing.manhattanDist_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L190) | 190 |
+| [OverlapGapGluing.manhattanDist_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L194) | 194 |
+| [OverlapGapGluing.dist_le_of_common](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L202) | 202 |
+| [OverlapGapGluing.disjoint_balls_of_far](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L209) | 209 |
+| [OverlapGapGluing.belowList_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L220) | 220 |
+| [OverlapGapGluing.mem_belowList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L224) | 224 |
+| [OverlapGapGluing.rowOnto_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L241) | 241 |
+| [OverlapGapGluing.gridOf_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L247) | 247 |
+| [OverlapGapGluing.mem_rowOnto_rest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L255) | 255 |
+| [OverlapGapGluing.mem_rowOnto_head](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L260) | 260 |
+| [OverlapGapGluing.mem_gridOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L266) | 266 |
+| [OverlapGapGluing.windowOffsets_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L276) | 276 |
+| [OverlapGapGluing.offset_lo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L284) | 284 |
+| [OverlapGapGluing.offset_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L287) | 287 |
+| [OverlapGapGluing.offset_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L297) | 297 |
+| [OverlapGapGluing.fstGap_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L303) | 303 |
+| [OverlapGapGluing.sndGap_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L307) | 307 |
+| [OverlapGapGluing.ball_subset_length_le_box](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L312) | 312 |
+| [OverlapGapGluing.physical_2d_lightcone_linear_time_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L338) | 338 |
+| [OverlapGapGluing.manhattanDist_merge_requires_linear_time](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L345) | 345 |
+
+Definitions and types:
+
+- `structure` [OverlapGapGluing.LocalContextNet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L40) (L40)
+- `def` [OverlapGapGluing.LocalContextNet.HasGlobalSection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L45) (L45)
+- `def` [OverlapGapGluing.parityContextNet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L49) (L49)
+- `structure` [OverlapGapGluing.LightConeHorizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L96) (L96)
+- `def` [OverlapGapGluing.GridSite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L100) (L100)
+- `def` [OverlapGapGluing.absDiff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L103) (L103)
+- `def` [OverlapGapGluing.manhattanDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L106) (L106)
+- `def` [OverlapGapGluing.InBall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L110) (L110)
+- `def` [OverlapGapGluing.coneVolume](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L113) (L113)
+- `def` [OverlapGapGluing.belowList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L216) (L216)
+- `def` [OverlapGapGluing.rowOnto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L232) (L232)
+- `def` [OverlapGapGluing.gridOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L237) (L237)
+- `def` [OverlapGapGluing.windowOffsets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L273) (L273)
+- `def` [OverlapGapGluing.siteOffset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean#L281) (L281)
+
+</details>
+
+<a id="module-cde6ce853a98"></a>
+
+<details>
+<summary>OverlapGapCore.lean — 63 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `OverlapGapGluing.LocalGlobalGluing`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OverlapGapGluing.beqB_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L59) | 59 |
+| [OverlapGapGluing.beqB_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L63) | 63 |
+| [OverlapGapGluing.beqB_eq_true_of_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L69) | 69 |
+| [OverlapGapGluing.not_beqB_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L72) | 72 |
+| [OverlapGapGluing.fin_eq_of_val](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L83) | 83 |
+| [OverlapGapGluing.finUpto_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L86) | 86 |
+| [OverlapGapGluing.finList_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L90) | 90 |
+| [OverlapGapGluing.mem_finUpto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L93) | 93 |
+| [OverlapGapGluing.mem_finList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L104) | 104 |
+| [OverlapGapGluing.val_lt_of_mem_finUpto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L107) | 107 |
+| [OverlapGapGluing.distinct_finUpto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L117) | 117 |
+| [OverlapGapGluing.distinct_finList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L127) | 127 |
+| [OverlapGapGluing.countWhere_not_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L140) | 140 |
+| [OverlapGapGluing.countWhere_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L155) | 155 |
+| [OverlapGapGluing.countWhere_eq_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L161) | 161 |
+| [OverlapGapGluing.countWhere_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L167) | 167 |
+| [OverlapGapGluing.countWhere_le_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L173) | 173 |
+| [OverlapGapGluing.countWhere_eq_pick_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L183) | 183 |
+| [OverlapGapGluing.mem_cond_cases](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L195) | 195 |
+| [OverlapGapGluing.mem_pick](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L202) | 202 |
+| [OverlapGapGluing.distinct_pick](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L213) | 213 |
+| [OverlapGapGluing.countWhere_le_of_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L226) | 226 |
+| [OverlapGapGluing.bit_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L236) | 236 |
+| [OverlapGapGluing.bit_overlap_upper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L247) | 247 |
+| [OverlapGapGluing.bit_overlap_lower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L258) | 258 |
+| [OverlapGapGluing.hammingDist_add_overlapCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L272) | 272 |
+| [OverlapGapGluing.hammingDist_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L276) | 276 |
+| [OverlapGapGluing.hammingDist_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L279) | 279 |
+| [OverlapGapGluing.hammingDist_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L283) | 283 |
+| [OverlapGapGluing.overlapCount_step_upper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L290) | 290 |
+| [OverlapGapGluing.overlapCount_step_lower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L297) | 297 |
+| [OverlapGapGluing.clampFin_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L319) | 319 |
+| [OverlapGapGluing.band_or_high](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L340) | 340 |
+| [OverlapGapGluing.discrete_iv_hits_band](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L360) | 360 |
+| [OverlapGapGluing.stable_evolution_hits_overlap_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L378) | 378 |
+| [OverlapGapGluing.mem_or_not_mem_fin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L413) | 413 |
+| [OverlapGapGluing.hammingDist_le_of_agree_outside](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L427) | 427 |
+| [OverlapGapGluing.bounded_lightcone_implies_step_stable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L444) | 444 |
+| [OverlapGapGluing.bounded_lightcone_fails_ogp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L451) | 451 |
+| [OverlapGapGluing.overlapCount_allTrue_allFalse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L471) | 471 |
+| [OverlapGapGluing.overlapCount_allTrue_allTrue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L476) | 476 |
+| [OverlapGapGluing.dualIsland_has_overlap_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L482) | 482 |
+| [OverlapGapGluing.dualIsland_traps_stable_solver](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L494) | 494 |
+
+Definitions and types:
+
+- `abbrev` [OverlapGapGluing.Word](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L35) (L35)
+- `def` [OverlapGapGluing.bit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L38) (L38)
+- `def` [OverlapGapGluing.countWhere](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L43) (L43)
+- `def` [OverlapGapGluing.pick](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L48) (L48)
+- `def` [OverlapGapGluing.beqB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L53) (L53)
+- `def` [OverlapGapGluing.finUpto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L76) (L76)
+- `def` [OverlapGapGluing.finList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L81) (L81)
+- `def` [OverlapGapGluing.overlapCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L131) (L131)
+- `def` [OverlapGapGluing.hammingDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L135) (L135)
+- `structure` [OverlapGapGluing.OGPSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L306) (L306)
+- `structure` [OverlapGapGluing.InterpolationPath](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L310) (L310)
+- `def` [OverlapGapGluing.clampFin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L314) (L314)
+- `def` [OverlapGapGluing.HasOverlapGap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L327) (L327)
+- `def` [OverlapGapGluing.IsStepStable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L333) (L333)
+- `def` [OverlapGapGluing.overlapTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L371) (L371)
+- `def` [OverlapGapGluing.StepAgreeOutside](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L409) (L409)
+- `structure` [OverlapGapGluing.BoundedLightConeAlg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L437) (L437)
+- `def` [OverlapGapGluing.allFalseWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L463) (L463)
+- `def` [OverlapGapGluing.allTrueWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L465) (L465)
+- `def` [OverlapGapGluing.dualIslandValid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean#L468) (L468)
+
+</details>
+
+<a id="module-730018708535"></a>
+
+<details>
+<summary>QuantumLocalStabilityAndDepth.lean — 11 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/QuantumLocalStabilityAndDepth.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/QuantumLocalStabilityAndDepth.lean`
+
+Imports: `Mathlib.Tactic`, `QuantumOperatorLayer.BellBlindness`, `CompositionalDepth.KarchmerWigderson`, `OverlapGapGluing.LocalGlobalGluing`, `OverlapGapGluing.OverlapGapCore`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OverlapGapGluing.l1Diff_le_of_agree_outside](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/QuantumLocalStabilityAndDepth.lean#L72) | 72 |
+| [OverlapGapGluing.local_quantum_readout_l1_stable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/QuantumLocalStabilityAndDepth.lean#L98) | 98 |
+| [OverlapGapGluing.local_quantum_rounded_agree_outside](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/QuantumLocalStabilityAndDepth.lean#L110) | 110 |
+| [OverlapGapGluing.local_quantum_rounded_step_stable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/QuantumLocalStabilityAndDepth.lean#L121) | 121 |
+| [OverlapGapGluing.local_quantum_rounded_hits_overlap_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/QuantumLocalStabilityAndDepth.lean#L131) | 131 |
+| [OverlapGapGluing.quantum_marginal_blindness_and_nonlocality_anchor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/QuantumLocalStabilityAndDepth.lean#L148) | 148 |
+| [OverlapGapGluing.compositional_depth_and_lightcone_regime_summary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/QuantumLocalStabilityAndDepth.lean#L164) | 164 |
+| [OverlapGapGluing.parity_width_capped_by_depth_horizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/QuantumLocalStabilityAndDepth.lean#L174) | 174 |
+
+Definitions and types:
+
+- `structure` [OverlapGapGluing.LocalQuantumReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/QuantumLocalStabilityAndDepth.lean#L54) (L54)
+- `def` [OverlapGapGluing.l1Diff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/QuantumLocalStabilityAndDepth.lean#L62) (L62)
+- `def` [OverlapGapGluing.roundWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/QuantumLocalStabilityAndDepth.lean#L67) (L67)
+
+</details>
+
+<a id="module-5c5c5747dedb"></a>
+
+<details>
+<summary>XorSatJumpWall.lean — 38 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean`
+
+Imports: `Mathlib.Tactic`, `Becoming.Gluing`, `Becoming.FieldElimination`, `ComplexityBarriers.PolymorphismAndReductions`, `OverlapGapGluing.OverlapGapCore`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OverlapGapGluing.boolXor3_tri](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L34) | 34 |
+| [OverlapGapGluing.boolXor3_is_maltsev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L39) | 39 |
+| [OverlapGapGluing.foldl_xor3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L60) | 60 |
+| [OverlapGapGluing.xorEval_maltsev_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L78) | 78 |
+| [OverlapGapGluing.xorSat_maltsev_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L98) | 98 |
+| [OverlapGapGluing.chain_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L131) | 131 |
+| [OverlapGapGluing.mem_pinEqs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L134) | 134 |
+| [OverlapGapGluing.mem_pinEqs_cases](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L139) | 139 |
+| [OverlapGapGluing.falsePin_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L146) | 146 |
+| [OverlapGapGluing.truePin_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L150) | 150 |
+| [OverlapGapGluing.pin_val](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L155) | 155 |
+| [OverlapGapGluing.xor_pair_val](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L159) | 159 |
+| [OverlapGapGluing.chain_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L164) | 164 |
+| [OverlapGapGluing.chain_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L174) | 174 |
+| [OverlapGapGluing.chain_island](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L184) | 184 |
+| [OverlapGapGluing.overlap_allFalse_of_all_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L195) | 195 |
+| [OverlapGapGluing.overlap_allFalse_of_all_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L200) | 200 |
+| [OverlapGapGluing.twoIslandXorSat_has_overlap_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L207) | 207 |
+| [OverlapGapGluing.twoIslandSystem_start_all_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L215) | 215 |
+| [OverlapGapGluing.twoIslandSystem_end_all_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L224) | 224 |
+| [OverlapGapGluing.twoIslandXorSat_traps_every_stable_algorithm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L234) | 234 |
+| [OverlapGapGluing.gaussianJumpSolver_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L254) | 254 |
+| [OverlapGapGluing.gaussianJumpSolver_of_gt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L258) | 258 |
+| [OverlapGapGluing.xorEval_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L262) | 262 |
+| [OverlapGapGluing.chainEqs_island](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L267) | 267 |
+| [OverlapGapGluing.gaussianJumpSolver_valid_everywhere](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L278) | 278 |
+| [OverlapGapGluing.gaussianJumpSolver_jumps_n](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L297) | 297 |
+| [OverlapGapGluing.ogp_and_poly_solver_coexist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L307) | 307 |
+
+Definitions and types:
+
+- `structure` [OverlapGapGluing.XorEquation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L44) (L44)
+- `def` [OverlapGapGluing.xorEval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L49) (L49)
+- `abbrev` [OverlapGapGluing.XorSatSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L53) (L53)
+- `def` [OverlapGapGluing.XorSatSystem.Sat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L56) (L56)
+- `def` [OverlapGapGluing.chainEqs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L107) (L107)
+- `def` [OverlapGapGluing.pinEqs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L114) (L114)
+- `def` [OverlapGapGluing.twoIslandSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L120) (L120)
+- `def` [OverlapGapGluing.xorSatOGP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L124) (L124)
+- `def` [OverlapGapGluing.twoIslandPath](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L128) (L128)
+- `def` [OverlapGapGluing.gaussianJumpSolver](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean#L251) (L251)
+
+</details>
+
 <a id="module-1829291ff18f"></a>
 
 <details>
@@ -5179,200 +5462,6 @@ Definitions and types:
 - `inductive` [LayerJoins.GlobalTables.Order3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L270) (L270)
 - `def` [LayerJoins.GlobalTables.Reproduces](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L275) (L275)
 - `def` [LayerJoins.GlobalTables.rankings_weights](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L283) (L283)
-
-</details>
-
-<a id="module-828e9dcc575e"></a>
-
-<details>
-<summary>IncompatibleObservables.lean — 81 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean`
-
-Imports: `QuantumOperatorLayer.QuantumOperatorBase`, `ObservationalChannels.ObservationalFidelity`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumOperatorLayer.comm_def](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L36) | 36 |
-| [QuantumOperatorLayer.comm_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L40) | 40 |
-| [QuantumOperatorLayer.comm_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L43) | 43 |
-| [QuantumOperatorLayer.comm_antisymm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L47) | 47 |
-| [QuantumOperatorLayer.isHermitian_I_mul_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L51) | 51 |
-| [QuantumOperatorLayer.trace_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L59) | 59 |
-| [QuantumOperatorLayer.pauliX_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L75) | 75 |
-| [QuantumOperatorLayer.pauliY_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L79) | 79 |
-| [QuantumOperatorLayer.pauliZ_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L83) | 83 |
-| [QuantumOperatorLayer.pauliX_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L87) | 87 |
-| [QuantumOperatorLayer.pauliY_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L91) | 91 |
-| [QuantumOperatorLayer.pauliZ_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L96) | 96 |
-| [QuantumOperatorLayer.pauliX_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L100) | 100 |
-| [QuantumOperatorLayer.pauliY_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L103) | 103 |
-| [QuantumOperatorLayer.pauliZ_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L106) | 106 |
-| [QuantumOperatorLayer.comm_pauliX_pauliY](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L109) | 109 |
-| [QuantumOperatorLayer.comm_pauliX_pauliZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L113) | 113 |
-| [QuantumOperatorLayer.pauli_xz_noncommuting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L119) | 119 |
-| [QuantumOperatorLayer.noncommuting_no_common_diagonalization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L128) | 128 |
-| [QuantumOperatorLayer.ket0_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L175) | 175 |
-| [QuantumOperatorLayer.ket1_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L178) | 178 |
-| [QuantumOperatorLayer.plusVec_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L181) | 181 |
-| [QuantumOperatorLayer.minusVec_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L192) | 192 |
-| [QuantumOperatorLayer.ket0State_mat_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L235) | 235 |
-| [QuantumOperatorLayer.ket1State_mat_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L239) | 239 |
-| [QuantumOperatorLayer.plusState_mat_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L243) | 243 |
-| [QuantumOperatorLayer.pauliZProj_isOrthoProjFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L261) | 261 |
-| [QuantumOperatorLayer.pauliXProj_isOrthoProjFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L277) | 277 |
-| [QuantumOperatorLayer.pauliZ_spectral_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L293) | 293 |
-| [QuantumOperatorLayer.pauliX_spectral_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L299) | 299 |
-| [QuantumOperatorLayer.pauli_xz_no_joint_povm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L310) | 310 |
-| [QuantumOperatorLayer.ludersChannel_apply_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L362) | 362 |
-| [QuantumOperatorLayer.luders_adjoint_measured](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L367) | 367 |
-| [QuantumOperatorLayer.luders_preserves_measured](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L384) | 384 |
-| [QuantumOperatorLayer.luders_nondisturb_iff_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L395) | 395 |
-| [QuantumOperatorLayer.noncommuting_luders_disturbs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L510) | 510 |
-| [QuantumOperatorLayer.pauli_luders_disturbs_x](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L523) | 523 |
-| [QuantumOperatorLayer.expect_im_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L565) | 565 |
-| [QuantumOperatorLayer.centeredOp_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L572) | 572 |
-| [QuantumOperatorLayer.obsVar_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L577) | 577 |
-| [QuantumOperatorLayer.comm_centeredOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L587) | 587 |
-| [QuantumOperatorLayer.robertson_uncertainty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L598) | 598 |
-| [QuantumOperatorLayer.pauli_xy_robertson_attained](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L694) | 694 |
-| [QuantumOperatorLayer.orthoProjFamily_prod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L740) | 740 |
-| [QuantumOperatorLayer.commuting_observables_joint_dist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L795) | 795 |
-| [QuantumOperatorLayer.classicalProj_isOrthoProjFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L849) | 849 |
-| [QuantumOperatorLayer.classicalProj_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L882) | 882 |
-| [QuantumOperatorLayer.orthoProjDist_classicalProj_diagDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L900) | 900 |
-| [QuantumOperatorLayer.luders_classicalProj_diagDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L911) | 911 |
-| [QuantumOperatorLayer.classical_vs_quantum_incompatibility_contrast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L937) | 937 |
-| [QuantumOperatorLayer.l3_commuting_joint_compatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L1004) | 1004 |
-| [QuantumOperatorLayer.l3_pauli_not_joint_povm_compatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L1019) | 1019 |
-| [QuantumOperatorLayer.l3_nondisturb_iff_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L1031) | 1031 |
-
-Definitions and types:
-
-- `def` [QuantumOperatorLayer.comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L33) (L33)
-- `def` [QuantumOperatorLayer.pauliX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L64) (L64)
-- `def` [QuantumOperatorLayer.pauliY](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L68) (L68)
-- `def` [QuantumOperatorLayer.pauliZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L72) (L72)
-- `def` [QuantumOperatorLayer.ket0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L162) (L162)
-- `def` [QuantumOperatorLayer.ket1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L165) (L165)
-- `def` [QuantumOperatorLayer.plusVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L168) (L168)
-- `def` [QuantumOperatorLayer.minusVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L172) (L172)
-- `def` [QuantumOperatorLayer.ket0State](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L208) (L208)
-- `def` [QuantumOperatorLayer.ket1State](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L212) (L212)
-- `def` [QuantumOperatorLayer.plusState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L216) (L216)
-- `def` [QuantumOperatorLayer.projZ0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L220) (L220)
-- `def` [QuantumOperatorLayer.projZ1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L224) (L224)
-- `def` [QuantumOperatorLayer.projXPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L228) (L228)
-- `def` [QuantumOperatorLayer.projXMinus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L232) (L232)
-- `def` [QuantumOperatorLayer.pauliZProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L254) (L254)
-- `def` [QuantumOperatorLayer.pauliXProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L258) (L258)
-- `def` [QuantumOperatorLayer.ludersApply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L345) (L345)
-- `def` [QuantumOperatorLayer.ludersChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L350) (L350)
-- `def` [QuantumOperatorLayer.expect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L551) (L551)
-- `def` [QuantumOperatorLayer.centeredOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L556) (L556)
-- `def` [QuantumOperatorLayer.obsVar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L561) (L561)
-- `def` [QuantumOperatorLayer.orthoProjDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L729) (L729)
-- `def` [QuantumOperatorLayer.commutingJointDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L780) (L780)
-- `def` [QuantumOperatorLayer.classicalProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L845) (L845)
-- `def` [QuantumOperatorLayer.diagDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L893) (L893)
-- `def` [QuantumOperatorLayer.JointPOVMCompatiblePair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L994) (L994)
-- `def` [QuantumOperatorLayer.ProjectiveNonDisturbing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean#L1025) (L1025)
-
-</details>
-
-<a id="module-13bfc6e2bb20"></a>
-
-<details>
-<summary>PartialTrace.lean — 45 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean) · [Theory](../../topics/QUANTUM-SHALLOW-ADVANTAGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean`
-
-Imports: `QuantumOperatorLayer.QuantumOperatorBase`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumOperatorLayer.partialTraceA_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L27) | 27 |
-| [QuantumOperatorLayer.partialTraceB_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L34) | 34 |
-| [QuantumOperatorLayer.partialTraceA_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L41) | 41 |
-| [QuantumOperatorLayer.partialTraceB_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L83) | 83 |
-| [QuantumOperatorLayer.partialTraceA_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L137) | 137 |
-| [QuantumOperatorLayer.partialTraceB_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L142) | 142 |
-| [QuantumOperatorLayer.trace_kronecker_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L160) | 160 |
-| [QuantumOperatorLayer.trace_kronecker_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L180) | 180 |
-| [QuantumOperatorLayer.partialTraceRight_eq_partialTraceB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L211) | 211 |
-| [QuantumOperatorLayer.partialTraceLeft_eq_partialTraceA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L216) | 216 |
-| [QuantumOperatorLayer.partialTraceRight_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L221) | 221 |
-| [QuantumOperatorLayer.partialTraceLeft_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L226) | 226 |
-| [QuantumOperatorLayer.partialTraceRight_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L231) | 231 |
-| [QuantumOperatorLayer.partialTraceLeft_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L237) | 237 |
-| [QuantumOperatorLayer.partialTraceRight_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L243) | 243 |
-| [QuantumOperatorLayer.partialTraceLeft_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L249) | 249 |
-| [QuantumOperatorLayer.partialTraceRight_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L255) | 255 |
-| [QuantumOperatorLayer.partialTraceLeft_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L261) | 261 |
-| [QuantumOperatorLayer.partialTraceRight_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L267) | 267 |
-| [QuantumOperatorLayer.partialTraceLeft_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L272) | 272 |
-| [QuantumOperatorLayer.partialTraceRight_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L277) | 277 |
-| [QuantumOperatorLayer.partialTraceLeft_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L282) | 282 |
-| [QuantumOperatorLayer.partialTraceRight_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L287) | 287 |
-| [QuantumOperatorLayer.partialTraceLeft_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L292) | 292 |
-| [QuantumOperatorLayer.partialTraceRightDensity_eq_partialTraceB_density](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L311) | 311 |
-| [QuantumOperatorLayer.partialTraceLeftDensity_eq_partialTraceA_density](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L317) | 317 |
-| [QuantumOperatorLayer.partialTraceRightChannel_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L348) | 348 |
-| [QuantumOperatorLayer.partialTraceRightChannel_applyDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L363) | 363 |
-| [QuantumOperatorLayer.partialTraceLeftChannel_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L393) | 393 |
-| [QuantumOperatorLayer.partialTraceLeftChannel_applyDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L408) | 408 |
-| [QuantumOperatorLayer.partialTraceRight_kronecker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L419) | 419 |
-| [QuantumOperatorLayer.partialTraceLeft_kronecker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L427) | 427 |
-| [QuantumOperatorLayer.partialTraceRightDensity_prod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L435) | 435 |
-| [QuantumOperatorLayer.partialTraceLeftDensity_prod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L442) | 442 |
-
-Definitions and types:
-
-- `def` [QuantumOperatorLayer.partialTraceA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L18) (L18)
-- `def` [QuantumOperatorLayer.partialTraceB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L23) (L23)
-- `def` [QuantumOperatorLayer.partialTraceA_density](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L147) (L147)
-- `def` [QuantumOperatorLayer.partialTraceB_density](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L154) (L154)
-- `abbrev` [QuantumOperatorLayer.partialTraceRight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L202) (L202)
-- `abbrev` [QuantumOperatorLayer.partialTraceLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L207) (L207)
-- `def` [QuantumOperatorLayer.partialTraceRightDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L298) (L298)
-- `def` [QuantumOperatorLayer.partialTraceLeftDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L305) (L305)
-- `def` [QuantumOperatorLayer.partialTraceRightChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L324) (L324)
-- `def` [QuantumOperatorLayer.partialTraceLeftChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L369) (L369)
-- `abbrev` [QuantumOperatorLayer.prodDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean#L414) (L414)
-
-</details>
-
-<a id="module-f5833dea40ab"></a>
-
-<details>
-<summary>PauliCompatibility.lean — 11 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean) · [Theory](../../daoli/BREAKAGE-ATLAS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean`
-
-Imports: `QuantumOperatorLayer.SharpCompatibility`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [LayerJoins.fin2_real_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean#L19) | 19 |
-| [LayerJoins.pauliPlane_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean#L66) | 66 |
-| [LayerJoins.unsharpTableAt_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean#L73) | 73 |
-| [LayerJoins.unsharpTableAt_row](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean#L84) | 84 |
-| [LayerJoins.unsharpTableAt_col](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean#L90) | 90 |
-| [LayerJoins.cell_trace_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean#L96) | 96 |
-| [LayerJoins.unsharp_xz_joint_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean#L115) | 115 |
-
-Definitions and types:
-
-- `def` [LayerJoins.boolSign](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean#L36) (L36)
-- `def` [LayerJoins.unsharpMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean#L41) (L41)
-- `def` [LayerJoins.unsharpEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean#L45) (L45)
-- `def` [LayerJoins.unsharpTableAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean#L62) (L62)
 
 </details>
 
