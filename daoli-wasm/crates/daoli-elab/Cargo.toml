@@ -10,3 +10,4 @@ crate-type = ["rlib"]
 
 [dependencies]
 daoli-kernel = { path = "../daoli-kernel" }
+daoli-goal = { path = "../daoli-goal" }

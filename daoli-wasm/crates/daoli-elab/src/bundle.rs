@@ -7,7 +7,7 @@ use alloc::vec::Vec;
 use daoli_kernel::lean_export::export_env_to_lean4_with_budget;
 use daoli_kernel::{
     decode_dcert, encode_dcert, verify_dcert_against_goal_bundle, CertBundle, DeclInput, Env,
-    KernelBudget, TaintEffect, Term, Totality, VerifiedCert,
+    KernelBudget, TaintEffect, Totality, VerifiedCert,
 };
 
 use crate::ast::SDecl;
@@ -41,15 +41,21 @@ pub fn compile_and_verify(
     } else {
         let module = parse_module(source)?;
         let (_state, root_id, decls) = elaborate_module(&module, None, None)?;
-        let root_name = decl_name(&decls, root_id).unwrap_or_else(|| String::from("root"));
+        let elab_root_name = decl_name(&decls, root_id).unwrap_or_else(|| String::from("root"));
         let cert_bundle = CertBundle {
             root_id,
-            decls: decls.clone(),
+            decls,
         };
-        let goal_bundle = make_goal_bundle(root_id, &decls)?;
         let cert_bytes = encode_dcert(&cert_bundle, &mut budget)?;
-        let goal_bytes = encode_dcert(&goal_bundle, &mut budget)?;
-        (cert_bytes, goal_bytes, root_name)
+        let goal_bytes = daoli_goal::encode_goal_bundle(source).map_err(goal_err_to_elab)?;
+        let (goal_bundle, _) = decode_dcert(&goal_bytes, &mut budget)?;
+        let goal_root_name = decl_name(&goal_bundle.decls, goal_bundle.root_id);
+        if goal_root_name.as_deref() != Some(elab_root_name.as_str()) {
+            return Err(ElabError::Kernel(
+                daoli_kernel::KernelError::CertRootGoalMismatch,
+            ));
+        }
+        (cert_bytes, goal_bytes, goal_root_name.unwrap_or(elab_root_name))
     };
 
     // Independent kernel verification (ZERO TCB expansion!).
@@ -358,63 +364,16 @@ fn decl_name(decls: &[DeclInput], target_id: u32) -> Option<String> {
     None
 }
 
-fn make_goal_bundle(root_id: u32, decls: &[DeclInput]) -> Result<CertBundle, ElabError> {
-    let mut goal_decls = Vec::with_capacity(decls.len());
-    for d in decls {
-        match d {
-            DeclInput::Thm {
-                id,
-                name,
-                level_params,
-                eff_params,
-                declared_eff,
-                totality,
-                ty,
-                level_constraints,
-                ..
-            } if *id == root_id => {
-                goal_decls.push(DeclInput::Thm {
-                    id: *id,
-                    name: name.clone(),
-                    level_params: *level_params,
-                    eff_params: *eff_params,
-                    declared_eff: declared_eff.clone(),
-                    totality: *totality,
-                    ty: ty.clone(),
-                    proof: Term::prop(), // placeholder ignored by verify_dcert_against_goal_bundle
-                    level_constraints: level_constraints.clone(),
-                });
-            }
-            DeclInput::Def {
-                id,
-                name,
-                level_params,
-                eff_params,
-                declared_eff,
-                totality,
-                ty,
-                transparent,
-                level_constraints,
-                ..
-            } if *id == root_id => {
-                goal_decls.push(DeclInput::Def {
-                    id: *id,
-                    name: name.clone(),
-                    level_params: *level_params,
-                    eff_params: *eff_params,
-                    declared_eff: declared_eff.clone(),
-                    totality: *totality,
-                    ty: ty.clone(),
-                    val: Term::prop(), // placeholder ignored by verify_dcert_against_goal_bundle
-                    transparent: *transparent,
-                    level_constraints: level_constraints.clone(),
-                });
-            }
-            other => goal_decls.push(other.clone()),
-        }
+fn goal_err_to_elab(e: daoli_goal::GoalError) -> ElabError {
+    match e.code {
+        "E-CERT-ROOT-MISMATCH" => ElabError::MissingGoalRoot(e.detail),
+        "E-FW2-TAINT-DROP" => ElabError::TaintDrop(e.detail),
+        "E-READ-IMPORT" => ElabError::ReadImport(e.detail),
+        "E-FW2-OFFER-LEAN-ANCHOR" => ElabError::OfferLeanAnchor(e.detail),
+        "E-KERNEL-PARTIAL-LOGICAL" => ElabError::PartialInLogical(e.detail),
+        _ => ElabError::Syntax {
+            pos: 0,
+            msg: format!("{}: {}", e.code, e.detail),
+        },
     }
-    Ok(CertBundle {
-        root_id,
-        decls: goal_decls,
-    })
 }
