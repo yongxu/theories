@@ -11,3 +11,8 @@ crate-type = ["rlib"]
 [dependencies]
 daoli-kernel = { path = "../daoli-kernel" }
 daoli-goal = { path = "../daoli-goal" }
+# `算` (smt) oracle: daoli-smt is used read-only as an untrusted oracle; every `算`
+# proof is rebuilt in daoli-elab's own prelude and re-checked by daoli-kernel.
+daoli-smt = { path = "../daoli-smt" }
+# Needed only to build exact `Rat` literals for `daoli_smt::expr::SmtExpr::RatLit`.
+daoli-core = { path = "../daoli-core" }

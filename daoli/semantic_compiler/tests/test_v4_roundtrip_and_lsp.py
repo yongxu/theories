@@ -8,6 +8,12 @@ literals; every JSON payload this file reads is parsed with
      isolation, `daoli-kernel` DCERT) through `verify_expr_via_cgg_wasm` and
      the Python/Rust `differential_check_cgg_wasm`, plus
      `tools/daoli.py zh-compile --verify-kernel` exit codes (0 verified, 4 FW2).
+  1b. `TestV5VerbSchemaWasmOp13Roundtrip`: `VerbSchema` -> `cgg-wall3-v1` spec
+     -> `daoli_cgg_wasm.wasm` Op 13 (neutral `抓`/`推`, live `X者，Y也` `遮`/`夺`,
+     exact `"p/q"` `DeltaAttr`, anchored `S3`/`U` Firewall 2 rejection, `[U]`
+     isolation, Rule 2 open slots) through `verify_verb_schema_via_cgg_wasm` and
+     `differential_check_verb_schema_wasm`, and Op 12's intermediate
+     `cgg_checker` passing on valid `S1` sentences (`若开，则流。`, `外推则坠。`).
   2. `TestV4DaoliLspJsonRpc`: the JSON-RPC 2.0 lifecycle of `DaoliLspServer`
      in memory and over `tools/daoli.py lsp --stdio`: `-32002` before
      `initialize`, capabilities, diagnostics (FW2 Error, Rule 2 `依然未知`
@@ -47,6 +53,7 @@ from daoli.lsp import (
 from daoli.semantic_compiler import differential_check_cgg_wasm, verify_expr_via_cgg_wasm
 from daoli.semantic_compiler.algebra import (
     OVERALL_CERTIFICATION,
+    FirewallError,
     OperatorKind,
     SemExpr,
     Stratum,
@@ -55,7 +62,21 @@ from daoli.semantic_compiler.algebra import (
     make_implies,
     make_meta_quote,
 )
+from daoli.semantic_compiler.bridge_cgg import (
+    collect_verb_schema_unmapped_slots,
+    differential_check_verb_schema_wasm,
+    verb_schema_to_cgg_spec,
+    verify_verb_schema_via_cgg_wasm,
+)
+from daoli.semantic_compiler.evaluator import define_verb_from_chinese
 from daoli.semantic_compiler.parser import compile_chinese_sentence
+from daoli.semantic_compiler.verb_schemas import (
+    AddEdge,
+    DeltaAttr,
+    Precondition,
+    VerbSchema,
+    get_verb_schema,
+)
 
 _REPO_ROOT: Path = Path(__file__).resolve().parents[3]
 _TOOLS_DAOLI: Path = _REPO_ROOT / "tools" / "daoli.py"
@@ -268,6 +289,206 @@ class TestV4CggWasmOp12Roundtrip(unittest.TestCase):
         self.assertIn("kernel_verification", fw2_payload)
         self.assertIs(fw2_payload["kernel_verification"]["ok"], False)
         self.assertIs(fw2_payload["kernel_verification"]["kernel_verified"], False)
+
+
+# ---------------------------------------------------------------------------
+# 1b. `daoli-cgg` WASM Op 13: `VerbSchema` spec roundtrip
+# ---------------------------------------------------------------------------
+
+_ZHE_LINE = "遮者，使彼以为开而实闭也。"
+_DUO_LINE = "夺者，使彼失其物也。"
+
+
+class TestV5VerbSchemaWasmOp13Roundtrip(unittest.TestCase):
+    """`VerbSchema` specs through `daoli_cgg_wasm.wasm` Op 13, diffed against the Python verdict."""
+
+    def _verify(self, schema_or_spec: Any, **kwargs: Any) -> dict[str, Any]:
+        res = verify_verb_schema_via_cgg_wasm(schema_or_spec, **kwargs)
+        self.assertNotIn(res.get("status"), _ENVIRONMENT_STATUSES, res.get("error"))
+        self.assertEqual(res["engine"], "daoli-cgg-wasm op 13")
+        self.assertEqual(res["overall_certification"], OVERALL_CERTIFICATION)
+        return res
+
+    def _diff(self, schema: VerbSchema, **kwargs: Any) -> dict[str, Any]:
+        diff = differential_check_verb_schema_wasm(schema, **kwargs)
+        self.assertTrue(
+            diff["wasm_available"],
+            f"daoli-cgg WASM unavailable (environment, not a verdict): {diff['wasm_result'].get('error')}",
+        )
+        self.assertEqual(diff["mismatches"], [], diff)
+        self.assertIs(diff["agree"], True, diff)
+        self.assertEqual(diff["overall_certification"], OVERALL_CERTIFICATION)
+        return diff
+
+    def _assert_verified(self, res: dict[str, Any], schema: VerbSchema, stratum: str = "S1") -> None:
+        self.assertEqual(res["status"], "KERNEL_VERIFIED", res)
+        self.assertIs(res["ok"], True)
+        self.assertIs(res["kernel_verified"], True)
+        self.assertEqual(res["schema_version"], "cgg-wall3-v1")
+        self.assertEqual(res["verb"], schema.name)
+        self.assertEqual(res["stratum"], stratum)
+        self.assertEqual(res["kernel_stratum"], stratum)
+        self.assertEqual(res["effect_count"], len(schema.effects))
+        self.assertEqual(res["precondition_count"], len(schema.preconditions))
+        self.assertEqual(res["root_id"], 34)
+        self.assertIsInstance(res["dcert_len"], int)
+        self.assertGreater(res["dcert_len"], 6)
+        self.assertRegex(res["sha256"], r"^[0-9a-f]{64}$")
+        self.assertIs(res["cgg_checker"]["ok"], True, res)
+        self.assertEqual(res["cgg_checker"]["error_codes"], [])
+        self.assertEqual(res["error_codes"], [])
+
+    def test_neutral_builtin_schemas_kernel_verified(self) -> None:
+        for name in ("抓", "推"):
+            with self.subTest(verb=name):
+                schema = get_verb_schema(name)
+                self.assertIsNotNone(schema)
+                self.assertEqual(schema.lean_anchors, ())
+                res = self._verify(schema)
+                self._assert_verified(res, schema)
+                self.assertEqual(res["operator_kind"], "VERB_ACTION")
+                self.assertEqual(res["const_id"], 4)
+                diff = self._diff(schema)
+                self.assertEqual(diff["python_verdict"]["status"], "KERNEL_ADMISSIBLE")
+
+        zhua = get_verb_schema("抓")
+        spec = verb_schema_to_cgg_spec(zhua)
+        self.assertEqual(spec["verb"], "抓")
+        raw = self._verify(spec)
+        wrapped = self._verify({"spec": spec})
+        self.assertEqual(raw["status"], "KERNEL_VERIFIED", raw)
+        self.assertEqual(raw["sha256"], wrapped["sha256"])
+        lean = self._verify(zhua, export_lean=True)
+        self.assertEqual(lean["status"], "KERNEL_VERIFIED", lean)
+        self.assertTrue("lean4" in lean or "lean4_error" in lean, lean)
+
+    def test_live_definition_schemas_kernel_verified(self) -> None:
+        for line, name in ((_ZHE_LINE, "遮"), (_DUO_LINE, "夺")):
+            schema, registry = define_verb_from_chinese(line)
+            self.assertEqual(schema.name, name)
+            self.assertEqual(schema.source, "definition")
+            self.assertEqual(schema.lean_anchors, ())
+            self.assertTrue(schema.effects, schema)
+            self.assertIn(name, registry)
+            for stratum in (Stratum.S1, Stratum.S2, Stratum.S3):
+                with self.subTest(verb=name, stratum=stratum.value):
+                    res = self._verify(schema, stratum=stratum)
+                    self._assert_verified(res, schema, stratum.value)
+                    self._diff(schema, stratum=stratum)
+
+    def test_exact_rational_delta_attr(self) -> None:
+        schema = VerbSchema(
+            name="挪",
+            roles=("agent", "target"),
+            preconditions=(Precondition("attr", "$target", "pos", Fraction(7, 3)),),
+            effects=(
+                DeltaAttr("$target", "pos", delta=Fraction(1, 2)),
+                AddEdge("acted_on", "$agent", "$target"),
+            ),
+            summary_zh="exact rational displacement",
+            source="test",
+        )
+        spec = verb_schema_to_cgg_spec(schema)
+        self.assertEqual(spec["effects"][0]["delta"], "1/2")
+        self.assertEqual(spec["preconditions"][0]["target_or_value"], "7/3")
+        res = self._verify(schema)
+        self._assert_verified(res, schema)
+        self._diff(schema)
+
+        # A hand-built mapping carrying an exact `Fraction` is normalized to "p/q".
+        hand = dict(spec)
+        hand["effects"] = [dict(spec["effects"][0], delta=Fraction(-7, 3)), spec["effects"][1]]
+        self.assertEqual(self._verify(hand)["status"], "KERNEL_VERIFIED")
+
+        # Invalid rationals are wire syntax errors in Rust (never coerced to a float).
+        for bad in ("1/0", "0.5", "1/2/3", "x/2"):
+            with self.subTest(delta=bad):
+                broken = dict(spec)
+                broken["effects"] = [dict(spec["effects"][0], delta=bad)]
+                res_bad = self._verify(broken)
+                self.assertEqual(res_bad["status"], "WIRE_ERROR", res_bad)
+                self.assertIs(res_bad["ok"], False)
+                self.assertIs(res_bad["kernel_verified"], False)
+                self.assertEqual(res_bad["error_codes"], ["E-CGG-SYNTAX"])
+
+    def test_anchored_s3_and_u_rejected_by_firewall2(self) -> None:
+        zhi = get_verb_schema("指")
+        self.assertTrue(zhi.lean_anchors)
+        for stratum in (Stratum.S3, Stratum.U):
+            with self.subTest(stratum=stratum.value):
+                with self.assertRaises(FirewallError) as ctx:
+                    verb_schema_to_cgg_spec(zhi, stratum=stratum)
+                self.assertEqual(ctx.exception.code, "E-FW2-SMUGGLE")
+
+                res = self._verify(zhi, stratum=stratum)
+                self.assertEqual(res["status"], "REJECTED_FW2", res)
+                self.assertIs(res["ok"], False)
+                self.assertIs(res["kernel_verified"], False)
+                self.assertEqual(res["error_codes"], ["E-CGG-FW2-TAINT"])
+                self.assertEqual(res["errors"][0]["python_code"], "E-FW2-SMUGGLE")
+                self.assertEqual(
+                    res["errors"][0]["message"],
+                    f"E-FW2-SMUGGLE: Stratum {stratum.value} VerbSchema '指' cannot declare lean_anchors",
+                )
+                self.assertNotIn("dcert_len", res)
+                diff = self._diff(zhi, stratum=stratum)
+                self.assertEqual(diff["python_verdict"]["status"], "REJECTED_FW2")
+
+        # The same anchors on an S1 observation are admissible: OBSERVE -> K4.ContextEq.
+        res_s1 = self._verify(zhi)
+        self._assert_verified(res_s1, zhi)
+        self.assertEqual(res_s1["operator_kind"], "OBSERVE")
+        self.assertEqual(res_s1["const_id"], 13)
+        self.assertEqual(res_s1["lean_anchors"], list(zhi.lean_anchors))
+
+    def test_reading_u_schema_rejected(self) -> None:
+        zhua = get_verb_schema("抓")
+        self.assertFalse(verb_schema_to_cgg_spec(zhua, stratum=Stratum.U)["kernel_admissible"])
+        zhe, _ = define_verb_from_chinese(_ZHE_LINE)
+        for schema in (zhua, zhe):
+            with self.subTest(verb=schema.name):
+                res = self._verify(schema, stratum=Stratum.U)
+                self.assertEqual(res["status"], "REJECTED_READING_U", res)
+                self.assertIs(res["ok"], False)
+                self.assertIs(res["kernel_verified"], False)
+                self.assertEqual(res["error_codes"], ["E-CGG-FW2-TAINT"])
+                self.assertNotIn("dcert_len", res)
+                diff = self._diff(schema, stratum=Stratum.U)
+                self.assertEqual(diff["python_verdict"]["status"], "REJECTED_READING_U")
+
+    def test_rule2_unmapped_slots_stay_undecided(self) -> None:
+        schema = VerbSchema(
+            name="攫",
+            roles=("agent", "依然未知"),
+            preconditions=(),
+            effects=(AddEdge("held_by", "依然未知", "$agent"),),
+            source="test",
+        )
+        expected = ["roles[1]", "effects[0].src"]
+        self.assertEqual(collect_verb_schema_unmapped_slots(verb_schema_to_cgg_spec(schema)), expected)
+        res = self._verify(schema)
+        self.assertEqual(res["status"], "UNDECIDED_UNMAPPED_YET", res)
+        self.assertIs(res["ok"], True)
+        self.assertIs(res["kernel_verified"], False)
+        self.assertEqual(res["unmapped_slots"], expected)
+        self.assertIn("依然未知", res["rule2"])
+        self.assertNotIn("dcert_len", res)
+        diff = self._diff(schema)
+        self.assertEqual(diff["python_verdict"]["status"], "UNDECIDED_UNMAPPED_YET")
+        self.assertEqual(diff["python_verdict"]["unmapped_slots"], expected)
+
+    def test_op12_cgg_checker_ok_on_valid_s1_s2_sentences(self) -> None:
+        for sentence in ("若开，则流。", "外推则坠。"):
+            with self.subTest(sentence=sentence):
+                compiled = compile_chinese_sentence(sentence)
+                self.assertTrue(compiled.ok, compiled.diagnostics)
+                self.assertIn(compiled.expr.taint.stratum, (Stratum.S1, Stratum.S2))
+                res = verify_expr_via_cgg_wasm(compiled.expr)
+                self.assertNotIn(res.get("status"), _ENVIRONMENT_STATUSES, res.get("error"))
+                self.assertEqual(res["status"], "KERNEL_VERIFIED", res)
+                self.assertIs(res["kernel_verified"], True)
+                self.assertIs(res["cgg_checker"]["ok"], True, res)
+                self.assertEqual(res["cgg_checker"]["error_codes"], [])
 
 
 # ---------------------------------------------------------------------------

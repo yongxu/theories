@@ -14,6 +14,9 @@ dictionaries:
   ``daoli-cgg`` error codes (``E-CGG-FW2-TAINT``, ``E-CGG-FW2-OFFER-BODY``).
 - Maps verb roles onto ``daoli-cgg``'s ``23 -> 11 -> 8`` ``RoleSlot``
   retraction alongside exact rational (``Fraction``) serialization.
+- Sends ``SemExpr`` wires to ``daoli_cgg_wasm.wasm`` Op 12 and ``VerbSchema``
+  specs to Op 13 (``verify_verb_schema_via_cgg_wasm``), with Python/Rust
+  differential checks for both.
 
 Pure Python 3.11+ standard library only; safe under ``python3 -B -O`` (zero
 ``assert`` statements, zero ``float`` literals).
@@ -549,7 +552,15 @@ def verb_schema_to_cgg_spec(
             "E-FW2-SMUGGLE",
             f"Stratum {stratum.value} VerbSchema {schema.name!r} cannot declare lean_anchors",
         )
+    return _build_verb_schema_spec(schema, stratum)
 
+
+def _build_verb_schema_spec(schema: VerbSchema, stratum: Stratum) -> dict[str, Any]:
+    """Unfiltered ``verb_schema_to_cgg_spec`` body (no Firewall 2 raise).
+
+    ``daoli-cgg`` Op 13 receives this form so that Rust re-checks Firewall 2
+    independently of Python, as Op 12 does for the unfiltered ``SemExpr`` wire.
+    """
     is_observe = _is_pure_observe_schema(schema)
     op_kind = OperatorKind.OBSERVE if is_observe else OperatorKind.VERB_ACTION
     spec = operator_to_combinator(op_kind)
@@ -566,6 +577,7 @@ def verb_schema_to_cgg_spec(
     return {
         "schema_version": "cgg-wall3-v1",
         "name": schema.name,
+        "verb": schema.name,
         "source": schema.source,
         "stratum": stratum.value,
         "operator_kind": op_kind.value,
@@ -898,8 +910,288 @@ def differential_check_cgg_wasm(
     }
 
 
+# ---------------------------------------------------------------------------
+# `daoli-cgg` WASM Op 13: VerbSchema spec -> Rust FW2 / Rule 2 / [U] -> daoli-kernel
+# ---------------------------------------------------------------------------
+
+CGG_VERB_SCHEMA_OP: int = 13
+
+# Markers that keep a schema or slot open under Rule 2 (mirror of
+# `daoli-cgg/src/wire_v1.rs::UNMAPPED_MARKERS`).
+_UNMAPPED_MARKERS: frozenset[str] = frozenset({"依然未知", "unmapped_yet", "UNMAPPED_YET"})
+
+# Field tables of the 11 `GraphOp`s in `_serialize_graph_op` order (mirror of
+# `wire_v1.rs::effect_fields`): `slot` = entity slot, `name` = relation / key /
+# action name, `datum` = exact value, `rational` = int or `"p/q"`.
+_VERB_SCHEMA_EFFECT_FIELDS: dict[str, tuple[tuple[str, str], ...]] = {
+    "add_entity": (("entity", "slot"), ("kind", "name")),
+    "remove_entity": (("entity", "slot"),),
+    "split_entity": (("source", "slot"), ("parts", "slot_list"), ("part_rel", "name")),
+    "merge_entities": (("parts", "slot_list"), ("target", "slot"), ("seam_attr", "name")),
+    "add_edge": (("rel", "name"), ("src", "slot"), ("dst", "slot")),
+    "remove_edge": (("rel", "name"), ("src", "slot"), ("dst", "slot")),
+    "set_attr": (("entity", "slot"), ("key", "name"), ("value", "datum")),
+    "delta_attr": (
+        ("entity", "slot"),
+        ("key", "name"),
+        ("delta", "rational"),
+        ("delta_role", "name_opt"),
+    ),
+    "set_view": (("viewer", "slot"), ("target", "slot"), ("key", "name"), ("value", "datum")),
+    "restrict_transitions": (("entity", "slot"), ("blocked_actions", "name_list")),
+    "allow_transitions": (("entity", "slot"), ("allowed_actions", "name_list")),
+}
+_VERB_SCHEMA_PRECONDITION_FIELDS: tuple[tuple[str, str], ...] = (
+    ("subject", "slot"),
+    ("key_or_rel", "name"),
+    ("target_or_value", "datum"),
+)
+
+
+def _is_unmapped_marker(value: Any) -> bool:
+    return isinstance(value, str) and value in _UNMAPPED_MARKERS
+
+
+def _is_open_token(value: Any) -> bool:
+    """An identifier stays open (Rule 2) when it is empty or carries an unknown marker."""
+    return isinstance(value, str) and (not value or value in _UNMAPPED_MARKERS)
+
+
+def _spec_marked_unmapped(item: Mapping[str, Any]) -> bool:
+    return (
+        item.get("unmapped_yet") is True
+        or _is_unmapped_marker(item.get("status"))
+        or _is_unmapped_marker(item.get("epistemic_status"))
+    )
+
+
+def _spec_items(spec: Mapping[str, Any], key: str) -> list[Any]:
+    raw = spec.get(key)
+    return list(raw) if isinstance(raw, (list, tuple)) else []
+
+
+def _scan_spec_item(
+    item: Any,
+    path: str,
+    fields: tuple[tuple[str, str], ...],
+    paths: list[str],
+) -> None:
+    if not isinstance(item, Mapping):
+        return
+    if _spec_marked_unmapped(item):
+        paths.append(path)
+    for field, kind in fields:
+        value = item.get(field)
+        fpath = f"{path}.{field}"
+        if kind in ("slot", "name", "name_opt"):
+            if _is_open_token(value):
+                paths.append(fpath)
+        elif kind in ("slot_list", "name_list"):
+            if isinstance(value, (list, tuple)):
+                for j, entry in enumerate(value):
+                    if _is_open_token(entry):
+                        paths.append(f"{fpath}[{j}]")
+        elif kind == "datum" and _is_unmapped_marker(value):
+            paths.append(fpath)
+
+
+def collect_verb_schema_unmapped_slots(spec: Mapping[str, Any]) -> list[str]:
+    """Rule 2 paths of a ``verb_schema_to_cgg_spec`` dict, in Rust Op 13 order.
+
+    ``status`` (spec marked unknown), ``verb``, ``roles`` (no role mapped) and each
+    open ``roles[i]``, ``effects`` (no precondition and no effect mapped), then each
+    precondition and each effect, field by field (empty or ``依然未知`` identifiers).
+    """
+    paths: list[str] = []
+    if _spec_marked_unmapped(spec):
+        paths.append("status")
+    if _is_unmapped_marker(spec.get("verb", spec.get("name"))):
+        paths.append("verb")
+    roles = _spec_items(spec, "roles")
+    if not roles:
+        paths.append("roles")
+    for i, role in enumerate(roles):
+        if _is_open_token(role):
+            paths.append(f"roles[{i}]")
+    preconditions = _spec_items(spec, "preconditions")
+    effects = _spec_items(spec, "effects")
+    if not preconditions and not effects:
+        paths.append("effects")
+    for i, pre in enumerate(preconditions):
+        _scan_spec_item(pre, f"preconditions[{i}]", _VERB_SCHEMA_PRECONDITION_FIELDS, paths)
+    for i, eff in enumerate(effects):
+        op_name = str(eff.get("op")) if isinstance(eff, Mapping) else ""
+        _scan_spec_item(eff, f"effects[{i}]", _VERB_SCHEMA_EFFECT_FIELDS.get(op_name, ()), paths)
+    return paths
+
+
+def python_verb_schema_verdict(spec: Mapping[str, Any]) -> dict[str, Any]:
+    """Python-side Op 13 verdict: Firewall 2 first, then Rule 2, then ``[U]`` isolation."""
+    stratum = str(spec.get("stratum", ""))
+    verb = str(spec.get("verb", spec.get("name", "")))
+    anchors = [str(a) for a in _spec_items(spec, "lean_anchors")]
+    slots = collect_verb_schema_unmapped_slots(spec)
+    errors: list[dict[str, str]] = []
+    if stratum in (Stratum.S3.value, Stratum.U.value) and anchors:
+        errors = [
+            map_fw2_error(
+                f"E-FW2-SMUGGLE: Stratum {stratum} VerbSchema {verb!r} cannot declare lean_anchors"
+            )
+        ]
+        ok, status, expected = False, STATUS_REJECTED_FW2, STATUS_REJECTED_FW2
+        codes = [errors[0]["code"]]
+    elif slots:
+        ok, status, expected, codes = True, STATUS_UNMAPPED_YET, STATUS_UNMAPPED_YET, []
+    elif stratum == Stratum.U.value:
+        ok, status, expected = False, STATUS_REJECTED_READING_U, STATUS_REJECTED_READING_U
+        codes = ["E-CGG-FW2-TAINT"]
+    else:
+        ok, status, expected, codes = True, STATUS_KERNEL_ADMISSIBLE, STATUS_KERNEL_VERIFIED, []
+    return {
+        "ok": ok,
+        "status": status,
+        "expected_wasm_status": expected,
+        "error_codes": codes,
+        "errors": errors,
+        "unmapped_slots": slots,
+        "stratum": stratum,
+        "verb": verb,
+    }
+
+
+def _verb_schema_spec_for_wasm(
+    schema_or_spec: VerbSchema | Mapping[str, Any],
+    stratum: Stratum,
+) -> dict[str, Any]:
+    if isinstance(schema_or_spec, VerbSchema):
+        spec: dict[str, Any] = _build_verb_schema_spec(schema_or_spec, stratum)
+    elif isinstance(schema_or_spec, Mapping):
+        inner = schema_or_spec.get("spec")
+        spec = dict(inner) if isinstance(inner, Mapping) else dict(schema_or_spec)
+    else:
+        raise TypeError(
+            "verify_verb_schema_via_cgg_wasm expects a VerbSchema or a cgg-wall3-v1 spec mapping"
+        )
+    # Exact values only: `Fraction` -> "p/q", `float` raises TypeError before any WASM call.
+    normalized = _reject_float(spec, "verb_schema_spec")
+    if not isinstance(normalized, dict):
+        raise TypeError("verb schema spec must normalize to a JSON object")
+    return normalized
+
+
+def verify_verb_schema_via_cgg_wasm(
+    schema_or_spec: VerbSchema | Mapping[str, Any],
+    *,
+    repo_root: Path | None = None,
+    export_lean: bool = False,
+    node_bin: str | None = None,
+    stratum: Stratum = Stratum.S1,
+) -> dict[str, Any]:
+    """Verify a ``VerbSchema`` (or its ``cgg-wall3-v1`` spec) through ``daoli-cgg`` WASM Op 13.
+
+    A ``VerbSchema`` is sent as the unfiltered spec at ``stratum`` (no Python
+    Firewall 2 raise), so Rust re-checks Firewall 2 itself. A mapping is sent as
+    given (raw spec or ``{"spec": {...}}``); a ``float`` anywhere raises
+    ``TypeError`` before the call. The returned dict is the parsed Op 13 JSON
+    (``parse_float=Fraction``) with ``status`` one of ``KERNEL_VERIFIED``,
+    ``UNDECIDED_UNMAPPED_YET``, ``REJECTED_FW2``, ``REJECTED_READING_U``,
+    ``KERNEL_REJECTED``, ``WIRE_ERROR``, or an environment status
+    (``WASM_UNAVAILABLE`` / ``BRIDGE_ERROR``).
+    """
+    spec = _verb_schema_spec_for_wasm(schema_or_spec, stratum)
+    payload = {"spec": spec, "export_lean": bool(export_lean)}
+    try:
+        result = invoke_cgg_wasm_op(
+            CGG_VERB_SCHEMA_OP,
+            payload,
+            repo_root=repo_root,
+            node_bin=node_bin,
+        )
+    except FileNotFoundError as exc:
+        return _bridge_failure(STATUS_WASM_UNAVAILABLE, "E-CGG-WASM-UNAVAILABLE", str(exc))
+    except (OSError, RuntimeError, ValueError, TypeError, subprocess.SubprocessError) as exc:
+        return _bridge_failure(STATUS_BRIDGE_ERROR, "E-CGG-BRIDGE", str(exc))
+
+    if "status" not in result:
+        # Malformed spec: Op 13 answers `{"ok": false, "error": {...}}`.
+        err = result.get("error")
+        code = str(err.get("code")) if isinstance(err, Mapping) and err.get("code") else "E-CGG-SYNTAX"
+        result["status"] = STATUS_WIRE_ERROR
+        result.setdefault("error_codes", [code])
+        result.setdefault("kernel_verified", False)
+    result.setdefault("overall_certification", OVERALL_CERTIFICATION)
+    result["engine"] = "daoli-cgg-wasm op 13"
+    result["python_spec"] = spec
+    return result
+
+
+def differential_check_verb_schema_wasm(
+    schema: VerbSchema | Mapping[str, Any],
+    *,
+    repo_root: Path | None = None,
+    stratum: Stratum = Stratum.S1,
+    node_bin: str | None = None,
+    export_lean: bool = False,
+) -> dict[str, Any]:
+    """Compare the Python verdict with ``daoli-cgg`` WASM Op 13 on the unfiltered spec.
+
+    ``agree`` requires the same ``ok``, the expected status (``KERNEL_ADMISSIBLE``
+    must become ``KERNEL_VERIFIED``), the same CGG error codes, the same Firewall 2
+    messages when it rejects, the same Rule 2 paths when the schema stays open, and,
+    whenever Rust read the spec, the same verb, operator kind, and item counts.
+    """
+    spec = _verb_schema_spec_for_wasm(schema, stratum)
+    py = python_verb_schema_verdict(spec)
+    wasm = verify_verb_schema_via_cgg_wasm(
+        spec,
+        repo_root=repo_root,
+        export_lean=export_lean,
+        node_bin=node_bin,
+    )
+    wasm_status = str(wasm.get("status", ""))
+    raw_codes = wasm.get("error_codes")
+    wasm_codes = sorted({str(c) for c in raw_codes}) if isinstance(raw_codes, list) else []
+    checks: dict[str, bool] = {
+        "status": wasm_status == py["expected_wasm_status"],
+        "ok": bool(wasm.get("ok")) == py["ok"],
+        "error_codes": wasm_codes == sorted(set(py["error_codes"])),
+    }
+    if py["status"] == STATUS_REJECTED_FW2:
+        raw_errors = wasm.get("errors")
+        wasm_messages = (
+            [str(e.get("message")) for e in raw_errors if isinstance(e, Mapping)]
+            if isinstance(raw_errors, list)
+            else []
+        )
+        checks["fw2_messages"] = wasm_messages == [e["message"] for e in py["errors"]]
+    if py["status"] == STATUS_UNMAPPED_YET:
+        raw_slots = wasm.get("unmapped_slots")
+        wasm_slots = [str(s) for s in raw_slots] if isinstance(raw_slots, list) else []
+        checks["unmapped_slots"] = wasm_slots == py["unmapped_slots"]
+    if wasm_status not in ENVIRONMENT_STATUSES and wasm_status != STATUS_WIRE_ERROR:
+        checks["verb"] = wasm.get("verb") == py["verb"]
+        checks["effect_count"] = wasm.get("effect_count") == len(_spec_items(spec, "effects"))
+        checks["precondition_count"] = wasm.get("precondition_count") == len(
+            _spec_items(spec, "preconditions")
+        )
+        if "operator_kind" in spec:
+            checks["operator_kind"] = wasm.get("operator_kind") == spec["operator_kind"]
+    mismatches = sorted(name for name, passed in checks.items() if not passed)
+    return {
+        "agree": not mismatches,
+        "checks": checks,
+        "mismatches": mismatches,
+        "wasm_available": wasm_status not in ENVIRONMENT_STATUSES,
+        "python_verdict": py,
+        "wasm_result": wasm,
+        "spec": spec,
+        "overall_certification": OVERALL_CERTIFICATION,
+    }
+
+
 __all__ = [
     "CGG_WIRE_OP",
+    "CGG_VERB_SCHEMA_OP",
     "CombinatorSpec",
     "operator_to_combinator",
     "map_fw2_error",
@@ -912,4 +1204,8 @@ __all__ = [
     "collect_unmapped_glyphs",
     "python_cgg_verdict",
     "differential_check_cgg_wasm",
+    "collect_verb_schema_unmapped_slots",
+    "python_verb_schema_verdict",
+    "verify_verb_schema_via_cgg_wasm",
+    "differential_check_verb_schema_wasm",
 ]

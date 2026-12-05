@@ -1479,3 +1479,263 @@ fn op12_wire_syntax_errors() {
     );
     assert_eq!(err_code(&float).as_deref(), Some("E-CGG-SYNTAX"));
 }
+
+fn op12_checker(resp: &json::Value) -> (Option<bool>, Vec<String>) {
+    let chk = resp.get("cgg_checker").expect("cgg_checker report");
+    let codes = chk
+        .get("error_codes")
+        .and_then(|v| v.as_array())
+        .unwrap()
+        .iter()
+        .map(|v| String::from(v.as_str().unwrap()))
+        .collect();
+    (chk.get("ok").and_then(|v| v.as_bool()), codes)
+}
+
+#[test]
+fn op12_wire_unary_applications_pass_cgg_checker_and_kernel() {
+    // `若开，则流`: IMPLIES(DO_INTERVENE `开` with no operand, CARRIER `流`). The unary
+    // `K1.App` used to lower as `Unfold(order-0 leaf)` -> checker `E-CGG-ILL-TYPED`.
+    let kai = op12_node("DO_INTERVENE", "开", 4, "S1", &[], &[], vec![], &[]);
+    let ruo = op12_node("IMPLIES", "若", 4, "S1", &[], &[], vec![kai, op12_carrier("流", "S1", &[])], &[]);
+    let r = op12(&op12_wire(ruo, &[]));
+    assert_eq!(r.str("status"), Some("KERNEL_VERIFIED"), "{r:?}");
+    assert_eq!(r.get("kernel_verified").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(op12_checker(&r), (Some(true), Vec::new()), "{r:?}");
+
+    // `外推则坠`-shaped: IMPLIES(VERB_ACTION `推` over one carrier, PRED `坠` with none)
+    let tui = op12_node("VERB_ACTION", "推", 4, "S1", &[], &[], vec![op12_carrier("外", "S1", &[])], &[]);
+    let zhui = op12_node("PRED", "坠", 4, "S1", &[], &[], vec![], &[]);
+    let ze = op12_node("IMPLIES", "则", 4, "S1", &[], &[], vec![tui, zhui], &[]);
+    let z = op12(&op12_wire(ze, &[]));
+    assert_eq!(z.str("status"), Some("KERNEL_VERIFIED"), "{z:?}");
+    assert_eq!(op12_checker(&z), (Some(true), Vec::new()), "{z:?}");
+    let lowered: Vec<u64> = z
+        .get("lowered_const_ids")
+        .unwrap()
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| v.as_u64().unwrap())
+        .collect();
+    assert!(lowered.contains(&4) && lowered.contains(&1), "{lowered:?}");
+
+    // S2 window over a unary predicate, and a negated nullary predicate at S1
+    let pred = op12_node("PRED", "稳", 4, "S1", &[], &[], vec![op12_carrier("桥", "S1", &[])], &[]);
+    let fw1 = op12_node("FW1_WINDOW", "fw1", 21, "S2", &[], &[], vec![pred], &[("horizon", json::Value::number(4))]);
+    let w = op12(&op12_wire(fw1, &[]));
+    assert_eq!(w.str("status"), Some("KERNEL_VERIFIED"), "{w:?}");
+    assert_eq!(w.str("kernel_stratum"), Some("S2"));
+    assert_eq!(op12_checker(&w), (Some(true), Vec::new()), "{w:?}");
+    let not = op12_node("NOT", "非", 4, "S1", &[], &[], vec![op12_node("PRED", "常", 4, "S1", &[], &[], vec![], &[])], &[]);
+    let n = op12(&op12_wire(not, &[]));
+    assert_eq!(n.str("status"), Some("KERNEL_VERIFIED"), "{n:?}");
+    assert_eq!(op12_checker(&n), (Some(true), Vec::new()), "{n:?}");
+
+    // An explicit UNFOLD of an order-0 carrier keeps the checker's order rule (a real
+    // type error, not a wrapper mismatch); the kernel still checks the lowered term.
+    let unfold = op12_node("UNFOLD", "可道", 4, "S1", &[], &[], vec![op12_carrier("道", "S1", &[])], &[]);
+    let u = op12(&op12_wire(unfold, &[]));
+    assert_eq!(u.str("status"), Some("KERNEL_VERIFIED"), "{u:?}");
+    assert_eq!(op12_checker(&u), (Some(false), vec![String::from("E-CGG-ILL-TYPED")]), "{u:?}");
+}
+
+// ---------------------------------------------------------------------------
+// Op 13: `VerbSchema` spec (`bridge_cgg.verb_schema_to_cgg_spec`) -> daoli-kernel
+// ---------------------------------------------------------------------------
+
+const ZHUA_EFFECTS: &str = r#"[{"op":"add_edge","rel":"held_by","src":"$target","dst":"$agent"},{"op":"restrict_transitions","entity":"$target","blocked_actions":["free_move"]}]"#;
+const TUI_EFFECTS: &str = r#"[{"op":"delta_attr","entity":"$target","key":"pos","delta":0,"delta_role":"direction"},{"op":"add_edge","rel":"acted_on","src":"$agent","dst":"$target"}]"#;
+const ZHI_EFFECTS: &str = r#"[{"op":"add_edge","rel":"observed_by","src":"$target","dst":"$agent"},{"op":"set_view","viewer":"$agent","target":"$target","key":"observed","value":true}]"#;
+
+/// A spec shaped like `bridge_cgg.py::verb_schema_to_cgg_spec` output.
+fn op13_spec(
+    name: &str,
+    stratum: &str,
+    roles: &str,
+    preconditions: &str,
+    effects: &str,
+    anchors: &str,
+) -> json::Value {
+    let raw = format!(
+        r#"{{"schema_version":"cgg-wall3-v1","name":"{name}","source":"builtin","stratum":"{stratum}","roles":{roles},"preconditions":{preconditions},"effects":{effects},"summary_zh":"","lean_anchors":{anchors},"kernel_admissible":true}}"#
+    );
+    json::parse(&raw).unwrap()
+}
+
+fn op13(payload: &json::Value) -> json::Value {
+    op13_raw(&json::stringify(payload))
+}
+
+fn op13_raw(payload: &str) -> json::Value {
+    let out = execute_json_op(13, payload.as_bytes());
+    json::parse(core::str::from_utf8(&out).unwrap()).unwrap()
+}
+
+fn op13_err_code(resp: &json::Value) -> Option<String> {
+    resp.get("error").and_then(|e| e.str("code")).map(String::from)
+}
+
+#[test]
+fn op13_verb_schema_verifies_neutral_schemas_and_blocks_fw2() {
+    // Neutral builtin `抓` (S1): verified, with the obligation/effect signature lowered
+    let mut zhua = op13_spec("抓", "S1", r#"["agent","target"]"#, "[]", ZHUA_EFFECTS, "[]");
+    zhua.insert("operator_kind", json::Value::from("VERB_ACTION"));
+    zhua.insert("combinator_symbol", json::Value::from("K1.App"));
+    zhua.insert("const_id", json::Value::number(4));
+    let r = op13(&zhua);
+    assert_eq!(r.get("ok").and_then(|v| v.as_bool()), Some(true), "{r:?}");
+    assert_eq!(r.str("status"), Some("KERNEL_VERIFIED"));
+    assert_eq!(r.get("kernel_verified").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(r.str("schema_version"), Some("cgg-wall3-v1"));
+    assert_eq!(r.str("verb"), Some("抓"));
+    assert_eq!(r.str("stratum"), Some("S1"));
+    assert_eq!(r.str("kernel_stratum"), Some("S1"));
+    assert_eq!(r.str("operator_kind"), Some("VERB_ACTION"));
+    assert_eq!(r.get("effect_count").and_then(|v| v.as_u64()), Some(2));
+    assert_eq!(r.get("precondition_count").and_then(|v| v.as_u64()), Some(0));
+    assert_eq!(r.get("root_id").and_then(|v| v.as_u64()), Some(34));
+    assert!(r.get("dcert_len").and_then(|v| v.as_u64()).unwrap() > 6);
+    assert_eq!(r.str("sha256").map(|s| s.len()), Some(64));
+    assert_eq!(r.str("overall_certification"), Some("NEVER_CERTIFIED_BY_FINITE_LOGS"));
+    assert_eq!(op12_checker(&r), (Some(true), Vec::new()), "{r:?}");
+    assert!(op12_codes(&r).is_empty());
+    assert!(r.get("lean4").is_none(), "lean4 only on export_lean");
+
+    // Neutral builtin `推` (integer DeltaAttr with a role-carried delta)
+    let tui = op13(&op13_spec("推", "S1", r#"["agent","target","direction"]"#, "[]", TUI_EFFECTS, "[]"));
+    assert_eq!(tui.str("status"), Some("KERNEL_VERIFIED"), "{tui:?}");
+    assert_eq!(tui.get("effect_count").and_then(|v| v.as_u64()), Some(2));
+
+    // Envelope `{"spec": ..., "export_lean": true}`
+    let wrapped = json::Value::object(&[("spec", zhua.clone()), ("export_lean", json::Value::Bool(true))]);
+    let w = op13(&wrapped);
+    assert_eq!(w.str("status"), Some("KERNEL_VERIFIED"), "{w:?}");
+    assert!(w.get("lean4").and_then(|v| v.as_str()).is_some() || w.get("lean4_error").is_some());
+    assert_eq!(w.str("sha256"), r.str("sha256"), "the envelope does not change the certificate");
+
+    // S2 (finite K6a window) and anchor-free S3 (the schema's own offer) both verify
+    let s2 = op13(&op13_spec("抓", "S2", r#"["agent","target"]"#, "[]", ZHUA_EFFECTS, "[]"));
+    assert_eq!(s2.str("status"), Some("KERNEL_VERIFIED"), "{s2:?}");
+    assert_eq!(s2.str("kernel_stratum"), Some("S2"));
+    let s3 = op13(&op13_spec("抓", "S3", r#"["agent","target"]"#, "[]", ZHUA_EFFECTS, "[]"));
+    assert_eq!(s3.str("status"), Some("KERNEL_VERIFIED"), "{s3:?}");
+    assert_eq!(s3.str("kernel_stratum"), Some("S3"));
+
+    // Pure observation `指` (anchored at S1): OBSERVE -> K4.ContextEq (ConstId 13)
+    let anchor = r#"["Becoming.Kernel.Modal.fiberDecode_exact_iff"]"#;
+    let zhi = op13(&op13_spec("指", "S1", r#"["agent","target"]"#, "[]", ZHI_EFFECTS, anchor));
+    assert_eq!(zhi.str("status"), Some("KERNEL_VERIFIED"), "{zhi:?}");
+    assert_eq!(zhi.str("operator_kind"), Some("OBSERVE"));
+    assert_eq!(zhi.get("const_id").and_then(|v| v.as_u64()), Some(13));
+
+    // Firewall 2: the same anchors on S3 / U are smuggling
+    for st in ["S3", "U"] {
+        let bad = op13(&op13_spec("指", st, r#"["agent","target"]"#, "[]", ZHI_EFFECTS, anchor));
+        assert_eq!(bad.get("ok").and_then(|v| v.as_bool()), Some(false), "{bad:?}");
+        assert_eq!(bad.str("status"), Some("REJECTED_FW2"));
+        assert_eq!(op12_codes(&bad), vec![String::from("E-CGG-FW2-TAINT")]);
+        let first = &bad.get("errors").unwrap().as_array().unwrap()[0];
+        assert_eq!(first.str("python_code"), Some("E-FW2-SMUGGLE"));
+        assert_eq!(
+            first.str("message").map(String::from),
+            Some(format!("E-FW2-SMUGGLE: Stratum {st} VerbSchema '指' cannot declare lean_anchors"))
+        );
+        assert_eq!(bad.get("kernel_verified").and_then(|v| v.as_bool()), Some(false));
+        assert!(bad.get("dcert_len").is_none());
+    }
+
+    // Isolated reading [U] without anchors: never enters the kernel
+    let u = op13(&op13_spec("抓", "U", r#"["agent","target"]"#, "[]", ZHUA_EFFECTS, "[]"));
+    assert_eq!(u.get("ok").and_then(|v| v.as_bool()), Some(false), "{u:?}");
+    assert_eq!(u.str("status"), Some("REJECTED_READING_U"));
+    assert_eq!(op12_codes(&u), vec![String::from("E-CGG-FW2-TAINT")]);
+    assert!(u.get("dcert_len").is_none());
+}
+
+#[test]
+fn op13_verb_schema_rule2_exact_rationals_and_syntax() {
+    let roles = r#"["agent","target"]"#;
+
+    // Exact rationals: `Fraction(1, 2)` -> "1/2" delta, "7/3" precondition datum
+    let pre = r#"[{"kind":"attr","subject":"$target","key_or_rel":"pos","target_or_value":"7/3","negate":false}]"#;
+    let half = r#"[{"op":"delta_attr","entity":"$target","key":"pos","delta":"1/2","delta_role":null},{"op":"add_edge","rel":"acted_on","src":"$agent","dst":"$target"}]"#;
+    let r = op13(&op13_spec("挪", "S1", roles, pre, half, "[]"));
+    assert_eq!(r.str("status"), Some("KERNEL_VERIFIED"), "{r:?}");
+    assert_eq!(r.get("precondition_count").and_then(|v| v.as_u64()), Some(1));
+    assert_eq!(op12_checker(&r), (Some(true), Vec::new()), "{r:?}");
+    // A negated precondition and a negative rational also verify
+    let neg_pre = r#"[{"kind":"view","subject":"$recipient","key_or_rel":"open","target_or_value":true,"negate":true}]"#;
+    let neg = r#"[{"op":"delta_attr","entity":"$target","key":"pos","delta":"-7/3"}]"#;
+    let rn = op13(&op13_spec("退", "S1", roles, neg_pre, neg, "[]"));
+    assert_eq!(rn.str("status"), Some("KERNEL_VERIFIED"), "{rn:?}");
+
+    // Rule 2: an unknown slot keeps the schema open (never certified, never erased)
+    let unknown = r#"[{"op":"add_edge","rel":"held_by","src":"依然未知","dst":"$agent"}]"#;
+    let open = op13(&op13_spec("攫", "S1", roles, "[]", unknown, "[]"));
+    assert_eq!(open.get("ok").and_then(|v| v.as_bool()), Some(true), "{open:?}");
+    assert_eq!(open.str("status"), Some("UNDECIDED_UNMAPPED_YET"));
+    assert_eq!(open.get("kernel_verified").and_then(|v| v.as_bool()), Some(false));
+    assert!(open.get("dcert_len").is_none());
+    let slots: Vec<&str> = open
+        .get("unmapped_slots")
+        .unwrap()
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| v.as_str().unwrap())
+        .collect();
+    assert_eq!(slots, vec!["effects[0].src"]);
+    // ... and so does a schema whose definition mapped nothing yet, or an empty role
+    let empty = op13(&op13_spec("空", "S1", "[]", "[]", "[]", "[]"));
+    assert_eq!(empty.str("status"), Some("UNDECIDED_UNMAPPED_YET"), "{empty:?}");
+    let empty_slots: Vec<&str> = empty
+        .get("unmapped_slots")
+        .unwrap()
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| v.as_str().unwrap())
+        .collect();
+    assert_eq!(empty_slots, vec!["roles", "effects"]);
+    let blank = op13(&op13_spec("抓", "S1", r#"["agent",""]"#, "[]", ZHUA_EFFECTS, "[]"));
+    assert_eq!(blank.str("status"), Some("UNDECIDED_UNMAPPED_YET"), "{blank:?}");
+    // FW2 is checked before Rule 2 (as in Op 12)
+    let fw2_first = op13(&op13_spec("攫", "S3", roles, "[]", unknown, r#"["Becoming.X"]"#));
+    assert_eq!(fw2_first.str("status"), Some("REJECTED_FW2"), "{fw2_first:?}");
+
+    // Syntax: invalid rationals, floats, unknown GraphOps, bad headers
+    let syntax_cases = [
+        r#"[{"op":"delta_attr","entity":"$target","key":"pos","delta":"1/0"}]"#,
+        r#"[{"op":"delta_attr","entity":"$target","key":"pos","delta":"0.5"}]"#,
+        r#"[{"op":"delta_attr","entity":"$target","key":"pos","delta":true}]"#,
+        r#"[{"op":"delta_attr","entity":"$target","key":"pos","delta":"1/2/3"}]"#,
+        r#"[{"op":"teleport","entity":"$target"}]"#,
+        r#"[{"op":"add_edge","rel":"held_by","src":"$target"}]"#,
+        r#"[{"op":"set_attr","entity":"$target","key":"k","value":"3/0"}]"#,
+    ];
+    for effects in syntax_cases {
+        let bad = op13(&op13_spec("坏", "S1", roles, "[]", effects, "[]"));
+        assert_eq!(bad.get("ok").and_then(|v| v.as_bool()), Some(false), "{effects}: {bad:?}");
+        assert_eq!(op13_err_code(&bad).as_deref(), Some("E-CGG-SYNTAX"), "{effects}: {bad:?}");
+    }
+    let float = op13_raw(
+        r#"{"schema_version":"cgg-wall3-v1","name":"浮","stratum":"S1","roles":["agent"],"effects":[{"op":"delta_attr","entity":"$agent","key":"pos","delta":0.5}]}"#,
+    );
+    assert_eq!(op13_err_code(&float).as_deref(), Some("E-CGG-SYNTAX"), "{float:?}");
+    let bad_pre = op13(&op13_spec("坏", "S1", roles, r#"[{"kind":"mood","subject":"$agent","key_or_rel":"k","target_or_value":true}]"#, ZHUA_EFFECTS, "[]"));
+    assert_eq!(op13_err_code(&bad_pre).as_deref(), Some("E-CGG-SYNTAX"), "{bad_pre:?}");
+
+    let mut wrong_version = op13_spec("抓", "S1", roles, "[]", ZHUA_EFFECTS, "[]");
+    wrong_version.insert("schema_version", json::Value::from("cgg-v3.1"));
+    assert_eq!(op13_err_code(&op13(&wrong_version)).as_deref(), Some("E-CGG-SYNTAX"));
+    let mut bad_stratum = op13_spec("抓", "S1", roles, "[]", ZHUA_EFFECTS, "[]");
+    bad_stratum.insert("stratum", json::Value::from("S9"));
+    assert_eq!(op13_err_code(&op13(&bad_stratum)).as_deref(), Some("E-CGG-SYNTAX"));
+    let mut no_verb = op13_spec("抓", "S1", roles, "[]", ZHUA_EFFECTS, "[]");
+    no_verb.insert("name", json::Value::from(""));
+    assert_eq!(op13_err_code(&op13(&no_verb)).as_deref(), Some("E-CGG-SYNTAX"));
+    let mut wrong_kind = op13_spec("抓", "S1", roles, "[]", ZHUA_EFFECTS, "[]");
+    wrong_kind.insert("operator_kind", json::Value::from("OBSERVE"));
+    assert_eq!(op13_err_code(&op13(&wrong_kind)).as_deref(), Some("E-CGG-SYNTAX"));
+}

@@ -3,6 +3,10 @@
 //! Zero external dependencies, `#![no_std]`, `#![forbid(unsafe_code)]`, zero floats.
 //! Zero TCB expansion: every elaborated term or tactic script produces a raw
 //! `Term`/`DCERT\x01` bundle that MUST pass `daoli_kernel::verify_dcert_against_goal_bundle`.
+//!
+//! `M5.3`: multi-file `引` modules (`module_graph`), `构`/`类`/`例` structures, classes and
+//! bounded instances (`elab`), `化`/`得`/`链` tactics (`tactic`), and `算` through the
+//! `daoli-smt` oracle with kernel-checked reconstruction (`smt_bridge`).
 
 #![no_std]
 #![forbid(unsafe_code)]
@@ -14,12 +18,16 @@ pub mod bundle;
 pub mod cgg_hooks;
 pub mod elab;
 pub mod error;
+pub mod module_graph;
+pub mod smt_bridge;
 pub mod surface;
 pub mod tactic;
 pub mod unify;
 pub mod wall_suite;
 
-pub use bundle::{compile_and_verify, CompiledProof};
+pub use bundle::{compile_and_verify, module_uses_m53, CompiledProof};
+pub use elab::{elaborate_module_ext, ImportSeed, TcRegistry, MAX_INSTANCE_DEPTH};
+pub use module_graph::{compile_module_graph, CacheEntry, GraphProof, ModuleArtifact};
 pub use cgg_hooks::{
     cgg_hook_specs, elaborate_cgg_hook, find_cgg_hook, run_cgg_hooks_suite, CggHookOutcome,
     CggHookSpec, CGG_OP8_HOOK_IDS,

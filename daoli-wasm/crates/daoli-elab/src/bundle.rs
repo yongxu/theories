@@ -10,7 +10,7 @@ use daoli_kernel::{
     KernelBudget, TaintEffect, Totality, VerifiedCert,
 };
 
-use crate::ast::SDecl;
+use crate::ast::{SDecl, SExpr, SModule, STactic};
 use crate::elab::{elaborate_module, ElabContext};
 use crate::error::ElabError;
 use crate::surface::{parse_expr, parse_module};
@@ -25,6 +25,10 @@ pub struct CompiledProof {
     pub goal_bytes: Vec<u8>,
     pub verified: VerifiedCert,
     pub lean4: Option<String>,
+    /// Where the goal bundle came from: `"daoli-goal"` (independent statement decoder),
+    /// `"caller"` (caller-supplied goal), or `"elaborated-statement"` (M5.3 syntax the
+    /// independent decoder does not read: the elaborated statement with its proof erased).
+    pub goal_origin: &'static str,
 }
 
 /// Compile a Tri-Surface module (or standalone proof against `caller_goal_bytes`),
@@ -36,8 +40,11 @@ pub fn compile_and_verify(
 ) -> Result<CompiledProof, ElabError> {
     let mut budget = KernelBudget::default();
 
-    let (dcert_bytes, goal_bytes, root_name) = if let Some(goal_bytes) = caller_goal_bytes {
-        compile_against_goal(source, goal_bytes, &mut budget)?
+    let (dcert_bytes, goal_bytes, root_name, goal_origin) = if let Some(goal_bytes) =
+        caller_goal_bytes
+    {
+        let (c, g, n) = compile_against_goal(source, goal_bytes, &mut budget)?;
+        (c, g, n, "caller")
     } else {
         let module = parse_module(source)?;
         let (_state, root_id, decls) = elaborate_module(&module, None, None)?;
@@ -47,18 +54,42 @@ pub fn compile_and_verify(
             decls,
         };
         let cert_bytes = encode_dcert(&cert_bundle, &mut budget)?;
-        let goal_bytes = daoli_goal::encode_goal_bundle(source).map_err(goal_err_to_elab)?;
-        let (goal_bundle, _) = decode_dcert(&goal_bytes, &mut budget)?;
-        let goal_root_name = decl_name(&goal_bundle.decls, goal_bundle.root_id);
-        if goal_root_name.as_deref() != Some(elab_root_name.as_str()) {
-            return Err(ElabError::Kernel(
-                daoli_kernel::KernelError::CertRootGoalMismatch,
-            ));
+        match daoli_goal::encode_goal_bundle(source) {
+            Ok(goal_bytes) => {
+                let (goal_bundle, _) = decode_dcert(&goal_bytes, &mut budget)?;
+                let goal_root_name = decl_name(&goal_bundle.decls, goal_bundle.root_id);
+                if goal_root_name.as_deref() != Some(elab_root_name.as_str()) {
+                    return Err(ElabError::Kernel(
+                        daoli_kernel::KernelError::CertRootGoalMismatch,
+                    ));
+                }
+                (
+                    cert_bytes,
+                    goal_bytes,
+                    goal_root_name.unwrap_or(elab_root_name),
+                    "daoli-goal",
+                )
+            }
+            Err(e) if module_uses_m53(&module) => {
+                let _ = e;
+                let goal_bytes = derive_goal_bytes(&cert_bytes)?;
+                (cert_bytes, goal_bytes, elab_root_name, "elaborated-statement")
+            }
+            Err(e) => return Err(goal_err_to_elab(e)),
         }
-        (cert_bytes, goal_bytes, goal_root_name.unwrap_or(elab_root_name))
     };
 
-    // Independent kernel verification (ZERO TCB expansion!).
+    finish_proof(dcert_bytes, goal_bytes, root_name, export_lean, goal_origin)
+}
+
+/// Independent kernel replay (ZERO TCB expansion) + optional Lean 4 export.
+pub(crate) fn finish_proof(
+    dcert_bytes: Vec<u8>,
+    goal_bytes: Vec<u8>,
+    root_name: String,
+    export_lean: bool,
+    goal_origin: &'static str,
+) -> Result<CompiledProof, ElabError> {
     let mut v_budget = KernelBudget::default();
     let (verified, env) =
         verify_dcert_against_goal_bundle(&dcert_bytes, &goal_bytes, &mut v_budget)?;
@@ -81,6 +112,60 @@ pub fn compile_and_verify(
         goal_bytes,
         verified,
         lean4,
+        goal_origin,
+    })
+}
+
+/// Goal bundle = the certificate with the root theorem's proof erased (`Term::prop()`
+/// placeholder, as `daoli-smt` does); definitions keep their bodies.
+pub(crate) fn derive_goal_bytes(dcert_bytes: &[u8]) -> Result<Vec<u8>, ElabError> {
+    let mut budget = KernelBudget::default();
+    let (mut bundle, _) = decode_dcert(dcert_bytes, &mut budget)?;
+    let root_id = bundle.root_id;
+    for d in bundle.decls.iter_mut() {
+        if let DeclInput::Thm { id, proof, .. } = d {
+            if *id == root_id {
+                *proof = daoli_kernel::Term::prop();
+            }
+        }
+    }
+    Ok(encode_dcert(&bundle, &mut budget)?)
+}
+
+fn tactics_use_m53(tacs: &[STactic]) -> bool {
+    tacs.iter().any(|t| {
+        matches!(
+            t,
+            STactic::Smt | STactic::Simp(_) | STactic::Have { .. } | STactic::Calc(_)
+        ) || match t {
+            STactic::Apply(e) | STactic::Exact(e) => expr_uses_m53(e),
+            _ => false,
+        }
+    })
+}
+
+fn expr_uses_m53(e: &SExpr) -> bool {
+    match e {
+        SExpr::By(t) => tactics_use_m53(t),
+        SExpr::Pi { cod: b, .. } | SExpr::Lam { body: b, .. } | SExpr::Not(b) => expr_uses_m53(b),
+        SExpr::App(a, b)
+        | SExpr::Eq(a, b)
+        | SExpr::And(a, b)
+        | SExpr::Or(a, b)
+        | SExpr::Iff(a, b)
+        | SExpr::Asc(a, b) => expr_uses_m53(a) || expr_uses_m53(b),
+        SExpr::Let { val, body, .. } => expr_uses_m53(val) || expr_uses_m53(body),
+        SExpr::UnifyCheck { body, .. } => expr_uses_m53(body),
+        _ => false,
+    }
+}
+
+/// Does the module use `M5.3` syntax (`引`/`构`/`类`/`例` or `算`/`化`/`得`/`链`)?
+pub fn module_uses_m53(m: &SModule) -> bool {
+    m.decls.iter().any(|d| match d {
+        SDecl::Import { .. } | SDecl::Struct { .. } | SDecl::Instance { .. } => true,
+        SDecl::Def { val, .. } => expr_uses_m53(val),
+        _ => false,
     })
 }
 
@@ -205,6 +290,7 @@ fn compile_against_goal(
     let expected_et = term_to_eterm(&ty);
     let mut ctx = Vec::new();
     let (proof_et, proof_eff) = ectx.check(&mut ctx, &expr, &expected_et, &eff, 0)?;
+    ectx.resolve_pending_instances()?;
     if !proof_eff.le_taint(&eff) {
         return Err(ElabError::TaintDrop(String::from(
             "proof taint exceeds goal declared_eff",
@@ -352,7 +438,7 @@ fn seed_vocab_into_state(
     Ok(())
 }
 
-fn decl_name(decls: &[DeclInput], target_id: u32) -> Option<String> {
+pub(crate) fn decl_name(decls: &[DeclInput], target_id: u32) -> Option<String> {
     for d in decls {
         match d {
             DeclInput::Def { id, name, .. } | DeclInput::Thm { id, name, .. } if *id == target_id => {

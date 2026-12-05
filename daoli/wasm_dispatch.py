@@ -233,20 +233,127 @@ def _read_source_or_inline(target: str) -> tuple[str, str]:
     return target, "<inline>"
 
 
+_MODULE_SUFFIXES = (".wen", ".daoli", ".dl")
+
+
+def _load_module_dir(dir_path: Path) -> dict[str, str]:
+    """Collect `引` module sources under `dir_path`; `a/b.wen` becomes module `a.b`."""
+    modules: dict[str, str] = {}
+    for p in sorted(dir_path.rglob("*")):
+        if p.is_file() and p.suffix in _MODULE_SUFFIXES:
+            rel = p.relative_to(dir_path).with_suffix("")
+            modules[".".join(rel.parts)] = p.read_text(encoding="utf-8")
+    return modules
+
+
+def _pick_entry(modules: dict[str, str], entry_arg: Any) -> str:
+    if isinstance(entry_arg, str) and entry_arg:
+        if entry_arg not in modules:
+            raise ValueError(f"Entry module {entry_arg!r} not found among {sorted(modules)}")
+        return entry_arg
+    for cand in ("Main", "main", "主"):
+        if cand in modules:
+            return cand
+    if len(modules) == 1:
+        return next(iter(modules))
+    raise ValueError("Multi-module prove requires --entry (or a Main / main / 主 module)")
+
+
+def _load_cache_file(args: Any) -> dict[str, Any] | None:
+    cache_path = getattr(args, "cache_file", None)
+    if not cache_path:
+        return None
+    p = Path(cache_path)
+    if not p.is_file():
+        return None
+    parsed = prc_ir.loads_exact_json(p.read_text(encoding="utf-8"))
+    if not isinstance(parsed, dict):
+        raise ValueError("Module cache file must hold a JSON object")
+    return parsed
+
+
+def _build_prove_request(target: str, args: Any) -> tuple[str | dict[str, Any], str]:
+    """Return a single `source` string, or an M5.3 `{entry, modules, cache, guitu}` envelope.
+
+    Multi-module input is a directory of `.wen` / `.daoli` / `.dl` files, a JSON envelope
+    with `modules`, or a single file plus `--entry` (siblings become importable modules).
+    """
+    entry_arg = getattr(args, "entry", None)
+    stripped = target.lstrip()
+    if stripped.startswith("{"):
+        try:
+            parsed = prc_ir.loads_exact_json(target)
+        except ValueError:
+            return target, "<inline>"
+        if isinstance(parsed, dict) and ("modules" in parsed or "entry" in parsed):
+            return dict(parsed), "<inline-modules>"
+        return target, "<inline>"
+    if "\n" not in target and len(target) <= 4096:
+        p = Path(target)
+        try:
+            is_dir = p.is_dir()
+            is_file = p.is_file()
+        except OSError:
+            is_dir = False
+            is_file = False
+        if is_dir or (is_file and entry_arg):
+            root = p if is_dir else p.parent
+            modules = _load_module_dir(root)
+            if not modules:
+                raise ValueError(f"No module sources ({', '.join(_MODULE_SUFFIXES)}) under {root}")
+            if is_file and not is_dir:
+                modules.setdefault(p.stem, p.read_text(encoding="utf-8"))
+            request: dict[str, Any] = {"entry": _pick_entry(modules, entry_arg), "modules": modules}
+            cache = _load_cache_file(args)
+            if cache is not None:
+                request["cache"] = cache
+            guitu = getattr(args, "guitu", None)
+            if isinstance(guitu, (list, tuple)) and guitu:
+                request["guitu"] = [str(g) for g in guitu]
+            return request, str(p)
+    return _read_source_or_inline(target)
+
+
+def _write_emitted_cache(args: Any, elab_res: dict[str, Any]) -> None:
+    out_path = getattr(args, "emit_cache", None)
+    mods = elab_res.get("modules")
+    if not out_path or not isinstance(mods, list):
+        return
+    cache: dict[str, Any] = {}
+    for m in mods:
+        if isinstance(m, dict) and isinstance(m.get("dcert"), list):
+            cache[str(m.get("name"))] = {
+                "digest": m.get("digest"),
+                "sha256": m.get("sha256"),
+                "dcert": m.get("dcert"),
+            }
+    Path(out_path).write_text(json.dumps(cache, ensure_ascii=False, allow_nan=False), encoding="utf-8")
+
+
 def run_prove_cli(args: Any, repo_root: Path) -> int:
-    """`daoli prove`: Elaborate via `daoli-elab` WASM + independently replay DCERT in `daoli-kernel` WASM."""
+    """`daoli prove`: Elaborate via `daoli-elab` WASM + independently replay DCERT in `daoli-kernel` WASM.
+
+    Accepts one source (inline / file) or an M5.3 `引` module graph (directory, JSON envelope
+    with `modules`, or file + `--entry`); both paths end in the same independent kernel replay.
+    """
     try:
-        src, origin = _read_source_or_inline(args.target)
+        request, origin = _build_prove_request(args.target, args)
         wb = _load_bridge_module(repo_root, "wasm_backend")
         export_lean = not bool(getattr(args, "no_lean", False))
-        elab_res = wb.run_elab(src, op=1, export_lean4=export_lean)
+        multi = isinstance(request, dict)
+        if multi:
+            elab_res = wb.run_elab({**request, "export_lean4": export_lean}, op=1)
+        else:
+            elab_res = wb.run_elab(request, op=1, export_lean4=export_lean)
         ok = bool(elab_res.get("ok"))
         kernel_ver: dict[str, Any] | None = None
         dcert_bytes: bytes | None = None
         lean_src: str | None = elab_res.get("lean4") if isinstance(elab_res.get("lean4"), str) else None
+        if ok and multi:
+            _write_emitted_cache(args, elab_res)
 
         if ok:
-            dcert_res = wb.run_elab(src, op=2)
+            dcert_res = wb.run_elab(request, op=2)
             dcert_raw = dcert_res.get("dcert")
             goal_raw = elab_res.get("goal_dcert")
             if isinstance(dcert_raw, (bytes, bytearray)) and isinstance(goal_raw, list):
@@ -281,6 +388,25 @@ def run_prove_cli(args: Any, repo_root: Path) -> int:
             "dcert_bytes": len(dcert_bytes) if dcert_bytes is not None else 0,
             "exit_code": exit_code,
         }
+        if isinstance(elab_res.get("goal_origin"), str):
+            report["goal_origin"] = elab_res["goal_origin"]
+        if multi:
+            report["entry"] = request.get("entry") if isinstance(request, dict) else None
+            if isinstance(elab_res.get("order"), list):
+                report["module_order"] = elab_res["order"]
+            if isinstance(elab_res.get("modules"), list):
+                report["modules"] = [
+                    {
+                        "name": m.get("name"),
+                        "digest": m.get("digest"),
+                        "taint": m.get("taint"),
+                        "is_reading": m.get("is_reading"),
+                        "imports": m.get("imports"),
+                        "cache_hit": m.get("cache_hit"),
+                    }
+                    for m in elab_res["modules"]
+                    if isinstance(m, dict)
+                ]
         if not ok:
             report["elab_error"] = elab_res
         if lean_src is not None:

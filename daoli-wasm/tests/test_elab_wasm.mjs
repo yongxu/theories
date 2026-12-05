@@ -701,4 +701,190 @@ for (const c of outsideCases) {
   }
 }
 
+// --- 9. M5.3: 引 module graphs, 构/类/例, 化/得/链, 算 (all replayed in daoli-kernel WASM) ---
+{
+  const replay = (id, res) => {
+    assert.equal(res.ok, true, `${id}: ${JSON.stringify(res)}`);
+    assert.equal(res.verdict, 'PROVED_VERIFIED', id);
+    const certBuf = Buffer.from(res.dcert);
+    const goalBuf = Buffer.from(res.goal_dcert);
+    const hash = createHash('sha256').update(certBuf.subarray(0, -32)).digest('hex');
+    assert.equal(res.sha256, hash, id);
+    const kver = verifyInKernelWasm(certBuf, goalBuf);
+    assert.equal(kver.ok, true, `kernel verify ${id}: ${JSON.stringify(kver)}`);
+    assert.equal(kver.root_id, res.root_id, id);
+    const kexp = exportLeanInKernelWasm(certBuf);
+    assert.equal(kexp.ok, true, `kernel export ${id}: ${JSON.stringify(kexp)}`);
+    assert.match(kexp.lean4, /^#print axioms /m, id);
+    if (dumpDir) {
+      writeFileSync(path.join(dumpDir, `${id}.lean`), kexp.lean4, 'utf8');
+    }
+    passedTests++;
+    console.log(`PASS M5.3 [${id}]: kernel verified (root=${kver.root_id})`);
+  };
+
+  // 9a. Topological 引 compilation (diamond) + emitted cache round trip.
+  const diamond = {
+    A: 'prelude; def a : DNat := 1;',
+    B: '引 A; def b : DNat := DNat.succ a;',
+    C: 'import A; def c : DNat := dadd a a;',
+    D: '引 B; 引 C; theorem b_eq_c : DEq DNat b c := by { rfl };',
+  };
+  const g = invokeJson(elabInst, 1, { entry: 'D', modules: diamond, export_lean4: true });
+  replay('m53_import_diamond', g);
+  assert.equal(g.order[g.order.length - 1], 'D');
+  assert.equal(g.goal_origin, 'elaborated-statement');
+  const rawDcert = invokeRaw(elabInst, 2, Buffer.from(JSON.stringify({ entry: 'D', modules: diamond })));
+  assert.deepEqual([...rawDcert.subarray(0, 6)], [...Buffer.from('DCERT\x01', 'latin1')]);
+
+  const modA = g.modules.find((m) => m.name === 'A');
+  const goodCache = { A: { digest: modA.digest, sha256: modA.sha256, dcert: modA.dcert } };
+  const hit = invokeJson(elabInst, 1, { entry: 'D', modules: diamond, cache: goodCache });
+  assert.equal(hit.ok, true, JSON.stringify(hit));
+  assert.equal(hit.modules.find((m) => m.name === 'A').cache_hit, true);
+  const tampered = modA.dcert.slice();
+  tampered[10] ^= 1;
+  const badCache = { A: { digest: modA.digest, sha256: modA.sha256, dcert: tampered } };
+  const corrupt = invokeJson(elabInst, 1, { entry: 'D', modules: diamond, cache: badCache });
+  assert.equal(corrupt.ok, false);
+  assert.equal(corrupt.code, 'E-CACHE-CORRUPT', JSON.stringify(corrupt));
+  passedTests += 2;
+  console.log('PASS M5.3 cache: verified hit + E-CACHE-CORRUPT on tampered DCERT');
+
+  // 9b. Module-level outside-wall stops.
+  const tainted = 'prelude; offer o (id := 7) : "x"; def s3v [S3@7] : DBool := btrue;';
+  for (const c of [
+    {
+      id: 'module_cycle',
+      code: 'E-MODULE-CYCLE',
+      req: { entry: 'A', modules: { A: '引 B; prelude; def a : DNat := 0;', B: '引 A; def b : DNat := 0;' } },
+    },
+    {
+      id: 'read_import',
+      code: 'E-READ-IMPORT',
+      req: {
+        entry: 'Main',
+        modules: {
+          Obs: 'prelude; reading obs (id := 9) : "trace"; def o : DBool := btrue;',
+          Main: '引 Obs; theorem t : DEq DBool btrue btrue := by { rfl };',
+        },
+      },
+    },
+    {
+      id: 'taint_drop',
+      code: 'E-FW2-TAINT-DROP',
+      req: {
+        entry: 'Main',
+        modules: { Tainted: tainted, Main: '引 Tainted [S1]; theorem t : DEq DBool btrue btrue := by { rfl };' },
+      },
+    },
+  ]) {
+    const res = invokeJson(elabInst, 1, c.req);
+    assert.equal(res.ok, false, `${c.id} must fail`);
+    assert.equal(res.code, c.code, `${c.id}: ${JSON.stringify(res)}`);
+    passedTests++;
+    console.log(`PASS M5.3 outside-wall [${c.id}]: code=${res.code}`);
+  }
+  const honest = invokeJson(elabInst, 1, {
+    entry: 'Main',
+    modules: { Tainted: tainted, Main: '引 Tainted [S3@7]; theorem t : DEq DBool btrue btrue := by { rfl };' },
+  });
+  replay('m53_honest_taint_ack', honest);
+  assert.equal(honest.modules.find((m) => m.name === 'Main').taint.stratum, 'S3');
+
+  // 9c. Single-source M5.3 constructs.
+  for (const c of [
+    {
+      id: 'm53_struct_en',
+      source: `prelude;
+struct Point where { x : DNat; y : DNat };
+theorem px : DEq DNat (Point.x (Point.mk 3 4)) 3 := by { rfl };`,
+    },
+    {
+      id: 'm53_struct_wen',
+      source: `序;
+构 偶 (甲 : Type) 曰 { 首 : 甲; 次 : 甲 };
+律 首真 [理] : «偶.首» («偶.mk» btrue bfalse) 同于 btrue := 证 { 自反 };`,
+    },
+    {
+      id: 'm53_class_instance',
+      source: `prelude;
+class Pointed (A : Type) where { pt : A };
+struct Box (A : Type) where { unbox : A };
+instance natPointed : Pointed DNat := Pointed.mk 5;
+instance boxPointed {A : Type} [Pointed A] : Pointed (Box A) := Pointed.mk (Box.mk Pointed.pt);
+theorem boxed : DEq DNat (Box.unbox (Pointed.pt : Box DNat)) 5 := by { rfl };`,
+    },
+    {
+      id: 'm53_have_calc_simp',
+      source: `prelude;
+theorem calc_t : forall (a b c : DNat), a = b -> b = c -> a = c := by {
+  intro a b c hab hbc;
+  calc [ a = b := hab; _ = c := hbc ];
+};
+theorem have_t : forall (P Q : Prop), P -> (P -> Q) -> Q := by {
+  intro P Q hp hpq;
+  have hq : Q := hpq hp;
+  exact hq;
+};
+theorem simp_t : forall (n : DNat), dadd 0 n = n := by { intro n; simp; };`,
+    },
+    {
+      id: 'm53_smt_wen',
+      source: `序;
+律 二加三 [理] : dadd 2 3 同于 5 := 证 { 算 };`,
+    },
+    {
+      id: 'm53_smt_en',
+      source: `prelude;
+theorem smt_ne : ~(dadd 2 2 = 5) := by { smt };
+theorem smt_bool : forall (b : DBool), DOr (b = btrue) (b = bfalse) := by { smt };`,
+    },
+  ]) {
+    replay(c.id, invokeJson(elabInst, 1, { source: c.source, export_lean4: true }));
+  }
+
+  // 9d. Instance and 算 walls.
+  for (const c of [
+    {
+      id: 'instance_ambiguous',
+      verdict: 'WALL_INSTANCE_AMBIGUOUS',
+      code: 'WALL_INSTANCE_AMBIGUOUS',
+      source: `prelude;
+class Pointed (A : Type) where { pt : A };
+instance natA : Pointed DNat := Pointed.mk 7;
+instance natB : Pointed DNat := Pointed.mk 8;
+theorem amb : DEq DNat Pointed.pt 7 := by { rfl };`,
+    },
+    {
+      id: 'instance_depth',
+      verdict: 'WALL_INSTANCE_DEPTH',
+      code: 'WALL_INSTANCE_DEPTH',
+      source: `prelude;
+class Loop (A : Type) where { v : A };
+instance loopI {A : Type} [Loop A] : Loop A := Loop.mk Loop.v;
+theorem lp : DEq DNat Loop.v 0 := by { rfl };`,
+    },
+    {
+      id: 'smt_counter_model',
+      verdict: 'WALL_UNDECIDABLE_DELEGATE',
+      code: 'WALL_UNDECIDABLE_DELEGATE',
+      source: 'prelude; theorem f : dadd 2 2 = 5 := by { smt };',
+    },
+    {
+      id: 'smt_open_dnat',
+      verdict: 'WALL_UNDECIDABLE_DELEGATE',
+      code: 'WALL_UNDECIDABLE_DELEGATE',
+      source: 'prelude; theorem g : forall (n : DNat), dadd n 0 = n := by { smt };',
+    },
+  ]) {
+    const res = invokeJson(elabInst, 1, { source: c.source });
+    assert.equal(res.ok, false, `${c.id} must fail`);
+    assert.equal(res.verdict, c.verdict, `${c.id}: ${JSON.stringify(res)}`);
+    assert.equal(res.code, c.code, `${c.id}: ${JSON.stringify(res)}`);
+    passedTests++;
+    console.log(`PASS M5.3 outside-wall [${c.id}]: verdict=${res.verdict}`);
+  }
+}
+
 console.log(`\nALL ${passedTests} WASM ELAB + KERNEL REPLAY CHECKS PASSED.`);

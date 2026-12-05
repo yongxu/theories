@@ -9,13 +9,15 @@
 
 extern crate alloc;
 
+use alloc::collections::BTreeMap;
 use alloc::string::String;
 use alloc::vec::Vec;
 
 use daoli_core::json::{self, Value as V};
 use daoli_elab::{
-    compile_and_verify, elaborate_cgg_hook, run_cgg_hooks_suite, run_wall_suite, CggHookOutcome,
-    CompiledProof, ElabError, CGG_OP8_HOOK_IDS,
+    compile_and_verify, compile_module_graph, elaborate_cgg_hook, run_cgg_hooks_suite,
+    run_wall_suite, CacheEntry, CggHookOutcome, CompiledProof, ElabError, GraphProof,
+    CGG_OP8_HOOK_IDS,
 };
 use daoli_kernel::Stratum;
 
@@ -213,11 +215,165 @@ fn proof_to_json(p: &CompiledProof) -> V {
         ("goal_dcert", bytes_to_json_array(&p.goal_bytes)),
         ("sha256", V::String(hex_str(&p.verified.sha256))),
         ("steps", V::number(p.verified.steps_used as usize)),
+        ("goal_origin", V::from(p.goal_origin)),
     ]);
     if let Some(ref lean) = p.lean4 {
         obj.insert("lean4", V::String(lean.clone()));
     }
     obj
+}
+
+fn taint_json(t: &daoli_kernel::TaintEffect) -> V {
+    V::object(&[
+        ("stratum", V::from(stratum_str(t.stratum))),
+        (
+            "offers",
+            V::Array(t.offers.iter().map(|&o| V::number(o as usize)).collect()),
+        ),
+    ])
+}
+
+fn graph_to_json(g: &GraphProof) -> V {
+    let mut obj = proof_to_json(&g.proof);
+    obj.insert("entry", V::String(g.entry.clone()));
+    obj.insert(
+        "order",
+        V::Array(g.order.iter().map(|n| V::String(n.clone())).collect()),
+    );
+    let mods: Vec<V> = g
+        .modules
+        .iter()
+        .map(|m| {
+            let mut mo = V::object(&[
+                ("name", V::String(m.name.clone())),
+                ("digest", V::String(hex_str(&m.digest))),
+                ("taint", taint_json(&m.taint)),
+                ("is_reading", V::Bool(m.is_reading)),
+                (
+                    "imports",
+                    V::Array(m.imports.iter().map(|n| V::String(n.clone())).collect()),
+                ),
+                ("cache_hit", V::Bool(m.cache_hit)),
+            ]);
+            if let Some(rn) = &m.root_name {
+                mo.insert("root_name", V::String(rn.clone()));
+            }
+            if let Some(ce) = m.cache_entry() {
+                mo.insert("dcert", bytes_to_json_array(&ce.dcert));
+                mo.insert("sha256", V::String(hex_str(&ce.sha256)));
+            }
+            mo
+        })
+        .collect();
+    obj.insert("modules", V::Array(mods));
+    obj
+}
+
+fn hex32_parse(s: &str) -> Option<[u8; 32]> {
+    let b = s.as_bytes();
+    if b.len() != 64 {
+        return None;
+    }
+    let nib = |c: u8| -> Option<u8> {
+        match c {
+            b'0'..=b'9' => Some(c - b'0'),
+            b'a'..=b'f' => Some(c - b'a' + 10),
+            b'A'..=b'F' => Some(c - b'A' + 10),
+            _ => None,
+        }
+    };
+    let mut out = [0u8; 32];
+    for i in 0..32 {
+        out[i] = (nib(b[2 * i])? << 4) | nib(b[2 * i + 1])?;
+    }
+    Some(out)
+}
+
+struct GraphRequest {
+    entry: String,
+    modules: BTreeMap<String, String>,
+    cache: BTreeMap<String, CacheEntry>,
+    guitu: Vec<String>,
+}
+
+/// Parse `{ "entry", "modules": {name: source}, "cache": {name: {digest, dcert, sha256}}, "guitu": [..] }`.
+fn parse_graph_request(v: &V) -> Result<GraphRequest, (&'static str, &'static str)> {
+    let entry = v
+        .str("entry")
+        .ok_or(("E-SCHEMA:MISSING-FIELD", "missing 'entry' field"))?;
+    let mut modules = BTreeMap::new();
+    match v.get("modules") {
+        Some(V::Object(m)) => {
+            for (k, val) in m {
+                let V::String(src) = val else {
+                    return Err(("E-SCHEMA:MODULES", "module sources must be strings"));
+                };
+                modules.insert(k.clone(), src.clone());
+            }
+        }
+        _ => return Err(("E-SCHEMA:MODULES", "'modules' must be an object of sources")),
+    }
+    let mut cache = BTreeMap::new();
+    match v.get("cache") {
+        None | Some(V::Null) => {}
+        Some(V::Object(m)) => {
+            for (k, ce) in m {
+                let digest = ce
+                    .str("digest")
+                    .and_then(hex32_parse)
+                    .ok_or(("E-CACHE-CORRUPT", "cache entry digest must be 64 hex chars"))?;
+                let sha256 = ce
+                    .str("sha256")
+                    .and_then(hex32_parse)
+                    .ok_or(("E-CACHE-CORRUPT", "cache entry sha256 must be 64 hex chars"))?;
+                let dcert = ce
+                    .get("dcert")
+                    .ok_or(("E-CACHE-CORRUPT", "cache entry missing dcert"))
+                    .and_then(|d| {
+                        json_array_to_bytes(d)
+                            .map_err(|_| ("E-CACHE-CORRUPT", "cache entry dcert must be a byte array"))
+                    })?;
+                cache.insert(
+                    k.clone(),
+                    CacheEntry {
+                        digest,
+                        dcert,
+                        sha256,
+                    },
+                );
+            }
+        }
+        _ => return Err(("E-SCHEMA:CACHE", "'cache' must be an object")),
+    }
+    let mut guitu = Vec::new();
+    for g in v.list("guitu") {
+        let V::String(s) = g else {
+            return Err(("E-SCHEMA:GUITU", "'guitu' entries must be strings"));
+        };
+        guitu.push(s.clone());
+    }
+    Ok(GraphRequest {
+        entry: String::from(entry),
+        modules,
+        cache,
+        guitu,
+    })
+}
+
+/// Multi-module request (`op` 1 JSON, or raw DCERT bytes for `op` 2).
+fn invoke_graph(v: &V, raw_dcert: bool) -> Vec<u8> {
+    let req = match parse_graph_request(v) {
+        Ok(r) => r,
+        Err((code, detail)) => {
+            return json::stringify(&err_json_value("REJECTED", code, detail)).into_bytes()
+        }
+    };
+    let export_lean = !raw_dcert && v.flag("export_lean4");
+    match compile_module_graph(&req.entry, &req.modules, &req.cache, &req.guitu, export_lean) {
+        Ok(g) if raw_dcert => g.proof.dcert_bytes,
+        Ok(g) => json::stringify(&graph_to_json(&g)).into_bytes(),
+        Err(e) => elab_err_json(&e),
+    }
 }
 
 fn cgg_hook_to_json(outcome: &CggHookOutcome) -> V {
@@ -281,6 +437,10 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
                     ))
                     .into_bytes();
                 };
+                if v.get("modules").is_some() || v.get("entry").is_some() {
+                    // M5.3 multi-module `引` envelope.
+                    return invoke_graph(&v, op == 2);
+                }
                 let Some(src) = v.str("source") else {
                     return json::stringify(&err_json_value(
                         "REJECTED",
@@ -333,6 +493,10 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
                     ))
                     .into_bytes();
                 };
+                if v.get("modules").is_some() || v.get("entry").is_some() {
+                    // M5.3 multi-module `引` envelope.
+                    return invoke_graph(&v, op == 2);
+                }
                 let Some(src) = v.str("source") else {
                     return json::stringify(&err_json_value(
                         "REJECTED",
@@ -646,5 +810,76 @@ mod tests {
         .unwrap();
         assert_eq!(bad_hook.get("ok"), Some(&V::Bool(false)));
         assert_eq!(bad_hook.str("code"), Some("E-CGG-HOOK-UNKNOWN"));
+    }
+
+    fn run_json(op: u32, req: &V) -> V {
+        let bytes = invoke_bytes(op, json::stringify(req).as_bytes());
+        json::parse(core::str::from_utf8(&bytes).unwrap()).unwrap()
+    }
+
+    fn graph_req(entry: &str, mods: &[(&str, &str)]) -> V {
+        let mut m = BTreeMap::new();
+        for (k, s) in mods {
+            m.insert(String::from(*k), V::String(String::from(*s)));
+        }
+        V::object(&[("entry", V::from(entry)), ("modules", V::Object(m))])
+    }
+
+    #[test]
+    fn wasm_abi_m53_module_graph_cache_and_walls() {
+        let mods = [
+            ("Base", "prelude; def two : DNat := 2;"),
+            ("Main", "引 Base; theorem two_eq : DEq DNat two 2 := by { rfl };"),
+        ];
+        let mut req = graph_req("Main", &mods);
+        req.insert("export_lean4", V::Bool(true));
+        let res = run_json(1, &req);
+        assert_eq!(res.get("ok"), Some(&V::Bool(true)), "{:?}", res);
+        assert_eq!(res.str("verdict"), Some("PROVED_VERIFIED"));
+        assert_eq!(res.str("goal_origin"), Some("elaborated-statement"));
+        assert!(res.str("lean4").unwrap().contains("#print axioms "));
+
+        // op 2 returns raw DCERT bytes for the same envelope.
+        let raw = invoke_bytes(2, json::stringify(&graph_req("Main", &mods)).as_bytes());
+        assert!(raw.starts_with(b"DCERT\x01"));
+
+        // Round-trip the emitted cache: valid -> cache_hit; tampered -> E-CACHE-CORRUPT.
+        let base = res
+            .get("modules")
+            .unwrap()
+            .array()
+            .unwrap()
+            .iter()
+            .find(|m| m.str("name") == Some("Base"))
+            .unwrap()
+            .clone();
+        let entry = V::object(&[
+            ("digest", V::from(base.str("digest").unwrap())),
+            ("sha256", V::from(base.str("sha256").unwrap())),
+            ("dcert", base.get("dcert").unwrap().clone()),
+        ]);
+        let mut cache = BTreeMap::new();
+        cache.insert(String::from("Base"), entry.clone());
+        let mut ok_req = graph_req("Main", &mods);
+        ok_req.insert("cache", V::Object(cache));
+        let hit = run_json(1, &ok_req);
+        assert_eq!(hit.get("ok"), Some(&V::Bool(true)), "{:?}", hit);
+
+        let mut bytes = json_array_to_bytes(entry.get("dcert").unwrap()).unwrap();
+        bytes[10] ^= 1;
+        let mut bad_entry = entry.clone();
+        bad_entry.insert("dcert", bytes_to_json_array(&bytes));
+        let mut bad_cache = BTreeMap::new();
+        bad_cache.insert(String::from("Base"), bad_entry);
+        let mut bad_req = graph_req("Main", &mods);
+        bad_req.insert("cache", V::Object(bad_cache));
+        let bad = run_json(1, &bad_req);
+        assert_eq!(bad.str("code"), Some("E-CACHE-CORRUPT"), "{:?}", bad);
+
+        let cyc = run_json(
+            1,
+            &graph_req("A", &[("A", "引 B; prelude; def a : DNat := 0;"), ("B", "引 A; def b : DNat := 0;")]),
+        );
+        assert_eq!(cyc.str("code"), Some("E-MODULE-CYCLE"), "{:?}", cyc);
     }
 }

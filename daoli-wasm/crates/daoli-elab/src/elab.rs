@@ -2,7 +2,7 @@
 //! and lowering from surface AST into `daoli_kernel`'s 7-constructor `Term`.
 
 use alloc::boxed::Box;
-use alloc::collections::BTreeSet;
+use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::format;
 use alloc::string::String;
 use alloc::vec;
@@ -14,19 +14,98 @@ use daoli_kernel::{
 };
 
 use crate::ast::{
-    BinderKind, DeclElabMeta, ETerm, SBinder, SDecl, SEff, SExpr, SLevel, SModule,
+    BinderKind, DeclElabMeta, ETerm, SBinder, SCtor, SDecl, SEff, SExpr, SLevel, SModule,
 };
 use crate::error::ElabError;
 use crate::tactic;
 use crate::unify::{
-    eterm_shift, eterm_subst_top, eterm_to_term, eterm_whnf, eterm_zonk, mk_eterm_apps,
-    term_to_eterm, ElabState, LocalBinder, MAX_UNIFY_DEPTH,
+    eterm_shift, eterm_subst_top, eterm_to_term, eterm_whnf, eterm_zonk, has_unsolved_meta,
+    mk_eterm_apps, term_to_eterm, unfold_eterm_apps, ElabState, LocalBinder, MAX_UNIFY_DEPTH,
 };
+
+/// Bounded `类`/`例` instance-search depth (`WALL_INSTANCE_DEPTH` beyond it).
+pub const MAX_INSTANCE_DEPTH: u32 = 16;
+
+/// `构` / `类` metadata: single constructor + projection constants (elaborator-side only).
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct StructInfo {
+    pub name: String,
+    pub ind_id: ConstId,
+    pub ctor_id: ConstId,
+    pub num_params: u32,
+    pub fields: Vec<(String, ConstId)>,
+    pub is_class: bool,
+}
+
+/// A registered `例` instance: `premises[i]` marks parameter `i` as an instance premise.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct InstanceInfo {
+    pub id: ConstId,
+    pub name: String,
+    pub class_id: ConstId,
+    pub premises: Vec<bool>,
+}
+
+/// Structures, classes, methods, and instances visible to elaboration (outside the TCB:
+/// every resolved instance is an ordinary term re-checked by `daoli-kernel`).
+#[derive(Clone, Debug, Default, Eq, PartialEq)]
+pub struct TcRegistry {
+    pub structs: BTreeMap<ConstId, StructInfo>,
+    /// Class method projection id -> class inductive id.
+    pub methods: BTreeMap<ConstId, ConstId>,
+    pub instances: Vec<InstanceInfo>,
+}
+
+impl TcRegistry {
+    pub fn merge(&mut self, other: &TcRegistry) {
+        for (k, v) in &other.structs {
+            self.structs.entry(*k).or_insert_with(|| v.clone());
+        }
+        for (k, v) in &other.methods {
+            self.methods.entry(*k).or_insert(*v);
+        }
+        for inst in &other.instances {
+            if !self.instances.iter().any(|i| i.id == inst.id) {
+                self.instances.push(inst.clone());
+            }
+        }
+    }
+}
+
+/// A deferred instance-argument metavariable created at a `类` method occurrence.
+#[derive(Clone, Debug)]
+pub struct PendingInst {
+    pub meta_id: u32,
+    pub ctx: Vec<LocalBinder>,
+}
+
+/// Exports of already-elaborated `引` imports, seeded into an importer's elaboration.
+#[derive(Clone, Debug, Default)]
+pub struct ImportSeed {
+    pub decls: Vec<DeclInput>,
+    pub name_to_id: BTreeMap<String, ConstId>,
+    pub decl_metas: BTreeMap<ConstId, DeclElabMeta>,
+    pub offers: BTreeMap<String, (u32, String)>,
+    pub readings: BTreeMap<String, (u32, String)>,
+    pub tc: TcRegistry,
+    /// Global `ConstId` high-water mark so sibling modules never collide.
+    pub next_id_floor: ConstId,
+}
+
+/// Result of elaborating one module (root optional for library modules).
+pub struct ModuleElab {
+    pub state: ElabState,
+    pub root_id: Option<ConstId>,
+    pub decls: Vec<DeclInput>,
+    pub tc: TcRegistry,
+}
 
 pub struct ElabContext<'a> {
     pub state: &'a mut ElabState,
     pub level_param_names: Vec<String>,
     pub eff_param_names: Vec<String>,
+    pub tc: TcRegistry,
+    pub tc_pending: Vec<PendingInst>,
 }
 
 impl<'a> ElabContext<'a> {
@@ -39,7 +118,176 @@ impl<'a> ElabContext<'a> {
             state,
             level_param_names,
             eff_param_names,
+            tc: TcRegistry::default(),
+            tc_pending: Vec::new(),
         }
+    }
+
+    /// Resolve every deferred `类` instance argument whose goal type is fully known.
+    pub fn resolve_pending_instances(&mut self) -> Result<(), ElabError> {
+        if self.tc_pending.is_empty() {
+            return Ok(());
+        }
+        let pending = core::mem::take(&mut self.tc_pending);
+        let mut remaining = Vec::new();
+        for p in pending {
+            let entry = self
+                .state
+                .metas
+                .get(p.meta_id as usize)
+                .ok_or(ElabError::UnsolvedMeta(p.meta_id))?
+                .clone();
+            if entry.solution.is_some() {
+                continue;
+            }
+            let goal = self.zonk_levels_in_eterm(&eterm_zonk(&self.state.metas, &entry.ty), false);
+            if has_unsolved_meta(&self.state.metas, &goal) {
+                remaining.push(p);
+                continue;
+            }
+            let sol = self.resolve_instance(&p.ctx, &goal, 0)?;
+            self.state.metas[p.meta_id as usize].solution = Some(sol);
+        }
+        self.tc_pending = remaining;
+        Ok(())
+    }
+
+    /// Bounded, ambiguity-checked instance search for `goal` (a saturated class type).
+    pub fn resolve_instance(
+        &mut self,
+        ctx: &[LocalBinder],
+        goal: &ETerm,
+        depth: u32,
+    ) -> Result<ETerm, ElabError> {
+        if depth >= MAX_INSTANCE_DEPTH {
+            return Err(ElabError::InstanceDepth(format!(
+                "instance search exceeded MAX_INSTANCE_DEPTH = {} for {:?}",
+                MAX_INSTANCE_DEPTH, goal
+            )));
+        }
+        self.state.budget.charge_step()?;
+        let goal_n = eterm_whnf(self.state, ctx, goal, 0)?;
+        let class_id = match unfold_eterm_apps(&goal_n).0 {
+            ETerm::Const(cid, _, _) => *cid,
+            _ => {
+                return Err(ElabError::InstanceNotFound(format!(
+                    "instance goal {:?} is not a class application",
+                    goal_n
+                )))
+            }
+        };
+        let class_name = match self.tc.structs.get(&class_id) {
+            Some(s) if s.is_class => s.name.clone(),
+            _ => {
+                return Err(ElabError::InstanceNotFound(format!(
+                    "constant #{} is not a registered 类 class",
+                    class_id
+                )))
+            }
+        };
+        // Local instance premises (`[C A]` binders) take precedence, innermost first.
+        for (pos, b) in ctx.iter().enumerate().rev() {
+            let idx = (ctx.len() - 1 - pos) as u32;
+            let bty = eterm_shift(&b.ty, idx + 1, 0);
+            let bty_n = eterm_whnf(self.state, ctx, &bty, 0)?;
+            if !matches!(unfold_eterm_apps(&bty_n).0, ETerm::Const(c, _, _) if *c == class_id) {
+                continue;
+            }
+            let snap = self.state.snapshot();
+            let mut c2 = ctx.to_vec();
+            if self.unify_with_levels(&mut c2, &bty_n, &goal_n, 0).is_ok() {
+                return Ok(ETerm::Var(idx));
+            }
+            self.state.restore(snap);
+        }
+        let candidates: Vec<InstanceInfo> = self
+            .tc
+            .instances
+            .iter()
+            .filter(|i| i.class_id == class_id)
+            .cloned()
+            .collect();
+        let mut ok: Vec<InstanceInfo> = Vec::new();
+        for inst in &candidates {
+            let snap = self.state.snapshot();
+            let res = self.try_instance(ctx, inst, &goal_n, depth);
+            self.state.restore(snap);
+            match res {
+                Ok(_) => ok.push(inst.clone()),
+                Err(e @ ElabError::InstanceDepth(_)) => return Err(e),
+                Err(e @ ElabError::InstanceAmbiguous(_)) => return Err(e),
+                Err(_) => {}
+            }
+        }
+        match ok.len() {
+            0 => Err(ElabError::InstanceNotFound(format!(
+                "no 例 instance of class '{}' matches {:?}",
+                class_name, goal_n
+            ))),
+            1 => self.try_instance(ctx, &ok[0], &goal_n, depth),
+            _ => {
+                let names: Vec<String> = ok.iter().map(|i| i.name.clone()).collect();
+                Err(ElabError::InstanceAmbiguous(format!(
+                    "overlapping 例 instances of class '{}' for {:?}: {}",
+                    class_name,
+                    goal_n,
+                    names.join(", ")
+                )))
+            }
+        }
+    }
+
+    fn try_instance(
+        &mut self,
+        ctx: &[LocalBinder],
+        inst: &InstanceInfo,
+        goal: &ETerm,
+        depth: u32,
+    ) -> Result<ETerm, ElabError> {
+        let decl = self
+            .state
+            .env
+            .get(inst.id)
+            .ok_or_else(|| ElabError::UnknownIdent(inst.name.clone()))?
+            .clone();
+        let lvls: Vec<Level> = (0..decl.level_params)
+            .map(|_| self.fresh_level_meta())
+            .collect();
+        let effs: Vec<TaintEffect> = (0..decl.eff_params)
+            .map(|_| TaintEffect::clean_s1())
+            .collect();
+        let inst_ty = decl
+            .ty
+            .inst_levels_and_effs(&lvls, &effs, &mut self.state.budget)?;
+        let mut ty = term_to_eterm(&inst_ty);
+        let mut term = ETerm::Const(inst.id, lvls.into_boxed_slice(), effs.into_boxed_slice());
+        let mut premise_metas = Vec::new();
+        for is_prem in &inst.premises {
+            let ETerm::Pi {
+                dom_eff, dom, cod, ..
+            } = eterm_whnf(self.state, ctx, &ty, 0)?
+            else {
+                return Err(ElabError::TypeMismatch(String::from(
+                    "instance parameter telescope mismatch",
+                )));
+            };
+            let m = self.state.fresh_meta(ctx, *dom, dom_eff);
+            if *is_prem {
+                if let ETerm::Meta(mid, _) = &m {
+                    premise_metas.push(*mid);
+                }
+            }
+            term = ETerm::app(term, m.clone());
+            ty = eterm_subst_top(&cod, &m);
+        }
+        let mut c2 = ctx.to_vec();
+        self.unify_with_levels(&mut c2, &ty, goal, 0)?;
+        for mid in premise_metas {
+            let pty = eterm_zonk(&self.state.metas, &self.state.metas[mid as usize].ty.clone());
+            let sub = self.resolve_instance(ctx, &pty, depth + 1)?;
+            self.state.metas[mid as usize].solution = Some(sub);
+        }
+        Ok(term)
     }
 
     pub fn fresh_level_meta(&mut self) -> Level {
@@ -194,7 +442,7 @@ impl<'a> ElabContext<'a> {
         })
     }
 
-    fn resolve_nat_lit(&self, n: u32) -> Result<ETerm, ElabError> {
+    fn resolve_nat_lit(&self, n: u32) -> Result<(ETerm, ETerm), ElabError> {
         // Find a 0-param, 0-index inductive with 2 ctors (zero=0 fields, succ=1 rec field).
         for &id in self.state.env.decl_order() {
             if let Some(d) = self.state.env.get(id) {
@@ -208,22 +456,28 @@ impl<'a> ElabContext<'a> {
                                 && ci1.rec_fields.len() == 1
                                 && ci1.rec_fields[0].binder_count == 0
                             {
-                                let mut t = ETerm::Const(
+                                let zero = ETerm::Const(
                                     info.ctor_ids[0],
                                     Box::new([]),
                                     Box::new([]),
                                 );
+                                let succ = || {
+                                    ETerm::Const(
+                                        info.ctor_ids[1],
+                                        Box::new([]),
+                                        Box::new([]),
+                                    )
+                                };
+                                let mut t = zero.clone();
                                 for _ in 0..n {
-                                    t = ETerm::app(
-                                        ETerm::Const(
-                                            info.ctor_ids[1],
-                                            Box::new([]),
-                                            Box::new([]),
-                                        ),
-                                        t,
-                                    );
+                                    t = ETerm::app(succ(), t);
                                 }
-                                return Ok(t);
+                                let probe = if n == 0 {
+                                    zero
+                                } else {
+                                    ETerm::app(succ(), zero)
+                                };
+                                return Ok((t, probe));
                             }
                         }
                     }
@@ -342,8 +596,8 @@ impl<'a> ElabContext<'a> {
                 ))
             }
             SExpr::NatLit(n) => {
-                let t = self.resolve_nat_lit(*n)?;
-                let (ty, eff) = self.infer_eterm_type(ctx, &t, depth + 1)?;
+                let (t, probe) = self.resolve_nat_lit(*n)?;
+                let (ty, eff) = self.infer_eterm_type(ctx, &probe, depth + 1)?;
                 Ok((t, ty, eff))
             }
             SExpr::Hole(_) => {
@@ -476,6 +730,30 @@ impl<'a> ElabContext<'a> {
                             let arg_m = self.state.fresh_meta(ctx, *dom, dom_eff.clone());
                             cur_term = ETerm::app(cur_term, arg_m.clone());
                             cur_ty = eterm_subst_top(&cod, &arg_m);
+                            cur_eff = cur_eff.join(&dom_eff)?.join(&latent_eff)?;
+                        }
+                    }
+                    // `类` method: insert a deferred instance-argument metavariable that
+                    // `resolve_pending_instances` fills by bounded `例` search.
+                    if self.tc.methods.contains_key(&cid) {
+                        let norm_ty = eterm_whnf(self.state, ctx, &cur_ty, depth + 1)?;
+                        if let ETerm::Pi {
+                            dom_eff,
+                            latent_eff,
+                            dom,
+                            cod,
+                            ..
+                        } = norm_ty
+                        {
+                            let inst_m = self.state.fresh_meta(ctx, *dom, dom_eff.clone());
+                            if let ETerm::Meta(mid, _) = &inst_m {
+                                self.tc_pending.push(PendingInst {
+                                    meta_id: *mid,
+                                    ctx: ctx.clone(),
+                                });
+                            }
+                            cur_term = ETerm::app(cur_term, inst_m.clone());
+                            cur_ty = eterm_subst_top(&cod, &inst_m);
                             cur_eff = cur_eff.join(&dom_eff)?.join(&latent_eff)?;
                         }
                     }
@@ -1042,6 +1320,9 @@ impl<'a> ElabContext<'a> {
             )));
         }
         self.unify_with_levels(ctx, &inf_ty, &norm_exp, depth + 1)?;
+        if !self.tc_pending.is_empty() {
+            self.resolve_pending_instances()?;
+        }
         Ok((inf_t, inf_eff))
     }
 
@@ -1251,17 +1532,61 @@ pub fn elaborate_module(
     seed_env: Option<&Env>,
     seed_root_id: Option<ConstId>,
 ) -> Result<(ElabState, ConstId, Vec<DeclInput>), ElabError> {
+    let m = elaborate_module_ext(module, seed_env, seed_root_id, None)?;
+    let root_id = m.root_id.ok_or_else(|| {
+        ElabError::MissingGoalRoot(String::from("module contains no theorem or definition root"))
+    })?;
+    Ok((m.state, root_id, m.decls))
+}
+
+/// `M5.3` elaboration: like [`elaborate_module`], plus `引` import seeding, `构`/`类`
+/// structures with kernel-checked projections, and `例` instance registration.
+/// Library modules may have no root (`root_id == None`).
+pub fn elaborate_module_ext(
+    module: &SModule,
+    seed_env: Option<&Env>,
+    seed_root_id: Option<ConstId>,
+    imports: Option<&ImportSeed>,
+) -> Result<ModuleElab, ElabError> {
     let mut state = ElabState::new();
     let mut decl_inputs: Vec<DeclInput> = Vec::new();
     let mut last_value_id: Option<ConstId> = None;
+    let mut tc = TcRegistry::default();
 
     if let Some(env) = seed_env {
         // Seed vocabulary from caller-supplied goal bundle!
         seed_from_env(&mut state, env, &mut decl_inputs)?;
     }
+    if let Some(seed) = imports {
+        apply_import_seed(&mut state, seed, &mut decl_inputs)?;
+        tc.merge(&seed.tc);
+    }
 
-    for decl in &module.decls {
+    let expanded = expand_m53_decls(&module.decls)?;
+    let last_decl = expanded.last().cloned();
+
+    for decl in &expanded {
         match decl {
+            SDecl::Import { module: mname, .. } => {
+                if imports.is_none() {
+                    return Err(ElabError::UnknownModule(format!(
+                        "module '{}' imported outside compile_module_graph (no module map supplied)",
+                        mname
+                    )));
+                }
+                // Already seeded (topologically, taint-checked) by `module_graph`.
+            }
+            SDecl::Struct { .. } => {
+                elab_struct_projections(&mut state, &mut decl_inputs, &mut tc, decl)?;
+            }
+            SDecl::Instance {
+                name,
+                params,
+                inst_premises,
+                ..
+            } => {
+                register_instance(&state, &mut tc, name, params.len(), inst_premises)?;
+            }
             SDecl::Prelude => {
                 install_prelude(&mut state, &mut decl_inputs)?;
             }
@@ -1546,7 +1871,7 @@ pub fn elaborate_module(
                 let decl_id = if state.name_to_id.contains_key(name) {
                     return Err(ElabError::DuplicateDecl(name.clone()));
                 } else if let Some(srid) = seed_root_id {
-                    if seed_env.is_some() && module.decls.last() == Some(decl) {
+                    if seed_env.is_some() && last_decl.as_ref() == Some(decl) {
                         srid
                     } else {
                         state.alloc_id()
@@ -1557,6 +1882,7 @@ pub fn elaborate_module(
 
                 let mut ectx =
                     ElabContext::new(&mut state, level_params.clone(), eff_params.clone());
+                ectx.tc = core::mem::take(&mut tc);
                 let decl_eff = match declared_eff {
                     Some(se) => ectx.elab_eff(se)?,
                     None => TaintEffect::clean_s1(),
@@ -1603,6 +1929,13 @@ pub fn elaborate_module(
 
                 let (mut body_et, body_eff) =
                     ectx.check(&mut p_ctx, val, &ret_ty_et, &decl_eff, 0)?;
+                ectx.resolve_pending_instances()?;
+                if !ectx.tc_pending.is_empty() {
+                    return Err(ElabError::InstanceNotFound(format!(
+                        "unresolved 类 instance argument in '{}' (class parameters not determined)",
+                        name
+                    )));
+                }
                 if !body_eff.le_taint(&decl_eff) {
                     return Err(ElabError::TaintDrop(String::from(
                         "body taint exceeds declaration effect",
@@ -1674,6 +2007,7 @@ pub fn elaborate_module(
 
                 let final_ty = ectx.finalize_eterm(&full_ty_et_fixed)?;
                 let final_val = ectx.finalize_eterm(&body_et_fixed)?;
+                tc = core::mem::take(&mut ectx.tc);
 
                 let decl_input = if *is_thm {
                     DeclInput::Thm {
@@ -1722,10 +2056,429 @@ pub fn elaborate_module(
         }
     }
 
-    let root_id = last_value_id.ok_or_else(|| {
-        ElabError::MissingGoalRoot(String::from("module contains no theorem or definition root"))
-    })?;
-    Ok((state, root_id, decl_inputs))
+    Ok(ModuleElab {
+        state,
+        root_id: last_value_id,
+        decls: decl_inputs,
+        tc,
+    })
+}
+
+/// Desugar `构`/`类` into `Inductive` + projection marker and `例` into `Def` + registration marker.
+fn expand_m53_decls(decls: &[SDecl]) -> Result<Vec<SDecl>, ElabError> {
+    let mut out = Vec::with_capacity(decls.len());
+    for d in decls {
+        match d {
+            SDecl::Struct {
+                name,
+                level_params,
+                eff_params,
+                declared_eff,
+                params,
+                ty,
+                fields,
+                ..
+            } => {
+                if !eff_params.is_empty() {
+                    return Err(ElabError::TypeMismatch(format!(
+                        "structure/class '{}' with effect parameters is outside M5.3",
+                        name
+                    )));
+                }
+                for (i, f) in fields.iter().enumerate() {
+                    if let Some(ft) = &f.ty {
+                        for prev in &fields[..i] {
+                            if sexpr_mentions(ft, &prev.name) {
+                                return Err(ElabError::TypeMismatch(format!(
+                                    "dependent field '{}' of '{}' mentions earlier field '{}' (outside M5.3)",
+                                    f.name, name, prev.name
+                                )));
+                            }
+                        }
+                    }
+                }
+                out.push(SDecl::Inductive {
+                    name: name.clone(),
+                    level_params: level_params.clone(),
+                    eff_params: eff_params.clone(),
+                    declared_eff: declared_eff.clone(),
+                    params: params.clone(),
+                    ty: ty.clone().unwrap_or(SExpr::Sort(SLevel::Num(1))),
+                    ctors: vec![SCtor {
+                        name: String::from("mk"),
+                        fields: fields.clone(),
+                        ret: None,
+                    }],
+                });
+                out.push(d.clone());
+            }
+            SDecl::Instance {
+                name,
+                level_params,
+                declared_eff,
+                params,
+                ty,
+                val,
+                ..
+            } => {
+                out.push(SDecl::Def {
+                    name: name.clone(),
+                    level_params: level_params.clone(),
+                    eff_params: Vec::new(),
+                    declared_eff: declared_eff.clone(),
+                    totality: Totality::Total,
+                    transparent: true,
+                    params: params.clone(),
+                    ty: ty.clone(),
+                    val: val.clone(),
+                    is_thm: false,
+                });
+                out.push(d.clone());
+            }
+            _ => out.push(d.clone()),
+        }
+    }
+    Ok(out)
+}
+
+fn sexpr_mentions(e: &SExpr, name: &str) -> bool {
+    match e {
+        SExpr::Ident { name: n, .. } => n == name,
+        SExpr::Sort(_) | SExpr::NatLit(_) | SExpr::Hole(_) | SExpr::By(_) => false,
+        SExpr::Pi { binder, cod, .. } => {
+            binder.ty.as_ref().is_some_and(|t| sexpr_mentions(t, name))
+                || (binder.name != name && sexpr_mentions(cod, name))
+        }
+        SExpr::Lam { binder, body, .. } => {
+            binder.ty.as_ref().is_some_and(|t| sexpr_mentions(t, name))
+                || (binder.name != name && sexpr_mentions(body, name))
+        }
+        SExpr::Let {
+            name: n,
+            ty,
+            val,
+            body,
+        } => {
+            ty.as_ref().is_some_and(|t| sexpr_mentions(t, name))
+                || sexpr_mentions(val, name)
+                || (n != name && sexpr_mentions(body, name))
+        }
+        SExpr::App(a, b)
+        | SExpr::Eq(a, b)
+        | SExpr::And(a, b)
+        | SExpr::Or(a, b)
+        | SExpr::Iff(a, b)
+        | SExpr::Asc(a, b) => sexpr_mentions(a, name) || sexpr_mentions(b, name),
+        SExpr::Not(a) => sexpr_mentions(a, name),
+        SExpr::UnifyCheck { lhs, rhs, body } => {
+            sexpr_mentions(lhs, name) || sexpr_mentions(rhs, name) || sexpr_mentions(body, name)
+        }
+    }
+}
+
+/// Build one kernel-checked projection `S.f := fun {params} (s : S params) => S.rec … s`
+/// per field of an already-added single-constructor structure inductive.
+fn elab_struct_projections(
+    state: &mut ElabState,
+    decl_inputs: &mut Vec<DeclInput>,
+    tc: &mut TcRegistry,
+    decl: &SDecl,
+) -> Result<(), ElabError> {
+    let SDecl::Struct {
+        name,
+        level_params,
+        eff_params,
+        declared_eff,
+        params,
+        fields,
+        is_class,
+        ..
+    } = decl
+    else {
+        return Ok(());
+    };
+    if !eff_params.is_empty() {
+        return Err(ElabError::TypeMismatch(format!(
+            "structure/class '{}' with effect parameters is outside M5.3",
+            name
+        )));
+    }
+    for (i, f) in fields.iter().enumerate() {
+        if let Some(t) = &f.ty {
+            for prev in &fields[..i] {
+                if sexpr_mentions(t, &prev.name) {
+                    return Err(ElabError::TypeMismatch(format!(
+                        "dependent field '{}' of '{}' mentions earlier field '{}' (outside M5.3)",
+                        f.name, name, prev.name
+                    )));
+                }
+            }
+        }
+    }
+    let ind_id = *state
+        .name_to_id
+        .get(name)
+        .ok_or_else(|| ElabError::UnknownIdent(name.clone()))?;
+    let (ctor_ids, rec_id, large, num_indices) = match state.env.get(ind_id).map(|d| &d.kind) {
+        Some(DeclKind::Inductive(i)) => (
+            i.ctor_ids.clone(),
+            i.rec_id,
+            i.allows_large_elim,
+            i.num_indices,
+        ),
+        _ => {
+            return Err(ElabError::TypeMismatch(format!(
+                "'{}' is not a structure inductive",
+                name
+            )))
+        }
+    };
+    if ctor_ids.len() != 1 || num_indices != 0 {
+        return Err(ElabError::TypeMismatch(format!(
+            "structure '{}' must have exactly one constructor and no indices",
+            name
+        )));
+    }
+    let ctor_id = ctor_ids[0];
+    let np = params.len();
+    let nf = fields.len();
+    let lvls: Vec<Level> = (0..level_params.len())
+        .map(|i| Level::Param(i as u32))
+        .collect();
+
+    let mut built: Vec<(String, Term, Term)> = Vec::with_capacity(nf);
+    {
+        let mut ectx = ElabContext::new(state, level_params.clone(), Vec::new());
+        let decl_eff = match declared_eff {
+            Some(se) => ectx.elab_eff(se)?,
+            None => TaintEffect::clean_s1(),
+        };
+        if decl_eff != TaintEffect::clean_s1() {
+            return Err(ElabError::TypeMismatch(format!(
+                "structure/class '{}' must be clean [S1] in M5.3 (got {:?})",
+                name, decl_eff
+            )));
+        }
+        let mut p_ctx: Vec<LocalBinder> = Vec::new();
+        let mut p_terms: Vec<ETerm> = Vec::new();
+        for pb in params {
+            let dom_expr = pb.ty.as_ref().ok_or_else(|| {
+                ElabError::TypeMismatch(format!("structure parameter '{}' requires a type", pb.name))
+            })?;
+            let (dom_t, _, _) = ectx.infer_sort(&mut p_ctx, dom_expr, 0)?;
+            p_ctx.push(LocalBinder {
+                name: pb.name.clone(),
+                role: pb.role,
+                ty: dom_t.clone(),
+                eff: TaintEffect::clean_s1(),
+                val: None,
+            });
+            p_terms.push(dom_t);
+        }
+        let mut f_tys: Vec<ETerm> = Vec::with_capacity(nf);
+        let mut f_lvls: Vec<Level> = Vec::with_capacity(nf);
+        for fb in fields {
+            let fty = fb.ty.as_ref().ok_or_else(|| {
+                ElabError::TypeMismatch(format!("structure field '{}' requires a type", fb.name))
+            })?;
+            let (t, l, _) = ectx.infer_sort(&mut p_ctx.clone(), fty, 0)?;
+            f_tys.push(t);
+            f_lvls.push(ectx.zonk_level(&l, true));
+        }
+        let s_params = mk_eterm_apps(
+            ETerm::Const(ind_id, lvls.clone().into_boxed_slice(), Box::new([])),
+            (0..np).map(|j| ETerm::Var((np - 1 - j) as u32)).collect(),
+        );
+        for (i, fb) in fields.iter().enumerate() {
+            let fi = &f_tys[i];
+            let li = f_lvls[i].clone();
+            let li_zero = daoli_kernel::level_is_always_zero(&li, &mut ectx.state.budget)?;
+            if !large && !li_zero {
+                return Err(ElabError::SubsingletonForbidden(format!(
+                    "projection '{}.{}' would eliminate a Prop structure into Type",
+                    name, fb.name
+                )));
+            }
+            let mut rec_lvls = lvls.clone();
+            if large {
+                rec_lvls.push(li);
+            }
+            let motive = ETerm::lam_clean(
+                RoleSlot::Value,
+                eterm_shift(&s_params, 1, 0),
+                eterm_shift(fi, 2, 0),
+            );
+            let mut minor = ETerm::Var((nf - 1 - i) as u32);
+            for j in (0..nf).rev() {
+                minor = ETerm::lam_clean(
+                    RoleSlot::Value,
+                    eterm_shift(&f_tys[j], 1 + j as u32, 0),
+                    minor,
+                );
+            }
+            let mut rec_args: Vec<ETerm> = (0..np).map(|j| ETerm::Var((np - j) as u32)).collect();
+            rec_args.push(motive);
+            rec_args.push(minor);
+            rec_args.push(ETerm::Var(0));
+            let body = mk_eterm_apps(
+                ETerm::Const(rec_id, rec_lvls.into_boxed_slice(), Box::new([])),
+                rec_args,
+            );
+            let mut ty = ETerm::pi_clean(RoleSlot::Value, s_params.clone(), eterm_shift(fi, 1, 0));
+            let mut val = ETerm::lam_clean(RoleSlot::Value, s_params.clone(), body);
+            for j in (0..np).rev() {
+                ty = ETerm::pi_clean(RoleSlot::Domain, p_terms[j].clone(), ty);
+                val = ETerm::lam_clean(RoleSlot::Domain, p_terms[j].clone(), val);
+            }
+            built.push((
+                fb.name.clone(),
+                ectx.finalize_eterm(&ty)?,
+                ectx.finalize_eterm(&val)?,
+            ));
+        }
+    }
+
+    let mut field_ids = Vec::with_capacity(nf);
+    for (fname, ty, val) in built {
+        let id = state.alloc_id();
+        let full = format!("{}.{}", name, fname);
+        if state.name_to_id.contains_key(&full) {
+            return Err(ElabError::DuplicateDecl(full));
+        }
+        let di = DeclInput::Def {
+            id,
+            name: full.clone(),
+            level_params: level_params.len() as u32,
+            eff_params: 0,
+            declared_eff: TaintEffect::clean_s1(),
+            totality: Totality::Total,
+            ty,
+            val,
+            transparent: true,
+            level_constraints: vec![],
+        };
+        let mut kb = state.budget.clone();
+        state.env.add_decl(di.clone(), &mut kb)?;
+        state.budget = kb;
+        decl_inputs.push(di);
+        state.name_to_id.insert(full.clone(), id);
+        let mut bk = vec![BinderKind::Implicit; np];
+        bk.push(BinderKind::Explicit);
+        state.decl_metas.insert(
+            id,
+            DeclElabMeta {
+                id,
+                name: full,
+                binder_kinds: bk,
+            },
+        );
+        field_ids.push((fname, id));
+    }
+    // Structure parameters are implicit on the constructor (`S.mk f₁ … fₙ`).
+    if let Some(m) = state.decl_metas.get_mut(&ctor_id) {
+        for k in m.binder_kinds.iter_mut().take(np) {
+            *k = BinderKind::Implicit;
+        }
+    }
+    if *is_class {
+        for (_, pid) in &field_ids {
+            tc.methods.insert(*pid, ind_id);
+        }
+    }
+    tc.structs.insert(
+        ind_id,
+        StructInfo {
+            name: name.clone(),
+            ind_id,
+            ctor_id,
+            num_params: np as u32,
+            fields: field_ids,
+            is_class: *is_class,
+        },
+    );
+    Ok(())
+}
+
+fn register_instance(
+    state: &ElabState,
+    tc: &mut TcRegistry,
+    name: &str,
+    n_params: usize,
+    premises: &[bool],
+) -> Result<(), ElabError> {
+    let id = *state
+        .name_to_id
+        .get(name)
+        .ok_or_else(|| ElabError::UnknownIdent(String::from(name)))?;
+    let decl = state
+        .env
+        .get(id)
+        .ok_or_else(|| ElabError::UnknownIdent(String::from(name)))?;
+    let mut t = term_to_eterm(&decl.ty);
+    for _ in 0..n_params {
+        match t {
+            ETerm::Pi { cod, .. } => t = *cod,
+            _ => {
+                return Err(ElabError::TypeMismatch(format!(
+                    "instance '{}' parameter telescope mismatch",
+                    name
+                )))
+            }
+        }
+    }
+    let class_id = match unfold_eterm_apps(&t).0 {
+        ETerm::Const(cid, _, _) if tc.structs.get(cid).is_some_and(|s| s.is_class) => *cid,
+        _ => {
+            return Err(ElabError::TypeMismatch(format!(
+                "例 instance '{}' does not conclude a registered 类 class",
+                name
+            )))
+        }
+    };
+    tc.instances.push(InstanceInfo {
+        id,
+        name: String::from(name),
+        class_id,
+        premises: premises.to_vec(),
+    });
+    Ok(())
+}
+
+fn apply_import_seed(
+    state: &mut ElabState,
+    seed: &ImportSeed,
+    decl_inputs: &mut Vec<DeclInput>,
+) -> Result<(), ElabError> {
+    for (name, (id, summary)) in &seed.offers {
+        if !state.offers.contains_key(name) {
+            state
+                .env
+                .metadata
+                .register_offer(*id, name.clone(), summary.clone(), false)?;
+            state.offers.insert(name.clone(), (*id, summary.clone()));
+        }
+    }
+    for (name, (id, summary)) in &seed.readings {
+        state
+            .env
+            .metadata
+            .register_reading(*id, name.clone(), summary.clone());
+        state.readings.insert(name.clone(), (*id, summary.clone()));
+    }
+    for d in &seed.decls {
+        let mut kb = state.budget.clone();
+        state.env.add_decl(d.clone(), &mut kb)?;
+        state.budget = kb;
+        decl_inputs.push(d.clone());
+    }
+    for (k, v) in &seed.name_to_id {
+        state.name_to_id.insert(k.clone(), *v);
+    }
+    for (k, v) in &seed.decl_metas {
+        state.decl_metas.insert(*k, v.clone());
+    }
+    state.next_const_id = state.next_const_id.max(seed.next_id_floor);
+    Ok(())
 }
 
 fn peel_pis_and_lams(ty: &ETerm, body: &ETerm, n: usize) -> (ETerm, ETerm) {
