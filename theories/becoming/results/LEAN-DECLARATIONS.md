@@ -24,7 +24,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 | [Concern and shared activity](lean-declarations/concern.md) | 15 | 246 |
 | [Organizational formation through revisable evaluation](lean-declarations/shared.md) | 66 | 1,480 |
 | [Generative core and relational structure](lean-declarations/core.md) | 176 | 2,222 |
-| [Other formal studies](lean-declarations/other.md) | 77 | 1,299 |
+| [Other formal studies](lean-declarations/other.md) | 78 | 1,476 |
 
 <a id="按名称查找--find-by-name"></a>
 ## Find by name
@@ -861,6 +861,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [KeepingWidening.lean](lean-declarations/becoming-core-part-4.md#module-64282aee44b2) | Becoming pure core |
 | [KeptAllAlong.lean](lean-declarations/becoming-core-part-4.md#module-25163a60bfe3) | Becoming pure core |
 | [KeptSupport.lean](lean-declarations/abstraction.md#module-c764abc871d9) | Abstraction, applicability and constitution |
+| [KernelSoundness.lean](lean-declarations/other.md#module-273430564b5a) | Other formal studies |
 | [KitchenTransitions.lean](lean-declarations/ethics-part-2.md#module-74df76c70b6e) | The ethics and the generative direction |
 | [KnowledgeCorrespondence.lean](lean-declarations/inquiry.md#module-3c2658ad7582) | Attainable inquiry, contact and process laws |
 | [KolmogorovCodes.lean](lean-declarations/becoming-periphery-part-3.md#module-0913964b6b4f) | Becoming active periphery |

@@ -19,7 +19,7 @@ Valid inference, recognition, motivation, implementation and universal scope are
 <a id="覆盖范围--coverage"></a>
 ## Coverage
 
-The inventory contains **2,922 `.lean` paths and 2,542 distinct byte contents**, including 115 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
+The inventory contains **2,923 `.lean` paths and 2,543 distinct byte contents**, including 115 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
 
 | File role | Paths |
 |---|---:|
@@ -27,9 +27,9 @@ The inventory contains **2,922 `.lean` paths and 2,542 distinct byte contents**,
 | Development attempt | 1,150 |
 | Historical draft | 3 |
 | Imported archive | 23 |
-| Working source | 1,728 |
+| Working source | 1,729 |
 
-The working-source and audit entries contain **50,209 explicit theorem/lemma occurrences** and 76,848 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
+The working-source and audit entries contain **50,386 explicit theorem/lemma occurrences** and 77,162 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
 
 Hidden, ignored and untracked files are included; `.git`, `.lake`, `.build`, `node_modules`, `.venv`, `venv`, `__pycache__` and other sessions' worktrees (`.claude/worktrees`) are excluded, and directory symlinks are not followed. Archives and attempts remain in the JSON inventory without repeating them in the main table; saved copies in run, check, snapshot and history folders are neither read nor listed, each being bound by its own run's receipt, so a checker run leaves this catalogue unchanged. Working-source is a documentary role, not acceptance or verification status.
 
@@ -52,7 +52,7 @@ The scan lists explicit theorem, lemma, def, abbrev, structure, inductive, opaqu
 | [Concern and shared activity](#group-concern) | 15 |
 | [Organizational formation through revisable evaluation](#group-shared) | 66 |
 | [Generative core and relational structure](#group-core) | 176 |
-| [Other formal studies](#group-other) | 77 |
+| [Other formal studies](#group-other) | 78 |
 
 <a id="group-becoming-core"></a>
 
@@ -1876,6 +1876,7 @@ Conceptual entry: [GENERATIVE-GROUNDING](../history/GENERATIVE-GROUNDING.md) (ea
 | Module | theorem/lemma | Other declarations | Interpretation and existing evidence |
 |---|---:|---:|---|
 | [FiniteWitnessSoundness](../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean) · [Names](lean-declarations/other.md#module-43075ae4b968) | 28 | 88 | No direct documentation link found |
+| [KernelSoundness](../../../daoli-wasm/proofs/KernelSoundness.lean) · [Names](lean-declarations/other.md#module-273430564b5a) | 177 | 137 | No direct documentation link found |
 | [OperationalSimulation](../../../daoli-wasm/proofs/OperationalSimulation.lean) · [Names](lean-declarations/other.md#module-4c302ac81138) | 80 | 52 | No direct documentation link found |
 | [TaintPreservation](../../../daoli-wasm/proofs/TaintPreservation.lean) · [Names](lean-declarations/other.md#module-9c50073f1a9c) | 12 | 41 | No direct documentation link found |
 | [TriSurfaceRoundtrip](../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean) · [Names](lean-declarations/other.md#module-2bcc606cc2a8) | 25 | 74 | No direct documentation link found |
