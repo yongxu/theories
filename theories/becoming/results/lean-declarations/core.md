@@ -6880,6 +6880,21 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 
 </details>
 
+<a id="module-f66f4dba8a1b"></a>
+
+<details>
+<summary>HeadlineContracts.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/HeadlineContracts.lean) · [Theory](../../topics/QUANTUM-SHALLOW-ADVANTAGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/HeadlineContracts.lean`
+
+Imports: `QuantumShallowAdvantage`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
 <a id="module-5d79125faf2b"></a>
 
 <details>

@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2906,
-    "distinct_byte_contents": 2526,
+    "lean_paths": 2912,
+    "distinct_byte_contents": 2532,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1712
+      "working-source": 1718
     },
-    "working_named_theorem_lemma_occurrences": 49883,
-    "working_explicit_named_declaration_occurrences": 76302,
+    "working_named_theorem_lemma_occurrences": 50065,
+    "working_explicit_named_declaration_occurrences": 76602,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 593,
-      "becoming-periphery": 448,
+      "becoming-periphery": 453,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 175,
+      "core": 176,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -24975,6 +24975,78 @@
       "direct_documentation_links_from": [
         "theories/becoming/daoli/BREAKAGE-ATLAS.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/HeadlineContracts.lean",
+      "sha256": "176119874e0e4a6591d96593a5e9854d560b6b4e5c40471e53398b4283f489c2",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md",
+        "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean",
+      "sha256": "f1184fd471fdcb0d3e7c3aca5d8c70fcf09f8d6f90c6bda4a74ad96338cc2007",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md",
+        "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean",
+      "sha256": "d43a3f08060df3738afed44aac98a0768575aca83cf3148e5f7e59dc3aae7907",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md",
+        "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean",
+      "sha256": "1d1362e1315e5cc5c46e442d910bb07919e4aa88f03a90f98a4c6ab718ee15fa",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md",
+        "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean",
+      "sha256": "9e489a539925ce199ce6eee0eee5c1cfb2bdf7b73e27783201818209bf3faf85",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md",
+        "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/RandomizedSeparation.lean",
+      "sha256": "1332713dc0bb78dc0b1df3c109ea2edcdc77664db4916906969983a7fc67cd50",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md",
+        "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -87790,6 +87862,115 @@
       },
       "print_axioms_commands": 0
     },
+    "1332713dc0bb78dc0b1df3c109ea2edcdc77664db4916906969983a7fc67cd50": {
+      "byte_size": 16577,
+      "line_count": 304,
+      "imports": [
+        "QuantumShallowAdvantage.ClassicalLightCone",
+        "QuantumShallowAdvantage.QNC0GridProtocol",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "RandomizedGridCircuit",
+          "qualified_name_hint": "QuantumShallowAdvantage.RandomizedGridCircuit",
+          "line": 41
+        },
+        {
+          "kind": "def",
+          "name": "detAvgWinProb",
+          "qualified_name_hint": "QuantumShallowAdvantage.detAvgWinProb",
+          "line": 49
+        },
+        {
+          "kind": "def",
+          "name": "avgClassicalWinProb",
+          "qualified_name_hint": "QuantumShallowAdvantage.avgClassicalWinProb",
+          "line": 53
+        },
+        {
+          "kind": "theorem",
+          "name": "validSpecs_real_formula",
+          "qualified_name_hint": "QuantumShallowAdvantage.validSpecs_real_formula",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "validSpecs_pos",
+          "qualified_name_hint": "QuantumShallowAdvantage.validSpecs_pos",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk_deterministic_avg_win_le",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgk_deterministic_avg_win_le",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk_randomized_nc0_upper_bound",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgk_randomized_nc0_upper_bound",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "cubic_grid_denom_ge",
+          "qualified_name_hint": "QuantumShallowAdvantage.cubic_grid_denom_ge",
+          "line": 156
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk_error_term_le_inv_L",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgk_error_term_le_inv_L",
+          "line": 182
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk_randomized_linear_tail_bound",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgk_randomized_linear_tail_bound",
+          "line": 208
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk_asymptotic_three_quarters_limit",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgk_asymptotic_three_quarters_limit",
+          "line": 219
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk_unconditional_qnc0_vs_nc0_separation",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgk_unconditional_qnc0_vs_nc0_separation",
+          "line": 243
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk_classical_fanin_exponential_bound",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgk_classical_fanin_exponential_bound",
+          "line": 273
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk_classical_depth_log_lower_bound",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgk_classical_depth_log_lower_bound",
+          "line": 288
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "structure": 1,
+        "theorem": 11
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "1343917c1c201cade03bc91b16e8a975b54f2d0af455fc1867363e94311a5b58": {
       "byte_size": 22979,
       "line_count": 475,
@@ -101535,6 +101716,23 @@
         "unsafe": []
       },
       "print_axioms_commands": 228
+    },
+    "176119874e0e4a6591d96593a5e9854d560b6b4e5c40471e53398b4283f489c2": {
+      "byte_size": 11130,
+      "line_count": 230,
+      "imports": [
+        "QuantumShallowAdvantage"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "1797bbcf038ebbd64946ac92d4e74d38c33e5c7f25426a669f4e2074a07fa3d8": {
       "byte_size": 54260,
@@ -118174,6 +118372,378 @@
       "declaration_counts": {
         "def": 20,
         "theorem": 43
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "1d1362e1315e5cc5c46e442d910bb07919e4aa88f03a90f98a4c6ab718ee15fa": {
+      "byte_size": 70597,
+      "line_count": 1174,
+      "imports": [
+        "QuantumShallowAdvantage.ClassicalLightCone",
+        "QuantumOperatorLayer.BellBlindness",
+        "QuantumMultiBody.MultiQubitPauli",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "finOfBool",
+          "qualified_name_hint": "QuantumShallowAdvantage.finOfBool",
+          "line": 43
+        },
+        {
+          "kind": "def",
+          "name": "boolOfFin",
+          "qualified_name_hint": "QuantumShallowAdvantage.boolOfFin",
+          "line": 48
+        },
+        {
+          "kind": "theorem",
+          "name": "boolOfFin_finOfBool",
+          "qualified_name_hint": "QuantumShallowAdvantage.boolOfFin_finOfBool",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "finOfBool_boolOfFin",
+          "qualified_name_hint": "QuantumShallowAdvantage.finOfBool_boolOfFin",
+          "line": 55
+        },
+        {
+          "kind": "def",
+          "name": "signC",
+          "qualified_name_hint": "QuantumShallowAdvantage.signC",
+          "line": 59
+        },
+        {
+          "kind": "def",
+          "name": "negIC",
+          "qualified_name_hint": "QuantumShallowAdvantage.negIC",
+          "line": 63
+        },
+        {
+          "kind": "theorem",
+          "name": "signC_xor",
+          "qualified_name_hint": "QuantumShallowAdvantage.signC_xor",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "negIC_normSq",
+          "qualified_name_hint": "QuantumShallowAdvantage.negIC_normSq",
+          "line": 69
+        },
+        {
+          "kind": "theorem",
+          "name": "signC_normSq",
+          "qualified_name_hint": "QuantumShallowAdvantage.signC_normSq",
+          "line": 72
+        },
+        {
+          "kind": "def",
+          "name": "invSqrt2R",
+          "qualified_name_hint": "QuantumShallowAdvantage.invSqrt2R",
+          "line": 76
+        },
+        {
+          "kind": "def",
+          "name": "invSqrt2",
+          "qualified_name_hint": "QuantumShallowAdvantage.invSqrt2",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "invSqrt2_sq",
+          "qualified_name_hint": "QuantumShallowAdvantage.invSqrt2_sq",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "invSqrt2_conj",
+          "qualified_name_hint": "QuantumShallowAdvantage.invSqrt2_conj",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "invSqrt2_star",
+          "qualified_name_hint": "QuantumShallowAdvantage.invSqrt2_star",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "normSq_invSqrt2",
+          "qualified_name_hint": "QuantumShallowAdvantage.normSq_invSqrt2",
+          "line": 94
+        },
+        {
+          "kind": "def",
+          "name": "hadamardMat",
+          "qualified_name_hint": "QuantumShallowAdvantage.hadamardMat",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "hadamardMat_unitary",
+          "qualified_name_hint": "QuantumShallowAdvantage.hadamardMat_unitary",
+          "line": 103
+        },
+        {
+          "kind": "def",
+          "name": "sDagMat",
+          "qualified_name_hint": "QuantumShallowAdvantage.sDagMat",
+          "line": 118
+        },
+        {
+          "kind": "theorem",
+          "name": "sDagMat_unitary",
+          "qualified_name_hint": "QuantumShallowAdvantage.sDagMat_unitary",
+          "line": 121
+        },
+        {
+          "kind": "def",
+          "name": "cnotMat",
+          "qualified_name_hint": "QuantumShallowAdvantage.cnotMat",
+          "line": 127
+        },
+        {
+          "kind": "theorem",
+          "name": "cnotMat_unitary",
+          "qualified_name_hint": "QuantumShallowAdvantage.cnotMat_unitary",
+          "line": 131
+        },
+        {
+          "kind": "def",
+          "name": "endpointMeasOp",
+          "qualified_name_hint": "QuantumShallowAdvantage.endpointMeasOp",
+          "line": 145
+        },
+        {
+          "kind": "theorem",
+          "name": "endpointMeasOp_unitary",
+          "qualified_name_hint": "QuantumShallowAdvantage.endpointMeasOp_unitary",
+          "line": 148
+        },
+        {
+          "kind": "def",
+          "name": "pauliFrameMat",
+          "qualified_name_hint": "QuantumShallowAdvantage.pauliFrameMat",
+          "line": 170
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliFrameMat_unitary",
+          "qualified_name_hint": "QuantumShallowAdvantage.pauliFrameMat_unitary",
+          "line": 177
+        },
+        {
+          "kind": "theorem",
+          "name": "endpointMeasOp_apply",
+          "qualified_name_hint": "QuantumShallowAdvantage.endpointMeasOp_apply",
+          "line": 202
+        },
+        {
+          "kind": "def",
+          "name": "bellPhiPlusVec",
+          "qualified_name_hint": "QuantumShallowAdvantage.bellPhiPlusVec",
+          "line": 212
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPhiPlusVec_outer_eq_bellPhiPlusMat",
+          "qualified_name_hint": "QuantumShallowAdvantage.bellPhiPlusVec_outer_eq_bellPhiPlusMat",
+          "line": 216
+        },
+        {
+          "kind": "def",
+          "name": "ghzVec",
+          "qualified_name_hint": "QuantumShallowAdvantage.ghzVec",
+          "line": 224
+        },
+        {
+          "kind": "def",
+          "name": "ghzDensityMat",
+          "qualified_name_hint": "QuantumShallowAdvantage.ghzDensityMat",
+          "line": 228
+        },
+        {
+          "kind": "def",
+          "name": "ghzDensity",
+          "qualified_name_hint": "QuantumShallowAdvantage.ghzDensity",
+          "line": 233
+        },
+        {
+          "kind": "theorem",
+          "name": "ghzDensity_single_marginal_maximally_mixed",
+          "qualified_name_hint": "QuantumShallowAdvantage.ghzDensity_single_marginal_maximally_mixed",
+          "line": 274
+        },
+        {
+          "kind": "theorem",
+          "name": "ghz_prepared_in_depth_three",
+          "qualified_name_hint": "QuantumShallowAdvantage.ghz_prepared_in_depth_three",
+          "line": 283
+        },
+        {
+          "kind": "def",
+          "name": "pauliFramedGHZVec",
+          "qualified_name_hint": "QuantumShallowAdvantage.pauliFramedGHZVec",
+          "line": 295
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliFrameMat_zero_one",
+          "qualified_name_hint": "QuantumShallowAdvantage.pauliFrameMat_zero_one",
+          "line": 304
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliFramedGHZVec_apply",
+          "qualified_name_hint": "QuantumShallowAdvantage.pauliFramedGHZVec_apply",
+          "line": 310
+        },
+        {
+          "kind": "def",
+          "name": "ghzOutcomeAmp",
+          "qualified_name_hint": "QuantumShallowAdvantage.ghzOutcomeAmp",
+          "line": 351
+        },
+        {
+          "kind": "theorem",
+          "name": "negIC_not_ratio",
+          "qualified_name_hint": "QuantumShallowAdvantage.negIC_not_ratio",
+          "line": 358
+        },
+        {
+          "kind": "theorem",
+          "name": "signC_and_not",
+          "qualified_name_hint": "QuantumShallowAdvantage.signC_and_not",
+          "line": 363
+        },
+        {
+          "kind": "theorem",
+          "name": "negIC_promise_prod",
+          "qualified_name_hint": "QuantumShallowAdvantage.negIC_promise_prod",
+          "line": 367
+        },
+        {
+          "kind": "theorem",
+          "name": "ghzOutcomeAmp_closed_form",
+          "qualified_name_hint": "QuantumShallowAdvantage.ghzOutcomeAmp_closed_form",
+          "line": 376
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliFramed_ghz_born_prob_win_one",
+          "qualified_name_hint": "QuantumShallowAdvantage.pauliFramed_ghz_born_prob_win_one",
+          "line": 543
+        },
+        {
+          "kind": "def",
+          "name": "framedBellRightVec",
+          "qualified_name_hint": "QuantumShallowAdvantage.framedBellRightVec",
+          "line": 596
+        },
+        {
+          "kind": "def",
+          "name": "framedBellLeftVec",
+          "qualified_name_hint": "QuantumShallowAdvantage.framedBellLeftVec",
+          "line": 600
+        },
+        {
+          "kind": "def",
+          "name": "bellSwapPostVec",
+          "qualified_name_hint": "QuantumShallowAdvantage.bellSwapPostVec",
+          "line": 606
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliFrameMat_apply",
+          "qualified_name_hint": "QuantumShallowAdvantage.pauliFrameMat_apply",
+          "line": 615
+        },
+        {
+          "kind": "theorem",
+          "name": "framedBellRightVec_apply",
+          "qualified_name_hint": "QuantumShallowAdvantage.framedBellRightVec_apply",
+          "line": 621
+        },
+        {
+          "kind": "theorem",
+          "name": "framedBellLeftVec_apply",
+          "qualified_name_hint": "QuantumShallowAdvantage.framedBellLeftVec_apply",
+          "line": 632
+        },
+        {
+          "kind": "theorem",
+          "name": "bellSwapPostVec_apply",
+          "qualified_name_hint": "QuantumShallowAdvantage.bellSwapPostVec_apply",
+          "line": 643
+        },
+        {
+          "kind": "theorem",
+          "name": "bell_swap_four_qubit_exact",
+          "qualified_name_hint": "QuantumShallowAdvantage.bell_swap_four_qubit_exact",
+          "line": 750
+        },
+        {
+          "kind": "def",
+          "name": "hubGHZFusionPostVec",
+          "qualified_name_hint": "QuantumShallowAdvantage.hubGHZFusionPostVec",
+          "line": 782
+        },
+        {
+          "kind": "theorem",
+          "name": "hubGHZFusionPostVec_apply",
+          "qualified_name_hint": "QuantumShallowAdvantage.hubGHZFusionPostVec_apply",
+          "line": 793
+        },
+        {
+          "kind": "theorem",
+          "name": "hub_ghz_fusion_six_qubit_exact",
+          "qualified_name_hint": "QuantumShallowAdvantage.hub_ghz_fusion_six_qubit_exact",
+          "line": 1004
+        },
+        {
+          "kind": "theorem",
+          "name": "xorList_append",
+          "qualified_name_hint": "QuantumShallowAdvantage.xorList_append",
+          "line": 1053
+        },
+        {
+          "kind": "def",
+          "name": "swapStepVec",
+          "qualified_name_hint": "QuantumShallowAdvantage.swapStepVec",
+          "line": 1061
+        },
+        {
+          "kind": "def",
+          "name": "pathSwapState",
+          "qualified_name_hint": "QuantumShallowAdvantage.pathSwapState",
+          "line": 1070
+        },
+        {
+          "kind": "def",
+          "name": "pathSwapProb",
+          "qualified_name_hint": "QuantumShallowAdvantage.pathSwapProb",
+          "line": 1077
+        },
+        {
+          "kind": "theorem",
+          "name": "path_swapping_exact_frame",
+          "qualified_name_hint": "QuantumShallowAdvantage.path_swapping_exact_frame",
+          "line": 1079
+        }
+      ],
+      "declaration_counts": {
+        "def": 24,
+        "theorem": 34
       },
       "textual_markers": {
         "sorry": [],
@@ -489823,6 +490393,337 @@
       },
       "print_axioms_commands": 10
     },
+    "9e489a539925ce199ce6eee0eee5c1cfb2bdf7b73e27783201818209bf3faf85": {
+      "byte_size": 41604,
+      "line_count": 811,
+      "imports": [
+        "QuantumShallowAdvantage.GHZQuantumPrimitives",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "GridQubit",
+          "qualified_name_hint": "QuantumShallowAdvantage.GridQubit",
+          "line": 38
+        },
+        {
+          "kind": "def",
+          "name": "IsAdjacentGridSite",
+          "qualified_name_hint": "QuantumShallowAdvantage.IsAdjacentGridSite",
+          "line": 41
+        },
+        {
+          "kind": "def",
+          "name": "IsGridLocalEdge",
+          "qualified_name_hint": "QuantumShallowAdvantage.IsGridLocalEdge",
+          "line": 48
+        },
+        {
+          "kind": "inductive",
+          "name": "QGate",
+          "qualified_name_hint": "QuantumShallowAdvantage.QGate",
+          "line": 52
+        },
+        {
+          "kind": "def",
+          "name": "qgateSupport",
+          "qualified_name_hint": "QuantumShallowAdvantage.qgateSupport",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "GatesDisjoint",
+          "qualified_name_hint": "QuantumShallowAdvantage.GatesDisjoint",
+          "line": 65
+        },
+        {
+          "kind": "def",
+          "name": "PairwiseDisjoint",
+          "qualified_name_hint": "QuantumShallowAdvantage.PairwiseDisjoint",
+          "line": 69
+        },
+        {
+          "kind": "def",
+          "name": "GateIsGridLocal",
+          "qualified_name_hint": "QuantumShallowAdvantage.GateIsGridLocal",
+          "line": 74
+        },
+        {
+          "kind": "structure",
+          "name": "QLayer",
+          "qualified_name_hint": "QuantumShallowAdvantage.QLayer",
+          "line": 79
+        },
+        {
+          "kind": "structure",
+          "name": "GridQuantumCircuit",
+          "qualified_name_hint": "QuantumShallowAdvantage.GridQuantumCircuit",
+          "line": 85
+        },
+        {
+          "kind": "def",
+          "name": "GridQuantumCircuit.depth",
+          "qualified_name_hint": "QuantumShallowAdvantage.GridQuantumCircuit.depth",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "pairwiseDisjoint_append",
+          "qualified_name_hint": "QuantumShallowAdvantage.pairwiseDisjoint_append",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "pairwiseDisjoint_map",
+          "qualified_name_hint": "QuantumShallowAdvantage.pairwiseDisjoint_map",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_verticalBetween",
+          "qualified_name_hint": "QuantumShallowAdvantage.distinct_verticalBetween",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_horizontalBetween",
+          "qualified_name_hint": "QuantumShallowAdvantage.distinct_horizontalBetween",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_legL",
+          "qualified_name_hint": "QuantumShallowAdvantage.distinct_legL",
+          "line": 129
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_legR",
+          "qualified_name_hint": "QuantumShallowAdvantage.distinct_legR",
+          "line": 154
+        },
+        {
+          "kind": "theorem",
+          "name": "routeGridSpec_legs_distinct",
+          "qualified_name_hint": "QuantumShallowAdvantage.routeGridSpec_legs_distinct",
+          "line": 179
+        },
+        {
+          "kind": "inductive",
+          "name": "ActiveRole",
+          "qualified_name_hint": "QuantumShallowAdvantage.ActiveRole",
+          "line": 233
+        },
+        {
+          "kind": "def",
+          "name": "horizEdges",
+          "qualified_name_hint": "QuantumShallowAdvantage.horizEdges",
+          "line": 239
+        },
+        {
+          "kind": "def",
+          "name": "vertEdges",
+          "qualified_name_hint": "QuantumShallowAdvantage.vertEdges",
+          "line": 245
+        },
+        {
+          "kind": "theorem",
+          "name": "filterMap_horiz_map_eq",
+          "qualified_name_hint": "QuantumShallowAdvantage.filterMap_horiz_map_eq",
+          "line": 249
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_horizRow_fst",
+          "qualified_name_hint": "QuantumShallowAdvantage.mem_horizRow_fst",
+          "line": 266
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_horizEdges",
+          "qualified_name_hint": "QuantumShallowAdvantage.distinct_horizEdges",
+          "line": 281
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_vertEdges",
+          "qualified_name_hint": "QuantumShallowAdvantage.distinct_vertEdges",
+          "line": 289
+        },
+        {
+          "kind": "def",
+          "name": "AllGatesAtSite",
+          "qualified_name_hint": "QuantumShallowAdvantage.AllGatesAtSite",
+          "line": 313
+        },
+        {
+          "kind": "def",
+          "name": "qlayerOfSiteEntries",
+          "qualified_name_hint": "QuantumShallowAdvantage.qlayerOfSiteEntries",
+          "line": 318
+        },
+        {
+          "kind": "def",
+          "name": "bgkLayer1",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgkLayer1",
+          "line": 344
+        },
+        {
+          "kind": "def",
+          "name": "horizCNOTGate",
+          "qualified_name_hint": "QuantumShallowAdvantage.horizCNOTGate",
+          "line": 375
+        },
+        {
+          "kind": "def",
+          "name": "vertCNOTGate",
+          "qualified_name_hint": "QuantumShallowAdvantage.vertCNOTGate",
+          "line": 381
+        },
+        {
+          "kind": "def",
+          "name": "bgkLayer2",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgkLayer2",
+          "line": 388
+        },
+        {
+          "kind": "def",
+          "name": "legSwapPorts",
+          "qualified_name_hint": "QuantumShallowAdvantage.legSwapPorts",
+          "line": 450
+        },
+        {
+          "kind": "def",
+          "name": "endpointActivePort",
+          "qualified_name_hint": "QuantumShallowAdvantage.endpointActivePort",
+          "line": 467
+        },
+        {
+          "kind": "theorem",
+          "name": "routeGridSpec_hub_fst",
+          "qualified_name_hint": "QuantumShallowAdvantage.routeGridSpec_hub_fst",
+          "line": 470
+        },
+        {
+          "kind": "def",
+          "name": "activeSiteEntries",
+          "qualified_name_hint": "QuantumShallowAdvantage.activeSiteEntries",
+          "line": 484
+        },
+        {
+          "kind": "theorem",
+          "name": "activeSiteEntries_distinct",
+          "qualified_name_hint": "QuantumShallowAdvantage.activeSiteEntries_distinct",
+          "line": 500
+        },
+        {
+          "kind": "theorem",
+          "name": "one_two_unitary",
+          "qualified_name_hint": "QuantumShallowAdvantage.one_two_unitary",
+          "line": 562
+        },
+        {
+          "kind": "def",
+          "name": "layer3Gates",
+          "qualified_name_hint": "QuantumShallowAdvantage.layer3Gates",
+          "line": 567
+        },
+        {
+          "kind": "def",
+          "name": "layer4Gates",
+          "qualified_name_hint": "QuantumShallowAdvantage.layer4Gates",
+          "line": 578
+        },
+        {
+          "kind": "def",
+          "name": "layer5Gates",
+          "qualified_name_hint": "QuantumShallowAdvantage.layer5Gates",
+          "line": 586
+        },
+        {
+          "kind": "def",
+          "name": "bgkLayer3",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgkLayer3",
+          "line": 593
+        },
+        {
+          "kind": "def",
+          "name": "bgkLayer4",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgkLayer4",
+          "line": 626
+        },
+        {
+          "kind": "def",
+          "name": "bgkLayer5",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgkLayer5",
+          "line": 654
+        },
+        {
+          "kind": "def",
+          "name": "bgkGridCircuit",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgkGridCircuit",
+          "line": 674
+        },
+        {
+          "kind": "theorem",
+          "name": "bgkGridCircuit_depth_eq_five",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgkGridCircuit_depth_eq_five",
+          "line": 680
+        },
+        {
+          "kind": "theorem",
+          "name": "bgkGridCircuit_all_layers_disjoint",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgkGridCircuit_all_layers_disjoint",
+          "line": 684
+        },
+        {
+          "kind": "theorem",
+          "name": "bgkGridCircuit_grid_local",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgkGridCircuit_grid_local",
+          "line": 701
+        },
+        {
+          "kind": "def",
+          "name": "hubWinFactor",
+          "qualified_name_hint": "QuantumShallowAdvantage.hubWinFactor",
+          "line": 719
+        },
+        {
+          "kind": "theorem",
+          "name": "hubWinFactor_eq_one",
+          "qualified_name_hint": "QuantumShallowAdvantage.hubWinFactor_eq_one",
+          "line": 728
+        },
+        {
+          "kind": "def",
+          "name": "bgkGridWinProb",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgkGridWinProb",
+          "line": 751
+        },
+        {
+          "kind": "theorem",
+          "name": "bgkGridCircuit_win_prob_one",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgkGridCircuit_win_prob_one",
+          "line": 772
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 27,
+        "inductive": 2,
+        "structure": 2,
+        "theorem": 19
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "9e5ea48dd9f2dadf673f194f3e6dce2108f0bb3fb3c0cc06edf581b906fbbfb7": {
       "byte_size": 10353,
       "line_count": 182,
@@ -647015,6 +647916,980 @@
       },
       "print_axioms_commands": 0
     },
+    "d43a3f08060df3738afed44aac98a0768575aca83cf3148e5f7e59dc3aae7907": {
+      "byte_size": 133287,
+      "line_count": 2536,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "ProjectionAudit.Core"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "natBeqRefl",
+          "qualified_name_hint": "QuantumShallowAdvantage.natBeqRefl",
+          "line": 40
+        },
+        {
+          "kind": "theorem",
+          "name": "natAddMul",
+          "qualified_name_hint": "QuantumShallowAdvantage.natAddMul",
+          "line": 44
+        },
+        {
+          "kind": "theorem",
+          "name": "natMulAssoc",
+          "qualified_name_hint": "QuantumShallowAdvantage.natMulAssoc",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "natMulLeftComm",
+          "qualified_name_hint": "QuantumShallowAdvantage.natMulLeftComm",
+          "line": 63
+        },
+        {
+          "kind": "theorem",
+          "name": "natSuccSubSucc",
+          "qualified_name_hint": "QuantumShallowAdvantage.natSuccSubSucc",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "natEqSubOfAddEq",
+          "qualified_name_hint": "QuantumShallowAdvantage.natEqSubOfAddEq",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "boolAnd_left",
+          "qualified_name_hint": "QuantumShallowAdvantage.boolAnd_left",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "boolAnd_right",
+          "qualified_name_hint": "QuantumShallowAdvantage.boolAnd_right",
+          "line": 82
+        },
+        {
+          "kind": "theorem",
+          "name": "mk_pair_eq",
+          "qualified_name_hint": "QuantumShallowAdvantage.mk_pair_eq",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "mk_cons_eq",
+          "qualified_name_hint": "QuantumShallowAdvantage.mk_cons_eq",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "listLengthAppend",
+          "qualified_name_hint": "QuantumShallowAdvantage.listLengthAppend",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "listLengthMap",
+          "qualified_name_hint": "QuantumShallowAdvantage.listLengthMap",
+          "line": 99
+        },
+        {
+          "kind": "def",
+          "name": "listFilter",
+          "qualified_name_hint": "QuantumShallowAdvantage.listFilter",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "listMemAppendL",
+          "qualified_name_hint": "QuantumShallowAdvantage.listMemAppendL",
+          "line": 108
+        },
+        {
+          "kind": "theorem",
+          "name": "listMemAppendR",
+          "qualified_name_hint": "QuantumShallowAdvantage.listMemAppendR",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "listMemAppendElim",
+          "qualified_name_hint": "QuantumShallowAdvantage.listMemAppendElim",
+          "line": 116
+        },
+        {
+          "kind": "theorem",
+          "name": "listMemMapIntro",
+          "qualified_name_hint": "QuantumShallowAdvantage.listMemMapIntro",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "listMemMapElim",
+          "qualified_name_hint": "QuantumShallowAdvantage.listMemMapElim",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "listMemFilterIntro",
+          "qualified_name_hint": "QuantumShallowAdvantage.listMemFilterIntro",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "listMemFilterElim",
+          "qualified_name_hint": "QuantumShallowAdvantage.listMemFilterElim",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "listMemFlatMapIntro",
+          "qualified_name_hint": "QuantumShallowAdvantage.listMemFlatMapIntro",
+          "line": 167
+        },
+        {
+          "kind": "theorem",
+          "name": "listMemFlatMapElim",
+          "qualified_name_hint": "QuantumShallowAdvantage.listMemFlatMapElim",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "listAnyTrueIntro",
+          "qualified_name_hint": "QuantumShallowAdvantage.listAnyTrueIntro",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "listAnyTrueElim",
+          "qualified_name_hint": "QuantumShallowAdvantage.listAnyTrueElim",
+          "line": 196
+        },
+        {
+          "kind": "theorem",
+          "name": "listAllTrueIntro",
+          "qualified_name_hint": "QuantumShallowAdvantage.listAllTrueIntro",
+          "line": 206
+        },
+        {
+          "kind": "theorem",
+          "name": "listAllTrueElim",
+          "qualified_name_hint": "QuantumShallowAdvantage.listAllTrueElim",
+          "line": 214
+        },
+        {
+          "kind": "theorem",
+          "name": "listMapCongr",
+          "qualified_name_hint": "QuantumShallowAdvantage.listMapCongr",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "listFilterCongr",
+          "qualified_name_hint": "QuantumShallowAdvantage.listFilterCongr",
+          "line": 228
+        },
+        {
+          "kind": "def",
+          "name": "finList",
+          "qualified_name_hint": "QuantumShallowAdvantage.finList",
+          "line": 241
+        },
+        {
+          "kind": "theorem",
+          "name": "finList_length",
+          "qualified_name_hint": "QuantumShallowAdvantage.finList_length",
+          "line": 245
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_finList",
+          "qualified_name_hint": "QuantumShallowAdvantage.mem_finList",
+          "line": 251
+        },
+        {
+          "kind": "theorem",
+          "name": "flatMap_length_le",
+          "qualified_name_hint": "QuantumShallowAdvantage.flatMap_length_le",
+          "line": 257
+        },
+        {
+          "kind": "theorem",
+          "name": "flatMap_length_const_on",
+          "qualified_name_hint": "QuantumShallowAdvantage.flatMap_length_const_on",
+          "line": 266
+        },
+        {
+          "kind": "theorem",
+          "name": "flatMap_length_le_on",
+          "qualified_name_hint": "QuantumShallowAdvantage.flatMap_length_le_on",
+          "line": 275
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_append_of_disjoint",
+          "qualified_name_hint": "QuantumShallowAdvantage.distinct_append_of_disjoint",
+          "line": 284
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_map_of_inj",
+          "qualified_name_hint": "QuantumShallowAdvantage.distinct_map_of_inj",
+          "line": 294
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_of_map_distinct",
+          "qualified_name_hint": "QuantumShallowAdvantage.distinct_of_map_distinct",
+          "line": 303
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_flatMap_of_inj",
+          "qualified_name_hint": "QuantumShallowAdvantage.distinct_flatMap_of_inj",
+          "line": 310
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_filter",
+          "qualified_name_hint": "QuantumShallowAdvantage.distinct_filter",
+          "line": 321
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_finList",
+          "qualified_name_hint": "QuantumShallowAdvantage.distinct_finList",
+          "line": 330
+        },
+        {
+          "kind": "theorem",
+          "name": "filter_length_le",
+          "qualified_name_hint": "QuantumShallowAdvantage.filter_length_le",
+          "line": 340
+        },
+        {
+          "kind": "theorem",
+          "name": "filter_or_length_le",
+          "qualified_name_hint": "QuantumShallowAdvantage.filter_or_length_le",
+          "line": 349
+        },
+        {
+          "kind": "theorem",
+          "name": "filter_ne_single_length",
+          "qualified_name_hint": "QuantumShallowAdvantage.filter_ne_single_length",
+          "line": 380
+        },
+        {
+          "kind": "theorem",
+          "name": "filter_and_eq",
+          "qualified_name_hint": "QuantumShallowAdvantage.filter_and_eq",
+          "line": 412
+        },
+        {
+          "kind": "theorem",
+          "name": "filter_true_eq",
+          "qualified_name_hint": "QuantumShallowAdvantage.filter_true_eq",
+          "line": 429
+        },
+        {
+          "kind": "theorem",
+          "name": "filter_remove_banned_list_length",
+          "qualified_name_hint": "QuantumShallowAdvantage.filter_remove_banned_list_length",
+          "line": 433
+        },
+        {
+          "kind": "def",
+          "name": "GHZPromise",
+          "qualified_name_hint": "QuantumShallowAdvantage.GHZPromise",
+          "line": 464
+        },
+        {
+          "kind": "def",
+          "name": "ghzTarget",
+          "qualified_name_hint": "QuantumShallowAdvantage.ghzTarget",
+          "line": 468
+        },
+        {
+          "kind": "def",
+          "name": "ghzPromiseTriples",
+          "qualified_name_hint": "QuantumShallowAdvantage.ghzPromiseTriples",
+          "line": 472
+        },
+        {
+          "kind": "theorem",
+          "name": "ghzPromiseTriples_length",
+          "qualified_name_hint": "QuantumShallowAdvantage.ghzPromiseTriples_length",
+          "line": 475
+        },
+        {
+          "kind": "theorem",
+          "name": "ghzPromiseTriples_sound",
+          "qualified_name_hint": "QuantumShallowAdvantage.ghzPromiseTriples_sound",
+          "line": 477
+        },
+        {
+          "kind": "def",
+          "name": "ghzWins",
+          "qualified_name_hint": "QuantumShallowAdvantage.ghzWins",
+          "line": 493
+        },
+        {
+          "kind": "def",
+          "name": "ghzAllFourBits",
+          "qualified_name_hint": "QuantumShallowAdvantage.ghzAllFourBits",
+          "line": 497
+        },
+        {
+          "kind": "theorem",
+          "name": "ghzAllFourBits_eq_false",
+          "qualified_name_hint": "QuantumShallowAdvantage.ghzAllFourBits_eq_false",
+          "line": 503
+        },
+        {
+          "kind": "theorem",
+          "name": "listFilter_false",
+          "qualified_name_hint": "QuantumShallowAdvantage.listFilter_false",
+          "line": 507
+        },
+        {
+          "kind": "theorem",
+          "name": "listFilter_true",
+          "qualified_name_hint": "QuantumShallowAdvantage.listFilter_true",
+          "line": 512
+        },
+        {
+          "kind": "theorem",
+          "name": "filter4_len",
+          "qualified_name_hint": "QuantumShallowAdvantage.filter4_len",
+          "line": 517
+        },
+        {
+          "kind": "theorem",
+          "name": "ghz_local_strategy_win_count_le_three",
+          "qualified_name_hint": "QuantumShallowAdvantage.ghz_local_strategy_win_count_le_three",
+          "line": 555
+        },
+        {
+          "kind": "theorem",
+          "name": "ghz_local_strategy_fails_one",
+          "qualified_name_hint": "QuantumShallowAdvantage.ghz_local_strategy_fails_one",
+          "line": 566
+        },
+        {
+          "kind": "def",
+          "name": "pauliGHZWin",
+          "qualified_name_hint": "QuantumShallowAdvantage.pauliGHZWin",
+          "line": 582
+        },
+        {
+          "kind": "theorem",
+          "name": "ghz_pauli_framed_local_bound",
+          "qualified_name_hint": "QuantumShallowAdvantage.ghz_pauli_framed_local_bound",
+          "line": 592
+        },
+        {
+          "kind": "inductive",
+          "name": "BoolVec",
+          "qualified_name_hint": "QuantumShallowAdvantage.BoolVec",
+          "line": 608
+        },
+        {
+          "kind": "def",
+          "name": "BoolVec.ofFn",
+          "qualified_name_hint": "QuantumShallowAdvantage.BoolVec.ofFn",
+          "line": 612
+        },
+        {
+          "kind": "theorem",
+          "name": "BoolVec.ofFn_congr",
+          "qualified_name_hint": "QuantumShallowAdvantage.BoolVec.ofFn_congr",
+          "line": 616
+        },
+        {
+          "kind": "structure",
+          "name": "GateSpec",
+          "qualified_name_hint": "QuantumShallowAdvantage.GateSpec",
+          "line": 628
+        },
+        {
+          "kind": "inductive",
+          "name": "ClassicalCircuit",
+          "qualified_name_hint": "QuantumShallowAdvantage.ClassicalCircuit",
+          "line": 633
+        },
+        {
+          "kind": "def",
+          "name": "ClassicalCircuit.eval",
+          "qualified_name_hint": "QuantumShallowAdvantage.ClassicalCircuit.eval",
+          "line": 639
+        },
+        {
+          "kind": "def",
+          "name": "ClassicalCircuit.lightCone",
+          "qualified_name_hint": "QuantumShallowAdvantage.ClassicalCircuit.lightCone",
+          "line": 647
+        },
+        {
+          "kind": "theorem",
+          "name": "lightCone_length_le",
+          "qualified_name_hint": "QuantumShallowAdvantage.lightCone_length_le",
+          "line": 655
+        },
+        {
+          "kind": "theorem",
+          "name": "eval_eq_of_agree_on_lightCone",
+          "qualified_name_hint": "QuantumShallowAdvantage.eval_eq_of_agree_on_lightCone",
+          "line": 671
+        },
+        {
+          "kind": "theorem",
+          "name": "eval_closed_under_lightCone",
+          "qualified_name_hint": "QuantumShallowAdvantage.eval_closed_under_lightCone",
+          "line": 689
+        },
+        {
+          "kind": "abbrev",
+          "name": "GridSite",
+          "qualified_name_hint": "QuantumShallowAdvantage.GridSite",
+          "line": 718
+        },
+        {
+          "kind": "inductive",
+          "name": "Port",
+          "qualified_name_hint": "QuantumShallowAdvantage.Port",
+          "line": 721
+        },
+        {
+          "kind": "def",
+          "name": "portBeq",
+          "qualified_name_hint": "QuantumShallowAdvantage.portBeq",
+          "line": 728
+        },
+        {
+          "kind": "theorem",
+          "name": "portBeq_eq_true_iff",
+          "qualified_name_hint": "QuantumShallowAdvantage.portBeq_eq_true_iff",
+          "line": 735
+        },
+        {
+          "kind": "def",
+          "name": "Port.opposite",
+          "qualified_name_hint": "QuantumShallowAdvantage.Port.opposite",
+          "line": 739
+        },
+        {
+          "kind": "theorem",
+          "name": "Port.opposite_involutive",
+          "qualified_name_hint": "QuantumShallowAdvantage.Port.opposite_involutive",
+          "line": 745
+        },
+        {
+          "kind": "structure",
+          "name": "ValidGridSpec",
+          "qualified_name_hint": "QuantumShallowAdvantage.ValidGridSpec",
+          "line": 750
+        },
+        {
+          "kind": "def",
+          "name": "finBeq",
+          "qualified_name_hint": "QuantumShallowAdvantage.finBeq",
+          "line": 766
+        },
+        {
+          "kind": "theorem",
+          "name": "finBeq_eq_true_iff",
+          "qualified_name_hint": "QuantumShallowAdvantage.finBeq_eq_true_iff",
+          "line": 769
+        },
+        {
+          "kind": "theorem",
+          "name": "finBeq_false_iff",
+          "qualified_name_hint": "QuantumShallowAdvantage.finBeq_false_iff",
+          "line": 773
+        },
+        {
+          "kind": "def",
+          "name": "siteBeq",
+          "qualified_name_hint": "QuantumShallowAdvantage.siteBeq",
+          "line": 781
+        },
+        {
+          "kind": "theorem",
+          "name": "siteBeq_eq_true_iff",
+          "qualified_name_hint": "QuantumShallowAdvantage.siteBeq_eq_true_iff",
+          "line": 784
+        },
+        {
+          "kind": "theorem",
+          "name": "siteBeq_false_iff",
+          "qualified_name_hint": "QuantumShallowAdvantage.siteBeq_false_iff",
+          "line": 798
+        },
+        {
+          "kind": "def",
+          "name": "strictBetweenBool",
+          "qualified_name_hint": "QuantumShallowAdvantage.strictBetweenBool",
+          "line": 806
+        },
+        {
+          "kind": "theorem",
+          "name": "strictBetweenBool_true_iff",
+          "qualified_name_hint": "QuantumShallowAdvantage.strictBetweenBool_true_iff",
+          "line": 809
+        },
+        {
+          "kind": "def",
+          "name": "verticalBetween",
+          "qualified_name_hint": "QuantumShallowAdvantage.verticalBetween",
+          "line": 833
+        },
+        {
+          "kind": "def",
+          "name": "horizontalBetween",
+          "qualified_name_hint": "QuantumShallowAdvantage.horizontalBetween",
+          "line": 837
+        },
+        {
+          "kind": "def",
+          "name": "cornerSite",
+          "qualified_name_hint": "QuantumShallowAdvantage.cornerSite",
+          "line": 841
+        },
+        {
+          "kind": "inductive",
+          "name": "PlayerSlot",
+          "qualified_name_hint": "QuantumShallowAdvantage.PlayerSlot",
+          "line": 844
+        },
+        {
+          "kind": "def",
+          "name": "slotBeq",
+          "qualified_name_hint": "QuantumShallowAdvantage.slotBeq",
+          "line": 847
+        },
+        {
+          "kind": "def",
+          "name": "sortByColumn",
+          "qualified_name_hint": "QuantumShallowAdvantage.sortByColumn",
+          "line": 854
+        },
+        {
+          "kind": "theorem",
+          "name": "sortByColumn_ordered",
+          "qualified_name_hint": "QuantumShallowAdvantage.sortByColumn_ordered",
+          "line": 865
+        },
+        {
+          "kind": "structure",
+          "name": "RoutedGrid",
+          "qualified_name_hint": "QuantumShallowAdvantage.RoutedGrid",
+          "line": 898
+        },
+        {
+          "kind": "def",
+          "name": "routeFromOrdered",
+          "qualified_name_hint": "QuantumShallowAdvantage.routeFromOrdered",
+          "line": 908
+        },
+        {
+          "kind": "def",
+          "name": "routeGridSpec",
+          "qualified_name_hint": "QuantumShallowAdvantage.routeGridSpec",
+          "line": 920
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_verticalBetween",
+          "qualified_name_hint": "QuantumShallowAdvantage.mem_verticalBetween",
+          "line": 942
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_horizontalBetween",
+          "qualified_name_hint": "QuantumShallowAdvantage.mem_horizontalBetween",
+          "line": 957
+        },
+        {
+          "kind": "theorem",
+          "name": "routeGridSpec_hub_ports_distinct",
+          "qualified_name_hint": "QuantumShallowAdvantage.routeGridSpec_hub_ports_distinct",
+          "line": 963
+        },
+        {
+          "kind": "theorem",
+          "name": "iteTrue",
+          "qualified_name_hint": "QuantumShallowAdvantage.iteTrue",
+          "line": 986
+        },
+        {
+          "kind": "theorem",
+          "name": "iteFalse",
+          "qualified_name_hint": "QuantumShallowAdvantage.iteFalse",
+          "line": 992
+        },
+        {
+          "kind": "theorem",
+          "name": "natNotLeOfGt",
+          "qualified_name_hint": "QuantumShallowAdvantage.natNotLeOfGt",
+          "line": 998
+        },
+        {
+          "kind": "theorem",
+          "name": "natMulAssoc1",
+          "qualified_name_hint": "QuantumShallowAdvantage.natMulAssoc1",
+          "line": 1001
+        },
+        {
+          "kind": "theorem",
+          "name": "routeGridSpec_leg_geom",
+          "qualified_name_hint": "QuantumShallowAdvantage.routeGridSpec_leg_geom",
+          "line": 1006
+        },
+        {
+          "kind": "theorem",
+          "name": "routeGridSpec_paths_disjoint",
+          "qualified_name_hint": "QuantumShallowAdvantage.routeGridSpec_paths_disjoint",
+          "line": 1193
+        },
+        {
+          "kind": "abbrev",
+          "name": "siteInBits",
+          "qualified_name_hint": "QuantumShallowAdvantage.siteInBits",
+          "line": 1322
+        },
+        {
+          "kind": "def",
+          "name": "encodeGridInput",
+          "qualified_name_hint": "QuantumShallowAdvantage.encodeGridInput",
+          "line": 1326
+        },
+        {
+          "kind": "theorem",
+          "name": "encodeGridInput_agree_outside_endpoints",
+          "qualified_name_hint": "QuantumShallowAdvantage.encodeGridInput_agree_outside_endpoints",
+          "line": 1340
+        },
+        {
+          "kind": "theorem",
+          "name": "encodeGridInput_at_p₁",
+          "qualified_name_hint": "QuantumShallowAdvantage.encodeGridInput_at_p₁",
+          "line": 1358
+        },
+        {
+          "kind": "theorem",
+          "name": "encodeGridInput_at_p₂",
+          "qualified_name_hint": "QuantumShallowAdvantage.encodeGridInput_at_p₂",
+          "line": 1376
+        },
+        {
+          "kind": "theorem",
+          "name": "encodeGridInput_at_p₃",
+          "qualified_name_hint": "QuantumShallowAdvantage.encodeGridInput_at_p₃",
+          "line": 1394
+        },
+        {
+          "kind": "def",
+          "name": "xorList",
+          "qualified_name_hint": "QuantumShallowAdvantage.xorList",
+          "line": 1413
+        },
+        {
+          "kind": "def",
+          "name": "BGKRelation",
+          "qualified_name_hint": "QuantumShallowAdvantage.BGKRelation",
+          "line": 1420
+        },
+        {
+          "kind": "abbrev",
+          "name": "GridCircuit",
+          "qualified_name_hint": "QuantumShallowAdvantage.GridCircuit",
+          "line": 1439
+        },
+        {
+          "kind": "def",
+          "name": "evalGrid",
+          "qualified_name_hint": "QuantumShallowAdvantage.evalGrid",
+          "line": 1442
+        },
+        {
+          "kind": "def",
+          "name": "siteBackwardCone",
+          "qualified_name_hint": "QuantumShallowAdvantage.siteBackwardCone",
+          "line": 1448
+        },
+        {
+          "kind": "theorem",
+          "name": "siteBackwardCone_length_le",
+          "qualified_name_hint": "QuantumShallowAdvantage.siteBackwardCone_length_le",
+          "line": 1451
+        },
+        {
+          "kind": "theorem",
+          "name": "evalGrid_eq_of_agree_on_cone",
+          "qualified_name_hint": "QuantumShallowAdvantage.evalGrid_eq_of_agree_on_cone",
+          "line": 1463
+        },
+        {
+          "kind": "def",
+          "name": "IsIsolated",
+          "qualified_name_hint": "QuantumShallowAdvantage.IsIsolated",
+          "line": 1481
+        },
+        {
+          "kind": "theorem",
+          "name": "isolated_site_depends_only_on_player",
+          "qualified_name_hint": "QuantumShallowAdvantage.isolated_site_depends_only_on_player",
+          "line": 1493
+        },
+        {
+          "kind": "theorem",
+          "name": "isolated_site_depends_only_on_p₂",
+          "qualified_name_hint": "QuantumShallowAdvantage.isolated_site_depends_only_on_p₂",
+          "line": 1511
+        },
+        {
+          "kind": "theorem",
+          "name": "isolated_site_depends_only_on_p₃",
+          "qualified_name_hint": "QuantumShallowAdvantage.isolated_site_depends_only_on_p₃",
+          "line": 1529
+        },
+        {
+          "kind": "theorem",
+          "name": "isolated_site_constant",
+          "qualified_name_hint": "QuantumShallowAdvantage.isolated_site_constant",
+          "line": 1547
+        },
+        {
+          "kind": "theorem",
+          "name": "isolated_spec_wins_at_most_three",
+          "qualified_name_hint": "QuantumShallowAdvantage.isolated_spec_wins_at_most_three",
+          "line": 1564
+        },
+        {
+          "kind": "abbrev",
+          "name": "Tuple7",
+          "qualified_name_hint": "QuantumShallowAdvantage.Tuple7",
+          "line": 1708
+        },
+        {
+          "kind": "def",
+          "name": "specToTuple7",
+          "qualified_name_hint": "QuantumShallowAdvantage.specToTuple7",
+          "line": 1710
+        },
+        {
+          "kind": "theorem",
+          "name": "specToTuple7_inj",
+          "qualified_name_hint": "QuantumShallowAdvantage.specToTuple7_inj",
+          "line": 1713
+        },
+        {
+          "kind": "def",
+          "name": "allValidTuples",
+          "qualified_name_hint": "QuantumShallowAdvantage.allValidTuples",
+          "line": 1736
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_allValidTuples_of_spec",
+          "qualified_name_hint": "QuantumShallowAdvantage.mem_allValidTuples_of_spec",
+          "line": 1746
+        },
+        {
+          "kind": "def",
+          "name": "guardFalse",
+          "qualified_name_hint": "QuantumShallowAdvantage.guardFalse",
+          "line": 1799
+        },
+        {
+          "kind": "theorem",
+          "name": "guardFalse_eq",
+          "qualified_name_hint": "QuantumShallowAdvantage.guardFalse_eq",
+          "line": 1804
+        },
+        {
+          "kind": "def",
+          "name": "tupleToValidSpec?",
+          "qualified_name_hint": "QuantumShallowAdvantage.tupleToValidSpec?",
+          "line": 1810
+        },
+        {
+          "kind": "def",
+          "name": "allValidSpecs",
+          "qualified_name_hint": "QuantumShallowAdvantage.allValidSpecs",
+          "line": 1833
+        },
+        {
+          "kind": "theorem",
+          "name": "allValidTuples_valid",
+          "qualified_name_hint": "QuantumShallowAdvantage.allValidTuples_valid",
+          "line": 1836
+        },
+        {
+          "kind": "theorem",
+          "name": "filterMap_map_all_some",
+          "qualified_name_hint": "QuantumShallowAdvantage.filterMap_map_all_some",
+          "line": 1873
+        },
+        {
+          "kind": "theorem",
+          "name": "allValidSpecs_map_specToTuple7",
+          "qualified_name_hint": "QuantumShallowAdvantage.allValidSpecs_map_specToTuple7",
+          "line": 1885
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_allValidSpecs",
+          "qualified_name_hint": "QuantumShallowAdvantage.mem_allValidSpecs",
+          "line": 1890
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_allValidTuples",
+          "qualified_name_hint": "QuantumShallowAdvantage.distinct_allValidTuples",
+          "line": 1896
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_allValidSpecs",
+          "qualified_name_hint": "QuantumShallowAdvantage.distinct_allValidSpecs",
+          "line": 1957
+        },
+        {
+          "kind": "theorem",
+          "name": "allValidSpecs_length",
+          "qualified_name_hint": "QuantumShallowAdvantage.allValidSpecs_length",
+          "line": 1963
+        },
+        {
+          "kind": "def",
+          "name": "badColCond",
+          "qualified_name_hint": "QuantumShallowAdvantage.badColCond",
+          "line": 2071
+        },
+        {
+          "kind": "def",
+          "name": "badHubCond",
+          "qualified_name_hint": "QuantumShallowAdvantage.badHubCond",
+          "line": 2075
+        },
+        {
+          "kind": "def",
+          "name": "isIsolatedBool",
+          "qualified_name_hint": "QuantumShallowAdvantage.isIsolatedBool",
+          "line": 2079
+        },
+        {
+          "kind": "theorem",
+          "name": "badColCond_false_iff",
+          "qualified_name_hint": "QuantumShallowAdvantage.badColCond_false_iff",
+          "line": 2090
+        },
+        {
+          "kind": "theorem",
+          "name": "badHubCond_false_iff",
+          "qualified_name_hint": "QuantumShallowAdvantage.badHubCond_false_iff",
+          "line": 2109
+        },
+        {
+          "kind": "theorem",
+          "name": "isIsolatedBool_eq_true_iff",
+          "qualified_name_hint": "QuantumShallowAdvantage.isIsolatedBool_eq_true_iff",
+          "line": 2128
+        },
+        {
+          "kind": "def",
+          "name": "collisionCandidates",
+          "qualified_name_hint": "QuantumShallowAdvantage.collisionCandidates",
+          "line": 2165
+        },
+        {
+          "kind": "theorem",
+          "name": "collisionCandidates_length_le",
+          "qualified_name_hint": "QuantumShallowAdvantage.collisionCandidates_length_le",
+          "line": 2178
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_collisionCandidates",
+          "qualified_name_hint": "QuantumShallowAdvantage.mem_collisionCandidates",
+          "line": 2241
+        },
+        {
+          "kind": "theorem",
+          "name": "badCol_filter_length_le",
+          "qualified_name_hint": "QuantumShallowAdvantage.badCol_filter_length_le",
+          "line": 2257
+        },
+        {
+          "kind": "theorem",
+          "name": "badHub_filter_length_le",
+          "qualified_name_hint": "QuantumShallowAdvantage.badHub_filter_length_le",
+          "line": 2289
+        },
+        {
+          "kind": "theorem",
+          "name": "nonIsolated_specs_count_le",
+          "qualified_name_hint": "QuantumShallowAdvantage.nonIsolated_specs_count_le",
+          "line": 2319
+        },
+        {
+          "kind": "def",
+          "name": "winCountSpec",
+          "qualified_name_hint": "QuantumShallowAdvantage.winCountSpec",
+          "line": 2408
+        },
+        {
+          "kind": "def",
+          "name": "totalWinCount",
+          "qualified_name_hint": "QuantumShallowAdvantage.totalWinCount",
+          "line": 2414
+        },
+        {
+          "kind": "theorem",
+          "name": "totalWinCount_le_sum",
+          "qualified_name_hint": "QuantumShallowAdvantage.totalWinCount_le_sum",
+          "line": 2417
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk_classical_win_count_le",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgk_classical_win_count_le",
+          "line": 2459
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_failing_of_sum_lt",
+          "qualified_name_hint": "QuantumShallowAdvantage.exists_failing_of_sum_lt",
+          "line": 2465
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk_deterministic_nc0_impossibility",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgk_deterministic_nc0_impossibility",
+          "line": 2518
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 4,
+        "def": 40,
+        "inductive": 4,
+        "structure": 3,
+        "theorem": 107
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "d43d8187d34bf1061c6cebbfc9e0bdfe55d7e65dad240d6583e65bcd297da1cd": {
       "byte_size": 31173,
       "line_count": 650,
@@ -739809,6 +741684,147 @@
         "unsafe": []
       },
       "print_axioms_commands": 11
+    },
+    "f1184fd471fdcb0d3e7c3aca5d8c70fcf09f8d6f90c6bda4a74ad96338cc2007": {
+      "byte_size": 10586,
+      "line_count": 188,
+      "imports": [
+        "QuantumShallowAdvantage.ClassicalLightCone",
+        "QuantumShallowAdvantage.GHZQuantumPrimitives",
+        "QuantumShallowAdvantage.QNC0GridProtocol",
+        "QuantumShallowAdvantage.RandomizedSeparation",
+        "Becoming.FinitePrefixFirewall",
+        "OperationalSpace.Base"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "bgk_headline_separation",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgk_headline_separation",
+          "line": 48
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk_ghz_marginal_blindness",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgk_ghz_marginal_blindness",
+          "line": 72
+        },
+        {
+          "kind": "def",
+          "name": "prefixTrace",
+          "qualified_name_hint": "QuantumShallowAdvantage.prefixTrace",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "AlwaysFidelitous",
+          "qualified_name_hint": "QuantumShallowAdvantage.AlwaysFidelitous",
+          "line": 83
+        },
+        {
+          "kind": "def",
+          "name": "idealHardware",
+          "qualified_name_hint": "QuantumShallowAdvantage.idealHardware",
+          "line": 87
+        },
+        {
+          "kind": "def",
+          "name": "collapseAfterHardware",
+          "qualified_name_hint": "QuantumShallowAdvantage.collapseAfterHardware",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "ideal_collapse_prefix_agree",
+          "qualified_name_hint": "QuantumShallowAdvantage.ideal_collapse_prefix_agree",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "idealHardware_alwaysFidelitous",
+          "qualified_name_hint": "QuantumShallowAdvantage.idealHardware_alwaysFidelitous",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "collapseAfterHardware_fails",
+          "qualified_name_hint": "QuantumShallowAdvantage.collapseAfterHardware_fails",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk_finite_grid_prefix_wall",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgk_finite_grid_prefix_wall",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk_sound_monitor_passes_hardware_collapse",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgk_sound_monitor_passes_hardware_collapse",
+          "line": 126
+        },
+        {
+          "kind": "structure",
+          "name": "BGKSystem",
+          "qualified_name_hint": "QuantumShallowAdvantage.BGKSystem",
+          "line": 135
+        },
+        {
+          "kind": "def",
+          "name": "BGKLaw",
+          "qualified_name_hint": "QuantumShallowAdvantage.BGKLaw",
+          "line": 140
+        },
+        {
+          "kind": "def",
+          "name": "bgkWitnessSystem",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgkWitnessSystem",
+          "line": 145
+        },
+        {
+          "kind": "theorem",
+          "name": "bgkWitnessSystem_holds",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgkWitnessSystem_holds",
+          "line": 147
+        },
+        {
+          "kind": "def",
+          "name": "bgkEvaluativeWitness",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgkEvaluativeWitness",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk_evaluative_non_entails",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgk_evaluative_non_entails",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk_cannot_entail_target",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgk_cannot_entail_target",
+          "line": 171
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk_separation_cannot_entail_p_ne_bqp",
+          "qualified_name_hint": "QuantumShallowAdvantage.bgk_separation_cannot_entail_p_ne_bqp",
+          "line": 182
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "structure": 1,
+        "theorem": 11
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "f1305abe3b8cf360b2ca0f05fb022f29d925838c3e8f77004a5ff8d9bac0fa57": {
       "byte_size": 18493,

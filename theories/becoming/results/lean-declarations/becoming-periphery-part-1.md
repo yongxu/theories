@@ -4508,5 +4508,92 @@ Definitions and types:
 
 </details>
 
+<a id="module-2a8248ef137c"></a>
+
+<details>
+<summary>RenewalBridge.lean — 9 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/RenewalBridge.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/RenewalBridge.lean`
+
+Imports: `Becoming.KeepableStep`, `RenewalConfigurations`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.Viability.RenewalBridge.runHistory_historyRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/RenewalBridge.lean#L56) | 56 |
+| [Becoming.Viability.RenewalBridge.historyRun_runHistory](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/RenewalBridge.lean#L60) | 60 |
+| [Becoming.Viability.RenewalBridge.renewable_iff_keepable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/RenewalBridge.lean#L70) | 70 |
+| [Becoming.Viability.RenewalBridge.renewable_iff_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/RenewalBridge.lean#L83) | 83 |
+| [Becoming.Viability.RenewalBridge.renewability_not_generated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/RenewalBridge.lean#L102) | 102 |
+| [Becoming.Viability.RenewalBridge.renewable_iff_step_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/RenewalBridge.lean#L115) | 115 |
+| [Becoming.Viability.RenewalBridge.renewability_not_generated_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/RenewalBridge.lean#L122) | 122 |
+
+Definitions and types:
+
+- `def` [Becoming.Viability.RenewalBridge.historyRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/RenewalBridge.lean#L48) (L48)
+- `def` [Becoming.Viability.RenewalBridge.runHistory](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/RenewalBridge.lean#L52) (L52)
+
+</details>
+
+<a id="module-09f139f8e531"></a>
+
+<details>
+<summary>DualGluing.lean — 10 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualGluing.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualGluing.lean`
+
+Imports: `Mathlib.LinearAlgebra.Dual.Lemmas`, `Mathlib.Algebra.Module.ZMod`, `Mathlib.Algebra.Field.ZMod`, `Becoming.Context`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [DualGluing.noGlobal_of_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualGluing.lean#L62) | 62 |
+| [DualGluing.totals_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualGluing.lean#L85) | 85 |
+| [DualGluing.noGlobal_iff_additive_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualGluing.lean#L95) | 95 |
+| [DualGluing.values_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualGluing.lean#L151) | 151 |
+| [DualGluing.noGlobal_iff_dual_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualGluing.lean#L158) | 158 |
+| [DualGluing.noGlobal_iff_weights](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualGluing.lean#L202) | 202 |
+| [DualGluing.noGlobal_iff_prime_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualGluing.lean#L241) | 241 |
+| [DualGluing.noGlobal_iff_two_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualGluing.lean#L256) | 256 |
+
+Definitions and types:
+
+- `def` [DualGluing.totals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualGluing.lean#L75) (L75)
+- `def` [DualGluing.values](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualGluing.lean#L141) (L141)
+
+</details>
+
+<a id="module-cdabed126d87"></a>
+
+<details>
+<summary>ConstructiveSynthesis.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean`
+
+Imports: `ConstructiveSynthesis.PartialObsSynthesis`, `ConstructiveSynthesis.APSSelfGeneration`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`, `ConstructiveSynthesis.VilleSupermartingale`, `ConstructiveSynthesis.ExponentialBarrierCrossing`, `ConstructiveSynthesis.WaldChernoffDetection`, `ConstructiveSynthesis.NonStationarySGDTracking`, `ConstructiveSynthesis.ContinualWeightFlowBridge`, `ConstructiveSynthesis.PassThroughWaldBridge`, `ConstructiveSynthesis.StochasticDissipativity`, `ConstructiveSynthesis.ControlBridge`, `ConstructiveSynthesis.GfpBridge`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-a72b294c2f80"></a>
+
+<details>
+<summary>APSSelfGeneration.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean) · [Theory](../../KERNEL.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wisdom-domains-2026-11-29/scouts/WD5.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean`
+
+Imports: `ConstructiveSynthesis.APSSelfGenerationTheory`, `ConstructiveSynthesis.APSSelfGenerationWitnesses`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 2](../lean-declarations/becoming-periphery-part-2.md)
 
