@@ -1,7 +1,7 @@
 # Paper 9: A Dynamical Map of Emotions and Behavioral Attractors (`EA1`)
 
 - **Main paper (Chinese):** [`paper-zh.md`](paper-zh.md) — *《情绪与行为吸引子的动力学地图：多维认知对齐的形式机制、相变壁垒与可证伪神经—行为检验》*
-- **Bilingual structural dynamics maps:** [`AFFECTIVE-ATTRACTORS.zh.md`](../../theories/becoming/AFFECTIVE-ATTRACTORS.zh.md) · [`AFFECTIVE-ATTRACTORS.md`](../../theories/becoming/AFFECTIVE-ATTRACTORS.md)
+- **Bilingual structural dynamics maps:** [`AFFECTIVE-ATTRACTORS.zh.md`](../../theories/becoming/topics/AFFECTIVE-ATTRACTORS.zh.md) · [`AFFECTIVE-ATTRACTORS.md`](../../theories/becoming/topics/AFFECTIVE-ATTRACTORS.md)
 - **Stratum 1 Lean 4 formal package (`37` authored theorems: `27` `0`-axiom L1 + `10` Mathlib L2):** [`experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/`](../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/affective-attractors-verification.json)
 - **Stratum 2 pre-registered stress lab (`v1.1.0` archived + `v2.0.0` held-out + post-hoc diagnostics):** [`experiments/affective-attractors-lab/RESULTS.md`](../../experiments/affective-attractors-lab/RESULTS.md) · [`POSTHOC-DIAGNOSTICS.md`](../../experiments/affective-attractors-lab/POSTHOC-DIAGNOSTICS.md)
 - **Machine-checked citation ledger (`29` unique core anchors):** [`citations.json`](citations.json) · [`verify_citations.py`](verify_citations.py) · [`test_verify_citations.py`](test_verify_citations.py)

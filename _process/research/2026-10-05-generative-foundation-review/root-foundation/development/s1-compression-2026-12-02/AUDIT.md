@@ -79,7 +79,7 @@ In accordance with Rule 9 honesty (never force dummy wrappers onto irreducible p
 
 ## (c) Flagship Spine vs. Historical Extended Ledger Classification
 
-Observed counts in the worktree (`check_becoming.py`, `Becoming.lean`, `Becoming/` filesystem, `theories/becoming/CANONICAL-MAP.md`, `theories/becoming/results/data/regions.json`, `theories/becoming/results/records/`):
+Observed counts in the worktree (`check_becoming.py`, `Becoming.lean`, `Becoming/` filesystem, `theories/becoming/topics/CANONICAL-MAP.md`, `theories/becoming/results/data/regions.json`, `theories/becoming/results/records/`):
 
 1. **Closed `L0-kernel` (`16` modules in `check_becoming.py` `KERNEL`):**
    Pure `0`-axiom `Init`-only nucleus (`Becoming/Kernel/`'s `5` anchor files: `Modal`, `DissipativeOpen`, `Enriched`, `Diagonal`, `FiniteCounting`, plus `11` closed-kernel foundations including `Prelude`, `Frame`, `Grammar`, `GrammarLaws`, `Viability`, `World`, `RelSpan`, etc.), with zero upward imports.

@@ -60,8 +60,8 @@ LEAN_ROOT = REPO_ROOT / "experiments/integrated-correction/general-framework/gen
 PAPER_PATH = HERE / "paper-zh.md"
 CITATIONS_PATH = HERE / "citations.json"
 AUDIT_LOG_PATH = HERE / "companion/REFEREE-AUDIT-LOG.md"
-OVERVIEW_ZH = REPO_ROOT / "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.zh.md"
-OVERVIEW_EN = REPO_ROOT / "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.md"
+OVERVIEW_ZH = REPO_ROOT / "theories/becoming/topics/FROM-AFFECT-TO-LIVING-DANCE.zh.md"
+OVERVIEW_EN = REPO_ROOT / "theories/becoming/topics/FROM-AFFECT-TO-LIVING-DANCE.md"
 
 EXPECTED_TOOLCHAIN = "leanprover/lean4:v4.30.0-rc2"
 EXPECTED_ROW = "EA4"

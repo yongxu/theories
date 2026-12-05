@@ -38,7 +38,7 @@
 <a id="progress--已接通"></a>
 ## Progress
 
-1. Verified 24 authored theorems across ImmanentChainCore (18 zero-axiom theorems) and ImmanentChainDynamics (6 Mathlib theorems) with a passing negative tamper suite. [study](../../IMMANENT-CAUSAL-CHAIN.md)
+1. Verified 24 authored theorems across ImmanentChainCore (18 zero-axiom theorems) and ImmanentChainDynamics (6 Mathlib theorems) with a passing negative tamper suite. [study](../../topics/IMMANENT-CAUSAL-CHAIN.md)
 
 <a id="evidence--证据"></a>
 ## Evidence
@@ -70,7 +70,7 @@ Operationalizes Ren's 2 December immanent causal flow anchor: minds, species, mo
 
 | Role | Source | Declarations |
 |---|---|---|
-| statement | [IMMANENT-CAUSAL-CHAIN.md](../../IMMANENT-CAUSAL-CHAIN.md) | — |
+| statement | [IMMANENT-CAUSAL-CHAIN.md](../../topics/IMMANENT-CAUSAL-CHAIN.md) | — |
 | proof | [ImmanentChainCore.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/ImmanentChainCore.lean) | `«通链».«道不动»`, `«通链».«道自闭»`, `«通链».«保道单调»`, `«通链».«道贯文法»`, `«通链».«三态道判»`, `«通链».«三态过程保投影升迁»`, `«通链».«共流同道联结定理»`, `«通链».«生灵不可一维排序»`, `«通链».«互补共群不可单标量判定»`, `«通链».«智高仍陷自蔽与择盲»`, `«通链».«有感无言与满言无感之分离»`, `«通链».«单向不对称与无彼我关切之源»`, `«通链».«内在因果通链总定理»` |
 | proof | [ImmanentChainDynamics.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/ImmanentChainDynamics.lean) | `«通链定量».«深层透传与退化崩塌二分»`, `«通链定量».«语境切换与主动私探定量分离»`, `«通链定量».«短视不可共济»`, `«通链定量».«长视共济与分岔并存»`, `«通链定量».«高阶对称收敛与分岔律»`, `«通链定量».«定量内在因果通链总纲»` |
 | receipt | [immanent-chain-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/immanent-chain-verification.json) | — |

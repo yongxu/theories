@@ -436,7 +436,7 @@ log: /Users/ren/.cache/cx/runs/20261029-194525-58409
 - The Lean: Not a Lean matter.
 - Replacement: Use 形成 in all four places, e.g. '读处定一形成于未读处之行'.
 
-**16. Low** — theories/becoming/chapters/03-KNOWING.md:9; theories/becoming/THE-THEORY-OF-BECOMING.md §3 (lines 80-98) and §5
+**16. Low** — theories/becoming/chapters/03-KNOWING.md:9; theories/becoming/topics/THE-THEORY-OF-BECOMING.md §3 (lines 80-98) and §5
 
 - Quote: testing within the net and 文 are on the root's grammar
 - Problem: ShownOrder is now also a root law in 03, so the Bases paragraph is incomplete. The overview, which earlier landings updated (WRT2, UE15), has no sentence for 03 §11 or for 05 §8's cascade.

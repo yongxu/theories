@@ -15,5 +15,8 @@
     "en": "Fourteen sayings across six wisdoms yield six contrary readings and eight divergences. Twelve sayings are recorded here and two are cited by ID. The linked texts are in English (8), Mandarin (4), Latin (1) and Ancient Hebrew (1).",
     "zh": "六种智慧共链接十四条说法，其中六条为相反读法，八条为分歧。本批收录十二条，另两条引用已有编号。所引文本中英语八条，现代汉语四条，拉丁语、古希伯来语各一条。"
   },
-  "recheck": []
+  "recheck": [],
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records"
 }

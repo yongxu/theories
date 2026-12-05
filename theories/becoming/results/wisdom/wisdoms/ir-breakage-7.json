@@ -1,0 +1,25 @@
+{
+  "id": "ir-breakage-7",
+  "owner": "SK1",
+  "register": "formal",
+  "non_canonical": false,
+  "cases": [],
+  "name": {
+    "en": "Continuous Donsker–Varadhan & Willems Reserve Recovery",
+    "zh": "连续 Donsker–Varadhan 与 Willems 储备还原"
+  },
+  "statement": {
+    "en": "At `θ = 1` (positive likelihood, `ℓ = log lik`), `-dvObjective` recovers Bayesian variational free energy and `-riskSensitiveValue` recovers surprisal; `θ -> +∞` recovers `L1` minimax `totalBurden`; discrete `Nat` reserve with `draw <= res + renewal` recovers Willems storage `V(res) = -res`. / No separate non-commutative quantum DV instance is proved here; Willems cyclic small-gain (`γ₁γ₂ <= 1` invariant vs. `gainComp` escape for `γ₁γ₂ > 1`) lives over real-valued relational dissipative networks.",
+    "zh": "在 `θ = 1`（正似然、`ℓ = log lik`）处，`-dvObjective` 还原贝叶斯变分自由能而 `-riskSensitiveValue` 还原惊奇度；`θ -> +∞` 还原 `L1` 极小极大 `totalBurden`；满足 `draw <= res + renewal` 的离散 `Nat` 储备还原为 Willems 储能 `V(res) = -res`。 / 此处未另行形式化非对易量子 DV 实例；Willems 循环小增益（`γ₁γ₂ <= 1` 守核对照 `gainComp` 在 `γ₁γ₂ > 1` 逃逸）建立在实值关系耗散网络之上。"
+  },
+  "lean_anchors": [
+    "Becoming.FreeEnergy.dv_at_one_recovers_freeEnergy",
+    "GenerativeViability.dv_atTop_min_act_recovers_totalBurden",
+    "OperationalSpace.Willems.reserve_headroom_is_willems"
+  ],
+  "record_ids": [
+    "universal-process-kernel-and-classicality-separations",
+    "a-network-of-dissipative-parts-is-one-part"
+  ],
+  "quadrant": "Q4-Recovery"
+}

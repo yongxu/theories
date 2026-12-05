@@ -323,7 +323,7 @@ def measure(conn: sqlite3.Connection) -> dict:
     """Every count and list the page shows, from the index alone."""
     m = {}
     q = lambda sql, *a: _one(conn, sql, *a)  # noqa: E731
-    m['wisdom_no_law'] = q("SELECT count(*) FROM wisdom_node WHERE standing = 'no-law'")
+    m['wisdom_no_law'] = q("SELECT count(*) FROM wisdom_node WHERE standing = 'no-law' AND COALESCE(register, '') NOT IN ('normative', 'translation')")
     m['teachings_no_counterpart'] = q("SELECT count(DISTINCT item) FROM wisdom_gaps WHERE kind = 'no-counterpart'")
     m['texts_owed'] = q("SELECT count(*) FROM wisdom_gaps WHERE kind = 'text-owed'")
     m['probable_duplicates'] = q('SELECT count(*) FROM probable_duplicates')

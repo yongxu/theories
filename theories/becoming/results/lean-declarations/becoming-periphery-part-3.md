@@ -2526,7 +2526,7 @@ Definitions and types:
 <details>
 <summary>ContinuousFEPBridge.lean — 44 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean) · [Theory](../../BREAKAGE-ATLAS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean) · [Theory](../../daoli/BREAKAGE-ATLAS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean`
 
@@ -2589,7 +2589,7 @@ Definitions and types:
 <details>
 <summary>Core.lean — 0 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/Core.lean) · [Theory](../../CANONICAL-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/Core.lean) · [Theory](../../topics/CANONICAL-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/Core.lean`
 
@@ -3569,7 +3569,7 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 <details>
 <summary>Core.lean — 23 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/HumanAICoLearning/Core.lean) · [Theory](../../HUMAN-AI-COLEARNING-SA.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/HumanAICoLearning/Core.lean) · [Theory](../../topics/HUMAN-AI-COLEARNING-SA.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/HumanAICoLearning/Core.lean`
 
@@ -3669,7 +3669,7 @@ Definitions and types:
 <details>
 <summary>InevitableLaws.lean — 21 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws.lean) · [Theory](../../INEVITABLE-LAWS-AND-LOSS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws.lean) · [Theory](../../topics/INEVITABLE-LAWS-AND-LOSS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws.lean`
 
@@ -3709,7 +3709,7 @@ Definitions and types:
 <details>
 <summary>HorizonThermodynamicsAndGravity.lean — 33 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/HorizonThermodynamicsAndGravity.lean) · [Theory](../../INEVITABLE-LAWS-AND-LOSS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/HorizonThermodynamicsAndGravity.lean) · [Theory](../../topics/INEVITABLE-LAWS-AND-LOSS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/HorizonThermodynamicsAndGravity.lean`
 
@@ -3761,7 +3761,7 @@ Definitions and types:
 <details>
 <summary>PlanckQuantizationAndRadiation.lean — 28 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/PlanckQuantizationAndRadiation.lean) · [Theory](../../INEVITABLE-LAWS-AND-LOSS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/PlanckQuantizationAndRadiation.lean) · [Theory](../../topics/INEVITABLE-LAWS-AND-LOSS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/PlanckQuantizationAndRadiation.lean`
 
@@ -3808,7 +3808,7 @@ Definitions and types:
 <details>
 <summary>PrimesAndArithmeticIncompatibility.lean — 15 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/PrimesAndArithmeticIncompatibility.lean) · [Theory](../../INEVITABLE-LAWS-AND-LOSS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/PrimesAndArithmeticIncompatibility.lean) · [Theory](../../topics/INEVITABLE-LAWS-AND-LOSS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/PrimesAndArithmeticIncompatibility.lean`
 
@@ -3842,7 +3842,7 @@ Definitions and types:
 <details>
 <summary>UncertaintyAndFourier.lean — 60 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/UncertaintyAndFourier.lean) · [Theory](../../INEVITABLE-LAWS-AND-LOSS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/UncertaintyAndFourier.lean) · [Theory](../../topics/INEVITABLE-LAWS-AND-LOSS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/UncertaintyAndFourier.lean`
 

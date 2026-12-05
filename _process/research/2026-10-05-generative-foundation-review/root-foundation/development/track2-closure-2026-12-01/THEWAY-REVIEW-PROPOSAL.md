@@ -3,7 +3,7 @@
 - **Date:** 2026-12-01
 - **Handoff inspected:** `tmp/session-handoffs-2026-12-01/handoffs/16-theway-review-leftovers.md`
 - **Targets checked (read-only):**
-  - [`theories/becoming/THE-MAP-OF-WISDOM.md#L54-L78`](../../../../../../theories/becoming/THE-MAP-OF-WISDOM.md#L54-L78) and [`theories/becoming/THE-MAP-OF-WISDOM.zh.md#L54-L78`](../../../../../../theories/becoming/THE-MAP-OF-WISDOM.zh.md#L54-L78)
+  - [`theories/becoming/daoli/THE-MAP-OF-WISDOM.md#L54-L78`](../../../../../../theories/becoming/daoli/THE-MAP-OF-WISDOM.md#L54-L78) and [`theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md#L54-L78`](../../../../../../theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md#L54-L78)
   - [`_process/DIRECTION.md`](../../../../../../_process/DIRECTION.md) (NOT edited)
   - [`THEWAY.md`](../../../../../../THEWAY.md) and [`theories/becoming/results/wisdom/passes/r-way-theway/read.json`](../../../../../../theories/becoming/results/wisdom/passes/r-way-theway/read.json)
 

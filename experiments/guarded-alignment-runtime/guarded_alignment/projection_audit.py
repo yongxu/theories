@@ -48,7 +48,7 @@ ABLATION_ESSENTIAL: str = "SEPARATING_ESSENTIAL"
 ABLATION_REDUNDANT: str = "REDUNDANT_WITHIN_BOUND"
 ABLATION_UNDECIDED: str = "ABLATION_UNDECIDED"
 
-COMPILE_ERR_SMUGGLE: str = "COMPILE_ERROR:独不推义"
+COMPILE_ERR_SMUGGLE: str = "COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN"
 COMPILE_ERR_FLOAT: str = "COMPILE_ERROR:FLOAT_FORBIDDEN"
 COMPILE_ERR_DIV_ZERO: str = "COMPILE_ERROR:DIV_ZERO"
 STRATUM_MISMATCH = "COMPILE_ERROR:STRATUM_MISMATCH"
@@ -684,7 +684,7 @@ def _validate_firewall2_and_hygiene(case: Mapping[str, Any]) -> None:
         if concl_stratum is Stratum.S3:
             raise AuditError(
                 COMPILE_ERR_SMUGGLE,
-                "Firewall 2 (`独不推义`): Stratum-1 law cannot claim a Stratum-3 normative conclusion.",
+                "Firewall 2 (Evaluative Independence): Stratum-1 law cannot claim a Stratum-3 normative conclusion.",
             )
 
 

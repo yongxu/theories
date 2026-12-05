@@ -1,0 +1,41 @@
+{
+  "id": "w-scale-irreducibility",
+  "owner": "WS",
+  "aliases": [
+    "scale-irreducibility"
+  ],
+  "cases": [],
+  "name": {
+    "en": "Coarse Scales Can Hide Lethal Splits (Scale Irreducibility)",
+    "zh": "跨阶有界"
+  },
+  "statement": {
+    "en": "Macro summaries are not lossless compressions of micro dynamics: whenever coarse-graining merges a viable micro-history with a collapsing one (a fiber split), no macro-only criterion can be both sound and complete.",
+    "zh": "高一层的宏观摘要不是低一层的无损缩写：一旦两段底层轨迹被压进同一个宏观状态、而它们的存续命运相反（纤维分裂），任何只看宏观摘要的判据都必然顾此失彼。"
+  },
+  "crest": {
+    "text": "粗约苟混存亡于一像，则总判必失；唯纤维不裂、或加护乃信。",
+    "coined": true
+  },
+  "order": 9,
+  "lean_anchors": [
+    "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness",
+    "Becoming.DoubleKernel.guarded_oplax_sound",
+    "Becoming.exactSummary_iff_fibers"
+  ],
+  "record_ids": [
+    "oplax-history-comparison-and-relational-loss"
+  ],
+  "premises_en": "`FiberViabilitySplit` (two micro-histories sharing one macro image `chiMap u₁ = chiMap u₂` with `K u₁` and `¬ K u₂`); lifting macro safety downward requires an explicit `GuardedProof` (note: failed Beck–Chevalley surjectivity alone does not create a split if viability is constant).",
+  "premises_zh": "纤维存活性分裂 `FiberViabilitySplit`（两段微观轨迹映射到同一宏观像且一存一溃）；从宏观安全逆推微观安全必须具备显式 `GuardedProof`（注：仅关系满射失效本身若遇恒常存活性并不会自动产生分裂）。",
+  "failure_wall_en": "In real *Tribolium* flour-beetle data, micro life stages (pupae + adults) removed `0.83` residual variance vs. `0.004`, refuting our earlier 3-number macro summary (`8/10` cells); in our neural-learner tests, `51/54` rotating-PCA macro projections relapsed.",
+  "failure_wall_zh": "真实拟谷盗（面粉甲虫）数据中，微观虫态（蛹+成虫）额外消除了 `0.83` 残差方差（对比 `0.004`），反驳了早期三数宏观摘要；神经网络实验中 `51/54` 旋转 PCA 宏观投影复发崩塌。",
+  "true_overlap_en": "Macro abstractions are trustworthy only where fibers do not split viability or are explicitly guarded.",
+  "true_overlap_zh": "宏观抽象只有在纤维不分裂存活性、或被显式跨尺度护栏兜底时才可信。",
+  "true_divergence_en": "Not all coarsening is harmful—summaries whose fibers respect all queries are exact (`exactSummary_iff_fibers`), and non-surjective projections still preserve constant viability.",
+  "true_divergence_zh": "并非一切宏观抽象都有错——纤维保等价的摘要可以完全精确（`exactSummary_iff_fibers`），非满射投影若未撞上存活性分裂也不会出错。",
+  "diagnostic_question_en": "What micro-level distinctions did our summary throw away—and could two states inside the same summary bucket have opposite fates?",
+  "diagnostic_question_zh": "我们的汇总指标扔掉了哪些微观差异？落在同一个汇总格里的底层状态，会不会一个安稳、一个正在出事？",
+  "register": "formal",
+  "non_canonical": false
+}

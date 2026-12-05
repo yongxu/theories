@@ -175,7 +175,7 @@ class NavigationLineTests(unittest.TestCase):
 
     def test_the_fronts_readers_meet_first_and_the_chapters_carry_the_line(self):
         fronts = set(navigation.NAV_FRONTS)
-        for page in ('ONE-PAGE.md', 'THE-THEORY-OF-BECOMING.md', 'USES.md', 'USES-EXAMPLES.md', 'review/README.md',
+        for page in ('ONE-PAGE.md', 'topics/THE-THEORY-OF-BECOMING.md', 'topics/USES.md', 'topics/USES-EXAMPLES.md', 'review/README.md',
                      *(f'chapters/{c}.md' for c in ('01-ROOT', '02-MAP', '03-KNOWING', '04-LIFE', '05-COLLECTIVES', '07-SIGNIFICANCE', '08-METHOD'))):
             self.assertIn('theories/becoming/' + page, fronts)
 
@@ -515,6 +515,8 @@ class OnePageReadingAndMetaAttractor(unittest.TestCase):
     """The one-page account ties the meta-attractor to the model and gives a path to examine the claims."""
 
     def page(self, rel):
+        if rel in ('THE-THEORY-OF-BECOMING.md', 'THE-THEORY-OF-BECOMING.zh.md'):
+            rel = 'topics/' + rel
         return (registry.ROOT / 'theories/becoming' / rel).read_text(encoding='utf-8')
 
     def paragraph(self, text, lead):
@@ -546,8 +548,8 @@ class OnePageReadingAndMetaAttractor(unittest.TestCase):
         self.assertNotIn('into neither instrumental convergence', aim)
         self.assertNotIn("AJ's plan", aim)
         aim_clause = agents_aim()
-        self.assertEqual(self.page('THE-THEORY-OF-BECOMING.md').count(aim_clause), 2)  # its lead and §7
-        self.assertEqual(self.page('THE-THEORY-OF-BECOMING.zh.md').count('人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的'), 2)
+        self.assertEqual(self.page('topics/THE-THEORY-OF-BECOMING.md').count(aim_clause), 2)  # its lead and §7
+        self.assertEqual(self.page('topics/THE-THEORY-OF-BECOMING.zh.md').count('人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的'), 2)
 
 
 class OnePageEthicsFromContinuation(unittest.TestCase):
@@ -561,6 +563,8 @@ class OnePageEthicsFromContinuation(unittest.TestCase):
                  'Two readings, two roles', 'No warrant binding every possible mind is claimed', 'a clarified ethics, not a grounded one')
 
     def page(self, rel):
+        if rel in ('THE-THEORY-OF-BECOMING.md', 'THE-THEORY-OF-BECOMING.zh.md'):
+            rel = 'topics/' + rel
         return (registry.ROOT / 'theories/becoming' / rel).read_text(encoding='utf-8')
 
     def paragraph(self, text, lead):
@@ -578,7 +582,7 @@ class OnePageEthicsFromContinuation(unittest.TestCase):
 
     def test_the_ethics_emerges_from_continuation(self):
         ethics = self.paragraph(self.page('ONE-PAGE.md'), '**The ethics.**')
-        for phrase in ('There is no should beyond becoming ([the opening](OPENING.md))',
+        for phrase in ('There is no should beyond becoming ([the opening](topics/OPENING.md))',
                        'right and wrong form within it, in people and AI',
                        '#scope-and-order',
                        '#r-derived-extent-limits',
@@ -717,8 +721,8 @@ class OnePageEthicsFromContinuation(unittest.TestCase):
         opened = text.split('## 10. What is open', 1)[1]
         self.assertNotIn('one theorem', opened)
         self.assertNotIn('compose', opened)
-        self.assertIn('(review/README.md)', opened)
-        self.assertIn('(chapters/08-METHOD.md#review-status)', opened)
+        self.assertIn('(../review/README.md)', opened)
+        self.assertIn('(../chapters/08-METHOD.md#review-status)', opened)
 
     def test_the_eighth_pass_at_its_theorems(self):
         # AG review, eighth pass (10 November 2026), on the seventh pass's two cold readings. H11: the direction's theorems

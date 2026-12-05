@@ -2,7 +2,7 @@
 
 9 November 2026. Against [UNDERSTANDING.md](../UNDERSTANDING.md); categories and severity as in [the brief](BRIEF-INVENTORY.md). Read in full so far: `THE-THEORY-OF-BECOMING.md`, `ONE-PAGE.md`. Line numbers are the worktree's at `cd495827c`.
 
-## The overview (`theories/becoming/THE-THEORY-OF-BECOMING.md`)
+## The overview (`theories/becoming/topics/THE-THEORY-OF-BECOMING.md`)
 
 | id | where | line | quoted | cat | sev | supposes | becomes |
 |---|---|---|---|---|---|---|---|
@@ -77,7 +77,7 @@
 | K15 | Method | 18–20 | "better, winning or optimal is a relation formed by whatever compares"; "Keep real losses, conflict and counterexamples" | K+ J | | | keep |
 | K16 | Method | 22 | "'zero axiom' never shrinks to 'no ethical axiom'" | K+ | | | keep: the ethics asserting no should is not a zero-axiom claim for the description |
 
-## USES (`theories/becoming/USES.md`; RW's page, landed 8 November)
+## USES (`theories/becoming/topics/USES.md`; RW's page, landed 8 November)
 
 | id | where | line | quoted | cat | sev | supposes | becomes |
 |---|---|---|---|---|---|---|---|
@@ -93,7 +93,7 @@
 | K18 | Human development row | 24 | "that the wider is better is C's" | K+ | | | keep |
 | K19 | Exits | 53 | "all six together still rank nothing" | K+ | | | keep |
 
-## USES-EXAMPLES (`theories/becoming/USES-EXAMPLES.md`; RW's)
+## USES-EXAMPLES (`theories/becoming/topics/USES-EXAMPLES.md`; RW's)
 
 | id | where | line | quoted | cat | sev | supposes | becomes |
 |---|---|---|---|---|---|---|---|
@@ -107,7 +107,7 @@
 | E8 | Handing over a service | 121 | "the warrant for transfer over keep service fails" | C | low | | "the conditional verdict for transfer over keep service fails" |
 | K20 | The way of heaven | 172–174 | "the verdict that this is wrong 'needs the continuation condition and the comparison commitment'"; "To read the passage as advice would need …" | K+ | | | keep |
 
-## The opening (`theories/becoming/OPENING.md`; Ren's first person, revised in place on argument, each revised passage named under its heading)
+## The opening (`theories/becoming/topics/OPENING.md`; Ren's first person, revised in place on argument, each revised passage named under its heading)
 
 | id | where | line | quoted | cat | sev | supposes | becomes |
 |---|---|---|---|---|---|---|---|

@@ -1,0 +1,36 @@
+{
+  "id": "ir-k7-reflective-capture-clocks",
+  "owner": "SK1",
+  "register": "formal",
+  "non_canonical": false,
+  "cases": [],
+  "name": {
+    "en": "Reflective Capture, Competing Clocks & Open Future",
+    "zh": "自指捕获与竞速三钟"
+  },
+  "statement": {
+    "en": "When a selection rule starts locked, favors upward-closed shares, resets monotonically from favoured share while external loss accrues `≥ 1`/step unread, lock outlives unbounded loss (`lock_outlives_loss`), and stateful reflective loops admit an active self-blinding rewrite witness (`active_self_blinding_rewrite_witness`). A single nominally sound causal policy succeeds across **all** admissible draining environments iff `τ_detect + τ_switch < min(τ_deplete, τ_lockout, τ_self_blind)` (`reflective_competing_clocks_iff`, 0 axioms `[]`; equality fails uniformly, though individual favorable runs can still survive). Separately, `OpenFuture` (`AG EF` reachability) is preserved under revocable handoffs (`openFuture_preserved_under_revocable_handoff`), destroyed in a concrete Boolean irreversible-coupling witness, and strictly stronger than a concrete safe-trap witness.",
+    "zh": "当选择规则初始已锁、偏好上闭、仅依既得偏好单调重设且未读损失每步至少增一，锁定可历无界损失而不解（`lock_outlives_loss`），有状态自指回路亦存在主动自盲改写见证（`active_self_blinding_rewrite_witness`）。存在单一可靠因果策略能对**全部**容许耗竭环境成功，当且仅当 `τ_detect + τ_switch < min(τ_deplete, τ_lockout, τ_self_blind)`（`reflective_competing_clocks_iff`，严格 `0` 公理 `[]`；取等即失通策，唯个别有利轨线仍可偶存）。另由独立定理证得：开放未来 `OpenFuture`（`AG EF` 可达性）在可撤回交接下得以保持（`openFuture_preserved_under_revocable_handoff`），在具体布尔不可逆耦合例中丧失，并严格强于具体死陷阱安全例。"
+  },
+  "lean_anchors": [
+    "ConstructiveSynthesis.ReflectiveCapture.reflective_competing_clocks_iff",
+    "ConstructiveSynthesis.ReflectiveCapture.active_self_blinding_rewrite_witness",
+    "Becoming.ClosedCapture.lock_outlives_loss",
+    "ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff",
+    "ConstructiveSynthesis.ReflectiveCapture.openFuture_iff_kernel_reachAll"
+  ],
+  "record_ids": [
+    "a-selection-read-from-its-share-closed-over-its-reserve",
+    "closed-capture"
+  ],
+  "aliases": [
+    "K7-reflective-capture-clocks"
+  ],
+  "kernel_slot": "K7",
+  "modality_class": "conditional_universal",
+  "rule2_empirical_caveat": "Deterministic lock requires noise-free monotone share-only updating (`Locked`, `Raises`, `ReadsShare`, `Accrues`, `Unread`); real systems with dissent, drift, or non-monotone readers can break simple locks (`LA2`: 1 dissenting loss note among 9 readers flipped LLM judge decisions `60/60` to `50/50`), while long telemetry lag (`lag = 8`, `NASL-B4`) and sub-cadence stealth bursts (`40/40` collapse) break guarded loops when clocks invert.",
+  "crest": {
+    "text": "法唯循偏可自盲；唯察转早于三限，方有通策脱锁；若交接可撤，则保可返之途。",
+    "coined": true
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ir-k8-guardian-free-aps",
+  "owner": "SK1",
+  "register": "formal",
+  "non_canonical": false,
+  "cases": [],
+  "name": {
+    "en": "Guardian-Free Repeated-Game Self-Generation (APS)",
+    "zh": "无守门人自生协调"
+  },
+  "statement": {
+    "en": "For repeated public-monitoring games with finite players, finite nonempty action types, finite public signals, bounded payoffs, pure public strategies, bounded continuation values, and `0 < δ < 1`, a value vector lies in `SelfGenSet G 1` iff it is supported by a Perfect Public Equilibrium (`mem_selfGenSet_iff_ppe`), and one-period incentive compatibility blocks all multi-period unilateral deviations (`one_shot_deviation_principle`). In the 2-player Guarded Commons (`0 < g ≤ l`, `0 ≤ γ < 1`), full cooperation is self-generating iff `(1 - δ) * g ≤ δ * (1 - γ)` (`coop_in_selfGenSet_iff_ge_crit`, equality suffices), while all-defect always belongs to that game's `k = 1` self-generating set (excluded at `k = 2`). On the separate 3-player `GuardedCommons3Spec`, a sufficient threshold supports coexistence of cooperation and all-defect under one-period `k = 2` coalition deviations (`gc3_coalition2_coexistence`).",
+    "zh": "在有限参与者、有限非空动作集、有限公共信号、有界收益、纯公共策略、有界延续值及 `0 < δ < 1` 的公共观测重复博弈中，收益向量落入 `SelfGenSet G 1` 当且仅当它可由完美公共均衡（PPE）支撑（`mem_selfGenSet_iff_ppe`），且单期激励相容封堵一切多期单边偏离（`one_shot_deviation_principle`）。在二人受护公地（`0 < g ≤ l`、`0 ≤ γ < 1`）中，全面协作可自生当且仅当 `(1 - δ) * g ≤ δ * (1 - γ)`（`coop_in_selfGenSet_iff_ge_crit`，取等即足），而全背叛恒留在该博弈的 `k = 1` 自生集中（在 `k = 2` 时被排除）；在独立的三人博弈 `GuardedCommons3Spec` 中，充分阈值下协作与全背叛在单期二人联盟偏离下并存（`gc3_coalition2_coexistence`）。"
+  },
+  "lean_anchors": [
+    "ConstructiveSynthesis.APS.mem_selfGenSet_iff_ppe",
+    "ConstructiveSynthesis.APS.one_shot_deviation_principle",
+    "ConstructiveSynthesis.APS.coop_in_selfGenSet_iff_ge_crit",
+    "ConstructiveSynthesis.APS.gc3_coalition2_coexistence"
+  ],
+  "record_ids": [
+    "control-kernel-and-policy-certificate"
+  ],
+  "aliases": [
+    "K8-guardian-free-aps"
+  ],
+  "kernel_slot": "K8",
+  "modality_class": "conditional_universal",
+  "rule2_empirical_caveat": "Model assumes finite stationary public signals, pure stage strategies, bounded payoffs/continuations, common `0 < δ < 1`, and one-period coalition IC (not private imperfect monitoring or continuous side-payments). Because all-defect coexists in the 2-player `k = 1` game, public focal grammar matters empirically (`IN1` round 1 failed 5/7 frozen rules; in `IN1` round 2 one LLM passed 4/4 after talk while a smaller model passed 1/4).",
+  "crest": {
+    "text": "若折现达阈，无守门人亦可自生协作；二人一阶全背常并存。",
+    "coined": true
+  }
+}

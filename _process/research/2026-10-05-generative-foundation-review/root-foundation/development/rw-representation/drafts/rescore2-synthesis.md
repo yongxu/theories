@@ -109,7 +109,7 @@ Every median is below 8. No question reaches 8 on what is there today.
 
 ### Q5 Value (median 6)
 1. **The value is stated in the account's own vocabulary.** The "What you can do today" cells run 47–81 words, and the gloss of "room" is close to unreadable.
-   - **Files:** `theories/becoming/USES.md` and the first-screen source.
+   - **Files:** `theories/becoming/topics/USES.md` and the first-screen source.
    - **Fix:** lead each cell with one plain sentence, a verb and its object. Rewrite the gloss of room in plain words. On the first screen, state the audit as three plain questions:
      - What does it read?
      - What does it not read that could be lost?

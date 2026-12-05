@@ -332,8 +332,8 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     strict_lines = args.strict_lines or args.gate
 
-    en_guide = REPO_ROOT / "theories/becoming/BEYOND-COPENHAGEN-FOUNDATIONS.md"
-    zh_guide = REPO_ROOT / "theories/becoming/BEYOND-COPENHAGEN-FOUNDATIONS.zh.md"
+    en_guide = REPO_ROOT / "theories/becoming/topics/BEYOND-COPENHAGEN-FOUNDATIONS.md"
+    zh_guide = REPO_ROOT / "theories/becoming/topics/BEYOND-COPENHAGEN-FOUNDATIONS.zh.md"
 
     require(RECEIPT_PATH.exists(), f"Missing receipt {RECEIPT_PATH}")
     require(CITATIONS_PATH.exists(), f"Missing citations {CITATIONS_PATH}")

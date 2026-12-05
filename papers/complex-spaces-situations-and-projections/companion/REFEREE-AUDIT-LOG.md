@@ -195,8 +195,8 @@ The Markdown link check covers inline links and reference definitions/uses in al
     "papers/complex-spaces-situations-and-projections/paper11-complex-spaces-situations-and-projections.md": 83,
     "papers/complex-spaces-situations-and-projections/README.md": 9,
     "papers/complex-spaces-situations-and-projections/companion/REFEREE-AUDIT-LOG.md": 13,
-    "theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.md": 18,
-    "theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.zh.md": 18
+    "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md": 18,
+    "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md": 18
   },
   "broken_links": [],
   "process_board_links": 0

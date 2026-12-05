@@ -1,0 +1,42 @@
+{
+  "id": "w-cadence-headroom",
+  "owner": "WS",
+  "aliases": [
+    "cadence-headroom"
+  ],
+  "cases": [],
+  "name": {
+    "en": "When Feedback Trails Drawdown, Truth Arrives Too Late",
+    "zh": "时不及救"
+  },
+  "statement": {
+    "en": "Identifying a failure and switching course both take time and reserve; if unavoidable net draw across the review-and-switchover window exceeds headroom above the floor, even a sound alarm arrives too late.",
+    "zh": "看清问题需要时间，转向也需要消耗余量；如果反馈与切换窗口里的净消耗超过底线之上的储备，再正确的警报也救不了局。"
+  },
+  "crest": {
+    "text": "察有迟，转有耗；迟耗过余，虽明必不及，余足乃存。",
+    "coined": true
+  },
+  "order": 5,
+  "lean_anchors": [
+    "Becoming.PacedStock.unrecoverable_cadence_impossibility",
+    "Becoming.PacedStock.slack_certifies_fine_kernel",
+    "Becoming.SeamLoop.recognition_backedge_witness"
+  ],
+  "record_ids": [
+    "paced-stock-and-cadence-margin-sandwich",
+    "seam-loop-switchover-bridge"
+  ],
+  "premises_en": "Coarse cadence `L` vs. Moore `2N - 1` identification lag, bounded net draw `H₁ - Y > 0`, switchover draw, and finite initial headroom above `floor`.",
+  "premises_zh": "粗粒度审查节律 `L` 与 Moore `2N - 1` 辨识滞后、正净消耗 `H₁ - Y > 0`、切换损耗与底线之上的有限初始余裕。",
+  "failure_wall_en": "Observed as a hard real-system wall: in our multi-agent pipeline audit (`real-pipeline-audit` Phase 2), serialized reciprocal gates dropped collapse from `40/40` to `0/40` in regular regimes yet collapsed `40/40` under sub-cadence stealth bursts; long lag (`lag = 8`) similarly broke guarded neural controllers.",
+  "failure_wall_zh": "在多智能体管线压测（`real-pipeline-audit` Phase 2）中成为硬墙：受护门控在常规情境把崩塌从 `40/40` 降到 `0/40`，但在次节律偷袭脉冲下仍 `40/40` 全数崩塌；长滞后（`lag = 8`）同样击穿受护神经网络控制器。",
+  "true_overlap_en": "Timeliness is a hard model inequality comparing cadence × net-drain + switchover against headroom—not a matter of good intentions.",
+  "true_overlap_zh": "来不来得及是一道冷酷的模型不等式（节律×净耗损+切换代价 <= 余裕），不以主观意愿为转移。",
+  "true_divergence_en": "Classical `知几` relies on cultivated human discernment; Lean states exact worst-case `Nat` deadlines without claiming how to sense incipient signs in continuous noisy worlds.",
+  "true_divergence_zh": "古典「知几」强调人的修养洞察；Lean 只给出精确最坏情况的离散死线，不替代真实噪声世界里的早期辨识。",
+  "diagnostic_question_en": "Does our remaining reserve above the survival floor cover BOTH detection lag AND the draw of switching course?",
+  "diagnostic_question_zh": "底线之上剩下的余量，够不够同时撑过「发现问题的时间」和「真正转向的损耗」？",
+  "register": "formal",
+  "non_canonical": false
+}

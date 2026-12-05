@@ -1,4 +1,4 @@
-"""WS Stage 4A: exercise the inverse, the actual renderers, and every failure wall."""
+"""WS Stage 4B: exercise the inverse, the actual renderers, and every failure wall."""
 import copy
 import hashlib
 from pathlib import Path
@@ -41,14 +41,15 @@ class Stage4RoundTrip(unittest.TestCase):
         counts = report['counts']
         self.assertEqual((counts['crosswalk_sayings'], counts['crosswalk_links'], counts['groups']), (1187, 1187, 28))
         self.assertEqual((counts['bilingual_paradigms'], counts['localized_paradigm_strings']), (48, 96))
-        self.assertGreater(counts['paradigm_sayings'], 96)
+        self.assertEqual(counts['paradigm_sayings'], 202)
+        self.assertEqual(set(migration.SOURCES), {'correspondences', 'ir'})
         self.assertEqual(report['source_sha256'], {path.name: hashlib.sha256((migration.ROOT / path).read_bytes()).hexdigest()
                                                  for path in migration.SOURCES.values()})
         gaps = report['schema_gaps']
         for field in ('targets[].anchor', 'targets[].part', 'targets[].role', 'targets[].says.en', 'same_as', 'absence.searched'):
             self.assertIn(field, gaps['crosswalk_link'])
         self.assertIn('coverage.present[].where', gaps['crosswalk_read'])
-        self.assertNotIn('lean_anchors', gaps['normative_commitments'])
+        self.assertTrue(all(row.get('lean_anchors') == [] for row in self.original['ir']['normative_commitments']))
 
     def test_deleting_a_claim_and_its_link_fails_bijection(self):
         broken = copy.deepcopy(self.bundle)
@@ -92,6 +93,15 @@ class Stage4RoundTrip(unittest.TestCase):
                          len(self.original['rosetta']['invariants'][0]['paradigms'][paradigm][lang]))
         self.assert_rejected(broken, 'paradigm_strings')
 
+    def test_fragment_order_is_explicit_and_rejects_duplicate_positions(self):
+        broken = copy.deepcopy(self.bundle)
+        links = broken[migration.ROSETTA_PASS + '/links.jsonl']
+        links.reverse()
+        self.assertEqual(migration.restore_rosetta(broken), self.original['rosetta'])
+        fragment = next(row for row in links if row['position'] == 1)
+        fragment['position'] = 0
+        self.assert_rejected(broken, 'paradigm_strings')
+
     def test_crest_injected_as_text_or_rendering_is_not_a_saying(self):
         for example, field in [(self.original['rosetta']['invariants'][0]['classical_zh'], 'text'),
                                (self.original['ir']['firewalls'][0]['crest']['text'], 'renderings')]:
@@ -119,7 +129,7 @@ class Stage4RoundTrip(unittest.TestCase):
 
     def test_single_changed_page_byte_fails_and_names_that_page(self):
         actual_render = migration.render_pages
-        changed = 'theories/becoming/DAOLI-ROSETTA.zh.md'
+        changed = 'theories/becoming/daoli/DAOLI-ROSETTA.zh.md'
 
         def changed_render(root, restored):
             pages = actual_render(root, restored)

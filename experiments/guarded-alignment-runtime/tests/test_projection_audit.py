@@ -149,6 +149,7 @@ class ProjectionAuditTests(unittest.TestCase):
             "states": [{"a": True}, {"a": False}],
         }
         res = pa.audit_case(smuggled)
+        self.assertEqual(pa.COMPILE_ERR_SMUGGLE, "COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN")
         self.assertEqual(res["verdict"], pa.COMPILE_ERR_SMUGGLE)
         self.assertEqual(res["exit_code"], 4)
 

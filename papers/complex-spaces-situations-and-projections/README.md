@@ -7,7 +7,7 @@ The English manuscript follows academic mathematical-physics conventions: operat
 It joins real–complex quantum separation, causal/operational/Hilbert representations, six discriminating situations, and five projection stages in Stratum 1, with empirical correspondence and evaluative independence kept explicit as Firewalls 1 and 2.
 
 The finite-dimensional algebraic Renou result excludes real independent-source attainment of $6\sqrt2$; the external NPA numerical bound near $7.66$ is separate.
-The bilingual reader guides provide the short route: [English](../../theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.md) · [中文](../../theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.zh.md).
+The bilingual reader guides provide the short route: [English](../../theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md) · [中文](../../theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md).
 The [package receipt][receipt] verifies 151 theorems, 92 definitions, and 7 types in six modules, 56 standalone headline contracts, and 21/21 tamper controls. Paper 11 §6.2 gives exactly 57 reviewed theorem anchors, whose ID-to-module/declaration assignments are frozen independently inside `verify_citations.py`.
 
 **Local Mac standing:** under [AGENTS.md Rule 7](../../AGENTS.md), this work remains local; it is not pushed, submitted, sent out, or licensed for release.

@@ -13,7 +13,7 @@ To avoid rebuilding wheels, inspect **both** current `main` (`b1b1f2ba0`) AND th
 - Key orientation files on `main`:
   - `AGENTS.md`
   - `_process/DIRECTION.md`
-  - `theories/becoming/CANONICAL-MAP.md`
+  - `theories/becoming/topics/CANONICAL-MAP.md`
   - `theories/becoming/ALIGNMENT-FOUNDATION.md`
   - `experiments/empirical-closed-loop/RESULTS.md` and `experiments/empirical-closed-loop/CRACK-REPORT.md`
 - Key sibling work on `core-gaps-integration` (inspect via `git show`):

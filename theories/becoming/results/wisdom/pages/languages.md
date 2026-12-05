@@ -6,12 +6,13 @@
 
 | Language (ISO 639-3) | Independent lines | Sayings | Systems | Wisdoms | Links |
 | --- | --- | --- | --- | --- | --- |
-| [English (eng)](by-language/eng.md) | 198 | 207 | 81 | 51 | 200 |
+| [English (eng)](by-language/eng.md) | 246 | 309 | 85 | 63 | 302 |
 | [Ancient Greek (to 1453) (grc)](by-language/grc.md) | 153 | 160 | 24 | 67 | 167 |
 | [Literary Chinese (lzh)](by-language/lzh.md) | 116 | 135 | 61 | 54 | 168 |
 | [Sanskrit (san)](by-language/san.md) | 109 | 179 | 25 | 36 | 186 |
 | [Ancient Hebrew (hbo)](by-language/hbo.md) | 54 | 70 | 7 | 28 | 74 |
 | [Standard Arabic (arb)](by-language/arb.md) | 49 | 56 | 12 | 29 | 56 |
+| [Chinese (zho)](by-language/zho.md) | 48 | 100 | 4 | 12 | 100 |
 | [Latin (lat)](by-language/lat.md) | 32 | 39 | 15 | 21 | 40 |
 | [Pali (pli)](by-language/pli.md) | 21 | 26 | 4 | 10 | 27 |
 | [Mandarin Chinese (cmn)](by-language/cmn.md) | 20 | 21 | 15 | 8 | 22 |

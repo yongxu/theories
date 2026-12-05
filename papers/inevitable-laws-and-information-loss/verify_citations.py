@@ -238,10 +238,10 @@ def main(argv: list[str] | None = None) -> int:
     require(PAPER_PATH.exists(), f"Missing paper {PAPER_PATH}")
     require((HERE / "README.md").exists(), "Missing README.md")
     require((HERE / "companion/REFEREE-AUDIT-LOG.md").exists(), "Missing companion/REFEREE-AUDIT-LOG.md")
-    require((REPO_ROOT / "theories/becoming/INEVITABLE-LAWS-AND-LOSS.md").exists(),
-            "Missing theories/becoming/INEVITABLE-LAWS-AND-LOSS.md")
-    require((REPO_ROOT / "theories/becoming/INEVITABLE-LAWS-AND-LOSS.zh.md").exists(),
-            "Missing theories/becoming/INEVITABLE-LAWS-AND-LOSS.zh.md")
+    require((REPO_ROOT / "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md").exists(),
+            "Missing theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md")
+    require((REPO_ROOT / "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md").exists(),
+            "Missing theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md")
 
     receipt = json.loads(RECEIPT_PATH.read_text(encoding="utf-8"))
     require(receipt.get("status") == "passed", "Receipt status != passed")

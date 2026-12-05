@@ -17,7 +17,7 @@ Counts: 2 high, 9 medium, 11 low (22 findings). Each finding names the kit text 
 
 ## Findings
 
-1. **High. The page's §4 makes the formation itself the agent, without the hypothesis.** `theories/becoming/FREE-ENERGY-PRINCIPLE.md` §4: "Every formation is, by construction, the agent of a blanketed law whose sensory course is its own course through its couplings, which forbids nothing of its course."
+1. **High. The page's §4 makes the formation itself the agent, without the hypothesis.** `theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md` §4: "Every formation is, by construction, the agent of a blanketed law whose sensory course is its own course through its couplings, which forbids nothing of its course."
    - Why: in `couplingLaw` the internal part is an arbitrary model `M` with an arbitrary `update`; the formation contributes only the sensory values. The Lean review (findings 3 and 12) and DESIGN §3 A5 and A7 say that the agent is a model fed by what couples in, not the formation or its own record. "Every formation is ... the agent" says the opposite, on the page most readers of the principle will read. It also drops the hypothesis: `blanket_iff_through` and `sensory_course` need `W.ValuesThrough obs g value`, which for a World holds where admission at `g` is decided and `obs g` listed (`Web.listed_values`). And "which forbids nothing" can be read as attaching to "its couplings".
    - Replacement: "Where a formation's couplings give the values of what couples into it, any model fed by them is, by construction, the agent of a blanketed law whose sensory course is the formation's own course through its couplings; the agent is a model, not the formation's own record, and having that law forbids nothing of the formation's course."
 

@@ -46,7 +46,7 @@ Calling a course "continuation" changes nothing in the course. So the question o
 
 The class is free. Under the one class every relation is its own continuation (`«一之续»`), any single condition is a continuation under some class (`«任一缘可为续»`), and identity is constant under every relation (`«静有常»`). So the reading alone excludes no course.
 
-This is relevant and no toy, because it is what the free-energy principle's existence claim faces: it "forbids nothing alone, as its proponents concede", and forbidding "needs a weighting fixed apart from the course, or a law of the courses themselves" ([the page](../../../../../../../theories/becoming/FREE-ENERGY-PRINCIPLE.md)). The theory found the same levels for a blanket's existence ([03 §1](../../../../../../../theories/becoming/chapters/03-KNOWING.md#r-a-formations-couplings-as-its-blanket)): with parts read from the course every family has one, and a partition fixed apart from the family can be refuted, even by one run. The reading has those levels too:
+This is relevant and no toy, because it is what the free-energy principle's existence claim faces: it "forbids nothing alone, as its proponents concede", and forbidding "needs a weighting fixed apart from the course, or a law of the courses themselves" ([the page](../../../../../../../theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md)). The theory found the same levels for a blanket's existence ([03 §1](../../../../../../../theories/becoming/chapters/03-KNOWING.md#r-a-formations-couplings-as-its-blanket)): with parts read from the course every family has one, and a partition fixed apart from the family can be refuted, even by one run. The reading has those levels too:
 
 | The relation and class are | What is excluded |
 |---|---|
