@@ -11,6 +11,8 @@ Package root exporting the unified API across:
 - ``situation``: Multi-domain situational state, causal pass-through, and bindings.
 - ``evaluator``: Finite-window four-valued situational judgment & premise ablation.
 - ``bridge_target_b``: Integration bridge to ``daoli.target_b`` and ``tools/daoli.py``.
+- ``bridge_zh_grammar``: One-way adapter from ``daoli.zh_grammar`` roles and ASTs.
+- ``cli``: Subcommand handlers (``zh-compile``, ``zh-judge``, ``zh-target-b``) and exact JSON spec loader.
 
 Pure Python 3.11+ stdlib only; safe under ``python3 -B -O``.
 """
@@ -36,6 +38,8 @@ _PEER_SUBMODULES: tuple[str, ...] = (
     "situation",
     "evaluator",
     "bridge_target_b",
+    "bridge_zh_grammar",
+    "cli",
 )
 _ALL_SUBMODULES: tuple[str, ...] = _CORE_SUBMODULES + _PEER_SUBMODULES
 
