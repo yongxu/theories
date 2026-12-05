@@ -73,7 +73,7 @@ QUOTE = re.compile(r'(原文|引|Source|Quote)\s*[〔\[]([^〕\]]+)[〕\]]\s*[�
 
 # The repository's areas. A changed path outside all of them (a new top-level area) is placed by no rule, so it
 # selects every check until a rule says what reads it.
-AREAS = ('*', '.claude/**', '.github/**', '_process/**', 'daoli-wasm/**', 'drafts/**', 'experiments/**', 'output/**',
+AREAS = ('*', '.claude/**', '.github/**', '_process/**', 'daoli/**', 'daoli-wasm/**', 'drafts/**', 'experiments/**', 'output/**',
          'papers/**', 'sources/**', 'theories/**', 'tmp/**', 'tools/**', 'work/**', 'worldbuilding/**')
 
 
@@ -205,7 +205,11 @@ def proof_uses_sources() -> tuple:
 # imports below, and TOOLS covers the research tools. Live assertions already made by strict stay there.
 # A test file with no entry here reads every path until it gets one.
 TESTS = {
-    'test_daoli_compiler_runtime': ('tools/daoli.py', 'experiments/guarded-alignment-runtime/**',
+    'test_daoli_package_and_becoming_discovery': ('pyproject.toml', 'daoli/**', 'tools/daoli.py',
+                                                  'experiments/guarded-alignment-runtime/guarded_alignment/**',
+                                                  BECOMING + '/check_becoming.py', BECOMING + '/Becoming.lean',
+                                                  LEAN + '/lakefile.toml', LEAN + '/lean-architecture.json'),
+    'test_daoli_compiler_runtime': ('tools/daoli.py', 'daoli/**', 'experiments/guarded-alignment-runtime/**',
                                    LEAN + '/lean-toolchain', LEAN + '/lakefile.toml',
                                    LEAN + '/compiler-target/check_compiler_target.py',
                                    '?' + LEAN + '/compiler-target/**', 'daoli-wasm/**', DATA + 'daoli-glyph-dag.json',
@@ -233,7 +237,7 @@ TESTS = {
     'test_lineage': (),
     # the three diagrams built from their own SPECs with labels lengthened; architecture_map reads the live counts
     'test_diagram_fit': (BECOMING + '/becoming-verification.json', LEAN + '/periphery-manifest.json',
-                         'theories/becoming/results/atlas/entries/*.json', 'experiments/guarded-alignment-runtime/**',
+                         'theories/becoming/results/atlas/entries/*.json', 'daoli/**', 'experiments/guarded-alignment-runtime/**',
                          DATA + 'tests.json', RECORDS),
     # the Chiang Mai canvas built into a temporary folder from its draft; skipped where reportlab is not installed
     'test_chiang_mai_canvas': ('output/pdf/generative-chiang-mai-2045.md', 'tools/publishing/build_chiang_mai_canvas.py'),
@@ -316,7 +320,7 @@ TESTS = {
                                'theories/becoming/topics/CANONICAL-MAP.md', 'theories/becoming/ALIGNMENT-FOUNDATION.md',
                                'theories/becoming/topics/HUMAN-AUDIT-GUIDE.md', 'theories/becoming/chapters/08-METHOD.md',
                                '_process/navigation/REPOSITORY.md', 'README.md', '_process/BRIEF.md',
-                               'experiments/guarded-alignment-runtime/**'),
+                               'daoli/**', 'experiments/guarded-alignment-runtime/**'),
     'test_mirror': ('_process/research-config.json',),
     'test_paper_collection': ('papers/**', LEAN + '/**/*.lean', LEAN + '/**/*-verification.json'),
     'test_site': ('_process/research-config.json', 'tools/publishing/**', 'theories/becoming/*.md',
@@ -336,6 +340,9 @@ TESTS = {
     'test_daoli_wasm_runner': ('daoli-wasm/tests/run_all.mjs', 'daoli-wasm/Cargo.toml'),
     'test_daoli_glyph_dag': (DATA + 'daoli-glyph-dag.json',
                              'theories/becoming/results/wisdom/wisdoms/*.json',
+                             'daoli/zh_grammar.py',
+                             'daoli/zh_grammar_golden_v1.json',
+                             'daoli/prc_v3_adt_schema.json',
                              'experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar.py',
                              'experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar_golden_v1.json',
                              'experiments/guarded-alignment-runtime/guarded_alignment/prc_v3_adt_schema.json',
@@ -358,7 +365,7 @@ TESTS = {
     'test_wisdom_pages': ('theories/becoming/results/wisdom/**', 'theories/becoming/results/records/*.json'),
     'test_systemic_root_causes': (BECOMING + '/check_becoming.py', BECOMING + '/scratch_build.py',
                                   LEAN + '/module_checker.py', LEAN + '/check_periphery.py',
-                                  LEAN + '/periphery-manifest.json',
+                                  LEAN + '/periphery-manifest.json', 'daoli/**',
                                   f'{TEST_DIR}/test_map_sheet.py', f'{TEST_DIR}/test_the_map.py',
                                   LEAN + '/audit_support.py', LEAN + '/universal-ethics/generative-capacity/check.py',
                                   'experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/situated-recovery/fetch_sources.py'),

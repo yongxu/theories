@@ -61,6 +61,7 @@ of each source and checker file that `main` does not hold byte for byte. A file 
 holds is named by the receipt's `source_commit` and its sha256; a reused step's log stays
 in the cache under its key.
 """
+import argparse
 import ast
 from collections import namedtuple
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
@@ -4359,14 +4360,16 @@ def _imports(data):
     return tuple(m.strip() for m in re.findall(r"^import\s+(.+)$", code, re.M) if m.strip() != "Std")
 
 
-def ring_direction(index):
+def ring_direction(index, core=CORE, instances=INSTANCES, applications=APPLICATIONS):
     """Imports that cross the ring the wrong way: a core module (the root aside) importing a ring
     module, or an instance importing an application."""
+    ring = list(instances) + list(applications)
+    core_set = set(core)
     wrong = []
-    for name in CORE + INSTANCES:
+    for name in list(core) + list(instances):
         if name == "Becoming":
             continue
-        outside = RING if name in CORE else APPLICATIONS
+        outside = ring if name in core_set else applications
         wrong += [(name, d) for d in imports_of(index[name][0].read_bytes()) if d in outside]
     return wrong
 
@@ -4397,6 +4400,115 @@ def closure(index, roots=CHECKED):
     for name in roots:
         visit(name, [])
     return order
+
+
+def parse_lakefile_libs(lakefile_path=LEAN_ROOT / "lakefile.toml"):
+    """Parse `[[lean_lib]]` blocks from `lakefile.toml` without third-party TOML libs."""
+    if not lakefile_path.is_file():
+        return {}
+    libs = {}
+    for block in lakefile_path.read_text(encoding="utf-8").split("[[lean_lib]]")[1:]:
+        name_m = re.search(r'(?m)^name\s*=\s*"([^"]+)"', block)
+        src_m = re.search(r'(?m)^srcDir\s*=\s*"([^"]+)"', block)
+        roots_m = re.search(r'(?s)roots\s*=\s*\[(.*?)\]', block)
+        globs_m = re.search(r'(?s)globs\s*=\s*\[(.*?)\]', block)
+        if name_m:
+            libs[name_m.group(1)] = {
+                "srcDir": src_m.group(1) if src_m else ".",
+                "roots": re.findall(r'"([^"]+)"', roots_m.group(1)) if roots_m else [],
+                "globs": re.findall(r'"([^"]+)"', globs_m.group(1)) if globs_m else [],
+            }
+    return libs
+
+
+def load_lean_architecture(arch_path=LEAN_ROOT / "lean-architecture.json"):
+    if not arch_path.is_file():
+        return {}
+    try:
+        data = json.loads(arch_path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def discover_tamper_tests(becoming_dir=HERE):
+    """Dynamically discover tamper/Rule-9 verification test suites beside `check_becoming.py`."""
+    return sorted(
+        p for p in becoming_dir.glob("test_*.py")
+        if "tamper" in p.name or "rule9" in p.name
+    )
+
+
+def discover_spine_graph(index, lean_root=LEAN_ROOT):
+    """Derive foundation, L0 kernel, core, and ring modules dynamically from `lakefile.toml`,
+    `lean-architecture.json`, and `Becoming.lean` imports instead of static lists."""
+    libs = parse_lakefile_libs(lean_root / "lakefile.toml")
+    arch = load_lean_architecture(lean_root / "lean-architecture.json")
+
+    l1_libs = ((arch.get("layers") or {}).get("L1-discrete") or {}).get("lake_libs") or []
+    foundation = [lib for lib in l1_libs if lib not in {"Becoming", "BecomingKernel", "BecomingSpine"}]
+    if not foundation:
+        foundation = list(FOUNDATION)
+
+    kernel_roots = (libs.get("BecomingKernel") or {}).get("roots") or []
+    if kernel_roots and all(r in index for r in kernel_roots):
+        kernel = closure(index, kernel_roots)
+    else:
+        kernel = list(arch.get("kernel_modules") or KERNEL)
+
+    becoming_roots = (libs.get("Becoming") or {}).get("roots") or ["Becoming"]
+    full_closure = closure(index, becoming_roots)
+    becoming_imports = (
+        imports_of(index[becoming_roots[0]][0].read_bytes())
+        if becoming_roots and becoming_roots[0] in index
+        else []
+    )
+
+    foundation_set = set(foundation)
+    instances = [m for m in INSTANCES if m in full_closure]
+    applications = [m for m in APPLICATIONS if m in full_closure]
+    ring = instances + applications
+    ring_set = set(ring)
+
+    core = [m for m in full_closure if m not in foundation_set and m not in ring_set]
+    spine = core + ring + list(BRIDGE)
+    pure = foundation + core + ring
+    checked = spine + list(PERIPHERY_JOINS)
+
+    return {
+        "lakefile_libs": sorted(libs),
+        "foundation": foundation,
+        "kernel": kernel,
+        "core": core,
+        "instances": instances,
+        "applications": applications,
+        "ring": ring,
+        "bridge": list(BRIDGE),
+        "spine": spine,
+        "periphery_joins": list(PERIPHERY_JOINS),
+        "checked": checked,
+        "pure": pure,
+        "full_closure": full_closure,
+        "becoming_imports": becoming_imports,
+        "tamper_tests": discover_tamper_tests(HERE),
+        "static_core_matches_dynamic": set(core) == set(CORE),
+    }
+
+
+def run_tamper_tests(tamper_files):
+    """Run discovered core tamper suites under `-B -O`."""
+    results = []
+    for tf in tamper_files:
+        proc = subprocess.run(
+            [sys.executable, "-B", "-O", str(tf)],
+            cwd=str(tf.parent),
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+        )
+        _require(proc.returncode == 0, ("core tamper suite failed", tf.name, proc.stdout))
+        results.append({"suite": str(tf.relative_to(LEAN_ROOT)), "returncode": proc.returncode})
+    return results
 
 
 # Lean steps that passed, kept outside the repository so that every worktree shares them.
@@ -5232,14 +5344,51 @@ RUNNER_FUNCTIONS = (_require, resolve_lean, source_file, imports_of, _imports, s
 RUNNER = code_digest(RUNNER_FUNCTIONS)
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Dynamic Lake + Becoming.lean core spine checker.")
+    parser.add_argument("--with-tampers", action="store_true",
+                        help="Also run discovered core tamper/Rule-9 suites beside check_becoming.py.")
+    parser.add_argument("--discover-only", action="store_true",
+                        help="Print the dynamically discovered module graph and tamper suites without running Lean.")
+    args = parser.parse_args(argv)
+
+    index = module_index()
+    graph = discover_spine_graph(index)
+    foundation = graph["foundation"]
+    kernel = graph["kernel"]
+    core = graph["core"]
+    instances = graph["instances"]
+    applications = graph["applications"]
+    ring = graph["ring"]
+    bridge = graph["bridge"]
+    spine = graph["spine"]
+    periphery_joins = graph["periphery_joins"]
+    checked = graph["checked"]
+    pure = graph["pure"]
+
+    if args.discover_only:
+        print(json.dumps({
+            "discovery": "dynamic-lakefile-and-becoming-lean",
+            "lakefile_libs_count": len(graph["lakefile_libs"]),
+            "foundation_modules": foundation,
+            "kernel_modules": sorted(kernel),
+            "core_count": len(core),
+            "instances_count": len(instances),
+            "applications_count": len(applications),
+            "closure_count": len(graph["full_closure"]),
+            "becoming_imports_count": len(graph["becoming_imports"]),
+            "superseded_count": len(SUPERSEDED),
+            "tamper_suites": [str(p.relative_to(LEAN_ROOT)) for p in graph["tamper_tests"]],
+            "static_core_matches_dynamic": graph["static_core_matches_dynamic"],
+        }, indent=2))
+        return 0
+
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
     receipt_path, runs = output_paths(RECEIPT, RETAINED)
     retained = runs / stamp
     retained.mkdir(parents=True, exist_ok=False)
-    index = module_index()
-    order = closure(index)
-    core_closure = closure(index, CORE)
+    order = closure(index, checked)
+    core_closure = closure(index, core)
     paths = {name: index[name][0] for name in order}
     sources = {name: paths[name].read_bytes() for name in order}
     helper_paths = [Path(__file__).resolve(), LEAN_ROOT / "audit_support.py"]
@@ -5252,12 +5401,13 @@ def main():
         (retained / name).write_bytes(data)
     receipt = {
         "status": "checking", "utc": stamp, "toolchain": TOOLCHAIN,
+        "module_discovery": "dynamic-lakefile-and-becoming-lean",
         "retained_run": shown(retained),
-        "spine_modules": SPINE,
-        "kernel_modules": sorted(KERNEL),
-        "core_modules": CORE, "foundation_modules": FOUNDATION, "bridge_modules": BRIDGE,
-        "instance_modules": INSTANCES, "application_modules": APPLICATIONS,
-        "periphery_join_modules": PERIPHERY_JOINS,
+        "spine_modules": spine,
+        "kernel_modules": sorted(kernel),
+        "core_modules": core, "foundation_modules": foundation, "bridge_modules": bridge,
+        "instance_modules": instances, "application_modules": applications,
+        "periphery_join_modules": periphery_joins,
         "core_closure": core_closure,
         "compile_order": order,
         "source_paths": {name: str(paths[name].relative_to(LEAN_ROOT)) for name in order},
@@ -5273,25 +5423,25 @@ def main():
     steps = receipt["lean_steps"] = {"cache": str(CACHE), "fresh": FRESH, "ran": [], "reused": {}, "keys": {},
                                      "seconds": {}}
     try:
-        kernel_closure = closure(index, KERNEL)
-        _require(sorted(kernel_closure) == sorted(KERNEL), ("L0 kernel imports outside KERNEL", kernel_closure))
-        _require(sorted(core_closure) == sorted(PURE), ("core imports outside the core", core_closure))
-        overlap = set(CORE) & set(RING)
-        _require(not overlap and len(set(RING)) == len(RING), ("overlapping or duplicate ring modules", sorted(overlap)))
-        wrong = ring_direction(index)
+        kernel_closure = closure(index, kernel)
+        _require(sorted(kernel_closure) == sorted(kernel), ("L0 kernel imports outside KERNEL", kernel_closure))
+        _require(sorted(core_closure) == sorted(pure), ("core imports outside the core", core_closure))
+        overlap = set(core) & set(ring)
+        _require(not overlap and len(set(ring)) == len(ring), ("overlapping or duplicate ring modules", sorted(overlap)))
+        wrong = ring_direction(index, core=core, instances=instances, applications=applications)
         _require(not wrong, ("import against the ring's direction", wrong))
         # A superseded module stays out of the run, and the core modules said to state it are core.
         superseded = set(SUPERSEDED) & set(order)
         _require(not superseded, ("superseded module in the run", sorted(superseded)))
         for name, stated_by in SUPERSEDED.items():
             _require(len(index.get(name, [])) == 1, ("superseded module not found once", name))
-            _require(stated_by and all(m in PURE for m in stated_by), ("superseded module not stated by the core", name, stated_by))
+            _require(stated_by and all(m in pure for m in stated_by), ("superseded module not stated by the core", name, stated_by))
         receipt["superseded_modules"] = {
             name: {"source_path": str(index[name][0].relative_to(LEAN_ROOT)),
                    "source_sha256": audit_support.digest(index[name][0].read_bytes()),
                    "stated_by": stated_by}
             for name, stated_by in SUPERSEDED.items()}
-        inherited = [name for name in order if name not in CHECKED]
+        inherited = [name for name in order if name not in checked]
         # A record of history, not a check: inherited modules are compiled and audited below.
         # A receipt counts where it maps the module to its current bytes and has passed.
         receipts = passed_receipts(exclude=(RECEIPT, RETAINED, receipt_path, runs))
@@ -5309,8 +5459,8 @@ def main():
             name: {"private": [item["name"] for item in scans[name]["private"]],
                    "unnamed_instance_lines": scans[name]["unnamed_instances"],
                    "covered_by": ("core environment audit" if name in core_closure
-                                  else "bridge environment audit" if name in BRIDGE
-                                  else "none (periphery join)" if name in PERIPHERY_JOINS else "none (inherited)")}
+                                  else "bridge environment audit" if name in bridge
+                                  else "none (periphery join)" if name in periphery_joins else "none (inherited)")}
             for name in order if scans[name]["private"] or scans[name]["unnamed_instances"]}
         receipt["market_names"] = market_names(registry)
         command, binary, found_by = resolve_lean()
@@ -5347,14 +5497,14 @@ def main():
             extra = [("environment", "EnvironmentAudit.lean", ENVIRONMENT_AUDIT.format(
                 imports="\n".join("import " + name for name in core_closure),
                 modules=", ".join("`" + name for name in core_closure)))]
-            if BRIDGE:
+            if bridge:
                 extra.append(("bridge environment", "BridgeEnvironmentAudit.lean", ENVIRONMENT_AUDIT.format(
-                    imports="\n".join("import " + name for name in BRIDGE),
-                    modules=", ".join("`" + name for name in BRIDGE))))
+                    imports="\n".join("import " + name for name in bridge),
+                    modules=", ".join("`" + name for name in bridge))))
             extra.append(("controls", "Controls.lean", CONTROLS))
             # The core needs nothing beyond Lean's prelude: it is compiled again from the prelude alone.
             plan, files = lean_plan(context, sources, keys, registry, order, audited=order,
-                                    signed=[name for name in order if name in CHECKED], prelude=core_closure, extra=extra)
+                                    signed=[name for name in order if name in checked], prelude=core_closure, extra=extra)
             write_files(work, files)
             # Each Lean step waits for the compiles of the modules it imports (run_graph);
             # `sequence` is the order of a one-at-a-time run, which the receipt keeps.
@@ -5377,14 +5527,14 @@ def main():
                         _require(match, ("missing axiom report", full, output))
                         axioms = [a.strip() for a in match[1].split(",") if a.strip()]
                     _require(set(axioms) <= {"propext", "Quot.sound", "Classical.choice"}, (full, axioms))
-                    _require(name not in SPINE + PURE or not axioms, (full, axioms))
+                    _require(name not in spine + pure or not axioms, (full, axioms))
                     dependencies[full] = axioms
                 records.append({
-                    "module": name, "spine": name in SPINE,
-                    "layer": ("foundation" if name in FOUNDATION else "core" if name in CORE
-                              else "instance" if name in INSTANCES else "application" if name in APPLICATIONS
-                              else "bridge" if name in BRIDGE
-                              else "periphery join" if name in PERIPHERY_JOINS else "inherited"),
+                    "module": name, "spine": name in spine,
+                    "layer": ("foundation" if name in foundation else "core" if name in core
+                              else "instance" if name in instances else "application" if name in applications
+                              else "bridge" if name in bridge
+                              else "periphery join" if name in periphery_joins else "inherited"),
                     "theorems": sum(x["kind"] == "theorem" for x in registry[name]),
                     "declarations": registry[name], "axiom_dependencies": dependencies,
                     "kernel_checked": True,
@@ -5405,8 +5555,8 @@ def main():
             constants, generated = environment_audit(outputs["environment"], core_closure)
             receipt["core_closure_constants"] = constants
             receipt["generated_axiom_dependencies"] = generated
-            constants, generated = (environment_audit(outputs["bridge environment"], BRIDGE)
-                                    if BRIDGE else ({}, {}))
+            constants, generated = (environment_audit(outputs["bridge environment"], bridge)
+                                    if bridge else ({}, {}))
             receipt["bridge_constants"] = constants
             receipt["bridge_generated_axiom_dependencies"] = generated
             receipt["core_compiles_from_prelude"] = True
@@ -5417,6 +5567,10 @@ def main():
                 {"claim": "a run with a common condition is connected under the relational reading", "kernel_checked": True, "counted_as_new_theorem": False},
                 {"claim": "the stepwise reading is connected by a common condition and includes a living event", "kernel_checked": True, "counted_as_new_theorem": False},
             ]
+        tamper_results = run_tamper_tests(graph["tamper_tests"]) if args.with_tampers else []
+        if args.with_tampers:
+            receipt["tampers_checked"] = True
+            receipt["tamper_suites"] = tamper_results
         receipt["source_unchanged_during_check"] = all(
             paths[name].read_bytes() == data for name, data in sources.items())
         _require(receipt["source_unchanged_during_check"], "Source changed; only snapshot checked")
@@ -5433,14 +5587,17 @@ def main():
         raise
     finally:
         publish_receipt(receipt_path, retained, receipt)
-    spine = [r for r in records if r["spine"]]
+    spine_records = [r for r in records if r["spine"]]
     print(json.dumps({
         "status": receipt["status"],
+        "module_discovery": receipt["module_discovery"],
+        "tampers_checked": bool(args.with_tampers),
+        "tamper_suites": [t["suite"] for t in receipt.get("tamper_suites", [])],
         "core_closure": core_closure,
         "core_axioms": sorted({a for r in records if r["layer"] in ("foundation", "core", "instance", "application")
                                for aa in r["axiom_dependencies"].values() for a in aa}),
-        "spine_theorems": {r["module"]: r["theorems"] for r in spine},
-        "spine_declaration_audits": sum(len(r["declarations"]) for r in spine),
+        "spine_theorems": {r["module"]: r["theorems"] for r in spine_records},
+        "spine_declaration_audits": sum(len(r["declarations"]) for r in spine_records),
         "generated_with_axioms": len(receipt.get("generated_axiom_dependencies", {})),
         "bridge_constants": sum(receipt.get("bridge_constants", {}).values()),
         "bridge_generated_with_axioms": len(receipt.get("bridge_generated_axiom_dependencies", {})),
@@ -5459,7 +5616,8 @@ def main():
         "lean": receipt.get("lean_resolution"),
         "receipt": str(receipt_path),
     }))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

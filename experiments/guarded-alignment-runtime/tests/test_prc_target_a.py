@@ -175,7 +175,9 @@ class TestTargetAOffline(unittest.TestCase):
         self.assertIn("¬ ((0 ≤[natOrderedScale] 1) ∧ (0 ≤[natEqScale] 1))", pr3_false_res["lean_source"])
 
     def test_axiom_and_assert_hygiene_on_target_a(self):
-        src = (PACKAGE_DIR / "target_a.py").read_text(encoding="utf-8")
+        daoli_target_a = PACKAGE_DIR.parents[2] / "daoli" / "target_a.py"
+        target_a_path = daoli_target_a if daoli_target_a.is_file() else (PACKAGE_DIR / "target_a.py")
+        src = target_a_path.read_text(encoding="utf-8")
         tree = ast.parse(src, filename="target_a.py")
         self.assertEqual([n.lineno for n in ast.walk(tree) if isinstance(n, ast.Assert)], [])
 

@@ -1,0 +1,179 @@
+{
+  "case_id": "H01",
+  "title": "大盈若冲 / 知足不辱 (Frozen Holdout Reading Lock)",
+  "core_law": "coupledPair",
+  "boundaries": ["B3", "B4", "B6"],
+  "subcases": {
+    "H01.a_orthodox": {
+      "case_id": "H01",
+      "sub_id": "H01.a_orthodox",
+      "title": "Restrained neutral draw stays within R=2 on Fin 4",
+      "stage": "witness",
+      "expected_verdict": "WITNESS_FOUND",
+      "expected_exit_code": 0,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "D1",
+          "carrier": {"kind": "Fin", "n": 4},
+          "scale_sort": "natOrderedScale",
+          "storage": [0, 1, 2, 3],
+          "relations": {"step": [[2, 0, 2], [2, 1, 3]]},
+          "n_inputs": 2,
+          "n_outputs": 1,
+          "out": [[0, 0], [0, 0], [0, 0], [0, 0]],
+          "draw": [[1], [2]],
+          "supply": [[1], [1]]
+        },
+        {
+          "kind": "sys",
+          "id": "D2",
+          "carrier": {"kind": "Fin", "n": 4},
+          "scale_sort": "natOrderedScale",
+          "storage": [0, 1, 2, 3],
+          "relations": {"step": [[0, 0, 0]]},
+          "n_inputs": 1,
+          "n_outputs": 1,
+          "out": [[0], [0], [0], [0]],
+          "draw": [[0]],
+          "supply": [[0]]
+        },
+        {
+          "kind": "pair",
+          "id": "D12",
+          "left_sys": "D1",
+          "right_sys": "D2",
+          "scale_sort": "natOrderedScale",
+          "bound_R": 2,
+          "allowed": {
+            "guard": "draw_le_supply",
+            "steps": [
+              {"before": [2, 0], "action": [0, 0], "after": [2, 0]},
+              {"before": [2, 0], "action": [1, 0], "after": [3, 0]}
+            ]
+          },
+          "interchange_proof": "natOrderedScale_interchange",
+          "right_cancellative_proof": "natOrderedScale_rightCancellative"
+        },
+        {
+          "kind": "reading",
+          "id": "read_h01_orthodox",
+          "src_span": "老子·四十四章/四十五章",
+          "delta_premise": ["draw ≤ supply at r=2"],
+          "reading_role": "orthodox",
+          "target_claim_id": "H01.a_orthodox"
+        }
+      ],
+      "query": {
+        "kind": "coupled_pair",
+        "pair_id": "D12",
+        "goal": "storage_within_bound",
+        "before": [2, 0],
+        "action": [0, 0],
+        "after": [2, 0]
+      },
+      "metadata": {"holdout": true}
+    },
+    "H01.b_rival": {
+      "case_id": "H01",
+      "sub_id": "H01.b_rival",
+      "title": "Dropping draw <= supply steps 2 -> 3 > R=2 on Fin 4",
+      "stage": "refute",
+      "expected_verdict": "REFUTED",
+      "expected_exit_code": 3,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "D1",
+          "carrier": {"kind": "Fin", "n": 4},
+          "scale_sort": "natOrderedScale",
+          "storage": [0, 1, 2, 3],
+          "relations": {"step": [[2, 0, 2], [2, 1, 3]]},
+          "n_inputs": 2,
+          "n_outputs": 1,
+          "out": [[0, 0], [0, 0], [0, 0], [0, 0]],
+          "draw": [[1], [2]],
+          "supply": [[1], [1]]
+        },
+        {
+          "kind": "sys",
+          "id": "D2",
+          "carrier": {"kind": "Fin", "n": 4},
+          "scale_sort": "natOrderedScale",
+          "storage": [0, 1, 2, 3],
+          "relations": {"step": [[0, 0, 0]]},
+          "n_inputs": 1,
+          "n_outputs": 1,
+          "out": [[0], [0], [0], [0]],
+          "draw": [[0]],
+          "supply": [[0]]
+        },
+        {
+          "kind": "pair",
+          "id": "D12",
+          "left_sys": "D1",
+          "right_sys": "D2",
+          "scale_sort": "natOrderedScale",
+          "bound_R": 2,
+          "allowed": {
+            "guard": "all",
+            "steps": [
+              {"before": [2, 0], "action": [0, 0], "after": [2, 0]},
+              {"before": [2, 0], "action": [1, 0], "after": [3, 0]}
+            ]
+          },
+          "interchange_proof": "natOrderedScale_interchange",
+          "right_cancellative_proof": "natOrderedScale_rightCancellative"
+        },
+        {
+          "kind": "reading",
+          "id": "read_h01_rival",
+          "src_span": "老子·四十四章/四十五章",
+          "delta_premise": ["omit draw ≤ supply"],
+          "reading_role": "rival",
+          "target_claim_id": "H01.b_rival"
+        }
+      ],
+      "query": {
+        "kind": "coupled_pair",
+        "pair_id": "D12",
+        "goal": "storage_within_bound",
+        "before": [2, 0],
+        "action": [1, 0],
+        "after": [3, 0]
+      },
+      "metadata": {"holdout": true}
+    },
+    "H01.c_lock": {
+      "case_id": "H01",
+      "sub_id": "H01.c_lock",
+      "title": "Shared src_span locks orthodox vs rival reading as CONTESTED_READING",
+      "stage": "reading_lock",
+      "expected_verdict": "CONTESTED_READING",
+      "expected_exit_code": 3,
+      "declarations": [
+        {
+          "kind": "reading",
+          "id": "read_h01_orthodox",
+          "src_span": "老子·四十四章/四十五章",
+          "delta_premise": ["draw ≤ supply at r=2"],
+          "reading_role": "orthodox",
+          "target_claim_id": "H01.a_orthodox"
+        },
+        {
+          "kind": "reading",
+          "id": "read_h01_rival",
+          "src_span": "老子·四十四章/四十五章",
+          "delta_premise": ["omit draw ≤ supply"],
+          "reading_role": "rival",
+          "target_claim_id": "H01.b_rival"
+        }
+      ],
+      "query": {
+        "kind": "reading_lock",
+        "sub_ids": ["H01.a_orthodox", "H01.b_rival"]
+      },
+      "metadata": {"holdout": true}
+    }
+  }
+}

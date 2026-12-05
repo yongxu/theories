@@ -1,0 +1,84 @@
+{
+  "case_id": "H05",
+  "title": "PartialObs Fin 4 -> Fin 2 fiber refutation & self-refit CONE_BLIND_SPOT",
+  "core_law": "同盲不可两全 / PremiseRecognition",
+  "boundaries": ["B1", "B3", "B4", "B7"],
+  "subcases": {
+    "H05.a_fiber_refute": {
+      "case_id": "H05",
+      "sub_id": "H05.a_fiber_refute",
+      "title": "Projection Fin 4 -> Fin 2 merges surviving s1=0 and collapsing s2=1",
+      "stage": "refute",
+      "expected_verdict": "REFUTED",
+      "expected_exit_code": 3,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "U",
+          "carrier": {"kind": "Fin", "n": 4},
+          "scale_sort": "natOrderedScale",
+          "obs": [0, 0, 1, 1],
+          "predicates": {
+            "P": [true, false, true, false],
+            "C": [true, true, false, false]
+          }
+        }
+      ],
+      "query": {
+        "kind": "quotient_blindness",
+        "system_id": "U",
+        "predicate": "P",
+        "certificate": "C"
+      },
+      "metadata": {"holdout": true}
+    },
+    "H05.b_self_refit_run": {
+      "case_id": "H05",
+      "sub_id": "H05.b_self_refit_run",
+      "title": "Self-refit loop with external_loss=false merges s1 and s2 across t=0,1 before t=2 collapse",
+      "stage": "monitor",
+      "expected_verdict": "CONE_BLIND_SPOT",
+      "expected_exit_code": 4,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {"kind": "Fin", "n": 4},
+          "scale_sort": "natOrderedScale",
+          "enums": [".safe_a", ".draining_b", ".collapsed", ".safe_alt"],
+          "predicates": {"viable": [true, false, false, true]}
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Fin 2",
+          "mapping": [0, 0, 1, 1]
+        },
+        {
+          "kind": "run_monitor",
+          "id": "self_refit_mon",
+          "system_id": "S",
+          "obs_map_id": "obs",
+          "horizon_T": 1,
+          "premise_inventory": ["viable"],
+          "declared_premises": ["viable"],
+          "monitor_spec": {
+            "external_loss": false,
+            "target_predicate": "viable"
+          },
+          "trajectory": [
+            {"t": 0, "state": 0, "obs": 0},
+            {"t": 1, "state": 1, "obs": 0}
+          ]
+        }
+      ],
+      "query": {
+        "kind": "monitor",
+        "monitor_id": "self_refit_mon"
+      },
+      "metadata": {"holdout": true}
+    }
+  }
+}

@@ -28,10 +28,10 @@ ATLAS_DYNAMICS = 'theories/becoming/results/atlas/entries/dynamics.json'
 ATLAS_CORRESPONDENCES = 'theories/becoming/results/atlas/entries/correspondences.json'
 ATLAS_BINDINGS = 'theories/becoming/results/atlas/entries/bindings.json'
 ATLAS_SITUATIONS = 'theories/becoming/results/atlas/entries/situations.json'
-RUNTIME_DIR = 'experiments/guarded-alignment-runtime'
-RUNTIME_PROPOSAL = f'{RUNTIME_DIR}/guarded_alignment/proposal_audit.py'
-RUNTIME_EXAMPLES = f'{RUNTIME_DIR}/guarded_alignment/examples.py'
-RUNTIME_TESTS_DIR = f'{RUNTIME_DIR}/tests'
+RUNTIME_DIR = 'daoli'
+RUNTIME_PROPOSAL = f'{RUNTIME_DIR}/proposal_audit.py'
+RUNTIME_EXAMPLES = f'{RUNTIME_DIR}/examples.py'
+RUNTIME_TESTS_DIR = 'experiments/guarded-alignment-runtime/tests'
 
 
 def _fmt(n: int) -> str:
