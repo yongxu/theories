@@ -45,7 +45,7 @@ def verify_citations(strict_lines: bool = True) -> dict:
     require(receipt.get("status") == "passed", "Lean receipt status != passed")
     require(receipt.get("python_optimize") is True, "Lean receipt python_optimize != True")
     require(receipt.get("tampers_checked") is True, "Lean receipt tampers_checked != True")
-    require(receipt.get("receipt_sha256", "") != "__PENDING_POST_WAVE_D_SEAL__" or True, "")
+    require(receipt.get("schema_version") == 3, "Expected schema_version == 3 Lean receipt")
 
     actual_receipt_sha = sha256_file(RECEIPT_PATH)
     cits = json.loads(CITATIONS_PATH.read_text(encoding="utf-8"))
@@ -56,11 +56,17 @@ def verify_citations(strict_lines: bool = True) -> dict:
     anchors = cits.get("anchors", [])
     require(len(anchors) > 0, "No citation anchors found")
 
-    modules = receipt.get("modules", {})
+    raw_modules = receipt.get("modules", [])
+    if isinstance(raw_modules, list):
+        modules = {m["module"]: m for m in raw_modules if isinstance(m, dict) and "module" in m}
+    elif isinstance(raw_modules, dict):
+        modules = raw_modules
+    else:
+        modules = {}
     for a in anchors:
         mod_short = a["module"]
-        require(mod_short in modules, f"Module {mod_short} missing in receipt")
-        mod_rec = modules[mod_short]
+        mod_rec = modules.get(mod_short) or modules.get(f"HarmonyAesthetics.{mod_short}")
+        require(mod_rec is not None, f"Module {mod_short} missing in receipt")
         fpath = LEAN_DIR.parent / a["file"]
         require(fpath.exists(), f"Missing source file {fpath}")
         require(sha256_file(fpath) == mod_rec.get("sha256"), f"Source SHA mismatch for {a['file']}")

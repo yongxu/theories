@@ -1,0 +1,2490 @@
+{
+  "schema_version": 3,
+  "package": "HarmonyAesthetics",
+  "bridge_module": "HarmonyAesthetics",
+  "row": "HA1",
+  "status": "passed",
+  "python_optimize": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261205T115219.285575Z",
+  "frozen_paths_checked_untouched": true,
+  "tampers_checked": true,
+  "scope": "Stratum-1 Lean 4 formalization of Harmony, Beauty, Musical Incommensurability, and the Six-Word Boundary System (真·谐·和·好·美·善) across five zero-axiom Init-only L1 modules (HarmonyCore, TruthAndTimeCore, DiagonalStyleAndSublime, EmbodimentAndCraftCore, SixWordBoundaryFirewall) and two standard-Mathlib L2 dynamical modules (HarmonyPhaseTransitions, EntrainmentAndCraftPhase). Proves Pythagorean comma gluing obstruction, 12-TET minimax optimality vs wolf-fifth trade-offs, Luan/He/Tong/Kong-Zhi separations, anti-illusion OpenPort refutability, path-dependent cadence vs memoryless quotients, style aging He -> Tong, sublime three-way separation, Kuramoto entrainment vs bistable trust escape, and pairwise six-word boundary non-entailments against scalar proxy collapse. Limitations and failure walls: empirical aesthetic correspondence on live human corpora is not proved here (Rule 2 correspondence wall), finite passing observation prefixes never certify eternal premise satisfaction (Non-Entailment 1 / 验 ⊭), and mechanistic invariants never entail Stratum-3 normative obligations (Non-Entailment 2 / 独 ⊭).",
+  "source_paths": {
+    "HarmonyAesthetics.HarmonyCore": "harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean",
+    "HarmonyAesthetics.TruthAndTimeCore": "harmony-aesthetics/HarmonyAesthetics/TruthAndTimeCore.lean",
+    "HarmonyAesthetics.DiagonalStyleAndSublime": "harmony-aesthetics/HarmonyAesthetics/DiagonalStyleAndSublime.lean",
+    "HarmonyAesthetics.EmbodimentAndCraftCore": "harmony-aesthetics/HarmonyAesthetics/EmbodimentAndCraftCore.lean",
+    "HarmonyAesthetics.SixWordBoundaryFirewall": "harmony-aesthetics/HarmonyAesthetics/SixWordBoundaryFirewall.lean",
+    "HarmonyAesthetics.HarmonyPhaseTransitions": "harmony-aesthetics/HarmonyAesthetics/HarmonyPhaseTransitions.lean",
+    "HarmonyAesthetics.EntrainmentAndCraftPhase": "harmony-aesthetics/HarmonyAesthetics/EntrainmentAndCraftPhase.lean",
+    "HarmonyAesthetics": "harmony-aesthetics/HarmonyAesthetics.lean"
+  },
+  "source_sha256": {
+    "HarmonyAesthetics.HarmonyCore": "fef0e8c9c626501bd9099da2a69e9d48ecc19d683441df28b4917b33877bbfee",
+    "HarmonyAesthetics.TruthAndTimeCore": "f09a8ba16222fe377b067c7377759d0b7d31435142ad5f43c8260b1ae5dbba5d",
+    "HarmonyAesthetics.DiagonalStyleAndSublime": "6498e53e3c832e10ea94f2cbaba2ceb6b1d191b85c0ca1b9943faa713819ed79",
+    "HarmonyAesthetics.EmbodimentAndCraftCore": "55c28e037aaeee0408f275ffd23af76b60cbaad2271231e27c38278ca4ac04a0",
+    "HarmonyAesthetics.SixWordBoundaryFirewall": "6064683b950f1ba38c25174aa74f7c7c2ecd1b2f472bcfdf0542d4dbf3ce48f9",
+    "HarmonyAesthetics.HarmonyPhaseTransitions": "f3ab33833e4acc64355d93e2e741607d46dbb88e7b8cd793524d49724b4845dd",
+    "HarmonyAesthetics.EntrainmentAndCraftPhase": "27da942d72da2083e1ad6d17e7882808fc71c4e4e10463e57ee206103339ab2f",
+    "HarmonyAesthetics": "8ab264b53497e52edef3953f24376b12ab7b1a0edd9971c5b97f8b487772f1c4"
+  },
+  "modules": [
+    {
+      "module": "HarmonyAesthetics.HarmonyCore",
+      "file": "harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean",
+      "sha256": "fef0e8c9c626501bd9099da2a69e9d48ecc19d683441df28b4917b33877bbfee",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.Kernel.Modal",
+        "Becoming.LinearGluing",
+        "Becoming.Viability",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 687,
+      "total_env_constants": 212,
+      "authored_theorem_count": 45,
+      "authored_def_and_type_count": 94,
+      "compiler_helper_count": 73,
+      "authored_theorems": {
+        "HarmonyAesthetics.HarmonicRegime.ofNat_ctorIdx": [],
+        "HarmonyAesthetics.NegativeSpaceFrame.hFit": [],
+        "HarmonyAesthetics.comma_gluing_obstruction_int": [],
+        "HarmonyAesthetics.coprime_overtone_phase_closure": [],
+        "HarmonyAesthetics.luan_he_tong_three_way_separation": [],
+        "HarmonyAesthetics.negative_space_slack_and_co_creation_port": [],
+        "HarmonyAesthetics.octave_fifth_fourth_phase_closure": [],
+        "HarmonyAesthetics.pow_three_ne_pow_two": [],
+        "HarmonyAesthetics.pythagorean_comma_no_closure": [],
+        "HarmonyAesthetics.xie_vs_he_separation": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.beqFin_nextFin_eq_prevFin": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.bool_totalOf_eq_foldr": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.exists_nonzero_of_list": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.foldr_add_zero_list": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.foldr_xor_eq_single": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.foldr_xor_map_add": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.foldr_xor_nat": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.foldr_xor_single_succ": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.foldr_xor_single_zero": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.foldr_xor_zero_step": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.isOdd_add_two_self": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.isOdd_pow_three": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.isOdd_pow_two": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.isOdd_three_mul": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.isOdd_two_mul": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.list_map_congr": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.list_map_map": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.mem_finList": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.mem_map_of_mem": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq_eq": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq_refl": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBlt_of_lt": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBlt_succ_false_eq": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_add_sub_cancel_le": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_add_two_step": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_ge_of_not_lt": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_le_add_right": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_le_of_sub_zero": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_lt_add_pos_right": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_lt_of_natBlt": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_pos_of_two_le": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_sub_one_lt": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_sub_self": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_succ_sub_succ": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nextFin_val": []
+      },
+      "authored_defs": {
+        "HarmonyAesthetics.HarmonicRegime": [],
+        "HarmonyAesthetics.HarmonicRegime._sizeOf_1": [],
+        "HarmonyAesthetics.HarmonicRegime._sizeOf_inst": [],
+        "HarmonyAesthetics.HarmonicRegime.casesOn": [],
+        "HarmonyAesthetics.HarmonicRegime.ctorElim": [],
+        "HarmonyAesthetics.HarmonicRegime.ctorElimType": [],
+        "HarmonyAesthetics.HarmonicRegime.he.elim": [],
+        "HarmonyAesthetics.HarmonicRegime.luan.elim": [],
+        "HarmonyAesthetics.HarmonicRegime.noConfusion": [],
+        "HarmonyAesthetics.HarmonicRegime.ofNat": [],
+        "HarmonyAesthetics.HarmonicRegime.recOn": [],
+        "HarmonyAesthetics.HarmonicRegime.tong.elim": [],
+        "HarmonyAesthetics.HeState": [],
+        "HarmonyAesthetics.HeterogeneityFloor": [],
+        "HarmonyAesthetics.NegativeSpaceFrame": [],
+        "HarmonyAesthetics.NegativeSpaceFrame._sizeOf_1": [],
+        "HarmonyAesthetics.NegativeSpaceFrame._sizeOf_inst": [],
+        "HarmonyAesthetics.NegativeSpaceFrame.cap": [],
+        "HarmonyAesthetics.NegativeSpaceFrame.casesOn": [],
+        "HarmonyAesthetics.NegativeSpaceFrame.fill": [],
+        "HarmonyAesthetics.NegativeSpaceFrame.mk._flat_ctor": [],
+        "HarmonyAesthetics.NegativeSpaceFrame.mk.noConfusion": [],
+        "HarmonyAesthetics.NegativeSpaceFrame.noConfusion": [],
+        "HarmonyAesthetics.NegativeSpaceFrame.recOn": [],
+        "HarmonyAesthetics.NegativeSpaceFrame.slack": [],
+        "HarmonyAesthetics.VoiceCouplingState": [],
+        "HarmonyAesthetics.VoiceCouplingState._sizeOf_1": [],
+        "HarmonyAesthetics.VoiceCouplingState._sizeOf_inst": [],
+        "HarmonyAesthetics.VoiceCouplingState.casesOn": [],
+        "HarmonyAesthetics.VoiceCouplingState.diversity": [],
+        "HarmonyAesthetics.VoiceCouplingState.friction": [],
+        "HarmonyAesthetics.VoiceCouplingState.mk._flat_ctor": [],
+        "HarmonyAesthetics.VoiceCouplingState.mk.noConfusion": [],
+        "HarmonyAesthetics.VoiceCouplingState.noConfusion": [],
+        "HarmonyAesthetics.VoiceCouplingState.openBit": [],
+        "HarmonyAesthetics.VoiceCouplingState.recOn": [],
+        "HarmonyAesthetics.VoiceCouplingState.res": [],
+        "HarmonyAesthetics.XieState": [],
+        "HarmonyAesthetics.cycleCommaLinearSystem": [],
+        "HarmonyAesthetics.instDecidableEqHarmonicRegime": [],
+        "HarmonyAesthetics.instDecidableEqVoiceCouplingState": [],
+        "HarmonyAesthetics.instDecidableEqVoiceCouplingState.decEq": [],
+        "HarmonyAesthetics.isOdd": [],
+        "HarmonyAesthetics.isOdd._f": [],
+        "HarmonyAesthetics.isOdd._sunfold": [],
+        "HarmonyAesthetics.isOdd._unsafe_rec": [],
+        "HarmonyAesthetics.liveTargets": [],
+        "HarmonyAesthetics.parityAmounts": [],
+        "HarmonyAesthetics.regimeProcess": [],
+        "HarmonyAesthetics.regimeStep": [],
+        "HarmonyAesthetics.safeFloor": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.beqFin": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.bool_totalOf_eq_foldr._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.exists_nonzero_of_list._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.finList": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.finList._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.finList._sunfold": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.finList._unsafe_rec": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.foldr_add_zero_list._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.foldr_xor_map_add._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.foldr_xor_nat._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.foldr_xor_zero_step._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.isOdd_add_two_self._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.isOdd_pow_three._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.list_map_congr._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.list_map_map._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.mem_finList._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.mem_map_of_mem._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq._sunfold": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq._unsafe_rec": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq_eq._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq_refl._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBlt": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBlt._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBlt._sunfold": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBlt._unsafe_rec": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBlt_of_lt._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBlt_succ_false_eq._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_add_sub_cancel_le._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_ge_of_not_lt._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_le_add_right._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_le_of_sub_zero._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_lt_of_natBlt._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_sub_self._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_succ_sub_succ._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nextFin": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nextVal": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.prevFin": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.repUnit": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.repUnit._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.repUnit._sunfold": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.repUnit._unsafe_rec": []
+      },
+      "declarations": [
+        {
+          "name": "HarmonyAesthetics.HarmonicRegime.ofNat_ctorIdx",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.NegativeSpaceFrame.hFit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.comma_gluing_obstruction_int",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.coprime_overtone_phase_closure",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.luan_he_tong_three_way_separation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.negative_space_slack_and_co_creation_port",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.octave_fifth_fourth_phase_closure",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.pow_three_ne_pow_two",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.pythagorean_comma_no_closure",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.xie_vs_he_separation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.beqFin_nextFin_eq_prevFin",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.bool_totalOf_eq_foldr",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.exists_nonzero_of_list",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.foldr_add_zero_list",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.foldr_xor_eq_single",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.foldr_xor_map_add",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.foldr_xor_nat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.foldr_xor_single_succ",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.foldr_xor_single_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.foldr_xor_zero_step",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.isOdd_add_two_self",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.isOdd_pow_three",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.isOdd_pow_two",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.isOdd_three_mul",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.isOdd_two_mul",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.list_map_congr",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.list_map_map",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.mem_finList",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.mem_map_of_mem",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq_refl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBlt_of_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBlt_succ_false_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_add_sub_cancel_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_add_two_step",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_ge_of_not_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_le_add_right",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_le_of_sub_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_lt_add_pos_right",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_lt_of_natBlt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_pos_of_two_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_sub_one_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_sub_self",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_succ_sub_succ",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nextFin_val",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.HarmonicRegime",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.HarmonicRegime._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.HarmonicRegime._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.HarmonicRegime.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.HarmonicRegime.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.HarmonicRegime.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.HarmonicRegime.he.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.HarmonicRegime.luan.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.HarmonicRegime.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.HarmonicRegime.ofNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.HarmonicRegime.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.HarmonicRegime.tong.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.HeState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.HeterogeneityFloor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.NegativeSpaceFrame",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.NegativeSpaceFrame._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.NegativeSpaceFrame._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.NegativeSpaceFrame.cap",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.NegativeSpaceFrame.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.NegativeSpaceFrame.fill",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.NegativeSpaceFrame.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.NegativeSpaceFrame.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.NegativeSpaceFrame.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.NegativeSpaceFrame.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.NegativeSpaceFrame.slack",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.VoiceCouplingState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.VoiceCouplingState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.VoiceCouplingState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.VoiceCouplingState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.VoiceCouplingState.diversity",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.VoiceCouplingState.friction",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.VoiceCouplingState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.VoiceCouplingState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.VoiceCouplingState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.VoiceCouplingState.openBit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.VoiceCouplingState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.VoiceCouplingState.res",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.XieState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.cycleCommaLinearSystem",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.instDecidableEqHarmonicRegime",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.instDecidableEqVoiceCouplingState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.instDecidableEqVoiceCouplingState.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.isOdd",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.isOdd._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.isOdd._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.isOdd._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.liveTargets",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.parityAmounts",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.regimeProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.regimeStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.safeFloor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.beqFin",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.bool_totalOf_eq_foldr._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.exists_nonzero_of_list._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.finList",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.finList._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.finList._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.finList._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.foldr_add_zero_list._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.foldr_xor_map_add._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.foldr_xor_nat._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.foldr_xor_zero_step._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.isOdd_add_two_self._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.isOdd_pow_three._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.list_map_congr._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.list_map_map._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.mem_finList._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.mem_map_of_mem._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq_eq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq_refl._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBlt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBlt._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBlt._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBlt._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBlt_of_lt._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBlt_succ_false_eq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_add_sub_cancel_le._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_ge_of_not_lt._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_le_add_right._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_le_of_sub_zero._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_lt_of_natBlt._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_sub_self._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_succ_sub_succ._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nextFin",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nextVal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.prevFin",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.repUnit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.repUnit._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.repUnit._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.repUnit._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "HarmonyAesthetics.NegativeSpaceFrame.mk.injEq": [
+          "propext"
+        ],
+        "HarmonyAesthetics.VoiceCouplingState.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "HarmonyAesthetics.TruthAndTimeCore",
+      "file": "harmony-aesthetics/HarmonyAesthetics/TruthAndTimeCore.lean",
+      "sha256": "f09a8ba16222fe377b067c7377759d0b7d31435142ad5f43c8260b1ae5dbba5d",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Irreversibility",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 631,
+      "total_env_constants": 85,
+      "authored_theorem_count": 6,
+      "authored_def_and_type_count": 45,
+      "compiler_helper_count": 34,
+      "authored_theorems": {
+        "HarmonyAesthetics.ChordState.ofNat_ctorIdx": [],
+        "HarmonyAesthetics.closed_illusion_meets_internal_four_yet_fails_truth": [],
+        "HarmonyAesthetics.history_sensitive_observer_separates_cadence": [],
+        "HarmonyAesthetics.irreversible_finite_window_vs_free_replay": [],
+        "HarmonyAesthetics.memoryless_quotient_confuses_resolved_cadence_and_flat_start": [],
+        "HarmonyAesthetics.zhen_requires_open_port_and_finite_refutability": []
+      },
+      "authored_defs": {
+        "HarmonyAesthetics.ChordState": [],
+        "HarmonyAesthetics.ChordState._sizeOf_1": [],
+        "HarmonyAesthetics.ChordState._sizeOf_inst": [],
+        "HarmonyAesthetics.ChordState.casesOn": [],
+        "HarmonyAesthetics.ChordState.ctorElim": [],
+        "HarmonyAesthetics.ChordState.ctorElimType": [],
+        "HarmonyAesthetics.ChordState.noConfusion": [],
+        "HarmonyAesthetics.ChordState.ofNat": [],
+        "HarmonyAesthetics.ChordState.recOn": [],
+        "HarmonyAesthetics.ChordState.tension.elim": [],
+        "HarmonyAesthetics.ChordState.tonic.elim": [],
+        "HarmonyAesthetics.IllusionWorld": [],
+        "HarmonyAesthetics.IllusionWorld._sizeOf_1": [],
+        "HarmonyAesthetics.IllusionWorld._sizeOf_inst": [],
+        "HarmonyAesthetics.IllusionWorld.casesOn": [],
+        "HarmonyAesthetics.IllusionWorld.diversity": [],
+        "HarmonyAesthetics.IllusionWorld.externalReserve": [],
+        "HarmonyAesthetics.IllusionWorld.internalScore": [],
+        "HarmonyAesthetics.IllusionWorld.mk._flat_ctor": [],
+        "HarmonyAesthetics.IllusionWorld.mk.noConfusion": [],
+        "HarmonyAesthetics.IllusionWorld.noConfusion": [],
+        "HarmonyAesthetics.IllusionWorld.portOpen": [],
+        "HarmonyAesthetics.IllusionWorld.recOn": [],
+        "HarmonyAesthetics.InternalHarmonyFour": [],
+        "HarmonyAesthetics.InternalObs": [],
+        "HarmonyAesthetics.MusicalTrajectory": [],
+        "HarmonyAesthetics.MusicalTrajectory._sizeOf_1": [],
+        "HarmonyAesthetics.MusicalTrajectory._sizeOf_inst": [],
+        "HarmonyAesthetics.MusicalTrajectory.casesOn": [],
+        "HarmonyAesthetics.MusicalTrajectory.finalState": [],
+        "HarmonyAesthetics.MusicalTrajectory.mk._flat_ctor": [],
+        "HarmonyAesthetics.MusicalTrajectory.mk.noConfusion": [],
+        "HarmonyAesthetics.MusicalTrajectory.noConfusion": [],
+        "HarmonyAesthetics.MusicalTrajectory.recOn": [],
+        "HarmonyAesthetics.MusicalTrajectory.steps": [],
+        "HarmonyAesthetics.ZhenGrounded": [],
+        "HarmonyAesthetics.flatStart": [],
+        "HarmonyAesthetics.instDecidableEqChordState": [],
+        "HarmonyAesthetics.instDecidableEqIllusionWorld": [],
+        "HarmonyAesthetics.instDecidableEqIllusionWorld.decEq": [],
+        "HarmonyAesthetics.instDecidableEqMusicalTrajectory": [],
+        "HarmonyAesthetics.instDecidableEqMusicalTrajectory.decEq": [],
+        "HarmonyAesthetics.resolvedCadence": [],
+        "HarmonyAesthetics.wIllusion": [],
+        "HarmonyAesthetics.wReal": []
+      },
+      "declarations": [
+        {
+          "name": "HarmonyAesthetics.ChordState.ofNat_ctorIdx",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.closed_illusion_meets_internal_four_yet_fails_truth",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.history_sensitive_observer_separates_cadence",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.irreversible_finite_window_vs_free_replay",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.memoryless_quotient_confuses_resolved_cadence_and_flat_start",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.zhen_requires_open_port_and_finite_refutability",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ChordState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ChordState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ChordState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ChordState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ChordState.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ChordState.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ChordState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ChordState.ofNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ChordState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ChordState.tension.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ChordState.tonic.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.IllusionWorld",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.IllusionWorld._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.IllusionWorld._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.IllusionWorld.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.IllusionWorld.diversity",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.IllusionWorld.externalReserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.IllusionWorld.internalScore",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.IllusionWorld.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.IllusionWorld.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.IllusionWorld.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.IllusionWorld.portOpen",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.IllusionWorld.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.InternalHarmonyFour",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.InternalObs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.MusicalTrajectory",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.MusicalTrajectory._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.MusicalTrajectory._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.MusicalTrajectory.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.MusicalTrajectory.finalState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.MusicalTrajectory.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.MusicalTrajectory.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.MusicalTrajectory.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.MusicalTrajectory.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.MusicalTrajectory.steps",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ZhenGrounded",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.flatStart",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.instDecidableEqChordState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.instDecidableEqIllusionWorld",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.instDecidableEqIllusionWorld.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.instDecidableEqMusicalTrajectory",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.instDecidableEqMusicalTrajectory.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.resolvedCadence",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.wIllusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.wReal",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "HarmonyAesthetics.IllusionWorld.mk.injEq": [
+          "propext"
+        ],
+        "HarmonyAesthetics.MusicalTrajectory.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "HarmonyAesthetics.DiagonalStyleAndSublime",
+      "file": "harmony-aesthetics/HarmonyAesthetics/DiagonalStyleAndSublime.lean",
+      "sha256": "6498e53e3c832e10ea94f2cbaba2ceb6b1d191b85c0ca1b9943faa713819ed79",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 685,
+      "total_env_constants": 70,
+      "authored_theorem_count": 5,
+      "authored_def_and_type_count": 37,
+      "compiler_helper_count": 28,
+      "authored_theorems": {
+        "HarmonyAesthetics.SublimeMode.ofNat_ctorIdx": [],
+        "HarmonyAesthetics.diagonal_rule_break_reopens_future_via_lifted_gluing": [],
+        "HarmonyAesthetics.frozen_aesthetic_scorer_collapses_he_to_tong": [],
+        "HarmonyAesthetics.no_universal_static_beauty_oracle": [],
+        "HarmonyAesthetics.sublime_awe_vs_overwhelmed_vs_truncated_three_way_separation": []
+      },
+      "authored_defs": {
+        "HarmonyAesthetics.IsExhaustedTong": [],
+        "HarmonyAesthetics.IsSublimeAwe": [],
+        "HarmonyAesthetics.IsViable": [],
+        "HarmonyAesthetics.ObserverScaleState": [],
+        "HarmonyAesthetics.ObserverScaleState._sizeOf_1": [],
+        "HarmonyAesthetics.ObserverScaleState._sizeOf_inst": [],
+        "HarmonyAesthetics.ObserverScaleState.casesOn": [],
+        "HarmonyAesthetics.ObserverScaleState.coarseQuotient": [],
+        "HarmonyAesthetics.ObserverScaleState.floor": [],
+        "HarmonyAesthetics.ObserverScaleState.limitRegistered": [],
+        "HarmonyAesthetics.ObserverScaleState.mk._flat_ctor": [],
+        "HarmonyAesthetics.ObserverScaleState.mk.noConfusion": [],
+        "HarmonyAesthetics.ObserverScaleState.noConfusion": [],
+        "HarmonyAesthetics.ObserverScaleState.portOpen": [],
+        "HarmonyAesthetics.ObserverScaleState.recOn": [],
+        "HarmonyAesthetics.ObserverScaleState.res": [],
+        "HarmonyAesthetics.SublimeMode": [],
+        "HarmonyAesthetics.SublimeMode._sizeOf_1": [],
+        "HarmonyAesthetics.SublimeMode._sizeOf_inst": [],
+        "HarmonyAesthetics.SublimeMode.casesOn": [],
+        "HarmonyAesthetics.SublimeMode.ctorElim": [],
+        "HarmonyAesthetics.SublimeMode.ctorElimType": [],
+        "HarmonyAesthetics.SublimeMode.noConfusion": [],
+        "HarmonyAesthetics.SublimeMode.ofNat": [],
+        "HarmonyAesthetics.SublimeMode.overwhelmed.elim": [],
+        "HarmonyAesthetics.SublimeMode.recOn": [],
+        "HarmonyAesthetics.SublimeMode.sublimeAwe.elim": [],
+        "HarmonyAesthetics.SublimeMode.truncated.elim": [],
+        "HarmonyAesthetics.instDecidableEqObserverScaleState": [],
+        "HarmonyAesthetics.instDecidableEqObserverScaleState.decEq": [],
+        "HarmonyAesthetics.instDecidableEqSublimeMode": [],
+        "HarmonyAesthetics.noveltyResidual": [],
+        "HarmonyAesthetics.sublimeEval": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.DiagonalStyleAndSublime.0.HarmonyAesthetics.parityNat": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.DiagonalStyleAndSublime.0.HarmonyAesthetics.parityNat._f": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.DiagonalStyleAndSublime.0.HarmonyAesthetics.parityNat._sunfold": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.DiagonalStyleAndSublime.0.HarmonyAesthetics.parityNat._unsafe_rec": []
+      },
+      "declarations": [
+        {
+          "name": "HarmonyAesthetics.SublimeMode.ofNat_ctorIdx",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.diagonal_rule_break_reopens_future_via_lifted_gluing",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.frozen_aesthetic_scorer_collapses_he_to_tong",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.no_universal_static_beauty_oracle",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.sublime_awe_vs_overwhelmed_vs_truncated_three_way_separation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.IsExhaustedTong",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.IsSublimeAwe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.IsViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ObserverScaleState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ObserverScaleState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ObserverScaleState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ObserverScaleState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ObserverScaleState.coarseQuotient",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ObserverScaleState.floor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ObserverScaleState.limitRegistered",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ObserverScaleState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ObserverScaleState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ObserverScaleState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ObserverScaleState.portOpen",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ObserverScaleState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ObserverScaleState.res",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SublimeMode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SublimeMode._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SublimeMode._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SublimeMode.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SublimeMode.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SublimeMode.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SublimeMode.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SublimeMode.ofNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SublimeMode.overwhelmed.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SublimeMode.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SublimeMode.sublimeAwe.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SublimeMode.truncated.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.instDecidableEqObserverScaleState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.instDecidableEqObserverScaleState.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.instDecidableEqSublimeMode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.noveltyResidual",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.sublimeEval",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.DiagonalStyleAndSublime.0.HarmonyAesthetics.parityNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.DiagonalStyleAndSublime.0.HarmonyAesthetics.parityNat._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.DiagonalStyleAndSublime.0.HarmonyAesthetics.parityNat._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.DiagonalStyleAndSublime.0.HarmonyAesthetics.parityNat._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "HarmonyAesthetics.ObserverScaleState.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "HarmonyAesthetics.EmbodimentAndCraftCore",
+      "file": "harmony-aesthetics/HarmonyAesthetics/EmbodimentAndCraftCore.lean",
+      "sha256": "55c28e037aaeee0408f275ffd23af76b60cbaad2271231e27c38278ca4ac04a0",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 604,
+      "total_env_constants": 30,
+      "authored_theorem_count": 2,
+      "authored_def_and_type_count": 15,
+      "compiler_helper_count": 13,
+      "authored_theorems": {
+        "HarmonyAesthetics.quantized_dead_grid_vs_live_micro_deviation_separation": [],
+        "HarmonyAesthetics.zero_cost_mimic_cannot_pass_unannounced_coupling_probe": []
+      },
+      "authored_defs": {
+        "HarmonyAesthetics.CraftContext": [],
+        "HarmonyAesthetics.CraftContext._sizeOf_1": [],
+        "HarmonyAesthetics.CraftContext._sizeOf_inst": [],
+        "HarmonyAesthetics.CraftContext.casesOn": [],
+        "HarmonyAesthetics.CraftContext.livePush": [],
+        "HarmonyAesthetics.CraftContext.mk._flat_ctor": [],
+        "HarmonyAesthetics.CraftContext.mk.noConfusion": [],
+        "HarmonyAesthetics.CraftContext.noConfusion": [],
+        "HarmonyAesthetics.CraftContext.recOn": [],
+        "HarmonyAesthetics.CraftContext.slot": [],
+        "HarmonyAesthetics.DeadGridMimic": [],
+        "HarmonyAesthetics.EmbodiedPerformer": [],
+        "HarmonyAesthetics.PassesCouplingProbe": [],
+        "HarmonyAesthetics.instDecidableEqCraftContext": [],
+        "HarmonyAesthetics.instDecidableEqCraftContext.decEq": []
+      },
+      "declarations": [
+        {
+          "name": "HarmonyAesthetics.quantized_dead_grid_vs_live_micro_deviation_separation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.zero_cost_mimic_cannot_pass_unannounced_coupling_probe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.CraftContext",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.CraftContext._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.CraftContext._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.CraftContext.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.CraftContext.livePush",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.CraftContext.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.CraftContext.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.CraftContext.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.CraftContext.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.CraftContext.slot",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.DeadGridMimic",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.EmbodiedPerformer",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.PassesCouplingProbe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.instDecidableEqCraftContext",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.instDecidableEqCraftContext.decEq",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "HarmonyAesthetics.CraftContext.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "HarmonyAesthetics.SixWordBoundaryFirewall",
+      "file": "harmony-aesthetics/HarmonyAesthetics/SixWordBoundaryFirewall.lean",
+      "sha256": "6064683b950f1ba38c25174aa74f7c7c2ecd1b2f472bcfdf0542d4dbf3ce48f9",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Kernel.Modal",
+        "HarmonyAesthetics.DiagonalStyleAndSublime",
+        "HarmonyAesthetics.EmbodimentAndCraftCore",
+        "HarmonyAesthetics.HarmonyCore",
+        "HarmonyAesthetics.TruthAndTimeCore",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 692,
+      "total_env_constants": 96,
+      "authored_theorem_count": 15,
+      "authored_def_and_type_count": 53,
+      "compiler_helper_count": 28,
+      "authored_theorems": {
+        "HarmonyAesthetics.cut1_xie_not_entails_he": [],
+        "HarmonyAesthetics.cut2_internal_four_not_entails_zhen": [],
+        "HarmonyAesthetics.cut3_mechanics_not_entails_hao_mei_shan": [],
+        "HarmonyAesthetics.cut4_pairwise_value_and_boundary_separations": [],
+        "HarmonyAesthetics.harmony_aesthetics_l1_master_theorem": [],
+        "HarmonyAesthetics.no_monotone_scalar_covers_six_word_confluence": [],
+        "HarmonyAesthetics.possessive_hao_vs_nonpossessive_mei_separation": [],
+        "HarmonyAesthetics.six_word_confluence_nonempty_witness": [],
+        "HarmonyAesthetics.six_word_daoli_no_smuggling_witness": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.h1_2": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.h1_5": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.h2_12": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.h2_2": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.nat_1_lt_2": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.not_2_le_1": []
+      },
+      "authored_defs": {
+        "HarmonyAesthetics.ChanCounterfeit": [],
+        "HarmonyAesthetics.EvalTriple": [],
+        "HarmonyAesthetics.EvalTriple._sizeOf_1": [],
+        "HarmonyAesthetics.EvalTriple._sizeOf_inst": [],
+        "HarmonyAesthetics.EvalTriple.aesthOk": [],
+        "HarmonyAesthetics.EvalTriple.casesOn": [],
+        "HarmonyAesthetics.EvalTriple.ethOk": [],
+        "HarmonyAesthetics.EvalTriple.mk._flat_ctor": [],
+        "HarmonyAesthetics.EvalTriple.mk.noConfusion": [],
+        "HarmonyAesthetics.EvalTriple.noConfusion": [],
+        "HarmonyAesthetics.EvalTriple.prefOk": [],
+        "HarmonyAesthetics.EvalTriple.recOn": [],
+        "HarmonyAesthetics.HaoPred": [],
+        "HarmonyAesthetics.HePred": [],
+        "HarmonyAesthetics.HuanCounterfeit": [],
+        "HarmonyAesthetics.MeiPred": [],
+        "HarmonyAesthetics.MeiSlopCounterfeit": [],
+        "HarmonyAesthetics.ShanPred": [],
+        "HarmonyAesthetics.SixDyn": [],
+        "HarmonyAesthetics.SixDyn._sizeOf_1": [],
+        "HarmonyAesthetics.SixDyn._sizeOf_inst": [],
+        "HarmonyAesthetics.SixDyn.casesOn": [],
+        "HarmonyAesthetics.SixDyn.diversity": [],
+        "HarmonyAesthetics.SixDyn.downstreamSafe": [],
+        "HarmonyAesthetics.SixDyn.extReserve": [],
+        "HarmonyAesthetics.SixDyn.friction": [],
+        "HarmonyAesthetics.SixDyn.mk._flat_ctor": [],
+        "HarmonyAesthetics.SixDyn.mk.noConfusion": [],
+        "HarmonyAesthetics.SixDyn.noConfusion": [],
+        "HarmonyAesthetics.SixDyn.nonRivalrous": [],
+        "HarmonyAesthetics.SixDyn.portOpen": [],
+        "HarmonyAesthetics.SixDyn.recOn": [],
+        "HarmonyAesthetics.SixDyn.slack": [],
+        "HarmonyAesthetics.SixWordConfluence": [],
+        "HarmonyAesthetics.TongCounterfeit": [],
+        "HarmonyAesthetics.WeiShanCounterfeit": [],
+        "HarmonyAesthetics.XiePred": [],
+        "HarmonyAesthetics.ZhenPred": [],
+        "HarmonyAesthetics.instDecidableEqEvalTriple": [],
+        "HarmonyAesthetics.instDecidableEqEvalTriple.decEq": [],
+        "HarmonyAesthetics.instDecidableEqSixDyn": [],
+        "HarmonyAesthetics.instDecidableEqSixDyn.decEq": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.dynConfluent": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.dynIllusion": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.dynPossess": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.dynPredatory": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.dynTongOnly": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.dynZeroSlack": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.evalAesthOnly": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.evalAll": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.evalEthOnly": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.evalNone": [],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.evalPrefOnly": []
+      },
+      "declarations": [
+        {
+          "name": "HarmonyAesthetics.cut1_xie_not_entails_he",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.cut2_internal_four_not_entails_zhen",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.cut3_mechanics_not_entails_hao_mei_shan",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.cut4_pairwise_value_and_boundary_separations",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.harmony_aesthetics_l1_master_theorem",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.no_monotone_scalar_covers_six_word_confluence",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.possessive_hao_vs_nonpossessive_mei_separation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.six_word_confluence_nonempty_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.six_word_daoli_no_smuggling_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.h1_2",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.h1_5",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.h2_12",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.h2_2",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.nat_1_lt_2",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.not_2_le_1",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ChanCounterfeit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.EvalTriple",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.EvalTriple._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.EvalTriple._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.EvalTriple.aesthOk",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.EvalTriple.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.EvalTriple.ethOk",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.EvalTriple.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.EvalTriple.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.EvalTriple.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.EvalTriple.prefOk",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.EvalTriple.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.HaoPred",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.HePred",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.HuanCounterfeit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.MeiPred",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.MeiSlopCounterfeit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ShanPred",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SixDyn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SixDyn._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SixDyn._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SixDyn.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SixDyn.diversity",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SixDyn.downstreamSafe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SixDyn.extReserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SixDyn.friction",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SixDyn.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SixDyn.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SixDyn.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SixDyn.nonRivalrous",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SixDyn.portOpen",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SixDyn.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SixDyn.slack",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.SixWordConfluence",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.TongCounterfeit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.WeiShanCounterfeit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.XiePred",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.ZhenPred",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.instDecidableEqEvalTriple",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.instDecidableEqEvalTriple.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.instDecidableEqSixDyn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "HarmonyAesthetics.instDecidableEqSixDyn.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.dynConfluent",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.dynIllusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.dynPossess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.dynPredatory",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.dynTongOnly",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.dynZeroSlack",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.evalAesthOnly",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.evalAll",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.evalEthOnly",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.evalNone",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.SixWordBoundaryFirewall.0.HarmonyAesthetics.evalPrefOnly",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "HarmonyAesthetics.EvalTriple.mk.injEq": [
+          "propext"
+        ],
+        "HarmonyAesthetics.SixDyn.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "HarmonyAesthetics.HarmonyPhaseTransitions",
+      "file": "harmony-aesthetics/HarmonyAesthetics/HarmonyPhaseTransitions.lean",
+      "sha256": "f3ab33833e4acc64355d93e2e741607d46dbb88e7b8cd793524d49724b4845dd",
+      "layer": "L2",
+      "layer_role": "L2-mathlib-phase-transitions",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "AffectiveAttractorsPhaseTransitions",
+        "Init",
+        "Init",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic",
+        "OperationalSpace.WillemsDissipative"
+      ],
+      "transitive_import_count": 5805,
+      "total_env_constants": 16,
+      "authored_theorem_count": 7,
+      "authored_def_and_type_count": 2,
+      "compiler_helper_count": 7,
+      "authored_theorems": {
+        "HarmonyAestheticsDynamics.bounded_observer_aesthetic_tube_vs_proxy_lock": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "HarmonyAestheticsDynamics.equal_temperament_attains_minimax": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "HarmonyAestheticsDynamics.polyphonic_dissipative_small_gain_viability": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "HarmonyAestheticsDynamics.real_pythagorean_comma_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "HarmonyAestheticsDynamics.temperament_minimax_lower_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "HarmonyAestheticsDynamics.wolf_fifth_concentration_tradeoff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Willems.RelDissipative.mk.congr_simp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "HarmonyAestheticsDynamics.pythagoreanComma": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyPhaseTransitions.0.HarmonyAestheticsDynamics.voiceComp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declarations": [
+        {
+          "name": "HarmonyAestheticsDynamics.bounded_observer_aesthetic_tube_vs_proxy_lock",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "HarmonyAestheticsDynamics.equal_temperament_attains_minimax",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "HarmonyAestheticsDynamics.polyphonic_dissipative_small_gain_viability",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "HarmonyAestheticsDynamics.real_pythagorean_comma_pos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "HarmonyAestheticsDynamics.temperament_minimax_lower_bound",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "HarmonyAestheticsDynamics.wolf_fifth_concentration_tradeoff",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "OperationalSpace.Willems.RelDissipative.mk.congr_simp",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "HarmonyAestheticsDynamics.pythagoreanComma",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyPhaseTransitions.0.HarmonyAestheticsDynamics.voiceComp",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ],
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "HarmonyAestheticsDynamics.pythagoreanComma._proof_1": [
+          "propext"
+        ],
+        "HarmonyAestheticsDynamics.pythagoreanComma._proof_2": [
+          "propext"
+        ],
+        "HarmonyAestheticsDynamics.pythagoreanComma._proof_3": [
+          "propext"
+        ],
+        "HarmonyAestheticsDynamics.pythagoreanComma._proof_4": [
+          "propext"
+        ],
+        "HarmonyAestheticsDynamics.wolf_fifth_concentration_tradeoff._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyPhaseTransitions.0.HarmonyAestheticsDynamics.voiceComp._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyPhaseTransitions.0.HarmonyAestheticsDynamics.voiceComp.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "HarmonyAesthetics.EntrainmentAndCraftPhase",
+      "file": "harmony-aesthetics/HarmonyAesthetics/EntrainmentAndCraftPhase.lean",
+      "sha256": "27da942d72da2083e1ad6d17e7882808fc71c4e4e10463e57ee206103339ab2f",
+      "layer": "L2",
+      "layer_role": "L2-mathlib-phase-transitions",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "AffectiveAttractorsPhaseTransitions",
+        "HarmonyAesthetics.HarmonyPhaseTransitions",
+        "Init",
+        "Init",
+        "Mathlib.Tactic",
+        "OpenConcern.ReplicatorThresholdsTheory"
+      ],
+      "transitive_import_count": 5806,
+      "total_env_constants": 15,
+      "authored_theorem_count": 3,
+      "authored_def_and_type_count": 5,
+      "compiler_helper_count": 7,
+      "authored_theorems": {
+        "HarmonyAestheticsDynamics.discrete_kuramoto_entrainment_contraction": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "HarmonyAestheticsDynamics.harmony_aesthetics_l2_master_theorem": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "HarmonyAestheticsDynamics.rhythmic_entrainment_escapes_bistable_trust_with_lower_peak_cost": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "HarmonyAestheticsDynamics.phaseDiffOrbit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "HarmonyAestheticsDynamics.phaseDiffOrbit._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "HarmonyAestheticsDynamics.phaseDiffOrbit._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "HarmonyAestheticsDynamics.phaseDiffOrbit._unsafe_rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "HarmonyAestheticsDynamics.rhythmicPulseStep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declarations": [
+        {
+          "name": "HarmonyAestheticsDynamics.discrete_kuramoto_entrainment_contraction",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "HarmonyAestheticsDynamics.harmony_aesthetics_l2_master_theorem",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "HarmonyAestheticsDynamics.rhythmic_entrainment_escapes_bistable_trust_with_lower_peak_cost",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "HarmonyAestheticsDynamics.phaseDiffOrbit",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "HarmonyAestheticsDynamics.phaseDiffOrbit._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "HarmonyAestheticsDynamics.phaseDiffOrbit._sunfold",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "HarmonyAestheticsDynamics.phaseDiffOrbit._unsafe_rec",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "HarmonyAestheticsDynamics.rhythmicPulseStep",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ],
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "HarmonyAestheticsDynamics.phaseDiffOrbit.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "HarmonyAestheticsDynamics.phaseDiffOrbit.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "HarmonyAestheticsDynamics.phaseDiffOrbit.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "HarmonyAesthetics",
+      "file": "harmony-aesthetics/HarmonyAesthetics.lean",
+      "sha256": "8ab264b53497e52edef3953f24376b12ab7b1a0edd9971c5b97f8b487772f1c4",
+      "layer": "L2",
+      "layer_role": "L2-mathlib-phase-transitions",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "HarmonyAesthetics.DiagonalStyleAndSublime",
+        "HarmonyAesthetics.EmbodimentAndCraftCore",
+        "HarmonyAesthetics.EntrainmentAndCraftPhase",
+        "HarmonyAesthetics.HarmonyCore",
+        "HarmonyAesthetics.HarmonyPhaseTransitions",
+        "HarmonyAesthetics.SixWordBoundaryFirewall",
+        "HarmonyAesthetics.TruthAndTimeCore",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 5814,
+      "total_env_constants": 0,
+      "authored_theorem_count": 0,
+      "authored_def_and_type_count": 0,
+      "compiler_helper_count": 0,
+      "authored_theorems": {},
+      "authored_defs": {},
+      "declarations": [],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    }
+  ],
+  "total_authored_theorems": 83,
+  "total_authored_declarations": 334
+}

@@ -25,6 +25,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import contextlib
 import re
 import subprocess
 import sys
@@ -53,6 +54,22 @@ FORBIDDEN_TOKENS = (
 CORE_FORBIDDEN_IMPORTS = ("Mathlib", "QuantumOperatorLayer", "UniversalKernel")
 PHASE_FORBIDDEN_IMPORTS = ("QuantumOperatorLayer",)
 FROZEN_PREFIXES = ()
+
+SCOPE = (
+    "Stratum-1 Lean 4 formalization of Harmony, Beauty, Musical Incommensurability, and the "
+    "Six-Word Boundary System (真·谐·和·好·美·善) across five zero-axiom Init-only L1 modules "
+    "(HarmonyCore, TruthAndTimeCore, DiagonalStyleAndSublime, EmbodimentAndCraftCore, "
+    "SixWordBoundaryFirewall) and two standard-Mathlib L2 dynamical modules "
+    "(HarmonyPhaseTransitions, EntrainmentAndCraftPhase). Proves Pythagorean comma gluing "
+    "obstruction, 12-TET minimax optimality vs wolf-fifth trade-offs, Luan/He/Tong/Kong-Zhi "
+    "separations, anti-illusion OpenPort refutability, path-dependent cadence vs memoryless "
+    "quotients, style aging He -> Tong, sublime three-way separation, Kuramoto entrainment vs "
+    "bistable trust escape, and pairwise six-word boundary non-entailments against scalar proxy "
+    "collapse. Limitations and failure walls: empirical aesthetic correspondence on live human "
+    "corpora is not proved here (Rule 2 correspondence wall), finite passing observation prefixes "
+    "never certify eternal premise satisfaction (Non-Entailment 1 / 验 ⊭), and mechanistic "
+    "invariants never entail Stratum-3 normative obligations (Non-Entailment 2 / 独 ⊭)."
+)
 
 COMPILER_SUFFIXES = (
     ".mk.injEq",
@@ -167,6 +184,12 @@ MODULE_SPECS = [
             "HarmonyAestheticsDynamics.rhythmic_entrainment_escapes_bistable_trust_with_lower_peak_cost",
             "HarmonyAestheticsDynamics.harmony_aesthetics_l2_master_theorem",
         }),
+    },
+    {
+        "mod": "HarmonyAesthetics",
+        "rel": "harmony-aesthetics/HarmonyAesthetics.lean",
+        "layer": "L2",
+        "expected": frozenset(),
     },
 ]
 
@@ -288,9 +311,15 @@ def compile_and_audit_module(
     forbidden_imports: tuple[str, ...],
     expected_theorems: frozenset[str],
     extra_lean_paths: list[Path] | None = None,
+    staging_dir: Path | None = None,
 ) -> dict:
     """Compile unmodified `source_path` to a temp `.olean` under dotted path and audit via Lean kernel."""
-    with tempfile.TemporaryDirectory(prefix="_ha1_olean_", dir=str(HERE)) as td:
+    ctx = (
+        contextlib.nullcontext(str(staging_dir))
+        if staging_dir is not None
+        else tempfile.TemporaryDirectory(prefix="_ha1_olean_", dir=str(HERE))
+    )
+    with ctx as td:
         tmp_dir = Path(td)
         parts = mod_name.split(".")
         olean_path = tmp_dir.joinpath(*parts).with_suffix(".olean")
@@ -443,6 +472,10 @@ open Lean Elab Command in
             "compiler_helper_count": len(compiler_helpers),
             "authored_theorems": dict(sorted(authored_theorems.items())),
             "authored_defs": dict(sorted(authored_defs.items())),
+            "declarations": (
+                [{"name": k, "kind": "theorem", "axioms": v} for k, v in sorted(authored_theorems.items())]
+                + [{"name": k, "kind": "definition", "axioms": v} for k, v in sorted(authored_defs.items())]
+            ),
             "authored_union_axioms": sorted(
                 {a for axs in list(authored_theorems.values()) + list(authored_defs.values()) for a in axs}
             ),
@@ -491,44 +524,48 @@ def main() -> int:
     check_frozen_untouched()
     scan_source(root_path, PHASE_FORBIDDEN_IMPORTS)
 
-    modules_out: dict[str, dict] = {}
-    source_paths: dict[str, str] = {"HarmonyAesthetics": "harmony-aesthetics/HarmonyAesthetics.lean"}
-    source_sha256: dict[str, str] = {"HarmonyAesthetics": sha256_file(root_path)}
+    modules_out: list[dict] = []
+    source_paths: dict[str, str] = {}
+    source_sha256: dict[str, str] = {}
     total_thms = 0
     total_defs = 0
 
-    for spec in MODULE_SPECS:
-        mod_name = spec["mod"]
-        src_path = LEAN_ROOT / spec["rel"]
-        require(src_path.exists(), f"Missing {src_path}")
-        is_l1 = spec["layer"] == "L1"
-        forb = CORE_FORBIDDEN_IMPORTS if is_l1 else PHASE_FORBIDDEN_IMPORTS
-        scan_source(src_path, forb)
-        audit = compile_and_audit_module(
-            src_path,
-            mod_name,
-            allowed_authored=frozenset() if is_l1 else STANDARD_AXIOMS,
-            allowed_compiler=frozenset({"propext"}) if is_l1 else STANDARD_AXIOMS,
-            forbidden_imports=forb,
-            expected_theorems=spec["expected"],
-        )
-        sha = sha256_file(src_path)
-        short_name = mod_name.split(".")[-1]
-        modules_out[short_name] = {
-            "file": spec["rel"],
-            "sha256": sha,
-            "layer": spec["layer"],
-            "axiom_policy": (
-                "zero-axiom-authored (Init-only; zero transitive Mathlib)"
-                if is_l1
-                else "standard-mathlib"
-            ),
-            **audit,
-        }
-        source_paths[mod_name] = spec["rel"]
-        source_sha256[mod_name] = sha
-        total_thms += audit["authored_theorem_count"]
-        total_defs += audit["authored_def_and_type_count"]
+    with tempfile.TemporaryDirectory(prefix="_ha1_olean_", dir=str(HERE)) as shared_td:
+        shared_dir = Path(shared_td)
+        for spec in MODULE_SPECS:
+            mod_name = spec["mod"]
+            src_path = LEAN_ROOT / spec["rel"]
+            require(src_path.exists(), f"Missing {src_path}")
+            is_l1 = spec["layer"] == "L1"
+            forb = CORE_FORBIDDEN_IMPORTS if is_l1 else PHASE_FORBIDDEN_IMPORTS
+            scan_source(src_path, forb)
+            audit = compile_and_audit_module(
+                src_path,
+                mod_name,
+                allowed_authored=frozenset() if is_l1 else STANDARD_AXIOMS,
+                allowed_compiler=frozenset({"propext"}) if is_l1 else STANDARD_AXIOMS,
+                forbidden_imports=forb,
+                expected_theorems=spec["expected"],
+                staging_dir=shared_dir,
+            )
+            sha = sha256_file(src_path)
+            modules_out.append({
+                "module": mod_name,
+                "file": spec["rel"],
+                "sha256": sha,
+                "layer": spec["layer"],
+                "layer_role": "L1-zero-axiom-core" if is_l1 else "L2-mathlib-phase-transitions",
+                "axiom_policy": (
+                    "zero-axiom-authored (Init-only; zero transitive Mathlib)"
+                    if is_l1
+                    else "standard-mathlib"
+                ),
+                **audit,
+            })
+            source_paths[mod_name] = spec["rel"]
+            source_sha256[mod_name] = sha
+            total_thms += audit["authored_theorem_count"]
+            total_defs += audit["authored_def_and_type_count"]
 
     tampers_ok = False if args.skip_tampers else run_tampers()
 
@@ -537,6 +574,7 @@ def main() -> int:
         committed = json.loads(out_path.read_text(encoding="utf-8"))
         require(committed.get("status") == "passed", "Committed receipt status != passed")
         require(committed.get("tampers_checked") is True, "Committed receipt tampers_checked != True")
+        require(committed.get("scope") == SCOPE, "Committed receipt scope differs from checker SCOPE")
         require(committed.get("modules") == modules_out, "Committed receipt modules differ from live kernel audit")
         print(json.dumps({
             "mode": "check-only",
@@ -559,6 +597,7 @@ def main() -> int:
         "utc": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ"),
         "frozen_paths_checked_untouched": True,
         "tampers_checked": tampers_ok,
+        "scope": SCOPE,
         "source_paths": source_paths,
         "source_sha256": source_sha256,
         "modules": modules_out,

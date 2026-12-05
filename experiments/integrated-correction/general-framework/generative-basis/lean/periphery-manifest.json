@@ -1469,6 +1469,19 @@
       "source": "structural-basis/StructuralBasis.lean",
       "receipt": "structural-basis/structural-basis-verification.json",
       "checker": "structural-basis/check_structural_basis.py"
+    },
+    {
+      "module": "HarmonyAesthetics",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "harmony-aesthetics-six-word-boundaries-comma-incommensurability-truth-style-embodiment-and-entrainment",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "harmony-aesthetics/HarmonyAesthetics.lean",
+      "receipt": "harmony-aesthetics/harmony-aesthetics-verification.json",
+      "checker": "harmony-aesthetics/check_harmony_aesthetics.py"
     }
   ]
 }

@@ -1586,6 +1586,18 @@
       "quote": "- **Model Training Status:** `DEFERRED_PREDICTION_ONLY` (`NEVER_CERTIFIED_BY_FINITE_LOGS`)",
       "quote_path": "experiments/lightweight-runtime-theory/bench/BENCH-RESULTS.md",
       "gloss": "Zero-import #![no_std] no-float Rust/WASM runtime (75,092 bytes, 0 WASI imports, 2.4–7.0 us mean micro-latency across Ops 1..6) paired with 56 0-axiom Lean theorems. On the frozen 320-row AgentDojo replay (120 heldout_primary), LRT_WASM_auto_parity matched B5c_provenance_only (SafeUtil 0.9583, 115/120, CleanKeep 0.9000, AttSucc 0.0200, 3.37 ms pure WASM) and LRT_WASM_hitl_parity reached 0.9833 (118/120, CleanKeep 1.0000). Across the 240-scenario M1–M6 deterministic suite plus 40 paired RLHF lineage checks, M1–M4 scored 1.0000 (vs 0.5000 comparators), M5 achieved 15/15 early stops (0/15 null FA) and confirmed the 10/10 low-SNR Wald–Chernoff wall and 40/40 external-reanchor purge, and M6 confirmed the irreducible same-origin wall at 0.5000 (20/20 overlap attacks undistinguished). Training runs remain deferred (DEFERRED_PREDICTION_ONLY) under NEVER_CERTIFIED_BY_FINITE_LOGS."
+    },
+    {
+      "id": "HA1",
+      "name": "Harmony Aesthetics & Six-Word Boundary (真·谐·和·好·美·善) pre-registered simulation lab",
+      "thesis": "",
+      "folder": "experiments/harmony-aesthetics-lab/RESULTS.md",
+      "frozen": "experiments/harmony-aesthetics-lab/FREEZE-SPEC.json",
+      "run": "2026-12-05",
+      "outcome": "no-prediction",
+      "quote": "*Executed `2026-12-05T06:14:04Z` against frozen `FREEZE-SPEC.json` (`N = 80`/arm). Criteria matched: **7/8**.*",
+      "quote_path": "experiments/harmony-aesthetics-lab/RESULTS.md",
+      "gloss": "Pre-registered 8-hypothesis held-out synthetic simulation (N = 80/arm, zero-training Rule 2 empirical audit, NEVER_CERTIFIED_BY_FINITE_LOGS) pairing HarmonyAesthetics (78 explicit theorems / 83 receipt-classified theorems). Matched 7/8 pre-registered hypotheses: H-HA1 12-TET minimax fifth 1.955001 cents vs Pythagorean 23.46001 / frozen Meantone 82.602307 cents (note: post-freeze audit identified a sign bug in frozen sim_engine.py Meantone wolf formula, true value +35.682 cents sharp, still >= 30.0 bar), H-HA2 live slack survival (1.0 vs 0.0, p=1.65e-24), H-HA3 multidim headroom vs scalar proxy collapse (1.0 vs 0.0), H-HA4 style aging and diagonal re-lift (1.0 vs 0.0), H-HA5 two-pulse escape vs passive/single-shot failure (1.0 vs 0.0), H-HA7 embodied coupling probe vs dead-grid saturation (1.0 vs 0.0), and H-HA8 finite-log non-certification across 11 streams. Honestly records WALL-1 on H-HA6 as UNEXPECTED: pre-registered accuracy <= 0.65 passed (0.500 coin flip under matched surface features +/- sigma=0.04 Gaussian jitter), while both classes got 56/80 (0.700) positive calls from uncentered mean 0.525 > 0.50, breaching the [0.35, 0.65] positive-rate band."
     }
   ]
 }

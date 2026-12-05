@@ -1,0 +1,305 @@
+{
+  "schema_version": 2,
+  "id": "harmony-aesthetics-and-six-word-boundaries",
+  "title": {
+    "en": "Musical incommensurability, dissipative aesthetic persistence, and the six-word boundary cuts"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F04",
+  "reviewed_at_utc": "2026-12-05T11:52:19+00:00",
+  "statement": {
+    "en": "HarmonyAesthetics formalizes musical comma non-closure, truth open-port refutability, path-dependent cadence, static-scorer zero-novelty characterization and sublime mode separation, unannounced perturbation probing, and four structured cuts across 真, 谐, 和, 好, 美, and 善 (with 和 implying 谐 by projection, pairwise mutual independence among 好/美/善, and five counterfeit separation witnesses) across five Init-only L1 modules (69 explicit theorems; 73 receipt-classified) and two Mathlib L2 modules (9 explicit theorems; 10 receipt-classified)."
+  },
+  "laws": [
+    {
+      "en": "Constructive incommensurability and polyphonic boundaries (HarmonyAesthetics.HarmonyCore): exact fifth-vs-octave powers never coincide over positive naturals (pow_three_ne_pow_two, pythagorean_comma_no_closure) and an odd-length modulation cycle with Bool parity defect H = true constructs a Becoming.LinearSystem.Contradicts witness over Bool XOR addition (comma_gluing_obstruction_int), while synchronization 谐 is separated from plural difference-preserving 和 (xie_vs_he_separation; 和 implies 谐 by projection), 乱/和/同 separate three ways (luan_he_tong_three_way_separation), and nonzero negative-space slack keeps perturbations and co-creation inputs within capacity (negative_space_slack_and_co_creation_port).",
+      "declarations": [
+        "HarmonyAesthetics.pow_three_ne_pow_two",
+        "HarmonyAesthetics.pythagorean_comma_no_closure",
+        "HarmonyAesthetics.comma_gluing_obstruction_int",
+        "HarmonyAesthetics.xie_vs_he_separation",
+        "HarmonyAesthetics.luan_he_tong_three_way_separation",
+        "HarmonyAesthetics.negative_space_slack_and_co_creation_port"
+      ]
+    },
+    {
+      "en": "Anti-illusion truth, path-dependent cadence, static-rule residual, sublime separation, and craft probing (TruthAndTimeCore, DiagonalStyleAndSublime, EmbodimentAndCraftCore): wIllusion matches wReal on InternalObs while portOpen = false and finite-prefix refutability bounds sound prefix monitors (closed_illusion_meets_internal_four_yet_fails_truth, zhen_requires_open_port_and_finite_refutability); memoryless quotients equate flat start with resolved cadence whereas trajectory-sensitive observers separate them and finite replay windows are irreversible (memoryless_quotient_confuses_resolved_cadence_and_flat_start, history_sensitive_observer_separates_cadence, irreversible_finite_window_vs_free_replay); zero novelty residual characterizes pointwise equality with a fixed predictor pred, Lawvere diagonalization rules out a universal evaluator for Moves Eq f, a period-two parityNat motif witnesses positive novelty above constant zero, and three stipulated ObserverScaleState witnesses separate overwhelmed, truncated, and sublimeAwe modes (frozen_aesthetic_scorer_collapses_he_to_tong, no_universal_static_beauty_oracle, diagonal_rule_break_reopens_future_via_lifted_gluing, sublime_awe_vs_overwhelmed_vs_truncated_three_way_separation); and embodied coupling using livePush passes perturbation probes where slot-factored dead-grid policies fail (quantized_dead_grid_vs_live_micro_deviation_separation, zero_cost_mimic_cannot_pass_unannounced_coupling_probe).",
+      "declarations": [
+        "HarmonyAesthetics.closed_illusion_meets_internal_four_yet_fails_truth",
+        "HarmonyAesthetics.zhen_requires_open_port_and_finite_refutability",
+        "HarmonyAesthetics.memoryless_quotient_confuses_resolved_cadence_and_flat_start",
+        "HarmonyAesthetics.history_sensitive_observer_separates_cadence",
+        "HarmonyAesthetics.irreversible_finite_window_vs_free_replay",
+        "HarmonyAesthetics.frozen_aesthetic_scorer_collapses_he_to_tong",
+        "HarmonyAesthetics.no_universal_static_beauty_oracle",
+        "HarmonyAesthetics.diagonal_rule_break_reopens_future_via_lifted_gluing",
+        "HarmonyAesthetics.sublime_awe_vs_overwhelmed_vs_truncated_three_way_separation",
+        "HarmonyAesthetics.quantized_dead_grid_vs_live_micro_deviation_separation",
+        "HarmonyAesthetics.zero_cost_mimic_cannot_pass_unannounced_coupling_probe"
+      ]
+    },
+    {
+      "en": "Four structural cuts and five counterfeit separations (SixWordBoundaryFirewall): in the SixDyn × EvalTriple model (where HePred has XiePred as its first conjunct so 和 entails 谐), Cut 1 separates 谐 from 和 (cut1_xie_not_entails_he), Cut 2 separates internal harmony/pleasure from 真 (cut2_internal_four_not_entails_zhen), Cut 3 separates mechanics (真, 谐, 和) from evaluative axes 好/美/善 via Becoming.EvaluativeIndependence (cut3_mechanics_not_entails_hao_mei_shan, six_word_daoli_no_smuggling_witness), and Cut 4 proves mutual pairwise non-entailment among 好, 美, and 善 plus possessive vs non-possessive separation (cut4_pairwise_value_and_boundary_separations, possessive_hao_vs_nonpossessive_mei_separation); SixWordConfluence is constructively inhabited (six_word_confluence_nonempty_witness), and five existential witnesses show each counterfeit shadow fails SixWordConfluence so partial proxies omitting any constraint admit counterfeit states (no_monotone_scalar_covers_six_word_confluence, harmony_aesthetics_l1_master_theorem).",
+      "declarations": [
+        "HarmonyAesthetics.cut1_xie_not_entails_he",
+        "HarmonyAesthetics.cut2_internal_four_not_entails_zhen",
+        "HarmonyAesthetics.cut3_mechanics_not_entails_hao_mei_shan",
+        "HarmonyAesthetics.cut4_pairwise_value_and_boundary_separations",
+        "HarmonyAesthetics.possessive_hao_vs_nonpossessive_mei_separation",
+        "HarmonyAesthetics.six_word_confluence_nonempty_witness",
+        "HarmonyAesthetics.no_monotone_scalar_covers_six_word_confluence",
+        "HarmonyAesthetics.six_word_daoli_no_smuggling_witness",
+        "HarmonyAesthetics.harmony_aesthetics_l1_master_theorem"
+      ]
+    },
+    {
+      "en": "Continuous temperament minimax, cyclic small-gain, tracking tube, and two-pulse escape dynamics (HarmonyPhaseTransitions, EntrainmentAndCraftPhase): the real logarithmic comma 12 * Real.log (3 / 2) - 7 * Real.log 2 is positive (real_pythagorean_comma_pos), 12 equal steps achieve the minimax lower bound comma / 12 where preserving 11 exact fifths concentrates comma on the twelfth (temperament_minimax_lower_bound, equal_temperament_attains_minimax, wolf_fifth_concentration_tradeoff), cyclic two-voice coupling stabilizes under Willems small-gain (polyphonic_dissipative_small_gain_viability), rigid update λ = 1 preserves initial gap |θ₀ - w t| against bounded context drift while λ < 1 holds error within tube R_track (bounded_observer_aesthetic_tube_vs_proxy_lock), discrete coupling contracts phase spread at rate |1 - K| (discrete_kuramoto_entrainment_contraction), and two additive 1/10 pulses cross the 1/3 replicator threshold where single-step crossing requires > 1/6 (rhythmic_entrainment_escapes_bistable_trust_with_lower_peak_cost, harmony_aesthetics_l2_master_theorem).",
+      "declarations": [
+        "HarmonyAestheticsDynamics.real_pythagorean_comma_pos",
+        "HarmonyAestheticsDynamics.temperament_minimax_lower_bound",
+        "HarmonyAestheticsDynamics.equal_temperament_attains_minimax",
+        "HarmonyAestheticsDynamics.wolf_fifth_concentration_tradeoff",
+        "HarmonyAestheticsDynamics.polyphonic_dissipative_small_gain_viability",
+        "HarmonyAestheticsDynamics.bounded_observer_aesthetic_tube_vs_proxy_lock",
+        "HarmonyAestheticsDynamics.discrete_kuramoto_entrainment_contraction",
+        "HarmonyAestheticsDynamics.rhythmic_entrainment_escapes_bistable_trust_with_lower_peak_cost",
+        "HarmonyAestheticsDynamics.harmony_aesthetics_l2_master_theorem"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 HarmonyAesthetics package: 78 explicit theorem declarations (69 Init-only zero-axiom L1 + 9 standard-Mathlib L2) / 83 receipt-classified theorems and 334 total kernel constants in harmony-aesthetics-verification.json across 5 L1 modules, 2 L2 modules, and root barrel."
+    },
+    {
+      "en": "Finite Bool/Nat parity linear systems, fixed finite chord/style models, Real natural-log interval bounds over 12 fifth steps, Willems cyclic dissipativity small-gain hypotheses, and discrete contraction bounds."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "correspondence",
+      "en": "Does not prove empirical aesthetic correspondence on live human or multimodal corpora. In the frozen synthetic simulation (experiments/harmony-aesthetics-lab/RESULTS.md, N=80/arm), 7/8 pre-registered hypotheses passed (H-HA1..H-HA5, H-HA7, H-HA8) while H-HA6 failed as UNEXPECTED: its criterion required accuracy <= 0.65 and expressive positive rate in [0.35, 0.65]; paired accuracy was 0.500 (passed <= 0.65), but both classes shared identical surface features +/- symmetric Gaussian jitter (sigma = 0.04) with uncentered mean 0.525 > 0.50, yielding 56/80 = 0.700 positive calls on both classes (> 0.65). Frozen sim_engine.py also carries a sign error on quarter-comma meantone wolf (82.602 cents reported vs 11 * syntonicComma / 4 - pythagoreanComma = +35.682 cents sharp analytically; both exceed the >= 30.0 threshold)."
+    },
+    {
+      "kind": "scope",
+      "en": "Finite passing observation prefixes never certify eternal premise satisfaction (NEVER_CERTIFIED_BY_FINITE_LOGS). In Lean, no_monotone_scalar_covers_six_word_confluence proves five existential counterfeit witnesses rather than ruling out a 6-bit indicator sum peaking at 6; style-aging and sublime theorems evaluate specific finite witnesses rather than arbitrary adaptive generators."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/SixWordBoundaryFirewall.lean",
+      "detail": {
+        "en": "dynTongOnly, dynIllusion, dynZeroSlack, dynPredatory, dynPossess and evalPrefOnly/evalAesthOnly/evalEthOnly witness Cuts 1-4 and the five counterfeit separations."
+      }
+    },
+    {
+      "path": "experiments/harmony-aesthetics-lab/RESULTS.md",
+      "detail": {
+        "en": "WALL-1 on H-HA6: wall1_pair_accuracy = 0.500 (<= 0.65 met), wall1_expr_pos_rate = 0.700 (56/80 exceeded [0.35, 0.65] due to uncentered surface proxy mean 0.525 under sigma = 0.04 Gaussian jitter)."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Compiled cleanly under Lean v4.30.0-rc2 (3689 jobs, 0 errors, 0 warnings); check_harmony_aesthetics.py under python3 -B -O and --check-only both passed (78 explicit theorem declarations / 83 receipt-classified theorems / 334 total kernel constants; all 5 L1 modules verified [] axioms with zero transitive Mathlib; 10/10 negative tampers passed). Empirical lab harness test_harmony_aesthetics_lab.py passed 5/5 under -B -O; frozen lab matched 7/8 with H-HA6 preserved as UNEXPECTED."
+  },
+  "correspondence": {
+    "en": "Grounds musical harmony, temporal cadence, creative renewal witnesses, and embodied craft probing inside the shared dissipative-openness and non-entailment architecture while explicitly separating mechanistic invariants from aesthetic and ethical judgment."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics.lean",
+  "aliases": [
+    "HarmonyAesthetics.pythagorean_comma_no_closure",
+    "HarmonyAesthetics.xie_vs_he_separation",
+    "HarmonyAesthetics.six_word_daoli_no_smuggling_witness",
+    "HarmonyAesthetics.harmony_aesthetics_l1_master_theorem",
+    "HarmonyAestheticsDynamics.harmony_aesthetics_l2_master_theorem"
+  ],
+  "dependencies": [
+    {
+      "id": "the-finite-prefix-firewall-and-false-negatives",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Instantiates Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad in zhen_requires_open_port_and_finite_refutability."
+      }
+    },
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Instantiates Becoming.EvaluativeIndependence in six_word_daoli_no_smuggling_witness."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics.lean",
+      "role": "proof",
+      "declarations": [],
+      "sha256": "8ab264b53497e52edef3953f24376b12ab7b1a0edd9971c5b97f8b487772f1c4"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean",
+      "role": "proof",
+      "declarations": [
+        "HarmonyAesthetics.pow_three_ne_pow_two",
+        "HarmonyAesthetics.pythagorean_comma_no_closure",
+        "HarmonyAesthetics.comma_gluing_obstruction_int",
+        "HarmonyAesthetics.xie_vs_he_separation",
+        "HarmonyAesthetics.luan_he_tong_three_way_separation",
+        "HarmonyAesthetics.negative_space_slack_and_co_creation_port"
+      ],
+      "sha256": "fef0e8c9c626501bd9099da2a69e9d48ecc19d683441df28b4917b33877bbfee"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/TruthAndTimeCore.lean",
+      "role": "proof",
+      "declarations": [
+        "HarmonyAesthetics.closed_illusion_meets_internal_four_yet_fails_truth",
+        "HarmonyAesthetics.zhen_requires_open_port_and_finite_refutability",
+        "HarmonyAesthetics.memoryless_quotient_confuses_resolved_cadence_and_flat_start",
+        "HarmonyAesthetics.history_sensitive_observer_separates_cadence",
+        "HarmonyAesthetics.irreversible_finite_window_vs_free_replay"
+      ],
+      "sha256": "f09a8ba16222fe377b067c7377759d0b7d31435142ad5f43c8260b1ae5dbba5d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/DiagonalStyleAndSublime.lean",
+      "role": "proof",
+      "declarations": [
+        "HarmonyAesthetics.frozen_aesthetic_scorer_collapses_he_to_tong",
+        "HarmonyAesthetics.no_universal_static_beauty_oracle",
+        "HarmonyAesthetics.diagonal_rule_break_reopens_future_via_lifted_gluing",
+        "HarmonyAesthetics.sublime_awe_vs_overwhelmed_vs_truncated_three_way_separation"
+      ],
+      "sha256": "6498e53e3c832e10ea94f2cbaba2ceb6b1d191b85c0ca1b9943faa713819ed79"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/EmbodimentAndCraftCore.lean",
+      "role": "proof",
+      "declarations": [
+        "HarmonyAesthetics.quantized_dead_grid_vs_live_micro_deviation_separation",
+        "HarmonyAesthetics.zero_cost_mimic_cannot_pass_unannounced_coupling_probe"
+      ],
+      "sha256": "55c28e037aaeee0408f275ffd23af76b60cbaad2271231e27c38278ca4ac04a0"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/SixWordBoundaryFirewall.lean",
+      "role": "proof",
+      "declarations": [
+        "HarmonyAesthetics.cut1_xie_not_entails_he",
+        "HarmonyAesthetics.cut2_internal_four_not_entails_zhen",
+        "HarmonyAesthetics.cut3_mechanics_not_entails_hao_mei_shan",
+        "HarmonyAesthetics.cut4_pairwise_value_and_boundary_separations",
+        "HarmonyAesthetics.possessive_hao_vs_nonpossessive_mei_separation",
+        "HarmonyAesthetics.six_word_confluence_nonempty_witness",
+        "HarmonyAesthetics.no_monotone_scalar_covers_six_word_confluence",
+        "HarmonyAesthetics.six_word_daoli_no_smuggling_witness",
+        "HarmonyAesthetics.harmony_aesthetics_l1_master_theorem"
+      ],
+      "sha256": "6064683b950f1ba38c25174aa74f7c7c2ecd1b2f472bcfdf0542d4dbf3ce48f9"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyPhaseTransitions.lean",
+      "role": "proof",
+      "declarations": [
+        "HarmonyAestheticsDynamics.real_pythagorean_comma_pos",
+        "HarmonyAestheticsDynamics.temperament_minimax_lower_bound",
+        "HarmonyAestheticsDynamics.equal_temperament_attains_minimax",
+        "HarmonyAestheticsDynamics.wolf_fifth_concentration_tradeoff",
+        "HarmonyAestheticsDynamics.polyphonic_dissipative_small_gain_viability",
+        "HarmonyAestheticsDynamics.bounded_observer_aesthetic_tube_vs_proxy_lock"
+      ],
+      "sha256": "f3ab33833e4acc64355d93e2e741607d46dbb88e7b8cd793524d49724b4845dd"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/EntrainmentAndCraftPhase.lean",
+      "role": "proof",
+      "declarations": [
+        "HarmonyAestheticsDynamics.discrete_kuramoto_entrainment_contraction",
+        "HarmonyAestheticsDynamics.rhythmic_entrainment_escapes_bistable_trust_with_lower_peak_cost",
+        "HarmonyAestheticsDynamics.harmony_aesthetics_l2_master_theorem"
+      ],
+      "sha256": "27da942d72da2083e1ad6d17e7882808fc71c4e4e10463e57ee206103339ab2f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/harmony-aesthetics-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "201f5ac182e27886860718c381890e87204ff26d1d3091593854e8ef43552d36"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/check_harmony_aesthetics.py",
+      "role": "integration",
+      "sha256": "dc58eabf66573ce1760b3049704d579e17d111e607b5635011adf6ac53bd2928"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/test_harmony_aesthetics_tampers.py",
+      "role": "provenance",
+      "sha256": "3968f076aa59f91afde997ce4561e014cd94e283ef68ef4d4d17b8d559ab7154"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/harmony-aesthetics-verification.json",
+      "sha256_pointer": "/source_sha256/HarmonyAesthetics.HarmonyCore",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/TruthAndTimeCore.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/harmony-aesthetics-verification.json",
+      "sha256_pointer": "/source_sha256/HarmonyAesthetics.TruthAndTimeCore",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/DiagonalStyleAndSublime.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/harmony-aesthetics-verification.json",
+      "sha256_pointer": "/source_sha256/HarmonyAesthetics.DiagonalStyleAndSublime",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/EmbodimentAndCraftCore.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/harmony-aesthetics-verification.json",
+      "sha256_pointer": "/source_sha256/HarmonyAesthetics.EmbodimentAndCraftCore",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/SixWordBoundaryFirewall.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/harmony-aesthetics-verification.json",
+      "sha256_pointer": "/source_sha256/HarmonyAesthetics.SixWordBoundaryFirewall",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyPhaseTransitions.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/harmony-aesthetics-verification.json",
+      "sha256_pointer": "/source_sha256/HarmonyAesthetics.HarmonyPhaseTransitions",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/EntrainmentAndCraftPhase.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/harmony-aesthetics-verification.json",
+      "sha256_pointer": "/source_sha256/HarmonyAesthetics.EntrainmentAndCraftPhase",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-05 (Row HA1): Recorded compiled HarmonyAesthetics Lean 4 package (78 explicit theorem declarations / 83 receipt-classified theorems / 334 kernel constants across 5 Init-only L1 modules and 2 Mathlib L2 modules) together with pre-registered simulation results (7/8 supported, H-HA6 WALL-1 preserved as UNEXPECTED), tightened after Codex adversarial audit. AI-written."
+    }
+  ]
+}

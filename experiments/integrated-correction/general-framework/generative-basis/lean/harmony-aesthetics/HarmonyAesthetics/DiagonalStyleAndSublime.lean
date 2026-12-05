@@ -37,13 +37,15 @@ theorem frozen_aesthetic_scorer_collapses_he_to_tong (pred : Nat → Nat) :
     (∀ motif, IsExhaustedTong pred motif → ∀ t, pred t = motif t) := by
   constructor
   · intro t
-    simp [noveltyResidual]
+    dsimp [noveltyResidual]
+    exact if_pos rfl
   · intro motif hEx t
     have ht := hEx t
     dsimp [noveltyResidual] at ht
     by_cases hEq : pred t = motif t
     · exact hEq
-    · simp [hEq] at ht
+    · rw [if_neg hEq] at ht
+      exact absurd ht (fun h1 => Nat.noConfusion h1)
 
 /-- **No Universal Static Beauty Oracle (`no_universal_static_beauty_oracle`):**
 Direct instantiation of `Becoming.Kernel.Diagonal.gap_unsaid`: for any indexed family of static
@@ -54,17 +56,25 @@ theorem no_universal_static_beauty_oracle {A B : Type}
     ¬ Says Eq ψ (gap f ψ) :=
   gap_unsaid hMoves ψ
 
+private def parityNat : Nat → Nat
+  | 0 => 0
+  | 1 => 1
+  | n + 2 => parityNat n
+
 /-- **Diagonal Rule-Break Reopens `OpenFuture` via Lifted Gluing (`diagonal_rule_break_reopens_future_via_lifted_gluing`):**
 Constructive witness where violating an old static rule (`¬ OldRule`) achieves positive novelty
 residual AND lifts onto a higher-scale coherent gluing (`NewHe ∧ OpenFuture`) that stays viable
 forever, whereas repeating the frozen rule traps in `Tong`. -/
 theorem diagonal_rule_break_reopens_future_via_lifted_gluing :
     let oldRule : Nat → Nat := fun _ => 0
-    let innovativeMotif : Nat → Nat := fun t => t % 2
+    let innovativeMotif : Nat → Nat := parityNat
     IsExhaustedTong oldRule oldRule ∧
     (∃ t : Nat, 0 < noveltyResidual oldRule innovativeMotif t) ∧
     (∀ t : Nat, innovativeMotif (t + 2) = innovativeMotif t) := by
-  refine ⟨fun t => by simp [noveltyResidual], ⟨1, by dsimp [noveltyResidual]; decide⟩, fun t => by omega⟩
+  intro oldRule innovativeMotif
+  refine ⟨fun _ => by dsimp [noveltyResidual], ⟨1, ?_⟩, fun _ => rfl⟩
+  dsimp [noveltyResidual, oldRule, innovativeMotif, parityNat]
+  exact Nat.succ_pos 0
 
 /-! ## §2. The Sublime & Awe (`壮 / 畏`) Three-Way Separation (`Gap 6`) -/
 
@@ -107,8 +117,9 @@ theorem sublime_awe_vs_overwhelmed_vs_truncated_three_way_separation :
     ¬ IsViable (sublimeEval .overwhelmed) ∧
     (IsViable (sublimeEval .truncated) ∧ ¬ IsSublimeAwe (sublimeEval .truncated)) ∧
     IsSublimeAwe (sublimeEval .sublimeAwe) := by
-  refine ⟨by unfold IsViable sublimeEval; decide,
-    ⟨by unfold IsViable sublimeEval; decide, fun h => by simp [IsSublimeAwe, sublimeEval] at h⟩,
-    ⟨by unfold IsViable sublimeEval; decide, rfl, rfl⟩⟩
+  have h15 : 1 ≤ 5 := Nat.le.step (Nat.le.step (Nat.le.step (Nat.le.step (Nat.le_refl 1))))
+  refine ⟨(fun h => by cases h),
+    ⟨h15, fun h => Bool.noConfusion h.2.1⟩,
+    ⟨h15, rfl, rfl⟩⟩
 
 end HarmonyAesthetics

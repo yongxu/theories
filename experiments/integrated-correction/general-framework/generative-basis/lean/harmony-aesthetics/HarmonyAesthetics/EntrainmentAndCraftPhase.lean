@@ -116,10 +116,9 @@ theorem rhythmic_entrainment_escapes_bistable_trust_with_lower_peak_cost :
         synergyWideReturn synergyNarrowReturn benignTrustRegime
       norm_num
     rw [hx1]
-    have hBasin := (synergyOrbit_two_basins_at_tippingPoint benignTrustRegime).2.2.2
+    obtain ⟨hKern, _, _, _, _, hLim⟩ := (synergyOrbit_two_basins_at_tippingPoint benignTrustRegime).2.2.2
       (rhythmicPulseStep (18 / 73) (1 / 10)) (by rw [hTip]; exact hx2_gt) hx2_lt
-    refine ⟨by rw [hTip]; exact hx2_gt, hx2_lt, ?_, hBasin.2.2.2⟩
-    simpa [OperationalSpace.Willems.detProcess] using hBasin.1
+    exact ⟨by rw [hTip]; exact hx2_gt, hx2_lt, hKern, hLim⟩
 
 /-! ## §3. Unified L2 Master Synthesis -/
 
@@ -131,14 +130,24 @@ theorem harmony_aesthetics_l2_master_theorem :
     0 < pythagoreanComma ∧
     (∀ e : Fin 12 → ℝ, ∑ i : Fin 12, e i = pythagoreanComma →
       ∃ i : Fin 12, pythagoreanComma / 12 ≤ |e i|) ∧
-    ((∑ _i : Fin 12, (pythagoreanComma / 12) = pythagoreanComma) ∧
-      (∀ _i : Fin 12, |pythagoreanComma / 12| = pythagoreanComma / 12)) ∧
+    ((∑ _ : Fin 12, (pythagoreanComma / 12) = pythagoreanComma) ∧
+      (∀ _ : Fin 12, |pythagoreanComma / 12| = pythagoreanComma / 12)) ∧
     (∀ (θ₀ K Δ : ℝ), 0 < K → K ≤ 1 →
       ∀ t : ℕ, phaseDiffOrbit θ₀ K Δ t - Δ / K = (1 - K) ^ t * (θ₀ - Δ / K)) ∧
     (∀ u : ℝ, tippingPoint benignTrustRegime < (1 / 6 : ℝ) + u → (1 / 10 : ℝ) < u) := by
-  refine ⟨real_pythagorean_comma_pos, temperament_minimax_lower_bound,
-    equal_temperament_attains_minimax,
-    fun θ₀ K Δ hK0 hK1 => (discrete_kuramoto_entrainment_contraction θ₀ K Δ hK0 hK1).1,
-    rhythmic_entrainment_escapes_bistable_trust_with_lower_peak_cost.2.1⟩
+  have hPos : 0 < pythagoreanComma := real_pythagorean_comma_pos
+  have hMinimax := temperament_minimax_lower_bound
+  have hEq : (∑ _ : Fin 12, (pythagoreanComma / 12) = pythagoreanComma) ∧
+      (∀ _ : Fin 12, |pythagoreanComma / 12| = pythagoreanComma / 12) := by
+    have he := equal_temperament_attains_minimax
+    exact ⟨he.1, he.2⟩
+  have hKuramoto : ∀ (θ₀ K Δ : ℝ), 0 < K → K ≤ 1 →
+      ∀ t : ℕ, phaseDiffOrbit θ₀ K Δ t - Δ / K = (1 - K) ^ t * (θ₀ - Δ / K) := by
+    intro θ₀ K Δ hK0 hK1 t
+    exact (discrete_kuramoto_entrainment_contraction θ₀ K Δ hK0 hK1).1 t
+  have hEscape : ∀ u : ℝ, tippingPoint benignTrustRegime < (1 / 6 : ℝ) + u → (1 / 10 : ℝ) < u := by
+    intro u hu
+    exact rhythmic_entrainment_escapes_bistable_trust_with_lower_peak_cost.2.1 u hu
+  exact ⟨hPos, hMinimax, hEq, hKuramoto, hEscape⟩
 
 end HarmonyAestheticsDynamics

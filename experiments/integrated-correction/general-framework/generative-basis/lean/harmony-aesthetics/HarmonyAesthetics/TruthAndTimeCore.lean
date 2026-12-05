@@ -58,13 +58,18 @@ theorem closed_illusion_meets_internal_four_yet_fails_truth :
     (∀ cert : IllusionWorld → Prop,
       Kernel.Modal.Closed (fun a b => InternalObs a = InternalObs b) cert →
       ¬ ((∀ w, ZhenGrounded w → cert w) ∧ (∀ w, cert w → ZhenGrounded w))) := by
-  refine ⟨rfl, ⟨by decide, by decide⟩, ⟨by decide, by decide⟩, ⟨rfl, by decide⟩,
-    fun h => by simp [ZhenGrounded, wIllusion] at h, ?_⟩
+  have h1_10 : 1 ≤ 10 :=
+    Nat.le.step (Nat.le.step (Nat.le.step (Nat.le.step (Nat.le.step
+      (Nat.le.step (Nat.le.step (Nat.le.step (Nat.le.step (Nat.le_refl 1)))))))))
+  have h2_2 : 2 ≤ 2 := Nat.le_refl 2
+  have h1_5 : 1 ≤ 5 := Nat.le.step (Nat.le.step (Nat.le.step (Nat.le.step (Nat.le_refl 1))))
+  refine ⟨rfl, ⟨h1_10, h2_2⟩, ⟨h1_10, h2_2⟩, ⟨rfl, h1_5⟩,
+    fun h => Bool.noConfusion h.1, ?_⟩
   intro cert hClosed hBoth
-  have h1 : cert wReal := hBoth.1 wReal ⟨rfl, by decide⟩
+  have h1 : cert wReal := hBoth.1 wReal ⟨rfl, h1_5⟩
   have h2 : cert wIllusion := hClosed wReal h1 wIllusion rfl
   have hZ : ZhenGrounded wIllusion := hBoth.2 wIllusion h2
-  simp [ZhenGrounded, wIllusion] at hZ
+  exact Bool.noConfusion hZ.1
 
 /-- **Firewall 1 Integration (`zhen_requires_open_port_and_finite_refutability`):**
 Instantiates `Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad`: any sound finite-prefix
@@ -114,7 +119,7 @@ theorem history_sensitive_observer_separates_cadence :
     flatStart.finalState = resolvedCadence.finalState ∧
     depth flatStart ≠ depth resolvedCadence := by
   dsimp [flatStart, resolvedCadence]
-  exact ⟨rfl, by decide⟩
+  exact ⟨rfl, fun h => Nat.noConfusion (Nat.succ.inj h)⟩
 
 /-- **Irreversible Mortality Weight vs. Free Reversible Replay (`irreversible_finite_window_vs_free_replay`):**
 Instantiates `Becoming.Irreversibility.same_change_different_return`: the exact same single-step

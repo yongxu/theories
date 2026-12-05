@@ -70,7 +70,7 @@ theorem equal_temperament_attains_minimax :
     (∀ i : Fin 12, |e i| = pythagoreanComma / 12) := by
   intro e
   have hPos := real_pythagorean_comma_pos
-  refine ⟨?_, fun _ => abs_of_pos (by linarith)⟩
+  refine ⟨?_, fun _ => abs_of_pos (by dsimp [e]; linarith)⟩
   simp only [e, Finset.sum_const, Finset.card_fin, nsmul_eq_mul]
   ring
 
@@ -119,7 +119,7 @@ Instantiates `OperationalSpace.Willems.nNode_small_gain_certifies_kernel` on a 2
 polyphonic network with `G = [[0, 1/2], [1/2, 0]]`, uniform weights `v = 1`, and sublevel
 guard `x₀ + x₁ ≤ R`. Every starting sublevel stays eternally viable (`Viability.Kernel`). -/
 theorem polyphonic_dissipative_small_gain_viability (R : ℝ) (x : Fin 2 → ℝ)
-    (hxNonneg : ∀ i, 0 ≤ x i) (hxSub : ∑ i : Fin 2, x i ≤ R) :
+    (_ : ∀ i, 0 ≤ x i) (hxSub : ∑ i : Fin 2, x i ≤ R) :
     let comp : Fin 2 → RelDissipative ℝ ℝ ℝ := fun _ => voiceComp
     let Allowed : (Fin 2 → ℝ) → (Fin 2 → ℝ) → Prop :=
       fun x u => (∀ i, 0 ≤ x i) ∧ u 0 = x 1 ∧ u 1 = x 0
@@ -135,11 +135,15 @@ theorem polyphonic_dissipative_small_gain_viability (R : ℝ) (x : Fin 2 → ℝ
           obtain ⟨hx0, hu0, hu1⟩ := hAllow
           fin_cases i
           · dsimp only [comp, voiceComp, φ, G]
-            rw [hu0, Fin.sum_univ_two, max_eq_left (hx0 0), max_eq_left (hx0 1)]
-            linarith
+            have hz0 : (⟨0, by decide⟩ : Fin 2) = 0 := rfl
+            have hu0' : u 0 = x 1 := hu0
+            rw [hz0, hu0', Fin.sum_univ_two, max_eq_left (hx0 0), max_eq_left (hx0 1)]
+            simp
           · dsimp only [comp, voiceComp, φ, G]
-            rw [hu1, Fin.sum_univ_two, max_eq_left (hx0 0), max_eq_left (hx0 1)]
-            linarith)).networkProcess
+            have hz1 : (⟨1, by decide⟩ : Fin 2) = 1 := rfl
+            have hu1' : u 1 = x 0 := hu1
+            rw [hz1, hu1', Fin.sum_univ_two, max_eq_left (hx0 0), max_eq_left (hx0 1)]
+            simp)).networkProcess
       (fun x' => ∑ i : Fin 2, x' i ≤ R) x := by
   intro comp Allowed φ G v
   refine nNode_small_gain_certifies_kernel comp Allowed φ (fun _ y => by positivity) G v
@@ -149,11 +153,15 @@ theorem polyphonic_dissipative_small_gain_viability (R : ℝ) (x : Fin 2 → ℝ
       obtain ⟨hx0, hu0, hu1⟩ := hAllow
       fin_cases i
       · dsimp only [comp, voiceComp, φ, G]
-        rw [hu0, Fin.sum_univ_two, max_eq_left (hx0 0), max_eq_left (hx0 1)]
-        linarith
+        have hz0 : (⟨0, by decide⟩ : Fin 2) = 0 := rfl
+        have hu0' : u 0 = x 1 := hu0
+        rw [hz0, hu0', Fin.sum_univ_two, max_eq_left (hx0 0), max_eq_left (hx0 1)]
+        simp
       · dsimp only [comp, voiceComp, φ, G]
-        rw [hu1, Fin.sum_univ_two, max_eq_left (hx0 0), max_eq_left (hx0 1)]
-        linarith)
+        have hz1 : (⟨1, by decide⟩ : Fin 2) = 1 := rfl
+        have hu1' : u 1 = x 0 := hu1
+        rw [hz1, hu1', Fin.sum_univ_two, max_eq_left (hx0 0), max_eq_left (hx0 1)]
+        simp)
     R (fun x' hSum => by simpa [v, comp, voiceComp] using hSum) (by simpa [v, comp, voiceComp] using hxSub)
 
 /-! ## §3. Bounded-Observer Aesthetic Tracking Tube vs. Ossified Proxy Lock -/

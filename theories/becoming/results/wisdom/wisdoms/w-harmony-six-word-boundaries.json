@@ -1,0 +1,49 @@
+{
+  "id": "w-harmony-six-word-boundaries",
+  "owner": "HA1",
+  "aliases": [
+    "six-word-boundaries",
+    "harmony-aesthetics-six-words"
+  ],
+  "cases": [],
+  "name": {
+    "en": "Six-Word Confluence Lives Behind Four Asymmetric Cuts, Never in Partial Proxies",
+    "zh": "致中和与六字边界：四道不对称切口与多维交集"
+  },
+  "statement": {
+    "en": "In SixWordBoundaryFirewall, plural coexistence 和 entails internal harmony 谐 while 谐 does not entail 和 (Cut 1), internal agreement does not entail open-port truth 真 (Cut 2), dynamics do not entail好/美/善 across EvaluativeIndependence (Cut 3), and 好, 美, and 善 are mutually non-entailing (Cut 4). Any single-constraint counterfeit witness breaks full six-word confluence, so partial proxies omitting any dimension admit counterfeit collapse.",
+    "zh": "在 SixWordBoundaryFirewall 中，保异共存之“和”以低内耗之“谐”为前提而“谐 ⇏ 和”（切口一），内部四德推不出外口敞开之“真”（切口二），客观机制推不出“好/美/善”（切口三），“好、美、善”三者两两互不蕴含（切口四）。五种单向假面见证皆破坏六字交集，凡漏掉任一维的局部标量代理必渗漏假面。"
+  },
+  "crest": {
+    "text": "谐未及和，幻假乎真；四切乃分，偏标必漏。",
+    "coined": true
+  },
+  "order": 13,
+  "lean_anchors": [
+    "HarmonyAesthetics.pythagorean_comma_no_closure",
+    "HarmonyAesthetics.xie_vs_he_separation",
+    "HarmonyAesthetics.closed_illusion_meets_internal_four_yet_fails_truth",
+    "HarmonyAesthetics.cut3_mechanics_not_entails_hao_mei_shan",
+    "HarmonyAesthetics.cut4_pairwise_value_and_boundary_separations",
+    "HarmonyAesthetics.no_monotone_scalar_covers_six_word_confluence",
+    "HarmonyAesthetics.six_word_daoli_no_smuggling_witness",
+    "HarmonyAesthetics.harmony_aesthetics_l1_master_theorem",
+    "HarmonyAestheticsDynamics.equal_temperament_attains_minimax",
+    "HarmonyAestheticsDynamics.harmony_aesthetics_l2_master_theorem"
+  ],
+  "record_ids": [
+    "harmony-aesthetics-and-six-word-boundaries"
+  ],
+  "premises_en": "Discrete Bool XOR cycle linear systems, open-port finite-prefix refutability, memoryful cadence and coupling probes, EvalTriple parameters across EvaluativeIndependence, Real natural-log minimax bounds over 12 fifths, and Willems cyclic small-gain / discrete Kuramoto contraction.",
+  "premises_zh": "离散 Bool XOR 环线性系统、外口敞开的有限可证伪性、具路径记忆的终止式与扰动探针、越过不可偷渡线的 EvalTriple 评价参量，以及十二律实对数极小极大界与循环小增益收缩。",
+  "failure_wall_en": "In the N=80/arm pre-registered simulation (experiments/harmony-aesthetics-lab/RESULTS.md), H-HA6 required accuracy <= 0.65 and expressive positive rate in [0.35, 0.65]; paired accuracy was 0.500 (coin flip) under matched surface features +/- Gaussian jitter (sigma=0.04), but both classes received 56/80 = 0.700 positive calls from an uncentered 0.525 proxy mean, flagging H-HA6 as UNEXPECTED (WALL-1, NEVER_CERTIFIED_BY_FINITE_LOGS). Frozen sim_engine.py also carries a sign bug on quarter-comma meantone wolf (82.602 vs true 35.682 cents).",
+  "failure_wall_zh": "在 N=80/组的预注册实验（experiments/harmony-aesthetics-lab/RESULTS.md）中，H-HA6 预设配对准确率 <= 0.65 且正例判定率在 [0.35, 0.65]；在表面特征完全相同、仅叠加以 0.04 为标准差的对称高斯抖动时，配对准确率恰为 0.500，但因未中心化的代理均值 0.525 > 0.50 导致两类各有 56/80 = 0.700 被判正而触发 UNEXPECTED（WALL-1，NEVER_CERTIFIED_BY_FINITE_LOGS）；且冻结版 sim_engine.py 中四分之一音差中庸律狼五度含符号错（误作 82.602 音分，数学真值为 +35.682 音分）。",
+  "true_overlap_en": "Classical ideals like 尽善尽美 and 致中和 point to a real multi-constraint intersection where incommensurability is distributed rather than hidden in one wolf fifth or externalized onto silent others.",
+  "true_overlap_zh": "古典“致中和、尽善尽美”指向一个真实存在的多约束交集：不把冲突扫进一只狼音，也不把不可逆代价转嫁给沉默他者。",
+  "true_divergence_en": "Lean proves the four cuts on finite relational witnesses (`和 => 谐` by definition while `谐 =/> 和`, `好/美/善` pairwise non-entailing) and rules out partial counterfeit-blind proxies—without precluding a composite multi-criteria score that explicitly monitors all six predicates, and without proving empirical psychology of live art.",
+  "true_divergence_zh": "Lean 在显式关系见证中证出四道切口（定义上“和 ⇒ 谐”而“谐 ⇏ 和”，“好/美/善”两两非蕴含）并排除漏维代理——但并不排除把六项指标悉数显式计入的复合计数函数，也不替代真实艺术与审美经验检验。",
+  "diagnostic_question_en": "Which quiet counterfeit—幻, 同, 谄, 媚俗, or 伪善—slips in when one of the six boundaries is left out of evaluation here?",
+  "diagnostic_question_zh": "当这里的评价体系漏掉了六字中的哪一条边界时，哪张假面（幻、同、谄、媚俗或伪善）就会趁虚而入？",
+  "register": "formal",
+  "non_canonical": false
+}
