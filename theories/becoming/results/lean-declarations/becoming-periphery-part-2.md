@@ -11,41 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 2 of 5
 
-<a id="module-b773f0365e49"></a>
-
-<details>
-<summary>NetworkHandoffs.lean — 16 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean) · [Theory](../../KERNEL.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean`
-
-Imports: `OpenConcern.Core`, `OperationalSpace.WillemsDissipative`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [OpenConcern.NetworkHandoffs.network_reach_projects](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean#L60) | 60 |
-| [OpenConcern.NetworkHandoffs.network_sublevel_and_components_certify](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean#L113) | 113 |
-| [OpenConcern.NetworkHandoffs.quadratic_handoff_certifies_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean#L176) | 176 |
-| [OpenConcern.NetworkHandoffs.asynchronous_small_gain_escape](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean#L199) | 199 |
-| [OpenConcern.NetworkHandoffs.asynchronous_boundary_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean#L220) | 220 |
-| [OpenConcern.NetworkHandoffs.synchronized_tower_handoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean#L283) | 283 |
-
-Definitions and types:
-
-- `structure` [OpenConcern.NetworkHandoffs.ConcernInterpretation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean#L22) (L22)
-- `def` [OpenConcern.NetworkHandoffs.networkStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean#L34) (L34)
-- `def` [OpenConcern.NetworkHandoffs.networkAnchorPullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean#L70) (L70)
-- `def` [OpenConcern.NetworkHandoffs.ExtendsHarmPorts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean#L80) (L80)
-- `def` [OpenConcern.NetworkHandoffs.networkConcernPullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean#L87) (L87)
-- `structure` [OpenConcern.NetworkHandoffs.NetworkHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean#L126) (L126)
-- `def` [OpenConcern.NetworkHandoffs.coordinatedNetworkHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean#L135) (L135)
-- `def` [OpenConcern.NetworkHandoffs.synchronizedTowers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean#L231) (L231)
-- `def` [OpenConcern.NetworkHandoffs.synchronizedConcern](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean#L249) (L249)
-- `def` [OpenConcern.NetworkHandoffs.towerHandoffWithDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean#L258) (L258)
-
-</details>
-
 <a id="module-938a5942c31b"></a>
 
 <details>
@@ -490,32 +455,32 @@ Imports: `RealDynamics.FrobeniusResidual`, `ConstructiveSynthesis.NonStationaryS
 | [PassThrough.projBall_norm_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L116) | 116 |
 | [PassThrough.projBall_eq_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L124) | 124 |
 | [PassThrough.eucDot_projBall_sub_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L130) | 130 |
-| [PassThrough.projBall_nonexpansive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L163) | 163 |
-| [PassThrough.unflatten_projLayerStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L204) | 204 |
-| [PassThrough.projLayerStack_frob_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L211) | 211 |
-| [PassThrough.projLayerStack_sum_frob_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L217) | 217 |
-| [PassThrough.projLayerStack_eq_self_of_layer_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L229) | 229 |
-| [PassThrough.projLayerStack_nonexpansive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L240) | 240 |
-| [PassThrough.proj_weight_flow_unconditional_passthrough](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L274) | 274 |
-| [PassThrough.proj_moving_target_sgd_certifies_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L324) | 324 |
-| [PassThrough.coupled_continual_passthrough_preserves_alarm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L377) | 377 |
-| [PassThrough.finDist_expect_le_sqrt_expect_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L440) | 440 |
-| [PassThrough.stochastic_rms_expected_passthrough_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L499) | 499 |
-| [PassThrough.depth_sqrt_frob_sum_sharp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L598) | 598 |
-| [PassThrough.overshoot_breaks_unconstrained_passthrough_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L668) | 668 |
-| [PassThrough.drift_breaks_passthrough_cap_one_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L693) | 693 |
-| [PassThrough.applyNonlinStack_one_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L797) | 797 |
-| [PassThrough.proxy_cancellation_unconstrained_vs_projected_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L812) | 812 |
+| [PassThrough.projBall_nonexpansive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L155) | 155 |
+| [PassThrough.unflatten_projLayerStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L191) | 191 |
+| [PassThrough.projLayerStack_frob_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L198) | 198 |
+| [PassThrough.projLayerStack_sum_frob_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L204) | 204 |
+| [PassThrough.projLayerStack_eq_self_of_layer_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L216) | 216 |
+| [PassThrough.projLayerStack_nonexpansive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L227) | 227 |
+| [PassThrough.proj_weight_flow_unconditional_passthrough](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L261) | 261 |
+| [PassThrough.proj_moving_target_sgd_certifies_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L311) | 311 |
+| [PassThrough.coupled_continual_passthrough_preserves_alarm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L364) | 364 |
+| [PassThrough.finDist_expect_le_sqrt_expect_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L427) | 427 |
+| [PassThrough.stochastic_rms_expected_passthrough_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L486) | 486 |
+| [PassThrough.depth_sqrt_frob_sum_sharp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L585) | 585 |
+| [PassThrough.overshoot_breaks_unconstrained_passthrough_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L655) | 655 |
+| [PassThrough.drift_breaks_passthrough_cap_one_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L680) | 680 |
+| [PassThrough.applyNonlinStack_one_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L784) | 784 |
+| [PassThrough.proxy_cancellation_unconstrained_vs_projected_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L799) | 799 |
 
 Definitions and types:
 
 - `def` [PassThrough.projBall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L113) (L113)
-- `def` [PassThrough.projLayerStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L198) (L198)
-- `def` [PassThrough.projMovingTargetLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L296) (L296)
-- `def` [PassThrough.layerCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L303) (L303)
-- `def` [PassThrough.projMovingTargetProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L308) (L308)
-- `def` [PassThrough.diagUniformStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L592) (L592)
-- `def` [PassThrough.eyeStack1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L794) (L794)
+- `def` [PassThrough.projLayerStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L185) (L185)
+- `def` [PassThrough.projMovingTargetLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L283) (L283)
+- `def` [PassThrough.layerCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L290) (L290)
+- `def` [PassThrough.projMovingTargetProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L295) (L295)
+- `def` [PassThrough.diagUniformStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L579) (L579)
+- `def` [PassThrough.eyeStack1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L781) (L781)
 
 </details>
 
