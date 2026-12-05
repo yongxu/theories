@@ -710,8 +710,8 @@ theorem nat_pair_check
     (Allow : (Nat × Nat) → (Nat × Nat) → Prop)
     (R : Nat)
     (hN : ∀ x₁ x₂ u₁ u₂, Allow (x₁, x₂) (u₁, u₂) →
-      D₁.draw u₁ (D₁.out x₁ u₁) + D₂.draw u₂ (D₂.out x₂ u₂) ≤
-      D₁.supply u₁ (D₁.out x₁ u₁) + D₂.supply u₂ (D₂.out x₂ u₂)) :
+      D₁.inRate u₁ (D₁.out x₁ u₁) + D₂.inRate u₂ (D₂.out x₂ u₂) ≤
+      D₁.outRate u₁ (D₁.out x₁ u₁) + D₂.outRate u₂ (D₂.out x₂ u₂)) :
     let D₁₂_sys := Daoli.EN.Target.coupledPairScale natOrderedScale natOrderedScale_interchange D₁ D₂
     let D₁₂ := D₁₂_sys.toProcess Allow
     Closed (procStepRel D₁₂) (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R) := by
@@ -725,8 +725,8 @@ theorem pair_nat_check
     (R : Nat × Nat)
     (hN : ∀ x₁ x₂ u₁ u₂, Allow (x₁, x₂) (u₁, u₂) →
       pairNatScale.le
-        (pairNatScale.add (D₁.draw u₁ (D₁.out x₁ u₁)) (D₂.draw u₂ (D₂.out x₂ u₂)))
-        (pairNatScale.add (D₁.supply u₁ (D₁.out x₁ u₁)) (D₂.supply u₂ (D₂.out x₂ u₂)))) :
+        (pairNatScale.add (D₁.inRate u₁ (D₁.out x₁ u₁)) (D₂.inRate u₂ (D₂.out x₂ u₂)))
+        (pairNatScale.add (D₁.outRate u₁ (D₁.out x₁ u₁)) (D₂.outRate u₂ (D₂.out x₂ u₂)))) :
     let D₁₂_sys := Daoli.EN.Target.coupledPairScale pairNatScale test_pair_interchange D₁ D₂
     let D₁₂ := D₁₂_sys.toProcess Allow
     Closed (procStepRel D₁₂) (fun p => pairNatScale.le (pairNatScale.add (D₁.storage p.1) (D₂.storage p.2)) R) := by
@@ -740,8 +740,8 @@ theorem int_pair_check
     (R : Int)
     (hN : ∀ x₁ x₂ u₁ u₂, Allow (x₁, x₂) (u₁, u₂) →
       testIntScale.le
-        (testIntScale.add (D₁.draw u₁ (D₁.out x₁ u₁)) (D₂.draw u₂ (D₂.out x₂ u₂)))
-        (testIntScale.add (D₁.supply u₁ (D₁.out x₁ u₁)) (D₂.supply u₂ (D₂.out x₂ u₂)))) :
+        (testIntScale.add (D₁.inRate u₁ (D₁.out x₁ u₁)) (D₂.inRate u₂ (D₂.out x₂ u₂)))
+        (testIntScale.add (D₁.outRate u₁ (D₁.out x₁ u₁)) (D₂.outRate u₂ (D₂.out x₂ u₂)))) :
     let D₁₂_sys := Daoli.EN.Target.coupledPairScale testIntScale test_int_interchange D₁ D₂
     let D₁₂ := D₁₂_sys.toProcess Allow
     Closed (procStepRel D₁₂) (fun p => testIntScale.le (testIntScale.add (D₁.storage p.1) (D₂.storage p.2)) R) := by
@@ -1052,8 +1052,8 @@ theorem missing_rc {V : Type} (M : OrderedScale V) (hI : Interchange M)
     (D₁ : DiscreteDissipative V M X₁ U₁ Y₁) (D₂ : DiscreteDissipative V M X₂ U₂ Y₂)
     (Allow : (X₁ × X₂) → (U₁ × U₂) → Prop) (R : V)
     (hN : ∀ x₁ x₂ u₁ u₂, Allow (x₁, x₂) (u₁, u₂) →
-      M.le (M.add (D₁.draw u₁ (D₁.out x₁ u₁)) (D₂.draw u₂ (D₂.out x₂ u₂)))
-           (M.add (D₁.supply u₁ (D₁.out x₁ u₁)) (D₂.supply u₂ (D₂.out x₂ u₂)))) :=
+      M.le (M.add (D₁.inRate u₁ (D₁.out x₁ u₁)) (D₂.inRate u₂ (D₂.out x₂ u₂)))
+           (M.add (D₁.outRate u₁ (D₁.out x₁ u₁)) (D₂.outRate u₂ (D₂.out x₂ u₂)))) :=
   Daoli.EN.Target.cyclic_pair_scale_invariant M hI D₁ D₂ Allow R hN
 """,
             module_name="E2EMissingRC",

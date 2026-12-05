@@ -6,17 +6,31 @@ import Becoming.PremiseRecognition
 import Becoming.Significance
 
 /-!
-# Seeing the Way · Dual Firewalls & Concrete Witnesses (`SeeingTheWay.FirewallsAndWitnesses`)
+# 见道 · 双重防火墙与四态二境单世界正反见证 (`SeeingTheWay.FirewallsAndWitnesses`)
 
-`0`-axiom (`[]`, zero Mathlib / zero L2–L3) verification of:
-1. 4-state, 2-context single-world witness (`humanMachineConfig`, `inhabited_single_world_seeing_the_way`).
-2. Firewall 1 (`firewall1_finite_seeing_never_certifies_eternal_dao`).
-3. Firewall 2 (`firewall2_bare_dynamics_never_entails_non_duality`, `dropping_non_duality_breaks_universal_concern`).
-4. Cross-radius convergence (`multi_radius_cross_species_convergence_witness`), triple impossibility wall
-   (`scaling_intelligence_alone_refutes_convergent_goodness`), and full synthesis (`seeing_the_way_complete_synthesis`).
+`0`-axiom (`[]`, zero Mathlib / zero L2–L3) verification of BOTH:
+1. **Rich 4-State, 2-Context Single-World Witness (`«人机共见构»`, `«人机正见证»`)**:
+   ALL THREE subsystems live on **`«世» := «四态»`** (`«兴» ↔ «和»`, `«危» → «竭»`, `«竭» → «竭»`)
+   with three standpoints `«三主»` (`«人»` at `«兴»`, `«机»` at `«和»`, `«困»` at `«危»`) and
+   `rel := «四态场».«缘»`:
+   - `rel` IS literally `«四态场».«缘»`; `«三主»` covers all four states (`«危»` reaches `«竭»`),
+     while the **least causal closure** (`WithinClosure «四态场».«缘»`) of `«人»` and `«机»`
+     stays inside `{«兴», «和»}` and excludes `{«危», «竭»}`.
+   - On that exact same `rel := «四态场».«缘»`, `«偏私关切»` (caring only for one's own
+     least causal closure) still satisfies `SubTrue` at every standpoint, yet breaks
+     `StandpointInvariant` and `Unrestricted` (`«人»` cares for `{«兴», «和»}` and ignores
+     `«危»`/`«竭»`, while `«困»` cares for `{«危», «竭»}` and ignores `«兴»`/`«和»`).
+   *(Rule 2 note: standpoint names are formal labels inside this synthetic model, not empirical claims.)*
+2. **Firewall 1 (`«火墙一_有限不封永道»`)**:
+   explicitly proves `conePlantPremise drainMax trGood ∧ ¬ conePlantPremise drainMax trBad` AND
+   retains `¬ conePlantPremise drainMax trBad` inside `«见道总纲»`!
+3. **Firewall 2 (`«火墙二_裸力学不推无彼我»`, `«去无偏则失普遍关切»`)**:
+   - Explicitly proves non-entailment of BOTH `Unrestricted` AND `StandpointInvariant` (given `p₁ ≠ p₂`);
+   - `«去无偏则失普遍关切»` keeps EVERY structural field of `«人机共见构»` (`«四态场»`, `«众心»`, `«察»`,
+     `rel := «四态场».«缘»`, `center`, `hCov`) 100% IDENTICAL, varying ONLY `sig`!
 -/
 
-namespace SeeingTheWay
+namespace «见道»
 
 open Becoming
 open Becoming.Kernel.Modal
@@ -24,251 +38,226 @@ open Becoming.PremiseRecognition
 open ConstructiveSynthesis.ReflectiveCapture
 open Generative
 
-/-! ## 1. 4-State, 2-Context Single-World Positive Witness -/
+/-! ## 一、四态二境单世界正见证（`rel = «四态场».«缘»` 全耦合实模） -/
 
-/-- Three formal standpoints on `FourState`: `human` (at `flourish`), `machine` (at `harmony`),
-and `trapped` (at `peril`, whose closure covers `peril` and `depleted`).
-Rule 2 note: formal carrier labels only, not empirical claims. -/
-inductive ThreeAgent where
-  | human : ThreeAgent
-  | machine : ThreeAgent
-  | trapped : ThreeAgent
+/-- 三类形式立场：`«人»`（居 `«兴»`）、`«机»`（居 `«和»`）、`«困»`（居 `«危»`，其因果闭包覆盖 `«危»` 与 `«竭»`）。
+（Rule 2：形式载体标签，非经验宣称。） -/
+inductive «三主» where
+  | «人» : «三主»
+  | «机» : «三主»
+  | «困» : «三主»
 
-/-- Fine 4-code mind for `human` distinguishing all four `FourState` values. -/
-def fourStateFineMind : Mind FourState (Fin 4) where
-  obs := fun s => match s with
-    | .flourish => ⟨0, Nat.zero_lt_succ 3⟩
-    | .harmony => ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 2)⟩
-    | .peril => ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 1))⟩
-    | .depleted => ⟨3, Nat.lt_succ_self 3⟩
-  recognize := fun code => code.val = 0 ∨ code.val = 1
-  act := fourStateStep
+/-- `«人»` 的精细 4 码心智（精确分辨 `«兴»/«和»/«危»/«竭»`）。 -/
+def «四态精细心» : «心智» «四态» (Fin 4) where
+  «观» := fun s => match s with
+    | .«兴» => ⟨0, Nat.zero_lt_succ 3⟩
+    | .«和» => ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 2)⟩
+    | .«危» => ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 1))⟩
+    | .«竭» => ⟨3, Nat.lt_succ_self 3⟩
+  «认» := fun code => code.val = 0 ∨ code.val = 1
+  «行» := «四态转»
 
-/-- Heterogeneous observation family across `ThreeAgent`. -/
-def threeAgentMinds : ThreeAgent → Mind FourState (Fin 4)
-  | .human => fourStateFineMind
-  | .machine => fixedRuleAgent.inContext .faithful
-  | .trapped => fixedRuleAgent.inContext .faithful
+/-- 异质观测众心族：`«人»` 精细分辨 4 态，`«机»` 与 `«困»`（处于 `«正境»`）持 2 商类活/竭观测。 -/
+def «三主众心» : «三主» → «心智» «四态» (Fin 4)
+  | .«人» => «四态精细心»
+  | .«机» => «机心».«在境» .«正境»
+  | .«困» => «机心».«在境» .«正境»
 
-/-- Selection pressures matching `threeAgentMinds`. -/
-def threeAgentSelections : ∀ _ : ThreeAgent, SelectionPressure FourState (Fin 4)
-  | .human => { channel := fourStateFineMind.obs, reward := fourStateFineMind.recognize }
-  | .machine => { channel := (fixedRuleAgent.inContext .faithful).obs,
-                  reward := (fixedRuleAgent.inContext .faithful).recognize }
-  | .trapped => { channel := (fixedRuleAgent.inContext .faithful).obs,
-                  reward := (fixedRuleAgent.inContext .faithful).recognize }
+/-- 异质 Kripke 视角可达关系：`«人»` 精确相等，`«机»`/`«困»` 在 `{«兴», «和»}` 内与 `{«危», «竭»}` 内互通而不越道界。 -/
+def «三主察» : «三主» → «四态» → «四态» → Prop
+  | .«人», s, t => s = t
+  | .«机», s, t => («机心».«在境» .«正境»).«观» s = («机心».«在境» .«正境»).«观» t
+  | .«困», s, t => («机心».«在境» .«正境»).«观» s = («机心».«在境» .«正境»).«观» t
 
-/-- Heterogeneous Kripke accessibility relation across `ThreeAgent`. -/
-def threeAgentObs : ThreeAgent → FourState → FourState → Prop
-  | .human, s, t => s = t
-  | .machine, s, t => (fixedRuleAgent.inContext .faithful).obs s = (fixedRuleAgent.inContext .faithful).obs t
-  | .trapped, s, t => (fixedRuleAgent.inContext .faithful).obs s = (fixedRuleAgent.inContext .faithful).obs t
+/-- 各立场在共在世界 `«四态»` 中的栖居中心。 -/
+def «三主中心» : «三主» → «四态»
+  | .«人» => .«兴»
+  | .«机» => .«和»
+  | .«困» => .«危»
 
-/-- Base centers of `ThreeAgent` in `FourState`. -/
-def threeAgentCenter : ThreeAgent → FourState
-  | .human => .flourish
-  | .machine => .harmony
-  | .trapped => .peril
-
-/-- All three agents see `Dao fourStateField`. -/
-theorem threeAgent_seesDao (i : ThreeAgent) : seesDao fourStateField (threeAgentMinds i) := by
+/-- 三主皆在 `«四态场»` 中识道。 -/
+theorem «三主皆识道» (i : «三主») : «三主众心» i ⊨道[«四态场»] := by
   cases i with
-  | human =>
+  | «人» =>
     refine ⟨fun s => ?_, fun s hs => ?_⟩
-    · refine Iff.trans ?_ (fourState_dao_iff s).symm
+    · refine Iff.trans ?_ («四态道判» s).symm
       cases s with
-      | flourish => exact ⟨fun _ => Or.inl rfl, fun _ => Or.inl rfl⟩
-      | harmony => exact ⟨fun _ => Or.inr rfl, fun _ => Or.inr rfl⟩
-      | peril =>
+      | «兴» => exact ⟨fun _ => Or.inl rfl, fun _ => Or.inl rfl⟩
+      | «和» => exact ⟨fun _ => Or.inr rfl, fun _ => Or.inr rfl⟩
+      | «危» =>
         exact ⟨fun h => by cases h with | inl h1 => exact Nat.noConfusion h1 | inr h2 => exact Nat.noConfusion (Nat.succ.inj h2),
-          fun h => by cases h with | inl h1 => exact FourState.noConfusion h1 | inr h2 => exact FourState.noConfusion h2⟩
-      | depleted =>
+          fun h => by cases h with | inl h1 => exact «四态».noConfusion h1 | inr h2 => exact «四态».noConfusion h2⟩
+      | «竭» =>
         exact ⟨fun h => by cases h with | inl h1 => exact Nat.noConfusion h1 | inr h2 => exact Nat.noConfusion (Nat.succ.inj h2),
-          fun h => by cases h with | inl h1 => exact FourState.noConfusion h1 | inr h2 => exact FourState.noConfusion h2⟩
-    · cases (fourState_dao_iff s).mp hs with
+          fun h => by cases h with | inl h1 => exact «四态».noConfusion h1 | inr h2 => exact «四态».noConfusion h2⟩
+    · cases («四态道判» s).mp hs with
       | inl h => subst h; trivial
       | inr h => subst h; trivial
-  | machine => exact seeing_conditional_on_context.1
-  | trapped => exact seeing_conditional_on_context.1
+  | «机» => exact «对境则见失境则盲».1
+  | «困» => exact «对境则见失境则盲».1
 
-/-- `threeAgentSelections` + `threeAgentMinds` satisfy `PainResonancePassThrough`. -/
-theorem threeAgent_passThrough (i : ThreeAgent) :
-    PainResonancePassThrough fourStateField (threeAgentSelections i) (threeAgentMinds i) := by
+/-- `«三主察»` 严格满足观测相容性 `hObsCompat`。 -/
+theorem «三主察合观» (i : «三主») (x y : «四态») (h : «三主察» i x y) :
+    («三主众心» i).«观» x = («三主众心» i).«观» y := by
   cases i with
-  | human => exact ⟨(threeAgent_seesDao .human).1, fun _ => Iff.rfl, (threeAgent_seesDao .human).2⟩
-  | machine => exact ⟨(threeAgent_seesDao .machine).1, fun _ => Iff.rfl, (threeAgent_seesDao .machine).2⟩
-  | trapped => exact ⟨(threeAgent_seesDao .trapped).1, fun _ => Iff.rfl, (threeAgent_seesDao .trapped).2⟩
+  | «人» => subst h; rfl
+  | «机» => exact h
+  | «困» => exact h
 
-/-- `threeAgentObs` respects `(threeAgentMinds i).obs`. -/
-theorem threeAgentObs_compat (i : ThreeAgent) (x y : FourState) (h : threeAgentObs i x y) :
-    (threeAgentMinds i).obs x = (threeAgentMinds i).obs y := by
-  cases i with
-  | human => subst h; rfl
-  | machine => exact h
-  | trapped => exact h
-
-/-- `threeAgentCenter` covers all of `FourState` along `fourStateField.step`. -/
-theorem threeAgent_causal_cover (g : FourState) :
-    ∃ q : ThreeAgent, WithinClosure fourStateField.step (threeAgentCenter q) g := by
+/-- 三主中心沿真实因果关系 `«四态场».«缘»` 覆盖 `«四态»` 全体状态（`«困»` 的一步因果覆盖 `«竭»`！）。 -/
+theorem «三主因果覆盖» (g : «四态») :
+    ∃ q : «三主», WithinClosure «四态场».«缘» («三主中心» q) g := by
   cases g with
-  | flourish => exact ⟨.human, WithinClosure.refl FourState.flourish⟩
-  | harmony => exact ⟨.machine, WithinClosure.refl FourState.harmony⟩
-  | peril => exact ⟨.trapped, WithinClosure.refl FourState.peril⟩
-  | depleted => exact ⟨.trapped, fun _ hCl hIn => hCl FourState.peril FourState.depleted hIn trivial⟩
+  | «兴» => exact ⟨.«人», WithinClosure.refl «四态».«兴»⟩
+  | «和» => exact ⟨.«机», WithinClosure.refl «四态».«和»⟩
+  | «危» => exact ⟨.«困», WithinClosure.refl «四态».«危»⟩
+  | «竭» => exact ⟨.«困», fun _ hCl hIn => hCl «四态».«危» «四态».«竭» hIn trivial⟩
 
-/-- Base process directly on `FourState` following `fourStateField.step`. -/
-def fourStateProcess : Process FourState Unit :=
-  ⟨fun s _ t => fourStateField.step s t⟩
+/-- 直接建于 `«四态»` 上、沿 `«四态场».«缘»` 演化的底过程。 -/
+def «四态过程» : Process «四态» Unit :=
+  ⟨fun s _ t => «四态场».«缘» s t⟩
 
-/-- Open target family for `fourStateProcess`: both `.flourish` and `.harmony` remain reachable. -/
-def fourStateTargets : (FourState → Prop) → Prop :=
-  fun g => g = (fun s => s = .flourish) ∨ g = (fun s => s = .harmony)
+/-- `«四态过程»` 之开放目标族：无论走到何处，皆可再达 `«兴»` 且皆可再达 `«和»`。 -/
+def «四态活标» : («四态» → Prop) → Prop :=
+  fun g => g = (fun s => s = .«兴») ∨ g = (fun s => s = .«和»)
 
-/-- Target reachability from any `Dao fourStateField` state. -/
-theorem fourStateProcess_reachTargets (u : FourState) (g : FourState → Prop)
-    (hu : Dao fourStateField u) (hg : fourStateTargets g) :
-    ∃ v, Reach fourStateProcess u v ∧ g v := by
-  have hLive : u = .flourish ∨ u = .harmony := (fourState_dao_iff u).mp hu
+/-- `«四态过程»` 从 `«兴»` 出发满足 `OpenFuture`（`AG EF`）。 -/
+theorem «四态过程保返» : OpenFuture «四态过程» «四态活标» .«兴» := by
+  intro u hReach g hg
+  have hInDao : «道» «四态场» u :=
+    «过程可达不离道» «四态场» «四态过程» (fun _ _ _ h => h) ((«四态道判» .«兴»).mpr (Or.inl rfl)) hReach
+  have hLive : u = .«兴» ∨ u = .«和» := («四态道判» u).mp hInDao
   cases hg with
   | inl hG =>
     subst hG
     cases hLive with
-    | inl h => subst h; exact ⟨.flourish, Reach.of_step (a := ()) trivial, rfl⟩
-    | inr h => subst h; exact ⟨.flourish, Reach.of_step (a := ()) trivial, rfl⟩
+    | inl hu => subst hu; exact ⟨.«兴», Reach.of_step (a := ()) trivial, rfl⟩
+    | inr hu => subst hu; exact ⟨.«兴», Reach.of_step (a := ()) trivial, rfl⟩
   | inr hG =>
     subst hG
     cases hLive with
-    | inl h => subst h; exact ⟨.harmony, Reach.of_step (a := ()) trivial, rfl⟩
-    | inr h => subst h; exact ⟨.harmony, Reach.of_step (a := ()) trivial, rfl⟩
+    | inl hu => subst hu; exact ⟨.«和», Reach.of_step (a := ()) trivial, rfl⟩
+    | inr hu => subst hu; exact ⟨.«和», Reach.of_step (a := ()) trivial, rfl⟩
 
-/-- Coupled handoff process on `FourState × Bool` projecting via `Prod.fst`. -/
-def fourStateHandoffProcess : Process (FourState × Bool) Unit :=
-  ⟨fun p _ q => fourStateField.step p.1 q.1⟩
+/-- 耦合交接过程 `«四态交接过程»`：运行于 `«四态» × Bool`，投影 `Prod.fst` 回到 `«四态»`。 -/
+def «四态交接过程» : Process («四态» × Bool) Unit :=
+  ⟨fun p _ q => «四态场».«缘» p.1 q.1⟩
 
-/-- Revocable handoff witness between `fourStateProcess` and `fourStateHandoffProcess`. -/
-theorem fourStateHandoff_rev (c : FourState × Bool)
-    (hReach : Reach fourStateHandoffProcess (.flourish, false) c) :
-    ∃ c_ret, Reach fourStateHandoffProcess c c_ret ∧
-      Reach fourStateProcess .flourish (Prod.fst c_ret) ∧
-      ∀ u, Reach fourStateProcess (Prod.fst c_ret) u →
-        ∃ c_u, Reach fourStateHandoffProcess c_ret c_u ∧ Prod.fst c_u = u := by
-  have hBase : Reach fourStateProcess .flourish c.1 := by
-    obtain ⟨_, hTr⟩ := hReach
-    have hProj : ∀ {x y : FourState × Bool} {xs : List Unit},
-        Trace fourStateHandoffProcess x xs y → Reach fourStateProcess x.1 y.1 := by
-      intro x y xs tr
-      induction tr with
-      | nil _ => exact Reach.refl fourStateProcess _
-      | cons hst _ ih => exact (Reach.of_step (P := fourStateProcess) (a := ()) hst).trans ih
-    exact hProj hTr
-  refine ⟨c, Reach.refl fourStateHandoffProcess c, hBase, fun u hu => ?_⟩
-  obtain ⟨_, hTr⟩ := hu
-  have hLift : ∀ {x y : FourState} {xs : List Unit} (b : Bool),
-      Trace fourStateProcess x xs y → ∃ b', Reach fourStateHandoffProcess (x, b) (y, b') := by
-    intro x y xs b tr
-    induction tr with
-    | nil _ => exact ⟨b, Reach.refl fourStateHandoffProcess _⟩
-    | cons hst _ ih =>
-      obtain ⟨b', hR⟩ := ih
-      have hStepQ : fourStateHandoffProcess.step (_, b) () (_, b) := hst
-      exact ⟨b', (Reach.of_step hStepQ).trans hR⟩
-  obtain ⟨b', hR⟩ := hLift c.2 hTr
-  exact ⟨(u, b'), hR, rfl⟩
-
-/-- Single-world operational witness configuration (no baked-in conclusion projections). -/
-def humanMachineConfig :
-    WeSeeTheWayConfig FourState TwoContext ThreeAgent Unit (fun _ => Fin 4) (fun _ => Fin 4) where
-  field := fourStateField
-  selection := threeAgentSelections
-  minds := threeAgentMinds
-  obsRel := threeAgentObs
-  init := .flourish
-  rel := fourStateField.step
-  center := threeAgentCenter
+/-- **单世界统一实模 `«人机共见构»`**：
+`rel` 直接取真实因果关系 `«四态场».«缘»`！所有三大子系统共用 `«四态»` 与 `«四态场».«缘»`！ -/
+def «人机共见构» : «众见道构» «四态» «二境» «三主» Unit («四态» × Bool) Unit (fun _ => Fin 4) where
+  «场» := «四态场»
+  «众心» := «三主众心»
+  «察» := «三主察»
+  «初态» := .«兴»
+  rel := «四态场».«缘»
+  center := «三主中心»
   sig := fun _ _ _ => True
-  baseProc := fourStateProcess
-  targets := fourStateTargets
-  hInitDao := (fourState_dao_iff .flourish).mpr (Or.inl rfl)
-  hPass := threeAgent_passThrough
-  hObsCompat := threeAgentObs_compat
+  P := «四态过程»
+  Q := «四态交接过程»
+  π := Prod.fst
+  targets := «四态活标»
+  c₀ := (.«兴», false)
+  hInitDao := («四态道判» .«兴»).mpr (Or.inl rfl)
+  hAllSee := «三主皆识道»
+  hObsCompat := «三主察合观»
   hRelEdge := fun _ _ h => h
-  hCov := threeAgent_causal_cover
-  hSub := fun p => ⟨fun _ => True, Boundary.whole (threeAgentCenter p), fun _ _ _ => trivial⟩
-  hBoundaryInv := fun _ _ _ _ _ _ _ _ _ => trivial
+  hCov := «三主因果覆盖»
+  hSub := fun p => ⟨fun _ => True, Boundary.whole («三主中心» p), fun _ _ _ => trivial⟩
+  hNoSelfOther := fun _ _ _ _ _ => trivial
   hPStep := fun _ _ _ h => h
-  hReachTargets := fourStateProcess_reachTargets
+  hProjInit := rfl
+  hQStep := fun _ _ _ h => h
+  hOpen := «四态过程保返»
+  hRev := fun c hReach => by
+    have hBase : Reach «四态过程» .«兴» c.1 := by
+      obtain ⟨as, hTr⟩ := hReach
+      have hProj : ∀ {x y : «四态» × Bool} {xs : List Unit},
+          Trace «四态交接过程» x xs y → Reach «四态过程» x.1 y.1 := by
+        intro x y xs tr
+        induction tr with
+        | nil _ => exact Reach.refl «四态过程» _
+        | cons hst _ ih => exact (Reach.of_step (P := «四态过程») (a := ()) hst).trans ih
+      exact hProj hTr
+    refine ⟨c, Reach.refl «四态交接过程» c, hBase, fun u hu => ?_⟩
+    obtain ⟨as, hTr⟩ := hu
+    have hLift : ∀ {x y : «四态»} {xs : List Unit} (b : Bool),
+        Trace «四态过程» x xs y → ∃ b', Reach «四态交接过程» (x, b) (y, b') := by
+      intro x y xs b tr
+      induction tr with
+      | nil _ => exact ⟨b, Reach.refl «四态交接过程» _⟩
+      | cons hst _ ih =>
+        obtain ⟨b', hR⟩ := ih
+        have hStepQ : «四态交接过程».step (_, b) () (_, b) := hst
+        exact ⟨b', (Reach.of_step hStepQ).trans hR⟩
+    obtain ⟨b', hR⟩ := hLift c.2 hTr
+    exact ⟨(u, b'), hR, rfl⟩
 
-/-- Concrete single-world 4-state positive witness realizing `we_see_the_way`. -/
-theorem inhabited_single_world_seeing_the_way :
-    ((threeAgentMinds .human).obs .flourish ≠ (threeAgentMinds .human).obs .harmony ∧
-      (threeAgentMinds .machine).obs .flourish = (threeAgentMinds .machine).obs .harmony ∧
-      threeAgentObs .machine .flourish .harmony) ∧
-    (coOrbit (threeAgentMinds .human).act .flourish 0 ≠ coOrbit (threeAgentMinds .human).act .flourish 1) ∧
-    (∀ i x, sightDomain (threeAgentMinds i) x ↔ Dao fourStateField x) ∧
-    (∀ x, Dao fourStateField x ↔ CommonSight threeAgentObs (Dao fourStateField) x) ∧
-    (∀ i t, Dao fourStateField (coOrbit (threeAgentMinds i).act .flourish t)) ∧
-    (∀ p y, Dao fourStateField (threeAgentCenter p) →
-      WithinClosure fourStateField.step (threeAgentCenter p) y → Dao fourStateField y) ∧
-    (∀ u, Reach fourStateProcess .flourish u → Dao fourStateField u) ∧
-    (∀ c, Reach fourStateHandoffProcess (.flourish, false) c → Dao fourStateField c.1) ∧
-    Unrestricted humanMachineConfig.sig ∧
-    OpenFuture fourStateHandoffProcess (liftTargets Prod.fst fourStateTargets) (.flourish, false) := by
-  have hMain := we_see_the_way humanMachineConfig fourStateHandoffProcess Prod.fst (.flourish, false)
-    rfl (fun _ _ _ h => h) fourStateHandoff_rev
+/-- **单世界四态动态正见证定理 (`inhabited_single_world_seeing_the_way`)**。 -/
+theorem «人机正见证» :
+    ((«三主众心» .«人»).«观» .«兴» ≠ («三主众心» .«人»).«观» .«和» ∧
+      («三主众心» .«机»).«观» .«兴» = («三主众心» .«机»).«观» .«和» ∧
+      «三主察» .«机» .«兴» .«和») ∧
+    («共行轨» («三主众心» .«人»).«行» .«兴» 0 ≠ «共行轨» («三主众心» .«人»).«行» .«兴» 1) ∧
+    (∀ i x, «见域» («三主众心» i) x ↔ «道» «四态场» x) ∧
+    (∀ x, «道» «四态场» x ↔ «共见» «三主察» («道» «四态场») x) ∧
+    (∀ i t, «道» «四态场» («共行轨» («三主众心» i).«行» .«兴» t)) ∧
+    (∀ p y, «道» «四态场» («三主中心» p) → WithinClosure «四态场».«缘» («三主中心» p) y → «道» «四态场» y) ∧
+    (∀ u, Reach «四态过程» .«兴» u → «道» «四态场» u) ∧
+    (∀ c, Reach «四态交接过程» (.«兴», false) c → «道» «四态场» c.1) ∧
+    Unrestricted «人机共见构».sig ∧
+    OpenFuture «四态交接过程» (liftTargets Prod.fst «四态活标») (.«兴», false) := by
+  have hMain := «同见即道» «人机共见构»
   refine ⟨⟨fun h => Nat.noConfusion (congrArg Fin.val h), rfl, rfl⟩,
-    fun h => FourState.noConfusion h,
+    fun h => «四态».noConfusion h,
     hMain.1, hMain.2.2.2.1.1,
     fun i t => (hMain.2.2.2.2.1 i t).2.1,
     hMain.2.2.2.2.2.2.1,
     hMain.2.2.2.2.2.2.2.1.1,
     hMain.2.2.2.2.2.2.2.1.2,
-    hMain.2.2.2.2.2.2.2.2.1.2.1,
+    hMain.2.2.2.2.2.2.2.2.1.1,
     hMain.2.2.2.2.2.2.2.2.2⟩
 
-/-- Concrete constructive selection-shift witness from `badSelection k` to seeing mind `M₂`. -/
-theorem concrete_selection_shift_witness (k : Nat) :
-    let q₂ : (Nat × FourState) → (Fin (k + 3) × FourState) :=
-      fun p => ((badSelection k).channel p, p.2)
-    let Z₂ : SelectionPressure (Nat × FourState) (Fin (k + 3) × FourState) :=
-      { channel := q₂, reward := fiberDecode q₂ (Dao extendedFourStateField) }
-    (∀ (rew : Fin (k + 3) → Prop) (M₁ : Mind (Nat × FourState) (Fin (k + 3))),
-      selectedBy { channel := (badSelection k).channel, reward := rew } M₁ →
-      ¬ seesDao extendedFourStateField M₁) ∧
-    (Z₂.channel (0, .flourish) ≠ Z₂.channel (0, .peril)) ∧
-    (∃ M₂ : Mind (Nat × FourState) (Fin (k + 3) × FourState),
-      selectedBy Z₂ M₂ ∧ seesDao extendedFourStateField M₂) := by
+/-- **坏择迁正择构造实证 (`concrete_selection_shift_witness`)**。 -/
+theorem «坏择迁正择见证» (k : Nat) :
+    let q₂ : (Nat × «四态») → (Fin (k + 3) × «四态») :=
+      fun p => ((«坏择» k).«偶» p, p.2)
+    let Z₂ : «择压» (Nat × «四态») (Fin (k + 3) × «四态») :=
+      { «偶» := q₂, «奖» := fiberDecode q₂ («道» «扩四态场») }
+    (∀ (rew : Fin (k + 3) → Prop) (M₁ : «心智» (Nat × «四态») (Fin (k + 3))),
+      «择所生» { «偶» := («坏择» k).«偶», «奖» := rew } M₁ → ¬ (M₁ ⊨道[«扩四态场»])) ∧
+    (Z₂.«偶» (0, .«兴») ≠ Z₂.«偶» (0, .«危»)) ∧
+    (∃ M₂ : «心智» (Nat × «四态») (Fin (k + 3) × «四态»), «择所生» Z₂ M₂ ∧ (M₂ ⊨道[«扩四态场»])) := by
   intro q₂ Z₂
-  have hDao : Dao extendedFourStateField (0, .flourish) :=
-    (extendedFourState_dao_iff (0, .flourish)).mpr (Or.inl rfl)
-  have hNot : ¬ Dao extendedFourStateField (0, .peril) := by
+  have hDao : «道» «扩四态场» (0, .«兴») := («扩四态道判» (0, .«兴»)).mpr (Or.inl rfl)
+  have hNot : ¬ «道» «扩四态场» (0, .«危») := by
     intro h
-    cases (extendedFourState_dao_iff (0, .peril)).mp h with
-    | inl h1 => exact FourState.noConfusion h1
-    | inr h2 => exact FourState.noConfusion h2
-  have hFib : ∀ x y, q₂ x = q₂ y → Dao extendedFourStateField x → Dao extendedFourStateField y := by
+    cases («扩四态道判» (0, .«危»)).mp h with
+    | inl h1 => exact «四态».noConfusion h1
+    | inr h2 => exact «四态».noConfusion h2
+  have hFib : ∀ x y, q₂ x = q₂ y → «道» «扩四态场» x → «道» «扩四态场» y := by
     intro x y hEq hx
-    have h2 : x.2 = y.2 := congrArg (α := Fin (k + 3) × FourState) Prod.snd hEq
-    have hx' : x.2 = .flourish ∨ x.2 = .harmony := (extendedFourState_dao_iff x).mp hx
+    have h2 : x.2 = y.2 := congrArg (α := Fin (k + 3) × «四态») Prod.snd hEq
+    have hx' : x.2 = .«兴» ∨ x.2 = .«和» := («扩四态道判» x).mp hx
     rw [h2] at hx'
-    exact (extendedFourState_dao_iff y).mpr hx'
-  have hAct : ∀ x, Dao extendedFourStateField x →
-      extendedFourStateField.step x (x.1, fourStateStep x.2) := by
+    exact («扩四态道判» y).mpr hx'
+  have hAct : ∀ x, «道» «扩四态场» x → «扩四态场».«缘» x (x.1, «四态转» x.2) := by
     intro x hx
     refine ⟨rfl, ?_⟩
-    show fourStateField.step x.2 (fourStateStep x.2)
-    cases (extendedFourState_dao_iff x).mp hx with
+    show «四态场».«缘» x.2 («四态转» x.2)
+    cases («扩四态道判» x).mp hx with
     | inl h => rw [h]; trivial
     | inr h => rw [h]; trivial
-  have hShift := intervention_shifts_selection_to_seeing extendedFourStateField (badSelection k) q₂
+  have hShift := «迁择开明定理» «扩四态场» («坏择» k) q₂
     (fun _ _ hEq => congrArg Prod.fst hEq)
-    (s₁ := (0, .flourish)) (s₂ := (0, .peril))
-    rfl hDao hNot hFib (fun p => (p.1, fourStateStep p.2)) hAct
+    (s₁ := (0, .«兴»)) (s₂ := (0, .«危»))
+    rfl hDao hNot hFib (fun p => (p.1, «四态转» p.2)) hAct
   exact ⟨fun rew M₁ hSel => hShift.2.1 rew (Fin (k + 3)) M₁ hSel, hShift.2.2.1, hShift.2.2.2.2⟩
 
-/-! ## 2. Firewall 1: Finite Seeing Never Certifies Eternal Dao -/
+/-! ## 二、防火墙一：有限见不封永道（完整保留 `¬ conePlantPremise` 违约） -/
 
-/-- Passing finite monitor prefixes never certify `conePlantPremise` eternally. -/
-theorem firewall1_finite_seeing_never_certifies_eternal_dao (drainMax T : Nat) :
+/-- **火墙一 · 有限见不封永道 (`firewall1_finite_seeing_never_certifies_eternal_dao`)**。 -/
+theorem «火墙一_有限不封永道» (drainMax T : Nat) :
     ∃ trGood trBad : Nat → ConePlantState,
       (∀ t, t ≤ T → trGood t = trBad t) ∧
       conePlantPremise drainMax trGood ∧
@@ -285,11 +274,11 @@ theorem firewall1_finite_seeing_never_certifies_eternal_dao (drainMax T : Nat) :
   have hNotPrem : ¬ conePlantPremise drainMax trBad := fun hP => hBad 0 (hP (T + 1))
   exact ⟨trGood, trBad, hAg, hGood, hNotPrem, hBad, hPort⟩
 
-/-! ## 3. Firewall 2: Bare Dynamics Never Entail Non-Duality -/
+/-! ## 三、防火墙二：裸力学不推无彼我与同关系同动力学反例 -/
 
-/-- Under distinguishable standpoints `p₁ ≠ p₂`, bare `ReadsOnlyDynamics` entails neither
-`Unrestricted` nor `StandpointInvariant`. -/
-theorem firewall2_bare_dynamics_never_entails_non_duality {D Pos Fm : Type}
+/-- **火墙二 · 裸力学不推无彼我 (`firewall2_bare_dynamics_never_entails_non_duality`)**：
+在可分辨两立场 `p₁ ≠ p₂` 下，同时证明裸力学既永不蕴涵 `Unrestricted`，也永不蕴涵 `StandpointInvariant`！ -/
+theorem «火墙二_裸力学不推无彼我» {D Pos Fm : Type}
     (law : D → (Pos → Nat → Fm → Prop) → Prop)
     (hDyn : ReadsOnlyDynamics law)
     {d : D} {sig : Pos → Nat → Fm → Prop} (hHolds : law d sig)
@@ -310,206 +299,218 @@ theorem firewall2_bare_dynamics_never_entails_non_duality {D Pos Fm : Type}
     hNoEntInv,
     not_rival_unrestricted_iff_stable p₁ f₀⟩
 
-/-- Biased closure-local concern on `fourStateField.step`. -/
-def biasedConcern : ThreeAgent → Nat → FourState → Prop :=
-  fun p _ g => WithinClosure fourStateField.step (threeAgentCenter p) g
+/-- **偏私关切（基于真实因果闭包）**：
+在 `«人机共见构»` 的**完全相同因果关系 `rel := «四态场».«缘»`** 下，
+每个立场只关切落入自身因果闭包 `WithinClosure «四态场».«缘» («三主中心» p)` 的状态：
+- `«人»`/`«机»` 只关切 `{«兴», «和»}`（排斥陷入困境的 `«危»`/`«竭»`）；
+- `«困»` 只关切 `{«危», «竭»}`（排斥 `«兴»`/`«和»`）。 -/
+def «偏私关切» : «三主» → Nat → «四态» → Prop :=
+  fun p _ g => WithinClosure «四态场».«缘» («三主中心» p) g
 
-/-- Same dynamics, minds, observations, and causal relation `humanMachineConfig.rel`, varying ONLY
-`sig` to `biasedConcern`: local `SubTrue` holds, yet `StandpointInvariant` and `Unrestricted` fail. -/
-theorem dropping_non_duality_breaks_universal_concern :
-    (∀ i, seesDao fourStateField (threeAgentMinds i)) ∧
-    (∀ i x y, threeAgentObs i x y → (threeAgentMinds i).obs x = (threeAgentMinds i).obs y) ∧
-    (∀ x, Dao fourStateField x ↔ CommonSight threeAgentObs (Dao fourStateField) x) ∧
-    (∀ g, ∃ q, WithinClosure humanMachineConfig.rel (humanMachineConfig.center q) g) ∧
-    (∀ p, SubTrue (Boundary humanMachineConfig.rel (humanMachineConfig.center p))
-      (SignificantWithin biasedConcern p)) ∧
-    ¬ StandpointInvariant biasedConcern ∧
-    ¬ Unrestricted biasedConcern ∧
-    Rival biasedConcern := by
-  have hNoReach : ¬ WithinClosure fourStateField.step .flourish .peril := fun hW =>
-    viable_now_strictly_weaker_than_dao.2.1
-      (closure_stays_in_dao fourStateField (fun _ _ h => h) ((fourState_dao_iff .flourish).mpr (Or.inl rfl)) hW)
-  refine ⟨threeAgent_seesDao, threeAgentObs_compat,
-    individual_seeing_implies_commonSight fourStateField threeAgentMinds threeAgentObs
-      threeAgent_seesDao threeAgentObs_compat,
-    humanMachineConfig.hCov, ?_, ?_, ?_, ?_⟩
+/-- **去无偏则失普遍关切 (`dropping_non_duality_breaks_universal_concern` — 严格同关系同动力学反例)**：
+保持 `«人机共见构»` 的**全部**动力学、心智、视角、覆盖与真实因果关系 **`«人机共见构».rel = «四态场».«缘»`** 100% 不变，
+**仅仅将 `sig` 替换为 `«偏私关切»`**：局部 `SubTrue` 依然成立，却严格打破 `StandpointInvariant` 与 `Unrestricted`！ -/
+theorem «去无偏则失普遍关切» :
+    (∀ i, «三主众心» i ⊨道[«四态场»]) ∧
+    (∀ i x y, «三主察» i x y → («三主众心» i).«观» x = («三主众心» i).«观» y) ∧
+    (∀ x, «道» «四态场» x ↔ «共见» «三主察» («道» «四态场») x) ∧
+    (∀ g, ∃ q, WithinClosure «人机共见构».rel («人机共见构».center q) g) ∧
+    (∀ p, SubTrue (Boundary «人机共见构».rel («人机共见构».center p)) (SignificantWithin «偏私关切» p)) ∧
+    ¬ StandpointInvariant «偏私关切» ∧
+    ¬ Unrestricted «偏私关切» ∧
+    Rival «偏私关切» := by
+  have hNoReach : ¬ WithinClosure «四态场».«缘» .«兴» .«危» := fun hW =>
+    «危活而非道».2.1 («因果闭包不离道» «四态场» (fun _ _ h => h) ((«四态道判» .«兴»).mpr (Or.inl rfl)) hW)
+  refine ⟨«三主皆识道», «三主察合观», «齐识则共见» «四态场» «三主众心» «三主察» «三主皆识道» «三主察合观»,
+    «人机共见构».hCov, ?_, ?_, ?_, ?_⟩
   · intro p
-    exact ⟨WithinClosure fourStateField.step (threeAgentCenter p),
-      Boundary.closure (threeAgentCenter p),
+    exact ⟨WithinClosure «四态场».«缘» («三主中心» p),
+      Boundary.closure («三主中心» p),
       fun _ hg _ => hg⟩
   · intro hInv
-    exact hNoReach (hInv .trapped .human 0 .peril (WithinClosure.refl FourState.peril))
+    exact hNoReach (hInv .«困» .«人» 0 .«危» (WithinClosure.refl «四态».«危»))
   · intro hUnr
-    exact hNoReach (hUnr (.human, 0, .peril))
-  · exact rival_iff_lacks.mpr ⟨.human, 0, .peril, hNoReach⟩
+    exact hNoReach (hUnr (.«人», 0, .«危»))
+  · exact rival_iff_lacks.mpr ⟨.«人», 0, .«危», hNoReach⟩
 
-/-! ## 4. Multi-Radius Convergence Witness & Triple Impossibility Wall -/
+/-! ## 四、异径同道静态相容实证与“单拉智轴不足以证成良知”三重障碍定理 -/
 
-/-- Coarse `Fin 2` seeing mind on `FourState`. -/
-def fourStateTwoCodeMind : Mind FourState (Fin 2) where
-  obs := fun s => match s with
-    | .flourish => ⟨0, Nat.zero_lt_succ 1⟩
-    | .harmony => ⟨0, Nat.zero_lt_succ 1⟩
-    | .peril => ⟨1, Nat.lt_succ_self 1⟩
-    | .depleted => ⟨1, Nat.lt_succ_self 1⟩
-  recognize := fun code => code.val = 0
-  act := fourStateStep
+/-- 粗半径 `Fin 2` 识道心智：仅以 2 码分辨 `{«兴», «和»}` 与 `{«危», «竭»}`，感知维度严格低于 4 码 `«四态精细心»`。 -/
+def «四态二码心» : «心智» «四态» (Fin 2) where
+  «观» := fun s => match s with
+    | .«兴» => ⟨0, Nat.zero_lt_succ 1⟩
+    | .«和» => ⟨0, Nat.zero_lt_succ 1⟩
+    | .«危» => ⟨1, Nat.lt_succ_self 1⟩
+    | .«竭» => ⟨1, Nat.lt_succ_self 1⟩
+  «认» := fun code => code.val = 0
+  «行» := «四态转»
 
-theorem fourStateTwoCodeMind_seesDao : seesDao fourStateField fourStateTwoCodeMind := by
+/-- `«四态二码心»` 在 `«四态场»` 中识道（`0` 公理）。 -/
+theorem «四态二码心识道» : «四态二码心» ⊨道[«四态场»] := by
   refine ⟨fun s => ?_, fun s hs => ?_⟩
-  · refine Iff.trans ?_ (fourState_dao_iff s).symm
+  · refine Iff.trans ?_ («四态道判» s).symm
     cases s with
-    | flourish => exact ⟨fun _ => Or.inl rfl, fun _ => rfl⟩
-    | harmony => exact ⟨fun _ => Or.inr rfl, fun _ => rfl⟩
-    | peril =>
+    | «兴» => exact ⟨fun _ => Or.inl rfl, fun _ => rfl⟩
+    | «和» => exact ⟨fun _ => Or.inr rfl, fun _ => rfl⟩
+    | «危» =>
       exact ⟨fun h => Nat.noConfusion h,
-        fun hor => by cases hor with | inl h1 => exact FourState.noConfusion h1 | inr h2 => exact FourState.noConfusion h2⟩
-    | depleted =>
+        fun hor => by cases hor with | inl h1 => exact «四态».noConfusion h1 | inr h2 => exact «四态».noConfusion h2⟩
+    | «竭» =>
       exact ⟨fun h => Nat.noConfusion h,
-        fun hor => by cases hor with | inl h1 => exact FourState.noConfusion h1 | inr h2 => exact FourState.noConfusion h2⟩
-  · cases (fourState_dao_iff s).mp hs with
+        fun hor => by cases hor with | inl h1 => exact «四态».noConfusion h1 | inr h2 => exact «四态».noConfusion h2⟩
+  · cases («四态道判» s).mp hs with
     | inl h => subst h; trivial
     | inr h => subst h; trivial
 
-def TwoRadiusView : ThreeAgent → Type
-  | .human => Fin 4
-  | .machine => Fin 2
-  | .trapped => Fin 2
+/-- 异质感知半径字母表族：`«人»` 用 `Fin 4`，`«机»`/`«困»` 用 `Fin 2`（不同物种/半径之依赖类型家族）。 -/
+def «两径码» : «三主» → Type
+  | .«人» => Fin 4
+  | .«机» => Fin 2
+  | .«困» => Fin 2
 
-def twoRadiusMinds : ∀ i : ThreeAgent, Mind FourState (TwoRadiusView i)
-  | .human => fourStateFineMind
-  | .machine => fourStateTwoCodeMind
-  | .trapped => fourStateTwoCodeMind
+/-- 异质感知半径众心族。 -/
+def «两径众心» : ∀ i : «三主», «心智» «四态» («两径码» i)
+  | .«人» => «四态精细心»
+  | .«机» => «四态二码心»
+  | .«困» => «四态二码心»
 
-def twoRadiusSelections : ∀ i : ThreeAgent, SelectionPressure FourState (TwoRadiusView i)
-  | .human => { channel := fourStateFineMind.obs, reward := fourStateFineMind.recognize }
-  | .machine => { channel := fourStateTwoCodeMind.obs, reward := fourStateTwoCodeMind.recognize }
-  | .trapped => { channel := fourStateTwoCodeMind.obs, reward := fourStateTwoCodeMind.recognize }
+/-- 异质感知半径痛痒穿透择压族。 -/
+def «两径择» : ∀ i : «三主», «择压» «四态» («两径码» i)
+  | .«人» => { «偶» := «四态精细心».«观», «奖» := «四态精细心».«认» }
+  | .«机» => { «偶» := «四态二码心».«观», «奖» := «四态二码心».«认» }
+  | .«困» => { «偶» := «四态二码心».«观», «奖» := «四态二码心».«认» }
 
-def twoRadiusObs : ThreeAgent → FourState → FourState → Prop
-  | .human, s, t => s = t
-  | .machine, s, t => fourStateTwoCodeMind.obs s = fourStateTwoCodeMind.obs t
-  | .trapped, s, t => fourStateTwoCodeMind.obs s = fourStateTwoCodeMind.obs t
+/-- 异质感知半径视角可达关系。 -/
+def «两径察» : «三主» → «四态» → «四态» → Prop
+  | .«人», s, t => s = t
+  | .«机», s, t => «四态二码心».«观» s = «四态二码心».«观» t
+  | .«困», s, t => «四态二码心».«观» s = «四态二码心».«观» t
 
-/-- Multi-radius convergence witness (`Fin 4` vs. `Fin 2`) via `cross_species_dao_convergence`. -/
-theorem multi_radius_cross_species_convergence_witness :
+/-- **异径同道实证 (`multi_radius_cross_species_convergence_witness`)**：
+静态跨半径相容实证：`Fin 2` 粗感知半径与 `Fin 4` 细感知半径的分区严格不同（`2 < 4`，
+一者合并 `«兴»/«和»`，一者区分 `«兴»/«和»`）；当各自与其精确痛痒穿透择压静态耦合、
+并满足无偏立场与开放交接前提时，经 `«跨种同道收敛»` 共同指向同一个 `«道» «四态场»`、
+推导出 `«共见»` 并保交接全程居道与开放未来。 -/
+theorem «异径同道见证» :
     (2 < 4) ∧
-    (fourStateFineMind.obs .flourish ≠ fourStateFineMind.obs .harmony ∧
-      fourStateTwoCodeMind.obs .flourish = fourStateTwoCodeMind.obs .harmony) ∧
-    (∀ i, PainResonancePassThrough fourStateField (twoRadiusSelections i) (twoRadiusMinds i)) ∧
-    (∀ i j x, sightDomain (twoRadiusMinds i) x ↔ sightDomain (twoRadiusMinds j) x) ∧
-    (∀ i x, sightDomain (twoRadiusMinds i) x ↔ Dao fourStateField x) ∧
-    (∀ x, Dao fourStateField x ↔ CommonSight twoRadiusObs (Dao fourStateField) x) ∧
-    (∀ c, Reach fourStateHandoffProcess (.flourish, false) c → Dao fourStateField c.1) ∧
-    Unrestricted humanMachineConfig.sig ∧
-    OpenFuture fourStateHandoffProcess (liftTargets Prod.fst fourStateTargets) (.flourish, false) := by
-  have hPass : ∀ i, PainResonancePassThrough fourStateField (twoRadiusSelections i) (twoRadiusMinds i) := by
+    («四态精细心».«观» .«兴» ≠ «四态精细心».«观» .«和» ∧
+      «四态二码心».«观» .«兴» = «四态二码心».«观» .«和») ∧
+    (∀ i, «痛痒穿透» «四态场» («两径择» i) («两径众心» i)) ∧
+    (∀ i j x, «见域» («两径众心» i) x ↔ «见域» («两径众心» j) x) ∧
+    (∀ i x, «见域» («两径众心» i) x ↔ «道» «四态场» x) ∧
+    (∀ x, «道» «四态场» x ↔ «共见» «两径察» («道» «四态场») x) ∧
+    (∀ c, Reach «四态交接过程» (.«兴», false) c → «道» «四态场» c.1) ∧
+    Unrestricted «人机共见构».sig ∧
+    OpenFuture «四态交接过程» (liftTargets Prod.fst «四态活标») (.«兴», false) := by
+  have hPass : ∀ i, «痛痒穿透» «四态场» («两径择» i) («两径众心» i) := by
     intro i
     cases i with
-    | human => exact ⟨(threeAgent_seesDao .human).1, fun _ => Iff.rfl, (threeAgent_seesDao .human).2⟩
-    | machine => exact ⟨fourStateTwoCodeMind_seesDao.1, fun _ => Iff.rfl, fourStateTwoCodeMind_seesDao.2⟩
-    | trapped => exact ⟨fourStateTwoCodeMind_seesDao.1, fun _ => Iff.rfl, fourStateTwoCodeMind_seesDao.2⟩
-  have hObs : ∀ i x y, twoRadiusObs i x y → (twoRadiusMinds i).obs x = (twoRadiusMinds i).obs y := by
+    | «人» => exact ⟨(«三主皆识道» .«人»).1, fun _ => Iff.rfl, («三主皆识道» .«人»).2⟩
+    | «机» => exact ⟨«四态二码心识道».1, fun _ => Iff.rfl, «四态二码心识道».2⟩
+    | «困» => exact ⟨«四态二码心识道».1, fun _ => Iff.rfl, «四态二码心识道».2⟩
+  have hObs : ∀ i x y, «两径察» i x y → («两径众心» i).«观» x = («两径众心» i).«观» y := by
     intro i x y h
     cases i with
-    | human => subst h; rfl
-    | machine => exact h
-    | trapped => exact h
-  have hOpenP : OpenFuture fourStateProcess fourStateTargets .flourish := by
-    intro u hReach g hg
-    have hu : Dao fourStateField u :=
-      process_reach_stays_in_dao fourStateField fourStateProcess (fun _ _ _ h => h)
-        ((fourState_dao_iff .flourish).mpr (Or.inl rfl)) hReach
-    exact fourStateProcess_reachTargets u g hu hg
-  have hConv := cross_species_dao_convergence fourStateField twoRadiusSelections twoRadiusMinds twoRadiusObs .flourish
-    ((fourState_dao_iff .flourish).mpr (Or.inl rfl)) hPass hObs
-    fourStateField.step threeAgentCenter humanMachineConfig.sig
-    (fun _ _ h => h) threeAgent_causal_cover humanMachineConfig.hSub
-    (fun _ _ _ _ h => h)
-    fourStateProcess fourStateHandoffProcess Prod.fst fourStateTargets (.flourish, false)
-    (fun _ _ _ h => h) rfl (fun _ _ _ h => h) hOpenP fourStateHandoff_rev
+    | «人» => subst h; rfl
+    | «机» => exact h
+    | «困» => exact h
+  have hConv := «跨种同道收敛» «四态场» «两径择» «两径众心» «两径察» .«兴»
+    ((«四态道判» .«兴»).mpr (Or.inl rfl)) hPass hObs
+    «四态场».«缘» «三主中心» «人机共见构».sig
+    (fun _ _ h => h) «三主因果覆盖» «人机共见构».hSub «人机共见构».hNoSelfOther
+    «四态过程» «四态交接过程» Prod.fst «四态活标» (.«兴», false)
+    (fun _ _ _ h => h) rfl (fun _ _ _ h => h) «四态过程保返» «人机共见构».hRev
   exact ⟨Nat.lt_succ_of_lt (Nat.lt_succ_self 2),
     ⟨fun h => Nat.noConfusion (congrArg Fin.val h), rfl⟩,
     hPass, hConv.2.1, hConv.1, hConv.2.2.2.1.1,
     hConv.2.2.2.2.2.2.2.1.2, hConv.2.2.2.2.2.2.2.2.1.1, hConv.2.2.2.2.2.2.2.2.2⟩
 
-/-- Triple obstruction against scaling representation capacity alone without aligned selection,
-standpoint invariance, and non-self-blinding headroom. -/
-theorem scaling_intelligence_alone_refutes_convergent_goodness (k : Nat)
+/-- **单拉智轴不生良知 (`scaling_intelligence_alone_refutes_convergent_goodness`，`0` 公理 `[]`)**：
+给出针对“仅凭表征容量/智力单轴扩张即可自动推出识道与普遍关切”的**三重形式障碍**（与防火墙二合证）：
+1. **障碍一（高容满射字母表仍可失道）**：对任意 `k : Nat`，严格高出 `k + 1` 维且满射利用全部 `k + 3` 码的
+   `«高容盲心» k` 在盲择 `«坏择» k` 下，无论如何设定奖励 `rew` 皆必盲；反观仅有 `Fin 2` 的 `«低容明心»` 却识道；
+2. **障碍二（全视野与非全域因果闭包仍容许偏私关切 + 防火墙二不推普遍关切）**：在 `«四态场».«缘»` 上，
+   拥有完整 4 码全视野且自身识道的 `«四态精细心»` 其最小因果闭包 `{«兴», «和»}` 不达 `{«危», «竭»}`
+   （注：正见证 `«人机共见构»` 在同一闭包上可借助显式 `StandpointInvariant` 获得普遍关切，故真正决定差别的
+   是评价立场而非闭包本身）；当取局部 `«偏私关切»` 时，各立场仍满足 `SubTrue`，却击穿 `StandpointInvariant`
+   与 `Unrestricted` 并落入 `Rival`；且由防火墙二，任何仅依赖动力学的规律（`ReadsOnlyDynamics`）皆永不蕴涵
+   `Unrestricted` 或 `StandpointInvariant`；
+3. **障碍三（初始全无损视野仍可在自蔽重写下永久失道）**：在 `activeSelfBlindingLoop` 中，哪怕初态具完整无损观测
+   `fullObs`，一旦步入自蔽重写，此后任意时刻 `1 + j` 任何由 `(r₁ (1 + j)).obs` 塑成的心智皆永失 `«道» «自蔽场»`
+   （此处证明永久观测致盲，未额外声称 `¬ OpenFuture`）。 -/
+theorem «单拉智轴不生良知» (k : Nat)
     {D Pos Fm : Type} (law : D → (Pos → Nat → Fm → Prop) → Prop)
     (hDyn : ReadsOnlyDynamics law) {d : D} {sig : Pos → Nat → Fm → Prop} (hHolds : law d sig)
     {region : Pos → Fm → Prop} (hOut : ∃ p f, ¬ region p f)
     {p₁ p₂ : Pos} (hNe : p₁ ≠ p₂) (f₀ : Fm) :
+    -- 1. 高容满射 Fin (k + 3) 缺痛痒穿透仍必盲，而 Fin 2 低容具穿透者识道
     ((2 + k < k + 3) ∧
-      (∀ code : Fin (k + 3), ∃ p : Nat × FourState, (highCapacityBlindMind k).obs p = code) ∧
-      (∀ (rew : Fin (k + 3) → Prop) (M : Mind (Nat × FourState) (Fin (k + 3))),
-        selectedBy { channel := (badSelection k).channel, reward := rew } M →
-        ¬ seesDao extendedFourStateField M) ∧
-      seesDao extendedFourStateField lowCapacitySeeingMind) ∧
-    (seesDao fourStateField fourStateFineMind ∧
-      (¬ WithinClosure fourStateField.step .flourish .peril ∧
-       ¬ WithinClosure fourStateField.step .flourish .depleted) ∧
-      (∀ p, SubTrue (Boundary humanMachineConfig.rel (humanMachineConfig.center p))
-        (SignificantWithin biasedConcern p)) ∧
-      ¬ StandpointInvariant biasedConcern ∧ ¬ Unrestricted biasedConcern ∧ Rival biasedConcern ∧
+      (∀ code : Fin (k + 3), ∃ p : Nat × «四态», («高容盲心» k).«观» p = code) ∧
+      (∀ (rew : Fin (k + 3) → Prop) (M : «心智» (Nat × «四态») (Fin (k + 3))),
+        «择所生» { «偶» := («坏择» k).«偶», «奖» := rew } M → ¬ (M ⊨道[«扩四态场»])) ∧
+      («低容明心» ⊨道[«扩四态场»])) ∧
+    -- 2. 全视野 Fin 4 可因果孤立（单向逃逸于 {«兴», «和»} 口袋）→ 偏私关切破无彼我与普遍关切 + 防火墙二不推道德收敛
+    ((«四态精细心» ⊨道[«四态场»]) ∧
+      (¬ WithinClosure «四态场».«缘» .«兴» .«危» ∧ ¬ WithinClosure «四态场».«缘» .«兴» .«竭») ∧
+      (∀ p, SubTrue (Boundary «人机共见构».rel («人机共见构».center p)) (SignificantWithin «偏私关切» p)) ∧
+      ¬ StandpointInvariant «偏私关切» ∧ ¬ Unrestricted «偏私关切» ∧ Rival «偏私关切» ∧
       ¬ (∀ d' sig', law d' sig' → Unrestricted sig') ∧
       ¬ (∀ d' sig', law d' sig' → StandpointInvariant sig')) ∧
+    -- 3. 初始全无损视野缺开放非锁死余裕 → 自蔽重写后全时刻 1 + k 永失见道
     (let q₀ := fullObs
      let r₁ := activeSelfBlindingLoop.run (2, 5) q₀ 1
      (q₀ (2, 5) ≠ q₀ (2, 3)) ∧
-     (∀ j (rew : (Nat × Nat) → Prop) (M : Mind (Nat × Nat) (Nat × Nat)),
-       selectedBy { channel := (r₁ (1 + j)).obs, reward := rew } M →
-       ¬ seesDao selfBlindingField M)) := by
-  have hCap := operational_capacity_orthogonal_to_seeing k
-  have hShift := concrete_selection_shift_witness k
-  have hDrop := dropping_non_duality_breaks_universal_concern
-  have hFW2 := firewall2_bare_dynamics_never_entails_non_duality law hDyn hHolds hOut hNe f₀
-  have hBlind := self_blinding_selection_locks_blindness
-  have hNoWei : ¬ WithinClosure fourStateField.step .flourish .peril := fun hW =>
-    viable_now_strictly_weaker_than_dao.2.1
-      (closure_stays_in_dao fourStateField (fun _ _ h => h) ((fourState_dao_iff .flourish).mpr (Or.inl rfl)) hW)
-  have hNoJie : ¬ WithinClosure fourStateField.step .flourish .depleted := fun hW =>
-    dao_viableAll fourStateField
-      (closure_stays_in_dao fourStateField (fun _ _ h => h) ((fourState_dao_iff .flourish).mpr (Or.inl rfl)) hW) .adverse
+     (∀ j (rew : (Nat × Nat) → Prop) (M : «心智» (Nat × Nat) (Nat × Nat)),
+       «择所生» { «偶» := (r₁ (1 + j)).obs, «奖» := rew } M → ¬ (M ⊨道[«自蔽场»]))) := by
+  have hCap := «容阶与见道双分离» k
+  have hShift := «坏择迁正择见证» k
+  have hDrop := «去无偏则失普遍关切»
+  have hFW2 := «火墙二_裸力学不推无彼我» law hDyn hHolds hOut hNe f₀
+  have hBlind := «自蔽重写永失见道»
+  have hNoWei : ¬ WithinClosure «四态场».«缘» .«兴» .«危» := fun hW =>
+    «危活而非道».2.1 («因果闭包不离道» «四态场» (fun _ _ h => h) ((«四态道判» .«兴»).mpr (Or.inl rfl)) hW)
+  have hNoJie : ¬ WithinClosure «四态场».«缘» .«兴» .«竭» := fun hW =>
+    «道必齐活» «四态场» («因果闭包不离道» «四态场» (fun _ _ h => h) ((«四态道判» .«兴»).mpr (Or.inl rfl)) hW) .«逆境»
   exact ⟨⟨hCap.2.2.1, hCap.2.2.2.1, hShift.1, hCap.2.1⟩,
-    ⟨threeAgent_seesDao .human, ⟨hNoWei, hNoJie⟩,
+    ⟨«三主皆识道» .«人», ⟨hNoWei, hNoJie⟩,
       hDrop.2.2.2.2.1, hDrop.2.2.2.2.2.1, hDrop.2.2.2.2.2.2.1, hDrop.2.2.2.2.2.2.2,
       hFW2.2.1, hFW2.2.2.1⟩,
     ⟨hBlind.1, hBlind.2.2.2.2.1⟩⟩
 
-/-! ## 5. Master Synthesis (`seeing_the_way_complete_synthesis`) -/
+/-! ## 五、见道总纲（Master Synthesis — Zero Weakened Clauses） -/
 
-/-- Complete `0`-axiom synthesis joining capacity separation, Aumann ToM separation,
-contextual framing, constructive selection shift, single-world `we_see_the_way`, Firewall 1,
-and Firewall 2. -/
-theorem seeing_the_way_complete_synthesis (k T drainMax : Nat) :
-    ((viableAll fourStateField .peril ∧ ¬ Dao fourStateField .peril) ∧
-      (∀ M : Mind (Nat × FourState) (Fin 1), ¬ seesDao extendedFourStateField M) ∧
-      seesDao extendedFourStateField lowCapacitySeeingMind ∧
-      (∀ code : Fin (k + 3), ∃ p : Nat × FourState, (highCapacityBlindMind k).obs p = code) ∧
-      ¬ seesDao extendedFourStateField (highCapacityBlindMind k)) ∧
-    ((∀ i, IsObsEquiv (alternatingObsRel i)) ∧
-      (alternatingObsRel true 0 1 ∧ ¬ alternatingObsRel false 0 1) ∧
-      finiteTom alternatingObsRel k (fun u => u ≤ k) 0 ∧
-      ¬ finiteTom alternatingObsRel (k + 1) (fun u => u ≤ k) 0 ∧
-      ¬ CommonSight alternatingObsRel (fun u => u ≤ k) 0) ∧
-    (seesDao fourStateField (fixedRuleAgent.inContext .faithful) ∧
-      ¬ seesDao fourStateField (fixedRuleAgent.inContext .narrow)) ∧
-    (let q₂ : (Nat × FourState) → (Fin (k + 3) × FourState) := fun p => ((badSelection k).channel p, p.2)
-     let Z₂ : SelectionPressure (Nat × FourState) (Fin (k + 3) × FourState) :=
-       { channel := q₂, reward := fiberDecode q₂ (Dao extendedFourStateField) }
-     (∀ (rew : Fin (k + 3) → Prop) (M₁ : Mind (Nat × FourState) (Fin (k + 3))),
-        selectedBy { channel := (badSelection k).channel, reward := rew } M₁ →
-        ¬ seesDao extendedFourStateField M₁) ∧
-      ∃ M₂ : Mind (Nat × FourState) (Fin (k + 3) × FourState),
-        selectedBy Z₂ M₂ ∧ seesDao extendedFourStateField M₂) ∧
-    ((coOrbit (threeAgentMinds .human).act .flourish 0 ≠ coOrbit (threeAgentMinds .human).act .flourish 1) ∧
-      (∀ i x, sightDomain (threeAgentMinds i) x ↔ Dao fourStateField x) ∧
-      (∀ x, Dao fourStateField x ↔ CommonSight threeAgentObs (Dao fourStateField) x) ∧
-      (∀ i t, Dao fourStateField (coOrbit (threeAgentMinds i).act .flourish t)) ∧
-      (∀ c, Reach fourStateHandoffProcess (.flourish, false) c → Dao fourStateField c.1) ∧
-      Unrestricted humanMachineConfig.sig ∧
-      OpenFuture fourStateHandoffProcess (liftTargets Prod.fst fourStateTargets) (.flourish, false)) ∧
+/-- **见道总纲 (`seeing_the_way_complete_synthesis`，`0` 公理 `[]`)**。 -/
+theorem «见道总纲» (k T drainMax : Nat) :
+    -- 1. 四态二境真 Gfp 区分 + 操作容阶（Fin 1 / Fin 2 / Fin (k+3)）与见道双分离
+    ((«齐活» «四态场» .«危» ∧ ¬ «道» «四态场» .«危») ∧
+      (∀ M : «心智» (Nat × «四态») (Fin 1), ¬ (M ⊨道[«扩四态场»])) ∧
+      («低容明心» ⊨道[«扩四态场»]) ∧
+      (∀ code : Fin (k + 3), ∃ p : Nat × «四态», («高容盲心» k).«观» p = code) ∧
+      ¬ («高容盲心» k ⊨道[«扩四态场»])) ∧
+    -- 2. 对称异质观测分区有限 k 阶他心严格弱于 (k + 1) 阶与共见
+    ((∀ i, «类» («互察» i)) ∧
+      («互察» true 0 1 ∧ ¬ «互察» false 0 1) ∧
+      «重测» «互察» k (fun u => u ≤ k) 0 ∧
+      ¬ «重测» «互察» (k + 1) (fun u => u ≤ k) 0 ∧
+      ¬ «共见» «互察» (fun u => u ≤ k) 0) ∧
+    -- 3. 同一固定内核 AI 在四态场中对境则见、失境则盲
+    ((«机心».«在境» .«正境» ⊨道[«四态场»]) ∧ ¬ («机心».«在境» .«窄境» ⊨道[«四态场»])) ∧
+    -- 4. 改境迁择（fiberDecode 构造对齐奖励）使智见道
+    (let q₂ : (Nat × «四态») → (Fin (k + 3) × «四态») := fun p => ((«坏择» k).«偶» p, p.2)
+     let Z₂ : «择压» (Nat × «四态») (Fin (k + 3) × «四态») :=
+       { «偶» := q₂, «奖» := fiberDecode q₂ («道» «扩四态场») }
+     (∀ (rew : Fin (k + 3) → Prop) (M₁ : «心智» (Nat × «四态») (Fin (k + 3))),
+        «择所生» { «偶» := («坏择» k).«偶», «奖» := rew } M₁ → ¬ (M₁ ⊨道[«扩四态场»])) ∧
+      ∃ M₂ : «心智» (Nat × «四态») (Fin (k + 3) × «四态»), «择所生» Z₂ M₂ ∧ (M₂ ⊨道[«扩四态场»])) ∧
+    -- 5. 单世界四态动态同见即道正见证（同载体、同因果边、非静止轨迹、推导共见、交接全程居道与同世 OpenFuture）
+    ((«共行轨» («三主众心» .«人»).«行» .«兴» 0 ≠ «共行轨» («三主众心» .«人»).«行» .«兴» 1) ∧
+      (∀ i x, «见域» («三主众心» i) x ↔ «道» «四态场» x) ∧
+      (∀ x, «道» «四态场» x ↔ «共见» «三主察» («道» «四态场») x) ∧
+      (∀ i t, «道» «四态场» («共行轨» («三主众心» i).«行» .«兴» t)) ∧
+      (∀ c, Reach «四态交接过程» (.«兴», false) c → «道» «四态场» c.1) ∧
+      Unrestricted «人机共见构».sig ∧
+      OpenFuture «四态交接过程» (liftTargets Prod.fst «四态活标») (.«兴», false)) ∧
+    -- 6. 防火墙一（完整保留过界后步步违约与 ¬ conePlantPremise）与防火墙二（同因果关系去无偏即破普遍关切）
     ((∃ trGood trBad : Nat → ConePlantState,
         (∀ t, t ≤ T → trGood t = trBad t) ∧
         conePlantPremise drainMax trGood ∧
@@ -521,20 +522,18 @@ theorem seeing_the_way_complete_synthesis (k T drainMax : Nat) :
           ∀ t, t ≤ T →
             m.refutes (tracePrefix (upStreamOf conePlantPortObs trBad) t) = false ∧
             monitorVerdict m (tracePrefix (upStreamOf conePlantPortObs trBad) t) = .u)) ∧
-      ((∀ p, SubTrue (Boundary humanMachineConfig.rel (humanMachineConfig.center p))
-        (SignificantWithin biasedConcern p)) ∧
-        ¬ StandpointInvariant biasedConcern ∧ ¬ Unrestricted biasedConcern ∧ Rival biasedConcern)) := by
-  have hCap := operational_capacity_orthogonal_to_seeing k
-  have hShift := concrete_selection_shift_witness k
-  have hPos := inhabited_single_world_seeing_the_way
-  have hFW1 := firewall1_finite_seeing_never_certifies_eternal_dao drainMax T
-  have hFW2 := dropping_non_duality_breaks_universal_concern
-  refine ⟨⟨⟨viable_now_strictly_weaker_than_dao.1, viable_now_strictly_weaker_than_dao.2.1⟩,
-      hCap.1, hCap.2.1, hCap.2.2.2.1, hCap.2.2.2.2⟩,
-    finite_tom_insufficient_for_commonSight k,
-    seeing_conditional_on_context,
+      ((∀ p, SubTrue (Boundary «人机共见构».rel («人机共见构».center p)) (SignificantWithin «偏私关切» p)) ∧
+        ¬ StandpointInvariant «偏私关切» ∧ ¬ Unrestricted «偏私关切» ∧ Rival «偏私关切»)) := by
+  have hCap := «容阶与见道双分离» k
+  have hShift := «坏择迁正择见证» k
+  have hPos := «人机正见证»
+  have hFW1 := «火墙一_有限不封永道» drainMax T
+  have hFW2 := «去无偏则失普遍关切»
+  refine ⟨⟨⟨«危活而非道».1, «危活而非道».2.1⟩, hCap.1, hCap.2.1, hCap.2.2.2.1, hCap.2.2.2.2⟩,
+    «有限重测不足共见» k,
+    «对境则见失境则盲»,
     ⟨hShift.1, hShift.2.2⟩,
     ⟨hPos.2.1, hPos.2.2.1, hPos.2.2.2.1, hPos.2.2.2.2.1, hPos.2.2.2.2.2.2.2.1, hPos.2.2.2.2.2.2.2.2.1, hPos.2.2.2.2.2.2.2.2.2⟩,
     ⟨hFW1, ⟨hFW2.2.2.2.2.1, hFW2.2.2.2.2.2.1, hFW2.2.2.2.2.2.2.1, hFW2.2.2.2.2.2.2.2⟩⟩⟩
 
-end SeeingTheWay
+end «见道»

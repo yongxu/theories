@@ -6,12 +6,12 @@
   "receipts": {
     "EA1": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/affective-attractors-verification.json",
-      "receipt_sha256": "cf59f86bd3e6839fe46f24ad26758938c08a3c43623fae8670a772ad3c90e71b",
+      "receipt_sha256": "70641fd5d6920d0c194247349982ab66b7e83e2fb4249cc3110413af651aea8e",
       "total_authored_theorems": 37
     },
     "EA2": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/cognitive-attractors-verification.json",
-      "receipt_sha256": "886ca616abd182554f2c5c91af50d3dda4253983efa09183c2709210fd68844c",
+      "receipt_sha256": "46f06306f1bf2e4466632a1f65f18acf0044e97b0027b20458fc00ab2f9f8a11",
       "total_authored_theorems": 38
     },
     "EA3": {
@@ -111,7 +111,7 @@
         "Quot.sound",
         "propext"
       ],
-      "header_signature": "theorem affective_bistable_trust_hysteresis (S_benign S_shock : BistableSynergyParams) {x_init : ℝ} (hLow : tippingPoint S_benign < x_init) (hHigh : x_init < tippingPoint S_shock) : (∃ T_shock : ℕ, let x_mid := synergyOrbit S_shock x_init T_shock 0 < x_mid ∧ x_mid < tippingPoint S_benign ∧ Becoming.Viability.Kernel (UniversalKernel.detProcess (synergyStep S_benign)) (fun x => 0 < x ∧ x ≤ x_mid) x_mid ∧ ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → synergyOrbit S_benign x_mid n < ε) ∧ (∃ T_repair : ℕ, let x_mid := synergyOrbit S_benign x_init T_repair tippingPoint S_shock < x_mid ∧ x_mid < 1 ∧ Becoming.Viability.Kernel (UniversalKernel.detProcess (synergyStep S_shock)) (fun x => x_mid ≤ x ∧ x < 1) x_mid ∧ ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 1 - ε < synergyOrbit S_shock x_mid n)"
+      "header_signature": "theorem affective_bistable_trust_hysteresis (S_benign S_shock : BistableSynergyParams) {x_init : ℝ} (hLow : tippingPoint S_benign < x_init) (hHigh : x_init < tippingPoint S_shock) : (∃ T_shock : ℕ, let x_mid := synergyOrbit S_shock x_init T_shock 0 < x_mid ∧ x_mid < tippingPoint S_benign ∧ Becoming.Viability.Kernel (OperationalSpace.detProcess (synergyStep S_benign)) (fun x => 0 < x ∧ x ≤ x_mid) x_mid ∧ ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → synergyOrbit S_benign x_mid n < ε) ∧ (∃ T_repair : ℕ, let x_mid := synergyOrbit S_benign x_init T_repair tippingPoint S_shock < x_mid ∧ x_mid < 1 ∧ Becoming.Viability.Kernel (OperationalSpace.detProcess (synergyStep S_shock)) (fun x => x_mid ≤ x ∧ x < 1) x_mid ∧ ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 1 - ε < synergyOrbit S_shock x_mid n)"
     },
     {
       "id": "S1.9",

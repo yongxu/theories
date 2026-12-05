@@ -331,7 +331,7 @@ class TestDaoliCompilerRuntime(unittest.TestCase):
             self.assertEqual(compiled["verdict"], "OBLIGATION_EMITTED", compiled)
 
             alias = "prior_simplex"
-            theorem = "OperationalSpace.DonskerVaradhan.isSimplexDist_of_isFullSupportPrior"
+            theorem = "ProbabilityCore.DonskerVaradhan.isSimplexDist_of_isFullSupportPrior"
             entry = {
                 "id": "simplex_of_full_support", "aliases": [alias],
                 "module": "CompilerTarget.Periphery", "decl": theorem, "stratum": "S1/Std3",
@@ -423,7 +423,7 @@ class TestDaoliCompilerRuntime(unittest.TestCase):
                             self.assertEqual(finite["expected_signature"], "¬ (False)")
                             self.assertEqual((library["verdict"], library["target_lib"], library["theorem"]),
                                              ("OBLIGATION_EMITTED", "CompilerTarget.Periphery",
-                                              "OperationalSpace.DonskerVaradhan.dv_gap_eq_kl"))
+                                              "ProbabilityCore.DonskerVaradhan.dv_gap_eq_kl"))
                         else:
                             self.assertEqual((library["verdict"], library["manifest_entry"]["id"]),
                                              ("UNBOUNDED_DELEGATE_TO_LEAN", "dv_gap_eq_kl"))
@@ -441,7 +441,7 @@ class TestDaoliCompilerRuntime(unittest.TestCase):
                 compiled_good = self.surface_report("compile", source, "--sub", "good", code=0)
                 self.assertEqual(
                     (compiled_good["verdict"], compiled_good["target_lib"], compiled_good["theorem"]),
-                    ("OBLIGATION_EMITTED", "CompilerTarget.Periphery", "OperationalSpace.DonskerVaradhan.dv_gap_eq_kl"),
+                    ("OBLIGATION_EMITTED", "CompilerTarget.Periphery", "ProbabilityCore.DonskerVaradhan.dv_gap_eq_kl"),
                     compiled_good,
                 )
                 refuted_bad = self.surface_report("refute", source, "--sub", "bad", code=3)

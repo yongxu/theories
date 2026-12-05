@@ -307,7 +307,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
       "role": "proof",
-      "sha256": "7e07831d13a1b7cfc9a9558abd36f1477c111b3625cd0f86546be1c52043dcc5",
+      "sha256": "18786a10fe70f945db569126eafaca808b4816d9dd53268517a18257b7f02abe",
       "declarations": [
         "Becoming.Kernel.FiniteCounting.no_injective_into_shorter_list",
         "Becoming.Kernel.FiniteCounting.stock_unheld"
@@ -316,7 +316,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CommonResponse.lean",
       "role": "proof",
-      "sha256": "feb9900107acd8b10740999fc6a980503fac04999294a4ce587cdc692a5409d9",
+      "sha256": "a8198b7a5d0a00b9d8889abdf613de26c6c60a9aa07bb193e1f81ae4ab4dc29b",
       "declarations": [
         "Becoming.«依读而应则共应»",
         "Becoming.«静之共应当且仅当遍»",
@@ -336,7 +336,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
       "role": "proof",
-      "sha256": "af8f749d0e3bcf9953917e7abe5a1db42be168d364d5aa9ad2343811526787f6",
+      "sha256": "d14ddb5fd69a7494a0c1473c17a2128499e8211d44926a8defe2648aa322e522",
       "declarations": [
         "Becoming.revisits_within"
       ]
@@ -362,7 +362,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     }
   ],

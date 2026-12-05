@@ -2,7 +2,7 @@
 
 ## Verification evidence
 
-The post-Round 2 clean-snapshot receipt is dated `20261204T220438Z` (2026-12-04 22:04:38 UTC), using `leanprover/lean4:v4.30.0-rc2` with `python_optimize: true`. Its SHA-256 is `88d7e1d2448c0042e3f8dfe8693884b2d9195ebf4849a13cc8963bd0764edb9f`. [Verification receipt](../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/quantum-uniqueness-verification.json)
+The post-Round 2 clean-snapshot receipt is dated `20261204T220438Z` (2026-12-04 22:04:38 UTC), using `leanprover/lean4:v4.30.0-rc2` with `python_optimize: true`. Its SHA-256 is `ebb36b910b5425e1987f6f8a7ad5cccd100e31ca8d7bd7e90dcdbe63b4711594`. [Verification receipt](../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/quantum-uniqueness-verification.json)
 
 This receipt supersedes the post-Round 1 snapshot `4e584e3f8b9d51617a47e56bf9356777372acfd6fdab60b0b014ac364f136ad4` (`20261204T182044Z`) and pre-audit snapshot `b121d60e950796d074b07a9fad85497b0c2a4b2600f8d93e2a09262b19a637f8` (`20261204T125717Z`) after full Round 2 remediation of the dual-family blind review (`cx -m astra`: 0 Critical / 6 Major / 3 Minor; `claude -p --model opus`: MINOR REVISION, 1 Major ref + 6 Minor) following the slot shift to **Paper 17** (`paper17`).
 
@@ -109,5 +109,5 @@ The Paper 17 citation checker has SHA-256 `0d71a8ef76e1eb7ffd78b9b9740b68c722e57
 ## Pre-submission self-audit (Post-Round 2, 5 December 2026)
 
 - `python3 -B -O papers/causal-flux-and-quantum-uniqueness/verify_citations.py --strict-lines --gate` — verifies all 50 anchors (`P1.1`–`P6.13`), complete normalized headers, `required_claim_terms`, `forbidden_claim_patterns`, `FORBIDDEN_MANUSCRIPT_TOKENS`, exact lines, pinned `{}` axioms, all 6 module SHA-256s, all 3 checker SHA-256s, 31/31 tamper controls, `78 + 1` contracts, and all anti-drift gates (`gate3b_law_trivial_field_violations = 0`).
-- `python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/check_quantum_uniqueness.py --check-only` — exits 0 against the clean receipt `88d7e1d2448c...`.
+- `python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/check_quantum_uniqueness.py --check-only` — exits 0 against the clean receipt `ebb36b910b54...`.
 - Relative link, line-anchor, and hygiene sweep across [paper-en.md](../paper-en.md), [README.md](../README.md), [QUANTUM-UNIQUENESS.md](../../../theories/becoming/QUANTUM-UNIQUENESS.md), [QUANTUM-UNIQUENESS.zh.md](../../../theories/becoming/QUANTUM-UNIQUENESS.zh.md), and this log — zero broken links, zero unresolved placeholders, zero stale slot-16 labels, zero forbidden manuscript tokens, and zero links to individual board row files or unlanded sibling tracks.

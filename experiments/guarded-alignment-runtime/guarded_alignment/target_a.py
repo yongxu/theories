@@ -448,7 +448,7 @@ _THEOREM_SPEC_LIST: tuple[TheoremSpec, ...] = (
         spec_id="dv_gap_eq_kl",
         builtin_spec_id="dv_gap_eq_kl",
         target_lib=PERIPHERY_LIBRARY,
-        lean_thm="OperationalSpace.DonskerVaradhan.dv_gap_eq_kl",
+        lean_thm="ProbabilityCore.DonskerVaradhan.dv_gap_eq_kl",
         en_thm="Daoli.EN.TargetPeriphery.dv_gap_eq_kl",
         allowed_axioms=STANDARD_AXIOMS,
         aliases=frozenset(
@@ -457,14 +457,15 @@ _THEOREM_SPEC_LIST: tuple[TheoremSpec, ...] = (
                 "dvgapeqkl",
                 "operationalspacedvgapeqkl",
                 "operationalspacedonskervaradhandvgapeqkl",
+                "probabilitycoredonskervaradhandvgapeqkl",
                 "daolitargetperiphery险差即熵",
                 "daolientargetperipherydvgapeqkl",
                 "continuousperiphery",
             }
         ),
         binders=(
-            BinderSpec("hπ", "is_full_support_prior", "OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π", frozenset({"isfullsupportprior", "fullsupport", "hpi", "hπ"})),
-            BinderSpec("hq", "is_simplex_dist", "OperationalSpace.DonskerVaradhan.IsSimplexDist S q", frozenset({"issimplexdist", "simplex", "hq"})),
+            BinderSpec("hπ", "is_full_support_prior", "ProbabilityCore.DonskerVaradhan.IsFullSupportPrior S π", frozenset({"isfullsupportprior", "fullsupport", "hpi", "hπ"})),
+            BinderSpec("hq", "is_simplex_dist", "ProbabilityCore.DonskerVaradhan.IsSimplexDist S q", frozenset({"issimplexdist", "simplex", "hq"})),
             BinderSpec("hθ", "pos_theta", "0 < θ", frozenset({"lt", "gt", "postheta", "htheta", "hθ"})),
         ),
         supports_finite_refutation=False,
@@ -881,6 +882,7 @@ def _required_telescope_binder(entry: Mapping[str, Any], index: int, req: str) -
     # Qualify only the head; all argument tokens must be identical.
     if required_type and required_type[0] in {"IsFullSupportPrior", "IsSimplexDist"}:
         accepted_types.add(("OperationalSpace", ".", "DonskerVaradhan", ".", *required_type))
+        accepted_types.add(("ProbabilityCore", ".", "DonskerVaradhan", ".", *required_type))
     candidates = [t for t in telescope if _type_key(t["type"]) in accepted_types]
     if not candidates:
         # A proposition parameter P : Prop still requires a witness of P.
@@ -1797,8 +1799,8 @@ def _theorem_signature_and_proof(spec: TheoremSpec, bundle: PrcBundle | None = N
             "(D₂ : Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X₂ U₂ Y₂) "
             "(R : V) (Allow : (X₁ × X₂) → (U₁ × U₂) → Prop), "
             "(∀ x₁ x₂ u₁ u₂, Allow (x₁, x₂) (u₁, u₂) → "
-            "D₁.draw u₁ (D₁.out x₁ u₁) +[M] D₂.draw u₂ (D₂.out x₂ u₂) ≤[M] "
-            "D₁.supply u₁ (D₁.out x₁ u₁) +[M] D₂.supply u₂ (D₂.out x₂ u₂)) → "
+            "D₁.inRate u₁ (D₁.out x₁ u₁) +[M] D₂.inRate u₂ (D₂.out x₂ u₂) ≤[M] "
+            "D₁.outRate u₁ (D₁.out x₁ u₁) +[M] D₂.outRate u₂ (D₂.out x₂ u₂)) → "
             "闭[Becoming.Kernel.Modal.procStepRel ((Daoli.Target.coupledPairScale M hI D₁ D₂).toProcess Allow)] "
             "(fun p => D₁.storage p.1 +[M] D₂.storage p.2 ≤[M] R)"
         )
@@ -1884,16 +1886,16 @@ def _theorem_signature_and_proof(spec: TheoremSpec, bundle: PrcBundle | None = N
     elif spec.builtin_spec_id == "dv_gap_eq_kl":
         inner_sig = (
             "∀ {U : Type} (S : Finset U) (π ℓ q : U → ℝ) (θ : ℝ), "
-            "OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π → "
-            "OperationalSpace.DonskerVaradhan.IsSimplexDist S q → "
+            "ProbabilityCore.DonskerVaradhan.IsFullSupportPrior S π → "
+            "ProbabilityCore.DonskerVaradhan.IsSimplexDist S q → "
             "0 < θ → "
-            "OperationalSpace.DonskerVaradhan.riskSensitiveValue S π ℓ θ - "
-            "OperationalSpace.DonskerVaradhan.dvObjective S π ℓ θ q = "
-            "(1 / θ) * Becoming.FreeEnergy.divergence S q (OperationalSpace.DonskerVaradhan.tiltedLaw S π ℓ θ)"
+            "ProbabilityCore.DonskerVaradhan.riskSensitiveValue S π ℓ θ - "
+            "ProbabilityCore.DonskerVaradhan.dvObjective S π ℓ θ q = "
+            "(1 / θ) * Becoming.FreeEnergy.divergence S q (ProbabilityCore.DonskerVaradhan.tiltedLaw S π ℓ θ)"
         )
         inner_proof = (
             "fun S π ℓ q θ hπ hq hθ => "
-            "OperationalSpace.DonskerVaradhan.dv_gap_eq_kl S π ℓ q (θ := θ) hπ hq hθ"
+            "ProbabilityCore.DonskerVaradhan.dv_gap_eq_kl S π ℓ q (θ := θ) hπ hq hθ"
         )
 
     elif spec.builtin_spec_id == "umegaki_dpi_kraus":

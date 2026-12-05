@@ -28,7 +28,6 @@ CORE_LAKE_LIBS = frozenset({
     "SupportNecessity",
     "BecomingKernel",
     "BecomingSpine",
-    "BecomingAumann",
     "Becoming",
 })
 

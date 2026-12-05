@@ -14,9 +14,9 @@
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 2. The reading is exact: for a single map, the pair system with zero supply is dissipative exactly when the map is non-expansive. Where each step shrinks the distance by a fixed factor below one, the distances along a course, summed and scaled by the shortfall of that factor, are within the first. (`OperationalSpace.DPIAsDissipation.pair_dissipative_iff_nonExpansive`, `OperationalSpace.DPIAsDissipation.contracting_summed_dist_le`)
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
-3. For a full-support prior and a distribution on a finite set and a map into another, the relative entropy of the pushed-forward pair is within that of the pair, with no positivity asked of the pushed-forward distribution; so it does not rise along two maps in turn. (`OperationalSpace.RelativeEntropyDPI.divergence_push_le_of_pos`, `OperationalSpace.RelativeEntropyDPI.divergence_push_le`, `OperationalSpace.RelativeEntropyDPI.divergence_push_push_le`)
+3. For a full-support prior and a distribution on a finite set and a map into another, the relative entropy of the pushed-forward pair is within that of the pair, with no positivity asked of the pushed-forward distribution; so it does not rise along two maps in turn. (`ProbabilityCore.RelativeEntropyDPI.divergence_push_le_of_pos`, `ProbabilityCore.RelativeEntropyDPI.divergence_push_le`, `ProbabilityCore.RelativeEntropyDPI.divergence_push_push_le`)
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
-4. The same holds for a row-stochastic kernel in place of a map, through the joint weights on pairs projected to the second coordinate. (`OperationalSpace.RelativeEntropyDPI.divergence_kpush_le`)
+4. The same holds for a row-stochastic kernel in place of a map, through the joint weights on pairs projected to the second coordinate. (`ProbabilityCore.RelativeEntropyDPI.divergence_kpush_le`)
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 
 <a id="conditions--条件"></a>
@@ -69,10 +69,11 @@ The first law reads the data-processing inequality as Willems dissipativity with
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [DPIAsDissipation.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean) | `OperationalSpace.DPIAsDissipation.pairSystem_supply_nonpos`, `OperationalSpace.DPIAsDissipation.pair_dist_trace_le`, `OperationalSpace.DPIAsDissipation.within_certificate`, `OperationalSpace.DPIAsDissipation.within_stays_within`, `OperationalSpace.DPIAsDissipation.dpi_is_zero_supply_dissipativity`, `OperationalSpace.DPIAsDissipation.channel_dist_trace_le`, `OperationalSpace.DPIAsDissipation.indistinguishable_stays_indistinguishable`, `OperationalSpace.DPIAsDissipation.state_indistinguishable_stays_indistinguishable`, `OperationalSpace.DPIAsDissipation.pair_dissipative_iff_nonExpansive`, `OperationalSpace.DPIAsDissipation.contracting_summed_dist_le` |
-| proof | [RelativeEntropyDPI.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/RelativeEntropyDPI.lean) | `OperationalSpace.RelativeEntropyDPI.divergence_push_le_of_pos`, `OperationalSpace.RelativeEntropyDPI.divergence_push_le`, `OperationalSpace.RelativeEntropyDPI.divergence_push_push_le`, `OperationalSpace.RelativeEntropyDPI.divergence_kpush_le` |
 | receipt | [operational-space-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json) | — |
+| proof | [RelativeEntropyDPI.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/RelativeEntropyDPI.lean) | `ProbabilityCore.RelativeEntropyDPI.divergence_push_le_of_pos`, `ProbabilityCore.RelativeEntropyDPI.divergence_push_le`, `ProbabilityCore.RelativeEntropyDPI.divergence_push_push_le`, `ProbabilityCore.RelativeEntropyDPI.divergence_kpush_le` |
+| receipt | [probability-core-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json) | — |
 
-Aliases: `OperationalSpace.DPIAsDissipation.dpi_is_zero_supply_dissipativity`, `OperationalSpace.DPIAsDissipation.indistinguishable_stays_indistinguishable`, `OperationalSpace.RelativeEntropyDPI.divergence_push_le`
+Aliases: `OperationalSpace.DPIAsDissipation.dpi_is_zero_supply_dissipativity`, `OperationalSpace.DPIAsDissipation.indistinguishable_stays_indistinguishable`, `ProbabilityCore.RelativeEntropyDPI.divergence_push_le`
 
 <a id="history--沿革"></a>
 ### History
@@ -80,7 +81,8 @@ Aliases: `OperationalSpace.DPIAsDissipation.dpi_is_zero_supply_dissipativity`, `
 - 29 November 2026 (row RA): created with the module. Built by an AI implementer from a brief, compiled alone, then with the round's other modules; the statements were read against the source by the session that wrote the brief. Receipt hashes and the validation scope are bound after the joined core run and the package checks.
 - 29 November 2026: dependencies added on free-energy-bounds-surprisal (the divergence its relative-entropy theorems are stated on) and market-protected-continuation (the invariance kernel and certificate its bounded pairs are stated in), read from the Lean sources; the base-norm, Willems and Donsker–Varadhan laws its proofs call are held by no record, so no edge names them.
 - 29 November 2026. An edge to a-network-of-dissipative-parts-is-one-part was added: the proofs call that record's Willems sublevel laws, now among its declarations.
+- 2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: re-pointed 1 moved Lean file(s); added 1 split/target Lean module binding(s); updated 4 namespace-qualified declaration name(s) to match elaborated receipts, and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts.
 
 </details>
 
-Documentary review UTC: `2026-11-29T15:40:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-12-05T03:45:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

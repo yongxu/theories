@@ -250,7 +250,7 @@
         "Becoming.RegimeMargin.step",
         "Becoming.RegimeMargin.step_mono"
       ],
-      "sha256": "6282ca8176071e7ede6eefb26b8e36cde9d21cb439c9e237cd84509a052008ad"
+      "sha256": "e206dc2a9ec831669cf59eea24fc9134e2fb9d4239f2a498f32dd79c3efc06f8"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LastChange.lean",
@@ -281,7 +281,7 @@
       "declarations": [
         "Becoming.Lasting.orbit_mono"
       ],
-      "sha256": "4c9174a15c4b2d231adfaaca47a503c73b363a87711950c1ec5ee0db24ba9cb5"
+      "sha256": "0e5f014f4ceab265c38b0589b2367a8573088edc293246542ffb0229da65dc8c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
@@ -289,7 +289,7 @@
       "declarations": [
         "Becoming.Optimum.sub_le_sub_left_of_le"
       ],
-      "sha256": "801d29736a67670f98698675593f2d8f702e007da7c64a0db50aadd987a24aed"
+      "sha256": "fa807e706cc49d3de59f58b6fae72426f15d038bca0d53f14bed7a1351adbec1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frontier.lean",
@@ -322,7 +322,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     }
   ],

@@ -4,7 +4,7 @@
 - **Citations ledger:** [`citations.json`](../citations.json)
 - **Lean package:** `MultiObserverNoGo` (`experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/`)
 - **Pre-remediation receipt SHA-256:** `bf8c8c57be84374cd8c41800e91c4571fef96efc3eef1795b86b34728689290d` (`93` authored theorems, `56` defs, `8` types, `30` contracts, `21/21` tamper controls passed)
-- **Post-remediation receipt SHA-256 (final freeze):** `6d90eb8b25b1533456832eb14919ce0653b2091526dcf865dc3eae39ca29fbe5` (`105` authored theorems, `59` defs, `9` types, `30` contracts, `21/21` tamper controls passed; Paper 16 / `paper16` slot)
+- **Post-remediation receipt SHA-256 (final freeze):** `7f6c56f4095a349a5d4667e52f044429fdb492a3ce0e579276d24a2afa659d7d` (`105` authored theorems, `59` defs, `9` types, `30` contracts, `21/21` tamper controls passed; Paper 16 / `paper16` slot)
 
 ---
 
@@ -37,7 +37,7 @@ Two independent read-only adversarial reviews were executed sequentially on the 
   - **R6 docstring & `D → 1` guides phrasing:** Tightened `biased_bath_separates_oneFriend_and_twoFriend` docstring (`within the fixed-setting 2-Friend CHSH bound` rather than LF polytope membership) and updated both guides to state fixed-setting CHSH closure (`D ≥ √(2√2 − 2)` / `|Re c₀₁| ≤ √2 − 1`) without claiming necessity of `D → 1`.
   - **Minor & Suggestions:** Fixed `hRun → Q ∧ C ∧ S → False` in `MULTI-OBSERVER-NOGO.md:30`, `nonlocalTableWitness` `(b, c)` joint dependence docstring (`MultiObserverNoGo.lean#L258`) and English guide `c` wording, `M4.4` table caption (`does not entail macroscopic coherence preservation`), §4 Stage-3/4 companion single-qubit Pauli-Z disturbance wording, §2.3 `BellLocalThreeSettingModel` scope note, and §3.3 `c₀₁ = 0, D = 0` mixed-bath distinction.
   - **Paper slot shift (`45abe2d3`):** Applied Harmonizer `+1` slot shift (`paper15` -> `paper16`, Paper 16 for `CFP4`; Paper 17 / `paper17` for `CFP5`; Paper 18 / `paper18` for `CFP6`).
-- **Lean 4 full build, AST/axiom audit, 30 contracts, 21/21 tamper controls (`check_multi_observer_nogo.py`):** **PASSED** (`105` authored theorems, `59` definitions, `9` inductive/structure types; final receipt SHA-256 `6d90eb8b25b1533456832eb14919ce0653b2091526dcf865dc3eae39ca29fbe5`).
+- **Lean 4 full build, AST/axiom audit, 30 contracts, 21/21 tamper controls (`check_multi_observer_nogo.py`):** **PASSED** (`105` authored theorems, `59` definitions, `9` inductive/structure types; final receipt SHA-256 `7f6c56f4095a349a5d4667e52f044429fdb492a3ce0e579276d24a2afa659d7d`).
 - **Non-overwriting receipt check (`check_multi_observer_nogo.py --check-only --skip-tampers`):** **PASSED** (`status: passed`, `headline_contracts_verified: true`, `frozen_paths_checked_untouched: true`).
 - **Anti-drift gate suite (`tools/research/tests/test_anti_drift_gates.py`):** **PASSED** (`11/11` OK).
 - **Citations & markdown links (`verify_citations.py --strict-lines --gate` + local link check):** **PASSED** (`30/30` verified, `line_shifts: 0`, `ALL_LINKS_OK`).

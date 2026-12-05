@@ -2,6 +2,8 @@
 
 *中文版 · [English](INTERCONNECTED-BECOMING.md) · [一页纸总览](ONE-PAGE.zh.md) · [智慧总图](THE-MAP-OF-WISDOM.zh.md) · [形式化内核](KERNEL.zh.md) · [道（生生）](../../THEWAY.md) · 署名说明：[COMMONS.md](../../COMMONS.md)*
 
+*本版落后于英文版：它依 2026 年 12 月 4 日的[英文版](INTERCONNECTED-BECOMING.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
+
 > **核心问题（2026 年 12 月 3 日，[Ren 原话存档](../../sources/15-codex-theory-conversations/2026-12-03-interconnectedness-non-self-dance-and-shengsheng.md)）：**
 > *“局部读心精准度永不蕴含关爱”只揭示了解耦孤立小我模型下的半张图景。一旦看见万物处于同一因果流（缘起 / interconnectedness）、意识到“自我”边界本身只是认知模型做出的切分（无我）、理解真正的持续存在建立在环境和谐多元之上——“稳定”而又在“不断变化”，“就像跳舞一样”——这套完整图解在 Lean 4 中究竟能推出什么？站在这个前提上重新审视之前的七情六欲与心智吸引子会发现什么？而纯动力学与因果依存本身的天花板又精确地停在哪里，与“生生不息”如何严丝合缝地拼接成完整图景？*
 

@@ -4,9 +4,10 @@
     "Quot.sound",
     "propext"
   ],
+  "bridge_module": "ComplexityBarriers",
   "checker_files": {
     "HeadlineContracts.lean": "bb0a66e29f9c9311c7b85d9cf52f13e1ce348e0f0a6979fa9934ab45fb0c8be3",
-    "check_complexity_barriers.py": "145fb45e2f9c37f550a6e045210c6cc8eedaf7ebf384eecc7472f0b7502e2bba",
+    "check_complexity_barriers.py": "18e787285f519bf3661decc060b9eff5d285f85f4c0405c396d2e6d2809e66a8",
     "test_complexity_barriers_tampers.py": "c7b5a02043d827866019576a29d1c0dd2b3c5d80a0dc31b8ea56775e3c6f3ec7"
   },
   "counts": {
@@ -15,14 +16,11 @@
     "type": 29
   },
   "frozen": {
-    "diff_main_tip": [
-      "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json"
-    ],
+    "diff_main_tip": [],
     "diff_merge_base": [],
-    "head": "e60bbc6c56d173577548eab48764afad038bf585",
-    "main": "caff3cbe7acf1865c8f334e185507981b24b2492",
-    "merge_base": "e60bbc6c56d173577548eab48764afad038bf585",
+    "head": "6949e2e431d7a25e0adde65f0056cda3a36bfbac",
+    "main": "1e76271063e3e089eddf03992ad1cfedb4fd45ee",
+    "merge_base": "1e76271063e3e089eddf03992ad1cfedb4fd45ee",
     "status": []
   },
   "frozen_paths_checked_untouched": true,
@@ -15740,6 +15738,14 @@
   "package": "ComplexityBarriers",
   "python_optimize": 1,
   "row": "CB1",
+  "scope": "ComplexityBarriers (CB1, L1-L3-constructive): time hierarchy P != EXP, Baker-Gill-Solovay relativization firewall, Schaefer polymorphism dichotomy & 3-SAT <=_p 3-Coloring, Haken/Beame-Pitassi exponential Resolution PHP_n lower bound, and Projection-vs-Computation firewall. What is not proved here (Rule 2): P != NP, NP not in P/poly, or empirical correspondence outside formal premises.",
+  "source_paths": {
+    "ComplexityBarriers": "complexity-barriers/ComplexityBarriers.lean",
+    "ComplexityBarriers.PolymorphismAndReductions": "complexity-barriers/ComplexityBarriers/PolymorphismAndReductions.lean",
+    "ComplexityBarriers.ProjectionVsComputation": "complexity-barriers/ComplexityBarriers/ProjectionVsComputation.lean",
+    "ComplexityBarriers.ProofComplexityPHP": "complexity-barriers/ComplexityBarriers/ProofComplexityPHP.lean",
+    "ComplexityBarriers.TimeHierarchyAndBGS": "complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean"
+  },
   "source_sha256": {
     "ComplexityBarriers": "c0124a908a0970e6e46d92505df6329b5d9ed265b413ec42302c3e717e4e946c",
     "ComplexityBarriers.PolymorphismAndReductions": "1675d1db16935708c02eb7c666975bae0f412075f9f0a35a3bdac637d93c2619",
@@ -15782,5 +15788,6 @@
     "unused_variable_warning": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "trust_boundary": "Local repository verification harness for reviewed source. Read-only source snapshots and a temporary build directory do not provide an OS sandbox against arbitrary untrusted Lean compiler plugins."
+  "trust_boundary": "Local repository verification harness for reviewed source. Read-only source snapshots and a temporary build directory do not provide an OS sandbox against arbitrary untrusted Lean compiler plugins.",
+  "utc": "20261205T013347Z"
 }

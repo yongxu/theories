@@ -6,7 +6,7 @@
   ],
   "checker_files": {
     "HeadlineContracts.lean": "4b46c38c919c5e043dbb8941fc1354f82d74afde724ed769420979bcc3fa95fd",
-    "check_inevitable_laws.py": "3bcd93b83ac1a90f4b34f8e0d139df837bf16a490c021084e9cc65df703e2e07",
+    "check_inevitable_laws.py": "926dbd66a54fcbb0004cca1da88290fd1a601ce771da49fd8debc0197265b1a3",
     "test_inevitable_laws_tampers.py": "9311f43e508bbff31f905fe1f4a3b8ac184c371b3be60613b25b3f8dd8b706e7"
   },
   "counts": {
@@ -14,8 +14,22 @@
     "theorem": 136,
     "type": 6
   },
-  "error": "failed tamper controls: {'frozen_paper_catalog_guard': \"branch edits or dirty frozen paths: ['experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean']\", 'positive_control': \"branch edits or dirty frozen paths: ['experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean']\"}",
-  "frozen_paths_checked_untouched": false,
+  "frozen": {
+    "diff_main_tip": [],
+    "diff_merge_base": [],
+    "frozen_lean_paths": [
+      "GenerativeCore.lean"
+    ],
+    "frozen_repo_paths": [
+      "papers/CATALOG.json",
+      "papers/README.md"
+    ],
+    "head": "6949e2e431d7a25e0adde65f0056cda3a36bfbac",
+    "main": "1e76271063e3e089eddf03992ad1cfedb4fd45ee",
+    "repo_root": "/Users/ren/theories/.claude/worktrees/lr2-math-frontiers",
+    "status": []
+  },
+  "frozen_paths_checked_untouched": true,
   "headline_contract_count": 73,
   "headline_contracts_verified": true,
   "modules": {
@@ -3804,8 +3818,8 @@
   "projection_contract_count": 4,
   "python_optimize": true,
   "row": "CFP3",
-  "status": "failed",
-  "tampers_checked": false,
+  "status": "passed",
+  "tampers_checked": true,
   "tests": {
     "bundle_field_drop": "passed",
     "char_literal_positive_control": "passed",
@@ -3815,7 +3829,7 @@
     "environment_unsafe": "passed",
     "evaluative_independence": "passed",
     "forbidden_imports": "passed",
-    "frozen_paper_catalog_guard": "branch edits or dirty frozen paths: ['experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean']",
+    "frozen_paper_catalog_guard": "passed",
     "hbar_scale_entailment": "passed",
     "headline_type_drift": "passed",
     "lexical_injection": "passed",
@@ -3823,7 +3837,7 @@
     "mixed_bath_saturation": "passed",
     "null_cone_antisymmetric_wall": "passed",
     "periodic_primality_classifier": "passed",
-    "positive_control": "branch edits or dirty frozen paths: ['experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean']",
+    "positive_control": "passed",
     "rayleigh_jeans_equipartition_cap": "passed",
     "source_hygiene": "passed",
     "unreferenced_axiom_leak": "passed",
@@ -3840,9 +3854,9 @@
         "olean_sha256": "c86a3e81c06058d50e7c13f5d77fa6747cf7400fd9fc6dfbc5d0dbd45ac615f9"
       },
       "Becoming.Kernel.Modal": {
-        "lake_uint64_hash": "b2444316fdff68bf",
-        "lean_sha256": "c48ed17f787967d63d62abbcbd19e34ef337ddd0ff33ce3bab5f291e581b1211",
-        "olean_sha256": "f142d36611cff361bb45dc72914396e749939c833ecf0ddaecce865e2b04d47e"
+        "lake_uint64_hash": "35e1bdadad58fc0d",
+        "lean_sha256": "56dd9956a6e9474e0b25e81793c519284de668a2d3d8b5020813ae452080de6b",
+        "olean_sha256": "f9defd456d258a2d958f6868276a32283b7415cdd8f746d4682d9213fba056fb"
       },
       "CausalFlowPhysics.DecoherenceAndClassicality": {
         "lake_uint64_hash": "0173ef3f93c4fcc7",
@@ -3850,24 +3864,24 @@
         "olean_sha256": "fedf8d055babb1a078a93f25142906a476d946cd9b4d1555554041d8445d0fdf"
       },
       "CausalFlowPhysics.InternalEntropyProduction": {
-        "lake_uint64_hash": "1475a8c8b40207f8",
+        "lake_uint64_hash": "753ffff60e5a9042",
         "lean_sha256": "fff2b362f9ae5adf4f85ea8359399aa63cc52452754fab81e58561feb2216d68",
-        "olean_sha256": "c1a94a12f3e955a71f5231f9528028db915895561d819937574d5178684efd67"
+        "olean_sha256": "4b84d37d2d3c82194e7fcd108c5113bae83e9a3b90f80ebf3b8f1ff6b03f51c3"
       },
       "OperationalSpace.Base": {
-        "lake_uint64_hash": "974e01b7f7e8c6f6",
-        "lean_sha256": "79fe48a3555ad5cc79f085642c6159ee45c8a192735baede43ca4b21e7ea8c08",
-        "olean_sha256": "7d725aaa43bdaa291e8f604cd46e35b3882c3b6542a3f8248dee1eeadb72894c"
+        "lake_uint64_hash": "0cf38f6a5e6b1905",
+        "lean_sha256": "ea0d90bfd9ef5285226f06a4beb541ff5df345ca2456556aed016e461dbe56ed",
+        "olean_sha256": "34923a4fdb41aebd1f4bf44262ce581b9dee4c0b19909756f732053ac69ca8ec"
       },
       "OperationalSpace.Classicality": {
-        "lake_uint64_hash": "51f531cb99620896",
-        "lean_sha256": "b8b57b7441f2de0885c8c58d6b98a1f103ff5e9d982d7afd81a6c2b441f50960",
-        "olean_sha256": "6862961c22e81431967fbc795bc5ca0cf5d4fe9a6379d5cac37fd7970e2f32ab"
+        "lake_uint64_hash": "ab37938f1eb55bb6",
+        "lean_sha256": "942ad378665ca6b7762769fb0f7c9c0ec32047161147a59df33912994cfb04f1",
+        "olean_sha256": "818faba888ab6cb0d2187a95b20d76a9f6d2f6f82b29647a5badf77628068313"
       },
       "ProbabilityCore.DonskerVaradhan": {
-        "lake_uint64_hash": "57fed8d9da212fa4",
-        "lean_sha256": "02c43d718f1929c11c298588829dbc449246cbff1651a21f3df643e26dc61171",
-        "olean_sha256": "0f75a40828603111d01a64d2380d299c1fe656978664642e17c53bb5cc2f4858"
+        "lake_uint64_hash": "68d6728593b05a85",
+        "lean_sha256": "ae54c71ab3d66ff97759e53f1b53b2de735661d2d2377adbd9a57981f15c017c",
+        "olean_sha256": "f2d471b8ff40ecae10b8a795a21032f03b083ed4a323989d0c5dc627fb8fcdd8"
       },
       "ProjectionAudit.Core": {
         "lake_uint64_hash": "e3765f61abcf9d26",
@@ -3885,14 +3899,14 @@
         "olean_sha256": "00c52330f3c53e9b54c22ed9d2471dfbf379fe2a5029180aadfcbfff8e58d7ae"
       },
       "QuantumOperatorLayer.Dephasing": {
-        "lake_uint64_hash": "e6d5b8fed794bb48",
+        "lake_uint64_hash": "dbab103f1eb26996",
         "lean_sha256": "9bc816a727eeebfa94d28828347da7211db6dc30bd8518585be39cea31624b3a",
-        "olean_sha256": "2cc0d2cb17b07da4786a9555fd26db5d709ded95e586da788136122256e54eb0"
+        "olean_sha256": "c8192d3e165ee547094e0ff50dcd033b19a6d8993a0e44de7ac99ab63412a6de"
       },
       "QuantumOperatorLayer.QuantumL3": {
-        "lake_uint64_hash": "e9429cedcd08f1db",
+        "lake_uint64_hash": "bbff78adc28ea1cf",
         "lean_sha256": "8409be5d6ae4a5e59a18059141bb93b92b83ba05a0de94d03bb7dbfaf5cc6340",
-        "olean_sha256": "3b1190ccda13b0989cee8cb1f0308a51e8273e536d517870f3661f0e409516c6"
+        "olean_sha256": "57ea14d4eb02a3565159252ff539fa73eced4064f2a68153ca769e2806cb468e"
       }
     },
     "direct_upstream_targets": [

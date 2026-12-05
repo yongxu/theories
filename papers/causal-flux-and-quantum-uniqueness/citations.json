@@ -1,8 +1,8 @@
 {
   "paper": "paper17",
   "package": "QuantumUniqueness",
-  "receipt_sha256": "88d7e1d2448c0042e3f8dfe8693884b2d9195ebf4849a13cc8963bd0764edb9f",
-  "receipt_utc": "20261204T220438Z",
+  "receipt_sha256": "ebb36b910b5425e1987f6f8a7ad5cccd100e31ca8d7bd7e90dcdbe63b4711594",
+  "receipt_utc": "20261205T013756Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "zero_axiom_theorems": [
     "QuantumUniqueness.almost_quantum_static_law_cannot_separate",
@@ -466,7 +466,7 @@
         "Quot.sound",
         "propext"
       ],
-      "header_signature": "theorem ballGPT_self_dual (D : ℕ) (w : BallVec D) : (∀ v : BallVec D, (ballBaseNormSpace D).Pos v → 0 ≤ w 0 * v 0 + ∑ i : Fin D, w i.succ * v i.succ) ↔ (ballBaseNormSpace D).Pos w",
+      "header_signature": "theorem ballGPT_self_dual (D : ℕ) (w : BallVec D) : (∀ v : BallVec D, (ballBaseNormSpace D).cone v → 0 ≤ w 0 * v 0 + ∑ i : Fin D, w i.succ * v i.succ) ↔ (ballBaseNormSpace D).cone w",
       "required_claim_terms": [
         "Lorentz cone",
         "self-dual"
@@ -500,7 +500,7 @@
         "Quot.sound",
         "propext"
       ],
-      "header_signature": "theorem ballGPT_continuous_reversible_ge_two {D : ℕ} (hD : 2 ≤ D) : (∀ θ : ℝ, (ballGPT_rotChannel D (-θ)).comp (ballGPT_rotChannel D θ) = OperationalChannel.id (ballBaseNormSpace D)) ∧ (∀ θ : ℝ, (ballGPT_rotChannel D θ).comp (ballGPT_rotChannel D (-θ)) = OperationalChannel.id (ballBaseNormSpace D)) ∧ ballGPT_rotChannel D 0 = OperationalChannel.id (ballBaseNormSpace D) ∧ (∀ v : BallVec D, Continuous (fun θ : ℝ => (ballGPT_rotChannel D θ).map v)) ∧ (∃ x y : State (ballBaseNormSpace D), x.val = Fin.cons 1 (fun i => if i.val = 0 then 1 else 0) ∧ y.val = Fin.cons 1 (fun i => if i.val = 1 then 1 else 0) ∧ (ballGPT_rotChannel D (Real.pi / 2)).applyState x = y)",
+      "header_signature": "theorem ballGPT_continuous_reversible_ge_two {D : ℕ} (hD : 2 ≤ D) : (∀ θ : ℝ, (ballGPT_rotChannel D (-θ)).comp (ballGPT_rotChannel D θ) = PositiveUnitMap.id (ballBaseNormSpace D)) ∧ (∀ θ : ℝ, (ballGPT_rotChannel D θ).comp (ballGPT_rotChannel D (-θ)) = PositiveUnitMap.id (ballBaseNormSpace D)) ∧ ballGPT_rotChannel D 0 = PositiveUnitMap.id (ballBaseNormSpace D) ∧ (∀ v : BallVec D, Continuous (fun θ : ℝ => (ballGPT_rotChannel D θ).map v)) ∧ (∃ x y : State (ballBaseNormSpace D), x.val = Fin.cons 1 (fun i => if i.val = 0 then 1 else 0) ∧ y.val = Fin.cons 1 (fun i => if i.val = 1 then 1 else 0) ∧ (ballGPT_rotChannel D (Real.pi / 2)).applyState x = y)",
       "required_claim_terms": [
         "SO(2)",
         "(1, 2)"
@@ -517,7 +517,7 @@
         "Quot.sound",
         "propext"
       ],
-      "header_signature": "theorem ballGPT_one_iso_classicalBit : (bitToBallOneChannel.comp ballOneToBitChannel = OperationalChannel.id (ballBaseNormSpace 1)) ∧ (ballOneToBitChannel.comp bitToBallOneChannel = OperationalChannel.id (classicalBaseNormSpace (Fin 2))) ∧ (∀ v : BallVec 1, (classicalBaseNormSpace (Fin 2)).baseNorm (ballOneToBitChannel.map v) = (ballBaseNormSpace 1).baseNorm v) ∧ (∀ u v : BallVec 1, (classicalBaseNormSpace (Fin 2)).baseDist (ballOneToBitChannel.map u) (ballOneToBitChannel.map v) = (ballBaseNormSpace 1).baseDist u v)",
+      "header_signature": "theorem ballGPT_one_iso_classicalBit : (bitToBallOneChannel.comp ballOneToBitChannel = PositiveUnitMap.id (ballBaseNormSpace 1)) ∧ (ballOneToBitChannel.comp bitToBallOneChannel = PositiveUnitMap.id (classicalBaseNormSpace (Fin 2))) ∧ (∀ v : BallVec 1, (classicalBaseNormSpace (Fin 2)).baseSeminorm (ballOneToBitChannel.map v) = (ballBaseNormSpace 1).baseSeminorm v) ∧ (∀ u v : BallVec 1, (classicalBaseNormSpace (Fin 2)).baseDist (ballOneToBitChannel.map u) (ballOneToBitChannel.map v) = (ballBaseNormSpace 1).baseDist u v)",
       "required_claim_terms": [
         "D = 1",
         "classicalBaseNormSpace"
@@ -534,7 +534,7 @@
         "Quot.sound",
         "propext"
       ],
-      "header_signature": "theorem ballGPT_two_iso_realRebit : (realRebitToBallTwoChannel.comp ballTwoToRealRebitChannel = OperationalChannel.id (ballBaseNormSpace 2)) ∧ (ballTwoToRealRebitChannel.comp realRebitToBallTwoChannel = OperationalChannel.id (realQuantumBaseNormSpace (Fin 2))) ∧ (∀ v : BallVec 2, (realQuantumBaseNormSpace (Fin 2)).Pos (ballTwoToRealRebitChannel.map v) ↔ (ballBaseNormSpace 2).Pos v) ∧ (∀ v : BallVec 2, (realQuantumBaseNormSpace (Fin 2)).baseNorm (ballTwoToRealRebitChannel.map v) = (ballBaseNormSpace 2).baseNorm v) ∧ (∀ u v : BallVec 2, (realQuantumBaseNormSpace (Fin 2)).baseDist (ballTwoToRealRebitChannel.map u) (ballTwoToRealRebitChannel.map v) = (ballBaseNormSpace 2).baseDist u v)",
+      "header_signature": "theorem ballGPT_two_iso_realRebit : (realRebitToBallTwoChannel.comp ballTwoToRealRebitChannel = PositiveUnitMap.id (ballBaseNormSpace 2)) ∧ (ballTwoToRealRebitChannel.comp realRebitToBallTwoChannel = PositiveUnitMap.id (realQuantumBaseNormSpace (Fin 2))) ∧ (∀ v : BallVec 2, (realQuantumBaseNormSpace (Fin 2)).cone (ballTwoToRealRebitChannel.map v) ↔ (ballBaseNormSpace 2).cone v) ∧ (∀ v : BallVec 2, (realQuantumBaseNormSpace (Fin 2)).baseSeminorm (ballTwoToRealRebitChannel.map v) = (ballBaseNormSpace 2).baseSeminorm v) ∧ (∀ u v : BallVec 2, (realQuantumBaseNormSpace (Fin 2)).baseDist (ballTwoToRealRebitChannel.map u) (ballTwoToRealRebitChannel.map v) = (ballBaseNormSpace 2).baseDist u v)",
       "required_claim_terms": [
         "D = 2",
         "realQuantumBaseNormSpace"
@@ -551,7 +551,7 @@
         "Quot.sound",
         "propext"
       ],
-      "header_signature": "theorem ballGPT_three_iso_complexQubit : (qubitToBallThreeChannel.comp ballThreeToQubitChannel = OperationalChannel.id (ballBaseNormSpace 3)) ∧ (ballThreeToQubitChannel.comp qubitToBallThreeChannel = OperationalChannel.id (quantumBaseNormSpace (Fin 2))) ∧ (∀ v : BallVec 3, (quantumBaseNormSpace (Fin 2)).Pos (ballThreeToQubitChannel.map v) ↔ (ballBaseNormSpace 3).Pos v) ∧ (∀ v : BallVec 3, (quantumBaseNormSpace (Fin 2)).baseNorm (ballThreeToQubitChannel.map v) = (ballBaseNormSpace 3).baseNorm v) ∧ (∀ u v : BallVec 3, (quantumBaseNormSpace (Fin 2)).baseDist (ballThreeToQubitChannel.map u) (ballThreeToQubitChannel.map v) = (ballBaseNormSpace 3).baseDist u v)",
+      "header_signature": "theorem ballGPT_three_iso_complexQubit : (qubitToBallThreeChannel.comp ballThreeToQubitChannel = PositiveUnitMap.id (ballBaseNormSpace 3)) ∧ (ballThreeToQubitChannel.comp qubitToBallThreeChannel = PositiveUnitMap.id (quantumBaseNormSpace (Fin 2))) ∧ (∀ v : BallVec 3, (quantumBaseNormSpace (Fin 2)).cone (ballThreeToQubitChannel.map v) ↔ (ballBaseNormSpace 3).cone v) ∧ (∀ v : BallVec 3, (quantumBaseNormSpace (Fin 2)).baseSeminorm (ballThreeToQubitChannel.map v) = (ballBaseNormSpace 3).baseSeminorm v) ∧ (∀ u v : BallVec 3, (quantumBaseNormSpace (Fin 2)).baseDist (ballThreeToQubitChannel.map u) (ballThreeToQubitChannel.map v) = (ballBaseNormSpace 3).baseDist u v)",
       "required_claim_terms": [
         "D = 3",
         "quantumBaseNormSpace"

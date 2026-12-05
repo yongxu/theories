@@ -36,8 +36,7 @@
         "GenerativeCore",
         "RelationalRenewal",
         "InquirySufficiency",
-        "Becoming",
-        "BecomingAumann"
+        "Becoming"
       ],
       "mathlib": false,
       "axiom_policy": "zero-axiom",

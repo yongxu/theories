@@ -3,7 +3,7 @@
   "paper": "beyond-copenhagen-ontic-foundations",
   "row": "CFP6",
   "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/quantum-ontic-foundations-verification.json",
-  "receipt_sha256": "04edacf36ed7ffa5d117bb523a0e41e2b3e6349a123777fe3cc3ef5621bf1cd2",
+  "receipt_sha256": "79db734ebf8cac9342ee3f7e5647b7b374f0fb6d67da572b983cd443afc2a53e",
   "contracts_file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/HeadlineContracts.lean",
   "total_authored_theorems_in_package": 145,
   "headline_contract_count": 45,

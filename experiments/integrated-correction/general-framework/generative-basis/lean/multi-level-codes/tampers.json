@@ -74,7 +74,7 @@
       "name": "drop_unseen_bound_in_memorizer_blind",
       "kind": "lean_negative",
       "mode": "snippet",
-      "body": "import MultiLevelCodes.Learning\nopen MultiLevelCodes.Core MultiLevelCodes.Learning Becoming.ScaleIrreducibility\nexample : ¬ Becoming.Kernel.Modal.ExactSummary (levelLive 2) (memoCode (allWords 2 1) id []) := by\n  have h := memorizer_blind_on_unseen_combination 1 2 (allWords 2 1) id [] (by decide)\n  exact h\n"
+      "body": "import MultiLevelCodes.Learning\nopen MultiLevelCodes.Core MultiLevelCodes.Learning ScaleIrreducibility\nexample : ¬ Becoming.Kernel.Modal.ExactSummary (levelLive 2) (memoCode (allWords 2 1) id []) := by\n  have h := memorizer_blind_on_unseen_combination 1 2 (allWords 2 1) id [] (by decide)\n  exact h\n"
     },
     {
       "name": "drop_two_bias_in_probed_truthful",

@@ -366,12 +366,12 @@
         "Becoming.ExpectedFreeEnergy.sum_through",
         "Becoming.ExpectedFreeEnergy.unchosen_share_zero"
       ],
-      "sha256": "c0f9c343586af9d6b379a53eaecd870836a6aa4448894d5fc46e45666b96f54b"
+      "sha256": "74bc657dd7847ff7dbe09fc2f55435225909ac808e81b7fba8cad1ee48cdd266"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean",
       "role": "proof",
-      "sha256": "829be4a72850ec218e919547c2bec124b8d13a78b14a0c34c891a4a0903f16d5"
+      "sha256": "4298106eb6f836ff5c8ef9453b5ea2655e931373aa84943789b0d6a83c76fa89"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/check_expected_free_energy_reals.py",
@@ -426,19 +426,19 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/expected-free-energy-reals-verification.json",
       "role": "receipt",
-      "sha256": "df665370f526e04f330aa30e215295d7066b97a1829a806f3a749aa662da3ff2",
+      "sha256": "c68b6877e1b9ee12249bea94cfcc06ab4c7cae0d5637973e7fbded25238b0fe7",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "role": "receipt",
-      "sha256": "6fb4ecaba593024c36918e597e15b9130cb532d3bb5d6b8968e6bc3977bfc914",
+      "sha256": "2f598832930b254c9b3b7a89a7782aa58054b33e529781cc914eca53506a9816",
       "declarations": []
     }
   ],

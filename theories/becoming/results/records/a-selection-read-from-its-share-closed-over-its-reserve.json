@@ -528,7 +528,7 @@
         "Becoming.AlignmentSpine.ComposedSpine.master_alignment_spine_viable",
         "Becoming.AlignmentSpine.ComposedSpine.spine_obs_detects"
       ],
-      "sha256": "fb18a8575def39c3858c2b11e99c23644287276b9c33ce8ea8cf81c6a8f89c2b"
+      "sha256": "cfafe50170ca93ce7dae5058d43d73f4560ce29a8b4f40960a890615832196e5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DrawnShaping.lean",
@@ -544,7 +544,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a"
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2"
     }
   ],
   "proof_bindings": [

@@ -2,6 +2,7 @@
 """CB1: rebuild a source snapshot, audit its actual environment, then run controls."""
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import hashlib
 import json
 import os

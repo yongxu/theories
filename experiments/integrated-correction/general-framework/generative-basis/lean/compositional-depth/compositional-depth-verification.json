@@ -6,9 +6,9 @@
   ],
   "bridge_module": "CompositionalDepth",
   "checker_files": {
-    "HeadlineContracts.lean": "bac31ba37f85aa9cb188732f2c23e03160fa26cef0b531175e2d37c5bad1db23",
-    "check_compositional_depth.py": "51415dba71074651faefba52d768d6d34cef46ea9cef504440a453184d649637",
-    "test_compositional_depth_tampers.py": "579ea26fa0ffa202013394d4e2daad92f0f0b9f8fbde10e7cbd1f665ec000566"
+    "HeadlineContracts.lean": "25f23a94953fdf56a2ee9b433ce02b34eccddd4debf810565847cc4d2b5f6795",
+    "check_compositional_depth.py": "0caddf8b4522afd7e520c3a74da6f6d77e8355e66349521ae96ce614415c43f1",
+    "test_compositional_depth_tampers.py": "3991b854f22133579ecf437712f2882fc930bba92317c2d573deb6daa1e51236"
   },
   "counts": {
     "def": 188,
@@ -22,35 +22,14 @@
     }
   },
   "frozen": {
-    "diff_main_tip": [
-      "_process/FOUNDATION-FREEZE-v1.json",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json",
-      "papers/CATALOG.json"
-    ],
+    "diff_main_tip": [],
     "diff_merge_base": [],
-    "head": "f31fc9d42c3531137312df9fc088b24d63747e6d",
-    "main": "be220412a7ded15bca5c808e4a2a5e7413288f6c",
+    "head": "6949e2e431d7a25e0adde65f0056cda3a36bfbac",
+    "main": "1e76271063e3e089eddf03992ad1cfedb4fd45ee",
     "paths": [
-      "becoming/Becoming",
-      "operational-space/OperationalSpace",
-      "projection-audit/ProjectionAudit/Core.lean",
-      "umegaki-dpi/UmegakiDPI",
-      "quantum-operator-layer/QuantumOperatorLayer",
-      "quantum-multi-body/QuantumMultiBody",
-      "layer-joins/LayerJoins",
-      "free-energy/FreeEnergyReals.lean",
       "becoming/GenerativeCore.lean",
       "GenerativeCore.lean",
-      "becoming/Becoming.lean",
-      "operational-space/OperationalSpace.lean",
-      "lean-toolchain",
-      "lakefile.toml",
-      "periphery-manifest.json",
-      "lean-architecture.json",
-      ":(top)_process/FOUNDATION-FREEZE-v1.json",
-      ":(top)papers/CATALOG.json"
+      "lean-toolchain"
     ],
     "status": []
   },
@@ -444,7 +423,7 @@
           "kind": "theorem"
         }
       },
-      "sha256": "6ab857b9acb04650e451a2e3e54c9a93eca039cd01ed26328a796087feb10eb3",
+      "sha256": "691eb76b0190a52084e62de5091aae3e33f5d66f3796df7cd91690078b3941ab",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -799,7 +778,7 @@
         "Init",
         "Init",
         "CompositionalDepth.KarchmerWigderson",
-        "OperationalSpace.DonskerVaradhan",
+        "ProbabilityCore.DonskerVaradhan",
         "OperationalSpace.Base",
         "Becoming.Kernel.Enriched",
         "Mathlib.Analysis.SpecialFunctions.Log.Basic",
@@ -1041,7 +1020,7 @@
           ],
           "kind": "theorem"
         },
-        "OperationalSpace.DonskerVaradhan.dvObjective.eq_1": {
+        "ProbabilityCore.DonskerVaradhan.dvObjective.eq_1": {
           "axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -1110,7 +1089,7 @@
           "kind": "def"
         }
       },
-      "sha256": "dc8d50ec36a31e15aa9e923d57eddcf1ecd3b5b82d2b82825e9ab68d69558936",
+      "sha256": "54fee6e38f400d3a331453a10e1ec2d0f5ce6e9ae13f9a66929f19bc6fb7b88e",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -5298,7 +5277,7 @@
         "Becoming.Kernel.DissipativeOpen",
         "Becoming.Kernel.FiniteCounting",
         "OperationalSpace.Base",
-        "OperationalSpace.Models.ClassicalL2",
+        "OperationalSpace.SimplexBase",
         "Mathlib.Data.Nat.Log",
         "Mathlib.Data.List.ChainOfFn",
         "Mathlib.Data.List.FinRange",
@@ -7116,7 +7095,7 @@
           "kind": "def"
         }
       },
-      "sha256": "12a643f178b48b64f7719a10e4aea285d2f2d5d92e05aa056e7c1687d630fbb7",
+      "sha256": "6af27a90af0001d1846a85e2b6049c2c57aac114339ce5eea144fc2493cdd0b3",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -7127,6 +7106,7 @@
   "package": "CompositionalDepth",
   "python_optimize": 1,
   "row": "CB4",
+  "scope": "CompositionalDepth (CB4, L1-L3-constructive): Karchmer-Wigderson duality & non-monotone Khrapchenko bounds, theta-tilted Donsker-Varadhan combinatorial rectangles & conditional KRW slope theorems, Markov-Fischer finite-NOT seam bounds & low-negation PRF obstruction, Razborov-Rudich Natural Proofs firewall, equal-fuel bounded-description asymmetry, and Cook <= 20 n^4 Extended-Resolution PHP_n refutation. What is not proved here (Rule 2): P != NP, P not in NC^1, general KRW conjecture, or empirical correspondence.",
   "source_paths": {
     "CompositionalDepth": "compositional-depth/CompositionalDepth.lean",
     "CompositionalDepth.KRWPotentialAndTilting": "compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean",
@@ -7135,11 +7115,11 @@
     "CompositionalDepth.NegationSeamsAndPhaseTransition": "compositional-depth/CompositionalDepth/NegationSeamsAndPhaseTransition.lean"
   },
   "source_sha256": {
-    "CompositionalDepth": "6ab857b9acb04650e451a2e3e54c9a93eca039cd01ed26328a796087feb10eb3",
-    "CompositionalDepth.KRWPotentialAndTilting": "dc8d50ec36a31e15aa9e923d57eddcf1ecd3b5b82d2b82825e9ab68d69558936",
+    "CompositionalDepth": "691eb76b0190a52084e62de5091aae3e33f5d66f3796df7cd91690078b3941ab",
+    "CompositionalDepth.KRWPotentialAndTilting": "54fee6e38f400d3a331453a10e1ec2d0f5ce6e9ae13f9a66929f19bc6fb7b88e",
     "CompositionalDepth.KarchmerWigderson": "ab850e77e89471c359a210354a720ce88d9e3718f7f897ef3b4521e7235cd374",
     "CompositionalDepth.NaturalProofsAndMetaFirewall": "01448cb2501db39c5680425578877afd2de8c216743359d834284c35b3b262aa",
-    "CompositionalDepth.NegationSeamsAndPhaseTransition": "12a643f178b48b64f7719a10e4aea285d2f2d5d92e05aa056e7c1687d630fbb7"
+    "CompositionalDepth.NegationSeamsAndPhaseTransition": "6af27a90af0001d1846a85e2b6049c2c57aac114339ce5eea144fc2493cdd0b3"
   },
   "status": "passed",
   "tampers_checked": true,
@@ -7168,5 +7148,5 @@
     "unused_variable_warning": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261203T203648.358031Z"
+  "utc": "20261205T011038.984033Z"
 }

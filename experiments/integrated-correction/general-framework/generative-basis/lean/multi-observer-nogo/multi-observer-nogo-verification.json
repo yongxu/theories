@@ -7,7 +7,7 @@
   "bridge_module": "MultiObserverNoGo",
   "checker_files": {
     "HeadlineContracts.lean": "179a0fa5cdb8756256ada8ac0190a91e9bde946fe01e99f764544a91e19063ed",
-    "check_multi_observer_nogo.py": "f2154f6577d4e98e4519fea48b4267e0bb2c2c1147188b38d319c71c80e8685a",
+    "check_multi_observer_nogo.py": "48557b6a4846f05601394b0376d575062dee2b8648b61f23707e846025317cbe",
     "test_multi_observer_nogo_tampers.py": "c9633be5ac804721aa91f4d47efc5f25fd4642a9c2535de203c235c558ef22c7"
   },
   "counts": {
@@ -18,8 +18,8 @@
   "frozen": {
     "diff_main_tip": [],
     "diff_merge_base": [],
-    "head": "94dda5d52a75394811ed62954fd607c62aedfa8a",
-    "main": "46823838804a8d67fc2bdacbbc2e76c6f35635b0",
+    "head": "6949e2e431d7a25e0adde65f0056cda3a36bfbac",
+    "main": "1e76271063e3e089eddf03992ad1cfedb4fd45ee",
     "status": []
   },
   "frozen_paths_checked_untouched": true,
@@ -935,7 +935,7 @@
       "header_imports": [
         "Init",
         "Init",
-        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer.QuantumL3",
         "CausalFlowPhysics.DecoherenceAndClassicality",
         "CausalSpaceProjection.SpaceHierarchy",
         "CausalSpaceProjection.ProjectionTaxonomy",
@@ -1689,7 +1689,7 @@
           "kind": "def"
         }
       },
-      "sha256": "3da6d19f9dbe1168a7faf7b35552f2a038a7381d930e2ae9e8950f0e7db8ae6c",
+      "sha256": "bbd5ae6d64f13d5664c1e1e24928ea0e0a49afb57fa4cfc2f2aae01c107137a0",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -3659,7 +3659,7 @@
         "Init",
         "Init",
         "MultiObserverNoGo.LocalFriendliness",
-        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer.QuantumL3",
         "CausalFlowPhysics.DecoherenceAndClassicality",
         "CausalFlowPhysics.InternalEntropyProduction",
         "InevitableLaws.WaveParticleComplementarity"
@@ -4068,7 +4068,7 @@
           "kind": "def"
         }
       },
-      "sha256": "ec83ce4997de76f87fb2b224261a826c2fd5d87e380f97d9bdab3ce6c9ae6474",
+      "sha256": "210a9a9e20b279525a59e953092cf96bee094d8a3094dcb418a97ae7f8a518d2",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -4088,9 +4088,9 @@
   },
   "source_sha256": {
     "MultiObserverNoGo": "816934ad548ff19ca863dc12f3bbdcc21648927dcc265120880de6792f0116f7",
-    "MultiObserverNoGo.FrauchigerRenner": "3da6d19f9dbe1168a7faf7b35552f2a038a7381d930e2ae9e8950f0e7db8ae6c",
+    "MultiObserverNoGo.FrauchigerRenner": "bbd5ae6d64f13d5664c1e1e24928ea0e0a49afb57fa4cfc2f2aae01c107137a0",
     "MultiObserverNoGo.LocalFriendliness": "83266ec0b8a6b2b3b6f4834b56a24910e639d57949588fdb6b84da96a9363129",
-    "MultiObserverNoGo.WignerDecoherencePhase": "ec83ce4997de76f87fb2b224261a826c2fd5d87e380f97d9bdab3ce6c9ae6474"
+    "MultiObserverNoGo.WignerDecoherencePhase": "210a9a9e20b279525a59e953092cf96bee094d8a3094dcb418a97ae7f8a518d2"
   },
   "status": "passed",
   "tampers_checked": true,
@@ -4118,5 +4118,5 @@
     "unused_variable_warning": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261204T153445Z"
+  "utc": "20261205T001049Z"
 }

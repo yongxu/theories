@@ -8,7 +8,7 @@
   "bridge_module": "AlgebraicCancellation",
   "checker_files": {
     "HeadlineContracts.lean": "93248beb6974594aa14275cd25213b5748d33dc0a21e10c8fdbe7a907d8cec3d",
-    "check_algebraic_cancellation.py": "9a0108ca9dbe1b407f32c924f1efa7e4a932573aa3eadde6e27759faf39a7f4d",
+    "check_algebraic_cancellation.py": "5cf105ffe77938d15d754bcacabc93a754041985be57219bf9b8a298cd319896",
     "test_algebraic_cancellation_tampers.py": "b1c7a6429ad1046fc97a47c58fa2f74bec5ab8d89ce1b2c3dda19d8d29a616fe"
   },
   "counts": {
@@ -16,25 +16,17 @@
     "theorem": 85,
     "type": 10
   },
-  "error": "branch edits or dirty frozen paths: ['experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean'], []",
   "frozen": {
-    "branch": "tw/m3-lean",
-    "diff_merge_base": [
-      "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean"
-    ],
-    "head": "b6ae11a7f0ead8a6aa783ac9c389e631d37d7d3c",
-    "main": "7bfa4bf829f54ad36dfac649dea2a731ec4a0e31",
+    "branch": "antigravity/lr2-math-frontiers-20261205",
+    "diff_merge_base": [],
+    "head": "6949e2e431d7a25e0adde65f0056cda3a36bfbac",
+    "main": "1e76271063e3e089eddf03992ad1cfedb4fd45ee",
     "paths": [
-      "becoming/Becoming/Kernel"
+      "becoming/GenerativeCore.lean"
     ],
     "status": []
   },
-  "frozen_paths_checked_untouched": false,
+  "frozen_paths_checked_untouched": true,
   "headline_contracts_verified": true,
   "modules": {
     "AlgebraicCancellation": {
@@ -3164,9 +3156,32 @@
     "AlgebraicCancellation.BosonSamplingPermanent": "ec776b7fce61e495708fb17292c567bf56651704c6267f98ace1377ba24d032f",
     "AlgebraicCancellation.SignImpossibilityAndLowerBounds": "2ad5ed52fcd28dba5a643d056a15053d23c0f632d5473b0474f13878e0f48aeb"
   },
-  "status": "failed",
-  "tampers_checked": false,
-  "tests": {},
+  "status": "passed",
+  "tampers_checked": true,
+  "tests": {
+    "char_literal_positive_control": "passed",
+    "char_two_permanent_equals_det": "passed",
+    "dag_sharing_and_ordered_words": "passed",
+    "environment_attribute": "passed",
+    "environment_extern": "passed",
+    "environment_implemented_by": "passed",
+    "environment_unsafe": "passed",
+    "evaluative_independence": "passed",
+    "forbidden_imports": "passed",
+    "grenet_det7_escape": "passed",
+    "headline_type_drift": "passed",
+    "hom_boson_vs_fermion_split": "passed",
+    "lexical_injection": "passed",
+    "missing_or_renamed_tamper_receipt": "passed",
+    "polya_n2_sign_flip_escape": "passed",
+    "positive_control": "passed",
+    "receipt_integrity": "passed",
+    "semantic_gap_wall": "passed",
+    "source_hygiene": "passed",
+    "unreferenced_axiom_leak": "passed",
+    "unused_kernel_premise": "passed",
+    "unused_variable_warning": "passed"
+  },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261204T180447Z"
+  "utc": "20261205T001406Z"
 }

@@ -86,7 +86,7 @@ MANDATORY_TAMPERS = frozenset('''
     missing_or_renamed_tamper_receipt positive_control
 '''.split())
 FROZEN_LEAN = (
-    'becoming/GenerativeCore.lean',
+    'GenerativeCore.lean',
 )
 FROZEN_REPO = (
     'papers/CATALOG.json',

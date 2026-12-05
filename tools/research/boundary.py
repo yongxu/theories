@@ -341,7 +341,11 @@ class Terms:
         self._aux, self.outside = {}, {}
         self.D = {n: [b for b in list(x['t']) + list(x['v']) if b in C] for n, x in C.items()}
         self.anchors = {a for a in balance_anchors if a in C and '«' not in a}
-        located = {n for n, x in C.items() if x['m'] == 'Becoming.Prelude' or x['m'].startswith('Becoming.Grammar')}
+        root_foundations = {
+            'GenerativeCore', 'Becoming.Prelude', 'Becoming.CoreHelpers',
+            'Becoming.Kernel.FiniteCounting', 'Becoming.Kernel.Modal',
+        }
+        located = {n for n, x in C.items() if x['m'] in root_foundations or x['m'].startswith('Becoming.Grammar')}
         users = collections.defaultdict(set)
         for n, bs in self.D.items():
             for b in bs:

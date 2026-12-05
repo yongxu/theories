@@ -125,13 +125,13 @@ python3 -B -O experiments/computational-arrow-lab/run_lab.py
 python3 -B -O experiments/computational-arrow-lab/posthoc_diagnostics.py
 ```
 
-[board]: ../../sources/15-codex-theory-conversations/2026-12-03-computational-arrow-np-hardness-postulate.md
-[package]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/README.md
-[receipt]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/computational-arrow-verification.json
-[protocol]: ../../experiments/computational-arrow-lab/PROTOCOL.md
-[freeze]: ../../experiments/computational-arrow-lab/FREEZE-SPEC.json
-[results]: ../../experiments/computational-arrow-lab/RESULTS.md
-[raw]: ../../experiments/computational-arrow-lab/results.json
-[audit]: ../../experiments/computational-arrow-lab/daoli_audit.json
-[post]: ../../experiments/computational-arrow-lab/POSTHOC-DIAGNOSTICS.md
-[postjson]: ../../experiments/computational-arrow-lab/posthoc_diagnostics.json
+[board]: ../../../sources/15-codex-theory-conversations/2026-12-03-computational-arrow-np-hardness-postulate.md
+[package]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/README.md
+[receipt]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/computational-arrow-verification.json
+[protocol]: ../../../experiments/computational-arrow-lab/PROTOCOL.md
+[freeze]: ../../../experiments/computational-arrow-lab/FREEZE-SPEC.json
+[results]: ../../../experiments/computational-arrow-lab/RESULTS.md
+[raw]: ../../../experiments/computational-arrow-lab/results.json
+[audit]: ../../../experiments/computational-arrow-lab/daoli_audit.json
+[post]: ../../../experiments/computational-arrow-lab/POSTHOC-DIAGNOSTICS.md
+[postjson]: ../../../experiments/computational-arrow-lab/posthoc_diagnostics.json

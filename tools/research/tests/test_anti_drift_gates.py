@@ -345,7 +345,6 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "DaoliUCIC",
     "EvolutionaryWay",
     "FiniteProbKrylov",
-    "GenerativeViability",
     "ImmanentChain",
     "InevitableLaws",
     "InterconnectedBecoming",
@@ -369,11 +368,7 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "LayerJoins.SharpCompatibility",
     "LayerJoins.SureSafety",
     "MovingFeatureCone",
-    "OpenConcern",
-    "OpenOntology",
     "ProbabilisticLearning.UpdatesKeepFree",
-    "ResourceSpectrum",
-    "ScaleIrreducibility",
     "SocietalAllostasis",
 })
 

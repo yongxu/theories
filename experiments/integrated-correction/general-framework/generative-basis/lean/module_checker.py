@@ -1219,7 +1219,10 @@ def audit_package_environment(
     if expected_imports is not None:
         env_imports = [m.group(1).strip() for m in re.finditer(r"^ENV_IMPORT\t([^\t\n]+)$", env_output, re.M)]
         actual_local = {m for m in env_imports if m.split(".")[0] not in EXTERNAL}
-        require(actual_local == set(expected_imports), ("Kernel .olean import set disagrees with source imports", target, sorted(actual_local), sorted(expected_imports)))
+        expected_local = {m for m in expected_imports if m.split(".")[0] not in EXTERNAL}
+        expected_ext = {m for m in expected_imports if m.split(".")[0] in EXTERNAL}
+        require(actual_local == expected_local, ("Kernel .olean import set disagrees with source imports", target, sorted(actual_local), sorted(expected_local)))
+        require(expected_ext <= set(env_imports), ("Kernel .olean missing external source imports", target, sorted(expected_ext - set(env_imports))))
 
     struct_fields: dict[str, set[str]] = {}
     for sm in re.finditer(r"^ENV_STRUCT\t([^\t\n]+)\t\[([^\]]*)\]$", env_output, re.M):
@@ -1389,6 +1392,11 @@ def _apply_source_mutation(orig_text: str, mutation: dict[str, Any]) -> str:
         res, count = re.subn(pat, repl, orig_text, count=int(mutation.get("count", 1)))
         require(count > 0, ("Mutation regex pattern did not match", pat))
         return res
+    if op == "sequence":
+        cur = orig_text
+        for step in mutation["steps"]:
+            cur = _apply_source_mutation(cur, step)
+        return cur
     raise ValueError(f"Unknown source mutation op: {op!r}")
 
 

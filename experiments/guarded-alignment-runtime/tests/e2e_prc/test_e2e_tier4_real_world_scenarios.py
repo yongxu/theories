@@ -490,9 +490,10 @@ end
         self._require_lean_libs(("CompilerTarget.Periphery",), "M3")
         periph_probe = """
 import CompilerTarget.Periphery
+import FreeEnergyReals
 
-example := @OperationalSpace.DonskerVaradhan.dv_gap_eq_kl
-example := @OperationalSpace.DonskerVaradhan.dv_at_one_recovers_freeEnergy
+example := @ProbabilityCore.DonskerVaradhan.dv_gap_eq_kl
+example := @Becoming.FreeEnergy.dv_at_one_recovers_freeEnergy
 """
         proc_p = compile_lean_snippet(self.root, periph_probe, module_name="T4S04DVPeriph")
         self.assertEqual(proc_p.returncode, 0, msg=proc_p.stdout + proc_p.stderr)

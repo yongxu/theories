@@ -72,11 +72,6 @@ roots = [
 ]
 
 [[lean_lib]]
-name = "BecomingAumann"
-srcDir = "becoming"
-roots = ["Becoming.Spine.AumannMutualKnowledge"]
-
-[[lean_lib]]
 name = "Becoming"
 srcDir = "becoming"
 roots = ["Becoming"]

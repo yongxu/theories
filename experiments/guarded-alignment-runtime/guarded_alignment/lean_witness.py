@@ -665,8 +665,8 @@ def _component(data, j, lean_scale="natOrderedScale"):
   step := step{j}
   out := out{j}
   storage := storage{j}
-  draw := draw{j}
-  supply := supply{j}
+  inRate := draw{j}
+  outRate := supply{j}
   dissipative := by
     {check}""")
     return n, u, src

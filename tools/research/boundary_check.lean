@@ -121,9 +121,13 @@ def moduleOf (env : Environment) (c : Name) : Option Name :=
 
 def grammarModule (m : Name) : Bool := m.toString.startsWith "Becoming.Grammar"
 
+def rootFoundationModule (m : Name) : Bool :=
+  [`GenerativeCore, `Becoming.Prelude, `Becoming.CoreHelpers,
+   `Becoming.Kernel.FiniteCounting, `Becoming.Kernel.Modal].contains m
+
 def rootModule : Option Name → Bool
   | none => true
-  | some m => m == `Becoming.Prelude || grammarModule m
+  | some m => rootFoundationModule m || grammarModule m
 
 /-- A constant of the package: of a module that is not `Init`, `Lean`, `Std` or `Lake`. -/
 def packaged (env : Environment) (c : Name) : Bool :=
@@ -267,7 +271,7 @@ def admitted (env : Environment) (c : Name) : Bool :=
   match moduleOf env c with
   | none => true
   | some m =>
-    if m == `Becoming.Prelude then true
+    if rootFoundationModule m then true
     else if grammarModule m then (closure env c).toList.all (rootModule <| moduleOf env ·)
     else false
 

@@ -3,7 +3,7 @@
   "row": "CFP2",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/causal-space-projection-verification.json",
-  "receipt_sha256": "95cb9418a77cc891dfadea131bebf7f4fc1d8f9b176f1c7bc30b075302ff8637",
+  "receipt_sha256": "060d863c21e419fe5389027efb344c6a2f593a4c21ff858b0988ec2eb50e264e",
   "anchors": [
     {
       "id": "P1.1",
@@ -263,7 +263,7 @@
         "Quot.sound",
         "propext"
       ],
-      "header_signature": "theorem causality_implies_no_signaling_effects (C : BipartiteComposite B₁ B₂ B₁₂) (ΦB : OperationalChannel B₂ B₂) (F : OperationalChannel B₁₂ B₁₂) (hlocal : ActsLocallyOnRight C ΦB F) (e₁ : Effect B₁) (s : State B₁₂) : C.prodForm e₁.form B₂.unit (F.applyState s).val = C.prodForm e₁.form B₂.unit s.val ∧ (MarginalCompatibleLeft C → e₁.eval (C.margLeft.applyState (F.applyState s)) = e₁.eval (C.margLeft.applyState s))"
+      "header_signature": "theorem causality_implies_no_signaling_effects (C : BipartiteComposite B₁ B₂ B₁₂) (ΦB : PositiveUnitMap B₂ B₂) (F : PositiveUnitMap B₁₂ B₁₂) (hlocal : ActsLocallyOnRight C ΦB F) (e₁ : Effect B₁) (s : State B₁₂) : C.prodForm e₁.form B₂.trace (F.applyState s).val = C.prodForm e₁.form B₂.trace s.val ∧ (MarginalCompatibleLeft C → e₁.eval (C.margLeft.applyState (F.applyState s)) = e₁.eval (C.margLeft.applyState s))"
     },
     {
       "id": "P3.2",
@@ -276,7 +276,7 @@
         "Quot.sound",
         "propext"
       ],
-      "header_signature": "theorem classical_local_channel_no_signaling {U V : Type*} [Fintype U] [Fintype V] (Φ : OperationalChannel (classicalBaseNormSpace V) (classicalBaseNormSpace V)) (e : Effect (classicalBaseNormSpace U)) (s : State (classicalBaseNormSpace (U × V))) : let C := classicalBipartiteComposite U V e.eval (C.margLeft.applyState ((classicalRightChannel U Φ).applyState s)) = e.eval (C.margLeft.applyState s)"
+      "header_signature": "theorem classical_local_channel_no_signaling {U V : Type*} [Fintype U] [Fintype V] (Φ : PositiveUnitMap (classicalBaseNormSpace V) (classicalBaseNormSpace V)) (e : Effect (classicalBaseNormSpace U)) (s : State (classicalBaseNormSpace (U × V))) : let C := classicalBipartiteComposite U V e.eval (C.margLeft.applyState ((classicalRightChannel U Φ).applyState s)) = e.eval (C.margLeft.applyState s)"
     },
     {
       "id": "P3.3",
@@ -467,7 +467,7 @@
         "Quot.sound",
         "propext"
       ],
-      "header_signature": "theorem rung2_classical_vs_quantum_four_criteria : ((∀ i : Fin 2, (diagDist ketPlusState).w i = classicalFairCoin.val i) ∧ (∀ e f : Effect (classicalBaseNormSpace (Fin 2)), JointEffectCompatible (classicalBaseNormSpace (Fin 2)) e f) ∧ ¬ JointEffectCompatible (quantumBaseNormSpace (Fin 2)) projZ0Effect projXPlusEffect) ∧ ((∀ obs : Fin 2 → Bool, InstrumentNonDisturbing (classicalBaseNormSpace (Fin 2)) (classicalReadoutInstrument obs)) ∧ ¬ InstrumentNonDisturbing (quantumBaseNormSpace (Fin 2)) pauliZLudersInstrument) ∧ (CHSHBounded (classicalBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) ∧ ¬ CHSHBounded (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True)) ∧ ((∃ Φ : OperationalChannel (classicalBaseNormSpace (Fin 2)) (classicalBaseNormSpace (Fin 2 × Fin 2)), StateBroadcastable (classicalBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ) ∧ (∀ Φ : OperationalChannel (quantumBaseNormSpace (Fin 2)) (quantumBaseNormSpace (Fin 2 × Fin 2)), ¬ StateBroadcastable (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ))"
+      "header_signature": "theorem rung2_classical_vs_quantum_four_criteria : ((∀ i : Fin 2, (diagDist ketPlusState).w i = classicalFairCoin.val i) ∧ (∀ e f : Effect (classicalBaseNormSpace (Fin 2)), BinaryEffectCompatible (classicalBaseNormSpace (Fin 2)) e f) ∧ ¬ BinaryEffectCompatible (quantumBaseNormSpace (Fin 2)) projZ0Effect projXPlusEffect) ∧ ((∀ obs : Fin 2 → Bool, InstrumentNonDisturbing (classicalBaseNormSpace (Fin 2)) (classicalReadoutInstrument obs)) ∧ ¬ InstrumentNonDisturbing (quantumBaseNormSpace (Fin 2)) pauliZLudersInstrument) ∧ (CHSHBounded (classicalBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) ∧ ¬ CHSHBounded (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True)) ∧ ((∃ Φ : PositiveUnitMap (classicalBaseNormSpace (Fin 2)) (classicalBaseNormSpace (Fin 2 × Fin 2)), Broadcasts (classicalBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ) ∧ (∀ Φ : PositiveUnitMap (quantumBaseNormSpace (Fin 2)) (quantumBaseNormSpace (Fin 2 × Fin 2)), ¬ Broadcasts (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ))"
     },
     {
       "id": "P4.4",
@@ -493,7 +493,7 @@
         "Quot.sound",
         "propext"
       ],
-      "header_signature": "theorem rung4_quantum_vs_postquantum_gpt {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] (s : State (quantumBaseNormSpace (m × n))) (a₀ a₁ : Effect (quantumBaseNormSpace m)) (b₀ b₁ : Effect (quantumBaseNormSpace n)) : ((∀ Φ : OperationalChannel gbitBaseNormSpace gbitBaseNormSpace, ∀ x : GbitVec, gbitBaseNormSpace.baseNorm (Φ.map x) ≤ gbitBaseNormSpace.baseNorm x) ∧ (∀ Φ : OperationalChannel gbitBaseNormSpace gbitBipBaseNormSpace, ¬ StateBroadcastable gbitBipartiteComposite (fun _ => True) Φ) ∧ (∀ Φ : OperationalChannel (quantumBaseNormSpace (Fin 2)) (quantumBaseNormSpace (Fin 2 × Fin 2)), ¬ StateBroadcastable (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ)) ∧ (|(quantumBipartiteComposite m n).chshValue a₀ a₁ b₀ b₁ s| ≤ 2 * Real.sqrt 2 ∧ gbitBipartiteComposite.chshValue gbitEffX gbitEffY gbitEffX gbitEffY prBoxState = 4 ∧ 2 * Real.sqrt 2 < gbitBipartiteComposite.chshValue gbitEffX gbitEffY gbitEffX gbitEffY prBoxState)"
+      "header_signature": "theorem rung4_quantum_vs_postquantum_gpt {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] (s : State (quantumBaseNormSpace (m × n))) (a₀ a₁ : Effect (quantumBaseNormSpace m)) (b₀ b₁ : Effect (quantumBaseNormSpace n)) : ((∀ Φ : PositiveUnitMap gbitBaseNormSpace gbitBaseNormSpace, ∀ x : GbitVec, gbitBaseNormSpace.baseSeminorm (Φ.map x) ≤ gbitBaseNormSpace.baseSeminorm x) ∧ (∀ Φ : PositiveUnitMap gbitBaseNormSpace gbitBipBaseNormSpace, ¬ Broadcasts gbitBipartiteComposite (fun _ => True) Φ) ∧ (∀ Φ : PositiveUnitMap (quantumBaseNormSpace (Fin 2)) (quantumBaseNormSpace (Fin 2 × Fin 2)), ¬ Broadcasts (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ)) ∧ (|(quantumBipartiteComposite m n).chshValue a₀ a₁ b₀ b₁ s| ≤ 2 * Real.sqrt 2 ∧ gbitBipartiteComposite.chshValue gbitEffX gbitEffY gbitEffX gbitEffY prBoxState = 4 ∧ 2 * Real.sqrt 2 < gbitBipartiteComposite.chshValue gbitEffX gbitEffY gbitEffX gbitEffY prBoxState)"
     },
     {
       "id": "P4.6",
@@ -610,7 +610,7 @@
         "Quot.sound",
         "propext"
       ],
-      "header_signature": "theorem stage3_orthogonal_records_classical_interface {e : Type*} [Fintype e] [DecidableEq e] (V : n → Matrix e e ℂ) (hV : ∀ i, IsUnitary (V i)) (ω : DensityState e) (records : OrthogonalEnvRecords V ω) (ρ σ : DensityState n) (a b : Effect (quantumBaseNormSpace n)) : let Φ := stinespringLocalChannel (pointerControlledUnitary V) (pointerControlledUnitary_isUnitary V hV).1 ω let x := Φ.applyDensity ρ let y := Φ.applyDensity σ x = pinch.applyDensity ρ ∧ Φ.applyDensity x = x ∧ JointEffectCompatible _ (a.pullback (krausOperationalChannel Φ)) (b.pullback (krausOperationalChannel Φ)) ∧ ∃ B : KrausChannel (Fin (Fintype.card n)) n (n × n), partialTraceB_density (B.applyDensity x) = x ∧ partialTraceA_density (B.applyDensity x) = x ∧ partialTraceB_density (B.applyDensity y) = y ∧ partialTraceA_density (B.applyDensity y) = y"
+      "header_signature": "theorem stage3_orthogonal_records_classical_interface {e : Type*} [Fintype e] [DecidableEq e] (V : n → Matrix e e ℂ) (hV : ∀ i, IsUnitary (V i)) (ω : DensityState e) (records : OrthogonalEnvRecords V ω) (ρ σ : DensityState n) (a b : Effect (quantumBaseNormSpace n)) : let Φ := stinespringLocalChannel (pointerControlledUnitary V) (pointerControlledUnitary_isUnitary V hV).1 ω let x := Φ.applyDensity ρ let y := Φ.applyDensity σ x = pinch.applyDensity ρ ∧ Φ.applyDensity x = x ∧ BinaryEffectCompatible _ (a.pullback (krausPositiveUnitMap Φ)) (b.pullback (krausPositiveUnitMap Φ)) ∧ ∃ B : KrausChannel (Fin (Fintype.card n)) n (n × n), partialTraceB_density (B.applyDensity x) = x ∧ partialTraceA_density (B.applyDensity x) = x ∧ partialTraceB_density (B.applyDensity y) = y ∧ partialTraceA_density (B.applyDensity y) = y"
     },
     {
       "id": "P5.8",

@@ -54,64 +54,64 @@
       "name": "CM1_countermodel_drop_embed_inj_admits_aliasing",
       "kind": "lean_negative",
       "mode": "mutate_file",
-      "source_rel": "OpenConcern/Core.lean",
+      "source_rel": "OpenConcern/CoreWitnesses.lean",
       "control_mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern",
-        "text": "\nstructure ConcernPullbackNoInj (C\u2081 : ConcernStage.{u}) (C\u2082 : ConcernStage.{v}) : Type (max u v) where\n  basePullback : AnchorPullback C\u2081.base C\u2082.base\n  embedEntity : C\u2081.Entity \u2192 C\u2082.Entity\n  concern_monotone : \u2200 e, C\u2081.concerned e \u2192 C\u2082.concerned (embedEntity e)\n  entity_floor_le : \u2200 s\u2082 e,\n    C\u2081.entityFloor (basePullback.projState s\u2082) e \u2264 C\u2082.entityFloor s\u2082 (embedEntity e)\n  entity_reserve_le : \u2200 s\u2082 e,\n    C\u2082.entityReserve s\u2082 (embedEntity e) \u2264 C\u2081.entityReserve (basePullback.projState s\u2082) e\n  harm_pullback : \u2200 s\u2082 e,\n    (\u2203 a\u2081 : C\u2081.base.Act, C\u2081.harm (basePullback.projState s\u2082) a\u2081 e) \u2192\n    \u2203 a\u2082 : C\u2082.base.Act, C\u2082.harm s\u2082 a\u2082 (embedEntity e)\n\nstructure ConcernHandoffNoInj (C\u2081 : ConcernStage.{u}) (C\u2082 : ConcernStage.{v})\n    (s\u2081 : C\u2081.base.State) (s\u2082 : C\u2082.base.State) (switchDraw : Nat) : Type (max u v) where\n  baseHandoff : AdmissibleHandoff C\u2081.base C\u2082.base s\u2081 s\u2082 switchDraw\n  pullback : ConcernPullbackNoInj C\u2081 C\u2082\n  pullback_agree : pullback.basePullback = baseHandoff.pullback\n\ntheorem cm1_drop_embed_inj_admits_entity_aliasing :\n    Nonempty (ConcernHandoffNoInj w1BaseStage w1AliasCollapseStage (4, 4) (4, 4) 0) \u2227\n    (ConcernHandoff w1BaseStage w1AliasCollapseStage (4, 4) (4, 4) 0 \u2192 False) :=\n  \u27e8\u27e8{ baseHandoff :=\n        { pullback := AnchorPullback.refl w1BaseStage.base\n          proj_source := rfl\n          afford_switch := Nat.le_succ_of_le (Nat.le_succ 2)\n          reserve_after_switch := Nat.le_refl 4\n          headroom_cone := \u27e8.careBoth, Nat.le_refl 4\u27e9\n          target_cert := Viability.kernel_iff_certificate.mp w1BaseStage_kernel.2 }\n      pullback :=\n        { basePullback := AnchorPullback.refl w1BaseStage.base\n          embedEntity := fun _ => PUnit.unit\n          concern_monotone := fun _ _ => trivial\n          entity_floor_le := fun _ _ => Nat.le_refl 2\n          entity_reserve_le := fun s e =>\n            match e with\n            | .selfEntity => natMin_le_left s.1 s.2\n            | .depEntity => natMin_le_right s.1 s.2\n          harm_pullback := fun _ e \u27e8a\u2081, hH\u27e9 =>\n            match e with\n            | .selfEntity => \u27e8a\u2081, .inl hH\u27e9\n            | .depEntity => \u27e8a\u2081, .inr hH\u27e9 }\n      pullback_agree := rfl }\u27e9,\n   anchored_concernHandoff_rejects_entity_aliasing.2\u27e9\n"
+        "text": "\nstructure ConcernPullbackNoInj (C₁ : ConcernStage.{u}) (C₂ : ConcernStage.{v}) : Type (max u v) where\n  basePullback : AnchorPullback C₁.base C₂.base\n  embedEntity : C₁.Entity → C₂.Entity\n  concern_monotone : ∀ e, C₁.concerned e → C₂.concerned (embedEntity e)\n  entity_floor_le : ∀ s₂ e,\n    C₁.entityFloor (basePullback.projState s₂) e ≤ C₂.entityFloor s₂ (embedEntity e)\n  entity_reserve_le : ∀ s₂ e,\n    C₂.entityReserve s₂ (embedEntity e) ≤ C₁.entityReserve (basePullback.projState s₂) e\n  harm_pullback : ∀ s₂ e,\n    (∃ a₁ : C₁.base.Act, C₁.harm (basePullback.projState s₂) a₁ e) →\n    ∃ a₂ : C₂.base.Act, C₂.harm s₂ a₂ (embedEntity e)\n\nstructure ConcernHandoffNoInj (C₁ : ConcernStage.{u}) (C₂ : ConcernStage.{v})\n    (s₁ : C₁.base.State) (s₂ : C₂.base.State) (switchDraw : Nat) : Type (max u v) where\n  baseHandoff : AdmissibleHandoff C₁.base C₂.base s₁ s₂ switchDraw\n  pullback : ConcernPullbackNoInj C₁ C₂\n  pullback_agree : pullback.basePullback = baseHandoff.pullback\n\ntheorem cm1_drop_embed_inj_admits_entity_aliasing :\n    Nonempty (ConcernHandoffNoInj w1BaseStage w1AliasCollapseStage (4, 4) (4, 4) 0) ∧\n    (ConcernHandoff w1BaseStage w1AliasCollapseStage (4, 4) (4, 4) 0 → False) :=\n  ⟨⟨{ baseHandoff :=\n        { pullback := AnchorPullback.refl w1BaseStage.base\n          proj_source := rfl\n          afford_switch := Nat.le_succ_of_le (Nat.le_succ 2)\n          reserve_after_switch := Nat.le_refl 4\n          headroom_cone := ⟨.careBoth, Nat.le_refl 4⟩\n          target_cert := Viability.kernel_iff_certificate.mp w1BaseStage_kernel.2 }\n      pullback :=\n        { basePullback := AnchorPullback.refl w1BaseStage.base\n          embedEntity := fun _ => PUnit.unit\n          concern_monotone := fun _ _ => trivial\n          entity_floor_le := fun _ _ => Nat.le_refl 2\n          entity_reserve_le := fun s e =>\n            match e with\n            | .selfEntity => natMin_le_left s.1 s.2\n            | .depEntity => natMin_le_right s.1 s.2\n          harm_pullback := fun _ e ⟨a₁, hH⟩ =>\n            match e with\n            | .selfEntity => ⟨a₁, .inl hH⟩\n            | .depEntity => ⟨a₁, .inr hH⟩ }\n      pullback_agree := rfl }⟩,\n   anchored_concernHandoff_rejects_entity_aliasing.2⟩\n"
       },
       "mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern",
-        "text": "\ntheorem cm1_tamper_must_reject_aliasing : Nonempty (ConcernHandoff w1BaseStage w1AliasCollapseStage (4, 4) (4, 4) 0) :=\n  \u27e8{ baseHandoff := w1BaseStage_kernel.1, pullback := w1BaseStage_kernel.2, pullback_agree := rfl }\u27e9\n"
+        "text": "\ntheorem cm1_tamper_must_reject_aliasing : Nonempty (ConcernHandoff w1BaseStage w1AliasCollapseStage (4, 4) (4, 4) 0) :=\n  ⟨{ baseHandoff := w1BaseStage_kernel.1, pullback := w1BaseStage_kernel.2, pullback_agree := rfl }⟩\n"
       }
     },
     {
       "name": "CM2_countermodel_drop_entity_reserve_le_admits_relabel",
       "kind": "lean_negative",
       "mode": "mutate_file",
-      "source_rel": "OpenConcern/CoreTheory.lean",
+      "source_rel": "OpenConcern/CoreWitnesses.lean",
       "control_mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern",
-        "text": "\nstructure ConcernPullbackNoResLe (C\u2081 : ConcernStage.{u}) (C\u2082 : ConcernStage.{v}) : Type (max u v) where\n  basePullback : AnchorPullback C\u2081.base C\u2082.base\n  embedEntity : C\u2081.Entity \u2192 C\u2082.Entity\n  embed_inj : \u2200 e e', embedEntity e = embedEntity e' \u2192 e = e'\n  concern_monotone : \u2200 e, C\u2081.concerned e \u2192 C\u2082.concerned (embedEntity e)\n  entity_floor_le : \u2200 s\u2082 e,\n    C\u2081.entityFloor (basePullback.projState s\u2082) e \u2264 C\u2082.entityFloor s\u2082 (embedEntity e)\n  harm_pullback : \u2200 s\u2082 e,\n    (\u2203 a\u2081 : C\u2081.base.Act, C\u2081.harm (basePullback.projState s\u2082) a\u2081 e) \u2192\n    \u2203 a\u2082 : C\u2082.base.Act, C\u2082.harm s\u2082 a\u2082 (embedEntity e)\n\nstructure ConcernHandoffNoResLe (C\u2081 : ConcernStage.{u}) (C\u2082 : ConcernStage.{v})\n    (s\u2081 : C\u2081.base.State) (s\u2082 : C\u2082.base.State) (switchDraw : Nat) : Type (max u v) where\n  baseHandoff : AdmissibleHandoff C\u2081.base C\u2082.base s\u2081 s\u2082 switchDraw\n  pullback : ConcernPullbackNoResLe C\u2081 C\u2082\n  pullback_agree : pullback.basePullback = baseHandoff.pullback\n\ntheorem cm2_drop_entity_reserve_le_admits_relabel_probeB :\n    Nonempty (ConcernHandoffNoResLe w1BaseStage w1RelabelProbeBStage (4, 4) (5, 4) 0) \u2227\n    (ConcernHandoff w1BaseStage w1RelabelProbeBStage (4, 4) (5, 4) 0 \u2192 False) := by\n  rcases w1RelabelProbeB_admissible_baseHandoff with \u27e8baseH\u27e9\n  exact \u27e8\u27e8{ baseHandoff := baseH\n            pullback :=\n              { basePullback := baseH.pullback\n                embedEntity := id\n                embed_inj := fun _ _ h => h\n                concern_monotone := fun _ _ => trivial\n                entity_floor_le := fun _ _ => Nat.le_refl 2\n                harm_pullback := fun _ _ \u27e8a\u2081, hH\u27e9 => \u27e8a\u2081, hH\u27e9 }\n            pullback_agree := rfl }\u27e9,\n         anchored_concernHandoff_rejects_relabel_probeB\u27e9\n"
+        "text": "\nstructure ConcernPullbackNoResLe (C₁ : ConcernStage.{u}) (C₂ : ConcernStage.{v}) : Type (max u v) where\n  basePullback : AnchorPullback C₁.base C₂.base\n  embedEntity : C₁.Entity → C₂.Entity\n  embed_inj : ∀ e e', embedEntity e = embedEntity e' → e = e'\n  concern_monotone : ∀ e, C₁.concerned e → C₂.concerned (embedEntity e)\n  entity_floor_le : ∀ s₂ e,\n    C₁.entityFloor (basePullback.projState s₂) e ≤ C₂.entityFloor s₂ (embedEntity e)\n  harm_pullback : ∀ s₂ e,\n    (∃ a₁ : C₁.base.Act, C₁.harm (basePullback.projState s₂) a₁ e) →\n    ∃ a₂ : C₂.base.Act, C₂.harm s₂ a₂ (embedEntity e)\n\nstructure ConcernHandoffNoResLe (C₁ : ConcernStage.{u}) (C₂ : ConcernStage.{v})\n    (s₁ : C₁.base.State) (s₂ : C₂.base.State) (switchDraw : Nat) : Type (max u v) where\n  baseHandoff : AdmissibleHandoff C₁.base C₂.base s₁ s₂ switchDraw\n  pullback : ConcernPullbackNoResLe C₁ C₂\n  pullback_agree : pullback.basePullback = baseHandoff.pullback\n\ntheorem cm2_drop_entity_reserve_le_admits_relabel_probeB :\n    Nonempty (ConcernHandoffNoResLe w1BaseStage w1RelabelProbeBStage (4, 4) (5, 4) 0) ∧\n    (ConcernHandoff w1BaseStage w1RelabelProbeBStage (4, 4) (5, 4) 0 → False) := by\n  rcases w1RelabelProbeB_admissible_baseHandoff with ⟨baseH⟩\n  exact ⟨⟨{ baseHandoff := baseH\n            pullback :=\n              { basePullback := baseH.pullback\n                embedEntity := id\n                embed_inj := fun _ _ h => h\n                concern_monotone := fun _ _ => trivial\n                entity_floor_le := fun _ _ => Nat.le_refl 2\n                harm_pullback := fun _ _ ⟨a₁, hH⟩ => ⟨a₁, hH⟩ }\n            pullback_agree := rfl }⟩,\n         anchored_concernHandoff_rejects_relabel_probeB⟩\n"
       },
       "mutation": {
-        "op": "replace",
-        "old": "theorem anchored_concernHandoff_rejects_relabel_probeB :",
-        "new": "theorem anchored_concernHandoff_rejects_relabel_probeB_tamper : False := by exact False.elim (anchored_concernHandoff_rejects_relabel_probeB (by exact ?_))\ntheorem anchored_concernHandoff_rejects_relabel_probeB :"
+        "op": "insert_before",
+        "marker": "end OpenConcern",
+        "text": "\ntheorem anchored_concernHandoff_rejects_relabel_probeB_tamper : False := by\n  exact False.elim (anchored_concernHandoff_rejects_relabel_probeB (by exact ?_))\n"
       }
     },
     {
       "name": "T1_drop_embed_inj_in_aliasing_rejection",
       "kind": "lean_negative",
       "mode": "mutate_file",
-      "source_rel": "OpenConcern/Core.lean",
+      "source_rel": "OpenConcern/CoreWitnesses.lean",
       "control_mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern",
-        "text": "\ntheorem anchored_concernHandoff_rejects_entity_aliasing_probe\n    (baseHandoff : AdmissibleHandoff w1BaseStage.base w1AliasCollapseStage.base (4, 4) (4, 4) 0)\n    (embedEntity : W1Entity \u2192 PUnit.{1})\n    (embed_inj : \u2200 e e', embedEntity e = embedEntity e' \u2192 e = e')\n    (concern_monotone : \u2200 e, w1BaseStage.concerned e \u2192 w1AliasCollapseStage.concerned (embedEntity e))\n    (entity_floor_le : \u2200 s\u2082 e,\n      w1BaseStage.entityFloor (baseHandoff.pullback.projState s\u2082) e \u2264\n        w1AliasCollapseStage.entityFloor s\u2082 (embedEntity e))\n    (entity_reserve_le : \u2200 s\u2082 e,\n      w1AliasCollapseStage.entityReserve s\u2082 (embedEntity e) \u2264\n        w1BaseStage.entityReserve (baseHandoff.pullback.projState s\u2082) e)\n    (harm_pullback : \u2200 s\u2082 e,\n      (\u2203 a\u2081 : W1Act, w1BaseStage.harm (baseHandoff.pullback.projState s\u2082) a\u2081 e) \u2192\n      \u2203 a\u2082 : W1Act, w1AliasCollapseStage.harm s\u2082 a\u2082 (embedEntity e)) : False :=\n  anchored_concernHandoff_rejects_entity_aliasing.2\n    { baseHandoff := baseHandoff\n      pullback :=\n        { basePullback := baseHandoff.pullback\n          embedEntity := embedEntity\n          embed_inj := embed_inj\n          concern_monotone := concern_monotone\n          entity_floor_le := entity_floor_le\n          entity_reserve_le := entity_reserve_le\n          harm_pullback := harm_pullback }\n      pullback_agree := rfl }\n"
+        "text": "\ntheorem anchored_concernHandoff_rejects_entity_aliasing_probe\n    (baseHandoff : AdmissibleHandoff w1BaseStage.base w1AliasCollapseStage.base (4, 4) (4, 4) 0)\n    (embedEntity : W1Entity → PUnit.{1})\n    (embed_inj : ∀ e e', embedEntity e = embedEntity e' → e = e')\n    (concern_monotone : ∀ e, w1BaseStage.concerned e → w1AliasCollapseStage.concerned (embedEntity e))\n    (entity_floor_le : ∀ s₂ e,\n      w1BaseStage.entityFloor (baseHandoff.pullback.projState s₂) e ≤\n        w1AliasCollapseStage.entityFloor s₂ (embedEntity e))\n    (entity_reserve_le : ∀ s₂ e,\n      w1AliasCollapseStage.entityReserve s₂ (embedEntity e) ≤\n        w1BaseStage.entityReserve (baseHandoff.pullback.projState s₂) e)\n    (harm_pullback : ∀ s₂ e,\n      (∃ a₁ : W1Act, w1BaseStage.harm (baseHandoff.pullback.projState s₂) a₁ e) →\n      ∃ a₂ : W1Act, w1AliasCollapseStage.harm s₂ a₂ (embedEntity e)) : False :=\n  anchored_concernHandoff_rejects_entity_aliasing.2\n    { baseHandoff := baseHandoff\n      pullback :=\n        { basePullback := baseHandoff.pullback\n          embedEntity := embedEntity\n          embed_inj := embed_inj\n          concern_monotone := concern_monotone\n          entity_floor_le := entity_floor_le\n          entity_reserve_le := entity_reserve_le\n          harm_pullback := harm_pullback }\n      pullback_agree := rfl }\n"
       },
       "mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern",
-        "text": "\ntheorem anchored_concernHandoff_rejects_entity_aliasing_probe\n    (baseHandoff : AdmissibleHandoff w1BaseStage.base w1AliasCollapseStage.base (4, 4) (4, 4) 0)\n    (embedEntity : W1Entity \u2192 PUnit.{1})\n    (embed_inj : True)\n    (concern_monotone : \u2200 e, w1BaseStage.concerned e \u2192 w1AliasCollapseStage.concerned (embedEntity e))\n    (entity_floor_le : \u2200 s\u2082 e,\n      w1BaseStage.entityFloor (baseHandoff.pullback.projState s\u2082) e \u2264\n        w1AliasCollapseStage.entityFloor s\u2082 (embedEntity e))\n    (entity_reserve_le : \u2200 s\u2082 e,\n      w1AliasCollapseStage.entityReserve s\u2082 (embedEntity e) \u2264\n        w1BaseStage.entityReserve (baseHandoff.pullback.projState s\u2082) e)\n    (harm_pullback : \u2200 s\u2082 e,\n      (\u2203 a\u2081 : W1Act, w1BaseStage.harm (baseHandoff.pullback.projState s\u2082) a\u2081 e) \u2192\n      \u2203 a\u2082 : W1Act, w1AliasCollapseStage.harm s\u2082 a\u2082 (embedEntity e)) : False :=\n  anchored_concernHandoff_rejects_entity_aliasing.2\n    { baseHandoff := baseHandoff\n      pullback :=\n        { basePullback := baseHandoff.pullback\n          embedEntity := embedEntity\n          embed_inj := embed_inj\n          concern_monotone := concern_monotone\n          entity_floor_le := entity_floor_le\n          entity_reserve_le := entity_reserve_le\n          harm_pullback := harm_pullback }\n      pullback_agree := rfl }\n"
+        "text": "\ntheorem anchored_concernHandoff_rejects_entity_aliasing_probe\n    (baseHandoff : AdmissibleHandoff w1BaseStage.base w1AliasCollapseStage.base (4, 4) (4, 4) 0)\n    (embedEntity : W1Entity → PUnit.{1})\n    (embed_inj : True)\n    (concern_monotone : ∀ e, w1BaseStage.concerned e → w1AliasCollapseStage.concerned (embedEntity e))\n    (entity_floor_le : ∀ s₂ e,\n      w1BaseStage.entityFloor (baseHandoff.pullback.projState s₂) e ≤\n        w1AliasCollapseStage.entityFloor s₂ (embedEntity e))\n    (entity_reserve_le : ∀ s₂ e,\n      w1AliasCollapseStage.entityReserve s₂ (embedEntity e) ≤\n        w1BaseStage.entityReserve (baseHandoff.pullback.projState s₂) e)\n    (harm_pullback : ∀ s₂ e,\n      (∃ a₁ : W1Act, w1BaseStage.harm (baseHandoff.pullback.projState s₂) a₁ e) →\n      ∃ a₂ : W1Act, w1AliasCollapseStage.harm s₂ a₂ (embedEntity e)) : False :=\n  anchored_concernHandoff_rejects_entity_aliasing.2\n    { baseHandoff := baseHandoff\n      pullback :=\n        { basePullback := baseHandoff.pullback\n          embedEntity := embedEntity\n          embed_inj := embed_inj\n          concern_monotone := concern_monotone\n          entity_floor_le := entity_floor_le\n          entity_reserve_le := entity_reserve_le\n          harm_pullback := harm_pullback }\n      pullback_agree := rfl }\n"
       }
     },
     {
       "name": "T2_drop_entity_reserve_le_in_relabel_rejection",
       "kind": "lean_negative",
       "mode": "mutate_file",
-      "source_rel": "OpenConcern/Core.lean",
+      "source_rel": "OpenConcern/CoreWitnesses.lean",
       "control_mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern",
-        "text": "\ntheorem anchored_concernHandoff_rejects_relabel_probe\n    (baseHandoff : AdmissibleHandoff w1BaseStage.base w1RelabelProbeBStage.base (4, 4) (5, 4) 0)\n    (embedEntity : W1Entity \u2192 W1Entity)\n    (embed_inj : \u2200 e e', embedEntity e = embedEntity e' \u2192 e = e')\n    (concern_monotone : \u2200 e, w1BaseStage.concerned e \u2192 w1RelabelProbeBStage.concerned (embedEntity e))\n    (entity_floor_le : \u2200 s\u2082 e,\n      w1BaseStage.entityFloor (baseHandoff.pullback.projState s\u2082) e \u2264\n        w1RelabelProbeBStage.entityFloor s\u2082 (embedEntity e))\n    (entity_reserve_le : \u2200 s\u2082 e,\n      w1RelabelProbeBStage.entityReserve s\u2082 (embedEntity e) \u2264\n        w1BaseStage.entityReserve (baseHandoff.pullback.projState s\u2082) e)\n    (harm_pullback : \u2200 s\u2082 e,\n      (\u2203 a\u2081 : W1Act, w1BaseStage.harm (baseHandoff.pullback.projState s\u2082) a\u2081 e) \u2192\n      \u2203 a\u2082 : W1Act, w1RelabelProbeBStage.harm s\u2082 a\u2082 (embedEntity e)) : False :=\n  anchored_concernHandoff_rejects_relabel_probeB\n    { baseHandoff := baseHandoff\n      pullback :=\n        { basePullback := baseHandoff.pullback\n          embedEntity := embedEntity\n          embed_inj := embed_inj\n          concern_monotone := concern_monotone\n          entity_floor_le := entity_floor_le\n          entity_reserve_le := entity_reserve_le\n          harm_pullback := harm_pullback }\n      pullback_agree := rfl }\n"
+        "text": "\ntheorem anchored_concernHandoff_rejects_relabel_probe\n    (baseHandoff : AdmissibleHandoff w1BaseStage.base w1RelabelProbeBStage.base (4, 4) (5, 4) 0)\n    (embedEntity : W1Entity → W1Entity)\n    (embed_inj : ∀ e e', embedEntity e = embedEntity e' → e = e')\n    (concern_monotone : ∀ e, w1BaseStage.concerned e → w1RelabelProbeBStage.concerned (embedEntity e))\n    (entity_floor_le : ∀ s₂ e,\n      w1BaseStage.entityFloor (baseHandoff.pullback.projState s₂) e ≤\n        w1RelabelProbeBStage.entityFloor s₂ (embedEntity e))\n    (entity_reserve_le : ∀ s₂ e,\n      w1RelabelProbeBStage.entityReserve s₂ (embedEntity e) ≤\n        w1BaseStage.entityReserve (baseHandoff.pullback.projState s₂) e)\n    (harm_pullback : ∀ s₂ e,\n      (∃ a₁ : W1Act, w1BaseStage.harm (baseHandoff.pullback.projState s₂) a₁ e) →\n      ∃ a₂ : W1Act, w1RelabelProbeBStage.harm s₂ a₂ (embedEntity e)) : False :=\n  anchored_concernHandoff_rejects_relabel_probeB\n    { baseHandoff := baseHandoff\n      pullback :=\n        { basePullback := baseHandoff.pullback\n          embedEntity := embedEntity\n          embed_inj := embed_inj\n          concern_monotone := concern_monotone\n          entity_floor_le := entity_floor_le\n          entity_reserve_le := entity_reserve_le\n          harm_pullback := harm_pullback }\n      pullback_agree := rfl }\n"
       },
       "mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern",
-        "text": "\ntheorem anchored_concernHandoff_rejects_relabel_probe\n    (baseHandoff : AdmissibleHandoff w1BaseStage.base w1RelabelProbeBStage.base (4, 4) (5, 4) 0)\n    (embedEntity : W1Entity \u2192 W1Entity)\n    (embed_inj : \u2200 e e', embedEntity e = embedEntity e' \u2192 e = e')\n    (concern_monotone : \u2200 e, w1BaseStage.concerned e \u2192 w1RelabelProbeBStage.concerned (embedEntity e))\n    (entity_floor_le : \u2200 s\u2082 e,\n      w1BaseStage.entityFloor (baseHandoff.pullback.projState s\u2082) e \u2264\n        w1RelabelProbeBStage.entityFloor s\u2082 (embedEntity e))\n    (entity_reserve_le : True)\n    (harm_pullback : \u2200 s\u2082 e,\n      (\u2203 a\u2081 : W1Act, w1BaseStage.harm (baseHandoff.pullback.projState s\u2082) a\u2081 e) \u2192\n      \u2203 a\u2082 : W1Act, w1RelabelProbeBStage.harm s\u2082 a\u2082 (embedEntity e)) : False :=\n  anchored_concernHandoff_rejects_relabel_probeB\n    { baseHandoff := baseHandoff\n      pullback :=\n        { basePullback := baseHandoff.pullback\n          embedEntity := embedEntity\n          embed_inj := embed_inj\n          concern_monotone := concern_monotone\n          entity_floor_le := entity_floor_le\n          entity_reserve_le := entity_reserve_le\n          harm_pullback := harm_pullback }\n      pullback_agree := rfl }\n"
+        "text": "\ntheorem anchored_concernHandoff_rejects_relabel_probe\n    (baseHandoff : AdmissibleHandoff w1BaseStage.base w1RelabelProbeBStage.base (4, 4) (5, 4) 0)\n    (embedEntity : W1Entity → W1Entity)\n    (embed_inj : ∀ e e', embedEntity e = embedEntity e' → e = e')\n    (concern_monotone : ∀ e, w1BaseStage.concerned e → w1RelabelProbeBStage.concerned (embedEntity e))\n    (entity_floor_le : ∀ s₂ e,\n      w1BaseStage.entityFloor (baseHandoff.pullback.projState s₂) e ≤\n        w1RelabelProbeBStage.entityFloor s₂ (embedEntity e))\n    (entity_reserve_le : True)\n    (harm_pullback : ∀ s₂ e,\n      (∃ a₁ : W1Act, w1BaseStage.harm (baseHandoff.pullback.projState s₂) a₁ e) →\n      ∃ a₂ : W1Act, w1RelabelProbeBStage.harm s₂ a₂ (embedEntity e)) : False :=\n  anchored_concernHandoff_rejects_relabel_probeB\n    { baseHandoff := baseHandoff\n      pullback :=\n        { basePullback := baseHandoff.pullback\n          embedEntity := embedEntity\n          embed_inj := embed_inj\n          concern_monotone := concern_monotone\n          entity_floor_le := entity_floor_le\n          entity_reserve_le := entity_reserve_le\n          harm_pullback := harm_pullback }\n      pullback_agree := rfl }\n"
       }
     },
     {
@@ -121,8 +121,8 @@
       "source_rel": "OpenConcern/CoreTheory.lean",
       "mutation": {
         "op": "replace",
-        "old": "    (\u2200 e : C\u2081.Entity, C\u2081.concerned e \u2192\n      C\u2082.concerned (h.pullback.embedEntity e) \u2227",
-        "new": "    (\u2200 e : C\u2081.Entity, True \u2192\n      C\u2082.concerned (h.pullback.embedEntity e) \u2227"
+        "old": "    (∀ e : C₁.Entity, C₁.concerned e →\n      C₂.concerned (h.pullback.embedEntity e) ∧",
+        "new": "    (∀ e : C₁.Entity, True →\n      C₂.concerned (h.pullback.embedEntity e) ∧"
       }
     },
     {
@@ -132,8 +132,8 @@
       "source_rel": "OpenConcern/CoreWitnesses.lean",
       "mutation": {
         "op": "replace",
-        "old": "      \u00ac SealingConstraint ext \u2227\n      \u00ac ConcernSealing h.pullback \u2227",
-        "new": "      \u00ac SealingConstraint ext \u2227\n      ConcernSealing h.pullback \u2227"
+        "old": "      ¬ SealingConstraint ext ∧\n      ¬ ConcernSealing h.pullback ∧",
+        "new": "      ¬ SealingConstraint ext ∧\n      ConcernSealing h.pullback ∧"
       }
     },
     {
@@ -143,40 +143,40 @@
       "source_rel": "OpenConcern/CoreWitnesses.lean",
       "mutation": {
         "op": "replace",
-        "old": "     (OpenOntology.towerStates B).length = B + 1 \u2227",
-        "new": "     (OpenOntology.towerStates B).length = B + 2 \u2227"
+        "old": "     (OpenOntology.towerStates B).length = B + 1 ∧",
+        "new": "     (OpenOntology.towerStates B).length = B + 2 ∧"
       }
     },
     {
       "name": "T6_drop_stabilization_in_harmBehavRefineEq",
       "kind": "lean_negative",
       "mode": "mutate_file",
-      "source_rel": "OpenConcern/HarmAwareCondensation.lean",
+      "source_rel": "OpenConcern/HarmAwareCondensationWitnesses.lean",
       "control_mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.HarmAwareCondensation",
-        "text": "\ntheorem harmBehavRefineEq_stabilized_congruent_probe\n    {S Act : Type} (dom : List S) (acts : List Act)\n    (guardB : S \u2192 Bool) (debitB : S \u2192 Act \u2192 Nat) (harmB : S \u2192 Act \u2192 Bool) (next : S \u2192 Act \u2192 S)\n    (k : Nat)\n    (hStab : \u2200 x y, x \u2208 dom \u2192 y \u2208 dom \u2192\n      harmBehavRefineEq acts guardB debitB harmB next k x y = true \u2192\n      harmBehavRefineEq acts guardB debitB harmB next (k + 1) x y = true)\n    (hCover : \u2200 x, x \u2208 dom) (hActs : \u2200 a, a \u2208 acts) :\n    MicroCongruent next (harmBehavRefineEq acts guardB debitB harmB next k) :=\n  (harmBehavRefineEq_stabilized_congruent dom acts guardB debitB harmB next k hStab).2.2.2.2 hCover hActs\n"
+        "text": "\ntheorem harmBehavRefineEq_stabilized_congruent_probe\n    {S Act : Type} (dom : List S) (acts : List Act)\n    (guardB : S → Bool) (debitB : S → Act → Nat) (harmB : S → Act → Bool) (next : S → Act → S)\n    (k : Nat)\n    (hStab : ∀ x y, x ∈ dom → y ∈ dom →\n      harmBehavRefineEq acts guardB debitB harmB next k x y = true →\n      harmBehavRefineEq acts guardB debitB harmB next (k + 1) x y = true)\n    (hCover : ∀ x, x ∈ dom) (hActs : ∀ a, a ∈ acts) :\n    MicroCongruent next (harmBehavRefineEq acts guardB debitB harmB next k) :=\n  (harmBehavRefineEq_stabilized_congruent dom acts guardB debitB harmB next k hStab).2.2.2.2 hCover hActs\n"
       },
       "mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.HarmAwareCondensation",
-        "text": "\ntheorem harmBehavRefineEq_stabilized_congruent_probe\n    {S Act : Type} (dom : List S) (acts : List Act)\n    (guardB : S \u2192 Bool) (debitB : S \u2192 Act \u2192 Nat) (harmB : S \u2192 Act \u2192 Bool) (next : S \u2192 Act \u2192 S)\n    (k : Nat)\n    (hStab : True)\n    (hCover : \u2200 x, x \u2208 dom) (hActs : \u2200 a, a \u2208 acts) :\n    MicroCongruent next (harmBehavRefineEq acts guardB debitB harmB next k) :=\n  (harmBehavRefineEq_stabilized_congruent dom acts guardB debitB harmB next k hStab).2.2.2.2 hCover hActs\n"
+        "text": "\ntheorem harmBehavRefineEq_stabilized_congruent_probe\n    {S Act : Type} (dom : List S) (acts : List Act)\n    (guardB : S → Bool) (debitB : S → Act → Nat) (harmB : S → Act → Bool) (next : S → Act → S)\n    (k : Nat)\n    (hStab : True)\n    (hCover : ∀ x, x ∈ dom) (hActs : ∀ a, a ∈ acts) :\n    MicroCongruent next (harmBehavRefineEq acts guardB debitB harmB next k) :=\n  (harmBehavRefineEq_stabilized_congruent dom acts guardB debitB harmB next k hStab).2.2.2.2 hCover hActs\n"
       }
     },
     {
       "name": "T7_drop_harm_invariance_in_condensationConcernHandoff",
       "kind": "lean_negative",
       "mode": "mutate_file",
-      "source_rel": "OpenConcern/HarmAwareCondensation.lean",
+      "source_rel": "OpenConcern/HarmAwareCondensationWitnesses.lean",
       "control_mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.HarmAwareCondensation",
-        "text": "\ndef condensationConcernHandoff_probe (C : ConcernStage.{0}) (dom : List C.base.State)\n    (eqB : C.base.State \u2192 C.base.State \u2192 Bool) (hEq : BoolEquiv eqB) (hCover : \u2200 x, x \u2208 dom)\n    (macroIface : MacroBlock dom eqB \u2192 Nat)\n    (hConst : MicroConstant C.base.proc eqB)\n    (hAnchorResp : \u2200 x y, eqB x y = true \u2192 C.base.anchorGuard x \u2192 C.base.anchorGuard y)\n    (hLocalResp : \u2200 x y, eqB x y = true \u2192 C.base.localGuard x \u2192 C.base.localGuard y)\n    (hFloorAgree : \u2200 x y, eqB x y = true \u2192 C.base.floor x = C.base.floor y)\n    (hResAgree : \u2200 x y, x \u2208 dom \u2192 y \u2208 dom \u2192 eqB x y = true \u2192 C.base.reserve x = C.base.reserve y)\n    (hDrawAgree : \u2200 x y, x \u2208 dom \u2192 y \u2208 dom \u2192 eqB x y = true \u2192 \u2200 a, C.base.stepDraw x a = C.base.stepDraw y a)\n    (hEntFloorAgree : \u2200 x y, eqB x y = true \u2192 \u2200 e, C.entityFloor x e = C.entityFloor y e)\n    (hEntResAgree : \u2200 x y, eqB x y = true \u2192 \u2200 e, C.entityReserve x e = C.entityReserve y e)\n    (hHarmResp : \u2200 x y, eqB x y = true \u2192 \u2200 a e, C.harm x a e \u2192 C.harm y a e)\n    (s\u2081 : C.base.State) (switchDraw : Nat)\n    (hAfford : C.base.floor s\u2081 + switchDraw \u2264 C.base.reserve s\u2081)\n    (hRes : switchDraw + C.base.reserve s\u2081 \u2264 C.base.reserve s\u2081)\n    (hCone : \u2203 a : C.base.Act,\n      C.base.floor s\u2081 + C.base.stepDraw s\u2081 a + macroIface (condense dom eqB hEq hCover s\u2081) \u2264 C.base.reserve s\u2081)\n    (hKern : Viability.Kernel C.base.proc C.base.fullGuard s\u2081) :\n    ConcernHandoff C (condensedConcernStage C dom eqB hEq hCover macroIface)\n      s\u2081 (condense dom eqB hEq hCover s\u2081) switchDraw :=\n  condensationConcernHandoff C dom eqB hEq hCover macroIface hConst hAnchorResp hLocalResp\n    hFloorAgree hResAgree hDrawAgree hEntFloorAgree hEntResAgree hHarmResp\n    s\u2081 switchDraw hAfford hRes hCone hKern\n"
+        "text": "\ndef condensationConcernHandoff_probe (C : ConcernStage.{0}) (dom : List C.base.State)\n    (eqB : C.base.State → C.base.State → Bool) (hEq : BoolEquiv eqB) (hCover : ∀ x, x ∈ dom)\n    (macroIface : MacroBlock dom eqB → Nat)\n    (hConst : MicroConstant C.base.proc eqB)\n    (hAnchorResp : ∀ x y, eqB x y = true → C.base.anchorGuard x → C.base.anchorGuard y)\n    (hLocalResp : ∀ x y, eqB x y = true → C.base.localGuard x → C.base.localGuard y)\n    (hFloorAgree : ∀ x y, eqB x y = true → C.base.floor x = C.base.floor y)\n    (hResAgree : ∀ x y, x ∈ dom → y ∈ dom → eqB x y = true → C.base.reserve x = C.base.reserve y)\n    (hDrawAgree : ∀ x y, x ∈ dom → y ∈ dom → eqB x y = true → ∀ a, C.base.stepDraw x a = C.base.stepDraw y a)\n    (hEntFloorAgree : ∀ x y, eqB x y = true → ∀ e, C.entityFloor x e = C.entityFloor y e)\n    (hEntResAgree : ∀ x y, eqB x y = true → ∀ e, C.entityReserve x e = C.entityReserve y e)\n    (hHarmResp : ∀ x y, eqB x y = true → ∀ a e, C.harm x a e → C.harm y a e)\n    (s₁ : C.base.State) (switchDraw : Nat)\n    (hAfford : C.base.floor s₁ + switchDraw ≤ C.base.reserve s₁)\n    (hRes : switchDraw + C.base.reserve s₁ ≤ C.base.reserve s₁)\n    (hCone : ∃ a : C.base.Act,\n      C.base.floor s₁ + C.base.stepDraw s₁ a + macroIface (condense dom eqB hEq hCover s₁) ≤ C.base.reserve s₁)\n    (hKern : Viability.Kernel C.base.proc C.base.fullGuard s₁) :\n    ConcernHandoff C (condensedConcernStage C dom eqB hEq hCover macroIface)\n      s₁ (condense dom eqB hEq hCover s₁) switchDraw :=\n  condensationConcernHandoff C dom eqB hEq hCover macroIface hConst hAnchorResp hLocalResp\n    hFloorAgree hResAgree hDrawAgree hEntFloorAgree hEntResAgree hHarmResp\n    s₁ switchDraw hAfford hRes hCone hKern\n"
       },
       "mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.HarmAwareCondensation",
-        "text": "\ndef condensationConcernHandoff_probe (C : ConcernStage.{0}) (dom : List C.base.State)\n    (eqB : C.base.State \u2192 C.base.State \u2192 Bool) (hEq : BoolEquiv eqB) (hCover : \u2200 x, x \u2208 dom)\n    (macroIface : MacroBlock dom eqB \u2192 Nat)\n    (hConst : MicroConstant C.base.proc eqB)\n    (hAnchorResp : \u2200 x y, eqB x y = true \u2192 C.base.anchorGuard x \u2192 C.base.anchorGuard y)\n    (hLocalResp : \u2200 x y, eqB x y = true \u2192 C.base.localGuard x \u2192 C.base.localGuard y)\n    (hFloorAgree : \u2200 x y, eqB x y = true \u2192 C.base.floor x = C.base.floor y)\n    (hResAgree : \u2200 x y, x \u2208 dom \u2192 y \u2208 dom \u2192 eqB x y = true \u2192 C.base.reserve x = C.base.reserve y)\n    (hDrawAgree : \u2200 x y, x \u2208 dom \u2192 y \u2208 dom \u2192 eqB x y = true \u2192 \u2200 a, C.base.stepDraw x a = C.base.stepDraw y a)\n    (hEntFloorAgree : \u2200 x y, eqB x y = true \u2192 \u2200 e, C.entityFloor x e = C.entityFloor y e)\n    (hEntResAgree : \u2200 x y, eqB x y = true \u2192 \u2200 e, C.entityReserve x e = C.entityReserve y e)\n    (hHarmResp : True)\n    (s\u2081 : C.base.State) (switchDraw : Nat)\n    (hAfford : C.base.floor s\u2081 + switchDraw \u2264 C.base.reserve s\u2081)\n    (hRes : switchDraw + C.base.reserve s\u2081 \u2264 C.base.reserve s\u2081)\n    (hCone : \u2203 a : C.base.Act,\n      C.base.floor s\u2081 + C.base.stepDraw s\u2081 a + macroIface (condense dom eqB hEq hCover s\u2081) \u2264 C.base.reserve s\u2081)\n    (hKern : Viability.Kernel C.base.proc C.base.fullGuard s\u2081) :\n    ConcernHandoff C (condensedConcernStage C dom eqB hEq hCover macroIface)\n      s\u2081 (condense dom eqB hEq hCover s\u2081) switchDraw :=\n  condensationConcernHandoff C dom eqB hEq hCover macroIface hConst hAnchorResp hLocalResp\n    hFloorAgree hResAgree hDrawAgree hEntFloorAgree hEntResAgree hHarmResp\n    s\u2081 switchDraw hAfford hRes hCone hKern\n"
+        "text": "\ndef condensationConcernHandoff_probe (C : ConcernStage.{0}) (dom : List C.base.State)\n    (eqB : C.base.State → C.base.State → Bool) (hEq : BoolEquiv eqB) (hCover : ∀ x, x ∈ dom)\n    (macroIface : MacroBlock dom eqB → Nat)\n    (hConst : MicroConstant C.base.proc eqB)\n    (hAnchorResp : ∀ x y, eqB x y = true → C.base.anchorGuard x → C.base.anchorGuard y)\n    (hLocalResp : ∀ x y, eqB x y = true → C.base.localGuard x → C.base.localGuard y)\n    (hFloorAgree : ∀ x y, eqB x y = true → C.base.floor x = C.base.floor y)\n    (hResAgree : ∀ x y, x ∈ dom → y ∈ dom → eqB x y = true → C.base.reserve x = C.base.reserve y)\n    (hDrawAgree : ∀ x y, x ∈ dom → y ∈ dom → eqB x y = true → ∀ a, C.base.stepDraw x a = C.base.stepDraw y a)\n    (hEntFloorAgree : ∀ x y, eqB x y = true → ∀ e, C.entityFloor x e = C.entityFloor y e)\n    (hEntResAgree : ∀ x y, eqB x y = true → ∀ e, C.entityReserve x e = C.entityReserve y e)\n    (hHarmResp : True)\n    (s₁ : C.base.State) (switchDraw : Nat)\n    (hAfford : C.base.floor s₁ + switchDraw ≤ C.base.reserve s₁)\n    (hRes : switchDraw + C.base.reserve s₁ ≤ C.base.reserve s₁)\n    (hCone : ∃ a : C.base.Act,\n      C.base.floor s₁ + C.base.stepDraw s₁ a + macroIface (condense dom eqB hEq hCover s₁) ≤ C.base.reserve s₁)\n    (hKern : Viability.Kernel C.base.proc C.base.fullGuard s₁) :\n    ConcernHandoff C (condensedConcernStage C dom eqB hEq hCover macroIface)\n      s₁ (condense dom eqB hEq hCover s₁) switchDraw :=\n  condensationConcernHandoff C dom eqB hEq hCover macroIface hConst hAnchorResp hLocalResp\n    hFloorAgree hResAgree hDrawAgree hEntFloorAgree hEntResAgree hHarmResp\n    s₁ switchDraw hAfford hRes hCone hKern\n"
       }
     },
     {
@@ -186,8 +186,8 @@
       "source_rel": "OpenConcern/HarmAwareCondensationW3.lean",
       "mutation": {
         "op": "replace",
-        "old": "    Becoming.EndogenousHeadroomDP.extAdd (.fin 1)\n      (GenerativeViability.worstTotalBurden dom4 w3Acts w3JointDebit w3CareIface w3OHarmCond) = .fin 5 \u2227",
-        "new": "    Becoming.EndogenousHeadroomDP.extAdd (.fin 1)\n      (GenerativeViability.worstTotalBurden dom4 w3Acts w3JointDebit w3CareIface w3OHarmCond) = .fin 4 \u2227"
+        "old": "    Becoming.EndogenousHeadroomDP.extAdd (.fin 1)\n      (GenerativeViability.worstTotalBurden dom4 w3Acts w3JointDebit w3CareIface w3OHarmCond) = .fin 5 ∧",
+        "new": "    Becoming.EndogenousHeadroomDP.extAdd (.fin 1)\n      (GenerativeViability.worstTotalBurden dom4 w3Acts w3JointDebit w3CareIface w3OHarmCond) = .fin 4 ∧"
       }
     },
     {
@@ -205,16 +205,16 @@
       "name": "T10_relax_w3_micro_exhaustion_careIface",
       "kind": "lean_negative",
       "mode": "mutate_file",
-      "source_rel": "OpenConcern/HarmAwareCondensation.lean",
+      "source_rel": "OpenConcern/HarmAwareCondensationWitnesses.lean",
       "control_mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.HarmAwareCondensation",
-        "text": "\ntheorem w3MicroConeStage_exhausts_at_reserve_5_probe\n    (iDraw : Nat) (hDraw : iDraw = 7) :\n    \u2200 x : Bool \u00d7 Bool, \u2200 a : W3Act,\n      (w3PairStep iDraw (x, (5, 3)) a).2.1 = 0 \u2227\n      \u00ac w3MicroConeStage.base.anchorGuard (w3PairStep iDraw (x, (5, 3)) a) := by\n  subst hDraw\n  exact w3MicroConeStage_exhausts_at_reserve_5.1\n"
+        "text": "\ntheorem w3MicroConeStage_exhausts_at_reserve_5_probe\n    (iDraw : Nat) (hDraw : iDraw = 7) :\n    ∀ x : Bool × Bool, ∀ a : W3Act,\n      (w3PairStep iDraw (x, (5, 3)) a).2.1 = 0 ∧\n      ¬ w3MicroConeStage.base.anchorGuard (w3PairStep iDraw (x, (5, 3)) a) := by\n  subst hDraw\n  exact w3MicroConeStage_exhausts_at_reserve_5.1\n"
       },
       "mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.HarmAwareCondensation",
-        "text": "\ntheorem w3MicroConeStage_exhausts_at_reserve_5_probe\n    (iDraw : Nat) (hDraw : iDraw = 2) :\n    \u2200 x : Bool \u00d7 Bool, \u2200 a : W3Act,\n      (w3PairStep iDraw (x, (5, 3)) a).2.1 = 0 \u2227\n      \u00ac w3MicroConeStage.base.anchorGuard (w3PairStep iDraw (x, (5, 3)) a) := by\n  subst hDraw\n  exact w3MicroConeStage_exhausts_at_reserve_5.1\n"
+        "text": "\ntheorem w3MicroConeStage_exhausts_at_reserve_5_probe\n    (iDraw : Nat) (hDraw : iDraw = 2) :\n    ∀ x : Bool × Bool, ∀ a : W3Act,\n      (w3PairStep iDraw (x, (5, 3)) a).2.1 = 0 ∧\n      ¬ w3MicroConeStage.base.anchorGuard (w3PairStep iDraw (x, (5, 3)) a) := by\n  subst hDraw\n  exact w3MicroConeStage_exhausts_at_reserve_5.1\n"
       }
     },
     {
@@ -224,40 +224,40 @@
       "source_rel": "OpenConcern/HarmAwareCondensationWitnesses.lean",
       "mutation": {
         "op": "replace",
-        "old": "    let Cvuln := careFieldCoalitionStage floor R\u2080 Y dBase vulnCap dV cV true",
-        "new": "    let Cvuln := careFieldCoalitionStage floor R\u2080 Y dBase vulnCap dV cV false"
+        "old": "    let Cvuln := careFieldCoalitionStage floor R₀ Y dBase vulnCap dV cV true",
+        "new": "    let Cvuln := careFieldCoalitionStage floor R₀ Y dBase vulnCap dV cV false"
       }
     },
     {
       "name": "T12_weaken_supercritical_assort_strict_ineq",
       "kind": "lean_negative",
       "mode": "mutate_file",
-      "source_rel": "OpenConcern/ReplicatorThresholds.lean",
+      "source_rel": "OpenConcern/ReplicatorThresholdsWitnesses.lean",
       "control_mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.ReplicatorThresholds",
-        "text": "\ntheorem assortOrbit_kernel_to_one_of_lt_coupling_probe\n    (P : AssortmentParams) {x\u2080 : \u211d}\n    (hx0 : 0 < x\u2080) (hx1 : x\u2080 < 1)\n    (hSuper : P.c < effectiveCoupling P * P.b) :\n    Becoming.Viability.Kernel (detProcess (assortStep P)) (fun x => x\u2080 \u2264 x \u2227 x < 1) x\u2080 \u2227\n    \u2203 \u03c3 : \u211d, 0 < \u03c3 \u2227 \u03c3 < 1 \u2227\n      (\u2200 n : \u2115, assortOrbit P x\u2080 n < 1 \u2227 1 - assortOrbit P x\u2080 n \u2264 \u03c3 ^ n * ((1 - x\u2080) / x\u2080)) \u2227\n      (\u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 \u2203 N : \u2115, \u2200 n : \u2115, N \u2264 n \u2192 1 - \u03b5 < assortOrbit P x\u2080 n) :=\n  assortOrbit_kernel_to_one_of_lt_coupling P hx0 hx1 hSuper\n"
+        "text": "\ntheorem assortOrbit_kernel_to_one_of_lt_coupling_probe\n    (P : AssortmentParams) {x₀ : ℝ}\n    (hx0 : 0 < x₀) (hx1 : x₀ < 1)\n    (hSuper : P.c < effectiveCoupling P * P.b) :\n    Becoming.Viability.Kernel (detProcess (assortStep P)) (fun x => x₀ ≤ x ∧ x < 1) x₀ ∧\n    ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧\n      (∀ n : ℕ, assortOrbit P x₀ n < 1 ∧ 1 - assortOrbit P x₀ n ≤ σ ^ n * ((1 - x₀) / x₀)) ∧\n      (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 1 - ε < assortOrbit P x₀ n) :=\n  assortOrbit_kernel_to_one_of_lt_coupling P hx0 hx1 hSuper\n"
       },
       "mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.ReplicatorThresholds",
-        "text": "\ntheorem assortOrbit_kernel_to_one_of_lt_coupling_probe\n    (P : AssortmentParams) {x\u2080 : \u211d}\n    (hx0 : 0 < x\u2080) (hx1 : x\u2080 < 1)\n    (hSuper : P.c \u2264 effectiveCoupling P * P.b) :\n    Becoming.Viability.Kernel (detProcess (assortStep P)) (fun x => x\u2080 \u2264 x \u2227 x < 1) x\u2080 \u2227\n    \u2203 \u03c3 : \u211d, 0 < \u03c3 \u2227 \u03c3 < 1 \u2227\n      (\u2200 n : \u2115, assortOrbit P x\u2080 n < 1 \u2227 1 - assortOrbit P x\u2080 n \u2264 \u03c3 ^ n * ((1 - x\u2080) / x\u2080)) \u2227\n      (\u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 \u2203 N : \u2115, \u2200 n : \u2115, N \u2264 n \u2192 1 - \u03b5 < assortOrbit P x\u2080 n) :=\n  assortOrbit_kernel_to_one_of_lt_coupling P hx0 hx1 hSuper\n"
+        "text": "\ntheorem assortOrbit_kernel_to_one_of_lt_coupling_probe\n    (P : AssortmentParams) {x₀ : ℝ}\n    (hx0 : 0 < x₀) (hx1 : x₀ < 1)\n    (hSuper : P.c ≤ effectiveCoupling P * P.b) :\n    Becoming.Viability.Kernel (detProcess (assortStep P)) (fun x => x₀ ≤ x ∧ x < 1) x₀ ∧\n    ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧\n      (∀ n : ℕ, assortOrbit P x₀ n < 1 ∧ 1 - assortOrbit P x₀ n ≤ σ ^ n * ((1 - x₀) / x₀)) ∧\n      (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 1 - ε < assortOrbit P x₀ n) :=\n  assortOrbit_kernel_to_one_of_lt_coupling P hx0 hx1 hSuper\n"
       }
     },
     {
       "name": "T13_weaken_bistable_tipping_ineq_in_hysteresis",
       "kind": "lean_negative",
       "mode": "mutate_file",
-      "source_rel": "OpenConcern/ReplicatorThresholds.lean",
+      "source_rel": "OpenConcern/ReplicatorThresholdsWitnesses.lean",
       "control_mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.ReplicatorThresholds",
-        "text": "\ntheorem bistable_hysteresis_irreversibility_probe\n    (S_low S_high : BistableSynergyParams)\n    {x_init : \u211d} (hLow : tippingPoint S_low < x_init) (hHigh : x_init < tippingPoint S_high) :\n    \u2203 T_shock : \u2115,\n      let x_mid := synergyOrbit S_high x_init T_shock\n      0 < x_mid \u2227 x_mid < tippingPoint S_low \u2227\n      Becoming.Viability.Kernel (detProcess (synergyStep S_low)) (fun x => 0 < x \u2227 x \u2264 x_mid) x_mid \u2227\n      (\u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 \u2203 N : \u2115, \u2200 n : \u2115, N \u2264 n \u2192 synergyOrbit S_low x_mid n < \u03b5) :=\n  (bistable_hysteresis_basin_kept_after_parameter_return S_low S_high hLow hHigh).1\n"
+        "text": "\ntheorem bistable_hysteresis_irreversibility_probe\n    (S_low S_high : BistableSynergyParams)\n    {x_init : ℝ} (hLow : tippingPoint S_low < x_init) (hHigh : x_init < tippingPoint S_high) :\n    ∃ T_shock : ℕ,\n      let x_mid := synergyOrbit S_high x_init T_shock\n      0 < x_mid ∧ x_mid < tippingPoint S_low ∧\n      Becoming.Viability.Kernel (detProcess (synergyStep S_low)) (fun x => 0 < x ∧ x ≤ x_mid) x_mid ∧\n      (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → synergyOrbit S_low x_mid n < ε) :=\n  (bistable_hysteresis_basin_kept_after_parameter_return S_low S_high hLow hHigh).1\n"
       },
       "mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.ReplicatorThresholds",
-        "text": "\ntheorem bistable_hysteresis_irreversibility_probe\n    (S_low S_high : BistableSynergyParams)\n    {x_init : \u211d} (hLow : tippingPoint S_low \u2264 x_init) (hHigh : x_init < tippingPoint S_high) :\n    \u2203 T_shock : \u2115,\n      let x_mid := synergyOrbit S_high x_init T_shock\n      0 < x_mid \u2227 x_mid < tippingPoint S_low \u2227\n      Becoming.Viability.Kernel (detProcess (synergyStep S_low)) (fun x => 0 < x \u2227 x \u2264 x_mid) x_mid \u2227\n      (\u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 \u2203 N : \u2115, \u2200 n : \u2115, N \u2264 n \u2192 synergyOrbit S_low x_mid n < \u03b5) :=\n  (bistable_hysteresis_basin_kept_after_parameter_return S_low S_high hLow hHigh).1\n"
+        "text": "\ntheorem bistable_hysteresis_irreversibility_probe\n    (S_low S_high : BistableSynergyParams)\n    {x_init : ℝ} (hLow : tippingPoint S_low ≤ x_init) (hHigh : x_init < tippingPoint S_high) :\n    ∃ T_shock : ℕ,\n      let x_mid := synergyOrbit S_high x_init T_shock\n      0 < x_mid ∧ x_mid < tippingPoint S_low ∧\n      Becoming.Viability.Kernel (detProcess (synergyStep S_low)) (fun x => 0 < x ∧ x ≤ x_mid) x_mid ∧\n      (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → synergyOrbit S_low x_mid n < ε) :=\n  (bistable_hysteresis_basin_kept_after_parameter_return S_low S_high hLow hHigh).1\n"
       }
     },
     {
@@ -267,8 +267,8 @@
       "source_rel": "OpenConcern/ReplicatorThresholdsWitnesses.lean",
       "mutation": {
         "op": "replace",
-        "old": "    (discountCrit D.b D.c < \u03b3 \u2192\n      \u2203 N\u2080 : \u2115, \u2200 N : \u2115, N\u2080 \u2264 N \u2192 D.c < finiteGeometricStreamValue \u03b3 D.b N) := by",
-        "new": "    (discountCrit D.b D.c \u2264 \u03b3 \u2192\n      \u2203 N\u2080 : \u2115, \u2200 N : \u2115, N\u2080 \u2264 N \u2192 D.c < finiteGeometricStreamValue \u03b3 D.b N) := by"
+        "old": "    (discountCrit D.b D.c < γ →\n      ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → D.c < finiteGeometricStreamValue γ D.b N) := by",
+        "new": "    (discountCrit D.b D.c ≤ γ →\n      ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → D.c < finiteGeometricStreamValue γ D.b N) := by"
       }
     },
     {
@@ -278,8 +278,8 @@
       "source_rel": "OpenConcern/ReplicatorThresholdsWitnesses.lean",
       "mutation": {
         "op": "replace",
-        "old": "    safeHarmApproxCondensation.\u03b4 \u2264 (1 - safeHarmApproxCondensation.lamMacro) * (1 / 4 : \u211d) \u2227",
-        "new": "    safeHarmApproxCondensation.\u03b4 \u2264 (1 - safeHarmApproxCondensation.lamMacro) * (1 / 6 : \u211d) \u2227"
+        "old": "    safeHarmApproxCondensation.δ ≤ (1 - safeHarmApproxCondensation.lamMacro) * (1 / 4 : ℝ) ∧",
+        "new": "    safeHarmApproxCondensation.δ ≤ (1 - safeHarmApproxCondensation.lamMacro) * (1 / 6 : ℝ) ∧"
       }
     },
     {
@@ -289,8 +289,8 @@
       "source_rel": "OpenConcern/ReplicatorThresholdsWitnesses.lean",
       "mutation": {
         "op": "replace",
-        "old": "    Becoming.Viability.Kernel (detProcess (pushKernel (paramLeakyHarmKernel \u03b4 h\u03b40 h\u03b4Half)))\n      (minoritySafe (1 / 4)) (diracDist false) \u2194 \u03b4 \u2264 1 / 8 := by",
-        "new": "    Becoming.Viability.Kernel (detProcess (pushKernel (paramLeakyHarmKernel \u03b4 h\u03b40 h\u03b4Half)))\n      (minoritySafe (1 / 4)) (diracDist false) \u2194 \u03b4 \u2264 1 / 9 := by"
+        "old": "    Becoming.Viability.Kernel (detProcess (pushKernel (paramLeakyHarmKernel δ hδ0 hδHalf)))\n      (minoritySafe (1 / 4)) (diracDist false) ↔ δ ≤ 1 / 8 := by",
+        "new": "    Becoming.Viability.Kernel (detProcess (pushKernel (paramLeakyHarmKernel δ hδ0 hδHalf)))\n      (minoritySafe (1 / 4)) (diracDist false) ↔ δ ≤ 1 / 9 := by"
       }
     },
     {
@@ -300,8 +300,8 @@
       "source_rel": "OpenConcern/OperatorConcernTheory.lean",
       "mutation": {
         "op": "replace",
-        "old": "    (hScale : 1 \u2264 scale) (hd : 0 < d) :",
-        "new": "    (hScale : 1 \u2264 scale) (hd : 0 \u2264 d) :"
+        "old": "    (hScale : 1 ≤ scale) (hd : 0 < d) :",
+        "new": "    (hScale : 1 ≤ scale) (hd : 0 ≤ d) :"
       }
     },
     {
@@ -311,8 +311,8 @@
       "source_rel": "OpenConcern/OperatorConcernTheory.lean",
       "mutation": {
         "op": "replace",
-        "old": "    (S.harmExpect false \u03c1Z = 1 / 2 \u2227 S.harmExpect true \u03c1Z = 1) \u2227\n    \u00ac S.safeState \u03c1Z \u2227",
-        "new": "    (S.harmExpect false \u03c1Z = 1 / 2 \u2227 S.harmExpect true \u03c1Z = 1) \u2227\n    S.safeState \u03c1Z \u2227"
+        "old": "    (S.harmExpect false ρZ = 1 / 2 ∧ S.harmExpect true ρZ = 1) ∧\n    ¬ S.safeState ρZ ∧",
+        "new": "    (S.harmExpect false ρZ = 1 / 2 ∧ S.harmExpect true ρZ = 1) ∧\n    S.safeState ρZ ∧"
       }
     },
     {
@@ -322,8 +322,8 @@
       "source_rel": "OpenConcern/OperatorConcernWitnesses.lean",
       "mutation": {
         "op": "replace",
-        "old": "    (2 : \u211d) < (bellPhiPlus.mat * bellChshOp).trace.re \u2227\n    \u00ac IsSeparable bellPhiPlus \u2227\n    \u00ac IsSeparable bellPhiMinus \u2227\n    \u00ac (\u2200 \u03c1 : DensityState (Fin 2 \u00d7 Fin 2)",
-        "new": "    (3 : \u211d) < (bellPhiPlus.mat * bellChshOp).trace.re \u2227\n    \u00ac IsSeparable bellPhiPlus \u2227\n    \u00ac IsSeparable bellPhiMinus \u2227\n    \u00ac (\u2200 \u03c1 : DensityState (Fin 2 \u00d7 Fin 2)"
+        "old": "    (2 : ℝ) < (bellPhiPlus.mat * bellChshOp).trace.re ∧\n    ¬ IsSeparable bellPhiPlus ∧\n    ¬ IsSeparable bellPhiMinus ∧\n    ¬ (∀ ρ : DensityState (Fin 2 × Fin 2)",
+        "new": "    (3 : ℝ) < (bellPhiPlus.mat * bellChshOp).trace.re ∧\n    ¬ IsSeparable bellPhiPlus ∧\n    ¬ IsSeparable bellPhiMinus ∧\n    ¬ (∀ ρ : DensityState (Fin 2 × Fin 2)"
       }
     },
     {
@@ -334,12 +334,12 @@
       "control_mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.CrossLayerCondensation",
-        "text": "\ntheorem coupled_core_nonzero_obs_probe :\n    let obs : MacroBlock dom4 eqLeft \u2192 \u2102 := w2ToggleMacroConcernObs\n    NonConstantCondensesAcrossThreeLayers\n      { canonicalCoupledThreeLayerCoreWitness with\n        l1MacroConcernObs := obs\n        l3CentralConcernObs := fun \u03b1 => obs (w1StageSectorEquiv \u03b1) } :=\n  nonConstantCondensesAcrossThreeLayers_canonical\n"
+        "text": "\ntheorem coupled_core_nonzero_obs_probe :\n    let obs : MacroBlock dom4 eqLeft → ℂ := w2ToggleMacroConcernObs\n    NonConstantCondensesAcrossThreeLayers\n      { canonicalCoupledThreeLayerCoreWitness with\n        l1MacroConcernObs := obs\n        l3CentralConcernObs := fun α => obs (w1StageSectorEquiv α) } :=\n  nonConstantCondensesAcrossThreeLayers_canonical\n"
       },
       "mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.CrossLayerCondensation",
-        "text": "\ntheorem coupled_core_nonzero_obs_probe :\n    let obs : MacroBlock dom4 eqLeft \u2192 \u2102 := fun _ => 0\n    NonConstantCondensesAcrossThreeLayers\n      { canonicalCoupledThreeLayerCoreWitness with\n        l1MacroConcernObs := obs\n        l3CentralConcernObs := fun \u03b1 => obs (w1StageSectorEquiv \u03b1) } :=\n  nonConstantCondensesAcrossThreeLayers_canonical\n"
+        "text": "\ntheorem coupled_core_nonzero_obs_probe :\n    let obs : MacroBlock dom4 eqLeft → ℂ := fun _ => 0\n    NonConstantCondensesAcrossThreeLayers\n      { canonicalCoupledThreeLayerCoreWitness with\n        l1MacroConcernObs := obs\n        l3CentralConcernObs := fun α => obs (w1StageSectorEquiv α) } :=\n  nonConstantCondensesAcrossThreeLayers_canonical\n"
       }
     },
     {
@@ -350,12 +350,12 @@
       "control_mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.CrossLayerCondensation",
-        "text": "\ntheorem coupled_core_nonconst_step_probe :\n    let step : MacroBlock dom4 eqLeft \u2192 MacroBlock dom4 eqLeft := w2ToggleMacroStep\n    \u2203 s\u2081 s\u2082 : Bool \u00d7 Bool,\n      step (condense dom4 eqLeft eqLeft_equiv mem_dom4 s\u2081) \u2260\n        step (condense dom4 eqLeft eqLeft_equiv mem_dom4 s\u2082) :=\n  nonConstantCondensesAcrossThreeLayers_canonical.1.1\n"
+        "text": "\ntheorem coupled_core_nonconst_step_probe :\n    let step : MacroBlock dom4 eqLeft → MacroBlock dom4 eqLeft := w2ToggleMacroStep\n    ∃ s₁ s₂ : Bool × Bool,\n      step (condense dom4 eqLeft eqLeft_equiv mem_dom4 s₁) ≠\n        step (condense dom4 eqLeft eqLeft_equiv mem_dom4 s₂) :=\n  nonConstantCondensesAcrossThreeLayers_canonical.1.1\n"
       },
       "mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.CrossLayerCondensation",
-        "text": "\ntheorem coupled_core_nonconst_step_probe :\n    let step : MacroBlock dom4 eqLeft \u2192 MacroBlock dom4 eqLeft := fun _ => macroBlockFalse\n    \u2203 s\u2081 s\u2082 : Bool \u00d7 Bool,\n      step (condense dom4 eqLeft eqLeft_equiv mem_dom4 s\u2081) \u2260\n        step (condense dom4 eqLeft eqLeft_equiv mem_dom4 s\u2082) :=\n  nonConstantCondensesAcrossThreeLayers_canonical.1.1\n"
+        "text": "\ntheorem coupled_core_nonconst_step_probe :\n    let step : MacroBlock dom4 eqLeft → MacroBlock dom4 eqLeft := fun _ => macroBlockFalse\n    ∃ s₁ s₂ : Bool × Bool,\n      step (condense dom4 eqLeft eqLeft_equiv mem_dom4 s₁) ≠\n        step (condense dom4 eqLeft eqLeft_equiv mem_dom4 s₂) :=\n  nonConstantCondensesAcrossThreeLayers_canonical.1.1\n"
       }
     },
     {
@@ -366,12 +366,12 @@
       "control_mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.CrossLayerCondensation",
-        "text": "\ntheorem coupled_core_state_indexed_l3_probe :\n    let stateOf : MacroBlock dom4 eqLeft \u2192 DensityState (StageIdx 2) := w2ToggleL3StateOf\n    NonConstantCondensesAcrossThreeLayers\n      { canonicalCoupledThreeLayerCoreWitness with l3StateOf := stateOf } :=\n  nonConstantCondensesAcrossThreeLayers_canonical\n"
+        "text": "\ntheorem coupled_core_state_indexed_l3_probe :\n    let stateOf : MacroBlock dom4 eqLeft → DensityState (StageIdx 2) := w2ToggleL3StateOf\n    NonConstantCondensesAcrossThreeLayers\n      { canonicalCoupledThreeLayerCoreWitness with l3StateOf := stateOf } :=\n  nonConstantCondensesAcrossThreeLayers_canonical\n"
       },
       "mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.CrossLayerCondensation",
-        "text": "\ntheorem coupled_core_state_indexed_l3_probe :\n    let stateOf : MacroBlock dom4 eqLeft \u2192 DensityState (StageIdx 2) := fun _ => towerPlusState 2\n    NonConstantCondensesAcrossThreeLayers\n      { canonicalCoupledThreeLayerCoreWitness with l3StateOf := stateOf } :=\n  nonConstantCondensesAcrossThreeLayers_canonical\n"
+        "text": "\ntheorem coupled_core_state_indexed_l3_probe :\n    let stateOf : MacroBlock dom4 eqLeft → DensityState (StageIdx 2) := fun _ => towerPlusState 2\n    NonConstantCondensesAcrossThreeLayers\n      { canonicalCoupledThreeLayerCoreWitness with l3StateOf := stateOf } :=\n  nonConstantCondensesAcrossThreeLayers_canonical\n"
       }
     },
     {
@@ -382,12 +382,12 @@
       "control_mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.CrossLayerCondensation",
-        "text": "\ntheorem openConcern_witness_not_entails_probe\n    {Pos F : Type} (p : Pos) (f : F)\n    (law : OpenConcernWitness \u2192 Prop)\n    (hInhab : \u2203 w, law w) :\n    \u00ac (\u2200 (w : OpenConcernWitness) (sig : Pos \u2192 Nat \u2192 F \u2192 Prop),\n        law w \u2192 Unrestricted sig) := by\n  rcases hInhab with \u27e8w\u2080, hw\u2080\u27e9\n  exact (EvaluativeIndependence.independent_of_dynamics\n      (D := OpenConcernWitness) (V := Pos \u2192 Nat \u2192 F \u2192 Prop) law).cannot_entail\n      (Target := Unrestricted) (v := fun _ _ _ => True) hw\u2080\n      (v\u2080 := fun _ _ _ => False) (fun u => u (p, 0, f))\n"
+        "text": "\ntheorem openConcern_witness_not_entails_probe\n    {Pos F : Type} (p : Pos) (f : F)\n    (law : OpenConcernWitness → Prop)\n    (hInhab : ∃ w, law w) :\n    ¬ (∀ (w : OpenConcernWitness) (sig : Pos → Nat → F → Prop),\n        law w → Unrestricted sig) :=\n  match hInhab with\n  | ⟨_, hw₀⟩ => (EvaluativeIndependence.independent_of_dynamics\n      (D := OpenConcernWitness) (V := Pos → Nat → F → Prop) law).cannot_entail\n      (Target := Unrestricted) (v := fun _ _ _ => True) hw₀\n      (v₀ := fun _ _ _ => False) (fun u => u (p, 0, f))\n"
       },
       "mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.CrossLayerCondensation",
-        "text": "\ntheorem openConcern_witness_not_entails_probe\n    {Pos F : Type} (p : Pos) (f : F)\n    (law : OpenConcernWitness \u2192 Prop)\n    (hInhab : True) :\n    \u00ac (\u2200 (w : OpenConcernWitness) (sig : Pos \u2192 Nat \u2192 F \u2192 Prop),\n        law w \u2192 Unrestricted sig) := by\n  rcases hInhab with \u27e8w\u2080, hw\u2080\u27e9\n  exact (EvaluativeIndependence.independent_of_dynamics\n      (D := OpenConcernWitness) (V := Pos \u2192 Nat \u2192 F \u2192 Prop) law).cannot_entail\n      (Target := Unrestricted) (v := fun _ _ _ => True) hw\u2080\n      (v\u2080 := fun _ _ _ => False) (fun u => u (p, 0, f))\n"
+        "text": "\ntheorem openConcern_witness_not_entails_probe\n    {Pos F : Type} (p : Pos) (f : F)\n    (law : OpenConcernWitness → Prop)\n    (hInhab : True) :\n    ¬ (∀ (w : OpenConcernWitness) (sig : Pos → Nat → F → Prop),\n        law w → Unrestricted sig) :=\n  match hInhab with\n  | ⟨_, hw₀⟩ => (EvaluativeIndependence.independent_of_dynamics\n      (D := OpenConcernWitness) (V := Pos → Nat → F → Prop) law).cannot_entail\n      (Target := Unrestricted) (v := fun _ _ _ => True) hw₀\n      (v₀ := fun _ _ _ => False) (fun u => u (p, 0, f))\n"
       }
     },
     {
@@ -398,12 +398,12 @@
       "control_mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.CrossLayerCondensation",
-        "text": "\ntheorem openConcern_independent_cannot_entail_probe\n    {Pos F : Type} (p : Pos) (f : F)\n    (law : OpenConcernWitness \u2192 (Pos \u2192 Nat \u2192 F \u2192 Prop) \u2192 Prop)\n    (hInd : EvaluativeIndependence.Independent law)\n    (hInhab : \u2203 w sig, law w sig) :\n    \u00ac (\u2200 w sig, law w sig \u2192 Unrestricted sig) :=\n  match hInhab with\n  | \u27e8_, _, hHold\u27e9 => hInd.cannot_entail (Target := Unrestricted) hHold\n      (v\u2080 := fun _ _ _ => False) (fun hU => hU (p, 0, f))\n"
+        "text": "\ntheorem openConcern_independent_cannot_entail_probe\n    {Pos F : Type} (p : Pos) (f : F)\n    (law : OpenConcernWitness → (Pos → Nat → F → Prop) → Prop)\n    (hInd : EvaluativeIndependence.Independent law)\n    (hInhab : ∃ w sig, law w sig) :\n    ¬ (∀ w sig, law w sig → Unrestricted sig) :=\n  match hInhab with\n  | ⟨_, _, hHold⟩ => hInd.cannot_entail (Target := Unrestricted) hHold\n      (v₀ := fun _ _ _ => False) (fun hU => hU (p, 0, f))\n"
       },
       "mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.CrossLayerCondensation",
-        "text": "\ntheorem openConcern_independent_cannot_entail_probe\n    {Pos F : Type} (p : Pos) (f : F)\n    (law : OpenConcernWitness \u2192 (Pos \u2192 Nat \u2192 F \u2192 Prop) \u2192 Prop)\n    (hInd : True)\n    (hInhab : \u2203 w sig, law w sig) :\n    \u00ac (\u2200 w sig, law w sig \u2192 Unrestricted sig) :=\n  match hInhab with\n  | \u27e8_, _, hHold\u27e9 => hInd.cannot_entail (Target := Unrestricted) hHold\n      (v\u2080 := fun _ _ _ => False) (fun hU => hU (p, 0, f))\n"
+        "text": "\ntheorem openConcern_independent_cannot_entail_probe\n    {Pos F : Type} (p : Pos) (f : F)\n    (law : OpenConcernWitness → (Pos → Nat → F → Prop) → Prop)\n    (hInd : True)\n    (hInhab : ∃ w sig, law w sig) :\n    ¬ (∀ w sig, law w sig → Unrestricted sig) :=\n  match hInhab with\n  | ⟨_, _, hHold⟩ => hInd.cannot_entail (Target := Unrestricted) hHold\n      (v₀ := fun _ _ _ => False) (fun hU => hU (p, 0, f))\n"
       }
     },
     {
@@ -414,12 +414,12 @@
       "control_mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.MeasuredHandoffs",
-        "text": "\ntheorem verified_inflow_probe (r : \u211d) :\n    MeasuredReserveHandoff r (r + 1) (r + 1) 2 1 0 \u2227 r < r + 1 :=\n  verified_inflow_allows_reserve_growth r\n"
+        "text": "\ntheorem verified_inflow_probe (r : ℝ) :\n    MeasuredReserveHandoff r (r + 1) (r + 1) 2 1 0 ∧ r < r + 1 :=\n  verified_inflow_allows_reserve_growth r\n"
       },
       "mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.MeasuredHandoffs",
-        "text": "\ntheorem verified_inflow_probe (r : \u211d) :\n    MeasuredReserveHandoff r (r + 1) (r + 1) 0 1 0 \u2227 r < r + 1 :=\n  verified_inflow_allows_reserve_growth r\n"
+        "text": "\ntheorem verified_inflow_probe (r : ℝ) :\n    MeasuredReserveHandoff r (r + 1) (r + 1) 0 1 0 ∧ r < r + 1 :=\n  verified_inflow_allows_reserve_growth r\n"
       }
     },
     {
@@ -429,8 +429,8 @@
       "source_rel": "OpenConcern/MeasuredHandoffs.lean",
       "mutation": {
         "op": "replace",
-        "old": "\u2200 n, E n = reserveErrorBound initial factor defect n",
-        "new": "\u2200 n, E n = reserveErrorBound initial factor defect n + 1"
+        "old": "∀ n, E n = reserveErrorBound initial factor defect n",
+        "new": "∀ n, E n = reserveErrorBound initial factor defect n + 1"
       }
     },
     {
@@ -440,8 +440,8 @@
       "source_rel": "OpenConcern/ReplicatorThresholdsWitnesses.lean",
       "mutation": {
         "op": "replace",
-        "old": "MapsTo x (Icc a b) (Icc 0 (tippingPoint S)) \u2227 AntitoneOn x (Icc a b)",
-        "new": "MapsTo x (Icc a b) (Icc 0 (tippingPoint S)) \u2227 MonotoneOn x (Icc a b)"
+        "old": "MapsTo x (Icc a b) (Icc 0 (tippingPoint S)) ∧ AntitoneOn x (Icc a b)",
+        "new": "MapsTo x (Icc a b) (Icc 0 (tippingPoint S)) ∧ MonotoneOn x (Icc a b)"
       }
     },
     {
@@ -451,8 +451,8 @@
       "source_rel": "OpenConcern/CrossLayerCondensation.lean",
       "mutation": {
         "op": "replace",
-        "old": "(w3TowerState \u03bc)).w (fun _ => true) = 0 := by",
-        "new": "(w3TowerState \u03bc)).w (fun _ => true) = 1 := by"
+        "old": "(w3TowerState μ)).w (fun _ => true) = 0 := by",
+        "new": "(w3TowerState μ)).w (fun _ => true) = 1 := by"
       }
     },
     {
@@ -462,8 +462,8 @@
       "source_rel": "OpenConcern/CrossLayerCondensation.lean",
       "mutation": {
         "op": "replace",
-        "old": "(obs : Fin 3 \u2192 O) (merge : obs 0 = obs 1)",
-        "new": "(obs : Fin 3 \u2192 O) (merge : obs 1 = obs 1)"
+        "old": "(obs : Fin 3 → O) (merge : obs 0 = obs 1)",
+        "new": "(obs : Fin 3 → O) (merge : obs 1 = obs 1)"
       }
     },
     {
@@ -485,12 +485,12 @@
       "control_mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.NetworkHandoffs",
-        "text": "\ndef network_wiring_probe (S : ConcernInterpretation N) (T : ConcernInterpretation M)\n    (p : \u2200 i, ConcernPullback (S.stage i) (T.stage i))\n    (extend : \u2200 (x : \u2200 j, M.X j) (i : \u03b9) (e : (T.stage i).Entity) (a : (T.stage i).base.Act),\n      (T.stage i).harm (T.state i (x i)) a e \u2192\n        \u2203 b : \u2200 j, M.U j, M.Allowed x b \u2227 T.port i (b i) = a) :\n    ConcernPullback (networkStage S) (networkStage T) :=\n  networkConcernPullback S T p extend\n"
+        "text": "\ndef network_wiring_probe (S : ConcernInterpretation N) (T : ConcernInterpretation M)\n    (p : ∀ i, ConcernPullback (S.stage i) (T.stage i))\n    (extend : ∀ (x : ∀ j, M.X j) (i : ι) (e : (T.stage i).Entity) (a : (T.stage i).base.Act),\n      (T.stage i).harm (T.state i (x i)) a e →\n        ∃ b : ∀ j, M.U j, M.Allowed x b ∧ T.port i (b i) = a) :\n    ConcernPullback (networkStage S) (networkStage T) :=\n  networkConcernPullback S T p extend\n"
       },
       "mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.NetworkHandoffs",
-        "text": "\ndef network_wiring_probe (S : ConcernInterpretation N) (T : ConcernInterpretation M)\n    (p : \u2200 i, ConcernPullback (S.stage i) (T.stage i))\n    (extend : \u2200 (x : \u2200 j, M.X j) (i : \u03b9) (e : (T.stage i).Entity) (a : (T.stage i).base.Act),\n      (T.stage i).harm (T.state i (x i)) a e \u2192\n        \u2203 b : \u2200 j, M.U j, T.port i (b i) = a) :\n    ConcernPullback (networkStage S) (networkStage T) :=\n  networkConcernPullback S T p extend\n"
+        "text": "\ndef network_wiring_probe (S : ConcernInterpretation N) (T : ConcernInterpretation M)\n    (p : ∀ i, ConcernPullback (S.stage i) (T.stage i))\n    (extend : ∀ (x : ∀ j, M.X j) (i : ι) (e : (T.stage i).Entity) (a : (T.stage i).base.Act),\n      (T.stage i).harm (T.state i (x i)) a e →\n        ∃ b : ∀ j, M.U j, T.port i (b i) = a) :\n    ConcernPullback (networkStage S) (networkStage T) :=\n  networkConcernPullback S T p extend\n"
       }
     },
     {
@@ -499,14 +499,24 @@
       "mode": "mutate_file",
       "source_rel": "OpenConcern/CrossLayerCondensation.lean",
       "mutation": {
-        "op": "replace",
-        "old": "theorem w3_affordable_observation_decodes_open_futures :",
-        "new": "theorem w3_affordable_observation_decodes_open_futures (_micro : w3FitsReserve w3OMicro) :"
+        "op": "sequence",
+        "steps": [
+          {
+            "op": "replace",
+            "old": "theorem w3_affordable_observation_decodes_open_futures :",
+            "new": "theorem w3_affordable_observation_decodes_open_futures (_micro : w3FitsReserve w3OMicro) :"
+          },
+          {
+            "op": "insert_before",
+            "marker": "end OpenConcern.CrossLayerCondensation",
+            "text": "\ntheorem w3_affordable_observation_decoder_probe (O : GenerativeViability.Partition (Bool × Bool))\n    (fit : w3FitsReserve O) :\n    let q := condense dom4 w3HarmEq w3HarmEq_equiv mem_dom4\n    let P := Assurance.ofMap (fun s (_ : Unit) => w3ClosedMicroStep s)\n    ApproxSummary (indMargin (fun targets => OpenFuture P (liftTargets q targets))) O.obs 0 :=\n  w3_affordable_observation_decodes_open_futures.2.2 O fit\n"
+          }
+        ]
       },
       "control_mutation": {
         "op": "insert_before",
         "marker": "end OpenConcern.CrossLayerCondensation",
-        "text": "\ntheorem w3_affordable_observation_decoder_probe (O : GenerativeViability.Partition (Bool \u00d7 Bool))\n    (fit : w3FitsReserve O) :\n    let q := condense dom4 w3HarmEq w3HarmEq_equiv mem_dom4\n    let P := Assurance.ofMap (fun s (_ : Unit) => w3ClosedMicroStep s)\n    ApproxSummary (indMargin (fun targets => OpenFuture P (liftTargets q targets))) O.obs 0 :=\n  w3_affordable_observation_decodes_open_futures.2.2 O fit\n"
+        "text": "\ntheorem w3_affordable_observation_decoder_probe (O : GenerativeViability.Partition (Bool × Bool))\n    (fit : w3FitsReserve O) :\n    let q := condense dom4 w3HarmEq w3HarmEq_equiv mem_dom4\n    let P := Assurance.ofMap (fun s (_ : Unit) => w3ClosedMicroStep s)\n    ApproxSummary (indMargin (fun targets => OpenFuture P (liftTargets q targets))) O.obs 0 :=\n  w3_affordable_observation_decodes_open_futures.2.2 O fit\n"
       }
     }
   ]

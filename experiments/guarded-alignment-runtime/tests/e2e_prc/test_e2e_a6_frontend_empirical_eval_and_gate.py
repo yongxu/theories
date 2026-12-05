@@ -353,7 +353,7 @@ class TestE2EA6FrontendEmpiricalEvalAndGate(unittest.TestCase):
             if s
         }
         required = {
-            "OperationalSpace.DonskerVaradhan.dv_gap_eq_kl",
+            "ProbabilityCore.DonskerVaradhan.dv_gap_eq_kl",
             "UmegakiDPI.umegakiRelEnt_dpi_kraus",
             "SymbolicFlow.residual_passthrough_contracts_and_tracks_moving_ground",
         }
@@ -385,10 +385,10 @@ class TestE2EA6FrontendEmpiricalEvalAndGate(unittest.TestCase):
     def test_t1_f15_01_zero_parser_edit_donsker_varadhan_integration(self) -> None:
         root = find_repo_root()
         snippet = """import CompilerTarget.Periphery
-import OperationalSpace.DonskerVaradhan
+import ProbabilityCore.DonskerVaradhan
 
 section
-open OperationalSpace.DonskerVaradhan
+open ProbabilityCore.DonskerVaradhan
 
 example {U : Type} (S : Finset U) (π ℓ q : U → ℝ) {θ : ℝ}
     (hπ : IsFullSupportPrior S π) (hq : IsSimplexDist S q) (hθ : 0 < θ) :
@@ -870,7 +870,7 @@ end
         entries = _extract_manifest_entries(mdata)
         self.assertTrue(entries)
         for target_decl in (
-            "OperationalSpace.DonskerVaradhan.dv_gap_eq_kl",
+            "ProbabilityCore.DonskerVaradhan.dv_gap_eq_kl",
             "UmegakiDPI.umegakiRelEnt_dpi_kraus",
             "SymbolicFlow.residual_passthrough_contracts_and_tracks_moving_ground",
         ):

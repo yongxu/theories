@@ -41,7 +41,7 @@ class TestTargetAOffline(unittest.TestCase):
         # Periphery [S1/Std3] including alias OperationalSpace.dv_gap_eq_kl
         dv_res = target_a.resolve_theorem_target(load_golden_bundle("G20.b_dv"))
         self.assertEqual(dv_res["target_lib"], target_a.PERIPHERY_LIBRARY)
-        self.assertEqual(dv_res["resolved_theorem"], "OperationalSpace.DonskerVaradhan.dv_gap_eq_kl")
+        self.assertEqual(dv_res["resolved_theorem"], "ProbabilityCore.DonskerVaradhan.dv_gap_eq_kl")
         self.assertEqual(dv_res["allowed_axioms"], target_a.STANDARD_AXIOMS)
 
         umegaki = parse_prc_bundle({

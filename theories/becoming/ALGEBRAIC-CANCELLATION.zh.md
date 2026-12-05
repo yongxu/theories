@@ -2,6 +2,8 @@
 
 [首页](../../README.zh.md) · [English](ALGEBRAIC-CANCELLATION.md) · [形式内核](KERNEL.zh.md) · [CB3 原始提问](../../sources/15-codex-theory-conversations/2026-12-03-algebraic-cancellation-vp-vnp-bridge.md) · [复核方法](../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md)
 
+*本版落后于英文版：它依 2026 年 12 月 4 日的[英文版](ALGEBRAIC-CANCELLATION.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
+
 ## 1. 从三个方向看抵消
 
 取一个元素全为 1 的矩阵。每个置换都贡献同一个乘积。自然数上的积和式把这 $n!$ 项全部相加。行列式给置换加上奇偶符号，在 $n\ge2$ 时，交换两行就能把各项配成符号相反的一对，结果为零。改动系数所在的环、电路允许的运算或乘法的次序，哪一步推理还能成立？

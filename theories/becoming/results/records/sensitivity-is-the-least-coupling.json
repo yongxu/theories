@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-12-05T03:45:00+00:00",
   "statement": {
     "zh": "律在每个历史下读有限多个条件时，经其敏感而读：于双重否定下，敏感是它所经的最小的耦合。给定消失之判定（它给出有限全知原则），尾之律是反例；条件编号时，每个反例都给出弱有限全知原则。",
     "en": "A law reading finitely many conditions under each history reads through what it is sensitive to: up to double negation, sensitivity is the least coupling. Given a decision of vanishing (giving LPO) the tail law is a counterexample; with numbered conditions every counterexample gives WLPO."
@@ -282,7 +282,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Sensitivity.lean",
       "role": "proof",
-      "sha256": "77728950281c39837469a338e34f5499e8570c27c02db7e0c2e011f3c8089376",
+      "sha256": "da5a1e73a1d8894173e860e52494f18310d48250d5630cf1f66a855d69a6ad5c",
       "declarations": [
         "Becoming.ExchangeLaw.ReadsWithin",
         "Becoming.ExchangeLaw.ReadsFinitely",
@@ -345,15 +345,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
       "role": "proof",
-      "sha256": "af8f749d0e3bcf9953917e7abe5a1db42be168d364d5aa9ad2343811526787f6",
-      "declarations": [
-        "Becoming.ChanceFloors.or_true"
-      ]
+      "sha256": "d14ddb5fd69a7494a0c1473c17a2128499e8211d44926a8defe2648aa322e522",
+      "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Counterfactual.lean",
       "role": "proof",
-      "sha256": "a7c605911fd5cc3c64f24928022a6b3a98b457859c6618eeeb733fb154419a61",
+      "sha256": "f3b31232d94f4851561985a8dc7c48306180ba7534597709024d0d35eb4bdac3",
       "declarations": [
         "Becoming.ExchangeLaw",
         "Becoming.ExchangeLaw.GivesAlike",
@@ -413,8 +411,16 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LegacyPrelude.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.ChanceFloors.or_true"
+      ],
+      "sha256": "6aa17b9482328928ff4f3b5b5086b5c150463563b36444172f7c94b4d7072202"
     }
   ],
   "proof_bindings": [
@@ -457,6 +463,13 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.Prelude",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LegacyPrelude.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.LegacyPrelude",
       "success_pointer": "/status",
       "success_value": "passed"
     }
@@ -515,6 +528,9 @@
     {
       "en": "2026-10-20: 26 bookkeeping notes condensed from 16 October 2026 to 20 October 2026: receipts rebound, sources re-pointed or rehashed after reading their changes, with the claim unchanged. Each note is kept verbatim in the snapshot _process/architecture/history/fce289993a3ba0dd/sensitivity-is-the-least-registration.json and in git.",
       "zh": "2026-10-20：26 条记账性说明合并（16 October 2026 至 20 October 2026）：收据重绑、来源重指或重算哈希，主张不变。每条原文保存在快照 _process/architecture/history/fce289993a3ba0dd/sensitivity-is-the-least-registration.json 和 git 中。"
+    },
+    {
+      "en": "2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: added 1 split/target Lean module binding(s), and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts."
     }
   ],
   "text_versions": [

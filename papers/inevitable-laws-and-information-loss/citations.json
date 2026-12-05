@@ -3,7 +3,7 @@
   "paper": "inevitable-laws-and-information-loss",
   "row": "CFP3",
   "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/inevitable-laws-verification.json",
-  "receipt_sha256": "36b98cbf74410f73f0273f855abf0defc04f54de4531493f8743d3b0a4bc72e3",
+  "receipt_sha256": "64be7c78289506125d2e9c2974f4a9b54f9a5e13f50a03c4c6c80a25c98ff7b7",
   "contracts_file": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/HeadlineContracts.lean",
   "total_authored_theorems_in_package": 136,
   "headline_contract_count": 73,
@@ -14,7 +14,7 @@
       "module": "InevitableLaws.WaveParticleComplementarity",
       "file": "inevitable-laws/InevitableLaws/WaveParticleComplementarity.lean",
       "full_name": "InevitableLaws.pure_ket_traceDist_eq_sqrt",
-      "line": 154,
+      "line": 155,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -28,7 +28,7 @@
       "module": "InevitableLaws.WaveParticleComplementarity",
       "file": "inevitable-laws/InevitableLaws/WaveParticleComplementarity.lean",
       "full_name": "InevitableLaws.pure_detector_wave_particle_equality",
-      "line": 251,
+      "line": 252,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -42,7 +42,7 @@
       "module": "InevitableLaws.WaveParticleComplementarity",
       "file": "inevitable-laws/InevitableLaws/WaveParticleComplementarity.lean",
       "full_name": "InevitableLaws.englert_wave_particle_inequality",
-      "line": 343,
+      "line": 344,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -56,7 +56,7 @@
       "module": "InevitableLaws.WaveParticleComplementarity",
       "file": "inevitable-laws/InevitableLaws/WaveParticleComplementarity.lean",
       "full_name": "InevitableLaws.full_which_way_eq_pinch",
-      "line": 492,
+      "line": 493,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -70,7 +70,7 @@
       "module": "InevitableLaws.WaveParticleComplementarity",
       "file": "inevitable-laws/InevitableLaws/WaveParticleComplementarity.lean",
       "full_name": "InevitableLaws.full_interference_forbids_which_way",
-      "line": 370,
+      "line": 371,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -84,7 +84,7 @@
       "module": "InevitableLaws.WaveParticleComplementarity",
       "file": "inevitable-laws/InevitableLaws/WaveParticleComplementarity.lean",
       "full_name": "InevitableLaws.strict_mixed_bath_duality_witness",
-      "line": 392,
+      "line": 393,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -98,7 +98,7 @@
       "module": "InevitableLaws.WaveParticleComplementarity",
       "file": "inevitable-laws/InevitableLaws/WaveParticleComplementarity.lean",
       "full_name": "InevitableLaws.mixed_bath_joint_information",
-      "line": 409,
+      "line": 410,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -112,7 +112,7 @@
       "module": "InevitableLaws.WaveParticleComplementarity",
       "file": "inevitable-laws/InevitableLaws/WaveParticleComplementarity.lean",
       "full_name": "InevitableLaws.screen_fringe_attained",
-      "line": 587,
+      "line": 588,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -238,7 +238,7 @@
       "module": "InevitableLaws.PlanckQuantizationAndRadiation",
       "file": "inevitable-laws/InevitableLaws/PlanckQuantizationAndRadiation.lean",
       "full_name": "InevitableLaws.energy_proportional_to_frequency",
-      "line": 44,
+      "line": 45,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -252,7 +252,7 @@
       "module": "InevitableLaws.PlanckQuantizationAndRadiation",
       "file": "inevitable-laws/InevitableLaws/PlanckQuantizationAndRadiation.lean",
       "full_name": "InevitableLaws.boseEinsteinOcc_eq",
-      "line": 67,
+      "line": 68,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -266,13 +266,13 @@
       "module": "InevitableLaws.PlanckQuantizationAndRadiation",
       "file": "inevitable-laws/InevitableLaws/PlanckQuantizationAndRadiation.lean",
       "full_name": "InevitableLaws.truncated_oscillator_gibbs_unique_optimum",
-      "line": 94,
+      "line": 93,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "source_header": "theorem truncated_oscillator_gibbs_unique_optimum (N : ℕ) {β : ℝ} (hb : 0 < β) (hbar ω : ℝ) : let g := truncatedGibbs N (β * hbar * ω) IsSimplexDist Finset.univ g ∧ ∀ p, IsSimplexDist Finset.univ p → oscillatorObjective β hbar ω g - oscillatorObjective β hbar ω p = (1 / β) * Becoming.FreeEnergy.divergence Finset.univ p g ∧ oscillatorObjective β hbar ω p ≤ oscillatorObjective β hbar ω g ∧ (oscillatorObjective β hbar ω p = oscillatorObjective β hbar ω g ↔ p = g)",
+      "source_header": "theorem truncated_oscillator_gibbs_unique_optimum (N : ℕ) {β : ℝ} (hb : 0 < β) (hbar ω : ℝ) : let g := truncatedGibbs N (β * hbar * ω) IsSimplexDist Finset.univ g ∧ ∀ p, IsSimplexDist Finset.univ p → oscillatorObjective β hbar ω g - oscillatorObjective β hbar ω p = (1 / β) * ProbabilityCore.klDiv Finset.univ p g ∧ oscillatorObjective β hbar ω p ≤ oscillatorObjective β hbar ω g ∧ (oscillatorObjective β hbar ω p = oscillatorObjective β hbar ω g ↔ p = g)",
       "claim": "Theorem 4.2: Donsker–Varadhan Gibbs unique optimum and exact KL free-energy gap"
     },
     {
@@ -280,7 +280,7 @@
       "module": "InevitableLaws.PlanckQuantizationAndRadiation",
       "file": "inevitable-laws/InevitableLaws/PlanckQuantizationAndRadiation.lean",
       "full_name": "InevitableLaws.truncated_planck_tendsto_exact",
-      "line": 134,
+      "line": 133,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -294,7 +294,7 @@
       "module": "InevitableLaws.PlanckQuantizationAndRadiation",
       "file": "inevitable-laws/InevitableLaws/PlanckQuantizationAndRadiation.lean",
       "full_name": "InevitableLaws.planck_classical_equipartition_limit",
-      "line": 158,
+      "line": 157,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -308,7 +308,7 @@
       "module": "InevitableLaws.PlanckQuantizationAndRadiation",
       "file": "inevitable-laws/InevitableLaws/PlanckQuantizationAndRadiation.lean",
       "full_name": "InevitableLaws.planck_high_freq_exponential_suppression",
-      "line": 193,
+      "line": 192,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -322,7 +322,7 @@
       "module": "InevitableLaws.PlanckQuantizationAndRadiation",
       "file": "inevitable-laws/InevitableLaws/PlanckQuantizationAndRadiation.lean",
       "full_name": "InevitableLaws.rayleighJeans_uv_catastrophe",
-      "line": 211,
+      "line": 210,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -336,7 +336,7 @@
       "module": "InevitableLaws.PlanckQuantizationAndRadiation",
       "file": "inevitable-laws/InevitableLaws/PlanckQuantizationAndRadiation.lean",
       "full_name": "InevitableLaws.planck_uv_finite_and_stefan_boltzmann_scaling",
-      "line": 240,
+      "line": 239,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -350,7 +350,7 @@
       "module": "InevitableLaws.PlanckQuantizationAndRadiation",
       "file": "inevitable-laws/InevitableLaws/PlanckQuantizationAndRadiation.lean",
       "full_name": "InevitableLaws.planck_hbar_firewall",
-      "line": 299,
+      "line": 298,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -634,7 +634,7 @@
         "Quot.sound",
         "propext"
       ],
-      "source_header": "theorem mean_energy_readout_situational_for_entropy : let pDet : Fin 3 → ℝ := ![0, 1, 0] let pMix : Fin 3 → ℝ := ![1 / 2, 0, 1 / 2] OperationalSpace.DonskerVaradhan.IsSimplexDist Finset.univ pDet ∧ OperationalSpace.DonskerVaradhan.IsSimplexDist Finset.univ pMix ∧ simplexMeanEnergy3 pDet = 1 ∧ simplexMeanEnergy3 pMix = 1 ∧ simplexShannonEnt3 pDet = 0 ∧ simplexShannonEnt3 pMix = Real.log 2 ∧ ProjectionAudit.Situational (fun p : {q : Fin 3 → ℝ // OperationalSpace.DonskerVaradhan.IsSimplexDist Finset.univ q} => simplexMeanEnergy3 p.val) (fun p => simplexShannonEnt3 p.val = 0)",
+      "source_header": "theorem mean_energy_readout_situational_for_entropy : let pDet : Fin 3 → ℝ := ![0, 1, 0] let pMix : Fin 3 → ℝ := ![1 / 2, 0, 1 / 2] ProbabilityCore.DonskerVaradhan.IsSimplexDist Finset.univ pDet ∧ ProbabilityCore.DonskerVaradhan.IsSimplexDist Finset.univ pMix ∧ simplexMeanEnergy3 pDet = 1 ∧ simplexMeanEnergy3 pMix = 1 ∧ simplexShannonEnt3 pDet = 0 ∧ simplexShannonEnt3 pMix = Real.log 2 ∧ ProjectionAudit.Situational (fun p : {q : Fin 3 → ℝ // ProbabilityCore.DonskerVaradhan.IsSimplexDist Finset.univ q} => simplexMeanEnergy3 p.val) (fun p => simplexShannonEnt3 p.val = 0)",
       "claim": "§7.1 / §4: (0,1,0) and (1/2,0,1/2) share mean energy 1 with entropy 0 vs log 2"
     },
     {

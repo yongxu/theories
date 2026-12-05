@@ -174,7 +174,7 @@ python3 -B -O check_complexity_barriers.py
 python3 -B -O test_complexity_barriers_tampers.py
 ```
 
-[row]: ../../../_process/board/rows/CB1.md
+[row]: ../../../_process/BECOMING-WORKBOARD.md
 [route]: ../../../sources/15-codex-theory-conversations/2026-12-03-complexity-barriers-p-vs-np-route-a.md
 [time]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean
 [poly]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/PolymorphismAndReductions.lean

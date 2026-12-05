@@ -62,7 +62,7 @@ def _dynamic_manifest_entries() -> list[dict]:
         {
             "id": "dv_upper_bound", "wen_name": "熵势上界", "en_name": "dvObjective_le_riskSensitiveValue",
             "module": "CompilerTarget.Periphery",
-            "decl": "OperationalSpace.DonskerVaradhan.dvObjective_le_riskSensitiveValue",
+            "decl": "ProbabilityCore.DonskerVaradhan.dvObjective_le_riskSensitiveValue",
             "stratum": "S1/Std3", "axiom_profile": "standard", "noncomputable": True,
             "execution_class": "host_lean_only", "supported_backends": ["target_a"],
             "unsupported_backend_reasons": {"target_b": "UNBOUNDED_DELEGATE_TO_LEAN"},
@@ -70,13 +70,13 @@ def _dynamic_manifest_entries() -> list[dict]:
                 binder("U", "Type", "implicit"), binder("S", "Finset U"),
                 binder("π", "U → ℝ"), binder("ℓ", "U → ℝ"), binder("q", "U → ℝ"),
                 binder("θ", "ℝ", "implicit"),
-                binder("hπ", "OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π"),
-                binder("hq", "OperationalSpace.DonskerVaradhan.IsSimplexDist S q"), binder("hθ", "0 < θ"),
+                binder("hπ", "ProbabilityCore.DonskerVaradhan.IsFullSupportPrior S π"),
+                binder("hq", "ProbabilityCore.DonskerVaradhan.IsSimplexDist S q"), binder("hθ", "0 < θ"),
             ],
             "instances": [],
             "required_premises": ["IsFullSupportPrior S π", "IsSimplexDist S q", "0 < θ"],
             "ir_premises": [{"op": "atom", "name": name} for name in ("hπ", "hq", "hθ")],
-            "conclusion_template": "OperationalSpace.DonskerVaradhan.dvObjective S π ℓ θ q ≤ OperationalSpace.DonskerVaradhan.riskSensitiveValue S π ℓ θ",
+            "conclusion_template": "ProbabilityCore.DonskerVaradhan.dvObjective S π ℓ θ q ≤ ProbabilityCore.DonskerVaradhan.riskSensitiveValue S π ℓ θ",
         },
         {
             "id": "custom_core_handoff_preserves", "wen_name": "动态撤接保储",
@@ -922,7 +922,7 @@ class Iteration4SurfaceRegressionTests(unittest.TestCase):
         self.assertIn("theorem named :", prc_surface.to_lean(module))
 
         qualified = prc_surface.parse_surface(
-            "law t (OperationalSpace : Prop) := OperationalSpace.DonskerVaradhan.dv_gap_eq_kl")
+            "law t (ProbabilityCore : Prop) := ProbabilityCore.DonskerVaradhan.dv_gap_eq_kl")
         bundle = prc_surface.lower_surface(qualified)["bundle_dict"]
         self.assertTrue(bundle["metadata"]["authored_body_preserved"])
         self.assertNotIn("theorem", bundle["query"])
@@ -1234,7 +1234,7 @@ class ZeroParserEditManifestTests(unittest.TestCase):
             (
                 "dv_gap_eq_kl",
                 "律 险差即熵 [S1/Std3] := 险差即熵",
-                "OperationalSpace.DonskerVaradhan.dv_gap_eq_kl",
+                "ProbabilityCore.DonskerVaradhan.dv_gap_eq_kl",
                 "IsFullSupportPrior S π",
             ),
             (
@@ -1348,7 +1348,7 @@ class ZeroParserEditManifestTests(unittest.TestCase):
             verify_lean=False,
         )
         self.assertEqual(dv_ta["verdict"], ir.VERDICT_OBLIGATION_EMITTED)
-        self.assertIn("OperationalSpace.DonskerVaradhan.dvObjective_le_riskSensitiveValue", dv_ta["lean_source"])
+        self.assertIn("ProbabilityCore.DonskerVaradhan.dvObjective_le_riskSensitiveValue", dv_ta["lean_source"])
 
         dv_missing = ir.parse_prc_bundle(
             {
@@ -1363,7 +1363,7 @@ class ZeroParserEditManifestTests(unittest.TestCase):
                         "conclusion": {"op": "dv_upper_bound"},
                     },
                 ],
-                "query": {"theorem": "OperationalSpace.DonskerVaradhan.dvObjective_le_riskSensitiveValue", "law_id": "dv_upper_bound"},
+                "query": {"theorem": "ProbabilityCore.DonskerVaradhan.dvObjective_le_riskSensitiveValue", "law_id": "dv_upper_bound"},
             }
         )
         dv_loc = target_a.compile_target_a(dv_missing, manifest=manifest, verify_lean=False)

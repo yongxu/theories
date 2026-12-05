@@ -4,8 +4,8 @@
   "bridge_module": "CompilerTarget",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261204T174349.568368Z",
-  "verified_utc": "2026-12-04T17:43:49Z",
+  "utc": "20261205T020027.662193Z",
+  "verified_utc": "2026-12-05T02:00:27Z",
   "status": "passed",
   "scope": "Isolated 3-layer CompilerTarget verification across CompilerTarget (0-axiom Init-only relational kernel facade, polymorphic coupledPairScale, and 20 1:1 Daoli.EN.Target ASCII mirrors), CompilerTarget.Way (0-axiom SeeingTheWay adapter), CompilerTarget.Periphery (Std3 Mathlib bridge), and isolated DaoliDSL provenance/Firewall-2 syntax layer. What is not proved: empirical premise recognition on real-world or finite logs (PremiseRecognition, Rule 2 correspondence is not checked), unbounded non-finite refutation beyond Target B bounds, normative Stratum-3 commitments (ParamIndep / not_entails), and Mathlib periphery theorems outside CompilerTarget.Periphery.",
   "source_paths": {
@@ -16,7 +16,7 @@
   },
   "source_sha256": {
     "CompilerTarget": "3d2ff1a0f6e6fffbc8153c23dcf0620690e8e7a07f82db59143ec160e85fd4bb",
-    "CompilerTarget.Way": "fe40199aa817d3c3fb04d78c3c1ae507cedc0e5882412a40e20ce720f63e071f",
+    "CompilerTarget.Way": "8a7bcdfe695967f6e883d2b6320f9aaaf0042ebbf670f504031e5f6364dbd73b",
     "CompilerTarget.Periphery": "4dc20d65c843d50380a00648a5fe8e2ecfae84511e497be0b0987d10e5d7297a",
     "DaoliDSL": "8301c6e5f1d4e1f88236ef0bc234fef2165449f83aac55fedc370e213545fc2f"
   },
@@ -2286,7 +2286,6 @@
         "Becoming.ShownOrder",
         "Becoming.Significance",
         "Becoming.Space",
-        "Becoming.Spine.AumannMutualKnowledge",
         "Becoming.Standpoints",
         "Becoming.Stock",
         "Becoming.StrainWorldConeBridge",
@@ -3029,8 +3028,8 @@
         "Init",
         "SeeingTheWay.NonDualityAndWay"
       ],
-      "source_sha256": "fe40199aa817d3c3fb04d78c3c1ae507cedc0e5882412a40e20ce720f63e071f",
-      "olean_sha256": "c7b05f61372a51a0c06a52bc94e4f91b736838a778ad044a1162a81f8dc44336"
+      "source_sha256": "8a7bcdfe695967f6e883d2b6320f9aaaf0042ebbf670f504031e5f6364dbd73b",
+      "olean_sha256": "0bb8f5935f8de1844b1e3ea2f77b43cb7290d17f38c107351dc23bc07a562ecf"
     },
     "CompilerTarget.Periphery": {
       "closure": [
@@ -9089,7 +9088,7 @@
         "UmegakiDPI.Core"
       ],
       "source_sha256": "4dc20d65c843d50380a00648a5fe8e2ecfae84511e497be0b0987d10e5d7297a",
-      "olean_sha256": "b0518bacee1bc4d0fd1ec97d9d0b1d14eb194f21c4c355327a53cebabb57d6da"
+      "olean_sha256": "28c26b0fb43a31765f9dd5ab6fe2413e07b594c1d5cfc52e6b1148c51047ede6"
     },
     "DaoliDSL": {
       "closure": [

@@ -1152,7 +1152,7 @@ theorem fin4_zero_propext_witness :
 import CompilerTarget
 import CompilerTarget.Periphery
 
-example := @OperationalSpace.DonskerVaradhan.dv_gap_eq_kl
+example := @ProbabilityCore.DonskerVaradhan.dv_gap_eq_kl
 example := @SymbolicFlow.residual_passthrough_contracts_and_tracks_moving_ground
 example := @UmegakiDPI.umegakiRelEnt_dpi_kraus
 """

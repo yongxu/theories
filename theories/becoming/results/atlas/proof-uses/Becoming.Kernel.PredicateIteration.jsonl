@@ -4,6 +4,9 @@
 {"name": "Becoming.Iteration.imp_iff_iter_gives", "uses": ["Becoming.Iteration.gives_mono", "Becoming.Iteration.iter_iff_stages"]}
 {"name": "Becoming.Iteration.iter_gives_persists", "uses": ["Becoming.Iteration.gives_mono", "Becoming.Iteration.gives_start", "Becoming.Iteration.imp_iff_iter_gives", "Becoming.Iteration.iter_persists"]}
 {"name": "Becoming.Iteration.iter_iff_all", "uses": ["Becoming.Iteration.iter_postfixed", "Becoming.Iteration.iter_within", "Becoming.Iteration.postfixed_in_iter"]}
+{"name": "Becoming.Iteration.iter_iff_gfp", "uses": ["Becoming.Iteration.iter_iff_gfp_of_bounded"]}
+{"name": "Becoming.Iteration.iter_iff_gfp_iff_bounded", "uses": ["Becoming.Iteration.iter_iff_gfp_of_bounded", "Becoming.Iteration.iter_largest"]}
+{"name": "Becoming.Iteration.iter_iff_gfp_of_bounded", "uses": ["Becoming.Iteration.iter_largest"]}
 {"name": "Becoming.Iteration.iter_iff_stages", "uses": []}
 {"name": "Becoming.Iteration.iter_largest", "uses": ["Becoming.Iteration.iter_postfixed", "Becoming.Iteration.iter_within", "Becoming.Iteration.postfixed_in_iter"]}
 {"name": "Becoming.Iteration.iter_persists", "uses": ["Becoming.Iteration.extend_at_places"]}

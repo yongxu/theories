@@ -40,9 +40,7 @@ def «而» (R S : «际» α) : «际» α := fun x z => ∃ y, R x y ∧ S y z
 
 def «非» (R : «际» α) : «际» α := fun x y => ¬ R x y
 
-inductive «及» (R : «际» α) : «际» α
-  | one {x y : α} : R x y → «及» R x y
-  | more {x y z : α} : R x y → «及» R y z → «及» R x z
+abbrev «及» (R : «际» α) : «际» α := Kernel.FiniteCounting.Reach R
 
 structure «类» (E : «际» α) : Prop where
   refl : ∀ x, E x x
