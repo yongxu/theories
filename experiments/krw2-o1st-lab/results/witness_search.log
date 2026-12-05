@@ -43,3 +43,4 @@ XOR_2  <> g3_9     std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 6722
 g3_9   <> AND_2    std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 4594}  strong={'status': 'exact', 'depth': 5}  gap=None
 g3_9   <> XOR_2    std={'status': 'unknown', 'decided_gt': 3, 'layer_size': 6722}  strong={'status': 'unknown', 'decided_gt': 3, 'layer_size': 6534}  gap=None
 pairs=44 gaps=0 unknown=23 t=1438.33s
+resummarise (stored rows, no search rerun): {"num_both_exact": 21, "num_decided_no_gap": 27, "num_decided_gap": 0, "num_undecided": 17, "decided_by_bracket_only": ["XOR_2<>g3_2", "g3_2<>XOR_2", "g3_3<>AND_2", "XOR_2<>g3_7", "g3_7<>XOR_2", "AND_2<>g3_8"]}

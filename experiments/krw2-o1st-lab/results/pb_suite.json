@@ -1,6 +1,6 @@
 {
   "schema": "krw2_o1st_pb_suite_v1",
-  "elapsed_sec": 3.07,
+  "elapsed_sec": 2.82,
   "reports": [
     {
       "instance": "Parity_3<>Parity_3/88leaf_P5xP4",
@@ -149,6 +149,7 @@
         "ledger_rects_checked": 532,
         "ledger_max_abs_error": "0",
         "ledger_exact": true,
+        "T2b_coupled_mass_violations": 0,
         "cs_exchange_rects_checked": 532,
         "cs_exchange_violations": 0,
         "rigidity_rects_checked": 900,
@@ -321,7 +322,7 @@
           "free_dodge": true
         }
       ],
-      "elapsed_sec": 0.09
+      "elapsed_sec": 0.07
     },
     {
       "instance": "Parity_3<>Parity_3/88leaf_P4first",
@@ -470,6 +471,7 @@
         "ledger_rects_checked": 532,
         "ledger_max_abs_error": "0",
         "ledger_exact": true,
+        "T2b_coupled_mass_violations": 0,
         "cs_exchange_rects_checked": 532,
         "cs_exchange_violations": 0,
         "rigidity_rects_checked": 900,
@@ -791,6 +793,7 @@
         "ledger_rects_checked": 268,
         "ledger_max_abs_error": "0",
         "ledger_exact": true,
+        "T2b_coupled_mass_violations": 0,
         "cs_exchange_rects_checked": 268,
         "cs_exchange_violations": 0,
         "rigidity_rects_checked": 268,
@@ -1032,6 +1035,7 @@
         "ledger_rects_checked": 92,
         "ledger_max_abs_error": "0",
         "ledger_exact": true,
+        "T2b_coupled_mass_violations": 0,
         "cs_exchange_rects_checked": 92,
         "cs_exchange_violations": 0,
         "rigidity_rects_checked": 92,
@@ -1204,7 +1208,7 @@
           "free_dodge": true
         }
       ],
-      "elapsed_sec": 0.01
+      "elapsed_sec": 0.0
     },
     {
       "instance": "XOR_2<>MAJ_3/O5_shallow_Rsh",
@@ -1273,6 +1277,7 @@
         "ledger_rects_checked": 52,
         "ledger_max_abs_error": "0",
         "ledger_exact": true,
+        "T2b_coupled_mass_violations": 0,
         "cs_exchange_rects_checked": 52,
         "cs_exchange_violations": 0,
         "rigidity_rects_checked": 52,
@@ -1514,6 +1519,7 @@
         "ledger_rects_checked": 44,
         "ledger_max_abs_error": "0",
         "ledger_exact": true,
+        "T2b_coupled_mass_violations": 0,
         "cs_exchange_rects_checked": 44,
         "cs_exchange_violations": 0,
         "rigidity_rects_checked": 44,
@@ -1755,6 +1761,7 @@
         "ledger_rects_checked": 52,
         "ledger_max_abs_error": "0",
         "ledger_exact": true,
+        "T2b_coupled_mass_violations": 0,
         "cs_exchange_rects_checked": 52,
         "cs_exchange_violations": 0,
         "rigidity_rects_checked": 52,
@@ -1996,6 +2003,7 @@
         "ledger_rects_checked": 68,
         "ledger_max_abs_error": "0",
         "ledger_exact": true,
+        "T2b_coupled_mass_violations": 0,
         "cs_exchange_rects_checked": 68,
         "cs_exchange_violations": 0,
         "rigidity_rects_checked": 62,
@@ -2237,6 +2245,7 @@
         "ledger_rects_checked": 156,
         "ledger_max_abs_error": "0",
         "ledger_exact": true,
+        "T2b_coupled_mass_violations": 0,
         "cs_exchange_rects_checked": 156,
         "cs_exchange_violations": 0,
         "rigidity_rects_checked": 250,
@@ -2478,6 +2487,7 @@
         "ledger_rects_checked": 100,
         "ledger_max_abs_error": "0",
         "ledger_exact": true,
+        "T2b_coupled_mass_violations": 0,
         "cs_exchange_rects_checked": 100,
         "cs_exchange_violations": 0,
         "rigidity_rects_checked": 100,
@@ -2719,6 +2729,7 @@
         "ledger_rects_checked": 268,
         "ledger_max_abs_error": "0",
         "ledger_exact": true,
+        "T2b_coupled_mass_violations": 0,
         "cs_exchange_rects_checked": 268,
         "cs_exchange_violations": 0,
         "rigidity_rects_checked": 380,
@@ -2960,6 +2971,7 @@
         "ledger_rects_checked": 196,
         "ledger_max_abs_error": "0",
         "ledger_exact": true,
+        "T2b_coupled_mass_violations": 0,
         "cs_exchange_rects_checked": 196,
         "cs_exchange_violations": 0,
         "rigidity_rects_checked": 116,
@@ -3201,6 +3213,7 @@
         "ledger_rects_checked": 444,
         "ledger_max_abs_error": "0",
         "ledger_exact": true,
+        "T2b_coupled_mass_violations": 0,
         "cs_exchange_rects_checked": 444,
         "cs_exchange_violations": 0,
         "rigidity_rects_checked": 568,
@@ -3373,7 +3386,7 @@
           "free_dodge": true
         }
       ],
-      "elapsed_sec": 0.1
+      "elapsed_sec": 0.08
     },
     {
       "instance": "XOR_2<>IP_6/canonical",
@@ -3604,7 +3617,7 @@
           "free_dodge": true
         }
       ],
-      "elapsed_sec": 0.25
+      "elapsed_sec": 0.27
     },
     {
       "instance": "XOR_2<>IP_6/xor_flat",
@@ -3835,7 +3848,7 @@
           "free_dodge": true
         }
       ],
-      "elapsed_sec": 0.23
+      "elapsed_sec": 0.2
     },
     {
       "instance": "XOR_2<>XOR_2/gadget_E[b1:0]",
@@ -3904,6 +3917,7 @@
         "ledger_rects_checked": 64,
         "ledger_max_abs_error": "0",
         "ledger_exact": true,
+        "T2b_coupled_mass_violations": 0,
         "cs_exchange_rects_checked": 64,
         "cs_exchange_violations": 0,
         "rigidity_rects_checked": 68,
@@ -4145,6 +4159,7 @@
         "ledger_rects_checked": 244,
         "ledger_max_abs_error": "0",
         "ledger_exact": true,
+        "T2b_coupled_mass_violations": 0,
         "cs_exchange_rects_checked": 244,
         "cs_exchange_violations": 0,
         "rigidity_rects_checked": 268,
@@ -4386,6 +4401,7 @@
         "ledger_rects_checked": 126,
         "ledger_max_abs_error": "0",
         "ledger_exact": true,
+        "T2b_coupled_mass_violations": 0,
         "cs_exchange_rects_checked": 126,
         "cs_exchange_violations": 0,
         "rigidity_rects_checked": 142,
@@ -4558,7 +4574,7 @@
           "free_dodge": true
         }
       ],
-      "elapsed_sec": 0.01
+      "elapsed_sec": 0.0
     },
     {
       "instance": "XOR_2<>MAJ_3/gadget_E[b1:01]",
@@ -4627,6 +4643,7 @@
         "ledger_rects_checked": 114,
         "ledger_max_abs_error": "0",
         "ledger_exact": true,
+        "T2b_coupled_mass_violations": 0,
         "cs_exchange_rects_checked": 114,
         "cs_exchange_violations": 0,
         "rigidity_rects_checked": 130,
@@ -4799,7 +4816,7 @@
           "free_dodge": true
         }
       ],
-      "elapsed_sec": 0.01
+      "elapsed_sec": 0.0
     },
     {
       "instance": "XOR_2<>IP_4/gadget_E[b1:02]",
@@ -4868,6 +4885,7 @@
         "ledger_rects_checked": 193,
         "ledger_max_abs_error": "0",
         "ledger_exact": true,
+        "T2b_coupled_mass_violations": 0,
         "cs_exchange_rects_checked": 193,
         "cs_exchange_violations": 0,
         "rigidity_rects_checked": 211,
@@ -5040,7 +5058,7 @@
           "free_dodge": true
         }
       ],
-      "elapsed_sec": 0.02
+      "elapsed_sec": 0.01
     },
     {
       "instance": "XOR_2<>Res1_4/gadget_E[b1:02]",
@@ -5109,6 +5127,7 @@
         "ledger_rects_checked": 300,
         "ledger_max_abs_error": "0",
         "ledger_exact": true,
+        "T2b_coupled_mass_violations": 0,
         "cs_exchange_rects_checked": 300,
         "cs_exchange_violations": 0,
         "rigidity_rects_checked": 324,
@@ -5350,6 +5369,7 @@
         "ledger_rects_checked": 716,
         "ledger_max_abs_error": "0",
         "ledger_exact": true,
+        "T2b_coupled_mass_violations": 0,
         "cs_exchange_rects_checked": 716,
         "cs_exchange_violations": 0,
         "rigidity_rects_checked": 796,
@@ -5522,7 +5542,7 @@
           "free_dodge": true
         }
       ],
-      "elapsed_sec": 0.04
+      "elapsed_sec": 0.03
     },
     {
       "instance": "XOR_3<>Parity_3/gadget_E[b1:01]+E[b2:01]",
@@ -5671,6 +5691,7 @@
         "ledger_rects_checked": 2644,
         "ledger_max_abs_error": "0",
         "ledger_exact": true,
+        "T2b_coupled_mass_violations": 0,
         "cs_exchange_rects_checked": 2644,
         "cs_exchange_violations": 0,
         "rigidity_rects_checked": 3124,
@@ -5843,7 +5864,7 @@
           "free_dodge": false
         }
       ],
-      "elapsed_sec": 0.11
+      "elapsed_sec": 0.1
     },
     {
       "instance": "XOR_2<>Res2_5/gadget_E[b1:03]",
@@ -5912,6 +5933,7 @@
         "ledger_rects_checked": 564,
         "ledger_max_abs_error": "0",
         "ledger_exact": true,
+        "T2b_coupled_mass_violations": 0,
         "cs_exchange_rects_checked": 564,
         "cs_exchange_violations": 0,
         "rigidity_rects_checked": 528,
@@ -6084,7 +6106,7 @@
           "free_dodge": true
         }
       ],
-      "elapsed_sec": 0.08
+      "elapsed_sec": 0.07
     }
   ]
 }

@@ -1,7 +1,7 @@
-Parity_3<>Parity_3/88leaf_P5xP4        L=  88 D= 8 Fedge=0.4167 allpairs=0.3125 W1fb=0.33 W3forced=0.00 W3fb=0.00 freeDodge=1.00 minimax=1.0 excess=-2.0 MI=4.000 rate2=True B1=True B2B3=True/0/0 t=0.09s
+Parity_3<>Parity_3/88leaf_P5xP4        L=  88 D= 8 Fedge=0.4167 allpairs=0.3125 W1fb=0.33 W3forced=0.00 W3fb=0.00 freeDodge=1.00 minimax=1.0 excess=-2.0 MI=4.000 rate2=True B1=True B2B3=True/0/0 t=0.07s
 Parity_3<>Parity_3/88leaf_P4first      L=  88 D= 8 Fedge=0.4167 allpairs=0.3125 W1fb=0.33 W3forced=0.00 W3fb=0.00 freeDodge=1.00 minimax=1.0 excess=-2.0 MI=4.000 rate2=True B1=True B2B3=True/0/0 t=0.07s
 Parity_3<>Parity_3/canonical_100leaf   L= 100 D= 8 Fedge=0.0000 allpairs=0.0000 W1fb=0.00 W3forced=0.00 W3fb=0.00 freeDodge=1.00 minimax=1.0 excess=-2.0 MI=4.000 rate2=True B1=True B2B3=True/0/0 t=0.06s
-XOR_2<>MAJ_3/P3_Meq_root               L=  40 D= 6 Fedge=0.0000 allpairs=0.0000 W1fb=0.00 W3forced=0.00 W3fb=0.00 freeDodge=1.00 minimax=1.0 excess=-3.169925 MI=2.000 rate2=True B1=True B2B3=True/0/0 t=0.01s
+XOR_2<>MAJ_3/P3_Meq_root               L=  40 D= 6 Fedge=0.0000 allpairs=0.0000 W1fb=0.00 W3forced=0.00 W3fb=0.00 freeDodge=1.00 minimax=1.0 excess=-3.169925 MI=2.000 rate2=True B1=True B2B3=True/0/0 t=0.0s
 XOR_2<>MAJ_3/O5_shallow_Rsh            L=  24 D= 5 Fedge=0.0000 allpairs=0.0000 W1fb=0.00 W3forced=0.00 W3fb=0.00 freeDodge=1.00 minimax=0.415037 excess=-3.169925 MI=2.000 rate2=True B1=True B2B3=True/0/0 t=0.0s
 XOR_2<>MAJ_3/canonical                 L=  20 D= 5 Fedge=0.0000 allpairs=0.0000 W1fb=0.00 W3forced=0.00 W3fb=0.00 freeDodge=1.00 minimax=1.0 excess=-2.584963 MI=2.000 rate2=True B1=True B2B3=True/0/0 t=0.0s
 XOR_2<>NAE_3/canonical                 L=  24 D= 5 Fedge=0.0000 allpairs=0.0000 W1fb=0.00 W3forced=0.00 W3fb=0.00 freeDodge=1.00 minimax=1.0 excess=-2.415037 MI=2.585 rate2=True B1=True B2B3=True/0/0 t=0.0s
@@ -10,16 +10,16 @@ XOR_2<>IP_4/xor_flat                   L=  32 D= 5 Fedge=0.3400 allpairs=0.2647 
 XOR_2<>Res1_4/canonical                L=  48 D= 7 Fedge=0.0000 allpairs=0.0000 W1fb=0.00 W3forced=0.00 W3fb=0.00 freeDodge=1.00 minimax=1.0 excess=-3.169925 MI=3.000 rate2=True B1=True B2B3=True/0/0 t=0.02s
 XOR_2<>Res1_4/xor_flat                 L=  48 D= 6 Fedge=0.5000 allpairs=0.5000 W1fb=0.50 W3forced=0.00 W3fb=0.00 freeDodge=1.00 minimax=1.0 excess=-1.169925 MI=3.000 rate2=True B1=True B2B3=True/0/0 t=0.02s
 XOR_2<>Res2_5/canonical                L=  96 D= 8 Fedge=0.0000 allpairs=0.0000 W1fb=0.00 W3forced=0.00 W3fb=0.00 freeDodge=1.00 minimax=1.0 excess=-3.169925 MI=4.000 rate2=True B1=True B2B3=True/0/0 t=0.08s
-XOR_2<>Res2_5/xor_flat                 L=  80 D= 7 Fedge=0.5000 allpairs=0.5000 W1fb=0.50 W3forced=0.00 W3fb=0.00 freeDodge=1.00 minimax=1.0 excess=-1.169925 MI=4.000 rate2=True B1=True B2B3=True/0/0 t=0.1s
-XOR_2<>IP_6/canonical                  L=  80 D= 7 Fedge=0.0000 allpairs=0.0000 W1fb=0.00 W3forced=0.00 W3fb=0.00 freeDodge=1.00 minimax=1.0 excess=-4.36257 MI=5.170 rate2=True B1=True B2B3=None/None/None t=0.25s
-XOR_2<>IP_6/xor_flat                   L=  80 D= 7 Fedge=0.4387 allpairs=0.4121 W1fb=0.50 W3forced=0.50 W3fb=0.50 freeDodge=0.50 minimax=1.122857 excess=-1.391716 MI=5.170 rate2=True B1=True B2B3=None/None/None t=0.23s
+XOR_2<>Res2_5/xor_flat                 L=  80 D= 7 Fedge=0.5000 allpairs=0.5000 W1fb=0.50 W3forced=0.00 W3fb=0.00 freeDodge=1.00 minimax=1.0 excess=-1.169925 MI=4.000 rate2=True B1=True B2B3=True/0/0 t=0.08s
+XOR_2<>IP_6/canonical                  L=  80 D= 7 Fedge=0.0000 allpairs=0.0000 W1fb=0.00 W3forced=0.00 W3fb=0.00 freeDodge=1.00 minimax=1.0 excess=-4.36257 MI=5.170 rate2=True B1=True B2B3=None/None/None t=0.27s
+XOR_2<>IP_6/xor_flat                   L=  80 D= 7 Fedge=0.4387 allpairs=0.4121 W1fb=0.50 W3forced=0.50 W3fb=0.50 freeDodge=0.50 minimax=1.122857 excess=-1.391716 MI=5.170 rate2=True B1=True B2B3=None/None/None t=0.2s
 XOR_2<>XOR_2/gadget_E[b1:0]            L=  22 D= 6 Fedge=0.2500 allpairs=0.2500 W1fb=0.50 W3forced=0.00 W3fb=0.00 freeDodge=1.00 minimax=1.0 excess=-2.0 MI=1.000 rate2=True B1=True B2B3=True/0/0 t=0.0s
 XOR_2<>Parity_3/gadget_E[b1:01]        L=  96 D= 9 Fedge=0.3750 allpairs=0.3750 W1fb=0.50 W3forced=0.50 W3fb=0.50 freeDodge=0.50 minimax=2.0 excess=-1.0 MI=2.000 rate2=True B1=True B2B3=True/0/0 t=0.01s
-XOR_2<>NAE_3/gadget_E[b1:01]           L=  48 D= 8 Fedge=0.3056 allpairs=0.3500 W1fb=0.50 W3forced=0.25 W3fb=0.25 freeDodge=0.75 minimax=1.584963 excess=-0.245112 MI=2.585 rate2=True B1=True B2B3=True/0/0 t=0.01s
-XOR_2<>MAJ_3/gadget_E[b1:01]           L=  42 D= 8 Fedge=0.3125 allpairs=0.3125 W1fb=0.50 W3forced=0.50 W3fb=0.50 freeDodge=1.00 minimax=1.0 excess=-1.584963 MI=2.000 rate2=True B1=True B2B3=True/0/0 t=0.01s
-XOR_2<>IP_4/gadget_E[b1:02]            L=  76 D= 9 Fedge=0.3467 allpairs=0.3529 W1fb=0.50 W3forced=0.25 W3fb=0.25 freeDodge=0.50 minimax=1.584963 excess=-0.619178 MI=3.322 rate2=True B1=True B2B3=True/0/0 t=0.02s
+XOR_2<>NAE_3/gadget_E[b1:01]           L=  48 D= 8 Fedge=0.3056 allpairs=0.3500 W1fb=0.50 W3forced=0.25 W3fb=0.25 freeDodge=0.75 minimax=1.584963 excess=-0.245112 MI=2.585 rate2=True B1=True B2B3=True/0/0 t=0.0s
+XOR_2<>MAJ_3/gadget_E[b1:01]           L=  42 D= 8 Fedge=0.3125 allpairs=0.3125 W1fb=0.50 W3forced=0.50 W3fb=0.50 freeDodge=1.00 minimax=1.0 excess=-1.584963 MI=2.000 rate2=True B1=True B2B3=True/0/0 t=0.0s
+XOR_2<>IP_4/gadget_E[b1:02]            L=  76 D= 9 Fedge=0.3467 allpairs=0.3529 W1fb=0.50 W3forced=0.25 W3fb=0.25 freeDodge=0.50 minimax=1.584963 excess=-0.619178 MI=3.322 rate2=True B1=True B2B3=True/0/0 t=0.01s
 XOR_2<>Res1_4/gadget_E[b1:02]          L= 124 D=10 Fedge=0.3750 allpairs=0.3750 W1fb=0.50 W3forced=0.50 W3fb=0.50 freeDodge=0.50 minimax=2.0 excess=-1.0 MI=3.000 rate2=True B1=True B2B3=True/0/0 t=0.02s
-XOR_2<>Parity_4/gadget_E[b1:012]       L= 296 D=10 Fedge=0.4375 allpairs=0.4375 W1fb=0.50 W3forced=0.50 W3fb=0.50 freeDodge=0.50 minimax=3.0 excess=0.0 MI=3.000 rate2=True B1=True B2B3=True/0/0 t=0.04s
-XOR_3<>Parity_3/gadget_E[b1:01]+E[b2:01] L= 488 D=12 Fedge=0.6250 allpairs=0.4688 W1fb=0.67 W3forced=0.67 W3fb=0.67 freeDodge=0.33 minimax=2.0 excess=0.0 MI=4.000 rate2=True B1=True B2B3=True/0/0 t=0.11s
-XOR_2<>Res2_5/gadget_E[b1:03]          L= 256 D=11 Fedge=0.3750 allpairs=0.3750 W1fb=0.50 W3forced=0.50 W3fb=0.50 freeDodge=0.50 minimax=2.0 excess=-1.0 MI=4.000 rate2=True B1=True B2B3=True/0/0 t=0.08s
-python3 -B -O run_pb_suite.py  2.65s user 0.16s system 72% cpu 3.859 total
+XOR_2<>Parity_4/gadget_E[b1:012]       L= 296 D=10 Fedge=0.4375 allpairs=0.4375 W1fb=0.50 W3forced=0.50 W3fb=0.50 freeDodge=0.50 minimax=3.0 excess=0.0 MI=3.000 rate2=True B1=True B2B3=True/0/0 t=0.03s
+XOR_3<>Parity_3/gadget_E[b1:01]+E[b2:01] L= 488 D=12 Fedge=0.6250 allpairs=0.4688 W1fb=0.67 W3forced=0.67 W3fb=0.67 freeDodge=0.33 minimax=2.0 excess=0.0 MI=4.000 rate2=True B1=True B2B3=True/0/0 t=0.1s
+XOR_2<>Res2_5/gadget_E[b1:03]          L= 256 D=11 Fedge=0.3750 allpairs=0.3750 W1fb=0.50 W3forced=0.50 W3fb=0.50 freeDodge=0.50 minimax=2.0 excess=-1.0 MI=4.000 rate2=True B1=True B2B3=True/0/0 t=0.07s
+python3 -B -O run_pb_suite.py  2.50s user 0.16s system 83% cpu 3.199 total

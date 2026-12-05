@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import itertools
 import json
+import math
 import sys
 import time
 from pathlib import Path
@@ -130,6 +131,43 @@ def fn_from_tt(name: str, n: int, tt: Sequence[int]) -> BooleanFunction:
     return make_function(name, n, lambda x: t[x])
 
 
+def depth_interval(res: Dict[str, Any]) -> Tuple[int, float]:
+    """[lo, hi] for the depth from one `exact_depth` result (hi = inf when undecided)."""
+    if res["status"] == "exact":
+        return res["depth"], res["depth"]
+    if res["status"] == "exact_lower":
+        return res["depth_gt"] + 1, math.inf
+    return res["decided_gt"] + 1, math.inf
+
+
+def bracket_decide(row: Dict[str, Any]) -> str:
+    """Decide the pair with D_std <= D_strong (a strong protocol solves the standard game).
+
+    'no_gap' when D_std's lower bound meets D_strong's upper bound, 'gap' when D_std's upper bound is
+    below D_strong's lower bound, else 'unknown'.  This decides pairs whose std closure hit the size
+    cap but whose strong depth is exact and equal to the std lower bound (draft E4: 21 + 6 = 27)."""
+    s_lo, s_hi = depth_interval(row["std"])
+    t_lo, t_hi = depth_interval(row["strong"])
+    s_hi = min(s_hi, t_hi)
+    if s_lo >= t_hi:
+        return "no_gap"
+    if s_hi < t_lo:
+        return "gap"
+    return "unknown"
+
+
+def summarise(rows: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    dec = [bracket_decide(r) for r in rows]
+    return {
+        "num_both_exact": sum(1 for r in rows if r["std"]["status"] == "exact" and r["strong"]["status"] == "exact"),
+        "num_decided_no_gap": dec.count("no_gap"),
+        "num_decided_gap": dec.count("gap"),
+        "num_undecided": dec.count("unknown"),
+        "decided_by_bracket_only": [f"{r['f']}<>{r['g']}" for r, d in zip(rows, dec)
+                                    if d != "unknown" and r["strict_gap"] is None],
+    }
+
+
 def run_search(size_cap: int = 2500, verbose: bool = True) -> Dict[str, Any]:
     t0 = time.time()
     outer2 = {"AND_2": (0, 0, 0, 1), "XOR_2": (0, 1, 1, 0)}
@@ -171,14 +209,22 @@ def run_search(size_cap: int = 2500, verbose: bool = True) -> Dict[str, Any]:
         "num_npn3_classes": len(reps3),
         "strict_gaps": gaps,
         "num_unknown": len(unknown),
+        "bracket_summary": summarise(rows),
         "rows": rows,
         "elapsed_sec": round(time.time() - t0, 2),
     }
 
 
 def main() -> None:
-    rep = run_search()
     out = _HERE / "results" / "witness_search.json"
+    if "--resummarise" in sys.argv:
+        # recompute only the derived summary from the stored rows (no search rerun)
+        rep = json.loads(out.read_text(encoding="utf-8"))
+        rep["bracket_summary"] = summarise(rep["rows"])
+        out.write_text(json.dumps(rep, indent=2) + "\n", encoding="utf-8")
+        print("resummarise (stored rows, no search rerun):", json.dumps(rep["bracket_summary"]))
+        return
+    rep = run_search()
     out.write_text(json.dumps(rep, indent=2) + "\n", encoding="utf-8")
     print(f"pairs={rep['num_pairs']} gaps={len(rep['strict_gaps'])} unknown={rep['num_unknown']} t={rep['elapsed_sec']}s")
 

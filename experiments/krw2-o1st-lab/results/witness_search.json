@@ -962,5 +962,19 @@
       "strict_gap": null
     }
   ],
-  "elapsed_sec": 1438.33
+  "elapsed_sec": 1438.33,
+  "bracket_summary": {
+    "num_both_exact": 21,
+    "num_decided_no_gap": 27,
+    "num_decided_gap": 0,
+    "num_undecided": 17,
+    "decided_by_bracket_only": [
+      "XOR_2<>g3_2",
+      "g3_2<>XOR_2",
+      "g3_3<>AND_2",
+      "XOR_2<>g3_7",
+      "g3_7<>XOR_2",
+      "AND_2<>g3_8"
+    ]
+  }
 }

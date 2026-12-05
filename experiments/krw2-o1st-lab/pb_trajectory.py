@@ -272,6 +272,7 @@ def ledger_and_rigidity(ctx: CompCtx, proto: KWProtocolNode, extra_rects: int = 
     rig_checked = 0
     rig_violations = 0
     rig_mass_violations = 0
+    t2b_violations = 0
     for a, b, i in ctx.outer_edges():
         fa, fb = ctx.a_fiber.get(a, 0), ctx.b_fiber.get(b, 0)
         if fa == 0 or fb == 0:
@@ -283,6 +284,8 @@ def ledger_and_rigidity(ctx: CompCtx, proto: KWProtocolNode, extra_rects: int = 
         for r in range(ctx.m):
             if r != i:
                 bdiag_exact *= ctx.g_sizes[(a >> r) & 1]
+        if pi_Sc != 1 / bdiag_exact:  # T2b
+            t2b_violations += 1
         for am, bm in nodes:
             ra, rb = am & fa, bm & fb
             if ra == 0 or rb == 0:
@@ -292,8 +295,10 @@ def ledger_and_rigidity(ctx: CompCtx, proto: KWProtocolNode, extra_rects: int = 
             if cR > 0:
                 pic_R = Fraction(cR, tot_c)
                 ov = Fraction(cR, ra.bit_count() * rb.bit_count())
-                # multiplicative form of the ledger: pi^c(R) = pi(R) * Ov(R) / pi(S_c)
-                err = abs(pic_R - pi_R * ov / pi_Sc)
+                # multiplicative form of the ledger with T2b substituted: pi^c(R) = pi(R) * Ov(R) * B_diag,
+                # B_diag read off g's fiber sizes (NOT from pi(S_c), which would make this a tautology);
+                # the error is non-zero unless T2b's pi(S_c) = 1/B_diag holds on this edge.
+                err = abs(pic_R - pi_R * ov * bdiag_exact)
                 ledger_max_err = max(ledger_max_err, err)
                 ledger_checked += 1
                 # B8(a) Cauchy-Schwarz exchange inequality: pi(R) >= pi^c(R)^2
@@ -313,6 +318,7 @@ def ledger_and_rigidity(ctx: CompCtx, proto: KWProtocolNode, extra_rects: int = 
         "ledger_rects_checked": ledger_checked,
         "ledger_max_abs_error": str(ledger_max_err),
         "ledger_exact": ledger_max_err == 0,
+        "T2b_coupled_mass_violations": t2b_violations,
         "cs_exchange_rects_checked": cs_checked,
         "cs_exchange_violations": cs_violations,
         "rigidity_rects_checked": rig_checked,
@@ -347,8 +353,14 @@ def leaf_is_legit(ctx: CompCtx, out_idx: int, i: int) -> bool:
     return (out_idx // ctx.k) == i
 
 
-def walk(ctx: CompCtx, proto: KWProtocolNode, edge: Tuple[int, int, int], policy: str) -> Dict[str, Any]:
-    """Single trajectory restricted to the outer edge fiber `edge`."""
+def walk(ctx: CompCtx, proto: KWProtocolNode, edge: Tuple[int, int, int], policy: str,
+         tie_break: str = "left") -> Dict[str, Any]:
+    """Single trajectory restricted to the outer edge fiber `edge`.
+
+    Ties between equally heavy children go to the left child (`tie_break="left"`, the default used
+    for every stored result) or to the right child (`"right"`).  W1's false-block landings on the
+    88-leaf protocol are tie-break artefacts: the right-first walk is legitimate on 12/12 edges."""
+    require(tie_break in ("left", "right"), "tie_break must be left or right")
     a, b, i = edge
     am, bm = ctx.a_fiber[a], ctx.b_fiber[b]
     node = proto
@@ -378,7 +390,9 @@ def walk(ctx: CompCtx, proto: KWProtocolNode, edge: Tuple[int, int, int], policy
                 forced += 1
                 ok = scored
             scored = ok
-        scored.sort(key=lambda s: -s[0])
+        if tie_break == "right":
+            scored = scored[::-1]
+        scored.sort(key=lambda s: -s[0])  # stable: ties keep the order chosen above
         p, node, am, bm = scored[0]
         step = -math.log2(p)
         kl += step
@@ -442,6 +456,51 @@ def free_dodge_exists(ctx: CompCtx, proto: KWProtocolNode, edge: Tuple[int, int,
         "min_excess_kl_minus_length_bits": round(ex, 6) if ex < math.inf else None,
         "free_dodge": mm <= 1.0 + 1e-12,
     }
+
+
+def fiber_leaf_ledger(ctx: CompCtx, proto: KWProtocolNode,
+                      edge: Tuple[int, int, int]) -> List[Tuple[Fraction, int, bool, int]]:
+    """Every leaf meeting the fiber of `edge`: (exact pi_ab mass, tree depth, legit?, output index).
+
+    Independent of `free_dodge_exists`: masses are read off the leaf rectangle itself, not
+    accumulated step by step, so `min over legit leaves of log2 1/mass - depth` cross-checks the DP."""
+    a, b, i = edge
+    fa, fb = ctx.a_fiber[a], ctx.b_fiber[b]
+    sa, sb = fa.bit_count(), fb.bit_count()
+    out: List[Tuple[Fraction, int, bool, int]] = []
+
+    def rec(nd: KWProtocolNode, am: int, bm: int, d: int) -> None:
+        if nd.kind == "leaf":
+            require(nd.output_idx is not None, "leaf lacks output")
+            out.append((Fraction(am.bit_count() * bm.bit_count(), sa * sb), d,
+                        leaf_is_legit(ctx, nd.output_idx, i), nd.output_idx))
+            return
+        for ch, ca, cb in children(nd, am, bm):
+            if ca and cb:
+                rec(ch, ca, cb, d + 1)
+
+    rec(proto, fa, fb, 0)
+    return out
+
+
+def exact_false_mass(ctx: CompCtx, proto: KWProtocolNode, edge: Tuple[int, int, int]) -> Fraction:
+    """F_ab as an exact Fraction."""
+    return sum((m for m, _, lg, _ in fiber_leaf_ledger(ctx, proto, edge) if not lg), Fraction(0))
+
+
+def j_marginal(g: BooleanFunction, c: int, J: Sequence[int]) -> Dict[Tuple[int, ...], Fraction]:
+    """Law of y_J for y uniform on g^{-1}(c) (exact)."""
+    words = [y for y in range(1 << g.n) if g.tt[y] == c]
+    law: Dict[Tuple[int, ...], Fraction] = {}
+    for y in words:
+        w = tuple((y >> j) & 1 for j in J)
+        law[w] = law.get(w, Fraction(0)) + Fraction(1, len(words))
+    return law
+
+
+def collision(law: Dict[Tuple[int, ...], Fraction]) -> Fraction:
+    """sum_w P(w)^2; equals 2^{-|J|} iff the law is uniform on {0,1}^J (Cauchy-Schwarz)."""
+    return sum((p * p for p in law.values()), Fraction(0))
 
 
 def false_block_profile(ctx: CompCtx, proto: KWProtocolNode) -> Dict[str, Any]:

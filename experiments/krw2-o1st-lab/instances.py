@@ -257,6 +257,18 @@ def gadget_suite() -> List[Instance]:
     return out
 
 
+def parity_k(k: int) -> BooleanFunction:
+    return make_function(f"Parity_{k}", k, lambda x: bin(x).count("1") & 1)
+
+
+def parity_gadget_family(k: int) -> Instance:
+    """P_k = E[b1 : 0..k-2] in front of the canonical XOR_2 <> Parity_k protocol (draft T4d).
+
+    On the two outer edges with i = 0 every legitimate leaf has KL - length = k - 4 exactly."""
+    require(k >= 2, "k >= 2")
+    return gadget_instance(2, f"Parity_{k}", parity_k(k), [(1, list(range(k - 1)))])
+
+
 def killer_instances() -> List[Instance]:
     fns = standard_functions()
     out: List[Instance] = []
