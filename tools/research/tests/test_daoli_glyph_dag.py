@@ -70,17 +70,49 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertEqual(metrics["logic_combinators"], 27)
         self.assertEqual(metrics["order_polarity"], 4)
         self.assertEqual(metrics["finite_numerals"], 6)
+        self.assertEqual(metrics["finite_numerals_extended"], 7)
+        self.assertEqual(metrics["normative_modals_fw2"], 5)
+        self.assertEqual(metrics["deixis_and_analogical"], 16)
+        self.assertEqual(metrics["inquiry_and_metalang"], 13)
+        self.assertEqual(metrics["causal_and_choice_verbs"], 11)
+        self.assertEqual(metrics["aspect_and_degree_operators"], 18)
+        self.assertEqual(metrics["formal_science_operators"], 31)
         self.assertEqual(metrics["unmapped_yet"], 1)
-        self.assertEqual(metrics["substrate_unobserved"], ["如"])
-        self.assertEqual(metrics["substrate_total"], 54)
-        self.assertEqual(metrics["closed_vocab"], 307)
+        self.assertIn("如", metrics["substrate_unobserved"])
+        self.assertEqual(metrics["substrate_v25_total"], 54)
+        self.assertEqual(metrics["substrate_v26_expansion"], 101)
+        self.assertEqual(metrics["substrate_total"], 155)
+        self.assertEqual(metrics["closed_vocab"], 408)
+        self.assertEqual(metrics["fw2_dual_guard_count"], 17)
+        self.assertEqual(metrics["tier_c_roots_count"], 20)
+        self.assertEqual(metrics["hijack_registry_count"], 9)
+        self.assertEqual(metrics["reductions_a_count"], 57)
+        self.assertGreaterEqual(metrics["reductions_a_count"], 35)
+        self.assertEqual(metrics["reductions_b_count"], 2)
         self.assertEqual(metrics["thm_total"], 88)
         self.assertEqual(metrics["pillars_total"], 12)
         self.assertEqual(metrics["treatise_clauses"], 40)
         self.assertEqual(metrics["treatise_roots_used"], 30)
         self.assertEqual(metrics["treatise_stratum3"], 3)
         self.assertEqual(metrics["role_counts"], {"map": 153, "projection": 54, "construction": 43, "orientation": 3})
-        self.assertEqual(data.get("schema_version"), "2.5.0")
+        self.assertEqual(data.get("schema_version"), "2.6.0")
+
+        # Programmatically verify pairwise disjointness across substrate sub-buckets and 0 collisions with formal/banned
+        sub = data["lexical_substrate"]
+        seen_sub: set[str] = set()
+        for k, v in sub.items():
+            self.assertEqual(len(set(v)), len(v), f"duplicate inside {k}")
+            self.assertEqual(seen_sub & set(v), set(), f"overlap in {k}")
+            seen_sub |= set(v)
+        forbidden = {r["char"] for r in data["roots"]} | {x["char"] for x in data["derived"]} | set(data["banned_nicknames"])
+        self.assertEqual(seen_sub & forbidden, set())
+        self.assertNotIn("莫", seen_sub)
+        self.assertEqual(
+            set(sub["finite_numerals"] + sub["finite_numerals_extended"]),
+            set("零一二两三四五六七八九十半"),
+        )
+        cwm_bian = next(w for w in data["classical_wisdom_map"] if w["char"] == "变")
+        self.assertNotIn("易", cwm_bian["def_expr"])
         self.assertEqual(metrics["reduplicatives_count"], 7)
         self.assertEqual(metrics["structural_compounds_count"], 22)
         compounds = data["compounds"]
@@ -113,6 +145,7 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertEqual(metrics["wisdom_mech"], 169)
         self.assertEqual(metrics["wisdom_eth"], 23)
         self.assertEqual(metrics["wisdom_dual"], 6)
+        self.assertNotIn("wisdom_firewall_theorems", data)
         self.assertEqual(metrics["wisdom_firewall_theorems"], 27)
         self.assertEqual(metrics["native_core_thms"], 41)
         self.assertEqual(metrics["native_periph_thms"], 10)
@@ -166,7 +199,7 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertTrue(any("Firewall-2 violation" in e for e in errs_fw2), errs_fw2)
 
         fw2_t = copy.deepcopy(data)
-        s3_cl = next(cl for cl in fw2_t["treatise_40"] if cl["module"].startswith("Stratum-3"))
+        s3_cl = next(cl for cl in fw2_t["treatise_40"] if cl["module"].startswith("Normative"))
         s3_cl["anchors"] = ["ShouldFail"]
         errs_fw2_t, _, _ = dgd.verify_data(fw2_t, dgd.ROOT, decl_map)
         self.assertTrue(any("Firewall-2 violation" in e for e in errs_fw2_t), errs_fw2_t)
@@ -249,11 +282,25 @@ class DaoliGlyphDagTests(unittest.TestCase):
         errs_w_oov, _, _ = dgd.verify_data(bad_w_oov, dgd.ROOT, decl_map)
         self.assertTrue(any("OOV chars ['锆']" in e for e in errs_w_oov), errs_w_oov)
 
-        # 10. Check 16 tamper rejection (dropped theorem in wisdom_firewall_theorems)
-        bad_wfb = copy.deepcopy(data)
-        bad_wfb["wisdom_firewall_theorems"] = bad_wfb["wisdom_firewall_theorems"][:-1]
-        errs_wfb, _, _ = dgd.verify_data(bad_wfb, dgd.ROOT, decl_map)
-        self.assertTrue(any("wisdom_firewall_theorems != WisdomFirewallBifurcation.lean decls" in e for e in errs_wfb), errs_wfb)
+        # 10. Check 16 tamper rejection (dropped theorem in results/wisdom/wisdoms/)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            tmp_lean = tmp_root / "experiments/integrated-correction/general-framework/generative-basis/lean"
+            shutil.copytree(dgd.LEAN_BASE / "daoli-l2", tmp_lean / "daoli-l2")
+            for sub in ("becoming", "generative-viability", "open-ontology", "constructive-synthesis",
+                        "scale-irreducibility", "deeper", "inquiry-root",
+                        "GenerativeCore.lean", "Depletion.lean"):
+                src_p = dgd.LEAN_BASE / sub
+                if src_p.exists():
+                    (tmp_lean / sub).symlink_to(src_p)
+            tmp_wdir = tmp_root / "theories/becoming/results/wisdom/wisdoms"
+            tmp_wdir.mkdir(parents=True)
+            wfb_path = dgd.ROOT / "theories/becoming/results/wisdom/wisdoms/w-firewall-2-bifurcation.json"
+            wfb_obj = json.loads(wfb_path.read_text(encoding="utf-8"))
+            wfb_obj["awaited_lean_anchors"] = wfb_obj["awaited_lean_anchors"][:-1]
+            (tmp_wdir / "w-firewall-2-bifurcation.json").write_text(json.dumps(wfb_obj), encoding="utf-8")
+            errs_wfb, _, _ = dgd.verify_data(copy.deepcopy(data), tmp_root, decl_map)
+            self.assertTrue(any("WisdomFirewallBifurcation.lean decls" in e for e in errs_wfb), errs_wfb)
 
         # 11. Check 17 & 18 tamper rejections (Stratum-3 glyph leak, OOV char, ASCII mirror mismatch, core axiom flip)
         bad_nat_s3 = copy.deepcopy(data)
@@ -311,10 +358,10 @@ class DaoliGlyphDagTests(unittest.TestCase):
 
         # 2. Unobserved CJK char in unmapped_yet is allowed (never rejected as "deadwood")
         unobs = copy.deepcopy(data)
-        unobs["lexical_substrate"]["unmapped_yet"] += "乎"
+        unobs["lexical_substrate"]["unmapped_yet"] += "哉"
         errs_unobs, metrics_unobs, _ = dgd.verify_data(unobs, dgd.ROOT, decl_map)
         self.assertEqual(errs_unobs, [], errs_unobs)
-        self.assertIn("乎", metrics_unobs["substrate_unobserved"])
+        self.assertIn("哉", metrics_unobs["substrate_unobserved"])
 
         # 3. pure_grammar exceeding 20 chars
         over = copy.deepcopy(data)
@@ -323,11 +370,81 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertTrue(any("lexical_substrate.pure_grammar length" in e and "> 20" in e for e in errs_over), errs_over)
 
         # 4. Missing required keys in lexical_substrate (including unmapped_yet)
-        for missing_key in ("finite_numerals", "unmapped_yet"):
+        for missing_key in ("finite_numerals", "unmapped_yet", "normative_modals_fw2"):
             miss = copy.deepcopy(data)
             del miss["lexical_substrate"][missing_key]
             errs_miss, _, _ = dgd.verify_data(miss, dgd.ROOT, decl_map)
             self.assertTrue(any("Missing required lexical_substrate keys" in e for e in errs_miss), errs_miss)
+
+        # 5. Collision with banned_nicknames ('莫') in lexical_substrate must be rejected
+        ban_sub = copy.deepcopy(data)
+        ban_sub["lexical_substrate"]["inquiry_and_metalang"] += "莫"
+        errs_ban, _, _ = dgd.verify_data(ban_sub, dgd.ROOT, decl_map)
+        self.assertTrue(any("Overlap lexical_substrate/banned_nicknames" in e for e in errs_ban), errs_ban)
+
+        # 6. Deleting '如' from unmapped_yet or '零' from finite_numerals_extended must be rejected
+        drop_ru = copy.deepcopy(data)
+        drop_ru["lexical_substrate"]["unmapped_yet"] = ""
+        errs_ru, _, _ = dgd.verify_data(drop_ru, dgd.ROOT, decl_map)
+        self.assertTrue(any("Rule 2 violation" in e for e in errs_ru), errs_ru)
+
+        drop_zero = copy.deepcopy(data)
+        drop_zero["lexical_substrate"]["finite_numerals_extended"] = "五七八九十半"
+        errs_zero, _, _ = dgd.verify_data(drop_zero, dgd.ROOT, decl_map)
+        self.assertTrue(any("finite_numerals + finite_numerals_extended mismatch" in e for e in errs_zero), errs_zero)
+
+    def test_rejects_v26_guardrail_and_boundary_tampers(self):
+        """Checks 20-23 tamper tests: FW2 isolation, 3-tier boundary law, domain-hijack & CWM homograph, reductions."""
+        data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
+        decl_map = dgd.build_live_lean_decl_map(dgd.ROOT)
+
+        # 1. Check 20: normative_modals_fw2 ('宜'/'勿') injected into Stratum-1 def_expr or CWM MECH
+        fw2_der = copy.deepcopy(data)
+        fw2_der["derived"][0]["def_expr"] += "宜"
+        errs_fw2_d, _, _ = dgd.verify_data(fw2_der, dgd.ROOT, decl_map)
+        self.assertTrue(any("FW2 isolation violation" in e for e in errs_fw2_d), errs_fw2_d)
+
+        fw2_cwm = copy.deepcopy(data)
+        mech_w = next(w for w in fw2_cwm["classical_wisdom_map"] if w["aspect_mode"] == "MECH")
+        mech_w["def_expr"] += "勿"
+        errs_fw2_w, _, _ = dgd.verify_data(fw2_cwm, dgd.ROOT, decl_map)
+        self.assertTrue(any("FW2 isolation violation" in e for e in errs_fw2_w), errs_fw2_w)
+
+        # Dropping a glyph from fw2_dual_guard
+        drop_guard = copy.deepcopy(data)
+        drop_guard["fw2_dual_guard"]["entries"] = drop_guard["fw2_dual_guard"]["entries"][1:]
+        errs_dg, _, _ = dgd.verify_data(drop_guard, dgd.ROOT, decl_map)
+        self.assertTrue(any("fw2_dual_guard glyph coverage mismatch" in e for e in errs_dg), errs_dg)
+
+        # 2. Check 21: Tier B0 tampered or Tier C root dropped
+        bad_b0 = copy.deepcopy(data)
+        bad_b0["three_tier_boundary_law"]["tier_b_universal_process"]["b0_irreducible"] = "化反"
+        errs_b0, _, _ = dgd.verify_data(bad_b0, dgd.ROOT, decl_map)
+        self.assertTrue(any("b0_irreducible mismatch" in e for e in errs_b0), errs_b0)
+
+        # 3. Check 22: Domain hijack alias tampered or quantum '易' re-injected into CWM '变'
+        bad_hj = copy.deepcopy(data)
+        bad_hj["domain_hijack_registry"]["entries"][0]["canonical_domain_alias"] = "退"
+        errs_hj, _, _ = dgd.verify_data(bad_hj, dgd.ROOT, decl_map)
+        self.assertTrue(any("domain_hijack_registry" in e for e in errs_hj), errs_hj)
+
+        bad_yi = copy.deepcopy(data)
+        for w in bad_yi["classical_wisdom_map"]:
+            if w["char"] == "变":
+                w["def_expr"] = "随步而出异或出先界而易其态序"
+        errs_yi, _, _ = dgd.verify_data(bad_yi, dgd.ROOT, decl_map)
+        self.assertTrue(any("CWM homograph contamination" in e for e in errs_yi), errs_yi)
+
+        # 4. Check 23: Truncating A-grade < 35 or clearing B-grade counterexample_watch
+        bad_cred_a = copy.deepcopy(data)
+        bad_cred_a["classical_reductions"]["a_grade_consensus"] = bad_cred_a["classical_reductions"]["a_grade_consensus"][:10]
+        errs_ca, _, _ = dgd.verify_data(bad_cred_a, dgd.ROOT, decl_map)
+        self.assertTrue(any("a_grade_consensus count" in e for e in errs_ca), errs_ca)
+
+        bad_cred_b = copy.deepcopy(data)
+        bad_cred_b["classical_reductions"]["b_grade_disputed"][0]["counterexample_watch"] = ""
+        errs_cb, _, _ = dgd.verify_data(bad_cred_b, dgd.ROOT, decl_map)
+        self.assertTrue(any("Invalid B-grade classical_reductions row" in e for e in errs_cb), errs_cb)
 
     def test_rejects_lean_source_mutations_for_checks_17_to_19(self):
         """Real source-file mutation tamper tests (private Stratum-3 decl, axiom, string-masked sorry,

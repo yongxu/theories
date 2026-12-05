@@ -35,7 +35,7 @@ pub fn execute(c: &V) -> V {
                     s.starts_with("REJECTED_TAMPER:") ||
                 matches!(s,"UNMONITORED"|"CONE_BLIND_SPOT") {
             4
-        } else if s == "INVALID_INPUT" {
+        } else if s == "INVALID_INPUT" || s.starts_with("E-") {
             2
         } else if matches!(s,"REFUTED"|"CONTESTED_READING"|"OBSTRUCTED") {
             3
@@ -43,36 +43,178 @@ pub fn execute(c: &V) -> V {
     v.insert("exit_code", V::number(code));
     v
 }
+fn collect_expr_refs<'a>(
+    node: &'a V,
+    decl_ids: &BTreeSet<&'a str>,
+    bound: &BTreeSet<&'a str>,
+    out: &mut Vec<&'a str>,
+) {
+    match node {
+        V::String(s) => {
+            let trimmed = s.trim();
+            if !trimmed.is_empty() && !bound.contains(trimmed) && decl_ids.contains(trimmed) {
+                out.push(trimmed);
+            }
+            for part in trimmed.split(|c: char| !(c.is_alphanumeric() || c == '_' || c == '-')) {
+                if !part.is_empty() && !bound.contains(part) && decl_ids.contains(part) {
+                    out.push(part);
+                }
+            }
+        }
+        V::Array(items) => {
+            for item in items {
+                collect_expr_refs(item, decl_ids, bound, out);
+            }
+        }
+        V::Object(map) => {
+            let op_raw = map
+                .get("op")
+                .or_else(|| map.get("kind"))
+                .and_then(V::string)
+                .unwrap_or("");
+            let is_quant = op_raw.eq_ignore_ascii_case("forall")
+                || op_raw.eq_ignore_ascii_case("exists");
+            let is_closed_op = op_raw.eq_ignore_ascii_case("closed")
+                || op_raw.eq_ignore_ascii_case("modalclosed")
+                || op_raw.eq_ignore_ascii_case("closedrp");
+            let empty_bound = BTreeSet::new();
+            if is_quant {
+                let mut names: Vec<&'a str> = Vec::new();
+                if let Some(v) = map.get("var").and_then(V::string) {
+                    names.push(v);
+                }
+                for b in node.list("vars") {
+                    if let Some(v) = b.string() {
+                        names.push(v);
+                    }
+                }
+                let var_types = match map.get("var_types") {
+                    Some(V::Object(m)) => Some(m),
+                    _ => None,
+                };
+                let mut local = bound.clone();
+                let mut bound_names: BTreeSet<&'a str> = BTreeSet::new();
+                for name in &names {
+                    if let Some(vt) = var_types.and_then(|m| m.get(*name)) {
+                        collect_expr_refs(vt, decl_ids, &local, out);
+                    }
+                    local.insert(name);
+                    bound_names.insert(name);
+                }
+                if let Some(vt_map) = var_types {
+                    for (k, vt) in vt_map {
+                        if !bound_names.contains(k.as_str()) {
+                            collect_expr_refs(vt, decl_ids, bound, out);
+                        }
+                    }
+                }
+                for field in ["body", "expr"] {
+                    if let Some(child) = map.get(field) {
+                        collect_expr_refs(child, decl_ids, &local, out);
+                    }
+                }
+                for (k, child) in map {
+                    if matches!(
+                        k.as_str(),
+                        "op" | "kind" | "canon_op" | "body" | "expr" | "var" | "vars"
+                            | "var_types" | "_span" | "_var_spans"
+                    ) {
+                        continue;
+                    }
+                    let table_ref = matches!(
+                        k.as_str(),
+                        "predicate" | "pred" | "relation" | "rel" | "summary" | "live" | "indices"
+                    ) || (k == "args" && is_closed_op);
+                    collect_expr_refs(
+                        child,
+                        decl_ids,
+                        if table_ref { &empty_bound } else { bound },
+                        out,
+                    );
+                }
+                return;
+            }
+            for (k, child) in map {
+                if matches!(k.as_str(), "op" | "kind" | "canon_op" | "_span" | "_var_spans") {
+                    continue;
+                }
+                let table_ref = matches!(
+                    k.as_str(),
+                    "predicate" | "pred" | "relation" | "rel" | "summary" | "live" | "indices"
+                ) || (k == "args" && is_closed_op);
+                collect_expr_refs(
+                    child,
+                    decl_ids,
+                    if table_ref { &empty_bound } else { bound },
+                    out,
+                );
+            }
+        }
+        _ => {}
+    }
+}
+fn has_valid_reading_metadata(d: &V) -> bool {
+    let has_span = d
+        .get("src_span")
+        .and_then(V::string)
+        .is_some_and(|s| !s.trim().is_empty());
+    if !has_span {
+        return false;
+    }
+    match d.get("delta_premise") {
+        Some(V::String(s)) => !s.trim().is_empty(),
+        Some(V::Array(items)) => items.iter().any(|it| {
+            it.string().is_some_and(|s| !s.trim().is_empty())
+                || matches!(it, V::Object(m) if !m.is_empty())
+        }),
+        Some(V::Object(m)) => !m.is_empty(),
+        _ => false,
+    }
+}
 fn static_check(c: &V) -> Result<()> {
     let ds = c.list("declarations");
+    let decl_ids: BTreeSet<&str> = ds.iter().filter_map(|d| d.str("id")).collect();
     for d in ds {
         if d.flag("eternal_from_prefix") {
             return Err("COMPILE_ERROR:F1_ETERNAL_FROM_PREFIX");
         }
-        if d.str("kind") == Some("offer") &&
-                !d.list("lean_anchors").is_empty() {
+        if d.str("kind") == Some("offer") && d.get("lean_anchors").is_some() {
             return Err("REJECTED_TAMPER:STRATUM3_LEAN_ANCHOR_FORBIDDEN");
+        }
+        if d.str("kind") == Some("reading") && !has_valid_reading_metadata(d) {
+            return Err("REJECTED_TAMPER:MISSING_DELTA_PREMISE");
         }
         if matches!(d.str("stratum"),Some("S1/0ax"|"S1/Std3")) &&
                 d.str("target_stratum") == Some("S3") {
-            return Err("COMPILE_ERROR:独不推义");
+            return Err("COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN");
         }
     }
     for d in ds.iter().filter(|d| matches!(d.str("kind"),Some("claim"|"law")))
         {
         let mut needed = BTreeSet::new();
-        let mut todo: Vec<&V> = d.list("imports").iter().collect();
+        let mut todo: Vec<&str> = Vec::new();
+        for imp in d.list("imports") {
+            todo.push(imp.string().ok_or("E-SCHEMA:IMPORT")?);
+        }
         let mut seen = BTreeSet::new();
         if let Some(V::Object(aliases)) = d.get("aliases") {
             for a in aliases.values() {
-                if let Some(r) = a.get("ref") { todo.push(r); }
+                if let Some(r) = a.get("ref") {
+                    todo.push(r.string().ok_or("E-SCHEMA:IMPORT")?);
+                }
                 for v in a.list("V_set") {
                     needed.insert(v.string().ok_or("E-SCHEMA:V-SET")?.to_string());
                 }
             }
         }
-        while let Some(v) = todo.pop() {
-            let id = v.string().ok_or("E-SCHEMA:IMPORT")?;
+        let empty_bound = BTreeSet::new();
+        for field in ["expr", "premises", "conclusion", "body"] {
+            if let Some(node) = d.get(field) {
+                collect_expr_refs(node, &decl_ids, &empty_bound, &mut todo);
+            }
+        }
+        while let Some(id) = todo.pop() {
+            if Some(id) == d.str("id") { continue; }
             if !seen.insert(id) { continue; }
             let source = decl(c, id)?;
             if source.str("kind") == Some("reading") ||
@@ -85,7 +227,14 @@ fn static_check(c: &V) -> Result<()> {
             for v in source.list("V_set") {
                 needed.insert(v.string().ok_or("E-SCHEMA:V-SET")?.into());
             }
-            todo.extend(source.list("imports"));
+            for imp in source.list("imports") {
+                todo.push(imp.string().ok_or("E-SCHEMA:IMPORT")?);
+            }
+            for field in ["expr", "premises", "conclusion", "body"] {
+                if let Some(node) = source.get(field) {
+                    collect_expr_refs(node, &decl_ids, &empty_bound, &mut todo);
+                }
+            }
         }
         let actual: BTreeSet<_> =
             d.list("V_set").iter().filter_map(V::string).collect();
@@ -373,6 +522,7 @@ fn run(c: &V) -> Result<V> {
     let q = c.at("query")?;
     let stage = c.str("stage").unwrap_or("refute");
     let kind = q.text("kind")?;
+    if kind == "static_check" { return Ok(b::verdict("PASSED_TYPECHECK")); }
     if kind == "monitor" || kind == "twin_prefix" { return monitor(c, q); }
     if stage == "schema_check" { return Ok(b::verdict("ACCEPTED_S3_OFFER")); }
     if stage == "compiler_typecheck" { return Ok(b::verdict(b::UNDECIDED)); }

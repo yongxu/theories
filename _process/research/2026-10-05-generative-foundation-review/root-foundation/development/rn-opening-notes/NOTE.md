@@ -4,7 +4,7 @@
 
 ## What changed
 
-Fifteen of the 24 notes of [the opening](../../../../../../theories/becoming/OPENING.md) were over 300 words. Six are now 300 or fewer, about three minutes at the kit's rates (100 to 130 words a minute); nine are over by 5 to 82 words, the excess what may not be cut ([below](#excess-amendment-1)). The body, in Ren's first person, is unchanged byte for byte, and so are the nine shorter notes. The packet cover ([README](../../../../../../theories/becoming/review/README.md), [README.zh](../../../../../../theories/becoming/review/README.zh.md)) also states its own reading time at its top now: seven to nine minutes, and five to seven for the Chinese.
+Fifteen of the 24 notes of [the opening](../../../../../../theories/becoming/topics/OPENING.md) were over 300 words. Six are now 300 or fewer, about three minutes at the kit's rates (100 to 130 words a minute); nine are over by 5 to 82 words, the excess what may not be cut ([below](#excess-amendment-1)). The body, in Ren's first person, is unchanged byte for byte, and so are the nine shorter notes. The packet cover ([README](../../../../../../theories/becoming/review/README.md), [README.zh](../../../../../../theories/becoming/review/README.zh.md)) also states its own reading time at its top now: seven to nine minutes, and five to seven for the Chinese.
 
 | Note | Before | After |
 |---|---:|---:|

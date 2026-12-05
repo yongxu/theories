@@ -225,7 +225,7 @@ No form of "conceal", "evidence of the law", "seem fitter" or "shown the law" ap
 
 ## S4 (sources, medium, confirmed)
 
-**Location.** theories/becoming/THE-THEORY-OF-BECOMING.md:96 (§3, the new reading clause)
+**Location.** theories/becoming/topics/THE-THEORY-OF-BECOMING.md:96 (§3, the new reading clause)
 
 **Quoted.** “Read as inner alignment, evaluation awareness and the incentive deceptive alignment names, these locate where a trained law can choose otherwise later, where it can act otherwise unread, and when doing so is its own best plan; installation, intention and a recipient's belief are not represented [AI reading]”
 
@@ -604,7 +604,7 @@ A Chinese search on either term finds only one of the two records, and the pair 
 
 ## Z20 (zh-and-fit, low, refuted)
 
-**Location.** theories/becoming/THE-THEORY-OF-BECOMING.md:96 (the reading sentence of the §3 paragraph)
+**Location.** theories/becoming/topics/THE-THEORY-OF-BECOMING.md:96 (the reading sentence of the §3 paragraph)
 
 **Quoted.** “and when doing so is its own best plan”
 

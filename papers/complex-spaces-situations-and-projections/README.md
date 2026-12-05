@@ -7,7 +7,7 @@ The English manuscript follows academic mathematical-physics conventions: operat
 It joins real–complex quantum separation, causal/operational/Hilbert representations, six discriminating situations, and five projection stages in Stratum 1, with empirical correspondence and evaluative independence kept explicit as Firewalls 1 and 2.
 
 The finite-dimensional algebraic Renou result excludes real independent-source attainment of $6\sqrt2$; the external NPA numerical bound near $7.66$ is separate.
-The bilingual reader guides provide the short route: [English](../../theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.md) · [中文](../../theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.zh.md).
+The bilingual reader guides provide the short route: [English](../../theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md) · [中文](../../theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md).
 The [package receipt][receipt] verifies 151 theorems, 92 definitions, and 7 types in six modules, 56 standalone headline contracts, and 21/21 tamper controls. Paper 11 §6.2 gives exactly 57 reviewed theorem anchors, whose ID-to-module/declaration assignments are frozen independently inside `verify_citations.py`.
 
 **Local Mac standing:** under [AGENTS.md Rule 7](../../AGENTS.md), this work remains local; it is not pushed, submitted, sent out, or licensed for release.
@@ -41,6 +41,6 @@ python3 -B -O experiments/integrated-correction/general-framework/generative-bas
 
 That command re-elaborates the package and verifies the existing receipt without overwriting it (verified live at `060d863c21e419fe5389027efb344c6a2f593a4c21ff858b0988ec2eb50e264e`). A failed harness run does not overwrite the passing receipt. Step A expanded `FROZEN` to 20 entries, including all nine upstream root Lean files, and supplied a non-vacuous one-dimensional, singular-outcome `RealNetworkModel` witness for the real-ceiling control.
 
-Shared collection registration is deferred to HC1 on HC-TRAIN-9; the CFP2 board row is to be updated at freeze.
+Catalog metadata and machine-checked verification provenance are recorded in [`paper.json`](paper.json) and [`companion/PROVENANCE.md`](companion/PROVENANCE.md).
 
-[receipt]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/causal-space-projection-verification.json
+[receipt]: companion/PROVENANCE.md

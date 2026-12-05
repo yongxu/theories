@@ -26,6 +26,12 @@ verified prebuilt Mathlib `.olean` whitelist:
    `bayesKernel`, `bayesRecover`, `classical_pinsker`, `classical_bayes_petz_recovery_bound`,
    `kl_zero_exact_reversibility` (probabilistic analogue of `OplaxHistory.chi_bijective_iff_bc_all`),
    and `kl_loss_margin_transfer` (joining directly with `ObservationalFidelity.viability_risk_transfer_bound`).
+5. **Rank-Deficient Support-Projected Petz Recovery, Barnum–Knill, & `χ²₁`:** `supportProj`,
+   `sqrtPos`, `pinvSqrtPos`, `pinvPos`, `SupportSub`, CPTP completion `petzSupportChannel`,
+   `petzSupport_fixes_reference`, `petzSupport_unitary_exact_recovery`,
+   `petzSupport_condExp_exact_recovery`, `barnum_knill_petz_support_bound`,
+   `chi2SupportDivergence`, `chi2Support_data_processing`, `traceNorm_sq_le_chi2Support`,
+   and `continuous_chi2Support_headroom_margin`.
 
 Note: Naive non-commutative `0.5 * ‖ρ - R(Φ(ρ))‖₁² ≤ ΔD` (4.0a) is false (refuted on 2×2
 Z-dephasing), and universal JRS rotated Petz / Umegaki DPI (4.0b) is deferred (requires Lieb/CFC).
@@ -158,6 +164,482 @@ theorem normSq_gram_eq {α β : Type*} [Fintype α] [Fintype β] (u : α → β 
             _ = ∑ j' : α, ∑ p : β, ∑ q : β, u j p * star (u j' p) * (star (u j q) * u j' q) := by
                   refine Finset.sum_congr rfl fun j' _ => Finset.sum_congr rfl fun p _ =>
                     Finset.sum_congr rfl fun q _ => by ring
+
+/-! ## Section 0b: Support Projector, Pseudoinverse Functional Calculus, & `SupportSub` -/
+
+theorem DensityState.nonempty {m : Type*} [Fintype m] [DecidableEq m] (σ : DensityState m) :
+    Nonempty m := by
+  by_contra h
+  haveI : IsEmpty m := not_nonempty_iff.mp h
+  have htr : σ.mat.trace = 0 := by simp [Matrix.trace]
+  rw [σ.trace_one] at htr
+  exact one_ne_zero htr
+
+theorem eq_zero_of_mul_conjTranspose_eq_zero {m n : Type*} [Fintype m] [Fintype n]
+    {M : Matrix m n ℂ} (hM : M * Mᴴ = 0) : M = 0 := by
+  ext i j
+  have hii : (M * Mᴴ) i i = 0 := by rw [hM]; rfl
+  have hre : ((M * Mᴴ) i i).re = 0 := by rw [hii]; rfl
+  rw [Matrix.mul_apply, Complex.re_sum] at hre
+  have hsum : ∑ k : n, ‖M i k‖ ^ 2 = 0 := by
+    rw [← hre]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [Matrix.conjTranspose_apply, complex_norm_sq_eq_mul_conj_re]
+  have hsq : ‖M i j‖ ^ 2 = 0 :=
+    (Finset.sum_eq_zero_iff_of_nonneg fun k _ => sq_nonneg _).mp hsum j (Finset.mem_univ j)
+  exact norm_eq_zero.mp (sq_eq_zero_iff.mp hsq)
+
+theorem SpectralWitness.funcApply_eq_of_witnesses {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w₁ w₂ : SpectralWitness A) (f : ℝ → ℝ) :
+    w₁.funcApply f = w₂.funcApply f := by
+  let W : Matrix n n ℂ := w₁.Uᴴ * w₂.U
+  have hD : Matrix.diagonal (fun i => (w₁.eigs i : ℂ)) * W =
+      W * Matrix.diagonal (fun j => (w₂.eigs j : ℂ)) := by
+    calc
+      Matrix.diagonal (fun i => (w₁.eigs i : ℂ)) * W
+          = (w₁.Uᴴ * w₁.U) * Matrix.diagonal (fun i => (w₁.eigs i : ℂ)) * (w₁.Uᴴ * w₂.U) := by
+        rw [w₁.unitary.1, Matrix.one_mul]
+      _ = w₁.Uᴴ * (w₁.U * Matrix.diagonal (fun i => (w₁.eigs i : ℂ)) * w₁.Uᴴ) * w₂.U := by
+        simp only [Matrix.mul_assoc]
+      _ = w₁.Uᴴ * A * w₂.U := by
+        congr 1; congr 1; exact w₁.decomp.symm
+      _ = w₁.Uᴴ * (w₂.U * Matrix.diagonal (fun j => (w₂.eigs j : ℂ)) * w₂.Uᴴ) * w₂.U := by
+        congr 1; congr 1; exact w₂.decomp
+      _ = (w₁.Uᴴ * w₂.U) * Matrix.diagonal (fun j => (w₂.eigs j : ℂ)) * (w₂.Uᴴ * w₂.U) := by
+        simp only [Matrix.mul_assoc]
+      _ = W * Matrix.diagonal (fun j => (w₂.eigs j : ℂ)) := by
+        rw [w₂.unitary.1, Matrix.mul_one]
+  have hDf : Matrix.diagonal (fun i => (f (w₁.eigs i) : ℂ)) * W =
+      W * Matrix.diagonal (fun j => (f (w₂.eigs j) : ℂ)) := by
+    ext i j
+    have hij := congrArg (fun M : Matrix n n ℂ => M i j) hD
+    simp only [Matrix.diagonal_mul, Matrix.mul_diagonal] at hij ⊢
+    by_cases hW : W i j = 0
+    · simp [hW]
+    · rw [mul_comm (W i j)] at hij
+      have hlam : (w₁.eigs i : ℂ) = (w₂.eigs j : ℂ) := mul_right_cancel₀ hW hij
+      have hreal : w₁.eigs i = w₂.eigs j := Complex.ofReal_inj.mp hlam
+      rw [hreal, mul_comm]
+  calc
+    w₁.funcApply f
+        = w₁.U * Matrix.diagonal (fun i => (f (w₁.eigs i) : ℂ)) * w₁.Uᴴ := rfl
+    _ = w₁.U * Matrix.diagonal (fun i => (f (w₁.eigs i) : ℂ)) * (w₁.Uᴴ * (w₂.U * w₂.Uᴴ)) := by
+      rw [w₂.unitary.2, Matrix.mul_one]
+    _ = w₁.U * ((Matrix.diagonal (fun i => (f (w₁.eigs i) : ℂ)) * W) * w₂.Uᴴ) := by
+      simp only [W, Matrix.mul_assoc]
+    _ = w₁.U * ((W * Matrix.diagonal (fun j => (f (w₂.eigs j) : ℂ))) * w₂.Uᴴ) := by rw [hDf]
+    _ = (w₁.U * w₁.Uᴴ) * w₂.U * Matrix.diagonal (fun j => (f (w₂.eigs j) : ℂ)) * w₂.Uᴴ := by
+      simp only [W, Matrix.mul_assoc]
+    _ = w₂.funcApply f := by
+      rw [w₁.unitary.2, Matrix.one_mul]; rfl
+
+theorem SpectralWitness.eigs_nonneg_of_psd {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) (hA : IsPosSemidef A) (i : n) :
+    0 ≤ w.eigs i := by
+  let v : n → ℂ := fun r => w.U r i
+  have hU : w.Uᴴ *ᵥ v = Pi.single i 1 := by
+    ext j
+    have hji := congrArg (fun M : Matrix n n ℂ => M j i) w.unitary.1
+    simpa [v, Matrix.mulVec, Matrix.mul_apply, Matrix.one_apply, Pi.single_apply, dotProduct,
+      eq_comm] using hji
+  have hAv : star v ⬝ᵥ (A *ᵥ v) = (w.eigs i : ℂ) := by
+    calc
+      star v ⬝ᵥ (A *ᵥ v)
+          = star v ⬝ᵥ ((w.U * Matrix.diagonal (fun k => (w.eigs k : ℂ)) * w.Uᴴ) *ᵥ v) := by
+        congr 1; congr 1; exact w.decomp
+      _ = star (w.Uᴴ *ᵥ v) ⬝ᵥ (Matrix.diagonal (fun k => (w.eigs k : ℂ)) *ᵥ (w.Uᴴ *ᵥ v)) := by
+        simpa [Matrix.conjTranspose_conjTranspose] using
+          quadForm_conj w.Uᴴ (Matrix.diagonal (fun k => (w.eigs k : ℂ))) v
+      _ = (w.eigs i : ℂ) := by
+        rw [hU]; simp [dotProduct, Matrix.mulVec_single, Pi.single_apply]
+  have hq := hA.2 v
+  rw [hAv] at hq
+  simpa using hq
+
+theorem SpectralWitness.funcApply_sub {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) (f g : ℝ → ℝ) :
+    w.funcApply f - w.funcApply g = w.funcApply (fun x => f x - g x) := by
+  simp only [SpectralWitness.funcApply, ← Matrix.mul_sub, ← Matrix.sub_mul]
+  congr 2
+  ext i j
+  by_cases hij : i = j
+  · subst hij; simp
+  · simp [Matrix.diagonal_apply_ne _ hij]
+
+/-- Orthogonal projection onto the positive spectral support `span{u_i | λ_i > 0}`. -/
+noncomputable def SpectralWitness.supportProj {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) : Matrix n n ℂ :=
+  w.funcApply (fun x => if 0 < x then 1 else 0)
+
+noncomputable abbrev supportProj {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) : Matrix n n ℂ :=
+  w.supportProj
+
+/-- Positive-part square root `A_+^{1/2}` via `funcApply`. -/
+noncomputable def SpectralWitness.sqrtPos {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) : Matrix n n ℂ :=
+  w.funcApply (fun x => if 0 < x then Real.sqrt x else 0)
+
+noncomputable abbrev sqrtPos {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) : Matrix n n ℂ :=
+  w.sqrtPos
+
+/-- Moore–Penrose square-root pseudoinverse `(A^+)^{1/2}` via `funcApply`. -/
+noncomputable def SpectralWitness.pinvSqrtPos {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) : Matrix n n ℂ :=
+  w.funcApply (fun x => if 0 < x then (Real.sqrt x)⁻¹ else 0)
+
+noncomputable abbrev pinvSqrtPos {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) : Matrix n n ℂ :=
+  w.pinvSqrtPos
+
+/-- Moore–Penrose spectral pseudoinverse `A^+` via `funcApply`. -/
+noncomputable def SpectralWitness.pinvPos {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) : Matrix n n ℂ :=
+  w.funcApply (fun x => if 0 < x then x⁻¹ else 0)
+
+noncomputable abbrev pinvPos {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) : Matrix n n ℂ :=
+  w.pinvPos
+
+/-- Basis-independent spectral pseudoinverse `A^+` of a Hermitian matrix. -/
+noncomputable def pinvOfHermitian {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (hA : IsHermitian A) : Matrix n n ℂ :=
+  (SpectralWitness.ofHermitian hA).pinvPos
+
+theorem supportProj_isHermitian {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) : IsHermitian (supportProj w) :=
+  w.funcApply_isHermitian _
+
+theorem sqrtPos_isHermitian {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) : IsHermitian (sqrtPos w) :=
+  w.funcApply_isHermitian _
+
+theorem pinvSqrtPos_isHermitian {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) : IsHermitian (pinvSqrtPos w) :=
+  w.funcApply_isHermitian _
+
+theorem pinvPos_isHermitian {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) : IsHermitian (pinvPos w) :=
+  w.funcApply_isHermitian _
+
+theorem supportProj_psd {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) : IsPosSemidef (supportProj w) :=
+  w.funcApply_psd fun i => by split_ifs <;> norm_num
+
+theorem sqrtPos_psd {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) : IsPosSemidef (sqrtPos w) :=
+  w.funcApply_psd fun i => by split_ifs <;> positivity
+
+theorem pinvSqrtPos_psd {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) : IsPosSemidef (pinvSqrtPos w) :=
+  w.funcApply_psd fun i => by split_ifs <;> positivity
+
+theorem pinvPos_psd {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) : IsPosSemidef (pinvPos w) :=
+  w.funcApply_psd fun i => by
+    split_ifs with hi
+    · exact inv_nonneg.mpr (le_of_lt hi)
+    · norm_num
+
+theorem supportProj_sq {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) :
+    supportProj w * supportProj w = supportProj w := by
+  rw [supportProj, SpectralWitness.supportProj, w.funcApply_mul]
+  exact w.funcApply_congr fun i => by split_ifs <;> ring
+
+theorem one_sub_supportProj_eq {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) :
+    1 - supportProj w = w.funcApply (fun x => if 0 < x then 0 else 1) := by
+  rw [← w.funcApply_one, supportProj, SpectralWitness.supportProj, w.funcApply_sub]
+  exact w.funcApply_congr fun i => by split_ifs <;> norm_num
+
+theorem one_sub_supportProj_isHermitian {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) : IsHermitian (1 - supportProj w) :=
+  isHermitian_one.sub (supportProj_isHermitian w)
+
+theorem one_sub_supportProj_psd {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) : IsPosSemidef (1 - supportProj w) := by
+  rw [one_sub_supportProj_eq]
+  exact w.funcApply_psd fun i => by split_ifs <;> norm_num
+
+theorem one_sub_supportProj_sq {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) :
+    (1 - supportProj w) * (1 - supportProj w) = 1 - supportProj w := by
+  rw [one_sub_supportProj_eq, w.funcApply_mul]
+  exact w.funcApply_congr fun i => by split_ifs <;> ring
+
+theorem one_sub_supportProj_mul_supportProj {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) :
+    (1 - supportProj w) * supportProj w = 0 := by
+  rw [Matrix.sub_mul, Matrix.one_mul, supportProj_sq, sub_self]
+
+theorem supportProj_mul_one_sub_supportProj {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) :
+    supportProj w * (1 - supportProj w) = 0 := by
+  rw [Matrix.mul_sub, Matrix.mul_one, supportProj_sq, sub_self]
+
+theorem sqrtPos_sq {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) (hA : IsPosSemidef A) :
+    sqrtPos w * sqrtPos w = A := by
+  rw [sqrtPos, SpectralWitness.sqrtPos, w.funcApply_mul]
+  have hcongr : w.funcApply (fun x => (if 0 < x then Real.sqrt x else 0) *
+      (if 0 < x then Real.sqrt x else 0)) = w.funcApply id := by
+    refine w.funcApply_congr fun i => ?_
+    by_cases hi : 0 < w.eigs i
+    · simp [hi, Real.mul_self_sqrt (le_of_lt hi)]
+    · have h0 : w.eigs i = 0 := le_antisymm (not_lt.mp hi) (w.eigs_nonneg_of_psd hA i)
+      simp [h0]
+  rw [hcongr, w.funcApply_id]
+
+theorem pinvSqrtPos_mul_sqrtPos {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) :
+    pinvSqrtPos w * sqrtPos w = supportProj w := by
+  rw [pinvSqrtPos, SpectralWitness.pinvSqrtPos, sqrtPos, SpectralWitness.sqrtPos, w.funcApply_mul]
+  refine w.funcApply_congr fun i => ?_
+  by_cases hi : 0 < w.eigs i
+  · have hne : Real.sqrt (w.eigs i) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hi)
+    simp [hi, inv_mul_cancel₀ hne]
+  · simp [hi]
+
+theorem sqrtPos_mul_pinvSqrtPos {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) :
+    sqrtPos w * pinvSqrtPos w = supportProj w := by
+  rw [sqrtPos, SpectralWitness.sqrtPos, pinvSqrtPos, SpectralWitness.pinvSqrtPos, w.funcApply_mul]
+  refine w.funcApply_congr fun i => ?_
+  by_cases hi : 0 < w.eigs i
+  · have hne : Real.sqrt (w.eigs i) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hi)
+    simp [hi, mul_inv_cancel₀ hne]
+  · simp [hi]
+
+theorem pinvSqrtPos_sq {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) :
+    pinvSqrtPos w * pinvSqrtPos w = pinvPos w := by
+  rw [pinvSqrtPos, SpectralWitness.pinvSqrtPos, w.funcApply_mul]
+  refine w.funcApply_congr fun i => ?_
+  by_cases hi : 0 < w.eigs i
+  · simp [hi, ← mul_inv, Real.mul_self_sqrt (le_of_lt hi)]
+  · simp [hi]
+
+theorem pinvSqrtPos_mul_self_mul_pinvSqrtPos {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) (hA : IsPosSemidef A) :
+    pinvSqrtPos w * A * pinvSqrtPos w = supportProj w := by
+  calc
+    pinvSqrtPos w * A * pinvSqrtPos w
+        = pinvSqrtPos w * (sqrtPos w * sqrtPos w) * pinvSqrtPos w := by rw [sqrtPos_sq w hA]
+    _ = (pinvSqrtPos w * sqrtPos w) * (sqrtPos w * pinvSqrtPos w) := by
+        simp only [Matrix.mul_assoc]
+    _ = supportProj w * supportProj w := by
+        rw [pinvSqrtPos_mul_sqrtPos, sqrtPos_mul_pinvSqrtPos]
+    _ = supportProj w := supportProj_sq w
+
+theorem supportProj_mul_self {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) (hA : IsPosSemidef A) :
+    supportProj w * A = A := by
+  rw [show supportProj w * A = supportProj w * w.funcApply id from
+    congrArg (supportProj w * ·) w.funcApply_id.symm]
+  rw [supportProj, SpectralWitness.supportProj, w.funcApply_mul]
+  have hcongr : w.funcApply (fun x => (if 0 < x then 1 else 0) * id x) = w.funcApply id := by
+    refine w.funcApply_congr fun i => ?_
+    by_cases hi : 0 < w.eigs i
+    · simp [hi]
+    · have h0 : w.eigs i = 0 := le_antisymm (not_lt.mp hi) (w.eigs_nonneg_of_psd hA i)
+      simp [h0]
+  rw [hcongr, w.funcApply_id]
+
+theorem self_mul_supportProj {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) (hA : IsPosSemidef A) :
+    A * supportProj w = A := by
+  rw [show A * supportProj w = w.funcApply id * supportProj w from
+    congrArg (· * supportProj w) w.funcApply_id.symm]
+  rw [supportProj, SpectralWitness.supportProj, w.funcApply_mul]
+  have hcongr : w.funcApply (fun x => id x * (if 0 < x then 1 else 0)) = w.funcApply id := by
+    refine w.funcApply_congr fun i => ?_
+    by_cases hi : 0 < w.eigs i
+    · simp [hi]
+    · have h0 : w.eigs i = 0 := le_antisymm (not_lt.mp hi) (w.eigs_nonneg_of_psd hA i)
+      simp [h0]
+  rw [hcongr, w.funcApply_id]
+
+theorem one_sub_supportProj_mul_self {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) (hA : IsPosSemidef A) :
+    (1 - supportProj w) * A = 0 := by
+  rw [Matrix.sub_mul, Matrix.one_mul, supportProj_mul_self w hA, sub_self]
+
+theorem self_mul_one_sub_supportProj {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) (hA : IsPosSemidef A) :
+    A * (1 - supportProj w) = 0 := by
+  rw [Matrix.mul_sub, Matrix.mul_one, self_mul_supportProj w hA, sub_self]
+
+theorem pinvPos_mul_self {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) (hA : IsPosSemidef A) :
+    pinvPos w * A = supportProj w := by
+  rw [show pinvPos w * A = pinvPos w * w.funcApply id from
+    congrArg (pinvPos w * ·) w.funcApply_id.symm]
+  rw [pinvPos, SpectralWitness.pinvPos, w.funcApply_mul, supportProj, SpectralWitness.supportProj]
+  refine w.funcApply_congr fun i => ?_
+  by_cases hi : 0 < w.eigs i
+  · simp [hi, inv_mul_cancel₀ (ne_of_gt hi)]
+  · have h0 : w.eigs i = 0 := le_antisymm (not_lt.mp hi) (w.eigs_nonneg_of_psd hA i)
+    simp [h0]
+
+theorem self_mul_pinvPos {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : SpectralWitness A) (hA : IsPosSemidef A) :
+    A * pinvPos w = supportProj w := by
+  rw [show A * pinvPos w = w.funcApply id * pinvPos w from
+    congrArg (· * pinvPos w) w.funcApply_id.symm]
+  rw [pinvPos, SpectralWitness.pinvPos, w.funcApply_mul, supportProj, SpectralWitness.supportProj]
+  refine w.funcApply_congr fun i => ?_
+  by_cases hi : 0 < w.eigs i
+  · simp [hi, mul_inv_cancel₀ (ne_of_gt hi)]
+  · have h0 : w.eigs i = 0 := le_antisymm (not_lt.mp hi) (w.eigs_nonneg_of_psd hA i)
+    simp [h0]
+
+theorem pinvOfHermitian_eq_pinvPos {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (hA : IsHermitian A) (w : SpectralWitness A) :
+    pinvOfHermitian hA = pinvPos w := by
+  rw [pinvOfHermitian, pinvPos, SpectralWitness.pinvPos]
+  exact SpectralWitness.funcApply_eq_of_witnesses (SpectralWitness.ofHermitian hA) w
+    (fun x => if 0 < x then x⁻¹ else 0)
+
+theorem pinvOfHermitian_isHermitian {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (hA : IsHermitian A) :
+    IsHermitian (pinvOfHermitian hA) :=
+  pinvPos_isHermitian (SpectralWitness.ofHermitian hA)
+
+theorem pinvOfHermitian_psd {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (hA : IsHermitian A) :
+    IsPosSemidef (pinvOfHermitian hA) :=
+  pinvPos_psd (SpectralWitness.ofHermitian hA)
+
+theorem pinvOfHermitian_eq_inv {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (hA : IsPosDef A) :
+    pinvOfHermitian hA.1 = A⁻¹ := by
+  have heig : ∀ i, 0 < (SpectralWitness.ofHermitian hA.1).eigs i :=
+    (Matrix.IsHermitian.posDef_iff_eigenvalues_pos hA.1).mp (isPosDef_iff_mathlib.mp hA)
+  let wpos : PosSpectralWitness A :=
+    { SpectralWitness.ofHermitian hA.1 with pos := heig }
+  rw [pinvOfHermitian, SpectralWitness.pinvPos, wpos.inv_eq_funcApply]
+  exact (SpectralWitness.ofHermitian hA.1).funcApply_congr fun i => by simp [heig i]
+
+theorem PosSpectralWitness.supportProj_eq_one {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : PosSpectralWitness A) :
+    supportProj w.toSpectralWitness = 1 := by
+  rw [supportProj, SpectralWitness.supportProj,
+    w.toSpectralWitness.funcApply_congr (g := fun _ => 1) fun i => by simp [w.pos i],
+    w.toSpectralWitness.funcApply_one]
+
+theorem PosSpectralWitness.sqrtPos_eq_sqrt {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : PosSpectralWitness A) :
+    sqrtPos w.toSpectralWitness = w.sqrt := by
+  rw [sqrtPos, SpectralWitness.sqrtPos, PosSpectralWitness.sqrt]
+  exact w.toSpectralWitness.funcApply_congr fun i => by simp [w.pos i]
+
+theorem PosSpectralWitness.pinvSqrtPos_eq_invSqrt {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (w : PosSpectralWitness A) :
+    pinvSqrtPos w.toSpectralWitness = w.invSqrt := by
+  rw [pinvSqrtPos, SpectralWitness.pinvSqrtPos, PosSpectralWitness.invSqrt]
+  exact w.toSpectralWitness.funcApply_congr fun i => by simp [w.pos i]
+
+/-- Support domination `supp(ρ) ⊆ supp(σ)` via vanishing quadratic forms
+(definitionally identical to `UmegakiDPI.SupportLe`). -/
+def SupportSub {n : Type*} [Fintype n] (ρ σ : Matrix n n ℂ) : Prop :=
+  ∀ v : n → ℂ, (star v ⬝ᵥ (σ *ᵥ v)).re = 0 → (star v ⬝ᵥ (ρ *ᵥ v)).re = 0
+
+theorem supportSub_self {n : Type*} [Fintype n] (ρ : Matrix n n ℂ) : SupportSub ρ ρ :=
+  fun _ h => h
+
+theorem supportSub_of_posDef {n : Type*} [Fintype n] (ρ : Matrix n n ℂ)
+    {σ : Matrix n n ℂ} (hσ : IsPosDef σ) : SupportSub ρ σ := by
+  intro v hv
+  by_cases hv0 : v = 0
+  · subst hv0; simp
+  · exact absurd hv (ne_of_gt (hσ.2 v hv0))
+
+/-- Any `KrausChannel` preserves `SupportSub` on positive semidefinite operators. -/
+theorem supportSub_kraus_apply {ι m n : Type*} [Fintype ι]
+    [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+    (Φ : KrausChannel ι m n) {ρ σ : Matrix m m ℂ}
+    (hσ : IsPosSemidef σ) (hsupp : SupportSub ρ σ) :
+    SupportSub (Φ.apply ρ) (Φ.apply σ) := by
+  intro v hv
+  have hquad_eq : ∀ (X : Matrix m m ℂ),
+      (star v ⬝ᵥ (Φ.apply X *ᵥ v)).re =
+        ∑ k : ι, (star ((Φ.kraus k)ᴴ *ᵥ v) ⬝ᵥ (X *ᵥ ((Φ.kraus k)ᴴ *ᵥ v))).re := by
+    intro X
+    simp only [KrausChannel.apply, Matrix.sum_mulVec, dotProduct_sum, Complex.re_sum]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    congr 1
+    simpa [Matrix.conjTranspose_conjTranspose] using quadForm_conj (Φ.kraus k)ᴴ X v
+  rw [hquad_eq σ] at hv
+  have hzero : ∀ k ∈ Finset.univ,
+      (star ((Φ.kraus k)ᴴ *ᵥ v) ⬝ᵥ (σ *ᵥ ((Φ.kraus k)ᴴ *ᵥ v))).re = 0 :=
+    (Finset.sum_eq_zero_iff_of_nonneg fun k _ => hσ.2 ((Φ.kraus k)ᴴ *ᵥ v)).mp hv
+  rw [hquad_eq ρ]
+  exact Finset.sum_eq_zero fun k hk => hsupp ((Φ.kraus k)ᴴ *ᵥ v) (hzero k hk)
+
+theorem one_sub_supportProj_mul_eq_zero_of_supportSub {n : Type*} [Fintype n] [DecidableEq n]
+    {X A : Matrix n n ℂ} (hX : IsPosSemidef X) (hA : IsPosSemidef A)
+    (hsupp : SupportSub X A) (w : SpectralWitness A) :
+    (1 - supportProj w) * X = 0 := by
+  let Q : Matrix n n ℂ := 1 - supportProj w
+  have hQh : Qᴴ = Q := (one_sub_supportProj_isHermitian w).eq
+  have hQA : Q * A = 0 := one_sub_supportProj_mul_self w hA
+  have hQAX : ∀ u : n → ℂ, (star u ⬝ᵥ ((Q * X * Q) *ᵥ u)).re = 0 := by
+    intro u
+    have hqA : star (Q *ᵥ u) ⬝ᵥ (A *ᵥ (Q *ᵥ u)) = 0 := by
+      rw [← quadForm_conj Q A u, hQh, hQA, Matrix.zero_mul, Matrix.zero_mulVec, dotProduct_zero]
+    have hqA_re : (star (Q *ᵥ u) ⬝ᵥ (A *ᵥ (Q *ᵥ u))).re = 0 := by rw [hqA]; rfl
+    have hqX := hsupp (Q *ᵥ u) hqA_re
+    have hEq : star u ⬝ᵥ ((Q * X * Q) *ᵥ u) = star (Q *ᵥ u) ⬝ᵥ (X *ᵥ (Q *ᵥ u)) := by
+      simpa [hQh] using quadForm_conj Q X u
+    rw [hEq, hqX]
+  have hQXQ_herm : IsHermitian (Q * X * Q) := by
+    simpa only [hQh] using hX.1.conj_right Q
+  have hQXQ_zero : Q * X * Q = 0 := hQXQ_herm.eq_zero_of_quadForm_eq_zero hQAX
+  obtain ⟨L, rfl⟩ := hX.exists_gram
+  have hQL_gram : (Q * L) * (Q * L)ᴴ = 0 := by
+    calc
+      (Q * L) * (Q * L)ᴴ = Q * (L * Lᴴ) * Qᴴ := by
+        rw [Matrix.conjTranspose_mul]; simp only [Matrix.mul_assoc]
+      _ = Q * (L * Lᴴ) * Q := by rw [hQh]
+      _ = 0 := hQXQ_zero
+  have hQL : Q * L = 0 := eq_zero_of_mul_conjTranspose_eq_zero hQL_gram
+  calc
+    Q * (L * Lᴴ) = (Q * L) * Lᴴ := (Matrix.mul_assoc Q L Lᴴ).symm
+    _ = 0 := by rw [hQL, Matrix.zero_mul]
+
+theorem mul_one_sub_supportProj_eq_zero_of_supportSub {n : Type*} [Fintype n] [DecidableEq n]
+    {X A : Matrix n n ℂ} (hX : IsPosSemidef X) (hA : IsPosSemidef A)
+    (hsupp : SupportSub X A) (w : SpectralWitness A) :
+    X * (1 - supportProj w) = 0 := by
+  have hQ : (1 - supportProj w) * X = 0 :=
+    one_sub_supportProj_mul_eq_zero_of_supportSub hX hA hsupp w
+  have hadj : ((1 - supportProj w) * X)ᴴ = 0 := by rw [hQ, Matrix.conjTranspose_zero]
+  rwa [Matrix.conjTranspose_mul, hX.1.eq, (one_sub_supportProj_isHermitian w).eq] at hadj
+
+theorem supportProj_mul_eq_self_of_supportSub {n : Type*} [Fintype n] [DecidableEq n]
+    {X A : Matrix n n ℂ} (hX : IsPosSemidef X) (hA : IsPosSemidef A)
+    (hsupp : SupportSub X A) (w : SpectralWitness A) :
+    supportProj w * X = X := by
+  have h := one_sub_supportProj_mul_eq_zero_of_supportSub hX hA hsupp w
+  rw [Matrix.sub_mul, Matrix.one_mul, sub_eq_zero] at h
+  exact h.symm
+
+theorem mul_supportProj_eq_self_of_supportSub {n : Type*} [Fintype n] [DecidableEq n]
+    {X A : Matrix n n ℂ} (hX : IsPosSemidef X) (hA : IsPosSemidef A)
+    (hsupp : SupportSub X A) (w : SpectralWitness A) :
+    X * supportProj w = X := by
+  have h := mul_one_sub_supportProj_eq_zero_of_supportSub hX hA hsupp w
+  rw [Matrix.mul_sub, Matrix.mul_one, sub_eq_zero] at h
+  exact h.symm
+
+theorem supportProj_conj_eq_self_of_supportSub {n : Type*} [Fintype n] [DecidableEq n]
+    {X A : Matrix n n ℂ} (hX : IsPosSemidef X) (hA : IsPosSemidef A)
+    (hsupp : SupportSub X A) (w : SpectralWitness A) :
+    supportProj w * X * supportProj w = X := by
+  rw [supportProj_mul_eq_self_of_supportSub hX hA hsupp w,
+    mul_supportProj_eq_self_of_supportSub hX hA hsupp w]
 
 /-! ## Section 1: Proposition 4A — Explicit Kraus Petz Transpose Map -/
 
@@ -623,6 +1105,341 @@ theorem petz_condExp_exact_recovery {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
         = (σw.sqrt * σw.invSqrt) * ρ * (σw.invSqrt * σw.sqrt) := by simp only [Matrix.mul_assoc]
     _ = ρ := by rw [σw.sqrt_mul_invSqrt, σw.invSqrt_mul_sqrt, Matrix.one_mul, Matrix.mul_one]
 
+/-- Raw rank-deficient Petz Kraus operators `R_k := σ_+^{1/2} K_kᴴ (τ^+)^{1/2}`. -/
+noncomputable def petzSupportKraus {ι m n : Type*} [Fintype ι] [Fintype m] [DecidableEq m]
+    [Fintype n] [DecidableEq n]
+    (Φ : KrausChannel ι m n) {σmat : Matrix m m ℂ}
+    (σw : SpectralWitness σmat) (τw : SpectralWitness (Φ.apply σmat)) (k : ι) :
+    Matrix m n ℂ :=
+  sqrtPos σw * (Φ.K k)ᴴ * pinvSqrtPos τw
+
+theorem petzSupportKraus_sum_mul {ι m n : Type*} [Fintype ι] [Fintype m] [DecidableEq m]
+    [Fintype n] [DecidableEq n]
+    (Φ : KrausChannel ι m n) {σmat : Matrix m m ℂ}
+    (σw : SpectralWitness σmat) (τw : SpectralWitness (Φ.apply σmat))
+    (hσ : IsPosSemidef σmat) (hτ : IsPosSemidef (Φ.apply σmat)) :
+    ∑ k : ι, (petzSupportKraus Φ σw τw k)ᴴ * petzSupportKraus Φ σw τw k = supportProj τw := by
+  have hσh : (sqrtPos σw)ᴴ = sqrtPos σw := (sqrtPos_isHermitian σw).eq
+  have hτh : (pinvSqrtPos τw)ᴴ = pinvSqrtPos τw := (pinvSqrtPos_isHermitian τw).eq
+  calc
+    ∑ k : ι, (petzSupportKraus Φ σw τw k)ᴴ * petzSupportKraus Φ σw τw k
+        = ∑ k : ι, pinvSqrtPos τw * (Φ.K k * (sqrtPos σw * sqrtPos σw) * (Φ.K k)ᴴ) * pinvSqrtPos τw := by
+      refine Finset.sum_congr rfl fun k _ => ?_
+      simp only [petzSupportKraus, Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose,
+        hσh, hτh, Matrix.mul_assoc]
+    _ = pinvSqrtPos τw * (∑ k : ι, Φ.K k * σmat * (Φ.K k)ᴴ) * pinvSqrtPos τw := by
+      simp only [sqrtPos_sq σw hσ, Matrix.mul_sum, Matrix.sum_mul]
+    _ = pinvSqrtPos τw * Φ.apply σmat * pinvSqrtPos τw := rfl
+    _ = supportProj τw := pinvSqrtPos_mul_self_mul_pinvSqrtPos τw hτ
+
+/-- Rank-deficient CPTP Petz transpose channel `petzSupportChannel` (`ι ⊕ n` Kraus operators),
+completing `1 - supportProj τw` on `Sum.inr j` via `|u₀⟩⟨e_j| (1 - P_τ)` so `∑ Kᴴ K = 1` holds
+genuinely while vanishing cleanly on all states supported inside `supp(Φ(σ))`. -/
+noncomputable def petzSupportChannel {ι m n : Type*} [Fintype ι] [Fintype m] [DecidableEq m]
+    [Fintype n] [DecidableEq n] [Nonempty m]
+    (Φ : KrausChannel ι m n) {σmat : Matrix m m ℂ}
+    (σw : SpectralWitness σmat) (τw : SpectralWitness (Φ.apply σmat))
+    (hσ : IsPosSemidef σmat) (hτ : IsPosSemidef (Φ.apply σmat)) :
+    KrausChannel (ι ⊕ n) n m where
+  kraus
+    | Sum.inl k => petzSupportKraus Φ σw τw k
+    | Sum.inr j =>
+        Matrix.vecMulVec (Pi.single (Classical.arbitrary m) (1 : ℂ))
+          (fun r => star ((1 - supportProj τw) r j))
+  tp := by
+    let u₀ : m → ℂ := Pi.single (Classical.arbitrary m) (1 : ℂ)
+    let Q : Matrix n n ℂ := 1 - supportProj τw
+    have hQh : Qᴴ = Q := (one_sub_supportProj_isHermitian τw).eq
+    have hQsq : Q * Q = Q := one_sub_supportProj_sq τw
+    have hu₀ : ∑ r : m, star (u₀ r) * u₀ r = 1 := by
+      rw [Finset.sum_eq_single (Classical.arbitrary m)]
+      · simp [u₀]
+      · intro r _ hr; simp [u₀, hr]
+      · intro hmem; exact absurd (Finset.mem_univ _) hmem
+    have hInl : ∑ k : ι, (petzSupportKraus Φ σw τw k)ᴴ * petzSupportKraus Φ σw τw k =
+        supportProj τw :=
+      petzSupportKraus_sum_mul Φ σw τw hσ hτ
+    have hInr : ∑ j : n,
+        (Matrix.vecMulVec u₀ (fun r => star (Q r j)))ᴴ *
+          Matrix.vecMulVec u₀ (fun r => star (Q r j)) = Q := by
+      ext a b
+      rw [Matrix.sum_apply]
+      have hterm : ∀ j : n,
+          ((Matrix.vecMulVec u₀ (fun r => star (Q r j)))ᴴ *
+            Matrix.vecMulVec u₀ (fun r => star (Q r j))) a b = Q a j * Q j b := fun j => by
+        rw [Matrix.mul_apply]
+        simp only [Matrix.conjTranspose_apply, Matrix.vecMulVec_apply, star_mul, star_star]
+        have hfact : ∑ r : m, (Q a j * star (u₀ r)) * (u₀ r * star (Q b j)) =
+            (∑ r : m, star (u₀ r) * u₀ r) * (Q a j * star (Q b j)) := by
+          rw [Finset.sum_mul]
+          refine Finset.sum_congr rfl fun r _ => by ring
+        rw [hfact, hu₀, one_mul]
+        have hQb : star (Q b j) = Q j b := by
+          simpa [Matrix.conjTranspose_apply] using congrFun (congrFun hQh j) b
+        rw [hQb]
+      simp_rw [hterm]
+      rw [← Matrix.mul_apply, hQsq]
+    rw [Fintype.sum_sum_type, hInl, hInr]
+    simp [Q]
+
+theorem petzSupportChannel_apply_of_supportProj {ι m n : Type*} [Fintype ι] [Fintype m]
+    [DecidableEq m] [Fintype n] [DecidableEq n] [Nonempty m]
+    (Φ : KrausChannel ι m n) {σmat : Matrix m m ℂ}
+    (σw : SpectralWitness σmat) (τw : SpectralWitness (Φ.apply σmat))
+    (hσ : IsPosSemidef σmat) (hτ : IsPosSemidef (Φ.apply σmat))
+    {Y : Matrix n n ℂ} (hY : supportProj τw * Y * supportProj τw = Y) :
+    (petzSupportChannel Φ σw τw hσ hτ).apply Y =
+      sqrtPos σw * Φ.adjoint (pinvSqrtPos τw * Y * pinvSqrtPos τw) * sqrtPos σw := by
+  let u₀ : m → ℂ := Pi.single (Classical.arbitrary m) (1 : ℂ)
+  let Q : Matrix n n ℂ := 1 - supportProj τw
+  have hQh : Qᴴ = Q := (one_sub_supportProj_isHermitian τw).eq
+  have hQYQ : Q * Y * Q = 0 := by
+    calc
+      Q * Y * Q = Q * (supportProj τw * Y * supportProj τw) * Q := by rw [hY]
+      _ = (Q * supportProj τw) * Y * (supportProj τw * Q) := by simp only [Matrix.mul_assoc]
+      _ = 0 := by
+        rw [one_sub_supportProj_mul_supportProj τw, supportProj_mul_one_sub_supportProj τw]
+        simp
+  have hInr0 : ∀ j : n,
+      Matrix.vecMulVec u₀ (fun r => star (Q r j)) * Y *
+        (Matrix.vecMulVec u₀ (fun r => star (Q r j)))ᴴ = 0 := fun j => by
+    ext a b
+    rw [Matrix.mul_apply, Matrix.zero_apply]
+    have hterm : ∑ d : n,
+        (Matrix.vecMulVec u₀ (fun r => star (Q r j)) * Y) a d *
+          (Matrix.vecMulVec u₀ (fun r => star (Q r j)))ᴴ d b =
+        u₀ a * star (u₀ b) * (Q * Y * Q) j j := by
+      have hleft : ∀ d : n,
+          (Matrix.vecMulVec u₀ (fun r => star (Q r j)) * Y) a d = u₀ a * (Q * Y) j d := fun d => by
+        rw [Matrix.mul_apply, Matrix.mul_apply, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun c _ => ?_
+        have hQc : star (Q c j) = Q j c := by
+          simpa [Matrix.conjTranspose_apply] using congrFun (congrFun hQh j) c
+        simp only [Matrix.vecMulVec_apply, hQc, mul_assoc]
+      simp_rw [hleft, Matrix.conjTranspose_apply, Matrix.vecMulVec_apply, star_mul, star_star]
+      calc
+        ∑ d : n, u₀ a * (Q * Y) j d * (Q d j * star (u₀ b))
+            = u₀ a * star (u₀ b) * ∑ d : n, (Q * Y) j d * Q d j := by
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl fun d _ => by ring
+        _ = u₀ a * star (u₀ b) * (Q * Y * Q) j j := by rw [Matrix.mul_apply]
+    rw [hterm, hQYQ, Matrix.zero_apply, mul_zero]
+  have hσh : (sqrtPos σw)ᴴ = sqrtPos σw := (sqrtPos_isHermitian σw).eq
+  have hτh : (pinvSqrtPos τw)ᴴ = pinvSqrtPos τw := (pinvSqrtPos_isHermitian τw).eq
+  simp only [KrausChannel.apply, KrausChannel.adjoint, Fintype.sum_sum_type]
+  have hSumInr0 :
+      (∑ j : n,
+        (petzSupportChannel Φ σw τw hσ hτ).kraus (Sum.inr j) * Y *
+          ((petzSupportChannel Φ σw τw hσ hτ).kraus (Sum.inr j))ᴴ) = 0 :=
+    Finset.sum_eq_zero fun j _ => hInr0 j
+  rw [hSumInr0, add_zero]
+  change ∑ k : ι, petzSupportKraus Φ σw τw k * Y * (petzSupportKraus Φ σw τw k)ᴴ = _
+  calc
+    ∑ k : ι, petzSupportKraus Φ σw τw k * Y * (petzSupportKraus Φ σw τw k)ᴴ
+        = ∑ k : ι, sqrtPos σw * ((Φ.K k)ᴴ * (pinvSqrtPos τw * Y * pinvSqrtPos τw) * Φ.K k) * sqrtPos σw := by
+      refine Finset.sum_congr rfl fun k _ => ?_
+      simp only [petzSupportKraus, Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose,
+        hσh, hτh, Matrix.mul_assoc]
+    _ = sqrtPos σw * (∑ k : ι, (Φ.K k)ᴴ * (pinvSqrtPos τw * Y * pinvSqrtPos τw) * Φ.K k) * sqrtPos σw := by
+      simp only [Matrix.mul_sum, Matrix.sum_mul]
+
+theorem petzSupportChannel_apply_of_supportSub {ι m n : Type*} [Fintype ι] [Fintype m]
+    [DecidableEq m] [Fintype n] [DecidableEq n] [Nonempty m]
+    (Φ : KrausChannel ι m n) {σmat : Matrix m m ℂ}
+    (σw : SpectralWitness σmat) (τw : SpectralWitness (Φ.apply σmat))
+    (hσ : IsPosSemidef σmat) (hτ : IsPosSemidef (Φ.apply σmat))
+    {Y : Matrix n n ℂ} (hY : IsPosSemidef Y) (hsupp : SupportSub Y (Φ.apply σmat)) :
+    (petzSupportChannel Φ σw τw hσ hτ).apply Y =
+      sqrtPos σw * Φ.adjoint (pinvSqrtPos τw * Y * pinvSqrtPos τw) * sqrtPos σw :=
+  petzSupportChannel_apply_of_supportProj Φ σw τw hσ hτ
+    (supportProj_conj_eq_self_of_supportSub hY hτ hsupp τw)
+
+theorem petzSupport_is_cptp {ι m n : Type*} [Fintype ι] [Fintype m] [DecidableEq m]
+    [Fintype n] [DecidableEq n] [Nonempty m]
+    (Φ : KrausChannel ι m n) {σmat : Matrix m m ℂ}
+    (σw : SpectralWitness σmat) (τw : SpectralWitness (Φ.apply σmat))
+    (hσ : IsPosSemidef σmat) (hτ : IsPosSemidef (Φ.apply σmat)) :
+    (∑ k : ι ⊕ n, ((petzSupportChannel Φ σw τw hσ hτ).K k)ᴴ *
+      (petzSupportChannel Φ σw τw hσ hτ).K k = 1) ∧
+    (∀ X : Matrix n n ℂ, IsPosSemidef X →
+      IsPosSemidef ((petzSupportChannel Φ σw τw hσ hτ).apply X)) ∧
+    (∀ X : Matrix n n ℂ, ((petzSupportChannel Φ σw τw hσ hτ).apply X).trace = X.trace) :=
+  ⟨(petzSupportChannel Φ σw τw hσ hτ).tp,
+   fun _ hX => (petzSupportChannel Φ σw τw hσ hτ).apply_psd hX,
+   fun X => (petzSupportChannel Φ σw τw hσ hτ).apply_trace X⟩
+
+/-- Rank-deficient Petz recovery fixes any PSD matrix `σmat`: `R_{σ,Φ}(Φ(σ)) = σ`. -/
+theorem petzSupport_fixes_reference_mat {ι m n : Type*} [Fintype ι] [Fintype m] [DecidableEq m]
+    [Fintype n] [DecidableEq n] [Nonempty m]
+    (Φ : KrausChannel ι m n) {σmat : Matrix m m ℂ}
+    (σw : SpectralWitness σmat) (τw : SpectralWitness (Φ.apply σmat))
+    (hσ : IsPosSemidef σmat) :
+    (petzSupportChannel Φ σw τw hσ (Φ.apply_psd hσ)).apply (Φ.apply σmat) = σmat := by
+  have hτ : IsPosSemidef (Φ.apply σmat) := Φ.apply_psd hσ
+  have hProj : supportProj τw * Φ.apply σmat * supportProj τw = Φ.apply σmat := by
+    rw [supportProj_mul_self τw hτ, self_mul_supportProj τw hτ]
+  rw [petzSupportChannel_apply_of_supportProj Φ σw τw hσ hτ hProj,
+    pinvSqrtPos_mul_self_mul_pinvSqrtPos τw hτ]
+  let Q : Matrix n n ℂ := 1 - supportProj τw
+  have hQ_psd : IsPosSemidef Q := one_sub_supportProj_psd τw
+  have hAdjQ_psd : IsPosSemidef (Φ.adjoint Q) := Φ.adjoint_psd hQ_psd
+  have hProd_psd : IsPosSemidef (sqrtPos σw * Φ.adjoint Q * sqrtPos σw) := by
+    simpa only [(sqrtPos_isHermitian σw).eq] using hAdjQ_psd.conj_right (sqrtPos σw)
+  have hProd_tr : (sqrtPos σw * Φ.adjoint Q * sqrtPos σw).trace = 0 := by
+    calc
+      (sqrtPos σw * Φ.adjoint Q * sqrtPos σw).trace
+          = (Φ.adjoint Q * (sqrtPos σw * sqrtPos σw)).trace := by
+        rw [Matrix.mul_assoc, Matrix.trace_mul_comm]
+        simp only [Matrix.mul_assoc]
+      _ = (Φ.adjoint Q * σmat).trace := by rw [sqrtPos_sq σw hσ]
+      _ = (Q * Φ.apply σmat).trace := Φ.trace_adjoint_eq Q σmat
+      _ = 0 := by rw [one_sub_supportProj_mul_self τw hτ, Matrix.trace_zero]
+  have hProd_zero : sqrtPos σw * Φ.adjoint Q * sqrtPos σw = 0 :=
+    hProd_psd.eq_zero_of_trace_eq_zero hProd_tr
+  have hAdj_sub : Φ.adjoint Q = 1 - Φ.adjoint (supportProj τw) := by
+    simp only [Q, KrausChannel.adjoint, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one,
+      Finset.sum_sub_distrib]
+    congr 1
+    exact Φ.tp
+  rw [hAdj_sub, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one, sqrtPos_sq σw hσ] at hProd_zero
+  exact (sub_eq_zero.mp hProd_zero).symm
+
+/-- Every `DensityState` (rank-deficient or full-rank) is fixed identically by `petzSupportChannel`. -/
+theorem petzSupport_fixes_reference {ι m n : Type*} [Fintype ι] [Fintype m] [DecidableEq m]
+    [Fintype n] [DecidableEq n]
+    (Φ : KrausChannel ι m n) (σ : DensityState m)
+    (σw : SpectralWitness σ.mat) (τw : SpectralWitness (Φ.apply σ.mat)) :
+    (letI := σ.nonempty
+     petzSupportChannel Φ σw τw σ.psd (Φ.apply_psd σ.psd)).apply (Φ.apply σ.mat) = σ.mat := by
+  letI := σ.nonempty
+  exact petzSupport_fixes_reference_mat Φ σw τw σ.psd
+
+theorem petzSupport_eq_petzChannel_on_pos {ι m n : Type*} [Fintype ι] [Fintype m] [DecidableEq m]
+    [Fintype n] [DecidableEq n] [Nonempty m]
+    (Φ : KrausChannel ι m n) {σmat : Matrix m m ℂ}
+    (σw : PosSpectralWitness σmat) (τw : PosSpectralWitness (Φ.apply σmat))
+    (Y : Matrix n n ℂ) :
+    (petzSupportChannel Φ σw.toSpectralWitness τw.toSpectralWitness
+      σw.isPosDef.psd τw.isPosDef.psd).apply Y = (petzChannel Φ σw τw).apply Y := by
+  have hProj : supportProj τw.toSpectralWitness * Y * supportProj τw.toSpectralWitness = Y := by
+    rw [τw.supportProj_eq_one, Matrix.one_mul, Matrix.mul_one]
+  rw [petzSupportChannel_apply_of_supportProj _ _ _ _ _ hProj, petzChannel_apply,
+    σw.sqrtPos_eq_sqrt, τw.pinvSqrtPos_eq_invSqrt]
+
+/-- Rank-deficient Petz exact recovery for unitary channels on any supported PSD operator `ρ`. -/
+theorem petzSupport_unitary_exact_recovery {m : Type*} [Fintype m] [DecidableEq m] [Nonempty m]
+    (U : Matrix m m ℂ) (hU : IsUnitary U) {σmat : Matrix m m ℂ}
+    (hσ : IsPosSemidef σmat) (σw : SpectralWitness σmat)
+    (τw : SpectralWitness ((unitaryChannel U hU).apply σmat))
+    {ρ : Matrix m m ℂ} (hρ : IsPosSemidef ρ) (hsupp : SupportSub ρ σmat) :
+    (petzSupportChannel (unitaryChannel U hU) σw τw hσ
+      ((unitaryChannel U hU).apply_psd hσ)).apply ((unitaryChannel U hU).apply ρ) = ρ := by
+  let U' : Matrix m m ℂ := U * σw.U
+  have hU' : IsUnitary U' := by
+    refine ⟨?_, ?_⟩
+    · calc
+        U'ᴴ * U' = σw.Uᴴ * (Uᴴ * U) * σw.U := by
+          simp only [U', Matrix.conjTranspose_mul, Matrix.mul_assoc]
+        _ = σw.Uᴴ * σw.U := by rw [hU.1, Matrix.mul_one]
+        _ = 1 := σw.unitary.1
+    · calc
+        U' * U'ᴴ = U * (σw.U * σw.Uᴴ) * Uᴴ := by
+          simp only [U', Matrix.conjTranspose_mul, Matrix.mul_assoc]
+        _ = U * Uᴴ := by rw [σw.unitary.2, Matrix.mul_one]
+        _ = 1 := hU.2
+  have hApp : (unitaryChannel U hU).apply σmat =
+      U' * Matrix.diagonal (fun i => (σw.eigs i : ℂ)) * U'ᴴ := by
+    simp only [unitaryChannel, KrausChannel.apply, Finset.univ_unique, Finset.sum_singleton,
+      U', Matrix.conjTranspose_mul, Matrix.mul_assoc]
+    conv_lhs => rw [σw.decomp]
+    simp only [Matrix.mul_assoc]
+  let w' : SpectralWitness ((unitaryChannel U hU).apply σmat) :=
+    { U := U', unitary := hU', eigs := σw.eigs, decomp := hApp }
+  have hτ_pinv : pinvSqrtPos τw = U * pinvSqrtPos σw * Uᴴ := by
+    rw [pinvSqrtPos, SpectralWitness.pinvSqrtPos,
+      SpectralWitness.funcApply_eq_of_witnesses τw w']
+    simp only [w', pinvSqrtPos, SpectralWitness.pinvSqrtPos, SpectralWitness.funcApply, U',
+      Matrix.conjTranspose_mul, Matrix.mul_assoc]
+  have hτ_proj : supportProj τw = U * supportProj σw * Uᴴ := by
+    rw [supportProj, SpectralWitness.supportProj,
+      SpectralWitness.funcApply_eq_of_witnesses τw w']
+    simp only [w', supportProj, SpectralWitness.supportProj, SpectralWitness.funcApply, U',
+      Matrix.conjTranspose_mul, Matrix.mul_assoc]
+  have hρ_proj : supportProj σw * ρ * supportProj σw = ρ :=
+    supportProj_conj_eq_self_of_supportSub hρ hσ hsupp σw
+  have hAppρ : (unitaryChannel U hU).apply ρ = U * ρ * Uᴴ := by
+    simp [unitaryChannel, KrausChannel.apply]
+  have hY_proj : supportProj τw * ((unitaryChannel U hU).apply ρ) * supportProj τw =
+      (unitaryChannel U hU).apply ρ := by
+    rw [hτ_proj, hAppρ]
+    calc
+      (U * supportProj σw * Uᴴ) * (U * ρ * Uᴴ) * (U * supportProj σw * Uᴴ)
+          = U * supportProj σw * (Uᴴ * U) * ρ * (Uᴴ * U) * supportProj σw * Uᴴ := by
+        simp only [Matrix.mul_assoc]
+      _ = U * (supportProj σw * ρ * supportProj σw) * Uᴴ := by
+        rw [hU.1, Matrix.mul_one, Matrix.mul_one]; simp only [Matrix.mul_assoc]
+      _ = U * ρ * Uᴴ := by rw [hρ_proj]
+  rw [petzSupportChannel_apply_of_supportProj _ _ _ _ _ hY_proj, hAppρ, hτ_pinv]
+  have hAdj : ∀ Y : Matrix m m ℂ, (unitaryChannel U hU).adjoint Y = Uᴴ * Y * U := fun Y => by
+    simp [unitaryChannel, KrausChannel.adjoint]
+  rw [hAdj]
+  calc
+    sqrtPos σw * (Uᴴ * ((U * pinvSqrtPos σw * Uᴴ) * (U * ρ * Uᴴ) * (U * pinvSqrtPos σw * Uᴴ)) * U) *
+        sqrtPos σw
+        = sqrtPos σw * ((Uᴴ * U) * pinvSqrtPos σw * (Uᴴ * U) * ρ * (Uᴴ * U) * pinvSqrtPos σw *
+            (Uᴴ * U)) * sqrtPos σw := by
+      simp only [Matrix.mul_assoc]
+    _ = (sqrtPos σw * pinvSqrtPos σw) * ρ * (pinvSqrtPos σw * sqrtPos σw) := by
+      rw [hU.1, Matrix.one_mul, Matrix.mul_one, Matrix.mul_one, Matrix.mul_one]
+      simp only [Matrix.mul_assoc]
+    _ = supportProj σw * ρ * supportProj σw := by
+      rw [sqrtPos_mul_pinvSqrtPos, pinvSqrtPos_mul_sqrtPos]
+    _ = ρ := hρ_proj
+
+/-- Rank-deficient exact Petz recovery for the Type I conditional expectation `E_A` whenever
+`σ ∈ A`, `ρ ∈ A`, and `SupportSub ρ σ.mat`. -/
+theorem petzSupport_condExp_exact_recovery {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
+    (I J : Λ → Type*) [∀ α, Fintype (I α)] [∀ α, DecidableEq (I α)]
+    [∀ α, Fintype (J α)] [∀ α, DecidableEq (J α)] [∀ α, Nonempty (J α)]
+    (σ : DensityState (PetzSectorIdx I J)) (hσ : IsSectorLocal I J σ.mat)
+    (σw : SpectralWitness σ.mat)
+    (τw : SpectralWitness ((sectorCondExpKraus I J).apply σ.mat))
+    {ρ : Matrix (PetzSectorIdx I J) (PetzSectorIdx I J) ℂ}
+    (hρ_psd : IsPosSemidef ρ) (hρ : IsSectorLocal I J ρ) (hsupp : SupportSub ρ σ.mat) :
+    (letI := σ.nonempty
+     petzSupportChannel (sectorCondExpKraus I J) σw τw σ.psd
+       ((sectorCondExpKraus I J).apply_psd σ.psd)).apply ((sectorCondExpKraus I J).apply ρ) = ρ := by
+  letI := σ.nonempty
+  have hτ_eq : (sectorCondExpKraus I J).apply σ.mat = σ.mat := sectorCondExp_fixes_local I J hσ
+  have hρ_eq : (sectorCondExpKraus I J).apply ρ = ρ := sectorCondExp_fixes_local I J hρ
+  let τw' : SpectralWitness σ.mat :=
+    { U := τw.U, unitary := τw.unitary, eigs := τw.eigs, decomp := hτ_eq.symm.trans τw.decomp }
+  have hτinv : pinvSqrtPos τw = pinvSqrtPos σw := by
+    have h1 : pinvSqrtPos τw = τw'.funcApply (fun x => if 0 < x then (Real.sqrt x)⁻¹ else 0) := by
+      simp only [pinvSqrtPos, SpectralWitness.pinvSqrtPos, SpectralWitness.funcApply, τw']
+    exact h1.trans (SpectralWitness.funcApply_eq_of_witnesses τw' σw _)
+  have hτproj : supportProj τw = supportProj σw := by
+    have h1 : supportProj τw = τw'.funcApply (fun x => if 0 < x then 1 else 0) := by
+      simp only [supportProj, SpectralWitness.supportProj, SpectralWitness.funcApply, τw']
+    exact h1.trans (SpectralWitness.funcApply_eq_of_witnesses τw' σw _)
+  have hρ_proj : supportProj σw * ρ * supportProj σw = ρ :=
+    supportProj_conj_eq_self_of_supportSub hρ_psd σ.psd hsupp σw
+  have hY_proj : supportProj τw * ((sectorCondExpKraus I J).apply ρ) * supportProj τw =
+      (sectorCondExpKraus I J).apply ρ := by
+    rw [hρ_eq, hτproj, hρ_proj]
+  have hσinv_loc : IsSectorLocal I J (pinvSqrtPos σw) := hσ.funcApply I J σw _
+  have hMid_loc : IsSectorLocal I J (pinvSqrtPos σw * ρ * pinvSqrtPos σw) :=
+    (hσinv_loc.mul I J hρ).mul I J hσinv_loc
+  rw [petzSupportChannel_apply_of_supportProj _ _ _ _ _ hY_proj, hρ_eq, hτinv,
+    sectorCondExp_adjoint_eq_apply, sectorCondExp_fixes_local I J hMid_loc]
+  calc
+    sqrtPos σw * (pinvSqrtPos σw * ρ * pinvSqrtPos σw) * sqrtPos σw
+        = (sqrtPos σw * pinvSqrtPos σw) * ρ * (pinvSqrtPos σw * sqrtPos σw) := by
+      simp only [Matrix.mul_assoc]
+    _ = supportProj σw * ρ * supportProj σw := by
+      rw [sqrtPos_mul_pinvSqrtPos, pinvSqrtPos_mul_sqrtPos]
+    _ = ρ := hρ_proj
+
 /-- Qubit amplitude damping channel `Φ_γ` at damping parameter `γ = 1/2`. -/
 noncomputable def ampDampHalfChannel : KrausChannel Bool (Fin 2) (Fin 2) where
   kraus b :=
@@ -638,6 +1455,51 @@ noncomputable def ampDampHalfChannel : KrausChannel Bool (Fin 2) (Fin 2) where
     simp only [Fintype.sum_bool, Matrix.add_apply, Matrix.mul_apply, Matrix.conjTranspose_apply,
       Fin.sum_univ_two]
     fin_cases i <;> fin_cases j <;> (simp; try (field_simp [h2ne]; simp [h2sq]; norm_num))
+
+/-- Rank-deficient Petz witness on `Fin 2`: `σ = |0⟩⟨0|` is NOT positive definite, yet
+`petzSupportChannel` recovers `σ` exactly from `ampDampHalfChannel(σ)`. -/
+theorem petzSupport_fixes_rank_deficient_witness :
+    let σ : DensityState (Fin 2) :=
+      DensityState.pure ![1, 0] (by simp [dotProduct, Fin.sum_univ_two])
+    ¬ IsPosDef σ.mat ∧
+    ∃ (σw : SpectralWitness σ.mat) (τw : SpectralWitness (ampDampHalfChannel.apply σ.mat)),
+      (letI := σ.nonempty
+       petzSupportChannel ampDampHalfChannel σw τw σ.psd
+         (ampDampHalfChannel.apply_psd σ.psd)).apply (ampDampHalfChannel.apply σ.mat) = σ.mat := by
+  intro σ
+  have hNotPos : ¬ IsPosDef σ.mat := by
+    intro hpd
+    have hpos := hpd.2 ![0, 1] (fun h => by simpa using congrFun h 1)
+    have hq : star ![0, (1 : ℂ)] ⬝ᵥ (σ.mat *ᵥ ![0, 1]) = 0 := by
+      simp [σ, DensityState.pure, dotProduct, Matrix.mulVec, Fin.sum_univ_two]
+    rw [hq] at hpos
+    simp at hpos
+  have hσ_mat : σ.mat = !![(1 : ℂ), 0; 0, 0] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [σ, DensityState.pure]
+  have hτ_mat : ampDampHalfChannel.apply σ.mat = σ.mat := by
+    rw [hσ_mat]
+    ext i j
+    simp only [KrausChannel.apply, Fintype.sum_bool, ampDampHalfChannel, Matrix.add_apply,
+      Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp
+  let σw : SpectralWitness σ.mat :=
+    { U := 1
+      unitary := isUnitary_one
+      eigs := fun i => if i = 0 then 1 else 0
+      decomp := by
+        rw [hσ_mat]
+        ext i j
+        fin_cases i <;> fin_cases j <;> simp }
+  let τw : SpectralWitness (ampDampHalfChannel.apply σ.mat) :=
+    { U := 1
+      unitary := isUnitary_one
+      eigs := fun i => if i = 0 then 1 else 0
+      decomp := by
+        rw [hτ_mat, hσ_mat]
+        ext i j
+        fin_cases i <;> fin_cases j <;> simp }
+  exact ⟨hNotPos, σw, τw, petzSupport_fixes_reference ampDampHalfChannel σ σw τw⟩
 
 /-- Explicit amplitude-damping irreversibility witness (`γ = 1/2`, `σ = I₂/2`, `ρ = |1⟩⟨1|`):
 Petz recovery fails to recover `|1⟩⟨1|`, leaving exact trace distance `1/3 > 0`. -/
@@ -1366,6 +2228,636 @@ theorem barnum_knill_strict_suboptimality_witness :
   · rw [hFe_petz, hFe_id]; norm_num
   · rw [hFe_petz, hFe_id]; norm_num
 
+noncomputable def bkSupportAop {ι' m n : Type*} [Fintype ι'] [Fintype m] [DecidableEq m]
+    [Fintype n] [DecidableEq n]
+    {σmat : Matrix m m ℂ} (wσ : SpectralWitness σmat)
+    {τmat : Matrix n n ℂ} (wτ : SpectralWitness τmat)
+    (R : KrausChannel ι' n m) (j : ι') (p : m × n) : ℂ :=
+  (if 0 < wσ.eigs p.1 * wτ.eigs p.2 then
+    ((Real.sqrt (Real.sqrt (wσ.eigs p.1)) * Real.sqrt (Real.sqrt (wτ.eigs p.2)) : ℝ) : ℂ)
+   else 0) * (wσ.Uᴴ * R.K j * wτ.U) p.1 p.2
+
+noncomputable def bkSupportBop {ι m n : Type*} [Fintype ι] [Fintype m] [DecidableEq m]
+    [Fintype n] [DecidableEq n]
+    {σmat : Matrix m m ℂ} (wσ : SpectralWitness σmat)
+    {τmat : Matrix n n ℂ} (wτ : SpectralWitness τmat)
+    (Φ : KrausChannel ι m n) (k : ι) (p : m × n) : ℂ :=
+  (if 0 < wσ.eigs p.1 * wτ.eigs p.2 then
+    ((Real.sqrt (wσ.eigs p.1) * Real.sqrt (Real.sqrt (wσ.eigs p.1)) *
+      (Real.sqrt (Real.sqrt (wτ.eigs p.2)))⁻¹ : ℝ) : ℂ)
+   else 0) * (wτ.Uᴴ * Φ.K k * wσ.U) p.2 p.1
+
+theorem one_sub_supportProj_kraus_mul_self_eq_zero {ι m n : Type*} [Fintype ι]
+    [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+    (Φ : KrausChannel ι m n) {σmat : Matrix m m ℂ}
+    (hσ : IsPosSemidef σmat) (wσ : SpectralWitness σmat)
+    (wτ : SpectralWitness (Φ.apply σmat)) (k : ι) :
+    (1 - supportProj wτ) * Φ.K k * σmat = 0 := by
+  let Q : Matrix n n ℂ := 1 - supportProj wτ
+  have hQh : Qᴴ = Q := (one_sub_supportProj_isHermitian wτ).eq
+  have hτ : IsPosSemidef (Φ.apply σmat) := Φ.apply_psd hσ
+  have hQτQ : Q * Φ.apply σmat * Q = 0 := by
+    rw [one_sub_supportProj_mul_self wτ hτ, Matrix.zero_mul]
+  let M : ι → Matrix n n ℂ := fun r =>
+    (Q * Φ.K r * sqrtPos wσ) * (Q * Φ.K r * sqrtPos wσ)ᴴ
+  have hM_sum : ∑ r : ι, M r = 0 := by
+    calc
+      ∑ r : ι, M r = ∑ r : ι, Q * (Φ.K r * (sqrtPos wσ * sqrtPos wσ) * (Φ.K r)ᴴ) * Q := by
+        refine Finset.sum_congr rfl fun r _ => ?_
+        simp only [M, Matrix.conjTranspose_mul, (sqrtPos_isHermitian wσ).eq, hQh, Matrix.mul_assoc]
+      _ = Q * (∑ r : ι, Φ.K r * σmat * (Φ.K r)ᴴ) * Q := by
+        simp only [sqrtPos_sq wσ hσ, Matrix.mul_sum, Matrix.sum_mul]
+      _ = Q * Φ.apply σmat * Q := rfl
+      _ = 0 := hQτQ
+  have hM_tr : ∑ r : ι, (M r).trace.re = 0 := by
+    rw [← Complex.re_sum, ← Matrix.trace_sum, hM_sum, Matrix.trace_zero, Complex.zero_re]
+  have hk_tr : (M k).trace.re = 0 :=
+    (Finset.sum_eq_zero_iff_of_nonneg fun r _ =>
+      (IsPosSemidef.gram_left (Q * Φ.K r * sqrtPos wσ)).trace_nonneg).mp hM_tr k (Finset.mem_univ k)
+  have hk_zero : M k = 0 :=
+    ((IsPosSemidef.gram_left (Q * Φ.K k * sqrtPos wσ)).trace_eq_zero_iff).mp hk_tr
+  have hQKs : Q * Φ.K k * sqrtPos wσ = 0 :=
+    eq_zero_of_mul_conjTranspose_eq_zero hk_zero
+  calc
+    Q * Φ.K k * σmat = Q * Φ.K k * (sqrtPos wσ * sqrtPos wσ) := by rw [sqrtPos_sq wσ hσ]
+    _ = (Q * Φ.K k * sqrtPos wσ) * sqrtPos wσ := by simp only [Matrix.mul_assoc]
+    _ = 0 := by rw [hQKs, Matrix.zero_mul]
+
+theorem kTilde_eq_zero_of_eig_zero {ι m n : Type*} [Fintype ι]
+    [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+    (Φ : KrausChannel ι m n) {σmat : Matrix m m ℂ}
+    (hσ : IsPosSemidef σmat) (wσ : SpectralWitness σmat)
+    (wτ : SpectralWitness (Φ.apply σmat)) (k : ι)
+    {a : m} {b : n} (ha : 0 < wσ.eigs a) (hb : wτ.eigs b = 0) :
+    (wτ.Uᴴ * Φ.K k * wσ.U) b a = 0 := by
+  have h0 := one_sub_supportProj_kraus_mul_self_eq_zero Φ hσ wσ wτ k
+  have hConj : wτ.Uᴴ * ((1 - supportProj wτ) * Φ.K k * σmat) * wσ.U = 0 := by
+    rw [h0, Matrix.mul_zero, Matrix.zero_mul]
+  have hDQ : wτ.Uᴴ * (1 - supportProj wτ) * wτ.U =
+      Matrix.diagonal (fun b' => ((if 0 < wτ.eigs b' then (0 : ℝ) else 1 : ℝ) : ℂ)) := by
+    rw [one_sub_supportProj_eq, SpectralWitness.funcApply]
+    calc
+      wτ.Uᴴ * (wτ.U * Matrix.diagonal (fun b' => ((if 0 < wτ.eigs b' then (0 : ℝ) else 1 : ℝ) : ℂ)) *
+          wτ.Uᴴ) * wτ.U
+          = (wτ.Uᴴ * wτ.U) * Matrix.diagonal (fun b' => ((if 0 < wτ.eigs b' then (0 : ℝ) else 1 : ℝ) : ℂ)) *
+              (wτ.Uᴴ * wτ.U) := by simp only [Matrix.mul_assoc]
+      _ = Matrix.diagonal (fun b' => ((if 0 < wτ.eigs b' then (0 : ℝ) else 1 : ℝ) : ℂ)) := by
+        rw [wτ.unitary.1, Matrix.one_mul, Matrix.mul_one]
+  have hDσ : wσ.Uᴴ * σmat * wσ.U = Matrix.diagonal (fun a' => (wσ.eigs a' : ℂ)) := by
+    rw [show wσ.Uᴴ * σmat * wσ.U =
+        wσ.Uᴴ * (wσ.U * Matrix.diagonal (fun a' => (wσ.eigs a' : ℂ)) * wσ.Uᴴ) * wσ.U from
+      congrArg (fun M => wσ.Uᴴ * M * wσ.U) wσ.decomp]
+    calc
+      wσ.Uᴴ * (wσ.U * Matrix.diagonal (fun a' => (wσ.eigs a' : ℂ)) * wσ.Uᴴ) * wσ.U
+          = (wσ.Uᴴ * wσ.U) * Matrix.diagonal (fun a' => (wσ.eigs a' : ℂ)) * (wσ.Uᴴ * wσ.U) := by
+        simp only [Matrix.mul_assoc]
+      _ = Matrix.diagonal (fun a' => (wσ.eigs a' : ℂ)) := by
+        rw [wσ.unitary.1, Matrix.one_mul, Matrix.mul_one]
+  have hProd : Matrix.diagonal (fun b' => ((if 0 < wτ.eigs b' then (0 : ℝ) else 1 : ℝ) : ℂ)) *
+      (wτ.Uᴴ * Φ.K k * wσ.U) * Matrix.diagonal (fun a' => (wσ.eigs a' : ℂ)) = 0 := by
+    calc
+      Matrix.diagonal (fun b' => ((if 0 < wτ.eigs b' then (0 : ℝ) else 1 : ℝ) : ℂ)) *
+          (wτ.Uᴴ * Φ.K k * wσ.U) * Matrix.diagonal (fun a' => (wσ.eigs a' : ℂ))
+          = (wτ.Uᴴ * (1 - supportProj wτ) * wτ.U) * (wτ.Uᴴ * Φ.K k * wσ.U) * (wσ.Uᴴ * σmat * wσ.U) := by
+        rw [hDQ, hDσ]
+      _ = wτ.Uᴴ * (1 - supportProj wτ) * (wτ.U * wτ.Uᴴ) * Φ.K k * (wσ.U * wσ.Uᴴ) * σmat * wσ.U := by
+        simp only [Matrix.mul_assoc]
+      _ = wτ.Uᴴ * ((1 - supportProj wτ) * Φ.K k * σmat) * wσ.U := by
+        rw [wτ.unitary.2, wσ.unitary.2, Matrix.mul_one, Matrix.mul_one]
+        simp only [Matrix.mul_assoc]
+      _ = 0 := hConj
+  have hEntry := congrFun (congrFun hProd b) a
+  simp only [Matrix.mul_diagonal, Matrix.diagonal_mul, Matrix.zero_apply, hb, lt_self_iff_false,
+    ↓reduceIte, Complex.ofReal_one, one_mul] at hEntry
+  have hane : (wσ.eigs a : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt ha)
+  exact (mul_eq_zero.mp hEntry).resolve_right hane
+
+theorem petzSupport_inr_comp_trace_eq_zero {ι m n : Type*} [Fintype ι]
+    [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] [Nonempty m]
+    (Φ : KrausChannel ι m n) {σmat : Matrix m m ℂ}
+    (hσ : IsPosSemidef σmat) (wσ : SpectralWitness σmat)
+    (wτ : SpectralWitness (Φ.apply σmat)) (hτ : IsPosSemidef (Φ.apply σmat))
+    (j : n) (k : ι) :
+    (σmat * ((petzSupportChannel Φ wσ wτ hσ hτ).comp Φ).K (Sum.inr j, k)).trace = 0 := by
+  have hQKs := one_sub_supportProj_kraus_mul_self_eq_zero Φ hσ wσ wτ k
+  let Q : Matrix n n ℂ := 1 - supportProj wτ
+  have hQh : Qᴴ = Q := (one_sub_supportProj_isHermitian wτ).eq
+  let u₀ : m → ℂ := Pi.single (Classical.arbitrary m) (1 : ℂ)
+  have hMul : ((petzSupportChannel Φ wσ wτ hσ hτ).comp Φ).K (Sum.inr j, k) * σmat = 0 := by
+    change (Matrix.vecMulVec u₀ (fun r => star (Q r j)) * Φ.K k) * σmat = 0
+    ext a b
+    rw [Matrix.mul_assoc, Matrix.mul_apply, Matrix.zero_apply]
+    have hsum : ∑ c : n, Matrix.vecMulVec u₀ (fun r => star (Q r j)) a c * (Φ.K k * σmat) c b =
+        u₀ a * (Q * (Φ.K k * σmat)) j b := by
+      rw [Matrix.mul_apply, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun c _ => ?_
+      have hQc : star (Q c j) = Q j c := by
+        simpa [Matrix.conjTranspose_apply] using congrFun (congrFun hQh j) c
+      simp only [Matrix.vecMulVec_apply, hQc, mul_assoc]
+    rw [hsum, ← Matrix.mul_assoc]
+    have h0 : (Q * Φ.K k * σmat) j b = 0 := congrFun (congrFun hQKs j) b
+    rw [h0, mul_zero]
+  rw [Matrix.trace_mul_comm, hMul, Matrix.trace_zero]
+
+theorem bkSupportZ_le_one {ι ι' m n : Type*}
+    [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
+    [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+    (Φ : KrausChannel ι m n) (R : KrausChannel ι' n m)
+    (σ : DensityState m) (wσ : SpectralWitness σ.mat)
+    (wτ : SpectralWitness (Φ.apply σ.mat)) :
+    ∑ pq : (m × n) × (m × n),
+        ‖∑ j : ι', bkSupportAop wσ wτ R j pq.1 * star (bkSupportAop wσ wτ R j pq.2)‖ ^ 2 ≤ 1 := by
+  let s : m → ℝ := wσ.eigs
+  let t : n → ℝ := wτ.eigs
+  have hs_nn : ∀ a, 0 ≤ s a := wσ.eigs_nonneg_of_psd σ.psd
+  have ht_nn : ∀ b, 0 ≤ t b := wτ.eigs_nonneg_of_psd (Φ.apply_psd σ.psd)
+  let α : m → ℝ := fun a => Real.sqrt (Real.sqrt (s a))
+  let β : n → ℝ := fun b => Real.sqrt (Real.sqrt (t b))
+  have hα_sq : ∀ a, α a * α a = Real.sqrt (s a) := fun a =>
+    Real.mul_self_sqrt (Real.sqrt_nonneg (s a))
+  have hβ_sq : ∀ b, β b * β b = Real.sqrt (t b) := fun b =>
+    Real.mul_self_sqrt (Real.sqrt_nonneg (t b))
+  let Ltilde : ι' → Matrix m n ℂ := fun j => wσ.Uᴴ * R.K j * wτ.U
+  let W : m × ι' → m × ι' → ℂ := fun aj a'j' =>
+    ∑ b : n, (Real.sqrt (t b) : ℂ) * Ltilde aj.2 aj.1 b * star (Ltilde a'j'.2 a'j'.1 b)
+  have hZ_rewrite :
+      ∑ pq : (m × n) × (m × n),
+          ‖∑ j : ι', bkSupportAop wσ wτ R j pq.1 * star (bkSupportAop wσ wτ R j pq.2)‖ ^ 2 =
+        ∑ jj' : ι' × ι', ‖∑ a : m, (Real.sqrt (s a) : ℂ) * W (a, jj'.1) (a, jj'.2)‖ ^ 2 := by
+    rw [Fintype.sum_prod_type]
+    rw [normSq_gram_eq (bkSupportAop wσ wτ R)]
+    rw [Fintype.sum_prod_type
+      (f := fun jj' : ι' × ι' => ‖∑ a : m, (Real.sqrt (s a) : ℂ) * W (a, jj'.1) (a, jj'.2)‖ ^ 2)]
+    refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun j' _ =>
+      congrArg (· ^ 2) (congrArg norm ?_)
+    rw [Fintype.sum_prod_type]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    simp only [W, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun b _ => ?_
+    by_cases hst : 0 < s a * t b
+    · have hsq_s : ((α a : ℂ) * (α a : ℂ)) = (Real.sqrt (s a) : ℂ) := by
+        rw [← Complex.ofReal_mul, hα_sq a]
+      have hsq_t : ((β b : ℂ) * (β b : ℂ)) = (Real.sqrt (t b) : ℂ) := by
+        rw [← Complex.ofReal_mul, hβ_sq b]
+      simp only [bkSupportAop, show 0 < wσ.eigs a * wτ.eigs b from hst, ↓reduceIte,
+        Complex.star_def, map_mul, Complex.conj_ofReal, Complex.ofReal_mul]
+      dsimp only [s, t, α, β, Ltilde] at hsq_s hsq_t ⊢
+      calc
+        ((Real.sqrt (Real.sqrt (wσ.eigs a)) : ℂ) * (Real.sqrt (Real.sqrt (wτ.eigs b)) : ℂ)) *
+            (wσ.Uᴴ * R.K j * wτ.U) a b *
+            ((Real.sqrt (Real.sqrt (wσ.eigs a)) : ℂ) * (Real.sqrt (Real.sqrt (wτ.eigs b)) : ℂ) *
+              (starRingEnd ℂ) ((wσ.Uᴴ * R.K j' * wτ.U) a b))
+            = ((Real.sqrt (Real.sqrt (wσ.eigs a)) : ℂ) * (Real.sqrt (Real.sqrt (wσ.eigs a)) : ℂ)) *
+                (((Real.sqrt (Real.sqrt (wτ.eigs b)) : ℂ) * (Real.sqrt (Real.sqrt (wτ.eigs b)) : ℂ)) *
+                  (wσ.Uᴴ * R.K j * wτ.U) a b *
+                  (starRingEnd ℂ) ((wσ.Uᴴ * R.K j' * wτ.U) a b)) := by ring
+        _ = (Real.sqrt (wσ.eigs a) : ℂ) * ((Real.sqrt (wτ.eigs b) : ℂ) *
+              (wσ.Uᴴ * R.K j * wτ.U) a b * star ((wσ.Uᴴ * R.K j' * wτ.U) a b)) := by
+            rw [hsq_s, hsq_t, Complex.star_def]
+    · have hst0 : s a * t b = 0 := le_antisymm (not_lt.mp hst) (mul_nonneg (hs_nn a) (ht_nn b))
+      simp only [bkSupportAop, show ¬ (0 < wσ.eigs a * wτ.eigs b) from hst, ↓reduceIte, zero_mul,
+        star_zero, mul_zero]
+      rcases mul_eq_zero.mp hst0 with hsa | htb
+      · simp [hsa]
+      · simp [htb]
+  have hCS_a : ∀ j j',
+      ‖∑ a : m, (Real.sqrt (s a) : ℂ) * W (a, j) (a, j')‖ ^ 2 ≤
+        (∑ a : m, s a) * (∑ a : m, ‖W (a, j) (a, j')‖ ^ 2) := fun j j' => by
+    have h1 : ‖∑ a : m, (Real.sqrt (s a) : ℂ) * W (a, j) (a, j')‖ ≤
+        ∑ a : m, Real.sqrt (s a) * ‖W (a, j) (a, j')‖ := by
+      refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun a _ => ?_)
+      rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _)]
+    have h2 := pow_le_pow_left₀ (norm_nonneg _) h1 2
+    refine h2.trans ((Finset.sum_mul_sq_le_sq_mul_sq Finset.univ _ _).trans_eq ?_)
+    congr 1
+    refine Finset.sum_congr rfl fun a _ => Real.sq_sqrt (hs_nn a)
+  have hs_sum : ∑ a : m, s a = 1 := by
+    have htr := wσ.trace_funcApply id
+    rw [wσ.funcApply_id, σ.trace_one] at htr
+    have hre := congrArg Complex.re htr
+    simpa [Complex.re_sum, s] using hre.symm
+  have hW_sum : ∑ jj' : ι' × ι', ∑ a : m, ∑ a' : m, ‖W (a, jj'.1) (a', jj'.2)‖ ^ 2 = 1 := by
+    let Yop : n → m × ι' → ℂ := fun b aj => (β b : ℂ) * Ltilde aj.2 aj.1 b
+    have hW_eq : ∀ aj a'j' : m × ι', W aj a'j' = ∑ b : n, Yop b aj * star (Yop b a'j') :=
+      fun aj a'j' => Finset.sum_congr rfl fun b _ => by
+        simp only [Yop, Complex.star_def, map_mul, Complex.conj_ofReal]
+        have hsq_t : ((β b : ℂ) * (β b : ℂ)) = (Real.sqrt (t b) : ℂ) := by
+          rw [← Complex.ofReal_mul, hβ_sq b]
+        calc
+          (Real.sqrt (t b) : ℂ) * Ltilde aj.2 aj.1 b * (starRingEnd ℂ) (Ltilde a'j'.2 a'j'.1 b)
+              = ((β b : ℂ) * (β b : ℂ)) * Ltilde aj.2 aj.1 b *
+                  (starRingEnd ℂ) (Ltilde a'j'.2 a'j'.1 b) := by rw [hsq_t]
+          _ = (β b : ℂ) * Ltilde aj.2 aj.1 b *
+                ((β b : ℂ) * (starRingEnd ℂ) (Ltilde a'j'.2 a'j'.1 b)) := by ring
+    have hL_tp : ∑ j : ι', (Ltilde j)ᴴ * Ltilde j = 1 := by
+      calc
+        ∑ j : ι', (wσ.Uᴴ * R.K j * wτ.U)ᴴ * (wσ.Uᴴ * R.K j * wτ.U)
+            = ∑ j : ι', wτ.Uᴴ * ((R.K j)ᴴ * (wσ.U * wσ.Uᴴ) * R.K j) * wτ.U := by
+          refine Finset.sum_congr rfl fun j _ => ?_
+          simp only [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose, Matrix.mul_assoc]
+        _ = wτ.Uᴴ * (∑ j : ι', (R.K j)ᴴ * R.K j) * wτ.U := by
+          simp only [wσ.unitary.2, Matrix.mul_one, Matrix.mul_sum, Matrix.sum_mul]
+        _ = 1 := by rw [R.tp, Matrix.mul_one, wτ.unitary.1]
+    have hY_inner : ∀ b b' : n, ∑ aj : m × ι', Yop b aj * star (Yop b' aj) =
+        if b = b' then (Real.sqrt (t b) : ℂ) else 0 := fun b b' => by
+      rw [Fintype.sum_prod_type, Finset.sum_comm]
+      have hsum_L : ∑ j : ι', ∑ a : m, Ltilde j a b * star (Ltilde j a b') =
+          if b = b' then 1 else 0 := by
+        have hEntry := congrFun (congrFun hL_tp b') b
+        rw [Matrix.sum_apply] at hEntry
+        simp only [Matrix.mul_apply, Matrix.conjTranspose_apply] at hEntry
+        have hcomm : ∑ j : ι', ∑ a : m, Ltilde j a b * star (Ltilde j a b') =
+            ∑ j : ι', ∑ a : m, star (Ltilde j a b') * Ltilde j a b :=
+          Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun a _ => mul_comm _ _
+        rw [hcomm, hEntry]
+        by_cases hbb' : b = b'
+        · subst hbb'; simp
+        · simp [hbb', Matrix.one_apply_ne (Ne.symm hbb')]
+      calc
+        ∑ j : ι', ∑ a : m, Yop b (a, j) * star (Yop b' (a, j))
+            = ((β b : ℂ) * (β b' : ℂ)) * ∑ j : ι', ∑ a : m, Ltilde j a b * star (Ltilde j a b') := by
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl fun j _ => ?_
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl fun a _ => ?_
+          simp only [Yop, Complex.star_def, map_mul, Complex.conj_ofReal]
+          ring
+        _ = ((β b : ℂ) * (β b' : ℂ)) * (if b = b' then 1 else 0) := by rw [hsum_L]
+        _ = if b = b' then (Real.sqrt (t b) : ℂ) else 0 := by
+          by_cases hbb' : b = b'
+          · subst hbb'
+            simp only [↓reduceIte, mul_one]
+            rw [← Complex.ofReal_mul, hβ_sq b]
+          · simp [hbb']
+    have hPerm : ∑ jj' : ι' × ι', ∑ a : m, ∑ a' : m, ‖W (a, jj'.1) (a', jj'.2)‖ ^ 2 =
+        ∑ aj : m × ι', ∑ a'j' : m × ι', ‖W aj a'j'‖ ^ 2 := by
+      rw [Fintype.sum_prod_type]
+      rw [Fintype.sum_prod_type (f := fun aj : m × ι' => ∑ a'j' : m × ι', ‖W aj a'j'‖ ^ 2)]
+      simp_rw [Fintype.sum_prod_type (f := fun a'j' : m × ι' => ‖W _ a'j'‖ ^ 2)]
+      calc
+        ∑ j : ι', ∑ j' : ι', ∑ a : m, ∑ a' : m, ‖W (a, j) (a', j')‖ ^ 2
+            = ∑ j : ι', ∑ a : m, ∑ j' : ι', ∑ a' : m, ‖W (a, j) (a', j')‖ ^ 2 := by
+          refine Finset.sum_congr rfl fun j _ => Finset.sum_comm
+        _ = ∑ a : m, ∑ j : ι', ∑ j' : ι', ∑ a' : m, ‖W (a, j) (a', j')‖ ^ 2 :=
+          Finset.sum_comm
+        _ = ∑ a : m, ∑ j : ι', ∑ a' : m, ∑ j' : ι', ‖W (a, j) (a', j')‖ ^ 2 := by
+          refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun j _ => Finset.sum_comm
+    rw [hPerm]
+    simp_rw [hW_eq]
+    rw [normSq_gram_eq Yop]
+    simp_rw [hY_inner]
+    have ht_sum : ∑ b : n, t b = 1 := by
+      have htr := wτ.trace_funcApply id
+      rw [wτ.funcApply_id, Φ.apply_trace, σ.trace_one] at htr
+      have hre := congrArg Complex.re htr
+      simpa [Complex.re_sum, t] using hre.symm
+    calc
+      ∑ b : n, ∑ b' : n, ‖if b = b' then (Real.sqrt (t b) : ℂ) else 0‖ ^ 2
+          = ∑ b : n, ‖(Real.sqrt (t b) : ℂ)‖ ^ 2 := by
+        refine Finset.sum_congr rfl fun b _ => ?_
+        rw [Finset.sum_eq_single b]
+        · simp
+        · intro b' _ hne; simp [hne.symm]
+        · intro hmem; exact absurd (Finset.mem_univ _) hmem
+      _ = ∑ b : n, t b := by
+        refine Finset.sum_congr rfl fun b _ => ?_
+        rw [Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _), Real.sq_sqrt (ht_nn b)]
+      _ = 1 := ht_sum
+  rw [hZ_rewrite]
+  calc
+    ∑ jj' : ι' × ι', ‖∑ a : m, (Real.sqrt (s a) : ℂ) * W (a, jj'.1) (a, jj'.2)‖ ^ 2
+        ≤ ∑ jj' : ι' × ι', ∑ a : m, ‖W (a, jj'.1) (a, jj'.2)‖ ^ 2 := by
+      refine Finset.sum_le_sum fun jj' _ => ?_
+      simpa [hs_sum] using hCS_a jj'.1 jj'.2
+    _ ≤ ∑ jj' : ι' × ι', ∑ a : m, ∑ a' : m, ‖W (a, jj'.1) (a', jj'.2)‖ ^ 2 := by
+      refine Finset.sum_le_sum fun jj' _ => Finset.sum_le_sum fun a _ =>
+        Finset.single_le_sum (f := fun a' : m => ‖W (a, jj'.1) (a', jj'.2)‖ ^ 2)
+          (fun _ _ => sq_nonneg _) (Finset.mem_univ a)
+    _ = 1 := hW_sum
+
+theorem bkSupportPetzTrace_eq {ι m n : Type*}
+    [Fintype ι] [DecidableEq ι] [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+    [Nonempty m]
+    (Φ : KrausChannel ι m n) (σ : DensityState m) (wσ : SpectralWitness σ.mat)
+    (wτ : SpectralWitness (Φ.apply σ.mat)) (hτ : IsPosSemidef (Φ.apply σ.mat)) (k₁ k₂ : ι) :
+    (σ.mat * ((petzSupportChannel Φ wσ wτ σ.psd hτ).comp Φ).K (Sum.inl k₂, k₁)).trace =
+      ∑ p : m × n, bkSupportBop wσ wτ Φ k₁ p * star (bkSupportBop wσ wτ Φ k₂ p) := by
+  let s : m → ℝ := wσ.eigs
+  let t : n → ℝ := wτ.eigs
+  have hs_nn : ∀ a, 0 ≤ s a := wσ.eigs_nonneg_of_psd σ.psd
+  have ht_nn : ∀ b, 0 ≤ t b := wτ.eigs_nonneg_of_psd hτ
+  let α : m → ℝ := fun a => Real.sqrt (Real.sqrt (s a))
+  let β : n → ℝ := fun b => Real.sqrt (Real.sqrt (t b))
+  have hα_sq : ∀ a, α a * α a = Real.sqrt (s a) := fun a =>
+    Real.mul_self_sqrt (Real.sqrt_nonneg (s a))
+  have hβ_sq : ∀ b, β b * β b = Real.sqrt (t b) := fun b =>
+    Real.mul_self_sqrt (Real.sqrt_nonneg (t b))
+  let Ktilde : ι → Matrix n m ℂ := fun k => wτ.Uᴴ * Φ.K k * wσ.U
+  have hMat : σ.mat * ((petzSupportChannel Φ wσ wτ σ.psd hτ).comp Φ).K (Sum.inl k₂, k₁) =
+      wσ.U * Matrix.diagonal (fun a => ((s a * Real.sqrt (s a) : ℝ) : ℂ)) * (Ktilde k₂)ᴴ *
+        Matrix.diagonal (fun b => ((if 0 < t b then (Real.sqrt (t b))⁻¹ else 0 : ℝ) : ℂ)) *
+        Ktilde k₁ * wσ.Uᴴ := by
+    have hcompK : ((petzSupportChannel Φ wσ wτ σ.psd hτ).comp Φ).K (Sum.inl k₂, k₁) =
+        sqrtPos wσ * (Φ.K k₂)ᴴ * pinvSqrtPos wτ * Φ.K k₁ := rfl
+    have hσ32 : σ.mat * sqrtPos wσ =
+        wσ.U * Matrix.diagonal (fun a => ((s a * Real.sqrt (s a) : ℝ) : ℂ)) * wσ.Uᴴ := by
+      calc
+        σ.mat * sqrtPos wσ
+            = wσ.funcApply id * wσ.funcApply (fun x => if 0 < x then Real.sqrt x else 0) := by
+          rw [wσ.funcApply_id]; rfl
+        _ = wσ.funcApply (fun x => id x * (if 0 < x then Real.sqrt x else 0)) :=
+          wσ.funcApply_mul _ _
+        _ = wσ.funcApply (fun x => x * Real.sqrt x) := by
+          refine wσ.funcApply_congr fun a => ?_
+          by_cases ha : 0 < wσ.eigs a
+          · simp [ha]
+          · have h0 : wσ.eigs a = 0 := le_antisymm (not_lt.mp ha) (hs_nn a)
+            simp [h0]
+        _ = wσ.U * Matrix.diagonal (fun a => ((s a * Real.sqrt (s a) : ℝ) : ℂ)) * wσ.Uᴴ := rfl
+    have hτinvDef : pinvSqrtPos wτ =
+        wτ.U * Matrix.diagonal (fun b => ((if 0 < t b then (Real.sqrt (t b))⁻¹ else 0 : ℝ) : ℂ)) *
+          wτ.Uᴴ := rfl
+    rw [hcompK]
+    calc
+      σ.mat * (sqrtPos wσ * (Φ.K k₂)ᴴ * pinvSqrtPos wτ * Φ.K k₁)
+          = (σ.mat * sqrtPos wσ) * (Φ.K k₂)ᴴ * pinvSqrtPos wτ * Φ.K k₁ := by
+        simp only [Matrix.mul_assoc]
+      _ = wσ.U * Matrix.diagonal (fun a => ((s a * Real.sqrt (s a) : ℝ) : ℂ)) *
+            (wσ.Uᴴ * (Φ.K k₂)ᴴ * (wτ.U * wτ.Uᴴ)) *
+            (wτ.U * Matrix.diagonal (fun b => ((if 0 < t b then (Real.sqrt (t b))⁻¹ else 0 : ℝ) : ℂ)) *
+              wτ.Uᴴ) * Φ.K k₁ * (wσ.U * wσ.Uᴴ) := by
+        rw [hσ32, hτinvDef, wτ.unitary.2, wσ.unitary.2, Matrix.mul_one, Matrix.mul_one]
+        simp only [Matrix.mul_assoc]
+      _ = wσ.U * Matrix.diagonal (fun a => ((s a * Real.sqrt (s a) : ℝ) : ℂ)) * (Ktilde k₂)ᴴ *
+            Matrix.diagonal (fun b => ((if 0 < t b then (Real.sqrt (t b))⁻¹ else 0 : ℝ) : ℂ)) *
+            Ktilde k₁ * wσ.Uᴴ := by
+        simp only [Ktilde, Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose, Matrix.mul_assoc]
+        rw [← Matrix.mul_assoc wτ.Uᴴ wτ.U, wτ.unitary.1, Matrix.one_mul]
+  calc
+    (σ.mat * ((petzSupportChannel Φ wσ wτ σ.psd hτ).comp Φ).K (Sum.inl k₂, k₁)).trace
+        = (wσ.U * (Matrix.diagonal (fun a => ((s a * Real.sqrt (s a) : ℝ) : ℂ)) * (Ktilde k₂)ᴴ *
+            Matrix.diagonal (fun b => ((if 0 < t b then (Real.sqrt (t b))⁻¹ else 0 : ℝ) : ℂ)) *
+            Ktilde k₁ * wσ.Uᴴ)).trace := by
+      rw [hMat]; simp only [Matrix.mul_assoc]
+    _ = (Matrix.diagonal (fun a => ((s a * Real.sqrt (s a) : ℝ) : ℂ)) * (Ktilde k₂)ᴴ *
+            Matrix.diagonal (fun b => ((if 0 < t b then (Real.sqrt (t b))⁻¹ else 0 : ℝ) : ℂ)) *
+            Ktilde k₁ * (wσ.Uᴴ * wσ.U)).trace := by
+      rw [Matrix.trace_mul_comm wσ.U]; simp only [Matrix.mul_assoc]
+    _ = (Matrix.diagonal (fun a => ((s a * Real.sqrt (s a) : ℝ) : ℂ)) *
+            ((Ktilde k₂)ᴴ *
+              Matrix.diagonal (fun b => ((if 0 < t b then (Real.sqrt (t b))⁻¹ else 0 : ℝ) : ℂ)) *
+              Ktilde k₁)).trace := by
+      rw [wσ.unitary.1, Matrix.mul_one]; simp only [Matrix.mul_assoc]
+    _ = ∑ a : m, ∑ b : n,
+          ((s a * Real.sqrt (s a) : ℝ) : ℂ) * star (Ktilde k₂ b a) *
+            ((if 0 < t b then (Real.sqrt (t b))⁻¹ else 0 : ℝ) : ℂ) * Ktilde k₁ b a := by
+      rw [Matrix.trace]
+      simp only [Matrix.diag_apply, Matrix.mul_apply, Matrix.diagonal_apply, ite_mul, zero_mul,
+        mul_ite, mul_zero, Matrix.conjTranspose_apply, Finset.sum_mul]
+      refine Finset.sum_congr rfl fun a _ => ?_
+      rw [Finset.sum_eq_single a]
+      · simp only [↓reduceIte]
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun b _ => ?_
+        rw [Finset.sum_eq_single b]
+        · simp only [↓reduceIte]; ring
+        · intro x _ hxne; exact if_neg hxne
+        · intro hmem; exact absurd (Finset.mem_univ _) hmem
+      · intro x _ hxne; exact if_neg hxne.symm
+      · intro hmem; exact absurd (Finset.mem_univ _) hmem
+    _ = ∑ p : m × n, bkSupportBop wσ wτ Φ k₁ p * star (bkSupportBop wσ wτ Φ k₂ p) := by
+      rw [Fintype.sum_prod_type]
+      refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
+      by_cases hst : 0 < s a * t b
+      · have hs_pos : 0 < s a := by
+          rcases lt_or_eq_of_le (hs_nn a) with h | h
+          · exact h
+          · simp [← h] at hst
+        have ht_pos : 0 < t b := by
+          rcases lt_or_eq_of_le (ht_nn b) with h | h
+          · exact h
+          · simp [← h] at hst
+        simp only [bkSupportBop, show 0 < wσ.eigs a * wτ.eigs b from hst, ↓reduceIte,
+          show 0 < t b from ht_pos, Complex.star_def, map_mul, map_inv₀, Complex.conj_ofReal,
+          Complex.ofReal_mul, Complex.ofReal_inv]
+        have hs_eq : (Real.sqrt (s a) : ℂ) * (α a : ℂ) * ((Real.sqrt (s a) : ℂ) * (α a : ℂ)) =
+            (s a : ℂ) * (Real.sqrt (s a) : ℂ) := by
+          rw [← Complex.ofReal_mul, ← Complex.ofReal_mul, ← Complex.ofReal_mul]
+          congr 1
+          calc
+            Real.sqrt (s a) * α a * (Real.sqrt (s a) * α a)
+                = (Real.sqrt (s a) * Real.sqrt (s a)) * (α a * α a) := by ring
+            _ = s a * Real.sqrt (s a) := by
+              rw [Real.mul_self_sqrt (le_of_lt hs_pos), hα_sq a]
+        have ht_eq : ((β b : ℂ)⁻¹ * (β b : ℂ)⁻¹) = ((Real.sqrt (t b))⁻¹ : ℂ) := by
+          rw [← Complex.ofReal_inv, ← Complex.ofReal_mul, ← mul_inv, hβ_sq b, Complex.ofReal_inv]
+        dsimp only [s, t, α, β, Ktilde] at hs_eq ht_eq ⊢
+        calc
+          (wσ.eigs a : ℂ) * (Real.sqrt (wσ.eigs a) : ℂ) *
+              (starRingEnd ℂ) ((wτ.Uᴴ * Φ.K k₂ * wσ.U) b a) *
+              ((Real.sqrt (wτ.eigs b))⁻¹ : ℂ) * (wτ.Uᴴ * Φ.K k₁ * wσ.U) b a
+              = ((Real.sqrt (wσ.eigs a) : ℂ) * (Real.sqrt (Real.sqrt (wσ.eigs a)) : ℂ) *
+                  ((Real.sqrt (wσ.eigs a) : ℂ) * (Real.sqrt (Real.sqrt (wσ.eigs a)) : ℂ))) *
+                  (starRingEnd ℂ) ((wτ.Uᴴ * Φ.K k₂ * wσ.U) b a) *
+                  ((Real.sqrt (Real.sqrt (wτ.eigs b)) : ℂ)⁻¹ *
+                    (Real.sqrt (Real.sqrt (wτ.eigs b)) : ℂ)⁻¹) *
+                  (wτ.Uᴴ * Φ.K k₁ * wσ.U) b a := by
+            rw [hs_eq, ht_eq]
+          _ = ((Real.sqrt (wσ.eigs a) : ℂ) * (Real.sqrt (Real.sqrt (wσ.eigs a)) : ℂ) *
+                  (Real.sqrt (Real.sqrt (wτ.eigs b)) : ℂ)⁻¹) *
+                  (wτ.Uᴴ * Φ.K k₁ * wσ.U) b a *
+                ((Real.sqrt (wσ.eigs a) : ℂ) * (Real.sqrt (Real.sqrt (wσ.eigs a)) : ℂ) *
+                  (Real.sqrt (Real.sqrt (wτ.eigs b)) : ℂ)⁻¹ *
+                  (starRingEnd ℂ) ((wτ.Uᴴ * Φ.K k₂ * wσ.U) b a)) := by
+            ring
+      · have hst0 : s a * t b = 0 := le_antisymm (not_lt.mp hst) (mul_nonneg (hs_nn a) (ht_nn b))
+        simp only [bkSupportBop, show ¬ (0 < wσ.eigs a * wτ.eigs b) from hst, ↓reduceIte, zero_mul,
+          star_zero, mul_zero]
+        rcases mul_eq_zero.mp hst0 with hsa | htb
+        · rw [hsa]; simp
+        · rw [htb]; simp
+
+theorem bkSupportX_eq {ι m n : Type*}
+    [Fintype ι] [DecidableEq ι] [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+    [Nonempty m]
+    (Φ : KrausChannel ι m n) (σ : DensityState m) (wσ : SpectralWitness σ.mat)
+    (wτ : SpectralWitness (Φ.apply σ.mat)) (hτ : IsPosSemidef (Φ.apply σ.mat)) :
+    ∑ pq : (m × n) × (m × n),
+        ‖∑ k : ι, bkSupportBop wσ wτ Φ k pq.1 * star (bkSupportBop wσ wτ Φ k pq.2)‖ ^ 2 =
+      entanglementFidelity σ.mat ((petzSupportChannel Φ wσ wτ σ.psd hτ).comp Φ) := by
+  have hNorm := normSq_gram_eq (bkSupportBop wσ wτ Φ)
+  rw [Fintype.sum_prod_type, hNorm]
+  unfold entanglementFidelity
+  rw [Fintype.sum_prod_type, Fintype.sum_sum_type]
+  have hInr0 : ∑ j : n, ∑ k₁ : ι,
+      ‖(σ.mat * ((petzSupportChannel Φ wσ wτ σ.psd hτ).comp Φ).K (Sum.inr j, k₁)).trace‖ ^ 2 = 0 := by
+    refine Finset.sum_eq_zero fun j _ => Finset.sum_eq_zero fun k₁ _ => ?_
+    rw [petzSupport_inr_comp_trace_eq_zero Φ σ.psd wσ wτ hτ j k₁]
+    simp
+  rw [hInr0, add_zero, Finset.sum_comm]
+  refine Finset.sum_congr rfl fun k₁ _ => Finset.sum_congr rfl fun k₂ _ => ?_
+  rw [bkSupportPetzTrace_eq Φ σ wσ wτ hτ k₂ k₁]
+
+/-- **Generalized Rank-Deficient Barnum–Knill Bound (`barnum_knill_petz_support_bound`):**
+For every competitor CPTP recovery `R : KrausChannel ι' n m` and arbitrary (possibly rank-deficient)
+`σ : DensityState m`, `(F_e(σ, R ∘ Φ))² ≤ F_e(σ, R_{σ,Φ} ∘ Φ)` with `petzSupportChannel`. -/
+theorem barnum_knill_petz_support_bound {ι ι' m n : Type*}
+    [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
+    [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+    (Φ : KrausChannel ι m n) (R : KrausChannel ι' n m)
+    (σ : DensityState m) (wσ : SpectralWitness σ.mat)
+    (wτ : SpectralWitness (Φ.apply σ.mat)) :
+    letI := σ.nonempty
+    (entanglementFidelity σ.mat (R.comp Φ)) ^ 2 ≤
+      entanglementFidelity σ.mat
+        ((petzSupportChannel Φ wσ wτ σ.psd (Φ.apply_psd σ.psd)).comp Φ) := by
+  letI := σ.nonempty
+  have hτ : IsPosSemidef (Φ.apply σ.mat) := Φ.apply_psd σ.psd
+  let s : m → ℝ := wσ.eigs
+  let t : n → ℝ := wτ.eigs
+  have hs_nn : ∀ a, 0 ≤ s a := wσ.eigs_nonneg_of_psd σ.psd
+  have ht_nn : ∀ b, 0 ≤ t b := wτ.eigs_nonneg_of_psd hτ
+  let α : m → ℝ := fun a => Real.sqrt (Real.sqrt (s a))
+  let β : n → ℝ := fun b => Real.sqrt (Real.sqrt (t b))
+  have hα_sq : ∀ a, α a * α a = Real.sqrt (s a) := fun a =>
+    Real.mul_self_sqrt (Real.sqrt_nonneg (s a))
+  let Ltilde : ι' → Matrix m n ℂ := fun j => wσ.Uᴴ * R.K j * wτ.U
+  let Ktilde : ι → Matrix n m ℂ := fun k => wτ.Uᴴ * Φ.K k * wσ.U
+  let Z : m × n → m × n → ℂ := fun p q =>
+    ∑ j : ι', bkSupportAop wσ wτ R j p * star (bkSupportAop wσ wτ R j q)
+  let X : m × n → m × n → ℂ := fun p q =>
+    ∑ k : ι, bkSupportBop wσ wτ Φ k p * star (bkSupportBop wσ wτ Φ k q)
+  have hM_eq : ∀ j k, (σ.mat * (R.comp Φ).K (j, k)).trace =
+      ∑ p : m × n, bkSupportAop wσ wτ R j p * bkSupportBop wσ wτ Φ k p := by
+    intro j k
+    have htr : (σ.mat * (R.K j * Φ.K k)).trace =
+        (Matrix.diagonal (fun a => (s a : ℂ)) * Ltilde j * Ktilde k).trace := by
+      calc
+        (σ.mat * (R.K j * Φ.K k)).trace
+            = ((wσ.U * Matrix.diagonal (fun a => (s a : ℂ)) * wσ.Uᴴ) * (R.K j * Φ.K k)).trace := by
+          conv_lhs => rw [wσ.decomp]
+        _ = (wσ.U * (Matrix.diagonal (fun a => (s a : ℂ)) * wσ.Uᴴ * (R.K j * Φ.K k))).trace := by
+          simp only [Matrix.mul_assoc]
+        _ = (Matrix.diagonal (fun a => (s a : ℂ)) * wσ.Uᴴ * (R.K j * Φ.K k) * wσ.U).trace :=
+          Matrix.trace_mul_comm wσ.U _
+        _ = (Matrix.diagonal (fun a => (s a : ℂ)) *
+              (wσ.Uᴴ * R.K j * (wτ.U * wτ.Uᴴ) * Φ.K k * wσ.U)).trace := by
+          rw [wτ.unitary.2, Matrix.mul_one]; simp only [Matrix.mul_assoc]
+        _ = (Matrix.diagonal (fun a => (s a : ℂ)) * Ltilde j * Ktilde k).trace := by
+          simp only [Ltilde, Ktilde, Matrix.mul_assoc]
+    change (σ.mat * (R.K j * Φ.K k)).trace = _
+    rw [htr, Matrix.trace, Fintype.sum_prod_type]
+    simp only [Matrix.diag_apply, Matrix.mul_apply, Matrix.diagonal_apply, ite_mul, zero_mul,
+      Finset.sum_mul]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    rw [Finset.sum_comm]
+    rw [Finset.sum_eq_single a]
+    · simp only [↓reduceIte]
+      refine Finset.sum_congr rfl fun b _ => ?_
+      by_cases hst : 0 < s a * t b
+      · have hs_pos : 0 < s a := by
+          rcases lt_or_eq_of_le (hs_nn a) with h | h
+          · exact h
+          · simp [← h] at hst
+        have ht_pos : 0 < t b := by
+          rcases lt_or_eq_of_le (ht_nn b) with h | h
+          · exact h
+          · simp [← h] at hst
+        have hs_factor : α a * (Real.sqrt (s a) * α a) = s a := by
+          calc
+            α a * (Real.sqrt (s a) * α a) = (α a * α a) * Real.sqrt (s a) := by ring
+            _ = Real.sqrt (s a) * Real.sqrt (s a) := by rw [hα_sq a]
+            _ = s a := Real.mul_self_sqrt (le_of_lt hs_pos)
+        have hβ_pos : 0 < β b := Real.sqrt_pos.mpr (Real.sqrt_pos.mpr ht_pos)
+        have hβne : (β b : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt hβ_pos)
+        have hαs : ((α a : ℂ) * (Real.sqrt (s a) : ℂ) * (α a : ℂ)) = (s a : ℂ) := by
+          rw [← Complex.ofReal_mul, ← Complex.ofReal_mul]
+          congr 1
+          linear_combination hs_factor
+        simp only [bkSupportAop, bkSupportBop, show 0 < wσ.eigs a * wτ.eigs b from hst, ↓reduceIte,
+          Complex.ofReal_mul, Complex.ofReal_inv]
+        dsimp only [s, t, α, β, Ltilde, Ktilde] at hβne hαs ⊢
+        calc
+          (wσ.eigs a : ℂ) * (wσ.Uᴴ * R.K j * wτ.U) a b * (wτ.Uᴴ * Φ.K k * wσ.U) b a
+              = ((Real.sqrt (Real.sqrt (wσ.eigs a)) : ℂ) * (Real.sqrt (wσ.eigs a) : ℂ) *
+                  (Real.sqrt (Real.sqrt (wσ.eigs a)) : ℂ)) *
+                  (wσ.Uᴴ * R.K j * wτ.U) a b * (wτ.Uᴴ * Φ.K k * wσ.U) b a := by
+            rw [hαs]
+          _ = (Real.sqrt (Real.sqrt (wσ.eigs a)) : ℂ) * (Real.sqrt (Real.sqrt (wτ.eigs b)) : ℂ) *
+                (wσ.Uᴴ * R.K j * wτ.U) a b *
+                ((Real.sqrt (wσ.eigs a) : ℂ) * (Real.sqrt (Real.sqrt (wσ.eigs a)) : ℂ) *
+                  (Real.sqrt (Real.sqrt (wτ.eigs b)) : ℂ)⁻¹ * (wτ.Uᴴ * Φ.K k * wσ.U) b a) := by
+            field_simp [hβne]
+      · have hst0 : s a * t b = 0 := le_antisymm (not_lt.mp hst) (mul_nonneg (hs_nn a) (ht_nn b))
+        simp only [bkSupportAop, bkSupportBop, show ¬ (0 < wσ.eigs a * wτ.eigs b) from hst,
+          ↓reduceIte, zero_mul, mul_zero]
+        rcases mul_eq_zero.mp hst0 with hsa | htb
+        · rw [hsa]; simp
+        · by_cases ha : 0 < s a
+          · have hK0 := kTilde_eq_zero_of_eig_zero Φ σ.psd wσ wτ k ha htb
+            dsimp only [Ktilde]
+            rw [hK0, mul_zero]
+          · have ha0 : s a = 0 := le_antisymm (not_lt.mp ha) (hs_nn a)
+            rw [ha0]; simp
+    · intro x _ hxne; exact Finset.sum_eq_zero fun b _ => if_neg hxne.symm
+    · intro hmem; exact absurd (Finset.mem_univ _) hmem
+  have hFe_eq : entanglementFidelity σ.mat (R.comp Φ) =
+      (∑ pq : (m × n) × (m × n), Z pq.1 pq.2 * X pq.1 pq.2).re := by
+    unfold entanglementFidelity
+    rw [Fintype.sum_prod_type]
+    have hterm : ∀ j k, ‖(σ.mat * (R.comp Φ).K (j, k)).trace‖ ^ 2 =
+        ((∑ p : m × n, bkSupportAop wσ wτ R j p * bkSupportBop wσ wτ Φ k p) *
+          star (∑ q : m × n, bkSupportAop wσ wτ R j q * bkSupportBop wσ wτ Φ k q)).re := fun j k => by
+      rw [hM_eq j k, complex_norm_sq_eq_mul_conj_re]
+    simp only [hterm, star_sum, star_mul', ← Complex.re_sum]
+    simp_rw [Finset.sum_mul, Finset.mul_sum]
+    congr 1
+    rw [Fintype.sum_prod_type]
+    calc
+      ∑ j : ι', ∑ k : ι, ∑ p : m × n, ∑ q : m × n,
+          bkSupportAop wσ wτ R j p * bkSupportBop wσ wτ Φ k p *
+            (star (bkSupportAop wσ wτ R j q) * star (bkSupportBop wσ wτ Φ k q))
+          = ∑ p : m × n, ∑ q : m × n, ∑ j : ι', ∑ k : ι,
+              bkSupportAop wσ wτ R j p * bkSupportBop wσ wτ Φ k p *
+                (star (bkSupportAop wσ wτ R j q) * star (bkSupportBop wσ wτ Φ k q)) :=
+        sum4_swap_prod _
+      _ = ∑ p : m × n, ∑ q : m × n, Z p q * X p q := by
+        refine Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => ?_
+        dsimp only [Z, X]
+        rw [Finset.sum_mul]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun k _ => by ring
+  have hFe_le : entanglementFidelity σ.mat (R.comp Φ) ≤
+      ∑ pq : (m × n) × (m × n), ‖Z pq.1 pq.2‖ * ‖X pq.1 pq.2‖ := by
+    rw [hFe_eq]
+    calc
+      (∑ pq : (m × n) × (m × n), Z pq.1 pq.2 * X pq.1 pq.2).re
+          ≤ ‖∑ pq : (m × n) × (m × n), Z pq.1 pq.2 * X pq.1 pq.2‖ := Complex.re_le_norm _
+      _ ≤ ∑ pq : (m × n) × (m × n), ‖Z pq.1 pq.2 * X pq.1 pq.2‖ := norm_sum_le _ _
+      _ = ∑ pq : (m × n) × (m × n), ‖Z pq.1 pq.2‖ * ‖X pq.1 pq.2‖ := by
+        refine Finset.sum_congr rfl fun pq _ => norm_mul _ _
+  have hCS : (entanglementFidelity σ.mat (R.comp Φ)) ^ 2 ≤
+      (∑ pq : (m × n) × (m × n), ‖Z pq.1 pq.2‖ ^ 2) *
+        (∑ pq : (m × n) × (m × n), ‖X pq.1 pq.2‖ ^ 2) := by
+    have hsq : (entanglementFidelity σ.mat (R.comp Φ)) ^ 2 ≤
+        (∑ pq : (m × n) × (m × n), ‖Z pq.1 pq.2‖ * ‖X pq.1 pq.2‖) ^ 2 :=
+      pow_le_pow_left₀ (entanglementFidelity_nonneg σ.mat (R.comp Φ)) hFe_le 2
+    exact hsq.trans (Finset.sum_mul_sq_le_sq_mul_sq Finset.univ _ _)
+  have hZ_bound : ∑ pq : (m × n) × (m × n), ‖Z pq.1 pq.2‖ ^ 2 ≤ 1 :=
+    bkSupportZ_le_one Φ R σ wσ wτ
+  have hX_eq : ∑ pq : (m × n) × (m × n), ‖X pq.1 pq.2‖ ^ 2 =
+      entanglementFidelity σ.mat ((petzSupportChannel Φ wσ wτ σ.psd hτ).comp Φ) :=
+    bkSupportX_eq Φ σ wσ wτ hτ
+  calc
+    (entanglementFidelity σ.mat (R.comp Φ)) ^ 2
+        ≤ (∑ pq : (m × n) × (m × n), ‖Z pq.1 pq.2‖ ^ 2) *
+            (∑ pq : (m × n) × (m × n), ‖X pq.1 pq.2‖ ^ 2) := hCS
+    _ ≤ 1 * (∑ pq : (m × n) × (m × n), ‖X pq.1 pq.2‖ ^ 2) :=
+        mul_le_mul_of_nonneg_right hZ_bound (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+    _ = entanglementFidelity σ.mat ((petzSupportChannel Φ wσ wτ σ.psd hτ).comp Φ) := by
+      rw [one_mul, hX_eq]
+
 /-! ## Section 3: Proposition 4C — Trace-Norm & Quantum `χ²₁`-Divergence Bounds -/
 
 /-- Quantum `χ²₁`-divergence `Tr((ρ - σ) σ⁻¹ (ρ - σ))` for positive-definite `σ`. -/
@@ -1574,6 +3066,268 @@ theorem continuous_chi2_headroom_margin {n : Type*} [Fintype n] [DecidableEq n]
       calc
         Real.sqrt (chi2Divergence ρ σ hσ) < Real.sqrt (margin ^ 2) :=
           Real.sqrt_lt_sqrt (chi2Divergence_nonneg ρ σ hσ) hlt
+        _ = margin := Real.sqrt_sq hm
+    have hdiff := (hObs.trans hChi).trans_lt hrt
+    linarith [neg_abs_le ((A * ρ.mat).trace.re - (A * σ.mat).trace.re)]
+
+/-- Generalized Schur-complement factor `fromBlocks (B D⁺ Bᴴ) B Bᴴ D` is PSD whenever `D` is PSD
+and `B` is supported inside `supp(D)` (`B * supportProj wD = B`). -/
+theorem fromBlocks_pinv_schur_factor_isPosSemidef {l m : Type*} [Fintype l] [DecidableEq l]
+    [Fintype m] [DecidableEq m] (B : Matrix l m ℂ) {D : Matrix m m ℂ}
+    (hD : IsPosSemidef D) (wD : SpectralWitness D) (hB : B * supportProj wD = B) :
+    IsPosSemidef (Matrix.fromBlocks (B * pinvPos wD * Bᴴ) B Bᴴ D) := by
+  let L : Matrix (l ⊕ m) (m ⊕ m) ℂ :=
+    Matrix.fromBlocks (B * pinvSqrtPos wD) (0 : Matrix l m ℂ) (sqrtPos wD) (0 : Matrix m m ℂ)
+  have hEq : Matrix.fromBlocks (B * pinvPos wD * Bᴴ) B Bᴴ D = L * Lᴴ := by
+    simp only [L, Matrix.fromBlocks_conjTranspose, Matrix.conjTranspose_zero, Matrix.fromBlocks_multiply]
+    have h11 : (B * pinvSqrtPos wD) * (B * pinvSqrtPos wD)ᴴ + (0 : Matrix l m ℂ) * (0 : Matrix m l ℂ) =
+        B * pinvPos wD * Bᴴ := by
+      rw [Matrix.mul_zero, add_zero, Matrix.conjTranspose_mul, (pinvSqrtPos_isHermitian wD).eq]
+      calc
+        B * pinvSqrtPos wD * (pinvSqrtPos wD * Bᴴ)
+            = B * (pinvSqrtPos wD * pinvSqrtPos wD) * Bᴴ := by simp only [Matrix.mul_assoc]
+        _ = B * pinvPos wD * Bᴴ := by rw [pinvSqrtPos_sq wD]
+    have h12 : (B * pinvSqrtPos wD) * (sqrtPos wD)ᴴ + (0 : Matrix l m ℂ) * (0 : Matrix m m ℂ) = B := by
+      rw [Matrix.mul_zero, add_zero, (sqrtPos_isHermitian wD).eq, Matrix.mul_assoc,
+        pinvSqrtPos_mul_sqrtPos wD, hB]
+    have h21 : sqrtPos wD * (B * pinvSqrtPos wD)ᴴ + (0 : Matrix m m ℂ) * (0 : Matrix m l ℂ) = Bᴴ := by
+      rw [Matrix.mul_zero, add_zero, Matrix.conjTranspose_mul, (pinvSqrtPos_isHermitian wD).eq,
+        ← Matrix.mul_assoc, sqrtPos_mul_pinvSqrtPos wD]
+      have hBadj := congrArg Matrix.conjTranspose hB
+      simpa [Matrix.conjTranspose_mul, (supportProj_isHermitian wD).eq] using hBadj
+    have h22 : sqrtPos wD * (sqrtPos wD)ᴴ + (0 : Matrix m m ℂ) * (0 : Matrix m m ℂ) = D := by
+      rw [Matrix.mul_zero, add_zero, (sqrtPos_isHermitian wD).eq, sqrtPos_sq wD hD]
+    rw [h11, h12, h21, h22]
+  rw [hEq]
+  exact IsPosSemidef.gram_left L
+
+/-- Generalized Schur-complement projection: if `fromBlocks A B Bᴴ D` is PSD with `D` PSD and
+`B * supportProj wD = B`, then `A - B * D⁺ * Bᴴ` is PSD. -/
+theorem fromBlocks_isPosSemidef_sub_pinv_schur {l m : Type*} [Fintype l] [DecidableEq l]
+    [Fintype m] [DecidableEq m] {A : Matrix l l ℂ} {B : Matrix l m ℂ} {D : Matrix m m ℂ}
+    (hD : IsPosSemidef D) (wD : SpectralWitness D) (hB : B * supportProj wD = B)
+    (hBlock : IsPosSemidef (Matrix.fromBlocks A B Bᴴ D)) :
+    IsPosSemidef (A - B * pinvPos wD * Bᴴ) := by
+  let X : Matrix (l ⊕ m) (l ⊕ m) ℂ :=
+    Matrix.fromBlocks (1 : Matrix l l ℂ) (-(B * pinvPos wD)) 0 (1 : Matrix m m ℂ)
+  have hCong : IsPosSemidef (X * Matrix.fromBlocks A B Bᴴ D * Xᴴ) := hBlock.conj_right X
+  have h11 : (X * Matrix.fromBlocks A B Bᴴ D * Xᴴ).toBlocks₁₁ = A - B * pinvPos wD * Bᴴ := by
+    have hStep1 : X * Matrix.fromBlocks A B Bᴴ D =
+        Matrix.fromBlocks (A - B * pinvPos wD * Bᴴ) (0 : Matrix l m ℂ) Bᴴ D := by
+      dsimp only [X]
+      rw [Matrix.fromBlocks_multiply, Matrix.fromBlocks_inj]
+      refine ⟨?_, ?_, ?_, ?_⟩
+      · rw [Matrix.one_mul, Matrix.neg_mul, Matrix.mul_assoc, ← sub_eq_add_neg]
+      · rw [Matrix.one_mul, Matrix.neg_mul, Matrix.mul_assoc, pinvPos_mul_self wD hD, hB,
+          add_neg_cancel]
+      · rw [Matrix.zero_mul, Matrix.one_mul, zero_add]
+      · rw [Matrix.zero_mul, Matrix.one_mul, zero_add]
+    rw [hStep1, Matrix.fromBlocks_conjTranspose]
+    simp only [Matrix.conjTranspose_one, Matrix.conjTranspose_zero, Matrix.fromBlocks_multiply,
+      Matrix.toBlocks_fromBlocks₁₁, Matrix.mul_one, Matrix.zero_mul, add_zero]
+  rw [← h11]
+  exact hCong.toBlocks₁₁
+
+/-- Generalized quantum `χ²₁`-divergence `Tr((ρ - σ) σ⁺ (ρ - σ))` using the spectral
+pseudoinverse `σ⁺` (matches `chi2Divergence` whenever `IsPosDef σ.mat`, and remains
+well-behaved for arbitrary rank-deficient `SupportSub ρ.mat σ.mat`). -/
+noncomputable def chi2SupportDivergence {n : Type*} [Fintype n] [DecidableEq n]
+    (ρ σ : DensityState n) : ℝ :=
+  ((ρ.mat - σ.mat) * pinvOfHermitian σ.isHermitian * (ρ.mat - σ.mat)).trace.re
+
+theorem chi2SupportDivergence_eq_chi2Divergence {n : Type*} [Fintype n] [DecidableEq n]
+    (ρ σ : DensityState n) (hσ : IsPosDef σ.mat) :
+    chi2SupportDivergence ρ σ = chi2Divergence ρ σ hσ := by
+  unfold chi2SupportDivergence chi2Divergence
+  rw [pinvOfHermitian_eq_inv hσ]
+
+theorem chi2SupportDivergence_nonneg {n : Type*} [Fintype n] [DecidableEq n]
+    (ρ σ : DensityState n) :
+    0 ≤ chi2SupportDivergence ρ σ := by
+  unfold chi2SupportDivergence
+  have hΔ := (ρ.sub_isHermitian σ).eq
+  have hPSD : IsPosSemidef ((ρ.mat - σ.mat) * pinvOfHermitian σ.isHermitian * (ρ.mat - σ.mat)) := by
+    rw [show (ρ.mat - σ.mat) * pinvOfHermitian σ.isHermitian * (ρ.mat - σ.mat) =
+        (ρ.mat - σ.mat)ᴴ * pinvOfHermitian σ.isHermitian * (ρ.mat - σ.mat) by rw [hΔ]]
+    exact (pinvOfHermitian_psd σ.isHermitian).conj (ρ.mat - σ.mat)
+  exact hPSD.trace_nonneg
+
+theorem sub_mul_supportProj_eq_self_of_supportSub {n : Type*} [Fintype n] [DecidableEq n]
+    (ρ σ : DensityState n) (hsupp : SupportSub ρ.mat σ.mat) (wσ : SpectralWitness σ.mat) :
+    (ρ.mat - σ.mat) * supportProj wσ = ρ.mat - σ.mat := by
+  rw [Matrix.sub_mul,
+    mul_supportProj_eq_self_of_supportSub ρ.psd σ.psd hsupp wσ,
+    self_mul_supportProj wσ σ.psd]
+
+/-- **Generalized Data-Processing Inequality for Quantum `χ²₁`-Divergence (`chi2Support_data_processing`):**
+Holds for all rank-deficient `ρ, σ` satisfying `SupportSub ρ.mat σ.mat` with zero `IsPosDef` requirement. -/
+theorem chi2Support_data_processing {ι m n : Type*} [Fintype ι]
+    [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+    (Φ : KrausChannel ι m n) (ρ σ : DensityState m) (hsupp : SupportSub ρ.mat σ.mat) :
+    chi2SupportDivergence (Φ.applyDensity ρ) (Φ.applyDensity σ) ≤ chi2SupportDivergence ρ σ := by
+  let wσ := SpectralWitness.ofHermitian σ.isHermitian
+  let wτ := SpectralWitness.ofHermitian (Φ.applyDensity σ).isHermitian
+  let Δ : Matrix m m ℂ := ρ.mat - σ.mat
+  have hΔ : Δᴴ = Δ := (ρ.sub_isHermitian σ).eq
+  have hΔ_supp : Δ * supportProj wσ = Δ := sub_mul_supportProj_eq_self_of_supportSub ρ σ hsupp wσ
+  have hBlock : IsPosSemidef (Matrix.fromBlocks (Δ * pinvPos wσ * Δ) Δ Δ σ.mat) := by
+    simpa [hΔ] using fromBlocks_pinv_schur_factor_isPosSemidef Δ σ.psd wσ hΔ_supp
+  have hAppBlock : IsPosSemidef
+      (Matrix.fromBlocks (Φ.apply (Δ * pinvPos wσ * Δ)) (Φ.apply Δ) (Φ.apply Δ) (Φ.apply σ.mat)) :=
+    Φ.apply_fromBlocks_isPosSemidef hBlock
+  have hΦΔ : (Φ.apply Δ)ᴴ = Φ.apply Δ := (Φ.apply_isHermitian (ρ.sub_isHermitian σ)).eq
+  have hsuppΦ : SupportSub (Φ.applyDensity ρ).mat (Φ.applyDensity σ).mat :=
+    supportSub_kraus_apply Φ σ.psd hsupp
+  have hΦΔ_supp : Φ.apply Δ * supportProj wτ = Φ.apply Δ := by
+    have h := sub_mul_supportProj_eq_self_of_supportSub (Φ.applyDensity ρ) (Φ.applyDensity σ) hsuppΦ wτ
+    simpa [KrausChannel.applyDensity, Φ.apply_sub, Δ] using h
+  have hSchur : IsPosSemidef
+      (Φ.apply (Δ * pinvPos wσ * Δ) - Φ.apply Δ * pinvPos wτ * Φ.apply Δ) := by
+    have h := fromBlocks_isPosSemidef_sub_pinv_schur (Φ.applyDensity σ).psd wτ hΦΔ_supp
+      (by simpa [hΦΔ, KrausChannel.applyDensity] using hAppBlock)
+    simpa [hΦΔ] using h
+  have htr : 0 ≤ (Φ.apply (Δ * pinvPos wσ * Δ) - Φ.apply Δ * pinvPos wτ * Φ.apply Δ).trace.re :=
+    hSchur.trace_nonneg
+  rw [Matrix.trace_sub, Complex.sub_re, Φ.apply_trace] at htr
+  have hΦsub : (Φ.applyDensity ρ).mat - (Φ.applyDensity σ).mat = Φ.apply Δ := by
+    simp [KrausChannel.applyDensity, Δ, Φ.apply_sub]
+  unfold chi2SupportDivergence
+  rw [hΦsub, pinvOfHermitian_eq_pinvPos _ wτ, pinvOfHermitian_eq_pinvPos _ wσ]
+  change ((Φ.apply Δ * pinvPos wτ * Φ.apply Δ)).trace.re ≤ (Δ * pinvPos wσ * Δ).trace.re
+  linarith
+
+/-- **Generalized Quantum `χ²₁`-Pinsker Bound (`traceNorm_sq_le_chi2Support`):**
+`(‖ρ - σ‖₁)^2 ≤ χ²₁⁺(ρ, σ)` for arbitrary rank-deficient `ρ, σ` with `SupportSub ρ.mat σ.mat`. -/
+theorem traceNorm_sq_le_chi2Support {n : Type*} [Fintype n] [DecidableEq n]
+    (ρ σ : DensityState n) (hsupp : SupportSub ρ.mat σ.mat)
+    (w : SpectralWitness (ρ.mat - σ.mat)) :
+    (traceNormSplit (ρ.mat - σ.mat)) ^ 2 ≤ chi2SupportDivergence ρ σ := by
+  let wσ := SpectralWitness.ofHermitian σ.isHermitian
+  let Δ : Matrix n n ℂ := ρ.mat - σ.mat
+  have hΔ : Δᴴ = Δ := (ρ.sub_isHermitian σ).eq
+  let J : Matrix n n ℂ := w.signInvolution
+  have hJh : Jᴴ = J := w.signInvolution_isHermitian.eq
+  have hJsq : J * J = 1 := w.signInvolution_sq
+  have hΔ_supp : Δ * supportProj wσ = Δ := sub_mul_supportProj_eq_self_of_supportSub ρ σ hsupp wσ
+  have hBlock : IsPosSemidef (Matrix.fromBlocks (Δ * pinvPos wσ * Δ) Δ Δ σ.mat) := by
+    simpa [hΔ] using fromBlocks_pinv_schur_factor_isPosSemidef Δ σ.psd wσ hΔ_supp
+  have hJΔ_tr : (J * Δ).trace.re = traceNormSplit Δ := by
+    rw [spectral_traceNormSplit w]
+    have hJX : J * Δ = w.funcApply abs := by
+      calc
+        J * Δ = w.funcApply (fun x => if 0 ≤ x then 1 else -1) * w.funcApply id := by
+          rw [w.funcApply_id]; rfl
+        _ = w.funcApply (fun x => (if 0 ≤ x then 1 else -1) * id x) := w.funcApply_mul _ _
+        _ = w.funcApply abs := by
+          simp only [SpectralWitness.funcApply]
+          congr 2
+          ext i j
+          by_cases hij : i = j
+          · subst hij
+            simp only [Matrix.diagonal_apply_eq, id_eq, Complex.ofReal_inj]
+            by_cases h : 0 ≤ w.eigs i
+            · simp [h, abs_of_nonneg h]
+            · simp [h, abs_of_neg (lt_of_not_ge h)]
+          · simp [Matrix.diagonal_apply_ne _ hij]
+    rw [hJX, w.trace_funcApply, Complex.re_sum]
+    simp
+  have hPoly : ∀ t : ℝ, 0 ≤ chi2SupportDivergence ρ σ + 2 * t * traceNormSplit Δ + t ^ 2 := by
+    intro t
+    let v : n → n ⊕ n → ℂ := fun i =>
+      Sum.elim (Pi.single i (1 : ℂ)) ((t : ℂ) • (J *ᵥ Pi.single i (1 : ℂ)))
+    have hQuad_sum : 0 ≤ ∑ i : n,
+        (star (v i) ⬝ᵥ (Matrix.fromBlocks (Δ * pinvPos wσ * Δ) Δ Δ σ.mat *ᵥ v i)).re :=
+      Finset.sum_nonneg fun i _ => hBlock.2 (v i)
+    have hEval : ∀ i : n,
+        star (v i) ⬝ᵥ (Matrix.fromBlocks (Δ * pinvPos wσ * Δ) Δ Δ σ.mat *ᵥ v i) =
+          star ((1 : Matrix n n ℂ) *ᵥ Pi.single i (1 : ℂ)) ⬝ᵥ
+            ((Δ * pinvPos wσ * Δ) *ᵥ ((1 : Matrix n n ℂ) *ᵥ Pi.single i 1)) +
+          (t : ℂ) * (star ((1 : Matrix n n ℂ) *ᵥ Pi.single i (1 : ℂ)) ⬝ᵥ
+            (Δ *ᵥ (J *ᵥ Pi.single i 1))) +
+          (t : ℂ) * (star (J *ᵥ Pi.single i (1 : ℂ)) ⬝ᵥ
+            (Δ *ᵥ ((1 : Matrix n n ℂ) *ᵥ Pi.single i 1))) +
+          ((t * t : ℝ) : ℂ) * (star (J *ᵥ Pi.single i (1 : ℂ)) ⬝ᵥ
+            (σ.mat *ᵥ (J *ᵥ Pi.single i 1))) := fun i => by
+      have hv_mul : Matrix.fromBlocks (Δ * pinvPos wσ * Δ) Δ Δ σ.mat *ᵥ v i =
+          Sum.elim ((Δ * pinvPos wσ * Δ) *ᵥ Pi.single i 1 + (t : ℂ) • (Δ *ᵥ (J *ᵥ Pi.single i 1)))
+            (Δ *ᵥ Pi.single i 1 + (t : ℂ) • (σ.mat *ᵥ (J *ᵥ Pi.single i 1))) := by
+        ext x
+        rcases x with a | a <;>
+          simp only [v, Matrix.mulVec, dotProduct, Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr,
+            Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂, Matrix.fromBlocks_apply₂₁,
+            Matrix.fromBlocks_apply₂₂, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+        · refine congrArg₂ (· + ·) rfl (Finset.sum_congr rfl fun b _ => by ring)
+        · refine congrArg₂ (· + ·) rfl (Finset.sum_congr rfl fun b _ => by ring)
+      have hstar_v : star (v i) = Sum.elim (star (Pi.single i (1 : ℂ)))
+          ((t : ℂ) • star (J *ᵥ Pi.single i (1 : ℂ))) := by
+        ext x
+        rcases x with a | a
+        · by_cases ha : a = i <;> simp [v, ha]
+        · simp [v]
+      rw [hv_mul, hstar_v, Matrix.dotProduct_block]
+      change (star (Pi.single i (1 : ℂ))) ⬝ᵥ
+          ((Δ * pinvPos wσ * Δ) *ᵥ Pi.single i 1 + (t : ℂ) • (Δ *ᵥ (J *ᵥ Pi.single i 1))) +
+        ((t : ℂ) • star (J *ᵥ Pi.single i (1 : ℂ))) ⬝ᵥ
+          (Δ *ᵥ Pi.single i 1 + (t : ℂ) • (σ.mat *ᵥ (J *ᵥ Pi.single i 1))) = _
+      simp only [dotProduct_add, dotProduct_smul, smul_dotProduct,
+        smul_eq_mul, Matrix.one_mulVec, Complex.ofReal_mul]
+      ring
+    simp_rw [← Complex.re_sum, hEval, Finset.sum_add_distrib, ← Finset.mul_sum,
+      sum_single_quadForm] at hQuad_sum
+    have hΔJ : (1ᴴ * Δ * J).trace = (J * Δ).trace := by
+      simp [Matrix.trace_mul_comm Δ J]
+    have hJΔ : (Jᴴ * Δ * 1).trace = (J * Δ).trace := by simp [hJh]
+    have hJσJ : (Jᴴ * σ.mat * J).trace = 1 := by
+      rw [hJh, Matrix.trace_mul_comm (J * σ.mat) J, ← Matrix.mul_assoc, hJsq, Matrix.one_mul,
+        σ.trace_one]
+    have h11 : (1ᴴ * (Δ * pinvPos wσ * Δ)).trace.re = chi2SupportDivergence ρ σ := by
+      simp [chi2SupportDivergence, pinvOfHermitian_eq_pinvPos _ wσ, Δ]
+    rw [hΔJ, hJΔ, hJσJ] at hQuad_sum
+    simp only [Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+      zero_mul, sub_zero, mul_one] at hQuad_sum
+    rw [h11, hJΔ_tr] at hQuad_sum
+    linarith [hQuad_sum]
+  have hPl := hPoly (-traceNormSplit Δ)
+  linarith
+
+theorem four_mul_traceDist_sq_le_chi2Support {n : Type*} [Fintype n] [DecidableEq n]
+    (ρ σ : DensityState n) (hsupp : SupportSub ρ.mat σ.mat)
+    (w : SpectralWitness (ρ.mat - σ.mat)) :
+    4 * (traceDist ρ σ) ^ 2 ≤ chi2SupportDivergence ρ σ := by
+  have h := traceNorm_sq_le_chi2Support ρ σ hsupp w
+  have htd : (traceNormSplit (ρ.mat - σ.mat)) ^ 2 = 4 * (traceDist ρ σ) ^ 2 := by
+    unfold traceDist; ring
+  linarith
+
+/-- Generalized turning-margin certification via `chi2SupportDivergence` for arbitrary
+rank-deficient pairs satisfying `SupportSub ρ.mat σ.mat`. -/
+theorem continuous_chi2Support_headroom_margin {n : Type*} [Fintype n] [DecidableEq n]
+    (ρ σ : DensityState n) (hsupp : SupportSub ρ.mat σ.mat)
+    (w : SpectralWitness (ρ.mat - σ.mat))
+    {A : Matrix n n ℂ} (hA : IsHermitian A) (hBound : IsPosSemidef (1 - A * A)) :
+    |(A * ρ.mat).trace.re - (A * σ.mat).trace.re| ≤ Real.sqrt (chi2SupportDivergence ρ σ) ∧
+    (∀ margin : ℝ, 0 ≤ margin → chi2SupportDivergence ρ σ ≤ margin ^ 2 →
+      |(A * ρ.mat).trace.re - (A * σ.mat).trace.re| ≤ margin) ∧
+    (∀ margin thr : ℝ, 0 ≤ margin → chi2SupportDivergence ρ σ < margin ^ 2 →
+      thr + margin ≤ (A * σ.mat).trace.re → thr < (A * ρ.mat).trace.re) := by
+  have hObs : |(A * ρ.mat).trace.re - (A * σ.mat).trace.re| ≤ traceNormSplit (ρ.mat - σ.mat) := by
+    have h := abs_trace_mul_sub_le_traceNormSplit hA hBound ρ σ
+    rwa [Matrix.mul_sub, Matrix.trace_sub, Complex.sub_re] at h
+  have hChi : traceNormSplit (ρ.mat - σ.mat) ≤ Real.sqrt (chi2SupportDivergence ρ σ) := by
+    have hsq := traceNorm_sq_le_chi2Support ρ σ hsupp w
+    exact (Real.sqrt_sq (traceNormSplit_nonneg _)).symm.le.trans (Real.sqrt_le_sqrt hsq)
+  refine ⟨hObs.trans hChi, ?_, ?_⟩
+  · intro margin hm hle
+    have hrt : Real.sqrt (chi2SupportDivergence ρ σ) ≤ margin := by
+      calc
+        Real.sqrt (chi2SupportDivergence ρ σ) ≤ Real.sqrt (margin ^ 2) := Real.sqrt_le_sqrt hle
+        _ = margin := Real.sqrt_sq hm
+    exact (hObs.trans hChi).trans hrt
+  · intro margin thr hm hlt hsafe
+    have hrt : Real.sqrt (chi2SupportDivergence ρ σ) < margin := by
+      calc
+        Real.sqrt (chi2SupportDivergence ρ σ) < Real.sqrt (margin ^ 2) :=
+          Real.sqrt_lt_sqrt (chi2SupportDivergence_nonneg ρ σ) hlt
         _ = margin := Real.sqrt_sq hm
     have hdiff := (hObs.trans hChi).trans_lt hrt
     linarith [neg_abs_le ((A * ρ.mat).trace.re - (A * σ.mat).trace.re)]

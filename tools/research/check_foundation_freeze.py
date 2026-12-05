@@ -146,7 +146,7 @@ _ANCHOR_FIREWALL_RE = re.compile(
     r"(?:K6EthicsFirewallProp|masterSpine_cannot_entail_unrestricted|whole_becoming_master_theorem|seamLoop_metaethical_firewall)"
 )
 _IMPORT_RE = re.compile(
-    r"^\s*(?:public\s+|private\s+)?(?:meta\s+)?import\s+(?:all\s+)?([A-Za-z0-9_.]+)",
+    r"^[ \t]*(?:public\s+|private\s+)?(?:meta\s+)?import\s+(?:all\s+)?([A-Za-z0-9_.]+)",
     re.M,
 )
 _IDENT_CONT = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_\'.!?")
@@ -1164,9 +1164,13 @@ def check_tier_b_periphery(
                         problems.append(f"status={status!r}")
                     if require_unified_tc and rdata.get("toolchain") != expected_tc:
                         problems.append(f"receipt toolchain={rdata.get('toolchain')!r} != {expected_tc!r}")
-                    if rdata.get("bridge_module") != mod_name:
+                    if "bridge_module" in rdata:
+                        receipt_owner = rdata.get("bridge_module")
+                    else:
+                        receipt_owner = rdata.get("package") or rdata.get("target")
+                    if receipt_owner != mod_name:
                         problems.append(
-                            f"receipt bridge_module={rdata.get('bridge_module')!r} != {mod_name!r}"
+                            f"receipt bridge_module={receipt_owner!r} != {mod_name!r}"
                         )
                     rmods = rdata.get("modules")
                     if isinstance(rmods, list) and len(rmods) > 0:

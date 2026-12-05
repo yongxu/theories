@@ -76,7 +76,7 @@ NEW:
 refit to the clicks its top results draw, its success measured by those same clicks,
 ```
 
-### theories/becoming/USES.md
+### theories/becoming/topics/USES.md
 
 **1.** (1 place)
 
@@ -92,7 +92,7 @@ NEW:
 Of any selection, whether a reward, a judge, a market or a vote, you can ask four things: what can make a difference to it; what makes none; whether there is room (wherever one allowed outcome leaves any of what makes none higher than another does, is the first beaten, on what makes a difference, by some allowed outcome?); and, where its rule is set again only from the share it already favours, whether it can lock. Of a judge, a fifth: whose judgment, among those its verdict is made from, can change with the loss, and when.
 ```
 
-### theories/becoming/USES-EXAMPLES.md
+### theories/becoming/topics/USES-EXAMPLES.md
 
 **1.** (1 place)
 
@@ -486,7 +486,7 @@ NEW:
 不用“图谱”“动力”。各章那幅图的图注不改，其开头已说它画的是什么。AI 写成。2026 年 11 月 13 日（WM2），“有什么用”一段随英文首屏改说：中心一句与对任何选择要问的几件事，用中心一段的话说（造成差别、只由它已偏向的份额重新定出），不再说选择“读取”什么、什么在它“之外”；“四个问题”改作“四件事”，因为“四个问题”在英文里如今指对一个句子或一幅图要问的那四个问题（08 §1）；由一个 AI 会话写出，再经一位 AI 核对者对照英文与中心一段核对、一位 AI 中文冷读者读过，两轮。AI 写成。 -->
 ```
 
-### theories/becoming/USES.zh.md
+### theories/becoming/topics/USES.zh.md
 
 **1.** (1 place)
 
@@ -502,7 +502,7 @@ NEW:
 你都可以问四件事：什么能对它造成差别；什么对它不造成差别；有没有余地（凡有一个容许的结果把某一样对它不造成差别者留得比另一个更高，前者是否就在对它造成差别者上被某个容许的结果胜过？）；以及，若它的规则只由它已偏向的份额重新定出，它能不能锁定。对评判者，还有第五件：合成它裁决的那些判断里，谁的判断能随损失而变，何时变。
 ```
 
-### theories/becoming/USES-EXAMPLES.zh.md
+### theories/becoming/topics/USES-EXAMPLES.zh.md
 
 **1.** (1 place)
 

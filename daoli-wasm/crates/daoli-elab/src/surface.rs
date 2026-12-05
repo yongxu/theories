@@ -122,8 +122,8 @@ fn is_ident_cont(c: char) -> bool {
 fn keyword_of(word: &str) -> Option<Kw> {
     match word {
         "prelude" | "序" | "引入序" => Some(Kw::Prelude),
-        "inductive" | "归纳" => Some(Kw::Inductive),
-        "def" | "定义" | "定" | "术" => Some(Kw::Def),
+        "inductive" | "归纳" | "型" => Some(Kw::Inductive),
+        "def" | "fn" | "定义" | "定" | "术" => Some(Kw::Def),
         "theorem" | "定理" | "律" => Some(Kw::Theorem),
         "partial" | "偏" => Some(Kw::Partial),
         "transparent" | "透明" => Some(Kw::Transparent),
@@ -150,7 +150,7 @@ fn keyword_of(word: &str) -> Option<Kw> {
         "unify_check" => Some(Kw::UnifyCheck),
         "intro" | "引" | "引入" | "入" => Some(Kw::Intro),
         "apply" | "施" | "用" => Some(Kw::Apply),
-        "exact" | "确证" | "正" => Some(Kw::Exact),
+        "exact" | "确证" | "正" | "确" => Some(Kw::Exact),
         "cases" | "分析" | "分" => Some(Kw::Cases),
         "induction" | "归纳证" | "归" => Some(Kw::Induction),
         "rfl" | "自反" => Some(Kw::Rfl),
@@ -186,8 +186,8 @@ pub fn tokenize(src: &str) -> Result<Vec<Token>, ElabError> {
             i += ch.len_utf8();
             continue;
         }
-        // Line comments
-        if rest.starts_with("--") || ch == '#' {
+        // Line comments (`--`, `//`, `#`)
+        if rest.starts_with("--") || rest.starts_with("//") || ch == '#' {
             while i < src.len() && !src[i..].starts_with(['\n', '\r']) {
                 i += src[i..].chars().next().unwrap().len_utf8();
             }
@@ -299,6 +299,18 @@ pub fn tokenize(src: &str) -> Result<Vec<Token>, ElabError> {
                 push_tok(&mut out, tok.clone(), pos)?;
             }
             i += pat.len();
+            continue;
+        }
+
+        // Single-char Unicode quantifier / lambda tokens (Unified 文 1.0)
+        if ch == '∀' {
+            push_tok(&mut out, TokKind::Kw(Kw::Forall), pos)?;
+            i += ch.len_utf8();
+            continue;
+        }
+        if ch == 'λ' {
+            push_tok(&mut out, TokKind::Kw(Kw::Fun), pos)?;
+            i += ch.len_utf8();
             continue;
         }
 
@@ -558,7 +570,7 @@ impl Parser {
 
         let is_thm = if self.eat_kw(Kw::Theorem) {
             true
-        } else if self.eat_kw(Kw::Def) {
+        } else if self.eat_kw(Kw::Def) || self.eat_kw(Kw::Fun) {
             false
         } else {
             return self.err(format!("expected declaration, found {:?}", self.peek()));

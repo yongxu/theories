@@ -38,7 +38,7 @@
 <a id="progress--已接通"></a>
 ## Progress
 
-1. Verified all 61 native theorems (41 zero-axiom Core + 10 Periphery + 10 Synthesis) covering 14/14 Rosetta slots (K1-K12 + F1 + F2) with 19/19 daoli_glyph_dag.py checks passing. [study](../../DAOLI-NATIVE-KERNEL.zh.md)
+1. Verified all 61 native theorems (41 zero-axiom Core + 10 Periphery + 10 Synthesis) covering 14/14 Rosetta slots (K1-K12 + F1 + F2) with 19/19 daoli_glyph_dag.py checks passing. [study](../../daoli/DAOLI-NATIVE-KERNEL.zh.md)
 
 <a id="evidence--证据"></a>
 ## Evidence
@@ -70,7 +70,7 @@ Implements the lossless Level-2 native glyph-math spine connecting the 30-root D
 
 | Role | Source | Declarations |
 |---|---|---|
-| statement | [DAOLI-NATIVE-KERNEL.zh.md](../../DAOLI-NATIVE-KERNEL.zh.md) | — |
+| statement | [DAOLI-NATIVE-KERNEL.zh.md](../../daoli/DAOLI-NATIVE-KERNEL.zh.md) | — |
 | proof | [DaoliNativeKernel.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean) | `Daoli.Native.«闭之及»`, `Daoli.Native.«核即自守»`, `Daoli.Native.«核为至大守»`, `Daoli.Native.«闭不推»`, `Daoli.Native.«同盲不可两全»`, `Daoli.Native.«闭核合一»`, `Daoli.Native.«窗验不证全»`, `Daoli.Native.«独不推义»`, `Daoli.Native.«四盲合一»`, `Daoli.Native.«验独并锁»`, `Daoli.Native.«码易律不异»`, `Daoli.Native.«无实皆可推»`, `Daoli.Native.«通而不封»`, `Daoli.Native.«四盾判真伪»` |
 | proof | [DaoliNativePeriphery.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) | `Daoli.NativePeriphery.«正渠不增距»`, `Daoli.NativePeriphery.«不对易混态不可传»`, `Daoli.NativePeriphery.«对易即相通»`, `Daoli.NativePeriphery.«无差确可挽»`, `Daoli.NativePeriphery.«险差即熵»`, `Daoli.NativePeriphery.«自由能即相对熵»`, `Daoli.NativePeriphery.«趋拐缓升»`, `Daoli.NativePeriphery.«小耦环守核»`, `Daoli.NativePeriphery.«逾耦环必逸»` |
 | proof | [DaoliNativeSynthesis.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean) | `Daoli.NativeSynthesis.«守信即有策»`, `Daoli.NativeSynthesis.«余足探乃守»`, `Daoli.NativeSynthesis.«自复即共衡»`, `Daoli.NativeSynthesis.«折足自协»`, `Daoli.NativeSynthesis.«正鞅随限误»`, `Daoli.NativeSynthesis.«止时不低于熵率»`, `Daoli.NativeSynthesis.«势障限穿率»`, `Daoli.NativeSynthesis.«协步界守核»`, `Daoli.NativeSynthesis.«逾步必逸»` |

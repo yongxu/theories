@@ -8,17 +8,54 @@
 
 Each cell counts distinct independent lines, not readings or translations. A dash means no line is mapped.
 
-| Wisdom | [abrahamic](by-system/abrahamic.md) | [african](by-system/african.md) | [ai-alignment](by-system/ai-alignment.md) | [buddhist](by-system/buddhist.md) | [chinese](by-system/chinese.md) | [cybernetics](by-system/cybernetics.md) | [economics](by-system/economics.md) | [european](by-system/european.md) | [greek](by-system/greek.md) | [indian](by-system/indian.md) | [indigenous](by-system/indigenous.md) | [japanese](by-system/japanese.md) | [korean](by-system/korean.md) | [lineage](by-system/lineage.md) | [mesoamerican](by-system/mesoamerican.md) | [near-eastern](by-system/near-eastern.md) | [persian](by-system/persian.md) | [philosophy](by-system/philosophy.md) | [roman](by-system/roman.md) | [science](by-system/science.md) | [southeast-asian](by-system/southeast-asian.md) | [tibetan](by-system/tibetan.md) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Passing wisdom and structure on](w-passing-on.md) | 2 | 1 | 6 | 1 | 7 | 16 | — | — | 1 | 1 | 1 | 2 | — | — | 1 | — | — | 2 | — | 2 | — | — |
-| [Judging together](w-judging-together.md) | 5 | 1 | 8 | — | 4 | 5 | 2 | 3 | 1 | 1 | 1 | — | — | — | — | — | — | 6 | — | 1 | 1 | — |
-| [Ruin and time](w-ruin-and-time.md) | 1 | 1 | 11 | 1 | 4 | 1 | 5 | — | 1 | 1 | 3 | — | — | — | — | — | — | 3 | 1 | 2 | — | — |
-| [Reversal at an extreme](w-reversal.md) | 2 | — | 2 | — | 15 | 1 | 2 | — | 5 | — | — | — | — | — | — | — | — | 4 | — | 2 | — | — |
-| [Measure and knowing when to stop](w-measure.md) | 1 | — | — | 1 | 8 | — | 1 | — | 5 | 1 | 1 | — | — | — | 1 | — | — | 6 | — | 1 | — | — |
-| [Repair and forgiveness after a breach](w-repair.md) | 4 | 1 | 4 | 1 | 3 | — | 3 | 1 | — | 1 | — | — | — | — | — | — | — | 5 | 1 | 1 | — | — |
-| [Ending and letting go](dt-ending-and-letting-go.md) | — | — | — | 2 | 2 | — | — | — | 1 | 3 | — | — | — | — | — | — | — | — | — | — | — | — |
-| [Practical wisdom: rule and weighing](dt-practical-wisdom.md) | 2 | — | — | — | 4 | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — |
-| [Flourishing beyond mere continuing](dt-flourishing-beyond-continuing.md) | — | — | — | — | 3 | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — |
+| Wisdom | [abrahamic](by-system/abrahamic.md) | [african](by-system/african.md) | [ai-alignment](by-system/ai-alignment.md) | [buddhist](by-system/buddhist.md) | [chinese](by-system/chinese.md) | [cybernetics](by-system/cybernetics.md) | [economics](by-system/economics.md) | [european](by-system/european.md) | [greek](by-system/greek.md) | [indian](by-system/indian.md) | [indigenous](by-system/indigenous.md) | [japanese](by-system/japanese.md) | [korean](by-system/korean.md) | [lineage](by-system/lineage.md) | [mesoamerican](by-system/mesoamerican.md) | [near-eastern](by-system/near-eastern.md) | [persian](by-system/persian.md) | [philosophy](by-system/philosophy.md) | [roman](by-system/roman.md) | [rosetta](by-system/rosetta.md) | [science](by-system/science.md) | [southeast-asian](by-system/southeast-asian.md) | [tibetan](by-system/tibetan.md) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [Passing wisdom and structure on](w-passing-on.md) | 2 | 1 | 6 | 1 | 7 | 16 | — | — | 1 | 1 | 1 | 2 | — | — | 1 | — | — | 2 | — | — | 2 | — | — |
+| [Judging together](w-judging-together.md) | 5 | 1 | 8 | — | 4 | 5 | 2 | 3 | 1 | 1 | 1 | — | — | — | — | — | — | 6 | — | — | 1 | 1 | — |
+| [Ruin and time](w-ruin-and-time.md) | 1 | 1 | 11 | 1 | 4 | 1 | 5 | — | 1 | 1 | 3 | — | — | — | — | — | — | 3 | 1 | — | 2 | — | — |
+| [Reversal at an extreme](w-reversal.md) | 2 | — | 2 | — | 15 | 1 | 2 | — | 5 | — | — | — | — | — | — | — | — | 4 | — | — | 2 | — | — |
+| [Measure and knowing when to stop](w-measure.md) | 1 | — | — | 1 | 8 | — | 1 | — | 5 | 1 | 1 | — | — | — | 1 | — | — | 6 | — | — | 1 | — | — |
+| [Repair and forgiveness after a breach](w-repair.md) | 4 | 1 | 4 | 1 | 3 | — | 3 | 1 | — | 1 | — | — | — | — | — | — | — | 5 | 1 | — | 1 | — | — |
+| [Ending and letting go](dt-ending-and-letting-go.md) | — | — | — | 2 | 2 | — | — | — | 1 | 3 | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Practical wisdom: rule and weighing](dt-practical-wisdom.md) | 2 | — | — | — | 4 | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — |
+| [Flourishing beyond mere continuing](dt-flourishing-beyond-continuing.md) | — | — | — | — | 3 | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Finite Passing Logs Can Refute, Never Eternally Certify](w-anti-green-light.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 4 | — | — | — |
+| [When Feedback Trails Drawdown, Truth Arrives Too Late](w-cadence-headroom.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 4 | — | — | — |
+| [A Rule Reset Only by Its Winners Locks (The Meta-Attractor)](w-closed-capture.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 4 | — | — | — |
+| [What Looks Fine Alone Breaks Together (Complementary Witnesses)](w-complementary-witness.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 4 | — | — | — |
+| [Optimization Drains What It Cannot Read](w-coupling-blindness.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 4 | — | — | — |
+| [Individually Safe Draws Can Collapse the Whole](w-joint-overdraw.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 4 | — | — | — |
+| [Dynamics Never Dictate Whose Loss Counts (The Ethics of 生生)](w-not-entails-shengsheng.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 4 | — | — | — |
+| [Nothing Lasts Alone](w-open-renewal.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 4 | — | — | — |
+| [Coarse Scales Can Hide Lethal Splits (Scale Irreducibility)](w-scale-irreducibility.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 4 | — | — | — |
+| [Pooled Checkable Grammar Bridges Blind Paradigms—Yet Can Still Lag, Alias, or Be Captured](w-shared-grammar.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 4 | — | — | — |
+| [Some Laws Hold Everywhere; Others Break Under Non-Commutation](w-substrate-periodic-table.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 4 | — | — | — |
+| [Viability Lives in the Cone Between Blindness and Exhaustion](w-viability-cone.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 4 | — | — | — |
+| [Quotient Blindness, Widening & Catalytic Code Bounds](ir-breakage-1.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Universal Base-Norm Data-Processing Inequality (DPI)](ir-breakage-2.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Joint Effect Compatibility (`JointEffectCompatible`)](ir-breakage-3.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Projective Readout Non-Disturbance (`InstrumentNonDisturbing`)](ir-breakage-4.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Bipartite Bell–CHSH Locality (`&#124;CHSH&#124; <= 2`)](ir-breakage-5.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Universal State Broadcasting (`StateBroadcastable`)](ir-breakage-6.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Continuous Donsker–Varadhan & Willems Reserve Recovery](ir-breakage-7.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Commutative `L3 -> L2` Embedding & Cone Separation Wall](ir-breakage-8.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Firewall 1 — Rule 2 Empirical Correspondence (Anti-Green-Light)](ir-fw1-rule2-correspondence.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Firewall 2 — Evaluative Independence (`not_entails`)](ir-fw2-evaluative-independence.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Quotient Blindness & Optimization Drain](ir-k1-modal-blindness.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Exponential Supermartingale Barrier Bound & Non-Stationary SGD Tracking](ir-k10-barrier-crossing-and-tracking.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Catalytic Block Viability & Asymptotic Resource Spectrum](ir-k11-catalytic-block-and-spectrum.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Separable Linear Gluing, Löb Frame & Open-Ontology Non-Sealing](ir-k12-gluing-lob-and-open-ontology.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Dissipative Openness & Cyclic Small-Gain](ir-k2-dissipative-openness.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Gfp Viability & Partial-Obs Policy Synthesis](ir-k3-viability-gfp-synthesis.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Anti-Ranking, Monotone Bounded Rank & Scale Bounds](ir-k4-enriched-anti-ranking.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Lawvere Diagonal, Finite Counting & Pace Law](ir-k5-diagonal-and-counting.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Universal Base-Norm DPI & Donsker–Varadhan Bridge](ir-k6-operational-dpi-and-dv.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Reflective Capture, Competing Clocks & Open Future](ir-k7-reflective-capture-clocks.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Guardian-Free Repeated-Game Self-Generation (APS)](ir-k8-guardian-free-aps.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Anytime-Valid Ville Audits & Active Private Probes](ir-k9-anytime-ville-and-probes.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Guardian-Free Open Common Ground](ir-s3-open-common-ground.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Ethics of Shengsheng (Counting One-Way Losses)](ir-s3-shengsheng-one-way-care.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Firewall-2 Automatic Bifurcation & Classical Wisdom Mechanism Index (Awaits Lake Root Receipt)](w-firewall-2-bifurcation.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 ## Top law wisdoms by independent lines
 
@@ -249,13 +286,13 @@ All reachable laws, most independent lines first. Relation columns count reading
 
 ## Coverage and gaps
 
-971 sayings on 788 independent lines; 1011 readings. Browse [34 languages](languages.md) or [267 systems in 22 families](systems.md).
+1173 sayings on 836 independent lines; 1213 readings. Browse [35 languages](languages.md) or [271 systems in 23 families](systems.md).
 
 [Frontier](frontier.md) · [Contrary readings](contrary.md)
 
 | Gap | Items |
 | --- | --- |
 | no-counterpart | 128 |
-| text-owed | 28 |
+| text-owed | 230 |
 | withheld-copyright | 105 |
 | withheld-other | 2 |

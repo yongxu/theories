@@ -630,7 +630,7 @@ check('Outside-wall WALL_FIREWALL2_PARAM_INDEP smuggling & tamper guards', () =>
     conclusion_stratum: 'S3',
     conclusion_expr: { op: 'ge', left: { op: 'var', name: 'x' }, right: { op: 'rat', num: '0', den: '1' } },
   });
-  assert.equal(smuggle.verdict, 'COMPILE_ERROR:独不推义');
+  assert.equal(smuggle.verdict, 'COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN');
   assert.equal(smuggle.exit_code, 4);
   assert.equal(smuggle.wall_code, 'WALL_FIREWALL2_PARAM_INDEP');
 

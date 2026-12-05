@@ -1,6 +1,6 @@
 # Referee Audit Log (`CFP6` · `QuantumOnticFoundations` / Paper 18)
 
-This log records the local baseline verification, sequential dual-family blind adversarial reviews (OpenAI Codex `astra` and Claude Opus), every Critical/Major/Minor finding and concrete resolution, cross-session slot harmonization, and post-remediation verification receipts for [`QuantumOnticFoundations`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean), [`paper-en.md`](../paper-en.md), [`BEYOND-COPENHAGEN-FOUNDATIONS.md`](../../../theories/becoming/BEYOND-COPENHAGEN-FOUNDATIONS.md), and [`BEYOND-COPENHAGEN-FOUNDATIONS.zh.md`](../../../theories/becoming/BEYOND-COPENHAGEN-FOUNDATIONS.zh.md).
+This log records the local baseline verification, sequential dual-family blind adversarial reviews (OpenAI Codex `astra` and Claude Opus), every Critical/Major/Minor finding and concrete resolution, cross-session slot harmonization, and post-remediation verification receipts for [`QuantumOnticFoundations`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean), [`paper-en.md`](../paper-en.md), [`BEYOND-COPENHAGEN-FOUNDATIONS.md`](../../../theories/becoming/topics/BEYOND-COPENHAGEN-FOUNDATIONS.md), and [`BEYOND-COPENHAGEN-FOUNDATIONS.zh.md`](../../../theories/becoming/topics/BEYOND-COPENHAGEN-FOUNDATIONS.zh.md).
 
 ---
 

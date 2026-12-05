@@ -376,21 +376,23 @@ class FirstScreenTests(unittest.TestCase):
         for required in (
             'Lean 4 kernel',
             'specified relational models',
-            '3 Strata + 2 Firewalls + 1 Orthogonal Plane',
-            'Stratum 1',
-            'Firewall 1',
-            'Stratum 2',
-            'Firewall 2',
-            'Stratum 3',
-            'Orthogonal Plane',
+            'Three Registers, Two Proved Non-Entailments (`⊭`), One Common Ground (`⇄`)',
+            'Formal Theory',
+            'Model–World Boundary',
+            'Empirical Contact',
+            'Is–Ought Boundary',
+            'Normative Orientation',
+            'Common Ground',
             'KERNEL.md',
-            'Four faces of Wisdom',
+            'Extended Domain modules',
             '[Formal mathematical kernel](theories/becoming/KERNEL.md)',
-            'Compositional theory of adaptive systems across scales',
-            'AI Alignment & Unified Runtime',
-            'self-reinforcing races (the meta-attractor)',
-            'checkable public map with no guardian',
-            'ethics of 生生',
+            'Compositional invariants across scales',
+            'Alignment Guard',
+            'self-sealing capture',
+            'Arbiter-free cross-tradition bridge',
+            'ethics of **生生**',
+            'THEWAY.md',
+            'TERMINOLOGY.md',
             'not_entails',
             'there is no should beyond becoming',
             '08-METHOD.md#known-results',
@@ -482,7 +484,7 @@ class FirstScreenTests(unittest.TestCase):
     def test_the_repository_notes_are_told_from_the_body(self):
         # the opening's notes say once, just before them and naming no one, that they are written apart from its
         # first-person text: what an AI label on a reading would otherwise tell
-        opening = navigation.readme_opening({'readme_opening': 'theories/becoming/OPENING.md'})
+        opening = navigation.readme_opening({'readme_opening': 'theories/becoming/topics/OPENING.md'})
         body = opening.partition('\n### Notes\n')[0]
         last = body.rstrip().rsplit('\n\n', 1)[-1]
         self.assertIn('written apart from the first-person text', last)

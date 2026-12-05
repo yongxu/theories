@@ -4453,7 +4453,7 @@ Integration: 第一部分得到 G0 的条件陈述（章节 §5 与总陈述三�
 1. **折叠依赖一种读法。** 第二部分中 G0 是定理，是在正面相关读作已实现的活的内容的意义时（`g0_of_unrestricted`、`relevance_least`）。若 Ren 另读正面相关，例如读作继续创造更多意义（强式），G0 只在那一读法由意义推出之处是定理；那时第二部分要重新审视。第一部分的折叠不依赖这一读法：刻画与“动力学不决定”对任意意义成立。
 2. **没有新的 Lean。** 每条引用都是已在核心回执中的定理：公理之下 G0 成立且从意义读出的正面相关是满足它的最小者（`g0_of_unrestricted`、`relevance_least`），公理恰是对任何东西的 G0（`unrestricted_iff_g0`）。更精确的折叠形式——以从意义读出的正面相关，G0 恰是公理限于已实现的活的内容——没有写成 Lean，所以章节没有声称它。
 3. **G0 的名字保留。** 折叠不删 G0：它仍是定义、刻画与各处定理的假设；改的只是它不再被采用为真。G0/J 的已完成成果保持其条件范围，G0 现在由第二部分的公理给出，而不是另一条公理。
-4. **开篇未改。** Ren 的开篇（`theories/becoming/OPENING.md`，README 由它生成）的注释仍写“G0 remains the adopted axiom until this one takes its place”。按其注释，开篇只随 Ren 改；替换的文字交给 Ren。
+4. **开篇未改。** Ren 的开篇（`theories/becoming/topics/OPENING.md`，README 由它生成）的注释仍写“G0 remains the adopted axiom until this one takes its place”。按其注释，开篇只随 Ren 改；替换的文字交给 Ren。
 5. **Lean 说明。** 落地时核心七个模块的说明仍写 G0 仍是所采用的公理；改说明须重跑核心检查，所以补丁交给下一次核心检查。整合者在 P47 的核心检查中一并更改（99e78ddd，回执 20261011T003217.297180Z），七个模块都通过检查，此后模块说明与章节一致。
 
 **边界。** 不推出 G0 成立，不改变任何定理；本节尚未经独立审查。

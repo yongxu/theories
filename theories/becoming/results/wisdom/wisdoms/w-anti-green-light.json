@@ -1,0 +1,41 @@
+{
+  "id": "w-anti-green-light",
+  "owner": "WS",
+  "aliases": [
+    "anti-green-light"
+  ],
+  "cases": [],
+  "name": {
+    "en": "Finite Passing Logs Can Refute, Never Eternally Certify",
+    "zh": "有限不保永安"
+  },
+  "statement": {
+    "en": "Passing finitely many checks rules out observed violations, never future or unread ones. A sound finite monitor can refute or stay undecided, and never certifies an eternal safety premise from finite logs.",
+    "zh": "过去一千次检查全部亮绿灯，只能说明已检查之处尚未违约，永远不能保证明天或未读角落也安全；真正诚实的监控只会「亮红灯证伪」或「保持未决」。"
+  },
+  "crest": {
+    "text": "有限之验，可以证伪，不可以保永安；未败者唯待察，非绿灯也。",
+    "coined": true
+  },
+  "order": 11,
+  "lean_anchors": [
+    "Becoming.PremiseRecognition.monitorVerdict_never_true",
+    "Becoming.PremiseRecognition.monitorVerdict_sound_refuted",
+    "Becoming.PremiseRecognition.slack_handoff_tight"
+  ],
+  "record_ids": [
+    "premise-recognition-envelope-and-refutability"
+  ],
+  "premises_en": "Sound finite-prefix monitoring over infinite/unbounded runs (`PremiseRecognition`), anytime-valid Ville e-processes, and explicit `Rule 2` model-to-world gap.",
+  "premises_zh": "无限或无界运行上的可靠有限前缀监视（`PremiseRecognition`）、任意时刻有效 Ville e-过程与显式规则二模型—世界落差。",
+  "failure_wall_en": "Runtime monitors enforce `NEVER_CERTIFIED_BY_FINITE_LOGS`; in our controlled neural ablation benchmark (`B5`), `4/11` pre-registered predictions failed, showing low collapse rates alone can mask blind throttling (`J = 0.000`).",
+  "failure_wall_zh": "运行时强制输出 `NEVER_CERTIFIED_BY_FINITE_LOGS`；在神经对照消融实验中，11 项预注册预测有 4 项失效，说明单看低崩塌率也会掩盖毫无信息的盲目限流。",
+  "true_overlap_en": "Finite evidence can catch real violations with precision, yet never closes the future against unread failure modes.",
+  "true_overlap_zh": "有限证据可以精准捕获真实违规，但永远无法替未来和盲区签发永久免死金牌。",
+  "true_divergence_en": "Anti-green-light humility is a discipline floor, NOT paralysis or nihilism: anytime-valid refutation still enables timely action inside the viability cone.",
+  "true_divergence_zh": "反绿灯谦卑是工作底线，绝非怀疑主义或无所作为——及时证伪恰恰让系统得以在存活性锥内果断转向。",
+  "diagnostic_question_en": "What observable failure would force us to admit our current safety premise is wrong—and is anything actually watching for it?",
+  "diagnostic_question_zh": "究竟什么可观测的事实会逼我们承认当前的安全假设错了？现在真有机制在盯着它吗？",
+  "register": "formal",
+  "non_canonical": false
+}

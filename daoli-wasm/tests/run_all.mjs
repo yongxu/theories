@@ -79,6 +79,7 @@ const STAGE_CATALOG = [
   { id: "20", tags: ["bridge"], sealOnly: false },
   { id: "21", tags: ["cgg"], sealOnly: false },
   { id: "21b", tags: ["cgg"], sealOnly: false },
+  { id: "22", tags: ["stage0", "elab", "smt", "web"], sealOnly: false },
 ];
 const ALL_STAGE_IDS = STAGE_CATALOG.map((s) => s.id);
 const STAGE_MAP = new Map(STAGE_CATALOG.map((s) => [s.id, s]));
@@ -751,6 +752,12 @@ if (activeStages.has("21b")) {
         : guardedRuntimeDir,
     },
   );
+}
+
+if (activeStages.has("22")) {
+  run("22. Node 23 PRC6 Offline Browser IDE v1 & Stage 2 100% parity gate", nodeBin, [
+    "daoli-wasm/tests/test_web_ide_v1.mjs",
+  ]);
 }
 
 if (hygienePassed) {

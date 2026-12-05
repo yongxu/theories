@@ -207,8 +207,8 @@ CARRIES = 'carries'
 # A checked law, the only thing `agreement_of: law` may rest on.
 LAW = ('recorded-checked', 'theorem')
 # The live account: what a target may cite. History, studies, sources and the earlier folders are not.
-LIVE = ('theories/becoming/ONE-PAGE', 'theories/becoming/THE-THEORY-OF-BECOMING', 'theories/becoming/chapters/',
-        'theories/becoming/COLLECTIVE-DIRECTION', 'theories/becoming/FREE-ENERGY-PRINCIPLE', 'theories/becoming/ONE-ARGUMENT',
+LIVE = ('theories/becoming/ONE-PAGE', 'theories/becoming/topics/THE-THEORY-OF-BECOMING', 'theories/becoming/chapters/',
+        'theories/becoming/topics/COLLECTIVE-DIRECTION', 'theories/becoming/topics/FREE-ENERGY-PRINCIPLE', 'theories/becoming/topics/ONE-ARGUMENT',
         'theories/becoming/review/', 'GLOSSARY', RECORDS + '/')
 EARLIER = 'earlier-folders'
 ID = re.compile(r'[a-z][a-z0-9-]+')

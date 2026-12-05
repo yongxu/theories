@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """ResourceSpectrum wrapper (calls `module_checker.run_package_check`, supports `--with-tampers`).
 
-Machine-checks AsymptoticSpectrum (Strassen-Fritz Positivstellensatz) and SharedObservationGeometry
-under standard Mathlib axioms. Outside the formalism: empirical network costs & physical implementations.
+Machine-checks AsymptoticSpectrum (Krivine-Kadison-Dubois cancellative Positivstellensatz) and
+SharedObservationGeometry under standard Mathlib axioms. Outside the formalism: non-cancellative
+orderings without catalytic + Z (e.g., N x Bool), empirical network costs & physical realizations.
 """
 from __future__ import annotations
 
@@ -19,11 +20,14 @@ import module_checker as mc  # noqa: E402
 
 SCOPE = (
     "ResourceSpectrum (L2-resource-spectrum): (1) ResourceSpectrum.AsymptoticSpectrum formalizes "
-    "cancellative Archimedean ResourceOrder semirings, the 4-stage Strassen-Fritz Positivstellensatz, "
+    "cancellative Archimedean CancellativeResourceOrder (compat alias ResourceOrder) semirings, "
+    "the 4-stage Krivine-Kadison-Dubois cancellative Positivstellensatz (without add_le_cancel, "
+    "strict_comparison_integer_multiple fails without catalytic + Z, e.g., on N x Bool), "
     "direct-sum branch bound via ProbabilityCore.DonskerVaradhan, and Willems kernel certification; "
     "(2) ResourceSpectrum.SharedObservationGeometry joins SpectralLabelSystem to SharedLabelSystem, "
     "Steiner gluing-tree sandwich, copying submodularity, Behrend 3-AP half-perimeter bound, "
-    "euclidDiamLabelSystem counterexample (= 1 < 3/2), and sqrt(3) vs 3/2 wall. Not proved: empirical network realizations."
+    "euclidDiamLabelSystem counterexample (= 1 < 3/2), and sqrt(3) vs 3/2 wall. Not proved: "
+    "non-cancellative strict comparison without catalysis, empirical network realizations."
 )
 
 SUBMODULES = [
@@ -33,13 +37,15 @@ SUBMODULES = [
 
 ISOLATION_RULES = {
     "package_forbidden_prefixes": ("QuantumOperatorLayer", "UniversalKernel"),
+    "allow_private": True,
 }
 
 REQUIRED_DECLARATIONS = {
     "ResourceSpectrum.AsymptoticSpectrum": (
+        "ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder",
         "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder",
-        "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.NonCollapsing",
-        "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.toMulOrderedScale",
+        "ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.NonCollapsing",
+        "ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.toMulOrderedScale",
         "ResourceSpectrum.AsymptoticSpectrum.toMulOrderedScale_interchange",
         "ResourceSpectrum.AsymptoticSpectrum.SpectralPoint",
         "ResourceSpectrum.AsymptoticSpectrum.AsymptoticLe",
@@ -49,6 +55,7 @@ REQUIRED_DECLARATIONS = {
         "ResourceSpectrum.AsymptoticSpectrum.spectrum_nonempty_iff",
         "ResourceSpectrum.AsymptoticSpectrum.collapsing_spectrum_empty",
         "ResourceSpectrum.AsymptoticSpectrum.strict_comparison_integer_multiple",
+        "ResourceSpectrum.AsymptoticSpectrum.krivine_kadison_strict_comparison",
         "ResourceSpectrum.AsymptoticSpectrum.strassen_fritz_strict_comparison",
         "ResourceSpectrum.AsymptoticSpectrum.spectral_sum_branch_bound",
         "ResourceSpectrum.AsymptoticSpectrum.resourceSum",

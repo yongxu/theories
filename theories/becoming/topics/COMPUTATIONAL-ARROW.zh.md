@@ -1,6 +1,6 @@
 # 第二时间箭头：NP 难度的物理公设、计算因果不对称与对齐透传
 
-[首页](../../../README.zh.md) · [English（英文主本）](COMPUTATIONAL-ARROW.md) · [形式内核](../KERNEL.zh.md) · [因果流物理](../CAUSAL-FLOW-PHYSICS.zh.md) · [内在因果通链](../IMMANENT-CAUSAL-CHAIN.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) · [检验](../../../TESTS.zh.md)
+[首页](../../../README.zh.md) · [English（英文主本）](COMPUTATIONAL-ARROW.md) · [形式内核](../KERNEL.zh.md) · [因果流物理](CAUSAL-FLOW-PHYSICS.zh.md) · [内在因果通链](IMMANENT-CAUSAL-CHAIN.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) · [检验](../../../TESTS.zh.md)
 
 **如果 `P = NP`，因果还成立吗？** 找到一个原像，不等于找回实际发生的过去。在下述模型中，若静态前缀判定坍塌，就能构造原像搜索程序；但它不能恢复已经擦除的信息，也不能终止形式上的对角展开。熵产生同样不是门数的尺度：一次 SWAP 就能产生局部熵，而八个点上的某个保熵置换却需要九个以上的门。
 
@@ -31,7 +31,7 @@
 ### 这些结果如何衔接
 
 - **门数具有对称性，反演器的访问条件未必对称。** `hasCircuitComplexityLe_inv_iff` 将门序列倒转并逐门取逆。`qubits_poly_circuit_beaten_by_zero_entropy_unitaries` 把计数界推广到量子比特数增长的情形：任给指定时钟形式的多项式门集规模与多项式门数预算，当比特数充分大时，对每个这样的基都存在置换，其正向与逆向均超出预算（逆向用逆门基）。定理并未指定一个可高效正向计算的困难函数；这正是与 [CB1 复杂性证明障碍问题](../../../sources/15-codex-theory-conversations/2026-12-03-complexity-barriers-p-vs-np-route-a.md) 的区别。
-- **保留或舍弃一个坐标，会改变能观测到的量。** 在 `pauli_otp_stinespring_entropy_production` 中，纯零态量子比特与取四个值的最大混合密钥一起经历幺正演化。密钥边缘态不变，系统边缘态变成最大混合态；互信息与局部熵产生都等于 `log 2`。这衔接了 [CFP1 的熵平衡](../CAUSAL-FLOW-PHYSICS.zh.md)，不是电路下界。[CFP3](../../../sources/15-codex-theory-conversations/2026-12-03-inevitable-laws-complementarity-planck-gravity-primes.md) 研究的则是互补性等其他结构限制。
+- **保留或舍弃一个坐标，会改变能观测到的量。** 在 `pauli_otp_stinespring_entropy_production` 中，纯零态量子比特与取四个值的最大混合密钥一起经历幺正演化。密钥边缘态不变，系统边缘态变成最大混合态；互信息与局部熵产生都等于 `log 2`。这衔接了 [CFP1 的熵平衡](CAUSAL-FLOW-PHYSICS.zh.md)，不是电路下界。[CFP3](../../../sources/15-codex-theory-conversations/2026-12-03-inevitable-laws-complementarity-planck-gravity-primes.md) 研究的则是互补性等其他结构限制。
 - **脚手架具体省下什么。** 若有 `k ≥ 3` 个阶段、每段宽度 `b ≥ 2`，`uniform_scaffold_exponential_gap` 比较逐段检查的 `k*b` 个候选与联合枚举的 `b^k` 个候选。在另一种没有分段接口的模型中，要从 `N` 个点的非空集合中找出唯一标记点，确定性相等查询的最坏成本恰为 `N−1`；`needle_query_lower_bound` 与 `linearNeedleTree_finds_every_target` 分别给出匹配的下界和上界。这些是指定搜索模型中的成本，不是找证明或做审计的一般成本。
 
 ## 两道防火墙

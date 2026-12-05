@@ -264,22 +264,22 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
       "role": "receipt",
-      "sha256": "f3a2563d78f00ba08c9d0c9a31f4e9b2cb8a50ae2bd299c024c19e1d09bb9281"
+      "sha256": "56d1de99ac544ef8b01b902eb0f910b2a86aaeba10513e9bd6e12e10219b35f6"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/context-join-verification.json",
       "role": "receipt",
-      "sha256": "9fd69e3583ca001f18a7189ff9d0f5c430e63b71653e5af497f0ce51e6e5d92d"
+      "sha256": "c8d228d61714e82d94b6453f8168abd376d0135e2a17fcc85aad60e48e8849f4"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/diagonal-image-verification.json",
       "role": "receipt",
-      "sha256": "cc0c7eaa8f8d6ec19877bea0a7c16804a0b9a0cd54c3d9dc37999e85c1b0708f"
+      "sha256": "57ef8518205ddda3acd4e67b1423331213c355716ae3262ab7d8e8d68b022e71"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
       "role": "receipt",
-      "sha256": "c2100903049094c3417c097a8ea7e59160773189e5c3e99bd5b7c7c80a466113"
+      "sha256": "e50c85dca5d3147bc1de6d162e18816fad98f1a81485f8d58a66393a585cc127"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
@@ -389,7 +389,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "136d2f08c5503e52fea7476246bf1a6473b9abb6a826425ba3846aa6b250e2f7"
+      "sha256": "5ac058f55f77e699d7d8d759be8fad724d5404b868e8ca60d4267864840d41c0"
     }
   ],
   "proof_bindings": [

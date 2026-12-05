@@ -265,7 +265,7 @@
 函 applyClosure(f:Frame,c:Value,args:Exprs,scope:Scope,tail:i64) -> Value {
   令 cs=valueSig(c);
   令 ok=required(f,typeFits(sigName(cs),"Closure"),3);
-  令 known=配 cs { Plain(t) => required(f,eq(bytes.len(t),0),7); Callable(p,r) => 1; };
+  令 known=配 cs { Plain(t) => required(f,or(eq(bytes.len(t),0),bytes.eq(t,"Closure")),7); Callable(p,r) => 1; };
   令 ps=配 cs { Plain(t) => Dynamic; Callable(todo,result) => Signature(todo); };
   令 ret=配 cs { Plain(t) => ""; Callable(todo,result) => result; };
   返 配 arguments(f,args,scope,valueStream(c),ps,NoRegs,valueEff(c)) { ArgumentsAt(rs,p,e,out) => {
@@ -285,6 +285,15 @@
       返 V(valueReg(v),valueSig(v),offerInsert(id,valueEff(v)),valueStream(v));
     }; NoExprs => lowerFailure(f,out,2);
   }; NoExprs => lowerFailure(f,out,2); };
+}
+函 lowerPromote(f:Frame,args:Exprs,scope:Scope,out:Stream) -> Value {
+  返 配 args {
+    NoExprs => lowerFailure(f,out,2);
+    Arg(v,rest) => 配 rest {
+      NoExprs => lowerExpr(f,v,scope,out,0);
+      Arg(x,xs) => lowerFailure(f,out,2);
+    };
+  };
 }
 函 lowerFailure(f:Frame,out:Stream,code:i64) -> Value {
   令 bad=required(f,0,code);
@@ -315,7 +324,8 @@
           返 V(d,Plain(fam),e,inStream(MakeCtor(d,tag,rs,streamCode(after)),after));
         }; };
       };
-      Absent => 若(bytes.eq(n,"taint"),lowerTaint(f,args,scope,out),lowerBuiltin(f,n,args,scope,out));
+      Absent => 若(bytes.eq(n,"taint"),lowerTaint(f,args,scope,out),
+                若(bytes.eq(n,"promote"),lowerPromote(f,args,scope,out),lowerBuiltin(f,n,args,scope,out)));
     };
   };
 }
@@ -492,7 +502,7 @@
 }
 函 declare(tab:Symbols,n:Bytes,d:Definition,state:Bytes) -> Symbols {
   令 h=nameHash(n,0,2166136261);
-  令 duplicate=or(present(mapGet(tab,h,n)),or(bytes.eq(n,"taint"),lt(primIndex(n),999)));
+  令 duplicate=or(present(mapGet(tab,h,n)),or(or(bytes.eq(n,"taint"),bytes.eq(n,"promote")),lt(primIndex(n),999)));
   令 check=若(duplicate,bytes.set(state,0,5),state);
   返 mapPut(tab,h,n,d);
 }

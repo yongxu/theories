@@ -1,0 +1,5 @@
+---
+item: SK1
+order: 158
+---
+| **SK1: Seeing the Way (`见道`) 2D Epistemic × Compositional Skeleton, 18-Term Standardization, `SH1` Window B (`RS-B2` + `RS-B3`), & `gate.py` Discipline** | Antigravity (`35dd567d`) + `HC1` Wave C1 (`HC-TRAIN-20`), 5 Dec | **Closed (landed on `main` via `HC-TRAIN-20` Wave C1).** Landed frozen `ca9b912439` cleanly atop Wave B (`30c2104b70`) + `HA1` (`7f9fb54d63`): Seeing the Way 2D skeleton (`theories/becoming/{topics,daoli}/`), 18-term standardization (`TERMINOLOGY.md`, `GLOSSARY{.zh}.md`, top-level fronts), `SH1` Window B `RS-B2` + `RS-B3` (retiring `daoli-rosetta.json` into unified `results/wisdom/` store, `gate.py` discipline), absorbing `FD` (`closed/FD.md`), preserving `612` closure / `96/96` periphery / `18/18` papers / Rule 2 `unmapped_yet` / `daoli-glyph-dag v2.5.0`. | `main` (`HC-TRAIN-20`) | `sources/15-codex-theory-conversations/2026-12-04-seeing-the-way-2d-skeleton-and-naming.md`, `_process/board/closed/{SK1,FD}.md`, `TERMINOLOGY.md`, `theories/becoming/{topics,daoli,results/wisdom}/`, `tools/research/{gate,wisdom*,daoli_glyph_dag,registry,navigation,zh_fronts,repoint}.py` |

@@ -1,6 +1,6 @@
 # 对角线能分开什么？复杂性壁垒与受限模型中的分离
 
-[首页](../../../README.zh.md) · [English](COMPLEXITY-BARRIERS.md) · [形式内核](../KERNEL.zh.md) · [总图](../CANONICAL-MAP.zh.md) · [CB1 工作板条目][row]
+[首页](../../../README.zh.md) · [English](COMPLEXITY-BARRIERS.md) · [形式内核](../KERNEL.zh.md) · [总图](CANONICAL-MAP.zh.md) · [CB1 工作板条目][row]
 
 **本仓库没有证明 P ≠ NP。** CB1 构造了一个多项式时间之外的语言。对每一台带多项式时钟的机器，让它读自己的编码，对角语言就在这个输入上给出相反的答案。另一台机器能在指数时间内判定这个语言，于是有 $\mathrm P\subsetneq\mathrm{EXP}$。但这个构造没有为该语言的成员资格给出可在多项式时间内检验的见证。还有一道障碍。让判定机和验证机使用同一个预言机，一种预言机使两类相等，另一种使两类分离，而抽象对角论证在两种情形下都成立。要回答 P 与 NP 的问题，论证中必须有一步能区分这些情形，或用到无预言机计算特有的性质。[Ren 的原问][route] · [Lean 定理签名][contracts] · [克雷数学研究所的问题说明][clay]
 

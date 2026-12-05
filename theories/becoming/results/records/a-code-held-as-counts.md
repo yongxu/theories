@@ -104,7 +104,7 @@ Curie's principle (1894) for codes held as counts: a symmetric cause, the start 
 | integration | [REVIEW-UE25.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue25-communicating-agents/REVIEW-UE25.md) | — |
 | integration | [RECHECK-UE25.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue25-communicating-agents/RECHECK-UE25.md) | — |
 | statement | [05-COLLECTIVES.md](../../chapters/05-COLLECTIVES.md) | — |
-| integration | [FREE-ENERGY-PRINCIPLE.md](../../FREE-ENERGY-PRINCIPLE.md) | — |
+| integration | [FREE-ENERGY-PRINCIPLE.md](../../topics/FREE-ENERGY-PRINCIPLE.md) | — |
 | integration | [THIRD-PART-SEARCH.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue1-fep-bridge/THIRD-PART-SEARCH.md) | — |
 | proof | [Prelude.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean) | `Becoming.ListTests.not_not`, `Becoming.ListTests.not_ne_self` |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |

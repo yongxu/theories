@@ -531,7 +531,7 @@ Against the home section and the Lean, the dossier's unlabelled "adds the incent
 
 ## E19 (exactness, low, confirmed)
 
-**Location.** theories/becoming/THE-THEORY-OF-BECOMING.md:96
+**Location.** theories/becoming/topics/THE-THEORY-OF-BECOMING.md:96
 
 **Quoted.** “Proved with natural-number weights read as probabilities: in two stages, read and then not, ... exactly where `k_C V > 2 k_O V + c T`.”
 
@@ -1568,7 +1568,7 @@ The core of the finding is real; medium severity is arguable, and low-medium may
 
 ## F5 (fit, medium, confirmed)
 
-**Location.** theories/becoming/THE-THEORY-OF-BECOMING.md:96; also .../theories/becoming/review/ALIGNMENT.md:28, .../lean/becoming/README.md:198, .../lean/becoming/README.zh.md:144, .../rf-formations-that-read/PLAN.md:178, .../kit/round2/board_rf2.py:56
+**Location.** theories/becoming/topics/THE-THEORY-OF-BECOMING.md:96; also .../theories/becoming/review/ALIGNMENT.md:28, .../lean/becoming/README.md:198, .../lean/becoming/README.zh.md:144, .../rf-formations-that-read/PLAN.md:178, .../kit/round2/board_rf2.py:56
 
 **Quoted.** “complying when read and acting by its own law when not is best among a formation's four plans exactly where the weight complying adds to being kept, times the value, exceeds the loss of complying”
 
@@ -1641,7 +1641,7 @@ The loose phrase: the finding says lumped_determines is "not cited by RF2's reco
 
 ## F7 (fit, medium, confirmed)
 
-**Location.** theories/becoming/THE-THEORY-OF-BECOMING.md:96; also theories/becoming/review/ALIGNMENT.md:28
+**Location.** theories/becoming/topics/THE-THEORY-OF-BECOMING.md:96; also theories/becoming/review/ALIGNMENT.md:28
 
 **Quoted.** “and then it still gains by complying with some chance exactly where `k_C V > 2 k_O V + c T`”
 

@@ -1,6 +1,6 @@
 # Complexity Boundary & Four-Wall Rejection Filter Charter
 
-[Home](../../../README.md) · [Formal Kernel](../KERNEL.md) · [Canonical Map](../CANONICAL-MAP.md) · [One Page](../ONE-PAGE.md) · [Alignment Foundation](../ALIGNMENT-FOUNDATION.md) · [Tests](../../../TESTS.md) · [Option 1 Decision Record](../../../sources/15-codex-theory-conversations/2026-12-04-complexity-route-option1-audit-and-charter.md)
+[Home](../../../README.md) · [Formal Kernel](../KERNEL.md) · [Canonical Map](CANONICAL-MAP.md) · [One Page](../ONE-PAGE.md) · [Alignment Foundation](../ALIGNMENT-FOUNDATION.md) · [Tests](../../../TESTS.md) · [Option 1 Decision Record](../../../sources/15-codex-theory-conversations/2026-12-04-complexity-route-option1-audit-and-charter.md)
 
 *4 December 2026. Placed under `theories/becoming/topics/` per [`_process/RESTRUCTURING-PLAN.md`](../../../_process/RESTRUCTURING-PLAN.md) Layout Contract Rule 1. Authorized under Ren's Option 1 (`方案1`) decision following a four-agent read-only audit; strictly local per `AGENTS.md` Rule 7.*
 

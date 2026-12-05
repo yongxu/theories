@@ -2,7 +2,7 @@
 
 # Check 4: a cold English read of the front sentences on what to ask of a selection
 
-Read in the worktree /Users/ren/tmp/rw/wm2/wt, in the order given: AGENTS.md (centre paragraph), theories/becoming/ONE-PAGE.md lines 1 to 23, _process/navigation/README-FIRST-SCREEN.md line 10, theories/becoming/USES.md line 15, MAP.md lines 5 to 12, theories/becoming/USES-EXAMPLES.md lines 30 to 62, 68 to 76 and 108. I wrote down the first-pass understanding in section (a) before opening anything else. Only after that did I open the old/new sheet (/Users/ren/theories/tmp/r7/sheet/wm2/fronts-final-old-new.md) and the home of the room theorem (theories/becoming/chapters/05-COLLECTIVES.md, the anchor r-what-an-optimum-does-beyond-what-couples-in, line 181). I read no Lean and no process notes.
+Read in the worktree /Users/ren/tmp/rw/wm2/wt, in the order given: AGENTS.md (centre paragraph), theories/becoming/ONE-PAGE.md lines 1 to 23, _process/navigation/README-FIRST-SCREEN.md line 10, theories/becoming/topics/USES.md line 15, MAP.md lines 5 to 12, theories/becoming/topics/USES-EXAMPLES.md lines 30 to 62, 68 to 76 and 108. I wrote down the first-pass understanding in section (a) before opening anything else. Only after that did I open the old/new sheet (/Users/ren/theories/tmp/r7/sheet/wm2/fronts-final-old-new.md) and the home of the room theorem (theories/becoming/chapters/05-COLLECTIVES.md, the anchor r-what-an-optimum-does-beyond-what-couples-in, line 181). I read no Lean and no process notes.
 
 Classes: SAYS MORE, SAYS LESS, SAYS SOMETHING ELSE, UNCLEAR, STILL LOOSE AS OLD.
 

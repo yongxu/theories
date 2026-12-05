@@ -1,5 +1,0 @@
----
-item: NDB1
-order: 169
----
-| **NDB1: Non-Domain Structural Basis (`非领域词汇基底`), Cross-Layer Disjointness & `unmapped_yet` (`依然未知`) Alignment** | Antigravity (`3c6df89c` + 4 swarm workers `swarm-{dag-architect,falsifier,fcc-bridge,lean-kernel}`, 5 Dec) | **Spec drafted; execution gated by `MC1` swap & hotspot rules** (strictly local per Rule 7). Read-only spec drafted at `drafts/2026-12-05-non-domain-structural-basis/NON-DOMAIN-STRUCTURAL-BASIS-SPEC.zh.md`. Per `MC1` ruling: hold heavy `lean`/`lake` builds across swarm workers while host swap `> 24 GiB` (`worktree.py build-target`, `LEAN_NUM_THREADS=2`), create zero standalone `lakefile.toml` (`LU1` rule), do not touch global hotspots (`lakefile.toml`, `periphery-manifest.json`, `FOUNDATION-FREEZE-v1.json`, `daoli-glyph-dag.json`) directly until Wave A (`LU1`) and Wave C (`SK1`) land, coordinate interfaces with `CP1` (`c3456e21`) and `LU1`'s `DaoliGrammar`, and target **Wave D** via `HC1`. | `drafts/2026-12-05-non-domain-structural-basis/` + swarm worktrees (`3c6df89c`) | `_process/board/rows/NDB1.md`, `drafts/2026-12-05-non-domain-structural-basis/NON-DOMAIN-STRUCTURAL-BASIS-SPEC.zh.md` |

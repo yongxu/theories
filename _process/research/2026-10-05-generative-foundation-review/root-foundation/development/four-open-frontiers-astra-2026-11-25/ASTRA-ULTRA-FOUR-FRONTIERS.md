@@ -216,7 +216,7 @@ For the prospective test, train a small local planner on raw upstream action-ret
 
 **Single next milestone:** prove the bounded **two-pool pulse-to-handoff result** and test that same result on two updating local pool policies. The Lean deliverable should derive the touched-site partition from queue transitions, prove feasible joint job menus equivalent to actual schedules, and consume a selected schedule’s backed ticket counts in the existing post-switchover gate. The empirical deliverable should stage simultaneous recipe changes, admit at least one newly feasible useful joint batch, reject a shared overcommitment, and retain the broken-lease defeat. **A correct partition without an executed capability-preserving handoff is incomplete.** That criterion gives the work one landing, one independent test, and a clear reason to stop if the physical assumptions do not hold.
 
-[ledger]: ../../../../../../theories/becoming/CANONICAL-MAP.md
+[ledger]: ../../../../../../theories/becoming/topics/CANONICAL-MAP.md
 [sibmethod]: ../../../../../../theories/becoming/chapters/08-METHOD.md
 [emergence]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousEmergence.lean#L157
 [seam]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L775

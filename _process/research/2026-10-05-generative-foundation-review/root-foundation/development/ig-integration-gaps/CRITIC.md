@@ -8,7 +8,7 @@ Each item has evidence I checked myself with read-only greps.
 
 1. **Parts of the account no reader read.**
    - Front and chapter material:
-     - `theories/becoming/FREE-ENERGY-PRINCIPLE.md` (123 lines).
+     - `theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md` (123 lines).
      - Four review dossiers: `review/LOGIC.md` (977), `PHILOSOPHY.md` (691), `CLASSICAL-TEXTS.md` (706) and `BUDDHIST-THOUGHT.md` (602). Only ALIGNMENT.md was read.
      - 06 §5, the hexagrams.
      - 01 §8.6, §9.1–9.3 and §9.8–9.9 (headers only).

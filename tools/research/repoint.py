@@ -34,13 +34,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from tools.research import registry  # noqa: E402
+from tools.research import moves, registry  # noqa: E402
 
 LOG = '_process/architecture/rebinds.jsonl'
 
 
 def digest(path: str) -> str | None:
     p = ROOT / path
+    if not p.is_file():
+        p = ROOT / moves.current_path(path, ROOT)
     return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
 
 

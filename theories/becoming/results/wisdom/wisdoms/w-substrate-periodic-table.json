@@ -1,0 +1,43 @@
+{
+  "id": "w-substrate-periodic-table",
+  "owner": "WS",
+  "aliases": [
+    "substrate-periodic-table"
+  ],
+  "cases": [],
+  "name": {
+    "en": "Some Laws Hold Everywhere; Others Break Under Non-Commutation",
+    "zh": "底异律分"
+  },
+  "statement": {
+    "en": "Core quotient-blindness and data-processing invariants hold across deterministic relations (`L1`), classical probability (`L2`), and quantum operator algebras (`L3`), whereas joint tables, non-disturbing measurement, and local Bell bounds break under non-commutation.",
+    "zh": "有些道理跨越确定性关系、经典概率乃至量子算子世界都一样成立（如商盲区与数据处理不增区分度），另一些经典直觉一遇到算子非对易就会彻底失效。"
+  },
+  "crest": {
+    "text": "盲区不生智，三层同守；若观者相扰不可易，则并观无扰之常例废。",
+    "coined": true
+  },
+  "order": 10,
+  "lean_anchors": [
+    "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
+    "QuantumOperatorLayer.pauli_xz_no_joint_povm",
+    "QuantumOperatorLayer.luders_nondisturb_iff_commute",
+    "QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two"
+  ],
+  "record_ids": [
+    "universal-process-kernel-and-classicality-separations",
+    "quantum-operator-layer-three-layer-architecture"
+  ],
+  "premises_en": "4-Tier Periodic Table: Tier 0a (`0`-axiom `Becoming.Frame`), Tier 0b (non-expansive DPI / contractive tubes), Tier +1 (commutativity), Tier +2/+3 (metric norms and rate semigroups).",
+  "premises_zh": "四层元素周期表：Tier 0a（零公理商盲区）、Tier 0b（非扩张 DPI 与收缩管）、Tier +1（对易域）、Tier +2/+3（度量范数与速率半群）。",
+  "failure_wall_en": "Naive non-commutative Pinsker–Petz (`0.5‖ρ - R(Φ(ρ))‖₁² ≤ ΔD`) was refuted in `QuantumOperatorLayer` by an explicit 2×2 `Z`-dephasing counterexample (`0.379793 > 0.357628`); rotated Petz recovery remains open.",
+  "failure_wall_zh": "朴素非对易 Pinsker–Petz 不等式在 `QuantumOperatorLayer` 中被显式 2×2 `Z`-退相干反例证伪（`0.379793 > 0.357628`）；旋转 Petz 恢复仍属开放问题。",
+  "true_overlap_en": "Quotient blindness and information non-creation persist across every modeled substrate; non-disturbing simultaneous observation is a commutative privilege, not a universal law.",
+  "true_overlap_zh": "商盲区与信息不可无中生有跨基底普适；而「互不干扰地同时看清一切」只是对易世界的特例，而非普适铁律。",
+  "true_divergence_en": "Quantum `L3` non-commutation (`[X, Z] ≠ 0`, `luders_disturbance_enters_ifaceDraw`) is a literal finite-dimensional operator-algebra theorem, NOT a metaphor for social ambiguity or neural nets.",
+  "true_divergence_zh": "量子 `L3` 非对易（`[X, Z] ≠ 0`）是严格的有限维算子代数定理，绝不拿来玄学比附社会现象或经典神经网络。",
+  "diagnostic_question_en": "Are we relying on a substrate-universal law—or on a special commutative shortcut that breaks in this regime?",
+  "diagnostic_question_zh": "我们依赖的究竟是跨基底普适律，还是一个在当前处境里已经失效的特例捷径？",
+  "register": "formal",
+  "non_canonical": false
+}

@@ -21,7 +21,7 @@ HISTORY = ROOT / '_process/architecture/history-manifest.json'
 MANIFEST = ROOT / '_process/architecture/generated-manifest.json'
 THEORY = 'theories/becoming'
 CHAPTERS = THEORY + '/chapters'
-CANONICAL = THEORY + '/THE-THEORY-OF-BECOMING.md'  # the overview (RA, 23 October 2026); the eight chapters are in CHAPTERS
+CANONICAL = THEORY + '/topics/THE-THEORY-OF-BECOMING.md'  # the overview (RA, 23 October 2026); the eight chapters are in CHAPTERS
 # Documents a view links by their first path; moves.current_path follows the move receipts
 # once a document is moved (and keeps the path when a replacement is written there).
 FOUNDATION_COMPOSITION = '_process/research/2026-10-05-generative-foundation-review/root-foundation/FOUNDATION-COMPOSITION.md'
@@ -42,6 +42,7 @@ def link(path, base, label):
         return label
     routed = registry.mirrored(path)
     file, sep, fragment = routed.partition('#')
+    file = moves.current_path(file, ROOT)
     return f'[{label}]({os.path.relpath(ROOT / file, (ROOT / base).parent)}{sep}{fragment})' + (' (generated mirror)' if routed != path else '')
 
 
@@ -242,12 +243,12 @@ def span(time):
 
 FIRST_SCREEN_FIELD = re.compile(r'\{\{([a-z]+):([^}]*)\}\}')
 SCREEN_TIME = '{{time:screen}}'
-LIVE_METRIC_KINDS = ('lean', 'periphery', 'runtime', 'atlas')
+LIVE_METRIC_KINDS = ('lean', 'periphery', 'runtime', 'atlas', 'records', 'papers')
 
 
 def figure_field(kind, arg, records, source, root=ROOT):
     """The figure a `{{count:ARG}}`, `{{tests:ARG}}` or live-metric (`{{lean:KEY}}`, `{{periphery:KEY}}`,
-    `{{runtime:KEY}}`, `{{atlas:KEY}}`) field stands for, filled at render so that no figure is copied; None for a field
+    `{{runtime:KEY}}`, `{{atlas:KEY}}`, `{{records:KEY}}`, `{{papers:KEY}}`) field stands for, filled at render so that no figure is copied; None for a field
     of another kind. `{{count:registered}}` is the number of registered results and `{{count:STATUS}}` the number with
     that status; `{{tests:ARG}}` is a count of the tests naming a thesis, by tests_page.screen_count (total, a class,
     unrun, ran, other); a live-metric field is live_metrics.metric. `source`, the configuration key of the file the
@@ -646,7 +647,7 @@ PAGES = [('README.md', 'Seeing the Way', None, 'home'),
 # The scopes, the connections list and the workflow for contributors are linked from README's lower sections (RW, 8 November 2026).
 CROSSWALK = THEORY + '/results/atlas/CROSSWALK.md'
 NAV = [('README.md', 'Home'), ('README.zh.md', '中文'),
-       (None, '**Read**'), (THEORY + '/ONE-PAGE.md', 'One page'), (CANONICAL, 'The theory'), (CHAPTERS + '/README.md', 'Chapters'), (THEORY + '/USES.md', 'Uses'),
+       (None, '**Read**'), (THEORY + '/ONE-PAGE.md', 'One page'), (CANONICAL, 'The theory'), (CHAPTERS + '/README.md', 'Chapters'), (THEORY + '/topics/USES.md', 'Uses'),
        (None, '**Check**'), ('TESTS.md', 'Tests'), ('RESULTS.md', 'Results'), ('MAP.md#check-the-proofs-yourself', 'Proofs'), ('OPEN-QUESTIONS.md', 'Open questions'), (THEORY + '/review/README.md', 'Reviewers'),
        (None, '**See**'), (THEORY + '/results/atlas/ATLAS.md', 'Atlas'), (THEORY + '/results/THEORY-GRAPH.md', 'Graph'), (CROSSWALK, 'Connections'), ('theories/LINEAGE.md', 'How it grew'), ('GLOSSARY.md', 'Glossary'), ('MAP.md', 'Where everything is')]
 NAV_TOP = 20  # a page's navigation line stands within its first NAV_TOP lines, where the site's strip of it looks
@@ -655,9 +656,9 @@ NAV_FRONTS = {
     'MAP.md': None,
     'GLOSSARY.md': 'GLOSSARY.zh.md',
     'theories/becoming/ONE-PAGE.md': 'theories/becoming/ONE-PAGE.zh.md',
-    'theories/becoming/THE-THEORY-OF-BECOMING.md': 'theories/becoming/THE-THEORY-OF-BECOMING.zh.md',
-    'theories/becoming/USES.md': 'theories/becoming/USES.zh.md',
-    'theories/becoming/USES-EXAMPLES.md': 'theories/becoming/USES-EXAMPLES.zh.md',
+    'theories/becoming/topics/THE-THEORY-OF-BECOMING.md': 'theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md',
+    'theories/becoming/topics/USES.md': 'theories/becoming/topics/USES.zh.md',
+    'theories/becoming/topics/USES-EXAMPLES.md': 'theories/becoming/topics/USES-EXAMPLES.zh.md',
     'theories/becoming/review/README.md': 'theories/becoming/review/README.zh.md',
     'theories/becoming/chapters/01-ROOT.md': None,
     'theories/becoming/chapters/02-MAP.md': None,
@@ -824,7 +825,39 @@ def stub_lines(path, kind, goal_records):
             lines += ['- ' + ''.join(anchor_lines(*keep)) + link('GOALS.md#' + g['id'], path, registry.en(t)) + f' (`{g["state"]}`)']
         return lines + ['']
     if path == THEORY + '/README.md':
-        lines += ['The canonical entry is ' + link(CANONICAL, path, 'The Theory of Becoming') + '; the opening, in its author\'s first person and revised in place since 1 November 2026 (each revised passage named under its heading), is ' + link(THEORY + '/OPENING.md', path, 'OPENING.md') + '.', '']
+        lines += [
+            'Directory index for `theories/becoming/` (`Three Registers · Two Proved Non-Entailments · One Common Ground`; see '
+            + link('TERMINOLOGY.md', path, 'TERMINOLOGY.md') + ').', '',
+            '- **Four core entrypoints:** '
+            + ' · '.join([
+                link(ONE_PAGE, path, 'ONE-PAGE.md'),
+                link(THEORY + '/KERNEL.md', path, 'KERNEL.md'),
+                link(THEORY + '/ALIGNMENT-FOUNDATION.md', path, 'ALIGNMENT-FOUNDATION.md'),
+                link('THEWAY.md', path, 'THEWAY.md (repo root)'),
+            ]),
+            '- **Topic & frontier essays (`topics/`):** '
+            + ' · '.join([
+                link(CANONICAL, path, 'The Theory of Becoming'),
+                link(THEORY + '/topics/OPENING.md', path, 'OPENING.md'),
+                link(THEORY + '/topics/CANONICAL-MAP.md', path, 'CANONICAL-MAP.md'),
+                link(THEORY + '/topics/USES.md', path, 'USES.md'),
+                link(THEORY + '/topics/HUMAN-AUDIT-GUIDE.md', path, 'HUMAN-AUDIT-GUIDE.md'),
+            ]),
+            '- **Common Ground & bilingual wisdom (`daoli/`):** '
+            + ' · '.join([
+                link(THEORY + '/daoli/WISDOM-KERNEL.md', path, 'WISDOM-KERNEL.md'),
+                link(THEORY + '/daoli/THE-MAP-OF-WISDOM.md', path, 'THE-MAP-OF-WISDOM.md'),
+                link(THEORY + '/daoli/DAOLI-ROSETTA.md', path, 'DAOLI-ROSETTA.md'),
+                link(THEORY + '/daoli/BREAKAGE-ATLAS.md', path, 'BREAKAGE-ATLAS.md'),
+            ]),
+            '- **Chapters, review & records:** '
+            + ' · '.join([
+                link(CHAPTERS + '/README.md', path, 'chapters/'),
+                link(THEORY + '/review/README.md', path, 'review/'),
+                link(THEORY + '/results/atlas/ATLAS.md', path, 'results/atlas/'),
+            ]),
+            '',
+        ]
     if path == 'RESEARCH.md':  # since RW, the home of the directions under way, which README names
         # the aim as GOALS#generative-alignment states condition 1 (AG review, D2), with "we want" (fifth pass, 9 November 2026);
         # since the ninth pass (10 November 2026) the aim in AGENTS.md's words: its clause after the colon word for word ("a joint

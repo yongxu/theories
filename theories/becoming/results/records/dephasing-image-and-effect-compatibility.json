@@ -130,7 +130,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dephasing-verification.json",
       "role": "receipt",
-      "sha256": "0f5a8df63a1a205e423f4b9bc0219a42327e381766b268d077a58b6d4a72cbe4"
+      "sha256": "ec4064c5899021a2fca67f6ba72b31e209e527602f8f8887f4265c3cdb268b63"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean",
@@ -146,7 +146,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json",
       "role": "receipt",
-      "sha256": "1ecf2eb9db92c3e55d3a2382a15af328da1cd6890ac36a7efe1c1a2b7307e95b"
+      "sha256": "dfa5f906bd3eb454a6ce10b9ca08b3fbc4d3bac9491774c04b161eb75ecff7f7"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
@@ -162,7 +162,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
       "role": "receipt",
-      "sha256": "f3a2563d78f00ba08c9d0c9a31f4e9b2cb8a50ae2bd299c024c19e1d09bb9281"
+      "sha256": "56d1de99ac544ef8b01b902eb0f910b2a86aaeba10513e9bd6e12e10219b35f6"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
@@ -178,7 +178,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
       "role": "receipt",
-      "sha256": "c2100903049094c3417c097a8ea7e59160773189e5c3e99bd5b7c7c80a466113"
+      "sha256": "e50c85dca5d3147bc1de6d162e18816fad98f1a81485f8d58a66393a585cc127"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/classical-from-quantum-2026-12-01/BRIEF-BUILD.md",
@@ -242,7 +242,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "136d2f08c5503e52fea7476246bf1a6473b9abb6a826425ba3846aa6b250e2f7"
+      "sha256": "5ac058f55f77e699d7d8d759be8fad724d5404b868e8ca60d4267864840d41c0"
     }
   ],
   "proof_bindings": [

@@ -1,5 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.GroupTheory.MonoidLocalization.GrothendieckGroup
 import Mathlib.Order.Zorn
+import Mathlib.RingTheory.Localization.Defs
+import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.Order.Compact
 import Mathlib.Tactic
@@ -8,34 +11,45 @@ import ProbabilityCore.DonskerVaradhan
 import OperationalSpace.WillemsDissipative
 
 /-!
-# Ordered-Semiring Resource Spectrum & Strassen–Fritz Positivstellensatz (`ResourceSpectrum.AsymptoticSpectrum`)
+# Ordered-Semiring Resource Spectrum & Krivine–Kadison–Dubois Positivstellensatz (`ResourceSpectrum.AsymptoticSpectrum`)
 
 Joins Core Kernel I (`Becoming.Kernel.DissipativeOpen.OrderedScale`) and Core Kernel II
 (`ProbabilityCore.DonskerVaradhan`, `OperationalSpace.Willems`) with an instance-free
-formalization of ordered-semiring asymptotic spectra and a 4-stage Strassen–Fritz
-Positivstellensatz for **cancellative, difference-product-compatible Archimedean ordered semirings**:
+formalization of ordered-semiring asymptotic spectra and a 4-stage **Krivine–Kadison–Dubois
+cancellative Positivstellensatz** for **cancellative, difference-product-compatible Archimedean
+ordered semirings**:
 
-1. **Ordered-Semiring Resource Order (`ResourceOrder`):**
-   `ResourceOrder`, `ResourceOrder.NonCollapsing`, `ResourceOrder.toMulOrderedScale`
-   (an instance of `Becoming.Kernel.DissipativeOpen.OrderedScale`), and
-   `toMulOrderedScale_interchange`.
-   *Scope note:* `ResourceOrder` assumes additive order cancellation (`add_le_cancel`),
-   difference-product compatibility (`mul_diff_le`), and an Archimedean integer unit bound
-   (`archimedean`), so localization (`LocFrac R`) uses positive integer denominators `ℕ+` rather
-   than arbitrary nonzero semiring elements as in Strassen's non-cancellative tensor semiring and
-   Fritz (2021, Def. 2.4 / Cor. 2.18). Under these hypotheses, strict spectral separation yields
-   the stronger intermediate integer-multiple certificate `strict_comparison_integer_multiple`
-   (`∃ k > 0, k • X ≤ k • Y`), from which the power-level Strassen–Fritz comparison follows.
+1. **Cancellative Ordered-Semiring Resource Order (`CancellativeResourceOrder`, alias `ResourceOrder`):**
+   `CancellativeResourceOrder`, `CancellativeResourceOrder.NonCollapsing`,
+   `CancellativeResourceOrder.toMulOrderedScale` (an instance of
+   `Becoming.Kernel.DissipativeOpen.OrderedScale`), and `toMulOrderedScale_interchange`.
+   *Scope note (Krivine–Kadison–Dubois vs. Strassen–Fritz):* `CancellativeResourceOrder` assumes
+   additive order cancellation (`add_le_cancel`), difference-product compatibility (`mul_diff_le`),
+   and an Archimedean integer unit bound (`archimedean`). Consequently, localization (`LocFrac R`)
+   uses `Algebra.GrothendieckAddGroup` and positive integer denominators `ℕ+` rather than arbitrary
+   nonzero semiring elements as in Strassen's non-cancellative tensor semiring (1988) and
+   Fritz (2021, Def. 2.4 / Cor. 2.18). Under these cancellative hypotheses, strict spectral
+   separation yields the stronger integer-multiple certificate `strict_comparison_integer_multiple`
+   (`∃ k > 0, k • X ≤ k • Y`), from which the power-level Positivstellensatz
+   `krivine_kadison_strict_comparison` (compat alias `strassen_fritz_strict_comparison`) follows.
+   *Non-cancellative boundary (`ℕ × Bool` counterexample):* Dropping `add_le_cancel` breaks
+   `strict_comparison_integer_multiple` without catalytic `+ Z`: on `ℕ × Bool` with
+   `(n₁, b₁) + (n₂, b₂) := (n₁ + n₂, b₁ || b₂)`, `(n₁, b₁) * (n₂, b₂) := (n₁ * n₂, b₁ && b₂)`,
+   and `(n₁, b₁) ≤ (n₂, b₂) := n₁ ≤ n₂ ∧ (b₁ → b₂)`, every field except `add_le_cancel` holds,
+   `f (n, b) := (n : ℝ)` lies in `spectralSet`, and `X := (1, true)`, `Y := (2, false)` satisfy
+   `∀ f ∈ spectralSet, f X = 1 < 2 = f Y`, yet `¬ (k • X ≤ k • Y)` for every `k > 0`
+   (only catalytic `(k • X) + Z ≤ (k • Y) + Z` with `Z := (0, true)` holds).
 2. **Spectral Points & Asymptotic Preorder:**
    `SpectralPoint`, `natLogRate`, `logRate`, `AsymptoticLe`,
    `asymptoticLe_implies_spectral_le`, `spectralSet`, and `isCompact_spectralSet`.
-3. **Strassen–Fritz Positivstellensatz (4-stage instance-free proof):**
-   - Stage 1: localized `ℚ`-space `LocFrac R` (with `ℕ+` denominators) and positive cone `locCone R`,
+3. **Krivine–Kadison–Dubois Positivstellensatz (4-stage instance-free proof):**
+   - Stage 1: localized `ℚ`-algebra `LocFrac R` (built via `Algebra.GrothendieckAddGroup` and
+     `Localization` at `ℕ+` denominators) and positive cone `locCone R`,
    - Stage 2: instance-free `riesz_extension_rat` via `zorn_le_nonempty₀`,
    - Stage 3: Tychonoff compactness (`isCompact_univ_pi`) + minimal extreme face via
      `zorn_superset` + multiplicative decomposition `u = s / (1 + s), v = 1 / (1 + s)`,
    - Stage 4: compactness + denominator clearing, yielding `spectrum_nonempty_iff`,
-     `strict_comparison_integer_multiple` (`k • X ≤ k • Y`), and `strassen_fritz_strict_comparison`
+     `strict_comparison_integer_multiple` (`k • X ≤ k • Y`), and `krivine_kadison_strict_comparison`
      (`X^m ≤ K • Y^m` and `AsymptoticLe R X Y`).
 4. **Donsker–Varadhan & Willems Proof-Term Joins:**
    - `unifPrior`, `unifPrior_isFullSupportPrior`, `scaled_logSumExp_eq_dv_add_log_card`,
@@ -48,8 +62,8 @@ Positivstellensatz for **cancellative, difference-product-compatible Archimedean
    `finNatResourceOrder`, `finNatCoordSpectralPoint`, `finNatResourceOrder_nonCollapsing`,
    and `finNatResourceOrder_strict_witness`.
 
-All declarations are named and non-private, contain zero `lemma`, `class`, `opaque`, `sorry`,
-`admit`, `axiom`, `unsafe`, `native_decide`, `implemented_by`, or unnamed `instance`, and use
+All public declarations are named, and the module contains zero `lemma`, `class`, `opaque`, `sorry`,
+`admit`, `axiom`, `unsafe`, `native_decide`, `implemented_by`, or unnamed `instance`, and uses
 zero forbidden market words.
 -/
 
@@ -57,7 +71,7 @@ namespace ResourceSpectrum.AsymptoticSpectrum
 
 universe u v w
 
-/-! ## 1. Ordered-Semiring Resource Order & Kernel Scale Join -/
+/-! ## 1. Cancellative Ordered-Semiring Resource Order & Kernel Scale Join -/
 
 /-- Instance-free **cancellative, difference-product-compatible Archimedean ordered semiring**:
 ordered commutative semiring with zero lower bound (`zero_le`), additive order cancellation
@@ -65,11 +79,12 @@ ordered commutative semiring with zero lower bound (`zero_le`), additive order c
 (`mul_diff_le : a ≤ b → d ≤ c → ac + bd ≤ ad + bc`), and Archimedean unit bound
 (`archimedean : ∀ a, ∃ n, a ≤ n • 1`).
 
-Unlike Strassen's non-cancellative tensor semiring and Fritz (2021, Def. 2.4 / Cor. 2.18) where
-localization is taken at arbitrary nonzero elements, `ResourceOrder` supports localization at
-positive integer denominators `ℕ+` (`LocFrac R`), yielding the integer-multiple comparison
-certificate `strict_comparison_integer_multiple` (`∃ k > 0, k • X ≤ k • Y`). -/
-structure ResourceOrder (α : Type u) where
+Unlike Strassen's non-cancellative tensor semiring (1988) and Fritz (2021, Def. 2.4 / Cor. 2.18)
+where localization is taken at arbitrary nonzero elements, `CancellativeResourceOrder` supports
+Grothendieck difference-group and positive-integer (`ℕ+`) localization (`LocFrac R`), yielding the
+Krivine–Kadison–Dubois integer-multiple certificate `strict_comparison_integer_multiple`
+(`∃ k > 0, k • X ≤ k • Y`). -/
+structure CancellativeResourceOrder (α : Type u) where
   zero : α
   one : α
   add : α → α → α
@@ -97,102 +112,134 @@ structure ResourceOrder (α : Type u) where
   add_le_cancel : ∀ {a b c}, le (add a c) (add b c) → le a b
   archimedean : ∀ a, ∃ n : ℕ, le a (Nat.rec zero (fun _ acc => add acc one) n)
 
-/-- Natural-number scalar multiplication on a `ResourceOrder`. -/
-def ResourceOrder.nsmul {α : Type u} (R : ResourceOrder α) : ℕ → α → α
+/-- Compatibility alias for `CancellativeResourceOrder`. -/
+abbrev ResourceOrder := CancellativeResourceOrder
+
+/-- Natural-number scalar multiplication on a `CancellativeResourceOrder`. -/
+def CancellativeResourceOrder.nsmul {α : Type u} (R : CancellativeResourceOrder α) : ℕ → α → α
   | 0, _ => R.zero
   | n + 1, a => R.add (R.nsmul n a) a
 
-/-- Canonical embedding of `ℕ` into a `ResourceOrder` via repeated addition of `R.one`. -/
-def ResourceOrder.ofNat {α : Type u} (R : ResourceOrder α) (n : ℕ) : α :=
+/-- Canonical embedding of `ℕ` into a `CancellativeResourceOrder` via repeated addition of `R.one`. -/
+def CancellativeResourceOrder.ofNat {α : Type u} (R : CancellativeResourceOrder α) (n : ℕ) : α :=
   R.nsmul n R.one
 
-/-- Natural-number power on a `ResourceOrder`. -/
-def ResourceOrder.npow {α : Type u} (R : ResourceOrder α) : α → ℕ → α
+/-- Natural-number power on a `CancellativeResourceOrder`. -/
+def CancellativeResourceOrder.npow {α : Type u} (R : CancellativeResourceOrder α) : α → ℕ → α
   | _, 0 => R.one
   | a, n + 1 => R.mul (R.npow a n) a
 
-theorem ResourceOrder.le_of_eq {α : Type u} (R : ResourceOrder α) {a b : α} (h : a = b) :
-    R.le a b :=
+private structure Carrier {α : Type u} (R : CancellativeResourceOrder α) where
+  val : α
+
+private instance instCarrierCommSemiring {α : Type u} (R : CancellativeResourceOrder α) :
+    CommSemiring (Carrier R) where
+  zero := ⟨R.zero⟩
+  one := ⟨R.one⟩
+  add x y := ⟨R.add x.val y.val⟩
+  mul x y := ⟨R.mul x.val y.val⟩
+  nsmul n x := ⟨R.nsmul n x.val⟩
+  npow n x := ⟨R.npow x.val n⟩
+  natCast n := ⟨R.ofNat n⟩
+  natCast_zero := rfl
+  natCast_succ _ := rfl
+  nsmul_zero _ := rfl
+  nsmul_succ _ _ := rfl
+  npow_zero _ := rfl
+  npow_succ _ _ := rfl
+  add_assoc a b c := congrArg Carrier.mk (R.add_assoc a.val b.val c.val)
+  zero_add a := congrArg Carrier.mk (R.zero_add a.val)
+  add_zero a := congrArg Carrier.mk (R.add_zero a.val)
+  add_comm a b := congrArg Carrier.mk (R.add_comm a.val b.val)
+  mul_assoc a b c := congrArg Carrier.mk (R.mul_assoc a.val b.val c.val)
+  one_mul a := congrArg Carrier.mk (R.one_mul a.val)
+  mul_one a := congrArg Carrier.mk (R.mul_one a.val)
+  mul_comm a b := congrArg Carrier.mk (R.mul_comm a.val b.val)
+  zero_mul a := congrArg Carrier.mk (R.zero_mul a.val)
+  mul_zero a := congrArg Carrier.mk (R.mul_zero a.val)
+  left_distrib a b c := congrArg Carrier.mk (R.left_distrib a.val b.val c.val)
+  right_distrib a b c := congrArg Carrier.mk (R.right_distrib a.val b.val c.val)
+
+theorem CancellativeResourceOrder.le_of_eq {α : Type u} (R : CancellativeResourceOrder α)
+    {a b : α} (h : a = b) : R.le a b :=
   h ▸ R.le_refl a
 
-theorem ResourceOrder.add_left_comm {α : Type u} (R : ResourceOrder α) (a b c : α) :
-    R.add a (R.add b c) = R.add b (R.add a c) := by
-  rw [← R.add_assoc, R.add_comm a b, R.add_assoc]
+theorem CancellativeResourceOrder.add_left_comm {α : Type u} (R : CancellativeResourceOrder α)
+    (a b c : α) : R.add a (R.add b c) = R.add b (R.add a c) :=
+  congrArg Carrier.val (_root_.add_left_comm (⟨a⟩ : Carrier R) ⟨b⟩ ⟨c⟩)
 
-theorem ResourceOrder.add_four {α : Type u} (R : ResourceOrder α) (a b c d : α) :
-    R.add (R.add a b) (R.add c d) = R.add (R.add a c) (R.add b d) := by
-  rw [R.add_assoc, R.add_assoc, R.add_left_comm b c d]
+theorem CancellativeResourceOrder.add_four {α : Type u} (R : CancellativeResourceOrder α)
+    (a b c d : α) :
+    R.add (R.add a b) (R.add c d) = R.add (R.add a c) (R.add b d) :=
+  congrArg Carrier.val (by ring :
+    ((⟨a⟩ + ⟨b⟩) + (⟨c⟩ + ⟨d⟩) : Carrier R) = (⟨a⟩ + ⟨c⟩) + (⟨b⟩ + ⟨d⟩))
 
-theorem ResourceOrder.ofNat_eq_rec {α : Type u} (R : ResourceOrder α) :
+theorem CancellativeResourceOrder.ofNat_eq_rec {α : Type u} (R : CancellativeResourceOrder α) :
     ∀ n : ℕ, R.ofNat n = Nat.rec R.zero (fun _ acc => R.add acc R.one) n
   | 0 => rfl
   | n + 1 => congrArg (fun x => R.add x R.one) (R.ofNat_eq_rec n)
 
-theorem ResourceOrder.nsmul_zero {α : Type u} (R : ResourceOrder α) :
-    ∀ n : ℕ, R.nsmul n R.zero = R.zero
-  | 0 => rfl
-  | n + 1 => by simp [ResourceOrder.nsmul, R.nsmul_zero n, R.add_zero]
+theorem CancellativeResourceOrder.nsmul_zero {α : Type u} (R : CancellativeResourceOrder α)
+    (n : ℕ) : R.nsmul n R.zero = R.zero :=
+  congrArg Carrier.val (smul_zero n : n • (0 : Carrier R) = 0)
 
-theorem ResourceOrder.nsmul_add {α : Type u} (R : ResourceOrder α) (m : ℕ) :
-    ∀ n (a : α), R.nsmul (m + n) a = R.add (R.nsmul m a) (R.nsmul n a)
-  | 0, a => by simp [ResourceOrder.nsmul, R.add_zero]
-  | n + 1, a => by
-    rw [← Nat.add_assoc, ResourceOrder.nsmul, ResourceOrder.nsmul, R.nsmul_add m n a, R.add_assoc]
+theorem CancellativeResourceOrder.nsmul_add {α : Type u} (R : CancellativeResourceOrder α)
+    (m n : ℕ) (a : α) : R.nsmul (m + n) a = R.add (R.nsmul m a) (R.nsmul n a) :=
+  congrArg Carrier.val (by simp only [nsmul_eq_mul, Nat.cast_add]; ring :
+    ((m + n) • (⟨a⟩ : Carrier R)) = (m • ⟨a⟩) + (n • ⟨a⟩))
 
-theorem ResourceOrder.nsmul_add_arg {α : Type u} (R : ResourceOrder α) :
-    ∀ (n : ℕ) (a b : α), R.nsmul n (R.add a b) = R.add (R.nsmul n a) (R.nsmul n b)
-  | 0, _, _ => (R.zero_add R.zero).symm
-  | n + 1, a, b => by
-    simp only [ResourceOrder.nsmul]
-    rw [R.nsmul_add_arg n a b, R.add_assoc, R.add_assoc]
-    congr 1
-    rw [← R.add_assoc (R.nsmul n b) a b, R.add_comm (R.nsmul n b) a, R.add_assoc]
+theorem CancellativeResourceOrder.nsmul_add_arg {α : Type u} (R : CancellativeResourceOrder α)
+    (n : ℕ) (a b : α) : R.nsmul n (R.add a b) = R.add (R.nsmul n a) (R.nsmul n b) :=
+  congrArg Carrier.val (by simp only [nsmul_eq_mul]; ring :
+    (n • (⟨a⟩ + ⟨b⟩ : Carrier R)) = (n • ⟨a⟩) + (n • ⟨b⟩))
 
-theorem ResourceOrder.nsmul_mul {α : Type u} (R : ResourceOrder α) (m : ℕ) :
-    ∀ (n : ℕ) (a : α), R.nsmul (m * n) a = R.nsmul m (R.nsmul n a)
-  | 0, a => by simp [ResourceOrder.nsmul, R.nsmul_zero]
-  | n + 1, a => by
-    rw [Nat.mul_succ, R.nsmul_add, R.nsmul_mul m n a, ← R.nsmul_add_arg]
-    rfl
+theorem CancellativeResourceOrder.nsmul_mul {α : Type u} (R : CancellativeResourceOrder α)
+    (m n : ℕ) (a : α) : R.nsmul (m * n) a = R.nsmul m (R.nsmul n a) :=
+  congrArg Carrier.val (by simp only [nsmul_eq_mul, Nat.cast_mul]; ring :
+    ((m * n) • (⟨a⟩ : Carrier R)) = m • (n • ⟨a⟩))
 
-theorem ResourceOrder.mul_nsmul {α : Type u} (R : ResourceOrder α) :
-    ∀ (n : ℕ) (a b : α), R.mul a (R.nsmul n b) = R.nsmul n (R.mul a b)
-  | 0, a, _ => R.mul_zero a
-  | n + 1, a, b => by
-    simp only [ResourceOrder.nsmul]
-    rw [R.left_distrib, R.mul_nsmul n a b]
+theorem CancellativeResourceOrder.mul_nsmul {α : Type u} (R : CancellativeResourceOrder α)
+    (n : ℕ) (a b : α) : R.mul a (R.nsmul n b) = R.nsmul n (R.mul a b) :=
+  congrArg Carrier.val (by simp only [nsmul_eq_mul]; ring :
+    ((⟨a⟩ : Carrier R) * (n • ⟨b⟩)) = n • (⟨a⟩ * ⟨b⟩))
 
-theorem ResourceOrder.nsmul_mul_left {α : Type u} (R : ResourceOrder α) (n : ℕ) (a b : α) :
-    R.mul (R.nsmul n a) b = R.nsmul n (R.mul a b) := by
-  rw [R.mul_comm, R.mul_nsmul, R.mul_comm]
+theorem CancellativeResourceOrder.nsmul_mul_left {α : Type u} (R : CancellativeResourceOrder α)
+    (n : ℕ) (a b : α) : R.mul (R.nsmul n a) b = R.nsmul n (R.mul a b) :=
+  congrArg Carrier.val (by simp only [nsmul_eq_mul]; ring :
+    ((n • (⟨a⟩ : Carrier R)) * ⟨b⟩) = n • (⟨a⟩ * ⟨b⟩))
 
-theorem ResourceOrder.nsmul_eq_mul_ofNat {α : Type u} (R : ResourceOrder α) (n : ℕ) (a : α) :
-    R.nsmul n a = R.mul (R.ofNat n) a := by
-  rw [ResourceOrder.ofNat, R.nsmul_mul_left, R.one_mul]
+theorem CancellativeResourceOrder.nsmul_eq_mul_ofNat {α : Type u}
+    (R : CancellativeResourceOrder α) (n : ℕ) (a : α) :
+    R.nsmul n a = R.mul (R.ofNat n) a :=
+  congrArg Carrier.val (nsmul_eq_mul n (⟨a⟩ : Carrier R))
 
-theorem ResourceOrder.nsmul_le_nsmul {α : Type u} (R : ResourceOrder α) {a b : α} (h : R.le a b) :
+theorem CancellativeResourceOrder.nsmul_le_nsmul {α : Type u} (R : CancellativeResourceOrder α)
+    {a b : α} (h : R.le a b) :
     ∀ n : ℕ, R.le (R.nsmul n a) (R.nsmul n b)
   | 0 => R.le_refl R.zero
   | n + 1 => R.add_le_add (R.nsmul_le_nsmul h n) h
 
-theorem ResourceOrder.nsmul_le_nsmul_of_le {α : Type u} (R : ResourceOrder α) (a : α) :
+theorem CancellativeResourceOrder.nsmul_le_nsmul_of_le {α : Type u}
+    (R : CancellativeResourceOrder α) (a : α) :
     ∀ {m n : ℕ}, m ≤ n → R.le (R.nsmul m a) (R.nsmul n a)
   | 0, _, _ => R.zero_le _
   | m + 1, 0, h => absurd h (Nat.not_succ_le_zero m)
   | _ + 1, _ + 1, h =>
     R.add_le_add (R.nsmul_le_nsmul_of_le a (Nat.le_of_succ_le_succ h)) (R.le_refl a)
 
-theorem ResourceOrder.le_nsmul {α : Type u} (R : ResourceOrder α) (a : α) {n : ℕ} (hn : 0 < n) :
+theorem CancellativeResourceOrder.le_nsmul {α : Type u} (R : CancellativeResourceOrder α)
+    (a : α) {n : ℕ} (hn : 0 < n) :
     R.le a (R.nsmul n a) := by
-  have h1 : R.nsmul 1 a = a := by simp [ResourceOrder.nsmul, R.zero_add]
+  have h1 : R.nsmul 1 a = a := by simp [CancellativeResourceOrder.nsmul, R.zero_add]
   simpa [h1] using R.nsmul_le_nsmul_of_le a hn
 
 /-- Non-collapsing resource order: `1 ≰ 0` (the trivial order where `1 ≤ 0` collapses all
 elements to equivalent). -/
-def ResourceOrder.NonCollapsing {α : Type u} (R : ResourceOrder α) : Prop :=
+def CancellativeResourceOrder.NonCollapsing {α : Type u} (R : CancellativeResourceOrder α) : Prop :=
   ¬ R.le R.one R.zero
 
-theorem ResourceOrder.collapsing_le_all {α : Type u} (R : ResourceOrder α) (h : R.le R.one R.zero)
+theorem CancellativeResourceOrder.collapsing_le_all {α : Type u}
+    (R : CancellativeResourceOrder α) (h : R.le R.one R.zero)
     (a b : α) : R.le a b := by
   obtain ⟨N, hN⟩ := R.archimedean a
   rw [← R.ofNat_eq_rec N] at hN
@@ -206,20 +253,21 @@ theorem ResourceOrder.collapsing_le_all {α : Type u} (R : ResourceOrder α) (h 
       exact R.add_le_add ih h
   exact R.le_trans hN (R.le_trans hN0 (R.zero_le b))
 
-theorem ResourceOrder.nonCollapsing_ofNat_add {α : Type u} (R : ResourceOrder α)
+theorem CancellativeResourceOrder.nonCollapsing_ofNat_add {α : Type u}
+    (R : CancellativeResourceOrder α)
     (hNC : R.NonCollapsing) {k : ℕ} (hk : 0 < k) (e : α) :
     ¬ R.le (R.add (R.ofNat k) e) e := by
   intro h
   have h0 : R.le (R.add (R.ofNat k) e) (R.add R.zero e) := by simpa [R.zero_add] using h
   have hk0 : R.le (R.ofNat k) R.zero := R.add_le_cancel h0
   have h1k : R.le R.one (R.ofNat k) := by
-    simpa [ResourceOrder.ofNat, ResourceOrder.nsmul, R.zero_add] using
+    simpa [CancellativeResourceOrder.ofNat, CancellativeResourceOrder.nsmul, R.zero_add] using
       R.nsmul_le_nsmul_of_le R.one hk
   exact hNC (R.le_trans h1k hk0)
 
-/-- Multiplicative `Becoming.Kernel.DissipativeOpen.OrderedScale` induced by `ResourceOrder`,
-with `zero := R.one` and `add := R.mul`. -/
-def ResourceOrder.toMulOrderedScale {α : Type u} (R : ResourceOrder α) :
+/-- Multiplicative `Becoming.Kernel.DissipativeOpen.OrderedScale` induced by
+`CancellativeResourceOrder`, with `zero := R.one` and `add := R.mul`. -/
+def CancellativeResourceOrder.toMulOrderedScale {α : Type u} (R : CancellativeResourceOrder α) :
     Becoming.Kernel.DissipativeOpen.OrderedScale α where
   zero := R.one
   add := R.mul
@@ -231,18 +279,16 @@ def ResourceOrder.toMulOrderedScale {α : Type u} (R : ResourceOrder α) :
   add_le_add := fun h₁ h₂ => R.mul_le_mul h₁ h₂
 
 /-- `R.toMulOrderedScale` satisfies four-term `Interchange`. -/
-theorem toMulOrderedScale_interchange {α : Type u} (R : ResourceOrder α) :
+theorem toMulOrderedScale_interchange {α : Type u} (R : CancellativeResourceOrder α) :
     Becoming.Kernel.DissipativeOpen.Interchange R.toMulOrderedScale := by
   intro a b c d
-  change R.mul (R.mul a b) (R.mul c d) = R.mul (R.mul a c) (R.mul b d)
-  rw [R.mul_assoc, R.mul_assoc]
-  congr 1
-  rw [← R.mul_assoc b c d, R.mul_comm b c, R.mul_assoc c b d]
+  exact congrArg Carrier.val (by ring :
+    ((⟨a⟩ * ⟨b⟩) * (⟨c⟩ * ⟨d⟩) : Carrier R) = (⟨a⟩ * ⟨c⟩) * (⟨b⟩ * ⟨d⟩))
 
 /-! ## 2. Spectral Points, Log-Rates, Asymptotic Preorder & Compactness -/
 
 /-- A point in the asymptotic spectrum of `R`: a monotone semiring homomorphism `α → ℝ`. -/
-structure SpectralPoint {α : Type u} (R : ResourceOrder α) where
+structure SpectralPoint {α : Type u} (R : CancellativeResourceOrder α) where
   eval : α → ℝ
   map_zero : eval R.zero = 0
   map_one : eval R.one = 1
@@ -250,34 +296,36 @@ structure SpectralPoint {α : Type u} (R : ResourceOrder α) where
   map_mul : ∀ a b, eval (R.mul a b) = eval a * eval b
   mono : ∀ {a b}, R.le a b → eval a ≤ eval b
 
-theorem SpectralPoint.ext {α : Type u} {R : ResourceOrder α} {Φ Ψ : SpectralPoint R}
+theorem SpectralPoint.ext {α : Type u} {R : CancellativeResourceOrder α} {Φ Ψ : SpectralPoint R}
     (h : Φ.eval = Ψ.eval) : Φ = Ψ := by
   cases Φ
   cases Ψ
   cases h
   rfl
 
-theorem SpectralPoint.eval_nonneg {α : Type u} {R : ResourceOrder α} (Φ : SpectralPoint R)
-    (a : α) : 0 ≤ Φ.eval a := by
+theorem SpectralPoint.eval_nonneg {α : Type u} {R : CancellativeResourceOrder α}
+    (Φ : SpectralPoint R) (a : α) : 0 ≤ Φ.eval a := by
   rw [← Φ.map_zero]
   exact Φ.mono (R.zero_le a)
 
-theorem SpectralPoint.eval_nsmul {α : Type u} {R : ResourceOrder α} (Φ : SpectralPoint R) :
+theorem SpectralPoint.eval_nsmul {α : Type u} {R : CancellativeResourceOrder α}
+    (Φ : SpectralPoint R) :
     ∀ (n : ℕ) (a : α), Φ.eval (R.nsmul n a) = (n : ℝ) * Φ.eval a
-  | 0, _ => by simp [ResourceOrder.nsmul, Φ.map_zero]
+  | 0, _ => by simp [CancellativeResourceOrder.nsmul, Φ.map_zero]
   | n + 1, a => by
-    simp only [ResourceOrder.nsmul, Φ.map_add, Φ.eval_nsmul n a, Nat.cast_succ]
+    simp only [CancellativeResourceOrder.nsmul, Φ.map_add, Φ.eval_nsmul n a, Nat.cast_succ]
     ring
 
-theorem SpectralPoint.eval_ofNat {α : Type u} {R : ResourceOrder α} (Φ : SpectralPoint R)
-    (n : ℕ) : Φ.eval (R.ofNat n) = (n : ℝ) := by
-  rw [ResourceOrder.ofNat, Φ.eval_nsmul, Φ.map_one, mul_one]
+theorem SpectralPoint.eval_ofNat {α : Type u} {R : CancellativeResourceOrder α}
+    (Φ : SpectralPoint R) (n : ℕ) : Φ.eval (R.ofNat n) = (n : ℝ) := by
+  rw [CancellativeResourceOrder.ofNat, Φ.eval_nsmul, Φ.map_one, mul_one]
 
-theorem SpectralPoint.eval_npow {α : Type u} {R : ResourceOrder α} (Φ : SpectralPoint R) :
+theorem SpectralPoint.eval_npow {α : Type u} {R : CancellativeResourceOrder α}
+    (Φ : SpectralPoint R) :
     ∀ (a : α) (n : ℕ), Φ.eval (R.npow a n) = (Φ.eval a) ^ n
-  | _, 0 => by simp [ResourceOrder.npow, Φ.map_one]
+  | _, 0 => by simp [CancellativeResourceOrder.npow, Φ.map_one]
   | a, n + 1 => by
-    simp only [ResourceOrder.npow, Φ.map_mul, Φ.eval_npow a n, pow_succ]
+    simp only [CancellativeResourceOrder.npow, Φ.map_mul, Φ.eval_npow a n, pow_succ]
 
 /-- Natural log-rate `log k / n`. -/
 noncomputable def natLogRate (k n : ℕ) : ℝ :=
@@ -290,13 +338,13 @@ noncomputable def logRate (x : ℝ) (n : ℕ) : ℝ :=
 /-- Asymptotic resource preorder `X ≲ Y`: there exists a subexponential natural sequence
 `c : ℕ → ℕ` (`c n > 0`, `natLogRate (c n) n → 0`) such that `X ^ n ≤ c n • Y ^ n` for all
 `n ≥ 1`. -/
-def AsymptoticLe {α : Type u} (R : ResourceOrder α) (X Y : α) : Prop :=
+def AsymptoticLe {α : Type u} (R : CancellativeResourceOrder α) (X Y : α) : Prop :=
   ∃ c : ℕ → ℕ, (∀ n, 0 < c n) ∧
     Filter.Tendsto (fun n => natLogRate (c n) n) Filter.atTop (nhds 0) ∧
     ∀ n : ℕ, 1 ≤ n → R.le (R.npow X n) (R.nsmul (c n) (R.npow Y n))
 
 /-- Every asymptotic inequality `X ≲ Y` implies `Φ(X) ≤ Φ(Y)` at every spectral point `Φ`. -/
-theorem asymptoticLe_implies_spectral_le {α : Type u} {R : ResourceOrder α} {X Y : α}
+theorem asymptoticLe_implies_spectral_le {α : Type u} {R : CancellativeResourceOrder α} {X Y : α}
     (h : AsymptoticLe R X Y) (Φ : SpectralPoint R) : Φ.eval X ≤ Φ.eval Y := by
   rcases eq_or_lt_of_le (Φ.eval_nonneg X) with hX0 | hXpos
   · rw [← hX0]
@@ -337,7 +385,7 @@ theorem asymptoticLe_implies_spectral_le {α : Type u} {R : ResourceOrder α} {X
     exact (Real.log_le_log_iff hXpos hYpos).mp hLogLe
 
 /-- The spectral set embedded in `α → ℝ` with the product topology. -/
-def spectralSet {α : Type u} (R : ResourceOrder α) : Set (α → ℝ) :=
+def spectralSet {α : Type u} (R : CancellativeResourceOrder α) : Set (α → ℝ) :=
   { f : α → ℝ |
     f R.zero = 0 ∧ f R.one = 1 ∧
     (∀ a b, f (R.add a b) = f a + f b) ∧
@@ -345,12 +393,12 @@ def spectralSet {α : Type u} (R : ResourceOrder α) : Set (α → ℝ) :=
     (∀ a b, R.le a b → f a ≤ f b) }
 
 /-- Convert a `SpectralPoint` to an element of `spectralSet`. -/
-theorem SpectralPoint.eval_mem_spectralSet {α : Type u} {R : ResourceOrder α}
+theorem SpectralPoint.eval_mem_spectralSet {α : Type u} {R : CancellativeResourceOrder α}
     (Φ : SpectralPoint R) : Φ.eval ∈ spectralSet R :=
   ⟨Φ.map_zero, Φ.map_one, Φ.map_add, Φ.map_mul, fun _ _ h => Φ.mono h⟩
 
 /-- Reconstruct a `SpectralPoint` from membership in `spectralSet`. -/
-def SpectralPoint.ofMem {α : Type u} {R : ResourceOrder α} {f : α → ℝ}
+def SpectralPoint.ofMem {α : Type u} {R : CancellativeResourceOrder α} {f : α → ℝ}
     (hf : f ∈ spectralSet R) : SpectralPoint R where
   eval := f
   map_zero := hf.1
@@ -360,7 +408,7 @@ def SpectralPoint.ofMem {α : Type u} {R : ResourceOrder α} {f : α → ℝ}
   mono := fun h => hf.2.2.2.2 _ _ h
 
 /-- Tychonoff compactness of `spectralSet R` inside `α → ℝ`. -/
-theorem isCompact_spectralSet {α : Type u} (R : ResourceOrder α) :
+theorem isCompact_spectralSet {α : Type u} (R : CancellativeResourceOrder α) :
     IsCompact (spectralSet R) := by
   let bound : α → ℕ := fun a => Classical.choose (R.archimedean a)
   have hBound : ∀ a : α, R.le a (R.ofNat (bound a)) := fun a => by
@@ -404,1093 +452,720 @@ theorem isCompact_spectralSet {α : Type u} (R : ResourceOrder α) :
 
 /-! ## 3. Stage 1 — Localized `ℚ`-Space `LocFrac R` & Positive Cone `locCone R` -/
 
-/-- Raw fraction triples `(a, b, k)` representing `(a - b) / k`. -/
-def LocRaw (α : Type u) : Type u := α × α × ℕ+
+/-- Grothendieck difference group of `Carrier R`, constructed via `Algebra.GrothendieckAddGroup`. -/
+private abbrev LocDiff {α : Type u} (R : CancellativeResourceOrder α) : Type u :=
+  Algebra.GrothendieckAddGroup (Carrier R)
 
-/-- Preorder on raw fraction triples `(a - b)/k ≤ (c - d)/m`. -/
-def locRawLe {α : Type u} (R : ResourceOrder α) (x y : LocRaw α) : Prop :=
-  ∃ r : ℕ+,
-    R.le (R.add (R.nsmul (r.1 * y.2.2.1) x.1) (R.nsmul (r.1 * x.2.2.1) y.2.1))
-         (R.add (R.nsmul (r.1 * y.2.2.1) x.2.1) (R.nsmul (r.1 * x.2.2.1) y.1))
+private def locDiffMul {α : Type u} (R : CancellativeResourceOrder α) :
+    LocDiff R → LocDiff R → LocDiff R :=
+  fun x y => AddLocalization.liftOn₂ (S := (⊤ : AddSubmonoid (Carrier R))) x y
+    (fun a₁ b₁ a₂ b₂ =>
+      AddLocalization.mk (a₁ * a₂ + b₁.1 * b₂.1)
+        ⟨a₁ * b₂.1 + b₁.1 * a₂, AddSubmonoid.mem_top _⟩)
+    (fun {a₁ a₁' b₁ b₁' a₂ a₂' b₂ b₂'} h1 h2 => by
+      obtain ⟨c₁, hc₁⟩ := AddLocalization.r_iff_exists.mp h1
+      obtain ⟨c₂, hc₂⟩ := AddLocalization.r_iff_exists.mp h2
+      apply AddLocalization.mk_eq_mk_iff.mpr
+      apply AddLocalization.r_iff_exists.mpr
+      dsimp only [AddSubmonoid.coe_add, Subtype.coe_eta] at hc₁ hc₂ ⊢
+      refine ⟨⟨c₁.1 * (a₂ + b₂.1) + c₂.1 * (a₁' + b₁'.1) +
+        (b₁'.1 * a₂ + a₁' * b₂.1 + a₁' * a₂ + b₁'.1 * b₂.1),
+        AddSubmonoid.mem_top _⟩, ?_⟩
+      dsimp only
+      have eq1 : (c₁.1 + (b₁'.1 + a₁)) * a₂ + (c₁.1 + (b₁.1 + a₁')) * b₂.1 =
+          (c₁.1 + (b₁.1 + a₁')) * a₂ + (c₁.1 + (b₁'.1 + a₁)) * b₂.1 := by
+        rw [hc₁]
+      have eq2 : (c₂.1 + (b₂'.1 + a₂)) * a₁' + (c₂.1 + (b₂.1 + a₂')) * b₁'.1 =
+          (c₂.1 + (b₂.1 + a₂')) * a₁' + (c₂.1 + (b₂'.1 + a₂)) * b₁'.1 := by
+        rw [hc₂]
+      have eqSum := congrArg₂ (· + ·) eq1 eq2
+      calc
+        _ = ((c₁.1 + (b₁'.1 + a₁)) * a₂ + (c₁.1 + (b₁.1 + a₁')) * b₂.1) +
+            ((c₂.1 + (b₂'.1 + a₂)) * a₁' + (c₂.1 + (b₂.1 + a₂')) * b₁'.1) := by ring
+        _ = ((c₁.1 + (b₁.1 + a₁')) * a₂ + (c₁.1 + (b₁'.1 + a₁)) * b₂.1) +
+            ((c₂.1 + (b₂.1 + a₂')) * a₁' + (c₂.1 + (b₂'.1 + a₂)) * b₁'.1) := eqSum
+        _ = _ := by ring)
 
-theorem locRawLe_refl {α : Type u} (R : ResourceOrder α) (x : LocRaw α) :
-    locRawLe R x x := by
-  refine ⟨1, ?_⟩
-  rw [R.add_comm (R.nsmul ((1 : ℕ+).1 * x.2.2.1) x.2.1)]
-  exact R.le_refl _
+private theorem locDiffMul_mk {α : Type u} (R : CancellativeResourceOrder α)
+    (a₁ a₂ : Carrier R) (b₁ b₂ : (⊤ : AddSubmonoid (Carrier R))) :
+    locDiffMul R (AddLocalization.mk a₁ b₁) (AddLocalization.mk a₂ b₂) =
+      AddLocalization.mk (a₁ * a₂ + b₁.1 * b₂.1)
+        ⟨a₁ * b₂.1 + b₁.1 * a₂, AddSubmonoid.mem_top _⟩ :=
+  rfl
 
-theorem locRawLe_trans {α : Type u} (R : ResourceOrder α) {x y z : LocRaw α}
-    (h1 : locRawLe R x y) (h2 : locRawLe R y z) : locRawLe R x z := by
-  rcases x with ⟨a, b, k⟩
-  rcases y with ⟨c, d, m⟩
-  rcases z with ⟨f, g, p⟩
-  obtain ⟨r₁, hr₁⟩ := h1
-  obtain ⟨r₂, hr₂⟩ := h2
-  have hs1 := R.nsmul_le_nsmul hr₁ (r₂.1 * p.1)
-  have hs2 := R.nsmul_le_nsmul hr₂ (r₁.1 * k.1)
-  simp only [R.nsmul_add_arg, ← R.nsmul_mul] at hs1 hs2
-  have hsum := R.add_le_add hs1 hs2
-  let r₃ : ℕ+ := r₁ * r₂ * m
-  have hr₃_val : r₃.1 = r₁.1 * r₂.1 * m.1 := rfl
-  have hm1 : (r₂.1 * p.1) * (r₁.1 * m.1) = r₃.1 * p.1 := by rw [hr₃_val]; ring
-  have hk1 : (r₂.1 * p.1) * (r₁.1 * k.1) = (r₁.1 * k.1) * (r₂.1 * p.1) := by ring
-  have hm2 : (r₁.1 * k.1) * (r₂.1 * m.1) = r₃.1 * k.1 := by rw [hr₃_val]; ring
-  rw [hm1, hk1, hm2] at hsum
-  let C := R.nsmul ((r₁.1 * k.1) * (r₂.1 * p.1)) (R.add c d)
-  have hRearrangeL :
-      R.add (R.add (R.nsmul (r₃.1 * p.1) a) (R.nsmul ((r₁.1 * k.1) * (r₂.1 * p.1)) d))
-            (R.add (R.nsmul ((r₁.1 * k.1) * (r₂.1 * p.1)) c) (R.nsmul (r₃.1 * k.1) g)) =
-      R.add (R.add (R.nsmul (r₃.1 * p.1) a) (R.nsmul (r₃.1 * k.1) g)) C := by
-    simp only [C, R.nsmul_add_arg]
-    rw [R.add_comm (R.nsmul ((r₁.1 * k.1) * (r₂.1 * p.1)) c) (R.nsmul (r₃.1 * k.1) g)]
-    rw [R.add_four, R.add_comm (R.nsmul ((r₁.1 * k.1) * (r₂.1 * p.1)) d)]
-  have hRearrangeR :
-      R.add (R.add (R.nsmul (r₃.1 * p.1) b) (R.nsmul ((r₁.1 * k.1) * (r₂.1 * p.1)) c))
-            (R.add (R.nsmul ((r₁.1 * k.1) * (r₂.1 * p.1)) d) (R.nsmul (r₃.1 * k.1) f)) =
-      R.add (R.add (R.nsmul (r₃.1 * p.1) b) (R.nsmul (r₃.1 * k.1) f)) C := by
-    simp only [C, R.nsmul_add_arg]
-    rw [R.add_comm (R.nsmul ((r₁.1 * k.1) * (r₂.1 * p.1)) d) (R.nsmul (r₃.1 * k.1) f)]
-    exact R.add_four _ _ _ _
-  rw [hRearrangeL, hRearrangeR] at hsum
-  exact ⟨r₃, R.add_le_cancel hsum⟩
+/-- Ring structure on `LocDiff R`: the additive group is the existing
+`Algebra.GrothendieckAddGroup` group (so `0`, `+`, `-`, `•` are definitionally Mathlib's),
+and the product is the difference product `locDiffMul`. -/
+private noncomputable instance instLocDiffCommRing {α : Type u}
+    (R : CancellativeResourceOrder α) : CommRing (LocDiff R) where
+  __ : AddCommGroup (LocDiff R) := inferInstance
+  mul := locDiffMul R
+  one := AddLocalization.mk (1 : Carrier R) (0 : (⊤ : AddSubmonoid (Carrier R)))
+  zero_mul x := by
+    induction x using AddLocalization.induction_on with
+    | H p =>
+      show locDiffMul R 0 (AddLocalization.mk p.1 p.2) = 0
+      rw [← AddLocalization.mk_zero (S := (⊤ : AddSubmonoid (Carrier R))), locDiffMul_mk]
+      apply AddLocalization.mk_eq_mk_iff.mpr
+      apply AddLocalization.r_of_eq
+      dsimp
+      ring
+  mul_zero x := by
+    induction x using AddLocalization.induction_on with
+    | H p =>
+      show locDiffMul R (AddLocalization.mk p.1 p.2) 0 = 0
+      rw [← AddLocalization.mk_zero (S := (⊤ : AddSubmonoid (Carrier R))), locDiffMul_mk]
+      apply AddLocalization.mk_eq_mk_iff.mpr
+      apply AddLocalization.r_of_eq
+      dsimp
+      ring
+  mul_assoc x y z := by
+    show locDiffMul R (locDiffMul R x y) z = locDiffMul R x (locDiffMul R y z)
+    induction x, y, z using AddLocalization.induction_on₃ with
+    | H p q r =>
+      simp only [locDiffMul_mk]
+      apply AddLocalization.mk_eq_mk_iff.mpr
+      apply AddLocalization.r_of_eq
+      dsimp
+      ring
+  one_mul x := by
+    induction x using AddLocalization.induction_on with
+    | H p =>
+      show locDiffMul R
+          (AddLocalization.mk (1 : Carrier R) (0 : (⊤ : AddSubmonoid (Carrier R))))
+          (AddLocalization.mk p.1 p.2) = AddLocalization.mk p.1 p.2
+      rw [locDiffMul_mk]
+      apply AddLocalization.mk_eq_mk_iff.mpr
+      apply AddLocalization.r_of_eq
+      dsimp
+      ring
+  mul_one x := by
+    induction x using AddLocalization.induction_on with
+    | H p =>
+      show locDiffMul R (AddLocalization.mk p.1 p.2)
+          (AddLocalization.mk (1 : Carrier R) (0 : (⊤ : AddSubmonoid (Carrier R)))) =
+        AddLocalization.mk p.1 p.2
+      rw [locDiffMul_mk]
+      apply AddLocalization.mk_eq_mk_iff.mpr
+      apply AddLocalization.r_of_eq
+      dsimp
+      ring
+  mul_comm x y := by
+    show locDiffMul R x y = locDiffMul R y x
+    induction x, y using AddLocalization.induction_on₂ with
+    | H p q =>
+      simp only [locDiffMul_mk]
+      apply AddLocalization.mk_eq_mk_iff.mpr
+      apply AddLocalization.r_of_eq
+      dsimp
+      ring
+  left_distrib x y z := by
+    induction x, y, z using AddLocalization.induction_on₃ with
+    | H p q r =>
+      show locDiffMul R (AddLocalization.mk p.1 p.2)
+          (AddLocalization.mk q.1 q.2 + AddLocalization.mk r.1 r.2) =
+        locDiffMul R (AddLocalization.mk p.1 p.2) (AddLocalization.mk q.1 q.2) +
+          locDiffMul R (AddLocalization.mk p.1 p.2) (AddLocalization.mk r.1 r.2)
+      simp only [AddLocalization.mk_add, locDiffMul_mk]
+      apply AddLocalization.mk_eq_mk_iff.mpr
+      apply AddLocalization.r_of_eq
+      dsimp
+      ring
+  right_distrib x y z := by
+    induction x, y, z using AddLocalization.induction_on₃ with
+    | H p q r =>
+      show locDiffMul R (AddLocalization.mk p.1 p.2 + AddLocalization.mk q.1 q.2)
+          (AddLocalization.mk r.1 r.2) =
+        locDiffMul R (AddLocalization.mk p.1 p.2) (AddLocalization.mk r.1 r.2) +
+          locDiffMul R (AddLocalization.mk q.1 q.2) (AddLocalization.mk r.1 r.2)
+      simp only [AddLocalization.mk_add, locDiffMul_mk]
+      apply AddLocalization.mk_eq_mk_iff.mpr
+      apply AddLocalization.r_of_eq
+      dsimp
+      ring
 
-/-- Equivalence on raw fraction triples via antisymmetrization of `locRawLe`. -/
-def locRawEquiv {α : Type u} (R : ResourceOrder α) (x y : LocRaw α) : Prop :=
-  locRawLe R x y ∧ locRawLe R y x
+/-- The canonical ring map `Carrier R → LocDiff R`, `x ↦ [x - 0]` (the Grothendieck map). -/
+private noncomputable def locDiffOf {α : Type u} (R : CancellativeResourceOrder α) :
+    Carrier R →+* LocDiff R where
+  toFun x := AddLocalization.mk x (0 : (⊤ : AddSubmonoid (Carrier R)))
+  map_one' := rfl
+  map_mul' x y := by
+    show AddLocalization.mk (x * y) (0 : (⊤ : AddSubmonoid (Carrier R))) =
+      locDiffMul R (AddLocalization.mk x (0 : (⊤ : AddSubmonoid (Carrier R))))
+        (AddLocalization.mk y (0 : (⊤ : AddSubmonoid (Carrier R))))
+    rw [locDiffMul_mk]
+    apply AddLocalization.mk_eq_mk_iff.mpr
+    apply AddLocalization.r_of_eq
+    dsimp
+    ring
+  map_zero' := by
+    show AddLocalization.mk (0 : Carrier R) (0 : (⊤ : AddSubmonoid (Carrier R))) = 0
+    exact AddLocalization.mk_zero
+  map_add' x y := by
+    show AddLocalization.mk (x + y) (0 : (⊤ : AddSubmonoid (Carrier R))) =
+      AddLocalization.mk x (0 : (⊤ : AddSubmonoid (Carrier R))) +
+        AddLocalization.mk y (0 : (⊤ : AddSubmonoid (Carrier R)))
+    rw [AddLocalization.mk_add, add_zero]
 
-/-- Explicit named `Setoid` for localized fraction triples. -/
-def locSetoid {α : Type u} (R : ResourceOrder α) : Setoid (LocRaw α) where
-  r := locRawEquiv R
-  iseqv :=
-    { refl := fun x => ⟨locRawLe_refl R x, locRawLe_refl R x⟩
-      symm := fun ⟨h1, h2⟩ => ⟨h2, h1⟩
-      trans := fun ⟨h12, h21⟩ ⟨h23, h32⟩ =>
-        ⟨locRawLe_trans R h12 h23, locRawLe_trans R h32 h21⟩ }
+private def diffLe {α : Type u} (R : CancellativeResourceOrder α) :
+    LocDiff R → LocDiff R → Prop :=
+  fun x y => AddLocalization.liftOn₂ (S := (⊤ : AddSubmonoid (Carrier R))) x y
+    (fun a₁ b₁ a₂ b₂ => R.le (R.add a₁.val b₂.1.val) (R.add a₂.val b₁.1.val))
+    (fun {a₁ a₁' a₂ a₂' b₁ b₁' b₂ b₂'} h1 h2 => propext <| by
+      obtain ⟨c₁, hc₁⟩ := AddLocalization.r_iff_exists.mp h1
+      obtain ⟨c₂, hc₂⟩ := AddLocalization.r_iff_exists.mp h2
+      have step : ∀ {p₁ p₁' p₂ p₂' : Carrier R} {q₁ q₁' q₂ q₂' : (⊤ : AddSubmonoid (Carrier R))}
+          {d₁ d₂ : (⊤ : AddSubmonoid (Carrier R))},
+          d₁.1 + (q₁'.1 + p₁) = d₁.1 + (q₁.1 + p₁') →
+          d₂.1 + (q₂'.1 + p₂) = d₂.1 + (q₂.1 + p₂') →
+          R.le (R.add p₁.val q₂.1.val) (R.add p₂.val q₁.1.val) →
+          R.le (R.add p₁'.val q₂'.1.val) (R.add p₂'.val q₁'.1.val) := by
+        intro p₁ p₁' p₂ p₂' q₁ q₁' q₂ q₂' d₁ d₂ hd₁ hd₂ hle
+        let K : Carrier R := d₁.1 + d₂.1 + q₁'.1 + p₂'
+        have hK : R.le ((p₁ + q₂.1) + K).val ((p₂ + q₁.1) + K).val :=
+          R.add_le_add hle (R.le_refl K.val)
+        have eL : (p₁ + q₂.1) + K = (p₁' + q₂'.1) + (d₁.1 + d₂.1 + q₁.1 + p₂) := by
+          calc (p₁ + q₂.1) + (d₁.1 + d₂.1 + q₁'.1 + p₂')
+              = (d₁.1 + (q₁'.1 + p₁)) + (d₂.1 + (q₂.1 + p₂')) := by ring
+            _ = (d₁.1 + (q₁.1 + p₁')) + (d₂.1 + (q₂'.1 + p₂)) := by rw [hd₁, ← hd₂]
+            _ = (p₁' + q₂'.1) + (d₁.1 + d₂.1 + q₁.1 + p₂) := by ring
+        have eR : (p₂ + q₁.1) + K = (p₂' + q₁'.1) + (d₁.1 + d₂.1 + q₁.1 + p₂) := by ring
+        have hK' : R.le ((p₁' + q₂'.1) + (d₁.1 + d₂.1 + q₁.1 + p₂)).val
+                        ((p₂' + q₁'.1) + (d₁.1 + d₂.1 + q₁.1 + p₂)).val := by
+          rw [← congrArg Carrier.val eL, ← congrArg Carrier.val eR]
+          exact hK
+        exact R.add_le_cancel hK'
+      exact ⟨step hc₁ hc₂, step hc₁.symm hc₂.symm⟩)
 
-/-- Localized `ℚ`-algebra `LocFrac R`. -/
-def LocFrac {α : Type u} (R : ResourceOrder α) : Type u :=
-  Quotient (locSetoid R)
+private theorem diffLe_mk {α : Type u} (R : CancellativeResourceOrder α)
+    (a₁ a₂ : Carrier R) (b₁ b₂ : (⊤ : AddSubmonoid (Carrier R))) :
+    diffLe R (AddLocalization.mk a₁ b₁) (AddLocalization.mk a₂ b₂) ↔
+      R.le (R.add a₁.val b₂.1.val) (R.add a₂.val b₁.1.val) :=
+  Iff.rfl
+
+private theorem diffLe_zero_mk {α : Type u} (R : CancellativeResourceOrder α)
+    (a : Carrier R) (b : (⊤ : AddSubmonoid (Carrier R))) :
+    diffLe R 0 (AddLocalization.mk a b) ↔ R.le b.1.val a.val := by
+  rw [← AddLocalization.mk_zero (S := (⊤ : AddSubmonoid (Carrier R))), diffLe_mk]
+  change R.le (R.add R.zero b.1.val) (R.add a.val R.zero) ↔ R.le b.1.val a.val
+  rw [R.zero_add, R.add_zero]
+
+private theorem diffLe_refl {α : Type u} (R : CancellativeResourceOrder α) (x : LocDiff R) :
+    diffLe R x x := by
+  induction x using AddLocalization.induction_on with
+  | H p =>
+    rw [diffLe_mk]
+    exact R.le_refl _
+
+private theorem diffLe_add {α : Type u} (R : CancellativeResourceOrder α) {x₁ x₂ y₁ y₂ : LocDiff R}
+    (hx : diffLe R x₁ x₂) (hy : diffLe R y₁ y₂) : diffLe R (x₁ + y₁) (x₂ + y₂) := by
+  induction x₁, x₂ using AddLocalization.induction_on₂ with
+  | H p₁ p₂ =>
+    induction y₁, y₂ using AddLocalization.induction_on₂ with
+    | H q₁ q₂ =>
+      rw [AddLocalization.mk_add, AddLocalization.mk_add, diffLe_mk]
+      rw [diffLe_mk] at hx hy
+      exact R.le_trans
+        (R.le_of_eq (R.add_four p₁.1.val q₁.1.val p₂.2.1.val q₂.2.1.val))
+        (R.le_trans (R.add_le_add hx hy)
+          (R.le_of_eq (R.add_four p₂.1.val p₁.2.1.val q₂.1.val q₁.2.1.val)))
+
+private theorem diffLe_zero_nsmul {α : Type u} (R : CancellativeResourceOrder α) {x : LocDiff R}
+    (hx : diffLe R 0 x) : ∀ n : ℕ, diffLe R 0 (n • x)
+  | 0 => by simpa using diffLe_refl R 0
+  | n + 1 => by
+    rw [succ_nsmul, ← add_zero (0 : LocDiff R)]
+    exact diffLe_add R (diffLe_zero_nsmul R hx n) hx
+
+private theorem diffLe_mul_nonneg {α : Type u} (R : CancellativeResourceOrder α) {x y : LocDiff R}
+    (hx : diffLe R 0 x) (hy : diffLe R 0 y) : diffLe R 0 (x * y) := by
+  induction x, y using AddLocalization.induction_on₂ with
+  | H p q =>
+    rw [diffLe_zero_mk] at hx hy
+    show diffLe R 0 (locDiffMul R (AddLocalization.mk p.1 p.2) (AddLocalization.mk q.1 q.2))
+    rw [locDiffMul_mk, diffLe_zero_mk]
+    have hDiff := R.mul_diff_le hx hy
+    exact R.le_trans
+      (R.le_of_eq (R.add_comm (R.mul p.1.val q.2.1.val) (R.mul p.2.1.val q.1.val)))
+      (R.le_trans hDiff
+        (R.le_of_eq (R.add_comm (R.mul p.2.1.val q.2.1.val) (R.mul p.1.val q.1.val))))
+
+private noncomputable def posNatSubmonoid {α : Type u} (R : CancellativeResourceOrder α) :
+    Submonoid (LocDiff R) where
+  carrier := { x | ∃ k : ℕ+, x = ((k : ℕ) : LocDiff R) }
+  mul_mem' := by
+    rintro _ _ ⟨a, rfl⟩ ⟨b, rfl⟩
+    exact ⟨a * b, by rw [PNat.mul_coe, Nat.cast_mul]⟩
+  one_mem' := ⟨1, by rw [PNat.one_coe, Nat.cast_one]⟩
+
+/-- Localized `ℚ`-algebra `LocFrac R`, built by localizing `LocDiff R` at `ℕ+`. -/
+def LocFrac {α : Type u} (R : CancellativeResourceOrder α) : Type u :=
+  Localization (posNatSubmonoid R)
+
+private noncomputable instance instLocFracCommRing {α : Type u} (R : CancellativeResourceOrder α) :
+    CommRing (LocFrac R) :=
+  inferInstanceAs (CommRing (Localization (posNatSubmonoid R)))
+
+/-- The positive-integer denominator `d : ℕ+` as an element of `posNatSubmonoid R`. -/
+private noncomputable def pnDen {α : Type u} (R : CancellativeResourceOrder α) (d : ℕ+) :
+    posNatSubmonoid R :=
+  ⟨((d : ℕ) : LocDiff R), d, rfl⟩
+
+private theorem pnDen_val {α : Type u} (R : CancellativeResourceOrder α) (d : ℕ+) :
+    ((pnDen R d : posNatSubmonoid R) : LocDiff R) = ((d : ℕ) : LocDiff R) :=
+  rfl
+
+private theorem pnDen_mul {α : Type u} (R : CancellativeResourceOrder α) (d₁ d₂ : ℕ+) :
+    pnDen R d₁ * pnDen R d₂ = pnDen R (d₁ * d₂) := by
+  apply Subtype.ext
+  show ((d₁ : ℕ) : LocDiff R) * ((d₂ : ℕ) : LocDiff R) = (((d₁ * d₂ : ℕ+) : ℕ) : LocDiff R)
+  rw [PNat.mul_coe, Nat.cast_mul]
+
+private theorem pnDen_one {α : Type u} (R : CancellativeResourceOrder α) :
+    pnDen R 1 = 1 := by
+  apply Subtype.ext
+  show (((1 : ℕ+) : ℕ) : LocDiff R) = 1
+  rw [PNat.one_coe, Nat.cast_one]
+
+private noncomputable def mkFrac {α : Type u} (R : CancellativeResourceOrder α)
+    (a : LocDiff R) (d : ℕ+) : LocFrac R :=
+  Localization.mk a (pnDen R d)
+
+private theorem mkFrac_add {α : Type u} (R : CancellativeResourceOrder α)
+    (a b : LocDiff R) (d₁ d₂ : ℕ+) :
+    mkFrac R a d₁ + mkFrac R b d₂ = mkFrac R ((d₂ : ℕ) • a + (d₁ : ℕ) • b) (d₁ * d₂) := by
+  show (Localization.mk a (pnDen R d₁) + Localization.mk b (pnDen R d₂) :
+      Localization (posNatSubmonoid R)) =
+    Localization.mk ((d₂ : ℕ) • a + (d₁ : ℕ) • b) (pnDen R (d₁ * d₂))
+  have hNum : (pnDen R d₁ : LocDiff R) * b + (pnDen R d₂ : LocDiff R) * a =
+      (d₂ : ℕ) • a + (d₁ : ℕ) • b := by
+    rw [pnDen_val, pnDen_val, nsmul_eq_mul, nsmul_eq_mul]
+    ring
+  rw [Localization.add_mk, pnDen_mul, hNum]
+
+private theorem mkFrac_mul {α : Type u} (R : CancellativeResourceOrder α)
+    (a b : LocDiff R) (d₁ d₂ : ℕ+) :
+    mkFrac R a d₁ * mkFrac R b d₂ = mkFrac R (a * b) (d₁ * d₂) := by
+  show (Localization.mk a (pnDen R d₁) * Localization.mk b (pnDen R d₂) :
+      Localization (posNatSubmonoid R)) = Localization.mk (a * b) (pnDen R (d₁ * d₂))
+  rw [Localization.mk_mul, pnDen_mul]
+
+private theorem mkFrac_one_eq_mkFrac {α : Type u} (R : CancellativeResourceOrder α)
+    {b a : LocDiff R} {d : ℕ+} (h : mkFrac R b 1 = mkFrac R a d) :
+    ∃ r : ℕ+, ((r : ℕ) * (d : ℕ)) • b = (r : ℕ) • a := by
+  have h' : (Localization.mk b (pnDen R 1) : Localization (posNatSubmonoid R)) =
+      Localization.mk a (pnDen R d) := h
+  obtain ⟨c, hc⟩ := Localization.r_iff_exists.mp (Localization.mk_eq_mk_iff.mp h')
+  obtain ⟨r, hr⟩ := c.2
+  refine ⟨r, ?_⟩
+  have hc' : ((r : ℕ) : LocDiff R) * (((d : ℕ) : LocDiff R) * b) =
+      ((r : ℕ) : LocDiff R) * ((((1 : ℕ+) : ℕ) : LocDiff R) * a) := by
+    rw [← hr]
+    exact hc
+  rw [PNat.one_coe, Nat.cast_one, one_mul a] at hc'
+  rw [nsmul_eq_mul, nsmul_eq_mul, Nat.cast_mul, mul_assoc]
+  exact hc'
+
+private theorem natCast_eq_mkFrac {α : Type u} (R : CancellativeResourceOrder α) (n : ℕ) :
+    (n : LocFrac R) = mkFrac R (n : LocDiff R) 1 := by
+  show ((n : ℕ) : Localization (posNatSubmonoid R)) =
+    Localization.mk (n : LocDiff R) (pnDen R 1)
+  rw [pnDen_one, Localization.mk_one_eq_algebraMap, map_natCast]
+
+private theorem mkFrac_sub_den_eq {α : Type u} (R : CancellativeResourceOrder α)
+    (a b : LocDiff R) (d : ℕ+) :
+    mkFrac R a 1 - mkFrac R b d = mkFrac R ((d : ℕ) • a - b) d := by
+  show (Localization.mk a (pnDen R 1) - Localization.mk b (pnDen R d) :
+      Localization (posNatSubmonoid R)) = Localization.mk ((d : ℕ) • a - b) (pnDen R d)
+  have hNum : (pnDen R d : LocDiff R) * a - ((1 : posNatSubmonoid R) : LocDiff R) * b =
+      (d : ℕ) • a - b := by
+    rw [pnDen_val, Submonoid.coe_one, nsmul_eq_mul]
+    ring
+  rw [pnDen_one, Localization.sub_mk, one_mul (pnDen R d), hNum]
+
+private noncomputable def ratHom {α : Type u} (R : CancellativeResourceOrder α) :
+    ℚ →+* LocFrac R :=
+  IsLocalization.lift (M := Submonoid.pos ℤ) (R := ℤ) (S := ℚ)
+    (P := Localization (posNatSubmonoid R))
+    (g := Int.castRingHom (Localization (posNatSubmonoid R)))
+    (fun y => by
+      have hy : 0 < y.1 := y.2
+      let k : ℕ+ := ⟨y.1.natAbs, Int.natAbs_pos.mpr hy.ne'⟩
+      have hCast : (Int.castRingHom (Localization (posNatSubmonoid R))) y.1 =
+          algebraMap (LocDiff R) (Localization (posNatSubmonoid R)) (k.1 : LocDiff R) := by
+        have hk : (k.1 : ℤ) = y.1 := Int.natAbs_of_nonneg hy.le
+        simp [← hk]
+      rw [hCast]
+      exact IsLocalization.map_units (Localization (posNatSubmonoid R)) (pnDen R k))
+
+private theorem ratHom_nonneg_eq {α : Type u} (R : CancellativeResourceOrder α)
+    {q : ℚ} (hq : 0 ≤ q) :
+    ratHom R q = mkFrac R (q.num.natAbs : LocDiff R) ⟨q.den, q.den_pos⟩ := by
+  have hqnum : 0 ≤ q.num := Rat.num_nonneg.mpr hq
+  have hNat : ((q.num.natAbs : ℕ) : ℚ) = (q.num : ℚ) := by
+    rw [← Int.cast_natCast, Int.natAbs_of_nonneg hqnum]
+  have hMulQ : q * (q.den : ℚ) = (q.num.natAbs : ℚ) := by
+    rw [hNat]; exact Rat.mul_den_eq_num q
+  have hMul := congrArg (ratHom R) hMulQ
+  rw [map_mul, map_natCast, map_natCast] at hMul
+  rw [natCast_eq_mkFrac R q.den, natCast_eq_mkFrac R q.num.natAbs] at hMul
+  have h2 : ratHom R q * mkFrac R (q.den : LocDiff R) 1 * mkFrac R 1 ⟨q.den, q.den_pos⟩ =
+      mkFrac R (q.num.natAbs : LocDiff R) 1 * mkFrac R 1 ⟨q.den, q.den_pos⟩ := by
+    rw [hMul]
+  rw [mul_assoc, mkFrac_mul, mkFrac_mul] at h2
+  simp only [mul_one, one_mul] at h2
+  have hSelf : mkFrac R (q.den : LocDiff R) ⟨q.den, q.den_pos⟩ = 1 := by
+    show (Localization.mk (q.den : LocDiff R) (pnDen R ⟨q.den, q.den_pos⟩) :
+      Localization (posNatSubmonoid R)) = 1
+    exact Localization.mk_self (pnDen R ⟨q.den, q.den_pos⟩)
+  calc ratHom R q = ratHom R q * mkFrac R (q.den : LocDiff R) ⟨q.den, q.den_pos⟩ := by
+        rw [hSelf, mul_one]
+    _ = mkFrac R (q.num.natAbs : LocDiff R) ⟨q.den, q.den_pos⟩ := h2
 
 /-- Canonical embedding of `R` into `LocFrac R`. -/
-def locOf {α : Type u} (R : ResourceOrder α) (a : α) : LocFrac R :=
-  Quotient.mk (locSetoid R) (a, R.zero, 1)
+noncomputable def locOf {α : Type u} (R : CancellativeResourceOrder α) (a : α) : LocFrac R :=
+  mkFrac R (locDiffOf R ⟨a⟩) 1
 
 /-- Zero in `LocFrac R`. -/
-def locZero {α : Type u} (R : ResourceOrder α) : LocFrac R :=
-  locOf R R.zero
+noncomputable def locZero {α : Type u} (R : CancellativeResourceOrder α) : LocFrac R :=
+  0
 
 /-- One in `LocFrac R`. -/
-def locOne {α : Type u} (R : ResourceOrder α) : LocFrac R :=
-  locOf R R.one
-
-theorem locRawLe_add {α : Type u} (R : ResourceOrder α) {x₁ x₂ y₁ y₂ : LocRaw α}
-    (hx : locRawLe R x₁ x₂) (hy : locRawLe R y₁ y₂) :
-    locRawLe R
-      (R.add (R.nsmul y₁.2.2.1 x₁.1) (R.nsmul x₁.2.2.1 y₁.1),
-       R.add (R.nsmul y₁.2.2.1 x₁.2.1) (R.nsmul x₁.2.2.1 y₁.2.1),
-       x₁.2.2 * y₁.2.2)
-      (R.add (R.nsmul y₂.2.2.1 x₂.1) (R.nsmul x₂.2.2.1 y₂.1),
-       R.add (R.nsmul y₂.2.2.1 x₂.2.1) (R.nsmul x₂.2.2.1 y₂.2.1),
-       x₂.2.2 * y₂.2.2) := by
-  rcases x₁ with ⟨a₁, b₁, k₁⟩
-  rcases x₂ with ⟨a₂, b₂, k₂⟩
-  rcases y₁ with ⟨c₁, d₁, m₁⟩
-  rcases y₂ with ⟨c₂, d₂, m₂⟩
-  obtain ⟨r₁, hr₁⟩ := hx
-  obtain ⟨r₂, hr₂⟩ := hy
-  have hs1 := R.nsmul_le_nsmul hr₁ (r₂.1 * m₁.1 * m₂.1)
-  have hs2 := R.nsmul_le_nsmul hr₂ (r₁.1 * k₁.1 * k₂.1)
-  simp only [R.nsmul_add_arg, ← R.nsmul_mul] at hs1 hs2
-  have hsum := R.add_le_add hs1 hs2
-  let r₃ : ℕ+ := r₁ * r₂
-  refine ⟨r₃, ?_⟩
-  dsimp only
-  simp only [R.nsmul_add_arg, ← R.nsmul_mul]
-  have e1 : (r₂.1 * m₁.1 * m₂.1) * (r₁.1 * k₂.1) = r₃.1 * (k₂.1 * m₂.1) * m₁.1 := by
-    change (r₂.1 * m₁.1 * m₂.1) * (r₁.1 * k₂.1) = (r₁.1 * r₂.1) * (k₂.1 * m₂.1) * m₁.1; ring
-  have e2 : (r₂.1 * m₁.1 * m₂.1) * (r₁.1 * k₁.1) = r₃.1 * (k₁.1 * m₁.1) * m₂.1 := by
-    change (r₂.1 * m₁.1 * m₂.1) * (r₁.1 * k₁.1) = (r₁.1 * r₂.1) * (k₁.1 * m₁.1) * m₂.1; ring
-  have e3 : (r₁.1 * k₁.1 * k₂.1) * (r₂.1 * m₂.1) = r₃.1 * (k₂.1 * m₂.1) * k₁.1 := by
-    change (r₁.1 * k₁.1 * k₂.1) * (r₂.1 * m₂.1) = (r₁.1 * r₂.1) * (k₂.1 * m₂.1) * k₁.1; ring
-  have e4 : (r₁.1 * k₁.1 * k₂.1) * (r₂.1 * m₁.1) = r₃.1 * (k₁.1 * m₁.1) * k₂.1 := by
-    change (r₁.1 * k₁.1 * k₂.1) * (r₂.1 * m₁.1) = (r₁.1 * r₂.1) * (k₁.1 * m₁.1) * k₂.1; ring
-  rw [e1, e2, e3, e4] at hsum
-  have hk_coe : ∀ u v : ℕ+, (u * v).1 = u.1 * v.1 := fun _ _ => rfl
-  simp only [hk_coe, ← Nat.mul_assoc] at hsum ⊢
-  rw [R.add_four (R.nsmul _ a₁), R.add_four (R.nsmul _ b₁)]
-  exact hsum
+noncomputable def locOne {α : Type u} (R : CancellativeResourceOrder α) : LocFrac R :=
+  1
 
 /-- Addition on `LocFrac R`. -/
-def locAdd {α : Type u} (R : ResourceOrder α) : LocFrac R → LocFrac R → LocFrac R :=
-  Quotient.lift₂
-    (fun x y => Quotient.mk (locSetoid R)
-      (R.add (R.nsmul y.2.2.1 x.1) (R.nsmul x.2.2.1 y.1),
-       R.add (R.nsmul y.2.2.1 x.2.1) (R.nsmul x.2.2.1 y.2.1),
-       x.2.2 * y.2.2))
-    (fun _ _ _ _ hx hy => Quotient.sound
-      ⟨locRawLe_add R hx.1 hy.1, locRawLe_add R hx.2 hy.2⟩)
-
-theorem locRawLe_neg {α : Type u} (R : ResourceOrder α) {x y : LocRaw α}
-    (h : locRawLe R x y) :
-    locRawLe R (y.2.1, y.1, y.2.2) (x.2.1, x.1, x.2.2) := by
-  obtain ⟨r, hr⟩ := h
-  refine ⟨r, ?_⟩
-  dsimp only
-  rw [R.add_comm (R.nsmul (r.1 * x.2.2.1) y.2.1), R.add_comm (R.nsmul (r.1 * x.2.2.1) y.1)]
-  exact hr
+noncomputable def locAdd {α : Type u} (R : CancellativeResourceOrder α) (x y : LocFrac R) :
+    LocFrac R :=
+  x + y
 
 /-- Negation on `LocFrac R`. -/
-def locNeg {α : Type u} (R : ResourceOrder α) : LocFrac R → LocFrac R :=
-  Quotient.lift
-    (fun x => Quotient.mk (locSetoid R) (x.2.1, x.1, x.2.2))
-    (fun _ _ h => Quotient.sound ⟨locRawLe_neg R h.2, locRawLe_neg R h.1⟩)
+noncomputable def locNeg {α : Type u} (R : CancellativeResourceOrder α) (x : LocFrac R) :
+    LocFrac R :=
+  -x
 
 /-- Subtraction on `LocFrac R`. -/
-def locSub {α : Type u} (R : ResourceOrder α) (x y : LocFrac R) : LocFrac R :=
+noncomputable def locSub {α : Type u} (R : CancellativeResourceOrder α) (x y : LocFrac R) : LocFrac R :=
   locAdd R x (locNeg R y)
 
-theorem locRawLe_smulNat {α : Type u} (R : ResourceOrder α) (n : ℕ) {x y : LocRaw α}
-    (h : locRawLe R x y) :
-    locRawLe R (R.nsmul n x.1, R.nsmul n x.2.1, x.2.2)
-               (R.nsmul n y.1, R.nsmul n y.2.1, y.2.2) := by
-  obtain ⟨r, hr⟩ := h
-  refine ⟨r, ?_⟩
-  have hns := R.nsmul_le_nsmul hr n
-  simp only [R.nsmul_add_arg, ← R.nsmul_mul] at hns
-  dsimp only
-  rw [← R.nsmul_mul, ← R.nsmul_mul, ← R.nsmul_mul, ← R.nsmul_mul]
-  simpa [Nat.mul_comm] using hns
-
 /-- Rational scalar multiplication on `LocFrac R`. -/
-def locSmul {α : Type u} (R : ResourceOrder α) (q : ℚ) : LocFrac R → LocFrac R :=
-  Quotient.lift
-    (fun x =>
-      let denPos : ℕ+ := ⟨q.den, q.den_pos⟩
-      if 0 ≤ q.num then
-        Quotient.mk (locSetoid R) (R.nsmul q.num.natAbs x.1, R.nsmul q.num.natAbs x.2.1, denPos * x.2.2)
-      else
-        Quotient.mk (locSetoid R) (R.nsmul q.num.natAbs x.2.1, R.nsmul q.num.natAbs x.1, denPos * x.2.2))
-    (fun x y ⟨h1, h2⟩ => by
-      dsimp only
-      have hk_coe : ∀ u v : ℕ+, (u * v).1 = u.1 * v.1 := fun _ _ => rfl
-      split_ifs
-      · apply Quotient.sound
-        constructor
-        · obtain ⟨r, hr⟩ := locRawLe_smulNat R q.num.natAbs h1
-          refine ⟨r, ?_⟩
-          dsimp only at hr ⊢
-          have hden := R.nsmul_le_nsmul hr q.den
-          simp only [R.nsmul_add_arg, ← R.nsmul_mul, hk_coe] at hden ⊢
-          have eL1 : q.den * (r.1 * y.2.2.1 * q.num.natAbs) = r.1 * (q.den * y.2.2.1) * q.num.natAbs := by ring
-          have eL2 : q.den * (r.1 * x.2.2.1 * q.num.natAbs) = r.1 * (q.den * x.2.2.1) * q.num.natAbs := by ring
-          rw [eL1, eL2] at hden
-          exact hden
-        · obtain ⟨r, hr⟩ := locRawLe_smulNat R q.num.natAbs h2
-          refine ⟨r, ?_⟩
-          dsimp only at hr ⊢
-          have hden := R.nsmul_le_nsmul hr q.den
-          simp only [R.nsmul_add_arg, ← R.nsmul_mul, hk_coe] at hden ⊢
-          have eL1 : q.den * (r.1 * x.2.2.1 * q.num.natAbs) = r.1 * (q.den * x.2.2.1) * q.num.natAbs := by ring
-          have eL2 : q.den * (r.1 * y.2.2.1 * q.num.natAbs) = r.1 * (q.den * y.2.2.1) * q.num.natAbs := by ring
-          rw [eL1, eL2] at hden
-          exact hden
-      · apply Quotient.sound
-        constructor
-        · obtain ⟨r, hr⟩ := locRawLe_smulNat R q.num.natAbs (locRawLe_neg R h2)
-          refine ⟨r, ?_⟩
-          dsimp only at hr ⊢
-          have hden := R.nsmul_le_nsmul hr q.den
-          simp only [R.nsmul_add_arg, ← R.nsmul_mul, hk_coe] at hden ⊢
-          have eL1 : q.den * (r.1 * y.2.2.1 * q.num.natAbs) = r.1 * (q.den * y.2.2.1) * q.num.natAbs := by ring
-          have eL2 : q.den * (r.1 * x.2.2.1 * q.num.natAbs) = r.1 * (q.den * x.2.2.1) * q.num.natAbs := by ring
-          rw [eL1, eL2] at hden
-          exact hden
-        · obtain ⟨r, hr⟩ := locRawLe_smulNat R q.num.natAbs (locRawLe_neg R h1)
-          refine ⟨r, ?_⟩
-          dsimp only at hr ⊢
-          have hden := R.nsmul_le_nsmul hr q.den
-          simp only [R.nsmul_add_arg, ← R.nsmul_mul, hk_coe] at hden ⊢
-          have eL1 : q.den * (r.1 * x.2.2.1 * q.num.natAbs) = r.1 * (q.den * x.2.2.1) * q.num.natAbs := by ring
-          have eL2 : q.den * (r.1 * y.2.2.1 * q.num.natAbs) = r.1 * (q.den * y.2.2.1) * q.num.natAbs := by ring
-          rw [eL1, eL2] at hden
-          exact hden)
-
-theorem locRawLe_mul_left {α : Type u} (R : ResourceOrder α) {c d : α} {k : ℕ+}
-    (x y : LocRaw α) (hcd : R.le d c) (hxy : locRawLe R x y) :
-    locRawLe R
-      (R.add (R.mul c x.1) (R.mul d x.2.1), R.add (R.mul c x.2.1) (R.mul d x.1), k * x.2.2)
-      (R.add (R.mul c y.1) (R.mul d y.2.1), R.add (R.mul c y.2.1) (R.mul d y.1), k * y.2.2) := by
-  rcases x with ⟨a₁, b₁, m₁⟩
-  rcases y with ⟨a₂, b₂, m₂⟩
-  obtain ⟨r, hr⟩ := hxy
-  refine ⟨r, ?_⟩
-  let A := R.add (R.nsmul (r.1 * m₂.1) a₁) (R.nsmul (r.1 * m₁.1) b₂)
-  let B := R.add (R.nsmul (r.1 * m₂.1) b₁) (R.nsmul (r.1 * m₁.1) a₂)
-  have hDiff := R.mul_diff_le hcd hr
-  have hk_coe : ∀ u v : ℕ+, (u * v).1 = u.1 * v.1 := fun _ _ => rfl
-  dsimp only
-  simp only [R.nsmul_add_arg, hk_coe]
-  have e1 : r.1 * (k.1 * m₂.1) = k.1 * (r.1 * m₂.1) := by ring
-  have e2 : r.1 * (k.1 * m₁.1) = k.1 * (r.1 * m₁.1) := by ring
-  rw [e1, e2]
-  have hkDiff := R.nsmul_le_nsmul hDiff k.1
-  simp only [R.left_distrib, R.mul_nsmul, R.nsmul_add_arg, ← R.nsmul_mul] at hkDiff
-  rw [R.add_four (R.nsmul _ (R.mul c a₁)),
-      R.add_comm (R.add (R.nsmul _ (R.mul c a₁)) (R.nsmul _ (R.mul c b₂))),
-      R.add_four (R.nsmul _ (R.mul c b₁)),
-      R.add_comm (R.add (R.nsmul _ (R.mul c b₁)) (R.nsmul _ (R.mul c a₂)))]
-  exact hkDiff
-
-theorem locRawLe_mul {α : Type u} (R : ResourceOrder α) {x₁ x₂ y₁ y₂ : LocRaw α}
-    (hx : locRawEquiv R x₁ x₂) (hy : locRawEquiv R y₁ y₂) :
-    locRawEquiv R
-      (R.add (R.mul x₁.1 y₁.1) (R.mul x₁.2.1 y₁.2.1),
-       R.add (R.mul x₁.1 y₁.2.1) (R.mul x₁.2.1 y₁.1),
-       x₁.2.2 * y₁.2.2)
-      (R.add (R.mul x₂.1 y₂.1) (R.mul x₂.2.1 y₂.2.1),
-       R.add (R.mul x₂.1 y₂.2.1) (R.mul x₂.2.1 y₂.1),
-       x₂.2.2 * y₂.2.2) := by
-  have step1 : ∀ (p q r : LocRaw α), locRawEquiv R q r →
-      locRawLe R
-        (R.add (R.mul p.1 q.1) (R.mul p.2.1 q.2.1),
-         R.add (R.mul p.1 q.2.1) (R.mul p.2.1 q.1),
-         p.2.2 * q.2.2)
-        (R.add (R.mul p.1 r.1) (R.mul p.2.1 r.2.1),
-         R.add (R.mul p.1 r.2.1) (R.mul p.2.1 r.1),
-         p.2.2 * r.2.2) := by
-    intro p q r hqr
-    have hA := locRawLe_mul_left R (k := p.2.2) q r (R.zero_le p.1) hqr.1
-    have hB := locRawLe_mul_left R (k := p.2.2) r q (R.zero_le p.2.1) hqr.2
-    simp only [R.zero_mul, R.add_zero] at hA hB
-    obtain ⟨r₁, hr₁⟩ := hA
-    obtain ⟨r₂, hr₂⟩ := hB
-    refine ⟨r₁ * r₂, ?_⟩
-    have s1 := R.nsmul_le_nsmul hr₁ r₂.1
-    have s2 := R.nsmul_le_nsmul hr₂ r₁.1
-    have hk_coe : ∀ u v : ℕ+, (u * v).1 = u.1 * v.1 := fun _ _ => rfl
-    simp only [R.nsmul_add_arg, ← R.nsmul_mul, hk_coe] at s1 s2 ⊢
-    have hsum := R.add_le_add s1 s2
-    have f1 : r₂.1 * (r₁.1 * (p.2.2.1 * r.2.2.1)) = r₁.1 * r₂.1 * (p.2.2.1 * r.2.2.1) := by ring
-    have f2 : r₂.1 * (r₁.1 * (p.2.2.1 * q.2.2.1)) = r₁.1 * r₂.1 * (p.2.2.1 * q.2.2.1) := by ring
-    have f3 : r₁.1 * (r₂.1 * (p.2.2.1 * q.2.2.1)) = r₁.1 * r₂.1 * (p.2.2.1 * q.2.2.1) := by ring
-    have f4 : r₁.1 * (r₂.1 * (p.2.2.1 * r.2.2.1)) = r₁.1 * r₂.1 * (p.2.2.1 * r.2.2.1) := by ring
-    rw [f1, f2, f3, f4] at hsum
-    rw [R.add_four (R.nsmul _ (R.mul p.1 q.1)),
-        R.add_comm (R.nsmul _ (R.mul p.2.1 q.2.1)) (R.nsmul _ (R.mul p.2.1 r.1)),
-        R.add_four (R.nsmul _ (R.mul p.1 q.2.1)),
-        R.add_comm (R.nsmul _ (R.mul p.2.1 q.1)) (R.nsmul _ (R.mul p.2.1 r.2.1))]
-    exact hsum
-  have hL := step1 x₁ y₁ y₂ hy
-  have hR_aux := step1 y₂ x₁ x₂ hx
-  have hR : locRawLe R
-      (R.add (R.mul x₁.1 y₂.1) (R.mul x₁.2.1 y₂.2.1),
-       R.add (R.mul x₁.1 y₂.2.1) (R.mul x₁.2.1 y₂.1),
-       x₁.2.2 * y₂.2.2)
-      (R.add (R.mul x₂.1 y₂.1) (R.mul x₂.2.1 y₂.2.1),
-       R.add (R.mul x₂.1 y₂.2.1) (R.mul x₂.2.1 y₂.1),
-       x₂.2.2 * y₂.2.2) := by
-    simpa [R.mul_comm, R.add_comm, mul_comm] using hR_aux
-  have hL2 := step1 x₂ y₂ y₁ ⟨hy.2, hy.1⟩
-  have hR2_aux := step1 y₁ x₂ x₁ ⟨hx.2, hx.1⟩
-  have hR2 : locRawLe R
-      (R.add (R.mul x₂.1 y₁.1) (R.mul x₂.2.1 y₁.2.1),
-       R.add (R.mul x₂.1 y₁.2.1) (R.mul x₂.2.1 y₁.1),
-       x₂.2.2 * y₁.2.2)
-      (R.add (R.mul x₁.1 y₁.1) (R.mul x₁.2.1 y₁.2.1),
-       R.add (R.mul x₁.1 y₁.2.1) (R.mul x₁.2.1 y₁.1),
-       x₁.2.2 * y₁.2.2) := by
-    simpa [R.mul_comm, R.add_comm, mul_comm] using hR2_aux
-  exact ⟨locRawLe_trans R hL hR, locRawLe_trans R hL2 hR2⟩
+noncomputable def locSmul {α : Type u} (R : CancellativeResourceOrder α) (q : ℚ) (x : LocFrac R) :
+    LocFrac R :=
+  ratHom R q * x
 
 /-- Multiplication on `LocFrac R`. -/
-def locMul {α : Type u} (R : ResourceOrder α) : LocFrac R → LocFrac R → LocFrac R :=
-  Quotient.lift₂
-    (fun x y => Quotient.mk (locSetoid R)
-      (R.add (R.mul x.1 y.1) (R.mul x.2.1 y.2.1),
-       R.add (R.mul x.1 y.2.1) (R.mul x.2.1 y.1),
-       x.2.2 * y.2.2))
-    (fun _ _ _ _ hx hy => Quotient.sound (locRawLe_mul R hx hy))
+noncomputable def locMul {α : Type u} (R : CancellativeResourceOrder α) (x y : LocFrac R) :
+    LocFrac R :=
+  x * y
+
+/-- Positive cone `locCone R` in `LocFrac R`. -/
+def locCone {α : Type u} (R : CancellativeResourceOrder α) : Set (LocFrac R) :=
+  { x | ∃ (a : LocDiff R) (d : ℕ+), x = mkFrac R a d ∧ diffLe R 0 a }
 
 /-- Order relation on `LocFrac R`. -/
-def locLe {α : Type u} (R : ResourceOrder α) : LocFrac R → LocFrac R → Prop :=
-  Quotient.lift₂ (locRawLe R)
-    (fun _ _ _ _ hx hy => propext
-      ⟨fun h => locRawLe_trans R hx.2 (locRawLe_trans R h hy.1),
-       fun h => locRawLe_trans R hx.1 (locRawLe_trans R h hy.2)⟩)
+def locLe {α : Type u} (R : CancellativeResourceOrder α) (x y : LocFrac R) : Prop :=
+  locSub R y x ∈ locCone R
 
-/-- Positive cone `locCone R := { x | 0 ≤ x }` in `LocFrac R`. -/
-def locCone {α : Type u} (R : ResourceOrder α) : Set (LocFrac R) :=
-  { x | locLe R (locZero R) x }
+theorem locAdd_comm {α : Type u} (R : CancellativeResourceOrder α) (x y : LocFrac R) :
+    locAdd R x y = locAdd R y x :=
+  add_comm x y
 
-theorem locAdd_comm {α : Type u} (R : ResourceOrder α) (x y : LocFrac R) :
-    locAdd R x y = locAdd R y x := by
-  induction x using Quotient.ind with
-  | _ x =>
-    induction y using Quotient.ind with
-    | _ y =>
-      apply Quotient.sound
-      dsimp only
-      simp only [R.add_comm, mul_comm]
-      exact ⟨locRawLe_refl R _, locRawLe_refl R _⟩
+theorem locAdd_assoc {α : Type u} (R : CancellativeResourceOrder α) (x y z : LocFrac R) :
+    locAdd R (locAdd R x y) z = locAdd R x (locAdd R y z) :=
+  add_assoc x y z
 
-theorem locAdd_assoc {α : Type u} (R : ResourceOrder α) (x y z : LocFrac R) :
-    locAdd R (locAdd R x y) z = locAdd R x (locAdd R y z) := by
-  induction x using Quotient.ind with
-  | _ x =>
-    induction y using Quotient.ind with
-    | _ y =>
-      induction z using Quotient.ind with
-      | _ z =>
-        apply Quotient.sound
-        have hk_coe : ∀ u v : ℕ+, (u * v).1 = u.1 * v.1 := fun _ _ => rfl
-        dsimp only
-        simp only [hk_coe, mul_assoc]
-        have heq1 :
-            R.add (R.add (R.nsmul (z.2.2.1 * y.2.2.1) x.1) (R.nsmul (z.2.2.1 * x.2.2.1) y.1))
-                  (R.nsmul (x.2.2.1 * y.2.2.1) z.1) =
-            R.add (R.nsmul (y.2.2.1 * z.2.2.1) x.1)
-                  (R.nsmul x.2.2.1 (R.add (R.nsmul z.2.2.1 y.1) (R.nsmul y.2.2.1 z.1))) := by
-          simp only [R.nsmul_add_arg, ← R.nsmul_mul]
-          have c1 : z.2.2.1 * y.2.2.1 = y.2.2.1 * z.2.2.1 := by ring
-          have c2 : z.2.2.1 * x.2.2.1 = x.2.2.1 * z.2.2.1 := by ring
-          rw [c1, c2, R.add_assoc]
-        have heq2 :
-            R.add (R.add (R.nsmul (z.2.2.1 * y.2.2.1) x.2.1) (R.nsmul (z.2.2.1 * x.2.2.1) y.2.1))
-                  (R.nsmul (x.2.2.1 * y.2.2.1) z.2.1) =
-            R.add (R.nsmul (y.2.2.1 * z.2.2.1) x.2.1)
-                  (R.nsmul x.2.2.1 (R.add (R.nsmul z.2.2.1 y.2.1) (R.nsmul y.2.2.1 z.2.1))) := by
-          simp only [R.nsmul_add_arg, ← R.nsmul_mul]
-          have c1 : z.2.2.1 * y.2.2.1 = y.2.2.1 * z.2.2.1 := by ring
-          have c2 : z.2.2.1 * x.2.2.1 = x.2.2.1 * z.2.2.1 := by ring
-          rw [c1, c2, R.add_assoc]
-        simp only [R.nsmul_add_arg, ← R.nsmul_mul] at heq1 heq2
-        have hLHS1 :
-            R.add (R.nsmul x.2.2.1 (R.add (R.nsmul z.2.2.1 y.1) (R.nsmul y.2.2.1 z.1))) (R.nsmul (y.2.2.1 * z.2.2.1) x.1) =
-            R.add (R.nsmul (y.2.2.1 * z.2.2.1) x.1) (R.nsmul x.2.2.1 (R.add (R.nsmul z.2.2.1 y.1) (R.nsmul y.2.2.1 z.1))) :=
-          R.add_comm _ _
-        clear hLHS1
-        have heq1' :
-            R.add (R.add (R.nsmul (z.2.2.1 * y.2.2.1) x.1) (R.nsmul (z.2.2.1 * x.2.2.1) y.1))
-                  (R.nsmul (x.2.2.1 * y.2.2.1) z.1) =
-            R.add (R.nsmul (y.2.2.1 * z.2.2.1) x.1)
-                  (R.nsmul x.2.2.1 (R.add (R.nsmul z.2.2.1 y.1) (R.nsmul y.2.2.1 z.1))) := by
-          simp only [R.nsmul_add_arg, ← R.nsmul_mul]
-          have c1 : z.2.2.1 * y.2.2.1 = y.2.2.1 * z.2.2.1 := by ring
-          have c2 : z.2.2.1 * x.2.2.1 = x.2.2.1 * z.2.2.1 := by ring
-          rw [c1, c2, R.add_assoc]
-        have heq2' :
-            R.add (R.add (R.nsmul (z.2.2.1 * y.2.2.1) x.2.1) (R.nsmul (z.2.2.1 * x.2.2.1) y.2.1))
-                  (R.nsmul (x.2.2.1 * y.2.2.1) z.2.1) =
-            R.add (R.nsmul (y.2.2.1 * z.2.2.1) x.2.1)
-                  (R.nsmul x.2.2.1 (R.add (R.nsmul z.2.2.1 y.2.1) (R.nsmul y.2.2.1 z.2.1))) := by
-          simp only [R.nsmul_add_arg, ← R.nsmul_mul]
-          have c1 : z.2.2.1 * y.2.2.1 = y.2.2.1 * z.2.2.1 := by ring
-          have c2 : z.2.2.1 * x.2.2.1 = x.2.2.1 * z.2.2.1 := by ring
-          rw [c1, c2, R.add_assoc]
-        have hSimp1 :
-            R.add (R.nsmul (z.2.2.1 * y.2.2.1) x.1) (R.nsmul (z.2.2.1 * x.2.2.1) y.1) =
-              R.nsmul z.2.2.1 (R.add (R.nsmul y.2.2.1 x.1) (R.nsmul x.2.2.1 y.1)) := by
-          simp only [R.nsmul_add_arg, ← R.nsmul_mul]
-        have hSimp2 :
-            R.add (R.nsmul (z.2.2.1 * y.2.2.1) x.2.1) (R.nsmul (z.2.2.1 * x.2.2.1) y.2.1) =
-              R.nsmul z.2.2.1 (R.add (R.nsmul y.2.2.1 x.2.1) (R.nsmul x.2.2.1 y.2.1)) := by
-          simp only [R.nsmul_add_arg, ← R.nsmul_mul]
-        rw [← hSimp1, ← hSimp2, heq1', heq2']
+theorem locZero_add {α : Type u} (R : CancellativeResourceOrder α) (x : LocFrac R) :
+    locAdd R (locZero R) x = x :=
+  zero_add x
 
-theorem locZero_add {α : Type u} (R : ResourceOrder α) (x : LocFrac R) :
-    locAdd R (locZero R) x = x := by
-  induction x using Quotient.ind with
-  | _ x =>
-    apply Quotient.sound
-    dsimp only
-    simp [ResourceOrder.nsmul, R.zero_add, R.nsmul_zero]
+theorem locAdd_zero {α : Type u} (R : CancellativeResourceOrder α) (x : LocFrac R) :
+    locAdd R x (locZero R) = x :=
+  add_zero x
 
-theorem locAdd_zero {α : Type u} (R : ResourceOrder α) (x : LocFrac R) :
-    locAdd R x (locZero R) = x := by
-  rw [locAdd_comm, locZero_add]
+theorem locAdd_neg {α : Type u} (R : CancellativeResourceOrder α) (x : LocFrac R) :
+    locAdd R x (locNeg R x) = locZero R :=
+  add_neg_cancel x
 
-theorem locAdd_neg {α : Type u} (R : ResourceOrder α) (x : LocFrac R) :
-    locAdd R x (locNeg R x) = locZero R := by
-  induction x using Quotient.ind with
-  | _ x =>
-    apply Quotient.sound
-    dsimp only
-    constructor <;> refine ⟨1, ?_⟩
-    · dsimp only
-      simp only [ResourceOrder.nsmul, R.zero_add]
-      rw [R.add_comm (R.nsmul x.2.2.1 x.2.1)]
-      exact R.le_refl _
-    · dsimp only
-      simp only [ResourceOrder.nsmul, R.zero_add]
-      rw [R.add_comm (R.nsmul x.2.2.1 x.2.1)]
-      exact R.le_refl _
+theorem locNeg_add {α : Type u} (R : CancellativeResourceOrder α) (x : LocFrac R) :
+    locAdd R (locNeg R x) x = locZero R :=
+  neg_add_cancel x
 
-theorem locNeg_add {α : Type u} (R : ResourceOrder α) (x : LocFrac R) :
-    locAdd R (locNeg R x) x = locZero R := by
-  rw [locAdd_comm, locAdd_neg]
-
-theorem locSub_self {α : Type u} (R : ResourceOrder α) (x : LocFrac R) :
+theorem locSub_self {α : Type u} (R : CancellativeResourceOrder α) (x : LocFrac R) :
     locSub R x x = locZero R :=
   locAdd_neg R x
 
-theorem locNeg_neg {α : Type u} (R : ResourceOrder α) (x : LocFrac R) :
-    locNeg R (locNeg R x) = x := by
-  induction x using Quotient.ind with
-  | _ x =>
-    apply Quotient.sound
-    exact ⟨locRawLe_refl R _, locRawLe_refl R _⟩
+theorem locNeg_neg {α : Type u} (R : CancellativeResourceOrder α) (x : LocFrac R) :
+    locNeg R (locNeg R x) = x :=
+  neg_neg x
 
-theorem locNeg_add_distrib {α : Type u} (R : ResourceOrder α) (x y : LocFrac R) :
-    locNeg R (locAdd R x y) = locAdd R (locNeg R x) (locNeg R y) := by
-  induction x using Quotient.ind with
-  | _ x =>
-    induction y using Quotient.ind with
-    | _ y =>
-      apply Quotient.sound
-      exact ⟨locRawLe_refl R _, locRawLe_refl R _⟩
+theorem locNeg_add_distrib {α : Type u} (R : CancellativeResourceOrder α) (x y : LocFrac R) :
+    locNeg R (locAdd R x y) = locAdd R (locNeg R x) (locNeg R y) :=
+  neg_add x y
 
-theorem locOf_add {α : Type u} (R : ResourceOrder α) (a b : α) :
+theorem locOf_add {α : Type u} (R : CancellativeResourceOrder α) (a b : α) :
     locOf R (R.add a b) = locAdd R (locOf R a) (locOf R b) := by
-  apply Quotient.sound
-  dsimp only
-  simp [ResourceOrder.nsmul, R.zero_add]
+  unfold locOf locAdd
+  rw [mkFrac_add, one_mul (1 : ℕ+), PNat.one_coe, one_nsmul, one_nsmul]
+  change mkFrac R (locDiffOf R (⟨a⟩ + ⟨b⟩)) 1 = mkFrac R (locDiffOf R ⟨a⟩ + locDiffOf R ⟨b⟩) 1
+  rw [map_add]
 
-theorem locOf_mul {α : Type u} (R : ResourceOrder α) (a b : α) :
+theorem locOf_mul {α : Type u} (R : CancellativeResourceOrder α) (a b : α) :
     locOf R (R.mul a b) = locMul R (locOf R a) (locOf R b) := by
-  apply Quotient.sound
-  dsimp only
-  simp [R.mul_zero, R.zero_mul, R.add_zero]
+  unfold locOf locMul
+  rw [mkFrac_mul, one_mul (1 : ℕ+)]
+  change mkFrac R (locDiffOf R (⟨a⟩ * ⟨b⟩)) 1 = mkFrac R (locDiffOf R ⟨a⟩ * locDiffOf R ⟨b⟩) 1
+  rw [map_mul]
 
-theorem locMul_comm {α : Type u} (R : ResourceOrder α) (x y : LocFrac R) :
-    locMul R x y = locMul R y x := by
-  induction x using Quotient.ind with
-  | _ x =>
-    induction y using Quotient.ind with
-    | _ y =>
-      apply Quotient.sound
-      dsimp only
-      simp only [R.mul_comm, R.add_comm, mul_comm]
-      exact ⟨locRawLe_refl R _, locRawLe_refl R _⟩
+/-- The embedding `locOf` sends the resource zero to `locZero`. -/
+theorem locOf_zero {α : Type u} (R : CancellativeResourceOrder α) :
+    locOf R R.zero = locZero R := by
+  unfold locOf locZero
+  rw [show locDiffOf R ⟨R.zero⟩ = 0 from map_zero (locDiffOf R)]
+  show (Localization.mk (0 : LocDiff R) (pnDen R 1) : Localization (posNatSubmonoid R)) = 0
+  exact Localization.mk_zero _
 
-theorem locMul_one {α : Type u} (R : ResourceOrder α) (x : LocFrac R) :
-    locMul R x (locOne R) = x := by
-  induction x using Quotient.ind with
-  | _ x =>
-    apply Quotient.sound
-    dsimp only
-    simp [R.mul_one, R.mul_zero, R.add_zero, R.zero_add]
+/-- The embedding `locOf` sends the resource unit to `locOne`. -/
+theorem locOf_one {α : Type u} (R : CancellativeResourceOrder α) :
+    locOf R R.one = locOne R := by
+  unfold locOf locOne
+  rw [show locDiffOf R ⟨R.one⟩ = 1 from map_one (locDiffOf R)]
+  show (Localization.mk (1 : LocDiff R) (pnDen R 1) : Localization (posNatSubmonoid R)) = 1
+  rw [pnDen_one]
+  exact Localization.mk_one
 
-theorem locOne_mul {α : Type u} (R : ResourceOrder α) (x : LocFrac R) :
-    locMul R (locOne R) x = x := by
-  rw [locMul_comm, locMul_one]
+theorem locMul_comm {α : Type u} (R : CancellativeResourceOrder α) (x y : LocFrac R) :
+    locMul R x y = locMul R y x :=
+  mul_comm x y
 
-theorem locMul_add {α : Type u} (R : ResourceOrder α) (x y z : LocFrac R) :
-    locMul R x (locAdd R y z) = locAdd R (locMul R x y) (locMul R x z) := by
-  induction x using Quotient.ind with
-  | _ x =>
-    induction y using Quotient.ind with
-    | _ y =>
-      induction z using Quotient.ind with
-      | _ z =>
-        apply Quotient.sound
-        have hk_coe : ∀ u v : ℕ+, (u * v).1 = u.1 * v.1 := fun _ _ => rfl
-        have hOneP : (1 : ℕ+).1 = 1 := rfl
-        constructor <;> refine ⟨1, ?_⟩ <;> dsimp only <;>
-          simp only [R.left_distrib, R.mul_nsmul, R.nsmul_add_arg, ← R.nsmul_mul, hk_coe, hOneP, one_mul]
-        · have hC1 : (x.2.2.1 * y.2.2.1 * (x.2.2.1 * z.2.2.1)) * z.2.2.1 =
-              (x.2.2.1 * (y.2.2.1 * z.2.2.1)) * (x.2.2.1 * z.2.2.1) := by ring
-          have hC2 : (x.2.2.1 * y.2.2.1 * (x.2.2.1 * z.2.2.1)) * y.2.2.1 =
-              (x.2.2.1 * (y.2.2.1 * z.2.2.1)) * (x.2.2.1 * y.2.2.1) := by ring
-          rw [hC1, hC2]
-          exact R.le_of_eq (by
-            conv_lhs => rw [R.add_comm]
-            congr 1
-            · exact R.add_four _ _ _ _
-            · exact R.add_four _ _ _ _)
-        · have hC1 : (x.2.2.1 * y.2.2.1 * (x.2.2.1 * z.2.2.1)) * z.2.2.1 =
-              (x.2.2.1 * (y.2.2.1 * z.2.2.1)) * (x.2.2.1 * z.2.2.1) := by ring
-          have hC2 : (x.2.2.1 * y.2.2.1 * (x.2.2.1 * z.2.2.1)) * y.2.2.1 =
-              (x.2.2.1 * (y.2.2.1 * z.2.2.1)) * (x.2.2.1 * y.2.2.1) := by ring
-          rw [hC1, hC2]
-          exact R.le_of_eq (by
-            conv_lhs => rw [R.add_comm]
-            congr 1
-            · exact R.add_four _ _ _ _
-            · exact (R.add_four _ _ _ _).symm)
+theorem locMul_one {α : Type u} (R : CancellativeResourceOrder α) (x : LocFrac R) :
+    locMul R x (locOne R) = x :=
+  mul_one x
 
-theorem locSmul_nat_div {α : Type u} (R : ResourceOrder α) (n : ℕ) (d : ℕ+) (x : LocRaw α) :
-    locSmul R ((n : ℚ) / (d.1 : ℚ)) (Quotient.mk (locSetoid R) x) =
-      Quotient.mk (locSetoid R) (R.nsmul n x.1, R.nsmul n x.2.1, d * x.2.2) := by
-  let q : ℚ := (n : ℚ) / (d.1 : ℚ)
-  have hq_nonneg : 0 ≤ q := div_nonneg (Nat.cast_nonneg n) (Nat.cast_nonneg d.1)
-  have hq_num : 0 ≤ q.num := Rat.num_nonneg.mpr hq_nonneg
-  have hEqZ : q.num * (d.1 : ℤ) = (n : ℤ) * (q.den : ℤ) := by
-    have hd0 : (d.1 : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr d.pos.ne'
-    have hq_den0 : (q.den : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr q.den_ne_zero
-    have hq_eq : (q.num : ℚ) * (d.1 : ℚ) = (n : ℚ) * (q.den : ℚ) := by
-      have h1 : q * (q.den : ℚ) = (q.num : ℚ) := by
-        calc q * (q.den : ℚ) = ((q.num : ℚ) / (q.den : ℚ)) * (q.den : ℚ) := by rw [Rat.num_div_den q]
-          _ = (q.num : ℚ) := by field_simp [hq_den0]
-      calc (q.num : ℚ) * (d.1 : ℚ)
-          = (q * (q.den : ℚ)) * (d.1 : ℚ) := by rw [h1]
-        _ = (q * (d.1 : ℚ)) * (q.den : ℚ) := by ring
-        _ = (n : ℚ) * (q.den : ℚ) := by simp [q, hd0]
-    exact_mod_cast hq_eq
-  have hEqN : q.num.natAbs * d.1 = n * q.den := by
-    have hNatAbs : (q.num.natAbs : ℤ) = q.num := Int.natAbs_of_nonneg hq_num
-    exact_mod_cast (by rw [hNatAbs]; exact hEqZ : (q.num.natAbs : ℤ) * (d.1 : ℤ) = (n : ℤ) * (q.den : ℤ))
-  dsimp only [locSmul]
-  change (if 0 ≤ q.num then
-      Quotient.mk (locSetoid R) (R.nsmul q.num.natAbs x.1, R.nsmul q.num.natAbs x.2.1, ⟨q.den, q.den_pos⟩ * x.2.2)
-    else
-      Quotient.mk (locSetoid R) (R.nsmul q.num.natAbs x.2.1, R.nsmul q.num.natAbs x.1, ⟨q.den, q.den_pos⟩ * x.2.2)) = _
-  rw [if_pos hq_num]
-  apply Quotient.sound
-  have hk_coe : ∀ u v : ℕ+, (u * v).1 = u.1 * v.1 := fun _ _ => rfl
-  constructor <;> refine ⟨1, ?_⟩ <;> dsimp only <;>
-    simp only [← R.nsmul_mul, hk_coe]
-  · have e1 : (1 : ℕ+).1 * (d.1 * x.2.2.1) * q.num.natAbs =
-        (1 : ℕ+).1 * (q.den * x.2.2.1) * n := by
-      calc (1 : ℕ+).1 * (d.1 * x.2.2.1) * q.num.natAbs
-          = (1 : ℕ+).1 * ((q.num.natAbs * d.1) * x.2.2.1) := by ring
-        _ = (1 : ℕ+).1 * ((n * q.den) * x.2.2.1) := by rw [hEqN]
-        _ = (1 : ℕ+).1 * (q.den * x.2.2.1) * n := by ring
-    rw [e1, R.add_comm (R.nsmul _ x.2.1)]
-    exact R.le_refl _
-  · have e1 : (1 : ℕ+).1 * (q.den * x.2.2.1) * n =
-        (1 : ℕ+).1 * (d.1 * x.2.2.1) * q.num.natAbs := by
-      calc (1 : ℕ+).1 * (q.den * x.2.2.1) * n
-          = (1 : ℕ+).1 * ((n * q.den) * x.2.2.1) := by ring
-        _ = (1 : ℕ+).1 * ((q.num.natAbs * d.1) * x.2.2.1) := by rw [← hEqN]
-        _ = (1 : ℕ+).1 * (d.1 * x.2.2.1) * q.num.natAbs := by ring
-    rw [e1, R.add_comm (R.nsmul _ x.2.1)]
-    exact R.le_refl _
+theorem locOne_mul {α : Type u} (R : CancellativeResourceOrder α) (x : LocFrac R) :
+    locMul R (locOne R) x = x :=
+  one_mul x
 
-theorem locSmul_zero {α : Type u} (R : ResourceOrder α) (x : LocFrac R) :
+theorem locMul_add {α : Type u} (R : CancellativeResourceOrder α) (x y z : LocFrac R) :
+    locMul R x (locAdd R y z) = locAdd R (locMul R x y) (locMul R x z) :=
+  mul_add x y z
+
+theorem locSmul_zero {α : Type u} (R : CancellativeResourceOrder α) (x : LocFrac R) :
     locSmul R 0 x = locZero R := by
-  induction x using Quotient.ind with
-  | _ x =>
-    have h1P : ((1 : ℕ+).1 : ℚ) = 1 := rfl
-    have h0 : (0 : ℚ) = ((0 : ℕ) : ℚ) / (((1 : ℕ+).1) : ℚ) := by rw [h1P]; norm_num
-    rw [h0, locSmul_nat_div R 0 1 x]
-    apply Quotient.sound
-    constructor <;> refine ⟨1, ?_⟩ <;> simp [ResourceOrder.nsmul, R.zero_add, R.add_zero] <;>
-      exact R.le_refl _
+  simp [locSmul, locZero]
 
-theorem locSmul_right_zero {α : Type u} (R : ResourceOrder α) (q : ℚ) :
+theorem locSmul_right_zero {α : Type u} (R : CancellativeResourceOrder α) (q : ℚ) :
     locSmul R q (locZero R) = locZero R := by
-  unfold locZero locOf
-  dsimp only [locSmul]
-  split_ifs <;> apply Quotient.sound <;> constructor <;> refine ⟨1, ?_⟩ <;>
-    simp [R.nsmul_zero, R.zero_add] <;> exact R.le_refl _
+  simp [locSmul, locZero]
 
-theorem locSmul_one {α : Type u} (R : ResourceOrder α) (x : LocFrac R) :
+theorem locSmul_one {α : Type u} (R : CancellativeResourceOrder α) (x : LocFrac R) :
     locSmul R 1 x = x := by
-  induction x using Quotient.ind with
-  | _ x =>
-    have h1P : ((1 : ℕ+).1 : ℚ) = 1 := rfl
-    have h1 : (1 : ℚ) = ((1 : ℕ) : ℚ) / (((1 : ℕ+).1) : ℚ) := by rw [h1P]; norm_num
-    rw [h1, locSmul_nat_div R 1 1 x]
-    apply Quotient.sound
-    simp [ResourceOrder.nsmul, R.zero_add]
+  simp [locSmul]
 
-theorem locSmul_neg {α : Type u} (R : ResourceOrder α) (q : ℚ) (x : LocFrac R) :
+theorem locSmul_neg {α : Type u} (R : CancellativeResourceOrder α) (q : ℚ) (x : LocFrac R) :
     locSmul R (-q) x = locNeg R (locSmul R q x) := by
-  induction x using Quotient.ind with
-  | _ x =>
-    rw [locSmul, locSmul, Quotient.lift_mk, Quotient.lift_mk]
-    have hNegNum : (-q).num = -q.num := Rat.neg_num q
-    have hNegDen : (-q).den = q.den := Rat.neg_den q
-    rcases lt_trichotomy q.num 0 with hlt | heq | hgt
-    · have h1 : ¬ (0 ≤ q.num) := not_le.mpr hlt
-      have h2 : 0 ≤ (-q).num := by rw [hNegNum]; omega
-      dsimp only
-      rw [if_neg h1, if_pos h2, locNeg, Quotient.lift_mk]
-      apply Quotient.sound
-      dsimp only
-      simp only [hNegNum, hNegDen, Int.natAbs_neg]
-      exact ⟨locRawLe_refl R _, locRawLe_refl R _⟩
-    · have hq0 : q = 0 := Rat.num_eq_zero.mp heq
-      subst hq0
-      dsimp only
-      rw [if_pos (by simp), if_pos (by simp), locNeg, Quotient.lift_mk]
-      apply Quotient.sound
-      constructor <;> refine ⟨1, ?_⟩ <;>
-        simp [ResourceOrder.nsmul] <;> exact R.le_refl _
-    · have h1 : 0 ≤ q.num := le_of_lt hgt
-      have h2 : ¬ (0 ≤ (-q).num) := by rw [hNegNum]; omega
-      dsimp only
-      rw [if_pos h1, if_neg h2, locNeg, Quotient.lift_mk]
-      apply Quotient.sound
-      dsimp only
-      simp only [hNegNum, hNegDen, Int.natAbs_neg]
-      exact ⟨locRawLe_refl R _, locRawLe_refl R _⟩
+  simp [locSmul, locNeg]
 
-theorem locSmul_nat_div_add {α : Type u} (R : ResourceOrder α) (a b : ℕ) (d : ℕ+) (x : LocFrac R) :
-    locSmul R (((a + b : ℕ) : ℚ) / (d.1 : ℚ)) x =
-      locAdd R (locSmul R ((a : ℚ) / (d.1 : ℚ)) x) (locSmul R ((b : ℚ) / (d.1 : ℚ)) x) := by
-  induction x using Quotient.ind with
-  | _ x =>
-    rw [locSmul_nat_div, locSmul_nat_div, locSmul_nat_div]
-    apply Quotient.sound
-    have hk_coe : ∀ u v : ℕ+, (u * v).1 = u.1 * v.1 := fun _ _ => rfl
-    have hOneP : (1 : ℕ+).1 = 1 := rfl
-    constructor <;> refine ⟨1, ?_⟩ <;> dsimp only <;>
-      simp only [R.nsmul_add, R.nsmul_add_arg, ← R.nsmul_mul, hk_coe, hOneP, one_mul]
-    · have e1 : d.1 * x.2.2.1 * (d.1 * x.2.2.1) * a =
-          d.1 * x.2.2.1 * (d.1 * x.2.2.1 * a) := by ring
-      have e2 : d.1 * x.2.2.1 * (d.1 * x.2.2.1) * b =
-          d.1 * x.2.2.1 * (d.1 * x.2.2.1 * b) := by ring
-      rw [e1, e2]
-      exact R.le_of_eq (R.add_comm _ _)
-    · have e1 : d.1 * x.2.2.1 * (d.1 * x.2.2.1) * a =
-          d.1 * x.2.2.1 * (d.1 * x.2.2.1 * a) := by ring
-      have e2 : d.1 * x.2.2.1 * (d.1 * x.2.2.1) * b =
-          d.1 * x.2.2.1 * (d.1 * x.2.2.1 * b) := by ring
-      rw [e1, e2]
-      exact R.le_of_eq (R.add_comm _ _)
-
-theorem locSmul_sub_nat_div {α : Type u} (R : ResourceOrder α) (a b : ℕ) (d : ℕ+) (x : LocFrac R) :
-    locSmul R (((a : ℚ) - (b : ℚ)) / (d.1 : ℚ)) x =
-      locSub R (locSmul R ((a : ℚ) / (d.1 : ℚ)) x) (locSmul R ((b : ℚ) / (d.1 : ℚ)) x) := by
-  rcases le_total b a with hba | hab
-  · have hEq : ((a : ℚ) - (b : ℚ)) / (d.1 : ℚ) = (((a - b : ℕ) : ℚ) / (d.1 : ℚ)) := by
-      rw [Nat.cast_sub hba]
-    have hAdd : locSmul R ((a : ℚ) / (d.1 : ℚ)) x =
-        locAdd R (locSmul R (((a - b : ℕ) : ℚ) / (d.1 : ℚ)) x)
-                 (locSmul R ((b : ℚ) / (d.1 : ℚ)) x) := by
-      have ha : a = (a - b) + b := (Nat.sub_add_cancel hba).symm
-      conv_lhs => rw [ha]
-      exact locSmul_nat_div_add R (a - b) b d x
-    rw [hEq]
-    unfold locSub
-    calc
-      locSmul R (((a - b : ℕ) : ℚ) / (d.1 : ℚ)) x
-          = locAdd R (locSmul R (((a - b : ℕ) : ℚ) / (d.1 : ℚ)) x) (locZero R) :=
-            (locAdd_zero R _).symm
-      _ = locAdd R (locSmul R (((a - b : ℕ) : ℚ) / (d.1 : ℚ)) x)
-            (locAdd R (locSmul R ((b : ℚ) / (d.1 : ℚ)) x)
-                      (locNeg R (locSmul R ((b : ℚ) / (d.1 : ℚ)) x))) := by
-            rw [locAdd_neg]
-      _ = locAdd R (locAdd R (locSmul R (((a - b : ℕ) : ℚ) / (d.1 : ℚ)) x)
-                             (locSmul R ((b : ℚ) / (d.1 : ℚ)) x))
-                   (locNeg R (locSmul R ((b : ℚ) / (d.1 : ℚ)) x)) :=
-            (locAdd_assoc R _ _ _).symm
-      _ = locAdd R (locSmul R ((a : ℚ) / (d.1 : ℚ)) x)
-                   (locNeg R (locSmul R ((b : ℚ) / (d.1 : ℚ)) x)) := by
-            rw [← hAdd]
-  · have hEq : ((a : ℚ) - (b : ℚ)) / (d.1 : ℚ) = -(((b - a : ℕ) : ℚ) / (d.1 : ℚ)) := by
-      rw [Nat.cast_sub hab]; ring
-    have hAdd : locSmul R ((b : ℚ) / (d.1 : ℚ)) x =
-        locAdd R (locSmul R (((b - a : ℕ) : ℚ) / (d.1 : ℚ)) x)
-                 (locSmul R ((a : ℚ) / (d.1 : ℚ)) x) := by
-      have hb : b = (b - a) + a := (Nat.sub_add_cancel hab).symm
-      conv_lhs => rw [hb]
-      exact locSmul_nat_div_add R (b - a) a d x
-    rw [hEq, locSmul_neg]
-    unfold locSub
-    calc
-      locNeg R (locSmul R (((b - a : ℕ) : ℚ) / (d.1 : ℚ)) x)
-          = locAdd R (locZero R) (locNeg R (locSmul R (((b - a : ℕ) : ℚ) / (d.1 : ℚ)) x)) :=
-            (locZero_add R _).symm
-      _ = locAdd R (locAdd R (locSmul R ((a : ℚ) / (d.1 : ℚ)) x)
-                             (locNeg R (locSmul R ((a : ℚ) / (d.1 : ℚ)) x)))
-                   (locNeg R (locSmul R (((b - a : ℕ) : ℚ) / (d.1 : ℚ)) x)) := by
-            rw [locAdd_neg]
-      _ = locAdd R (locSmul R ((a : ℚ) / (d.1 : ℚ)) x)
-            (locAdd R (locNeg R (locSmul R ((a : ℚ) / (d.1 : ℚ)) x))
-                      (locNeg R (locSmul R (((b - a : ℕ) : ℚ) / (d.1 : ℚ)) x))) :=
-            locAdd_assoc R _ _ _
-      _ = locAdd R (locSmul R ((a : ℚ) / (d.1 : ℚ)) x)
-            (locNeg R (locAdd R (locSmul R (((b - a : ℕ) : ℚ) / (d.1 : ℚ)) x)
-                                (locSmul R ((a : ℚ) / (d.1 : ℚ)) x))) := by
-            rw [locNeg_add_distrib, locAdd_comm R (locNeg R (locSmul R ((a : ℚ) / (d.1 : ℚ)) x))]
-      _ = locAdd R (locSmul R ((a : ℚ) / (d.1 : ℚ)) x)
-                   (locNeg R (locSmul R ((b : ℚ) / (d.1 : ℚ)) x)) := by
-            rw [← hAdd]
-
-theorem locSmul_add_left {α : Type u} (R : ResourceOrder α) (q₁ q₂ : ℚ) (x : LocFrac R) :
+theorem locSmul_add_left {α : Type u} (R : CancellativeResourceOrder α) (q₁ q₂ : ℚ) (x : LocFrac R) :
     locSmul R (q₁ + q₂) x = locAdd R (locSmul R q₁ x) (locSmul R q₂ x) := by
-  let d₁ : ℕ+ := ⟨q₁.den, q₁.den_pos⟩
-  let d₂ : ℕ+ := ⟨q₂.den, q₂.den_pos⟩
-  let D : ℕ+ := d₁ * d₂
-  let a₁ : ℕ := q₁.num.toNat * d₂.1
-  let b₁ : ℕ := (-q₁.num).toNat * d₂.1
-  let a₂ : ℕ := q₂.num.toNat * d₁.1
-  let b₂ : ℕ := (-q₂.num).toNat * d₁.1
-  have hZ : ∀ z : ℤ, (z.toNat : ℚ) - ((-z).toNat : ℚ) = (z : ℚ) := fun z => by
-    rcases le_or_gt 0 z with hz | hz
-    · have h1 : (z.toNat : ℤ) = z := Int.toNat_of_nonneg hz
-      have h2 : ((-z).toNat : ℤ) = 0 := by rw [Int.toNat_of_nonpos (by omega)]; rfl
-      exact_mod_cast (by omega : (z.toNat : ℤ) - ((-z).toNat : ℤ) = z)
-    · have h1 : (z.toNat : ℤ) = 0 := by rw [Int.toNat_of_nonpos hz.le]; rfl
-      have h2 : ((-z).toNat : ℤ) = -z := Int.toNat_of_nonneg (by omega)
-      exact_mod_cast (by omega : (z.toNat : ℤ) - ((-z).toNat : ℤ) = z)
-  have hD_cast : (D.1 : ℚ) = (d₁.1 : ℚ) * (d₂.1 : ℚ) := by
-    change ((d₁.1 * d₂.1 : ℕ) : ℚ) = (d₁.1 : ℚ) * (d₂.1 : ℚ)
-    push_cast; ring
-  have hq1 : q₁ = ((a₁ : ℚ) - (b₁ : ℚ)) / (D.1 : ℚ) := by
-    have hq : q₁ = (q₁.num : ℚ) / (d₁.1 : ℚ) := (Rat.num_div_den q₁).symm
-    have hd₂ : (d₂.1 : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr d₂.pos.ne'
-    calc q₁ = (q₁.num : ℚ) / (d₁.1 : ℚ) := hq
-      _ = ((q₁.num : ℚ) * (d₂.1 : ℚ)) / ((d₁.1 : ℚ) * (d₂.1 : ℚ)) := by
-          field_simp [hd₂]
-      _ = ((a₁ : ℚ) - (b₁ : ℚ)) / (D.1 : ℚ) := by
-          rw [hD_cast]
-          simp only [a₁, b₁, Nat.cast_mul]
-          rw [← hZ q₁.num]; ring
-  have hq2 : q₂ = ((a₂ : ℚ) - (b₂ : ℚ)) / (D.1 : ℚ) := by
-    have hq : q₂ = (q₂.num : ℚ) / (d₂.1 : ℚ) := (Rat.num_div_den q₂).symm
-    have hd₁ : (d₁.1 : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr d₁.pos.ne'
-    calc q₂ = (q₂.num : ℚ) / (d₂.1 : ℚ) := hq
-      _ = ((q₂.num : ℚ) * (d₁.1 : ℚ)) / ((d₁.1 : ℚ) * (d₂.1 : ℚ)) := by
-          field_simp [hd₁]
-      _ = ((a₂ : ℚ) - (b₂ : ℚ)) / (D.1 : ℚ) := by
-          rw [hD_cast]
-          simp only [a₂, b₂, Nat.cast_mul]
-          rw [← hZ q₂.num]; ring
-  have hq12 : q₁ + q₂ = (((a₁ + a₂ : ℕ) : ℚ) - ((b₁ + b₂ : ℕ) : ℚ)) / (D.1 : ℚ) := by
-    rw [hq1, hq2]; push_cast; ring
-  rw [hq12, hq1, hq2]
-  rw [locSmul_sub_nat_div, locSmul_sub_nat_div, locSmul_sub_nat_div]
-  rw [locSmul_nat_div_add, locSmul_nat_div_add]
-  unfold locSub
-  rw [locNeg_add_distrib, locAdd_assoc, locAdd_assoc]
-  congr 1
-  rw [← locAdd_assoc R (locSmul R ((a₂ : ℚ) / (D.1 : ℚ)) x),
-      locAdd_comm R (locSmul R ((a₂ : ℚ) / (D.1 : ℚ)) x),
-      locAdd_assoc]
+  simp [locSmul, locAdd, add_mul]
 
-theorem locSmul_add_right {α : Type u} (R : ResourceOrder α) (q : ℚ) (x y : LocFrac R) :
+theorem locSmul_add_right {α : Type u} (R : CancellativeResourceOrder α) (q : ℚ) (x y : LocFrac R) :
     locSmul R q (locAdd R x y) = locAdd R (locSmul R q x) (locSmul R q y) := by
-  have hPos : ∀ (a : ℕ) (d : ℕ+) (u v : LocFrac R),
-      locSmul R ((a : ℚ) / (d.1 : ℚ)) (locAdd R u v) =
-        locAdd R (locSmul R ((a : ℚ) / (d.1 : ℚ)) u) (locSmul R ((a : ℚ) / (d.1 : ℚ)) v) := by
-    intro a d u v
-    induction u using Quotient.ind with
-    | _ u =>
-      induction v using Quotient.ind with
-      | _ v =>
-        rw [locSmul_nat_div, locSmul_nat_div]
-        have hLHS : locSmul R ((a : ℚ) / (d.1 : ℚ))
-            (locAdd R (Quotient.mk (locSetoid R) u) (Quotient.mk (locSetoid R) v)) =
-            Quotient.mk (locSetoid R)
-              (R.nsmul a (R.add (R.nsmul v.2.2.1 u.1) (R.nsmul u.2.2.1 v.1)),
-               R.nsmul a (R.add (R.nsmul v.2.2.1 u.2.1) (R.nsmul u.2.2.1 v.2.1)),
-               d * (u.2.2 * v.2.2)) :=
-          locSmul_nat_div R a d _
-        rw [hLHS]
-        apply Quotient.sound
-        have hk_coe : ∀ s t : ℕ+, (s * t).1 = s.1 * t.1 := fun _ _ => rfl
-        have hOneP : (1 : ℕ+).1 = 1 := rfl
-        constructor <;> refine ⟨1, ?_⟩ <;> dsimp only <;>
-          simp only [R.nsmul_add_arg, ← R.nsmul_mul, hk_coe, hOneP, one_mul]
-        · have e1 : d.1 * u.2.2.1 * (d.1 * v.2.2.1) * (a * v.2.2.1) =
-              d.1 * (u.2.2.1 * v.2.2.1) * (d.1 * v.2.2.1 * a) := by ring
-          have e2 : d.1 * u.2.2.1 * (d.1 * v.2.2.1) * (a * u.2.2.1) =
-              d.1 * (u.2.2.1 * v.2.2.1) * (d.1 * u.2.2.1 * a) := by ring
-          rw [e1, e2]
-          exact R.le_of_eq (R.add_comm _ _)
-        · have e1 : d.1 * (u.2.2.1 * v.2.2.1) * (d.1 * v.2.2.1 * a) =
-              d.1 * u.2.2.1 * (d.1 * v.2.2.1) * (a * v.2.2.1) := by ring
-          have e2 : d.1 * (u.2.2.1 * v.2.2.1) * (d.1 * u.2.2.1 * a) =
-              d.1 * u.2.2.1 * (d.1 * v.2.2.1) * (a * u.2.2.1) := by ring
-          rw [e1, e2]
-          exact R.le_of_eq (R.add_comm _ _)
-  let d : ℕ+ := ⟨q.den, q.den_pos⟩
-  rcases le_or_gt 0 q.num with hq | hq
-  · have hEq : q = ((q.num.natAbs : ℚ) / (d.1 : ℚ)) := by
-      have h1 : (q.num.natAbs : ℚ) = (q.num : ℚ) := by
-        simpa using congrArg (Int.cast : ℤ → ℚ) (Int.natAbs_of_nonneg hq)
-      rw [h1]
-      exact (Rat.num_div_den q).symm
-    rw [hEq]
-    exact hPos q.num.natAbs d x y
-  · have hEq : q = -((q.num.natAbs : ℚ) / (d.1 : ℚ)) := by
-      have h1 : (q.num.natAbs : ℚ) = -(q.num : ℚ) := by
-        simpa using congrArg (Int.cast : ℤ → ℚ) (Int.ofNat_natAbs_of_nonpos hq.le)
-      rw [h1]
-      have h2 := (Rat.num_div_den q).symm
-      calc q = (q.num : ℚ) / (d.1 : ℚ) := h2
-        _ = -(-(q.num : ℚ) / (d.1 : ℚ)) := by ring
-    rw [hEq, locSmul_neg, locSmul_neg, locSmul_neg, hPos q.num.natAbs d x y, locNeg_add_distrib]
+  simp [locSmul, locAdd, mul_add]
 
-theorem locSmul_mul {α : Type u} (R : ResourceOrder α) (q₁ q₂ : ℚ) (x : LocFrac R) :
+theorem locSmul_mul {α : Type u} (R : CancellativeResourceOrder α) (q₁ q₂ : ℚ) (x : LocFrac R) :
     locSmul R (q₁ * q₂) x = locSmul R q₁ (locSmul R q₂ x) := by
-  have hPos : ∀ (a₁ a₂ : ℕ) (d₁ d₂ : ℕ+) (u : LocFrac R),
-      locSmul R (((a₁ : ℚ) / (d₁.1 : ℚ)) * ((a₂ : ℚ) / (d₂.1 : ℚ))) u =
-        locSmul R ((a₁ : ℚ) / (d₁.1 : ℚ)) (locSmul R ((a₂ : ℚ) / (d₂.1 : ℚ)) u) := by
-    intro a₁ a₂ d₁ d₂ u
-    induction u using Quotient.ind with
-    | _ u =>
-      have hMul : ((a₁ : ℚ) / (d₁.1 : ℚ)) * ((a₂ : ℚ) / (d₂.1 : ℚ)) =
-          ((a₁ * a₂ : ℕ) : ℚ) / ((d₁ * d₂).1 : ℚ) := by
-        change ((a₁ : ℚ) / (d₁.1 : ℚ)) * ((a₂ : ℚ) / (d₂.1 : ℚ)) =
-          ((a₁ * a₂ : ℕ) : ℚ) / ((d₁.1 * d₂.1 : ℕ) : ℚ)
-        push_cast; ring
-      rw [hMul, locSmul_nat_div, locSmul_nat_div, locSmul_nat_div]
-      apply Quotient.sound
-      simp only [← R.nsmul_mul, mul_assoc]
-      exact ⟨locRawLe_refl R _, locRawLe_refl R _⟩
-  let d₁ : ℕ+ := ⟨q₁.den, q₁.den_pos⟩
-  let d₂ : ℕ+ := ⟨q₂.den, q₂.den_pos⟩
-  have hNegSmul : ∀ (r : ℚ) (u : LocFrac R),
-      locSmul R r (locNeg R u) = locNeg R (locSmul R r u) := by
-    intro r u
-    have h0 : locAdd R (locSmul R r u) (locSmul R r (locNeg R u)) = locZero R := by
-      rw [← locSmul_add_right, locAdd_neg, locSmul_right_zero]
-    calc locSmul R r (locNeg R u)
-        = locAdd R (locZero R) (locSmul R r (locNeg R u)) := (locZero_add R _).symm
-      _ = locAdd R (locAdd R (locNeg R (locSmul R r u)) (locSmul R r u))
-                   (locSmul R r (locNeg R u)) := by rw [locNeg_add]
-      _ = locAdd R (locNeg R (locSmul R r u))
-                   (locAdd R (locSmul R r u) (locSmul R r (locNeg R u))) := locAdd_assoc R _ _ _
-      _ = locAdd R (locNeg R (locSmul R r u)) (locZero R) := by rw [h0]
-      _ = locNeg R (locSmul R r u) := locAdd_zero R _
-  rcases le_or_gt 0 q₁.num with h1 | h1 <;> rcases le_or_gt 0 q₂.num with h2 | h2
-  · have e1 : q₁ = (q₁.num.natAbs : ℚ) / (d₁.1 : ℚ) := by
-      have : (q₁.num.natAbs : ℚ) = (q₁.num : ℚ) := by
-        simpa using congrArg (Int.cast : ℤ → ℚ) (Int.natAbs_of_nonneg h1)
-      rw [this]; exact (Rat.num_div_den q₁).symm
-    have e2 : q₂ = (q₂.num.natAbs : ℚ) / (d₂.1 : ℚ) := by
-      have : (q₂.num.natAbs : ℚ) = (q₂.num : ℚ) := by
-        simpa using congrArg (Int.cast : ℤ → ℚ) (Int.natAbs_of_nonneg h2)
-      rw [this]; exact (Rat.num_div_den q₂).symm
-    rw [e1, e2]; exact hPos q₁.num.natAbs q₂.num.natAbs d₁ d₂ x
-  · have e1 : q₁ = (q₁.num.natAbs : ℚ) / (d₁.1 : ℚ) := by
-      have : (q₁.num.natAbs : ℚ) = (q₁.num : ℚ) := by
-        simpa using congrArg (Int.cast : ℤ → ℚ) (Int.natAbs_of_nonneg h1)
-      rw [this]; exact (Rat.num_div_den q₁).symm
-    have e2 : q₂ = -((q₂.num.natAbs : ℚ) / (d₂.1 : ℚ)) := by
-      have hq : (q₂.num.natAbs : ℚ) = -(q₂.num : ℚ) := by
-        simpa using congrArg (Int.cast : ℤ → ℚ) (Int.ofNat_natAbs_of_nonpos h2.le)
-      rw [hq]
-      have hDen := (Rat.num_div_den q₂).symm
-      calc q₂ = (q₂.num : ℚ) / (d₂.1 : ℚ) := hDen
-        _ = -(-(q₂.num : ℚ) / (d₂.1 : ℚ)) := by ring
-    rw [e1, e2, mul_neg, locSmul_neg, locSmul_neg, hNegSmul, hPos]
-  · have e1 : q₁ = -((q₁.num.natAbs : ℚ) / (d₁.1 : ℚ)) := by
-      have hq : (q₁.num.natAbs : ℚ) = -(q₁.num : ℚ) := by
-        simpa using congrArg (Int.cast : ℤ → ℚ) (Int.ofNat_natAbs_of_nonpos h1.le)
-      rw [hq]
-      have hDen := (Rat.num_div_den q₁).symm
-      calc q₁ = (q₁.num : ℚ) / (d₁.1 : ℚ) := hDen
-        _ = -(-(q₁.num : ℚ) / (d₁.1 : ℚ)) := by ring
-    have e2 : q₂ = (q₂.num.natAbs : ℚ) / (d₂.1 : ℚ) := by
-      have : (q₂.num.natAbs : ℚ) = (q₂.num : ℚ) := by
-        simpa using congrArg (Int.cast : ℤ → ℚ) (Int.natAbs_of_nonneg h2)
-      rw [this]; exact (Rat.num_div_den q₂).symm
-    rw [e1, e2, neg_mul, locSmul_neg, locSmul_neg, hPos]
-  · have e1 : q₁ = -((q₁.num.natAbs : ℚ) / (d₁.1 : ℚ)) := by
-      have hq : (q₁.num.natAbs : ℚ) = -(q₁.num : ℚ) := by
-        simpa using congrArg (Int.cast : ℤ → ℚ) (Int.ofNat_natAbs_of_nonpos h1.le)
-      rw [hq]
-      have hDen := (Rat.num_div_den q₁).symm
-      calc q₁ = (q₁.num : ℚ) / (d₁.1 : ℚ) := hDen
-        _ = -(-(q₁.num : ℚ) / (d₁.1 : ℚ)) := by ring
-    have e2 : q₂ = -((q₂.num.natAbs : ℚ) / (d₂.1 : ℚ)) := by
-      have hq : (q₂.num.natAbs : ℚ) = -(q₂.num : ℚ) := by
-        simpa using congrArg (Int.cast : ℤ → ℚ) (Int.ofNat_natAbs_of_nonpos h2.le)
-      rw [hq]
-      have hDen := (Rat.num_div_den q₂).symm
-      calc q₂ = (q₂.num : ℚ) / (d₂.1 : ℚ) := hDen
-        _ = -(-(q₂.num : ℚ) / (d₂.1 : ℚ)) := by ring
-    rw [e1, e2, neg_mul_neg, locSmul_neg, locSmul_neg, hNegSmul, locNeg_neg, hPos]
+  simp [locSmul, mul_assoc]
 
-theorem locMul_smul_right {α : Type u} (R : ResourceOrder α) (q : ℚ) (x y : LocFrac R) :
+theorem locMul_smul_right {α : Type u} (R : CancellativeResourceOrder α) (q : ℚ) (x y : LocFrac R) :
     locMul R x (locSmul R q y) = locSmul R q (locMul R x y) := by
-  have hPos : ∀ (a : ℕ) (d : ℕ+) (u v : LocFrac R),
-      locMul R u (locSmul R ((a : ℚ) / (d.1 : ℚ)) v) =
-        locSmul R ((a : ℚ) / (d.1 : ℚ)) (locMul R u v) := by
-    intro a d u v
-    induction u using Quotient.ind with
-    | _ u =>
-      induction v using Quotient.ind with
-      | _ v =>
-        rw [locSmul_nat_div]
-        have hRHS := locSmul_nat_div R a d
-          (R.add (R.mul u.1 v.1) (R.mul u.2.1 v.2.1),
-           R.add (R.mul u.1 v.2.1) (R.mul u.2.1 v.1),
-           u.2.2 * v.2.2)
-        change Quotient.mk (locSetoid R) _ = locSmul R ((a : ℚ) / (d.1 : ℚ)) (Quotient.mk (locSetoid R) _)
-        rw [hRHS]
-        apply Quotient.sound
-        simp only [R.mul_nsmul, R.nsmul_add_arg]
-        have hd : u.2.2 * (d * v.2.2) = d * (u.2.2 * v.2.2) :=
-          PNat.eq (by change u.2.2.1 * (d.1 * v.2.2.1) = d.1 * (u.2.2.1 * v.2.2.1); ring)
-        rw [hd]
-  let d : ℕ+ := ⟨q.den, q.den_pos⟩
-  have hMulNeg : ∀ u v : LocFrac R, locMul R u (locNeg R v) = locNeg R (locMul R u v) := by
-    intro u v
-    have h0 : locAdd R (locMul R u v) (locMul R u (locNeg R v)) = locZero R := by
-      rw [← locMul_add, locAdd_neg]
-      induction u using Quotient.ind with
-      | _ u =>
-        apply Quotient.sound
-        constructor <;> refine ⟨1, ?_⟩ <;> simp [R.mul_zero, R.nsmul_zero, R.add_zero] <;>
-          exact R.le_refl R.zero
-    calc locMul R u (locNeg R v)
-        = locAdd R (locZero R) (locMul R u (locNeg R v)) := (locZero_add R _).symm
-      _ = locAdd R (locAdd R (locNeg R (locMul R u v)) (locMul R u v))
-                   (locMul R u (locNeg R v)) := by rw [locNeg_add]
-      _ = locAdd R (locNeg R (locMul R u v))
-                   (locAdd R (locMul R u v) (locMul R u (locNeg R v))) := locAdd_assoc R _ _ _
-      _ = locAdd R (locNeg R (locMul R u v)) (locZero R) := by rw [h0]
-      _ = locNeg R (locMul R u v) := locAdd_zero R _
-  rcases le_or_gt 0 q.num with hq | hq
-  · have hEq : q = (q.num.natAbs : ℚ) / (d.1 : ℚ) := by
-      have h1 : (q.num.natAbs : ℚ) = (q.num : ℚ) := by
-        simpa using congrArg (Int.cast : ℤ → ℚ) (Int.natAbs_of_nonneg hq)
-      rw [h1]; exact (Rat.num_div_den q).symm
-    rw [hEq]; exact hPos q.num.natAbs d x y
-  · have hEq : q = -((q.num.natAbs : ℚ) / (d.1 : ℚ)) := by
-      have h1 : (q.num.natAbs : ℚ) = -(q.num : ℚ) := by
-        simpa using congrArg (Int.cast : ℤ → ℚ) (Int.ofNat_natAbs_of_nonpos hq.le)
-      rw [h1]; have := (Rat.num_div_den q).symm
-      calc q = (q.num : ℚ) / (d.1 : ℚ) := this
-        _ = -(-(q.num : ℚ) / (d.1 : ℚ)) := by ring
-    rw [hEq, locSmul_neg, locSmul_neg, hMulNeg, hPos]
+  simp only [locMul, locSmul]
+  ring
 
-theorem locSmul_ofNat_one {α : Type u} (R : ResourceOrder α) (n : ℕ) :
+theorem locSmul_ofNat_one {α : Type u} (R : CancellativeResourceOrder α) (n : ℕ) :
     locSmul R (n : ℚ) (locOne R) = locOf R (R.ofNat n) := by
-  have h1P : ((1 : ℕ+).1 : ℚ) = 1 := rfl
-  have hEq : (n : ℚ) = ((n : ℚ) / (((1 : ℕ+).1) : ℚ)) := by rw [h1P]; norm_num
-  rw [hEq]
-  unfold locOne locOf
-  rw [locSmul_nat_div R n 1 (R.one, R.zero, 1)]
-  apply Quotient.sound
-  simp [R.nsmul_zero, ResourceOrder.ofNat]
+  unfold locSmul locOne locOf
+  rw [map_natCast, mul_one, natCast_eq_mkFrac]
+  change mkFrac R (n : LocDiff R) 1 = mkFrac R (locDiffOf R (n : Carrier R)) 1
+  rw [map_natCast]
 
-theorem locCone_zero {α : Type u} (R : ResourceOrder α) :
-    locZero R ∈ locCone R :=
-  locRawLe_refl R _
+theorem locOf_nsmul {α : Type u} (R : CancellativeResourceOrder α) (n : ℕ) (a : α) :
+    locOf R (R.nsmul n a) = locSmul R (n : ℚ) (locOf R a) := by
+  unfold locOf locSmul
+  rw [map_natCast]
+  change mkFrac R (locDiffOf R (n • (⟨a⟩ : Carrier R))) 1 =
+    ((n : ℕ) : LocFrac R) * mkFrac R (locDiffOf R ⟨a⟩) 1
+  rw [map_nsmul, nsmul_eq_mul, natCast_eq_mkFrac, mkFrac_mul, mul_one (1 : ℕ+)]
 
-theorem locCone_one {α : Type u} (R : ResourceOrder α) :
+theorem locCone_zero {α : Type u} (R : CancellativeResourceOrder α) :
+    locZero R ∈ locCone R := by
+  refine ⟨0, 1, ?_, diffLe_refl R 0⟩
+  show (0 : Localization (posNatSubmonoid R)) = Localization.mk (0 : LocDiff R) (pnDen R 1)
+  rw [Localization.mk_zero]
+
+theorem locCone_one {α : Type u} (R : CancellativeResourceOrder α) :
     locOne R ∈ locCone R := by
-  refine ⟨1, ?_⟩
-  simp [ResourceOrder.nsmul, R.zero_add]
-  exact R.zero_le R.one
+  refine ⟨1, 1, ?_, ?_⟩
+  · show (1 : Localization (posNatSubmonoid R)) = Localization.mk (1 : LocDiff R) (pnDen R 1)
+    rw [pnDen_one, Localization.mk_one]
+  · show diffLe R 0
+      (AddLocalization.mk (1 : Carrier R) (0 : (⊤ : AddSubmonoid (Carrier R))))
+    rw [diffLe_zero_mk]
+    exact R.zero_le R.one
 
-theorem locCone_add {α : Type u} (R : ResourceOrder α) {x y : LocFrac R}
+theorem locCone_add {α : Type u} (R : CancellativeResourceOrder α) {x y : LocFrac R}
     (hx : x ∈ locCone R) (hy : y ∈ locCone R) :
     locAdd R x y ∈ locCone R := by
-  change locLe R (locZero R) (locAdd R x y)
-  rw [← locZero_add R (locZero R)]
-  induction x using Quotient.ind with
-  | _ x =>
-    induction y using Quotient.ind with
-    | _ y =>
-      exact locRawLe_add R hx hy
+  obtain ⟨a, d₁, rfl, ha⟩ := hx
+  obtain ⟨b, d₂, rfl, hb⟩ := hy
+  refine ⟨(d₂ : ℕ) • a + (d₁ : ℕ) • b, d₁ * d₂, mkFrac_add R a b d₁ d₂, ?_⟩
+  rw [← add_zero (0 : LocDiff R)]
+  exact diffLe_add R (diffLe_zero_nsmul R ha (d₂ : ℕ)) (diffLe_zero_nsmul R hb (d₁ : ℕ))
 
-theorem locCone_smul_nonneg {α : Type u} (R : ResourceOrder α) {q : ℚ} (hq : 0 ≤ q)
+theorem locCone_smul_nonneg {α : Type u} (R : CancellativeResourceOrder α) {q : ℚ} (hq : 0 ≤ q)
     {x : LocFrac R} (hx : x ∈ locCone R) :
     locSmul R q x ∈ locCone R := by
-  let d : ℕ+ := ⟨q.den, q.den_pos⟩
-  have hqnum : 0 ≤ q.num := Rat.num_nonneg.mpr hq
-  have hEq : q = (q.num.natAbs : ℚ) / (d.1 : ℚ) := by
-    have : (q.num.natAbs : ℚ) = (q.num : ℚ) := by
-      simpa using congrArg (Int.cast : ℤ → ℚ) (Int.natAbs_of_nonneg hqnum)
-    rw [this]; exact (Rat.num_div_den q).symm
-  rw [hEq]
-  induction x using Quotient.ind with
-  | _ x =>
-    rw [locSmul_nat_div]
-    obtain ⟨r, hr⟩ := hx
-    refine ⟨r, ?_⟩
-    have hOneP : (1 : ℕ+).1 = 1 := rfl
-    dsimp only at hr ⊢
-    simp only [R.zero_add, R.nsmul_zero, hOneP, Nat.mul_one] at hr ⊢
-    have h1 := R.nsmul_le_nsmul hr q.num.natAbs
-    simp only [← R.nsmul_mul] at h1
-    rw [Nat.mul_comm q.num.natAbs r.1] at h1
-    simpa [R.nsmul_mul] using h1
+  obtain ⟨a, d, rfl, ha⟩ := hx
+  refine ⟨q.num.natAbs • a, ⟨q.den, q.den_pos⟩ * d, ?_, diffLe_zero_nsmul R ha q.num.natAbs⟩
+  unfold locSmul
+  rw [ratHom_nonneg_eq R hq, mkFrac_mul]
+  exact congrArg (fun z => mkFrac R z (⟨q.den, q.den_pos⟩ * d))
+    (nsmul_eq_mul q.num.natAbs a).symm
 
-theorem locCone_mul {α : Type u} (R : ResourceOrder α) {x y : LocFrac R}
+theorem locCone_mul {α : Type u} (R : CancellativeResourceOrder α) {x y : LocFrac R}
     (hx : x ∈ locCone R) (hy : y ∈ locCone R) :
     locMul R x y ∈ locCone R := by
-  induction x using Quotient.ind with
-  | _ x =>
-    induction y using Quotient.ind with
-    | _ y =>
-      obtain ⟨r, hr⟩ := hx
-      obtain ⟨s, hs⟩ := hy
-      have hOneP : (1 : ℕ+).1 = 1 := rfl
-      have hk_coe : ∀ u v : ℕ+, (u * v).1 = u.1 * v.1 := fun _ _ => rfl
-      dsimp only at hr hs
-      simp only [R.zero_add, R.nsmul_zero, hOneP, Nat.mul_one] at hr hs
-      have hDiff := R.mul_diff_le hr hs
-      refine ⟨r * s, ?_⟩
-      dsimp only
-      simp only [R.zero_add, R.nsmul_zero, hk_coe, hOneP, Nat.mul_one]
-      simp only [R.mul_nsmul, R.nsmul_mul_left, ← R.nsmul_mul, R.nsmul_add_arg] at hDiff ⊢
-      have e1 : r.1 * s.1 = s.1 * r.1 := by ring
-      rw [e1]
-      rw [R.add_comm (R.nsmul _ (R.mul x.1 y.2.1)), R.add_comm (R.nsmul _ (R.mul x.1 y.1))]
-      exact hDiff
+  obtain ⟨a, d₁, rfl, ha⟩ := hx
+  obtain ⟨b, d₂, rfl, hb⟩ := hy
+  exact ⟨a * b, d₁ * d₂, mkFrac_mul R a b d₁ d₂, diffLe_mul_nonneg R ha hb⟩
 
-theorem locLe_iff_sub_mem_locCone {α : Type u} (R : ResourceOrder α) (x y : LocFrac R) :
-    locLe R x y ↔ locSub R y x ∈ locCone R := by
-  induction x using Quotient.ind with
-  | _ x =>
-    induction y using Quotient.ind with
-    | _ y =>
-      have hOneP : (1 : ℕ+).1 = 1 := rfl
-      constructor
-      · intro ⟨r, hr⟩
-        refine ⟨r, ?_⟩
-        dsimp only at hr ⊢
-        simp only [R.zero_add, R.nsmul_zero, R.nsmul_add_arg, ← R.nsmul_mul, hOneP, Nat.mul_one]
-        rw [R.add_comm (R.nsmul (r.1 * x.2.2.1) y.2.1),
-            R.add_comm (R.nsmul (r.1 * x.2.2.1) y.1)]
-        exact hr
-      · intro ⟨r, hr⟩
-        refine ⟨r, ?_⟩
-        dsimp only at hr ⊢
-        simp only [R.zero_add, R.nsmul_zero, R.nsmul_add_arg, ← R.nsmul_mul, hOneP, Nat.mul_one] at hr
-        rw [R.add_comm (R.nsmul (r.1 * y.2.2.1) x.1), R.add_comm (R.nsmul (r.1 * y.2.2.1) x.2.1)]
-        exact hr
+theorem locLe_iff_sub_mem_locCone {α : Type u} (R : CancellativeResourceOrder α) (x y : LocFrac R) :
+    locLe R x y ↔ locSub R y x ∈ locCone R :=
+  Iff.rfl
 
-theorem locOf_mono {α : Type u} (R : ResourceOrder α) {a b : α} (h : R.le a b) :
+theorem locOf_mem_locCone {α : Type u} (R : CancellativeResourceOrder α) (a : α) :
+    locOf R a ∈ locCone R := by
+  refine ⟨locDiffOf R ⟨a⟩, 1, rfl, ?_⟩
+  show diffLe R 0 (AddLocalization.mk (⟨a⟩ : Carrier R) (0 : (⊤ : AddSubmonoid (Carrier R))))
+  rw [diffLe_zero_mk]
+  exact R.zero_le a
+
+theorem locOf_mono {α : Type u} (R : CancellativeResourceOrder α) {a b : α} (h : R.le a b) :
     locSub R (locOf R b) (locOf R a) ∈ locCone R := by
-  rw [← locLe_iff_sub_mem_locCone]
-  refine ⟨1, ?_⟩
-  simpa [ResourceOrder.nsmul, R.zero_add, R.add_zero] using h
+  refine ⟨locDiffOf R ⟨b⟩ - locDiffOf R ⟨a⟩, 1, ?_, ?_⟩
+  · unfold locSub locAdd locNeg locOf
+    rw [← sub_eq_add_neg, mkFrac_sub_den_eq, PNat.one_coe, one_nsmul]
+  · rw [sub_eq_add_neg]
+    show diffLe R 0
+      (AddLocalization.mk (⟨b⟩ : Carrier R) (0 : (⊤ : AddSubmonoid (Carrier R))) +
+        -AddLocalization.mk (⟨a⟩ : Carrier R) (0 : (⊤ : AddSubmonoid (Carrier R))))
+    rw [Algebra.GrothendieckAddGroup.neg_mk, AddLocalization.mk_add, diffLe_zero_mk]
+    change R.le (R.add R.zero a) (R.add b R.zero)
+    simpa [R.zero_add, R.add_zero] using h
 
-theorem locCone_not_neg_one {α : Type u} (R : ResourceOrder α) (hNC : R.NonCollapsing) :
+theorem locCone_not_neg_one {α : Type u} (R : CancellativeResourceOrder α) (hNC : R.NonCollapsing) :
     locNeg R (locOne R) ∉ locCone R := by
-  intro ⟨r, hr⟩
-  have hOneP : (1 : ℕ+).1 = 1 := rfl
-  dsimp only at hr
-  simp only [R.zero_add, R.nsmul_zero, hOneP, Nat.mul_one] at hr
-  have h1 : R.le R.one (R.nsmul r.1 R.one) := R.le_nsmul R.one r.pos
-  exact hNC (R.le_trans h1 hr)
+  intro ⟨a, d, hEq, ha⟩
+  have hNegOne : locNeg R (locOne R) = mkFrac R (-1 : LocDiff R) 1 := by
+    unfold locNeg locOne
+    show -(1 : Localization (posNatSubmonoid R)) =
+      Localization.mk (-1 : LocDiff R) (pnDen R 1)
+    rw [pnDen_one, ← Localization.mk_one]
+    exact Localization.neg_mk _ _
+  obtain ⟨r, hr⟩ := mkFrac_one_eq_mkFrac R (hNegOne.symm.trans hEq)
+  have h0 : diffLe R 0 ((r : ℕ) • a) := diffLe_zero_nsmul R ha (r : ℕ)
+  rw [← hr] at h0
+  have hSmulNeg : ((r : ℕ) * (d : ℕ)) • (-1 : LocDiff R) =
+      -AddLocalization.mk (⟨R.ofNat ((r : ℕ) * (d : ℕ))⟩ : Carrier R)
+        (0 : (⊤ : AddSubmonoid (Carrier R))) := by
+    rw [nsmul_eq_mul, mul_neg, mul_one]
+    show -((((r : ℕ) * (d : ℕ) : ℕ) : LocDiff R)) =
+      -(locDiffOf R (((r : ℕ) * (d : ℕ) : ℕ) : Carrier R))
+    rw [map_natCast]
+  rw [hSmulNeg, Algebra.GrothendieckAddGroup.neg_mk, diffLe_zero_mk] at h0
+  have hLeZero : R.le (R.ofNat ((r : ℕ) * (d : ℕ))) R.zero := h0
+  have h1k : R.le R.one (R.ofNat ((r : ℕ) * (d : ℕ))) :=
+    R.le_nsmul R.one (Nat.mul_pos r.pos d.pos)
+  exact hNC (R.le_trans h1k hLeZero)
 
-theorem locFrac_archimedean {α : Type u} (R : ResourceOrder α) (x : LocFrac R) :
+private theorem locFrac_archimedean_aux {α : Type u} (R : CancellativeResourceOrder α)
+    (x : Localization (posNatSubmonoid R)) :
     ∃ N : ℕ, locSub R (locSmul R (N : ℚ) (locOne R)) x ∈ locCone R := by
-  induction x using Quotient.ind with
-  | _ x =>
-    obtain ⟨N, hN⟩ := R.archimedean x.1
-    rw [← R.ofNat_eq_rec N] at hN
-    refine ⟨N, ?_⟩
-    rw [locSmul_ofNat_one, ← locLe_iff_sub_mem_locCone]
-    refine ⟨1, ?_⟩
-    have hOneP : (1 : ℕ+).1 = 1 := rfl
-    dsimp only
-    simp only [R.nsmul_zero, R.add_zero, hOneP, Nat.one_mul, Nat.mul_one]
-    have h1 : R.le (R.nsmul 1 x.1) (R.ofNat N) := by
-      simpa [ResourceOrder.nsmul, R.zero_add] using hN
-    have h2 : R.le (R.ofNat N) (R.nsmul x.2.2.1 (R.ofNat N)) := R.le_nsmul _ x.2.2.pos
-    have h3 : R.le (R.nsmul x.2.2.1 (R.ofNat N)) (R.add (R.nsmul 1 x.2.1) (R.nsmul x.2.2.1 (R.ofNat N))) := by
-      have h0 : R.add R.zero (R.nsmul x.2.2.1 (R.ofNat N)) = R.nsmul x.2.2.1 (R.ofNat N) := R.zero_add _
-      nth_rw 1 [← h0]
-      exact R.add_le_add (R.zero_le _) (R.le_refl (R.nsmul x.2.2.1 (R.ofNat N)))
-    exact R.le_trans h1 (R.le_trans h2 h3)
+  induction x using Localization.induction_on with
+  | H p =>
+    rcases p with ⟨p₁, p₂⟩
+    obtain ⟨d, hd⟩ := p₂.2
+    have hp₂ : p₂ = pnDen R d := Subtype.ext hd
+    subst hp₂
+    induction p₁ using AddLocalization.induction_on with
+    | H q =>
+      obtain ⟨N, hN⟩ := R.archimedean q.1.val
+      rw [← R.ofNat_eq_rec N] at hN
+      refine ⟨N, ?_⟩
+      refine ⟨AddLocalization.mk (⟨R.nsmul (d : ℕ) (R.ofNat N)⟩ + q.2.1)
+        ⟨q.1, AddSubmonoid.mem_top _⟩, d, ?_, ?_⟩
+      · rw [locSmul_ofNat_one]
+        change locSub R (mkFrac R (locDiffOf R ⟨R.ofNat N⟩) 1)
+          (mkFrac R (AddLocalization.mk q.1 q.2) d) = _
+        unfold locSub locAdd locNeg
+        rw [← sub_eq_add_neg, mkFrac_sub_den_eq]
+        refine congrArg (fun z => mkFrac R z d) ?_
+        have hMulN : (d : ℕ) • locDiffOf R ⟨R.ofNat N⟩ =
+            AddLocalization.mk (⟨R.nsmul (d : ℕ) (R.ofNat N)⟩ : Carrier R)
+              (0 : (⊤ : AddSubmonoid (Carrier R))) := by
+          rw [← map_nsmul]
+          rfl
+        rw [hMulN, sub_eq_add_neg, Algebra.GrothendieckAddGroup.neg_mk, AddLocalization.mk_add]
+        apply AddLocalization.mk_eq_mk_iff.mpr
+        apply AddLocalization.r_of_eq
+        dsimp
+        ring
+      · rw [diffLe_zero_mk]
+        change R.le q.1.val (R.add (R.nsmul (d : ℕ) (R.ofNat N)) q.2.1.val)
+        have h2 : R.le (R.ofNat N) (R.nsmul (d : ℕ) (R.ofNat N)) := R.le_nsmul _ d.pos
+        have h3 : R.le (R.nsmul (d : ℕ) (R.ofNat N))
+            (R.add (R.nsmul (d : ℕ) (R.ofNat N)) q.2.1.val) := by
+          simpa [R.add_zero] using
+            R.add_le_add (R.le_refl (R.nsmul (d : ℕ) (R.ofNat N))) (R.zero_le q.2.1.val)
+        exact R.le_trans hN (R.le_trans h2 h3)
+
+theorem locFrac_archimedean {α : Type u} (R : CancellativeResourceOrder α) (x : LocFrac R) :
+    ∃ N : ℕ, locSub R (locSmul R (N : ℚ) (locOne R)) x ∈ locCone R :=
+  locFrac_archimedean_aux R x
+
+theorem locLe_locOf_imp {α : Type u} (R : CancellativeResourceOrder α) {X Y : α}
+    (h : locLe R (locOf R X) (locOf R Y)) :
+    ∃ k : ℕ, 0 < k ∧ R.le (R.nsmul k X) (R.nsmul k Y) := by
+  obtain ⟨a, d, hEq, ha⟩ := h
+  have hSub : locSub R (locOf R Y) (locOf R X) =
+      mkFrac R (locDiffOf R ⟨Y⟩ - locDiffOf R ⟨X⟩) 1 := by
+    unfold locSub locAdd locNeg locOf
+    rw [← sub_eq_add_neg, mkFrac_sub_den_eq, PNat.one_coe, one_nsmul]
+  obtain ⟨r, hr⟩ := mkFrac_one_eq_mkFrac R (hSub.symm.trans hEq)
+  have h0 : diffLe R 0 ((r : ℕ) • a) := diffLe_zero_nsmul R ha (r : ℕ)
+  rw [← hr] at h0
+  have hDiff : ((r : ℕ) * (d : ℕ)) • (locDiffOf R ⟨Y⟩ - locDiffOf R ⟨X⟩) =
+      AddLocalization.mk (⟨R.nsmul ((r : ℕ) * (d : ℕ)) Y⟩ : Carrier R)
+        ⟨⟨R.nsmul ((r : ℕ) * (d : ℕ)) X⟩, AddSubmonoid.mem_top _⟩ := by
+    rw [nsmul_eq_mul, mul_sub, ← nsmul_eq_mul, ← nsmul_eq_mul, ← map_nsmul, ← map_nsmul,
+      sub_eq_add_neg]
+    show AddLocalization.mk (⟨R.nsmul ((r : ℕ) * (d : ℕ)) Y⟩ : Carrier R)
+        (0 : (⊤ : AddSubmonoid (Carrier R))) +
+      -AddLocalization.mk (⟨R.nsmul ((r : ℕ) * (d : ℕ)) X⟩ : Carrier R)
+        (0 : (⊤ : AddSubmonoid (Carrier R))) = _
+    rw [Algebra.GrothendieckAddGroup.neg_mk, AddLocalization.mk_add]
+    apply AddLocalization.mk_eq_mk_iff.mpr
+    apply AddLocalization.r_of_eq
+    dsimp
+    ring
+  rw [hDiff, diffLe_zero_mk] at h0
+  exact ⟨(r : ℕ) * (d : ℕ), Nat.mul_pos r.pos d.pos, h0⟩
 
 /-! ## 4. Stage 2 — Instance-Free `riesz_extension_rat` via `zorn_le_nonempty₀` -/
 
 /-- Partial `ℚ`-linear functional defined on a `ℚ`-subspace `dom ⊆ LocFrac R` and nonnegative
 on `dom ∩ locCone R`. -/
-structure PartialRatFun {α : Type u} (R : ResourceOrder α) where
+structure PartialRatFun {α : Type u} (R : CancellativeResourceOrder α) where
   dom : Set (LocFrac R)
   zero_mem : locZero R ∈ dom
   add_mem : ∀ {x y}, x ∈ dom → y ∈ dom → locAdd R x y ∈ dom
@@ -1500,34 +1175,40 @@ structure PartialRatFun {α : Type u} (R : ResourceOrder α) where
   val_smul : ∀ (q : ℚ) {x}, x ∈ dom → val (locSmul R q x) = (q : ℝ) * val x
   val_nonneg : ∀ {x}, x ∈ dom → x ∈ locCone R → 0 ≤ val x
 
-theorem PartialRatFun.val_zero {α : Type u} {R : ResourceOrder α} (P : PartialRatFun R) :
+theorem PartialRatFun.val_zero {α : Type u} {R : CancellativeResourceOrder α}
+    (P : PartialRatFun R) :
     P.val (locZero R) = 0 := by
   have h := P.val_smul 0 P.zero_mem
   rw [locSmul_zero, Rat.cast_zero, zero_mul] at h
   exact h
 
-theorem PartialRatFun.val_neg {α : Type u} {R : ResourceOrder α} (P : PartialRatFun R)
+theorem PartialRatFun.val_neg {α : Type u} {R : CancellativeResourceOrder α}
+    (P : PartialRatFun R)
     {x : LocFrac R} (hx : x ∈ P.dom) : P.val (locNeg R x) = -P.val x := by
   have h := P.val_smul (-1) hx
   rw [locSmul_neg, locSmul_one] at h
   simpa using h
 
-theorem PartialRatFun.neg_mem {α : Type u} {R : ResourceOrder α} (P : PartialRatFun R)
+theorem PartialRatFun.neg_mem {α : Type u} {R : CancellativeResourceOrder α}
+    (P : PartialRatFun R)
     {x : LocFrac R} (hx : x ∈ P.dom) : locNeg R x ∈ P.dom := by
   simpa [locSmul_neg, locSmul_one] using P.smul_mem (-1) hx
 
-theorem PartialRatFun.sub_mem {α : Type u} {R : ResourceOrder α} (P : PartialRatFun R)
+theorem PartialRatFun.sub_mem {α : Type u} {R : CancellativeResourceOrder α}
+    (P : PartialRatFun R)
     {x y : LocFrac R} (hx : x ∈ P.dom) (hy : y ∈ P.dom) : locSub R x y ∈ P.dom :=
   P.add_mem hx (P.neg_mem hy)
 
-theorem PartialRatFun.val_sub {α : Type u} {R : ResourceOrder α} (P : PartialRatFun R)
+theorem PartialRatFun.val_sub {α : Type u} {R : CancellativeResourceOrder α}
+    (P : PartialRatFun R)
     {x y : LocFrac R} (hx : x ∈ P.dom) (hy : y ∈ P.dom) :
     P.val (locSub R x y) = P.val x - P.val y := by
   unfold locSub
   rw [P.val_add hx (P.neg_mem hy), P.val_neg hy]
   ring
 
-theorem PartialRatFun.val_mono {α : Type u} {R : ResourceOrder α} (P : PartialRatFun R)
+theorem PartialRatFun.val_mono {α : Type u} {R : CancellativeResourceOrder α}
+    (P : PartialRatFun R)
     {x y : LocFrac R} (hx : x ∈ P.dom) (hy : y ∈ P.dom) (hxy : locLe R x y) :
     P.val x ≤ P.val y := by
   have hSub : locSub R y x ∈ locCone R := (locLe_iff_sub_mem_locCone R x y).mp hxy
@@ -1538,7 +1219,7 @@ theorem PartialRatFun.val_mono {α : Type u} {R : ResourceOrder α} (P : Partial
 open Classical in
 /-- One-step Riesz extension of a partial `ℚ`-linear functional `P` (with `locOne R ∈ P.dom`)
 by adjoining a new element `v : LocFrac R` with value `sSup { P.val x | x ∈ P.dom, x ≤ v }`. -/
-noncomputable def partialRatFun_extend_step {α : Type u} (R : ResourceOrder α)
+noncomputable def partialRatFun_extend_step {α : Type u} (R : CancellativeResourceOrder α)
     (P : PartialRatFun R) (hOne : locOne R ∈ P.dom) (v : LocFrac R) (hv : v ∉ P.dom) :
     PartialRatFun R :=
   let lowSet : Set ℝ := { r : ℝ | ∃ x ∈ P.dom, locSub R v x ∈ locCone R ∧ r = P.val x }
@@ -1710,7 +1391,7 @@ noncomputable def partialRatFun_extend_step {α : Type u} (R : ResourceOrder α)
 /-- Stage 2 (Instance-Free Riesz Extension Theorem via `zorn_le_nonempty₀`):
 any partial positive `ℚ`-linear functional defined on a subspace containing `locOne R` extends
 to a total positive `ℚ`-linear functional `LocFrac R → ℝ`. -/
-theorem riesz_extension_rat {α : Type u} (R : ResourceOrder α)
+theorem riesz_extension_rat {α : Type u} (R : CancellativeResourceOrder α)
     (P₀ : PartialRatFun R) (hOne : locOne R ∈ P₀.dom) :
     ∃ φ : LocFrac R → ℝ,
       (∀ x ∈ P₀.dom, φ x = P₀.val x) ∧
@@ -1836,13 +1517,13 @@ theorem riesz_extension_rat {α : Type u} (R : ResourceOrder α)
 /-! ## 5. Stage 3 — Tychonoff Compactness, Minimal Extreme Face & Multiplicativity -/
 
 /-- Dual cone of normalized nonnegative `ℚ`-linear functionals on `LocFrac R`. -/
-def dualConeSet {α : Type u} (R : ResourceOrder α) : Set (LocFrac R → ℝ) :=
+def dualConeSet {α : Type u} (R : CancellativeResourceOrder α) : Set (LocFrac R → ℝ) :=
   { φ | φ (locOne R) = 1 ∧
     (∀ x y, φ (locAdd R x y) = φ x + φ y) ∧
     (∀ (q : ℚ) (x : LocFrac R), φ (locSmul R q x) = (q : ℝ) * φ x) ∧
     (∀ x ∈ locCone R, 0 ≤ φ x) }
 
-theorem dualConeSet_mono {α : Type u} {R : ResourceOrder α} {φ : LocFrac R → ℝ}
+theorem dualConeSet_mono {α : Type u} {R : CancellativeResourceOrder α} {φ : LocFrac R → ℝ}
     (hφ : φ ∈ dualConeSet R) {x y : LocFrac R} (hxy : locLe R x y) :
     φ x ≤ φ y := by
   have hSub : locSub R y x ∈ locCone R := (locLe_iff_sub_mem_locCone R x y).mp hxy
@@ -1856,7 +1537,7 @@ theorem dualConeSet_mono {α : Type u} {R : ResourceOrder α} {φ : LocFrac R �
   linarith
 
 /-- Tychonoff compactness of `dualConeSet R` inside `LocFrac R → ℝ`. -/
-theorem isCompact_dualConeSet {α : Type u} (R : ResourceOrder α) :
+theorem isCompact_dualConeSet {α : Type u} (R : CancellativeResourceOrder α) :
     IsCompact (dualConeSet R) := by
   let upBound : LocFrac R → ℕ := fun x => Classical.choose (locFrac_archimedean R x)
   let lowBound : LocFrac R → ℕ := fun x => Classical.choose (locFrac_archimedean R (locNeg R x))
@@ -1904,14 +1585,14 @@ theorem isCompact_dualConeSet {α : Type u} (R : ResourceOrder α) :
   exact hBoxCompact.of_isClosed_subset hClosed hSub
 
 /-- Nonempty closed convex extreme face of `dualConeSet R`. -/
-def IsExtremeFace {α : Type u} (R : ResourceOrder α) (F : Set (LocFrac R → ℝ)) : Prop :=
+def IsExtremeFace {α : Type u} (R : CancellativeResourceOrder α) (F : Set (LocFrac R → ℝ)) : Prop :=
   F.Nonempty ∧ F ⊆ dualConeSet R ∧ IsClosed F ∧
   (∀ φ₁ ∈ F, ∀ φ₂ ∈ F, ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
     (fun x => t * φ₁ x + (1 - t) * φ₂ x) ∈ F) ∧
   (∀ φ₁ ∈ dualConeSet R, ∀ φ₂ ∈ dualConeSet R, ∀ t : ℝ, 0 < t → t < 1 →
     (fun x => t * φ₁ x + (1 - t) * φ₂ x) ∈ F → φ₁ ∈ F ∧ φ₂ ∈ F)
 
-theorem exists_multiplicative_in_face {α : Type u} (R : ResourceOrder α)
+theorem exists_multiplicative_in_face {α : Type u} (R : CancellativeResourceOrder α)
     {F₀ : Set (LocFrac R → ℝ)} (hF₀ : IsExtremeFace R F₀) :
     ∃ φ₀ ∈ F₀, φ₀ ∈ dualConeSet R ∧
       ∀ a b : α, φ₀ (locOf R (R.mul a b)) = φ₀ (locOf R a) * φ₀ (locOf R b) := by
@@ -1994,12 +1675,10 @@ theorem exists_multiplicative_in_face {α : Type u} (R : ResourceOrder α)
   have hMPos : 0 < M := lt_of_lt_of_le Nat.zero_lt_one (le_max_left 1 N₀)
   have hAM : R.le a (R.ofNat M) :=
     R.le_trans hN₀ (by
-      simpa [ResourceOrder.ofNat] using R.nsmul_le_nsmul_of_le R.one (le_max_right 1 N₀))
+      simpa [CancellativeResourceOrder.ofNat] using R.nsmul_le_nsmul_of_le R.one (le_max_right 1 N₀))
   let u₁ : LocFrac R := locOf R a
   let u₂ : LocFrac R := locSub R (locSmul R (M : ℚ) (locOne R)) u₁
-  have hu₁Cone : u₁ ∈ locCone R := by
-    refine ⟨1, ?_⟩
-    simpa [ResourceOrder.nsmul, R.zero_add, R.add_zero] using R.zero_le a
+  have hu₁Cone : u₁ ∈ locCone R := locOf_mem_locCone R a
   have hu₂Cone : u₂ ∈ locCone R := by
     change locSub R (locSmul R (M : ℚ) (locOne R)) (locOf R a) ∈ locCone R
     rw [locSmul_ofNat_one]
@@ -2019,18 +1698,9 @@ theorem exists_multiplicative_in_face {α : Type u} (R : ResourceOrder α)
       exact R.mul_le_mul (R.le_refl a) hNb
     have hConeDiff : locSub R (locSmul R (Nb : ℚ) u₁) (locOf R (R.mul a b)) ∈ locCone R := by
       have h1 := locOf_mono R hMulLe
-      have hEq : locOf R (R.nsmul Nb a) = locSmul R (Nb : ℚ) u₁ := by
-        have h1P : ((1 : ℕ+).1 : ℚ) = 1 := rfl
-        have hEqQ : (Nb : ℚ) = ((Nb : ℚ) / (((1 : ℕ+).1) : ℚ)) := by rw [h1P]; norm_num
-        unfold u₁ locOf
-        rw [hEqQ, locSmul_nat_div R Nb 1 (a, R.zero, 1)]
-        apply Quotient.sound
-        simp [R.nsmul_zero]
-      rwa [hEq] at h1
-    have h0 : 0 ≤ φ₀ (locOf R (R.mul a b)) := by
-      apply hφ₀Dual.2.2.2
-      refine ⟨1, ?_⟩
-      simpa [ResourceOrder.nsmul, R.zero_add, R.add_zero] using R.zero_le (R.mul a b)
+      rwa [locOf_nsmul] at h1
+    have h0 : 0 ≤ φ₀ (locOf R (R.mul a b)) :=
+      hφ₀Dual.2.2.2 _ (locOf_mem_locCone R (R.mul a b))
     have h1 := hφ₀Dual.2.2.2 _ hConeDiff
     have hNeg : φ₀ (locNeg R (locOf R (R.mul a b))) = -φ₀ (locOf R (R.mul a b)) := by
       have h := hφ₀Dual.2.2.1 (-1) (locOf R (R.mul a b))
@@ -2053,8 +1723,7 @@ theorem exists_multiplicative_in_face {α : Type u} (R : ResourceOrder α)
         locCone_mul R hu₂Cone hConeB
       have hZeroProd : φ₀ (locMul R u₂ (locOf R b)) = 0 := by
         have h0 : 0 ≤ φ₀ (locMul R u₂ (locOf R b)) :=
-          hφ₀Dual.2.2.2 _ (locCone_mul R hu₂Cone (by
-            refine ⟨1, ?_⟩; simpa [ResourceOrder.nsmul, R.zero_add, R.add_zero] using R.zero_le b))
+          hφ₀Dual.2.2.2 _ (locCone_mul R hu₂Cone (locOf_mem_locCone R b))
         have h1 := hφ₀Dual.2.2.2 _ hProdCone
         have hNeg : ∀ z, φ₀ (locNeg R z) = -φ₀ z := fun z => by
           have h := hφ₀Dual.2.2.1 (-1) z
@@ -2157,11 +1826,12 @@ theorem exists_multiplicative_in_face {α : Type u} (R : ResourceOrder α)
       rw [← locOf_mul] at hAtB
       exact (div_eq_iff hu₁Pos.ne').mp hAtB |>.trans (mul_comm _ _)
 
-/-! ## 6. Stage 4 — Spectrum Non-Emptiness & Strassen–Fritz Strict Comparison -/
+/-! ## 6. Stage 4 — Spectrum Non-Emptiness & Krivine–Kadison–Dubois Strict Comparison -/
 
 open Classical in
 /-- Partial `ℚ`-linear functional `q • 1 ↦ q` on the rational line spanned by `locOne R`. -/
-noncomputable def partialRatFunOne {α : Type u} (R : ResourceOrder α) (hNC : R.NonCollapsing) :
+noncomputable def partialRatFunOne {α : Type u} (R : CancellativeResourceOrder α)
+    (hNC : R.NonCollapsing) :
     PartialRatFun R :=
   let dom₀ : Set (LocFrac R) := { x | ∃ q : ℚ, x = locSmul R q (locOne R) }
   have hRatUnique : ∀ {q₁ q₂ : ℚ},
@@ -2228,11 +1898,13 @@ noncomputable def partialRatFunOne {α : Type u} (R : ResourceOrder α) (hNC : R
       rw [hCancel, locSmul_neg, locSmul_one] at hS
       exact locCone_not_neg_one R hNC hS }
 
-theorem partialRatFunOne_one_mem {α : Type u} (R : ResourceOrder α) (hNC : R.NonCollapsing) :
+theorem partialRatFunOne_one_mem {α : Type u} (R : CancellativeResourceOrder α)
+    (hNC : R.NonCollapsing) :
     locOne R ∈ (partialRatFunOne R hNC).dom :=
   ⟨1, (locSmul_one R _).symm⟩
 
-theorem partialRatFunOne_val_one {α : Type u} (R : ResourceOrder α) (hNC : R.NonCollapsing) :
+theorem partialRatFunOne_val_one {α : Type u} (R : CancellativeResourceOrder α)
+    (hNC : R.NonCollapsing) :
     (partialRatFunOne R hNC).val (locOne R) = 1 := by
   classical
   dsimp only [partialRatFunOne]
@@ -2252,7 +1924,7 @@ theorem partialRatFunOne_val_one {α : Type u} (R : ResourceOrder α) (hNC : R.N
     exact locCone_not_neg_one R hNC (hInv ▸ locCone_zero R)
   rw [hEq, Rat.cast_one]
 
-theorem partialRatFunOne_val_smul_one {α : Type u} (R : ResourceOrder α)
+theorem partialRatFunOne_val_smul_one {α : Type u} (R : CancellativeResourceOrder α)
     (hNC : R.NonCollapsing) (q : ℚ) :
     (partialRatFunOne R hNC).val (locSmul R q (locOne R)) = (q : ℝ) := by
   rw [(partialRatFunOne R hNC).val_smul q (partialRatFunOne_one_mem R hNC),
@@ -2260,7 +1932,7 @@ theorem partialRatFunOne_val_smul_one {α : Type u} (R : ResourceOrder α)
 
 /-- **Spectrum Non-Emptiness (`spectrum_nonempty_iff`):**
 `spectralSet R` is nonempty if and only if `R` is `NonCollapsing` (`1 ≰ 0`). -/
-theorem spectrum_nonempty_iff {α : Type u} (R : ResourceOrder α) :
+theorem spectrum_nonempty_iff {α : Type u} (R : CancellativeResourceOrder α) :
     (spectralSet R).Nonempty ↔ R.NonCollapsing := by
   constructor
   · rintro ⟨f, hf⟩ hCollapse
@@ -2287,18 +1959,24 @@ theorem spectrum_nonempty_iff {α : Type u} (R : ResourceOrder α) :
             (mul_nonneg (sub_nonneg.mpr ht1) (h2.2.2.2 x hx))⟩,
        fun _ h1 _ h2 _ _ _ _ => ⟨h1, h2⟩⟩
     obtain ⟨φ₀, _, hφ₀Dual, hφ₀Mul⟩ := exists_multiplicative_in_face R hDualFace
-    refine ⟨fun a => φ₀ (locOf R a), ?_, hφ₀Dual.1, fun a b => ?_, hφ₀Mul, fun a b hab => ?_⟩
+    refine ⟨fun a => φ₀ (locOf R a), ?_, ?_, fun a b => ?_, hφ₀Mul, fun a b hab => ?_⟩
     · have h0 : φ₀ (locZero R) = 0 := by
         have h := hφ₀Dual.2.2.1 0 (locZero R)
         rwa [locSmul_zero, Rat.cast_zero, zero_mul] at h
+      show φ₀ (locOf R R.zero) = 0
+      rw [locOf_zero]
       exact h0
+    · show φ₀ (locOf R R.one) = 1
+      rw [locOf_one]
+      exact hφ₀Dual.1
     · dsimp only
       rw [locOf_add, hφ₀Dual.2.1]
     · exact dualConeSet_mono hφ₀Dual ((locLe_iff_sub_mem_locCone R _ _).mpr (locOf_mono R hab))
 
 /-- **Collapsing Spectrum Empty (`collapsing_spectrum_empty`):**
 if `R` collapses (`¬ R.NonCollapsing`, i.e., `1 ≤ 0`), then `spectralSet R = ∅`. -/
-theorem collapsing_spectrum_empty {α : Type u} (R : ResourceOrder α) (hCol : ¬ R.NonCollapsing) :
+theorem collapsing_spectrum_empty {α : Type u} (R : CancellativeResourceOrder α)
+    (hCol : ¬ R.NonCollapsing) :
     spectralSet R = ∅ := by
   rw [Set.eq_empty_iff_forall_notMem]
   intro f hf
@@ -2307,11 +1985,12 @@ theorem collapsing_spectrum_empty {α : Type u} (R : ResourceOrder α) (hCol : �
   rw [hPhi.map_one, hPhi.map_zero] at hLe
   linarith
 
-theorem ResourceOrder.nsmul_npow_le_of_nsmul_le {α : Type u} (R : ResourceOrder α)
+theorem CancellativeResourceOrder.nsmul_npow_le_of_nsmul_le {α : Type u}
+    (R : CancellativeResourceOrder α)
     {k : ℕ} {X Y : α} (h : R.le (R.nsmul k X) (R.nsmul k Y)) :
     ∀ m : ℕ, 1 ≤ m → R.le (R.nsmul k (R.npow X m)) (R.nsmul k (R.npow Y m))
   | 0, hm => absurd hm (by omega)
-  | 1, _ => by simpa [ResourceOrder.npow, R.one_mul] using h
+  | 1, _ => by simpa [CancellativeResourceOrder.npow, R.one_mul] using h
   | m + 2, _ => by
     have ih := R.nsmul_npow_le_of_nsmul_le h (m + 1) (by omega)
     change R.le (R.nsmul k (R.mul (R.npow X (m + 1)) X))
@@ -2329,10 +2008,12 @@ theorem ResourceOrder.nsmul_npow_le_of_nsmul_le {α : Type u} (R : ResourceOrder
     exact R.le_trans hStep1 hStep2
 
 /-- **Integer-Multiple Strict Comparison Certificate (`strict_comparison_integer_multiple`):**
-if `f X < f Y` at every spectral point `f ∈ spectralSet R`, then there exists a positive integer
-`k > 0` such that `k • X ≤ k • Y` (without passing to powers `X^m ≤ K • Y^m`; when `¬ R.NonCollapsing`,
-`k = 1` holds directly by collapse). -/
-theorem strict_comparison_integer_multiple {α : Type u} (R : ResourceOrder α) (X Y : α)
+if `f X < f Y` at every spectral point `f ∈ spectralSet R`, then (by additive cancellation
+`add_le_cancel`) there exists a positive integer `k > 0` such that `k • X ≤ k • Y` (when
+`¬ R.NonCollapsing`, `k = 1` holds directly by collapse). Without `add_le_cancel`, this fails
+without catalytic `+ Z` (e.g., on `ℕ × Bool` with `X = (1, true)`, `Y = (2, false)`). -/
+theorem strict_comparison_integer_multiple {α : Type u} (R : CancellativeResourceOrder α)
+    (X Y : α)
     (hStrict : ∀ f ∈ spectralSet R, f X < f Y) :
     ∃ k : ℕ, 0 < k ∧ R.le (R.nsmul k X) (R.nsmul k Y) := by
   classical
@@ -2369,9 +2050,15 @@ theorem strict_comparison_integer_multiple {α : Type u} (R : ResourceOrder α) 
       exact ⟨⟨h1, by nlinarith⟩, ⟨h2, by nlinarith⟩⟩
   obtain ⟨φExt, hφExtF₀, hφExtDual, hφExtMul⟩ := exists_multiplicative_in_face R hF₀Face
   have hSpecMem : (fun a => φExt (locOf R a)) ∈ spectralSet R := by
-    refine ⟨?_, hφExtDual.1, fun a b => ?_, hφExtMul, fun a b hab => ?_⟩
+    refine ⟨?_, ?_, fun a b => ?_, hφExtMul, fun a b hab => ?_⟩
     · have h := hφExtDual.2.2.1 0 (locZero R)
-      rwa [locSmul_zero, Rat.cast_zero, zero_mul] at h
+      rw [locSmul_zero, Rat.cast_zero, zero_mul] at h
+      show φExt (locOf R R.zero) = 0
+      rw [locOf_zero]
+      exact h
+    · show φExt (locOf R R.one) = 1
+      rw [locOf_one]
+      exact hφExtDual.1
     · dsimp only
       rw [locOf_add, hφExtDual.2.1]
     · exact dualConeSet_mono hφExtDual ((locLe_iff_sub_mem_locCone R _ _).mpr (locOf_mono R hab))
@@ -2503,17 +2190,15 @@ theorem strict_comparison_integer_multiple {α : Type u} (R : ResourceOrder α) 
       exact locCone_add R hzxCone (locCone_smul_nonneg R hqPos.le (locCone_one R))
   have hLocLeXY : locLe R (locOf R X) (locOf R Y) :=
     (locLe_iff_sub_mem_locCone R _ _).mpr hZCone
-  obtain ⟨r, hr⟩ := hLocLeXY
-  have hOneP : (1 : ℕ+).1 = 1 := rfl
-  dsimp only at hr
-  simp only [hOneP, Nat.mul_one, ResourceOrder.nsmul_zero, R.add_zero, R.zero_add] at hr
-  exact ⟨r.1, r.pos, hr⟩
+  exact locLe_locOf_imp R hLocLeXY
 
-/-- **Strassen–Fritz Positivstellensatz (Strict Comparison, OpenAI Lemma 2.2):**
-if `Φ(X) < Φ(Y)` at every spectral point `Φ ∈ spectralSet R`, then (via
-`strict_comparison_integer_multiple`) there exists a positive integer multiplier `K > 0`
-such that `X^m ≤ K • Y^m` for all `m ≥ 1`, and in particular `AsymptoticLe R X Y`. -/
-theorem strassen_fritz_strict_comparison {α : Type u} (R : ResourceOrder α) (X Y : α)
+/-- **Krivine–Kadison–Dubois Cancellative Positivstellensatz (`krivine_kadison_strict_comparison`):**
+for any `CancellativeResourceOrder α`, if `Φ(X) < Φ(Y)` at every spectral point
+`Φ ∈ spectralSet R`, then (via `strict_comparison_integer_multiple`) there exists a positive
+integer multiplier `K > 0` such that `X^m ≤ K • Y^m` for all `m ≥ 1`, and in particular
+`AsymptoticLe R X Y`. (See module docstring for the `ℕ × Bool` counterexample showing why
+dropping `add_le_cancel` replaces `k • X ≤ k • Y` by catalytic `k • X + Z ≤ k • Y + Z`.) -/
+theorem krivine_kadison_strict_comparison {α : Type u} (R : CancellativeResourceOrder α) (X Y : α)
     (hStrict : ∀ f ∈ spectralSet R, f X < f Y) :
     (∃ K : ℕ, 0 < K ∧ ∀ m : ℕ, 1 ≤ m → R.le (R.npow X m) (R.nsmul K (R.npow Y m))) ∧
       AsymptoticLe R X Y := by
@@ -2524,6 +2209,13 @@ theorem strassen_fritz_strict_comparison {α : Type u} (R : ResourceOrder α) (X
   have hDiv : Filter.Tendsto (fun n : ℕ => Real.log (k : ℝ) / (n : ℝ)) Filter.atTop (nhds 0) :=
     tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
   simpa [natLogRate] using hDiv
+
+/-- Compatibility alias for `krivine_kadison_strict_comparison`. -/
+theorem strassen_fritz_strict_comparison {α : Type u} (R : CancellativeResourceOrder α) (X Y : α)
+    (hStrict : ∀ f ∈ spectralSet R, f X < f Y) :
+    (∃ K : ℕ, 0 < K ∧ ∀ m : ℕ, 1 ≤ m → R.le (R.npow X m) (R.nsmul K (R.npow Y m))) ∧
+      AsymptoticLe R X Y :=
+  krivine_kadison_strict_comparison R X Y hStrict
 
 /-! ## 7. Donsker–Varadhan & Willems Proof-Term Joins -/
 
@@ -2573,12 +2265,14 @@ theorem spectral_sum_branch_bound {U : Type*} (S : Finset U) (hNe : S.Nonempty)
     (unifPrior_isFullSupportPrior S hNe) hθ
   linarith
 
-/-- Finite direct sum `⊕_{u ∈ S} T u` in a `ResourceOrder`, formed via `Finset.fold R.add R.zero`
-using `R.add_comm` and `R.add_assoc` (instance-free). -/
-def resourceSum {α : Type u} {U : Type*} (R : ResourceOrder α) (S : Finset U) (T : U → α) : α :=
+/-- Finite direct sum `⊕_{u ∈ S} T u` in a `CancellativeResourceOrder`, formed via
+`Finset.fold R.add R.zero` using `R.add_comm` and `R.add_assoc` (instance-free). -/
+def resourceSum {α : Type u} {U : Type*} (R : CancellativeResourceOrder α) (S : Finset U)
+    (T : U → α) : α :=
   @Finset.fold U α R.add ⟨R.add_comm⟩ ⟨R.add_assoc⟩ R.zero T S
 
-theorem SpectralPoint.eval_resourceSum {α : Type u} {U : Type*} {R : ResourceOrder α}
+theorem SpectralPoint.eval_resourceSum {α : Type u} {U : Type*}
+    {R : CancellativeResourceOrder α}
     (Φ : SpectralPoint R) (S : Finset U) (T : U → α) :
     Φ.eval (resourceSum R S T) = ∑ u ∈ S, Φ.eval (T u) := by
   letI : Std.Commutative R.add := ⟨R.add_comm⟩
@@ -2595,7 +2289,7 @@ for any `Φ : SpectralPoint R`, nonempty finite branch set `S : Finset U`, branc
 and resource `sumT ≤ ⊕_{u ∈ S} T u` with positive spectral evaluations,
 `(1 / θ) * log (Φ sumT) ≤ sup'_{u ∈ S} ((1 / θ) * log (Φ (T u))) + (1 / θ) * log |S|`. -/
 theorem spectral_directSum_branch_bound {α : Type u} {U : Type*}
-    (R : ResourceOrder α) (Φ : SpectralPoint R)
+    (R : CancellativeResourceOrder α) (Φ : SpectralPoint R)
     (S : Finset U) (hNe : S.Nonempty) (T : U → α) (sumT : α)
     (hSub : R.le sumT (resourceSum R S T))
     (hPos : ∀ u ∈ S, 0 < Φ.eval (T u))
@@ -2642,7 +2336,7 @@ every `Becoming.Kernel.DissipativeOpen.DiscreteDissipative` component over `R.to
 `OperationalSpace.Willems.RelDissipative` component with logarithmic storage `log (Φ(storage x))`
 and logarithmic supply rate `log (Φ(inRate u y)) - log (Φ(outRate u y))`. -/
 noncomputable def spectralReductionToWillems {α : Type u} {X : Type v} {U : Type w} {Y : Type*}
-    (R : ResourceOrder α) (Φ : SpectralPoint R)
+    (R : CancellativeResourceOrder α) (Φ : SpectralPoint R)
     (D : Becoming.Kernel.DissipativeOpen.DiscreteDissipative α R.toMulOrderedScale X U Y)
     (hStorPos : ∀ x, 0 < Φ.eval (D.storage x))
     (hDrawPos : ∀ u y, 0 < Φ.eval (D.inRate u y))
@@ -2670,7 +2364,7 @@ sublevel certifies eternal `Becoming.Viability.Kernel` via
 `OperationalSpace.Willems.RelDissipative.sublevel_certifies_kernel`. -/
 theorem spectralReduction_sublevel_certifies_kernel
     {α : Type u} {X : Type v} {U : Type w} {Y : Type*}
-    (R : ResourceOrder α) (Φ : SpectralPoint R)
+    (R : CancellativeResourceOrder α) (Φ : SpectralPoint R)
     (D : Becoming.Kernel.DissipativeOpen.DiscreteDissipative α R.toMulOrderedScale X U Y)
     (hStorPos : ∀ x, 0 < Φ.eval (D.storage x))
     (hDrawPos : ∀ u y, 0 < Φ.eval (D.inRate u y))
@@ -2695,8 +2389,9 @@ theorem spectralReduction_sublevel_certifies_kernel
 
 /-! ## 8. Concrete Non-Vacuous Model on `Fin n → ℕ` -/
 
-/-- Concrete `ResourceOrder` on `Fin n → ℕ` with pointwise addition, multiplication, and `≤`. -/
-def finNatResourceOrder (n : ℕ) : ResourceOrder (Fin n → ℕ) where
+/-- Concrete `CancellativeResourceOrder` on `Fin n → ℕ` with pointwise addition,
+multiplication, and `≤`. -/
+def finNatResourceOrder (n : ℕ) : CancellativeResourceOrder (Fin n → ℕ) where
   zero := fun _ => 0
   one := fun _ => 1
   add := fun f g i => f i + g i
@@ -2758,7 +2453,7 @@ theorem finNatResourceOrder_nonCollapsing {n : ℕ} (hn : 0 < n) :
 
 /-- Concrete non-vacuous strict comparison witness on `Fin 2 → ℕ`:
 `X = ![1, 2]` and `Y = ![2, 3]` satisfy `f X < f Y` at every spectral point `f ∈ spectralSet`,
-witnessing `AsymptoticLe` and `strassen_fritz_strict_comparison`. -/
+witnessing `AsymptoticLe` and `krivine_kadison_strict_comparison`. -/
 theorem finNatResourceOrder_strict_witness :
     let R := finNatResourceOrder 2
     let X : Fin 2 → ℕ := ![1, 2]
@@ -2775,6 +2470,6 @@ theorem finNatResourceOrder_strict_witness :
     have hLe := hPhi.mono h1
     rw [hPhi.map_add, hPhi.map_one] at hLe
     exact lt_of_lt_of_le (by linarith : f X < f X + 1) hLe
-  exact ⟨hNC, hStrict, (strassen_fritz_strict_comparison R X Y hStrict).2⟩
+  exact ⟨hNC, hStrict, (krivine_kadison_strict_comparison R X Y hStrict).2⟩
 
 end ResourceSpectrum.AsymptoticSpectrum

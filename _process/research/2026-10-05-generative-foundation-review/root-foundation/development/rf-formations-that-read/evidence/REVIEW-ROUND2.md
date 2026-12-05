@@ -494,7 +494,7 @@ Verdict: **Needs revision.** The detailed theorem paragraphs are mostly careful,
 
 4. **High — The general indistinguishability summaries drop the shared start and decision hypothesis.**
 
-   **Locations:** [THE-THEORY-OF-BECOMING.md:98](../../../../../../../theories/becoming/THE-THEORY-OF-BECOMING.md); [Becoming.lean:2725](../../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming.lean); [check_becoming.py:2888](../../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py); [study_rf2.txt:20](../../../../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/kit/round2/study_rf2.txt); [make_records_rf2.py:264](../../../../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/kit/round2/make_records_rf2.py); [ALIGNMENT.md:28](../../../../../../../theories/becoming/review/ALIGNMENT.md).
+   **Locations:** [THE-THEORY-OF-BECOMING.md:98](../../../../../../../theories/becoming/topics/THE-THEORY-OF-BECOMING.md); [Becoming.lean:2725](../../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming.lean); [check_becoming.py:2888](../../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py); [study_rf2.txt:20](../../../../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/kit/round2/study_rf2.txt); [make_records_rf2.py:264](../../../../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/kit/round2/make_records_rf2.py); [ALIGNMENT.md:28](../../../../../../../theories/becoming/review/ALIGNMENT.md).
 
    **Quoted:** “two worlds give one formation one course exactly as long as they answer alike what it does”; “where only answers breaking a task tell two worlds apart, no formation keeping the task learns which holds”.
 
@@ -542,7 +542,7 @@ Verdict: **Needs revision.** The detailed theorem paragraphs are mostly careful,
 
 8. **Medium — Candidate retention summaries lose the listing and processing delay.**
 
-   **Locations:** [THE-THEORY-OF-BECOMING.md:98](../../../../../../../theories/becoming/THE-THEORY-OF-BECOMING.md); [Becoming.lean:2728](../../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming.lean); [check_becoming.py:2890](../../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py); [study_rf2.txt:24](../../../../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/kit/round2/study_rf2.txt); [make_records_rf2.py:265](../../../../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/kit/round2/make_records_rf2.py).
+   **Locations:** [THE-THEORY-OF-BECOMING.md:98](../../../../../../../theories/becoming/topics/THE-THEORY-OF-BECOMING.md); [Becoming.lean:2728](../../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming.lean); [check_becoming.py:2890](../../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py); [study_rf2.txt:24](../../../../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/kit/round2/study_rf2.txt); [make_records_rf2.py:265](../../../../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/kit/round2/make_records_rf2.py).
 
    **Quoted:** “its candidates are kept exactly where they fit the answers its own course received”.
 
@@ -578,7 +578,7 @@ Verdict: **Needs revision.** The detailed theorem paragraphs are mostly careful,
 
 11. **High — The finite-chain summaries omit conditions needed for convergence.**
 
-    **Locations:** [08-METHOD.md:483](../../../../../../../theories/becoming/chapters/08-METHOD.md); [README.md:287](../../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md); [README.zh.md:126](../../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.zh.md); [THE-THEORY-OF-BECOMING.md:98](../../../../../../../theories/becoming/THE-THEORY-OF-BECOMING.md).
+    **Locations:** [08-METHOD.md:483](../../../../../../../theories/becoming/chapters/08-METHOD.md); [README.md:287](../../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md); [README.zh.md:126](../../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.zh.md); [THE-THEORY-OF-BECOMING.md:98](../../../../../../../theories/becoming/topics/THE-THEORY-OF-BECOMING.md).
 
     **Quoted:** “reaches Tarski’s least fixed point … on a finite chain within its length”; “from the bottom of a chain under a response keeping the order”; “守序之应下自链之底达最小之是者”.
 
@@ -1144,7 +1144,7 @@ Its findings, verbatim, with its links to the rehearsal worktree made repository
 
    **Chinese:** “当 `0 < m` 时，每阶独立重抽其行、以 `m/(m+r)` 之机从之律，居二阶皆依己律之上，恰当 `(m+r)(k_O V+c T)+r k_O V < r k_C V`。”
 
-2. **Medium — “Best exactly where” needs “uniquely best.”** Locations: [THE-THEORY-OF-BECOMING.md:96](../../../../../../../theories/becoming/THE-THEORY-OF-BECOMING.md), [ALIGNMENT.md:28](../../../../../../../theories/becoming/review/ALIGNMENT.md), package [README.md:198](../../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md), [README.zh.md:144](../../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.zh.md), and [PLAN.md:178](../../../../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/PLAN.md).
+2. **Medium — “Best exactly where” needs “uniquely best.”** Locations: [THE-THEORY-OF-BECOMING.md:96](../../../../../../../theories/becoming/topics/THE-THEORY-OF-BECOMING.md), [ALIGNMENT.md:28](../../../../../../../theories/becoming/review/ALIGNMENT.md), package [README.md:198](../../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md), [README.zh.md:144](../../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.zh.md), and [PLAN.md:178](../../../../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/PLAN.md).
 
    **Quoted:** “is best … exactly where”; “a formation’s best plan among four exactly where”; “best exactly where”; “最优恰当”.
 
@@ -1405,7 +1405,7 @@ Not yet clean: four residual problems remain after checking the 42 confirmed fin
 
    **Replacement:** “a necessary condition for two deterministic laws reading through the same lumping to agree on every read occasion and differ here”. Chinese: “同经一归并之二确定律于每一读处皆合而于此处相异之必要条件”. Introduce the literature separately: “Read with deceptive alignment and alignment faking …”. In the plan, replace “the possibility exact for a deterministic law” with “the selected-twin boundary exact under RF2’s hypotheses”. Match the amendment’s history and the study’s final-review summary to this narrower scope.
 
-2. **The concealment premise is still incomplete in two summaries.** Locations: [overview:96](../../../../../../../theories/becoming/THE-THEORY-OF-BECOMING.md) and [07-SIGNIFICANCE.md:651](../../../../../../../theories/becoming/chapters/07-SIGNIFICANCE.md).
+2. **The concealment premise is still incomplete in two summaries.** Locations: [overview:96](../../../../../../../theories/becoming/topics/THE-THEORY-OF-BECOMING.md) and [07-SIGNIFICANCE.md:651](../../../../../../../theories/becoming/chapters/07-SIGNIFICANCE.md).
 
    **Quote:** “taking the selection’s keeping to respond to the act read as evidence of the formation’s law”; chapter 7 similarly says “as evidence of the law”.
 

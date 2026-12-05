@@ -1,0 +1,22 @@
+{
+  "id": "r-rosetta",
+  "method": "recalled",
+  "scope": "Rosetta paradigm glosses; historical wording and editions are owed.",
+  "reader": "WS",
+  "date": "2026-12-04",
+  "rosetta": {
+    "schema_version": 2,
+    "title_en": "The Rosetta Map of 道理 / Wisdom: Twelve Checkable Invariants Across Languages and Paradigms",
+    "title_zh": "道理罗塞塔图谱：横跨语言、学科与古今智慧的十二条可核验不变量",
+    "subtitle_en": "The formal theorems are discovered like prime numbers once their premises are fixed; whether any real system meets those premises is always fallible recognition (Rule 2). Each row anchors one plain-language invariant to passed Lean receipts, exact premises, failure walls, cross-paradigm names, and explicit overlap vs. divergence.",
+    "subtitle_zh": "前提一旦固定，形式定理就如同素数般本来就在那里；但任何现实处境是否满足前提，永远属于可错的辨认（规则 2）。每一行将一句朴素「道理」与已通过核验回执的 Lean 定理、精确前提、现实失效壁、各范式说法及真重合／真分歧一一锚定。"
+  },
+  "absent": [],
+  "summary": {
+    "en": "Four English and Chinese framings of twelve Rosetta invariants, preserved in their original order.",
+    "zh": "十二条罗塞塔不变量各有四种中英文表述，依原序保存。"
+  },
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/wisdom/wisdoms"
+}

@@ -905,7 +905,7 @@ end
                     payload = loads_exact_json(proc.stdout)
                     blob = json.dumps(payload, ensure_ascii=False)
                     self.assertTrue(
-                        "E-FW2-SMUGGLE" in blob or "COMPILE_ERROR:独不推义" in blob,
+                        "E-FW2-SMUGGLE" in blob or "COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN" in blob,
                         f"Missing Firewall 2 error code in {blob}",
                     )
                     self.assertIn("firewall2_note", payload)
@@ -1214,7 +1214,7 @@ theorem missing_rc {V : Type} (M : OrderedScale V) (hI : Interchange M)
             proc_static = run_daoli_cli(root, ["compile", str(p_static), "--json"])
             self.assertEqual(proc_static.returncode, 4, f"Expected exit 4:\n{proc_static.stdout}\n{proc_static.stderr}")
             payload_static = loads_exact_json(proc_static.stdout)
-            self.assertEqual(payload_static.get("verdict"), "COMPILE_ERROR:独不推义")
+            self.assertEqual(payload_static.get("verdict"), "COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN")
             self.assertIsNone(_extract_lean_code_from_compile_result(payload_static, td_p))
 
             proc = run_daoli_cli(root, ["refute", str(p_cert), "--json"])
@@ -1234,7 +1234,7 @@ theorem missing_rc {V : Type} (M : OrderedScale V) (hI : Interchange M)
             self.assertEqual(proc_vac.returncode, 4, f"Expected exit 4:\n{proc_vac.stdout}\n{proc_vac.stderr}")
             payload_vac = loads_exact_json(proc_vac.stdout)
             blob_vac = json.dumps(payload_vac, ensure_ascii=False)
-            self.assertTrue("E-FW2-SMUGGLE" in blob_vac or "COMPILE_ERROR:独不推义" in blob_vac)
+            self.assertTrue("E-FW2-SMUGGLE" in blob_vac or "COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN" in blob_vac)
             lean_vac = _extract_lean_code_from_compile_result(payload_vac, td_p)
             self.assertIsNone(lean_vac, f"Vacuous Firewall 2 claim must NOT fabricate witness theorem: {lean_vac}")
 

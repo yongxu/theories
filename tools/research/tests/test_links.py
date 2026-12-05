@@ -86,6 +86,28 @@ class LinkCheckTests(unittest.TestCase):
             self.assertEqual(sorted((b['target'], b['kind']) for b in result['not_in_repository']),
                              [('../audio/original.m4a', 'ignored-by-git'), ('../sub/README.md', 'in-submodule')])
 
+    def test_frozen_dir_resolves_moved_targets_via_receipts(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            files = {
+                'experiments/lab/FREEZE-SPEC.json': '{"frozen": true}\n',
+                'experiments/lab/README.md': '[old](../../docs/OLD.md#sec) [missing](../../docs/NOPE.md)\n',
+                'docs/moved/NEW.md': '# Sec\n',
+                '_process/architecture/moves/m1.json': json.dumps({
+                    'files': [{'old_path': 'docs/OLD.md', 'new_path': 'docs/moved/NEW.md'}]
+                }),
+            }
+            for name, body in files.items():
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                (root / name).write_text(body)
+            subprocess.run(['git', 'init', '-q'], cwd=root, check=True)
+            subprocess.run(['git', 'add', '-A'], cwd=root, check=True)
+            settings = {'move_pin_manifests': ['**/*freeze*.json'], 'move_receipts': '_process/architecture/moves'}
+            classifier = paths.Classifier(settings=settings, root=root, generated=set())
+            result = moves.check_links(root, only=['experiments/lab'], classifier=classifier)
+            self.assertEqual([(b['target'], b['kind']) for b in result['list']],
+                             [('../../docs/NOPE.md', 'missing-path')])
+
 
 if __name__ == '__main__':
     unittest.main()

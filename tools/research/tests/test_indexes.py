@@ -263,7 +263,7 @@ class IndexTests(unittest.TestCase):
     def test_section_11_table_is_read(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            (root / 'theories/becoming/chapters').mkdir(parents=True)
+            (root / indexes.CANONICAL).parent.mkdir(parents=True, exist_ok=True)
             (root / indexes.CANONICAL).write_text('| Kind | Chapter | Status |\n|---|---|---|\n| Method | [NONDUAL-METHOD](NONDUAL-METHOD.md) | Read first. |\n')
             self.assertEqual(indexes.chapter_table(root), {'NONDUAL-METHOD.md': ('Method', 'Read first.')})
 

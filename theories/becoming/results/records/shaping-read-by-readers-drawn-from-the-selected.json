@@ -315,9 +315,9 @@
       "sha256": "39f6f0a1e0d4b063dd6debe4f3a0ff3b0b161dd7b98f14d66e29f1c06a4b2a66"
     },
     {
-      "path": "theories/becoming/THE-THEORY-OF-BECOMING.md",
+      "path": "theories/becoming/topics/THE-THEORY-OF-BECOMING.md",
       "role": "statement",
-      "sha256": "23b60b8f4c9db670ea8bc99e972c746dbefb1f51c545510bcf544d5471daaacf"
+      "sha256": "85cd49125a60739f874ca858342823e76ba8d154b2ec0a42fedbd6f34b5c3998"
     },
     {
       "path": "theories/meta-attractor/README.md",

@@ -87,7 +87,7 @@ Where lo < c < hi the model is the stag hunt in which the second strategy's payo
 | integration | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ma4-drawn-shaping/NOTE.md) | — |
 | review | [REVIEW-MA4.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ma4-drawn-shaping/REVIEW-MA4.md) | — |
 | statement | [02-MAP.md](../../chapters/02-MAP.md) | — |
-| statement | [THE-THEORY-OF-BECOMING.md](../../THE-THEORY-OF-BECOMING.md) | — |
+| statement | [THE-THEORY-OF-BECOMING.md](../../topics/THE-THEORY-OF-BECOMING.md) | — |
 | statement | [README.md](../../../meta-attractor/README.md) | — |
 | integration | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/aj8-selection-one-law/NOTE.md) | — |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |

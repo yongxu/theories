@@ -42,7 +42,7 @@ Deliver:
 ### Task C — Presentation Upgrade Delta Audit & Pending Workboard Dispositions
 Inspect:
 - `git log --stat b36a2727a..9143d4048` (Repo Presentation Upgrade Waves 0–5)
-- `theories/becoming/ONE-PAGE.md`, `theories/becoming/CANONICAL-MAP.md`, `theories/becoming/ALIGNMENT-FOUNDATION.md`, `theories/becoming/HUMAN-AUDIT-GUIDE.md` (and check parity with `README.md`)
+- `theories/becoming/ONE-PAGE.md`, `theories/becoming/topics/CANONICAL-MAP.md`, `theories/becoming/ALIGNMENT-FOUNDATION.md`, `theories/becoming/topics/HUMAN-AUDIT-GUIDE.md` (and check parity with `README.md`)
 - `_process/BECOMING-WORKBOARD.md` ("Decisions pending Ren" & Row DJ open scratch proofs)
 - `_process/history/workboard/2026-11.md` (search for `line 0` / `ONE-PAGE.md` lock parenthesis) and find any remaining old scratch `.lean` / `.lean.txt` proofs referenced by Row DJ (e.g. via `tools/research/lean_catalogue.py` or `development/`).
 
