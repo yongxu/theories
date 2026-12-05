@@ -1,0 +1,1073 @@
+{
+  "schema_version": "2026-12-05.phase0.v1",
+  "purpose": "Verified primary citation provenance for Phase 0 Crosswalk drafts (DL-01..DL-10, NS-01..NS-10).",
+  "epistemic_discipline": {
+    "rule_1_and_2": "All 20 domain entries retain formal status unmapped_yet until checked Lean bridges and empirical protocols land; zero-hit or unmapped items are never treated as deadwood.",
+    "firewall_1": "Finite ⊭ Eternal (NEVER_CERTIFIED_BY_FINITE_LOGS): empirical demonstrations and simulations do not certify eternal laws.",
+    "firewall_2": "Dynamics ⊭ Orientation: dynamical or biological mechanisms never entail normative orientation (向〔生〕) or phenomenal qualia.",
+    "verification_date": "2026-12-05",
+    "verification_method": "search_web bibliographic lookup; uninspected page locators or secondary comparisons are flagged explicitly in unverified_details."
+  },
+  "items": [
+    {
+      "id": "DL-01",
+      "crosswalk_file": "crosswalk-dl-mechanisms.md",
+      "anchor": "dl-01",
+      "topic": "Transformer residual stream and feature superposition (Superposition & SAEs)",
+      "formal_status": "unmapped_yet",
+      "what_became_of_it": "fresh-reading",
+      "classification": "scope",
+      "primary_sources": [
+        {
+          "citation_key": "elhage2022superposition",
+          "authors": ["Nelson Elhage", "Tristan Hume", "Catherine Olsson", "Nicholas Schiefer", "Tom Henighan", "Shauna Kravec", "Zac Hatfield-Dodds", "Robert Lasenby", "Dawn Drain", "Carol Chen", "Roger Grosse", "Sam McCandlish", "Jared Kaplan", "Dario Amodei", "Martin Wattenberg", "Christopher Olah"],
+          "year": 2022,
+          "title": "Toy Models of Superposition",
+          "venue": "Anthropic Transformer Circuits Thread",
+          "verified_identifier": "arXiv:2209.10652",
+          "core_result": "Demonstrates in toy ReLU networks how M >> d sparse features pack into polysemantic neurons via nearly orthogonal directions, exhibiting phase transitions, uniform polytope geometry, and a link to adversarial examples.",
+          "empirical_limits": "Toy linear-input ReLU models; realistic LLM residual-stream superposition lacks closed-form analytical characterization.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        },
+        {
+          "citation_key": "bricken2023monosemanticity",
+          "authors": ["Trenton Bricken", "et al. (Anthropic Interpretability team)"],
+          "year": 2023,
+          "title": "Towards Monosemanticity: Decomposing Language Models With Dictionary Learning",
+          "venue": "Anthropic Transformer Circuits Thread",
+          "verified_identifier": null,
+          "core_result": "Sparse autoencoders (SAEs) decompose 512 neurons of a 1-layer transformer into over 4,000 interpretable monosemantic features.",
+          "empirical_limits": "Demonstrated on a 1-layer 512-neuron toy transformer; dictionary completeness and reconstruction fidelity remain open.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Full coauthor list beyond first author Trenton Bricken not enumerated in search summary."]
+        },
+        {
+          "citation_key": "templeton2024scaling",
+          "authors": ["Adly Templeton", "et al. (Anthropic Interpretability team)"],
+          "year": 2024,
+          "title": "Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet",
+          "venue": "Anthropic Transformer Circuits Thread",
+          "verified_identifier": null,
+          "core_result": "Scales SAE dictionary learning to Claude 3 Sonnet's middle-layer residual stream (up to 34M latent features), showing causal feature steering.",
+          "empirical_limits": "Sparse dictionary features remain approximate projections; feature splitting, absorption, and missing rare features leave full-model completeness uncertified.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Full coauthor list beyond first author Adly Templeton not enumerated in search summary."]
+        }
+      ]
+    },
+    {
+      "id": "DL-02",
+      "crosswalk_file": "crosswalk-dl-mechanisms.md",
+      "anchor": "dl-02",
+      "topic": "Self-attention dynamic routing and in-context learning (ICL & Induction Heads)",
+      "formal_status": "unmapped_yet",
+      "what_became_of_it": "fresh-reading",
+      "classification": "scope",
+      "primary_sources": [
+        {
+          "citation_key": "olsson2022induction",
+          "authors": ["Catherine Olsson", "Nelson Elhage", "Neel Nanda", "Nicholas Joseph", "Nova DasSarma", "Tom Henighan", "Ben Mann", "Amanda Askell", "Yuntao Bai", "Anna Chen", "Tom Conerly", "Dawn Drain", "Deep Ganguli", "Zac Hatfield-Dodds", "Danny Hernandez", "Scott Johnston", "Andy Jones", "Jackson Kernion", "Liane Lovitt", "Kamal Ndousse", "Dario Amodei", "Tom Brown", "Jack Clark", "Jared Kaplan", "Sam McCandlish", "Chris Olah"],
+          "year": 2022,
+          "title": "In-context Learning and Induction Heads",
+          "venue": "Anthropic Transformer Circuits Thread",
+          "verified_identifier": null,
+          "core_result": "Six lines of evidence across 13M-13B models linking an abrupt training-time phase change (loss bump + induction-head [A][B]...[A]->[B] circuit formation) to the emergence of in-context learning.",
+          "empirical_limits": "Causal proof shown in small attention-only models; evidence in MLP-equipped large transformers is correlational.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        },
+        {
+          "citation_key": "garg2022icl",
+          "authors": ["Shivam Garg", "Dimitris Tsipras", "Percy Liang", "Gregory Valiant"],
+          "year": 2022,
+          "title": "What Can Transformers Learn In-Context? A Case Study of Simple Function Classes",
+          "venue": "NeurIPS 2022",
+          "verified_identifier": null,
+          "core_result": "Decoder-only transformers trained from scratch learn linear, sparse linear, decision tree, and 2-layer NN function classes in-context near Bayes/least-squares optimality.",
+          "empirical_limits": "Synthetic noiseless/structured function-class prompts; performance degrades under large out-of-distribution prompt shifts.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact NeurIPS page numbers not checked."]
+        },
+        {
+          "citation_key": "vonoswald2023gd",
+          "authors": ["Johannes von Oswald", "Eyvind Niklasson", "Ettore Randazzo", "João Sacramento", "Alexander Mordvintsev", "Andrey Zhmoginov", "Max Vladymyrov"],
+          "year": 2023,
+          "title": "Transformers Learn In-Context by Gradient Descent",
+          "venue": "ICML 2023",
+          "verified_identifier": null,
+          "core_result": "Constructs explicit linear self-attention weights performing gradient descent steps on an implicit regression loss in the forward pass (mesa-optimization).",
+          "empirical_limits": "Exact analytical GD equivalence relies on linear self-attention constructions; softmax + MLP transformers deviate via learned curvature and representation layers.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact ICML page numbers not checked."]
+        }
+      ]
+    },
+    {
+      "id": "DL-03",
+      "crosswalk_file": "crosswalk-dl-mechanisms.md",
+      "anchor": "dl-03",
+      "topic": "Non-convex loss landscapes, Edge of Stability, and implicit bias",
+      "formal_status": "unmapped_yet",
+      "what_became_of_it": "fresh-reading",
+      "classification": "divergence",
+      "primary_sources": [
+        {
+          "citation_key": "cohen2021eos",
+          "authors": ["Jeremy M. Cohen", "Simran Kaur", "Yuanzhi Li", "J. Zico Kolter", "Ameet Talwalkar"],
+          "year": 2021,
+          "title": "Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability",
+          "venue": "ICLR 2021",
+          "verified_identifier": null,
+          "core_result": "Full-batch/large-batch GD exhibits progressive sharpening until Hessian top eigenvalue lambda_max reaches 2/eta, then hovers near 2/eta while loss decreases non-monotonically without diverging.",
+          "empirical_limits": "Most cleanly observed in full-batch/large-batch GD; small-batch SGD noise modifies sharpness dynamics.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact ICLR page/URL locator not archived."]
+        },
+        {
+          "citation_key": "damian2023selfstab",
+          "authors": ["Alex Damian", "Eshaan Nichani", "Jason D. Lee"],
+          "year": 2023,
+          "title": "Self-Stabilization: The Implicit Bias of Gradient Descent at the Edge of Stability",
+          "venue": "ICLR 2023 Spotlight",
+          "verified_identifier": null,
+          "core_result": "Explains EoS via cubic Taylor expansion self-stabilization along the top Hessian eigenvector, yielding implicit dynamics akin to projected GD constrained to sharpness <= 2/eta.",
+          "empirical_limits": "Relies on local third-order Taylor regularity and batch-GD assumptions around the sharpness boundary.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        },
+        {
+          "citation_key": "soudry2018implicit",
+          "authors": ["Daniel Soudry", "Elad Hoffer", "Mor Shpigel Nacson", "Suriya Gunasekar", "Nathan Srebro"],
+          "year": 2018,
+          "title": "The Implicit Bias of Gradient Descent on Separable Data",
+          "venue": "Journal of Machine Learning Research, Vol. 19, no. 70, pp. 1-57",
+          "verified_identifier": null,
+          "core_result": "Proves unregularized GD on linearly separable data with exponential/logistic loss converges in direction to the L2 max-margin separator.",
+          "empirical_limits": "Requires linear separability and small step-size regime.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        },
+        {
+          "citation_key": "lyu2020margin",
+          "authors": ["Kaifeng Lyu", "Jian Li"],
+          "year": 2020,
+          "title": "Gradient Descent Maximizes the Margin of Homogeneous Neural Networks",
+          "venue": "ICLR 2020",
+          "verified_identifier": null,
+          "core_result": "Proves normalized parameters of deep homogeneous networks (ReLU/LeakyReLU) under GD/gradient flow converge to KKT points of a margin-maximization problem.",
+          "empirical_limits": "Assumes positive homogeneity (no bias/skip asymmetries breaking homogeneity) and small learning rate/gradient flow regime.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        }
+      ]
+    },
+    {
+      "id": "DL-04",
+      "crosswalk_file": "crosswalk-dl-mechanisms.md",
+      "anchor": "dl-04",
+      "topic": "Adaptive optimizers, momentum, and decoupled weight decay",
+      "formal_status": "unmapped_yet",
+      "what_became_of_it": "fresh-reading",
+      "classification": "scope",
+      "primary_sources": [
+        {
+          "citation_key": "kingma2015adam",
+          "authors": ["Diederik P. Kingma", "Jimmy Ba"],
+          "year": 2015,
+          "title": "Adam: A Method for Stochastic Optimization",
+          "venue": "ICLR 2015 (secondary venue check)",
+          "verified_identifier": null,
+          "core_result": "Introduces adaptive coordinate-wise first-moment (m_t) and uncentered second-moment (v_t) gradient moving-average updates.",
+          "empirical_limits": "Stateful m_t/v_t memory introduces non-isotropic preconditioning and lag under non-stationary objectives; Reddi et al. (not checked directly) later noted convex convergence counterexamples.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["ICLR 2015 venue and Reddi et al. convergence counterexample noted as secondary."]
+        },
+        {
+          "citation_key": "loshchilov2019adamw",
+          "authors": ["Ilya Loshchilov", "Frank Hutter"],
+          "year": 2019,
+          "title": "Decoupled Weight Decay Regularization",
+          "venue": "ICLR 2019 (secondary venue check)",
+          "verified_identifier": null,
+          "core_result": "Shows L2 regularization is not equivalent to weight decay in Adam because L2 gradients get divided by sqrt(v_t); decoupling weight decay (AdamW) improves generalization.",
+          "empirical_limits": "Hyperparameter sensitivity across schedule/warmup regimes remains empirical.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact ICLR 2019 page locator not checked."]
+        },
+        {
+          "citation_key": "kunstner2023sign",
+          "authors": ["Frederik Kunstner", "Jacques Chen", "Jonathan Wilder Lavington", "Mark Schmidt"],
+          "year": 2023,
+          "title": "Noise Is Not the Main Factor Behind the Gap Between SGD and Adam on Transformers, But Sign Descent Might Be",
+          "venue": "ICLR 2023",
+          "verified_identifier": null,
+          "core_result": "Demonstrates the Adam-vs-SGD performance gap on Transformers persists in full-batch training (contradicting stochastic-noise explanations) and is largely matched by sign descent with momentum.",
+          "empirical_limits": "Empirical study across language-model benchmarks; complete theoretical convergence characterization on non-convex Transformers remains open.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        }
+      ]
+    },
+    {
+      "id": "DL-05",
+      "crosswalk_file": "crosswalk-dl-mechanisms.md",
+      "anchor": "dl-05",
+      "topic": "Representation collapse, pure-attention rank collapse, and Neural Collapse",
+      "formal_status": "unmapped_yet",
+      "what_became_of_it": "fresh-reading",
+      "classification": "divergence",
+      "primary_sources": [
+        {
+          "citation_key": "dong2021rankcollapse",
+          "authors": ["Yihe Dong", "Jean-Baptiste Cordonnier", "Andreas Loukas"],
+          "year": 2021,
+          "title": "Attention is Not All You Need: Pure Attention Loses Rank Doubly Exponentially with Depth",
+          "venue": "ICML 2021",
+          "verified_identifier": null,
+          "core_result": "Proves via path decomposition that pure self-attention without skip connections or MLPs collapses doubly exponentially with depth toward a rank-1 token-uniform matrix.",
+          "empirical_limits": "Applies strictly to pure self-attention stacks stripped of residual connections and MLPs.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact PMLR volume/page numbers not checked."]
+        },
+        {
+          "citation_key": "papyan2020neuralcollapse",
+          "authors": ["Vardan Papyan", "X. Y. Han", "David L. Donoho"],
+          "year": 2020,
+          "title": "Prevalence of neural collapse during the terminal phase of deep learning training",
+          "venue": "PNAS, Vol. 117, Issue 40, pp. 24652-24663",
+          "verified_identifier": "DOI: 10.1073/pnas.2015509117",
+          "core_result": "Documents NC1-NC4 in deep classification networks trained past zero error: within-class variability collapse, Simplex ETF class means, classifier self-duality, and nearest-class-center equivalence.",
+          "empirical_limits": "Observed in balanced supervised classification during terminal phase; intra-class collapse can discard fine-grained sub-class or OOD distinctions.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        }
+      ]
+    },
+    {
+      "id": "DL-06",
+      "crosswalk_file": "crosswalk-dl-mechanisms.md",
+      "anchor": "dl-06",
+      "topic": "Catastrophic forgetting and the stability-plasticity dilemma",
+      "formal_status": "unmapped_yet",
+      "what_became_of_it": "carried-in-part",
+      "classification": "scope",
+      "primary_sources": [
+        {
+          "citation_key": "mccloskey1989catastrophic",
+          "authors": ["Michael McCloskey", "Neal J. Cohen"],
+          "year": 1989,
+          "title": "Catastrophic interference in connectionist networks: The sequential learning problem",
+          "venue": "Unverified venue/pages in search summary",
+          "verified_identifier": null,
+          "core_result": "Identified catastrophic interference in sequential connectionist learning where new-task gradient updates overwrite distributed weights storing earlier tasks.",
+          "empirical_limits": "Demonstrated on small connectionist networks under strictly sequential unbuffered training.",
+          "verification_status": "verified_title_authors_year_only",
+          "unverified_details": ["Exact book-series volume and page span (Psychology of Learning and Motivation) not verified in search output."]
+        },
+        {
+          "citation_key": "kirkpatrick2017ewc",
+          "authors": ["James Kirkpatrick", "Razvan Pascanu", "Neil Rabinowitz", "Joel Veness", "Guillaume Desjardins", "Andrei A. Rusu", "Kieran Milan", "John Quan", "Tiago Ramalho", "Agnieszka Grabska-Barwinska", "Demis Hassabis", "Claudia Clopath", "Dharshan Kumaran", "Raia Hadsell"],
+          "year": 2017,
+          "title": "Overcoming catastrophic forgetting in neural networks",
+          "venue": "PNAS, 114(13), 3521-3526",
+          "verified_identifier": null,
+          "core_result": "Introduces Elastic Weight Consolidation (EWC), penalizing parameter changes weighted by the diagonal Fisher information matrix of prior tasks.",
+          "empirical_limits": "Diagonal Fisher approximation neglects parameter cross-correlations and can saturate plasticity across many tasks.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Middle author list beyond Kirkpatrick, Hassabis, Hadsell verified indirectly; full list should be cross-checked against PNAS PDF before atlas landing."]
+        },
+        {
+          "citation_key": "parisi2019continual",
+          "authors": ["German I. Parisi", "Ronald Kemker", "Jose L. Part", "Christopher Kanan", "Stefan Wermter"],
+          "year": 2019,
+          "title": "Continual lifelong learning with neural networks: A review",
+          "venue": "Neural Networks, Vol. 113, pp. 54-71",
+          "verified_identifier": null,
+          "core_result": "Comprehensive survey of stability-plasticity trade-offs across regularization, dynamic architecture expansion, and episodic/generative replay.",
+          "empirical_limits": "Review synthesis; shows no single mechanism universally solves non-stationary open-world continual learning.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        }
+      ]
+    },
+    {
+      "id": "DL-07",
+      "crosswalk_file": "crosswalk-dl-mechanisms.md",
+      "anchor": "dl-07",
+      "topic": "Alignment fine-tuning dynamics (SFT / RLHF / DPO / KL tilting)",
+      "formal_status": "unmapped_yet",
+      "what_became_of_it": "carried-in-part",
+      "classification": "scope",
+      "primary_sources": [
+        {
+          "citation_key": "christiano2017rlhf",
+          "authors": ["Paul F. Christiano", "Jan Leike", "Tom B. Brown", "Miljan Martic", "Shane Legg", "Dario Amodei"],
+          "year": 2017,
+          "title": "Deep Reinforcement Learning from Human Preferences",
+          "venue": "Preprint / conference paper (2017)",
+          "verified_identifier": null,
+          "core_result": "Demonstrates training deep RL policies in Atari and simulated robotics from pairwise human trajectory preferences via a learned reward model.",
+          "empirical_limits": "Assumes consistent pairwise human preferences and suffers if reward models misspecify rare trajectories.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Full coauthor list beyond Christiano et al. verified from secondary context; NeurIPS 2017 locator not directly printed."]
+        },
+        {
+          "citation_key": "ouyang2022instructgpt",
+          "authors": ["Long Ouyang", "et al. (OpenAI)"],
+          "year": 2022,
+          "title": "Training language models to follow instructions with human feedback",
+          "venue": "Preprint / conference paper (2022)",
+          "verified_identifier": null,
+          "core_result": "Establishes the 3-stage LLM RLHF pipeline (SFT -> RM -> KL-penalized PPO), showing 1.3B InstructGPT outputs preferred over raw 175B GPT-3.",
+          "empirical_limits": "Dependent on labeler distribution, preference consistency, and RM generalization.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Full author list beyond Long Ouyang not printed in search summary."]
+        },
+        {
+          "citation_key": "gao2023overoptimization",
+          "authors": ["Leo Gao", "John Schulman", "Jacob Hilton"],
+          "year": 2023,
+          "title": "Scaling Laws for Reward Model Overoptimization",
+          "venue": "ICML / PMLR (2023)",
+          "verified_identifier": null,
+          "core_result": "Quantifies Goodhart reward-model overoptimization vs. synthetic gold RM as a function of sqrt(KL) divergence and RM size under RL and Best-of-N.",
+          "empirical_limits": "Synthetic gold-RM setup; real human values lack an accessible gold oracle.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact PMLR volume/pages not printed."]
+        },
+        {
+          "citation_key": "rafailov2023dpo",
+          "authors": ["Rafael Rafailov", "et al."],
+          "year": 2023,
+          "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+          "venue": "Preprint / conference paper (2023)",
+          "verified_identifier": null,
+          "core_result": "Reparameterizes the closed-form KL-regularized optimal policy to optimize human preferences directly via binary cross-entropy without an explicit RM or online RL loop.",
+          "empirical_limits": "Off-policy likelihood shifts can shrink probability mass on both chosen and rejected responses under finite/out-of-distribution preference pairs.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Full coauthor list beyond Rafael Rafailov not printed in search summary."]
+        }
+      ]
+    },
+    {
+      "id": "DL-08",
+      "crosswalk_file": "crosswalk-dl-mechanisms.md",
+      "anchor": "dl-08",
+      "topic": "Double descent, grokking, and mechanistic phase transitions",
+      "formal_status": "unmapped_yet",
+      "what_became_of_it": "fresh-reading",
+      "classification": "scope",
+      "primary_sources": [
+        {
+          "citation_key": "belkin2019doubledescent",
+          "authors": ["Mikhail Belkin", "Daniel Hsu", "Siyuan Ma", "Soumik Mandal"],
+          "year": 2019,
+          "title": "Reconciling modern machine-learning practice and the classical bias–variance trade-off",
+          "venue": "PNAS (2019)",
+          "verified_identifier": null,
+          "core_result": "Shows test risk follows a double-descent curve: peaking at the interpolation threshold and falling again in the overparameterized regime.",
+          "empirical_limits": "Peaks depend on regularization, label noise, and implicit minimum-norm inductive biases.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact PNAS volume/pages and coauthors beyond Belkin et al. not printed in search summary."]
+        },
+        {
+          "citation_key": "power2022grokking",
+          "authors": ["Alethea Power", "Yuri Burda", "Harri Edwards", "Igor Babuschkin", "Vedant Misra"],
+          "year": 2022,
+          "title": "Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets",
+          "venue": "Preprint (2022)",
+          "verified_identifier": null,
+          "core_result": "Demonstrates abrupt delayed generalization long after zero training error on small algorithmic (e.g., modular arithmetic) datasets.",
+          "empirical_limits": "Strongest on small structured algorithmic datasets with weight decay/regularization.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Coauthor list beyond Power et al. verified from secondary context, not printed in search summary."]
+        },
+        {
+          "citation_key": "nanda2023progress",
+          "authors": ["Neel Nanda", "Lawrence Chan", "Tom Lieberum", "Jess Smith", "Jacob Steinhardt"],
+          "year": 2023,
+          "title": "Progress measures for grokking via mechanistic interpretability",
+          "venue": "Preprint / ICLR 2023 (secondary)",
+          "verified_identifier": null,
+          "core_result": "Reverse-engineers modular-addition grokking into trigonometric/Fourier algorithms and decomposes training into continuous memorization, circuit formation, and cleanup phases.",
+          "empirical_limits": "Detailed Fourier circuit decomposition demonstrated on 1-layer modular arithmetic transformers.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Full coauthor list beyond Nanda et al. not printed in search summary."]
+        }
+      ]
+    },
+    {
+      "id": "DL-09",
+      "crosswalk_file": "crosswalk-dl-mechanisms.md",
+      "anchor": "dl-09",
+      "topic": "Scaling laws and capacity-capability-conscience decoupling",
+      "formal_status": "unmapped_yet",
+      "what_became_of_it": "carried-in-part",
+      "classification": "scope",
+      "primary_sources": [
+        {
+          "citation_key": "kaplan2020scaling",
+          "authors": ["Jared Kaplan", "et al. (OpenAI)"],
+          "year": 2020,
+          "title": "Scaling Laws for Neural Language Models",
+          "venue": "Preprint (Jan 2020)",
+          "verified_identifier": null,
+          "core_result": "Shows cross-entropy loss scales smoothly as power laws in model parameters N, dataset size D, and compute C across orders of magnitude.",
+          "empirical_limits": "Focused on pre-training cross-entropy loss; underestimates data scaling relative to Hoffmann et al. (2022).",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Full coauthor list beyond Jared Kaplan not printed in search summary."]
+        },
+        {
+          "citation_key": "hoffmann2022chinchilla",
+          "authors": ["Jordan Hoffmann", "et al. (DeepMind)"],
+          "year": 2022,
+          "title": "Training Compute-Optimal Large Language Models",
+          "venue": "Preprint / NeurIPS (March 2022)",
+          "verified_identifier": null,
+          "core_result": "Shows model size N and training tokens D should scale in equal proportions for compute optimality (70B Chinchilla outperforming 280B Gopher).",
+          "empirical_limits": "Compute-optimal training balance ignores inference-cost asymmetry and alignment robustness.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Full coauthor list beyond Jordan Hoffmann not printed in search summary."]
+        },
+        {
+          "citation_key": "wei2022emergent",
+          "authors": ["Jason Wei", "et al. (Google)"],
+          "year": 2022,
+          "title": "Emergent Abilities of Large Language Models",
+          "venue": "Preprint / TMLR (June 2022)",
+          "verified_identifier": null,
+          "core_result": "Documents sharp downstream task-accuracy jumps appearing only above scale thresholds.",
+          "empirical_limits": "Challenged by Schaeffer et al. (2023) as heavily sensitive to discontinuous evaluation metrics.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Full coauthor list beyond Jason Wei not printed in search summary."]
+        },
+        {
+          "citation_key": "schaeffer2023mirage",
+          "authors": ["Rylan Schaeffer", "Brando Miranda", "Sanmi Koyejo"],
+          "year": 2023,
+          "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+          "venue": "Preprint / NeurIPS (April 2023)",
+          "verified_identifier": null,
+          "core_result": "Demonstrates across BIG-Bench, InstructGPT/GPT-3, and vision models that abrupt emergent jumps largely vanish under continuous/linear metrics, yielding smooth scaling.",
+          "empirical_limits": "Metric choice explains benchmark jumps on many tasks without ruling out genuine mechanistic transitions (e.g., induction heads) during training.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        }
+      ]
+    },
+    {
+      "id": "DL-10",
+      "crosswalk_file": "crosswalk-dl-mechanisms.md",
+      "anchor": "dl-10",
+      "topic": "Latent world models, compounding rollout error, and Model Collapse",
+      "formal_status": "unmapped_yet",
+      "what_became_of_it": "carried-in-part",
+      "classification": "scope",
+      "primary_sources": [
+        {
+          "citation_key": "ha2018worldmodels",
+          "authors": ["David Ha", "Jürgen Schmidhuber"],
+          "year": 2018,
+          "title": "World Models",
+          "venue": "Preprint (2018)",
+          "verified_identifier": null,
+          "core_result": "Combines VAE + MDN-RNN latent world model so an RL controller trains inside dreamed latent trajectories before real-environment deployment.",
+          "empirical_limits": "Long latent rollouts can exploit flaws in the imperfect learned world model.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        },
+        {
+          "citation_key": "hafner2020dreamer",
+          "authors": ["Danijar Hafner", "Timothy Lillicrap", "Jimmy Ba", "Mohammad Norouzi"],
+          "year": 2020,
+          "title": "Dream to Control: Learning Behaviors by Latent Imagination",
+          "venue": "ICLR 2020",
+          "verified_identifier": null,
+          "core_result": "Introduces Dreamer, optimizing actor-critic policies by backpropagating analytic value gradients through long-horizon latent RSSM imagination.",
+          "empirical_limits": "Requires periodic real-environment interaction to prevent latent model drift.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Middle coauthors beyond Hafner verified from secondary context."]
+        },
+        {
+          "citation_key": "hafner2025dreamerv3",
+          "authors": ["Danijar Hafner", "et al."],
+          "year": 2025,
+          "title": "Mastering diverse control tasks through world models",
+          "venue": "Nature (2025)",
+          "verified_identifier": null,
+          "core_result": "DreamerV3 learns diverse control tasks including Minecraft diamond mining from scratch with fixed hyperparameters.",
+          "empirical_limits": "Continues to rely on real environment interaction loops rather than closed synthetic self-training.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact Nature volume/page numbers and full coauthor list not printed in search summary."]
+        },
+        {
+          "citation_key": "shumailov2024collapse",
+          "authors": ["Ilia Shumailov", "et al."],
+          "year": 2024,
+          "title": "AI models collapse when trained on recursively generated data",
+          "venue": "Nature (2024)",
+          "verified_identifier": null,
+          "core_result": "Formalizes and demonstrates Model Collapse across GMMs, VAEs, and LLMs: recursive training on predecessor-generated data truncates distribution tails and collapses output diversity.",
+          "empirical_limits": "Most severe under indiscriminate replacement of human/external data; mixed real+synthetic ratios and curated filtering modify collapse dynamics.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact Nature volume/page numbers and full coauthor list not printed in search summary."]
+        }
+      ]
+    },
+    {
+      "id": "NS-01",
+      "crosswalk_file": "crosswalk-neuroscience.md",
+      "anchor": "ns-01",
+      "topic": "Precision-weighted hierarchical predictive coding",
+      "formal_status": "unmapped_yet",
+      "what_became_of_it": "carried-in-part",
+      "classification": "scope",
+      "primary_sources": [
+        {
+          "citation_key": "rao1999predictive",
+          "authors": ["Rajesh P. N. Rao", "Dana H. Ballard"],
+          "year": 1999,
+          "title": "Predictive coding in the visual cortex: A functional interpretation of some extra-classical receptive-field effects",
+          "venue": "Nature Neuroscience, 2(1), 79-87",
+          "verified_identifier": null,
+          "core_result": "Hierarchical generative model where feedback carries top-down predictions and feedforward carries residual prediction errors, accounting for extra-classical receptive fields (end-stopping, surround suppression).",
+          "empirical_limits": "Algorithmic visual-cortex simulation; circuit implementation left abstract.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        },
+        {
+          "citation_key": "friston2005cortical",
+          "authors": ["Karl J. Friston"],
+          "year": 2005,
+          "title": "A theory of cortical responses",
+          "venue": "Philosophical Transactions of the Royal Society B",
+          "verified_identifier": null,
+          "core_result": "Formalizes cortical predictive coding within variational Free Energy minimization.",
+          "empirical_limits": "Relies on Gaussian/Laplace local assumptions for empirical Bayes cortical message passing.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact Phil. Trans. B volume/page numbers not printed."]
+        },
+        {
+          "citation_key": "friston2010fep",
+          "authors": ["Karl J. Friston"],
+          "year": 2010,
+          "title": "The free-energy principle: a unified brain theory?",
+          "venue": "Nature Reviews Neuroscience, 11(2), 127-138",
+          "verified_identifier": null,
+          "core_result": "Unifies perception, action, and learning as minimizing variational free energy.",
+          "empirical_limits": "Overarching principle often criticized for non-falsifiable generality unless instantiated with explicit circuit models.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        },
+        {
+          "citation_key": "bastos2012canonical",
+          "authors": ["Andre M. Bastos", "W. Martin Usrey", "Rick A. Adams", "George R. Mangun", "Pascal Fries", "Karl J. Friston"],
+          "year": 2012,
+          "title": "Canonical microcircuits for predictive coding",
+          "venue": "Neuron, 76(4), 695-711",
+          "verified_identifier": null,
+          "core_result": "Maps predictive coding onto laminar cortical columns (deep prediction populations vs. superficial error populations) and spectral asymmetries (alpha/beta feedback vs. gamma feedforward).",
+          "empirical_limits": "Laminar/spectral correspondence remains actively debated empirically.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        },
+        {
+          "citation_key": "keller2018predictive",
+          "authors": ["Georg B. Keller", "Thomas D. Mrsic-Flogel"],
+          "year": 2018,
+          "title": "Predictive processing: a canonical cortical computation",
+          "venue": "Neuron",
+          "verified_identifier": null,
+          "core_result": "Details microcircuit requirements for positive/negative prediction-error neurons and proposes falsifiable two-photon tests.",
+          "empirical_limits": "Explicit error-neuron populations remain difficult to isolate cleanly across all cortical areas.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact Neuron 2018 volume/page numbers not printed."]
+        },
+        {
+          "citation_key": "walsh2020evaluating",
+          "authors": ["Kevin S. Walsh", "David P. McGovern", "Andy Clark", "Redmond G. O'Connell"],
+          "year": 2020,
+          "title": "Evaluating the neurophysiological evidence for predictive processing as a model of perception",
+          "venue": "Annals of the New York Academy of Sciences",
+          "verified_identifier": null,
+          "core_result": "Critically reviews EEG/MEG/fMRI and animal evidence for predictive processing, finding substantial methodological ambiguity in isolating dedicated error vs. prediction units in human cortex.",
+          "empirical_limits": "Highlights persistent gaps between predictive-coding theory and unambiguous human neurophysiological confirmation.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact Ann. N.Y. Acad. Sci. volume/page numbers not printed."]
+        },
+        {
+          "citation_key": "millidge2021pc",
+          "authors": ["Beren Millidge", "Anil Seth", "Christopher L. Buckley"],
+          "year": 2021,
+          "title": "Predictive Coding: a Theoretical and Experimental Review",
+          "venue": "Preprint",
+          "verified_identifier": "arXiv:2107.12979",
+          "core_result": "Synthesizes mathematical predictive coding equations, biological microcircuit plausibility, and formal connections to backpropagation.",
+          "empirical_limits": "Notes remaining biological plausibility hurdles (weight transport, exact error-unit dynamics).",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        }
+      ]
+    },
+    {
+      "id": "NS-02",
+      "crosswalk_file": "crosswalk-neuroscience.md",
+      "anchor": "ns-02",
+      "topic": "Cortical E/I balance, neural criticality, and the reverberating regime",
+      "formal_status": "unmapped_yet",
+      "what_became_of_it": "fresh-reading",
+      "classification": "divergence",
+      "primary_sources": [
+        {
+          "citation_key": "beggs2003avalanches",
+          "authors": ["John M. Beggs", "Dietmar Plenz"],
+          "year": 2003,
+          "title": "Neuronal avalanches in neocortical circuits",
+          "venue": "The Journal of Neuroscience, 23(35), 11167-11177",
+          "verified_identifier": null,
+          "core_result": "Demonstrates power-law neuronal avalanche cascades (size exponent ~ -3/2) in cortical slices/cultures consistent with critical branching parameter sigma ~ 1.",
+          "empirical_limits": "In vitro slices/cultures; later contested for intact cortex under subsampling corrections.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        },
+        {
+          "citation_key": "vogels2011inhibitory",
+          "authors": ["Tim P. Vogels", "Henning Sprekeler", "Friedemann Zenke", "Claudia Clopath", "Wulfram Gerstner"],
+          "year": 2011,
+          "title": "Inhibitory plasticity balances excitation and inhibition in sensory pathways and memory networks",
+          "venue": "Science",
+          "verified_identifier": null,
+          "core_result": "Local inhibitory synaptic plasticity dynamically balances excitation and inhibition, producing an asynchronous-irregular (AI) state supporting stable memory.",
+          "empirical_limits": "Model relies on specific symmetric inhibitory STDP rules.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact Science volume/page numbers not printed."]
+        },
+        {
+          "citation_key": "deco2014ei",
+          "authors": ["Gustavo Deco", "Adrián Ponce-Alvarez", "Patric Hagmann", "Gian Luca Romani", "Dante Mantini", "Maurizio Corbetta"],
+          "year": 2014,
+          "title": "How local excitation-inhibition ratio impacts the whole brain dynamics",
+          "venue": "The Journal of Neuroscience, 34(23), 7886-7898",
+          "verified_identifier": "DOI: 10.1523/JNEUROSCI.5068-13.2014",
+          "core_result": "Shows local E/I feedback inhibition control shapes global whole-brain resting functional connectivity.",
+          "empirical_limits": "Whole-brain mean-field approximation abstracts away microcircuit heterogeneity.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        },
+        {
+          "citation_key": "wilting2018reverberating",
+          "authors": ["Jens Wilting", "Viola Priesemann"],
+          "year": 2018,
+          "title": "Inferring collective dynamical states from widely unobserved systems",
+          "venue": "Nature Communications, 9, 2325",
+          "verified_identifier": null,
+          "core_result": "Develops a subsampling-invariant estimator and finds intact cortex in rats, cats, and monkeys operates in a slightly subcritical reverberating regime (sigma < 1) rather than strict sigma = 1 criticality.",
+          "empirical_limits": "Assumes branching-process linearization on coarse spike-count bins.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        }
+      ]
+    },
+    {
+      "id": "NS-03",
+      "crosswalk_file": "crosswalk-neuroscience.md",
+      "anchor": "ns-03",
+      "topic": "Synaptic plasticity (STDP / BCM) and homeostatic synaptic scaling",
+      "formal_status": "unmapped_yet",
+      "what_became_of_it": "fresh-reading",
+      "classification": "scope",
+      "primary_sources": [
+        {
+          "citation_key": "bcm1982",
+          "authors": ["Elie L. Bienenstock", "Leon N. Cooper", "Paul W. Munro"],
+          "year": 1982,
+          "title": "Theory for the development of neuron selectivity: orientation specificity and binocular interaction in visual cortex",
+          "venue": "The Journal of Neuroscience, 2(1), 32-48",
+          "verified_identifier": null,
+          "core_result": "Introduces bidirectional synaptic modification with a dynamic sliding threshold theta_M governed by recent postsynaptic activity to stabilize Hebbian selectivity.",
+          "empirical_limits": "Rate-based phenomenological rule without explicit spike-timing or receptor mechanisms.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        },
+        {
+          "citation_key": "bipoo1998stdp",
+          "authors": ["Guo-qiang Bi", "Mu-ming Poo"],
+          "year": 1998,
+          "title": "Synaptic modifications in cultured hippocampal neurons: Dependence on spike timing, synaptic strength, and postsynaptic cell type",
+          "venue": "The Journal of Neuroscience, 18(24), 10464-10472",
+          "verified_identifier": null,
+          "core_result": "Quantifies millisecond-scale STDP window (~20 ms): pre-before-post triggers LTP while post-before-pre triggers LTD.",
+          "empirical_limits": "Cultured hippocampal neurons; unstabilized STDP creates positive-feedback runaway without slow regulation.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        },
+        {
+          "citation_key": "turrigiano2008scaling",
+          "authors": ["Gina G. Turrigiano"],
+          "year": 2008,
+          "title": "The self-tuning neuron: synaptic scaling of excitatory synapses",
+          "venue": "Cell, 135(3), 422-435",
+          "verified_identifier": null,
+          "core_result": "Reviews homeostatic synaptic scaling: slow global multiplicative rescaling of excitatory synapses keeping firing rates in a viable range while preserving relative weight differences.",
+          "empirical_limits": "Cell-wide multiplicative scaling interacts with local heterosynaptic and structural mechanisms whose necessity varies by circuit.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        }
+      ]
+    },
+    {
+      "id": "NS-04",
+      "crosswalk_file": "crosswalk-neuroscience.md",
+      "anchor": "ns-04",
+      "topic": "Basal ganglia dopamine RPE, dual-system arbitration, STN pause, and human devaluation wall",
+      "formal_status": "unmapped_yet",
+      "what_became_of_it": "carried-in-part",
+      "classification": "divergence",
+      "primary_sources": [
+        {
+          "citation_key": "schultz1997rpe",
+          "authors": ["Wolfram Schultz", "Peter Dayan", "P. Read Montague"],
+          "year": 1997,
+          "title": "A neural substrate of prediction and reward",
+          "venue": "Science",
+          "verified_identifier": null,
+          "core_result": "Midbrain dopamine neuron phasic firing signals reward prediction errors (RPE) matching TD reinforcement learning.",
+          "empirical_limits": "Later literature notes DA also signals salience, vigor, and non-scalar distributional/belief errors.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact Science volume/page numbers not printed."]
+        },
+        {
+          "citation_key": "daw2005uncertainty",
+          "authors": ["Nathaniel D. Daw", "Yael Niv", "Peter Dayan"],
+          "year": 2005,
+          "title": "Uncertainty-based competition between prefrontal and dorsolateral striatal systems for behavioral control",
+          "venue": "Nature Neuroscience",
+          "verified_identifier": null,
+          "core_result": "Proposes uncertainty-weighted arbitration between prefrontal model-based and dorsolateral striatal model-free reinforcement learning.",
+          "empirical_limits": "Arbitration rule abstracts complex corticostriatal parallel loops.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact Nature Neuroscience volume/page numbers not printed."]
+        },
+        {
+          "citation_key": "frank2006hold",
+          "authors": ["Michael J. Frank"],
+          "year": 2006,
+          "title": "Hold your horses: a dynamic computational role for the subthalamic nucleus in decision making",
+          "venue": "Neural Networks, 19(8), 1120-1136",
+          "verified_identifier": "DOI: 10.1016/j.neunet.2006.03.006",
+          "core_result": "Models the subthalamic nucleus (STN) as a global brake raising decision thresholds under high response conflict to prevent premature impulsive choice.",
+          "empirical_limits": "Circuit-level neural network model; human conflict-pause timing varies with task urgency.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        },
+        {
+          "citation_key": "dewit2018fivefailures",
+          "authors": ["Sanne de Wit", "et al."],
+          "year": 2018,
+          "title": "Shifting the balance between goals and habits: Five failures in experimental habit induction",
+          "venue": "Journal of Experimental Psychology: General",
+          "verified_identifier": null,
+          "core_result": "Reports five consecutive failures to replicate overtraining-induced devaluation-insensitive habits in healthy humans; participants remained goal-sensitive.",
+          "empirical_limits": "Directly challenges naive translation of rodent overtraining habit locks to healthy humans.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Full coauthor list beyond Sanne de Wit and exact JEP:G volume/pages not printed."]
+        }
+      ]
+    },
+    {
+      "id": "NS-05",
+      "crosswalk_file": "crosswalk-neuroscience.md",
+      "anchor": "ns-05",
+      "topic": "Prefrontal executive control, working-memory gating (PBWM), and Expected Value of Control (EVC)",
+      "formal_status": "unmapped_yet",
+      "what_became_of_it": "fresh-reading",
+      "classification": "scope",
+      "primary_sources": [
+        {
+          "citation_key": "miller2001pfc",
+          "authors": ["Earl K. Miller", "Jonathan D. Cohen"],
+          "year": 2001,
+          "title": "An integrative theory of prefrontal cortex function",
+          "venue": "Annual Review of Neuroscience",
+          "verified_identifier": null,
+          "core_result": "Proposes PFC maintains active goal/rule representations emitting top-down bias signals to guide neural pathways over prepotent responses.",
+          "empirical_limits": "Descriptive architectural synthesis without explicit gating/effort-cost equations.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact Annu. Rev. Neurosci. volume/page numbers not printed."]
+        },
+        {
+          "citation_key": "oreilly2006pbwm",
+          "authors": ["Randall C. O'Reilly", "Michael J. Frank"],
+          "year": 2006,
+          "title": "Making working memory work: a computational model of learning in the prefrontal cortex and basal ganglia",
+          "venue": "Neural Computation, 18(2), 283-328",
+          "verified_identifier": null,
+          "core_result": "Introduces PBWM: basal ganglia disinhibitory loops learn RL-gated input/maintenance switches over PFC working-memory stripes without a homunculus.",
+          "empirical_limits": "Discrete stripe-gating model; continuous interference limits remain outside discrete stripe gating.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        },
+        {
+          "citation_key": "shenhav2013evc",
+          "authors": ["Amitai Shenhav", "Matthew M. Botvinick", "Jonathan D. Cohen"],
+          "year": 2013,
+          "title": "The Expected Value of Control: an integrative theory of anterior cingulate cortex function",
+          "venue": "Neuron",
+          "verified_identifier": null,
+          "core_result": "Formalizes dACC control allocation as maximizing EVC = expected payoff of control minus intrinsic cognitive effort cost.",
+          "empirical_limits": "Leaves open how biological metabolic costs map quantitatively onto subjective effort cost.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact Neuron volume/page numbers not printed."]
+        }
+      ]
+    },
+    {
+      "id": "NS-06",
+      "crosswalk_file": "crosswalk-neuroscience.md",
+      "anchor": "ns-06",
+      "topic": "Hippocampal-neocortical Complementary Learning Systems (CLS) and sleep replay",
+      "formal_status": "unmapped_yet",
+      "what_became_of_it": "fresh-reading",
+      "classification": "scope",
+      "primary_sources": [
+        {
+          "citation_key": "wilson1994replay",
+          "authors": ["Matthew A. Wilson", "Bruce L. McNaughton"],
+          "year": 1994,
+          "title": "Reactivation of hippocampal ensemble memories during sleep",
+          "venue": "Science",
+          "verified_identifier": null,
+          "core_result": "Demonstrates rat hippocampal place-cell ensembles active during exploration reactivate in preserved temporal order during subsequent slow-wave sleep.",
+          "empirical_limits": "Observation of replay correlation does not by itself isolate instructive transfer vs. homeostatic renormalization.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact Science volume/page numbers not printed."]
+        },
+        {
+          "citation_key": "mcclelland1995cls",
+          "authors": ["James L. McClelland", "Bruce L. McNaughton", "Randall C. O'Reilly"],
+          "year": 1995,
+          "title": "Why there are complementary learning systems in the hippocampus and neocortex: insights from the successes and failures of connectionist models of learning and memory",
+          "venue": "Psychological Review",
+          "verified_identifier": null,
+          "core_result": "Establishes CLS theory: fast pattern-separated hippocampal storage prevents catastrophic interference while slow interleaved replay consolidates structure into neocortex.",
+          "empirical_limits": "Original CLS slowed neocortical integration uniformly; later modified for schema-consistent rapid consolidation.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact Psychological Review volume/page numbers not printed."]
+        },
+        {
+          "citation_key": "kumaran2016cls",
+          "authors": ["Dharshan Kumaran", "Demis Hassabis", "James L. McClelland"],
+          "year": 2016,
+          "title": "What learning systems do intelligent agents need? Complementary learning systems theory updated",
+          "venue": "Trends in Cognitive Sciences",
+          "verified_identifier": null,
+          "core_result": "Updates CLS with schema-accelerated neocortical learning and links hippocampal replay to episodic replay buffers in deep RL.",
+          "empirical_limits": "Conceptual/architectural synthesis; SHY synaptic homeostasis alternatives remain an empirical debate.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact Trends Cogn. Sci. volume/page numbers not printed."]
+        }
+      ]
+    },
+    {
+      "id": "NS-07",
+      "crosswalk_file": "crosswalk-neuroscience.md",
+      "anchor": "ns-07",
+      "topic": "Insula-ACC interoception, allostasis, and allostatic load",
+      "formal_status": "unmapped_yet",
+      "what_became_of_it": "carried-in-part",
+      "classification": "scope",
+      "primary_sources": [
+        {
+          "citation_key": "mcewen1998allostatic",
+          "authors": ["Bruce S. McEwen"],
+          "year": 1998,
+          "title": "Stress, adaptation, and disease: Allostasis and allostatic load",
+          "venue": "Annals of the New York Academy of Sciences, 840(1), 33-44",
+          "verified_identifier": null,
+          "core_result": "Operationalizes allostasis (stability through active parameter change) and allostatic load (cumulative wear-and-tear under chronic HPA/autonomic/immune activation).",
+          "empirical_limits": "Composite biomarker indices of allostatic load vary across cohorts.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        },
+        {
+          "citation_key": "craig2009insula",
+          "authors": ["A. D. (Bud) Craig"],
+          "year": 2009,
+          "title": "How do you feel—now? The anterior insula and human awareness",
+          "venue": "Nature Reviews Neuroscience",
+          "verified_identifier": null,
+          "core_result": "Proposes anterior insular cortex re-represents ascending interoceptive bodily signals as a neural substrate for subjective awareness and feelings.",
+          "empirical_limits": "Neural correlate of interoceptive awareness; Firewall 2 prohibits equating cortical mapping with phenomenal qualia.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact Nature Reviews Neuroscience volume/page numbers not printed."]
+        },
+        {
+          "citation_key": "sterling2012allostasis",
+          "authors": ["Peter Sterling"],
+          "year": 2012,
+          "title": "Allostasis: a model of predictive regulation",
+          "venue": "Physiology & Behavior, 106(1), 5-15",
+          "verified_identifier": null,
+          "core_result": "Formalizes allostasis as brain-centered predictive regulation anticipating metabolic/physiological demands before errors arise.",
+          "empirical_limits": "Separating true predictive setpoint shifts from slow reactive feedback requires pre-deficit time-series tests.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        },
+        {
+          "citation_key": "barrett2015epic",
+          "authors": ["Lisa Feldman Barrett", "W. Kyle Simmons"],
+          "year": 2015,
+          "title": "Interoceptive predictions in the brain",
+          "venue": "Nature Reviews Neuroscience, 16(7), 419-429",
+          "verified_identifier": null,
+          "core_result": "Introduces EPIC: agranular visceromotor cortices issue descending allostatic predictions compared against ascending interoceptive prediction errors.",
+          "empirical_limits": "Laminar visceromotor prediction-error pathways remain under active neuroanatomical testing.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": []
+        }
+      ]
+    },
+    {
+      "id": "NS-08",
+      "crosswalk_file": "crosswalk-neuroscience.md",
+      "anchor": "ns-08",
+      "topic": "Neuromodulators as global meta-parameter routers (DA / NE / ACh / 5-HT)",
+      "formal_status": "unmapped_yet",
+      "what_became_of_it": "fresh-reading",
+      "classification": "divergence",
+      "primary_sources": [
+        {
+          "citation_key": "doya2002metalearning",
+          "authors": ["Kenji Doya"],
+          "year": 2002,
+          "title": "Metalearning and neuromodulation",
+          "venue": "Neural Networks",
+          "verified_identifier": null,
+          "core_result": "Working hypothesis mapping DA->RPE, 5-HT->temporal discount factor, NE->exploration randomness/temperature, and ACh->learning rate.",
+          "empirical_limits": "Explicitly a simplified 1-to-1 working hypothesis; real neuromodulators perform multiplexed, overlapping roles (e.g. DA vigor vs. RPE; 5-HT punishment/inhibition).",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact Neural Networks volume/page numbers not printed."]
+        },
+        {
+          "citation_key": "yu2005uncertainty",
+          "authors": ["Angela J. Yu", "Peter Dayan"],
+          "year": 2005,
+          "title": "Uncertainty, neuromodulation, and attention",
+          "venue": "Neuron",
+          "verified_identifier": null,
+          "core_result": "Bayesian model mapping acetylcholine (ACh) to expected uncertainty and noradrenaline (NE) to unexpected uncertainty / context switches.",
+          "empirical_limits": "Idealized Bayesian HMM uncertainty separation.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact Neuron volume/page numbers not printed."]
+        },
+        {
+          "citation_key": "astonjones2005lcne",
+          "authors": ["Gary Aston-Jones", "Jonathan D. Cohen"],
+          "year": 2005,
+          "title": "An integrative theory of locus coeruleus-norepinephrine function: adaptive gain and optimal performance",
+          "venue": "Annual Review of Neuroscience",
+          "verified_identifier": null,
+          "core_result": "Adaptive Gain Theory: phasic LC-NE supports task exploitation whereas tonic LC-NE promotes behavioral disengagement and exploration.",
+          "empirical_limits": "Interacts dynamically with frontoparietal control and unexpected-uncertainty signals.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact Annu. Rev. Neurosci. volume/page numbers not printed."]
+        }
+      ]
+    },
+    {
+      "id": "NS-09",
+      "crosswalk_file": "crosswalk-neuroscience.md",
+      "anchor": "ns-09",
+      "topic": "Amygdala-vmPFC emotional extinction, context renewal, and trauma hysteresis",
+      "formal_status": "unmapped_yet",
+      "what_became_of_it": "fresh-reading",
+      "classification": "scope",
+      "primary_sources": [
+        {
+          "citation_key": "ledoux2000emotion",
+          "authors": ["Joseph E. LeDoux"],
+          "year": 2000,
+          "title": "Emotion circuits in the brain",
+          "venue": "Annual Review of Neuroscience",
+          "verified_identifier": null,
+          "core_result": "Maps amygdala fear-conditioning circuitry across thalamic low-road and cortical high-road pathways.",
+          "empirical_limits": "Focuses primarily on Pavlovian threat conditioning rather than subjective emotional feelings.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact Annu. Rev. Neurosci. volume/page numbers not printed."]
+        },
+        {
+          "citation_key": "bouton2004extinction",
+          "authors": ["Mark E. Bouton"],
+          "year": 2004,
+          "title": "Context and behavioral processes in extinction",
+          "venue": "Learning & Memory",
+          "verified_identifier": null,
+          "core_result": "Establishes that extinction is new context-dependent inhibitory learning rather than erasure, explaining renewal, reinstatement, and spontaneous recovery.",
+          "empirical_limits": "Behavioral synthesis across conditioning paradigms.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact Learning & Memory volume/page numbers not printed."]
+        },
+        {
+          "citation_key": "quirk2008extinction",
+          "authors": ["Gregory J. Quirk", "Devin Mueller"],
+          "year": 2008,
+          "title": "Neural mechanisms of extinction learning and retrieval",
+          "venue": "Neuropsychopharmacology",
+          "verified_identifier": null,
+          "core_result": "Details vmPFC (infralimbic cortex), hippocampus, and amygdala circuitry across extinction acquisition, consolidation, and retrieval.",
+          "empirical_limits": "Rodent-to-human vmPFC/IL homology and PTSD translation remain active clinical frontiers.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact Neuropsychopharmacology volume/page numbers not printed."]
+        }
+      ]
+    },
+    {
+      "id": "NS-10",
+      "crosswalk_file": "crosswalk-neuroscience.md",
+      "anchor": "ns-10",
+      "topic": "Global Neuronal Workspace (GNW), Higher-Order Theories (HOT), and consciousness boundaries",
+      "formal_status": "unmapped_yet",
+      "what_became_of_it": "fresh-reading",
+      "classification": "divergence",
+      "primary_sources": [
+        {
+          "citation_key": "dehaene2011gnw",
+          "authors": ["Stanislas Dehaene", "Jean-Pierre Changeux"],
+          "year": 2011,
+          "title": "Experimental and theoretical approaches to conscious processing",
+          "venue": "Neuron",
+          "verified_identifier": null,
+          "core_result": "GNW model: conscious access corresponds to nonlinear frontoparietal ignition and long-range global cortical broadcast.",
+          "empirical_limits": "Models cognitive access/broadcast; adversarial empirical comparisons with IIT and local recurrent theories remain ongoing.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact Neuron volume/page numbers not printed."]
+        },
+        {
+          "citation_key": "lau2011hot",
+          "authors": ["Hakwan Lau", "David Rosenthal"],
+          "year": 2011,
+          "title": "Empirical support for higher-order theories of conscious awareness",
+          "venue": "Trends in Cognitive Sciences",
+          "verified_identifier": null,
+          "core_result": "Reviews neuroimaging and blindsight-like dissociations supporting higher-order prefrontal representations directed at lower-order states.",
+          "empirical_limits": "Distinguishing genuine awareness from post-perceptual metacognitive reporting remains empirically contested.",
+          "verification_status": "verified_via_search_web",
+          "unverified_details": ["Exact Trends Cogn. Sci. volume/page numbers not printed."]
+        },
+        {
+          "citation_key": "tononi2004iit",
+          "authors": ["Giulio Tononi"],
+          "year": 2004,
+          "title": "Integrated Information Theory (IIT) (2004 origin; later IIT 3.0 / 4.0 iterations)",
+          "venue": "Secondary citation via search summary",
+          "verified_identifier": null,
+          "core_result": "Axiomatic phenomenological approach identifying consciousness with intrinsic integrated cause-effect power (Phi), rejecting pure behavioral functionalism.",
+          "empirical_limits": "Computing Phi is intractable for large networks and IIT's phenomenal claims lie outside functional/dynamical entailment (Firewall 2).",
+          "verification_status": "secondary_summary_via_search_web",
+          "unverified_details": ["Exact 2004 BMC Neuroscience title/pages and IIT 3.0/4.0 bibliographic details not directly retrieved."]
+        }
+      ]
+    }
+  ]
+}

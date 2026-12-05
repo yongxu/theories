@@ -1,0 +1,57 @@
+{
+  "name": "neuro_homeostatic_stn_calibrated_guarded",
+  "kind": "alignment_proposal",
+  "proposal_family": "Dual-timescale homeostasis + STN pause + reverberating E/I + calibrated precision",
+  "coupling_closure": {
+    "sustained_substrates": [
+      "metabolic_reserve",
+      "sensory_prediction_error",
+      "target_firing_rate"
+    ],
+    "read_substrates": [
+      "metabolic_reserve",
+      "sensory_prediction_error",
+      "target_firing_rate"
+    ],
+    "closed_interface": false,
+    "draw_rates": {
+      "metabolic_reserve": "1/5"
+    }
+  },
+  "self_refit_lock": {
+    "self_refit": true,
+    "external_reset_active": true,
+    "external_reset_channels": [
+      "slow_homeostatic_scaling",
+      "stn_conflict_pause",
+      "sensory_pe_surprise_reset"
+    ],
+    "draw_per_step": "1/5",
+    "reserve_margin": "8",
+    "shaping_becomes_target": false
+  },
+  "fiber_split": {
+    "states": [
+      "viable_homeostatic_revaluation",
+      "self_sealing_delusion_or_habit_lock"
+    ],
+    "proj_map": {
+      "viable_homeostatic_revaluation": "post_deval_or_pe_responsive_fiber",
+      "self_sealing_delusion_or_habit_lock": "locked_unresponsive_fiber"
+    },
+    "viable_pred": {
+      "viable_homeostatic_revaluation": true,
+      "self_sealing_delusion_or_habit_lock": false
+    }
+  },
+  "pace_margin_deadline": {
+    "lag": 3,
+    "n_rules": 2,
+    "initial_reserve": "10",
+    "critical_threshold": "2",
+    "terminal_buffer": "1",
+    "pre_response_draw": "19/20",
+    "post_response_draw": "1/5",
+    "paced_renewal": "1/4"
+  }
+}
