@@ -1158,7 +1158,7 @@ class RepositoryConfigTests(unittest.TestCase):
 
     def test_the_opening_is_timed_alike_on_its_card_and_in_start_with(self):
         card = next(w for w in site.site_config()['ways_in'] if w['label'] == 'The opening')
-        body = site.navigation.readme_opening({'readme_opening': 'theories/becoming/OPENING.md'}).partition('\n### Notes\n')[0]
+        body = site.navigation.readme_opening({'readme_opening': 'theories/becoming/topics/OPENING.md'}).partition('\n### Notes\n')[0]
         self.assertEqual(site.card_time(card, ROOT, site.tracked_files()), site.navigation.reading_time(body) + ', without its notes')
 
     def test_the_one_page_is_timed_alike_on_its_card_in_start_with_and_on_itself(self):
@@ -1292,7 +1292,7 @@ class RepositoryConfigTests(unittest.TestCase):
         line = next(l for l in text.split('\n') if 'In English:' in l)
         self.assertTrue(line.startswith('<p lang="en">'))
         self.assertIn('(../review/CLASSICAL-TEXTS.md)', line)
-        self.assertIn('(../THE-THEORY-OF-BECOMING.md#6-the-classical-texts)', line)
+        self.assertIn('(../topics/THE-THEORY-OF-BECOMING.md#6-the-classical-texts)', line)
         self.assertEqual(text.count('In English:'), 1)
         self.assertNotIn('In English:', (ROOT / 'theories/becoming/chapters/06-CLASSICAL-TEXTS.md').read_text())  # the site's line only
 

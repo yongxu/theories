@@ -1,8 +1,8 @@
 {
   "schema_version": 3,
-  "about": "AI-written canonical Schema v3 Wisdom IR (28 November 2026, audited by Codex Astra & Claude Fable) governing the compiled 4-register architecture across Dual-Core (`Core Kernel I` + `Core Kernel II`), 7-pillar `ConstructiveSynthesis`, two formal firewalls, Stratum-3 `生生` normative commitments (schema-locked to zero `lean_anchors`), and the unified `L0-L3` Breakage Atlas. Strict 3-tier authority order: (1) verified Lean 4 signature auto-pulled from passed receipts -> (2) Controlled EN/ZH premises -> (3) non-canonical lexical-modal-checked Classical Chinese mnemonic crest (`文言简铭`).",
-  "title_en": "Wisdom Minimal Formal Kernel & Orthogonal Translation IR (Schema v3)",
-  "title_zh": "道理最小形式核与正交翻译中间表示（Schema v3）",
+  "about": "AI-written canonical Schema v3 Wisdom IR (28 November 2026, audited by Codex Astra & Claude Fable) governing the compiled 4-register architecture across Dual-Core (`Core Kernel I` + `Core Kernel II`), 7-pillar `ConstructiveSynthesis`, two proved non-entailments, Normative Orientation (`向〔生〕` / `生生`) commitments (schema-locked to zero `lean_anchors`), and the unified `L0-L3` Breakage Atlas. Strict 3-tier authority order: (1) verified Lean 4 signature auto-pulled from passed receipts -> (2) Controlled EN/ZH premises -> (3) non-canonical lexical-modal-checked Classical Chinese mnemonic crest (`文言简铭`).",
+  "title_en": "Wisdom Minimal Formal Kernel & Common Ground Translation IR (Schema v3)",
+  "title_zh": "道理最小形式核与公共桥面（公 ⇄）翻译中间表示（Schema v3）",
   "atoms": [
     {
       "id": "K1-modal-blindness",
@@ -41,7 +41,14 @@
       "tier1_zh": "把每一个代理指标、评判器与压缩报表都视作对未直接或间接耦合之物一无所见的盲眼装置；放大优化压力前先盘点未耦合根基并核验落盘回放。",
       "tier2_zh": "核验目标在拓宽接口下是否整体封闭（`factorizing_cert_iff_closed`，并经 `widening_refines_separates` 切开分裂对）、检查 `Rising` + `Room` + `Frontier` 是否以未读坐标换取分数（`least_of_room`），并检验纤维提升（`UE31b`、`NASL-B2`）。",
       "crosswalk_en": "Read against `unselected_beyond_coupling` or `least_of_room`: [Plato's cave](results/atlas/crosswalk/greek-roman.md#cx-greek-plato-cave) (`agreement`, law: shadow-coupled rewards select shadow prediction only; *`和非同`*: no transcendent Form of the Good or external duty in Lean); [Luhmann resonance](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-luhmann-resonance) (`agreement`, reading: disruptions act only through system code; *`和非同`*: autopoietic communication theory exceeds coupling closures); [Goodhart's law](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-goodhart-regularity) (`scope`: pins down the exact `Rising` + `Room` + `Frontier` domain; *`和非同`*: behavioral adaptation exceeds static room); [Carlson & Doyle HOT](results/atlas/crosswalk/dynamics-physics-complexity.md#cx-dpc-hot) (`agreement`, reading, for HOT's 'unanticipated' half only: what an optimizing order does not read takes the shared constraint's cost; *`和非同`*: fragility to rare events that the design reads and weighs low is not stated by this theorem, and HOT's tail law has no counterpart). Proposed, not yet read against this slot's theorems (each relation label is the linked entry's own, given against the records that entry names): [Huang Zongxi 积累莫返](results/atlas/crosswalk/chinese-classical.md#cx-cc-huang-jilei-mofan) (`agreement`, reading: merged sums erase distinctions; *`和非同`*: political ratchet unmodeled). Named without a crosswalk entry: Zhuangzi (bounded vantage); RLHF sycophancy / proxy blindness.",
-      "crosswalk_zh": "已对照 `unselected_beyond_coupling` 或 `least_of_room` 读过：[柏拉图洞穴寓言](results/atlas/crosswalk/greek-roman.md#cx-greek-plato-cave)（`agreement` 相合，律：只耦合阴影的奖赏只选测影者；*和非同*：Lean 不设超越善之理念）；[卢曼系统共振](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-luhmann-resonance)（`agreement` 相合，读法：扰动须折入自身符码方起反应；*和非同*：沟通自创生论超出耦合闭包）；[古德哈特定律](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-goodhart-regularity)（`scope` 定域：框定 `Rising` + `Room` + `Frontier` 精确边界；*和非同*：博弈改行超出静态余地）；[Carlson-Doyle 高度优化容忍 HOT](results/atlas/crosswalk/dynamics-physics-complexity.md#cx-dpc-hot)（`agreement` 相合，读法，只就 HOT“未预料”的一半：寻优之序不读的部分，承担共享约束的代价；*和非同*：设计已读入却赋以低权的罕见事件之脆弱，此律并未陈述，HOT 的尾部分布律也没有对应）。以下为拟议对应，尚未对照本槽定理读过（关系标签是所链条目自己的判定，对照的是该条目所列的记录）：[黄宗羲《明夷待访录》积累莫返](results/atlas/crosswalk/chinese-classical.md#cx-cc-huang-jilei-mofan)（`agreement` 相合，读法：名目归并即失分际；*和非同*：未推政治加税棘轮）。未立对照条目：庄子井蛙；RLHF 谄媚与代理盲区。"
+      "crosswalk_zh": "已对照 `unselected_beyond_coupling` 或 `least_of_room` 读过：[柏拉图洞穴寓言](results/atlas/crosswalk/greek-roman.md#cx-greek-plato-cave)（`agreement` 相合，律：只耦合阴影的奖赏只选测影者；*和非同*：Lean 不设超越善之理念）；[卢曼系统共振](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-luhmann-resonance)（`agreement` 相合，读法：扰动须折入自身符码方起反应；*和非同*：沟通自创生论超出耦合闭包）；[古德哈特定律](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-goodhart-regularity)（`scope` 定域：框定 `Rising` + `Room` + `Frontier` 精确边界；*和非同*：博弈改行超出静态余地）；[Carlson-Doyle 高度优化容忍 HOT](results/atlas/crosswalk/dynamics-physics-complexity.md#cx-dpc-hot)（`agreement` 相合，读法，只就 HOT“未预料”的一半：寻优之序不读的部分，承担共享约束的代价；*和非同*：设计已读入却赋以低权的罕见事件之脆弱，此律并未陈述，HOT 的尾部分布律也没有对应）。以下为拟议对应，尚未对照本槽定理读过（关系标签是所链条目自己的判定，对照的是该条目所列的记录）：[黄宗羲《明夷待访录》积累莫返](results/atlas/crosswalk/chinese-classical.md#cx-cc-huang-jilei-mofan)（`agreement` 相合，读法：名目归并即失分际；*和非同*：未推政治加税棘轮）。未立对照条目：庄子井蛙；RLHF 谄媚与代理盲区。",
+      "register": "formal",
+      "non_canonical": false,
+      "record_ids": [
+        "reading-an-answer-through-a-summary",
+        "selection-through-couplings",
+        "what-an-optimum-does-beyond-what-couples-in"
+      ]
     },
     {
       "id": "K2-dissipative-openness",
@@ -78,7 +85,13 @@
       "tier1_zh": "绝不以单个智能体局账平衡或上线前陈旧快照推断整体安全；并发放量前先查明外部补给并建立共享底物总账硬顶。",
       "tier2_zh": "核验联合净取用相对门限再生（`WithinJoint`）、核算非负环路增益乘积（`γ₁ * γ₂ ≤ 1` 对照 `> 1`）及初始子水平集含于守卫，并以提交后实时重读取代过期快照轮转（`NASL-B3`）。",
       "crosswalk_en": "Read against `fed_from_beyond`: [Schrödinger & Prigogine open systems](results/atlas/crosswalk/dynamics-physics-complexity.md#cx-dpc-prigogine-open) (`agreement`, law: dissipative structure needs boundary flux; *`和非同`*: continuous entropy production exceeds discrete counts). Proposed, not yet read against this slot's theorems (each relation label is the linked entry's own, given against the records that entry names): [Meadows commons feedback](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-trap-tragedy-missing-feedback) (`scope`: feedback alone fails when non-pivotal or outrun); [Aristotle & Thucydides common neglect](results/atlas/crosswalk/greek-roman.md#cx-greek-common-neglect) (`agreement`, law; *`和非同`*: no property regime prescribed); [Marx metabolic rift](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-marx-metabolic-rift) (`agreement`, law; *`和非同`*: historical rent analysis unmodeled); [Kimmerer Honorable Harvest](results/atlas/crosswalk/indigenous-african.md#cx-indaf-honorable-harvest) (`scope`: taking within what a step gives keeps the level, a sufficient condition only; *`和非同`*: animate kinship lies outside flow arithmetic); [Ostrom commons](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-ostrom-commons) (`agreement`, reading; *`和非同`*: rules can stay kept yet wrong). Named without a crosswalk entry: Buddhism dependent arising, Daoism, Lushi Chunqiu 竭泽而渔, database concurrency isolation.",
-      "crosswalk_zh": "已对照 `fed_from_beyond` 读过：[薛定谔与普里戈金开放系统](results/atlas/crosswalk/dynamics-physics-complexity.md#cx-dpc-prigogine-open)（`agreement` 相合，律：耗散形态须靠跨界通流；*和非同*：连续熵产率超出离散计数）。以下为拟议对应，尚未对照本槽定理读过（关系标签是所链条目自己的判定，对照的是该条目所列的记录）：[梅多斯公地缺反馈](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-trap-tragedy-missing-feedback)（`scope` 定域：接上反馈若无关键扭转权仍会耗竭）；[亚里士多德与修昔底德公地失照](results/atlas/crosswalk/greek-roman.md#cx-greek-common-neglect)（`agreement` 相合，律；*和非同*：不规定产权制度）；[马克思新陈代谢断裂](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-marx-metabolic-rift)（`agreement` 相合，律；*和非同*：不涉历史地租与价值形式）；[基默尔有礼之采](results/atlas/crosswalk/indigenous-african.md#cx-indaf-honorable-harvest)（`scope` 定域：取用不超过一步所给，水平得保，仅为充分条件；*和非同*：活体亲族回赠在算术之外）；[奥斯特罗姆公地治理](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-ostrom-commons)（`agreement` 相合，读法；*和非同*：规则可被遵守却仍定错）。未立对照条目：佛家缘起、道家有无相生、《吕氏春秋》竭泽而渔与并发数据库隔离。"
+      "crosswalk_zh": "已对照 `fed_from_beyond` 读过：[薛定谔与普里戈金开放系统](results/atlas/crosswalk/dynamics-physics-complexity.md#cx-dpc-prigogine-open)（`agreement` 相合，律：耗散形态须靠跨界通流；*和非同*：连续熵产率超出离散计数）。以下为拟议对应，尚未对照本槽定理读过（关系标签是所链条目自己的判定，对照的是该条目所列的记录）：[梅多斯公地缺反馈](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-trap-tragedy-missing-feedback)（`scope` 定域：接上反馈若无关键扭转权仍会耗竭）；[亚里士多德与修昔底德公地失照](results/atlas/crosswalk/greek-roman.md#cx-greek-common-neglect)（`agreement` 相合，律；*和非同*：不规定产权制度）；[马克思新陈代谢断裂](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-marx-metabolic-rift)（`agreement` 相合，律；*和非同*：不涉历史地租与价值形式）；[基默尔有礼之采](results/atlas/crosswalk/indigenous-african.md#cx-indaf-honorable-harvest)（`scope` 定域：取用不超过一步所给，水平得保，仅为充分条件；*和非同*：活体亲族回赠在算术之外）；[奥斯特罗姆公地治理](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-ostrom-commons)（`agreement` 相合，读法；*和非同*：规则可被遵守却仍定错）。未立对照条目：佛家缘起、道家有无相生、《吕氏春秋》竭泽而渔与并发数据库隔离。",
+      "register": "formal",
+      "non_canonical": false,
+      "record_ids": [
+        "a-network-of-dissipative-parts-is-one-part",
+        "continuing-self-fed-from-beyond"
+      ]
     },
     {
       "id": "K3-viability-gfp-synthesis",
@@ -97,7 +110,7 @@
         "ConstructiveSynthesis.PartialObs.winningBelief_iff_exists_safe_obs_policy",
         "ConstructiveSynthesis.PartialObs.finite_exec_synthesis",
         "ConstructiveSynthesis.PartialObs.probe_resolution_reserve_iff",
-        "GenerativeViability.boundary_sweet_spot_sandwich"
+        "GenerativeViability.Core.boundary_sweet_spot_sandwich"
       ],
       "test_ids": [
         "MQ4",
@@ -115,7 +128,12 @@
       "tier1_zh": "把各自合格的模块合装上线前，先显式亮明一切共享瓶颈，并为观测与协调开销预留硬预算，避免监护本身压穿生存底线。",
       "tier2_zh": "核算 `floor + V_O(b) + ifaceDraw(O) ≤ reserve` 与 `floor + probeDraw ≤ res`（如 `probeGame`），在信念空间合成满足 `AdmissibleAct` 的无死锁策略，并仅在探针后余裕充沛时精化划分。",
       "crosswalk_en": "Proposed, not yet read against this slot's theorems (each relation label is the linked entry's own, given against the records that entry names): [Aubin viability & invariance kernels](results/atlas/crosswalk/dynamics-physics-complexity.md#cx-dpc-viability) (`agreement`, law: the largest region closed under the steps inside a guard, an invariance kernel; *`和非同`*: Aubin's viability kernel is existential over branches with continuous tangency conditions, while the theorem read takes whole steps on any type); [Maturana & Varela autopoiesis](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-autopoiesis) (`divergence`: the account's member rebuilt from its level is one constraint with turnover, below autopoiesis); [Hans Jonas needful freedom](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-jonas-needful-freedom) (`agreement`, law on persistence through flux; *`和非同`*: inwardness and concern are not read off metabolism). Named without a crosswalk entry: rate-distortion theory; membrane upkeep.",
-      "crosswalk_zh": "以下为拟议对应，尚未对照本槽定理读过（关系标签是所链条目自己的判定，对照的是该条目所列的记录）：[Aubin 存活性核与不变核](results/atlas/crosswalk/dynamics-physics-complexity.md#cx-dpc-viability)（`agreement` 相合，律：守卫之内对每一步封闭的最大区域，即不变核；*和非同*：Aubin 的存活核对分支取存在量词并带连续切锥条件，所读之律则取整步、适用于任意类型）；[马图拉纳与瓦雷拉自创生](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-autopoiesis)（`divergence` 相分：本论中由水平重建的成员只是一条带周转的约束，在自创生之下）；[汉斯·约纳斯有求之自由](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-jonas-needful-freedom)（`agreement` 相合，律：经通流而持存；*和非同*：内在性与关切不由代谢读出）。未立对照条目：率失真理论；生物膜代谢开销。"
+      "crosswalk_zh": "以下为拟议对应，尚未对照本槽定理读过（关系标签是所链条目自己的判定，对照的是该条目所列的记录）：[Aubin 存活性核与不变核](results/atlas/crosswalk/dynamics-physics-complexity.md#cx-dpc-viability)（`agreement` 相合，律：守卫之内对每一步封闭的最大区域，即不变核；*和非同*：Aubin 的存活核对分支取存在量词并带连续切锥条件，所读之律则取整步、适用于任意类型）；[马图拉纳与瓦雷拉自创生](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-autopoiesis)（`divergence` 相分：本论中由水平重建的成员只是一条带周转的约束，在自创生之下）；[汉斯·约纳斯有求之自由](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-jonas-needful-freedom)（`agreement` 相合，律：经通流而持存；*和非同*：内在性与关切不由代谢读出）。未立对照条目：率失真理论；生物膜代谢开销。",
+      "register": "formal",
+      "non_canonical": false,
+      "record_ids": [
+        "generative-viability-core"
+      ]
     },
     {
       "id": "K4-enriched-anti-ranking",
@@ -133,8 +151,8 @@
         "Becoming.Kernel.Enriched.total_refutes_crossed_relations",
         "Becoming.Kernel.Enriched.monotone_scalar_collapse",
         "Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_within_slack",
-        "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
-        "Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
+        "ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+        "ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
       ],
       "test_ids": [
         "VD1",
@@ -151,7 +169,12 @@
       "tier1_zh": "拒绝用单一综合总分给跨语境安全排座次，也绝不把粗粒度宏观摘要当成跨尺度的无损缩写。",
       "tier2_zh": "核验安全语境究竟嵌套还是交错（`total_safe_iff_nested`），交错区保留偏序或向量判据；援引秩稳定前先核验单调性，并实测微至宏步进提升（`abs.Lifts`）或 Petz 恢复缺口。",
       "crosswalk_en": "Proposed, not yet read against this slot's theorems (each relation label is the linked entry's own, given against the records or chapter sections that entry names): [Whitehead fallacy of misplaced concreteness](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-whitehead-misplaced-concreteness) (`agreement`, method: abstractions hide dropped distinctions; *`和非同`*: Whitehead's process ontology is not assumed); [Nyāya `vyāpti` & `upādhi`](results/atlas/crosswalk/other-indian.md#cx-oi-vyapti) (`scope`: hidden limiting condition splits concomitance; *`和非同`*: Nyāya realism of universals uncarried); [Conant & Ashby Good Regulator](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-good-regulator) (`divergence`: coarser summaries still suffice when merged fibers share actions; this bears on the popular wider reading, not on their theorem); [Nāgārjuna `MMK` 13 & 24.18](results/atlas/crosswalk/buddhist.md#cx-buddhist-mmk-24-18-designation-and-views) (`contrary-reading`, kept for chapter 13's verse on emptiness as no view: 'whatever is, is how it relates' could be a view of the kind that verse refuses, and the entry leaves this unanswered; the 24.18 verse on designation is read as agreement); [Amartya Sen intersection approach](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-sen-intersection) (`agreement`, law: partial comparability leaves mixed trade-offs unranked). Named without a crosswalk entry: renormalization group; causal abstraction.",
-      "crosswalk_zh": "以下为拟议对应，尚未对照本槽定理读过（关系标签是所链条目自己的判定，对照的是该条目所列的记录或章节）：[怀特海错置具体性谬误](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-whitehead-misplaced-concreteness)（`agreement` 相合，方法：抽象遮蔽所舍之异；*和非同*：不采其现实实有本体论）；[正理派遍充与限定条件 `upādhi`](results/atlas/crosswalk/other-indian.md#cx-oi-vyapti)（`scope` 定域：漏记条件即裂律；*和非同*：不采共相实在论）；[Conant-Ashby 良调节器](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-good-regulator)（`divergence` 相分：合并纤维若动作相容则粗摘要仍足用；所及是流行的宽读法，不是其定理本身）；[龙树《中论》离见与假名](results/atlas/crosswalk/buddhist.md#cx-buddhist-mmk-24-18-designation-and-views)（`contrary-reading` 反读，为第十三品“空即离见”之偈而留：“凡有，皆在其所关联”或许正是该偈所拒的那一类见，条目未作回答；第二十四品假名之偈则读为相合）；[阿马蒂亚·森交集法](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-sen-intersection)（`agreement` 相合，律：混合权衡诚实留作不可比偏序）。未立对照条目：重整化群；因果抽象。"
+      "crosswalk_zh": "以下为拟议对应，尚未对照本槽定理读过（关系标签是所链条目自己的判定，对照的是该条目所列的记录或章节）：[怀特海错置具体性谬误](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-whitehead-misplaced-concreteness)（`agreement` 相合，方法：抽象遮蔽所舍之异；*和非同*：不采其现实实有本体论）；[正理派遍充与限定条件 `upādhi`](results/atlas/crosswalk/other-indian.md#cx-oi-vyapti)（`scope` 定域：漏记条件即裂律；*和非同*：不采共相实在论）；[Conant-Ashby 良调节器](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-good-regulator)（`divergence` 相分：合并纤维若动作相容则粗摘要仍足用；所及是流行的宽读法，不是其定理本身）；[龙树《中论》离见与假名](results/atlas/crosswalk/buddhist.md#cx-buddhist-mmk-24-18-designation-and-views)（`contrary-reading` 反读，为第十三品“空即离见”之偈而留：“凡有，皆在其所关联”或许正是该偈所拒的那一类见，条目未作回答；第二十四品假名之偈则读为相合）；[阿马蒂亚·森交集法](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-sen-intersection)（`agreement` 相合，律：混合权衡诚实留作不可比偏序）。未立对照条目：重整化群；因果抽象。",
+      "register": "formal",
+      "non_canonical": false,
+      "record_ids": [
+        "scale-irreducibility-hierarchy"
+      ]
     },
     {
       "id": "K5-diagonal-and-counting",
@@ -168,7 +191,7 @@
       "lean_anchors": [
         "Becoming.Kernel.Diagonal.gap_unsaid",
         "Becoming.Kernel.FiniteCounting.indexed_stock_unheld",
-        "Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap_from",
+        "Becoming.PinwheelTwoThree.coprime_phase_hits_overlap_from",
         "Becoming.Pace.pace_law"
       ],
       "test_ids": [
@@ -186,7 +209,12 @@
       "tier1_zh": "把短窗口内的满分评测只当暂未证伪而非泛化证明，警惕任何声称完全自明自证的系统，并排查互质周期任务（如 2 与 3 周期）的必然窗内撞期。",
       "tier2_zh": "按最坏一致辨识需求配齐 `L ≥ 2N - 1` 的辨识窗（`L2` 下按 `|S| - 1` Krylov 步），审视自指控制器的遍移对角盲隙，并核验有限库存容限与互质周期碰撞窗口。",
       "crosswalk_en": "Read against the identification theorems whose two sides make up `pace_law` (`Identification.bounded_agree`, `bounded_agree_exact`): [Sextus Empiricus on induction](results/atlas/crosswalk/greek-roman.md#cx-greek-sextus-induction) (`scope`: with known `N` induction turns exact at `2N - 1`, without `N` finite prefixes stay open; *`和非同`*: Sextus presses warrant for `N` itself). Proposed, not yet read against this slot's theorems: [Ashby Law of Requisite Variety](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-ashby-requisite-variety) (its entry gives `agreement`, law, with the covering law: a common response exists where the acts' kernels cover the situations; the entry says the pace law counts other things); [Tainter declining marginal complexity](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-tainter-complexity) (`not-carried`: explicitly not claimed). Named without a crosswalk entry: Lawvere fixed-point theorem; Moore (1956) automata identification.",
-      "crosswalk_zh": "已对照构成 `pace_law` 两个方向的辨识律（`Identification.bounded_agree`、`bounded_agree_exact`）读过：[塞克斯都·恩披里柯论归纳](results/atlas/crosswalk/greek-roman.md#cx-greek-sextus-induction)（`scope` 定域：已知 `N` 则于 `2N - 1` 化为演绎，无 `N` 则有限前缀永不闭合；*和非同*：怀疑派追问 `N` 之依据）。以下为拟议对应，尚未对照本槽定理读过：[艾什比必要多样性定律](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-ashby-requisite-variety)（其条目判为 `agreement` 相合，律，所合的是覆盖律：各行为的核盖住各情境之处，才有共同的应对；条目并说步长律所数的是别的东西）；[泰因特复杂性收益递减](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-tainter-complexity)（`not-carried` 未承继，明示不主张）。未立对照条目：Lawvere 不动点定理；Moore (1956) 自动机辨识界。"
+      "crosswalk_zh": "已对照构成 `pace_law` 两个方向的辨识律（`Identification.bounded_agree`、`bounded_agree_exact`）读过：[塞克斯都·恩披里柯论归纳](results/atlas/crosswalk/greek-roman.md#cx-greek-sextus-induction)（`scope` 定域：已知 `N` 则于 `2N - 1` 化为演绎，无 `N` 则有限前缀永不闭合；*和非同*：怀疑派追问 `N` 之依据）。以下为拟议对应，尚未对照本槽定理读过：[艾什比必要多样性定律](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-ashby-requisite-variety)（其条目判为 `agreement` 相合，律，所合的是覆盖律：各行为的核盖住各情境之处，才有共同的应对；条目并说步长律所数的是别的东西）；[泰因特复杂性收益递减](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-tainter-complexity)（`not-carried` 未承继，明示不主张）。未立对照条目：Lawvere 不动点定理；Moore (1956) 自动机辨识界。",
+      "register": "formal",
+      "non_canonical": false,
+      "record_ids": [
+        "how-fast-a-rule-may-change"
+      ]
     },
     {
       "id": "K6-operational-dpi-and-dv",
@@ -202,11 +230,11 @@
       "rule2_empirical_caveat_zh": "普适 DPI 适用于保正、线性且保单位泛函的信道（并不逆称非保正映射必增距），而 `L2` 经典性在 `L3` 非对易处破缺（见 `BREAKAGE-ATLAS.zh.md`）；DV 对偶要求有限支集、归一化满支集先验与有限 `θ > 0`（端点极限分立证明），且朴素非对易 Pinsker–Petz 已在 `2×2` `Z`-退相干反例上被证伪（`0.379793 > 0.357628`）。",
       "lean_anchors": [
         "OperationalSpace.OperationalChannel.baseDist_dpi",
-        "OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm",
+        "ProbabilityCore.ClassicalRecovery.l2_kernel_tv_dpi_via_baseSeminorm",
         "OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm",
-        "OperationalSpace.DonskerVaradhan.dv_gap_eq_kl",
-        "OperationalSpace.DonskerVaradhan.dvObjective_eq_riskSensitiveValue_iff",
-        "OperationalSpace.DonskerVaradhan.tendsto_riskSensitiveValue_atTop"
+        "ProbabilityCore.DonskerVaradhan.dv_gap_eq_kl",
+        "ProbabilityCore.DonskerVaradhan.dvObjective_eq_riskSensitiveValue_iff",
+        "ProbabilityCore.DonskerVaradhan.tendsto_riskSensitiveValue_atTop"
       ],
       "test_ids": [
         "WL-B123",
@@ -222,7 +250,13 @@
       "tier1_zh": "切莫指望下游后处理或压缩报表无中生有地变出上游观测已抹除的分辨力，并分清跨基底常律与仅在对易域有效的局部捷径。",
       "tier2_zh": "显式设定风险敏感参数 `θ`（明辨 `θ → 0⁺` 为先验期望、`θ = 1` 经 `-dvObjective` 得变分自由能且经 `-riskSensitiveValue` 得惊奇度，而 `θ → +∞` 守最坏负担），核验信道保正且保单位泛函（保迹），并在非对易 `L3` 场景把吕德斯测量扰动直接计入 `ifaceDraw`。",
       "crosswalk_en": "Named without a crosswalk entry: classical distinction of invariant principle (`常`) vs. context-bound expedient (`权`); Shannon/Csiszár data-processing inequality, Friston active inference / variational free energy (`θ = 1` exact slice, not a universal law of agency), risk-sensitive control (`θ → +∞` minimax), and non-commutative quantum operational geometry (`L3` is a literal operator-algebra theorem, never a metaphor for social ambiguity or classical neural nets; `W4-B3` tests finite-dimensional cone scaling).",
-      "crosswalk_zh": "未立对照条目：传统「常道」与「因境制宜之权」之分；香农与 Csiszár 数据处理不等式、主动推理与变分自由能（`θ = 1` 为精确特例，非宇宙万能律）、风险敏感控制（`θ → +∞` 极小极大）与非对易量子操作几何（强调 `L3` 属严格有限维算子代数定理，绝不玄学比附社会现象或经典神经网络；`W4-B3` 实测二维锥标度）。"
+      "crosswalk_zh": "未立对照条目：传统「常道」与「因境制宜之权」之分；香农与 Csiszár 数据处理不等式、主动推理与变分自由能（`θ = 1` 为精确特例，非宇宙万能律）、风险敏感控制（`θ → +∞` 极小极大）与非对易量子操作几何（强调 `L3` 属严格有限维算子代数定理，绝不玄学比附社会现象或经典神经网络；`W4-B3` 实测二维锥标度）。",
+      "register": "formal",
+      "non_canonical": false,
+      "record_ids": [
+        "universal-process-kernel-and-classicality-separations",
+        "data-processing-as-dissipation"
+      ]
     },
     {
       "id": "K7-reflective-capture-clocks",
@@ -258,7 +292,13 @@
       "tier1_zh": "把「怎么选」与「为之而选」隔开：绝不让某指标的唯一既得赢家独掌改规权，绝不等表象损毁才拉警报，并保持交接可撤回。",
       "tier2_zh": "逐项排查 `Raises`/`ReadsShare`/`Unread` 与自盲改写通道，死守严格不等式 `τ_detect + τ_switch < min(τ_deplete, τ_lockout, τ_self_blind)` 以保通策脱锁（见等号即判失守），预留转轨余裕 `switchDraw` 并核验 `AG EF` 可返路径。",
       "crosswalk_en": "Read against the lock law (`lock_outlives_loss`) or a record built on it: [Meadows success-to-successful](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-trap-success-to-the-successful) (`scope`); [Acemoglu & Robinson elite persistence](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-acemoglu-persistence) (`scope`: state reform absorbed without changing rule-reading); [Fisherian runaway](results/atlas/crosswalk/ecology-evolution.md#cx-ecoevo-fisher-runaway-cost-is-read) (`divergence`: viability cost is read by offspring counts, breaking `Unread`); [Ibn Khaldun](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-khaldun-ruler-replaces-kin) (`scope`); [Buddhist wheel](results/atlas/crosswalk/buddhist.md#cx-buddhist-wheel-closed-loop-ming-exit) (`divergence`: extinguishing vs. reopening continuation); [从善如登从恶如崩](results/atlas/crosswalk/chinese-classical.md#cx-cc-congshan-rudeng) (`scope`). Proposed, not yet read against this slot's theorems (each relation label is the linked entry's own, given against the records that entry names): [Lucas critique](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-lucas-against-constants) (`contrary-reading`: real actors may shift response rules across reform); [Collingridge dilemma](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-collingridge-dilemma) (`agreement`, law, in a two-kind count model: once the late reading favours the shapers a reading keeps the lock; that the need is read late is a premise); [Extinction debt](results/atlas/crosswalk/ecology-evolution.md#cx-ecoevo-extinction-debt) (`agreement`, reading, with the margin law: below the point a positive level falls every step, so what still stands is already decided under the premises; in the fish-stock test 63% of 754 such episodes fell against 80% predicted). Named without a crosswalk entry: Laozi Ch. 77 (the human way drains lack to serve surplus; *`和非同`*: Lean assumes no benevolent Way of Heaven); I Ching `履霜坚冰` / `知几`.",
-      "crosswalk_zh": "已对照锁定律（`lock_outlives_loss`）或建于其上的记录读过：[梅多斯富者愈富](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-trap-success-to-the-successful)（`scope` 定域）；[阿西莫格鲁与罗宾逊精英吸收改革](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-acemoglu-persistence)（`scope` 定域：不改读规机制则表层改革被吸收）；[费希尔失控性选择](results/atlas/crosswalk/ecology-evolution.md#cx-ecoevo-fisher-runaway-cost-is-read)（`divergence` 相分：生存代价直接进入子代计数，打破 `Unread`）；[伊本·赫勒敦门客代宗族](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-khaldun-ruler-replaces-kin)（`scope` 定域）；[佛教无明轮回](results/atlas/crosswalk/buddhist.md#cx-buddhist-wheel-closed-loop-ming-exit)（`divergence` 相分：旨在灭续而非重开延续）；[从善如登、从恶如崩](results/atlas/crosswalk/chinese-classical.md#cx-cc-congshan-rudeng)（`scope` 定域）。以下为拟议对应，尚未对照本槽定理读过（关系标签是所链条目自己的判定，对照的是该条目所列的记录）：[卢卡斯批判反照常数假设](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-lucas-against-constants)（`contrary-reading` 反读：现实行动者会随制度改动自身反应规则）；[科林里奇控制困境](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-collingridge-dilemma)（`agreement` 相合，律，限于两类计数模型：迟到的读法一旦偏向塑造者，读法即保住锁定；需求被读得迟则是前提）；[生态灭绝债](results/atlas/crosswalk/ecology-evolution.md#cx-ecoevo-extinction-debt)（`agreement` 相合，读法，所合的是余量律：低于临界点时正水平逐步下降，尚存者在前提之下已成定局；鱼类种群检验中 754 段此类时段有 63% 下降，预测为 80%）。未立对照条目：老子《道德经》77 章损不足奉有余（*和非同*：Lean 不预设天道善意）；《易经》履霜知几。"
+      "crosswalk_zh": "已对照锁定律（`lock_outlives_loss`）或建于其上的记录读过：[梅多斯富者愈富](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-trap-success-to-the-successful)（`scope` 定域）；[阿西莫格鲁与罗宾逊精英吸收改革](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-acemoglu-persistence)（`scope` 定域：不改读规机制则表层改革被吸收）；[费希尔失控性选择](results/atlas/crosswalk/ecology-evolution.md#cx-ecoevo-fisher-runaway-cost-is-read)（`divergence` 相分：生存代价直接进入子代计数，打破 `Unread`）；[伊本·赫勒敦门客代宗族](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-khaldun-ruler-replaces-kin)（`scope` 定域）；[佛教无明轮回](results/atlas/crosswalk/buddhist.md#cx-buddhist-wheel-closed-loop-ming-exit)（`divergence` 相分：旨在灭续而非重开延续）；[从善如登、从恶如崩](results/atlas/crosswalk/chinese-classical.md#cx-cc-congshan-rudeng)（`scope` 定域）。以下为拟议对应，尚未对照本槽定理读过（关系标签是所链条目自己的判定，对照的是该条目所列的记录）：[卢卡斯批判反照常数假设](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-lucas-against-constants)（`contrary-reading` 反读：现实行动者会随制度改动自身反应规则）；[科林里奇控制困境](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-collingridge-dilemma)（`agreement` 相合，律，限于两类计数模型：迟到的读法一旦偏向塑造者，读法即保住锁定；需求被读得迟则是前提）；[生态灭绝债](results/atlas/crosswalk/ecology-evolution.md#cx-ecoevo-extinction-debt)（`agreement` 相合，读法，所合的是余量律：低于临界点时正水平逐步下降，尚存者在前提之下已成定局；鱼类种群检验中 754 段此类时段有 63% 下降，预测为 80%）。未立对照条目：老子《道德经》77 章损不足奉有余（*和非同*：Lean 不预设天道善意）；《易经》履霜知几。",
+      "register": "formal",
+      "non_canonical": false,
+      "record_ids": [
+        "a-selection-read-from-its-share-closed-over-its-reserve",
+        "closed-capture"
+      ]
     },
     {
       "id": "K8-guardian-free-aps",
@@ -293,7 +333,12 @@
       "tier1_zh": "既不必迷信全知中央守门人才能促成协作，也切莫以为只要看重长远就能唯一挑出协作——须建设透明公共信号与可信的互惠延续接口。",
       "tier2_zh": "实测单次背叛诱惑 `g`、公共信号噪声 `γ` 与有效折现 `δ`，核验 `δ ≥ g / (g + 1 - γ)`（取等即足）与单期抗合谋条件（`k = 2`），并以不被捕获的公共可核语言作焦点协调，避免系统落入并存的全背叛均衡。",
       "crosswalk_en": "Proposed, not yet read against this slot's theorems: [Ostrom polycentric commons](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-ostrom-commons) (its entry gives `agreement`, reading, against an entry rule rebuilt from the members it limits and exclusive footprints, not against repeated-game equilibria; *`和非同`*: her graduated sanctions and field evidence are unmodelled). Named without a crosswalk entry: Abreu–Pearce–Stacchetti (1990) dynamic programming for repeated games, common knowledge & double-entry metrology, Confucius rectification of names held in tension with `道可道，非常道`, and decentralized human–AI verifiable interfaces (`SharedGrammarCoordination` showed captured or 78%-aliased shared grammar collapsed `0/40`–`1/40`, worse than staying siloed!).",
-      "crosswalk_zh": "以下为拟议对应，尚未对照本槽定理读过：[奥斯特罗姆多中心公地治理](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-ostrom-commons)（其条目判为 `agreement` 相合，读法，所对照的是由其所限成员重建的准入规则与互斥足迹，不是重复博弈均衡；*和非同*：分级惩戒与田野证据未入模型）。未立对照条目：Abreu–Pearce–Stacchetti（1990）重复博弈动态规划、公共知识与复式簿记、孔子正名与老子「道可道，非常道」之张力，以及去中心化人机可核接口（`SharedGrammarCoordination` 实证显示一旦公共语言被捕获或混叠 78%，其表现 `0/40`–`1/40` 反逊于分散自守）。"
+      "crosswalk_zh": "以下为拟议对应，尚未对照本槽定理读过：[奥斯特罗姆多中心公地治理](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-ostrom-commons)（其条目判为 `agreement` 相合，读法，所对照的是由其所限成员重建的准入规则与互斥足迹，不是重复博弈均衡；*和非同*：分级惩戒与田野证据未入模型）。未立对照条目：Abreu–Pearce–Stacchetti（1990）重复博弈动态规划、公共知识与复式簿记、孔子正名与老子「道可道，非常道」之张力，以及去中心化人机可核接口（`SharedGrammarCoordination` 实证显示一旦公共语言被捕获或混叠 78%，其表现 `0/40`–`1/40` 反逊于分散自守）。",
+      "register": "formal",
+      "non_canonical": false,
+      "record_ids": [
+        "control-kernel-and-policy-certificate"
+      ]
     },
     {
       "id": "K9-anytime-ville-and-probes",
@@ -330,7 +375,12 @@
       "tier1_zh": "绝不依赖公开固定考期、同源克隆评审的全票通过或无外锚自证；将不可预告的私有突击质询与根因独立的交叉见证并用。",
       "tier2_zh": "部署允许任意时刻停时的 Ville / KT-Jeffreys e-过程（以原假设为条件控制误报），对照随机竞速期望停时死线核算主动探针最大散度 `max_a D_KL`，核验跨通道联合异或解码与独立故障包络，并将外部安全之锚置于策略写权限之外。",
       "crosswalk_en": "Proposed, not yet read against this slot's theorems (each relation label is the linked entry's own, given against the records that entry names): [Shi Bo, Guoyu 和实生物，同则不继](results/atlas/crosswalk/relational-self-and-datong.md#cx-rsd-he-not-tong) (`scope`, narrower than the line: a pool adds exactly the difference and pooling the same adds nothing; no theorem gives sameness ending generation); [Jain `anekāntavāda`](results/atlas/crosswalk/other-indian.md#cx-oi-anekanta) (`scope`; *`和非同`*: partial respects need not glue globally); [Court prophets & Micaiah / Talmudic suspicion of unanimity](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-court-prophets-micaiah) (`agreement`, reading); [Huang Zongxi 学校](results/atlas/crosswalk/chinese-classical.md#cx-cc-huang-xuexiao) (`scope`); [Campbell's law](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-campbell-corruption) (`scope`); [Shu Xiang 铸刑书](results/atlas/crosswalk/chinese-classical.md#cx-cc-shuxiang-xingshu) (`divergence`: we neither reject written rules nor endorse insider discretion); [Deuteronomy release & `prozbul`](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-prozbul-reset-read-ahead) (`agreement`, reading: known deadlines invite gaming); [Löb's theorem](results/atlas/crosswalk/psychology-alignment-logic.md#cx-pal-lob-theorem) & [Hegel lord–bondsman](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-hegel-lord-bondsman-certifies-nothing) (`agreement`, reading: subordinated endorsement certifies nothing). Named without a crosswalk entry: Ville/Shafer/Ramdas e-processes; Wald–Chernoff active sequential design.",
-      "crosswalk_zh": "以下为拟议对应，尚未对照本槽定理读过（关系标签是所链条目自己的判定，对照的是该条目所列的记录）：[史伯《国语》和实生物、同则不继](results/atlas/crosswalk/relational-self-and-datong.md#cx-rsd-he-not-tong)（`scope` 定域，窄于原句：池所增的恰是差异，汇入相同者一无所增；没有哪条律给出“同则不继”）；[耆那教多面论](results/atlas/crosswalk/other-indian.md#cx-oi-anekanta)（`scope` 定域；*和非同*：局部视角未必全局黏合）；[四百宫廷先知与米该雅／《塔木德》疑全票](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-court-prophets-micaiah)（`agreement` 相合，读法）；[黄宗羲公其非是於学校](results/atlas/crosswalk/chinese-classical.md#cx-cc-huang-xuexiao)（`scope` 定域）；[坎贝尔定律](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-campbell-corruption)（`scope` 定域）；[叔向议铸刑书](results/atlas/crosswalk/chinese-classical.md#cx-cc-shuxiang-xingshu)（`divergence` 相分：本论既不拒明文亦不推崇秘而不宣）；[第七年豁免与 `prozbul`](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-prozbul-reset-read-ahead)（`agreement` 相合，读法：预知期限则提前博弈）；[Löb 定理](results/atlas/crosswalk/psychology-alignment-logic.md#cx-pal-lob-theorem)与[黑格尔主奴承认](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-hegel-lord-bondsman-certifies-nothing)（`agreement` 相合，读法：被降格者之背书不证清白）。未立对照条目：Ville/Shafer/Ramdas e-过程；Wald–Chernoff 主动序贯设计。"
+      "crosswalk_zh": "以下为拟议对应，尚未对照本槽定理读过（关系标签是所链条目自己的判定，对照的是该条目所列的记录）：[史伯《国语》和实生物、同则不继](results/atlas/crosswalk/relational-self-and-datong.md#cx-rsd-he-not-tong)（`scope` 定域，窄于原句：池所增的恰是差异，汇入相同者一无所增；没有哪条律给出“同则不继”）；[耆那教多面论](results/atlas/crosswalk/other-indian.md#cx-oi-anekanta)（`scope` 定域；*和非同*：局部视角未必全局黏合）；[四百宫廷先知与米该雅／《塔木德》疑全票](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-court-prophets-micaiah)（`agreement` 相合，读法）；[黄宗羲公其非是於学校](results/atlas/crosswalk/chinese-classical.md#cx-cc-huang-xuexiao)（`scope` 定域）；[坎贝尔定律](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-campbell-corruption)（`scope` 定域）；[叔向议铸刑书](results/atlas/crosswalk/chinese-classical.md#cx-cc-shuxiang-xingshu)（`divergence` 相分：本论既不拒明文亦不推崇秘而不宣）；[第七年豁免与 `prozbul`](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-prozbul-reset-read-ahead)（`agreement` 相合，读法：预知期限则提前博弈）；[Löb 定理](results/atlas/crosswalk/psychology-alignment-logic.md#cx-pal-lob-theorem)与[黑格尔主奴承认](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-hegel-lord-bondsman-certifies-nothing)（`agreement` 相合，读法：被降格者之背书不证清白）。未立对照条目：Ville/Shafer/Ramdas e-过程；Wald–Chernoff 主动序贯设计。",
+      "register": "formal",
+      "non_canonical": false,
+      "record_ids": [
+        "performative-and-goodharted-recognition"
+      ]
     },
     {
       "id": "K10-barrier-crossing-and-tracking",
@@ -365,7 +415,12 @@
       "tier1_zh": "为在线自适应更新施加信赖域步长硬顶，并将目标突变漂移视作结构性余裕冲击，切勿幻想加大步长就能追平漂移。",
       "tier2_zh": "估算局部光滑常数 `L`、星曲率 `μ`（`0 < μ ≤ L`）、噪声界 `b_noise` 与目标漂移 `δ_drift`；严格约束 `0 < η < 2/L` 与 `R ≥ (η * b_noise + δ_drift) / (1 - q)`，并核验满支集指数势障深度 `β * (U - V₀)` 以控罕见越界风险。",
       "crosswalk_en": "Named without a crosswalk entry: Ville's maximal inequality on an exponential supermartingale, a Cramér–Lundberg (gambler's-ruin) type upper bound on crossing the barrier, the same at every finite horizon, with the premise checked through Donsker–Varadhan; Kramers (1940) and Freidlin–Wentzell exit-time asymptotics are continuous-time relatives that this bound does not give; Polyak–Łojasiewicz / star-cocoercive non-convex optimization and trust-region online alignment (`NASL-B5` remediated high-LR overshoot while revealing structural walls under telemetry lag and aliasing); classical Chinese balance of measured pace (`过犹不及`, avoiding both sluggish drift lag and violent overshoot).",
-      "crosswalk_zh": "未立对照条目：指数上鞅上的 Ville 极大不等式，即 Cramér–Lundberg（赌徒破产）型的越障概率上界，其前提经 Donsker–Varadhan 核验；Kramers（1940）与 Freidlin–Wentzell 的逃逸时间渐近律是连续时间的近亲，此上界并不给出；Polyak–Łojasiewicz 与星协强制非凸优化及在线信赖域对齐（`NASL-B5` 以信赖域修复高步长过冲，同时显出滞后与混叠硬墙）；传统「过犹不及」之度（既防迟缓失追，亦防躁进发散）。"
+      "crosswalk_zh": "未立对照条目：指数上鞅上的 Ville 极大不等式，即 Cramér–Lundberg（赌徒破产）型的越障概率上界，其前提经 Donsker–Varadhan 核验；Kramers（1940）与 Freidlin–Wentzell 的逃逸时间渐近律是连续时间的近亲，此上界并不给出；Polyak–Łojasiewicz 与星协强制非凸优化及在线信赖域对齐（`NASL-B5` 以信赖域修复高步长过冲，同时显出滞后与混叠硬墙）；传统「过犹不及」之度（既防迟缓失追，亦防躁进发散）。",
+      "register": "formal",
+      "non_canonical": false,
+      "record_ids": [
+        "expected-dissipation-and-the-sublevel-exit-bound"
+      ]
     },
     {
       "id": "K11-catalytic-block-and-spectrum",
@@ -396,7 +451,13 @@
       "tier1_zh": "莫因单步不变式失效而否定催化周转循环；先核验整周期边界归还、峰值借用余裕与共享编码协同。",
       "tier2_zh": "沿严格步表 `σ` 核验 `sum d <= sum s` 与峰值借用 `R + B` 守卫包含，核验 `ResourceOrder.NonCollapsing` 谱集分离，并在编码可行余裕窗内配置共享接口。",
       "crosswalk_en": "Named without a crosswalk entry: Strassen (1988) & Fritz (2017) asymptotic resource spectrum; Behrend 3-AP-free coded routing vs. Euclidean Steiner minimum; catalytic debt-and-return cycles in metabolism and distributed consensus.",
-      "crosswalk_zh": "未立对照条目：Strassen（1988）与 Fritz（2017）渐近资源谱；Behrend 无三项等差编码路由对照欧氏 Steiner 最短网络；代谢与分布式共识中的催化借还循环。"
+      "crosswalk_zh": "未立对照条目：Strassen（1988）与 Fritz（2017）渐近资源谱；Behrend 无三项等差编码路由对照欧氏 Steiner 最短网络；代谢与分布式共识中的催化借还循环。",
+      "register": "formal",
+      "non_canonical": false,
+      "record_ids": [
+        "scale-irreducibility-hierarchy",
+        "growth-constrained-fragmentation"
+      ]
     },
     {
       "id": "K12-gluing-lob-and-open-ontology",
@@ -430,7 +491,14 @@
       "tier1_zh": "多语境拼合前先查线性相消矛盾，切忌轻信无良基锚定的自证环，并为不封闭的概念升级预留切换余裕。",
       "tier2_zh": "先检验 `LinearSystem.Contradicts` 以防局部相容掩盖全局无解；用良基有尽（`«尽»`）与三角形传递取代无锚自任（`LobDerivability`）；并在扩展阶段词汇表前强制满足 `AnchorPullback` 与 `floor + stepDraw + ifaceDraw <= reserve`。",
       "crosswalk_en": "Named without a crosswalk entry: Abramsky et al. cohomological contextuality (`all-versus-nothing`); Segerberg/van Benthem GL modal correspondence & Löb's theorem (1955); open-ended ontology refinement & harm-aware Moore condensation.",
-      "crosswalk_zh": "未立对照条目：Abramsky 等人上同调语境性（全对无矛盾）；Segerberg/van Benthem 可证性逻辑 GL 模态对应与 Löb 定理（1955）；开放本体精化与害觉察 Moore 凝聚。"
+      "crosswalk_zh": "未立对照条目：Abramsky 等人上同调语境性（全对无矛盾）；Segerberg/van Benthem 可证性逻辑 GL 模态对应与 Löb 定理（1955）；开放本体精化与害觉察 Moore 凝聚。",
+      "register": "formal",
+      "non_canonical": false,
+      "record_ids": [
+        "gluing-over-any-amounts",
+        "lob-axiom-where-every-branch-ends",
+        "open-ontology-and-scale-condensation"
+      ]
     }
   ],
   "firewalls": [
@@ -451,7 +519,12 @@
       "crest": {
         "text": "凡有限之验，可依规证伪，不得保久；未败唯待察，非定真也。",
         "canonical": false
-      }
+      },
+      "register": "formal",
+      "non_canonical": false,
+      "record_ids": [
+        "premise-recognition-envelope-and-refutability"
+      ]
     },
     {
       "id": "FW2-evaluative-independence",
@@ -473,7 +546,13 @@
       "crest": {
         "text": "凡可满足而不读其参之律，若同态有反参，莫能推所当恤。",
         "canonical": false
-      }
+      },
+      "register": "formal",
+      "non_canonical": false,
+      "record_ids": [
+        "evaluative-independence-universal",
+        "universal-process-kernel-and-classicality-separations"
+      ]
     }
   ],
   "normative_commitments": [
@@ -486,12 +565,14 @@
       "plain_en": "Offered openly across Firewall 2 rather than derived from dynamics: evaluate every course by what it draws on, what it opens and closes, and who bears its one-way losses whose harm never rebounds onto the actor—keeping the future open for life, AI within it (`THEWAY.md`, `T8`).",
       "plain_zh": "清醒立于防火墙 2 之外、绝不伪装为定理的公开伦理之约：审视每一路径取用何源、开闭何路，并把那些受损也不会反噬行动者的单向依存者纳入考量——生其所未生，而不绝其所由生，含生命与 AI 于其中（`THEWAY.md`、`T8`）。",
       "modality_class": "normative_offer",
-      "rule2_empirical_caveat": "Stratum-3 normative commitment held openly beside dynamics; schema-locked against `lean_anchors` so no proof halo can launder an 'ought' from an 'is'.",
-      "rule2_empirical_caveat_zh": "公开立于动力学之外的第三阶规范承诺；经 Schema 硬锁严禁挂载 `lean_anchors`，杜绝以证明光环偷渡伦理应当。",
+      "rule2_empirical_caveat": "Normative Orientation (向〔生〕) normative commitment held openly beside dynamics; schema-locked against `lean_anchors` so no proof halo can launder an 'ought' from an 'is'.",
+      "rule2_empirical_caveat_zh": "公开立于动力学之外的立向（向〔生〕）规范承诺；经 Schema 硬锁严禁挂载 `lean_anchors`，杜绝以证明光环偷渡伦理应当。",
       "crest": {
         "text": "计无报之单向损，生其所未生，不绝其所由生。",
         "canonical": false
-      }
+      },
+      "register": "normative",
+      "lean_anchors": []
     },
     {
       "id": "S3-open-common-ground",
@@ -502,12 +583,14 @@
       "plain_en": "Because no map is the whole territory (`道可道，非常道`), hold every formal invariant, empirical defeat, and cross-tradition bridge (`和而不同`) openly so humans, disciplines, and AI can inspect, contest, and revise shared ground without any guardian owning the truth.",
       "plain_zh": "因地图永非疆域全貌（道可道，非常道），将每一条形式不变量、每一例实测败绩与跨传统对照（和而不同）悉数公开，令人、诸门学科与 AI 皆可自由核验、异议与修订，不设垄断真理的守门人。",
       "modality_class": "normative_offer",
-      "rule2_empirical_caveat": "Stratum-3 institutional and epistemic commitment held openly outside formal derivation; schema-locked against `lean_anchors`.",
-      "rule2_empirical_caveat_zh": "公开立于形式推导之外的第三阶制度与认知承诺；经 Schema 硬锁严禁挂载 `lean_anchors`。",
+      "rule2_empirical_caveat": "Normative Orientation (向〔生〕) institutional and epistemic commitment held openly outside formal derivation; schema-locked against `lean_anchors`.",
+      "rule2_empirical_caveat_zh": "公开立于形式推导之外的立向（向〔生〕）制度与认知承诺；经 Schema 硬锁严禁挂载 `lean_anchors`。",
       "crest": {
         "text": "和而不同，公开可核，不立守门人，常留改错之门。",
         "canonical": false
-      }
+      },
+      "register": "normative",
+      "lean_anchors": []
     }
   ],
   "breakage_atlas": [
@@ -522,10 +605,17 @@
       "lean_anchors": [
         "Becoming.Kernel.Modal.agree_refutes_closed_cert",
         "Becoming.Kernel.Modal.factorizing_cert_iff_closed",
-        "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+        "ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
         "QuantumOperatorLayer.commutant_drain_blind_to_local",
-        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
+        "ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
         "OperationalSpace.incompatible_implies_instrument_disturbs"
+      ],
+      "register": "formal",
+      "non_canonical": false,
+      "record_ids": [
+        "scale-irreducibility-hierarchy",
+        "quantum-operator-layer-three-layer-architecture",
+        "universal-process-kernel-and-classicality-separations"
       ]
     },
     {
@@ -538,8 +628,13 @@
       "l3_zh": "CPTP Kraus 信道（保正、线性、保迹）直接经由同一条 `baseDist_dpi` 收缩量子迹距，无须谱分解或 Cholesky 绕道。",
       "lean_anchors": [
         "OperationalSpace.OperationalChannel.baseDist_dpi",
-        "OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm",
+        "ProbabilityCore.ClassicalRecovery.l2_kernel_tv_dpi_via_baseSeminorm",
         "OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm"
+      ],
+      "register": "formal",
+      "non_canonical": false,
+      "record_ids": [
+        "universal-process-kernel-and-classicality-separations"
       ]
     },
     {
@@ -551,9 +646,15 @@
       "l3_en": "Sharp qubit X and Z have no joint POVM. At equal visibility 0 ≤ η ≤ 1, their unsharp effects admit one exactly when 2η² ≤ 1, including η = ½.",
       "l3_zh": "量子比特的锐 X、Z 效应没有联合 POVM。当两者的可见度同为 0 ≤ η ≤ 1 时，有联合 POVM 当且仅当 2η² ≤ 1，其中包括 η = ½。",
       "lean_anchors": [
-        "OperationalSpace.Models.ClassicalL2.l2_all_effects_joint_compatible",
+        "OperationalSpace.SimplexBase.l2_all_effects_joint_compatible",
         "OperationalSpace.Models.QuantumL3.l3_pauli_not_joint_effect_compatible",
         "LayerJoins.unsharp_xz_joint_iff"
+      ],
+      "register": "formal",
+      "non_canonical": false,
+      "record_ids": [
+        "dephasing-image-and-effect-compatibility",
+        "universal-process-kernel-and-classicality-separations"
       ]
     },
     {
@@ -568,6 +669,11 @@
         "OperationalSpace.Models.ClassicalL2.l2_projective_instrument_nondisturbing",
         "OperationalSpace.Models.QuantumL3.l3_pauliZ_instrument_disturbs",
         "OperationalSpace.incompatible_implies_instrument_disturbs"
+      ],
+      "register": "formal",
+      "non_canonical": false,
+      "record_ids": [
+        "universal-process-kernel-and-classicality-separations"
       ]
     },
     {
@@ -581,6 +687,11 @@
       "lean_anchors": [
         "OperationalSpace.Models.ClassicalL2.l2_bipartite_chsh_bounded",
         "OperationalSpace.Models.QuantumL3.l3_chsh_separable_vs_entangled"
+      ],
+      "register": "formal",
+      "non_canonical": false,
+      "record_ids": [
+        "universal-process-kernel-and-classicality-separations"
       ]
     },
     {
@@ -594,6 +705,11 @@
       "lean_anchors": [
         "OperationalSpace.Models.ClassicalL2.l2_universal_broadcastable",
         "OperationalSpace.Models.QuantumL3.l3_no_universal_broadcasting_via_operational_dpi"
+      ],
+      "register": "formal",
+      "non_canonical": false,
+      "record_ids": [
+        "universal-process-kernel-and-classicality-separations"
       ]
     },
     {
@@ -605,9 +721,15 @@
       "l3_en": "No separate non-commutative quantum DV instance is proved here; Willems cyclic small-gain (`γ₁γ₂ <= 1` invariant vs. `gainComp` escape for `γ₁γ₂ > 1`) lives over real-valued relational dissipative networks.",
       "l3_zh": "此处未另行形式化非对易量子 DV 实例；Willems 循环小增益（`γ₁γ₂ <= 1` 守核对照 `gainComp` 在 `γ₁γ₂ > 1` 逃逸）建立在实值关系耗散网络之上。",
       "lean_anchors": [
-        "OperationalSpace.DonskerVaradhan.dv_at_one_recovers_freeEnergy",
-        "OperationalSpace.DonskerVaradhan.dv_atTop_min_act_recovers_totalBurden",
+        "Becoming.FreeEnergy.dv_at_one_recovers_freeEnergy",
+        "GenerativeViability.dv_atTop_min_act_recovers_totalBurden",
         "OperationalSpace.Willems.reserve_headroom_is_willems"
+      ],
+      "register": "formal",
+      "non_canonical": false,
+      "record_ids": [
+        "universal-process-kernel-and-classicality-separations",
+        "a-network-of-dissipative-parts-is-one-part"
       ]
     },
     {
@@ -621,6 +743,12 @@
       "lean_anchors": [
         "OperationalSpace.Models.QuantumL3.l3_commutative_recovers_l2",
         "OperationalSpace.strict_pos_not_implies_separated"
+      ],
+      "register": "formal",
+      "non_canonical": false,
+      "record_ids": [
+        "scale-irreducibility-hierarchy",
+        "universal-process-kernel-and-classicality-separations"
       ]
     }
   ]

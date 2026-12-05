@@ -1,0 +1,42 @@
+{
+  "id": "w-shared-grammar",
+  "owner": "WS",
+  "aliases": [
+    "shared-grammar"
+  ],
+  "cases": [],
+  "name": {
+    "en": "Pooled Checkable Grammar Bridges Blind Paradigms—Yet Can Still Lag, Alias, or Be Captured",
+    "zh": "共文成协"
+  },
+  "statement": {
+    "en": "Isolated local readings, constant slogans, and blind constant throttling all fail joint reserve+service viability in closed loop; pooling complementary views into a checkable 1-bit written invariant restores infinite viability—yet a captured or heavily aliased shared grammar performs worse than decentralized local stewardship.",
+    "zh": "各自闭门按局部话语行动、或只靠空洞口号与盲目限流，都无法同时守住储备与服务；把互补视角汇成可核验的公共不变量能打通闭环协调——但一旦公共词汇被捕获或严重混叠，反而比分散自守更危险。"
+  },
+  "crest": {
+    "text": "偏视空言皆不济，合迹立文乃共行；然文滞或见劫，反甚于各守。",
+    "coined": true
+  },
+  "order": 8,
+  "lean_anchors": [
+    "Becoming.SharedGrammarCoordination.no_obsA_policy_closed_loop_viable",
+    "Becoming.SharedGrammarCoordination.pooled_written_invariant_viable_forever",
+    "Becoming.SharedGrammarCoordination.paced_grammar_cadence_dichotomy_witness",
+    "Becoming.SharedGrammarCoordination.captured_grammar_outlives_unread_loss"
+  ],
+  "record_ids": [
+    "common-responses-across-question-languages"
+  ],
+  "premises_en": "Modular results (`0`-axiom `Becoming.SharedGrammarCoordination`): closed-loop `PlantState` (`2 ≤ reserve ∧ 1 ≤ service`, `isLowReserve r := r < 4`), pooled `writtenReserve = xorBool obsA obsB`, plus downward reuses of `PacedStock`, `ClosedCapture`, and `DownstreamConcernAndMediatedReturn`.",
+  "premises_zh": "模块化零公理结果（`Becoming.SharedGrammarCoordination`）：闭环 `PlantState`（同时要求 `2 ≤ reserve` 与 `1 ≤ service`，`isLowReserve` 直接由数值储备算出）、汇合 1 比特 `writtenReserve = xorBool obsA obsB`，以及对 `PacedStock`、`ClosedCapture` 与单向防火墙的向下复用。",
+  "failure_wall_en": "In our 1,960-episode local benchmark (`v2.0.0`, matched worlds, `SHA 24e0297d...`), blind `AlwaysSafe` survived reserve `40/40` yet scored `0/40` joint viability; live shared grammar beat `Siloed`/`Slogan` in `R1` (`40/40` vs `26/40`, `p = 1.22e-4`, criterion `C1` honestly `NOT_MET` because real solo Steward already saved `26/40`) and saved reserve `40/40` vs `30/40` (`LiveNoXOR`) in `R2` while missing joint service criterion `C2` (`12/40` vs `6/40`, `NOT_MET`). Under Wall B shock (`0/40`), Wall C winner-only capture (`0/40` vs Siloed `17/40`), and `78%` aliasing (`1/40` vs Static `7/40` vs Siloed `26/40`), broken shared grammars collapsed—while opening capture to external Steward loss (`R5b`) restored `40/40` (`p = 1.82e-12`).",
+  "failure_wall_zh": "在 1,960 回合匹配世界压测（`v2.0.0`）中，盲控 `AlwaysSafe` 虽 `40/40` 保住储备却 `0/40` 满足服务底线；实时公共协议在 `R1` 胜过孤岛与空口号（`40/40` 对 `26/40`，`p = 1.22e-4`，因单干守护者已保住 `26/40`，指标 `C1` 如实记为 `NOT_MET`），在 `R2` 靠 XOR 把储备存活从 `30/40` 提到 `40/40` 但滞后释放压低服务（`12/40` 对 `6/40`，`C2` 记为 `NOT_MET`）；在次节律冲击（存活 `0/40`、崩塌 `40/40`）、赢家自指捕获（`0/40` 反逊于分散孤岛 `17/40`）和 `78%` 混叠（`1/40` 逊于静态 `7/40` 与孤岛 `26/40`）下均如实失效；唯独把外部守护者损失接回规则（`R5b`）才恢复 `40/40`（`p = 1.82e-12`）。",
+  "true_overlap_en": "Externalized, checkable invariants turn complementary private views into actionable shared ground—only while coupled, timely, unaliased, and open to external loss witnesses.",
+  "true_overlap_zh": "外部化、可核验的不变量能把互补的局部视角汇成可行动的公共地面——前提是它真实耦合、及时、未混叠且向外部损失敞开。",
+  "true_divergence_en": "Shared language is never a magic cure: centralizing onto a captured or corrupted standard can silence independent local stewards and perform worse than staying siloed.",
+  "true_divergence_zh": "公共语言绝非万能药：一旦把控制权集中到被捕获或严重失真的共享标准上，反而会压制原本有效的局部守护者，结果比分散孤岛更糟。",
+  "diagnostic_question_en": "Does our shared standard pool complementary evidence faster than drain—and can local dissent still override it if the standard gets captured or noisy?",
+  "diagnostic_question_zh": "我们共享的标准有没有真正汇合互补证据、跑赢消耗？万一标准本身被捕获或失真，地方守护者还能不能拉响警报？",
+  "register": "formal",
+  "non_canonical": false
+}

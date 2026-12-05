@@ -1,7 +1,7 @@
 # Inevitable Laws and Unavoidable Information Loss (`CFP3` · Reserved Slot: Paper 12)
 
 - **Main paper (English, Western mathematical-physics style with parenthetical Chinese repository glosses):** [`paper-en.md`](paper-en.md) — *Inevitable Laws and Unavoidable Information Loss: A Machine-Checked Bridge Across Wave–Particle Complementarity, Uncertainty, Planck Quantization, Horizon Thermodynamics, and Arithmetic Primes*
-- **Bilingual repository overviews:** [`INEVITABLE-LAWS-AND-LOSS.md`](../../theories/becoming/INEVITABLE-LAWS-AND-LOSS.md) · [`INEVITABLE-LAWS-AND-LOSS.zh.md`](../../theories/becoming/INEVITABLE-LAWS-AND-LOSS.zh.md)
+- **Bilingual repository overviews:** [`INEVITABLE-LAWS-AND-LOSS.md`](../../theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md) · [`INEVITABLE-LAWS-AND-LOSS.zh.md`](../../theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md)
 - **Stratum 1 Lean 4 formal package (`6` modules, `137` authored theorems, `74` theorem + `4` bundle-projection `HeadlineContracts`, `23/23` mandatory tampers):** [`experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/`](../../experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/inevitable-laws-verification.json)
   - [`InevitableLaws/WaveParticleComplementarity.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/WaveParticleComplementarity.lean)
   - [`InevitableLaws/UncertaintyAndFourier.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/UncertaintyAndFourier.lean)

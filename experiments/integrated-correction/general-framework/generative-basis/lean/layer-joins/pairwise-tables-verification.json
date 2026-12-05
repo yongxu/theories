@@ -1,34 +1,39 @@
 {
   "status": "passed",
-  "utc": "20261203T225817.936073Z",
+  "utc": "20261204T161709.788153Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
-  "architecture_layer": "L0-universal",
-  "package": "BecomingUniversal",
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/pairwise-tables-checks/20261203T225817.936073Z",
+  "architecture_layer": "L3-operator",
+  "package": "BecomingOperator",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/pairwise-tables-checks/20261204T161709.788153Z",
   "bridge_module": "LayerJoins.PairwiseTables",
   "compile_order": [
+    "OperationalSpace.Cones.PairwiseTables",
     "LayerJoins.PairwiseTables"
   ],
   "source_paths": {
+    "OperationalSpace.Cones.PairwiseTables": "operational-space/OperationalSpace/Cones/PairwiseTables.lean",
     "LayerJoins.PairwiseTables": "layer-joins/LayerJoins/PairwiseTables.lean"
   },
   "source_sha256": {
-    "LayerJoins.PairwiseTables": "ac0b28b14d026dba6fba83d8c7f47b446594d0401f9cf5cfaa8b6173044ccdde"
+    "OperationalSpace.Cones.PairwiseTables": "02ea2429aa1b0c474a038c9eaeae9bb8142d88023c10f2595a1aa41663d4abe6",
+    "LayerJoins.PairwiseTables": "7eb9db5c14fdea3c07450a48a286e91f34c253388229f58f48261fb48d20d5ee"
   },
   "checker_sha256": {
-    "check_pairwise_tables.py": "3edb66b6047c4dddad6deb8869f2a28bcc9700538146c3154a95d8190a566306",
-    "module_checker.py": "17f20b6c49325808e9e93810efa94747c7b1e569fe7941be580e2f7f999f301e",
-    "check_becoming.py": "ce7e06c1c7065923532a46d37e231724d9a6eb0bf31c257d5f8557e0f157bf52",
-    "audit_support.py": "b163c3588a19da7ee0d5debe003f99f07b3c1d608e63f3b1a2b5775e0dbd5f21"
+    "check_pairwise_tables.py": "29bc878a498be1bdb584ae6c75a8f1d461edc1d2d486c140651229e03815fb1f",
+    "module_checker.py": "4f0a98c3ec7887e69f7e42c9937b59d8047c9b59971b13fbbb0008f0e6c01d6d",
+    "check_becoming.py": "08509f15ed418c34150a9cd44145e1b68f0e3ddf0d437d7db98dd755987edbf2",
+    "audit_support.py": "4e8775f072580fca12d33c19ab66a71e62f3d39699df33789aa6acee5976e79f"
   },
-  "runner_sha256": "9b22fd6cfbc1ee7dd36b18c94ef8b680ea4482dcbae66d5ec77c87bdea67e83c",
+  "runner_sha256": "2db1540193a7964c3ac76cedb9f358bd8c0d553a2b6e79740b2dcbacaf410e37",
   "source_commit": {
-    "main": "ac8a86ad1749d3267b38515c1e1c38b03ffb7af5",
+    "main": "b6f3034174db111b3ddd5aa8286128fddae668f1",
     "copied": [
       "LayerJoins.PairwiseTables.lean",
+      "OperationalSpace.Cones.PairwiseTables.lean",
       "audit_support.py",
       "check_becoming.py",
+      "check_pairwise_tables.py",
       "module_checker.py"
     ]
   },
@@ -42,21 +47,31 @@
       "LayerJoins.PairwiseTablesAxiomAudit.log",
       "LayerJoins.PairwiseTablesSignatures.log"
     ],
-    "reused": {},
+    "reused": {
+      "OperationalSpace.Cones.PairwiseTables.log": {
+        "utc": "20261204T154854.323043Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/operational-space-checks/20261204T154854.323043Z"
+      }
+    },
     "keys": {
-      "LayerJoins.PairwiseTables.log": "327a026da3c9fe05cf69c1557a10dd68a5e53c923d31898258e58e5609b3fd83",
-      "LayerJoins.PairwiseTablesAxiomAudit.log": "3aa15e83665e65ba608edc8dd66dc7a8b40186f667a0a1c69e4c47f7d65e1a4e",
-      "LayerJoins.PairwiseTablesSignatures.log": "065a90b460e1890d325e5f9bcf94ae0e68778805df716cf9c0a947e258d0d382"
+      "OperationalSpace.Cones.PairwiseTables.log": "0cf6c128e8efa966cf58dfa74a8cb30d6fe34acc402aa905ca9f74ac7b46b49d",
+      "LayerJoins.PairwiseTables.log": "36ec4ff56d4b2ae57fd630043a5c6618f15bf12413c7d8bc1a01a03f7b470762",
+      "LayerJoins.PairwiseTablesAxiomAudit.log": "eafdcbf89862bb00f29156b859240462cab977150e476526add4cfa4a1c1dc70",
+      "LayerJoins.PairwiseTablesSignatures.log": "8abfadf3f9a85aaeaa5d0ef4e5f84534a0c96fe41c2747c210c22ec47e814d3f"
     },
     "seconds": {
-      "version.log": 0.048,
-      "LayerJoins.PairwiseTables.log": 2.468,
-      "LayerJoins.PairwiseTablesAxiomAudit.log": 1.708,
-      "LayerJoins.PairwiseTablesSignatures.log": 1.776
+      "version.log": 44.315,
+      "LayerJoins.PairwiseTables.log": 17.127,
+      "LayerJoins.PairwiseTablesAxiomAudit.log": 5.432,
+      "LayerJoins.PairwiseTablesSignatures.log": 2.914
     },
-    "wall_seconds": 6.013
+    "wall_seconds": 69.805
   },
-  "inherited_receipts": {},
+  "inherited_receipts": {
+    "OperationalSpace.Cones.PairwiseTables": [
+      "operational-space/operational-space-verification.json"
+    ]
+  },
   "not_audited_by_name": {
     "private": [],
     "unnamed_instance_lines": []
@@ -68,196 +83,26 @@
   "modules": [
     {
       "module": "LayerJoins.PairwiseTables",
-      "layer": "L0-universal",
-      "theorems": 11,
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "LayerJoins.PosAt"
-        },
-        {
-          "kind": "def",
-          "name": "LayerJoins.EffectAt"
-        },
-        {
-          "kind": "def",
-          "name": "LayerJoins.TableAt"
-        },
-        {
-          "kind": "def",
-          "name": "LayerJoins.AllPairsAt"
-        },
-        {
-          "kind": "def",
-          "name": "LayerJoins.ExposedAt"
-        },
-        {
-          "kind": "def",
-          "name": "LayerJoins.ExposedOn"
-        },
-        {
-          "kind": "def",
-          "name": "LayerJoins.AllPairsOn"
-        },
-        {
-          "kind": "theorem",
-          "name": "LayerJoins.product_mem_table"
-        },
-        {
-          "kind": "theorem",
-          "name": "LayerJoins.exists_linearMap_values_of_linearIndependent"
-        },
-        {
-          "kind": "theorem",
-          "name": "LayerJoins.allPairsAt_of_linearIndependent"
-        },
-        {
-          "kind": "theorem",
-          "name": "LayerJoins.exposedAt_of_linearIndependent"
-        },
-        {
-          "kind": "theorem",
-          "name": "LayerJoins.exists_rigid_on"
-        },
-        {
-          "kind": "theorem",
-          "name": "LayerJoins.exists_isolating_on"
-        },
-        {
-          "kind": "theorem",
-          "name": "LayerJoins.coefficients_zero_on"
-        },
-        {
-          "kind": "theorem",
-          "name": "LayerJoins.linearIndependent_of_exposedAt_allPairsAt"
-        },
-        {
-          "kind": "theorem",
-          "name": "LayerJoins.allPairsAt_iff_linearIndependent"
-        },
-        {
-          "kind": "theorem",
-          "name": "LayerJoins.unit_premise_needed"
-        },
-        {
-          "kind": "def",
-          "name": "LayerJoins.midpointTriple"
-        },
-        {
-          "kind": "theorem",
-          "name": "LayerJoins.exposed_premise_needed"
-        }
-      ],
-      "axiom_dependencies": {
-        "LayerJoins.PosAt": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "LayerJoins.EffectAt": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "LayerJoins.TableAt": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "LayerJoins.AllPairsAt": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "LayerJoins.ExposedAt": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "LayerJoins.ExposedOn": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "LayerJoins.AllPairsOn": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "LayerJoins.product_mem_table": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "LayerJoins.exists_linearMap_values_of_linearIndependent": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "LayerJoins.allPairsAt_of_linearIndependent": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "LayerJoins.exposedAt_of_linearIndependent": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "LayerJoins.exists_rigid_on": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "LayerJoins.exists_isolating_on": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "LayerJoins.coefficients_zero_on": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "LayerJoins.linearIndependent_of_exposedAt_allPairsAt": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "LayerJoins.allPairsAt_iff_linearIndependent": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "LayerJoins.unit_premise_needed": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "LayerJoins.midpointTriple": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "LayerJoins.exposed_premise_needed": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "layer": "L3-operator",
+      "theorems": 0,
+      "declarations": [],
+      "axiom_dependencies": {},
       "kernel_checked": true
     }
   ],
   "artifact_sha256": {
-    "LayerJoins.PairwiseTables.lean": "ac0b28b14d026dba6fba83d8c7f47b446594d0401f9cf5cfaa8b6173044ccdde",
+    "LayerJoins.PairwiseTables.lean": "7eb9db5c14fdea3c07450a48a286e91f34c253388229f58f48261fb48d20d5ee",
     "LayerJoins.PairwiseTables.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "LayerJoins.PairwiseTablesAxiomAudit.lean": "50d46004036dc92685a712aff8495c28f89f8a38aabda07a9b42272c2683d885",
-    "LayerJoins.PairwiseTablesAxiomAudit.log": "2ae3606bba6f16b90dcf4478be2c0aa1a2987252721a2356162570156886a5e3",
-    "LayerJoins.PairwiseTablesSignatures.lean": "f22089174a2ded5255d8cb05963633383be523434252c64b90d9ee3aa29486c0",
-    "LayerJoins.PairwiseTablesSignatures.log": "2e99b492bdb4082c7f9c002aaa4e263a243c208e970812e2a3a3377483dae39b",
-    "audit_support.py": "b163c3588a19da7ee0d5debe003f99f07b3c1d608e63f3b1a2b5775e0dbd5f21",
-    "check_becoming.py": "ce7e06c1c7065923532a46d37e231724d9a6eb0bf31c257d5f8557e0f157bf52",
-    "module_checker.py": "17f20b6c49325808e9e93810efa94747c7b1e569fe7941be580e2f7f999f301e",
+    "LayerJoins.PairwiseTablesAxiomAudit.lean": "959e0eb63857703c2a729eded8a1e1ead1df9b0074a48029e5c6cd38ff9e11a5",
+    "LayerJoins.PairwiseTablesAxiomAudit.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "LayerJoins.PairwiseTablesSignatures.lean": "959e0eb63857703c2a729eded8a1e1ead1df9b0074a48029e5c6cd38ff9e11a5",
+    "LayerJoins.PairwiseTablesSignatures.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OperationalSpace.Cones.PairwiseTables.lean": "02ea2429aa1b0c474a038c9eaeae9bb8142d88023c10f2595a1aa41663d4abe6",
+    "OperationalSpace.Cones.PairwiseTables.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "audit_support.py": "4e8775f072580fca12d33c19ab66a71e62f3d39699df33789aa6acee5976e79f",
+    "check_becoming.py": "08509f15ed418c34150a9cd44145e1b68f0e3ddf0d437d7db98dd755987edbf2",
+    "check_pairwise_tables.py": "29bc878a498be1bdb584ae6c75a8f1d461edc1d2d486c140651229e03815fb1f",
+    "module_checker.py": "4f0a98c3ec7887e69f7e42c9937b59d8047c9b59971b13fbbb0008f0e6c01d6d",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

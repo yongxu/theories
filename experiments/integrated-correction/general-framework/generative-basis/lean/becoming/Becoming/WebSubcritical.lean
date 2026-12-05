@@ -2,6 +2,7 @@ import Becoming.WebEnsembles
 import Becoming.SurvivingDraws
 import Becoming.Flow
 import Becoming.ConditionalWeights
+import Becoming.LegacyPrelude
 
 /-!
 # Connection below the degree bound

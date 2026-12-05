@@ -1,45 +1,47 @@
 import OperationalSpace.RealScale
 import OperationalSpace.Base
+import OperationalSpace.SimplexBase
 import OperationalSpace.Classicality
-import OperationalSpace.PureMarginalFactorization
-import OperationalSpace.CommutingBroadcast
-import OperationalSpace.DonskerVaradhan
 import OperationalSpace.WillemsDissipative
-import OperationalSpace.Models.ClassicalL2
-import OperationalSpace.Models.QuantumL3
 import OperationalSpace.DPIAsDissipation
-import OperationalSpace.RelativeEntropyDPI
+import OperationalSpace.InfiniteDim
+import OperationalSpace.ContinuousDissipative
+import OperationalSpace.Cones.PairwiseTables
+import OperationalSpace.Cones.GeneratedCones
+import OperationalSpace.Cones.FiniteSeparation
+import OperationalSpace.Cones.FinitelyGeneratedCones
+import OperationalSpace.Cones.DualClosed
+import OperationalSpace.Cones.ClosedCones
+import OperationalSpace.Cones.DiscCone
 
 /-!
-# Core Kernel II — Operational State-Effect Space & Sister Models (`OperationalSpace`)
+# Core Kernel II — Operational State-Effect Space & Convex Cone Foundations (`OperationalSpace`)
 
-Core Kernel II, 29 November 2026. Root umbrella module importing all eleven other modules of
-Core Kernel II (`OperationalSpace.*`) with zero upward imports into `UniversalKernel.*`: the eight
-listed below, `OperationalSpace.RealScale` (the reals as one kernel ordered scale,
-`OperationalSpace.realOrderedScale`, used by `Base` and `WillemsDissipative`), and two
-joins between its parts: `OperationalSpace.DPIAsDissipation` (a channel acting on a pair of states
-is a zero-supply dissipative system, so the base-norm data-processing inequality is Willems'
-sublevel invariance) and `OperationalSpace.RelativeEntropyDPI` (relative entropy does not rise
-under coarse-graining or a row-stochastic kernel, from the Donsker–Varadhan bound). The eight:
+Core Kernel II (`Layer 0c`), 4 December 2026. Pure substrate-universal operational geometry with
+zero upward imports into `ProbabilityCore`, `ObservationalChannels`, `RealDynamics`,
+`QuantumOperatorLayer`, `FreeEnergy`, `GenerativeViability`, or `L1-L3-constructive`:
 
-1. `OperationalSpace.Base` — Tier 0b real distinguishability, contractive tubes, Firewall 2,
-   `BaseNormSpace`, convex contraction, separation counterexample, and 5-line universal base-norm DPI.
-2. `OperationalSpace.Classicality` — 100% matrix-free effects, Helstrom bound, instruments,
+1. `OperationalSpace.RealScale` — `ℝ` as `Becoming.Kernel.DissipativeOpen.OrderedScale ℝ`
+   (`realOrderedScale`, `realOrderedScale_rightCancellative`).
+2. `OperationalSpace.Base` — Tier 0b real distinguishability, contractive tubes, Firewall 2,
+   `BaseNormSpace` (`cone`, `trace`, `baseSeminorm`), convex contraction, separation counterexample,
+   and 5-line universal base-seminorm DPI (`PositiveUnitMap.baseSeminorm_dpi`).
+3. `OperationalSpace.SimplexBase` — finite classical simplex base-norm space (`classicalBaseNormSpace`,
+   `classical_baseSeminorm_eq_l1`, `classical_isSeparated`, `classicalDiracState`,
+   `l2_all_effects_joint_compatible`).
+4. `OperationalSpace.Classicality` — 100% matrix-free effects, Helstrom bound, instruments,
    information-disturbance, bipartite composites, universal separable CHSH `≤ 2`, and universal
-   DPI-driven no-broadcasting obstruction.
-3. `OperationalSpace.PureMarginalFactorization` — elementary finite-dimensional pure-marginal
-   factorization and the obstruction to broadcasting two faithful qubit mixtures.
-4. `OperationalSpace.DonskerVaradhan` — single-parameter `θ ∈ (0, ∞]` risk-sensitive variational
-   duality unifying `θ → 0⁺` expected loss, `θ = 1` Bayesian free energy, and `θ → +∞` `L1` `totalBurden`.
+   DPI-driven no-broadcasting (`BinaryEffectCompatible`, `Broadcasts`, `StateBroadcastable`).
 5. `OperationalSpace.WillemsDissipative` — relational/deterministic Willems dissipativity,
    arbitrary cyclic feedback networks, division-free quadratic small-gain with sharp escape
    counterexample, and discrete `Nat` reserve-headroom bridge.
-6. `OperationalSpace.Models.ClassicalL2` — Model A: finite classical probability, direct `L2`
-   TV-DPI from `baseDist_dpi`, and all four Tier +1 classicality properties holding.
-7. `OperationalSpace.Models.QuantumL3` — Model B: finite-dimensional quantum operator algebra,
-   direct `L3` trace-distance DPI from `baseDist_dpi`, all four Tier +1 breaks, and `L3 → L2`
-   commutative isometric recovery.
-8. `OperationalSpace.CommutingBroadcast` — full finite-dimensional mixed-state Barnum et al. (1996)
-   no-broadcasting theorem (`quantum_broadcastable_iff_commute`): simultaneous spectral
-   decomposition sufficiency and arbitrary-dimension mixed-state commutation necessity.
+6. `OperationalSpace.DPIAsDissipation` — `PositiveUnitMap` DPI as zero-supply Willems
+   dissipativity (`dpi_is_zero_supply_dissipativity`).
+7. `OperationalSpace.InfiniteDim` — dimension-free `PositiveContractiveMap`, dual order-unit
+   contraction DPI, and infinite-dimensional `ℓ¹(ℕ)` Markov DPI witness.
+8. `OperationalSpace.Cones.*` — GPT convex cone geometry (`PairwiseTables`, `GeneratedCones`,
+   `FiniteSeparation`, `FinitelyGeneratedCones`, `DualClosed`, `ClosedCones`, `DiscCone`).
+
+What is not proved here: `Layer 0c` does not construct domain-specific quantum operator models,
+finite-sample empirical estimation, or continuous-time stochastic dynamics (`Rule 2`).
 -/

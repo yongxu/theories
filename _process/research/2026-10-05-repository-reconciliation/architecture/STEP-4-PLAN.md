@@ -7,7 +7,7 @@ Board item RA, 23 October 2026. Work list for the landing of the eight chapters,
 | Layer | Path |
 |---|---|
 | One page | `theories/becoming/ONE-PAGE.md` and `ONE-PAGE.zh.md` |
-| Overview | `theories/becoming/THE-THEORY-OF-BECOMING.md` and `.zh.md` (a new file one level above `chapters/`; the old canonical chapter keeps its bytes in history) |
+| Overview | `theories/becoming/topics/THE-THEORY-OF-BECOMING.md` and `.zh.md` (a new file one level above `chapters/`; the old canonical chapter keeps its bytes in history) |
 | Chapters | `theories/becoming/chapters/01-ROOT.md` … `08-METHOD.md` |
 | Retired | `theories/becoming/history/` by `research.py move` (plan first) |
 

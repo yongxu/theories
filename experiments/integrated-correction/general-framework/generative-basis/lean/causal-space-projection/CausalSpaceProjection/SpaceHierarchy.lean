@@ -1,7 +1,7 @@
 import OperationalSpace.Base
 import OperationalSpace.Classicality
-import OperationalSpace.Models.ClassicalL2
-import OperationalSpace.Models.QuantumL3
+import ObservationalChannels.ClassicalL2
+import QuantumOperatorLayer.QuantumL3
 import QuantumOperatorLayer
 import CausalFlowPhysics.DecoherenceAndClassicality
 import CausalFlowPhysics.InternalEntropyProduction
@@ -34,24 +34,24 @@ variable {V₁ V₂ V₁₂ : Type*}
 
 /-- On product tests, the joint transformation pulls back only the right test. -/
 def ActsLocallyOnRight (C : BipartiteComposite B₁ B₂ B₁₂)
-    (ΦB : OperationalChannel B₂ B₂) (F : OperationalChannel B₁₂ B₁₂) : Prop :=
+    (ΦB : PositiveUnitMap B₂ B₂) (F : PositiveUnitMap B₁₂ B₁₂) : Prop :=
   ∀ (φ : V₁ →ₗ[ℝ] ℝ) (ψ : V₂ →ₗ[ℝ] ℝ) (x : V₁₂),
     C.prodForm φ ψ (F.map x) = C.prodForm φ (ψ.comp ΦB.map) x
 
 /-- Pairing with the right discard evaluates the left marginal. -/
 def MarginalCompatibleLeft (C : BipartiteComposite B₁ B₂ B₁₂) : Prop :=
-  ∀ (φ : V₁ →ₗ[ℝ] ℝ) (x : V₁₂), C.prodForm φ B₂.unit x = φ (C.margLeft.map x)
+  ∀ (φ : V₁ →ₗ[ℝ] ℝ) (x : V₁₂), C.prodForm φ B₂.trace x = φ (C.margLeft.map x)
 
 /-- Pulling back the discard along a deterministic channel fixes it. Thus all left
 effect probabilities survive a right-local channel, for arbitrary joint input states. -/
 theorem causality_implies_no_signaling_effects (C : BipartiteComposite B₁ B₂ B₁₂)
-    (ΦB : OperationalChannel B₂ B₂) (F : OperationalChannel B₁₂ B₁₂)
+    (ΦB : PositiveUnitMap B₂ B₂) (F : PositiveUnitMap B₁₂ B₁₂)
     (hlocal : ActsLocallyOnRight C ΦB F) (e₁ : Effect B₁) (s : State B₁₂) :
-    C.prodForm e₁.form B₂.unit (F.applyState s).val = C.prodForm e₁.form B₂.unit s.val ∧
+    C.prodForm e₁.form B₂.trace (F.applyState s).val = C.prodForm e₁.form B₂.trace s.val ∧
     (MarginalCompatibleLeft C →
       e₁.eval (C.margLeft.applyState (F.applyState s)) = e₁.eval (C.margLeft.applyState s)) := by
-  have discard : B₂.unit.comp ΦB.map = B₂.unit := LinearMap.ext ΦB.preserves_unit
-  have prob := hlocal e₁.form B₂.unit s.val
+  have discard : B₂.trace.comp ΦB.map = B₂.trace := LinearMap.ext ΦB.preserves_trace
+  have prob := hlocal e₁.form B₂.trace s.val
   rw [discard] at prob
   refine ⟨prob, fun hm => ?_⟩
   exact (hm e₁.form (F.map s.val)).symm.trans (prob.trans (hm e₁.form s.val))
@@ -66,23 +66,23 @@ open scoped BigOperators Kronecker
 
 /-- Apply a classical channel to each right-hand slice, including for correlated inputs. -/
 def classicalRightChannel (U : Type*) {V : Type*} [Fintype U] [Fintype V]
-    (Φ : OperationalChannel (classicalBaseNormSpace V) (classicalBaseNormSpace V)) :
-    OperationalChannel (classicalBaseNormSpace (U × V)) (classicalBaseNormSpace (U × V)) where
+    (Φ : PositiveUnitMap (classicalBaseNormSpace V) (classicalBaseNormSpace V)) :
+    PositiveUnitMap (classicalBaseNormSpace (U × V)) (classicalBaseNormSpace (U × V)) where
   map := {
     toFun := fun x p => Φ.map (fun v => x (p.1, v)) p.2
     map_add' := fun x y => funext fun p =>
       congrFun (Φ.map.map_add (fun v => x (p.1, v)) (fun v => y (p.1, v))) p.2
     map_smul' := fun c x => funext fun p =>
       congrFun (Φ.map.map_smul c (fun v => x (p.1, v))) p.2 }
-  maps_pos := fun {x} hx p => Φ.maps_pos (x := fun v => x (p.1, v)) (fun v => hx (p.1, v)) p.2
-  preserves_unit := by
+  maps_cone := fun {x} hx p => Φ.maps_cone (x := fun v => x (p.1, v)) (fun v => hx (p.1, v)) p.2
+  preserves_trace := by
     intro x
     change ∑ p : U × V, Φ.map (fun v => x (p.1, v)) p.2 = ∑ p : U × V, x p
     rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
-    exact Finset.sum_congr rfl fun u _ => Φ.preserves_unit (fun v => x (u, v))
+    exact Finset.sum_congr rfl fun u _ => Φ.preserves_trace (fun v => x (u, v))
 
 theorem classical_local_channel_no_signaling {U V : Type*} [Fintype U] [Fintype V]
-    (Φ : OperationalChannel (classicalBaseNormSpace V) (classicalBaseNormSpace V))
+    (Φ : PositiveUnitMap (classicalBaseNormSpace V) (classicalBaseNormSpace V))
     (e : Effect (classicalBaseNormSpace U)) (s : State (classicalBaseNormSpace (U × V))) :
     let C := classicalBipartiteComposite U V
     e.eval (C.margLeft.applyState ((classicalRightChannel U Φ).applyState s)) =
@@ -94,10 +94,9 @@ theorem quantum_marginal_compatible_left (m n : Type*) [Fintype m] [DecidableEq 
     [Fintype n] [DecidableEq n] : MarginalCompatibleLeft (quantumBipartiteComposite m n) := by
   intro φ x
   rw [rieszHerm_eval φ]
-  change ((rieszHerm φ ⊗ₖ rieszHerm (quantumBaseNormSpace n).unit) * x.val).trace.re =
+  change ((rieszHerm φ ⊗ₖ rieszHerm (quantumBaseNormSpace n).trace) * x.val).trace.re =
     (rieszHerm φ * (OperationalSpace.Quantum.partialTraceRightChannel m n).apply x.val).trace.re
   rw [rieszHerm_quantumUnit, trace_kronecker_left, OperationalSpace.Quantum.partialTraceRightChannel_apply]
-  rfl
 
 end ConcreteMarginals
 
@@ -146,10 +145,10 @@ open OperationalSpace OperationalSpace.Models.QuantumL3
 
 /-- Pulling a product observable back through the joint channel acts on its right factor alone. -/
 theorem idTensorKraus_acts_locally (Φ : KrausChannel ι n n) :
-    ActsLocallyOnRight (quantumBipartiteComposite m n) (krausOperationalChannel Φ)
-      (krausOperationalChannel (idTensorKraus m Φ)) := by
+    ActsLocallyOnRight (quantumBipartiteComposite m n) (krausPositiveUnitMap Φ)
+      (krausPositiveUnitMap (idTensorKraus m Φ)) := by
   intro φ ψ X
-  have hR : rieszHerm (ψ.comp (krausOperationalChannel Φ).map) = Φ.adjoint (rieszHerm ψ) := by
+  have hR : rieszHerm (ψ.comp (krausPositiveUnitMap Φ).map) = Φ.adjoint (rieszHerm ψ) := by
     refine rieszHerm_eq_of_trace_re _ (Φ.adjoint_isHermitian (rieszHerm_isHermitian ψ)) ?_
     intro Y
     rw [LinearMap.comp_apply, rieszHerm_eval ψ, Φ.trace_adjoint_eq]
@@ -161,18 +160,18 @@ theorem idTensorKraus_acts_locally (Φ : KrausChannel ι n n) :
     ext ⟨i, b⟩ ⟨j, c⟩
     simp only [Matrix.sum_apply, Matrix.kronecker_apply, Finset.mul_sum]
   change ((rieszHerm φ ⊗ₖ rieszHerm ψ) * (idTensorKraus m Φ).apply X.1).trace.re =
-    ((rieszHerm φ ⊗ₖ rieszHerm (ψ.comp (krausOperationalChannel Φ).map)) * X.1).trace.re
+    ((rieszHerm φ ⊗ₖ rieszHerm (ψ.comp (krausPositiveUnitMap Φ).map)) * X.1).trace.re
   rw [← KrausChannel.trace_adjoint_eq, hprod, hR]
 
 theorem quantum_composite_marginal_no_signaling (Φ : KrausChannel ι n n)
     (s : State (quantumBaseNormSpace (m × n))) :
     (quantumBipartiteComposite m n).margLeft.applyState
-      ((krausOperationalChannel (idTensorKraus m Φ)).applyState s) =
+      ((krausPositiveUnitMap (idTensorKraus m Φ)).applyState s) =
       (quantumBipartiteComposite m n).margLeft.applyState s := by
   rw [← densityToState_stateToDensity s]
-  change (krausOperationalChannel (Quantum.partialTraceRightChannel m n)).applyState _ =
-    (krausOperationalChannel (Quantum.partialTraceRightChannel m n)).applyState _
-  simp only [krausOperationalChannel_applyState, Quantum.partialTraceRightChannel_applyDensity,
+  change (krausPositiveUnitMap (Quantum.partialTraceRightChannel m n)).applyState _ =
+    (krausPositiveUnitMap (Quantum.partialTraceRightChannel m n)).applyState _
+  simp only [krausPositiveUnitMap_applyState, Quantum.partialTraceRightChannel_applyDensity,
     Quantum.partialTraceRightDensity_eq_partialTraceB_density, quantum_local_channel_no_signaling]
 
 end LocalKraus

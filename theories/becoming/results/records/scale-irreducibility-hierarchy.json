@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T19:17:16+00:00",
+  "reviewed_at_utc": "2026-12-05T03:45:00+00:00",
   "statement": {
     "en": "Exact interfaces distinguish every required drain profile. Above depth one, crossed contexts defeat a universal ranking. A reserve surplus and controlled loss under coarse observation can lift a viable interface to the next scale."
   },
@@ -15,65 +15,65 @@
     {
       "en": "For k >= 2, no fixed total preorder reflects CatalyticRateLive viability (catalyticRate_anti_ranking). Causal cross-supply chains realize strict k -> k+1 separation (generated_context_hierarchy_strict), bounded by depth-0 inflow (q <= S_ext) and k*mu <= S_ext.",
       "declarations": [
-        "Becoming.ScaleIrreducibility.generated_context_hierarchy_strict",
-        "Becoming.ScaleIrreducibility.catalyticRate_anti_ranking",
-        "Becoming.ScaleIrreducibility.catalytic_flow_zero_depth_supply_bound",
-        "Becoming.ScaleIrreducibility.dissipation_depth_ceiling",
-        "Becoming.ScaleIrreducibility.monotone_scalar_collapse",
-        "Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
+        "ScaleIrreducibility.generated_context_hierarchy_strict",
+        "ScaleIrreducibility.catalyticRate_anti_ranking",
+        "ScaleIrreducibility.catalytic_flow_zero_depth_supply_bound",
+        "ScaleIrreducibility.dissipation_depth_ceiling",
+        "ScaleIrreducibility.monotone_scalar_collapse",
+        "ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
       ]
     },
     {
       "en": "In m-capped profiles, exact indistinguishability requires at least (m+1)^k code classes, attained constructively via clampWord (crossSupply_exact_summary_sharp_bound). Optimum.Room export leaves oOpt true = 0, blocking separator k statically vs any 1 <= oAlt true allocation (greedy_scale_k_drain_blocks_lift).",
       "declarations": [
-        "Becoming.ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
-        "Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
-        "Becoming.ScaleIrreducibility.conservative_mfold_clone_impossible",
-        "Becoming.ScaleIrreducibility.conservative_mfold_route_inhabited"
+        "ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
+        "ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
+        "ScaleIrreducibility.conservative_mfold_clone_impossible",
+        "ScaleIrreducibility.conservative_mfold_route_inhabited"
       ]
     },
     {
       "en": "Unilateral cross-supply withdrawal drives permanent bilateral zero exhaustion under saturating Nat draw (crossSupply_withdrawal_kills_both, inhabited via crossSupply_withdrawal_witness_inhabited), whereas conserved alternating pooling keeps both systems viable (symmetric_harvest_pooling_rescues).",
       "declarations": [
-        "Becoming.ScaleIrreducibility.crossSupply_withdrawal_kills_both",
-        "Becoming.ScaleIrreducibility.crossSupply_withdrawal_witness_inhabited",
-        "Becoming.ScaleIrreducibility.symmetric_harvest_pooling_rescues"
+        "ScaleIrreducibility.crossSupply_withdrawal_kills_both",
+        "ScaleIrreducibility.crossSupply_withdrawal_witness_inhabited",
+        "ScaleIrreducibility.symmetric_harvest_pooling_rescues"
       ]
     },
     {
       "en": "In L2, pointwise ApproxSummary matches fiber diameter and recovers L1 at epsilon = 0. Under epsilon < 1/2 approximation on m-capped profiles, code cardinality grows by (m+1)^k and bits jump by bits(m+1); convex hedging hits a <= 1/2 < 1 ceiling while alpha < 1 Dobrushin contraction transfers viability.",
       "declarations": [
-        "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_iff_fiber_diameter",
-        "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact",
-        "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
-        "Becoming.ScaleIrreducibility.ContinuousMargin.scale_lift_strict_bit_jump",
-        "Becoming.ScaleIrreducibility.ContinuousMargin.l2_probabilistic_anti_ranking",
-        "Becoming.ScaleIrreducibility.ContinuousMargin.convex_mixture_hedges_half_and_capped",
-        "Becoming.ScaleIrreducibility.ContinuousMargin.scale_k_zero_tv_hides_scale_k1_split",
-        "Becoming.ScaleIrreducibility.ContinuousMargin.scale_lift_dobrushin_viability_transfer"
+        "ScaleIrreducibility.ContinuousMargin.approxSummary_iff_fiber_diameter",
+        "ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact",
+        "ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+        "ScaleIrreducibility.ContinuousMargin.scale_lift_strict_bit_jump",
+        "ScaleIrreducibility.ContinuousMargin.l2_probabilistic_anti_ranking",
+        "ScaleIrreducibility.ContinuousMargin.convex_mixture_hedges_half_and_capped",
+        "ScaleIrreducibility.ContinuousMargin.scale_k_zero_tv_hides_scale_k1_split",
+        "ScaleIrreducibility.ContinuousMargin.scale_lift_dobrushin_viability_transfer"
       ]
     },
     {
       "en": "In L3, incompatible (Z, X) breaks joint POVMs; Bell states match under local+Z-basis summaries yet break epsilon < 1 X-X summaries and bellPhiPlus reaches CHSH 2*sqrt(2); Type I center scales from Fin ((m+1)^k) to Fin ((m+1)^(k+1)) and local widening restores alarm contrast.",
       "declarations": [
-        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_simultaneous_readout_break",
-        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_local_and_basis_summary_fails",
-        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
-        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
-        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
-        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2"
+        "ScaleIrreducibility.OperatorBoundary.l3_simultaneous_readout_break",
+        "ScaleIrreducibility.OperatorBoundary.l3_local_and_basis_summary_fails",
+        "ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
+        "ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
+        "ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
+        "ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2"
       ]
     },
     {
       "en": "Zero-axiom LearnedInterface joins ScaleIrreducibility.Core, GenerativeViability.Core, and Becoming.SharedEncounter: exact_learned_interface proves ExactSummary attains full classCount = xs.length on PairwiseContextDistinct witnesses; exact_after_probe characterizes probe-split exactness; and mutual_encounter_zero_xorDebit_creates_both_capacities + xor_probe_refinement_exact_interface prove two-participant XOR encounter calibration.",
       "declarations": [
-        "Becoming.ScaleIrreducibility.additive_drain_breaches_pos",
-        "Becoming.ScaleIrreducibility.additive_drain_breaches_pos_witness",
-        "Becoming.ScaleIrreducibility.LearnedInterface.exact_learned_interface",
-        "Becoming.ScaleIrreducibility.LearnedInterface.exact_after_probe",
-        "Becoming.ScaleIrreducibility.LearnedInterface.cleanCalib_iff_zero_xorDebit",
-        "Becoming.ScaleIrreducibility.LearnedInterface.mutual_encounter_zero_xorDebit_creates_both_capacities",
-        "Becoming.ScaleIrreducibility.LearnedInterface.xor_probe_refinement_exact_interface"
+        "ScaleIrreducibility.additive_drain_breaches_pos",
+        "ScaleIrreducibility.additive_drain_breaches_pos_witness",
+        "ScaleIrreducibility.LearnedInterface.exact_learned_interface",
+        "ScaleIrreducibility.LearnedInterface.exact_after_probe",
+        "ScaleIrreducibility.LearnedInterface.cleanCalib_iff_zero_xorDebit",
+        "ScaleIrreducibility.LearnedInterface.mutual_encounter_zero_xorDebit_creates_both_capacities",
+        "ScaleIrreducibility.LearnedInterface.xor_probe_refinement_exact_interface"
       ]
     }
   ],
@@ -143,12 +143,12 @@
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility.lean",
   "aliases": [
-    "Becoming.ScaleIrreducibility.generated_context_hierarchy_strict",
-    "Becoming.ScaleIrreducibility.catalyticRate_anti_ranking",
-    "Becoming.ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
-    "Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
-    "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
-    "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump"
+    "ScaleIrreducibility.generated_context_hierarchy_strict",
+    "ScaleIrreducibility.catalyticRate_anti_ranking",
+    "ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
+    "ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
+    "ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+    "ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump"
   ],
   "dependencies": [
     {
@@ -206,81 +206,65 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "5f19f929d8aeae156e6598be796029d9fc06fc3352d73f15693b4e01fa4b79a3"
+      "sha256": "5143783aaa9b3193671c5e08c900377ed3527bfa85f3475b145dc4a7717a7603"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean",
       "role": "proof",
-      "declarations": [
-        "Becoming.ScaleIrreducibility.generated_context_hierarchy_strict",
-        "Becoming.ScaleIrreducibility.catalyticRate_anti_ranking",
-        "Becoming.ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
-        "Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
-        "Becoming.ScaleIrreducibility.catalytic_flow_zero_depth_supply_bound",
-        "Becoming.ScaleIrreducibility.dissipation_depth_ceiling",
-        "Becoming.ScaleIrreducibility.crossSupply_withdrawal_kills_both",
-        "Becoming.ScaleIrreducibility.crossSupply_withdrawal_witness_inhabited",
-        "Becoming.ScaleIrreducibility.symmetric_harvest_pooling_rescues",
-        "Becoming.ScaleIrreducibility.monotone_scalar_collapse",
-        "Becoming.ScaleIrreducibility.conservative_mfold_clone_impossible",
-        "Becoming.ScaleIrreducibility.conservative_mfold_route_inhabited",
-        "Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds",
-        "Becoming.ScaleIrreducibility.additive_drain_breaches_pos",
-        "Becoming.ScaleIrreducibility.additive_drain_breaches_pos_witness"
-      ],
-      "sha256": "a5114f27e362e3938b4d0502cefa736f50b234605bc1ba105a30155f6be7c31f"
+      "declarations": [],
+      "sha256": "49bc3e7b9569a0ae9a427c8626352c458c14cabdd274485d587324c88dbf8442"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
       "role": "proof",
       "declarations": [
-        "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_iff_fiber_diameter",
-        "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact",
-        "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
-        "Becoming.ScaleIrreducibility.ContinuousMargin.scale_lift_strict_bit_jump",
-        "Becoming.ScaleIrreducibility.ContinuousMargin.l2_probabilistic_anti_ranking",
-        "Becoming.ScaleIrreducibility.ContinuousMargin.convex_mixture_hedges_half_and_capped",
-        "Becoming.ScaleIrreducibility.ContinuousMargin.scale_k_zero_tv_hides_scale_k1_split",
-        "Becoming.ScaleIrreducibility.ContinuousMargin.scale_lift_dobrushin_viability_transfer"
+        "ScaleIrreducibility.ContinuousMargin.approxSummary_iff_fiber_diameter",
+        "ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact",
+        "ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+        "ScaleIrreducibility.ContinuousMargin.scale_lift_strict_bit_jump",
+        "ScaleIrreducibility.ContinuousMargin.l2_probabilistic_anti_ranking",
+        "ScaleIrreducibility.ContinuousMargin.convex_mixture_hedges_half_and_capped",
+        "ScaleIrreducibility.ContinuousMargin.scale_k_zero_tv_hides_scale_k1_split",
+        "ScaleIrreducibility.ContinuousMargin.scale_lift_dobrushin_viability_transfer"
       ],
-      "sha256": "92fdcf43009268e1976394f1822b1a671b634f384340e84f929c09dec7ec085f"
+      "sha256": "6a179c2d6ae8db4885a76d15d35e054e002e04c5bda057cfcecbabe2b38462d7"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/OperatorBoundary.lean",
       "role": "proof",
       "declarations": [
-        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_simultaneous_readout_break",
-        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_local_and_basis_summary_fails",
-        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
-        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
-        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
-        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2"
+        "ScaleIrreducibility.OperatorBoundary.l3_simultaneous_readout_break",
+        "ScaleIrreducibility.OperatorBoundary.l3_local_and_basis_summary_fails",
+        "ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
+        "ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
+        "ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
+        "ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2"
       ],
-      "sha256": "f1aa3073d7da69622aae707e15c7a6b2a7e375610e2a9a38f1dd0507d5f26bb1"
+      "sha256": "52a7c39fce11ddb93e99a93ff8e276098b2e36df749fd78867bf47ea89358f1e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/LearnedInterface.lean",
       "role": "proof",
       "declarations": [
-        "Becoming.ScaleIrreducibility.LearnedInterface.exact_learned_interface",
-        "Becoming.ScaleIrreducibility.LearnedInterface.exact_after_probe",
-        "Becoming.ScaleIrreducibility.LearnedInterface.cleanCalib_iff_zero_xorDebit",
-        "Becoming.ScaleIrreducibility.LearnedInterface.mutual_encounter_zero_xorDebit_creates_both_capacities",
-        "Becoming.ScaleIrreducibility.LearnedInterface.xor_probe_refinement_exact_interface"
+        "ScaleIrreducibility.LearnedInterface.exact_learned_interface",
+        "ScaleIrreducibility.LearnedInterface.exact_after_probe",
+        "ScaleIrreducibility.LearnedInterface.cleanCalib_iff_zero_xorDebit",
+        "ScaleIrreducibility.LearnedInterface.mutual_encounter_zero_xorDebit_creates_both_capacities",
+        "ScaleIrreducibility.LearnedInterface.xor_probe_refinement_exact_interface"
       ],
-      "sha256": "aef4adbffd2782cdb3c3fe78d6153012fb181822345d77829cb8dd8c4aff9d2c"
+      "sha256": "b24a9e800bb635f7d2d3dbeb6b42363427bd863f91622be537f662edea4cd19b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "93d507c814968db7972786c0dee10aa53fb16e1f91176a1a42219eb3fe414589"
+      "sha256": "7ea0b72f6cc3314292b83d5c1d6d9aa449649846b40ba281c0390296505bd269"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",
       "role": "provenance",
       "declarations": [],
-      "sha256": "547c7f9d83aeb85b4f735123058ba23913e42ad2981159043af4462ed095045e"
+      "sha256": "ddcf1c54eed3944f6c0b6625e6a882957a40e4d8a68bd3e77788f7efa402ef43"
     },
     {
       "path": "experiments/scale-irreducibility-lab/RESULTS.md",
@@ -293,6 +277,42 @@
       "role": "review",
       "declarations": [],
       "sha256": "973006ffea87e180cf1df41d2a6aa1f0c544f6c5571047f17d51e96e45d3e9ff"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreCatalytic.lean",
+      "role": "proof",
+      "declarations": [
+        "ScaleIrreducibility.generated_context_hierarchy_strict",
+        "ScaleIrreducibility.catalyticRate_anti_ranking",
+        "ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
+        "ScaleIrreducibility.catalytic_flow_zero_depth_supply_bound",
+        "ScaleIrreducibility.dissipation_depth_ceiling",
+        "ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
+      ],
+      "sha256": "6fe8b2283f267d196e960f16a3c06e83ecad7ce793a1b62a2e362b955b1e1b71"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean",
+      "role": "proof",
+      "declarations": [
+        "ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
+        "ScaleIrreducibility.crossSupply_withdrawal_kills_both",
+        "ScaleIrreducibility.monotone_scalar_collapse",
+        "ScaleIrreducibility.conservative_mfold_clone_impossible",
+        "ScaleIrreducibility.conservative_mfold_route_inhabited",
+        "ScaleIrreducibility.additive_drain_breaches_pos"
+      ],
+      "sha256": "5348abdcd34de5dac94d2e9fc5a921302a4b99c4f91801b2c9682e3abce245d8"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreWitnesses.lean",
+      "role": "proof",
+      "declarations": [
+        "ScaleIrreducibility.crossSupply_withdrawal_witness_inhabited",
+        "ScaleIrreducibility.symmetric_harvest_pooling_rescues",
+        "ScaleIrreducibility.additive_drain_breaches_pos_witness"
+      ],
+      "sha256": "727c0dfc2975f2774cb9062147a5e309b02741d2b6172b00fbe9cdbc9f6b9669"
     }
   ],
   "proof_bindings": [
@@ -307,6 +327,27 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/LearnedInterface.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
       "sha256_pointer": "/source_sha256/ScaleIrreducibility.LearnedInterface",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreCatalytic.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
+      "sha256_pointer": "/source_sha256/ScaleIrreducibility.CoreCatalytic",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
+      "sha256_pointer": "/source_sha256/ScaleIrreducibility.CoreTheory",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreWitnesses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
+      "sha256_pointer": "/source_sha256/ScaleIrreducibility.CoreWitnesses",
       "success_pointer": "/status",
       "success_value": "passed"
     }
@@ -335,6 +376,9 @@
     },
     {
       "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): scaleIrreducibility_not_entails, which only applied Becoming.CausalConeDownstream.causal_cone_metaethical_firewall and dynamicsLaw_admits_rival to alikeWithinDepthSeparatedAtNext_holds, is retired; law 3 no longer lists it, and the non-implication names the witness and the core schemas. AI-written."
+    },
+    {
+      "en": "2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: added 3 split/target Lean module binding(s); updated 34 namespace-qualified declaration name(s) to match elaborated receipts, and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts."
     }
   ]
 }

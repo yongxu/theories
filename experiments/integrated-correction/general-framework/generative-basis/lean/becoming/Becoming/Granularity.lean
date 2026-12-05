@@ -1,6 +1,7 @@
 import Becoming.Joining
 import Becoming.Segmentation
 import Becoming.Witnesses
+import Becoming.LegacyPrelude
 
 /-!
 # Granularity: one unfolding read at a coarser grain

@@ -1,6 +1,6 @@
 # Review of UE20: the free-energy principle in the theory
 
-29 October 2026. AI-written, independent, read-only review of `FREE-ENERGY-PRINCIPLE.draft.txt` (sha256 `c27c2639…b53067b`), which lands as `theories/becoming/FREE-ENERGY-PRINCIPLE.md`.
+29 October 2026. AI-written, independent, read-only review of `FREE-ENERGY-PRINCIPLE.draft.txt` (sha256 `c27c2639…b53067b`), which lands as `theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md`.
 
 **What I read:**
 - AGENTS.md;

@@ -11,6 +11,7 @@
 | [chinese](by-system/chinese.md) | 56 | 3 | 106 | 124 | 47 | 154 |
 | [indian](by-system/indian.md) | 26 | 5 | 97 | 162 | 32 | 170 |
 | [buddhist](by-system/buddhist.md) | 16 | 5 | 50 | 74 | 26 | 77 |
+| [rosetta](by-system/rosetta.md) | 4 | 2 | 48 | 202 | 12 | 202 |
 | [indigenous](by-system/indigenous.md) | 19 | 4 | 39 | 40 | 21 | 38 |
 | [ai-alignment](by-system/ai-alignment.md) | 4 | 3 | 31 | 31 | 5 | 33 |
 | [science](by-system/science.md) | 20 | 3 | 28 | 35 | 19 | 32 |

@@ -180,13 +180,13 @@
         "AffectiveAttractorsDynamics.affective_escalation_vs_damped_zhige_dichotomy",
         "AffectiveAttractorsDynamics.affective_phase_transitions_master_synthesis"
       ],
-      "sha256": "5e129a93ca7545f0dd185ef0edc81b99f738c690a741ce4fc5f540997f6a6ab2"
+      "sha256": "fc950a3f33b36c678cd89f89038ad6de03a90ff16c010a48fd6a7df49148ad75"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/affective-attractors-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "cf59f86bd3e6839fe46f24ad26758938c08a3c43623fae8670a772ad3c90e71b"
+      "sha256": "70641fd5d6920d0c194247349982ab66b7e83e2fb4249cc3110413af651aea8e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/test_affective_attractors_tampers.py",

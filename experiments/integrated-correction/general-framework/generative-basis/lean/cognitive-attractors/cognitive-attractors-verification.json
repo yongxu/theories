@@ -5,7 +5,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261203T133923.267641Z",
+  "utc": "20261205T004821.153485Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "modules": {
@@ -24,7 +24,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 1193,
+      "transitive_import_count": 760,
       "total_env_constants": 318,
       "authored_theorem_count": 26,
       "authored_def_and_type_count": 173,
@@ -257,9 +257,10 @@
     },
     "CognitiveAttractorsPhaseTransitions": {
       "file": "cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean",
-      "sha256": "867aa1b5e373d40c720610755250d40813a5c8ff58f35b231898a732e199c4e1",
+      "sha256": "0577466f286b36f52470db542402aeff8117d5d0aaaf7b9f870eed194c4570b1",
       "axiom_policy": "standard-mathlib",
       "header_imports": [
+        "ConstructiveSynthesis.PassThroughWaldBridge",
         "ConstructiveSynthesis.VilleSupermartingale",
         "ConstructiveSynthesis.WaldChernoffDetection",
         "Init",
@@ -268,10 +269,9 @@
         "Mathlib.Tactic",
         "OperationalSpace.WillemsDissipative",
         "OverlappingBoundaries.StoppingConflictDynamics",
-        "PassThrough.OperationalDichotomy",
-        "PassThrough.WaldChernoffBridge"
+        "RealDynamics.OperationalDichotomy"
       ],
-      "transitive_import_count": 5672,
+      "transitive_import_count": 5696,
       "total_env_constants": 54,
       "authored_theorem_count": 12,
       "authored_def_and_type_count": 22,

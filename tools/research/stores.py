@@ -73,6 +73,7 @@ STORES = (
           link_base='_process'),
 )
 ROW = re.compile(r'^\s*(?:claim\s+)?row\s+([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*)\b', re.I)
+VALID_REGISTERS = ('formal', 'empirical', 'normative', 'translation')
 
 
 def store_of(path):
@@ -139,6 +140,30 @@ def owner_of(path, root=ROOT, rev=None):
         except json.JSONDecodeError:
             return None
     return None
+
+
+def register_of(path, root=ROOT, rev=None):
+    """The mutually exclusive register ('formal'|'empirical'|'normative'|'translation') of a wisdom-store JSON record, or None."""
+    s = store_of(path)
+    if not s or not s.name.startswith('wisdom-'):
+        return None
+    if rev:
+        r = subprocess.run(['git', '-C', root, 'show', f'{rev}:{path}'], capture_output=True)
+        body = r.stdout.decode('utf-8', 'replace') if r.returncode == 0 else None
+    else:
+        fp = os.path.join(root, path)
+        if not os.path.isfile(fp):
+            return None
+        with open(fp, encoding='utf-8') as fh:
+            body = fh.read()
+    if not body:
+        return None
+    try:
+        data = json.loads(body)
+    except json.JSONDecodeError:
+        return None
+    reg = data.get('register') if isinstance(data, dict) else None
+    return reg if isinstance(reg, str) and reg in VALID_REGISTERS else None
 
 
 def owner_flags(rev, root=ROOT):

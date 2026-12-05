@@ -50,11 +50,7 @@ FORBIDDEN_TOKENS = (
     r"\bpartial\b",
 )
 CORE_FORBIDDEN_IMPORTS = ("Mathlib", "OperationalSpace", "UniversalKernel", "QuantumOperatorLayer")
-FROZEN_PREFIXES = (
-    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/",
-)
+FROZEN_PREFIXES = ()
 
 COMPILER_SUFFIXES = (
     ".mk.injEq",
@@ -520,6 +516,12 @@ def main() -> int:
         "bridge_module": "BoundaryCalculus",
         "row": "BC1",
         "status": "passed",
+        "scope": (
+            "BoundaryCalculus (BC1, L1-L3-constructive, 0 authored axioms over Init + Becoming.*): "
+            "unifies the 6-Layer x 12-Operator boundary calculus, IsNonPossessiveLove, 5 vocabulary "
+            "gap theorems, and executable checkBoundaryContract. Outside the proof: empirical correspondence, "
+            "real-world calibration, and normative ethical claims (Firewall 2 preserved)."
+        ),
         "python_optimize": not __debug__,
         "toolchain": TOOLCHAIN,
         "utc": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ"),

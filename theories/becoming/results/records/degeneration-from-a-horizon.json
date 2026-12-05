@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-01T11:06:48+00:00",
+  "reviewed_at_utc": "2026-12-05T03:45:00+00:00",
   "statement": {
     "en": "At any class within activity, a line from an active occurrence of which nothing reached at a step not before its start is active ends on every branch (尽), constructively, and the three ending regimes degenerate; that the premise, or 尽 on the grammar, gives an end (有终) is exactly excluded middle.",
     "zh": "在活动之内的任一类上，自一活跃之事起、其线于不早于起点的某一步所及皆不活跃者，诸支皆尽，构造地成立；世界的三种终结之态皆退化；此前提（在文法上则诸支皆尽）总给出有终，恰等价于排中。"
@@ -226,13 +226,8 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarMap.lean",
       "role": "proof",
-      "sha256": "ff2f5d683a74d5d9fbc6f1042317a5e74d308cce8442ae2f52001790b5d39e2a",
+      "sha256": "411c10ea2242d4e0f888c7509ba0a3398a078b3ebe3678378c5203c3dcdc7b54",
       "declarations": [
-        "Becoming.Map.StepWhere.end_decides",
-        "Becoming.Map.StepWhere.ends",
-        "Becoming.Map.StepWhere.has_next_iff",
-        "Becoming.Map.StepWhere.relation",
-        "Becoming.«尽则有终当且仅当排中»",
         "Becoming.«尽则非无终»",
         "Becoming.«尽而续可定则有终»"
       ]
@@ -287,8 +282,20 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarMapWitnesses.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Map.StepWhere.end_decides",
+        "Becoming.Map.StepWhere.ends",
+        "Becoming.Map.StepWhere.has_next_iff",
+        "Becoming.Map.StepWhere.relation",
+        "Becoming.«尽则有终当且仅当排中»"
+      ],
+      "sha256": "174c52281e0a56d7f9c0cc01825e85a49171bee35ef5651334225c8922eb24d7"
     }
   ],
   "proof_bindings": [
@@ -312,6 +319,13 @@
       "sha256_pointer": "/source_sha256/Becoming.KeepingWidening",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarMapWitnesses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.GrammarMapWitnesses",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
@@ -326,6 +340,9 @@
     {
       "en": "6 November 2026, board item LM: Web.family_excess_degenerates and Web.family_excess_not_endless no longer take a gate on the renewal or only active giving, which the step the excess reaches does not need; the regime of a family drawn is stated so here.",
       "zh": "2026年11月6日，工作板条目 LM：Web.family_excess_degenerates 与 Web.family_excess_not_endless 不再带更新上的门控与只有活跃给予，超额所及之步本不需之；此处一族被汲取之态如是陈述。"
+    },
+    {
+      "en": "2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: added 1 split/target Lean module binding(s), and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts."
     }
   ]
 }

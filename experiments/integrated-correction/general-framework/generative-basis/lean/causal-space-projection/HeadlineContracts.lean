@@ -140,15 +140,15 @@ example : ∀ {V₁ V₂ V₁₂ : Type*}
     [AddCommGroup V₁₂] [Module ℝ V₁₂]
     {B₁ : BaseNormSpace V₁} {B₂ : BaseNormSpace V₂} {B₁₂ : BaseNormSpace V₁₂}
     (C : BipartiteComposite B₁ B₂ B₁₂)
-    (ΦB : OperationalChannel B₂ B₂) (F : OperationalChannel B₁₂ B₁₂)
+    (ΦB : PositiveUnitMap B₂ B₂) (F : PositiveUnitMap B₁₂ B₁₂)
     (_ : ActsLocallyOnRight C ΦB F) (e₁ : Effect B₁) (s : State B₁₂),
-    C.prodForm e₁.form B₂.unit (F.applyState s).val = C.prodForm e₁.form B₂.unit s.val ∧
+    C.prodForm e₁.form B₂.trace (F.applyState s).val = C.prodForm e₁.form B₂.trace s.val ∧
     (MarginalCompatibleLeft C →
       e₁.eval (C.margLeft.applyState (F.applyState s)) = e₁.eval (C.margLeft.applyState s)) :=
   @CausalSpaceProjection.causality_implies_no_signaling_effects
 
 example : ∀ {U V : Type*} [Fintype U] [Fintype V]
-    (Φ : OperationalChannel (classicalBaseNormSpace V) (classicalBaseNormSpace V))
+    (Φ : PositiveUnitMap (classicalBaseNormSpace V) (classicalBaseNormSpace V))
     (e : Effect (classicalBaseNormSpace U)) (s : State (classicalBaseNormSpace (U × V))),
     let C := classicalBipartiteComposite U V
     e.eval (C.margLeft.applyState ((classicalRightChannel U Φ).applyState s)) =
@@ -293,8 +293,8 @@ example : ∀ {n : Type*} [Fintype n] [DecidableEq n]
     let x := Φ.applyDensity ρ
     let y := Φ.applyDensity σ
     x = pinch.applyDensity ρ ∧ Φ.applyDensity x = x ∧
-    JointEffectCompatible _ (a.pullback (krausOperationalChannel Φ))
-      (b.pullback (krausOperationalChannel Φ)) ∧
+    BinaryEffectCompatible _ (a.pullback (krausPositiveUnitMap Φ))
+      (b.pullback (krausPositiveUnitMap Φ)) ∧
     ∃ B : KrausChannel (Fin (Fintype.card n)) n (n × n),
       partialTraceB_density (B.applyDensity x) = x ∧ partialTraceA_density (B.applyDensity x) = x ∧
       partialTraceB_density (B.applyDensity y) = y ∧ partialTraceA_density (B.applyDensity y) = y :=
@@ -366,19 +366,19 @@ example : ∀ (T : Nat)
 
 example : ((∀ i : Fin 2, (diagDist ketPlusState).w i = classicalFairCoin.val i) ∧
       (∀ e f : Effect (classicalBaseNormSpace (Fin 2)),
-        JointEffectCompatible (classicalBaseNormSpace (Fin 2)) e f) ∧
-      ¬ JointEffectCompatible (quantumBaseNormSpace (Fin 2)) projZ0Effect projXPlusEffect) ∧
+        BinaryEffectCompatible (classicalBaseNormSpace (Fin 2)) e f) ∧
+      ¬ BinaryEffectCompatible (quantumBaseNormSpace (Fin 2)) projZ0Effect projXPlusEffect) ∧
     ((∀ obs : Fin 2 → Bool,
         InstrumentNonDisturbing (classicalBaseNormSpace (Fin 2)) (classicalReadoutInstrument obs)) ∧
       ¬ InstrumentNonDisturbing (quantumBaseNormSpace (Fin 2)) pauliZLudersInstrument) ∧
     (CHSHBounded (classicalBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) ∧
       ¬ CHSHBounded (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True)) ∧
-    ((∃ Φ : OperationalChannel (classicalBaseNormSpace (Fin 2))
+    ((∃ Φ : PositiveUnitMap (classicalBaseNormSpace (Fin 2))
           (classicalBaseNormSpace (Fin 2 × Fin 2)),
-        StateBroadcastable (classicalBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ) ∧
-      (∀ Φ : OperationalChannel (quantumBaseNormSpace (Fin 2))
+        Broadcasts (classicalBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ) ∧
+      (∀ Φ : PositiveUnitMap (quantumBaseNormSpace (Fin 2))
           (quantumBaseNormSpace (Fin 2 × Fin 2)),
-        ¬ StateBroadcastable (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ)) :=
+        ¬ Broadcasts (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ)) :=
   @CausalSpaceProjection.rung2_classical_vs_quantum_four_criteria
 
 example : ∀ {a u v c : Type*} [Fintype a] [Fintype u] [Fintype v] [Fintype c]
@@ -401,13 +401,13 @@ example : ∀ {a u v c : Type*} [Fintype a] [Fintype u] [Fintype v] [Fintype c]
 example : ∀ {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
     (s : State (quantumBaseNormSpace (m × n)))
     (a₀ a₁ : Effect (quantumBaseNormSpace m)) (b₀ b₁ : Effect (quantumBaseNormSpace n)),
-    ((∀ Φ : OperationalChannel gbitBaseNormSpace gbitBaseNormSpace,
-        ∀ x : GbitVec, gbitBaseNormSpace.baseNorm (Φ.map x) ≤ gbitBaseNormSpace.baseNorm x) ∧
-      (∀ Φ : OperationalChannel gbitBaseNormSpace gbitBipBaseNormSpace,
-        ¬ StateBroadcastable gbitBipartiteComposite (fun _ => True) Φ) ∧
-      (∀ Φ : OperationalChannel (quantumBaseNormSpace (Fin 2))
+    ((∀ Φ : PositiveUnitMap gbitBaseNormSpace gbitBaseNormSpace,
+        ∀ x : GbitVec, gbitBaseNormSpace.baseSeminorm (Φ.map x) ≤ gbitBaseNormSpace.baseSeminorm x) ∧
+      (∀ Φ : PositiveUnitMap gbitBaseNormSpace gbitBipBaseNormSpace,
+        ¬ Broadcasts gbitBipartiteComposite (fun _ => True) Φ) ∧
+      (∀ Φ : PositiveUnitMap (quantumBaseNormSpace (Fin 2))
           (quantumBaseNormSpace (Fin 2 × Fin 2)),
-        ¬ StateBroadcastable (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ)) ∧
+        ¬ Broadcasts (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ)) ∧
     (|(quantumBipartiteComposite m n).chshValue a₀ a₁ b₀ b₁ s| ≤ 2 * Real.sqrt 2 ∧
       gbitBipartiteComposite.chshValue gbitEffX gbitEffY gbitEffX gbitEffY prBoxState = 4 ∧
       2 * Real.sqrt 2 < gbitBipartiteComposite.chshValue gbitEffX gbitEffY gbitEffX gbitEffY prBoxState) :=

@@ -2,6 +2,7 @@ import Becoming.Acceptance
 import Becoming.Viability
 import Becoming.Keeping
 import Becoming.CommonResponse
+import Becoming.CommonResponseWitnesses
 import Becoming.ControlKernel
 
 /-!

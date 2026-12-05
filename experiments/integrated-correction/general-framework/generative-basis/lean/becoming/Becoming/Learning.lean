@@ -1,5 +1,6 @@
 import Becoming.Selection
 import Becoming.FinitePrefixFirewall
+import Becoming.LegacyPrelude
 
 /-!
 # Learning: induction, generalization, training and the meta level

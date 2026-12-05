@@ -455,13 +455,13 @@ class RepositoryTests(unittest.TestCase):
     def test_the_site_publishes_the_views(self):
         site = json.loads((ROOT / '_process/research-config.json').read_text(encoding='utf-8'))['site']
         if self.archived:
-            self.assertIn('theories/becoming/CANONICAL-MAP.md', site['pages'])
-            self.assertIn(['theories/becoming/CANONICAL-MAP.md', 'Map'], site['nav'])
+            self.assertIn('theories/becoming/topics/CANONICAL-MAP.md', site['pages'])
+            self.assertIn(['theories/becoming/topics/CANONICAL-MAP.md', 'Map'], site['nav'])
             for page in (the_map.PAGE, the_map.LAWS_PAGE, the_map.DYNAMICS_PAGE, the_map.CASES_PAGE):
                 self.assertNotIn(page, site['pages'])
             for asset in (the_map.PICTURE, the_map.INTERACTIVE):
                 self.assertNotIn(asset, site['assets'])
-            self.assertTrue(any(w['path'] == 'theories/becoming/CANONICAL-MAP.md' for w in site['ways_in']))
+            self.assertTrue(any(w['path'] == 'theories/becoming/topics/CANONICAL-MAP.md' for w in site['ways_in']))
             return
         for page in (the_map.PAGE, the_map.LAWS_PAGE, the_map.DYNAMICS_PAGE, the_map.CASES_PAGE):
             self.assertIn(page, site['pages'])

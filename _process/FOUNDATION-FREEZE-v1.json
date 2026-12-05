@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "title": "Theory of Becoming — Lean Kernel Interface & Repo Health Contract",
+  "title": "Theory of Becoming \u2014 Lean Kernel Interface & Repo Health Contract",
   "status": "repo-health-contract-active",
   "authorship": "AI-written",
   "created_utc": "2026-11-25",
   "baseline_commit": "772ee41b0",
-  "core_receipt_utc": "20261203T133131.197834Z",
+  "core_receipt_utc": "20261204T204957.078905Z",
   "paths": {
     "charter_markdown": "_process/FOUNDATION-FREEZE-v1.md",
     "core_verification": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
@@ -66,7 +66,7 @@
         "native_decide"
       ],
       "hollow_firewall_patterns": [
-        "(?:fun|λ)\\s*(?:\\(\\s*)*(?:«[^»\\n]+»|[\\w'!?]+)\\s*:\\s*(?:\\(\\s*)*(?:(?:_root_|«_root_»)\\.)?(?:Unit|«Unit»)(?:\\s*\\))*\\s*(?:=>|↦)"
+        "(?:fun|\u03bb)\\s*(?:\\(\\s*)*(?:\u00ab[^\u00bb\\n]+\u00bb|[\\w'!?]+)\\s*:\\s*(?:\\(\\s*)*(?:(?:_root_|\u00ab_root_\u00bb)\\.)?(?:Unit|\u00abUnit\u00bb)(?:\\s*\\))*\\s*(?:=>|\u21a6)"
       ],
       "hollow_firewall_anchor_contract": {
         "anchors": {
@@ -127,7 +127,7 @@
         },
         {
           "id": "B6",
-          "topic": "Known-results literature positioning & third-part prior-art debt ledger (08-METHOD.md §8 and kd-known-results-debts/DEBTS.md)",
+          "topic": "Known-results literature positioning & third-part prior-art debt ledger (08-METHOD.md \u00a78 and kd-known-results-debts/DEBTS.md)",
           "source": "theories/becoming/chapters/08-METHOD.md"
         }
       ]
@@ -142,38 +142,31 @@
         "max_nonempty_authored_axioms": 0,
         "expected_toolchain": "leanprover/lean4:v4.30.0-rc2",
         "required_kernel_modules": [
-          "Becoming.CommonResponse",
           "Becoming.CoreHelpers",
-          "Becoming.Frame",
-          "Becoming.Grammar",
-          "Becoming.GrammarLaws",
-          "Becoming.GrammarMap",
           "Becoming.Kernel.Diagonal",
           "Becoming.Kernel.DissipativeOpen",
           "Becoming.Kernel.Enriched",
           "Becoming.Kernel.FiniteCounting",
           "Becoming.Kernel.Modal",
-          "Becoming.PredicateIteration",
+          "Becoming.Kernel.PredicateIteration",
           "Becoming.Prelude",
-          "Becoming.RelSpan",
-          "Becoming.Viability",
           "GenerativeCore"
         ],
         "producer_script": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py",
-        "expected_core_receipt_utc": "20261203T133131.197834Z"
+        "expected_core_receipt_utc": "20261204T204957.078905Z"
       },
       "tier_b": {
-        "expected_entries": 87,
+        "expected_entries": 96,
         "max_stale_entries": 0,
-        "expected_mathlib_entries": 79,
+        "expected_mathlib_entries": 88,
         "expected_non_mathlib_entries": 8,
         "require_unified_toolchain": true,
         "expected_layers": {
-          "L0-universal": 18,
-          "L1-L3-constructive": 23,
-          "L2-continuous": 15,
-          "L3-operator": 3,
-          "bridges-domain": 26,
+          "L0-universal": 1,
+          "L1-L3-constructive": 27,
+          "L2-continuous": 18,
+          "L3-operator": 20,
+          "bridges-domain": 28,
           "bridges-legacy": 2
         }
       },
@@ -194,11 +187,10 @@
           "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/test_open_ontology_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/test_core_kernel_i_rule9.py",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/test_operational_space_tampers.py",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/test_constructive_synthesis_tampers.py",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/test_concern_emergence_tampers.py",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/test_resource_spectrum_tampers.py",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/test_pass_through_tampers.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/tampers.json",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/tampers.json",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/tampers.json",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/tampers.json",
           "experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/test_seeing_the_way_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/test_human_ai_colearning_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/test_open_frontier_tampers.py",
@@ -210,12 +202,17 @@
           "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/test_evolutionary_way_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/test_immanent_chain_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/test_frontier_b_tampers.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/test_complexity_barriers_tampers.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/test_computational_arrow_tampers.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/test_compositional_depth_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/test_causal_flow_physics_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/test_algebraic_cancellation_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/test_causal_space_projection_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/test_inevitable_laws_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/test_boundary_calculus_tampers.py",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py"
+          "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/test_quantum_uniqueness_tampers.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/test_quantum_ontic_foundations_tampers.py"
         ]
       }
     },
@@ -271,7 +268,7 @@
   "open_frontier": {
     "buckets": {
       "outside_lean_by_theorem": {
-        "label": "Bucket A — Outside Lean by Theorem",
+        "label": "Bucket A \u2014 Outside Lean by Theorem",
         "rule": "Proven non-derivable from finite logs or represented dynamics alone, or structurally requiring an independent human standpoint; never treated as a Lean theorem gap.",
         "entries": [
           {
@@ -299,7 +296,7 @@
               "Becoming.SeamLoop.seamLoop_metaethical_firewall",
               "Becoming.Clearing.center_not_derived"
             ],
-            "rationale": "Represented dynamics leave significance free and never entail Unrestricted or concern for one-way downstream dependents; the step of invariance and the ethics of 生生 stand beside dynamics as an offered lens."
+            "rationale": "Represented dynamics leave significance free and never entail Unrestricted or concern for one-way downstream dependents; the step of invariance and the ethics of \u751f\u751f stand beside dynamics as an offered lens."
           },
           {
             "id": "A3_independent_human_cold_read",
@@ -316,7 +313,7 @@
         ]
       },
       "deferred_post_v1": {
-        "label": "Bucket B — Deferred Post-v1 Research Programme",
+        "label": "Bucket B \u2014 Deferred Post-v1 Research Programme",
         "rule": "Genuine mathematical, structural, or housekeeping work explicitly postponed past Lean Foundation v1 freeze so v1 stays compact, audited, and non-bloated.",
         "entries": [
           {
@@ -326,7 +323,7 @@
               "08-METHOD.md#open-items-ranked:12",
               "DIRECTION.md#what-we-do-not-know:6"
             ],
-            "rationale": "EndogenousEmergence closes finite causally returning self-concerned order formation and Tier B #26 ConcernEmergence formalizes open-ontology concern-order emergence, harm-aware scale condensation, continuous replicator/bistable/discount phase transitions, native L3 operator concern, and coupled 3-layer firewalls; general unbounded-domain non-convex/physical order and scope genesis (and 07 §4.6 P2/P4 dynamical routes) remain deferred post-v1."
+            "rationale": "EndogenousEmergence closes finite causally returning self-concerned order formation and Tier B #26 ConcernEmergence formalizes open-ontology concern-order emergence, harm-aware scale condensation, continuous replicator/bistable/discount phase transitions, native L3 operator concern, and coupled 3-layer firewalls; general unbounded-domain non-convex/physical order and scope genesis (and 07 \u00a74.6 P2/P4 dynamical routes) remain deferred post-v1."
           },
           {
             "id": "B2_novel_site_cap_ontology_discovery",
@@ -345,7 +342,7 @@
               "DIRECTION.md#what-we-do-not-know:3",
               "DIRECTION.md#what-we-do-not-know:5"
             ],
-            "rationale": "K4 covers the listed natural-number laws. Tier B gives the sharp product bound for measured reserve defects and Grönwall storage bounds along solution intervals. General dense and stochastic lifts, including energy readings, remain open."
+            "rationale": "K4 covers the listed natural-number laws. Tier B gives the sharp product bound for measured reserve defects and Gr\u00f6nwall storage bounds along solution intervals. General dense and stochastic lifts, including energy readings, remain open."
           },
           {
             "id": "B4_world_theorems_onto_bare_grammar",
@@ -366,7 +363,7 @@
           },
           {
             "id": "B6_remaining_ranked_open_items",
-            "title": "Remaining further-proof open items (08 §12 items 2, 3, 5, 7, 8, 9, 10, 11) and general endogenous drift characterization",
+            "title": "Remaining further-proof open items (08 \u00a712 items 2, 3, 5, 7, 8, 9, 10, 11) and general endogenous drift characterization",
             "sources": [
               "08-METHOD.md#open-items-ranked:2",
               "08-METHOD.md#open-items-ranked:3",
@@ -392,7 +389,7 @@
         ]
       },
       "empirical_crack_maintenance_channel": {
-        "label": "Bucket C — Empirical-Crack Maintenance Channel (Rule 9-Gated)",
+        "label": "Bucket C \u2014 Empirical-Crack Maintenance Channel (Rule 9-Gated)",
         "rule": "Bucket C covers targeted Lean repairs under Board Rule 9 when a real or closed-loop system falsifies a prediction or exposes a gap in the model's representation. L0 and L1 are also open to reviewed mathematical revisions, including Rule 9 compression that derives existing laws from a more general one.",
         "entries": [
           {

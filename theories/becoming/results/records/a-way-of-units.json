@@ -527,7 +527,7 @@
         "Becoming.WayOfUnits.down_unit",
         "Becoming.WayOfUnits.unending_taken_below"
       ],
-      "sha256": "bbd638c1804155b1352d0d065f602868a0d07c16d119af5abde07d409700470d"
+      "sha256": "65277e195e74f162f9c4fa18426b1affd0447ff50fc5e28cbe7dffd874331039"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wu-a-way-of-units/NOTE.md",
@@ -577,7 +577,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     }
   ],

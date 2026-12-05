@@ -60,8 +60,8 @@ LEAN_ROOT = REPO_ROOT / "experiments/integrated-correction/general-framework/gen
 PAPER_PATH = HERE / "paper-zh.md"
 CITATIONS_PATH = HERE / "citations.json"
 AUDIT_LOG_PATH = HERE / "companion/REFEREE-AUDIT-LOG.md"
-OVERVIEW_ZH = REPO_ROOT / "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.zh.md"
-OVERVIEW_EN = REPO_ROOT / "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.md"
+OVERVIEW_ZH = REPO_ROOT / "theories/becoming/topics/FROM-AFFECT-TO-LIVING-DANCE.zh.md"
+OVERVIEW_EN = REPO_ROOT / "theories/becoming/topics/FROM-AFFECT-TO-LIVING-DANCE.md"
 
 EXPECTED_TOOLCHAIN = "leanprover/lean4:v4.30.0-rc2"
 EXPECTED_ROW = "EA4"
@@ -127,8 +127,8 @@ EXPECTED_ANCHOR_BINDING: dict[str, tuple[str, str, str]] = {
     "S3.6": ("EA3", "InterconnectedBecomingPhaseTransitions", "InterconnectedBecomingDynamics.monoculture_vs_diverse_dance_phase_transition"),
     "S4.1": ("EA3", "InterconnectedBecomingCore", "InterconnectedBecoming.reexam_joy_static_sufficiency_vs_generative_dance"),
     "S4.2": ("EA3", "InterconnectedBecomingCore", "InterconnectedBecoming.reexam_costless_envy_sabotage_backfires_under_interdependence"),
-    "S4.3": ("EA3", "InterconnectedBecomingCore", "InterconnectedBecoming.reexam_paranoia_severs_dance_synchronization"),
-    "S4.4": ("EA3", "InterconnectedBecomingCore", "InterconnectedBecoming.reexam_nonself_preserves_dancer_vs_martyrdom_burnout"),
+    "S4.3": ("EA3", "InterconnectedBecomingCore", "InterconnectedBecoming.reexam_closed_channel_severs_dance_synchronization"),
+    "S4.4": ("EA3", "InterconnectedBecomingCore", "InterconnectedBecoming.reexam_nonself_preserves_dancer_vs_unbounded_transfer_collapse"),
     "S5.1": ("EA3", "InterconnectedBecomingCore", "InterconnectedBecoming.causal_dependence_three_way_exhaustive_partition"),
     "S5.2": ("EA3", "InterconnectedBecomingPhaseTransitions", "InterconnectedBecomingDynamics.horizon_discount_phase_boundary_iff"),
     "S5.3": ("EA3", "InterconnectedBecomingCore", "InterconnectedBecoming.regime3_uncoupled_and_retired_feeder_limit"),

@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[1]
 LEAN_REL = 'experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way'
 RECEIPT_REL = LEAN_REL + '/evolutionary-way-verification.json'
-RECEIPT_SHA256 = '78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80'
+RECEIPT_SHA256 = 'af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4'
 RECEIPT_PATH = REPO_ROOT / RECEIPT_REL
 CITATIONS_PATH = HERE / 'citations.json'
 PAPER_PATH = HERE / 'paper-zh.md'
@@ -50,7 +50,7 @@ GROUP_NAMES = (
      'quantitative_alienation_threshold_dichotomy', 'de_alienation_continuous_headroom_window',
      'anytime_alienation_monitoring_bridge'),
     ('evolutionary_firewall1_finite_calm_never_certifies',
-     'evolutionary_firewall2_conscience_selection_never_entails_transcendent_universality',
+     'evolutionary_firewall2_selection_never_entails_unrestricted',
      'evolutionary_way_core_master_theorem', 'evolutionary_way_dynamics_master_synthesis'),
 )
 EXPECTED_NAMES = {f'E{g}.{i}': name for g, group in enumerate(GROUP_NAMES, 1)

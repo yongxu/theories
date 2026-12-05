@@ -45,15 +45,15 @@ I found no mismatch in the changed navigation/spine quotation strings I inspecte
 
 [07]: ../../../../../../../../theories/becoming/chapters/07-SIGNIFICANCE.md
 [08]: ../../../../../../../../theories/becoming/chapters/08-METHOD.md
-[Opening]: ../../../../../../../../theories/becoming/OPENING.md
+[Opening]: ../../../../../../../../theories/becoming/topics/OPENING.md
 [One]: ../../../../../../../../theories/becoming/ONE-PAGE.md
 [One ZH]: ../../../../../../../../theories/becoming/ONE-PAGE.zh.md
-[Overview]: ../../../../../../../../theories/becoming/THE-THEORY-OF-BECOMING.md
-[Overview ZH]: ../../../../../../../../theories/becoming/THE-THEORY-OF-BECOMING.zh.md
-[Argument]: ../../../../../../../../theories/becoming/ONE-ARGUMENT.md
-[Collective]: ../../../../../../../../theories/becoming/COLLECTIVE-DIRECTION.md
-[Examples]: ../../../../../../../../theories/becoming/USES-EXAMPLES.md
-[Examples ZH]: ../../../../../../../../theories/becoming/USES-EXAMPLES.zh.md
+[Overview]: ../../../../../../../../theories/becoming/topics/THE-THEORY-OF-BECOMING.md
+[Overview ZH]: ../../../../../../../../theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md
+[Argument]: ../../../../../../../../theories/becoming/topics/ONE-ARGUMENT.md
+[Collective]: ../../../../../../../../theories/becoming/topics/COLLECTIVE-DIRECTION.md
+[Examples]: ../../../../../../../../theories/becoming/topics/USES-EXAMPLES.md
+[Examples ZH]: ../../../../../../../../theories/becoming/topics/USES-EXAMPLES.zh.md
 [Atlas]: ../../../../../../../../theories/becoming/results/atlas/entries/correspondences.json
 [AGENTS]: ../../../../../../../../AGENTS.md
 [Self-concern record]: ../../../../../../../../theories/becoming/results/records/self-concern-and-c-under-the-condition.json

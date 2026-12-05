@@ -2,8 +2,8 @@ import ConstructiveSynthesis.APSSelfGeneration
 import ConstructiveSynthesis.WaldChernoffDetection
 import ConstructiveSynthesis.VilleSupermartingale
 import OperationalSpace.WillemsDissipative
-import PassThrough.OperationalDichotomy
-import PassThrough.WaldChernoffBridge
+import RealDynamics.OperationalDichotomy
+import ConstructiveSynthesis.PassThroughWaldBridge
 import Becoming.Continuation
 
 /-!
@@ -35,7 +35,7 @@ open ConstructiveSynthesis.APS
 open ConstructiveSynthesis.WaldChernoff
 open ConstructiveSynthesis.Ville
 open OperationalSpace
-open OperationalSpace.Models.ClassicalL2
+open OperationalSpace.SimplexBase
 open OperationalSpace.Willems
 open PassThrough
 open Becoming

@@ -274,7 +274,7 @@
         "Becoming.Web.keepsWidening_itself_iff",
         "Becoming.Web.kept_by_name_and_generation_on_moments"
       ],
-      "sha256": "2a6f27e0169d6166143e500d83bfc68aa725a39e92012ea0f0bd56bbc0ee4898"
+      "sha256": "c78fc1044e4dc56fdc14765712a4aa2fd7845cd6b903e904a93f074f909683b6"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/gw-generation-and-widening/NOTE.md",
@@ -289,7 +289,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     }
   ],

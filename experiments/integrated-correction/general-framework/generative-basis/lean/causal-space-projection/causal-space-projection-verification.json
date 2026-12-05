@@ -6,9 +6,9 @@
   ],
   "bridge_module": "CausalSpaceProjection",
   "checker_files": {
-    "HeadlineContracts.lean": "60891acb85707a5d00fc836a1334e9da649fe61a49bf1c819ed046ad3d2a0fae",
-    "check_causal_space_projection.py": "7767420cde9402e3bfb041c9a57d24512591d760117c9682117df17e4075c475",
-    "test_causal_space_projection_tampers.py": "28388300c54b83f496bc126eb7389e2c724077de220f8cc48fa23609187467de"
+    "HeadlineContracts.lean": "31294a2d9c8486829ea24ad790f4fd733b72241304a71b1ebfcc1b869a83a594",
+    "check_causal_space_projection.py": "3bc3b8f770808f6521b7a116674199c7d4f9f8143a31f9bb7308821da5789495",
+    "test_causal_space_projection_tampers.py": "366f9efca1106647133c9f98736c7d61a5093a765667803bbb7d946d3933e81e"
   },
   "counts": {
     "def": 92,
@@ -16,13 +16,10 @@
     "type": 7
   },
   "frozen": {
-    "diff_main_tip": [
-      "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json"
-    ],
+    "diff_main_tip": [],
     "diff_merge_base": [],
-    "head": "a1317b6b4b70108fbcecceb72792e3730a484503",
-    "main": "e87c41c8bcccae4c53749dbe283968eeb7ab7229",
+    "head": "59631ac5e569a5a0ea7e6685be3b76d2f720e64f",
+    "main": "55e8565427283600393ecde0ed012017f9a04f6c",
     "status": []
   },
   "frozen_paths_checked_untouched": true,
@@ -1048,7 +1045,7 @@
         "Init",
         "OperationalSpace.Base",
         "OperationalSpace.Classicality",
-        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer.QuantumL3",
         "QuantumOperatorLayer",
         "Mathlib.Data.Sym.Card"
       ],
@@ -1619,7 +1616,7 @@
           "kind": "theorem"
         }
       },
-      "sha256": "23fb5293419ae2349882439f844737a38b4ce2ff282c5cda053d6a0767d55c43",
+      "sha256": "5266874aad526e6c525d357d705979dd9168b3c564afca4065f66ca310dc64f6",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -1869,8 +1866,8 @@
         "Init",
         "Init",
         "OperationalSpace.Base",
-        "OperationalSpace.Models.QuantumL3",
-        "LayerJoins.Dephasing",
+        "QuantumOperatorLayer.QuantumL3",
+        "QuantumOperatorLayer.Dephasing",
         "CausalFlowPhysics",
         "ProjectionAudit",
         "Becoming.Kernel.Modal",
@@ -2141,7 +2138,7 @@
           "kind": "theorem"
         }
       },
-      "sha256": "5028a3253bea75a8c3e764b93132c836391d91119c5955d1adc81125a4bf2aba",
+      "sha256": "031b887aab473f7cb0078d7f49d975650e4ae361e07c03ba46658fd1938109c4",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2723,7 +2720,7 @@
       "header_imports": [
         "Init",
         "Init",
-        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer.QuantumL3",
         "QuantumOperatorLayer",
         "Mathlib.Analysis.Matrix.Order",
         "Mathlib.Tactic.Module",
@@ -3629,7 +3626,7 @@
           "kind": "def"
         }
       },
-      "sha256": "5109b40248673de16fd92d7a467b86abe1e2022c523c5e1eeb83bc9b3e2e5fb3",
+      "sha256": "122b62a2bdf6604a9e89fb23f73255f8e0053c31b560b22723c765ab973cd90a",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -3808,7 +3805,7 @@
         "CausalSpaceProjection.SpaceHierarchy",
         "CausalSpaceProjection.ProjectionTaxonomy",
         "FrontierB.PostQuantumUniversality",
-        "OperationalSpace.CommutingBroadcast",
+        "QuantumOperatorLayer.CommutingBroadcast",
         "Becoming.Kernel.Modal",
         "ProjectionAudit.Core"
       ],
@@ -4044,7 +4041,7 @@
           "kind": "theorem"
         }
       },
-      "sha256": "17dca0d5f997faecfda3115ac6e7e096cd6f4374176c8a023a9705aa621c1818",
+      "sha256": "9813646cfacb9cc019515c9b9df55e2cd52fd8a2ad76352868615a89f8ef2b7b",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -4351,8 +4348,8 @@
         "Init",
         "OperationalSpace.Base",
         "OperationalSpace.Classicality",
-        "OperationalSpace.Models.ClassicalL2",
-        "OperationalSpace.Models.QuantumL3",
+        "ObservationalChannels.ClassicalL2",
+        "QuantumOperatorLayer.QuantumL3",
         "QuantumOperatorLayer",
         "CausalFlowPhysics.DecoherenceAndClassicality",
         "CausalFlowPhysics.InternalEntropyProduction",
@@ -4677,7 +4674,7 @@
           "kind": "theorem"
         }
       },
-      "sha256": "73d7d8910851fba6541bea00a556edc48d91e8dbc0bf829b74ab67b94cbabb21",
+      "sha256": "4d8356a30feed4cad45c26c68b5957ae2ee2d5582253e9539dc18d36c5cb6d46",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -4698,11 +4695,11 @@
   },
   "source_sha256": {
     "CausalSpaceProjection": "534840cc52f5b76e3d599a96644361cdeaed3226bc1b3c615303cb11bc39f42a",
-    "CausalSpaceProjection.ComplexNecessity": "23fb5293419ae2349882439f844737a38b4ce2ff282c5cda053d6a0767d55c43",
-    "CausalSpaceProjection.ProjectionTaxonomy": "5028a3253bea75a8c3e764b93132c836391d91119c5955d1adc81125a4bf2aba",
-    "CausalSpaceProjection.RenouNetwork": "5109b40248673de16fd92d7a467b86abe1e2022c523c5e1eeb83bc9b3e2e5fb3",
-    "CausalSpaceProjection.SituationalDiscrimination": "17dca0d5f997faecfda3115ac6e7e096cd6f4374176c8a023a9705aa621c1818",
-    "CausalSpaceProjection.SpaceHierarchy": "73d7d8910851fba6541bea00a556edc48d91e8dbc0bf829b74ab67b94cbabb21"
+    "CausalSpaceProjection.ComplexNecessity": "5266874aad526e6c525d357d705979dd9168b3c564afca4065f66ca310dc64f6",
+    "CausalSpaceProjection.ProjectionTaxonomy": "031b887aab473f7cb0078d7f49d975650e4ae361e07c03ba46658fd1938109c4",
+    "CausalSpaceProjection.RenouNetwork": "122b62a2bdf6604a9e89fb23f73255f8e0053c31b560b22723c765ab973cd90a",
+    "CausalSpaceProjection.SituationalDiscrimination": "9813646cfacb9cc019515c9b9df55e2cd52fd8a2ad76352868615a89f8ef2b7b",
+    "CausalSpaceProjection.SpaceHierarchy": "4d8356a30feed4cad45c26c68b5957ae2ee2d5582253e9539dc18d36c5cb6d46"
   },
   "status": "passed",
   "tampers_checked": true,
@@ -4730,5 +4727,5 @@
     "unused_variable_warning": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261203T205649Z"
+  "utc": "20261204T081507Z"
 }

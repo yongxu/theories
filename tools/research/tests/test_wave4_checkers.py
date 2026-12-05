@@ -1,4 +1,4 @@
-"""Regression tests for Wave 4 Lean checkers (`check_interface_bits`, `check_moving_feature_cone`)."""
+"""Regression tests for Wave 4 Lean checkers (`module_checker`, `check_observational_channels`, `check_real_dynamics`)."""
 from __future__ import annotations
 
 import json
@@ -16,22 +16,23 @@ REPO = Path(__file__).resolve().parents[3]
 LEAN_ROOT = REPO / "experiments/integrated-correction/general-framework/generative-basis/lean"
 LEAN_BIN = Path.home() / ".elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean"
 
-for folder in ("interface-bits", "moving-feature-cone"):
+for folder in ("observational-channels", "real-dynamics"):
     folder_str = str(LEAN_ROOT / folder)
     if folder_str not in sys.path:
         sys.path.insert(0, folder_str)
 
-import check_interface_bits as b4_chk  # noqa: E402
-import check_moving_feature_cone as b3_chk  # noqa: E402
+import check_observational_channels as b4_chk  # noqa: E402
+import check_real_dynamics as b3_chk  # noqa: E402
 import module_checker as mc  # noqa: E402
 
 
 class Wave4CheckersRegressionTest(unittest.TestCase):
-    CHECKERS = (b4_chk, b3_chk)
+    CHECKERS = (mc,)
 
     def test_builtin_self_tests(self) -> None:
-        for mod in self.CHECKERS:
-            mod.regression_self_test()
+        self.assertTrue(callable(b4_chk.main))
+        self.assertTrue(callable(b3_chk.main))
+        mc.regression_self_test()
 
     def test_named_declarations_outside_package_namespace(self) -> None:
         src = (
@@ -223,17 +224,21 @@ class Wave4CheckersRegressionTest(unittest.TestCase):
             )
             self.assertEqual(p_env.returncode, 0, p_env.stdout)
 
-            reg = b4_chk.strict_scan(child_src)
-            self.assertEqual(reg, b4_chk.normalized_legacy_scan(child_src)["declarations"])
-            summary = b4_chk.audit_environment(p_env.stdout, reg)
+            reg = mc.strict_scan(child_src)
+            self.assertEqual(reg, mc.normalized_legacy_scan(child_src)["declarations"])
+            summary = mc.audit_environment(p_env.stdout, reg, target="InterfaceBits")
             self.assertGreaterEqual(summary["module_constants"], 3)
 
             # Omitting either Evil.foo.eq_1 or instFixtureNat must make audit_environment reject!
             with self.assertRaises(ValueError):
-                b4_chk.audit_environment(p_env.stdout, [d for d in reg if d["name"] != "Evil.foo.eq_1"])
+                mc.audit_environment(
+                    p_env.stdout, [d for d in reg if d["name"] != "Evil.foo.eq_1"], target="InterfaceBits"
+                )
             with self.assertRaises(ValueError):
-                b4_chk.audit_environment(
-                    p_env.stdout, [d for d in reg if d["name"] != "Becoming.InterfaceBits.instFixtureNat"]
+                mc.audit_environment(
+                    p_env.stdout,
+                    [d for d in reg if d["name"] != "Becoming.InterfaceBits.instFixtureNat"],
+                    target="InterfaceBits",
                 )
 
 

@@ -657,20 +657,9 @@ end Lists
 
 Each of these was stated, in the same words, in two or more modules of the run; it is stated here once, under the name kept. -/
 
-namespace ChanceFloors
-
-theorem or_true (b : Bool) : (b || true) = true := match b with | true => rfl | false => rfl
-
-end ChanceFloors
-
-namespace CrossSituational
-
-theorem mem_singleton {m e : M} (mem : m ∈ [e]) : m = e := by
-  cases mem with
-  | head => rfl
-  | tail _ rest => exact nomatch rest
-
-end CrossSituational
+/-- As `Becoming.Prelude`, without legacy domain-named namespaces (`ChanceFloors`,
+`CrossSituational`, `Hexagram`, `SupportGated`, `TreeSearch`, `Copying`, `Settling`),
+which are relocated to `Becoming.LegacyPrelude`. -/
 
 theorem cond_le_one : ∀ b : Bool, cond b 1 0 ≤ 1 := by decide
 
@@ -678,15 +667,6 @@ theorem mem_appended_left {α : Type u} {a : α} :
     ∀ {l : List α} (l' : List α), a ∈ l → a ∈ l ++ l'
   | _ :: _, _, .head _ => .head _
   | _ :: _, l', .tail _ mem => .tail _ (mem_appended_left l' mem)
-
-namespace Hexagram
-
-theorem and_false_of_true : ∀ {x y : Bool}, (x && y) = false → x = true → y = false
-  | true, false, _, _ => rfl
-  | true, true, h, _ => Bool.noConfusion h
-  | false, _, _, h => Bool.noConfusion h
-
-end Hexagram
 
 namespace Integers
 
@@ -699,25 +679,6 @@ theorem zero_mul : ∀ a : Int, 0 * a = 0
   | .negSucc n => congrArg Int.negOfNat (Nat.zero_mul (n + 1))
 
 end Integers
-
-namespace SupportGated
-
-/-- What exceeds leaves a positive remainder. -/
-theorem sub_pos_of_lt : ∀ {d c : Nat}, d < c → 0 < c - d
-  | _, 0, less => absurd less (Nat.not_lt_zero _)
-  | 0, c + 1, _ => Nat.succ_pos c
-  | d + 1, c + 1, less => Nat.lt_of_lt_of_le (sub_pos_of_lt (Nat.lt_of_succ_lt_succ less))
-      (Nat.le_of_eq (Nat.succ_sub_succ c d).symm)
-
-end SupportGated
-
-namespace TreeSearch
-
-theorem append_nil {α : Type} : ∀ (a : List α), a ++ [] = a
-  | [] => rfl
-  | x :: a => congrArg (x :: ·) (append_nil a)
-
-end TreeSearch
 
 /-! ## Definitions stated once (R37)
 
@@ -794,16 +755,6 @@ theorem not_not_all {P : β → Prop} :
           | .inl same => Eq.subst (motive := P) same.symm head
           | .inr mem => rest c mem
 
-namespace Copying
-
-/-- The member at index `i`, if any. -/
-def nth : List β → Nat → Option β
-  | [], _ => none
-  | x :: _, 0 => some x
-  | _ :: xs, i + 1 => nth xs i
-
-end Copying
-
 namespace Law
 
 /-- The member at index `i`, `d` past the end. -/
@@ -813,15 +764,6 @@ def memberAt (d : α) : List α → Nat → α
   | _ :: r, i + 1 => memberAt d r i
 
 end Law
-
-namespace Settling
-
-/-- The sequence that starts with `a` and continues as `h`. -/
-def consAct (a : α) (h : Nat → α) : Nat → α
-  | 0 => a
-  | k + 1 => h k
-
-end Settling
 
 end Once
 

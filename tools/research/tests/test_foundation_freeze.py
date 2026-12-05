@@ -334,8 +334,8 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
         )
         self.assertTrue(report["tier_a_core"]["core_compiles_from_prelude"])
         self.assertEqual(report["tier_a_core"]["remaining_unpinned_market_names"], [])
-        self.assertEqual(report["tier_b_periphery"]["total"], 87)
-        self.assertEqual(report["tier_b_periphery"]["unique_modules"], 87)
+        self.assertEqual(report["tier_b_periphery"]["total"], 96)
+        self.assertEqual(report["tier_b_periphery"]["unique_modules"], 96)
         self.assertEqual(report["tier_b_periphery"]["stale_count"], 0)
         self.assertEqual(report["tier_c"]["missing_paths"], [])
         self.assertEqual(report["open_frontier"]["ranked_open_items_missing"], [])
@@ -2530,14 +2530,14 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             _write_text(lake_path, lake_orig)
 
             # 4. Non-closed L0 kernel (kernel module importing downstream L1 module)
-            frame_path = lean_root / "becoming/Becoming/Frame.lean"
-            frame_orig = frame_path.read_text(encoding="utf-8")
-            frame_bad = "import Becoming.MasterSpine\n" + frame_orig
-            _write_text(frame_path, frame_bad)
+            kern_path = lean_root / "becoming/Becoming/Kernel/Modal.lean"
+            kern_orig = kern_path.read_text(encoding="utf-8")
+            kern_bad = "import Becoming.MasterSpine\n" + kern_orig
+            _write_text(kern_path, kern_bad)
             verif_path = root / spec["paths"]["core_verification"]
             verif_orig = json.loads(verif_path.read_text(encoding="utf-8"))
             verif_bad = copy.deepcopy(verif_orig)
-            verif_bad["source_sha256"]["Becoming.Frame"] = _sha256(frame_bad)
+            verif_bad["source_sha256"]["Becoming.Kernel.Modal"] = _sha256(kern_bad)
             _write_json(verif_path, verif_bad)
             rep_kern = cff.evaluate_freeze(root, strict_post_surgery=False)
             self.assertFalse(rep_kern["base_invariants_ok"])

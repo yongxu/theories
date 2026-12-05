@@ -240,10 +240,10 @@ theorem «势障限穿率» {Obs : Type*} [Fintype Obs]
     (K : List Obs → ObservationalFidelity.FinDist Obs)
     (V : List Obs → ℝ) {U β : ℝ} (hβ : 0 < β)
     (hFull : ∀ h, ¬ 穿障[V, U] h →
-      OperationalSpace.DonskerVaradhan.IsFullSupportPrior Finset.univ (fun o => (K h).w o))
+      ProbabilityCore.DonskerVaradhan.IsFullSupportPrior Finset.univ (fun o => (K h).w o))
     (hVar : ∀ h, ¬ 穿障[V, U] h →
-      ∀ q : Obs → ℝ, OperationalSpace.DonskerVaradhan.IsSimplexDist Finset.univ q →
-        OperationalSpace.DonskerVaradhan.dvObjective
+      ∀ q : Obs → ℝ, ProbabilityCore.DonskerVaradhan.IsSimplexDist Finset.univ q →
+        ProbabilityCore.DonskerVaradhan.dvObjective
           Finset.univ (fun o => (K h).w o) (fun o => V (o :: h) - V h) β q ≤ 0)
     (T : ℕ) :
     阶率[K, T](穿障[V, U], []) ≤ Real.exp (-β * (U - V [])) :=

@@ -1,5 +1,6 @@
 import Becoming.Transactions
 import Becoming.OpenComposition
+import Becoming.LegacyPrelude
 
 /-!
 # Reconfiguration: fault envelopes induced by causes, and the step that installs a new roster

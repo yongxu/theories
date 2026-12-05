@@ -1,5 +1,5 @@
 import OpenFrontier.BasinSelectionFirewall
-import OperationalSpace.DonskerVaradhan
+import ProbabilityCore.DonskerVaradhan
 import Becoming.PremiseRecognition
 import Becoming.EvaluativeIndependence
 import Becoming.Clearing
@@ -72,7 +72,7 @@ namespace FrontierB.MarkovBasinStability
 open scoped BigOperators Classical
 open OpenFrontier.BasinSelectionFirewall
 open ConstructiveSynthesis.APS
-open OperationalSpace.DonskerVaradhan
+open ProbabilityCore.DonskerVaradhan
 open Becoming.EvaluativeIndependence
 open Becoming.PremiseRecognition
 open Becoming

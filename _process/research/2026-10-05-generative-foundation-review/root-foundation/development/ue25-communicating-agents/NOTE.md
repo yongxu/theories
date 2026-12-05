@@ -4,7 +4,7 @@
 
 ## 1. The gap
 
-Under "What the theory forbids that the literature claims", [the principle's page](../../../../../../theories/becoming/FREE-ENERGY-PRINCIPLE.md) counts four statements. It names three more, which UE1's [search](../ue1-fep-bridge/THIRD-PART-SEARCH.md) grades as forbidden on their natural reading (candidates 4–6), but says that none is stated in the principle's terms:
+Under "What the theory forbids that the literature claims", [the principle's page](../../../../../../theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md) counts four statements. It names three more, which UE1's [search](../ue1-fep-bridge/THIRD-PART-SEARCH.md) grades as forbidden on their natural reading (candidates 4–6), but says that none is stated in the principle's terms:
 
 - both agents "come to share the same model" (Friston and Frith 2015, the duet, §4 ¶2);
 - any dyad or ensemble "will come to share" a generative model (Friston, Ramstead and others 2024, §4.1 ¶3);

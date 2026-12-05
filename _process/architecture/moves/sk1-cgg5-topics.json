@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "batch": "sk1-cgg5-topics",
+  "date": "2026-12-04T15:11:21+00:00",
+  "base_commit": "eb209e9a3af7a4419fd798917ffb62bc22803163",
+  "tool": "tools/research/moves.py",
+  "files": [
+    {
+      "old_path": "theories/becoming/UNIFIED-DAOLI-COMPILER.md",
+      "new_path": "theories/becoming/topics/UNIFIED-DAOLI-COMPILER.md",
+      "sha256": "63bb3372d0b1f9798d02b3d33f3d7cc556006e98ca7536325af82e3fb933133c",
+      "blob": "63e5ca3b703dc07bdce6e5c615a2c27218f29334",
+      "reason": "RS-B2 consolidate CGG5 compiler topic essay into topics/",
+      "plan_entry": "theories/becoming/UNIFIED-DAOLI-COMPILER.md"
+    },
+    {
+      "old_path": "theories/becoming/UNIFIED-DAOLI-COMPILER.zh.md",
+      "new_path": "theories/becoming/topics/UNIFIED-DAOLI-COMPILER.zh.md",
+      "sha256": "15544d01ed8fdcac6453632ae1bb260a4549d8a15817bc4b66219c1da08a46f5",
+      "blob": "ccdc70808283ae4c7082ca28bc0dee9f8efcc340",
+      "reason": "RS-B2 consolidate CGG5 compiler topic essay into topics/",
+      "plan_entry": "theories/becoming/UNIFIED-DAOLI-COMPILER.zh.md"
+    }
+  ],
+  "keep_references": false,
+  "rewritten": [],
+  "history_roots": [],
+  "generated_pages_to_rerender": [],
+  "verification_errors": []
+}

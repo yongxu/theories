@@ -14,8 +14,8 @@ Ren said "Start the review" on 9 November 2026. This step finds, in the live tex
 | Begins with | Then the rest of the table |
 |---|---|
 | Fable | `theories/becoming/chapters/07-SIGNIFICANCE.md`, `08-METHOD.md`, `06-CLASSICAL-TEXTS.md` (Chinese) |
-| astra | `theories/becoming/chapters/01-ROOT.md`, `02-MAP.md`, `03-KNOWING.md`, `04-LIFE.md`, `05-COLLECTIVES.md`; `theories/becoming/FREE-ENERGY-PRINCIPLE.md`, `ONE-ARGUMENT.md`, `COLLECTIVE-DIRECTION.md` |
-| WB session | the one page, the overview, USES, USES-EXAMPLES, the glossary (each with its Chinese edition), `README.md`'s first screen and opening, `theories/becoming/OPENING.md`, `theories/becoming/README.md`, `chapters/README.md`, `chapters/CLAIMS.md`, `AGENTS.md` |
+| astra | `theories/becoming/chapters/01-ROOT.md`, `02-MAP.md`, `03-KNOWING.md`, `04-LIFE.md`, `05-COLLECTIVES.md`; `theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md`, `ONE-ARGUMENT.md`, `COLLECTIVE-DIRECTION.md` |
+| WB session | the one page, the overview, USES, USES-EXAMPLES, the glossary (each with its Chinese edition), `README.md`'s first screen and opening, `theories/becoming/topics/OPENING.md`, `theories/becoming/README.md`, `chapters/README.md`, `chapters/CLAIMS.md`, `AGENTS.md` |
 
 
 **Added to every reader's list (9 November 2026).** In full: `theories/becoming/review/PHILOSOPHY.md`, `theories/becoming/review/ALIGNMENT.md`, `GOALS.md` and `OPEN-QUESTIONS.md` (the last two generated from goal and record files: give the finding against the page and name the source). Searched only, for the categories, saying so: the other dossiers in `theories/becoming/review/` and `TESTS.md`. Goal wording is Ren's authorized scope: mark such findings "goal (Ren's)".

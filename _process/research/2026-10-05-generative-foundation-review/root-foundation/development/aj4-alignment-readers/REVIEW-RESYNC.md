@@ -2,7 +2,7 @@
 
 *AI-written, 3 November 2026 (way now's item 5; [the steps](../review-packet/FREEZE-STEPS.md), steps 1 to 4), kept beside AJ4's readers. No human has reviewed it.*
 
-An independent AI reader, with no part in the writing and without the writer's reasons, read [the dossier's](../../../../../../theories/becoming/review/ALIGNMENT.md) re-sync against the chapters, records, Lean and git before landing, at commit `0bd61a22f`. Its report stands below verbatim, apart from its paths, which here start at the repository root; its headings, one level down; and the links it proposed, shown in inline code as the text they are. Its line numbers are that commit's. Then how each finding was taken; its re-check of the fixes, at `0f1773506` with the uncommitted passage it was also given; how that was taken; and a second reader's narrow last check of [the one argument's](../../../../../../theories/becoming/ONE-ARGUMENT.md) passage and LA4's design. Two rounds caught errors the writer's own taking of the round before had made, so the record keeps them.
+An independent AI reader, with no part in the writing and without the writer's reasons, read [the dossier's](../../../../../../theories/becoming/review/ALIGNMENT.md) re-sync against the chapters, records, Lean and git before landing, at commit `0bd61a22f`. Its report stands below verbatim, apart from its paths, which here start at the repository root; its headings, one level down; and the links it proposed, shown in inline code as the text they are. Its line numbers are that commit's. Then how each finding was taken; its re-check of the fixes, at `0f1773506` with the uncommitted passage it was also given; how that was taken; and a second reader's narrow last check of [the one argument's](../../../../../../theories/becoming/topics/ONE-ARGUMENT.md) passage and LA4's design. Two rounds caught errors the writer's own taking of the round before had made, so the record keeps them.
 
 ## The report
 
@@ -11,8 +11,8 @@ Review finished, nothing edited: 5 blockers, 11 should, 7 could. The blockers ar
 **Short names for sources:**
 - ALIGNMENT: `theories/becoming/review/ALIGNMENT.md`
 - 03, 05, 07: `theories/becoming/chapters/03-KNOWING.md`, `05-COLLECTIVES.md`, `07-SIGNIFICANCE.md`
-- ONE-ARG: `theories/becoming/ONE-ARGUMENT.md`
-- COLLECTIVE: `theories/becoming/COLLECTIVE-DIRECTION.md`
+- ONE-ARG: `theories/becoming/topics/ONE-ARGUMENT.md`
+- COLLECTIVE: `theories/becoming/topics/COLLECTIVE-DIRECTION.md`
 - SELF-REC, COMMON-REC, COMMUTE-REC: `self-concern-and-c-under-the-condition.md`, `a-response-common-over-a-reading.md`, `a-commuting-learner-drives-no-unread-choice.md`, all in `theories/becoming/results/records/`
 - PW, CR: `PremiseWitnesses.lean`, `CommonResponse.lean`, both in `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/`
 - CG3: `experiments/commons-outrun-own/README.md`
@@ -262,7 +262,7 @@ Re-check done, nothing edited: 26 findings, 3 blockers. DESIGN P3's "refutes" (1
 
 Short names:
 - ALIGNMENT: `theories/becoming/review/ALIGNMENT.md` (working-tree line numbers)
-- ONE-ARG: `theories/becoming/ONE-ARGUMENT.md`
+- ONE-ARG: `theories/becoming/topics/ONE-ARGUMENT.md`
 - DESIGN: `experiments/drain-beyond-the-reward/DESIGN.md`
 - 05: `theories/becoming/chapters/05-COLLECTIVES.md`
 - 07: `theories/becoming/chapters/07-SIGNIFICANCE.md`

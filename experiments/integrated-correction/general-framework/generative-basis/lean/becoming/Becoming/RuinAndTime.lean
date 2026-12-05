@@ -2,6 +2,7 @@ import Becoming.FreeEnergyCounting
 import Becoming.Typicality
 import Becoming.Loops
 import Becoming.ReadInTime
+import Becoming.LegacyPrelude
 
 /-!
 # Mean wealth and growth on a shared course

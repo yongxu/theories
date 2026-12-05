@@ -27,7 +27,7 @@ To audit and test this diagnosis rigorously without word-spinning ([AGENTS.md Ru
 
 ### Reframing 1: Five Projection Stages & Silent Nominalization (`Core.lean`)
 
-Building on [`CausalSpaceProjection`](../../../theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.md), every abstraction from underlying dynamics to a report passes through a concrete **5-stage `ProjectionStage` ladder**:
+Building on [`CausalSpaceProjection`](../../../theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md), every abstraction from underlying dynamics to a report passes through a concrete **5-stage `ProjectionStage` ladder**:
 1. **Stage 1 — Coordinate / Unitary representation:** lossless basis change; preserves reach (`stage1_bijection_preserves_reach`) and viability (`stage1_bijection_preserves_viability`).
 2. **Stage 2 — Subsystem restriction (partial trace):** discards an environment/bath; distinct joint states can share one marginal.
 3. **Stage 3 — Decoherence (pinching):** retains pointer populations while attenuating or erasing cross-terms.
@@ -41,14 +41,14 @@ Building on [`CausalSpaceProjection`](../../../theories/becoming/CAUSAL-SPACES-A
 
 ### Reframing 2: Live Handles vs. Hijacked Symbolic Flow (`SymbolicFlow.lean`)
 
-Building on [`SymbolicFlow`](../../../theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md), cognitive grammar reframes symbols and affective valences as **kinetic routing interfaces** inside one interconnected causal flow rather than inert tags:
+Building on [`SymbolicFlow`](../../../theories/becoming/topics/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md), cognitive grammar reframes symbols and affective valences as **kinetic routing interfaces** inside one interconnected causal flow rather than inert tags:
 - A **`LiveHandle`** carries `(context_index, pullback_pointer, recalibration_bound)` with nonzero ground pass-through (`1 - λ > 0`) and bounded proxy `WriteAccess`. When context shifts within reserve headroom, recalibrating along the pullback preserves viability (`live_handle_recalibration_survives_shift`).
 - A **`FrozenSymbol`** severs its pullback pointer and exposes **`WriteAccess`** to a proxy optimizer (`proxy_write_weight > 0`). Even when corrective signals remain syntactically distinct on the surface, valence hijacking induces **active immune rejection**—the system rejects genuine corrections and drains its sustaining reserve (`active_immune_rejection_from_type_hijack`).
 - When a system re-enters its own outputs with **zero external anchor** (`1 - λ = 0`, `self_refit_freeze_when_passthrough_zero`), judgment freezes at its initial parameter `θ₀` and drifts blindly while the ground world moves.
 
 ### Reframing 3: Eight Alignment Questions + `EA2` Grammatical Pathology Table (`AlignmentPathologies.lean`)
 
-Every failure vector in [`ALIGNMENT-FOUNDATION.md`](../../../theories/becoming/ALIGNMENT-FOUNDATION.md) (`Q1..Q8`) and [`CognitiveAttractors` (`EA2`)](../../../theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.md) is diagnosed cleanly as a specific grammatical sort, scoping, or combinator error:
+Every failure vector in [`ALIGNMENT-FOUNDATION.md`](../../../theories/becoming/ALIGNMENT-FOUNDATION.md) (`Q1..Q8`) and [`CognitiveAttractors` (`EA2`)](../../../theories/becoming/topics/FROM-AFFECT-TO-LIVING-DANCE.md) is diagnosed cleanly as a specific grammatical sort, scoping, or combinator error:
 
 | Source Item | Surface Failure Symptom | Exact Grammatical Pathology (Track C Diagnosis) | Auditor Flag (`auditor.py`) |
 |---|---|---|---|

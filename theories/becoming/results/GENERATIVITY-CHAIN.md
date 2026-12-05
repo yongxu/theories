@@ -2,9 +2,9 @@
 
 内容更新 / Content updated: **2026-11-07** · Asia/Bangkok · **94 条导航项 / 94 indexed entries**
 
-本页是按论证关系选编的一条理论链，共 94 条，自 2026 年 10 月 8 日起维护，沿用当时的词汇（如 G0）；它与理论的现行陈述并存，本身不陈述现行理论。理论今陈述于[一页](../ONE-PAGE.zh.md)、[总览](../THE-THEORY-OF-BECOMING.zh.md)与[八章](../chapters/README.md)。上面的日期是最近一次改动之日，不是逐一重读所链来源之日（[维护记录](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/GENERATIVITY-CHAIN-INDEX-RECORD.md)）。
+本页是按论证关系选编的一条理论链，共 94 条，自 2026 年 10 月 8 日起维护，沿用当时的词汇（如 G0）；它与理论的现行陈述并存，本身不陈述现行理论。理论今陈述于[一页](../ONE-PAGE.zh.md)、[总览](../topics/THE-THEORY-OF-BECOMING.zh.md)与[八章](../chapters/README.md)。上面的日期是最近一次改动之日，不是逐一重读所链来源之日（[维护记录](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/GENERATIVITY-CHAIN-INDEX-RECORD.md)）。
 
-This page is a curated chain of 94 entries, kept since 8 October 2026 in the vocabulary of its time (G0 among it), beside the live account and not a statement of it. The account is stated in [the one page](../ONE-PAGE.md), [the overview](../THE-THEORY-OF-BECOMING.md) and [the eight chapters](../chapters/README.md). The date above is that of its last change, not of a reading of every linked source ([maintenance record](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/GENERATIVITY-CHAIN-INDEX-RECORD.md)).
+This page is a curated chain of 94 entries, kept since 8 October 2026 in the vocabulary of its time (G0 among it), beside the live account and not a statement of it. The account is stated in [the one page](../ONE-PAGE.md), [the overview](../topics/THE-THEORY-OF-BECOMING.md) and [the eight chapters](../chapters/README.md). The date above is that of its last change, not of a reading of every linked source ([maintenance record](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/GENERATIVITY-CHAIN-INDEX-RECORD.md)).
 
 [2026 年 10 月 8 日起的章节读法 / Chapter readings of 8 October 2026 and later](README.md) · [A–L](ARGUMENTS-A-L.md) · [M–Z](ARGUMENTS-M-Z.md) · [Lean 声明 / Lean declarations](LEAN-DECLARATIONS.md)
 

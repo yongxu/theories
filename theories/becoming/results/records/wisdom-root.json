@@ -1072,7 +1072,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Joining.lean",
       "role": "proof",
-      "sha256": "e438b5488dd814b4f9a9738b9992bb90a7a23c4896679097e6f249336bbef45c",
+      "sha256": "db9cf002c75c639f72fdf4c9875601be49c16d34b7f9866484878670a07072e1",
       "declarations": [
         "Becoming.Joining.common_operation",
         "Becoming.Joining.image_iff",
@@ -1189,7 +1189,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Counterfactual.lean",
       "role": "proof",
-      "sha256": "a7c605911fd5cc3c64f24928022a6b3a98b457859c6618eeeb733fb154419a61",
+      "sha256": "f3b31232d94f4851561985a8dc7c48306180ba7534597709024d0d35eb4bdac3",
       "declarations": [
         "Becoming.counterfactual_is_course",
         "Becoming.comparison_with_act",
@@ -1235,13 +1235,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/fallible-inquiry-verification.json",
       "role": "receipt",
-      "sha256": "3d3e47ffe738db49c5343deb301d2900c8d13a8dc3863ae01c6439fb542c4515",
+      "sha256": "54331354ce32edd7abeac375a01b6a7586e6598cd7c5898a0e14402d801fa9ca",
       "declarations": []
     },
     {

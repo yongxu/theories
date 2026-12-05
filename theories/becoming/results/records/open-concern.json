@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T19:17:16+00:00",
+  "reviewed_at_utc": "2026-12-05T03:45:00+00:00",
   "statement": {
     "en": "Handoffs between supplied concern stages keep each concerned entity concerned and its source floor met. In a two-type replicator a prestated wide-concern type gains share exactly when a supplied payoff inequality holds. W3 carries three harm blocks through a stochastic step and a quantum readout."
   },
@@ -142,8 +142,8 @@
     {
       "en": "Nonpositive weighted supply gives nonincreasing storage on a solution interval. Affine drift gives a Grönwall bound. The affine replicator admits local solutions and preserves the unit interval. For bistable payoffs the lower basin drifts down and the upper basin drifts up.",
       "declarations": [
-        "OpenConcern.ReplicatorThresholds.weighted_storage_antitone",
-        "OpenConcern.ReplicatorThresholds.storage_le_gronwallBound",
+        "OperationalSpace.ContinuousDissipative.weighted_storage_antitone",
+        "OperationalSpace.ContinuousDissipative.storage_le_gronwallBound",
         "OpenConcern.ReplicatorThresholds.replicatorODE_local_exists",
         "OpenConcern.ReplicatorThresholds.replicatorODE_unit_interval",
         "OpenConcern.ReplicatorThresholds.assortmentODE_drift",
@@ -356,81 +356,25 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "0efd7ecfd61dcf694398fce9ab49f23d077a5d05f24eb07709e927df61bc9195"
+      "sha256": "e2f300ec2da8244bd6cedea5c0bebef15c97b4884d352b38bcfd08492bc106e1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/Core.lean",
       "role": "proof",
-      "declarations": [
-        "OpenConcern.concernHandoff_preserves_concern_obligations",
-        "OpenConcern.openConcernChain_preserves_concern_and_kernel",
-        "OpenConcern.concern_switchover_overdraft_rejected",
-        "OpenConcern.anchored_concernHandoff_rejects_amnesia",
-        "OpenConcern.anchored_concernHandoff_rejects_wireheading",
-        "OpenConcern.w1RelabelProbeB_admissible_baseHandoff",
-        "OpenConcern.anchored_concernHandoff_rejects_relabel_probeB",
-        "OpenConcern.w1RelabelStage_admits_diagonal_proj_without_rule2_grounding",
-        "OpenConcern.anchored_concernHandoff_rejects_entity_aliasing",
-        "OpenConcern.w1_independent_reserve_entity_expansion",
-        "OpenConcern.open_concern_universal_non_sealing",
-        "OpenConcern.concern_tower_exceeds_every_fixed_circle",
-        "OpenConcern.concern_diagonal_escapes_fixed_live_context",
-        "OpenConcern.scope_ladder_concern_escalation",
-        "OpenConcern.concernKeptNonSealingEntitiesGrow_towerStep"
-      ],
-      "sha256": "40eee68010346ea0b0fbbaa933781640ca83ea919140b63767e8a3e8936b8952"
+      "declarations": [],
+      "sha256": "56539740b050e1fd194ae0ee3f1aef97c2d2750d778fa799253f6ba1d54372f2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensation.lean",
       "role": "proof",
-      "declarations": [
-        "OpenConcern.HarmAwareCondensation.harmBehavRefineEq_stabilized_congruent",
-        "OpenConcern.HarmAwareCondensation.harmContextEq_core_is_coarsest_harm_lumpable",
-        "OpenConcern.HarmAwareCondensation.condensationConcern_uniform_fiber_protection",
-        "OpenConcern.HarmAwareCondensation.condensationConcern_preserves_anchor_and_kernel",
-        "OpenConcern.HarmAwareCondensation.w2_endogenous_dynOnly_vs_harmAware",
-        "OpenConcern.HarmAwareCondensation.w2_jointDebit_behavRefine_matches_harmAware",
-        "OpenConcern.HarmAwareCondensation.w2_multistep_moore_refinement_strict",
-        "OpenConcern.HarmAwareCondensation.w2_dynamics_only_minority_erasure_wall",
-        "OpenConcern.HarmAwareCondensation.w2_harm_aware_condensation_protects_minority",
-        "OpenConcern.HarmAwareCondensation.concern_unique_viable_partition_of_dom4",
-        "OpenConcern.HarmAwareCondensation.concern_scale_cone_necessity",
-        "OpenConcern.HarmAwareCondensation.w3_macro_kernel_lifts_to_micro_closedLoop",
-        "OpenConcern.HarmAwareCondensation.w3_micro_to_nextScale_concern_chain",
-        "OpenConcern.HarmAwareCondensation.careField_concern_handoff_admits_vulnerable_and_rejects_predator",
-        "OpenConcern.HarmAwareCondensation.w3_closed_paths_return",
-        "OpenConcern.HarmAwareCondensation.w3_unique_successor_harm_profile",
-        "OpenConcern.HarmAwareCondensation.outcome_lifts_agree_on_singletons",
-        "OpenConcern.HarmAwareCondensation.mixed_high_separates_outcome_lifts"
-      ],
-      "sha256": "8a604ad617b45ed4cd8b2d5e8425de4da0dc8e0d9373c31a05f30b77a898ff48"
+      "declarations": [],
+      "sha256": "1dded8d0f75293875b245c57fe05e51034f97c7327bce3869c1b88ac60694f10"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholds.lean",
       "role": "proof",
-      "declarations": [
-        "OpenConcern.ReplicatorThresholds.assort_phase_drift_sign_iff",
-        "OpenConcern.ReplicatorThresholds.assortOrbit_to_zero_of_coupling_lt",
-        "OpenConcern.ReplicatorThresholds.assortOrbit_kernel_to_one_of_lt_coupling",
-        "OpenConcern.ReplicatorThresholds.assortment_threshold_crossing_witness",
-        "OpenConcern.ReplicatorThresholds.synergyOrbit_two_basins_at_tippingPoint",
-        "OpenConcern.ReplicatorThresholds.bistable_hysteresis_basin_kept_after_parameter_return",
-        "OpenConcern.ReplicatorThresholds.discount_myopia_phase_threshold_iff",
-        "OpenConcern.ReplicatorThresholds.oneway_downstream_no_discount_threshold",
-        "OpenConcern.ReplicatorThresholds.l2_real_myopia_not_entails",
-        "OpenConcern.ReplicatorThresholds.approxCondensation_minority_harm_tube",
-        "OpenConcern.ReplicatorThresholds.fastSlow_concern_harm_tube",
-        "OpenConcern.ReplicatorThresholds.excess_harm_leakage_breaks_minority_protection_witness",
-        "OpenConcern.ReplicatorThresholds.harm_leakage_threshold_sharp_iff",
-        "OpenConcern.ReplicatorThresholds.paramLeakyHarmKernel_viability_iff",
-        "OpenConcern.ReplicatorThresholds.storage_le_gronwallBound",
-        "OpenConcern.ReplicatorThresholds.replicatorODE_unit_interval",
-        "OpenConcern.ReplicatorThresholds.synergyODE_basin_drift",
-        "OpenConcern.ReplicatorThresholds.weighted_storage_antitone",
-        "OpenConcern.ReplicatorThresholds.replicatorODE_local_exists",
-        "OpenConcern.ReplicatorThresholds.assortmentODE_drift"
-      ],
-      "sha256": "54d7bdcc107150be1771c6ae906970a0f0d05712dbb9ac717d3b6ba8d500583f"
+      "declarations": [],
+      "sha256": "adfdac45ceb020190e7631eb51fcf2b7e4399e8f88539ddb21d1d4bb9c05867d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean",
@@ -449,19 +393,8 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/OperatorConcern.lean",
       "role": "proof",
-      "declarations": [
-        "OpenConcern.OperatorConcern.quantumConcernPullback_preserves_safety",
-        "OpenConcern.OperatorConcern.quantumConcernStage_commutant_blind_then_healed",
-        "OpenConcern.OperatorConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
-        "OpenConcern.OperatorConcern.quantumConcernStage_bell_entangled_entity_irreducible",
-        "OpenConcern.OperatorConcern.l3_tower_concern_sector_growth",
-        "OpenConcern.OperatorConcern.l3_commutant_blind_concern_healed_strict",
-        "OpenConcern.OperatorConcern.l2_classical_concern_widening_nondisturbing",
-        "OpenConcern.OperatorConcern.l3_noncommuting_care_disturbance_wall",
-        "OpenConcern.OperatorConcern.l3_entangled_relational_concern_wall",
-        "OpenConcern.OperatorConcern.l3_concern_commutative_recovers_classical"
-      ],
-      "sha256": "0494007c510e8d6078c210bf0dde18caf66833c6239b02e80b8446d8088f40f0"
+      "declarations": [],
+      "sha256": "185c2b505bac28788277cbbba3a527df9a10211140f5795c8478020efea3560d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CrossLayerCondensation.lean",
@@ -478,13 +411,13 @@
         "OpenConcern.CrossLayerCondensation.w3_merge_ff_ft_breaks_trace",
         "OpenConcern.CrossLayerCondensation.w3_tower_unused_mass"
       ],
-      "sha256": "81854e57184704b96fb743af6e3d07e3df4cfb07e0e42507d660b726ab4058ba"
+      "sha256": "6a6f1f706a651cc23ed98a19ac336fcb2336d81570bc2dbce9a101965e9e9e78"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "305f6fe7c5e02d23875df8949026f0f2c06bf84cca4da61d4ef4c254becbf998"
+      "sha256": "6850c54471b9122ed35c6decc2905ccbacf12205b3327fe71176371b25442192"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/test_concern_emergence_tampers.py",
@@ -511,6 +444,145 @@
         "OpenConcern.NetworkHandoffs.asynchronous_boundary_step"
       ],
       "sha256": "be8fcc08a9dc3fff2c9f1db796ff28ca05f46fbd9202dd527d1a74ed769da5b6"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CoreTheory.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenConcern.concernHandoff_preserves_concern_obligations",
+        "OpenConcern.openConcernChain_preserves_concern_and_kernel",
+        "OpenConcern.concern_switchover_overdraft_rejected",
+        "OpenConcern.anchored_concernHandoff_rejects_amnesia",
+        "OpenConcern.anchored_concernHandoff_rejects_wireheading",
+        "OpenConcern.w1RelabelProbeB_admissible_baseHandoff",
+        "OpenConcern.anchored_concernHandoff_rejects_relabel_probeB",
+        "OpenConcern.w1RelabelStage_admits_diagonal_proj_without_rule2_grounding",
+        "OpenConcern.anchored_concernHandoff_rejects_entity_aliasing",
+        "OpenConcern.w1_independent_reserve_entity_expansion"
+      ],
+      "sha256": "f5c681a212717218341d5cfa0f6f001dbda4557b712a5695cb2b9793db87a00b"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CoreWitnesses.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenConcern.open_concern_universal_non_sealing",
+        "OpenConcern.concern_tower_exceeds_every_fixed_circle",
+        "OpenConcern.concern_diagonal_escapes_fixed_live_context",
+        "OpenConcern.scope_ladder_concern_escalation",
+        "OpenConcern.concernKeptNonSealingEntitiesGrow_towerStep"
+      ],
+      "sha256": "7375f1591600afca461e13216fc35d05faefe3102103442e2254c9ed68fa09b6"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenConcern.HarmAwareCondensation.harmBehavRefineEq_stabilized_congruent",
+        "OpenConcern.HarmAwareCondensation.harmContextEq_core_is_coarsest_harm_lumpable",
+        "OpenConcern.HarmAwareCondensation.condensationConcern_uniform_fiber_protection",
+        "OpenConcern.HarmAwareCondensation.condensationConcern_preserves_anchor_and_kernel",
+        "OpenConcern.HarmAwareCondensation.w2_endogenous_dynOnly_vs_harmAware",
+        "OpenConcern.HarmAwareCondensation.w2_jointDebit_behavRefine_matches_harmAware",
+        "OpenConcern.HarmAwareCondensation.w2_multistep_moore_refinement_strict",
+        "OpenConcern.HarmAwareCondensation.w2_dynamics_only_minority_erasure_wall",
+        "OpenConcern.HarmAwareCondensation.w2_harm_aware_condensation_protects_minority"
+      ],
+      "sha256": "81601d8821fa6837d2c5dba2772624df367da226d764b0934c03bfd9e296c60c"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenConcern.HarmAwareCondensation.concern_unique_viable_partition_of_dom4",
+        "OpenConcern.HarmAwareCondensation.concern_scale_cone_necessity",
+        "OpenConcern.HarmAwareCondensation.w3_macro_kernel_lifts_to_micro_closedLoop"
+      ],
+      "sha256": "a87e2c60ec8ed266518803e18aba3d008f0bb962e4d87c77bc1ac67696e62b7a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenConcern.HarmAwareCondensation.w3_micro_to_nextScale_concern_chain",
+        "OpenConcern.HarmAwareCondensation.careField_concern_handoff_admits_vulnerable_and_rejects_predator",
+        "OpenConcern.HarmAwareCondensation.w3_closed_paths_return",
+        "OpenConcern.HarmAwareCondensation.w3_unique_successor_harm_profile",
+        "OpenConcern.HarmAwareCondensation.outcome_lifts_agree_on_singletons",
+        "OpenConcern.HarmAwareCondensation.mixed_high_separates_outcome_lifts"
+      ],
+      "sha256": "c17debebaac4f3b62811df627392a451443f9f127dbdb9e2bf3f8562eb1e89cd"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/OperatorConcernTheory.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenConcern.OperatorConcern.quantumConcernPullback_preserves_safety",
+        "OpenConcern.OperatorConcern.quantumConcernStage_commutant_blind_then_healed",
+        "OpenConcern.OperatorConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
+        "OpenConcern.OperatorConcern.quantumConcernStage_bell_entangled_entity_irreducible"
+      ],
+      "sha256": "f50044a99484990fc537cbdcaffa7e29138ad3667562db1bec68a8f120687172"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/OperatorConcernWitnesses.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenConcern.OperatorConcern.l3_tower_concern_sector_growth",
+        "OpenConcern.OperatorConcern.l3_commutant_blind_concern_healed_strict",
+        "OpenConcern.OperatorConcern.l2_classical_concern_widening_nondisturbing",
+        "OpenConcern.OperatorConcern.l3_noncommuting_care_disturbance_wall",
+        "OpenConcern.OperatorConcern.l3_entangled_relational_concern_wall",
+        "OpenConcern.OperatorConcern.l3_concern_commutative_recovers_classical"
+      ],
+      "sha256": "266a80e6bf0ee77aae703be135a72e70cb7656f26262e72e2b835e2f6abcd920"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenConcern.ReplicatorThresholds.assort_phase_drift_sign_iff",
+        "OpenConcern.ReplicatorThresholds.assortOrbit_to_zero_of_coupling_lt",
+        "OpenConcern.ReplicatorThresholds.assortOrbit_kernel_to_one_of_lt_coupling",
+        "OpenConcern.ReplicatorThresholds.assortment_threshold_crossing_witness",
+        "OpenConcern.ReplicatorThresholds.synergyOrbit_two_basins_at_tippingPoint",
+        "OpenConcern.ReplicatorThresholds.bistable_hysteresis_basin_kept_after_parameter_return"
+      ],
+      "sha256": "a17b69d980b875599fc6cd0ff7f39694dada26df2a4d12a10db7a02f0f4994a6"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsWitnesses.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenConcern.ReplicatorThresholds.discount_myopia_phase_threshold_iff",
+        "OpenConcern.ReplicatorThresholds.oneway_downstream_no_discount_threshold",
+        "OpenConcern.ReplicatorThresholds.l2_real_myopia_not_entails",
+        "OpenConcern.ReplicatorThresholds.approxCondensation_minority_harm_tube",
+        "OpenConcern.ReplicatorThresholds.fastSlow_concern_harm_tube",
+        "OpenConcern.ReplicatorThresholds.excess_harm_leakage_breaks_minority_protection_witness",
+        "OpenConcern.ReplicatorThresholds.harm_leakage_threshold_sharp_iff",
+        "OpenConcern.ReplicatorThresholds.paramLeakyHarmKernel_viability_iff",
+        "OpenConcern.ReplicatorThresholds.replicatorODE_unit_interval",
+        "OpenConcern.ReplicatorThresholds.synergyODE_basin_drift",
+        "OpenConcern.ReplicatorThresholds.replicatorODE_local_exists",
+        "OpenConcern.ReplicatorThresholds.assortmentODE_drift"
+      ],
+      "sha256": "838066dfbc64ef5147e54368af0003cc5aec7df75baa3a6a1dfbccdc923a0274"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/ContinuousDissipative.lean",
+      "role": "proof",
+      "declarations": [
+        "OperationalSpace.ContinuousDissipative.storage_le_gronwallBound",
+        "OperationalSpace.ContinuousDissipative.weighted_storage_antitone"
+      ],
+      "sha256": "b1ef49c0ef66dffaa2b8bc80eeb94c8ef9fff2e653064f009da272acb69a7d38"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "0651945b9efd9cfc754e084edd1fc41438f01af11ecb4f65744f07479dc81bb5"
     }
   ],
   "proof_bindings": [
@@ -569,6 +641,76 @@
       "sha256_pointer": "/source_sha256/OpenConcern.NetworkHandoffs",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CoreTheory.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
+      "sha256_pointer": "/source_sha256/OpenConcern.CoreTheory",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CoreWitnesses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
+      "sha256_pointer": "/source_sha256/OpenConcern.CoreWitnesses",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
+      "sha256_pointer": "/source_sha256/OpenConcern.HarmAwareCondensationTheory",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
+      "sha256_pointer": "/source_sha256/OpenConcern.HarmAwareCondensationW3",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
+      "sha256_pointer": "/source_sha256/OpenConcern.HarmAwareCondensationWitnesses",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/OperatorConcernTheory.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
+      "sha256_pointer": "/source_sha256/OpenConcern.OperatorConcernTheory",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/OperatorConcernWitnesses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
+      "sha256_pointer": "/source_sha256/OpenConcern.OperatorConcernWitnesses",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
+      "sha256_pointer": "/source_sha256/OpenConcern.ReplicatorThresholdsTheory",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsWitnesses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
+      "sha256_pointer": "/source_sha256/OpenConcern.ReplicatorThresholdsWitnesses",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/ContinuousDissipative.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "sha256_pointer": "/source_sha256/OperationalSpace.ContinuousDissipative",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
@@ -604,6 +746,9 @@
     },
     {
       "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): retired, as assemblies of theorems proved and recorded elsewhere: openConcern_evaluative_firewall and scaleConcern_evaluative_firewall (core not_entails schemas applied to their witnesses; ConcernTowerKeptNoSummaryWithinB and ScaleConcernWitness served only them), the cross-regime conjunctions greedy_trap_learner_reversal_and_carer_cases_conjunction, one_way_downstream_not_entails_and_conditional_bridges and coalition_gate_regimes_conjunction (with its four specs), the bundle ConcernPhaseRegimeCells with concernPhaseRegimeCells_canonical, and openConcern_three_layer_combined_firewall, openConcern_multi_dim_firewall and openConcern_coupled_firewall_of_independent. Laws 2, 3 and 6 no longer list them and name the witnesses and the core schemas instead; the non-implication and the alias cite nonConstantCondensesAcrossThreeLayers_canonical. The dependencies on downstream-concern-and-mediated-return and endogenous-order-scope-coevolution-and-nash rested on those conjunctions alone and become related entries. The measured-handoff theorems of law 9 moved, statements and proofs unchanged, from ReplicatorThresholds to the new module OpenConcern.MeasuredHandoffs, so their full names are OpenConcern.MeasuredHandoffs.*; the references and proof bindings follow. AI-written."
+    },
+    {
+      "en": "2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: added 10 split/target Lean module binding(s); updated 2 namespace-qualified declaration name(s) to match elaborated receipts, and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts."
     }
   ],
   "former_ids": [

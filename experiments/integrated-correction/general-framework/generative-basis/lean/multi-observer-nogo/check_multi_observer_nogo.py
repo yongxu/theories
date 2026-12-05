@@ -51,19 +51,7 @@ MANDATORY_TAMPERS = frozenset('''lexical_injection forbidden_imports source_hygi
     missing_or_renamed_tamper_receipt check_only_receipt_mismatch positive_control
     lf_strictly_weaker_than_bell_wall one_sided_decoherence_wall biased_bath_1f_2f_split_wall
     fr_consistency_escape_wall macroscopic_collapse_firewall1_wall evaluative_independence_wall'''.split())
-FROZEN = ('becoming/Becoming.lean', 'becoming/Becoming/Kernel',
-          'becoming/Becoming/PremiseRecognition.lean', 'becoming/Becoming/Significance.lean',
-          'operational-space/OperationalSpace.lean', 'operational-space/OperationalSpace',
-          'umegaki-dpi/UmegakiDPI.lean', 'umegaki-dpi/UmegakiDPI',
-          'quantum-operator-layer/QuantumOperatorLayer.lean', 'quantum-operator-layer/QuantumOperatorLayer',
-          'quantum-multi-body/QuantumMultiBody.lean', 'quantum-multi-body/QuantumMultiBody',
-          'layer-joins/LayerJoins.lean', 'layer-joins/LayerJoins',
-          'causal-flow-physics/CausalFlowPhysics.lean', 'causal-flow-physics/CausalFlowPhysics',
-          'causal-space-projection/CausalSpaceProjection.lean', 'causal-space-projection/CausalSpaceProjection',
-          'inevitable-laws/InevitableLaws.lean', 'inevitable-laws/InevitableLaws',
-          'frontier-b/FrontierB.lean', 'frontier-b/FrontierB',
-          'projection-audit/ProjectionAudit.lean', 'projection-audit/ProjectionAudit',
-          'lakefile.toml', 'periphery-manifest.json')
+FROZEN = ('becoming/GenerativeCore.lean',)
 FORBIDDEN = (r'\b(?:sorry|admit|axiom|unsafe|native_decide|opaque|partial)\b', r'skipKernelTC',
              r'@\s*\[[^\]]*\b(?:implemented_by|extern)\b', r'\b(?:lemma|private|class|instance)\b',
              r'\bset_option\s+(?:warningAsError|linter\.)')

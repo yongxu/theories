@@ -14,9 +14,7 @@ A run takes the selected checkers side by side (`--jobs`, three by default; 1 is
 waits for another selected checker only where its last receipt reads a file of that package whose bytes have
 changed, so a receipt is refreshed after the receipts whose changed modules it inherits; after a change to the
 core alone none waits. The Lean processes of all of them share the machine's Lean slots (`BECOMING_LEAN_SLOTS`,
-in check_becoming.py). A checker that fails is run once more after the others have ended,
-since a receipt it inherits may have been refreshed meanwhile (OperationalSpace and GenerativeViability import
-each other's modules); the first failure stays in the output.
+in check_becoming.py). The `read_before` dependency graph is required to be an acyclic DAG; any cycle causes an immediate error.
 
 A checker that offers `--with-tampers` runs with it wherever the receipt it replaces says the suite ran
 (`--tampers keep`, the default), so a refresh does not drop tamper evidence; `--tampers all` runs every suite,
@@ -129,9 +127,11 @@ def read_receipt(entry: dict) -> dict:
 
 
 def offers_tampers(entry: dict) -> bool:
-    """Whether the entry's checker takes `--with-tampers`."""
+    """Whether the entry's checker takes `--with-tampers` or has a sibling `tampers.json`."""
     path = LEAN_ROOT / entry["checker"]
     try:
+        if (path.parent / "tampers.json").is_file():
+            return True
         return path.is_file() and "--with-tampers" in path.read_text(encoding="utf-8")
     except OSError:
         return False
@@ -209,8 +209,7 @@ def run_checker(entry: dict, tampers: bool, env: dict) -> dict:
 
 
 def run_side_by_side(targets: list[dict], tampers: dict[str, bool], env: dict, jobs: int) -> dict[str, dict]:
-    """Run the targets' checkers, `jobs` at once, each after the targets it reads. Where the ones left all wait
-    for each other (a circle), the first in the manifest's order goes."""
+    """Run the targets' checkers, `jobs` at once, each after the targets it reads. Fails fast if `read_before` contains a cycle."""
     before = read_before(targets)
     by_name = {e["module"]: e for e in targets}
     left, ended, running, results = [e["module"] for e in targets], set(), {}, {}
@@ -218,7 +217,7 @@ def run_side_by_side(targets: list[dict], tampers: dict[str, bool], env: dict, j
         while left or running:
             ready = [m for m in left if before[m] <= ended]
             if not ready and not running:
-                ready = left[:1]
+                raise ValueError(f"Cyclic read_before dependency among {left}")
             for m in ready[:max(0, max(1, jobs) - len(running))]:
                 left.remove(m)
                 running[pool.submit(run_checker, by_name[m], tampers[m], env)] = m
@@ -309,13 +308,7 @@ def main() -> int:
     tampers = {e["module"]: with_tampers(e, args.tampers) for e in targets}
     carried = [e["module"] for e in targets if offers_tampers(e) and tampers_ran(e)]
     ran = run_side_by_side(targets, tampers, env, args.jobs)
-    # A checker that failed may have read a receipt another was still refreshing. Once the rest have ended it is
-    # run again, one at a time in the manifest's order; what it did the first time stays in the output.
-    first_failures = [ran[e["module"]] for e in targets if ran[e["module"]]["returncode"] != 0]
-    if first_failures and len(targets) > 1:
-        for e in targets:
-            if ran[e["module"]]["returncode"] != 0:
-                ran[e["module"]] = {**run_checker(e, tampers[e["module"]], env), "second_pass": True}
+    first_failures = []
     results = [ran[e["module"]] for e in targets]
     failed = [r["module"] for r in results if r["returncode"] != 0]
     by_target = {e["module"]: e for e in targets}

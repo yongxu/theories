@@ -30,7 +30,7 @@
 {"name": "Becoming.TurningInTime.ends_with_net_regime", "uses": ["Becoming.TurningInTime.asItWas_way", "Becoming.TurningInTime.ends_with_net", "_private.Becoming.TurningInTime.0.Becoming.TurningInTime.regime_levels"]}
 {"name": "Becoming.TurningInTime.ends_with_net_rising", "uses": ["Becoming.TurningInTime.rising_takes_all", "_private.Becoming.TurningInTime.0.Becoming.TurningInTime.ends_of_below"]}
 {"name": "Becoming.TurningInTime.join_is_asItWas", "uses": ["_private.Becoming.TurningInTime.0.Becoming.TurningInTime.regroup_orbit"]}
-{"name": "Becoming.TurningInTime.kept_or_marked", "uses": ["Becoming.first_of_decided"]}
+{"name": "Becoming.TurningInTime.kept_or_marked", "uses": []}
 {"name": "Becoming.TurningInTime.kind_ends_while_net_goes", "uses": []}
 {"name": "Becoming.TurningInTime.kind_not_toEnd_of_turn", "uses": ["Becoming.sameValue_class", "Becoming.«出类不随则本类不至终有常»"]}
 {"name": "Becoming.TurningInTime.kind_toEnd_of_unmarked", "uses": ["Becoming.Law.stepWhile_goesAlike_iff", "Becoming.Law.stepWhile_toEnd_iff", "_private.Becoming.TurningInTime.0.Becoming.TurningInTime.need_decided"]}
@@ -57,7 +57,7 @@
 {"name": "Becoming.TurningInTime.recoverable_of_above_of_stays_below", "uses": ["Becoming.TurningInTime.turned_meets_of_above_of_stays_below", "_private.Becoming.TurningInTime.0.Becoming.TurningInTime.turned_before"]}
 {"name": "Becoming.TurningInTime.regime_step_eq", "uses": ["Becoming.Naturals.add_sub_cancel", "Becoming.Naturals.sub_add_cancel", "Becoming.sub_eq_zero_of_le"]}
 {"name": "Becoming.TurningInTime.rises_from", "uses": []}
-{"name": "Becoming.TurningInTime.rising_meets_level", "uses": ["Becoming.first_of_decided", "_private.Becoming.TurningInTime.0.Becoming.TurningInTime.takes_at_hi"]}
+{"name": "Becoming.TurningInTime.rising_meets_level", "uses": ["_private.Becoming.TurningInTime.0.Becoming.TurningInTime.takes_at_hi"]}
 {"name": "Becoming.TurningInTime.rising_takes_all", "uses": ["Becoming.TurningInTime.asItWas_way", "Becoming.sub_eq_zero_of_le", "_private.Becoming.TurningInTime.0.Becoming.TurningInTime.takes_at_hi"]}
 {"name": "Becoming.TurningInTime.share_corrected_on_course", "uses": ["Becoming.TurningInTime.agrees_until_marked", "Becoming.TurningInTime.share_corrected_stays", "Becoming.TurningInTime.window_share_alone_outside"]}
 {"name": "Becoming.TurningInTime.share_corrected_stays", "uses": ["_private.Becoming.TurningInTime.0.Becoming.TurningInTime.share_kept", "_private.Becoming.TurningInTime.0.Becoming.TurningInTime.share_turns"]}
@@ -74,7 +74,7 @@
 {"name": "Becoming.TurningInTime.unending_iff_above", "uses": ["Becoming.TurningInTime.unending_iff_above_kept_below", "_private.Becoming.TurningInTime.0.Becoming.TurningInTime.kept_run"]}
 {"name": "Becoming.TurningInTime.unending_iff_above_kept_below", "uses": ["Becoming.Law.stepWhile_unending_iff", "Becoming.Optimum.ends_within", "Becoming.TurningInTime.held_above", "_private.Becoming.TurningInTime.0.Becoming.TurningInTime.kept_below_run", "_private.Becoming.TurningInTime.0.Becoming.TurningInTime.regime_levels"]}
 {"name": "Becoming.TurningInTime.unending_iff_first_marked", "uses": ["Becoming.TurningInTime.unending_iff_first_marked_wide"]}
-{"name": "Becoming.TurningInTime.unending_iff_first_marked_wide", "uses": ["Becoming.TurningInTime.unending_iff_marked_at", "Becoming.first_of_decided"]}
+{"name": "Becoming.TurningInTime.unending_iff_first_marked_wide", "uses": ["Becoming.TurningInTime.unending_iff_marked_at"]}
 {"name": "Becoming.TurningInTime.unending_iff_marked_at", "uses": ["Becoming.TurningInTime.agrees_until_marked", "Becoming.TurningInTime.unending_from"]}
 {"name": "Becoming.TurningInTime.unmarked_interval_iff", "uses": []}
 {"name": "Becoming.TurningInTime.windowAfter_every_is_share", "uses": []}
@@ -100,7 +100,7 @@
 {"name": "_private.Becoming.TurningInTime.0.Becoming.TurningInTime.above_after", "uses": ["Becoming.Law.orbit_add", "Becoming.le_dest", "_private.Becoming.TurningInTime.0.Becoming.TurningInTime.above_of_run_meets", "_private.Becoming.TurningInTime.0.Becoming.TurningInTime.turned_after"]}
 {"name": "_private.Becoming.TurningInTime.0.Becoming.TurningInTime.above_of_run_meets", "uses": ["Becoming.RegimeMargin.ends_below"]}
 {"name": "_private.Becoming.TurningInTime.0.Becoming.TurningInTime.asItWas_falls", "uses": ["Becoming.Optimum.ends_within", "Becoming.Optimum.never_rises", "Becoming.TurningInTime.asItWas_way", "_private.Becoming.TurningInTime.0.Becoming.TurningInTime.regime_levels"]}
-{"name": "_private.Becoming.TurningInTime.0.Becoming.TurningInTime.ends_of_below", "uses": ["Becoming.Law.stepWhile_none_iff", "Becoming.Law.stepWhile_steps_iff", "Becoming.TurningInTime.agrees_until_marked", "Becoming.TurningInTime.asItWas_way", "Becoming.first_of_decided"]}
+{"name": "_private.Becoming.TurningInTime.0.Becoming.TurningInTime.ends_of_below", "uses": ["Becoming.Law.stepWhile_none_iff", "Becoming.Law.stepWhile_steps_iff", "Becoming.TurningInTime.agrees_until_marked", "Becoming.TurningInTime.asItWas_way"]}
 {"name": "_private.Becoming.TurningInTime.0.Becoming.TurningInTime.fall_by", "uses": []}
 {"name": "_private.Becoming.TurningInTime.0.Becoming.TurningInTime.kept_below_run", "uses": ["_private.Becoming.TurningInTime.0.Becoming.TurningInTime.kept_below_step"]}
 {"name": "_private.Becoming.TurningInTime.0.Becoming.TurningInTime.kept_below_step", "uses": ["Becoming.RegimeMargin.holds"]}

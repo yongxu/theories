@@ -1,5 +1,5 @@
 import ScaleIrreducibility.Core
-import ObservationalFidelity
+import ObservationalChannels.ObservationalFidelity
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
 
@@ -21,11 +21,11 @@ import Mathlib.Tactic
   and `scale_lift_dobrushin_viability_transfer`.
 -/
 
-namespace Becoming.ScaleIrreducibility.ContinuousMargin
+namespace ScaleIrreducibility.ContinuousMargin
 
 open scoped BigOperators
 open Becoming
-open Becoming.ScaleIrreducibility
+open ScaleIrreducibility
 open ObservationalFidelity
 
 /-! ## Section 1: Logarithmic Bit Helper -/
@@ -115,7 +115,7 @@ noncomputable def indMargin {C S : Type} (live : C → S → Prop) (c : C) (s : 
   @ite ℝ (live c s) (Classical.propDecidable _) 1 0
 
 /-- Exact `L2 → L1` recovery: an `ApproxSummary` at tolerance `0` on indicator predicates equals
-`Becoming.ScaleIrreducibility.ExactSummary`. -/
+`ScaleIrreducibility.ExactSummary`. -/
 theorem approxSummary_zero_recovers_exact {C S Q : Type} (live : C → S → Prop) (q : S → Q) :
     ApproxSummary (indMargin live) q 0 ↔ ExactSummary live q := by
   rw [approxSummary_iff_fiber_diameter (indMargin live) q 0, exactSummary_iff_fibers live q]
@@ -555,4 +555,4 @@ theorem lipschitzApproxSummary_metric_separation {C S Q : Type*} (d : Q → Q �
   rw [div_le_iff₀ hL]
   linarith
 
-end Becoming.ScaleIrreducibility.ContinuousMargin
+end ScaleIrreducibility.ContinuousMargin

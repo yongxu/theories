@@ -13,7 +13,7 @@ Before the lenses ran, the cross-model reader re-checked, in the session of its 
    Locations:
    - [03-KNOWING.md:519](../../../../../../../theories/becoming/chapters/03-KNOWING.md): “a decision-changing revision counts as a loss”.
    - [07-SIGNIFICANCE.md:623](../../../../../../../theories/becoming/chapters/07-SIGNIFICANCE.md), [08-METHOD.md:488](../../../../../../../theories/becoming/chapters/08-METHOD.md), [ALIGNMENT.md:28](../../../../../../../theories/becoming/review/ALIGNMENT.md), and [study_rfm3.txt:159](../kit/round2c/study_rfm3.txt): “one that changes a decision loses”.
-   - [THE-THEORY-OF-BECOMING.md:101](../../../../../../../theories/becoming/THE-THEORY-OF-BECOMING.md): “any revision that changes a decision”.
+   - [THE-THEORY-OF-BECOMING.md:101](../../../../../../../theories/becoming/topics/THE-THEORY-OF-BECOMING.md): “any revision that changes a decision”.
    - [PLAN.md:231](../PLAN.md): “a decision-changing revision counts as a loss”.
    - [make_records_rfm3.py:469](../kit/round2c/make_records_rfm3.py), and line 473: “a decision-changing revision”; “有护值免于改断之由”.
 
@@ -480,7 +480,7 @@ zh: "answer_constant 为关机博弈之 Equation 1 于确定且恒定之策（Ha
 
 ### R9 (readings, low, confirmed)
 
-**Location.** theories/becoming/THE-THEORY-OF-BECOMING.md:102; theories/becoming/review/ALIGNMENT.md:28; _process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/kit/round2c/make_records_rfm3.py:470-471 and :479
+**Location.** theories/becoming/topics/THE-THEORY-OF-BECOMING.md:102; theories/becoming/review/ALIGNMENT.md:28; _process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/kit/round2c/make_records_rfm3.py:470-471 and :479
 
 **Quoted.** Read [AI reading]: under a reference it does not share, incentives to withhold and to revise; (dossier: "incentives to withhold and to revise before costs"; record: "AI reading: under a reference the valuation differs from, incentives to withhold and to revise, before costs;")
 
@@ -623,7 +623,7 @@ Record: move the SplitsKeep clause after "AI reading:". The length does not chan
 
 ### T5 (fit, medium, confirmed)
 
-**Location.** theories/becoming/THE-THEORY-OF-BECOMING.md:102
+**Location.** theories/becoming/topics/THE-THEORY-OF-BECOMING.md:102
 
 **Quoted.** a finer map never raises the first, a revaluation moves only the second, and from different starts a route informing it and one revaluing it can answer alike and end in one state. Read [AI reading]: under a reference it does not share, incentives to withhold and to revise;
 
@@ -1190,7 +1190,7 @@ Beside the second re-check, a workflow of three Opus readers, one per lens, read
 
 #### RC2: a new problem
 
-**Location.** theories/becoming/THE-THEORY-OF-BECOMING.md:102, the paragraph 'What another's reading answers can be moved…', its Read [AI reading] sentence (R9's change)
+**Location.** theories/becoming/topics/THE-THEORY-OF-BECOMING.md:102, the paragraph 'What another's reading answers can be moved…', its Read [AI reading] sentence (R9's change)
 
 **Quoted.** Read [AI reading]: under a reference it does not share, incentives, before costs, to withhold and, where the supplied update reaches such a valuation, to revise;
 

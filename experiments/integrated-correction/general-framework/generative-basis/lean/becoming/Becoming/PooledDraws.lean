@@ -1,5 +1,6 @@
 import Becoming.RuinAndTime
 import Becoming.SurvivingDraws
+import Becoming.LegacyPrelude
 
 /-!
 # Pooling across independent draws

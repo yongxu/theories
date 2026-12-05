@@ -13,17 +13,17 @@
     "audit_id": "P1.2",
     "declaration": "Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant",
     "file": "becoming/Becoming/Kernel/DissipativeOpen.lean",
-    "line": 490,
+    "line": 486,
     "kind": "theorem",
     "axioms": [],
     "receipt": "becoming/becoming-verification.json",
-    "header_signature": "theorem cyclic_pair_dissipative_invariant {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z} {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂} (D₁ : DiscreteDissipative Nat natOrderedScale X₁ U₁ Y₁) (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂) (Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop) (R : Nat) (hCyclicNeutral : ∀ x₁ x₂ u₁ u₂, Allowed (x₁, x₂) (u₁, u₂) → D₁.draw u₁ (D₁.out x₁ u₁) + D₂.draw u₂ (D₂.out x₂ u₂) ≤ D₁.supply u₁ (D₁.out x₁ u₁) + D₂.supply u₂ (D₂.out x₂ u₂)) : Closed ((coupledPair D₁ D₂).allowedStepRel Allowed) (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R) ∧ (∀ x₁ x₂, D₁.storage x₁ + D₂.storage x₂ ≤ R → Gfp (guardBoxOp ((coupledPair D₁ D₂).allowedStepRel Allowed) (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R)) (x₁, x₂)) ∧ (∀ x₁ x₂ x₁' x₂' us, D₁.storage x₁ + D₂.storage x₂ ≤ R → Trace ((coupledPair D₁ D₂).toProcess Allowed) (x₁, x₂) us (x₁', x₂') → D₁.storage x₁' + D₂.storage x₂' ≤ R)"
+    "header_signature": "theorem cyclic_pair_dissipative_invariant {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z} {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂} (D₁ : DiscreteDissipative Nat natOrderedScale X₁ U₁ Y₁) (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂) (Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop) (R : Nat) (hCyclicNeutral : ∀ x₁ x₂ u₁ u₂, Allowed (x₁, x₂) (u₁, u₂) → D₁.inRate u₁ (D₁.out x₁ u₁) + D₂.inRate u₂ (D₂.out x₂ u₂) ≤ D₁.outRate u₁ (D₁.out x₁ u₁) + D₂.outRate u₂ (D₂.out x₂ u₂)) : Closed ((coupledPair D₁ D₂).allowedStepRel Allowed) (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R) ∧ (∀ x₁ x₂, D₁.storage x₁ + D₂.storage x₂ ≤ R → Gfp (guardBoxOp ((coupledPair D₁ D₂).allowedStepRel Allowed) (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R)) (x₁, x₂)) ∧ (∀ x₁ x₂ x₁' x₂' us, D₁.storage x₁ + D₂.storage x₂ ≤ R → Trace ((coupledPair D₁ D₂).toProcess Allowed) (x₁, x₂) us (x₁', x₂') → D₁.storage x₁' + D₂.storage x₂' ≤ R)"
   },
   {
     "audit_id": "P1.3",
     "declaration": "OperationalSpace.Willems.quadratic_small_gain_certifies_kernel",
     "file": "operational-space/OperationalSpace/WillemsDissipative.lean",
-    "line": 558,
+    "line": 560,
     "kind": "theorem",
     "axioms": [
       "Classical.choice",
@@ -37,7 +37,7 @@
     "audit_id": "P1.4",
     "declaration": "OperationalSpace.Willems.small_gain_gt_one_escapes_parametric",
     "file": "operational-space/OperationalSpace/WillemsDissipative.lean",
-    "line": 646,
+    "line": 648,
     "kind": "theorem",
     "axioms": [
       "Classical.choice",
@@ -147,9 +147,9 @@
   },
   {
     "audit_id": "P1.12",
-    "declaration": "GenerativeViability.boundary_sweet_spot_sandwich",
-    "file": "generative-viability/GenerativeViability/Core.lean",
-    "line": 1387,
+    "declaration": "GenerativeViability.Core.boundary_sweet_spot_sandwich",
+    "file": "generative-viability/GenerativeViability/CoreComposition.lean",
+    "line": 475,
     "kind": "theorem",
     "axioms": [],
     "receipt": "generative-viability/generative-viability-verification.json",
@@ -158,7 +158,7 @@
   {
     "audit_id": "P1.13",
     "declaration": "ConstructiveSynthesis.PartialObs.winningBelief_iff_exists_safe_obs_policy",
-    "file": "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean",
+    "file": "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesisTheory.lean",
     "line": 389,
     "kind": "theorem",
     "axioms": [
@@ -172,8 +172,8 @@
   {
     "audit_id": "P1.14",
     "declaration": "ConstructiveSynthesis.PartialObs.probe_resolution_reserve_iff",
-    "file": "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean",
-    "line": 1014,
+    "file": "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesisWitnesses.lean",
+    "line": 201,
     "kind": "theorem",
     "axioms": [
       "Classical.choice",
@@ -187,7 +187,7 @@
     "audit_id": "P1.15",
     "declaration": "Becoming.Kernel.Enriched.total_refutes_crossed_relations",
     "file": "becoming/Becoming/Kernel/Enriched.lean",
-    "line": 327,
+    "line": 385,
     "kind": "theorem",
     "axioms": [],
     "receipt": "becoming/becoming-verification.json",
@@ -197,7 +197,7 @@
     "audit_id": "P1.16",
     "declaration": "Becoming.Kernel.Enriched.monotone_scalar_collapse",
     "file": "becoming/Becoming/Kernel/Enriched.lean",
-    "line": 358,
+    "line": 416,
     "kind": "theorem",
     "axioms": [],
     "receipt": "becoming/becoming-verification.json",
@@ -205,9 +205,9 @@
   },
   {
     "audit_id": "P1.17",
-    "declaration": "Becoming.ScaleIrreducibility.catalytic_hierarchy_exponential_interface_bound",
-    "file": "scale-irreducibility/ScaleIrreducibility/Core.lean",
-    "line": 1311,
+    "declaration": "ScaleIrreducibility.catalytic_hierarchy_exponential_interface_bound",
+    "file": "scale-irreducibility/ScaleIrreducibility/CoreCatalytic.lean",
+    "line": 385,
     "kind": "theorem",
     "axioms": [],
     "receipt": "scale-irreducibility/scale-irreducibility-verification.json",
@@ -215,7 +215,7 @@
   },
   {
     "audit_id": "P1.18",
-    "declaration": "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_iff_fiber_diameter",
+    "declaration": "ScaleIrreducibility.ContinuousMargin.approxSummary_iff_fiber_diameter",
     "file": "scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
     "line": 58,
     "kind": "theorem",
@@ -308,7 +308,7 @@
   {
     "audit_id": "P1.26",
     "declaration": "ConstructiveSynthesis.APS.mem_selfGenSet_iff_ppe",
-    "file": "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+    "file": "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean",
     "line": 704,
     "kind": "theorem",
     "axioms": [
@@ -322,8 +322,8 @@
   {
     "audit_id": "P1.27",
     "declaration": "ConstructiveSynthesis.APS.coop_in_selfGenSet_iff",
-    "file": "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
-    "line": 1262,
+    "file": "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean",
+    "line": 561,
     "kind": "theorem",
     "axioms": [
       "Classical.choice",
@@ -336,8 +336,8 @@
   {
     "audit_id": "P1.28",
     "declaration": "ConstructiveSynthesis.APS.always_defect_in_selfGenSet",
-    "file": "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
-    "line": 982,
+    "file": "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean",
+    "line": 281,
     "kind": "theorem",
     "axioms": [
       "Classical.choice",
@@ -350,8 +350,8 @@
   {
     "audit_id": "P1.29",
     "declaration": "ConstructiveSynthesis.APS.coexistence_preserves_not_entails",
-    "file": "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
-    "line": 1281,
+    "file": "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean",
+    "line": 580,
     "kind": "theorem",
     "axioms": [
       "Classical.choice",
@@ -364,7 +364,7 @@
   {
     "audit_id": "P1.30",
     "declaration": "ConstructiveSynthesis.PartialObs.finite_exec_synthesis",
-    "file": "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean",
+    "file": "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesisTheory.lean",
     "line": 795,
     "kind": "theorem",
     "axioms": [
@@ -377,7 +377,7 @@
   },
   {
     "audit_id": "P1.31",
-    "declaration": "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+    "declaration": "ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
     "file": "scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
     "line": 179,
     "kind": "theorem",
@@ -392,7 +392,7 @@
   {
     "audit_id": "P1.32",
     "declaration": "ConstructiveSynthesis.APS.one_shot_deviation_principle",
-    "file": "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+    "file": "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean",
     "line": 586,
     "kind": "theorem",
     "axioms": [
@@ -407,7 +407,7 @@
     "audit_id": "P2.1",
     "declaration": "Becoming.Kernel.Modal.agree_refutes_closed_cert",
     "file": "becoming/Becoming/Kernel/Modal.lean",
-    "line": 130,
+    "line": 97,
     "kind": "theorem",
     "axioms": [],
     "receipt": "becoming/becoming-verification.json",
@@ -417,7 +417,7 @@
     "audit_id": "P2.2",
     "declaration": "Becoming.Kernel.Modal.widening_refines_separates",
     "file": "becoming/Becoming/Kernel/Modal.lean",
-    "line": 159,
+    "line": 126,
     "kind": "theorem",
     "axioms": [],
     "receipt": "becoming/becoming-verification.json",
@@ -437,7 +437,7 @@
     "audit_id": "P2.4",
     "declaration": "Becoming.Optimum.least_of_room",
     "file": "becoming/Becoming/Optimum.lean",
-    "line": 609,
+    "line": 610,
     "kind": "theorem",
     "axioms": [],
     "receipt": "becoming/becoming-verification.json",
@@ -445,9 +445,9 @@
   },
   {
     "audit_id": "P2.5",
-    "declaration": "Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
-    "file": "scale-irreducibility/ScaleIrreducibility/Core.lean",
-    "line": 1361,
+    "declaration": "ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
+    "file": "scale-irreducibility/ScaleIrreducibility/CoreCatalytic.lean",
+    "line": 435,
     "kind": "theorem",
     "axioms": [],
     "receipt": "scale-irreducibility/scale-irreducibility-verification.json",
@@ -457,7 +457,7 @@
     "audit_id": "P2.6",
     "declaration": "Becoming.CausalGoodhartWitness.micro_boost_guardS_collapses",
     "file": "becoming/Becoming/CausalAbstraction.lean",
-    "line": 1655,
+    "line": 1656,
     "kind": "theorem",
     "axioms": [],
     "receipt": "becoming/becoming-verification.json",
@@ -467,7 +467,7 @@
     "audit_id": "P2.7",
     "declaration": "OperationalSpace.OperationalChannel.baseDist_dpi",
     "file": "operational-space/OperationalSpace/Base.lean",
-    "line": 642,
+    "line": 686,
     "kind": "theorem",
     "axioms": [
       "Classical.choice",
@@ -479,8 +479,8 @@
   },
   {
     "audit_id": "P2.8",
-    "declaration": "OperationalSpace.RelativeEntropyDPI.divergence_kpush_le",
-    "file": "operational-space/OperationalSpace/RelativeEntropyDPI.lean",
+    "declaration": "ProbabilityCore.RelativeEntropyDPI.divergence_kpush_le",
+    "file": "probability-core/ProbabilityCore/RelativeEntropyDPI.lean",
     "line": 252,
     "kind": "theorem",
     "axioms": [
@@ -488,13 +488,13 @@
       "Quot.sound",
       "propext"
     ],
-    "receipt": "operational-space/operational-space-verification.json",
-    "header_signature": "theorem divergence_kpush_le {U W : Type*} [DecidableEq W] (S : Finset U) (T : Finset W) (K : U → W → ℝ) (hK : IsRowStochastic S T K) (π q : U → ℝ) (hπ : IsFullSupportPrior S π) (hq : IsSimplexDist S q) : Becoming.FreeEnergy.divergence T (kpush S K q) (kpush S K π) ≤ Becoming.FreeEnergy.divergence S q π"
+    "receipt": "probability-core/probability-core-verification.json",
+    "header_signature": "theorem divergence_kpush_le {U W : Type*} [DecidableEq W] (S : Finset U) (T : Finset W) (K : U → W → ℝ) (hK : IsRowStochastic S T K) (π q : U → ℝ) (hπ : IsFullSupportPrior S π) (hq : IsSimplexDist S q) : ProbabilityCore.klDiv T (kpush S K q) (kpush S K π) ≤ ProbabilityCore.klDiv S q π"
   },
   {
     "audit_id": "P2.9",
     "declaration": "ConstructiveSynthesis.ReflectiveCapture.readsShare_memoryless_equiv",
-    "file": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+    "file": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean",
     "line": 99,
     "kind": "theorem",
     "axioms": [],
@@ -504,7 +504,7 @@
   {
     "audit_id": "P2.10",
     "declaration": "ConstructiveSynthesis.ReflectiveCapture.StatefulReadsShare",
-    "file": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+    "file": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean",
     "line": 107,
     "kind": "def",
     "axioms": [],
@@ -514,8 +514,8 @@
   {
     "audit_id": "P2.11",
     "declaration": "ConstructiveSynthesis.ReflectiveCapture.stateful_downward_perturbation_not_reabsorbed",
-    "file": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
-    "line": 239,
+    "file": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean",
+    "line": 30,
     "kind": "theorem",
     "axioms": [],
     "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
@@ -524,8 +524,8 @@
   {
     "audit_id": "P2.12",
     "declaration": "ConstructiveSynthesis.ReflectiveCapture.active_self_blinding_rewrite_witness",
-    "file": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
-    "line": 627,
+    "file": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean",
+    "line": 198,
     "kind": "theorem",
     "axioms": [],
     "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
@@ -534,8 +534,8 @@
   {
     "audit_id": "P2.13",
     "declaration": "ConstructiveSynthesis.ReflectiveCapture.reflective_competing_clocks_iff",
-    "file": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
-    "line": 1201,
+    "file": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean",
+    "line": 509,
     "kind": "theorem",
     "axioms": [],
     "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
@@ -544,8 +544,8 @@
   {
     "audit_id": "P2.14",
     "declaration": "ConstructiveSynthesis.WaldChernoff.passive_blindness_vs_active_probe_separation",
-    "file": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
-    "line": 1173,
+    "file": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean",
+    "line": 279,
     "kind": "theorem",
     "axioms": [
       "Classical.choice",
@@ -558,8 +558,8 @@
   {
     "audit_id": "P2.15",
     "declaration": "ConstructiveSynthesis.WaldChernoff.wald_chernoff_lower_bound",
-    "file": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
-    "line": 1022,
+    "file": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean",
+    "line": 128,
     "kind": "theorem",
     "axioms": [
       "Classical.choice",
@@ -572,8 +572,8 @@
   {
     "audit_id": "P2.16",
     "declaration": "ConstructiveSynthesis.WaldChernoff.stochastic_competing_clocks_impossibility",
-    "file": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
-    "line": 1257,
+    "file": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean",
+    "line": 363,
     "kind": "theorem",
     "axioms": [
       "Classical.choice",
@@ -615,7 +615,7 @@
     "audit_id": "P2.19",
     "declaration": "Becoming.SeamLoop.recognition_backedge_witness",
     "file": "becoming/Becoming/SeamLoop.lean",
-    "line": 837,
+    "line": 838,
     "kind": "theorem",
     "axioms": [],
     "receipt": "becoming/becoming-verification.json",
@@ -624,8 +624,8 @@
   {
     "audit_id": "P3.1",
     "declaration": "OpenOntology.open_ontology_tower_exceeds_every_fixed_carrier",
-    "file": "open-ontology/OpenOntology/Core.lean",
-    "line": 968,
+    "file": "open-ontology/OpenOntology/CoreBridges.lean",
+    "line": 320,
     "kind": "theorem",
     "axioms": [],
     "receipt": "open-ontology/open-ontology-verification.json",
@@ -634,8 +634,8 @@
   {
     "audit_id": "P3.2",
     "declaration": "OpenConcern.open_concern_universal_non_sealing",
-    "file": "concern-emergence/OpenConcern/Core.lean",
-    "line": 1012,
+    "file": "concern-emergence/OpenConcern/CoreWitnesses.lean",
+    "line": 83,
     "kind": "theorem",
     "axioms": [],
     "receipt": "concern-emergence/concern-emergence-verification.json",
@@ -644,8 +644,8 @@
   {
     "audit_id": "P3.3",
     "declaration": "OpenConcern.concern_tower_exceeds_every_fixed_circle",
-    "file": "concern-emergence/OpenConcern/Core.lean",
-    "line": 1249,
+    "file": "concern-emergence/OpenConcern/CoreWitnesses.lean",
+    "line": 320,
     "kind": "theorem",
     "axioms": [],
     "receipt": "concern-emergence/concern-emergence-verification.json",
@@ -654,8 +654,8 @@
   {
     "audit_id": "P3.4",
     "declaration": "OpenConcern.scope_ladder_concern_escalation",
-    "file": "concern-emergence/OpenConcern/Core.lean",
-    "line": 1575,
+    "file": "concern-emergence/OpenConcern/CoreWitnesses.lean",
+    "line": 646,
     "kind": "theorem",
     "axioms": [],
     "receipt": "concern-emergence/concern-emergence-verification.json",
@@ -665,7 +665,7 @@
     "audit_id": "P3.5",
     "declaration": "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
     "file": "becoming/Becoming/PremiseRecognition.lean",
-    "line": 1409,
+    "line": 1410,
     "kind": "theorem",
     "axioms": [],
     "receipt": "becoming/becoming-verification.json",
@@ -675,7 +675,7 @@
     "audit_id": "P3.6",
     "declaration": "Becoming.PremiseRecognition.witness_port_promotes_class3_to_class2",
     "file": "becoming/Becoming/PremiseRecognition.lean",
-    "line": 1322,
+    "line": 1323,
     "kind": "theorem",
     "axioms": [],
     "receipt": "becoming/becoming-verification.json",
@@ -685,7 +685,7 @@
     "audit_id": "P3.7",
     "declaration": "Becoming.PremiseRecognition.cone_premise_unrefutable_from_inside",
     "file": "becoming/Becoming/PremiseRecognition.lean",
-    "line": 1144,
+    "line": 1145,
     "kind": "theorem",
     "axioms": [],
     "receipt": "becoming/becoming-verification.json",
@@ -695,7 +695,7 @@
     "audit_id": "P3.8",
     "declaration": "Becoming.Kernel.Modal.ParamIndep.not_entails",
     "file": "becoming/Becoming/Kernel/Modal.lean",
-    "line": 358,
+    "line": 317,
     "kind": "theorem",
     "axioms": [],
     "receipt": "becoming/becoming-verification.json",
@@ -814,8 +814,8 @@
   {
     "audit_id": "P3.20",
     "declaration": "ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff",
-    "file": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
-    "line": 1524,
+    "file": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean",
+    "line": 253,
     "kind": "theorem",
     "axioms": [],
     "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
@@ -824,8 +824,8 @@
   {
     "audit_id": "P3.21",
     "declaration": "ConstructiveSynthesis.ReflectiveCapture.openFuture_not_stronger_than_arbitrary_safety",
-    "file": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
-    "line": 1454,
+    "file": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean",
+    "line": 183,
     "kind": "theorem",
     "axioms": [],
     "receipt": "constructive-synthesis/constructive-synthesis-verification.json",

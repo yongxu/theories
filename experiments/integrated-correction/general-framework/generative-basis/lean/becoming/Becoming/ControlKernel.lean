@@ -1,5 +1,5 @@
 import Becoming.Kernel.Modal
-import Becoming.PredicateIteration
+import Becoming.Kernel.PredicateIteration
 import Becoming.CommonResponse
 import GenerativeCore
 

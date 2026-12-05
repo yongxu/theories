@@ -86,4 +86,4 @@
 {"name": "Becoming.Trace.heldMoves_sameAsStart", "uses": ["Becoming.«类».trans", "Generative.Trace.brecOn"]}
 {"name": "Becoming.Trace.sameAsStart_heldMoves", "uses": ["Becoming.«类».symm", "Becoming.«类».trans", "Generative.Trace.brecOn"]}
 {"name": "Becoming.adaptive_keeps_rule_iff", "uses": []}
-{"name": "Becoming.«及在渐粗列之相续»", "uses": ["Becoming.«及».brecOn", "Becoming.«及之单调»", "Becoming.«粗化»"]}
+{"name": "Becoming.«及在渐粗列之相续»", "uses": ["Becoming.Kernel.FiniteCounting.Reach.brecOn", "Becoming.«及之单调»", "Becoming.«粗化»"]}

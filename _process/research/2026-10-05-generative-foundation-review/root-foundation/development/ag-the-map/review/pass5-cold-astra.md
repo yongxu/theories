@@ -117,7 +117,7 @@ This is consequential for alignment: if disagreement is described only as blindn
 
 **6. The linked opening still supplies the old account, plus the three unresolved overclaims.**
 
-The fronts send readers to [OPENING.md](../../../../../../../theories/becoming/OPENING.md) for why the work exists and for “no should beyond becoming.” It still says:
+The fronts send readers to [OPENING.md](../../../../../../../theories/becoming/topics/OPENING.md) for why the work exists and for “no should beyond becoming.” It still says:
 
 > “That takes one step, which the work states as a condition and does not assert …”
 

@@ -2,6 +2,7 @@ import Becoming.ConditionalWeights
 import Becoming.Narrowing
 import Becoming.Routes
 import Becoming.FinerTraces
+import Becoming.LegacyPrelude
 
 /-!
 # How often the first fitting rule has low agreement

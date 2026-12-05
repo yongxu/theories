@@ -7,31 +7,34 @@ Where each kind of material lives, how retired material is kept, and where a new
 ## Target tree
 
 ```
-README.md            generated: Ren's opening → what is established → start here
-AGENTS.md            working instructions
-RESULTS.md           the single result register
-GOALS.md             generated: scopes, ordered by authorization state
-OPEN-QUESTIONS.md    generated: targets, open items, decisions pending Ren
-DEPENDENCIES.md      generated: compact dependency adjacency and used-by
-RESEARCH.md, MAP.md, GLOSSARY.md   short current pages or stubs; paths and anchors kept
+README.md, README.zh.md   generated 1-screen doors: 2D skeleton → core doors → live status
+AGENTS.md               working instructions
+THEWAY.md               Normative Orientation (生生, SHA-pinned)
+TERMINOLOGY.md          2D skeleton & 18-term bilingual vocabulary standard
+RESULTS.md              the single result register
+GOALS.md                generated: scopes, ordered by authorization state
+OPEN-QUESTIONS.md       generated: targets, open items, decisions pending Ren
+DEPENDENCIES.md         generated: compact dependency adjacency and used-by
+RESEARCH.md, MAP.md, GLOSSARY.md, GLOSSARY.zh.md   short current pages or stubs; paths and anchors kept
 Makefile, .gitignore, .gitattributes, .ignore, .github/
 
-theories/becoming/            the canonical theory, in four layers: one page, overview, eight chapters, the evidence
-  ONE-PAGE.md                 the one page (with ONE-PAGE.zh.md)
-  THE-THEORY-OF-BECOMING.md   the overview, the canonical entry (with .zh.md)
-  OPENING.md                  Ren's text
-  COLLECTIVE-DIRECTION.md, FREE-ENERGY-PRINCIPLE.md, ONE-ARGUMENT.md   pages for one question or field, off the reading path
-  README.md                   generated landing page
+theories/becoming/            <= 4 core entrypoints + topics/ + daoli/ + chapters/ + review/ + results/
+  ONE-PAGE(.zh).md            the one page (2D skeleton + 18-term overview)
+  KERNEL(.zh).md              Formal Theory kernel & Extended Domains overview
+  ALIGNMENT-FOUNDATION(.zh).md   Empirical Contact, Alignment Guard, Boundary Trials & Is–Ought Boundary
+  README.md                   generated directory stub pointing to the 4 doors + topics/ + daoli/
+  topics/                     topical essays, overviews (THE-THEORY-OF-BECOMING, CANONICAL-MAP, OPENING, USES, HUMAN-AUDIT-GUIDE, etc.)
+  daoli/                      bilingual / Classical-Chinese Common Ground specifications (WISDOM-KERNEL, DAOLI-ROSETTA, BREAKAGE-ATLAS, etc.)
   chapters/                   01-ROOT.md … 08-METHOD.md, CLAIMS.md (stub), generated README index
-  review/                     the review packet: cover (README, README.zh), six dossiers, recoding/
-  results/                    records/, data/, atlas/, generated views
+  review/                     the review packet: cover (README, README.zh), dossiers, alignment addendum, recoding/
+  results/                    records/, data/, atlas/, wisdom/ (unified wisdom store), generated views
   history/                    retired chapters (the canonical chapter among them), verification/, lineage/, lean-declarations/
 theories/<branch folders>/    September syntheses, in place, each under a banner; their index, theories/README.md, is generated from the crosswalk
 
 experiments/integrated-correction/general-framework/generative-basis/lean/   the Lean root
   becoming/                   pure core + bridge package, check_becoming.py, receipt
   becoming/becoming-checks/   run receipts; file copies in the content-addressed store
-  deeper/, inquiry-root/, universal-ethics/, …   periphery (paths unchanged)
+  deeper/, inquiry-root/, universal-ethics/, …   Extended Domains (paths unchanged)
   history/                    unreferenced run folders and earlier stage material
 experiments/                  experiments + generated index; history/ for retired studies
 
@@ -58,11 +61,11 @@ tmp/, work/                   scratch; nothing tracked
 
 ## The areas
 
-**Root pages.** README, RESULTS, GOALS, OPEN-QUESTIONS and DEPENDENCIES are generated from records, goals and the config by `make research-render` and are never edited by hand. `RESULTS.md` is the one register; `RESEARCH.md`, `theories/becoming/README.md`, `chapters/CLAIMS.md` and `results/RESULT-REGISTER.md` are stubs pointing to it, and `results/ROADMAP.md` points to GOALS. `AGENTS.md` and the short MAP and GLOSSARY pages are maintained by hand. Superseded root corpus pages (TIMELINE, BOOKS, the originals of MAP and GLOSSARY) go to `_process/history/2026-09-consolidation/`.
+**Root pages.** README, README.zh, RESULTS, GOALS, OPEN-QUESTIONS and DEPENDENCIES are generated from records, goals and the config by `make research-render` and are never edited by hand. `RESULTS.md` is the one register; `RESEARCH.md`, `theories/becoming/README.md`, `chapters/CLAIMS.md` and `results/RESULT-REGISTER.md` are stubs pointing to it, and `results/ROADMAP.md` points to GOALS. `AGENTS.md`, `THEWAY.md`, `TERMINOLOGY.md`, and the short MAP and GLOSSARY pages are maintained by hand. Superseded root corpus pages (TIMELINE, BOOKS, the originals of MAP and GLOSSARY) go to `_process/history/2026-09-consolidation/`.
 
-**`theories/`.** Current arguments. `theories/becoming/` is the canonical theory: Ren's opening, the one page and the overview (each with a Chinese edition), the eight chapters, the pages for one question or field, the review packet, and the result records with their generated views. A retired chapter goes to `theories/becoming/history/`, at the same depth as `chapters/`, so its relative links still resolve. The sixteen September branch folders stay in place as historical syntheses.
+**`theories/`.** Current arguments. `theories/becoming/` keeps at most four top-level core entrypoints (`ONE-PAGE(.zh).md`, `KERNEL(.zh).md`, `ALIGNMENT-FOUNDATION(.zh).md`, alongside `THEWAY.md` at repository root and the generated `theories/becoming/README.md` stub); topical essays and long-form guides (`OPENING`, `THE-THEORY-OF-BECOMING`, `CANONICAL-MAP`, `USES`, `HUMAN-AUDIT-GUIDE`, etc.) live in `theories/becoming/topics/`, Common Ground / bilingual specifications live in `theories/becoming/daoli/`, the eight chapters in `chapters/`, the review packet in `review/`, and the result records with `results/wisdom/` (unified wisdom store) and generated views in `results/`. A retired chapter goes to `theories/becoming/history/`, at the same depth as `chapters/`, so its relative links still resolve. The sixteen September branch folders stay in place as historical syntheses.
 
-**The Lean root.** The Lean package stays at `experiments/integrated-correction/general-framework/generative-basis/lean/` (decision 4). `becoming/` holds the pure core and the bridge; `check_becoming.py` compiles them together with the three foundation modules, which it finds by file stem under the Lean root. The periphery keeps its paths. Retired run folders go to `lean/history/` inside the Lean root, where the checker's receipt discovery still finds them and its archive rule never mistakes them for live modules.
+**The Lean root.** The Lean package stays at `experiments/integrated-correction/general-framework/generative-basis/lean/` (decision 4). `becoming/` holds the Zero-Axiom Core (`Init`-only) and the bridge; `check_becoming.py` compiles them together with the three foundation modules, which it finds by file stem under the Lean root. The **Extended Domains** (Mathlib and non-Mathlib modules outside the core closure) keep their paths under `periphery-manifest.json`. Retired run folders go to `lean/history/` inside the Lean root, where the checker's receipt discovery still finds them and its archive rule never mistakes them for live modules.
 
 **`experiments/`.** Executable research: models, data, checkers and their receipts. Retired 5 October studies go to `experiments/history/`.
 
@@ -78,7 +81,7 @@ tmp/, work/                   scratch; nothing tracked
 
 **`drafts/`, `output/`, `worldbuilding/`.** Dated drafts, exports with their builder named, and the worldbuilding subproject. Each is to have a README index; on 4 November 2026 only `worldbuilding/` has one.
 
-**Active layout contract (Row `SH1`, [RESTRUCTURING-PLAN.md](RESTRUCTURING-PLAN.md)).** Do not add new top-level `.md` files to `theories/becoming/` (route new domain essays to `theories/becoming/topics/` or `papers/`, and new bilingual/Classical-Chinese lexicon specs to `theories/becoming/daoli/`); register every new Lean package in `lakefile.toml`, `lean-architecture.json`, and `periphery-manifest.json` in the same landing (checked by `test_lean_manifest_sync.py`); never commit files under `tmp/` or create `.venv` directories inside `experiments/`.
+**Active layout contract (Row `SH1` & Row `SK1`, [RESTRUCTURING-PLAN.md](RESTRUCTURING-PLAN.md)).** Keep `theories/becoming/` to at most the `4` core entrypoint stems (`ONE-PAGE`, `KERNEL`, `ALIGNMENT-FOUNDATION`, plus `THEWAY.md` at repository root and the generated `theories/becoming/README.md` stub), routing domain/topical essays to `theories/becoming/topics/` or `papers/`, bilingual/Classical-Chinese Common Ground specs to `theories/becoming/daoli/`, and canonical wisdom store data to `theories/becoming/results/wisdom/` (enforced by `gate.py layout`); register every new Lean package in `lakefile.toml`, `lean-architecture.json`, and `periphery-manifest.json` in the same landing (checked by `test_lean_manifest_sync.py`); never commit files under `tmp/` or create `.venv` directories inside `experiments/`.
 
 **Scratch.** `tmp/`, `work/`, `.claude/worktrees/`, `.lake/` and caches are not tracked. Unique scratch work is saved into the right area before delivery.
 

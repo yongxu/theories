@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-12-05T03:45:00+00:00",
   "statement": {
     "zh": "有界的前段确定历程，前段长度恰好。界给定时归纳即演绎；不给定界时，按最小的界的外推从 2N − 1 起每步都对，与任何外推能做到的一样早：界给出沉默，不给出更早的停息。有限的名命名有意义的切分，不用商。",
     "en": "A bounded prefix fixes the course at an exact length. With the bound given, induction is deduction; not given, extrapolation by the least bound is right from 2N − 1 on, as early as any can be: the bound buys silence, not speed. Finite names name the split that makes sense, with no quotient."
@@ -436,7 +436,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Identification.lean",
       "role": "proof",
-      "sha256": "5f8eaa5d7e6255243ab0a72df9a711c0a49da7e361b0b413c906adedc84d31ac",
+      "sha256": "6a0230aa9a82d36f00d2ade955d98d50b0c43f86daee99ac90c272e27277d6d2",
       "declarations": [
         "Becoming.Identification.residue",
         "Becoming.Identification.periodic_whole",
@@ -561,7 +561,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
       "role": "proof",
-      "sha256": "af8f749d0e3bcf9953917e7abe5a1db42be168d364d5aa9ad2343811526787f6",
+      "sha256": "d14ddb5fd69a7494a0c1473c17a2128499e8211d44926a8defe2648aa322e522",
       "declarations": [
         "Becoming.ListTests.not_ne_self",
         "Becoming.le_of_add_le_add_right",
@@ -586,7 +586,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Learning.lean",
       "role": "proof",
-      "sha256": "31837d1865eb799fe2984710cf36cf121f4ff45f88a9040c8c5b238c2f017c10",
+      "sha256": "1bf89793becc271f89c2800bb72a1ce8c5c55737f992a756d97ef55868d13b0d",
       "declarations": [
         "Becoming.Learning.Lasso",
         "Becoming.Learning.lasso_of_held",
@@ -683,7 +683,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Refinement.lean",
       "role": "proof",
-      "sha256": "03a7efe1984755b25fd44efc94e3518f1c4655843737502e55f397f76f29f6e0",
+      "sha256": "a550b735d6a0910fb390d8e2f1889891fd67e7cb47bd60938e2918f332358f92",
       "declarations": [
         "Becoming.DistinctUnder.mono",
         "Becoming.DistinctUnder.unique",
@@ -707,18 +707,18 @@
       ]
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PredicateIteration.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean",
       "role": "proof",
       "declarations": [
         "Becoming.remove_mem"
       ],
-      "sha256": "0a602332f4cdf846b01e755a2c549277c70066856c77ab5a17e1a7d0f6767516"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
-      "declarations": []
+      "sha256": "579cd2818f63ba6ddabae477793e43c63614152a99bc7a0408d19350efde7132"
     }
   ],
   "proof_bindings": [
@@ -793,9 +793,9 @@
       "success_value": "passed"
     },
     {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PredicateIteration.lean",
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "sha256_pointer": "/source_sha256/Becoming.PredicateIteration",
+      "sha256_pointer": "/source_sha256/Becoming.Kernel.PredicateIteration",
       "success_pointer": "/status",
       "success_value": "passed"
     }
@@ -906,6 +906,9 @@
     {
       "en": "22 November 2026, board row FM (one law of what a list holds, and its cases): remove_mem moved with its full name and statement from Refinement.lean to the new module Becoming.PredicateIteration, which Refinement now imports; the record's references follow it (a reference to PredicateIteration.lean added, the name dropped from Refinement.lean's list), and no law changed. Refinement.lean re-pointed after reading the change: one import added, the lemma removed, nothing else. Bound to core run 20261121T212524.793950Z.",
       "zh": "2026年11月22日，工作板条目 FM（一条关于列表所持者的律及其诸例）：remove_mem 连同完整名称与陈述从 Refinement.lean 移到新模块 Becoming.PredicateIteration，Refinement 导入之；此记录的引用从之（加入对 PredicateIteration.lean 的引用，从 Refinement.lean 的列表除去该名），诸律不变。读过改动后重新指向 Refinement.lean：加一行导入，删去该引理，别无改动。绑定于核心运行 20261121T212524.793950Z。"
+    },
+    {
+      "en": "2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: re-pointed 1 moved Lean file(s); added 1 split/target Lean module binding(s), and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts."
     }
   ],
   "text_versions": [

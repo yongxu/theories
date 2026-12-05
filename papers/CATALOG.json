@@ -259,6 +259,38 @@
       "manifest": "papers/multi-observer-local-friendliness/citations.json",
       "verifier": "papers/multi-observer-local-friendliness/verify_citations.py",
       "notes": "Upgrades single-observer operational underdetermination (Paper 11) to physical multi-observer no-go constraints inside one unitary causal flow via Lean 4 package MultiObserverNoGo (4 modules, 105 authored theorems, 30/30 HeadlineContracts, 21/21 tamper controls, std 3 axioms): 1-friend & 2-friend Extended Wigner's Friend Local Friendliness (AOE + LocalAgency strictly weaker than Bell), exact Wigner–decoherence–Englert broadcastability phase bridge (D >= sqrt(2*sqrt(2)-2)), and 4-qubit Frauchiger–Renner Hardy-isometric memory circuit with non-vacuous perspectival witness and Firewalls 1–2."
+    },
+    {
+      "id": "paper17",
+      "series_number": 17,
+      "title": "Four Post-Quantum Obstructions and Conditional Self-Dual Bloch-Ball Uniqueness (D=3): Formal Boundaries Around Why Quantum Mechanics",
+      "language": "en",
+      "row": "CFP5",
+      "status": "on_main",
+      "directory": "papers/causal-flux-and-quantum-uniqueness",
+      "manuscripts": [
+        "papers/causal-flux-and-quantum-uniqueness/paper-en.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/causal-flux-and-quantum-uniqueness/citations.json",
+      "verifier": "papers/causal-flux-and-quantum-uniqueness/verify_citations.py",
+      "notes": "Machine-checked Lean 4 package QuantumUniqueness (6 modules, 227 authored theorems, 114 defs, 7 types, 78+1 HeadlineContracts, 31/31 tamper controls, std 3 axioms + 0-axiom ParamIndep schemas, 0 Gate 2–4 violations, 50/50 strict-lines citations): four post-quantum obstructions (depolarized Information Causality + Allcock/Uffink witness, two-copy Local Orthogonality LO2, Boxworld reversible-gate triviality, Short–Wehner entropic obstruction) and conditional self-dual Bloch-ball uniqueness at D=3, keeping open the almost-quantum static-law frontier via Firewall 1 & 2."
+    },
+    {
+      "id": "paper18",
+      "series_number": 18,
+      "title": "Beyond Copenhagen Ontic Foundations: Machine-Checked Proofs of PBR ψ-Onticity, Peres–Mermin Contextuality, Busch Born-Rule Uniqueness, and Falsifiable Collapse Bounds",
+      "language": "en",
+      "row": "CFP6",
+      "status": "on_main",
+      "directory": "papers/beyond-copenhagen-ontic-foundations",
+      "manuscripts": [
+        "papers/beyond-copenhagen-ontic-foundations/paper-en.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/beyond-copenhagen-ontic-foundations/citations.json",
+      "verifier": "papers/beyond-copenhagen-ontic-foundations/verify_citations.py",
+      "notes": "Machine-checked Lean 4 package QuantumOnticFoundations (5 modules, 145 authored theorems, 62 defs, 9 types, 45/45 HeadlineContracts, 21/21 tamper controls, std 3 axioms + 0-axiom Becoming.Gluing/LinearGluing bridges, 0 Gate 2–4 violations, 45/45 strict-lines citations): arbitrary-angle PBR psi-onticity with Fin 3 single-copy countermodel, state-independent Peres–Mermin magic-square contextuality (6 vs <=4) bridged to LinearGluing, Busch finite-dimensional POVM Born-rule uniqueness with d=2 projective countermodel, and falsifiable two-Kraus pointer-dephasing collapse bounds with Reeb–Wolf entropy production and Firewalls 1–2."
     }
   ]
 }

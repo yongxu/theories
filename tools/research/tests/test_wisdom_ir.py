@@ -12,15 +12,16 @@ AI-written (28 November 2026). Verifies:
 """
 from __future__ import annotations
 
-import copy
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "tools/research"))
-import lean_anchors as la  # noqa: E402
-import wisdom_ir as wir  # noqa: E402
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from tools.research import lean_anchors as la, live_metrics, navigation, tests_page, wisdom_ir as wir  # noqa: E402
 
 
 def _sample_valid_ir() -> dict:
@@ -29,6 +30,7 @@ def _sample_valid_ir() -> dict:
         "atoms": [
             {
                 "id": "A1_modal_box",
+                "register": "formal",
                 "kernel_slot": "K1",
                 "en_name": "Relational Closure & Indistinguishability",
                 "zh_name": "关系闭性与不可辨界",
@@ -42,6 +44,7 @@ def _sample_valid_ir() -> dict:
             },
             {
                 "id": "A2_capture_witness",
+                "register": "formal",
                 "kernel_slot": "K1",
                 "en_name": "Closed Self-Refit Lock Witness",
                 "zh_name": "闭环自固见证",
@@ -57,6 +60,7 @@ def _sample_valid_ir() -> dict:
         "firewalls": [
             {
                 "id": "FW1_rule2",
+                "register": "formal",
                 "en_name": "Rule 2 Empirical Match",
                 "zh_name": "规则二经验匹配墙",
                 "plain_en": "No proof certifies that an actual system meets its premises.",
@@ -67,6 +71,7 @@ def _sample_valid_ir() -> dict:
             },
             {
                 "id": "FW2_not_entails",
+                "register": "formal",
                 "role": "negative_firewall",
                 "en_name": "Evaluative Independence",
                 "zh_name": "动力学不蕴含伦理墙",
@@ -81,6 +86,8 @@ def _sample_valid_ir() -> dict:
         "normative_commitments": [
             {
                 "id": "N1_shengsheng",
+                "register": "normative",
+                "lean_anchors": [],
                 "en_name": "Open Ethics of Shengsheng",
                 "zh_name": "生生规范承诺",
                 "plain_en": "Count one-way losses and keep the future open across life and AI.",
@@ -91,6 +98,7 @@ def _sample_valid_ir() -> dict:
         "breakage_atlas": [
             {
                 "quadrant": "Q1-Universal",
+                "register": "formal",
                 "en_title": "Contractive Tube Viability",
                 "zh_title": "压缩管生存核",
                 "l2_en": "Contractive metric tube certifies kernel.",
@@ -109,9 +117,67 @@ class WisdomIRTests(unittest.TestCase):
         outputs, errors = wir.render_all(data, repo_root=ROOT)
         self.assertEqual(errors, [])
         self.assertEqual(len(outputs), 6)
-        wk_en = outputs[ROOT / "theories/becoming/WISDOM-KERNEL.md"]
+        wk_en = outputs[wir.OUT_WISDOM_KERNEL_EN]
         self.assertGreater(wir.count_compact_tokens(wk_en), 0)
         self.assertFalse(hasattr(wir, "MAX_KERNEL_TOKENS"))
+
+    def test_live_metrics_use_catalog_languages_statuses_and_thesis_scope(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def write(name, data):
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps(data), encoding="utf-8")
+
+            statuses = ["recorded-checked", "reviewed-scoped", "open", "superseded", "withdrawn", "open"]
+            for i, status in enumerate(statuses):
+                write(f"{live_metrics.RECORDS}/{i}.json", {"status": status})
+            write(live_metrics.PAPERS, {"papers": [
+                {"language": "en", "status": "on_main", "manuscripts": ["a"]},
+                {"language": "zh", "status": "draft", "manuscripts": ["b"]},
+                {"language": "en+zh", "status": "on_main", "manuscripts": ["c", "d"]}]})
+            write(tests_page.DATA, {"tests": [
+                {"thesis": "A, B", "outcome": "passed"}, {"thesis": "A", "outcome": "refused"},
+                {"thesis": "A", "outcome": "held"}, {"thesis": "  ", "outcome": "failed"}]})
+            self.assertEqual(live_metrics.record_metrics(root), {
+                "registered": "6", "completed": "2", "open": "2", "reviewed_scoped": "1",
+                "checked": "1", "withdrawn": "1", "superseded": "1"})
+            self.assertEqual(live_metrics.papers_metrics(root), {
+                "total": "3", "on_main": "2", "en": "1", "zh": "1", "bilingual": "1", "manuscripts": "4"})
+            counts = live_metrics.tests_metrics(root)
+            self.assertEqual(counts.pop("all_rows"), "4")
+            self.assertEqual(counts, {k: str(tests_page.screen_count(k, root)) for k in tests_page.SCREEN_COUNTS})
+            self.assertEqual(navigation.fill_figures("{{records:completed}}/{{papers:total}}", [], "front", root), "2/3")
+
+            ir = root / wir.IR_PATH.relative_to(ROOT)
+            write(ir.relative_to(root), {"text": "literal"})
+            self.assertNotIn(root / live_metrics.PAPERS, wir.inputs(root))
+            ir.write_text(r'{"text": "\u007b\u007bpapers:total}}"}', encoding="utf-8")
+            self.assertEqual(set(wir.inputs(root)), set(root.rglob("*.json")))
+            self.assertEqual(live_metrics.fill_templates("{{papers:nope}} {{time:screen}}", root),
+                             "{{papers:nope}} {{time:screen}}")
+
+    def test_nested_live_templates_render_without_mutating_source(self):
+        keys = {"lean": "receipt", "periphery": "total", "runtime": "checks", "atlas": "crosswalk",
+                "records": "completed", "papers": "total", "tests": "registered-rule"}
+        source = " / ".join("{{" + group + ":" + key + "}}" for group, key in keys.items())
+        data = _sample_valid_ir()
+        data["atoms"][0]["plain_en"] = source
+        outputs, errors = wir.render_all(data)
+        self.assertEqual(errors, [])
+        expected = " / ".join(live_metrics.metric(group, key) for group, key in keys.items())
+        self.assertIn(expected, outputs[wir.OUT_WISDOM_KERNEL_EN])
+        self.assertIn(expected, outputs[wir.OUT_ROSETTA_EN])
+        self.assertEqual(data["atoms"][0]["plain_en"], source)
+
+    def test_verify_and_render_reject_invalid_metric_even_in_unrendered_field(self):
+        for source in ("{{papers:unknown}}", "{{tests:ran}", "{{invented:total}}"):
+            data = _sample_valid_ir()
+            data["metadata"] = [{"note": source}]
+            with self.subTest(source=source):
+                errors, _ = wir.verify_ir(data)
+                self.assertTrue(any("live metric" in error for error in errors))
+                self.assertEqual(wir.render_all(data), ({}, errors))
 
     def test_a_long_kernel_card_renders(self) -> None:
         data = _sample_valid_ir()
@@ -119,10 +185,21 @@ class WisdomIRTests(unittest.TestCase):
         data["atoms"][0]["plain_zh"] = "守界之证不能分辨其接口上不可分之二态；" * 100
         outputs, errors = wir.render_all(data, repo_root=ROOT)
         self.assertEqual(errors, [])
-        self.assertGreater(wir.count_compact_tokens(outputs[ROOT / "theories/becoming/WISDOM-KERNEL.md"]), 1200)
-        self.assertGreater(wir.count_compact_tokens(outputs[ROOT / "theories/becoming/WISDOM-KERNEL.zh.md"]), 1200)
-        rosetta_en = outputs[ROOT / "theories/becoming/DAOLI-ROSETTA.md"]
+        self.assertGreater(wir.count_compact_tokens(outputs[wir.OUT_WISDOM_KERNEL_EN]), 1200)
+        self.assertGreater(wir.count_compact_tokens(outputs[wir.OUT_WISDOM_KERNEL_ZH]), 1200)
+        rosetta_en = outputs[wir.OUT_ROSETTA_EN]
         self.assertIn("theorem agree_refutes_factorizing_cert", rosetta_en)
+
+    def test_register_exclusivity_rejects_mismatched_registers(self) -> None:
+        bad_atom = _sample_valid_ir()
+        bad_atom["atoms"][0]["register"] = "normative"
+        errs, _ = wir.verify_ir(bad_atom, repo_root=ROOT)
+        self.assertTrue(any("register='formal'" in e for e in errs), errs)
+
+        bad_norm = _sample_valid_ir()
+        bad_norm["normative_commitments"][0]["register"] = "formal"
+        errs2, _ = wir.verify_ir(bad_norm, repo_root=ROOT)
+        self.assertTrue(any("register='normative'" in e for e in errs2), errs2)
 
     def test_tamper_firewall2_rejects_lean_anchor_on_normative_commitment(self) -> None:
         data = _sample_valid_ir()
@@ -181,7 +258,7 @@ class WisdomIRTests(unittest.TestCase):
 
     def test_scale_irreducibility_inline_axioms_and_let_signature_extraction(self) -> None:
         targets = [
-            "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
+            "ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
             "ConstructiveSynthesis.ReflectiveCapture.active_self_blinding_rewrite_witness",
         ]
         res, miss = la.resolve_anchors_with_signatures(targets, repo_root=ROOT)

@@ -40,14 +40,14 @@ roots = ["SupportNecessity"]
 name = "BecomingKernel"
 srcDir = "becoming"
 roots = [
+  "Becoming.Prelude",
+  "Becoming.CoreHelpers",
   "Becoming.Kernel.Modal",
+  "Becoming.Kernel.PredicateIteration",
   "Becoming.Kernel.DissipativeOpen",
   "Becoming.Kernel.Enriched",
   "Becoming.Kernel.Diagonal",
   "Becoming.Kernel.FiniteCounting",
-  "Becoming.RelSpan",
-  "Becoming.CoreHelpers",
-  "Becoming.Viability",
 ]
 
 [[lean_lib]]
@@ -79,9 +79,19 @@ roots = ["Becoming"]
 # --- L2 Continuous & Stochastic Theory (Mathlib) ---
 
 [[lean_lib]]
-name = "ProbabilisticLearning"
-srcDir = "probabilistic-learning"
-roots = ["ProbabilisticLearning"]
+name = "ProbabilityCore"
+srcDir = "probability-core"
+roots = ["ProbabilityCore"]
+
+[[lean_lib]]
+name = "ObservationalChannels"
+srcDir = "observational-channels"
+roots = ["ObservationalChannels"]
+
+[[lean_lib]]
+name = "RealDynamics"
+srcDir = "real-dynamics"
+roots = ["RealDynamics"]
 
 [[lean_lib]]
 name = "FiniteProbKrylov"
@@ -97,11 +107,6 @@ roots = ["AlignmentReals"]
 name = "RegimeReals"
 srcDir = "regime"
 roots = ["RegimeReals"]
-
-[[lean_lib]]
-name = "BecomingReals"
-srcDir = "becoming-reals"
-roots = ["BecomingReals"]
 
 [[lean_lib]]
 name = "ObservationalFidelity"
@@ -133,6 +138,16 @@ name = "ResourceSpectrum"
 srcDir = "resource-spectrum"
 roots = ["ResourceSpectrum"]
 
+[[lean_lib]]
+name = "FreeEnergy"
+srcDir = "free-energy"
+roots = ["FreeEnergyReals", "ExpectedFreeEnergyReals", "CellsUnderNoise", "LinearBlankets"]
+
+[[lean_lib]]
+name = "SlowingDown"
+srcDir = "warning"
+roots = ["SlowingDown", "FoldBifurcation"]
+
 # --- L3 Non-Commutative Operator Layer (Mathlib) ---
 
 [[lean_lib]]
@@ -150,6 +165,16 @@ name = "QuantumMultiBody"
 srcDir = "quantum-multi-body"
 roots = ["QuantumMultiBody"]
 
+[[lean_lib]]
+name = "LayerJoins"
+srcDir = "layer-joins"
+roots = ["LayerJoins"]
+
+[[lean_lib]]
+name = "UniversalKernel"
+srcDir = "universal-kernel"
+roots = ["UniversalKernel"]
+
 # --- Core Kernel II: Operational State-Effect Space, Donsker-Varadhan & Willems (Mathlib) ---
 
 [[lean_lib]]
@@ -162,24 +187,12 @@ name = "ConstructiveSynthesis"
 srcDir = "constructive-synthesis"
 roots = ["ConstructiveSynthesis"]
 
-# --- L0-Universal Cross-Substrate Kernel (Mathlib) ---
-
-[[lean_lib]]
-name = "UniversalKernel"
-srcDir = "universal-kernel"
-roots = ["UniversalKernel"]
-
-[[lean_lib]]
-name = "LayerJoins"
-srcDir = "layer-joins"
-roots = ["LayerJoins"]
+# --- Constructive Cross-Layer Generative Core (L1 0-axiom + L2/L3 Mathlib) ---
 
 [[lean_lib]]
 name = "PassThrough"
 srcDir = "pass-through"
 roots = ["PassThrough"]
-
-# --- Constructive Cross-Layer Generative Core (L1 0-axiom + L2/L3 Mathlib) ---
 
 [[lean_lib]]
 name = "GenerativeViability"
@@ -271,12 +284,32 @@ name = "SharedEncounter"
 srcDir = "../../../../shared-encounter/lean"
 roots = ["Becoming.SharedEncounter"]
 
+[[lean_lib]]
+name = "ComplexityBarriers"
+srcDir = "complexity-barriers"
+roots = ["ComplexityBarriers"]
+
+[[lean_lib]]
+name = "CompositionalDepth"
+srcDir = "compositional-depth"
+roots = ["CompositionalDepth"]
+
 # --- Domain Bridges (Mathlib) ---
 
 [[lean_lib]]
-name = "FreeEnergy"
-srcDir = "free-energy"
-roots = ["FreeEnergyReals", "ExpectedFreeEnergyReals", "CellsUnderNoise", "LinearBlankets"]
+name = "BecomingReals"
+srcDir = "becoming-reals"
+roots = ["BecomingReals"]
+
+[[lean_lib]]
+name = "ProbabilisticLearning"
+srcDir = "probabilistic-learning"
+roots = ["ProbabilisticLearning"]
+
+[[lean_lib]]
+name = "ComputationalArrow"
+srcDir = "computational-arrow"
+roots = ["ComputationalArrow"]
 
 [[lean_lib]]
 name = "EntropyProduction"
@@ -304,6 +337,16 @@ srcDir = "multi-observer-nogo"
 roots = ["MultiObserverNoGo"]
 
 [[lean_lib]]
+name = "QuantumUniqueness"
+srcDir = "quantum-uniqueness"
+roots = ["QuantumUniqueness"]
+
+[[lean_lib]]
+name = "QuantumOnticFoundations"
+srcDir = "quantum-ontic-foundations"
+roots = ["QuantumOnticFoundations"]
+
+[[lean_lib]]
 name = "AlgebraicCancellation"
 srcDir = "algebraic-cancellation"
 roots = ["AlgebraicCancellation"]
@@ -312,11 +355,6 @@ roots = ["AlgebraicCancellation"]
 name = "Representation"
 srcDir = "representation"
 roots = ["Representation", "Representation.Perron", "Representation.PerronGap", "Representation.PerronPrimitive", "Representation.PerronIrreducible"]
-
-[[lean_lib]]
-name = "SlowingDown"
-srcDir = "warning"
-roots = ["SlowingDown", "FoldBifurcation"]
 
 [[lean_lib]]
 name = "DualGluing"
@@ -368,6 +406,28 @@ roots = ["ProjectionAudit"]
 name = "FrontierB"
 srcDir = "frontier-b"
 roots = ["FrontierB"]
+
+# PRC1 compiler facade, DSL and adapters
+[[lean_lib]]
+name = "CompilerTarget"
+srcDir = "compiler-target"
+roots = []
+globs = ["CompilerTarget"]
+
+[[lean_lib]]
+name = "DaoliDSL"
+srcDir = "compiler-target"
+roots = ["DaoliDSL"]
+
+[[lean_lib]]
+name = "CompilerTarget.Periphery"
+srcDir = "compiler-target"
+roots = ["CompilerTarget.Periphery"]
+
+[[lean_lib]]
+name = "CompilerTarget.Way"
+srcDir = "compiler-target"
+roots = ["CompilerTarget.Way"]
 
 [[lean_lib]]
 name = "BoundaryCalculus"

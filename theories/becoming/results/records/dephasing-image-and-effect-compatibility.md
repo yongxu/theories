@@ -65,21 +65,26 @@ Our reading is that a classical description can depend on which preparations and
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [Dephasing.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean) | `LayerJoins.pinch_apply`, `LayerJoins.pinch_state`, `LayerJoins.pinch_range`, `LayerJoins.riesz_pullback`, `LayerJoins.pinch_pullback_matrix`, `LayerJoins.pinched_effects_joint`, `LayerJoins.pinch_traceDist`, `LayerJoins.partial_same_diag_distance`, `LayerJoins.partialPinch_pullback_matrix`, `LayerJoins.partialPinch_zx_joint_iff`, `LayerJoins.recording_reduces_to_pinch` |
+| proof | [Dephasing.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean) | — |
 | integration | [check_dephasing.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_dephasing.py) | — |
 | receipt | [dephasing-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dephasing-verification.json) | — |
-| proof | [PauliCompatibility.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean) | `LayerJoins.unsharp_xz_joint_iff` |
+| proof | [PauliCompatibility.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean) | — |
 | integration | [check_pauli_compatibility.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_pauli_compatibility.py) | — |
 | receipt | [pauli-compatibility-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json) | — |
-| proof | [SharpCompatibility.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean) | `LayerJoins.commuting_effects_joint` |
+| proof | [SharpCompatibility.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean) | — |
 | integration | [check_sharp_compatibility.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sharp_compatibility.py) | — |
 | receipt | [sharp-compatibility-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json) | — |
-| proof | [ClassicalFamilies.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean) | `LayerJoins.diagonal_effects_joint`, `LayerJoins.unsharp_joint_without_commuting` |
+| proof | [ClassicalFamilies.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean) | — |
 | integration | [check_classical_families.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_classical_families.py) | — |
 | receipt | [classical-families-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json) | — |
 | provenance | [BRIEF-BUILD.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/classical-from-quantum-2026-12-01/BRIEF-BUILD.md) | — |
 | review | [BRIEF-INSTALL.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/classical-from-quantum-2026-12-01/BRIEF-INSTALL.md) | — |
 | review | [REPORT.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/classical-from-quantum-2026-12-01/REPORT.md) | — |
+| proof | [ClassicalFamilies.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean) | `LayerJoins.diagonal_effects_joint`, `LayerJoins.unsharp_joint_without_commuting` |
+| proof | [Dephasing.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/Dephasing.lean) | `LayerJoins.pinch_apply`, `LayerJoins.pinch_state`, `LayerJoins.pinch_range`, `LayerJoins.riesz_pullback`, `LayerJoins.pinch_pullback_matrix`, `LayerJoins.pinched_effects_joint`, `LayerJoins.pinch_traceDist`, `LayerJoins.partial_same_diag_distance`, `LayerJoins.partialPinch_pullback_matrix`, `LayerJoins.partialPinch_zx_joint_iff`, `LayerJoins.recording_reduces_to_pinch` |
+| proof | [PauliCompatibility.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean) | `LayerJoins.unsharp_xz_joint_iff` |
+| proof | [SharpCompatibility.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean) | `LayerJoins.commuting_effects_joint` |
+| receipt | [quantum-operator-layer-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json) | — |
 
 Aliases: `LayerJoins.pinch_range`, `LayerJoins.pinched_effects_joint`, `LayerJoins.partial_same_diag_distance`, `LayerJoins.unsharp_xz_joint_iff`, `LayerJoins.partialPinch_zx_joint_iff`, `LayerJoins.commuting_effects_joint`, `LayerJoins.recording_reduces_to_pinch`
 
@@ -87,7 +92,8 @@ Aliases: `LayerJoins.pinch_range`, `LayerJoins.pinched_effects_joint`, `LayerJoi
 ### History
 
 - 1 December 2026. Row CQ followed Ren’s question about classical systems inside the quantum description. The independent read confirmed the all-tables necessity argument and the two recording and sharpness joins.
+- 2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: added 4 split/target Lean module binding(s), and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts.
 
 </details>
 
-Documentary review UTC: `2026-11-30T21:32:51+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-12-05T03:45:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

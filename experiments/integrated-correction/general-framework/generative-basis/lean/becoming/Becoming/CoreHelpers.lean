@@ -66,23 +66,23 @@ theorem natMax_add_max_le (a b c d : Nat) :
   natMax_add_le a b c d
 
 /-- Folded maximum of a `Nat`-valued function over a list. -/
-def foldNatMax {α : Type} (agents : List α) (f : α → Nat) : Nat :=
-  agents.foldr (fun i acc => natMax (f i) acc) 0
+def foldNatMax {α : Type} (xs : List α) (f : α → Nat) : Nat :=
+  xs.foldr (fun i acc => natMax (f i) acc) 0
 
 theorem le_foldNatMax_of_mem {α : Type} {f : α → Nat} :
-    ∀ {agents : List α} {i : α}, i ∈ agents → f i ≤ foldNatMax agents f
+    ∀ {xs : List α} {i : α}, i ∈ xs → f i ≤ foldNatMax xs f
   | [], _, mem => absurd mem ListTests.not_mem_nil
   | _ :: _, _, .head _ => le_natMax_left _ _
   | _ :: _, _, .tail _ mem => Nat.le_trans (le_foldNatMax_of_mem mem) (le_natMax_right _ _)
 
 theorem foldNatMax_le_of_all {α : Type} {f : α → Nat} {M : Nat} :
-    ∀ {agents : List α}, (∀ i, i ∈ agents → f i ≤ M) → foldNatMax agents f ≤ M
+    ∀ {xs : List α}, (∀ i, i ∈ xs → f i ≤ M) → foldNatMax xs f ≤ M
   | [], _ => Nat.zero_le M
   | _ :: _, all => natMax_le (all _ (.head _))
       (foldNatMax_le_of_all fun i mem => all i (.tail _ mem))
 
 theorem foldNatMax_eq_zero {α : Type} {f : α → Nat} :
-    ∀ {agents : List α}, (∀ i, i ∈ agents → f i = 0) → foldNatMax agents f = 0
+    ∀ {xs : List α}, (∀ i, i ∈ xs → f i = 0) → foldNatMax xs f = 0
   | [], _ => rfl
   | _ :: _, zero =>
     Nat.le_antisymm
@@ -91,7 +91,7 @@ theorem foldNatMax_eq_zero {α : Type} {f : α → Nat} :
       (Nat.zero_le _)
 
 theorem foldNatMax_succ_le {α : Type} {f : α → Nat} {M : Nat} (pos : 0 < M) :
-    ∀ {agents : List α}, (∀ i, i ∈ agents → f i + 1 ≤ M) → foldNatMax agents f + 1 ≤ M
+    ∀ {xs : List α}, (∀ i, i ∈ xs → f i + 1 ≤ M) → foldNatMax xs f + 1 ≤ M
   | [], _ => pos
   | a :: rest, all =>
     have ih := foldNatMax_succ_le pos fun i mem => all i (.tail _ mem)

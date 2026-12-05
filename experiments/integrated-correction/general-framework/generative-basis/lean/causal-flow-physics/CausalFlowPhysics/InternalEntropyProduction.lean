@@ -1,10 +1,10 @@
-import OperationalSpace.PureMarginalFactorization
+import QuantumOperatorLayer.PureMarginalFactorization
 import UmegakiDPI.Core
 import UmegakiDPI.Corollaries
 import QuantumMultiBody.OperationalBridge
 import QuantumOperatorLayer.BellBlindness
 import OperationalSpace.DPIAsDissipation
-import OperationalSpace.Models.QuantumL3
+import QuantumOperatorLayer.QuantumL3
 
 /-!
 # Bridge 1: Reversible Global Unfolding → Emergent Local Entropy Production & Past-Hypothesis Wall
@@ -246,27 +246,13 @@ theorem partialTraceRight_applyDensity {s e : Type*}
 theorem partialTraceLeft_apply_eq_partialTraceA {s e : Type*}
     [Fintype s] [DecidableEq s] [Fintype e] [DecidableEq e]
     (M : Matrix (s × e) (s × e) ℂ) :
-    (partialTraceLeft (κ := s) (n := e)).apply M = partialTraceA M := by
-  ext j₁ j₂
-  simp only [KrausChannel.apply, partialTraceLeft, partialTraceA, Matrix.sum_apply,
-    Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.of_apply]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Finset.sum_eq_single (i, j₂)]
-  · rw [Finset.sum_eq_single (i, j₁)]
-    · simp
-    · intro p _ hp
-      have hp' : ¬ (p.1 = i ∧ p.2 = j₁) := fun h => hp (Prod.ext h.1 h.2)
-      simp [hp']
-    · intro hp; exact absurd (Finset.mem_univ _) hp
-  · intro q _ hq
-    have hq' : ¬ (q.1 = i ∧ q.2 = j₂) := fun h => hq (Prod.ext h.1 h.2)
-    simp [hq']
-  · intro hq; exact absurd (Finset.mem_univ _) hq
+    (UmegakiDPI.partialTraceLeft (κ := s) (n := e)).apply M = partialTraceA M := by
+  exact QuantumOperatorLayer.partialTraceLeftChannel_apply M
 
 theorem partialTraceLeft_applyDensity {s e : Type*}
     [Fintype s] [DecidableEq s] [Fintype e] [DecidableEq e]
     (ρ : DensityState (s × e)) :
-    (partialTraceLeft (κ := s) (n := e)).applyDensity ρ = partialTraceA_density ρ := by
+    (UmegakiDPI.partialTraceLeft (κ := s) (n := e)).applyDensity ρ = partialTraceA_density ρ := by
   apply DensityState.ext
   exact partialTraceLeft_apply_eq_partialTraceA ρ.mat
 
@@ -1152,14 +1138,14 @@ theorem stinespring_induces_willems_viability {s e κ : Type*}
     (U : κ → Matrix (s × e) (s × e) ℂ) (hU : ∀ k, (U k)ᴴ * (U k) = 1)
     (ω : κ → DensityState e) (ε : ℝ) (ρ σ : DensityState s)
     (hclose : traceDist ρ σ ≤ ε) :
-    let Φ : κ → OperationalChannel (quantumBaseNormSpace s) (quantumBaseNormSpace s) :=
-      fun k => krausOperationalChannel (stinespringLocalChannel (U k) (hU k) (ω k))
+    let Φ : κ → PositiveUnitMap (quantumBaseNormSpace s) (quantumBaseNormSpace s) :=
+      fun k => krausPositiveUnitMap (stinespringLocalChannel (U k) (hU k) (ω k))
     Becoming.Viability.Kernel ((statePairSystem Φ).toProcess allInputs)
       (fun q => (quantumBaseNormSpace s).baseDist q.1.val q.2.val ≤ ε)
       (densityToState ρ, densityToState σ) := by
   dsimp only
-  let Φ : κ → OperationalChannel (quantumBaseNormSpace s) (quantumBaseNormSpace s) :=
-    fun k => krausOperationalChannel (stinespringLocalChannel (U k) (hU k) (ω k))
+  let Φ : κ → PositiveUnitMap (quantumBaseNormSpace s) (quantumBaseNormSpace s) :=
+    fun k => krausPositiveUnitMap (stinespringLocalChannel (U k) (hU k) (ω k))
   have hp : (quantumBaseNormSpace s).baseDist (densityToState ρ).val (densityToState σ).val ≤ ε := by
     rw [quantum_baseDist_eq_traceDist]
     exact hclose

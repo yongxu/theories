@@ -76,7 +76,7 @@ NEW:
 refit to the clicks its top results draw, its success measured by those same clicks,
 ```
 
-### theories/becoming/USES.md
+### theories/becoming/topics/USES.md
 
 **1.** (1 place)
 
@@ -92,7 +92,7 @@ NEW:
 Of any selection, whether a reward, a judge, a market or a vote, you can ask four things: what can make a difference to it; what makes none; whether there is room (is every allowed outcome that leaves more of what makes none beaten, on what makes a difference, by another?); and, where its rule is set again at each update from the share it already favours, whether it can lock. Of a judge, a fifth: whose judgment can change with the loss, and when.
 ```
 
-### theories/becoming/USES-EXAMPLES.md
+### theories/becoming/topics/USES-EXAMPLES.md
 
 **1.** (1 place)
 
@@ -444,7 +444,7 @@ NEW:
 按它排在前面的结果引来的点击重新拟合
 ```
 
-### theories/becoming/USES.zh.md
+### theories/becoming/topics/USES.zh.md
 
 **1.** (1 place)
 
@@ -460,7 +460,7 @@ NEW:
 你都可以问四件事：什么能对它造成差别；什么对它不造成差别；有没有余地（每一个把不造成差别者留得更多的容许结果，是否都在造成差别者上被另一个容许结果胜过？）；以及，在它的规则每次更新都由它已偏向的份额重新定出之处，它能不能锁定。对评判者，还有第五件：谁的判断能随损失而变，何时变。
 ```
 
-### theories/becoming/USES-EXAMPLES.zh.md
+### theories/becoming/topics/USES-EXAMPLES.zh.md
 
 **1.** (1 place)
 

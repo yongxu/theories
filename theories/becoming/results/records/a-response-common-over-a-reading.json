@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F02",
-  "reviewed_at_utc": "2026-11-30T06:37:45+00:00",
+  "reviewed_at_utc": "2026-12-05T03:45:00+00:00",
   "statement": {
     "en": "The occurrences whose closure under a relation stays in a region form its largest closed part, the invariance kernel at a process's steps. A response common over a reading within a requirement exists exactly where the acts' kernels cover the situations: judgment is viability indexed by acts.",
     "zh": "依一关系之闭包留在一区域之内的诸事，构成该区域对该关系封闭的最大部分，在一过程之步即不变核。读之共应在要求之内存在，当且仅当诸行之不变核遍盖诸情境：判断即以行为索引的生存性。"
@@ -252,7 +252,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CommonResponse.lean",
       "role": "proof",
-      "sha256": "feb9900107acd8b10740999fc6a980503fac04999294a4ce587cdc692a5409d9",
+      "sha256": "a8198b7a5d0a00b9d8889abdf613de26c6c60a9aa07bb193e1f81ae4ab4dc29b",
       "declarations": [
         "Becoming.«共应»",
         "Becoming.«自反则承在内»",
@@ -275,30 +275,13 @@
         "Becoming.«应际同行当且仅当同读同应»",
         "Becoming.«遍定应共应当且仅当同读同应»",
         "Becoming.«遍定应共应当且仅当像定后»",
-        "Becoming.«映应共应当且仅当同读同应»",
-        "Becoming.«共应之例».NotReflexive.trans",
-        "Becoming.«共应之例».NotReflexive.held_each",
-        "Becoming.«共应之例».NotReflexive.none",
-        "Becoming.«共应之例».NotTransitive.refl",
-        "Becoming.«共应之例».NotTransitive.symm",
-        "Becoming.«共应之例».NotTransitive.held_each",
-        "Becoming.«共应之例».NotTransitive.none",
-        "Becoming.«共应之例».EachNotCommon.each",
-        "Becoming.«共应之例».EachNotCommon.none",
-        "Becoming.«共应之例».PairsNotCommon.pairs",
-        "Becoming.«共应之例».PairsNotCommon.none",
-        "Becoming.«共应之例».NotCovering.fixed",
-        "Becoming.«共应之例».NotCovering.none",
-        "Becoming.«共应之例».NotOne.common",
-        "Becoming.«共应之例».NotOne.differ",
-        "Becoming.«共应之例».OneCarrier.fixed",
-        "Becoming.«共应之例».OneCarrier.none"
+        "Becoming.«映应共应当且仅当同读同应»"
       ]
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean",
       "role": "proof",
-      "sha256": "1811fb7d6930627c57a1b4bd5d6c3fc0f03d820e2f7ef1f7f73afdc3d4b6a411",
+      "sha256": "25b4153efb4fff45c3ad40e6fdf018c14c0da1843f4962c23e012502e307c8bf",
       "declarations": [
         "Becoming.Viability.kernel_iff_held",
         "Becoming.Viability.Certificate.kernel",
@@ -318,7 +301,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean",
       "role": "proof",
-      "sha256": "89b3d573802e4d0f4f653603977ec90b38981060555519cb9f3658fe03ad55ea",
+      "sha256": "24ed5a6a53b2c45300944e36019a6799c9572d1c862793bdde6358433e45b7a8",
       "declarations": [
         "Becoming.GuardHorizon.ungiven_reading_not_uniform",
         "Becoming.GuardHorizon.statewise_not_uniform"
@@ -353,8 +336,32 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CommonResponseWitnesses.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.«共应之例».NotReflexive.trans",
+        "Becoming.«共应之例».NotReflexive.held_each",
+        "Becoming.«共应之例».NotReflexive.none",
+        "Becoming.«共应之例».NotTransitive.refl",
+        "Becoming.«共应之例».NotTransitive.symm",
+        "Becoming.«共应之例».NotTransitive.held_each",
+        "Becoming.«共应之例».NotTransitive.none",
+        "Becoming.«共应之例».EachNotCommon.each",
+        "Becoming.«共应之例».EachNotCommon.none",
+        "Becoming.«共应之例».PairsNotCommon.pairs",
+        "Becoming.«共应之例».PairsNotCommon.none",
+        "Becoming.«共应之例».NotCovering.fixed",
+        "Becoming.«共应之例».NotCovering.none",
+        "Becoming.«共应之例».NotOne.common",
+        "Becoming.«共应之例».NotOne.differ",
+        "Becoming.«共应之例».OneCarrier.fixed",
+        "Becoming.«共应之例».OneCarrier.none"
+      ],
+      "sha256": "b882f3ca271588a1152a7fb87bfac814c3f413fa0766aac2cf29315cdd6f2e6a"
     }
   ],
   "proof_bindings": [
@@ -392,6 +399,13 @@
       "sha256_pointer": "/source_sha256/Becoming.RuleAndWeighing",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CommonResponseWitnesses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.CommonResponseWitnesses",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
@@ -412,6 +426,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30B, row DT's install step 2): installed from drafts/records; status recorded-checked; proofs bound to core receipt 20261130T063548.155827Z. AI-written."
+    },
+    {
+      "en": "2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: added 1 split/target Lean module binding(s), and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts."
     }
   ]
 }
