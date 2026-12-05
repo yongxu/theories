@@ -11,7 +11,7 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 
 ## Becoming active periphery
 
-This group's 468 modules are listed on 5 parts of about equal size, the largest 795,824 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 471 modules are listed on 5 parts of about equal size, the largest 795,824 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
@@ -19,7 +19,7 @@ This group's 468 modules are listed on 5 parts of about equal size, the largest 
 | [Part 2 of 5](../lean-declarations/becoming-periphery-part-2.md) | 67, from GfpBridge.lean to TaggedSoundness.lean | 2,061 |
 | [Part 3 of 5](../lean-declarations/becoming-periphery-part-3.md) | 114, from TaintLattice.lean to DynamicsTheory.lean | 2,007 |
 | [Part 4 of 5](../lean-declarations/becoming-periphery-part-4.md) | 122, from DynamicsWitnesses.lean to PauliCompatibility.lean | 1,998 |
-| [Part 5 of 5](../lean-declarations/becoming-periphery-part-5.md) | 91, from PetzRecovery.lean to SlowingDown.lean | 2,091 |
+| [Part 5 of 5](../lean-declarations/becoming-periphery-part-5.md) | 94, from PetzRecovery.lean to SlowingDown.lean | 2,172 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -444,11 +444,14 @@ This group's 468 modules are listed on 5 parts of about equal size, the largest 
 | <a id="module-cdf0774bf957"></a>[CoreWitnesses.lean](../lean-declarations/becoming-periphery-part-5.md#module-cdf0774bf957) | part 5 | 3 |
 | <a id="module-59d74de9e19a"></a>[LearnedInterface.lean](../lean-declarations/becoming-periphery-part-5.md#module-59d74de9e19a) | part 5 | 5 |
 | <a id="module-445ccc1179aa"></a>[OperatorBoundary.lean](../lean-declarations/becoming-periphery-part-5.md#module-445ccc1179aa) | part 5 | 11 |
-| <a id="module-4e5fbae32360"></a>[ScaleRenormalization.lean](../lean-declarations/becoming-periphery-part-5.md#module-4e5fbae32360) | part 5 | 5 |
+| <a id="module-4e5fbae32360"></a>[ScaleRenormalization.lean](../lean-declarations/becoming-periphery-part-5.md#module-4e5fbae32360) | part 5 | 7 |
 | <a id="module-3283198aac92"></a>[AxisIndependence.lean](../lean-declarations/becoming-periphery-part-5.md#module-3283198aac92) | part 5 | 9 |
 | <a id="module-dad229297938"></a>[AxisRotationAndDuality.lean](../lean-declarations/becoming-periphery-part-5.md#module-dad229297938) | part 5 | 11 |
+| <a id="module-9d79aac80aef"></a>[BilateralTower.lean](../lean-declarations/becoming-periphery-part-5.md#module-9d79aac80aef) | part 5 | 39 |
+| <a id="module-893f9957853a"></a>[ContinuousTimeScaling.lean](../lean-declarations/becoming-periphery-part-5.md#module-893f9957853a) | part 5 | 16 |
 | <a id="module-78c80cd66b3c"></a>[PhaseTransitionAndRG.lean](../lean-declarations/becoming-periphery-part-5.md#module-78c80cd66b3c) | part 5 | 8 |
 | <a id="module-672f2606e636"></a>[RenormalizationCore.lean](../lean-declarations/becoming-periphery-part-5.md#module-672f2606e636) | part 5 | 17 |
+| <a id="module-c91554279b00"></a>[StrideDivisibilityBoundary.lean](../lean-declarations/becoming-periphery-part-5.md#module-c91554279b00) | part 5 | 24 |
 | <a id="module-86b1d5aab4a9"></a>[WaveParticleDecoherenceRG.lean](../lean-declarations/becoming-periphery-part-5.md#module-86b1d5aab4a9) | part 5 | 12 |
 | <a id="module-101c9fdffc10"></a>[ScopeOrderFormation.lean](../lean-declarations/becoming-periphery-part-5.md#module-101c9fdffc10) | part 5 | 0 |
 | <a id="module-085d74a279bc"></a>[CrossTrackPullback.lean](../lean-declarations/becoming-periphery-part-5.md#module-085d74a279bc) | part 5 | 6 |
