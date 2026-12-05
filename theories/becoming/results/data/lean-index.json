@@ -30,8 +30,8 @@
       "imported-archive": 23,
       "working-source": 1718
     },
-    "working_named_theorem_lemma_occurrences": 50065,
-    "working_explicit_named_declaration_occurrences": 76602,
+    "working_named_theorem_lemma_occurrences": 50074,
+    "working_explicit_named_declaration_occurrences": 76632,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 593,
@@ -18444,7 +18444,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.md",
+        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -18499,7 +18502,9 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/README.md",
       "direct_documentation_links_from": [
-        "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/README.md"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/README.md",
+        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.md",
+        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19490,7 +19495,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean",
-      "sha256": "16a40ac2d6e197fb59b7e622b3d8574c29a79d19fdfbace1d5928ef2dacddd49",
+      "sha256": "58b559965ead4b1bceb64494905dca995dc9cb019050843657e45c3ae508f61a",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -22866,7 +22871,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.md",
+        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -24610,6 +24618,8 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.md",
+        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.zh.md",
         "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md",
         "theories/becoming/topics/COMPOSITIONAL-DEPTH.md",
         "theories/becoming/topics/COMPOSITIONAL-DEPTH.zh.md"
@@ -25000,6 +25010,8 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.md",
+        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.zh.md",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md"
       ],
@@ -98921,131 +98933,6 @@
         "def": 85,
         "structure": 4,
         "theorem": 89
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "16a40ac2d6e197fb59b7e622b3d8574c29a79d19fdfbace1d5928ef2dacddd49": {
-      "byte_size": 5610,
-      "line_count": 141,
-      "imports": [
-        "Becoming.Kernel.Modal",
-        "DaoliGrammar.Pragmatics"
-      ],
-      "declarations": [
-        {
-          "kind": "inductive",
-          "name": "Pol",
-          "qualified_name_hint": "CognitiveEmpiricalFoundations.Pol",
-          "line": 20
-        },
-        {
-          "kind": "def",
-          "name": "Pol.flip",
-          "qualified_name_hint": "CognitiveEmpiricalFoundations.Pol.flip",
-          "line": 24
-        },
-        {
-          "kind": "theorem",
-          "name": "Pol.flip_flip",
-          "qualified_name_hint": "CognitiveEmpiricalFoundations.Pol.flip_flip",
-          "line": 28
-        },
-        {
-          "kind": "inductive",
-          "name": "SignedFormula",
-          "qualified_name_hint": "CognitiveEmpiricalFoundations.SignedFormula",
-          "line": 33
-        },
-        {
-          "kind": "def",
-          "name": "containsOffer",
-          "qualified_name_hint": "CognitiveEmpiricalFoundations.containsOffer",
-          "line": 41
-        },
-        {
-          "kind": "def",
-          "name": "wfBlind",
-          "qualified_name_hint": "CognitiveEmpiricalFoundations.wfBlind",
-          "line": 50
-        },
-        {
-          "kind": "def",
-          "name": "wfPol",
-          "qualified_name_hint": "CognitiveEmpiricalFoundations.wfPol",
-          "line": 61
-        },
-        {
-          "kind": "theorem",
-          "name": "wfPol_pos_blocks_direct_entailment",
-          "qualified_name_hint": "CognitiveEmpiricalFoundations.wfPol_pos_blocks_direct_entailment",
-          "line": 73
-        },
-        {
-          "kind": "theorem",
-          "name": "wfPol_pos_blocks_double_neg_entailment",
-          "qualified_name_hint": "CognitiveEmpiricalFoundations.wfPol_pos_blocks_double_neg_entailment",
-          "line": 78
-        },
-        {
-          "kind": "theorem",
-          "name": "wfPol_allows_fw2_meta_denial",
-          "qualified_name_hint": "CognitiveEmpiricalFoundations.wfPol_allows_fw2_meta_denial",
-          "line": 83
-        },
-        {
-          "kind": "theorem",
-          "name": "wfBlind_falsely_rejects_fw2_denial",
-          "qualified_name_hint": "CognitiveEmpiricalFoundations.wfBlind_falsely_rejects_fw2_denial",
-          "line": 88
-        },
-        {
-          "kind": "theorem",
-          "name": "wfPol_improves_over_wfBlind",
-          "qualified_name_hint": "CognitiveEmpiricalFoundations.wfPol_improves_over_wfBlind",
-          "line": 93
-        },
-        {
-          "kind": "def",
-          "name": "DynEnv",
-          "qualified_name_hint": "CognitiveEmpiricalFoundations.DynEnv",
-          "line": 99
-        },
-        {
-          "kind": "def",
-          "name": "OfferEnv",
-          "qualified_name_hint": "CognitiveEmpiricalFoundations.OfferEnv",
-          "line": 100
-        },
-        {
-          "kind": "def",
-          "name": "evalFormula",
-          "qualified_name_hint": "CognitiveEmpiricalFoundations.evalFormula",
-          "line": 102
-        },
-        {
-          "kind": "theorem",
-          "name": "signed_fw2_semantic_not_entails",
-          "qualified_name_hint": "CognitiveEmpiricalFoundations.signed_fw2_semantic_not_entails",
-          "line": 113
-        },
-        {
-          "kind": "theorem",
-          "name": "signed_fw2_universal_not_entails",
-          "qualified_name_hint": "CognitiveEmpiricalFoundations.signed_fw2_universal_not_entails",
-          "line": 128
-        }
-      ],
-      "declaration_counts": {
-        "def": 7,
-        "inductive": 2,
-        "theorem": 8
       },
       "textual_markers": {
         "sorry": [],
@@ -290336,6 +290223,312 @@
       ],
       "declaration_counts": {
         "def": 2
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "58b559965ead4b1bceb64494905dca995dc9cb019050843657e45c3ae508f61a": {
+      "byte_size": 14189,
+      "line_count": 425,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "DaoliGrammar.Pragmatics"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "Pol",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.Pol",
+          "line": 20
+        },
+        {
+          "kind": "def",
+          "name": "Pol.flip",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.Pol.flip",
+          "line": 24
+        },
+        {
+          "kind": "theorem",
+          "name": "Pol.flip_flip",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.Pol.flip_flip",
+          "line": 28
+        },
+        {
+          "kind": "inductive",
+          "name": "SignedFormula",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.SignedFormula",
+          "line": 33
+        },
+        {
+          "kind": "def",
+          "name": "containsOffer",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.containsOffer",
+          "line": 41
+        },
+        {
+          "kind": "def",
+          "name": "wfBlind",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.wfBlind",
+          "line": 50
+        },
+        {
+          "kind": "def",
+          "name": "wfPol",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.wfPol",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "wfPol_pos_blocks_direct_entailment",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.wfPol_pos_blocks_direct_entailment",
+          "line": 73
+        },
+        {
+          "kind": "theorem",
+          "name": "wfPol_pos_blocks_double_neg_entailment",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.wfPol_pos_blocks_double_neg_entailment",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "wfPol_allows_fw2_meta_denial",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.wfPol_allows_fw2_meta_denial",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "wfBlind_falsely_rejects_fw2_denial",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.wfBlind_falsely_rejects_fw2_denial",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "wfPol_improves_over_wfBlind",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.wfPol_improves_over_wfBlind",
+          "line": 93
+        },
+        {
+          "kind": "def",
+          "name": "DynEnv",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.DynEnv",
+          "line": 99
+        },
+        {
+          "kind": "def",
+          "name": "OfferEnv",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.OfferEnv",
+          "line": 100
+        },
+        {
+          "kind": "def",
+          "name": "evalFormula",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.evalFormula",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "signed_fw2_semantic_not_entails",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.signed_fw2_semantic_not_entails",
+          "line": 113
+        },
+        {
+          "kind": "theorem",
+          "name": "signed_fw2_universal_not_entails",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.signed_fw2_universal_not_entails",
+          "line": 128
+        },
+        {
+          "kind": "inductive",
+          "name": "TimeAtom",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.TimeAtom",
+          "line": 148
+        },
+        {
+          "kind": "def",
+          "name": "TimeAtom.yinPast",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.TimeAtom.yinPast",
+          "line": 154
+        },
+        {
+          "kind": "def",
+          "name": "TimeAtom.guoFuture",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.TimeAtom.guoFuture",
+          "line": 160
+        },
+        {
+          "kind": "def",
+          "name": "TimeAtom.parity",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.TimeAtom.parity",
+          "line": 166
+        },
+        {
+          "kind": "def",
+          "name": "TimeAtom.xor",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.TimeAtom.xor",
+          "line": 172
+        },
+        {
+          "kind": "theorem",
+          "name": "TimeAtom.xor_self",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.TimeAtom.xor_self",
+          "line": 194
+        },
+        {
+          "kind": "structure",
+          "name": "TimeSupport",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.TimeSupport",
+          "line": 199
+        },
+        {
+          "kind": "def",
+          "name": "TimeSupport.empty",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.TimeSupport.empty",
+          "line": 205
+        },
+        {
+          "kind": "def",
+          "name": "TimeSupport.singleton",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.TimeSupport.singleton",
+          "line": 208
+        },
+        {
+          "kind": "def",
+          "name": "TimeSupport.contains",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.TimeSupport.contains",
+          "line": 214
+        },
+        {
+          "kind": "def",
+          "name": "TimeSupport.join",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.TimeSupport.join",
+          "line": 220
+        },
+        {
+          "kind": "theorem",
+          "name": "timeSupport_join_idempotent",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.timeSupport_join_idempotent",
+          "line": 226
+        },
+        {
+          "kind": "theorem",
+          "name": "past_join_past_ne_dao",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.past_join_past_ne_dao",
+          "line": 231
+        },
+        {
+          "kind": "inductive",
+          "name": "DiffSubgroup",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.DiffSubgroup",
+          "line": 238
+        },
+        {
+          "kind": "def",
+          "name": "TimeSupport.diffSubgroup",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.TimeSupport.diffSubgroup",
+          "line": 245
+        },
+        {
+          "kind": "inductive",
+          "name": "TimeQuery",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.TimeQuery",
+          "line": 287
+        },
+        {
+          "kind": "def",
+          "name": "TimeAtom.evalQuery",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.TimeAtom.evalQuery",
+          "line": 292
+        },
+        {
+          "kind": "def",
+          "name": "DiffSubgroup.preservesQuery",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.DiffSubgroup.preservesQuery",
+          "line": 298
+        },
+        {
+          "kind": "def",
+          "name": "DiffSubgroup.preservedBits",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.DiffSubgroup.preservedBits",
+          "line": 318
+        },
+        {
+          "kind": "theorem",
+          "name": "diffSubgroup_preserves_iff_constant",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.diffSubgroup_preserves_iff_constant",
+          "line": 327
+        },
+        {
+          "kind": "theorem",
+          "name": "daoJin_preserves_only_parity",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.daoJin_preserves_only_parity",
+          "line": 362
+        },
+        {
+          "kind": "theorem",
+          "name": "fullV4_collapses_all_time_queries",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.fullV4_collapses_all_time_queries",
+          "line": 371
+        },
+        {
+          "kind": "inductive",
+          "name": "TempFormula",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.TempFormula",
+          "line": 382
+        },
+        {
+          "kind": "def",
+          "name": "TempFormula.support",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.TempFormula.support",
+          "line": 388
+        },
+        {
+          "kind": "def",
+          "name": "TimeSupport.hasEmpiricalPastOrPresent",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.TimeSupport.hasEmpiricalPastOrPresent",
+          "line": 394
+        },
+        {
+          "kind": "def",
+          "name": "TimeSupport.isPureDaoTarget",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.TimeSupport.isPureDaoTarget",
+          "line": 397
+        },
+        {
+          "kind": "def",
+          "name": "wfTempPol",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.wfTempPol",
+          "line": 403
+        },
+        {
+          "kind": "theorem",
+          "name": "wfTempPol_blocks_past_to_eternal",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.wfTempPol_blocks_past_to_eternal",
+          "line": 413
+        },
+        {
+          "kind": "theorem",
+          "name": "wfTempPol_blocks_double_neg_past_to_eternal",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.wfTempPol_blocks_double_neg_past_to_eternal",
+          "line": 417
+        },
+        {
+          "kind": "theorem",
+          "name": "wfTempPol_allows_fw1_meta_denial",
+          "qualified_name_hint": "CognitiveEmpiricalFoundations.wfTempPol_allows_fw1_meta_denial",
+          "line": 421
+        }
+      ],
+      "declaration_counts": {
+        "def": 23,
+        "inductive": 6,
+        "structure": 1,
+        "theorem": 17
       },
       "textual_markers": {
         "sorry": [],

@@ -11,6 +11,41 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 4 of 5
 
+<a id="module-3ac800e4be4e"></a>
+
+<details>
+<summary>PredictionContract.lean — 16 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean`
+
+Imports: `Becoming.Kernel.Modal`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LightweightRuntimeTheory.premises_imply_predicted_success](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L46) | 46 |
+| [LightweightRuntimeTheory.prediction_refutation_identifies_broken_premise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L59) | 59 |
+| [LightweightRuntimeTheory.defeat_isolates_boundaryComplete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L78) | 78 |
+| [LightweightRuntimeTheory.defeat_isolates_noSameOriginOverlap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L91) | 91 |
+| [LightweightRuntimeTheory.defeat_isolates_leadTimeWithinMargin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L104) | 104 |
+| [LightweightRuntimeTheory.defeat_isolates_groundAnchorUnaliased](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L117) | 117 |
+| [LightweightRuntimeTheory.lightweight_runtime_firewall1_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L135) | 135 |
+| [LightweightRuntimeTheory.runtimeOptimal_paramIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L186) | 186 |
+| [LightweightRuntimeTheory.lightweight_runtime_firewall2_machiavellian_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L195) | 195 |
+
+Definitions and types:
+
+- `structure` [LightweightRuntimeTheory.RuntimePremises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L34) (L34)
+- `def` [LightweightRuntimeTheory.predictedSuccess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L41) (L41)
+- `inductive` [LightweightRuntimeTheory.RuntimeOrientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L163) (L163)
+- `def` [LightweightRuntimeTheory.RuntimeOrientation.protectsPartners](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L167) (L167)
+- `structure` [LightweightRuntimeTheory.RuntimeMetrics](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L173) (L173)
+- `def` [LightweightRuntimeTheory.RuntimeOptimal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L180) (L180)
+- `def` [LightweightRuntimeTheory.optimalMachiavellianRuntime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L183) (L183)
+
+</details>
+
 <a id="module-fd27351e2029"></a>
 
 <details>
@@ -4271,7 +4306,7 @@ Imports: `ProjectionAudit.Core`, `ProjectionAudit.SeamAndTurn`, `ProjectionAudit
 <details>
 <summary>Core.lean — 18 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean) · [Theory](../../topics/COMPLEXITY-BOUNDARY-CHARTER.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean) · [Theory](../../topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean`
 

@@ -11,14 +11,14 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 
 ## Becoming active periphery
 
-This group's 453 modules are listed on 5 parts of about equal size, the largest 779,646 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 453 modules are listed on 5 parts of about equal size, the largest 775,134 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
 | [Part 1 of 5](../lean-declarations/becoming-periphery-part-1.md) | 69, from AffectiveAttractorsCore.lean to APSSelfGeneration.lean | 1,788 |
-| [Part 2 of 5](../lean-declarations/becoming-periphery-part-2.md) | 71, from APSSelfGenerationTheory.lean to Syntax.lean | 1,920 |
-| [Part 3 of 5](../lean-declarations/becoming-periphery-part-3.md) | 101, from TaggedSoundness.lean to PredictionContract.lean | 1,981 |
-| [Part 4 of 5](../lean-declarations/becoming-periphery-part-4.md) | 123, from RLHFLineageAndReanchor.lean to CommutingBroadcast.lean | 1,930 |
+| [Part 2 of 5](../lean-declarations/becoming-periphery-part-2.md) | 71, from APSSelfGenerationTheory.lean to Syntax.lean | 1,929 |
+| [Part 3 of 5](../lean-declarations/becoming-periphery-part-3.md) | 100, from TaggedSoundness.lean to FineGrainedTaint.lean | 1,972 |
+| [Part 4 of 5](../lean-declarations/becoming-periphery-part-4.md) | 124, from PredictionContract.lean to CommutingBroadcast.lean | 1,939 |
 | [Part 5 of 5](../lean-declarations/becoming-periphery-part-5.md) | 89, from ContextJoin.lean to SlowingDown.lean | 2,156 |
 
 | Module | Page | theorem/lemma |
@@ -132,7 +132,7 @@ This group's 453 modules are listed on 5 parts of about equal size, the largest 
 | <a id="module-da36f7fda8ab"></a>[CrossTurnProvenance.lean](../lean-declarations/becoming-periphery-part-2.md#module-da36f7fda8ab) | part 2 | 13 |
 | <a id="module-6669aeae8f33"></a>[PluralClassicalGrammar.lean](../lean-declarations/becoming-periphery-part-2.md#module-6669aeae8f33) | part 2 | 7 |
 | <a id="module-922c55e1dfe3"></a>[SemanticBinding.lean](../lean-declarations/becoming-periphery-part-2.md#module-922c55e1dfe3) | part 2 | 5 |
-| <a id="module-3ecbc928b9d8"></a>[SignedFirewall.lean](../lean-declarations/becoming-periphery-part-2.md#module-3ecbc928b9d8) | part 2 | 8 |
+| <a id="module-3ecbc928b9d8"></a>[SignedFirewall.lean](../lean-declarations/becoming-periphery-part-2.md#module-3ecbc928b9d8) | part 2 | 17 |
 | <a id="module-8da28c9d3e8b"></a>[ExecutableContract.lean](../lean-declarations/becoming-periphery-part-2.md#module-8da28c9d3e8b) | part 2 | 7 |
 | <a id="module-437fe4057760"></a>[ExportedShowcases.lean](../lean-declarations/becoming-periphery-part-2.md#module-437fe4057760) | part 2 | 30 |
 | <a id="module-657e4313a6e2"></a>[Master.lean](../lean-declarations/becoming-periphery-part-2.md#module-657e4313a6e2) | part 2 | 2 |
@@ -263,7 +263,7 @@ This group's 453 modules are listed on 5 parts of about equal size, the largest 
 | <a id="module-1c57bd7cf1a1"></a>[AnytimeVilleAndRollback.lean](../lean-declarations/becoming-periphery-part-3.md#module-1c57bd7cf1a1) | part 3 | 8 |
 | <a id="module-d0c91698b114"></a>[DualTaintAndDAG.lean](../lean-declarations/becoming-periphery-part-3.md#module-d0c91698b114) | part 3 | 10 |
 | <a id="module-c3555287d1ee"></a>[FineGrainedTaint.lean](../lean-declarations/becoming-periphery-part-3.md#module-c3555287d1ee) | part 3 | 4 |
-| <a id="module-3ac800e4be4e"></a>[PredictionContract.lean](../lean-declarations/becoming-periphery-part-3.md#module-3ac800e4be4e) | part 3 | 9 |
+| <a id="module-3ac800e4be4e"></a>[PredictionContract.lean](../lean-declarations/becoming-periphery-part-4.md#module-3ac800e4be4e) | part 4 | 9 |
 | <a id="module-fd27351e2029"></a>[RLHFLineageAndReanchor.lean](../lean-declarations/becoming-periphery-part-4.md#module-fd27351e2029) | part 4 | 10 |
 | <a id="module-2784c8a5e2f8"></a>[TieredRouting.lean](../lean-declarations/becoming-periphery-part-4.md#module-2784c8a5e2f8) | part 4 | 16 |
 | <a id="module-f2e1e24a1b6a"></a>[MovingFeatureCone.lean](../lean-declarations/becoming-periphery-part-4.md#module-f2e1e24a1b6a) | part 4 | 16 |

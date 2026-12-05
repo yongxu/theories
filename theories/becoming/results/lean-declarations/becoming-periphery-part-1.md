@@ -1890,7 +1890,7 @@ Definitions and types:
 <details>
 <summary>ComplexityBarriers.lean — 14 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean) · [Theory](../../topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean`
 
@@ -2772,7 +2772,7 @@ Definitions and types:
 <details>
 <summary>CompositionalDepth.lean — 13 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean) · [Theory](../../topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean`
 

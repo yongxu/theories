@@ -12948,6 +12948,44 @@
         "theories/becoming/topics/COGNITIVE-GENERATIVE-GRAMMAR.md"
       ]
     },
+    "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.md": {
+      "title": "Master Map: Computational Complexity, Light Cones, and Local-to-Global Obstructions",
+      "local_links": [
+        "README.md",
+        "drafts/2026-12-05-krw-frontier/UNIFIED-KRW-FRONTIER-SYNTHESIS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/CANONICAL-MAP.md",
+        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.zh.md",
+        "theories/becoming/topics/COMPLEXITY-BARRIERS.md",
+        "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md",
+        "theories/becoming/topics/COMPOSITIONAL-DEPTH.md",
+        "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md"
+      ]
+    },
+    "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.zh.md": {
+      "title": "复杂性壁垒、光锥深度与局部—全局障碍总图",
+      "local_links": [
+        "README.md",
+        "drafts/2026-12-05-krw-frontier/UNIFIED-KRW-FRONTIER-SYNTHESIS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/CANONICAL-MAP.md",
+        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.md",
+        "theories/becoming/topics/COMPLEXITY-BARRIERS.zh.md",
+        "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md",
+        "theories/becoming/topics/COMPOSITIONAL-DEPTH.zh.md",
+        "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md"
+      ]
+    },
     "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md": {
       "title": "Complexity Boundary & Four-Wall Rejection Filter Charter",
       "local_links": [
@@ -12969,7 +13007,9 @@
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/ONE-PAGE.md",
-        "theories/becoming/topics/CANONICAL-MAP.md"
+        "theories/becoming/topics/CANONICAL-MAP.md",
+        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.md",
+        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.zh.md"
       ]
     },
     "theories/becoming/topics/COMPOSITIONAL-DEPTH.md": {

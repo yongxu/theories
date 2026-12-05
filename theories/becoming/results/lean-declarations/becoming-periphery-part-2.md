@@ -1860,7 +1860,7 @@ Definitions and types:
 <a id="module-3ecbc928b9d8"></a>
 
 <details>
-<summary>SignedFirewall.lean — 17 explicit declarations</summary>
+<summary>SignedFirewall.lean — 47 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
 
@@ -1878,6 +1878,15 @@ Imports: `Becoming.Kernel.Modal`, `DaoliGrammar.Pragmatics`
 | [CognitiveEmpiricalFoundations.wfPol_improves_over_wfBlind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L93) | 93 |
 | [CognitiveEmpiricalFoundations.signed_fw2_semantic_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L113) | 113 |
 | [CognitiveEmpiricalFoundations.signed_fw2_universal_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L128) | 128 |
+| [CognitiveEmpiricalFoundations.TimeAtom.xor_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L194) | 194 |
+| [CognitiveEmpiricalFoundations.timeSupport_join_idempotent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L226) | 226 |
+| [CognitiveEmpiricalFoundations.past_join_past_ne_dao](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L231) | 231 |
+| [CognitiveEmpiricalFoundations.diffSubgroup_preserves_iff_constant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L327) | 327 |
+| [CognitiveEmpiricalFoundations.daoJin_preserves_only_parity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L362) | 362 |
+| [CognitiveEmpiricalFoundations.fullV4_collapses_all_time_queries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L371) | 371 |
+| [CognitiveEmpiricalFoundations.wfTempPol_blocks_past_to_eternal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L413) | 413 |
+| [CognitiveEmpiricalFoundations.wfTempPol_blocks_double_neg_past_to_eternal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L417) | 417 |
+| [CognitiveEmpiricalFoundations.wfTempPol_allows_fw1_meta_denial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L421) | 421 |
 
 Definitions and types:
 
@@ -1890,6 +1899,27 @@ Definitions and types:
 - `def` [CognitiveEmpiricalFoundations.DynEnv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L99) (L99)
 - `def` [CognitiveEmpiricalFoundations.OfferEnv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L100) (L100)
 - `def` [CognitiveEmpiricalFoundations.evalFormula](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L102) (L102)
+- `inductive` [CognitiveEmpiricalFoundations.TimeAtom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L148) (L148)
+- `def` [CognitiveEmpiricalFoundations.TimeAtom.yinPast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L154) (L154)
+- `def` [CognitiveEmpiricalFoundations.TimeAtom.guoFuture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L160) (L160)
+- `def` [CognitiveEmpiricalFoundations.TimeAtom.parity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L166) (L166)
+- `def` [CognitiveEmpiricalFoundations.TimeAtom.xor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L172) (L172)
+- `structure` [CognitiveEmpiricalFoundations.TimeSupport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L199) (L199)
+- `def` [CognitiveEmpiricalFoundations.TimeSupport.empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L205) (L205)
+- `def` [CognitiveEmpiricalFoundations.TimeSupport.singleton](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L208) (L208)
+- `def` [CognitiveEmpiricalFoundations.TimeSupport.contains](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L214) (L214)
+- `def` [CognitiveEmpiricalFoundations.TimeSupport.join](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L220) (L220)
+- `inductive` [CognitiveEmpiricalFoundations.DiffSubgroup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L238) (L238)
+- `def` [CognitiveEmpiricalFoundations.TimeSupport.diffSubgroup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L245) (L245)
+- `inductive` [CognitiveEmpiricalFoundations.TimeQuery](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L287) (L287)
+- `def` [CognitiveEmpiricalFoundations.TimeAtom.evalQuery](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L292) (L292)
+- `def` [CognitiveEmpiricalFoundations.DiffSubgroup.preservesQuery](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L298) (L298)
+- `def` [CognitiveEmpiricalFoundations.DiffSubgroup.preservedBits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L318) (L318)
+- `inductive` [CognitiveEmpiricalFoundations.TempFormula](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L382) (L382)
+- `def` [CognitiveEmpiricalFoundations.TempFormula.support](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L388) (L388)
+- `def` [CognitiveEmpiricalFoundations.TimeSupport.hasEmpiricalPastOrPresent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L394) (L394)
+- `def` [CognitiveEmpiricalFoundations.TimeSupport.isPureDaoTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L397) (L397)
+- `def` [CognitiveEmpiricalFoundations.wfTempPol](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean#L403) (L403)
 
 </details>
 
