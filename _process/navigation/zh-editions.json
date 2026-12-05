@@ -8,16 +8,16 @@
    "english_commit": "e7d6c1d4a5"
   },
   "_process/navigation/README-ZH.md": {
-   "revised": "2026-12-05",
-   "english": "78bc68f106113ab8c7d38ff7276071421a36d4141827fecd19867c9cff82d602",
-   "chinese": "a17c726738f329608e6399a3a6ab39e4c47455e4c890a4294b00af442de47d95",
-   "english_commit": "442f76e785"
+   "revised": "2026-12-06",
+   "english": "b59064b9131306faaa06f9bfddc49a69189715017307f25ad284a399005b60ef",
+   "chinese": "67bc8d75b04af58807266294c42f838340677d64670eb2ad08dcb7a09808627e",
+   "english_commit": "e99e0104fd"
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-12-06",
-   "english": "982918e3093ddf4f786057a19d86a7072af96841bc358169de7a46cc069388dc",
-   "chinese": "6112346d57930057ed6b57521197119828a632f773d68cb00a43d485ee46dfc0",
-   "english_commit": "2d6aa2160f"
+   "english": "ece1f0b438966546e7b0a6ebb10bc91edd8785b902f2f12a7c54d3c94195640e",
+   "chinese": "cf62493e903318b8fc26a7f4895a44f43ed94566200e2698e2684f122abd08bb",
+   "english_commit": "511ab80972"
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-12-05",
