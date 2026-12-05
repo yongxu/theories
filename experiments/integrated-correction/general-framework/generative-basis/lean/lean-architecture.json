@@ -255,7 +255,8 @@
         "StructuralBasis",
         "HarmonyAesthetics",
         "NeuralCognitiveDynamics",
-        "ScaleRenormalization"
+        "ScaleRenormalization",
+        "OpenCarrierEmergence"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -301,7 +302,8 @@
         "StructuralBasis",
         "HarmonyAesthetics",
         "NeuralCognitiveDynamics",
-        "ScaleRenormalization"
+        "ScaleRenormalization",
+        "OpenCarrierEmergence"
       ]
     }
   }

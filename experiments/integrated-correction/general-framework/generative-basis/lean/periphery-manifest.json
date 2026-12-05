@@ -1508,6 +1508,19 @@
       "source": "scale-renormalization/ScaleRenormalization.lean",
       "receipt": "scale-renormalization/scale-renormalization-verification.json",
       "checker": "scale-renormalization/check_scale_renormalization.py"
+    },
+    {
+      "module": "OpenCarrierEmergence",
+      "region": "collectives",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "open-carrier-birth-split-merge-non-markov-multi-agent-endogenous-scope-and-renewal-richness-zero-axiom",
+      "axiom_policy": "zero-axiom",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "open-carrier-emergence/OpenCarrierEmergence.lean",
+      "receipt": "open-carrier-emergence/open-carrier-emergence-verification.json",
+      "checker": "open-carrier-emergence/check_open_carrier_emergence.py"
     }
   ]
 }

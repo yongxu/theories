@@ -513,3 +513,8 @@ roots = ["NeuralCognitiveDynamics"]
 name = "ScaleRenormalization"
 srcDir = "scale-renormalization"
 roots = ["ScaleRenormalization"]
+
+[[lean_lib]]
+name = "OpenCarrierEmergence"
+srcDir = "open-carrier-emergence"
+roots = ["OpenCarrierEmergence"]
