@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2912,
-    "distinct_byte_contents": 2532,
+    "lean_paths": 2917,
+    "distinct_byte_contents": 2537,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1718
+      "working-source": 1723
     },
-    "working_named_theorem_lemma_occurrences": 50074,
-    "working_explicit_named_declaration_occurrences": 76632,
+    "working_named_theorem_lemma_occurrences": 50123,
+    "working_explicit_named_declaration_occurrences": 76714,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 593,
-      "becoming-periphery": 453,
+      "becoming-periphery": 458,
       "becoming-ring": 19,
       "concern": 15,
       "core": 176,
@@ -25264,6 +25264,51 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/SharedObservationGeometry.lean",
       "sha256": "c0a17a4961d69eb15d116d5e0b89435edc7a42c421773726ca8de647def73111",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability.lean",
+      "sha256": "ad2479175b7bd918417f1d6d20db9ad94d01354d126a93bf7d5afc4631c03ba0",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/DiscreteStability.lean",
+      "sha256": "1003c1102ef0cc9466d358bd21fcb0f7b6f1107b14ea0d0eb689928c67ed3020",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/NonlinearISSTracking.lean",
+      "sha256": "a5943324f1f114710f8549cdebb3ea57ec5a3b03681971170a7e98ed99fb14c2",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/PerturbationRobustness.lean",
+      "sha256": "ea031145cc5ee4d48de15961cdc38049f753b3f1aeb07ef0a43db88249d7753e",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/SynthesisAndWalls.lean",
+      "sha256": "930891db99b522900f995fe1c1b6c43e20b96902f833cd248702dc0d19eb72ee",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -80475,6 +80520,205 @@
       "declaration_counts": {
         "def": 4,
         "inductive": 2,
+        "theorem": 19
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "1003c1102ef0cc9466d358bd21fcb0f7b6f1107b14ea0d0eb689928c67ed3020": {
+      "byte_size": 25845,
+      "line_count": 513,
+      "imports": [
+        "RobustInternalModel",
+        "OperationalSpace.WillemsDissipative",
+        "Becoming.Viability",
+        "Mathlib.Analysis.Normed.Operator.Prod",
+        "Mathlib.Analysis.Normed.Operator.NormedSpace",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.FieldSimp"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "ContinuousLoop",
+          "qualified_name_hint": "RobustInternalModelStability.ContinuousLoop",
+          "line": 48
+        },
+        {
+          "kind": "def",
+          "name": "ContinuousLoop.toLoop",
+          "qualified_name_hint": "RobustInternalModelStability.ContinuousLoop.toLoop",
+          "line": 61
+        },
+        {
+          "kind": "def",
+          "name": "ContinuousLoop.loopStepCLM",
+          "qualified_name_hint": "RobustInternalModelStability.ContinuousLoop.loopStepCLM",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "ContinuousLoop.loopStepCLM_apply",
+          "qualified_name_hint": "RobustInternalModelStability.ContinuousLoop.loopStepCLM_apply",
+          "line": 77
+        },
+        {
+          "kind": "theorem",
+          "name": "ContinuousLoop.loopStepCLM_toLinearMap",
+          "qualified_name_hint": "RobustInternalModelStability.ContinuousLoop.loopStepCLM_toLinearMap",
+          "line": 82
+        },
+        {
+          "kind": "theorem",
+          "name": "ContinuousLoop.loopStepCLM_pow_apply",
+          "qualified_name_hint": "RobustInternalModelStability.ContinuousLoop.loopStepCLM_pow_apply",
+          "line": 87
+        },
+        {
+          "kind": "def",
+          "name": "ContinuousLoop.loopInputCLM",
+          "qualified_name_hint": "RobustInternalModelStability.ContinuousLoop.loopInputCLM",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "ContinuousLoop.loopInputCLM_apply",
+          "qualified_name_hint": "RobustInternalModelStability.ContinuousLoop.loopInputCLM_apply",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "ContinuousLoop.loopInputCLM_toLinearMap",
+          "qualified_name_hint": "RobustInternalModelStability.ContinuousLoop.loopInputCLM_toLinearMap",
+          "line": 107
+        },
+        {
+          "kind": "def",
+          "name": "ContinuousLoop.perturb",
+          "qualified_name_hint": "RobustInternalModelStability.ContinuousLoop.perturb",
+          "line": 114
+        },
+        {
+          "kind": "def",
+          "name": "ContinuousLoop.pertMargin",
+          "qualified_name_hint": "RobustInternalModelStability.ContinuousLoop.pertMargin",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "ContinuousLoop.pertMargin_nonneg",
+          "qualified_name_hint": "RobustInternalModelStability.ContinuousLoop.pertMargin_nonneg",
+          "line": 130
+        },
+        {
+          "kind": "theorem",
+          "name": "ContinuousLoop.loopStepCLM_perturb_sub_apply",
+          "qualified_name_hint": "RobustInternalModelStability.ContinuousLoop.loopStepCLM_perturb_sub_apply",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "ContinuousLoop.opNorm_loopStepCLM_perturb_sub_le",
+          "qualified_name_hint": "RobustInternalModelStability.ContinuousLoop.opNorm_loopStepCLM_perturb_sub_le",
+          "line": 153
+        },
+        {
+          "kind": "structure",
+          "name": "ContractingMetric",
+          "qualified_name_hint": "RobustInternalModelStability.ContractingMetric",
+          "line": 201
+        },
+        {
+          "kind": "theorem",
+          "name": "ContractingMetric.nonneg",
+          "qualified_name_hint": "RobustInternalModelStability.ContractingMetric.nonneg",
+          "line": 212
+        },
+        {
+          "kind": "theorem",
+          "name": "ContractingMetric.iter",
+          "qualified_name_hint": "RobustInternalModelStability.ContractingMetric.iter",
+          "line": 217
+        },
+        {
+          "kind": "theorem",
+          "name": "ContractingMetric.norm_pow_apply_le",
+          "qualified_name_hint": "RobustInternalModelStability.ContractingMetric.norm_pow_apply_le",
+          "line": 230
+        },
+        {
+          "kind": "theorem",
+          "name": "ContractingMetric.opNorm_pow_le",
+          "qualified_name_hint": "RobustInternalModelStability.ContractingMetric.opNorm_pow_le",
+          "line": 246
+        },
+        {
+          "kind": "theorem",
+          "name": "ContractingMetric.mono_rho",
+          "qualified_name_hint": "RobustInternalModelStability.ContractingMetric.mono_rho",
+          "line": 255
+        },
+        {
+          "kind": "theorem",
+          "name": "ContractingMetric.perturb_of_le",
+          "qualified_name_hint": "RobustInternalModelStability.ContractingMetric.perturb_of_le",
+          "line": 270
+        },
+        {
+          "kind": "theorem",
+          "name": "ContractingMetric.perturb",
+          "qualified_name_hint": "RobustInternalModelStability.ContractingMetric.perturb",
+          "line": 322
+        },
+        {
+          "kind": "theorem",
+          "name": "exponential_convergence_to_regulated_course",
+          "qualified_name_hint": "RobustInternalModelStability.exponential_convergence_to_regulated_course",
+          "line": 343
+        },
+        {
+          "kind": "def",
+          "name": "errorLyapRelDissipative",
+          "qualified_name_hint": "RobustInternalModelStability.errorLyapRelDissipative",
+          "line": 413
+        },
+        {
+          "kind": "theorem",
+          "name": "errorLyapRelDissipative_supply_nonpos",
+          "qualified_name_hint": "RobustInternalModelStability.errorLyapRelDissipative_supply_nonpos",
+          "line": 429
+        },
+        {
+          "kind": "def",
+          "name": "errorLyapRun",
+          "qualified_name_hint": "RobustInternalModelStability.errorLyapRun",
+          "line": 442
+        },
+        {
+          "kind": "theorem",
+          "name": "discrete_lyapunov_certifies_viability_kernel",
+          "qualified_name_hint": "RobustInternalModelStability.discrete_lyapunov_certifies_viability_kernel",
+          "line": 459
+        },
+        {
+          "kind": "theorem",
+          "name": "regulated_course_stays_in_lyapunov_tube",
+          "qualified_name_hint": "RobustInternalModelStability.regulated_course_stays_in_lyapunov_tube",
+          "line": 487
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "structure": 2,
         "theorem": 19
       },
       "textual_markers": {
@@ -460306,6 +460550,157 @@
       },
       "print_axioms_commands": 0
     },
+    "930891db99b522900f995fe1c1b6c43e20b96902f833cd248702dc0d19eb72ee": {
+      "byte_size": 47244,
+      "line_count": 897,
+      "imports": [
+        "RobustInternalModelStability.PerturbationRobustness",
+        "RobustInternalModelStability.NonlinearISSTracking",
+        "Mathlib.Analysis.Calculus.Deriv.Prod",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "oscExoStep",
+          "qualified_name_hint": "RobustInternalModelStability.oscExoStep",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "oscExoInv",
+          "qualified_name_hint": "RobustInternalModelStability.oscExoInv",
+          "line": 64
+        },
+        {
+          "kind": "theorem",
+          "name": "oscExoInv_comp_oscExoStep",
+          "qualified_name_hint": "RobustInternalModelStability.oscExoInv_comp_oscExoStep",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "oscExoInv_norm_apply",
+          "qualified_name_hint": "RobustInternalModelStability.oscExoInv_norm_apply",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "oscExoInv_pow_opNorm_le",
+          "qualified_name_hint": "RobustInternalModelStability.oscExoInv_pow_opNorm_le",
+          "line": 81
+        },
+        {
+          "kind": "def",
+          "name": "oscLoop",
+          "qualified_name_hint": "RobustInternalModelStability.oscLoop",
+          "line": 97
+        },
+        {
+          "kind": "theorem",
+          "name": "oscLoop_carries_internal_model",
+          "qualified_name_hint": "RobustInternalModelStability.oscLoop_carries_internal_model",
+          "line": 107
+        },
+        {
+          "kind": "def",
+          "name": "oscillatorLyapMetric",
+          "qualified_name_hint": "RobustInternalModelStability.oscillatorLyapMetric",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "oscLoop_step_coords",
+          "qualified_name_hint": "RobustInternalModelStability.oscLoop_step_coords",
+          "line": 135
+        },
+        {
+          "kind": "theorem",
+          "name": "oscLoop_contracting_metric",
+          "qualified_name_hint": "RobustInternalModelStability.oscLoop_contracting_metric",
+          "line": 149
+        },
+        {
+          "kind": "theorem",
+          "name": "oscillator_stabilizing_synthesis_witness",
+          "qualified_name_hint": "RobustInternalModelStability.oscillator_stabilizing_synthesis_witness",
+          "line": 234
+        },
+        {
+          "kind": "def",
+          "name": "intLoop",
+          "qualified_name_hint": "RobustInternalModelStability.intLoop",
+          "line": 274
+        },
+        {
+          "kind": "def",
+          "name": "unstableLoop",
+          "qualified_name_hint": "RobustInternalModelStability.unstableLoop",
+          "line": 283
+        },
+        {
+          "kind": "theorem",
+          "name": "integrator_and_unstable_loop_wall",
+          "qualified_name_hint": "RobustInternalModelStability.integrator_and_unstable_loop_wall",
+          "line": 300
+        },
+        {
+          "kind": "def",
+          "name": "issGainSub",
+          "qualified_name_hint": "RobustInternalModelStability.issGainSub",
+          "line": 460
+        },
+        {
+          "kind": "def",
+          "name": "scalarHalfLoop",
+          "qualified_name_hint": "RobustInternalModelStability.scalarHalfLoop",
+          "line": 476
+        },
+        {
+          "kind": "theorem",
+          "name": "small_gain_and_perturbation_escape_wall",
+          "qualified_name_hint": "RobustInternalModelStability.small_gain_and_perturbation_escape_wall",
+          "line": 492
+        },
+        {
+          "kind": "def",
+          "name": "noIMLoop",
+          "qualified_name_hint": "RobustInternalModelStability.noIMLoop",
+          "line": 634
+        },
+        {
+          "kind": "theorem",
+          "name": "missing_internal_model_error_floor_wall",
+          "qualified_name_hint": "RobustInternalModelStability.missing_internal_model_error_floor_wall",
+          "line": 647
+        },
+        {
+          "kind": "def",
+          "name": "scalarContLoop",
+          "qualified_name_hint": "RobustInternalModelStability.scalarContLoop",
+          "line": 735
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_margin_sharpness_wall",
+          "qualified_name_hint": "RobustInternalModelStability.continuous_margin_sharpness_wall",
+          "line": 750
+        }
+      ],
+      "declaration_counts": {
+        "def": 10,
+        "theorem": 11
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "931cbbd68de8b2ef95aef22f202d860f20cabed9a45a56ce789ed522c28a8862": {
       "byte_size": 891,
       "line_count": 15,
@@ -510269,6 +510664,143 @@
       },
       "print_axioms_commands": 24
     },
+    "a5943324f1f114710f8549cdebb3ea57ec5a3b03681971170a7e98ed99fb14c2": {
+      "byte_size": 24118,
+      "line_count": 418,
+      "imports": [
+        "OperationalSpace.WillemsDissipative",
+        "Becoming.Viability",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.FieldSimp"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "QuadISSSubsystem",
+          "qualified_name_hint": "RobustInternalModelStability.QuadISSSubsystem",
+          "line": 54
+        },
+        {
+          "kind": "def",
+          "name": "issTotalStorage",
+          "qualified_name_hint": "RobustInternalModelStability.issTotalStorage",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "issTotalStorage_nonneg",
+          "qualified_name_hint": "RobustInternalModelStability.issTotalStorage_nonneg",
+          "line": 72
+        },
+        {
+          "kind": "def",
+          "name": "issCoupledProcess",
+          "qualified_name_hint": "RobustInternalModelStability.issCoupledProcess",
+          "line": 80
+        },
+        {
+          "kind": "def",
+          "name": "issMarginCoeff",
+          "qualified_name_hint": "RobustInternalModelStability.issMarginCoeff",
+          "line": 86
+        },
+        {
+          "kind": "def",
+          "name": "issDecayRate",
+          "qualified_name_hint": "RobustInternalModelStability.issDecayRate",
+          "line": 90
+        },
+        {
+          "kind": "def",
+          "name": "issTotalDistGain",
+          "qualified_name_hint": "RobustInternalModelStability.issTotalDistGain",
+          "line": 94
+        },
+        {
+          "kind": "def",
+          "name": "issAsymptoticRadius",
+          "qualified_name_hint": "RobustInternalModelStability.issAsymptoticRadius",
+          "line": 98
+        },
+        {
+          "kind": "theorem",
+          "name": "issMarginCoeff_pos",
+          "qualified_name_hint": "RobustInternalModelStability.issMarginCoeff_pos",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "issDecayRate_bounds",
+          "qualified_name_hint": "RobustInternalModelStability.issDecayRate_bounds",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "issDecayRate_mul_le",
+          "qualified_name_hint": "RobustInternalModelStability.issDecayRate_mul_le",
+          "line": 121
+        },
+        {
+          "kind": "theorem",
+          "name": "issTotalDistGain_nonneg",
+          "qualified_name_hint": "RobustInternalModelStability.issTotalDistGain_nonneg",
+          "line": 127
+        },
+        {
+          "kind": "theorem",
+          "name": "issAsymptoticRadius_nonneg",
+          "qualified_name_hint": "RobustInternalModelStability.issAsymptoticRadius_nonneg",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "iss_one_step_contraction",
+          "qualified_name_hint": "RobustInternalModelStability.iss_one_step_contraction",
+          "line": 144
+        },
+        {
+          "kind": "def",
+          "name": "issExcessRelDissipative",
+          "qualified_name_hint": "RobustInternalModelStability.issExcessRelDissipative",
+          "line": 189
+        },
+        {
+          "kind": "theorem",
+          "name": "iss_finite_time_storage_bound",
+          "qualified_name_hint": "RobustInternalModelStability.iss_finite_time_storage_bound",
+          "line": 219
+        },
+        {
+          "kind": "theorem",
+          "name": "iss_exists_continuing_run",
+          "qualified_name_hint": "RobustInternalModelStability.iss_exists_continuing_run",
+          "line": 255
+        },
+        {
+          "kind": "theorem",
+          "name": "iss_small_gain_tracking_and_viability",
+          "qualified_name_hint": "RobustInternalModelStability.iss_small_gain_tracking_and_viability",
+          "line": 282
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "structure": 1,
+        "theorem": 10
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "a59b491973ad6436b68aeac9b9de890f4a4e6fb589d9d3e1cfc55c61e72bd0df": {
       "byte_size": 25976,
       "line_count": 637,
@@ -533341,6 +533873,26 @@
         "ProbabilityClosure.SequentialDetection",
         "ProbabilityClosure.DriftCoupling",
         "ProbabilityClosure.CausalSCM"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "ad2479175b7bd918417f1d6d20db9ad94d01354d126a93bf7d5afc4631c03ba0": {
+      "byte_size": 2177,
+      "line_count": 32,
+      "imports": [
+        "RobustInternalModelStability.DiscreteStability",
+        "RobustInternalModelStability.PerturbationRobustness",
+        "RobustInternalModelStability.NonlinearISSTracking",
+        "RobustInternalModelStability.SynthesisAndWalls"
       ],
       "declarations": [],
       "declaration_counts": {},
@@ -712108,6 +712660,129 @@
         "unsafe": []
       },
       "print_axioms_commands": 9
+    },
+    "ea031145cc5ee4d48de15961cdc38049f753b3f1aeb07ef0a43db88249d7753e": {
+      "byte_size": 34159,
+      "line_count": 618,
+      "imports": [
+        "RobustInternalModelStability.DiscreteStability",
+        "OperationalSpace.ContinuousDissipative",
+        "Mathlib.Analysis.Normed.Group.InfiniteSum",
+        "Mathlib.Analysis.SpecificLimits.Normed",
+        "Mathlib.Topology.Algebra.InfiniteSum.Module",
+        "Mathlib.Topology.Algebra.InfiniteSum.NatInt",
+        "Mathlib.Topology.Algebra.Module.FiniteDimension",
+        "Mathlib.Analysis.InnerProductSpace.Calculus",
+        "Mathlib.Analysis.Calculus.FDeriv.Linear",
+        "Mathlib.Analysis.Calculus.Deriv.Comp",
+        "Mathlib.Analysis.SpecialFunctions.Exp",
+        "Mathlib.LinearAlgebra.Charpoly.Basic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "neumannTerm",
+          "qualified_name_hint": "RobustInternalModelStability.neumannTerm",
+          "line": 68
+        },
+        {
+          "kind": "def",
+          "name": "neumannSylvester",
+          "qualified_name_hint": "RobustInternalModelStability.neumannSylvester",
+          "line": 74
+        },
+        {
+          "kind": "theorem",
+          "name": "summable_neumannTerm",
+          "qualified_name_hint": "RobustInternalModelStability.summable_neumannTerm",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "neumannSylvester_solves",
+          "qualified_name_hint": "RobustInternalModelStability.neumannSylvester_solves",
+          "line": 115
+        },
+        {
+          "kind": "theorem",
+          "name": "discrete_francis_wonham_perturbation_robustness",
+          "qualified_name_hint": "RobustInternalModelStability.discrete_francis_wonham_perturbation_robustness",
+          "line": 180
+        },
+        {
+          "kind": "structure",
+          "name": "IsContinuousExo",
+          "qualified_name_hint": "RobustInternalModelStability.IsContinuousExo",
+          "line": 256
+        },
+        {
+          "kind": "structure",
+          "name": "IsContinuousRun",
+          "qualified_name_hint": "RobustInternalModelStability.IsContinuousRun",
+          "line": 262
+        },
+        {
+          "kind": "def",
+          "name": "continuousRunError",
+          "qualified_name_hint": "RobustInternalModelStability.continuousRunError",
+          "line": 270
+        },
+        {
+          "kind": "structure",
+          "name": "InnerLyapunov",
+          "qualified_name_hint": "RobustInternalModelStability.InnerLyapunov",
+          "line": 277
+        },
+        {
+          "kind": "theorem",
+          "name": "InnerLyapunov.injective",
+          "qualified_name_hint": "RobustInternalModelStability.InnerLyapunov.injective",
+          "line": 289
+        },
+        {
+          "kind": "theorem",
+          "name": "InnerLyapunov.perturb_of_le",
+          "qualified_name_hint": "RobustInternalModelStability.InnerLyapunov.perturb_of_le",
+          "line": 311
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_exponential_convergence",
+          "qualified_name_hint": "RobustInternalModelStability.continuous_exponential_convergence",
+          "line": 369
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_francis_wonham_perturbation_robustness",
+          "qualified_name_hint": "RobustInternalModelStability.continuous_francis_wonham_perturbation_robustness",
+          "line": 519
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_step_nonresonant_of_hurwitz",
+          "qualified_name_hint": "RobustInternalModelStability.continuous_step_nonresonant_of_hurwitz",
+          "line": 553
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_constant_disturbance_francis_wonham",
+          "qualified_name_hint": "RobustInternalModelStability.continuous_constant_disturbance_francis_wonham",
+          "line": 574
+        }
+      ],
+      "declaration_counts": {
+        "def": 3,
+        "structure": 3,
+        "theorem": 9
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "ea0a94b3ff6ac6227e488c7236ebf7e24c6d706c2f97aa65a4a2c44f5517c08d": {
       "byte_size": 98940,
