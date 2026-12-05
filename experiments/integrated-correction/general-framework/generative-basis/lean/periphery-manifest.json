@@ -1521,6 +1521,19 @@
       "source": "open-carrier-emergence/OpenCarrierEmergence.lean",
       "receipt": "open-carrier-emergence/open-carrier-emergence-verification.json",
       "checker": "open-carrier-emergence/check_open_carrier_emergence.py"
+    },
+    {
+      "module": "KRWComposition",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "krw-composition-two-stage-universal-strong-composition-and-frontier-bridge",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "krw-composition/KRWComposition.lean",
+      "receipt": "krw-composition/krw-composition-verification.json",
+      "checker": "krw-composition/check_krw_composition.py"
     }
   ]
 }

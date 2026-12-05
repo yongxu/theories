@@ -256,7 +256,8 @@
         "HarmonyAesthetics",
         "NeuralCognitiveDynamics",
         "ScaleRenormalization",
-        "OpenCarrierEmergence"
+        "OpenCarrierEmergence",
+        "KRWComposition"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -303,7 +304,8 @@
         "HarmonyAesthetics",
         "NeuralCognitiveDynamics",
         "ScaleRenormalization",
-        "OpenCarrierEmergence"
+        "OpenCarrierEmergence",
+        "KRWComposition"
       ]
     }
   }
