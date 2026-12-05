@@ -121,7 +121,7 @@ class TestTargetAOffline(unittest.TestCase):
         for cid in ("G04.d_norm_smuggle", "G05.a_typecheck"):
             with self.subTest(case=cid):
                 res = target_a.compile_target_a(load_golden_bundle(cid), verify_lean=False)
-                self.assertEqual((res["verdict"], res["exit_code"]), ("COMPILE_ERROR:独不推义", 4))
+                self.assertEqual((res["verdict"], res["exit_code"]), ("COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN", 4))
 
         pr1 = parse_prc_bundle({
             "stage": "compile",
