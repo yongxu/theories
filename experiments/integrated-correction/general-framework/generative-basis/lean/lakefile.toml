@@ -568,3 +568,8 @@ roots = ["QuantumAC0Advantage"]
 name = "PnPFrontierBridge"
 srcDir = "pnp-frontier-bridge"
 roots = ["PnPFrontierBridge"]
+
+[[lean_lib]]
+name = "PolyTimeOversight"
+srcDir = "polytime-oversight"
+roots = ["PolyTimeOversight"]

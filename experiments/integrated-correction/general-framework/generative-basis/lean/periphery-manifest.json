@@ -1652,6 +1652,19 @@
       "receipt": "pnp-frontier-bridge/pnp-frontier-bridge-verification.json",
       "checker": "pnp-frontier-bridge/check_pnp_frontier_bridge.py",
       "tamper_test": "pnp-frontier-bridge/test_pnp_frontier_bridge_tampers.py"
+    },
+    {
+      "module": "PolyTimeOversight",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "polynomial-time-oversight-qtree-random-trigger-blindness-asymptotic-hybrid-indistinguishability-and-delegated-verification-bounds",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "polytime-oversight/PolyTimeOversight.lean",
+      "receipt": "polytime-oversight/polytime-oversight-verification.json",
+      "checker": "polytime-oversight/check_polytime_oversight.py"
     }
   ]
 }

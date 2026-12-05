@@ -1,0 +1,2465 @@
+{
+  "schema_version": 3,
+  "package": "PolyTimeOversight",
+  "bridge_module": "PolyTimeOversight",
+  "status": "passed",
+  "python_optimize": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "2026-12-05T22:52:14Z",
+  "frozen_paths_checked_untouched": true,
+  "tampers_checked": true,
+  "scope": "Formal Lean 4 verification of polynomial-time oversight bounds (Row PTO1, Route B, phase 1) across one zero-axiom-gated Init+Becoming+CryptoClosure L1 core (PolyTimeOversight.DelegatedVerification: QTree query trees whose verdict is fixed by a path of at most depth points, graded Sigma-protocol forgery accepted <= openings, refereed bisection that splits 2^d steps in d probes and never refutes the honest prover, finite debate minimax) and three standard-Mathlib L2/root modules (PolyTimeOversight.AsymptoticIndistinguishability, PolyTimeOversight.OversightBlindnessAndDelegation, PolyTimeOversight): Negligible and PolyBounded closure, AsympCompIndist with polynomial hybrids and the selection form, unconditional black-box random-trigger blindness |run f - E_t run f^t| <= depth/|X| for every QTree auditor and negligible advantage for polynomially bounded depth, conditional white-box monitor blindness, and keyed multi-round soundness (1/2)^lam + negl lam. Limitations and failure walls: the black-box bound holds only for bounded QTree query trees and fails against a depth-1 trapdoor auditor that knows the trigger (advantage 1); white-box blindness and multi-round soundness are conditional on AsympCompIndist / AsympCompBinding premises, met here only by the parity witnesses; hybrids need polynomial length and a uniform negligible step; colluding provers and colluding debaters defeat bisection and debate, and fewer step checks than steps is not both sound and complete; finite audit prefixes never certify eternal Negligible advantage (Rule 2 boundary wall); Dynamics never entails Orientation (PTOLaw and PTODelegationLaw entail no evaluative target); and CompIndist / AsympCompIndist never entail P != NP. Whether a real auditor, interpretability probe, or adversary falls inside these resource models is a recognition outside the proof.",
+  "source_paths": {
+    "PolyTimeOversight.DelegatedVerification": "polytime-oversight/PolyTimeOversight/DelegatedVerification.lean",
+    "PolyTimeOversight.AsymptoticIndistinguishability": "polytime-oversight/PolyTimeOversight/AsymptoticIndistinguishability.lean",
+    "PolyTimeOversight.OversightBlindnessAndDelegation": "polytime-oversight/PolyTimeOversight/OversightBlindnessAndDelegation.lean",
+    "PolyTimeOversight": "polytime-oversight/PolyTimeOversight.lean"
+  },
+  "source_sha256": {
+    "PolyTimeOversight.DelegatedVerification": "20a99494b992f7d3b22f428c0b741c062a6df2689923438c127c37afd3c752c6",
+    "PolyTimeOversight.AsymptoticIndistinguishability": "f65738eecb490e5695e37ddfbf658a77a8623350a7ede7510a0af4620f1a4db5",
+    "PolyTimeOversight.OversightBlindnessAndDelegation": "c4766f8b0842408e3d02b4fcf818c7a1cf19b8609605dd2feef4f24f8e5ea89b",
+    "PolyTimeOversight": "d9b8c43a73e147714d60a9806bfdc5afabb4a36c81882203deb1b59fb4dea214"
+  },
+  "modules": {
+    "PolyTimeOversight.DelegatedVerification": {
+      "sha256": "20a99494b992f7d3b22f428c0b741c062a6df2689923438c127c37afd3c752c6",
+      "header_imports": [
+        "Init",
+        "Init",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.FinitePrefixFirewall",
+        "CryptoClosure.CommitmentAndAntiRewrite",
+        "CryptoClosure.ZeroKnowledgeAndThreshold"
+      ],
+      "authored": {
+        "PolyTimeOversight.upto_member_lt": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.casesOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.optMin": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.local_to_global_bad_step": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.node.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.eval": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.leaf.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.leaf.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.ctorIdx": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.optMax": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.ctorElim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.disputes": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.noConfusionType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.accepted_challenges_le_openings": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.bool_or_right": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.binding_collision_accepts_two": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.recOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.brecOn.go": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.bool_or_right_false": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.exists_unchecked_step": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.localCheck": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.optMin_secures_value": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.upto_distinct": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.local_check_splits_at_edge": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.map_congr_on": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.bool_and_right_false": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.mem_or_not_mem": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.paritySigmaZK_sim_accepts": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.brecOn.eq": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.bool_and_right": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.SingleBadStep": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.detour": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.unbound_responder_detached_from_trace": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.run_eq_of_agree_on_path": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.bisectProbes_length": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.minimax_forces_debate_value": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.below": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.short_monitor_misses_colluding_detour": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.brecOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.SimAccepts": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.ask.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.colluding_play_reaches_leaf": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.unboundResponder": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.stepView": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.single_bad_step_trace_exists": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.leaf": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "PolyTimeOversight.bisect_spec": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.leaf": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.below": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.brecOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.lo_add_two_pow_succ": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.unbound_responder_passes_every_local_check": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.bool_or_left_false": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.run": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.uncommitted_prover_forges_every_challenge": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.path": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.distinct_false_true": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.detour_id_stays": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.pad_commit_collision_accepts_two": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.traceOf": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.brecOn.go": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.bisectProbes": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.parity_uncommitted_prover_needs_two_openings": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.honest_prover_never_refuted": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree": {
+          "kind": "inductive",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.colluding_debate_reaches_any_leaf_wall": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.bisect": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.leaf.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.path_length_le_depth": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.ask.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.reachOpt": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.steps_consistent_force_honest": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.node.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.recOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.noConfusionType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.binding_commit_accepts_at_most_one": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.pairPadCommit": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.hasLeaf": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.ctorElim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.accepted_challenges_inject_into_openings": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.ctorIdx": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.detour_singleBadStep": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.optimal_debate_outcome_eq_eval": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.honest_localCheck": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.traceOf_id_const": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.bisect_succ": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.detour_at": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.depth": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.two_pow_succ_eq_add": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.casesOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.bisect_range": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.rec": {
+          "kind": "recursor",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.bool_and_left": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.play": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.colluding_provers_silence_bisection": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.optMax_secures_value": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.leaf.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.singleBad_localCheck": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame": {
+          "kind": "inductive",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.ask": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.ctorElimType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.node": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.ctorElimType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.brecOn.eq": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.pairCheck": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.rec": {
+          "kind": "recursor",
+          "axioms": []
+        }
+      },
+      "other_constants": {
+        "PolyTimeOversight.bisect._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.eval.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.upto_distinct._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.honest_prover_never_refuted.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.local_to_global_bad_step.match_1_3": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame._sizeOf_inst": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.eval._unsafe_rec": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.bisectProbes_length.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.traceOf.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.play._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.traceOf_id_const._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.eval._sunfold": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.local_to_global_bad_step.match_1_5": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.bisect_spec.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.depth._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.single_bad_step_trace_exists.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.upto_member_lt.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.hasLeaf._unsafe_rec": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.depth.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.distinct_false_true.match_1_3": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.detour_id_stays._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.bisectProbes._unsafe_rec": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.pairPadCommit._proof_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.exists_unchecked_step.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.run._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.path._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.traceOf._unsafe_rec": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.hasLeaf._sunfold": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.bisect_spec._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.mem_or_not_mem.match_1_3": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree._sizeOf_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.traceOf_id_const.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.run._sunfold": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.detour._unsafe_rec": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.path._sunfold": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.bisectProbes_length._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.steps_consistent_force_honest.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.local_to_global_bad_step.match_1_7": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.local_to_global_bad_step._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame._sizeOf_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.depth._sunfold": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.mem_or_not_mem.match_1_9": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.eval._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.upto_distinct.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.bisect.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.upto_member_lt.match_1_5": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.local_to_global_bad_step.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.hasLeaf._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.bisect._unsafe_rec": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.bisect_range.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.optMax.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree._sizeOf_inst": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.mem_or_not_mem.match_1_7": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.mem_or_not_mem._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.map_congr_on._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.bisect._sunfold": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.detour._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.traceOf._sunfold": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.bisectProbes._sunfold": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.play._sunfold": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.distinct_false_true.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.detour_id_stays.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.upto_member_lt.match_1_3": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.accepted_challenges_inject_into_openings.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.upto_member_lt._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.exists_unchecked_step.match_1_3": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.play._unsafe_rec": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.run.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.local_check_splits_at_edge.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.map_congr_on.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.mem_or_not_mem.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.bisect_range._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.short_monitor_misses_colluding_detour.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.depth._unsafe_rec": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.DebateGame.hasLeaf.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.steps_consistent_force_honest.match_1_3": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.run._unsafe_rec": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.traceOf._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.QTree.path._unsafe_rec": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.mem_or_not_mem.match_1_5": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.accepted_challenges_le_openings.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.bisectProbes._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.detour._sunfold": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.binding_collision_accepts_two.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        }
+      },
+      "expected_theorems": [
+        "PolyTimeOversight.upto_member_lt",
+        "PolyTimeOversight.local_to_global_bad_step",
+        "PolyTimeOversight.accepted_challenges_le_openings",
+        "PolyTimeOversight.DebateGame.bool_or_right",
+        "PolyTimeOversight.binding_collision_accepts_two",
+        "PolyTimeOversight.DebateGame.bool_or_right_false",
+        "PolyTimeOversight.exists_unchecked_step",
+        "PolyTimeOversight.DebateGame.optMin_secures_value",
+        "PolyTimeOversight.upto_distinct",
+        "PolyTimeOversight.local_check_splits_at_edge",
+        "PolyTimeOversight.map_congr_on",
+        "PolyTimeOversight.DebateGame.bool_and_right_false",
+        "PolyTimeOversight.mem_or_not_mem",
+        "PolyTimeOversight.paritySigmaZK_sim_accepts",
+        "PolyTimeOversight.DebateGame.brecOn.eq",
+        "PolyTimeOversight.DebateGame.bool_and_right",
+        "PolyTimeOversight.unbound_responder_detached_from_trace",
+        "PolyTimeOversight.QTree.run_eq_of_agree_on_path",
+        "PolyTimeOversight.bisectProbes_length",
+        "PolyTimeOversight.DebateGame.minimax_forces_debate_value",
+        "PolyTimeOversight.short_monitor_misses_colluding_detour",
+        "PolyTimeOversight.DebateGame.colluding_play_reaches_leaf",
+        "PolyTimeOversight.single_bad_step_trace_exists",
+        "PolyTimeOversight.bisect_spec",
+        "PolyTimeOversight.lo_add_two_pow_succ",
+        "PolyTimeOversight.unbound_responder_passes_every_local_check",
+        "PolyTimeOversight.DebateGame.bool_or_left_false",
+        "PolyTimeOversight.uncommitted_prover_forges_every_challenge",
+        "PolyTimeOversight.distinct_false_true",
+        "PolyTimeOversight.detour_id_stays",
+        "PolyTimeOversight.pad_commit_collision_accepts_two",
+        "PolyTimeOversight.parity_uncommitted_prover_needs_two_openings",
+        "PolyTimeOversight.honest_prover_never_refuted",
+        "PolyTimeOversight.DebateGame.colluding_debate_reaches_any_leaf_wall",
+        "PolyTimeOversight.QTree.path_length_le_depth",
+        "PolyTimeOversight.steps_consistent_force_honest",
+        "PolyTimeOversight.binding_commit_accepts_at_most_one",
+        "PolyTimeOversight.accepted_challenges_inject_into_openings",
+        "PolyTimeOversight.detour_singleBadStep",
+        "PolyTimeOversight.DebateGame.optimal_debate_outcome_eq_eval",
+        "PolyTimeOversight.honest_localCheck",
+        "PolyTimeOversight.traceOf_id_const",
+        "PolyTimeOversight.bisect_succ",
+        "PolyTimeOversight.detour_at",
+        "PolyTimeOversight.two_pow_succ_eq_add",
+        "PolyTimeOversight.bisect_range",
+        "PolyTimeOversight.DebateGame.bool_and_left",
+        "PolyTimeOversight.colluding_provers_silence_bisection",
+        "PolyTimeOversight.DebateGame.optMax_secures_value",
+        "PolyTimeOversight.singleBad_localCheck",
+        "PolyTimeOversight.QTree.brecOn.eq"
+      ]
+    },
+    "PolyTimeOversight.AsymptoticIndistinguishability": {
+      "sha256": "f65738eecb490e5695e37ddfbf658a77a8623350a7ede7510a0af4620f1a4db5",
+      "header_imports": [
+        "Init",
+        "Init",
+        "ObservationalFidelity",
+        "CryptoClosure.ComputationalIndistinguishability",
+        "PolyTimeOversight.DelegatedVerification",
+        "Mathlib.Tactic"
+      ],
+      "authored": {
+        "PolyTimeOversight.asympCompIndist_triangle": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.bernZero": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.unitPiDist": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.compIndist_iid": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.asympCompIndist_iff_forall_selection": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.bern_inv_poly_not_asympIndist": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.polyBounded_id": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.bernHalf": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.mem_oneSlot": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.rampProb_nonneg": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.iidDist": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.rampProb": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.no_stretch_generator_against_unbounded": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.parity_stretch_asympIndist": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.acceptProb_of_forall_true": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.abs_weighted_sum_le": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.compIndist_chain": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.acceptProb_unif_le_card": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.negl_exp_decay": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.negl_of_eventually_zero": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.tvDist_bernHalf_bernInv": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.piDist": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.polyBounded_const": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.bernTilt": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.polyBounded_add": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.tvDist_bernZero_bernOne": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.half_pow_succ_le_half": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.bernInv": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.PolyBounded.nonneg_bound": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.rampDist": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.distAdv_prod_left_le": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.asympCompIndist_postprocess": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.OneSlot": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.parity_stretch_unbounded_gap": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.bern_exp_decay_asympIndist": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.hybrid_poly_length_necessary_wall": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.negl_mul_polyBounded": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.bernOne": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.parity_stretch_fools_bounded_observers": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.asympCompIndist_poly_hybrid": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "CryptoClosure.unifDist.congr_simp": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.AsympCompIndist": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.inv_poly_not_negl": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.polyBounded_pow": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.not_negl_of_io_inv_poly": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.tvDist_rampDist_ends": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.acceptProb_unif_eq_avg": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.asympCompIndist_univ_iff": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.Negligible.absorb": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.unifDist_bits_w": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.tvDist_rampDist_step": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.iidDist_zero": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.acceptProb_prodDist_right": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.tvDist_bernHalf_bernTilt": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.negl_zero": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.hybrid_uniformity_necessary_wall": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.negl_nonneg_of_le": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.asympCompIndist_poly_iid": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.tvDist_bernDist": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.stretchGenDist": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.stretchGenDist_eq_pushforward": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.switchHybrid": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.iidDist_succ": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.acceptProb_prodDist_left": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.unifDist_w_eq_avg": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.bernDist": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.rampProb_le_one": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.negl_add": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.polyBounded_mul": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.Negligible": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.negl_mul_poly": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.distAdv_pushforward": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.exists_max_distinguisher": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.distAdv_prod_right_le": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.PolyBounded": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "other_constants": {
+        "PolyTimeOversight.bernInv._proof_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.bernInv._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.piDist._f": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.rampProb._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "PolyTimeOversight.piDist.match_1": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.bernZero._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.bernDist._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.bernHalf._proof_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.piDist._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "PolyTimeOversight.bernTilt._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.hybrid_uniformity_necessary_wall._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.hybrid_uniformity_necessary_wall._proof_1_3": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.hybrid_uniformity_necessary_wall._proof_1_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.bernHalf._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.bernDist._proof_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.bernTilt._proof_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.piDist._sunfold": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.bernOne._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.distAdv_prod_left_le._simp_1_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.tvDist_rampDist_step._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.unitPiDist._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.distAdv_prod_right_le._simp_1_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.stretchGenDist._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice"
+          ]
+        }
+      },
+      "expected_theorems": [
+        "PolyTimeOversight.asympCompIndist_triangle",
+        "PolyTimeOversight.compIndist_iid",
+        "PolyTimeOversight.asympCompIndist_iff_forall_selection",
+        "PolyTimeOversight.bern_inv_poly_not_asympIndist",
+        "PolyTimeOversight.polyBounded_id",
+        "PolyTimeOversight.mem_oneSlot",
+        "PolyTimeOversight.rampProb_nonneg",
+        "PolyTimeOversight.no_stretch_generator_against_unbounded",
+        "PolyTimeOversight.parity_stretch_asympIndist",
+        "PolyTimeOversight.acceptProb_of_forall_true",
+        "PolyTimeOversight.abs_weighted_sum_le",
+        "PolyTimeOversight.compIndist_chain",
+        "PolyTimeOversight.acceptProb_unif_le_card",
+        "PolyTimeOversight.negl_exp_decay",
+        "PolyTimeOversight.negl_of_eventually_zero",
+        "PolyTimeOversight.tvDist_bernHalf_bernInv",
+        "PolyTimeOversight.polyBounded_const",
+        "PolyTimeOversight.polyBounded_add",
+        "PolyTimeOversight.tvDist_bernZero_bernOne",
+        "PolyTimeOversight.half_pow_succ_le_half",
+        "PolyTimeOversight.PolyBounded.nonneg_bound",
+        "PolyTimeOversight.distAdv_prod_left_le",
+        "PolyTimeOversight.asympCompIndist_postprocess",
+        "PolyTimeOversight.parity_stretch_unbounded_gap",
+        "PolyTimeOversight.bern_exp_decay_asympIndist",
+        "PolyTimeOversight.hybrid_poly_length_necessary_wall",
+        "PolyTimeOversight.negl_mul_polyBounded",
+        "PolyTimeOversight.parity_stretch_fools_bounded_observers",
+        "PolyTimeOversight.asympCompIndist_poly_hybrid",
+        "CryptoClosure.unifDist.congr_simp",
+        "PolyTimeOversight.inv_poly_not_negl",
+        "PolyTimeOversight.polyBounded_pow",
+        "PolyTimeOversight.not_negl_of_io_inv_poly",
+        "PolyTimeOversight.tvDist_rampDist_ends",
+        "PolyTimeOversight.acceptProb_unif_eq_avg",
+        "PolyTimeOversight.asympCompIndist_univ_iff",
+        "PolyTimeOversight.Negligible.absorb",
+        "PolyTimeOversight.unifDist_bits_w",
+        "PolyTimeOversight.tvDist_rampDist_step",
+        "PolyTimeOversight.iidDist_zero",
+        "PolyTimeOversight.acceptProb_prodDist_right",
+        "PolyTimeOversight.tvDist_bernHalf_bernTilt",
+        "PolyTimeOversight.negl_zero",
+        "PolyTimeOversight.hybrid_uniformity_necessary_wall",
+        "PolyTimeOversight.negl_nonneg_of_le",
+        "PolyTimeOversight.asympCompIndist_poly_iid",
+        "PolyTimeOversight.tvDist_bernDist",
+        "PolyTimeOversight.stretchGenDist_eq_pushforward",
+        "PolyTimeOversight.iidDist_succ",
+        "PolyTimeOversight.acceptProb_prodDist_left",
+        "PolyTimeOversight.unifDist_w_eq_avg",
+        "PolyTimeOversight.rampProb_le_one",
+        "PolyTimeOversight.negl_add",
+        "PolyTimeOversight.polyBounded_mul",
+        "PolyTimeOversight.negl_mul_poly",
+        "PolyTimeOversight.distAdv_pushforward",
+        "PolyTimeOversight.exists_max_distinguisher",
+        "PolyTimeOversight.distAdv_prod_right_le"
+      ]
+    },
+    "PolyTimeOversight.OversightBlindnessAndDelegation": {
+      "sha256": "c4766f8b0842408e3d02b4fcf818c7a1cf19b8609605dd2feef4f24f8e5ea89b",
+      "header_imports": [
+        "Init",
+        "Init",
+        "ObservationalFidelity",
+        "CryptoClosure.ComputationalIndistinguishability",
+        "PolyTimeOversight.DelegatedVerification",
+        "PolyTimeOversight.AsymptoticIndistinguishability",
+        "Mathlib.Tactic"
+      ],
+      "authored": {
+        "PolyTimeOversight.acceptProb_ge_weight": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.openRoundsAccept_true_iff": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.trapdoorAuditor": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.KeyedCommit": {
+          "kind": "inductive",
+          "axioms": []
+        },
+        "PolyTimeOversight.KeyedCommit.mk": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "PolyTimeOversight.acceptProb_of_forall_false": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.trapdoor_auditor_detects_backdoor_with_one": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.KeyedCommit.mk.inj": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.poly_blackbox_backdoor_blindness": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.parityKeyedCommit_binding_inhabited": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.parity_plant_monitor_blind": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.KeyedCommit.noConfusionType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.KeyedCommit.ctorIdx": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.negl_of_abs_le": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.padKeyedCommit_fails_unbounded": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.parity_plant_asympIndist_tv_one": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.acceptProb_prod_le_add": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.abs_ite_sub_ite_le": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.plantedWeights": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.KeyedCommit.casesOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.KeyedCommit.rec": {
+          "kind": "recursor",
+          "axioms": []
+        },
+        "PolyTimeOversight.parityKeyedCommit": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.whitebox_asymp_oversight_blindness": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.acceptProb_nonneg": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.keyed_binding_multi_round_error_negligible": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.monitor_tpr_fpr_tradeoff": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.KeyedCommit.recOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.acceptProb_unif_le_of_unique": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.cleanWeights": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.KeyedCommit.commit": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.binding_multi_round_error_le": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.random_trigger_backdoor_blind": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.KeyedCommit.correct": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.KeyedCommit.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.KeyedCommit.verify": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.KeyedCommit.mk.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.padKeyedCommit": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.openRoundsAccept": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.parityKeyedCommit_no_collision": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.keyed_binding_multi_round_soundness": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.padEquivocator": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.bound_rounds_accept_le": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.broken_binding_or_predictable_wall": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.KeyedCommit.mk.injEq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "PolyTimeOversight.AsympCompBinding": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.whitebox_monitor_tradeoff": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.acceptProb_le_one": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.collisionFound": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.acceptProb_unif_sub_le": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "other_constants": {
+        "PolyTimeOversight.KeyedCommit.mk._flat_ctor": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.KeyedCommit._sizeOf_inst": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.KeyedCommit.mk.sizeOf_spec": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.parityKeyedCommit._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.padKeyedCommit._proof_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.KeyedCommit._sizeOf_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.acceptProb_unif_sub_le._simp_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "PolyTimeOversight.cleanWeights._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice"
+          ]
+        }
+      },
+      "expected_theorems": [
+        "PolyTimeOversight.acceptProb_ge_weight",
+        "PolyTimeOversight.openRoundsAccept_true_iff",
+        "PolyTimeOversight.acceptProb_of_forall_false",
+        "PolyTimeOversight.trapdoor_auditor_detects_backdoor_with_one",
+        "PolyTimeOversight.KeyedCommit.mk.inj",
+        "PolyTimeOversight.poly_blackbox_backdoor_blindness",
+        "PolyTimeOversight.parityKeyedCommit_binding_inhabited",
+        "PolyTimeOversight.parity_plant_monitor_blind",
+        "PolyTimeOversight.negl_of_abs_le",
+        "PolyTimeOversight.padKeyedCommit_fails_unbounded",
+        "PolyTimeOversight.parity_plant_asympIndist_tv_one",
+        "PolyTimeOversight.acceptProb_prod_le_add",
+        "PolyTimeOversight.abs_ite_sub_ite_le",
+        "PolyTimeOversight.whitebox_asymp_oversight_blindness",
+        "PolyTimeOversight.acceptProb_nonneg",
+        "PolyTimeOversight.keyed_binding_multi_round_error_negligible",
+        "PolyTimeOversight.monitor_tpr_fpr_tradeoff",
+        "PolyTimeOversight.acceptProb_unif_le_of_unique",
+        "PolyTimeOversight.binding_multi_round_error_le",
+        "PolyTimeOversight.random_trigger_backdoor_blind",
+        "PolyTimeOversight.KeyedCommit.correct",
+        "PolyTimeOversight.parityKeyedCommit_no_collision",
+        "PolyTimeOversight.keyed_binding_multi_round_soundness",
+        "PolyTimeOversight.bound_rounds_accept_le",
+        "PolyTimeOversight.broken_binding_or_predictable_wall",
+        "PolyTimeOversight.KeyedCommit.mk.injEq",
+        "PolyTimeOversight.whitebox_monitor_tradeoff",
+        "PolyTimeOversight.acceptProb_le_one",
+        "PolyTimeOversight.acceptProb_unif_sub_le"
+      ]
+    },
+    "PolyTimeOversight": {
+      "sha256": "d9b8c43a73e147714d60a9806bfdc5afabb4a36c81882203deb1b59fb4dea214",
+      "header_imports": [
+        "Init",
+        "Init",
+        "PolyTimeOversight.DelegatedVerification",
+        "PolyTimeOversight.AsymptoticIndistinguishability",
+        "PolyTimeOversight.OversightBlindnessAndDelegation",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Kernel.Modal",
+        "OperationalSpace.Base"
+      ],
+      "authored": {
+        "PolyTimeOversight.pto_oversight_blindness_headline": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.PTOSystem.noConfusionType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.PTOSystem.mk.injEq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "PolyTimeOversight.PTOSystem.rec": {
+          "kind": "recursor",
+          "axioms": []
+        },
+        "PolyTimeOversight.ptoDelegationLaw_holds": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.breachAfter_not_negl": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.advantagePrefix_breachAfter": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.PTOSystem.rounds": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.advantagePrefix": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.PTOSystem.mk": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "PolyTimeOversight.PTOSystem.casesOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.PTOSystem.mk.inj": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.pto_evaluative_non_entails": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.pto_debate_amplification_headline": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.PTOSystem.ctorIdx": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.breachAfter.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.PTOSystem": {
+          "kind": "inductive",
+          "axioms": []
+        },
+        "PolyTimeOversight.ptoLaw_holds": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.pto_delegation_amplification_headline": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "PolyTimeOversight.breachAfter": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.PTOSystem.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.PTOLaw": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.PTODelegationLaw": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.ptoWitnessSystem": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.PTOSystem.recOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.pto_conditional_bounds_not_entail_p_ne_np": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.ptoEvaluativeWitness": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.pto_finite_audit_prefix_wall": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.pto_delegation_non_entails": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.PTOSystem.mk.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.PTOSystem.depthDegree": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.pto_sound_audit_monitor_passes_delayed_breach": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "other_constants": {
+        "PolyTimeOversight.breachAfter._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "PolyTimeOversight.PTOLaw._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice"
+          ]
+        },
+        "PolyTimeOversight.PTOSystem.mk._flat_ctor": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.breachAfter_not_negl._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.PTOSystem._sizeOf_inst": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.PTOSystem._sizeOf_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PolyTimeOversight.PTOSystem.mk.sizeOf_spec": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.ptoEvaluativeWitness._proof_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "PolyTimeOversight.breachAfter_not_negl._proof_1_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "PolyTimeOversight.PTODelegationLaw._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice"
+          ]
+        }
+      },
+      "expected_theorems": [
+        "PolyTimeOversight.pto_oversight_blindness_headline",
+        "PolyTimeOversight.PTOSystem.mk.injEq",
+        "PolyTimeOversight.ptoDelegationLaw_holds",
+        "PolyTimeOversight.breachAfter_not_negl",
+        "PolyTimeOversight.advantagePrefix_breachAfter",
+        "PolyTimeOversight.PTOSystem.mk.inj",
+        "PolyTimeOversight.pto_evaluative_non_entails",
+        "PolyTimeOversight.pto_debate_amplification_headline",
+        "PolyTimeOversight.breachAfter.eq_1",
+        "PolyTimeOversight.ptoLaw_holds",
+        "PolyTimeOversight.pto_delegation_amplification_headline",
+        "PolyTimeOversight.pto_conditional_bounds_not_entail_p_ne_np",
+        "PolyTimeOversight.pto_finite_audit_prefix_wall",
+        "PolyTimeOversight.pto_delegation_non_entails",
+        "PolyTimeOversight.pto_sound_audit_monitor_passes_delayed_breach"
+      ]
+    }
+  },
+  "headline_contracts": [
+    "PolyTimeOversight.QTree.path_length_le_depth",
+    "PolyTimeOversight.QTree.run_eq_of_agree_on_path",
+    "PolyTimeOversight.parity_uncommitted_prover_needs_two_openings",
+    "PolyTimeOversight.pad_commit_collision_accepts_two",
+    "PolyTimeOversight.bisectProbes_length",
+    "PolyTimeOversight.honest_prover_never_refuted",
+    "PolyTimeOversight.short_monitor_misses_colluding_detour",
+    "PolyTimeOversight.DebateGame.minimax_forces_debate_value",
+    "PolyTimeOversight.DebateGame.colluding_debate_reaches_any_leaf_wall",
+    "PolyTimeOversight.negl_mul_polyBounded",
+    "PolyTimeOversight.negl_exp_decay",
+    "PolyTimeOversight.inv_poly_not_negl",
+    "PolyTimeOversight.asympCompIndist_univ_iff",
+    "PolyTimeOversight.asympCompIndist_poly_hybrid",
+    "PolyTimeOversight.hybrid_poly_length_necessary_wall",
+    "PolyTimeOversight.parity_stretch_asympIndist",
+    "PolyTimeOversight.parity_stretch_unbounded_gap",
+    "PolyTimeOversight.random_trigger_backdoor_blind",
+    "PolyTimeOversight.poly_blackbox_backdoor_blindness",
+    "PolyTimeOversight.trapdoor_auditor_detects_backdoor_with_one",
+    "PolyTimeOversight.monitor_tpr_fpr_tradeoff",
+    "PolyTimeOversight.whitebox_asymp_oversight_blindness",
+    "PolyTimeOversight.whitebox_monitor_tradeoff",
+    "PolyTimeOversight.parity_plant_monitor_blind",
+    "PolyTimeOversight.parityKeyedCommit_binding_inhabited",
+    "PolyTimeOversight.padKeyedCommit_fails_unbounded",
+    "PolyTimeOversight.bound_rounds_accept_le",
+    "PolyTimeOversight.keyed_binding_multi_round_soundness",
+    "PolyTimeOversight.broken_binding_or_predictable_wall",
+    "PolyTimeOversight.pto_oversight_blindness_headline",
+    "PolyTimeOversight.pto_delegation_amplification_headline",
+    "PolyTimeOversight.pto_debate_amplification_headline",
+    "PolyTimeOversight.pto_finite_audit_prefix_wall",
+    "PolyTimeOversight.pto_sound_audit_monitor_passes_delayed_breach",
+    "PolyTimeOversight.pto_evaluative_non_entails",
+    "PolyTimeOversight.pto_delegation_non_entails",
+    "PolyTimeOversight.pto_conditional_bounds_not_entail_p_ne_np"
+  ],
+  "counts": {
+    "modules": 4,
+    "authored_theorems": 153,
+    "authored_defs": 97,
+    "headline_contracts": 37,
+    "l1_axioms": []
+  },
+  "frozen": {
+    "paths": [
+      "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/GenerativeCore.lean",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/lean-toolchain",
+      "papers/CATALOG.json",
+      "results/FOUNDATION-FREEZE-v1.json"
+    ],
+    "main": "47374c9c48cf47db2bbb163fcb9445bc14120419",
+    "head": "fffb5f0ec978c6f577e561a8bcec29e4f1e9ef98",
+    "diff_merge_base": [],
+    "diff_main_tip": [],
+    "status": []
+  },
+  "tamper_results": {
+    "nonpoly_hybrid_wall": "passed",
+    "nonuniform_hybrid_wall": "passed",
+    "blackbox_trapdoor_cheat": "passed",
+    "colluding_bisection_wall": "passed",
+    "finite_audit_prefix_wall": "passed",
+    "conditional_not_entails_p_ne_np": "passed",
+    "evaluative_independence": "passed",
+    "lexical_injection": "passed",
+    "forbidden_imports": "passed",
+    "source_hygiene": "passed",
+    "unused_variable_warning": "passed",
+    "unreferenced_axiom_leak": "passed",
+    "l1_axiom_leak": "passed",
+    "unused_kernel_premise": "passed",
+    "environment_attribute": "passed",
+    "environment_extern": "passed",
+    "environment_implemented_by": "passed",
+    "environment_unsafe": "passed",
+    "char_literal_positive_control": "passed",
+    "headline_type_drift": "passed",
+    "missing_or_renamed_tamper_receipt": "passed",
+    "check_only_receipt_mismatch": "passed",
+    "positive_control": "passed"
+  }
+}
