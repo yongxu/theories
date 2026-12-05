@@ -17,23 +17,41 @@ use daoli_kernel::{
 };
 
 use crate::checker;
-use crate::ir::{CGGExpr, CheckReport, Diagnostic, Taint};
+use crate::ir::{
+    CGGExpr, CheckReport, CombinatorSymbol, Diagnostic, RoleSlot, RoleSubTag, Stratum, Taint,
+    ALL_COMBINATOR_SYMBOLS,
+};
 use crate::json::Value;
 
-pub const CONST_EQ: u32 = 1;
-pub const CONST_EQ_REFL: u32 = 2;
-pub const CONST_EQ_REC: u32 = 3;
-pub const CONST_DYN_OBJ: u32 = 4;
-pub const CONST_REIFY_DYN: u32 = 5;
-pub const CONST_UNFOLD_DYN: u32 = 6;
-pub const CONST_REL: u32 = 7;
-pub const CONST_CLOSED: u32 = 8;
-pub const CONST_REIFY_UNFOLD_THM: u32 = 9;
-pub const CONST_CLOSED_SELF_THM: u32 = 10;
-pub const CONST_COMPILED_WITNESS: u32 = 11;
+/// Named M3A `UCICLowering.lean` `ConstId 1..=23` combinator declarations sit at
+/// IDs `1..=23`; supporting CGG equality/dynamics prelude declarations follow at `24..=34`.
+pub const CONST_EQ: u32 = 24;
+pub const CONST_EQ_REFL: u32 = 25;
+pub const CONST_EQ_REC: u32 = 26;
+pub const CONST_DYN_OBJ: u32 = 27;
+pub const CONST_REIFY_DYN: u32 = 28;
+pub const CONST_UNFOLD_DYN: u32 = 29;
+pub const CONST_REL: u32 = 30;
+pub const CONST_CLOSED: u32 = 31;
+pub const CONST_REIFY_UNFOLD_THM: u32 = 32;
+pub const CONST_CLOSED_SELF_THM: u32 = 33;
+pub const CONST_COMPILED_WITNESS: u32 = 34;
 
 fn s1() -> TaintEffect {
     TaintEffect::clean_s1()
+}
+
+fn sym_taint(sym: CombinatorSymbol) -> TaintEffect {
+    match sym.stratum() {
+        Stratum::S1 => TaintEffect::clean_s1(),
+        Stratum::S2 => TaintEffect::s2(alloc::collections::BTreeSet::new()),
+        Stratum::S3 => TaintEffect::s3(alloc::collections::BTreeSet::new()),
+        Stratum::U => TaintEffect::reading_u(),
+    }
+}
+
+pub fn combinator_const_id(sym: CombinatorSymbol) -> u32 {
+    sym.const_id()
 }
 
 fn pi(role: KRole, dom: Term, cod: Term) -> Term {
@@ -77,6 +95,59 @@ fn prop() -> Term {
 }
 
 pub fn cgg_prelude_decls() -> Vec<DeclInput> {
+    let mut decls = Vec::with_capacity(ALL_COMBINATOR_SYMBOLS.len() + 7);
+    for &sym in ALL_COMBINATOR_SYMBOLS.iter() {
+        let cid = sym.const_id();
+        let eff = sym_taint(sym);
+        let (ty, val) = if sym.is_binary() {
+            (
+                pi(
+                    KRole::Domain,
+                    prop(),
+                    pi(
+                        KRole::Witness,
+                        Term::Var(0),
+                        pi(KRole::Premise, Term::Var(1), Term::Var(2)),
+                    ),
+                ),
+                lam(
+                    KRole::Domain,
+                    prop(),
+                    lam(
+                        KRole::Witness,
+                        Term::Var(0),
+                        lam(KRole::Premise, Term::Var(1), Term::Var(1)),
+                    ),
+                ),
+            )
+        } else {
+            (
+                pi(
+                    KRole::Domain,
+                    prop(),
+                    pi(KRole::Witness, Term::Var(0), Term::Var(1)),
+                ),
+                lam(
+                    KRole::Domain,
+                    prop(),
+                    lam(KRole::Witness, Term::Var(0), Term::Var(0)),
+                ),
+            )
+        };
+        decls.push(DeclInput::Def {
+            id: cid,
+            name: String::from(sym.kernel_decl_name()),
+            level_params: 0,
+            eff_params: 0,
+            declared_eff: eff,
+            totality: Totality::Total,
+            ty,
+            val,
+            transparent: true,
+            level_constraints: vec![],
+        });
+    }
+
     let u0 = Level::Param(0);
     let eq_ind = DeclInput::Inductive(InductiveInput {
         id: CONST_EQ,
@@ -337,7 +408,8 @@ pub fn cgg_prelude_decls() -> Vec<DeclInput> {
         level_constraints: vec![],
     };
 
-    vec![eq_ind, dyn_obj, reify_dyn, unfold_dyn, rel_def, closed_def, reify_thm]
+    decls.extend([eq_ind, dyn_obj, reify_dyn, unfold_dyn, rel_def, closed_def, reify_thm]);
+    decls
 }
 
 pub fn build_cgg_kernel_env() -> Result<Env, Diagnostic> {
@@ -351,22 +423,154 @@ pub fn build_cgg_kernel_env() -> Result<Env, Diagnostic> {
     Ok(env)
 }
 
-/// Lower a CGG expression to a `daoli-kernel` `Term` preserving taint stratum/offers:
-/// `fun (P : Prop) (h : P) => h` with `capture_eff = report.taint`.
+fn p_ref(depth: u32) -> Term {
+    Term::Var(depth + 1)
+}
+
+fn h_ref(depth: u32) -> Term {
+    Term::Var(depth)
+}
+
+fn child_pair(expr: &CGGExpr) -> (Option<&CGGExpr>, Option<&CGGExpr>) {
+    match expr {
+        CGGExpr::Seq(a, b)
+        | CGGExpr::Meet(a, b)
+        | CGGExpr::Prod(a, b)
+        | CGGExpr::Implies(a, b) => (Some(a), Some(b)),
+        CGGExpr::Guard { pred, base } => (Some(pred), Some(base)),
+        CGGExpr::Restrict { domain, body } => (Some(domain), Some(body)),
+        CGGExpr::ContPack { rel, class } => (Some(rel), Some(class)),
+        CGGExpr::ClosedPack { rel, pred }
+        | CGGExpr::BoxModal { rel, pred }
+        | CGGExpr::DiaModal { rel, pred } => (Some(rel), Some(pred)),
+        CGGExpr::Forall { dom, body, .. }
+        | CGGExpr::Exists { dom, body, .. }
+        | CGGExpr::TelescopePack { dom, body, .. } => (Some(dom), Some(body)),
+        CGGExpr::MetaBundle { left, right, .. } | CGGExpr::UnmappedFrame { left, right } => {
+            (Some(left), Some(right))
+        }
+        CGGExpr::ValenceAct { verb, target, .. } => (Some(verb), Some(target)),
+        CGGExpr::ClockGate { obs, switch, .. } => (Some(obs), Some(switch)),
+        CGGExpr::DistCross {
+            subjects,
+            predicates,
+        } => (subjects.first(), predicates.first()),
+        CGGExpr::SenseApp { args, .. } => (args.first(), args.get(1)),
+        CGGExpr::RoleApp { fn_expr, arg, .. } => (Some(fn_expr), Some(arg)),
+        CGGExpr::Converse(x)
+        | CGGExpr::Mutual(x)
+        | CGGExpr::DomProj(x)
+        | CGGExpr::CodProj(x)
+        | CGGExpr::Bearer(x)
+        | CGGExpr::ClassPack(x)
+        | CGGExpr::Reify(x)
+        | CGGExpr::Unfold(x)
+        | CGGExpr::Reach(x)
+        | CGGExpr::Lfp(x)
+        | CGGExpr::Gfp(x)
+        | CGGExpr::Not(x)
+        | CGGExpr::InfOften(x) => (Some(x), None),
+        CGGExpr::QuotPack { inner, .. }
+        | CGGExpr::Redup { inner, .. }
+        | CGGExpr::AtCtx { inner, .. }
+        | CGGExpr::Monitor { inner, .. }
+        | CGGExpr::CatalyticStride { inner, .. }
+        | CGGExpr::FreshRead { inner, .. }
+        | CGGExpr::StaleRead { inner, .. }
+        | CGGExpr::WitnessTag { inner, .. }
+        | CGGExpr::LiveHandle { inner, .. }
+        | CGGExpr::FrozenSymbol { inner, .. }
+        | CGGExpr::FiberCast { inner, .. } => (Some(inner), None),
+        CGGExpr::MetaLift { body, .. } | CGGExpr::QuoteGate { body, .. } => (Some(body), None),
+        CGGExpr::RolePred { role } => (Some(role), None),
+        CGGExpr::Var(_)
+        | CGGExpr::Root { .. }
+        | CGGExpr::OfferNode { .. }
+        | CGGExpr::SelfCompleteClaim { .. }
+        | CGGExpr::EternalCertClaim { .. }
+        | CGGExpr::UnmappedYet { .. }
+        | CGGExpr::IdiomDrift { .. }
+        | CGGExpr::UnsplitDangClaim { .. } => (None, None),
+    }
+}
+
+fn lower_expr_proof(expr: &CGGExpr, depth: u32, k_eff: &TaintEffect) -> Term {
+    if depth >= 64 {
+        return h_ref(depth);
+    }
+    let sym = expr.combinator_symbol();
+    let cid = sym.const_id();
+    if let CGGExpr::RoleApp { role, fn_expr, arg } = expr {
+        let a_proof = lower_expr_proof(arg, depth, k_eff);
+        let f_proof = lower_expr_proof(fn_expr, depth + 1, k_eff);
+        let body = app(
+            app(app(c(cid, vec![]), p_ref(depth + 1)), f_proof),
+            Term::Var(0),
+        );
+        return app(
+            Term::Lam {
+                role: role.to_kernel(),
+                dom_eff: s1(),
+                capture_eff: k_eff.clone(),
+                dom: Box::new(p_ref(depth)),
+                body: Box::new(body),
+            },
+            a_proof,
+        );
+    }
+    let (c1, c2) = child_pair(expr);
+    let p1 = match c1 {
+        Some(e) => lower_expr_proof(e, depth, k_eff),
+        None => h_ref(depth),
+    };
+    if sym.is_binary() {
+        let p2 = match c2 {
+            Some(e) => lower_expr_proof(e, depth, k_eff),
+            None => h_ref(depth),
+        };
+        app(app(app(c(cid, vec![]), p_ref(depth)), p1), p2)
+    } else {
+        app(app(c(cid, vec![]), p_ref(depth)), p1)
+    }
+}
+
+/// Record the lossless `RoleSlot` `11 ↔ 8` retraction trace for every `RoleApp` in `expr`.
+pub fn collect_role_retraction_trace(expr: &CGGExpr) -> Vec<(RoleSlot, KRole, RoleSubTag)> {
+    let mut out = Vec::new();
+    let mut stack = vec![expr];
+    while let Some(node) = stack.pop() {
+        if let CGGExpr::RoleApp { role, .. } = node {
+            out.push((*role, role.to_kernel(), role.sub_tag()));
+        }
+        let (c1, c2) = child_pair(node);
+        if let Some(right) = c2 {
+            stack.push(right);
+        }
+        if let Some(left) = c1 {
+            stack.push(left);
+        }
+    }
+    out
+}
+
+/// Lower a CGG expression to a `daoli-kernel` `Term` using named `ConstId 1..=23` combinators
+/// and retracted 8-slot `RoleSlot` binders, preserving taint stratum/offers:
+/// `fun (P : Prop) (h : P) => <const_id_proof>` with `capture_eff = report.taint`.
 pub fn expr_to_ucic_term(expr: &CGGExpr) -> Term {
     let report = checker::check(expr);
     let k_eff = report.taint.to_kernel();
+    let proof_body = lower_expr_proof(expr, 0, &k_eff);
     Term::Lam {
         role: KRole::Domain,
         dom_eff: s1(),
-        capture_eff: s1(),
+        capture_eff: k_eff.clone(),
         dom: Box::new(prop()),
         body: Box::new(Term::Lam {
             role: KRole::Witness,
             dom_eff: s1(),
             capture_eff: k_eff,
             dom: Box::new(Term::Var(0)),
-            body: Box::new(Term::Var(0)),
+            body: Box::new(proof_body),
         }),
     }
 }
@@ -415,6 +619,7 @@ pub fn compile_and_verify_kernel(expr: &CGGExpr) -> Result<KernelBundleOutput, D
     }
 
     // Verify taint safety against daoli-kernel rules before lowering:
+    report.taint.forbid_reading_u()?;
     let k_eff = report.taint.to_kernel();
     if k_eff.stratum == KStratum::U {
         return Err(Diagnostic::err("E-CGG-FW2-TAINT", "Reading [U] cannot enter logical kernel"));
@@ -424,7 +629,7 @@ pub fn compile_and_verify_kernel(expr: &CGGExpr) -> Result<KernelBundleOutput, D
     let witness_ty = Term::Pi {
         role: KRole::Domain,
         dom_eff: s1(),
-        latent_eff: s1(),
+        latent_eff: k_eff.clone(),
         dom: Box::new(prop()),
         cod: Box::new(Term::Pi {
             role: KRole::Witness,

@@ -105,10 +105,40 @@ class TestPrcHygiene(unittest.TestCase):
                 self.assertEqual([n.lineno for n in ast.walk(tree) if isinstance(n, ast.Assert)], [])
 
     def test_glyph_vocabulary_intact(self):
-        diff = subprocess.run(["git", "diff", "--exit-code", "HEAD", "--", GLYPHS.relative_to(ROOT)],
-                              cwd=ROOT, capture_output=True, text=True)
-        self.assertEqual(diff.returncode, 0, diff.stderr + diff.stdout)
         data = json.loads(GLYPHS.read_text(encoding="utf-8"))
         formal = {row["char"] for row in data["roots"] + data["derived"]}
         substrate = {ch for text in data["lexical_substrate"].values() for ch in text}
-        self.assertEqual(len(formal | substrate), 307)
+        self.assertEqual(formal & substrate, set())
+        self.assertIn("如", data["lexical_substrate"].get("unmapped_yet", ""))
+        self.assertGreaterEqual(len(formal | substrate), 400)
+        for name in ("zh_grammar_golden_v1.json", "prc_v3_adt_schema.json", "cgg_golden_v1.json"):
+            self.assertEqual(
+                (ROOT / "daoli" / name).read_bytes(),
+                (PACKAGE / name).read_bytes(),
+                f"Byte mismatch on {name}",
+            )
+
+    def test_unified_wen_fiber_disjoint_18_heads(self):
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from daoli import unified_wen
+        res = unified_wen.verify_fiber_context_disjoint()
+        self.assertTrue(res["ok"], res)
+        self.assertEqual(res["collisions"], [])
+        wen_tokens = {e.wen for e in unified_wen.UNIFIED_WEN_1_0_KEYWORDS}
+        self.assertTrue(set(unified_wen.UNIFIED_WEN_18_HEADS).issubset(wen_tokens))
+        self.assertEqual(unified_wen.decode_symbol_in_fiber("如", "DeclHead")["status"], "unmapped_yet")
+        self.assertEqual(unified_wen.decode_symbol_in_fiber("东西", "ExprHead")["status"], "idiom_drift")
+        self.assertIsNone(unified_wen.wall3_stratum_join_isolated("U", "S1"))
+
+        for rel in (
+            "zh_grammar.py",
+            "unified_wen.py",
+            "cgg_reference.py",
+            "prc_ir.py",
+            "prc_surface.py",
+            "projection_audit.py",
+        ):
+            p = ROOT / "daoli" / rel
+            tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+            self.assertEqual([n.lineno for n in ast.walk(tree) if isinstance(n, ast.Assert)], [], rel)

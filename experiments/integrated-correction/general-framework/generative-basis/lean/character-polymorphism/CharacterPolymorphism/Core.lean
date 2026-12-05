@@ -752,4 +752,152 @@ theorem controlled_superposition_vs_accidental_collision_separation :
   have hNoDec := (collision_loses_utility q Valid classicalSuperpositionModel hLoss trivial trivial).2.2
   exact ⟨hSup, hLoss, hGap, hNoDec⟩
 
+/-! ## Section 4: `CP1` Four-Glyph Disambiguation Hooks (`用`, `读`, `引`, `假`) -/
+
+/-- The four `CP1` cross-fiber glyphs requiring explicit `(glyph, fiber)` disjointness
+(`用`, `读`, `引`, `假`). -/
+inductive CP1Glyph where
+  | yong -- 用
+  | du   -- 读
+  | yin  -- 引
+  | jia  -- 假
+
+/-- Numeric tag for `CP1Glyph` avoiding wildcard match helpers (`0` axioms). -/
+def cp1GlyphCode : CP1Glyph → Nat
+  | .yong => 0
+  | .du   => 1
+  | .yin  => 2
+  | .jia  => 3
+
+/-- Constructive boolean equality on `CP1Glyph` (`0` axioms). -/
+def cp1GlyphEq (a b : CP1Glyph) : Bool :=
+  Nat.beq (cp1GlyphCode a) (cp1GlyphCode b)
+
+theorem cp1GlyphEq_true_iff : ∀ a b : CP1Glyph, cp1GlyphEq a b = true ↔ a = b := by
+  intro a b
+  cases a <;> cases b <;> first
+    | exact ⟨fun _ => rfl, fun _ => rfl⟩
+    | exact ⟨(fun h => Bool.noConfusion h), (fun h => nomatch h)⟩
+
+/-- Disjoint syntactic/stratum fibers separating the senses of `用`, `读`, `引`, `假`. -/
+inductive CP1Fiber where
+  | registerTag        -- S2 empirical contact tag (`用` in `unified_wen.py`)
+  | tierB0ProcessOp    -- S1 Tier-B0 action projection (`用` in `ThreeTierBoundary`)
+  | declHeadU          -- U untrusted reading declaration head (`读 [U]`)
+  | domainRootExpr     -- S1 coordinate readout root (`读` in `daoli-glyph-dag`)
+  | tacticHead         -- S1 intro tactic head (`引`)
+  | domainDerivedExpr  -- S1 derived nuclear-attractor sense (`引`)
+  | declHeadMeta       -- META import declaration head (`引`)
+  | exprHeadSuppose    -- S1 supposition frame (`假 ∘ 如`)
+  | logicalValueLegacy -- S1 legacy falsity `⊥` (`假`)
+
+/-- Numeric tag for `CP1Fiber` avoiding sparse wildcard match helpers (`0` axioms). -/
+def cp1FiberCode : CP1Fiber → Nat
+  | .registerTag => 0
+  | .tierB0ProcessOp => 1
+  | .declHeadU => 2
+  | .domainRootExpr => 3
+  | .tacticHead => 4
+  | .domainDerivedExpr => 5
+  | .declHeadMeta => 6
+  | .exprHeadSuppose => 7
+  | .logicalValueLegacy => 8
+
+/-- Constructive boolean equality on `CP1Fiber` (`0` axioms). -/
+def cp1FiberEq (a b : CP1Fiber) : Bool :=
+  Nat.beq (cp1FiberCode a) (cp1FiberCode b)
+
+/-- The 9 disambiguated `(CP1Glyph, CP1Fiber)` senses across `用`, `读`, `引`, `假`. -/
+inductive CP1Sense where
+  | yongRegister
+  | yongTierB0
+  | duDeclU
+  | duRoot
+  | yinTactic
+  | yinDerived
+  | yinDeclMeta
+  | jiaSuppose
+  | jiaLogical
+
+/-- Exhaustive list of all 9 `CP1` disambiguated senses. -/
+def cp1AllSenses : List CP1Sense :=
+  [.yongRegister, .yongTierB0, .duDeclU, .duRoot,
+   .yinTactic, .yinDerived, .yinDeclMeta, .jiaSuppose, .jiaLogical]
+
+/-- Surface glyph assignment for each `CP1` sense. -/
+def cp1GlyphOf : CP1Sense → CP1Glyph
+  | .yongRegister => .yong
+  | .yongTierB0 => .yong
+  | .duDeclU => .du
+  | .duRoot => .du
+  | .yinTactic => .yin
+  | .yinDerived => .yin
+  | .yinDeclMeta => .yin
+  | .jiaSuppose => .jia
+  | .jiaLogical => .jia
+
+/-- Canonical fiber coordinate for each `CP1` sense. -/
+def cp1FiberOf : CP1Sense → CP1Fiber
+  | .yongRegister => .registerTag
+  | .yongTierB0 => .tierB0ProcessOp
+  | .duDeclU => .declHeadU
+  | .duRoot => .domainRootExpr
+  | .yinTactic => .tacticHead
+  | .yinDerived => .domainDerivedExpr
+  | .yinDeclMeta => .declHeadMeta
+  | .jiaSuppose => .exprHeadSuppose
+  | .jiaLogical => .logicalValueLegacy
+
+/-- Context validity predicate matching each `CP1Sense` strictly to its fiber. -/
+def cp1Valid (s : CP1Sense) (f : CP1Fiber) : Prop :=
+  cp1FiberOf s = f
+
+/-- Boolean context validity matching `cp1Valid`. -/
+def cp1ValidBool (s : CP1Sense) (f : CP1Fiber) : Bool :=
+  cp1FiberEq (cp1FiberOf s) f
+
+/-- **CP1 Four-Glyph Fiber Disjointness (`cp1_four_glyphs_fiberContextDisjoint`, `0` axioms):**
+Every pair of `CP1` senses sharing a surface glyph (`用`, `读`, `引`, or `假`) occupies strictly
+disjoint fibers, proving `FiberContextDisjoint cp1GlyphOf cp1Valid`, `ProperPolysemyColoring`,
+and exact contextual decoding via `decodeList` (`ContextualDecodeExact`). -/
+theorem cp1_four_glyphs_fiberContextDisjoint :
+    FiberContextDisjoint cp1GlyphOf cp1Valid ∧
+    ProperPolysemyColoring cp1GlyphOf cp1Valid ∧
+    ContextualDecodeExact (decodeList cp1AllSenses cp1GlyphOf cp1GlyphEq cp1ValidBool)
+      cp1GlyphOf cp1Valid := by
+  have hDisj : FiberContextDisjoint cp1GlyphOf cp1Valid := by
+    intro m₁ m₂ c _ hv₁ hv₂
+    have hf : cp1FiberOf m₁ = cp1FiberOf m₂ := hv₁.trans hv₂.symm
+    cases m₁ <;> cases m₂ <;> first | rfl | exact False.elim (nomatch hf)
+  have hCol : ProperPolysemyColoring cp1GlyphOf cp1Valid :=
+    (confusability_coloring_iff_disjoint cp1GlyphOf cp1Valid).mpr hDisj
+  have hDecList :
+      ∀ m c, m ∈ cp1AllSenses → cp1ValidBool m c = true →
+        decodeList cp1AllSenses cp1GlyphOf cp1GlyphEq cp1ValidBool (cp1GlyphOf m) c = some m := by
+    refine (decodeList_exact_iff_fiber_disjoint cp1AllSenses cp1GlyphOf cp1GlyphEq
+      cp1GlyphEq_true_iff cp1ValidBool).mpr ?_
+    intro m₁ m₂ c _ _ _ hv₁ hv₂
+    cases m₁ <;> cases m₂ <;> cases c <;>
+      first | rfl | exact False.elim (Bool.noConfusion hv₁) | exact False.elim (Bool.noConfusion hv₂)
+  have hExact :
+      ContextualDecodeExact (decodeList cp1AllSenses cp1GlyphOf cp1GlyphEq cp1ValidBool)
+        cp1GlyphOf cp1Valid := by
+    intro m c hv
+    have hm : m ∈ cp1AllSenses := by
+      cases m
+      · exact .head _
+      · exact .tail _ (.head _)
+      · exact .tail _ (.tail _ (.head _))
+      · exact .tail _ (.tail _ (.tail _ (.head _)))
+      · exact .tail _ (.tail _ (.tail _ (.tail _ (.head _))))
+      · exact .tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))
+      · exact .tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))))
+      · exact .tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))))
+      · exact .tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))))))
+    have hb : cp1ValidBool m c = true := by
+      cases hv
+      cases m <;> rfl
+    exact hDecList m c hm hb
+  exact ⟨hDisj, hCol, hExact⟩
+
 end CharacterPolymorphism.Core

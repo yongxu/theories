@@ -22,6 +22,24 @@ from guarded_alignment.cgg_reference import (
     print_surface,
     resolve_ab_compound,
     revise_context,
+    eval_wall3_roundtrip_case,
+    CombinatorSymbol,
+    COMBINATOR_CONST_ID,
+    Wall3AST,
+    encode_wall3_ast,
+    decode_wall3_ast,
+    lower_wall3_to_ucic,
+    verify_wall3_padoa_independence,
+    verify_daoli_grammar_receipt_parity,
+    WALL3_PADOA_THEOREMS,
+    WALL3_KERNEL_ROLES_8,
+    WALL3_ROLE_SLOTS_11,
+    WALL3_ROLE_SUB_TAGS,
+    _CGG11_TO_KERNEL8,
+    role_sub_tag_11,
+    restore_role_slot_11,
+    stratum_join_isolated_wall3,
+    Stratum,
 )
 
 WORKTREE = Path(__file__).resolve().parents[3]
@@ -329,6 +347,143 @@ class CGGDifferentialTests(unittest.TestCase):
                         self.assertEqual(wres.get("status"), c["expected_status"], cid)
                     else:
                         self.assertEqual(wres.get("ok"), False, cid)
+
+            elif kind == "wall3_roundtrip":
+                py_res = eval_wall3_roundtrip_case(c["payload"])
+                self.assertEqual(py_res["ok"], c["expected_ok"], cid)
+                self.assertEqual(py_res["roundtrip"], c["expected_roundtrip"], cid)
+                self.assertEqual(py_res["ucic_ctor"], c["expected_ucic_ctor"], cid)
+
+            elif kind == "wall3_const_table":
+                py_res = eval_wall3_roundtrip_case(c["payload"])
+                self.assertEqual(py_res["ok"], c["expected_ok"], cid)
+                self.assertEqual(py_res["count"], c["expected_count"], cid)
+
+            elif kind == "wall3_padoa":
+                py_res = eval_wall3_roundtrip_case(c["payload"])
+                self.assertEqual(py_res["ok"], c["expected_ok"], cid)
+                self.assertEqual(py_res["padoa_count"], c["expected_padoa_count"], cid)
+                self.assertEqual(py_res["axiom_profile"], c["expected_axiom_profile"], cid)
+
+    def test_wall3_m3a_const_id_ast_padoa_and_receipt(self) -> None:
+        self.assertEqual(len(CombinatorSymbol), 23)
+        self.assertEqual(sorted(COMBINATOR_CONST_ID.values()), list(range(1, 24)))
+        self.assertEqual(len(WALL3_PADOA_THEOREMS), 8)
+        self.assertIsNone(stratum_join_isolated_wall3(Stratum.U, Stratum.S1))
+        self.assertEqual(stratum_join_isolated_wall3(Stratum.U, Stratum.U), Stratum.U)
+
+        atom = Wall3AST.atom(CombinatorSymbol.CORE_ROOT, 7, Stratum.S1)
+        tree = Wall3AST.fw2_gate(
+            3,
+            Wall3AST.sigma_refine(
+                atom,
+                Wall3AST.quotient_fiber(atom),
+                "patient",
+            ),
+        )
+        enc = encode_wall3_ast(tree)
+        self.assertEqual(decode_wall3_ast(enc), tree)
+        ucic = lower_wall3_to_ucic(tree)
+        self.assertEqual(ucic["ctor"], "app")
+
+        padoa = verify_wall3_padoa_independence()
+        self.assertTrue(padoa["ok"], padoa)
+        self.assertEqual(padoa["count"], 8)
+
+        receipt_parity = verify_daoli_grammar_receipt_parity()
+        self.assertTrue(receipt_parity["ok"], receipt_parity)
+        self.assertEqual(receipt_parity["axiom_profile"], [])
+        self.assertEqual(receipt_parity["missing_flagships"], [])
+
+        # Canonical KernelRoleSlot (8) + RoleSubTag (camelCase) restoration parity
+        self.assertEqual(
+            WALL3_KERNEL_ROLES_8,
+            ("Any", "Premise", "Witness", "Domain", "Value", "Proof", "Motive", "Elim"),
+        )
+        self.assertEqual(WALL3_ROLE_SUB_TAGS, ("primary", "subjectSub", "relSub", "scaleSub"))
+        for r11 in WALL3_ROLE_SLOTS_11:
+            k8 = _CGG11_TO_KERNEL8[r11]
+            self.assertIn(k8, WALL3_KERNEL_ROLES_8)
+            sub = role_sub_tag_11(r11)
+            self.assertEqual(restore_role_slot_11(k8, sub), r11)
+
+    def test_wall3_differential_python_vs_wasm_fw2_wall4_cp1_rule2(self) -> None:
+        probes = (
+            ("当", False, "E-CGG-FW2-DANG-LEAK", "S3"),
+            ("当且仅当", False, "E-CGG-FW2-DANG-LEAK", "S3"),
+            ("生生[S3]", True, None, "S3"),
+            ("爱情[S3]", True, None, "S3"),
+            ("爱情[S1]", True, None, "S1"),
+            ("当@即(正, 反)", True, None, "S1"),
+            ("当@今(守)", True, None, "S1"),
+            ("当@应(生)", True, None, "S3"),
+            ("用@RegisterTag(测)", True, None, "S2"),
+            ("用@TierB0(计)", True, None, "S1"),
+            ("读@DomainRoot(本)", True, None, "S1"),
+            ("读@DeclHead(源)", False, "E-CGG-FW2-TAINT", "U"),
+            ("引@TacticHead(入)", True, None, "S1"),
+            ("引@DomainDerived(源)", True, None, "S1"),
+            ("假@Suppose(设)", True, None, "S1"),
+            ("称[2](曰[1](道))", True, None, "S1"),
+            ("称[1](曰[1](道))", False, "E-CGG-DIAGONAL-SELF", "S1"),
+            ("否则", True, None, "S1"),
+            ("如", True, None, "S1"),
+            ("假如", True, None, "S1"),
+            ("如果", True, None, "S1"),
+            ("如何", True, None, "S1"),
+            ("东西", True, None, "S1"),
+            ("马上", True, None, "S1"),
+            ("左右", True, None, "S1"),
+        )
+        requests = [
+            {"id": f"w3_probe_{i}", "op": 1, "payload": {"surface": "zh", "source": src}}
+            for i, (src, _, _, _) in enumerate(probes)
+        ]
+        proc = subprocess.run(
+            [NODE_BIN, "-e", NODE_BATCH_RUNNER, str(WASM_PATH)],
+            input=json.dumps(requests),
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=True,
+        )
+        wasm_rows = {row["id"]: row["res"] for row in json.loads(proc.stdout)["results"]}
+
+        for i, (src, exp_ok, exp_err, exp_stratum) in enumerate(probes):
+            wres = wasm_rows[f"w3_probe_{i}"]
+            wrep = wres["report"]
+            ast = parse_surface(SurfaceLang.ZH, src)
+            py_rep = check_expr(ast)
+            with self.subTest(source=src):
+                self.assertEqual(py_rep["ok"], exp_ok)
+                self.assertEqual(py_rep["taint"]["stratum"], exp_stratum)
+                if exp_err is None:
+                    self.assertEqual(py_rep["errors"], [])
+                else:
+                    self.assertEqual(py_rep["errors"][0]["code"], exp_err)
+
+                for field in (
+                    "ok",
+                    "family",
+                    "order_level",
+                    "taint",
+                    "loss",
+                    "fiber",
+                    "phase_flags",
+                    "stage",
+                    "provenance",
+                    "obligations",
+                    "fw2_meta_denial",
+                ):
+                    self.assertEqual(py_rep[field], wrep[field], f"{src} field {field}")
+                self.assertEqual(
+                    [e["code"] for e in py_rep["errors"]],
+                    [e["code"] for e in wrep["errors"]],
+                )
+                for lang in (SurfaceLang.ZH, SurfaceLang.MATH, SurfaceLang.ASCII):
+                    printed = print_surface(lang, ast)
+                    self.assertEqual(printed, wres["surfaces"][lang.value], f"{src} {lang}")
+                    self.assertEqual(parse_surface(lang, printed), ast, f"{src} rt {lang}")
 
 
 if __name__ == "__main__":

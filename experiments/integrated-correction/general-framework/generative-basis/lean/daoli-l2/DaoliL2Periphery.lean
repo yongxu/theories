@@ -19,7 +19,7 @@ namespace DaoliL2.Periphery
 universe u v
 
 scoped notation:75 "距[" B "](" ρ ", " σ ")" => OperationalSpace.BaseNormSpace.baseDist B ρ σ
-scoped notation:70 "易[" A ", " B "]" => QuantumOperatorLayer.comm A B = 0
+scoped notation:70 "对易[" A ", " B "]" => QuantumOperatorLayer.comm A B = 0
 scoped notation:75 "挽[" q ", " K "](" p ")" => QuantumOperatorLayer.bayesRecover q K p
 scoped notation:75 "潜[" s "](" q ", " p ")" => Becoming.FreeEnergy.freeEnergy s q p
 scoped notation:75 "缓[" a ", " s "]" => Becoming.SlowingDown.stationaryVariance a s
@@ -54,11 +54,11 @@ theorem l2_no_faithful_qubit_pair_broadcasting {ι : Type*} [Fintype ι]
 /-! ## 3. L3 Quantum Operator Non-Commutativity & Petz Recovery -/
 
 theorem l2_comm_eq_zero_iff {n : Type*} [Fintype n] (A B : Matrix n n ℂ) :
-    易[A, B] ↔ A * B = B * A :=
+    对易[A, B] ↔ A * B = B * A :=
   QuantumOperatorLayer.comm_eq_zero_iff A B
 
 theorem l2_pauli_xz_noncommuting :
-    ¬ 易[QuantumOperatorLayer.pauliX, QuantumOperatorLayer.pauliZ] :=
+    ¬ 对易[QuantumOperatorLayer.pauliX, QuantumOperatorLayer.pauliZ] :=
   QuantumOperatorLayer.pauli_xz_noncommuting
 
 theorem l2_kl_zero_exact_reversibility {X Y : Type*} [Fintype X] [Fintype Y]

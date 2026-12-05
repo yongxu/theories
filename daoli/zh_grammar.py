@@ -1847,12 +1847,23 @@ class _Parser:
         self.leave(base)
         return _Typed(Prop(Telescope(tuple(pre), conclusion)), PROP, self.endspan(first.span.start_byte))
 
+    def _looks_like_quant(self):
+        k1 = self.peek(1).k
+        if k1 not in {"NAME", "QUOTED"}:
+            return False
+        j = 2
+        while self.peek(j).k in {"NAME", "QUOTED"}:
+            j += 1
+        return self.peek(j).k in {":", ","}
+
     def expression(self, floor=0, stops=()):
         first = self.peek()
         if first.k in _WIDE and floor == 0:
             if first.k in _QUANT:
-                return (yield self.quant(stops))
-            return (yield self.telescope(stops))
+                if first.k != "有" or self._looks_like_quant():
+                    return (yield self.quant(stops))
+            else:
+                return (yield self.telescope(stops))
         if first.k in {"非", "¬"}:
             self.take()
             operand = yield self.expression(0 if self.peek().k in _WIDE else 80, stops)
@@ -2463,4 +2474,386 @@ def evaluate_finite(expr: Expr, scope: Scope, valuation: dict[str, Any]) -> tupl
         return None, _Failure(E.ROLE_TYPE).diag
     except RecursionError:
         return None, _Failure(E.LIMIT).diag
+
+
+# ---------------------------------------------------------------------------
+# Wall 3 Bidirectional Fixed-Point Alignment (K_1..K_5 + K_6a/b/c, Role 23->11->8,
+# S1 <= S2 <= S3 + isolated U, Rule 2 idiom_drift & unmapped_yet, 当/否则)
+# ---------------------------------------------------------------------------
+
+
+class Wall3Generator(str, Enum):
+    LEAF = "leaf"
+    K_1 = "K_1"
+    K_2 = "K_2"
+    K_3 = "K_3"
+    K_4 = "K_4"
+    K_5 = "K_5"
+    K_6A = "K_6a"
+    K_6B = "K_6b"
+    K_6C = "K_6c"
+
+
+class CggRoleSlot(str, Enum):
+    AGENT = "agent"
+    PATIENT = "patient"
+    SUBJECT = "subject"
+    MEANS = "means"
+    TARGET = "target"
+    CONTEXT = "context"
+    REL = "rel"
+    SCALE = "scale"
+    DOMAIN = "domain"
+    RESULT = "result"
+    BODY = "body"
+
+
+class KernelRoleSlot(str, Enum):
+    ANY = "Any"
+    PREMISE = "Premise"
+    WITNESS = "Witness"
+    DOMAIN = "Domain"
+    VALUE = "Value"
+    PROOF = "Proof"
+    MOTIVE = "Motive"
+    ELIM = "Elim"
+
+
+class RoleSubTag(str, Enum):
+    PRIMARY = "primary"
+    SUBJECT_SUB = "subjectSub"
+    REL_SUB = "relSub"
+    SCALE_SUB = "scaleSub"
+
+
+class KernelStratum(str, Enum):
+    S1 = "S1"
+    S2 = "S2"
+    S3 = "S3"
+    U = "U"
+
+
+_KERNEL_STRATUM_RANK: dict[KernelStratum, int] = {
+    KernelStratum.S1: 1,
+    KernelStratum.S2: 2,
+    KernelStratum.S3: 3,
+}
+
+
+def stratum_le(a: KernelStratum | str, b: KernelStratum | str) -> bool:
+    """Partial stratum order: S1 <= S2 <= S3 and U <= U, with U strictly isolated."""
+    sa = a if isinstance(a, KernelStratum) else KernelStratum(a)
+    sb = b if isinstance(b, KernelStratum) else KernelStratum(b)
+    if sa is KernelStratum.U or sb is KernelStratum.U:
+        return sa is sb
+    return _KERNEL_STRATUM_RANK[sa] <= _KERNEL_STRATUM_RANK[sb]
+
+
+def stratum_join_isolated(a: KernelStratum | str, b: KernelStratum | str) -> KernelStratum | None:
+    """Join-semilattice on {S1, S2, S3}; joining U with any non-U returns None."""
+    sa = a if isinstance(a, KernelStratum) else KernelStratum(a)
+    sb = b if isinstance(b, KernelStratum) else KernelStratum(b)
+    if sa is KernelStratum.U and sb is KernelStratum.U:
+        return KernelStratum.U
+    if sa is KernelStratum.U or sb is KernelStratum.U:
+        return None
+    return sa if _KERNEL_STRATUM_RANK[sa] >= _KERNEL_STRATUM_RANK[sb] else sb
+
+
+ZH23_TO_CGG11: dict[RoleSlot, CggRoleSlot] = {
+    RoleSlot.SUBJECT: CggRoleSlot.SUBJECT,
+    RoleSlot.AGENT: CggRoleSlot.AGENT,
+    RoleSlot.PATIENT: CggRoleSlot.PATIENT,
+    RoleSlot.MEANS: CggRoleSlot.MEANS,
+    RoleSlot.TARGET: CggRoleSlot.TARGET,
+    RoleSlot.LIVE: CggRoleSlot.CONTEXT,
+    RoleSlot.SUMMARY: CggRoleSlot.RESULT,
+    RoleSlot.CTX: CggRoleSlot.CONTEXT,
+    RoleSlot.REL: CggRoleSlot.REL,
+    RoleSlot.STEP_REL: CggRoleSlot.REL,
+    RoleSlot.SRC: CggRoleSlot.AGENT,
+    RoleSlot.DST: CggRoleSlot.PATIENT,
+    RoleSlot.SCALE: CggRoleSlot.SCALE,
+    RoleSlot.LEFT: CggRoleSlot.AGENT,
+    RoleSlot.RIGHT: CggRoleSlot.PATIENT,
+    RoleSlot.HEAD: CggRoleSlot.SUBJECT,
+    RoleSlot.MOD: CggRoleSlot.CONTEXT,
+    RoleSlot.PRED: CggRoleSlot.BODY,
+    RoleSlot.DOMAIN: CggRoleSlot.DOMAIN,
+    RoleSlot.BODY: CggRoleSlot.BODY,
+    RoleSlot.ARG: CggRoleSlot.PATIENT,
+    RoleSlot.RESULT: CggRoleSlot.RESULT,
+    RoleSlot.VALUE: CggRoleSlot.PATIENT,
+}
+
+KERNEL8_TO_CGG11: dict[KernelRoleSlot, CggRoleSlot] = {
+    KernelRoleSlot.ANY: CggRoleSlot.BODY,
+    KernelRoleSlot.PREMISE: CggRoleSlot.CONTEXT,
+    KernelRoleSlot.WITNESS: CggRoleSlot.AGENT,
+    KernelRoleSlot.DOMAIN: CggRoleSlot.DOMAIN,
+    KernelRoleSlot.VALUE: CggRoleSlot.PATIENT,
+    KernelRoleSlot.PROOF: CggRoleSlot.MEANS,
+    KernelRoleSlot.MOTIVE: CggRoleSlot.TARGET,
+    KernelRoleSlot.ELIM: CggRoleSlot.RESULT,
+}
+
+CGG11_TO_KERNEL8: dict[CggRoleSlot, KernelRoleSlot] = {
+    CggRoleSlot.BODY: KernelRoleSlot.ANY,
+    CggRoleSlot.CONTEXT: KernelRoleSlot.PREMISE,
+    CggRoleSlot.AGENT: KernelRoleSlot.WITNESS,
+    CggRoleSlot.DOMAIN: KernelRoleSlot.DOMAIN,
+    CggRoleSlot.PATIENT: KernelRoleSlot.VALUE,
+    CggRoleSlot.MEANS: KernelRoleSlot.PROOF,
+    CggRoleSlot.TARGET: KernelRoleSlot.MOTIVE,
+    CggRoleSlot.RESULT: KernelRoleSlot.ELIM,
+    CggRoleSlot.SUBJECT: KernelRoleSlot.DOMAIN,
+    CggRoleSlot.REL: KernelRoleSlot.PREMISE,
+    CggRoleSlot.SCALE: KernelRoleSlot.DOMAIN,
+}
+
+
+def project_zh23_to_cgg11(slot: RoleSlot | str) -> CggRoleSlot:
+    s = slot if isinstance(slot, RoleSlot) else RoleSlot(slot)
+    return ZH23_TO_CGG11[s]
+
+
+def project_cgg11_to_kernel8(slot: CggRoleSlot | str) -> KernelRoleSlot:
+    s = slot if isinstance(slot, CggRoleSlot) else CggRoleSlot(slot)
+    return CGG11_TO_KERNEL8[s]
+
+
+def embed_kernel8_to_cgg11(slot: KernelRoleSlot | str) -> CggRoleSlot:
+    s = slot if isinstance(slot, KernelRoleSlot) else KernelRoleSlot(slot)
+    return KERNEL8_TO_CGG11[s]
+
+
+def project_zh23_to_kernel8(slot: RoleSlot | str) -> KernelRoleSlot:
+    return project_cgg11_to_kernel8(project_zh23_to_cgg11(slot))
+
+
+def role_sub_tag(slot: CggRoleSlot | str) -> RoleSubTag:
+    s = slot if isinstance(slot, CggRoleSlot) else CggRoleSlot(slot)
+    if s is CggRoleSlot.SUBJECT:
+        return RoleSubTag.SUBJECT_SUB
+    if s is CggRoleSlot.REL:
+        return RoleSubTag.REL_SUB
+    if s is CggRoleSlot.SCALE:
+        return RoleSubTag.SCALE_SUB
+    return RoleSubTag.PRIMARY
+
+
+def restore_role_slot_11(kernel_slot: KernelRoleSlot | str, sub_tag: RoleSubTag | str) -> CggRoleSlot:
+    k = kernel_slot if isinstance(kernel_slot, KernelRoleSlot) else KernelRoleSlot(kernel_slot)
+    tag = sub_tag if isinstance(sub_tag, RoleSubTag) else RoleSubTag(sub_tag)
+    if k is KernelRoleSlot.DOMAIN:
+        if tag is RoleSubTag.SUBJECT_SUB:
+            return CggRoleSlot.SUBJECT
+        if tag is RoleSubTag.SCALE_SUB:
+            return CggRoleSlot.SCALE
+        return KERNEL8_TO_CGG11[k]
+    if k is KernelRoleSlot.PREMISE:
+        if tag is RoleSubTag.REL_SUB:
+            return CggRoleSlot.REL
+        return KERNEL8_TO_CGG11[k]
+    return KERNEL8_TO_CGG11[k]
+
+
+CONSTRUCTION_TO_WALL3_GENERATOR: dict[ConstructionKind, Wall3Generator] = {
+    ConstructionKind.MODIFY: Wall3Generator.K_2,
+    ConstructionKind.OBJECT: Wall3Generator.K_1,
+    ConstructionKind.SUBJECT_PRED: Wall3Generator.K_1,
+    ConstructionKind.RESULTATIVE: Wall3Generator.K_4,
+    ConstructionKind.COORDINATE: Wall3Generator.K_3,
+}
+
+WALL3_ALGEBRA_SPEC: dict[str, dict[str, Any]] = {
+    "K_1": {
+        "name": "Predicative Role-Typed Abstraction & Application",
+        "symbol": "Pi / Lam / App (Let derived)",
+        "padoa_theorem": "wall3_k1_app_pi_independent",
+        "subsumes": ("C5_extract", "C8_valence"),
+    },
+    "K_2": {
+        "name": "Single-Carrier Subtype & Asymmetric Fiber Refinement",
+        "symbol": "Subtype / Restrict / Sigma",
+        "padoa_theorem": "wall3_k2_sigma_refine_independent",
+        "subsumes": ("C1_modify", "C2_fiber", "C5_bearer"),
+    },
+    "K_3": {
+        "name": "Cartesian Product & Conjunction (Swap derived)",
+        "symbol": "Prod / Meet / Swap",
+        "padoa_theorem": "wall3_k3_prod_sym_independent",
+        "subsumes": ("C6_mutual", "COORDINATE"),
+    },
+    "K_4": {
+        "name": "Quotient, Contextual Summary & Fiber-Pin",
+        "symbol": "ContextEq / ExactSummary / FiberPin",
+        "padoa_theorem": "wall3_k4_quotient_fiber_independent",
+        "subsumes": ("C3_quotient_blindness", "C4_frame", "C8_fiber_pin"),
+    },
+    "K_5": {
+        "name": "Inductive / Coinductive Fixed Point (Reach & Box derived)",
+        "symbol": "Lfp / Gfp / Box / Reach",
+        "padoa_theorem": "wall3_k5_fixpoint_independent",
+        "subsumes": ("C7_redup_iter",),
+    },
+    "K_6a": {
+        "name": "Firewall 1 Empirical Finite-Window Gate",
+        "symbol": "WindowClosed / finiteWindow",
+        "padoa_theorem": "wall3_k6a_fw1_gate_independent",
+        "stratum": "S2",
+    },
+    "K_6b": {
+        "name": "Firewall 2 Normative Taint & ParamIndep Gate",
+        "symbol": "ParamIndep / TaintEffect / empty_dyn",
+        "padoa_theorem": "wall3_k6b_fw2_gate_independent",
+        "stratum": "S3",
+    },
+    "K_6c": {
+        "name": "Wall 4 Stratified Meta-Reference Gate",
+        "symbol": "Quote_n / L_{n+1} / Level",
+        "padoa_theorem": "wall3_k6c_wall4_gate_independent",
+        "stratum": "U",
+    },
+}
+
+
+def classify_wall3_generator(item: Expr | ConstructionKind) -> Wall3Generator:
+    """Map a PRC2 ConstructionKind or elaborated Expr onto its converged Wall 3 generator."""
+    if isinstance(item, ConstructionKind):
+        return CONSTRUCTION_TO_WALL3_GENERATOR[item]
+    node = item.node
+    if isinstance(node, (Global, Bound, Rat)):
+        return Wall3Generator.LEAF
+    if isinstance(node, Quant):
+        return Wall3Generator.K_1
+    if isinstance(node, Telescope):
+        return Wall3Generator.K_4
+    if isinstance(node, Apply):
+        op_id = _op(item)
+        if op_id.startswith("core.qual.") or op_id.startswith("core.select_theme.") or op_id.startswith("core.select_agent."):
+            return Wall3Generator.K_2
+        if op_id in {"core.object", "core.not", "core.not_pred", "core.have", "core.absent", "core.modal_possible", "core.promote_patient", "core.none_satisfy"} or op_id.startswith("core.subj."):
+            return Wall3Generator.K_1
+        if op_id in {"core.coord", "core.and"}:
+            return Wall3Generator.K_3
+        if op_id in {"core.exact_summary", "core.agree", "core.ctx_eq", "core.nominalize"} or op_id.startswith("core.result."):
+            return Wall3Generator.K_4
+        if op_id in {"core.closed", "core.box", "core.gfp", "core.each", "core.tentative", "core.intensified"}:
+            return Wall3Generator.K_5
+        return Wall3Generator.K_1
+    return Wall3Generator.LEAF
+
+
+IDIOM_DRIFT_CRITERIA: tuple[tuple[str, str], ...] = (
+    ("T1", "Non-compositionality: meaning(AB) != eval(K_k(A, B))"),
+    ("T2", "Diachronic irreversibility: historical shift severed synchronic trace"),
+    ("T3", "Atomic holistic binding: bound as Term.Const(holistic_id)"),
+    ("T4", "Rule 2 & Firewall honesty: explicit idiom_drift tag, never erases unmapped_yet"),
+)
+
+IDIOM_DRIFT_LEXICON: dict[str, dict[str, Any]] = {
+    "东西": {
+        "word": "东西",
+        "tag": "idiom_drift",
+        "criteria": ("T1", "T2", "T3", "T4"),
+        "target_coord": "domain_entity_carrier",
+        "literal_parts": ("东", "西"),
+    },
+    "马上": {
+        "word": "马上",
+        "tag": "idiom_drift",
+        "criteria": ("T1", "T2", "T3", "T4"),
+        "target_coord": "temporal_immediate",
+        "literal_parts": ("马", "上"),
+    },
+    "左右": {
+        "word": "左右",
+        "tag": "idiom_drift_when_approx",
+        "criteria": ("T1", "T2", "T3", "T4"),
+        "target_coord": "approx_neighborhood",
+        "compositional_coord": "chiral_pair",
+        "compositional_generator": "K_3",
+        "literal_parts": ("左", "右"),
+    },
+}
+
+UNMAPPED_YET_GLYPHS: frozenset[str] = frozenset({"如"})
+UNMAPPED_YET_FRAMES: dict[str, tuple[str, ...]] = {
+    "假如": ("假", "如"),
+    "如果": ("如", "果"),
+    "如何": ("如", "何"),
+}
+
+CLASSICAL_REDUCTIONS_WALL3: dict[str, tuple[str, ...]] = {
+    "否则": ("不", "然", "则"),
+}
+
+DANG_THREE_WAY_SPLIT: dict[str, dict[str, str]] = {
+    "当[↔]": {"glyph": "即", "substrate_group": "logic_combinators", "stratum": "S1"},
+    "当[now]": {"glyph": "今", "substrate_group": "aspect_and_degree_operators", "stratum": "S1"},
+    "当[O]": {"glyph": "应", "substrate_group": "normative_modals_fw2", "stratum": "S3"},
+}
+
+
+def classify_surface_token_rule2(token: str, *, context_tag: str = "") -> dict[str, Any]:
+    """Classify Rule 2 boundary tokens (idiom_drift, unmapped_yet, 当 split, 否则 expansion)."""
+    if token in UNMAPPED_YET_GLYPHS:
+        return {
+            "token": token,
+            "rule2_tag": "unmapped_yet",
+            "stratum": "S1",
+            "preserved": True,
+            "note": "依然未知 (Rule 2: zero hits != deadwood)",
+        }
+    if token in UNMAPPED_YET_FRAMES:
+        return {
+            "token": token,
+            "rule2_tag": "unmapped_yet_frame",
+            "parts": UNMAPPED_YET_FRAMES[token],
+            "unmapped_part": "如",
+            "stratum": "S1",
+        }
+    if token in IDIOM_DRIFT_LEXICON:
+        entry = dict(IDIOM_DRIFT_LEXICON[token])
+        if token == "左右" and context_tag == "chiral_pair":
+            return {
+                "token": token,
+                "rule2_tag": "compositional",
+                "algebra_ctor": "K_3",
+                "target_coord": "chiral_pair",
+                "stratum": "S1",
+            }
+        return {
+            "token": token,
+            "rule2_tag": entry["tag"],
+            "criteria": entry["criteria"],
+            "target_coord": entry["target_coord"],
+            "stratum": "S1",
+        }
+    if token in CLASSICAL_REDUCTIONS_WALL3:
+        return {
+            "token": token,
+            "rule2_tag": "closed_reduction",
+            "expansion": CLASSICAL_REDUCTIONS_WALL3[token],
+            "lean_anchor": "StructuralBasis.MinimalGenerators.fouze_iff_not_then",
+            "stratum": "S1",
+        }
+    if token == "当":
+        if context_tag in DANG_THREE_WAY_SPLIT:
+            split = DANG_THREE_WAY_SPLIT[context_tag]
+            return {
+                "token": token,
+                "rule2_tag": "dang_split_resolved",
+                "resolved_glyph": split["glyph"],
+                "substrate_group": split["substrate_group"],
+                "stratum": split["stratum"],
+            }
+        return {
+            "token": token,
+            "rule2_tag": "homograph_requires_split",
+            "error_code": "COMPILE_ERROR:HOMOGRAPH_AMBIGUITY",
+            "allowed_splits": tuple(DANG_THREE_WAY_SPLIT.values()),
+        }
+    return {"token": token, "rule2_tag": "compositional"}
 

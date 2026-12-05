@@ -1,4 +1,5 @@
 import Becoming.Kernel.Modal
+import DaoliGrammar.Pragmatics
 
 /-!
 # CognitiveEmpiricalFoundations.SignedFirewall
@@ -121,18 +122,19 @@ theorem signed_fw2_semantic_not_entails {D : Type u} {V : Type v}
   · intro hImp
     exact hNoOffer (hImp hDyn)
 
-/-- Universal `ParamIndep` corollary via `Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep`:
-no global `dyn k d₀ → off o d₀ v₀` law can hold universally when `dyn` is `ParamIndep` and a counter-offer exists. -/
+/-- Universal `ParamIndep` corollary via `CognitiveSubstrate.pragmatic_offer_isolated_from_assertion`
+(and `Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep`): no global `dyn k d₀ → off o d₀ v₀`
+law can hold universally when `dyn` is `ParamIndep` and a counter-offer exists. -/
 theorem signed_fw2_universal_not_entails {D : Type u} {V : Type v}
     (dyn : DynEnv D) (off : OfferEnv D V) (k o : Nat)
     (d₀ : D) (v₀ : V)
     (hDyn : dyn k d₀)
     (hNoOffer : ¬ off o d₀ v₀) :
     ¬ (∀ d val, evalFormula dyn off d val (.impF (.dynAtom k) (.offerAtom o))) :=
-  Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep
-    (law := fun d (_ : V) => dyn k d)
+  CognitiveSubstrate.pragmatic_offer_isolated_from_assertion
+    (fun d (_ : V) => dyn k d)
+    (fun d val => off o d val)
     (fun _ _ _ h => h)
-    (Target := fun d val => off o d val)
     (v := v₀) (v₀ := v₀)
     hDyn hNoOffer
 

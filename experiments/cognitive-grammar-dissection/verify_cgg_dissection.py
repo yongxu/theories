@@ -24,6 +24,11 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 
+LEGACY_V26_HIJACK_RENAMES: dict[tuple[str, str], str] = {
+    ("daoli-l2/DaoliNativeKernel.lean", "码易律不异"): "码换律不异",
+    ("daoli-l2/DaoliNativePeriphery.lean", "非易实证"): "非对易实证",
+}
+
 
 def find_repo_root(start: Path) -> Path:
     cur = start
@@ -180,9 +185,16 @@ def verify_all(
             missing_promoted = promoted_chars - derived_chars
             if missing_promoted:
                 errors.append(f"Promoted glyphs missing from live dag derived: {sorted(missing_promoted)}")
-            if (sub_set | promoted_chars) != set(expected_glue_chars):
+            v3_dang_split_ok = (
+                "当" not in sub_set
+                and "即" in sub_set
+                and "今" in sub.get("aspect_and_degree_operators", "")
+                and "应" in sub.get("normative_modals_fw2", "")
+            )
+            partition_set = (sub_set | promoted_chars | {"当"}) if v3_dang_split_ok else (sub_set | promoted_chars)
+            if partition_set != set(expected_glue_chars):
                 errors.append(
-                    "Live v2.5.0 partition (substrate | promoted) != v2.4.0 baseline strict_glue"
+                    "Live v2.5.0/v3.0.0 partition (substrate | promoted) != v2.4.0 baseline strict_glue"
                 )
     else:
         errors.append("daoli-glyph-dag.json missing both 'strict_glue' and 'lexical_substrate'")
@@ -271,8 +283,9 @@ def verify_all(
     firewall2_violations: list[str] = []
 
     for idx, thm in enumerate(diss_theorems, 1):
-        name = thm.get("theorem", "")
+        raw_name = thm.get("theorem", "")
         sfile = thm.get("split_file", "")
+        name = LEGACY_V26_HIJACK_RENAMES.get((sfile, raw_name), raw_name)
         key = (sfile, name)
         seen_keys.append(key)
 

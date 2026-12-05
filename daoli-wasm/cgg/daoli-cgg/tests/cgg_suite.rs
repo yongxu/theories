@@ -623,3 +623,250 @@ fn f5_classical_chinese_pluralism_roundtrip() {
     assert!(cond_neg_rep.ok);
     assert!(cond_neg_rep.fw2_meta_denial);
 }
+
+#[test]
+fn w3f1_m2_algebra_const_id_retraction_and_u_isolation() {
+    use daoli_cgg::ir::{
+        CombinatorSymbol, RoleSlot, Stratum, Taint, Wall3Generator, ZhRoleSlot,
+        ALL_COMBINATOR_SYMBOLS,
+    };
+    use daoli_cgg::lower_ucic::{collect_role_retraction_trace, compile_and_verify_kernel};
+    use daoli_cgg::prc2_bridge::{resolve_wall3_compound, Wall3AlgebraCtor};
+    use daoli_kernel::{
+        encode_dcert, verify_dcert_against_goal_bundle, CertBundle, DeclInput, KernelBudget,
+        RoleSlot as KRole, TaintEffect as KTaint, Term as KTerm, Totality,
+    };
+
+    // 1. M3A ConstId 1..=23 bijection & M2 K_1..K_5 + K_6a/b/c mapping
+    assert_eq!(ALL_COMBINATOR_SYMBOLS.len(), 23);
+    for (idx, &sym) in ALL_COMBINATOR_SYMBOLS.iter().enumerate() {
+        let id = (idx + 1) as u32;
+        assert_eq!(sym.const_id(), id);
+        assert_eq!(CombinatorSymbol::of_const_id(id), Some(sym));
+    }
+    assert_eq!(
+        CombinatorSymbol::K6aMonitorFW1.algebra_group(),
+        Wall3Generator::K6a
+    );
+    assert_eq!(
+        CombinatorSymbol::K6bOfferFW2.algebra_group(),
+        Wall3Generator::K6b
+    );
+    assert_eq!(
+        CombinatorSymbol::K6cQuoteWall4.algebra_group(),
+        Wall3Generator::K6c
+    );
+
+    // 2. RoleSlot 23 -> 11 -> 8 retraction with lossless subrole restoration
+    let all_zh_roles = [
+        "subject", "agent", "patient", "means", "target", "live", "summary", "ctx", "rel",
+        "step_rel", "src", "dst", "scale", "left", "right", "head", "mod", "pred", "domain",
+        "body", "arg", "result", "value",
+    ];
+    assert_eq!(all_zh_roles.len(), 23);
+    let mut restored_distinct = Vec::new();
+    for name in all_zh_roles {
+        let zr = ZhRoleSlot::from_str(name).unwrap();
+        let r11 = zr.project_to_cgg11();
+        let k8 = r11.to_kernel();
+        assert_eq!(zr.to_kernel(), k8);
+        let sub = r11.sub_tag();
+        assert_eq!(RoleSlot::restore_from_kernel(k8, sub), r11);
+        if !restored_distinct.contains(&r11) {
+            restored_distinct.push(r11);
+        }
+    }
+    assert_eq!(restored_distinct.len(), 11);
+
+    // Verify camelCase RoleSubTag strings match Lean/Python/schema/referee
+    assert_eq!(RoleSlot::Subject.sub_tag().as_str(), "subjectSub");
+    assert_eq!(RoleSlot::Rel.sub_tag().as_str(), "relSub");
+    assert_eq!(RoleSlot::Scale.sub_tag().as_str(), "scaleSub");
+    assert_eq!(RoleSlot::Agent.sub_tag().as_str(), "primary");
+
+    // Verify kernel RoleSlot lowering trace
+    let role_ast = CGGExpr::RoleApp {
+        role: RoleSlot::Means,
+        fn_expr: Box::new(CGGExpr::Var(String::from("施"))),
+        arg: Box::new(CGGExpr::Var(String::from("法"))),
+    };
+    let trace = collect_role_retraction_trace(&role_ast);
+    assert_eq!(trace.len(), 1);
+    assert_eq!(trace[0].0, RoleSlot::Means);
+    assert_eq!(trace[0].1, KRole::Proof);
+
+    // 3. Stratum S1 <= S2 <= S3 with isolated U
+    assert!(Stratum::S1.le_isolated(Stratum::S2));
+    assert!(Stratum::S2.le_isolated(Stratum::S3));
+    assert!(!Stratum::S1.le_isolated(Stratum::U));
+    assert!(!Stratum::U.le_isolated(Stratum::S1));
+    assert!(Stratum::U.le_isolated(Stratum::U));
+    assert_eq!(Stratum::S1.join_isolated(Stratum::U), None);
+    assert_eq!(
+        Taint::reading_u().forbid_reading_u().unwrap_err().code,
+        "E-CGG-FW2-TAINT"
+    );
+
+    // 4. Lowered S1 & S3 expressions verify through daoli_kernel; U is rejected;
+    //    and S3 witness cannot pass an S1 kernel goal.
+    let s1_ast = surface::parse(SurfaceLang::Zh, "守 ; 达").unwrap();
+    let s1_bundle = compile_and_verify_kernel(&s1_ast).unwrap();
+    assert!(s1_bundle.dcert_bytes.starts_with(b"DCERT\x01"));
+    assert!(s1_bundle.lean4_source.contains("theorem reify_unfold_id"));
+    assert_eq!(s1_bundle.report.wall3_generator, Wall3Generator::K4);
+
+    let s3_ast = surface::parse(SurfaceLang::Zh, "生生[S3]").unwrap();
+    let s3_bundle = compile_and_verify_kernel(&s3_ast).unwrap();
+    assert!(s3_bundle.dcert_bytes.starts_with(b"DCERT\x01"));
+    assert_eq!(s3_bundle.report.taint.stratum, Stratum::S3);
+
+    // Attempt to verify the S3 witness bundle against an S1 goal bundle must fail in daoli-kernel
+    let mut decls = daoli_cgg::lower_ucic::cgg_prelude_decls();
+    let s1_goal_ty = KTerm::Pi {
+        role: KRole::Domain,
+        dom_eff: KTaint::clean_s1(),
+        latent_eff: KTaint::clean_s1(),
+        dom: Box::new(KTerm::Sort(daoli_kernel::Level::Zero)),
+        cod: Box::new(KTerm::Pi {
+            role: KRole::Witness,
+            dom_eff: KTaint::clean_s1(),
+            latent_eff: KTaint::clean_s1(),
+            dom: Box::new(KTerm::Var(0)),
+            cod: Box::new(KTerm::Var(1)),
+        }),
+    };
+    decls.push(DeclInput::Thm {
+        id: daoli_cgg::lower_ucic::CONST_COMPILED_WITNESS,
+        name: String::from("cgg_compiled_witness"),
+        level_params: 0,
+        eff_params: 0,
+        declared_eff: KTaint::clean_s1(),
+        totality: Totality::Total,
+        ty: s1_goal_ty,
+        proof: KTerm::Sort(daoli_kernel::Level::Zero),
+        level_constraints: vec![],
+    });
+    let mut budget = KernelBudget::default();
+    let s1_goal_bytes = encode_dcert(
+        &CertBundle {
+            root_id: daoli_cgg::lower_ucic::CONST_COMPILED_WITNESS,
+            decls,
+        },
+        &mut budget,
+    )
+    .unwrap();
+    assert!(
+        verify_dcert_against_goal_bundle(&s3_bundle.dcert_bytes, &s1_goal_bytes, &mut budget)
+            .is_err(),
+        "daoli_kernel must reject an S3 offer bundle against an S1 goal"
+    );
+
+    // 5. Op 11 & Op 8 {"version":"wall3"} manifest (without disturbing v3.0 / v3.1)
+    let m_w3 = json::parse(
+        core::str::from_utf8(&execute_json_op(11, b"{}")).unwrap(),
+    )
+    .unwrap();
+    assert_eq!(m_w3.str("schema_version"), Some("cgg-wall3-v1"));
+    assert_eq!(m_w3.get("const_id_count").and_then(|v| v.as_u64()), Some(23));
+    assert_eq!(m_w3.str("role_retraction"), Some("23->11->8"));
+
+    let w3_cmp = resolve_wall3_compound("生生").unwrap();
+    assert_eq!(w3_cmp.algebra_ctor, Wall3AlgebraCtor::K6bFw2);
+    assert_eq!(w3_cmp.check_report.taint.stratum, Stratum::S3);
+}
+
+#[test]
+fn w3f1_task_a_defects_and_wall4_quote_stratification() {
+    // 1. `如` / `假如` / `如果` / `如何` -> explicitly preserved `unmapped_yet` (Rule 2, never "deadwood")
+    for src in ["如", "假如", "如果", "如何"] {
+        let ast = surface::parse(SurfaceLang::Zh, src).unwrap();
+        let rep = checker::check(&ast);
+        assert!(rep.ok, "unmapped_yet `{src}` must remain valid open unknown: {:?}", rep.errors);
+        let math_rt = surface::parse(SurfaceLang::Math, &surface::print(SurfaceLang::Math, &ast)).unwrap();
+        let ascii_rt = surface::parse(SurfaceLang::Ascii, &surface::print(SurfaceLang::Ascii, &ast)).unwrap();
+        assert_eq!(ast, math_rt);
+        assert_eq!(ast, ascii_rt);
+    }
+    assert_eq!(
+        checker::check(&surface::parse(SurfaceLang::Zh, "如").unwrap()).wall3_generator,
+        daoli_cgg::ir::Wall3Generator::Leaf
+    );
+
+    // 2. `东西`, `马上`, & `左右` -> explicitly preserved `idiom_drift`, while `左 × 右` remains compositional K_3
+    for src in ["东西", "马上", "左右"] {
+        let ast = surface::parse(SurfaceLang::Zh, src).unwrap();
+        let rep = checker::check(&ast);
+        assert!(rep.ok, "idiom_drift `{src}` must parse & check cleanly: {:?}", rep.errors);
+        assert_eq!(rep.wall3_generator, daoli_cgg::ir::Wall3Generator::Leaf);
+        let math_rt = surface::parse(SurfaceLang::Math, &surface::print(SurfaceLang::Math, &ast)).unwrap();
+        let ascii_rt = surface::parse(SurfaceLang::Ascii, &surface::print(SurfaceLang::Ascii, &ast)).unwrap();
+        assert_eq!(ast, math_rt);
+        assert_eq!(ast, ascii_rt);
+    }
+    let chiral = surface::parse(SurfaceLang::Zh, "左 × 右").unwrap();
+    let chiral_rep = checker::check(&chiral);
+    assert!(chiral_rep.ok);
+    assert_eq!(chiral_rep.wall3_generator, daoli_cgg::ir::Wall3Generator::K3);
+    assert_eq!(
+        daoli_cgg::prc2_bridge::resolve_wall3_compound("左右")
+            .unwrap()
+            .algebra_ctor,
+        daoli_cgg::prc2_bridge::Wall3AlgebraCtor::IdiomDrift
+    );
+
+    // 3. `否则 := 不+然+则` compositional de-macroization
+    let fouze = surface::parse(SurfaceLang::Zh, "否则").unwrap();
+    let expected = surface::parse(SurfaceLang::Zh, "若 非(然) 则 则").unwrap();
+    assert_eq!(fouze, expected);
+    assert!(checker::check(&fouze).ok);
+
+    // 4. CP1 (`用/读/引/假`) + `当` 3-way split vs unsplit `当`/`当且仅当`
+    let cp1_ok = [
+        "用@RegisterTag(测)",
+        "用@TierB0(计)",
+        "读@DomainRoot(本)",
+        "引@TacticHead(入)",
+        "引@DomainDerived(源)",
+        "假@Suppose(设)",
+        "当@即(正, 反)",
+        "当@今(守)",
+        "当@应(生)",
+    ];
+    for src in cp1_ok {
+        let ast = surface::parse(SurfaceLang::Zh, src).unwrap();
+        let rep = checker::check(&ast);
+        assert!(rep.ok, "Expected `{src}` ok, got {:?}", rep.errors);
+        let rt_zh = surface::parse(SurfaceLang::Zh, &surface::print(SurfaceLang::Zh, &ast)).unwrap();
+        let rt_math = surface::parse(SurfaceLang::Math, &surface::print(SurfaceLang::Math, &ast)).unwrap();
+        let rt_ascii = surface::parse(SurfaceLang::Ascii, &surface::print(SurfaceLang::Ascii, &ast)).unwrap();
+        assert_eq!(ast, rt_zh);
+        assert_eq!(ast, rt_math);
+        assert_eq!(ast, rt_ascii);
+    }
+    let du_head = surface::parse(SurfaceLang::Zh, "读@DeclHead(源)").unwrap();
+    assert_eq!(checker::check(&du_head).errors[0].code, "E-CGG-FW2-TAINT");
+
+    for bad_dang in ["当", "当且仅当"] {
+        let ast = surface::parse(SurfaceLang::Zh, bad_dang).unwrap();
+        let rep = checker::check(&ast);
+        assert!(!rep.ok);
+        assert_eq!(rep.errors[0].code, "E-CGG-FW2-DANG-LEAK");
+    }
+
+    // 5. Wall 4 stratified `称[s](曰[t](b))` vs diagonal self-quote rejection
+    let good_quote = surface::parse(SurfaceLang::Zh, "称[2](曰[1](道))").unwrap();
+    let good_rep = checker::check(&good_quote);
+    assert!(good_rep.ok);
+    assert_eq!(good_rep.wall3_generator, daoli_cgg::ir::Wall3Generator::K6c);
+    assert_eq!(
+        surface::parse(SurfaceLang::Math, &surface::print(SurfaceLang::Math, &good_quote)).unwrap(),
+        good_quote
+    );
+    assert_eq!(
+        surface::parse(SurfaceLang::Ascii, &surface::print(SurfaceLang::Ascii, &good_quote)).unwrap(),
+        good_quote
+    );
+
+    let bad_quote = surface::parse(SurfaceLang::Zh, "称[1](曰[1](道))").unwrap();
+    assert_eq!(checker::check(&bad_quote).errors[0].code, "E-CGG-DIAGONAL-SELF");
+}

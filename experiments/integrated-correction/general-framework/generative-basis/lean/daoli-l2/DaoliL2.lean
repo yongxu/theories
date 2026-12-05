@@ -31,7 +31,7 @@ L3-operator (`QuantumOperatorLayer`), `GenerativeViability`, Firewall 1, and Fir
 - `距[B](ρ, σ)`       := `OperationalSpace.BaseNormSpace.baseDist B ρ σ`
 - `返[P, targets] s`  := `ConstructiveSynthesis.ReflectiveCapture.OpenFuture P targets s`
 - `几[C]`             := `C.τ_detect + C.τ_switch < min C.τ_deplete (min C.τ_lockout C.τ_self_blind)`
-- `易[A, B]`          := `QuantumOperatorLayer.comm A B = 0`
+- `对易[A, B]`        := `QuantumOperatorLayer.comm A B = 0`
 - `挽[q, K](p)`       := `QuantumOperatorLayer.bayesRecover q K p`
 - `潜[s](q, p)`       := `Becoming.FreeEnergy.freeEnergy s q p`
 - `缓[a, s]`          := `Becoming.SlowingDown.stationaryVariance a s`
@@ -74,7 +74,7 @@ scoped notation:75 "距[" B "](" ρ ", " σ ")" => OperationalSpace.BaseNormSpac
 scoped notation:70 "返[" P ", " targets "] " s:max =>
   ConstructiveSynthesis.ReflectiveCapture.OpenFuture P targets s
 scoped notation:70 "几[" C "]" => DaoliL2.ClocksWindow C
-scoped notation:70 "易[" A ", " B "]" => QuantumOperatorLayer.comm A B = 0
+scoped notation:70 "对易[" A ", " B "]" => QuantumOperatorLayer.comm A B = 0
 scoped notation:75 "挽[" q ", " K "](" p ")" => QuantumOperatorLayer.bayesRecover q K p
 scoped notation:75 "潜[" s "](" q ", " p ")" => Becoming.FreeEnergy.freeEnergy s q p
 scoped notation:75 "缓[" a ", " s "]" => Becoming.SlowingDown.stationaryVariance a s
@@ -249,11 +249,11 @@ theorem l2_reflective_competing_clocks_iff
 /-! ## 9. L3 Quantum Operator Non-Commutativity & Petz Recovery (`QuantumOperatorLayer`) -/
 
 theorem l2_comm_eq_zero_iff {n : Type*} [Fintype n] (A B : Matrix n n ℂ) :
-    易[A, B] ↔ A * B = B * A :=
+    对易[A, B] ↔ A * B = B * A :=
   QuantumOperatorLayer.comm_eq_zero_iff A B
 
 theorem l2_pauli_xz_noncommuting :
-    ¬ 易[QuantumOperatorLayer.pauliX, QuantumOperatorLayer.pauliZ] :=
+    ¬ 对易[QuantumOperatorLayer.pauliX, QuantumOperatorLayer.pauliZ] :=
   QuantumOperatorLayer.pauli_xz_noncommuting
 
 theorem l2_kl_zero_exact_reversibility {X Y : Type*} [Fintype X] [Fintype Y]

@@ -1,5 +1,6 @@
 import DaoliGrammar.Substrate
 import DaoliGrammar.PhaseSplits
+import Becoming.Kernel.FiniteCounting
 
 /-!
 # CognitiveSubstrate.UniversalCombinators
@@ -31,46 +32,63 @@ def VRel (V : Type u) (α : Type v) (β : Type w) : Type (max u v w) :=
 abbrev VQuasiDist {V : Type u} (M : ValueBase V) (S : Type v) :=
   Becoming.Kernel.Enriched.QuasiDist M S
 
-def VDPI {V : Type u} {M : ValueBase V} {S : Type v} {T : Type w}
+abbrev VDPI {V : Type u} {M : ValueBase V} {S : Type v} {T : Type w}
     (dS : VQuasiDist M S) (dT : VQuasiDist M T) (f : S → T) : Prop :=
-  ∀ x y, M.le (dT.d (f x) (f y)) (dS.d x y)
+  Becoming.Kernel.Enriched.IsScaleDPI dS dT f
 
-def iterFn {S : Type u} (f : S → S) : Nat → S → S
-  | 0, x => x
-  | n + 1, x => iterFn f n (f x)
+abbrev iterFn {S : Type u} (f : S → S) : Nat → S → S :=
+  Becoming.Kernel.Enriched.iterMap f
 
-theorem vdpi_id {V : Type u} {M : ValueBase V} {S : Type v} (dS : VQuasiDist M S) :
+abbrev vdpi_id {V : Type u} {M : ValueBase V} {S : Type v} (dS : VQuasiDist M S) :
     VDPI dS dS (fun x => x) :=
-  fun x y => M.le_refl (dS.d x y)
+  Becoming.Kernel.Enriched.dpi_scale_id dS
 
-theorem vdpi_comp {V : Type u} {M : ValueBase V}
+abbrev vdpi_comp {V : Type u} {M : ValueBase V}
     {S : Type v} {T : Type w} {W : Type z}
     {dS : VQuasiDist M S} {dT : VQuasiDist M T} {dW : VQuasiDist M W}
     {g : T → W} {f : S → T}
     (hg : VDPI dT dW g) (hf : VDPI dS dT f) :
     VDPI dS dW (fun x => g (f x)) :=
-  fun x y => M.le_trans (hg (f x) (f y)) (hf x y)
+  Becoming.Kernel.Enriched.dpi_scale_comp hg hf
 
-theorem vdpi_iter {V : Type u} {M : ValueBase V} {S : Type v}
+abbrev vdpi_iter {V : Type u} {M : ValueBase V} {S : Type v}
     {dS : VQuasiDist M S} {f : S → S} (hf : VDPI dS dS f) :
-    ∀ (n : Nat) (x y : S), M.le (dS.d (iterFn f n x) (iterFn f n y)) (dS.d x y)
-  | 0, x, y => M.le_refl (dS.d x y)
-  | n + 1, x, y => M.le_trans (vdpi_iter hf n (f x) (f y)) (hf x y)
+    ∀ (n : Nat) (x y : S), M.le (dS.d (iterFn f n x) (iterFn f n y)) (dS.d x y) :=
+  Becoming.Kernel.Enriched.dpi_scale_iter hf
 
 /-! ## 2. Universal Condensation (`VClosed`, `VReach`, `VGfp`) -/
 
-def VClosed {α : Type u} (R : α → α → Prop) (P : α → Prop) : Prop :=
-  ∀ x y, R x y → P x → P y
+abbrev VClosed {α : Type u} (R : α → α → Prop) (P : α → Prop) : Prop :=
+  Becoming.Kernel.Modal.Closed R P
 
-inductive VReach {α : Type u} (R : α → α → Prop) : α → α → Prop where
-  | refl (x : α) : VReach R x x
-  | tail {x y z : α} : VReach R x y → R y z → VReach R x z
+abbrev VReach {α : Type u} (R : α → α → Prop) (x y : α) : Prop :=
+  x = y ∨ Becoming.Kernel.FiniteCounting.Reach R x y
+
+def VReach.refl {α : Type u} {R : α → α → Prop} (x : α) : VReach R x x :=
+  Or.inl rfl
+
+def VReach.tail {α : Type u} {R : α → α → Prop} {x y z : α} :
+    VReach R x y → R y z → VReach R x z
+  | .inl hEq, hStep => Or.inr (Becoming.Kernel.FiniteCounting.Reach.one (hEq ▸ hStep))
+  | .inr hReach, hStep =>
+    Or.inr (Becoming.Kernel.FiniteCounting.Reach.trans hReach (Becoming.Kernel.FiniteCounting.Reach.one hStep))
+
+def VReach.step {α : Type u} {R : α → α → Prop} {x y z : α} :
+    R x y → VReach R y z → VReach R x z
+  | hStep, .inl hEq => Or.inr (Becoming.Kernel.FiniteCounting.Reach.one (hEq ▸ hStep))
+  | hStep, .inr hReach => Or.inr (Becoming.Kernel.FiniteCounting.Reach.more hStep hReach)
+
+private theorem closed_along_fcReach {α : Type u} {R : α → α → Prop} {P : α → Prop}
+    (hClosed : VClosed R P) : ∀ {x y : α},
+      Becoming.Kernel.FiniteCounting.Reach R x y → P x → P y
+  | _, _, .one hStep, hx => hClosed _ hx _ hStep
+  | _, _, .more hStep rest, hx => closed_along_fcReach hClosed rest (hClosed _ hx _ hStep)
 
 theorem vclosed_along_reach {α : Type u} (R : α → α → Prop) (P : α → Prop)
-    (hClosed : VClosed R P) {x y : α} (hReach : VReach R x y) (hx : P x) : P y := by
-  induction hReach with
-  | refl => exact hx
-  | tail _ hStep ih => exact hClosed _ _ hStep ih
+    (hClosed : VClosed R P) {x y : α} (hReach : VReach R x y) (hx : P x) : P y :=
+  match hReach with
+  | .inl hEq => hEq ▸ hx
+  | .inr hR => closed_along_fcReach hClosed hR hx
 
 abbrev VGuardOp {α : Type u} (R : α → α → Prop) (G : α → Prop)
     (K : α → Prop) (x : α) : Prop :=
@@ -83,7 +101,7 @@ abbrev vgfp_greatest := @Becoming.Kernel.Modal.gfp_greatest
 
 abbrev vgfp_fixed := @Becoming.Kernel.Modal.gfp_fixed
 
-/-! ## 3. Universal Generalized Storage & Cyclic Pooling (`VStorage`) -/
+/-! ## 3. Universal Generalized Storage & Cyclic Pooling (`VStorage` → `DiscreteDissipative`) -/
 
 structure VStorage {V : Type u} (M : ValueBase V) (X : Type v) (U : Type w) where
   step : X → U → X → Prop
@@ -94,33 +112,37 @@ structure VStorage {V : Type u} (M : ValueBase V) (X : Type v) (U : Type w) wher
   paired_le : ∀ x u x', step x u x' →
     M.le (M.add (storage x') (supply u)) (M.add (storage x) (draw u))
 
-def VStorage.allowedStep {V : Type u} {M : ValueBase V} {X : Type v} {U : Type w}
-    (D : VStorage M X U) (x x' : X) : Prop :=
-  ∃ u, D.allowed x u ∧ D.step x u x'
+def VStorage.toDiscreteDissipative {V : Type u} {M : ValueBase V} {X : Type v} {U : Type w}
+    (D : VStorage M X U) : Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Unit where
+  step := D.step
+  out _ _ := ()
+  storage := D.storage
+  inRate u _ := D.draw u
+  outRate u _ := D.supply u
+  dissipative := D.paired_le
 
-def VStorage.sublevel {V : Type u} {M : ValueBase V} {X : Type v} {U : Type w}
+abbrev VStorage.allowedStep {V : Type u} {M : ValueBase V} {X : Type v} {U : Type w}
+    (D : VStorage M X U) : X → X → Prop :=
+  D.toDiscreteDissipative.allowedStepRel D.allowed
+
+abbrev VStorage.sublevel {V : Type u} {M : ValueBase V} {X : Type v} {U : Type w}
     (D : VStorage M X U) (R : V) (x : X) : Prop :=
-  M.le (D.storage x) R
+  D.toDiscreteDissipative.sublevel R x
 
 theorem vstorage_neutral_sublevel_closed {V : Type u} {M : ValueBase V}
     {X : Type v} {U : Type w} (D : VStorage M X U) (hCanc : RightCancellative M)
     (hNeutral : ∀ x u, D.allowed x u → M.le (D.draw u) (D.supply u)) (R : V) :
-    VClosed D.allowedStep (D.sublevel R) := by
-  rintro x x' ⟨u, hAllow, hStep⟩ hx
-  have h1 : M.le (M.add (D.storage x') (D.supply u)) (M.add (D.storage x) (D.draw u)) :=
-    D.paired_le x u x' hStep
-  have h2 : M.le (M.add (D.storage x) (D.draw u)) (M.add R (D.supply u)) :=
-    M.add_le_add hx (hNeutral x u hAllow)
-  exact hCanc (M.le_trans h1 h2)
+    VClosed D.allowedStep (D.sublevel R) :=
+  Becoming.Kernel.DissipativeOpen.neutral_pair_invariant
+    D.toDiscreteDissipative R hCanc hNeutral
 
 theorem vstorage_neutral_gfp {V : Type u} {M : ValueBase V}
     {X : Type v} {U : Type w} (D : VStorage M X U) (hCanc : RightCancellative M)
     (hNeutral : ∀ x u, D.allowed x u → M.le (D.draw u) (D.supply u)) (R : V)
     {x : X} (hx : D.sublevel R x) :
-    VGfp (VGuardOp D.allowedStep (D.sublevel R)) x := by
-  refine vgfp_greatest (K := D.sublevel R) ?_ x hx
-  intro u hu
-  refine ⟨hu, fun y hy => vstorage_neutral_sublevel_closed D hCanc hNeutral R u y hy hu⟩
+    VGfp (VGuardOp D.allowedStep (D.sublevel R)) x :=
+  (Becoming.Kernel.DissipativeOpen.neutral_pair_gfp_viability
+    D.toDiscreteDissipative R hCanc hNeutral (fun _ h => h) hx).1
 
 def vstoragePair {V : Type u} {M : ValueBase V} (hI : Interchange M)
     {X₁ X₂ U₁ U₂ : Type _} (D₁ : VStorage M X₁ U₁) (D₂ : VStorage M X₂ U₂)
@@ -131,15 +153,11 @@ def vstoragePair {V : Type u} {M : ValueBase V} (hI : Interchange M)
   storage p := M.add (D₁.storage p.1) (D₂.storage p.2)
   draw u := M.add (D₁.draw u.1) (D₂.draw u.2)
   supply u := M.add (D₁.supply u.1) (D₂.supply u.2)
-  paired_le p u p' h := by
-    have h1 := D₁.paired_le p.1 u.1 p'.1 h.1
-    have h2 := D₂.paired_le p.2 u.2 p'.2 h.2
-    have hSum := M.add_le_add h1 h2
-    rw [hI (D₁.storage p'.1) (D₁.supply u.1) (D₂.storage p'.2) (D₂.supply u.2),
-        hI (D₁.storage p.1) (D₁.draw u.1) (D₂.storage p.2) (D₂.draw u.2)] at hSum
-    exact hSum
+  paired_le _ _ _ h :=
+    Becoming.Kernel.DissipativeOpen.coupledScalePair_le hI
+      D₁.toDiscreteDissipative D₂.toDiscreteDissipative h
 
-/-! ## 4. Cross-Domain Structural Analogy (`VSim`: Functorial Transfer) -/
+/-! ## 4. Cross-Domain Structural Analogy (`VSim` → `Becoming.Kernel.Enriched.VSimulation`) -/
 
 structure VSim {V : Type u} (M : ValueBase V) (S : Type v) (Q : Type w) where
   stepS : S → S → Prop
@@ -154,9 +172,9 @@ theorem vsim_transfers_closed {V : Type u} {M : ValueBase V} {S : Type v} {Q : T
     (near_mono : ∀ {s q r₁ r₂}, M.le r₁ r₂ → sim.near s q r₁ → sim.near s q r₂)
     (SafeQ : Q → Prop) (hSafeClosed : VClosed sim.stepQ SafeQ) :
     VClosed sim.stepS (fun s => ∃ q, SafeQ q ∧ sim.near s q radius) := by
-  rintro s s' hStep ⟨q, hSafeQ, hNear⟩
+  rintro s ⟨q, hSafeQ, hNear⟩ s' hStep
   rcases sim.sim_step s s' q radius hStep hNear with ⟨q', hQStep, hNear'⟩
-  exact ⟨q', hSafeClosed q q' hQStep hSafeQ, near_mono hAbsorb hNear'⟩
+  exact ⟨q', hSafeClosed q hSafeQ q' hQStep, near_mono hAbsorb hNear'⟩
 
 /-! ## 5. Unification Corollaries: One `VDPI` Instantiating Across `𝒜₀, 𝒜₁, 𝒜₂, 𝒜₄` -/
 

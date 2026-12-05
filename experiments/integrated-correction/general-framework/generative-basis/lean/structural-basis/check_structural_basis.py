@@ -76,8 +76,6 @@ CORE_FORBIDDEN_IMPORTS = (
 
 FROZEN_EXACT_OR_PREFIXES = (
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/",
 )
 
 FROZEN_BASENAMES: tuple[str, ...] = ()

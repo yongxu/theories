@@ -182,3 +182,44 @@ fn cgg_op8_hooks_elaborate_and_verify() {
         assert!(lean.contains("#print axioms "), "missing axioms line for {}", outcome.spec.id);
     }
 }
+
+#[test]
+fn w3f1_cp1_canonical_shi_eff_brackets_and_dang_split() {
+    // 1. Canonical `施` (`TacticHead`) + `引` + `[用]` (`S2`) + `[愿]`/`[应]` (`S3`) brackets
+    let ok_src = r#"
+序;
+定理 施证 : 凡 (甲 : 命) (乙 : 命) (甲乙 : 甲 即 乙) (证甲 : 甲), 乙 := 以证 {
+    引 甲 乙 甲乙 证甲; 施 甲乙; 确证 证甲;
+};
+定 测用 [用] : Type := 命;
+愿 愿标(id := 1) : "生生";
+愿 应标(id := 2) : "当应";
+定 愿生 [愿@1] : Type := 命;
+定 应生 [应@2] : Type := 命;
+"#;
+    let out = compile_and_verify(ok_src, None, true)
+        .expect("canonical 施 + [用]/[愿]/[应] must elaborate");
+    assert!(out.dcert_bytes.starts_with(b"DCERT\x01"));
+
+    // 2. `[读]` / `[U]` isolated reading cannot enter S1/S2/S3 theorem (`E-READ-IMPORT`)
+    let u_leak_src = r#"
+序;
+定 漏读 [读] : Type := 命;
+"#;
+    let u_err = compile_and_verify(u_leak_src, None, false).unwrap_err();
+    assert!(
+        matches!(u_err, ElabError::Kernel(KernelError::ReadImport)),
+        "expected kernel ReadImport on [读], got {:?}",
+        u_err
+    );
+
+    // 3. Unsplit `当` / `当且仅当` rejected at surface parser
+    for bad in ["定理 坏 : 当 := 命;", "定理 坏2 : 当且仅当 := 命;"] {
+        let err = compile_and_verify(bad, None, false).unwrap_err();
+        assert!(
+            matches!(err, ElabError::Syntax { .. }),
+            "expected syntax rejection for `{bad}`, got {:?}",
+            err
+        );
+    }
+}

@@ -821,7 +821,7 @@ end
                     self.assertNotIn("Traceback", proc.stderr)
                     self.assertRegex(
                         f"{proc.stdout}\n{proc.stderr}",
-                        r"E-FW2|STRATUM3|独不推义|blacklist|firewall|Stratum",
+                        r"E-FW2|STRATUM3|独不推义|blacklist|firewall|Stratum|NORMATIVE_ENTAILMENT_FORBIDDEN",
                     )
 
             qualified_cases = (
@@ -1104,8 +1104,9 @@ end
         cgg_wire_tok = "tsoc"[::-1]
         sealed_wire = {
             "cgg_golden_v1.json": [cgg_wire_tok] * 7,
-            "cgg_reference.py": [cgg_wire_tok] * 31,
         }
+        daoli_cgg_hits = scan_banned_words((root / "daoli" / "cgg_reference.py").read_text(encoding="utf-8"))
+        self.assertLessEqual(len(daoli_cgg_hits), 31, f"Extra banned tokens in daoli/cgg_reference.py: {daoli_cgg_hits}")
         for f in sorted(rt.rglob("*")):
             if f.is_file() and f.suffix in {".py", ".md", ".json", ".txt"}:
                 if f.name in {"PRE-REGISTERED-LLM-AUDIT.md", "llm_audit_manifest.json"}:

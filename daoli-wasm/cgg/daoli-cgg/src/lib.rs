@@ -152,8 +152,52 @@ pub fn compiler_bridge_manifest_v31() -> Value {
     ])
 }
 
+pub fn compiler_bridge_manifest_wall3() -> Value {
+    let combinators: Vec<Value> = ir::ALL_COMBINATOR_SYMBOLS
+        .iter()
+        .map(|&sym| {
+            Value::object(&[
+                ("const_id", Value::number(sym.const_id() as usize)),
+                ("symbol", Value::from(sym.symbol_name())),
+                ("group", Value::from(sym.algebra_group().as_str())),
+                ("stratum", Value::from(sym.stratum().as_str())),
+                ("binary", Value::Bool(sym.is_binary())),
+            ])
+        })
+        .collect();
+    Value::object(&[
+        ("ok", Value::Bool(true)),
+        ("schema_version", Value::from("cgg-wall3-v1")),
+        ("crate_name", Value::from("daoli-cgg")),
+        (
+            "wall3_generators",
+            Value::Array(
+                ["K_1", "K_2", "K_3", "K_4", "K_5", "K_6a", "K_6b", "K_6c"]
+                    .iter()
+                    .map(|&g| Value::from(g))
+                    .collect(),
+            ),
+        ),
+        ("const_id_count", Value::number(ir::ALL_COMBINATOR_SYMBOLS.len())),
+        ("combinator_symbols", Value::Array(combinators)),
+        (
+            "strata",
+            Value::Array(
+                ["S1", "S2", "S3", "U"]
+                    .iter()
+                    .map(|&s| Value::from(s))
+                    .collect(),
+            ),
+        ),
+        ("u_isolated", Value::Bool(true)),
+        ("role_retraction", Value::from("23->11->8")),
+    ])
+}
+
 pub fn compiler_bridge_manifest_for(v: &Value) -> Value {
-    if v.str("version") == Some("3.1")
+    if v.str("version") == Some("wall3") || v.str("schema_version") == Some("cgg-wall3-v1") {
+        compiler_bridge_manifest_wall3()
+    } else if v.str("version") == Some("3.1")
         || v.str("schema_version") == Some("cgg-v3.1")
         || v.get("v31").and_then(|x| x.as_bool()) == Some(true)
     {
@@ -295,6 +339,8 @@ pub fn execute_json_op(op: u32, input: &[u8]) -> Vec<u8> {
             9 => field_smt::execute_field_smt_check(&v),
             // Op 10: Direct `cgg-v3.1` manifest
             10 => Ok(compiler_bridge_manifest_v31()),
+            // Op 11: Converged Wall 3 (`K_1..K_5 + K_6a/b/c`, `ConstId 1..23`, `23->11->8`) manifest
+            11 => Ok(compiler_bridge_manifest_wall3()),
             _ => Err(Diagnostic::err("E-CGG-SYNTAX", String::from("Unknown op"))),
         }
     })();

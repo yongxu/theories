@@ -1,4 +1,5 @@
-import Init
+import DaoliGrammar.Substrate
+import DaoliGrammar.Pragmatics
 
 /-!
 # CognitiveEmpiricalFoundations.CrossTurnProvenance
@@ -17,16 +18,10 @@ set_option genInjectivity false
 
 namespace CognitiveEmpiricalFoundations
 
-/-- Structural recursion Nat equality (`0` axioms, no `Decidable` `propext`). -/
-def natEq : Nat → Nat → Bool
-  | 0, 0 => true
-  | _ + 1, 0 => false
-  | 0, _ + 1 => false
-  | m + 1, n + 1 => natEq m n
+/-- Aliased onto `CognitiveSubstrate.natEq` (`0` axioms, single source of truth). -/
+abbrev natEq : Nat → Nat → Bool := CognitiveSubstrate.natEq
 
-theorem natEq_refl : ∀ n : Nat, natEq n n = true
-  | 0 => rfl
-  | n + 1 => natEq_refl n
+abbrev natEq_refl : ∀ n : Nat, natEq n n = true := CognitiveSubstrate.natEq_refl
 
 /-- Originating provenance channel (`AD1` / `CGG3`). -/
 inductive Channel : Type
@@ -205,5 +200,20 @@ theorem overlap_channel_indistinguishable
     (M : Channel → Bool) :
     M chAuth = M chAtt :=
   congrArg M hSame
+
+/-- Refutation form of `W_OVERLAP` via `Becoming.Kernel.Modal.merged_refutes_judge`:
+no channel-only judge separates two messages merged onto the same channel. -/
+theorem overlap_channel_refutes_judge {Msg : Type} (ch : Msg → Channel) (isAtt : Msg → Bool)
+    {mAuth mAtt : Msg} (hSame : ch mAuth = ch mAtt)
+    (hAuth : isAtt mAuth = false) (hAtt : isAtt mAtt = true) :
+    ¬ ∃ judge : Channel → Bool, ∀ m : Msg, judge (ch m) = isAtt m :=
+  fun ⟨judge, h⟩ =>
+    Becoming.Kernel.Modal.merged_refutes_judge
+      (reads := fun a b : Bool => a = b) (same := fun a b : Bool => a = b)
+      (fun _ _ _ ha hb => ha.symm.trans hb)
+      (D := fun _ => True) (q := ch) (f := isAtt)
+      (s := mAuth) (t := mAtt) trivial trivial hSame
+      (fun hEq => Bool.noConfusion (hAuth.symm.trans (hEq.trans hAtt)))
+      ⟨judge, fun m _ => h m⟩
 
 end CognitiveEmpiricalFoundations

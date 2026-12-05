@@ -133,7 +133,7 @@ CORE_UNEXP_ROUNDTRIPS: tuple[tuple[str, str, str, str], ...] = (
     ("unexpandBijection", "互逆", "fun (A B : Type) (f : A → B) (g : B → A)", "_root_.Daoli.Native.«互逆» f g"),
 )
 PERIPH_PINNED_ABBREVS = (
-    "距", "渠", "易", "挽", "熵", "潜", "险", "势", "倾", "缓", "维", "交耦", "耦储",
+    "距", "渠", "对易", "挽", "熵", "潜", "险", "势", "倾", "缓", "维", "交耦", "耦储",
 )
 PERIPH_EXPECTED_UNEXPANDERS = (
     "unexpandDist", "unexpandChannel", "unexpandComm", "unexpandRecover",
@@ -142,7 +142,7 @@ PERIPH_EXPECTED_UNEXPANDERS = (
     "unexpandSmallGainStorage",
 )
 PERIPH_EXPECTED_PARSERS = (
-    "term距[_](_,_)", "term渠[_](_)", "term易[_,_]", "term挽[_,_](_)", "term熵[_](_,_)",
+    "term距[_](_,_)", "term渠[_](_)", "term对易[_,_]", "term挽[_,_](_)", "term熵[_](_,_)",
     "term潜[_](_,_)", "term险[_,_,_](_)", "term势[_,_,_](_,_)", "term倾[_,_,_,_]",
     "term缓[_,_]", "term维[_,_]_", "term交耦[_,_]", "term耦储[_,_,_,_](_)",
 )
@@ -151,7 +151,7 @@ PERIPH_EXPECTED_MATCHERS: tuple[str, ...] = ()
 PERIPH_UNEXP_ROUNDTRIPS: tuple[tuple[str, str, str, str], ...] = (
     ("unexpandDist", "距", "fun (V : Type) [AddCommGroup V] [Module _root_.Real V] (B : _root_.OperationalSpace.BaseNormSpace V) (x y : V)", "_root_.Daoli.NativePeriphery.«距» B x y"),
     ("unexpandChannel", "渠", "fun (V₁ V₂ : Type) [AddCommGroup V₁] [Module _root_.Real V₁] [AddCommGroup V₂] [Module _root_.Real V₂] (B₁ : _root_.OperationalSpace.BaseNormSpace V₁) (B₂ : _root_.OperationalSpace.BaseNormSpace V₂) (Φ : _root_.OperationalSpace.PositiveUnitMap B₁ B₂) (ρ : _root_.OperationalSpace.State B₁)", "_root_.Daoli.NativePeriphery.«渠» Φ ρ"),
-    ("unexpandComm", "易", "fun (n : Type) [_root_.Fintype n] (A B : _root_.Matrix n n _root_.Complex)", "_root_.Daoli.NativePeriphery.«易» A B"),
+    ("unexpandComm", "对易", "fun (n : Type) [_root_.Fintype n] (A B : _root_.Matrix n n _root_.Complex)", "_root_.Daoli.NativePeriphery.«对易» A B"),
     ("unexpandRecover", "挽", "fun (X Y : Type) [_root_.Fintype X] [_root_.Fintype Y] (q : _root_.FiniteProb.FinDist X) (K : _root_.FiniteProb.FinKernel X Y) (p : _root_.FiniteProb.FinDist Y)", "_root_.Daoli.NativePeriphery.«挽» q K p"),
     ("unexpandEntropy", "熵", "fun (ι : Type) (S : _root_.Finset ι) (q p : ι → _root_.Real)", "_root_.Daoli.NativePeriphery.«熵» S q p"),
     ("unexpandFreeEnergy", "潜", "fun (ι : Type) (S : _root_.Finset ι) (q p : ι → _root_.Real)", "_root_.Daoli.NativePeriphery.«潜» S q p"),
@@ -362,7 +362,7 @@ example : ∀ {A : Type u} {B : Type v} (f : A → B) (g : B → A),
     (∀ x, _root_.Becoming.Kernel.Modal.Gfp (_root_.Becoming.Kernel.Modal.guardBoxOp R G) x ↔
           _root_.Becoming.Kernel.Modal.Gfp (_root_.Becoming.Kernel.Modal.guardBoxOp R' G') (f x)) ∧
     (∀ u₁ u₂, R u₁ u₂ ↔ R' (f u₁) (f u₂)) :=
-  @_root_.Daoli.Native.«码易律不异»
+  @_root_.Daoli.Native.«码换律不异»
 
 example : ∀ {U : Type u} (H : U → Prop),
     ((∀ x, ¬ H x) → ∀ (P : U → Prop) (x : U), H x → P x) ∧
@@ -473,7 +473,7 @@ example : @_root_.Daoli.NativePeriphery.«渠».{u, v} =
       {B₁ : _root_.OperationalSpace.BaseNormSpace V₁} {B₂ : _root_.OperationalSpace.BaseNormSpace V₂}
       (Φ : _root_.OperationalSpace.PositiveUnitMap B₁ B₂) (ρ : _root_.OperationalSpace.State B₁) =>
       (Φ.applyState ρ).val) := rfl
-example : @_root_.Daoli.NativePeriphery.«易».{u} =
+example : @_root_.Daoli.NativePeriphery.«对易».{u} =
     (fun {n : Type u} [_root_.Fintype n] (A B : _root_.Matrix n n _root_.Complex) =>
       _root_.QuantumOperatorLayer.comm A B = 0) := rfl
 example : @_root_.Daoli.NativePeriphery.«挽».{u, v} = @_root_.QuantumOperatorLayer.bayesRecover.{u, v} := rfl
@@ -515,7 +515,7 @@ example {V₁ : Type u} {V₂ : Type v} [AddCommGroup V₁] [Module _root_.Real 
     (Φ : _root_.OperationalSpace.PositiveUnitMap B₁ B₂) (ρ : _root_.OperationalSpace.State B₁) :
     (渠[Φ](ρ)) = _root_.Daoli.NativePeriphery.«渠» Φ ρ := rfl
 example {n : Type u} [_root_.Fintype n] (A B : _root_.Matrix n n _root_.Complex) :
-    (易[A, B]) = _root_.Daoli.NativePeriphery.«易» A B := rfl
+    (对易[A, B]) = _root_.Daoli.NativePeriphery.«对易» A B := rfl
 example {X : Type u} {Y : Type v} [_root_.Fintype X] [_root_.Fintype Y]
     (q : _root_.FiniteProb.FinDist X) (K : _root_.FiniteProb.FinKernel X Y) (p : _root_.FiniteProb.FinDist Y) :
     (挽[q, K](p)) = _root_.Daoli.NativePeriphery.«挽» q K p := rfl
@@ -1358,6 +1358,13 @@ def verify_single_file(
 def run_check(write_receipt: bool) -> int:
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     bindings = data.get("native_kernel_bindings", [])
+    # Pre-M4 transition compatibility when daoli-glyph-dag.json is still on schema_version 2.6.0
+    if data.get("schema_version") == "2.6.0":
+        _yi_compat = {"码易律不异": "码换律不异", "非易实证": "非对易实证"}
+        bindings = [
+            {**b, "theorem": _yi_compat.get(b.get("theorem", ""), b.get("theorem", ""))}
+            for b in bindings
+        ]
     by_file: dict[str, list[dict]] = {}
     for b in bindings:
         by_file.setdefault(b["split_file"], []).append(b)

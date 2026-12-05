@@ -46,8 +46,8 @@ abbrev «渠» {V₁ : Type u} {V₂ : Type v}
     (Φ : PositiveUnitMap B₁ B₂) (ρ : State B₁) : V₂ :=
   (Φ.applyState ρ).val
 
-/-- 算子对易关系：`comm A B = 0`。 -/
-abbrev «易» {n : Type*} [Fintype n] (A B : Matrix n n ℂ) : Prop :=
+/-- 算子对易关系：`comm A B = 0`（使用二字专名 `对易` 避免单字 `易` 之域劫持）。 -/
+abbrev «对易» {n : Type*} [Fintype n] (A B : Matrix n n ℂ) : Prop :=
   QuantumOperatorLayer.comm A B = 0
 
 /-- 贝叶斯 / Petz 挽回通道（`rfl` 同构于 `QuantumOperatorLayer.bayesRecover`）。 -/
@@ -95,7 +95,7 @@ abbrev «耦储» {X₁ X₂ : Type u} (C₁ : RelDissipative X₁ ℝ ℝ) (C�
 
 scoped notation:75 "距[" B "](" ρ ", " σ ")" => Daoli.NativePeriphery.«距» B ρ σ
 scoped notation:75 "渠[" Φ "](" ρ ")" => Daoli.NativePeriphery.«渠» Φ ρ
-scoped notation:70 "易[" A ", " B "]" => Daoli.NativePeriphery.«易» A B
+scoped notation:70 "对易[" A ", " B "]" => Daoli.NativePeriphery.«对易» A B
 scoped notation:75 "挽[" q ", " K "](" p ")" => Daoli.NativePeriphery.«挽» q K p
 scoped notation:75 "熵[" S "](" q ", " p ")" => Daoli.NativePeriphery.«熵» S q p
 scoped notation:75 "潜[" S "](" q ", " p ")" => Daoli.NativePeriphery.«潜» S q p
@@ -118,9 +118,9 @@ def unexpandChannel : Lean.PrettyPrinter.Unexpander
   | `($_ $Φ $ρ) => `(渠[$Φ]($ρ))
   | _ => throw ()
 
-@[app_unexpander «易»]
+@[app_unexpander «对易»]
 def unexpandComm : Lean.PrettyPrinter.Unexpander
-  | `($_ $A $B) => `(易[$A, $B])
+  | `($_ $A $B) => `(对易[$A, $B])
   | _ => throw ()
 
 @[app_unexpander «挽»]
@@ -198,11 +198,11 @@ theorem «不对易混态不可传» {ι : Type*} [Fintype ι]
 
 /-- **对易即相通**：两矩阵对易子为零当且仅当矩阵乘法满足交换律 `A * B = B * A`。 -/
 theorem «对易即相通» {n : Type*} [Fintype n] (A B : Matrix n n ℂ) :
-    易[A, B] ↔ A * B = B * A :=
+    对易[A, B] ↔ A * B = B * A :=
   comm_eq_zero_iff A B
 
-/-- **非易实证**：Pauli 算子 `σ_X` 与 `σ_Z` 严格不对易。 -/
-theorem «非易实证» : ¬ 易[pauliX, pauliZ] :=
+/-- **非对易实证**：Pauli 算子 `σ_X` 与 `σ_Z` 严格不对易。 -/
+theorem «非对易实证» : ¬ 对易[pauliX, pauliZ] :=
   pauli_xz_noncommuting
 
 /-- **无差确可挽**：当通道 `K` 下相对熵跌落为零（`ΔKL = 0`）时，贝叶斯/Petz 挽回精确还原原分布 `p`。 -/
@@ -272,7 +272,7 @@ open Daoli.NativePeriphery
 abbrev baseDist_dpi := @«正渠不增距»
 abbrev no_faithful_qubit_pair_broadcasting := @«不对易混态不可传»
 abbrev comm_eq_zero_iff := @«对易即相通»
-abbrev pauli_xz_noncommuting := @«非易实证»
+abbrev pauli_xz_noncommuting := @«非对易实证»
 abbrev kl_zero_exact_reversibility := @«无差确可挽»
 abbrev dv_gap_eq_kl := @«险差即熵»
 abbrev free_energy_eq_divergence := @«自由能即相对熵»
@@ -287,7 +287,7 @@ end EN.Periphery
 #print axioms Daoli.NativePeriphery.«正渠不增距»
 #print axioms Daoli.NativePeriphery.«不对易混态不可传»
 #print axioms Daoli.NativePeriphery.«对易即相通»
-#print axioms Daoli.NativePeriphery.«非易实证»
+#print axioms Daoli.NativePeriphery.«非对易实证»
 #print axioms Daoli.NativePeriphery.«无差确可挽»
 #print axioms Daoli.NativePeriphery.«险差即熵»
 #print axioms Daoli.NativePeriphery.«自由能即相对熵»

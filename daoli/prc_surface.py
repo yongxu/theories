@@ -4551,3 +4551,40 @@ def run_zh_grammar(command: str, request: dict) -> dict:
     except (TypeError, ValueError, KeyError) as exc:
         diag = g.GrammarDiagnostic(g.ErrorCode.MANIFEST, g.Span(0, 0), (), (), (str(exc),))
         return _grammar_error(diag)
+
+
+WALL3_SURFACE_HEADS_18: tuple[str, ...] = tuple("形关称构类型函系尺监锚令配施前链理公")
+WALL3_CP1_CONFLICT_GLYPHS: frozenset[str] = frozenset({"用", "读", "引", "假"})
+WALL3_IDIOM_DRIFT_LEXICON: dict[str, tuple[str, ...]] = dict(ir.WALL3_IDIOM_DRIFT)
+WALL3_UNMAPPED_YET_GLYPHS: frozenset[str] = ir.WALL3_UNMAPPED_YET
+WALL3_DANG_THREE_WAY_SPLIT: dict[str, str] = dict(ir.WALL3_DANG_SPLIT)
+
+
+def classify_wall3_surface_token(token: str) -> dict[str, Any]:
+    """Rule-2 safe surface token classifier for `prc_surface` (preserves `unmapped_yet` & `idiom_drift`)."""
+    if token in WALL3_IDIOM_DRIFT_LEXICON:
+        return {
+            "token": token,
+            "status": "idiom_drift",
+            "criteria": list(WALL3_IDIOM_DRIFT_LEXICON[token]),
+        }
+    if token in WALL3_UNMAPPED_YET_GLYPHS:
+        return {"token": token, "status": "unmapped_yet"}
+    if token == "当":
+        return {
+            "token": token,
+            "status": "homograph_requires_split",
+            "split": dict(WALL3_DANG_THREE_WAY_SPLIT),
+        }
+    if token == "否则":
+        return {
+            "token": token,
+            "status": "classical_reduction",
+            "target": list(ir.WALL3_FOUZE_REDUCTION),
+        }
+    if token in WALL3_CP1_CONFLICT_GLYPHS:
+        return {"token": token, "status": "cp1_fiber_disambiguated"}
+    if token in WALL3_SURFACE_HEADS_18:
+        return {"token": token, "status": "syntactic_or_register_head"}
+    return {"token": token, "status": "surface_token"}
+

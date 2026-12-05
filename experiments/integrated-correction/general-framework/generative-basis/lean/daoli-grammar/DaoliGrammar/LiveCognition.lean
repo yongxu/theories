@@ -4,12 +4,17 @@ Revocable surprise-driven ontology refinement preserving Firewalls 1 & 2.
 Init-only, 0 axioms ([]).
 -/
 import DaoliGrammar.ParametricFiber
+import DaoliGrammar.SubstrateLiveCognition
 
 set_option genInjectivity false
 
 namespace CognitiveGrammar
 
 universe u v w z
+
+abbrev PartitionBurden := CognitiveSubstrate.PartitionBurden
+
+abbrev sweet_spot_dominates_extremes := CognitiveSubstrate.sweet_spot_dominates_extremes
 
 /-! ## 1. Live Cognitive Context, Obligation Ledger, & Surprise Witnesses -/
 
@@ -32,12 +37,23 @@ structure LiveCtx (X : Type u) (S : Type v) where
 def LiveCtx.summary {X : Type u} {S : Type v} (ctx : LiveCtx X S) (x : X) : S × List Prop :=
   (ctx.baseSummary x, ctx.refinements.map (fun Q => Q x))
 
+/-- Canonical projection from `LiveCtx` onto unified `CognitiveSubstrate.CogCtx`. -/
+def LiveCtx.toCogCtx {X : Type u} {S : Type v} (ctx : LiveCtx X S) (guard : X → Prop) :
+    CognitiveSubstrate.CogCtx X (S × List Prop) :=
+  ⟨ctx.summary, guard, ctx.depth⟩
+
 /-- Surprise witness (`惊/惑`): two micro-states merged by `π` yet separated by `P`. -/
 structure SurpriseWitness {X : Type u} {Ω : Type v}
     (π : X → Ω) (P : X → Prop) (x y : X) : Prop where
   merged : π x = π y
   pos : P x
   neg : ¬ P y
+
+theorem liveCtx_surprise_is_cogCtx_blindness {X : Type u} {S : Type v}
+    (ctx : LiveCtx X S) {P : X → Prop} {x y : X}
+    (w : SurpriseWitness ctx.summary P x y) (C : (S × List Prop) → Prop) :
+    ¬ (∀ z : X, C ((ctx.toCogCtx P).proj z) ↔ (ctx.toCogCtx P).guard z) :=
+  CognitiveSubstrate.surprise_witnesses_blindness (ctx.toCogCtx P) w.merged w.pos w.neg C
 
 /-- Revocable ontology refinement (`破界`): pushes `P` onto the active refinement stack,
 logs an open revision obligation, and increments revision depth. -/
@@ -62,19 +78,17 @@ def rollbackSummary {X : Type u} {S : Type v} (ctx : LiveCtx X S) : LiveCtx X S 
 /-! ## 2. Core Live Cognition Theorems (`(a)–(d)`) -/
 
 /-- `(a)` A `SurpriseWitness` refutes factorization of `P` through the current summary `π`
-and blocks every sound-and-complete surface classifier `Ω → Prop`. -/
+and blocks every sound-and-complete surface classifier `Ω → Prop`
+(derived directly from `CognitiveSubstrate.surprise_witnesses_blindness`). -/
 theorem surprise_refutes_current_summary {X : Type u} {Ω : Type v}
     {π : X → Ω} {P : X → Prop} {x y : X}
     (w : SurpriseWitness π P x y) :
-    ¬ FactorsThrough π P ∧ ∀ clf : Ω → Prop, ¬ (∀ z, clf (π z) ↔ P z) := by
-  constructor
-  · intro hFac
-    have hEquiv := coarsening_blindness π P hFac w.merged
-    exact w.neg (hEquiv.mp w.pos)
-  · intro clf hIff
-    have hx : clf (π x) := (hIff x).mpr w.pos
-    have hy : clf (π y) := Eq.subst (motive := clf) w.merged hx
-    exact w.neg ((hIff y).mp hy)
+    ¬ FactorsThrough π P ∧ ∀ clf : Ω → Prop, ¬ (∀ z, clf (π z) ↔ P z) :=
+  ⟨fun ⟨clf, hFac⟩ =>
+     CognitiveSubstrate.surprise_witnesses_blindness ⟨π, P, 0⟩ w.merged w.pos w.neg clf
+       (fun z => (hFac z).symm),
+   fun clf =>
+     CognitiveSubstrate.surprise_witnesses_blindness ⟨π, P, 0⟩ w.merged w.pos w.neg clf⟩
 
 /-- `(b)` Refining `ctx` by a `SurpriseWitness` separates the merged witness pair `(x, y)`. -/
 theorem refinement_separates_witness {X : Type u} {S : Type v}
@@ -172,18 +186,18 @@ private theorem allRefinementsHold_windowClosed {A : Type u} (T : Nat) :
       WindowClosed T (allRefinementsHold qs)
   | [], _ => fun _ _ _ _ => True.intro
   | _ :: _, h => by
-    intro tr₁ tr₂ hwin hHold
-    exact ⟨h.1 tr₁ tr₂ hwin hHold.1, allRefinementsHold_windowClosed T h.2 tr₁ tr₂ hwin hHold.2⟩
+    intro tr₁ hHold tr₂ hwin
+    exact ⟨h.1 tr₁ hHold.1 tr₂ hwin, allRefinementsHold_windowClosed T h.2 tr₁ hHold.2 tr₂ hwin⟩
 
 theorem ctxMonitor_windowClosed {A : Type u} {S : Type v}
     (T : Nat) (ctx : LiveCtx (Nat → A) S)
     (hCtx : WindowBoundedCtx T ctx) (baseClf : S → Prop) :
     WindowClosed T (ctxMonitor baseClf ctx) := by
-  intro tr₁ tr₂ hwin hMon
+  intro tr₁ hMon tr₂ hwin
   have hBase : ctx.baseSummary tr₁ = ctx.baseSummary tr₂ := hCtx.1 tr₁ tr₂ hwin
   constructor
   · exact Eq.subst (motive := baseClf) hBase hMon.1
-  · exact allRefinementsHold_windowClosed T hCtx.2 tr₁ tr₂ hwin hMon.2
+  · exact allRefinementsHold_windowClosed T hCtx.2 tr₁ hMon.2 tr₂ hwin
 
 /-- `(e)` Firewall 1 preservation: arbitrary finite sequences of finite-window `破界` steps
 cannot certify an eternal predicate `E` split beyond window `T`. -/
@@ -198,10 +212,11 @@ theorem live_revision_preserves_firewall1 {A : Type u} {S : Type v}
     (ctxMonitor_windowClosed T ctxₙ (liveRevPath_preserves_windowBounded T hInit hPath) baseClf)
     hwin hE₁ hE₂
 
-/-- A Stratum-1 context-revision law is invariant across Stratum-3 normative valuations `Val`. -/
-def S1RevisionPred {X : Type u} {S : Type v} {D : Type w} {Val : Type z}
+/-- A Stratum-1 context-revision law is invariant across Stratum-3 normative valuations `Val`
+(`rfl`-aligned with `∀ ctx, ParamIndep (law ctx)`). -/
+abbrev S1RevisionPred {X : Type u} {S : Type v} {D : Type w} {Val : Type z}
     (law : LiveCtx X S → D → Val → Prop) : Prop :=
-  ∀ ctx d v v', law ctx d v → law ctx d v'
+  ∀ ctx, ParamIndep (law ctx)
 
 /-- `(f)` Firewall 2 preservation: arbitrary `S1` context revisions never entail an `S3`
 normative offer when a counter-valuation exists at the same dynamics and revised context. -/

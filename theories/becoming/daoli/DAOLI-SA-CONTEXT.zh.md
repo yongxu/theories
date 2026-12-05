@@ -2,17 +2,17 @@
 
 [English README](../../../README.md) · [Direction 北极星](../../../_process/DIRECTION.md) · [Canonical Map](../topics/CANONICAL-MAP.md) · [全图释字总谱](DAOLI-GLYPH-ATLAS.zh.md) · [《道理经》三层对照](DAOLI-JING-TRILAYER.zh.md) · [L2 无损规范](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md) · [THEWAY](../../../THEWAY.md)
 
-> **完整北极星定位（Working-Memory Context · `0` 手工漂移）**：本文件由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 从 [`daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) 自动生成并经 **24 重检查** 核验。它把全仓 **`30` 极核 → `253` 四角色形式字 → `198` 古典智慧正交字（`27` 条 `0`-axiom 防火墙定理）→ `7 AA / 22 AB` 词 → `40` 节《道理经》（`715` 字）→ `20` 条实编 L2 定理** 折叠成一份人类工作记忆与 AI 上下文窗口都能直接整块装载的**当下态势感知（Situational Awareness）操作面板**。
+> **完整北极星定位（Working-Memory Context · `0` 手工漂移）**：本文件由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 从 [`daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) 自动生成并经 **24 重检查** 核验。它把全仓 **`30` 极核 → `277` 四角色形式字 → `198` 古典智慧正交字（`27` 条 `0`-axiom 防火墙定理）→ `7 AA / 22 AB` 词 → `40` 节《道理经》（`715` 字）→ `20` 条实编 L2 定理** 折叠成一份人类工作记忆与 AI 上下文窗口都能直接整块装载的**当下态势感知（Situational Awareness）操作面板**。
 
 ---
 
-## 一、四步操作协议 × 二阶防钝化清醒（Map · Projection · Construction · Orientation）
+## 一、四步操作协议 × 二阶防钝化清醒（Invariant · Projection · Construction · Orientation）
 
 | 环节 | 核心追问 | 结构落座 | 四角色代表字 |
 | :--- | :--- | :--- | :--- |
-| **1. `Map`（先认硬纹理）** | 此处跨尺度通用的盲区、枯竭、时限与自锁是什么？ | 形式理域（理）+ 二不推（验 · 独） | `际 闭 核 界 盲 遗 储 耗 补 枯 机 偏 锁 晦 验 独`（`153` 字） |
-| **2. `Projection`（定位当下切面）** | 我们此刻正站在哪一幕具体格局里？（速度/噪声/叠界） | 外延投影 + 实证接触 | `混 折 演 势 拐 缓 稳 漂 噪 延 叠 戈 背 占`（`54` 字） |
-| **3. `Construction`（窗口内下构造）** | 在死限关闭前，可动用哪一套可撤回、可验证护栏？ | 构造合成 + [`tools/daoli.py`](../../../tools/daoli.py) | `宽 探 私 持 绊 接 撤 扶 助 网 护 和 裕`（`43` 字） |
+| **1. `Invariant`（先认硬纹理）** | 此处跨尺度通用的盲区、枯竭、时限与自锁是什么？ | 形式理域（理）+ 二不推（验 · 独） | `际 闭 核 界 盲 遗 储 耗 补 枯 机 偏 锁 晦 验 独`（`184` 字） |
+| **2. `Projection`（定位当下切面）** | 我们此刻正站在哪一幕具体格局里？（速度/噪声/叠界） | 外延投影 + 实证接触 | `混 折 演 势 拐 缓 稳 漂 噪 延 叠 戈 背 占`（`49` 字） |
+| **3. `Construction`（窗口内下构造）** | 在死限关闭前，可动用哪一套可撤回、可验证护栏？ | 构造合成 + [`tools/daoli.py`](../../../tools/daoli.py) | `宽 探 私 持 绊 接 撤 扶 助 网 护 和 裕`（`41` 字） |
 | **4. `Orientation`（守住外部记账）** | 谁在扛不可返的代价？我是在赋能（扶）还是占位（占）？ | 规范立向（向〔生〕 · `∅_dyn` 零动力学锚） | `生 计 愿`（`3` 字；不推二 · 独 严格隔离） |
 
 > **为什么二阶感知（Meta-Awareness）不是封闭自我套娃？** `GenerativeViability.metacognitive_diagonal_tower_breaches_cone` 已证明：关起门来无限堆“关于观察的观察”高塔必破覆盖锥、越套越盲；活着的二阶感知只靠三条硬外接守住通道不钝化：**`验`（拒绝历史绿灯外推永真）· `探 / 绊`（不公告主动探测与未明先持）· `宽 / 契 / 扶`（对异质证人与受影响方保持可撤回开放接口）**。
@@ -43,8 +43,8 @@
 
 ## 四、中文构词速查：`AA` 叠词态势 × `AB` 结构收束与自盲吸锁词汇
 
-- **`AA` 持续态势叠词（`7` 项）**：**步步**(`map`) · **代代**(`map`) · **阶阶**(`map`) · **环环**(`map`) · **时时**(`map`) · **轮轮**(`construction`) · **生生**(`orientation`)
-- **`AB` 边界收束 / 结构组合词（`22` 项）**：**界盲**(`narrowing/map`) · **晦盲**(`narrowing/map`) · **静读无异**(`narrowing/projection`) · **偏锁**(`narrowing/map`) · **晦锁**(`composition/map` / 投影:腐（不流之溃）,蔽锢（蒙眼焊死）,meta-attractor (alias)) · **锁而失增**(`composition/map` / 投影:腐败（流水不腐之反面：封闭内溃）,内卷（无新开之密耗）,异化（规反成标）) · **闭锁**(`composition/map`) · **察转**(`composition/construction`) · **储耗**(`composition/map`) · **补耗**(`composition/map`) · **粗细**(`composition/construction`) · **纵横**(`composition/map`) · **止戈**(`composition/construction`) · **私探**(`narrowing/construction`) · **实情**(`composition/map`) · **撤后自持**(`narrowing/construction`) · **撤后失守**(`narrowing/projection`) · **互助**(`composition/construction`) · **贯通**(`composition/construction`) · **潜同于熵**(`composition/projection`) · **对易**(`composition/projection`) · **计失**(`composition/orientation`)
+- **`AA` 持续态势叠词（`7` 项）**：**步步**(`invariant`) · **代代**(`invariant`) · **阶阶**(`invariant`) · **环环**(`invariant`) · **时时**(`invariant`) · **轮轮**(`construction`) · **生生**(`orientation`)
+- **`AB` 边界收束 / 结构组合词（`22` 项）**：**界盲**(`narrowing/invariant`) · **晦盲**(`narrowing/invariant`) · **静读无异**(`narrowing/projection`) · **偏锁**(`narrowing/invariant`) · **晦锁**(`composition/invariant` / 投影:腐（不流之溃）,蔽锢（蒙眼焊死）,meta-attractor (alias)) · **锁而失增**(`composition/invariant` / 投影:腐败（流水不腐之反面：封闭内溃）,内卷（无新开之密耗）,异化（规反成标）) · **闭锁**(`composition/invariant`) · **察转**(`composition/construction`) · **储耗**(`composition/invariant`) · **补耗**(`composition/invariant`) · **粗细**(`composition/construction`) · **纵横**(`composition/invariant`) · **止戈**(`composition/construction`) · **私探**(`narrowing/construction`) · **实情**(`composition/invariant`) · **撤后自持**(`narrowing/construction`) · **撤后失守**(`narrowing/projection`) · **互助**(`composition/construction`) · **贯通**(`composition/construction`) · **潜同于熵**(`composition/projection`) · **对易**(`composition/projection`) · **计失**(`composition/orientation`)
 - **主病灶译名约定**：动力学核心机制正名为 **自盲吸锁（`Self-Sealing Capture` / 晦锁）** 与 **自反闭锁（`Reflective Capture` / 偏锁·机锁）**，保留 **`meta-attractor`** 作为历史总称别名；**`腐 / 腐败 / 异化 / 内卷 / 蔽锢`** 仅作经验用域（用）人类制度/文化投影，不将伦理谴责混作力学定理。
 
 ---
@@ -69,8 +69,8 @@
 | `l2_reflective_competing_clocks_iff` | `Core · 0-ax` | `C20` | 几 察 转 枯 锁 晦 | `(∃π : CausalPolicy, EscapesEveryDisturbance C π) ↔ 几[C]，几[C] ≡ C.τ_detect+C.τ_switch < min(C.τ_deplete,min(C.τ_lockout,C.τ_self_blind))` |
 | `l2_baseDist_dpi` | `Periph · Std` | `C07` | 正 距 渠 缩 | `距[B₂](Φ(ρ), Φ(σ)) ≤ 距[B₁](ρ, σ)` |
 | `l2_no_faithful_qubit_pair_broadcasting` | `Periph · Std` | `C08` | 共 测 扰 孤 | `ρ=thirdMixture zeroQubit plusState，σ=thirdMixture plusState zeroQubit（thirdMixture a b = ⅓a+⅔b）。对任意 Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)，¬(Trᵣ(Φρ)=ρ ∧ Trₗ(Φρ)=ρ ∧ Trᵣ(Φσ)=σ ∧ Trₗ(Φσ)=σ)` |
-| `l2_comm_eq_zero_iff` | `Periph · Std` | `C36` | 易 共 律 | `易[A, B] ↔ A * B = B * A` |
-| `l2_pauli_xz_noncommuting` | `Periph · Std` | `C08` `C36` | 易 测 扰 | `¬易[σ_X, σ_Z]` |
+| `l2_comm_eq_zero_iff` | `Periph · Std` | `C36` | 对 易 共 律 | `对易[A, B] ↔ A * B = B * A` |
+| `l2_pauli_xz_noncommuting` | `Periph · Std` | `C08` `C36` | 对 易 测 扰 | `¬对易[σ_X, σ_Z]` |
 | `l2_kl_zero_exact_reversibility` | `Periph · Std` | `C37` | 熵 差 挽 渠 复 | `[q > 0 ∧ Kq > 0 ∧ ΔKL(p, q; K) = 0] ⊢ p = 挽[q, K](K(p))` |
 | `l2_freeEnergy_eq_divergence` | `Periph · Std` | `C09` `C32` | 潜 熵 差 | `潜[s](q, p) = divergence(s, q, p)` |
 | `l2_stationaryVariance_tendsto` | `Periph · Std` | `C19` | 缓 稳 趋 拐 | `前[0 < s] ⊩ Tendsto(fun a => 缓[a, s], nhdsWithin 1 (< 1), atTop)` |

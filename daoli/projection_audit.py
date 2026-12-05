@@ -105,6 +105,15 @@ def stratum_le(lhs: Stratum, rhs: Stratum) -> bool:
     return _STRATUM_RANK[lhs] <= _STRATUM_RANK[rhs]
 
 
+def stratum_join_isolated(lhs: Stratum, rhs: Stratum) -> Stratum | None:
+    """Firewall-2 isolated join: `U` never mixes with `{S1_0ax, S1_std3, S2, S2@V, S3}`."""
+    if lhs is Stratum.U and rhs is Stratum.U:
+        return Stratum.U
+    if lhs is Stratum.U or rhs is Stratum.U:
+        return None
+    return lhs if _STRATUM_RANK[lhs] >= _STRATUM_RANK[rhs] else rhs
+
+
 class RoleSlot(str, Enum):
     """Directional role slots aligned with PRC2 `zh_grammar.RoleSlot`."""
 
@@ -128,6 +137,35 @@ class RoleSlot(str, Enum):
     GUARD = "guard"
     RESERVE = "reserve"
     THRESHOLD = "threshold"
+
+
+WALL3_AUDIT_ROLE_TO_KERNEL8: dict[RoleSlot, str] = {
+    RoleSlot.SUBJECT: "Domain",
+    RoleSlot.AGENT: "Witness",
+    RoleSlot.PATIENT: "Value",
+    RoleSlot.MEANS: "Proof",
+    RoleSlot.TARGET: "Motive",
+    RoleSlot.LIVE: "Domain",
+    RoleSlot.SUMMARY: "Domain",
+    RoleSlot.CTX: "Premise",
+    RoleSlot.REL: "Premise",
+    RoleSlot.STEP_REL: "Premise",
+    RoleSlot.SRC: "Domain",
+    RoleSlot.DST: "Motive",
+    RoleSlot.SCALE: "Domain",
+    RoleSlot.RESULT: "Elim",
+    RoleSlot.VALUE: "Value",
+    RoleSlot.STATE: "Domain",
+    RoleSlot.ACTION: "Any",
+    RoleSlot.GUARD: "Premise",
+    RoleSlot.RESERVE: "Value",
+    RoleSlot.THRESHOLD: "Domain",
+}
+
+
+def project_audit_role_to_kernel8(role: RoleSlot) -> str:
+    """Project `projection_audit.RoleSlot` (20) onto `KernelRoleSlot` (8)."""
+    return WALL3_AUDIT_ROLE_TO_KERNEL8[role]
 
 
 class PremiseKind(str, Enum):

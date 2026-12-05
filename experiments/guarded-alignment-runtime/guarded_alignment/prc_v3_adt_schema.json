@@ -1766,6 +1766,74 @@
         "cases"
       ],
       "additionalProperties": false
+    },
+    "Wall3Generator": {
+      "enum": [
+        "leaf",
+        "K_1",
+        "K_2",
+        "K_3",
+        "K_4",
+        "K_5",
+        "K_6a",
+        "K_6b",
+        "K_6c"
+      ]
+    },
+    "CggRoleSlot": {
+      "enum": [
+        "agent",
+        "patient",
+        "subject",
+        "means",
+        "target",
+        "context",
+        "rel",
+        "scale",
+        "domain",
+        "result",
+        "body"
+      ]
+    },
+    "KernelRoleSlot": {
+      "enum": [
+        "Any",
+        "Premise",
+        "Witness",
+        "Domain",
+        "Value",
+        "Proof",
+        "Motive",
+        "Elim"
+      ]
+    },
+    "RoleSubTag": {
+      "enum": [
+        "primary",
+        "subjectSub",
+        "relSub",
+        "scaleSub"
+      ]
+    },
+    "KernelStratum": {
+      "description": "S1 <= S2 <= S3 join-semilattice with strictly isolated U (join(U, non-U) = none).",
+      "enum": [
+        "S1",
+        "S2",
+        "S3",
+        "U"
+      ]
+    },
+    "Wall3IdiomTag": {
+      "enum": [
+        "compositional",
+        "idiom_drift",
+        "idiom_drift_when_approx",
+        "unmapped_yet",
+        "unmapped_yet_frame",
+        "closed_reduction",
+        "dang_split_resolved"
+      ]
     }
   }
 }

@@ -2,16 +2,16 @@
   "suite_version": "1.0.0",
   "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
   "dag_path": "theories/becoming/results/data/daoli-glyph-dag.json",
-  "dag_schema_version": "2.6.0",
+  "dag_schema_version": "3.0.0",
   "experiment_1": {
     "experiment": "Experiment 1: Held-Out Classical Corpus Falsification",
     "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
-    "dag_schema_version": "2.6.0",
+    "dag_schema_version": "3.0.0",
     "vocab_sizes": {
-      "baseline_substrate": 155,
-      "baseline_closed_vocab": 408,
-      "expanded_structural_basis": 269,
-      "expanded_closed_vocab": 464,
+      "baseline_substrate": 154,
+      "baseline_closed_vocab": 431,
+      "expanded_structural_basis": 271,
+      "expanded_closed_vocab": 462,
       "banned_nicknames_excluded": [
         "克",
         "凯",
@@ -34,61 +34,61 @@
     "aggregate": {
       "baseline_substrate": {
         "total_tokens": 20487,
-        "covered_tokens": 8709,
-        "token_coverage_pct": 42.51,
+        "covered_tokens": 8682,
+        "token_coverage_pct": 42.38,
         "unique_types": 1601,
-        "covered_types": 128,
-        "type_coverage_pct": 8.0,
+        "covered_types": 127,
+        "type_coverage_pct": 7.93,
         "fw_tokens": 10898,
-        "fw_covered": 8450,
-        "fw_coverage_pct": 77.54
+        "fw_covered": 8423,
+        "fw_coverage_pct": 77.29
       },
       "baseline_closed_vocab": {
         "total_tokens": 20487,
-        "covered_tokens": 10375,
-        "token_coverage_pct": 50.64,
+        "covered_tokens": 10797,
+        "token_coverage_pct": 52.7,
         "unique_types": 1601,
-        "covered_types": 276,
-        "type_coverage_pct": 17.24,
+        "covered_types": 299,
+        "type_coverage_pct": 18.68,
         "fw_tokens": 10898,
-        "fw_covered": 9497,
-        "fw_coverage_pct": 87.14
+        "fw_covered": 9545,
+        "fw_coverage_pct": 87.58
       },
       "expanded_structural_basis": {
         "total_tokens": 20487,
-        "covered_tokens": 10150,
-        "token_coverage_pct": 49.54,
+        "covered_tokens": 10139,
+        "token_coverage_pct": 49.49,
         "unique_types": 1601,
-        "covered_types": 217,
-        "type_coverage_pct": 13.55,
+        "covered_types": 216,
+        "type_coverage_pct": 13.49,
         "fw_tokens": 10898,
-        "fw_covered": 9055,
-        "fw_coverage_pct": 83.09
+        "fw_covered": 9045,
+        "fw_coverage_pct": 83.0
       },
       "expanded_structural_basis_with_a_reductions": {
         "total_tokens": 20550,
-        "covered_tokens": 10577,
-        "token_coverage_pct": 51.47,
+        "covered_tokens": 10566,
+        "token_coverage_pct": 51.42,
         "unique_types": 1576,
-        "covered_types": 220,
-        "type_coverage_pct": 13.96,
+        "covered_types": 219,
+        "type_coverage_pct": 13.9,
         "fw_tokens": 10996,
-        "fw_covered": 9476,
-        "fw_coverage_pct": 86.18
+        "fw_covered": 9466,
+        "fw_coverage_pct": 86.09
       },
       "expanded_closed_vocab_with_a_reductions": {
         "total_tokens": 20550,
-        "covered_tokens": 11544,
-        "token_coverage_pct": 56.18,
+        "covered_tokens": 11516,
+        "token_coverage_pct": 56.04,
         "unique_types": 1576,
-        "covered_types": 323,
-        "type_coverage_pct": 20.49,
+        "covered_types": 321,
+        "type_coverage_pct": 20.37,
         "fw_tokens": 10996,
-        "fw_covered": 10018,
-        "fw_coverage_pct": 91.11
+        "fw_covered": 9991,
+        "fw_coverage_pct": 90.86
       },
-      "delta_substrate_token_pp": 8.96,
-      "delta_substrate_fw_pp": 8.64,
+      "delta_substrate_token_pp": 9.04,
+      "delta_substrate_fw_pp": 8.8,
       "a_grade_reductions_total_fired": 423,
       "a_grade_reductions_breakdown": {
         "不然:=不然": 15,
@@ -158,58 +158,58 @@
         ],
         "baseline_substrate": {
           "total_tokens": 8384,
-          "covered_tokens": 4496,
-          "token_coverage_pct": 53.63,
+          "covered_tokens": 4478,
+          "token_coverage_pct": 53.41,
           "unique_types": 757,
-          "covered_types": 108,
-          "type_coverage_pct": 14.27,
+          "covered_types": 107,
+          "type_coverage_pct": 14.13,
           "fw_tokens": 5425,
-          "fw_covered": 4371,
-          "fw_coverage_pct": 80.57
+          "fw_covered": 4353,
+          "fw_coverage_pct": 80.24
         },
         "baseline_closed_vocab": {
           "total_tokens": 8384,
-          "covered_tokens": 5281,
-          "token_coverage_pct": 62.99,
+          "covered_tokens": 5450,
+          "token_coverage_pct": 65.0,
           "unique_types": 757,
-          "covered_types": 203,
-          "type_coverage_pct": 26.82,
+          "covered_types": 220,
+          "type_coverage_pct": 29.06,
           "fw_tokens": 5425,
-          "fw_covered": 4892,
-          "fw_coverage_pct": 90.18
+          "fw_covered": 4886,
+          "fw_coverage_pct": 90.06
         },
         "expanded_structural_basis": {
           "total_tokens": 8384,
-          "covered_tokens": 5067,
-          "token_coverage_pct": 60.44,
+          "covered_tokens": 5038,
+          "token_coverage_pct": 60.09,
           "unique_types": 757,
-          "covered_types": 169,
-          "type_coverage_pct": 22.32,
+          "covered_types": 168,
+          "type_coverage_pct": 22.19,
           "fw_tokens": 5425,
-          "fw_covered": 4661,
-          "fw_coverage_pct": 85.92
+          "fw_covered": 4633,
+          "fw_coverage_pct": 85.4
         },
         "expanded_structural_basis_with_a_reductions": {
           "total_tokens": 8398,
-          "covered_tokens": 5250,
-          "token_coverage_pct": 62.51,
+          "covered_tokens": 5221,
+          "token_coverage_pct": 62.17,
           "unique_types": 747,
-          "covered_types": 172,
-          "type_coverage_pct": 23.03,
+          "covered_types": 171,
+          "type_coverage_pct": 22.89,
           "fw_tokens": 5463,
-          "fw_covered": 4844,
-          "fw_coverage_pct": 88.67
+          "fw_covered": 4816,
+          "fw_coverage_pct": 88.16
         },
         "expanded_closed_vocab_with_a_reductions": {
           "total_tokens": 8398,
-          "covered_tokens": 5719,
-          "token_coverage_pct": 68.1,
+          "covered_tokens": 5700,
+          "token_coverage_pct": 67.87,
           "unique_types": 747,
-          "covered_types": 238,
-          "type_coverage_pct": 31.86,
+          "covered_types": 236,
+          "type_coverage_pct": 31.59,
           "fw_tokens": 5463,
-          "fw_covered": 5106,
-          "fw_coverage_pct": 93.47
+          "fw_covered": 5088,
+          "fw_coverage_pct": 93.14
         },
         "a_grade_reductions_fired": 201
       },
@@ -221,58 +221,58 @@
         ],
         "baseline_substrate": {
           "total_tokens": 10700,
-          "covered_tokens": 3564,
-          "token_coverage_pct": 33.31,
+          "covered_tokens": 3559,
+          "token_coverage_pct": 33.26,
           "unique_types": 1273,
-          "covered_types": 118,
-          "type_coverage_pct": 9.27,
+          "covered_types": 117,
+          "type_coverage_pct": 9.19,
           "fw_tokens": 4648,
-          "fw_covered": 3446,
-          "fw_coverage_pct": 74.14
+          "fw_covered": 3441,
+          "fw_coverage_pct": 74.03
         },
         "baseline_closed_vocab": {
           "total_tokens": 10700,
-          "covered_tokens": 4242,
-          "token_coverage_pct": 39.64,
+          "covered_tokens": 4414,
+          "token_coverage_pct": 41.25,
           "unique_types": 1273,
-          "covered_types": 227,
-          "type_coverage_pct": 17.83,
+          "covered_types": 246,
+          "type_coverage_pct": 19.32,
           "fw_tokens": 4648,
-          "fw_covered": 3889,
-          "fw_coverage_pct": 83.67
+          "fw_covered": 3935,
+          "fw_coverage_pct": 84.66
         },
         "expanded_structural_basis": {
           "total_tokens": 10700,
-          "covered_tokens": 4234,
-          "token_coverage_pct": 39.57,
+          "covered_tokens": 4252,
+          "token_coverage_pct": 39.74,
           "unique_types": 1273,
           "covered_types": 183,
           "type_coverage_pct": 14.38,
           "fw_tokens": 4648,
-          "fw_covered": 3713,
-          "fw_coverage_pct": 79.88
+          "fw_covered": 3731,
+          "fw_coverage_pct": 80.27
         },
         "expanded_structural_basis_with_a_reductions": {
           "total_tokens": 10746,
-          "covered_tokens": 4452,
-          "token_coverage_pct": 41.43,
+          "covered_tokens": 4470,
+          "token_coverage_pct": 41.6,
           "unique_types": 1254,
           "covered_types": 187,
           "type_coverage_pct": 14.91,
           "fw_tokens": 4704,
-          "fw_covered": 3925,
-          "fw_coverage_pct": 83.44
+          "fw_covered": 3943,
+          "fw_coverage_pct": 83.82
         },
         "expanded_closed_vocab_with_a_reductions": {
           "total_tokens": 10746,
-          "covered_tokens": 4842,
-          "token_coverage_pct": 45.06,
+          "covered_tokens": 4837,
+          "token_coverage_pct": 45.01,
           "unique_types": 1254,
-          "covered_types": 262,
-          "type_coverage_pct": 20.89,
+          "covered_types": 261,
+          "type_coverage_pct": 20.81,
           "fw_tokens": 4704,
-          "fw_covered": 4156,
-          "fw_coverage_pct": 88.35
+          "fw_covered": 4151,
+          "fw_coverage_pct": 88.24
         },
         "a_grade_reductions_fired": 192
       },
@@ -284,33 +284,33 @@
         ],
         "baseline_substrate": {
           "total_tokens": 1403,
-          "covered_tokens": 649,
-          "token_coverage_pct": 46.26,
+          "covered_tokens": 645,
+          "token_coverage_pct": 45.97,
           "unique_types": 379,
-          "covered_types": 80,
-          "type_coverage_pct": 21.11,
+          "covered_types": 79,
+          "type_coverage_pct": 20.84,
           "fw_tokens": 825,
-          "fw_covered": 633,
-          "fw_coverage_pct": 76.73
+          "fw_covered": 629,
+          "fw_coverage_pct": 76.24
         },
         "baseline_closed_vocab": {
           "total_tokens": 1403,
-          "covered_tokens": 852,
-          "token_coverage_pct": 60.73,
+          "covered_tokens": 933,
+          "token_coverage_pct": 66.5,
           "unique_types": 379,
-          "covered_types": 149,
-          "type_coverage_pct": 39.31,
+          "covered_types": 165,
+          "type_coverage_pct": 43.54,
           "fw_tokens": 825,
-          "fw_covered": 716,
-          "fw_coverage_pct": 86.79
+          "fw_covered": 724,
+          "fw_coverage_pct": 87.76
         },
         "expanded_structural_basis": {
           "total_tokens": 1403,
           "covered_tokens": 849,
           "token_coverage_pct": 60.51,
           "unique_types": 379,
-          "covered_types": 130,
-          "type_coverage_pct": 34.3,
+          "covered_types": 131,
+          "type_coverage_pct": 34.56,
           "fw_tokens": 825,
           "fw_covered": 681,
           "fw_coverage_pct": 82.55
@@ -320,22 +320,22 @@
           "covered_tokens": 875,
           "token_coverage_pct": 62.23,
           "unique_types": 375,
-          "covered_types": 133,
-          "type_coverage_pct": 35.47,
+          "covered_types": 134,
+          "type_coverage_pct": 35.73,
           "fw_tokens": 829,
           "fw_covered": 707,
           "fw_coverage_pct": 85.28
         },
         "expanded_closed_vocab_with_a_reductions": {
           "total_tokens": 1406,
-          "covered_tokens": 983,
-          "token_coverage_pct": 69.91,
+          "covered_tokens": 979,
+          "token_coverage_pct": 69.63,
           "unique_types": 375,
-          "covered_types": 179,
-          "type_coverage_pct": 47.73,
+          "covered_types": 178,
+          "type_coverage_pct": 47.47,
           "fw_tokens": 829,
-          "fw_covered": 756,
-          "fw_coverage_pct": 91.19
+          "fw_covered": 752,
+          "fw_coverage_pct": 90.71
         },
         "a_grade_reductions_fired": 30,
         "quote_count": 215
@@ -344,8 +344,8 @@
     "unmapped_yet_frontier": {
       "rule2_compliance": "all_escaped_or_zero_hit_items_labeled_unmapped_yet",
       "deadwood_count": 0,
-      "total_oov_types": 1253,
-      "total_oov_tokens": 9006,
+      "total_oov_types": 1255,
+      "total_oov_tokens": 9034,
       "structural_candidates": [
         {
           "char": "齐",
@@ -560,6 +560,23 @@
             "mojing_6:唱无过，无所周，若粺",
             "zuozhuan_xuangong:」宣子使赵穿逆公子黑臀于周，而立之",
             "ch06_direct_quotes:读书百周，其义自见"
+          ]
+        },
+        {
+          "char": "当",
+          "count": 27,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:始，当时也",
+            "zuozhuan_xuangong:内官序当其夜，以待不虞，不可谓无备",
+            "ch06_direct_quotes:不俱当，必或不当"
           ]
         },
         {
@@ -1958,7 +1975,7 @@
     "mode": "integrated_verification",
     "status": "PASS",
     "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/structural-basis-verification.json",
-    "receipt_sha256": "e697275ea2d12d8c1969dac117e444f41747c1ba22392c9364afe25bea7c94fa",
+    "receipt_sha256": "3138e3957d3aee0addf72f229e915eba46191770a4b710f7ac5cda054cf1806a",
     "receipt_found": true,
     "theorem_count_audited": 58,
     "axiom_violations": {},
@@ -2029,7 +2046,7 @@
   },
   "experiment_3": {
     "experiment": "Experiment 3: treatise_40 & native_kernel_bindings Slot-Type & FW2 Audit",
-    "dag_schema_version": "2.6.0",
+    "dag_schema_version": "3.0.0",
     "fw2_watchlist_chars": [
       "当",
       "则",
@@ -2058,56 +2075,7 @@
       "classical_reductions": true
     },
     "substrate_unguarded_dang": false,
-    "tier_b_to_tier_c_upward_leaks": [
-      {
-        "tier_b_char": "升",
-        "def_expr": "由一维之序而每选不减增其量",
-        "tier_c_dependencies": [
-          "选",
-          "量"
-        ]
-      },
-      {
-        "tier_b_char": "实",
-        "def_expr": "以有限步外测之真失验其界模",
-        "tier_c_dependencies": [
-          "失",
-          "限",
-          "验"
-        ]
-      },
-      {
-        "tier_b_char": "开",
-        "def_expr": "外有补流且不出限而无尽闭",
-        "tier_c_dependencies": [
-          "补",
-          "限"
-        ]
-      },
-      {
-        "tier_b_char": "显",
-        "def_expr": "两效可同读于共而两不互扰",
-        "tier_c_dependencies": [
-          "读"
-        ]
-      },
-      {
-        "tier_b_char": "聚",
-        "def_expr": "随正鞅多步而率更并入真律",
-        "tier_c_dependencies": [
-          "正",
-          "率"
-        ]
-      },
-      {
-        "tier_b_char": "隐",
-        "def_expr": "分选之中自失不入记之外态",
-        "tier_c_dependencies": [
-          "失",
-          "选"
-        ]
-      }
-    ],
+    "tier_b_to_tier_c_upward_leaks": [],
     "treatise_40_summary": {
       "total_audited": 40,
       "clean_count": 36,
@@ -2129,10 +2097,10 @@
     },
     "native_kernel_bindings_summary": {
       "total_audited": 61,
-      "clean_count": 57,
+      "clean_count": 59,
       "guarded_s3_count": 2,
       "fw2_alert_count": 0,
-      "hijack_alert_count": 2,
+      "hijack_alert_count": 0,
       "fw2_watchlist_char_hits": {
         "上": 1,
         "为": 3,
@@ -2144,74 +2112,7 @@
       }
     },
     "treatise_40_alerts": [],
-    "native_kernel_bindings_alerts": [
-      {
-        "theorem": "对易即相通",
-        "ascii_mirror": "comm_eq_zero_iff",
-        "rosetta_slot": "K6",
-        "kind": "backend_bridge",
-        "audit_status": "HIJACK_ALERT",
-        "fw2_theorem_findings": [],
-        "fw2_signature_findings": [],
-        "domain_hijack_findings": [
-          {
-            "char": "易",
-            "alias": "对易",
-            "classification": "ALIASED_SAFE"
-          },
-          {
-            "char": "易",
-            "alias": "对易",
-            "classification": "NAKED_DOMAIN_HIJACK_YII"
-          }
-        ],
-        "tier_profile": {
-          "tier_a": [
-            "即",
-            "相"
-          ],
-          "tier_b": [
-            "通"
-          ],
-          "tier_c": []
-        }
-      },
-      {
-        "theorem": "非易实证",
-        "ascii_mirror": "pauli_xz_noncommuting",
-        "rosetta_slot": "K6",
-        "kind": "backend_bridge",
-        "audit_status": "HIJACK_ALERT",
-        "fw2_theorem_findings": [],
-        "fw2_signature_findings": [],
-        "domain_hijack_findings": [
-          {
-            "char": "实",
-            "alias": "有限实",
-            "classification": "PROCESS_OR_COMPOUND_USE"
-          },
-          {
-            "char": "易",
-            "alias": "对易",
-            "classification": "PROCESS_OR_COMPOUND_USE"
-          },
-          {
-            "char": "易",
-            "alias": "对易",
-            "classification": "NAKED_DOMAIN_HIJACK_YII"
-          }
-        ],
-        "tier_profile": {
-          "tier_a": [
-            "非"
-          ],
-          "tier_b": [
-            "实"
-          ],
-          "tier_c": []
-        }
-      }
-    ],
+    "native_kernel_bindings_alerts": [],
     "treatise_40_entries": [
       {
         "id": "C01",
@@ -4744,26 +4645,21 @@
         }
       },
       {
-        "theorem": "码易律不异",
+        "theorem": "码换律不异",
         "ascii_mirror": "symbol_relabeling_preserves_invariants",
         "rosetta_slot": "K1",
         "kind": "native_proof",
         "audit_status": "CLEAN",
         "fw2_theorem_findings": [],
         "fw2_signature_findings": [],
-        "domain_hijack_findings": [
-          {
-            "char": "易",
-            "alias": "对易",
-            "classification": "PROCESS_OR_COMPOUND_USE"
-          }
-        ],
+        "domain_hijack_findings": [],
         "tier_profile": {
           "tier_a": [
             "下",
             "不",
             "互",
             "四",
+            "换",
             "沿"
           ],
           "tier_b": [
@@ -4953,7 +4849,7 @@
         "ascii_mirror": "comm_eq_zero_iff",
         "rosetta_slot": "K6",
         "kind": "backend_bridge",
-        "audit_status": "HIJACK_ALERT",
+        "audit_status": "CLEAN",
         "fw2_theorem_findings": [],
         "fw2_signature_findings": [],
         "domain_hijack_findings": [
@@ -4965,7 +4861,7 @@
           {
             "char": "易",
             "alias": "对易",
-            "classification": "NAKED_DOMAIN_HIJACK_YII"
+            "classification": "ALIASED_SAFE"
           }
         ],
         "tier_profile": {
@@ -4980,11 +4876,11 @@
         }
       },
       {
-        "theorem": "非易实证",
+        "theorem": "非对易实证",
         "ascii_mirror": "pauli_xz_noncommuting",
         "rosetta_slot": "K6",
         "kind": "backend_bridge",
-        "audit_status": "HIJACK_ALERT",
+        "audit_status": "CLEAN",
         "fw2_theorem_findings": [],
         "fw2_signature_findings": [],
         "domain_hijack_findings": [
@@ -4996,12 +4892,12 @@
           {
             "char": "易",
             "alias": "对易",
-            "classification": "PROCESS_OR_COMPOUND_USE"
+            "classification": "ALIASED_SAFE"
           },
           {
             "char": "易",
             "alias": "对易",
-            "classification": "NAKED_DOMAIN_HIJACK_YII"
+            "classification": "ALIASED_SAFE"
           }
         ],
         "tier_profile": {

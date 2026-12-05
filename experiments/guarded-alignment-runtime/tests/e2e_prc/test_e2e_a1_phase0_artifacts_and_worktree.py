@@ -698,23 +698,38 @@ class TestE2EA1Phase0AndWorktree(unittest.TestCase):
         dag = json.loads(dag_path.read_text(encoding="utf-8"))
         roots = {entry["char"] for entry in dag["roots"]}
         derived = {entry["char"] for entry in dag["derived"]}
-        if "lexical_substrate" in dag:
+        if str(dag.get("schema_version", "")).startswith("3."):
+            glue = {ch for text in dag["lexical_substrate"].values() for ch in text}
+            self.assertEqual(len(roots), 30)
+            self.assertEqual(len(derived), 247)
+            self.assertEqual(len(glue), 154)
+            vocab = roots | derived | glue
+            self.assertEqual(len(vocab), 431)
+            expected_overlap = frozenset({"耦", "律", "测", "愿", "读", "策", "映", "行"})
+            expected_oov = frozenset({"系", "监"})
+        elif "lexical_substrate" in dag:
             glue = {ch for text in dag["lexical_substrate"].values() for ch in text}
             self.assertEqual(len(roots), 30)
             self.assertEqual(len(derived), 223)
             self.assertEqual(len(glue), 54)
+            vocab = roots | derived | glue
+            self.assertEqual(len(vocab), 307)
+            expected_overlap = frozenset({"耦", "律", "测", "愿", "读", "策"})
+            expected_oov = frozenset({"系", "映", "行", "监"})
         else:
             glue = set(dag["strict_glue"])
             self.assertEqual(len(roots), 30)
             self.assertEqual(len(derived), 203)
             self.assertEqual(len(glue), 74)
-        vocab_307 = roots | derived | glue
-        self.assertEqual(len(vocab_307), 307)
+            vocab = roots | derived | glue
+            self.assertEqual(len(vocab), 307)
+            expected_overlap = frozenset({"耦", "律", "测", "愿", "读", "策"})
+            expected_oov = frozenset({"系", "映", "行", "监"})
 
-        overlap = K_SURFACE & vocab_307
-        oov = K_SURFACE - vocab_307
-        self.assertEqual(overlap, frozenset({"耦", "律", "测", "愿", "读", "策"}))
-        self.assertEqual(oov, frozenset({"系", "映", "行", "监"}))
+        overlap = K_SURFACE & vocab
+        oov = K_SURFACE - vocab
+        self.assertEqual(overlap, expected_overlap)
+        self.assertEqual(oov, expected_oov)
         self.assertIn("cmd:* ∩ glyph:* = ∅", self.plan_text)
         self.assertIn("Δ|ROOTS|=0, Δ|GLYPHS|=0", self.plan_text)
 

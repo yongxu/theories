@@ -834,11 +834,11 @@ theorem «裕足开界无封» (O : OpenOntology.OntologyStage.{u}) (s₀ : O.St
 
 /-! ## 九、符号对等性与破假数学/假道理四盾（原生 `0` 公理证明与合一） -/
 
-/-- **码易律不异（原生 `0` 公理证明 · 双射拉回不变性）**：
+/-- **码换律不异（原生 `0` 公理证明 · 双射拉回不变性）**：
 对任意两个载体 `A, B` 及互逆双射 `互逆[f, g]`，沿拉回 `R' y₁ y₂ := R (g y₁) (g y₂)`、`P' y := P (g y)`、`G' y := G (g y)`
 严格保持四项指定构造：(1) `闭`、(2) `及`、(3) `核[守步]`、(4) `同`。
 *边界说明*：本定理陈述的是双射拉回下的四项形式构造不变性（为字与数学符号的转码对等提供形式化支点，而非对自然语言实证使用习惯的经验断言）。 -/
-theorem «码易律不异» {A : Type u} {B : Type v} (f : A → B) (g : B → A)
+theorem «码换律不异» {A : Type u} {B : Type v} (f : A → B) (g : B → A)
     (hBij : 互逆[f, g]) (R : «际» A) (P G : A → Prop) :
     let R' : «际» B := fun y₁ y₂ => R (g y₁) (g y₂)
     let P' : B → Prop := fun y => P (g y)
@@ -997,7 +997,7 @@ abbrev catalytic_stride_two_strict_separation := @«二步逾一步»
 abbrev contradicts_noGlobal := @«谬证无全合»
 abbrev lobAt_iff := @«及尽即自证»
 abbrev open_ontology_universal_non_sealing := @«裕足开界无封»
-abbrev symbol_relabeling_preserves_invariants := @«码易律不异»
+abbrev symbol_relabeling_preserves_invariants := @«码换律不异»
 abbrev vacuous_premise_entails_anything := @«无实皆可推»
 abbrev coherent_yet_unsealed := @«通而不封»
 abbrev four_gates_against_fake_symbol_systems := @«四盾判真伪»
@@ -1043,7 +1043,7 @@ end EN.Core
 #print axioms Daoli.Native.«谬证无全合»
 #print axioms Daoli.Native.«及尽即自证»
 #print axioms Daoli.Native.«裕足开界无封»
-#print axioms Daoli.Native.«码易律不异»
+#print axioms Daoli.Native.«码换律不异»
 #print axioms Daoli.Native.«无实皆可推»
 #print axioms Daoli.Native.«通而不封»
 #print axioms Daoli.Native.«四盾判真伪»

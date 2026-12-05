@@ -581,6 +581,27 @@ class RefereeKernelUnitTests(unittest.TestCase):
                 else:
                     self.assertEqual(py_res["code"], w["code"], p.name)
 
+    def test_wall3_const_id_and_role_retraction_metadata(self) -> None:
+        from dcert_referee import (
+            ROLE_SLOT_11_TO_8,
+            ROLE_SLOT_23_TO_11,
+            ROLE_SLOT_8_TO_11,
+            WALL3_COMBINATOR_SYMBOLS,
+            restore_role_slot_11,
+        )
+
+        self.assertEqual(len(WALL3_COMBINATOR_SYMBOLS), 23)
+        self.assertEqual(set(WALL3_COMBINATOR_SYMBOLS), set(range(1, 24)))
+        self.assertEqual(len(ROLE_SLOT_23_TO_11), 23)
+        self.assertEqual(len(ROLE_SLOT_11_TO_8), 11)
+        self.assertEqual(len(ROLE_SLOT_8_TO_11), 8)
+        for k_role, cgg_role in ROLE_SLOT_8_TO_11.items():
+            self.assertEqual(ROLE_SLOT_11_TO_8[cgg_role], k_role)
+            self.assertEqual(restore_role_slot_11(k_role, "primary"), cgg_role)
+        self.assertEqual(restore_role_slot_11(RoleSlot.DOMAIN, "subjectSub"), "subject")
+        self.assertEqual(restore_role_slot_11(RoleSlot.PREMISE, "relSub"), "rel")
+        self.assertEqual(restore_role_slot_11(RoleSlot.DOMAIN, "scaleSub"), "scale")
+
 
 if __name__ == "__main__":
     unittest.main()
