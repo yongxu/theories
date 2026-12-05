@@ -114,6 +114,9 @@
   "correspondence": {
     "en": "Grounds musical harmony, temporal cadence, creative renewal witnesses, and embodied craft probing inside the shared dissipative-openness and non-entailment architecture while explicitly separating mechanistic invariants from aesthetic and ethical judgment."
   },
+  "next_delta": {
+    "en": "Human cold read of Paper 20 and the six-word lexicon calibration proposal (LEXICON-CALIBRATION-PROPOSAL.zh.md), followed by empirical testing of temperament, cadence, and novelty bounds on live audio and multimodal corpora beyond the frozen synthetic simulation."
+  },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics.lean",
   "aliases": [
     "HarmonyAesthetics.pythagorean_comma_no_closure",
@@ -124,7 +127,7 @@
   ],
   "dependencies": [
     {
-      "id": "the-finite-prefix-firewall-and-false-negatives",
+      "id": "premise-recognition-envelope-and-refutability",
       "relation": "formal-reuse",
       "detail": {
         "en": "Instantiates Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad in zhen_requires_open_port_and_finite_refutability."
@@ -244,6 +247,11 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/test_harmony_aesthetics_tampers.py",
       "role": "provenance",
       "sha256": "3968f076aa59f91afde997ce4561e014cd94e283ef68ef4d4d17b8d559ab7154"
+    },
+    {
+      "path": "experiments/harmony-aesthetics-lab/RESULTS.md",
+      "role": "counterexample",
+      "sha256": "7517b40305411981125392c621f5b26aee116159f1f4b607e21522a132f3d407"
     }
   ],
   "proof_bindings": [
