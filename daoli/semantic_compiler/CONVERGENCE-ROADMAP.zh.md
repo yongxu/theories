@@ -40,10 +40,10 @@
 
 | 测试集 | 定义数 | 最近一次实测 |
 | :--- | :--- | :--- |
-| `tests/test_semantic_compiler.py`：`v2` 原有部分 | 19 | `19/19 OK`（`python3 -B -O`，`HC-TRAIN-41` 复核，见 `_process/board/rows/PRC8.md`） |
-| `tests/test_semantic_compiler.py`：`v3` 新增（`TestZeroConfigUnseenDomainV3` 4、`TestNegatedPutativePerspectiveV3` 1、`TestGeneralizedVerbSchemasV3` 4） | 9 | **尚未运行**（编写会话无执行权限；期望值按源码追踪得出，首次运行可能暴露追踪误差） |
-| `tests/test_cli_and_bridges.py`（CLI 11、`bridge_zh_grammar` 3、`bridge_cgg` 6） | 20 | **尚未运行**（同上） |
-| `daoli-cgg/tests/cgg_suite.rs`（含 `cgg_lower_ucic_23_distinct_combinators_and_fw2_kernel_invariants`） | 18 个 `#[test]` | 本轮**未运行** `cargo test -p daoli-cgg` |
+| `tests/test_semantic_compiler.py`（`v2` 19 项 + `v3` 新增 9 项） | 28 | **`28/28 OK`**（`python3 -B -O -m unittest discover -s daoli/semantic_compiler/tests -v`，共 48 项全过，`0` skipped） |
+| `tests/test_cli_and_bridges.py`（CLI 11、`bridge_zh_grammar` 3、`bridge_cgg` 6） | 20 | **`20/20 OK`**（同上，`48/48 OK`，`1.221s`） |
+| `experiments/guarded-alignment-runtime/tests/test_zh_grammar.py` | 24 | **`24/24 OK`**（`python3 -B -O -m unittest ...`，`1.423s`） |
+| `daoli-cgg/tests/cgg_suite.rs`（含 `cgg_lower_ucic_23_distinct_combinators_and_fw2_kernel_invariants`） | 18 个 `#[test]` | **`18/18 passed`**（`cargo test --manifest-path daoli-wasm/Cargo.toml -p daoli-cgg`，`0.37s`） |
 
 复现命令：`python3 -B -O -m unittest discover -s daoli/semantic_compiler/tests -v`；`python3 -B -O -m unittest discover -s experiments/guarded-alignment-runtime/tests -p "test_zh_grammar.py" -v`；`cargo test --manifest-path daoli-wasm/Cargo.toml -p daoli-cgg`。
 
@@ -62,7 +62,7 @@
 | **古典句法真实归约与消融** | `algebra.py` / `evaluator.py` | `使动`→`DO_INTERVENE`、`意动`→`PERSPECTIVE`、`名动`→`UNFOLD`、`互文`→双线性 `AND`（无装饰壳）、`叠词`→`FIXPOINT(gfp)`；`compare_verb_interventions` 与 `ablate_sentence_premises` 正常运行 |
 | **Firewall 1 & 2、Rule 2、流派多义与 `target_b`** | `algebra.py` / `lexicon.py` / `bridge_target_b.py` | 有限窗口不认证永恒命题（`道可道，非常道。`→`UNDECIDED`）；`S3`/`U` 禁带 `lean_anchors`；`U` 隔离（`E-READ-IMPORT`）；裸 `当` 阻断（`E-FW2-DUAL-BARE`）与 `当@即`/`当@今`/`当@应` 三分；阻断 `S1/S2 -> S3` 而放行否定元声明；未知字（`如`/`鲲`）保留 `UNMAPPED_YET`（`依然未知`）并输出 `UNDECIDED`；`mozi`/`zuozhuan`/`cgg`/`legalist`/`daoist` 流派消歧；`export_to_target_b_claim` 接通 `ai_healthy`（`WITNESS_FOUND`）、`ai_self_sealing`（`REFUTED`）与 `FIREWALL_BLOCKED` |
 
-`v3` 新增 29 项（未运行）的待验面：
+`v3` 新增 29 项（均已实测通过）的验证面：
 
 | 验证维度 | 对应测试 | 期望行为 |
 | :--- | :--- | :--- |
@@ -106,7 +106,6 @@
 
 为避免过度宣称，明确记录以下仍待推进的工程与语义工作：
 
-0. **先跑一次 `v3` 验证**：第二节台账中 29 项新 Python 测试与 `cargo test -p daoli-cgg` 均未运行；任何红项先单独重跑区分负载超时，再判断是实现缺口还是测试期望的追踪误差。
 1. **词法与句法覆盖面扩展（`lexicon.py` / `parser.py`）**：
    - 目前未入库实词与新字词（例如测试中遇到的 `"事"`）会严格按 Rule 2 保留为 `OperatorKind.UNMAPPED_YET`（`依然未知`）并令求值停留在 `UNDECIDED`，绝不静默删字或猜词；后续需持续通过开放词库扩充与 `X者，Y也` 定义式积累覆盖更多古今常用字词。绑定派生词库只解决“情境里已绑定的字”，不替代词库本身。
    - 复杂多子句嵌套与长距离指代消解仍需继续打磨。否定意动的单句形式（`彼不以为真`）已有测试，但 `彼以为不真`（视角谓词内否定）与地面属性并存时的区分尚无测试。
