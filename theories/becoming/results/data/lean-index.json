@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2917,
-    "distinct_byte_contents": 2537,
+    "lean_paths": 2922,
+    "distinct_byte_contents": 2542,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1723
+      "working-source": 1728
     },
-    "working_named_theorem_lemma_occurrences": 50123,
-    "working_explicit_named_declaration_occurrences": 76714,
+    "working_named_theorem_lemma_occurrences": 50209,
+    "working_explicit_named_declaration_occurrences": 76848,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 593,
-      "becoming-periphery": 458,
+      "becoming-periphery": 463,
       "becoming-ring": 19,
       "concern": 15,
       "core": 176,
@@ -25604,6 +25604,51 @@
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.zh.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean",
+      "sha256": "7f4c4e7ff33dda35dff42c83cc06bbe8b8f2f407d389c3277299fa9bd9901bca",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/BanditBlindness.lean",
+      "sha256": "484913ef2a16c933d56e51811c42816f2194b31f1d3d7edb78f986fdd5108b5d",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean",
+      "sha256": "34b6a4e4d7fc922ef1e01fc764032ac16003e2b65efb4f6fd8a2432e65007f54",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/PACBayes.lean",
+      "sha256": "0a54f4469b15a526fdd0ee9772317ffa7f6292ed556be7b5b7284c9a4783dd90",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean",
+      "sha256": "385aac54ba9ef86315ae27cd8b52f63b84702c8582022de42bb4a65dc18fdfc8",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -59351,6 +59396,85 @@
         "unsafe": []
       },
       "print_axioms_commands": 8
+    },
+    "0a54f4469b15a526fdd0ee9772317ffa7f6292ed556be7b5b7284c9a4783dd90": {
+      "byte_size": 23675,
+      "line_count": 442,
+      "imports": [
+        "ProbabilityCore.DonskerVaradhan",
+        "ProbabilisticLearning.Agnostic",
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+        "Mathlib.Topology.Algebra.Order.Field",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "mul_risk_sub_empRisk_eq",
+          "qualified_name_hint": "StatisticalLearningBounds.PACBayes.mul_risk_sub_empRisk_eq",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "empRisk_neg_centered_mgf_le",
+          "qualified_name_hint": "StatisticalLearningBounds.PACBayes.empRisk_neg_centered_mgf_le",
+          "line": 65
+        },
+        {
+          "kind": "def",
+          "name": "pacBayesUpperBound",
+          "qualified_name_hint": "StatisticalLearningBounds.PACBayes.pacBayesUpperBound",
+          "line": 115
+        },
+        {
+          "kind": "def",
+          "name": "gibbsPosterior",
+          "qualified_name_hint": "StatisticalLearningBounds.PACBayes.gibbsPosterior",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "pac_bayes_catoni_high_prob",
+          "qualified_name_hint": "StatisticalLearningBounds.PACBayes.pac_bayes_catoni_high_prob",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "pac_bayes_gibbs_minimizes_bound",
+          "qualified_name_hint": "StatisticalLearningBounds.PACBayes.pac_bayes_gibbs_minimizes_bound",
+          "line": 272
+        },
+        {
+          "kind": "theorem",
+          "name": "dv_fails_without_full_support",
+          "qualified_name_hint": "StatisticalLearningBounds.PACBayes.dv_fails_without_full_support",
+          "line": 340
+        },
+        {
+          "kind": "theorem",
+          "name": "kl_dirac_eq_log_inv",
+          "qualified_name_hint": "StatisticalLearningBounds.PACBayes.kl_dirac_eq_log_inv",
+          "line": 377
+        },
+        {
+          "kind": "theorem",
+          "name": "kl_blows_up_as_prior_vanishes",
+          "qualified_name_hint": "StatisticalLearningBounds.PACBayes.kl_blows_up_as_prior_vanishes",
+          "line": 391
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "theorem": 7
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "0a590213e4195fbe5ab8519db27464d33a40a7fa23b5fddbd4febf2ab7c30aed": {
       "byte_size": 28561,
@@ -183867,6 +183991,196 @@
       },
       "print_axioms_commands": 0
     },
+    "34b6a4e4d7fc922ef1e01fc764032ac16003e2b65efb4f6fd8a2432e65007f54": {
+      "byte_size": 43294,
+      "line_count": 842,
+      "imports": [
+        "RealDynamics.FrobeniusResidual",
+        "ConstructiveSynthesis.NonStationarySGDTrackingTheory",
+        "ProbabilisticLearning.UpdatesKeepFree",
+        "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension",
+        "Mathlib.Topology.Order.Compact",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "Interpolates",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.Interpolates",
+          "line": 61
+        },
+        {
+          "kind": "def",
+          "name": "lsGramOp",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.lsGramOp",
+          "line": 65
+        },
+        {
+          "kind": "def",
+          "name": "lsGrad",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.lsGrad",
+          "line": 69
+        },
+        {
+          "kind": "def",
+          "name": "gdStep",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.gdStep",
+          "line": 74
+        },
+        {
+          "kind": "def",
+          "name": "gdIter",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.gdIter",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "IsMuLCocoerciveOnSpan",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.IsMuLCocoerciveOnSpan",
+          "line": 85
+        },
+        {
+          "kind": "def",
+          "name": "l1Norm",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.l1Norm",
+          "line": 92
+        },
+        {
+          "kind": "def",
+          "name": "hadamard",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.hadamard",
+          "line": 96
+        },
+        {
+          "kind": "def",
+          "name": "eucFeatureSpan",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.eucFeatureSpan",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_span_iff_toLp_mem",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.mem_span_iff_toLp_mem",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "min_norm_interpolant_iff_in_span",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.min_norm_interpolant_iff_in_span",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "min_norm_interpolant_unique",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.min_norm_interpolant_unique",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "lsGrad_eq_lsGramOp_sub",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.lsGrad_eq_lsGramOp_sub",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "lsGramOp_mem_span",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.lsGramOp_mem_span",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "lsGramOp_add",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.lsGramOp_add",
+          "line": 212
+        },
+        {
+          "kind": "theorem",
+          "name": "lsGramOp_smul",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.lsGramOp_smul",
+          "line": 220
+        },
+        {
+          "kind": "theorem",
+          "name": "eucDot_lsGramOp",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.eucDot_lsGramOp",
+          "line": 229
+        },
+        {
+          "kind": "theorem",
+          "name": "lsGramOp_symm",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.lsGramOp_symm",
+          "line": 246
+        },
+        {
+          "kind": "theorem",
+          "name": "psd_bilinear_cauchy_schwarz",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.psd_bilinear_cauchy_schwarz",
+          "line": 254
+        },
+        {
+          "kind": "theorem",
+          "name": "least_squares_gram_cocoercive_on_span",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.least_squares_gram_cocoercive_on_span",
+          "line": 305
+        },
+        {
+          "kind": "theorem",
+          "name": "witness_2_1_gram_cocoercive",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.witness_2_1_gram_cocoercive",
+          "line": 491
+        },
+        {
+          "kind": "theorem",
+          "name": "gdIter_mem_span",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.gdIter_mem_span",
+          "line": 531
+        },
+        {
+          "kind": "theorem",
+          "name": "cocoerciveOnSpan_one_step_contraction",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.cocoerciveOnSpan_one_step_contraction",
+          "line": 546
+        },
+        {
+          "kind": "theorem",
+          "name": "gd_least_squares_converges_to_min_norm",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.gd_least_squares_converges_to_min_norm",
+          "line": 597
+        },
+        {
+          "kind": "theorem",
+          "name": "two_layer_variational_l2_equals_l1_norm",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.two_layer_variational_l2_equals_l1_norm",
+          "line": 646
+        },
+        {
+          "kind": "theorem",
+          "name": "linear_l2_vs_twolayer_l1_strict_separation",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.linear_l2_vs_twolayer_l1_strict_separation",
+          "line": 700
+        },
+        {
+          "kind": "theorem",
+          "name": "off_span_init_defeats_min_norm",
+          "qualified_name_hint": "StatisticalLearningBounds.ImplicitBias.off_span_init_defeats_min_norm",
+          "line": 794
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "theorem": 18
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "34ef90783f4f82dba05f5ae04776da90d71e2e2591a87820aef705365ff22d89": {
       "byte_size": 11774,
       "line_count": 231,
@@ -191911,6 +192225,262 @@
       ],
       "declarations": [],
       "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "385aac54ba9ef86315ae27cd8b52f63b84702c8582022de42bb4a65dc18fdfc8": {
+      "byte_size": 68310,
+      "line_count": 1267,
+      "imports": [
+        "Becoming.FreeMass",
+        "ProbabilisticLearning.Agnostic",
+        "Mathlib.Combinatorics.SetFamily.Shatter",
+        "Mathlib.MeasureTheory.Integral.Prod",
+        "Mathlib.MeasureTheory.Integral.Pi",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "traceFamily",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.traceFamily",
+          "line": 60
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_traceFamily_iff",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.mem_traceFamily_iff",
+          "line": 64
+        },
+        {
+          "kind": "def",
+          "name": "HasVCDimAtMost",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.HasVCDimAtMost",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "growth_sum_pos",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.growth_sum_pos",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "sauer_shelah_trace_card_le",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.sauer_shelah_trace_card_le",
+          "line": 84
+        },
+        {
+          "kind": "def",
+          "name": "rademacherSign",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.rademacherSign",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "rademacherSign_not",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.rademacherSign_not",
+          "line": 104
+        },
+        {
+          "kind": "def",
+          "name": "empRademacher",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.empRademacher",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "cosh_avg_le_exp_half_sq",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.cosh_avg_le_exp_half_sq",
+          "line": 114
+        },
+        {
+          "kind": "def",
+          "name": "consBoolEquiv",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.consBoolEquiv",
+          "line": 187
+        },
+        {
+          "kind": "theorem",
+          "name": "rademacher_mgf_le",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.rademacher_mgf_le",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "rademacher_avg_exp_ge",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.rademacher_avg_exp_ge",
+          "line": 259
+        },
+        {
+          "kind": "def",
+          "name": "flipCoordEquiv",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.flipCoordEquiv",
+          "line": 288
+        },
+        {
+          "kind": "theorem",
+          "name": "rademacher_sum_sign_zero",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.rademacher_sum_sign_zero",
+          "line": 305
+        },
+        {
+          "kind": "def",
+          "name": "negSignEquiv",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.negSignEquiv",
+          "line": 316
+        },
+        {
+          "kind": "theorem",
+          "name": "massart_finite_bound",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.massart_finite_bound",
+          "line": 330
+        },
+        {
+          "kind": "def",
+          "name": "zeroOneLoss",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.zeroOneLoss",
+          "line": 459
+        },
+        {
+          "kind": "theorem",
+          "name": "zeroOneLoss_mem_Icc",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.zeroOneLoss_mem_Icc",
+          "line": 462
+        },
+        {
+          "kind": "theorem",
+          "name": "measurable_finset_sup'",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.measurable_finset_sup'",
+          "line": 468
+        },
+        {
+          "kind": "theorem",
+          "name": "measurable_empRisk",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.measurable_empRisk",
+          "line": 485
+        },
+        {
+          "kind": "theorem",
+          "name": "integral_empRisk_eq_risk",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.integral_empRisk_eq_risk",
+          "line": 493
+        },
+        {
+          "kind": "def",
+          "name": "piSwapEquiv",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.piSwapEquiv",
+          "line": 511
+        },
+        {
+          "kind": "def",
+          "name": "swapByEquiv",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.swapByEquiv",
+          "line": 535
+        },
+        {
+          "kind": "theorem",
+          "name": "swapByEquiv_apply",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.swapByEquiv_apply",
+          "line": 540
+        },
+        {
+          "kind": "theorem",
+          "name": "measurePreserving_swapByEquiv",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.measurePreserving_swapByEquiv",
+          "line": 548
+        },
+        {
+          "kind": "def",
+          "name": "lossImage",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.lossImage",
+          "line": 565
+        },
+        {
+          "kind": "theorem",
+          "name": "lossImage_card_le_traceFamily",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.lossImage_card_le_traceFamily",
+          "line": 571
+        },
+        {
+          "kind": "theorem",
+          "name": "vc_expected_uniform_generalization",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.vc_expected_uniform_generalization",
+          "line": 600
+        },
+        {
+          "kind": "theorem",
+          "name": "rademacher_two_sided_chernoff",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.rademacher_two_sided_chernoff",
+          "line": 828
+        },
+        {
+          "kind": "def",
+          "name": "poolEquiv",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.poolEquiv",
+          "line": 922
+        },
+        {
+          "kind": "def",
+          "name": "poolSample",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.poolSample",
+          "line": 926
+        },
+        {
+          "kind": "theorem",
+          "name": "poolSample_inl",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.poolSample_inl",
+          "line": 929
+        },
+        {
+          "kind": "theorem",
+          "name": "poolSample_inr",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.poolSample_inr",
+          "line": 933
+        },
+        {
+          "kind": "theorem",
+          "name": "vc_uniform_error_le",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.vc_uniform_error_le",
+          "line": 942
+        },
+        {
+          "kind": "theorem",
+          "name": "univ_not_finite_vcDim",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.univ_not_finite_vcDim",
+          "line": 1161
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_ofFn_of_injective",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.distinct_ofFn_of_injective",
+          "line": 1185
+        },
+        {
+          "kind": "theorem",
+          "name": "traceFamily_shatters_univ_to_freeMass_shattering_wall",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.traceFamily_shatters_univ_to_freeMass_shattering_wall",
+          "line": 1202
+        },
+        {
+          "kind": "theorem",
+          "name": "infinite_vcDim_univ_hits_shattering_wall",
+          "qualified_name_hint": "StatisticalLearningBounds.VCRademacher.infinite_vcDim_univ_hits_shattering_wall",
+          "line": 1239
+        }
+      ],
+      "declaration_counts": {
+        "def": 13,
+        "theorem": 25
+      },
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -241687,6 +242257,395 @@
         "unsafe": []
       },
       "print_axioms_commands": 33
+    },
+    "484913ef2a16c933d56e51811c42816f2194b31f1d3d7edb78f986fdd5108b5d": {
+      "byte_size": 91864,
+      "line_count": 1742,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "ProbabilityCore.FiniteProbKrylov",
+        "ConstructiveSynthesis.WaldChernoffDetectionWitnesses",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog",
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "Mathlib.Data.Real.Sqrt",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "BernoulliBanditEnv",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.BernoulliBanditEnv",
+          "line": 59
+        },
+        {
+          "kind": "structure",
+          "name": "AdaptiveBanditPolicy",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.AdaptiveBanditPolicy",
+          "line": 67
+        },
+        {
+          "kind": "def",
+          "name": "detPolicy",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.detPolicy",
+          "line": 73
+        },
+        {
+          "kind": "def",
+          "name": "armRewardWeight",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.armRewardWeight",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "armRewardWeight_nonneg",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.armRewardWeight_nonneg",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_armRewardWeight",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.sum_armRewardWeight",
+          "line": 87
+        },
+        {
+          "kind": "def",
+          "name": "prefixOf",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.prefixOf",
+          "line": 92
+        },
+        {
+          "kind": "def",
+          "name": "snocEquiv",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.snocEquiv",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "snocEquiv_apply",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.snocEquiv_apply",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "prefixOf_snoc_castSucc",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.prefixOf_snoc_castSucc",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "prefixOf_snoc_last",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.prefixOf_snoc_last",
+          "line": 114
+        },
+        {
+          "kind": "def",
+          "name": "transcriptProb",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcriptProb",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "transcriptProb_zero",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcriptProb_zero",
+          "line": 129
+        },
+        {
+          "kind": "theorem",
+          "name": "transcriptProb_snoc",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcriptProb_snoc",
+          "line": 134
+        },
+        {
+          "kind": "theorem",
+          "name": "transcriptProb_nonneg",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcriptProb_nonneg",
+          "line": 147
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_transcriptProb_eq_one",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.sum_transcriptProb_eq_one",
+          "line": 153
+        },
+        {
+          "kind": "def",
+          "name": "transcriptDist",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcriptDist",
+          "line": 181
+        },
+        {
+          "kind": "def",
+          "name": "pullCount",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.pullCount",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "pullCount_le",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.pullCount_le",
+          "line": 191
+        },
+        {
+          "kind": "theorem",
+          "name": "pullCount_snoc",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.pullCount_snoc",
+          "line": 198
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_pullCount_two",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.sum_pullCount_two",
+          "line": 210
+        },
+        {
+          "kind": "def",
+          "name": "expectedPulls",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.expectedPulls",
+          "line": 224
+        },
+        {
+          "kind": "theorem",
+          "name": "expectedPulls_nonneg",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.expectedPulls_nonneg",
+          "line": 228
+        },
+        {
+          "kind": "theorem",
+          "name": "expectedPulls_le",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.expectedPulls_le",
+          "line": 234
+        },
+        {
+          "kind": "theorem",
+          "name": "expectedPulls_succ",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.expectedPulls_succ",
+          "line": 246
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_expectedPulls_two",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.sum_expectedPulls_two",
+          "line": 309
+        },
+        {
+          "kind": "def",
+          "name": "bestMean",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.bestMean",
+          "line": 323
+        },
+        {
+          "kind": "def",
+          "name": "armGap",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.armGap",
+          "line": 327
+        },
+        {
+          "kind": "def",
+          "name": "expectedRegret",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.expectedRegret",
+          "line": 331
+        },
+        {
+          "kind": "def",
+          "name": "PolicyIndist",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.PolicyIndist",
+          "line": 339
+        },
+        {
+          "kind": "theorem",
+          "name": "policyIndist_of_pulled_means_eq",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.policyIndist_of_pulled_means_eq",
+          "line": 345
+        },
+        {
+          "kind": "theorem",
+          "name": "bandit_blindness_modal_refutation",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.bandit_blindness_modal_refutation",
+          "line": 361
+        },
+        {
+          "kind": "theorem",
+          "name": "binary_pinsker",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.binary_pinsker",
+          "line": 376
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_pinsker",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.finite_pinsker",
+          "line": 496
+        },
+        {
+          "kind": "theorem",
+          "name": "detBandit_event_wald_binary_kl_dpi",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.detBandit_event_wald_binary_kl_dpi",
+          "line": 577
+        },
+        {
+          "kind": "theorem",
+          "name": "transcriptProb_absCont",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcriptProb_absCont",
+          "line": 598
+        },
+        {
+          "kind": "theorem",
+          "name": "transcript_kl_chain_rule",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcript_kl_chain_rule",
+          "line": 615
+        },
+        {
+          "kind": "theorem",
+          "name": "binaryKL_half_pm_le",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.binaryKL_half_pm_le",
+          "line": 728
+        },
+        {
+          "kind": "theorem",
+          "name": "expectation_sub_le_mul_tvDist",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.expectation_sub_le_mul_tvDist",
+          "line": 756
+        },
+        {
+          "kind": "theorem",
+          "name": "bandit_minimax_regret_lower_bound",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.bandit_minimax_regret_lower_bound",
+          "line": 804
+        },
+        {
+          "kind": "theorem",
+          "name": "bernoulli_centered_mgf_le",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.bernoulli_centered_mgf_le",
+          "line": 910
+        },
+        {
+          "kind": "def",
+          "name": "bernProd",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.bernProd",
+          "line": 1014
+        },
+        {
+          "kind": "theorem",
+          "name": "bernProd_nonneg",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.bernProd_nonneg",
+          "line": 1017
+        },
+        {
+          "kind": "def",
+          "name": "trueCount",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.trueCount",
+          "line": 1022
+        },
+        {
+          "kind": "theorem",
+          "name": "paired_bernoulli_hoeffding",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.paired_bernoulli_hoeffding",
+          "line": 1027
+        },
+        {
+          "kind": "def",
+          "name": "etcCommitArm",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.etcCommitArm",
+          "line": 1202
+        },
+        {
+          "kind": "def",
+          "name": "etcChoose",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.etcChoose",
+          "line": 1209
+        },
+        {
+          "kind": "def",
+          "name": "etcPolicy",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.etcPolicy",
+          "line": 1216
+        },
+        {
+          "kind": "theorem",
+          "name": "etc_explore_pulls",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.etc_explore_pulls",
+          "line": 1221
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_prefix_func_eq",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.sum_prefix_func_eq",
+          "line": 1272
+        },
+        {
+          "kind": "theorem",
+          "name": "etc_explore_transcript_sum",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.etc_explore_transcript_sum",
+          "line": 1319
+        },
+        {
+          "kind": "theorem",
+          "name": "etc_expected_regret_le",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.etc_expected_regret_le",
+          "line": 1443
+        },
+        {
+          "kind": "def",
+          "name": "lockedArm0Policy",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.lockedArm0Policy",
+          "line": 1604
+        },
+        {
+          "kind": "def",
+          "name": "probeArm1Policy",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.probeArm1Policy",
+          "line": 1608
+        },
+        {
+          "kind": "def",
+          "name": "envHalfZero",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.envHalfZero",
+          "line": 1612
+        },
+        {
+          "kind": "def",
+          "name": "envHalfOne",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.envHalfOne",
+          "line": 1618
+        },
+        {
+          "kind": "def",
+          "name": "allTrueTranscript",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.allTrueTranscript",
+          "line": 1624
+        },
+        {
+          "kind": "theorem",
+          "name": "transcriptProb_const_arm_allTrue",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcriptProb_const_arm_allTrue",
+          "line": 1627
+        },
+        {
+          "kind": "theorem",
+          "name": "active_probe_widening_separation",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.active_probe_widening_separation",
+          "line": 1637
+        },
+        {
+          "kind": "theorem",
+          "name": "locked_arm0_policy_blind_and_linear_regret",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.locked_arm0_policy_blind_and_linear_regret",
+          "line": 1693
+        }
+      ],
+      "declaration_counts": {
+        "def": 22,
+        "structure": 2,
+        "theorem": 36
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "485e49e5fb6a530a699aad9aca1f2903915f68fcdb29c3da9fb50cc7d1ca466a": {
       "byte_size": 47136,
@@ -407311,6 +408270,26 @@
         "structure": 1,
         "theorem": 13
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "7f4c4e7ff33dda35dff42c83cc06bbe8b8f2f407d389c3277299fa9bd9901bca": {
+      "byte_size": 1497,
+      "line_count": 23,
+      "imports": [
+        "StatisticalLearningBounds.VCRademacher",
+        "StatisticalLearningBounds.PACBayes",
+        "StatisticalLearningBounds.BanditBlindness",
+        "StatisticalLearningBounds.ImplicitBias"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
