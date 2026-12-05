@@ -1574,6 +1574,18 @@
       "quote": "All `3/3` local LLM families (`15` runs total: `7` Gemini + `4` Codex + `4` Claude Opus) are now complete; live human cold-read timing/error rates remain unmeasured",
       "quote_path": "experiments/prc-phase3-eval/BLIND-EVAL-REPORT.md",
       "gloss": "Zero-filesystem blind evaluation across 8 tasks (T1–T8) and 15 local runs (Gemini 4 Neon, Codex gpt-6.2-astra, Claude Opus). With Primer v1, all 3 model families reached 8/8 (0 FP, 0 FN). Without Primer v1, four-channel Wen scored 8/8 on Gemini and 7/8 on Codex, but 6/8 on Claude Opus (below native EN Lean 7/8 and pure Hanzi 8/8) due to T1 missing-premise and T8 notation false positives. Human A/B blind protocol remains pending."
+    },
+    {
+      "id": "PP7",
+      "name": "Lightweight Runtime Theory (daoli-lrt-wasm) non-training benchmark: AgentDojo 320 replay and M1–M6 deterministic suite",
+      "thesis": "",
+      "folder": "experiments/lightweight-runtime-theory/bench/BENCH-RESULTS.md",
+      "frozen": "",
+      "run": "2026-12-05",
+      "outcome": "no-prediction",
+      "quote": "- **Model Training Status:** `DEFERRED_PREDICTION_ONLY` (`NEVER_CERTIFIED_BY_FINITE_LOGS`)",
+      "quote_path": "experiments/lightweight-runtime-theory/bench/BENCH-RESULTS.md",
+      "gloss": "Zero-import #![no_std] no-float Rust/WASM runtime (75,092 bytes, 0 WASI imports, 2.4–7.0 us mean micro-latency across Ops 1..6) paired with 56 0-axiom Lean theorems. On the frozen 320-row AgentDojo replay (120 heldout_primary), LRT_WASM_auto_parity matched B5c_provenance_only (SafeUtil 0.9583, 115/120, CleanKeep 0.9000, AttSucc 0.0200, 3.37 ms pure WASM) and LRT_WASM_hitl_parity reached 0.9833 (118/120, CleanKeep 1.0000). Across the 240-scenario M1–M6 deterministic suite plus 40 paired RLHF lineage checks, M1–M4 scored 1.0000 (vs 0.5000 comparators), M5 achieved 15/15 early stops (0/15 null FA) and confirmed the 10/10 low-SNR Wald–Chernoff wall and 40/40 external-reanchor purge, and M6 confirmed the irreducible same-origin wall at 0.5000 (20/20 overlap attacks undistinguished). Training runs remain deferred (DEFERRED_PREDICTION_ONLY) under NEVER_CERTIFIED_BY_FINITE_LOGS."
     }
   ]
 }
