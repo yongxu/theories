@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2953,
-    "distinct_byte_contents": 2573,
+    "lean_paths": 2959,
+    "distinct_byte_contents": 2579,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1759
+      "working-source": 1765
     },
-    "working_named_theorem_lemma_occurrences": 51026,
-    "working_explicit_named_declaration_occurrences": 78141,
+    "working_named_theorem_lemma_occurrences": 51101,
+    "working_explicit_named_declaration_occurrences": 78291,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 593,
-      "becoming-periphery": 492,
+      "becoming-periphery": 498,
       "becoming-ring": 19,
       "concern": 15,
       "core": 177,
@@ -24670,6 +24670,78 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge.lean",
+      "sha256": "2a6432c601691af900a07fc7a438ca1b0194ce7f2e773bb59760f56fa0c2e514",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
+        "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/CatalyticAndConvexityWalls.lean",
+      "sha256": "6243ec7c170d6d4be901182fa7dd9ff846cd5aa59c3c943d7619b24b4fc36018",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
+        "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/HeadlineContracts.lean",
+      "sha256": "1b9d1b025579b060c800cd4cbcf79b54d3afd1abc2c538605f8d2f9d25d54252",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
+        "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/MetaComplexityKt.lean",
+      "sha256": "1607b6599ad064c61f80e63e6bd5a1eb5589b17deabb496d5d8ba94ccafd1957",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
+        "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SpatialPackingWall.lean",
+      "sha256": "ed2a2da77c6b4e862599679a392ad3e7e18d1a8ea342c72f6afe756eb9aab37b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
+        "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean",
+      "sha256": "2ceaf7ce6fce1a050b7a1e1dd1d763c3b30fd51c09c6cb0c68cbba39e0dd00ec",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
+        "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -97976,6 +98048,367 @@
       },
       "print_axioms_commands": 0
     },
+    "1607b6599ad064c61f80e63e6bd5a1eb5589b17deabb496d5d8ba94ccafd1957": {
+      "byte_size": 25668,
+      "line_count": 555,
+      "imports": [
+        "Becoming.Prelude",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "bitSizeStep",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.bitSizeStep",
+          "line": 42
+        },
+        {
+          "kind": "def",
+          "name": "bitSize",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.bitSize",
+          "line": 47
+        },
+        {
+          "kind": "theorem",
+          "name": "bitSizeStep_cases",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.bitSizeStep_cases",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "pow_two_succ_local",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.pow_two_succ_local",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "double_lt_local",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.double_lt_local",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "bitSize_bounds",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.bitSize_bounds",
+          "line": 63
+        },
+        {
+          "kind": "theorem",
+          "name": "bitSize_le_iff",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.bitSize_le_iff",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "bitSize_mono",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.bitSize_mono",
+          "line": 90
+        },
+        {
+          "kind": "abbrev",
+          "name": "FuelFamily",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.FuelFamily",
+          "line": 94
+        },
+        {
+          "kind": "def",
+          "name": "FuelMonotone",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.FuelMonotone",
+          "line": 96
+        },
+        {
+          "kind": "def",
+          "name": "Computes",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.Computes",
+          "line": 99
+        },
+        {
+          "kind": "def",
+          "name": "Universal",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.Universal",
+          "line": 102
+        },
+        {
+          "kind": "def",
+          "name": "Overhead",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.Overhead",
+          "line": 105
+        },
+        {
+          "kind": "def",
+          "name": "Described",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.Described",
+          "line": 108
+        },
+        {
+          "kind": "theorem",
+          "name": "more_fuel",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.more_fuel",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "computes_unique",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.computes_unique",
+          "line": 116
+        },
+        {
+          "kind": "theorem",
+          "name": "invariance",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.invariance",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "upto_lt_local",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.upto_lt_local",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "upto_distinct_local",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.upto_distinct_local",
+          "line": 134
+        },
+        {
+          "kind": "theorem",
+          "name": "few_described",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.few_described",
+          "line": 140
+        },
+        {
+          "kind": "def",
+          "name": "BoundedDescribed",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.BoundedDescribed",
+          "line": 152
+        },
+        {
+          "kind": "def",
+          "name": "CondBoundedDescribed",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.CondBoundedDescribed",
+          "line": 156
+        },
+        {
+          "kind": "theorem",
+          "name": "boundedDescribed_implies_described",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.boundedDescribed_implies_described",
+          "line": 160
+        },
+        {
+          "kind": "theorem",
+          "name": "boundedDescribed_mono_k",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.boundedDescribed_mono_k",
+          "line": 165
+        },
+        {
+          "kind": "theorem",
+          "name": "boundedDescribed_add_fuel",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.boundedDescribed_add_fuel",
+          "line": 170
+        },
+        {
+          "kind": "theorem",
+          "name": "few_bounded_described",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.few_bounded_described",
+          "line": 176
+        },
+        {
+          "kind": "theorem",
+          "name": "not_all_bounded_described",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.not_all_bounded_described",
+          "line": 182
+        },
+        {
+          "kind": "def",
+          "name": "findWitnessBelow",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.findWitnessBelow",
+          "line": 191
+        },
+        {
+          "kind": "theorem",
+          "name": "findWitnessBelow_sound",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.findWitnessBelow_sound",
+          "line": 203
+        },
+        {
+          "kind": "def",
+          "name": "ktAtAux",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.ktAtAux",
+          "line": 246
+        },
+        {
+          "kind": "def",
+          "name": "ktAt",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.ktAt",
+          "line": 254
+        },
+        {
+          "kind": "theorem",
+          "name": "ktAtAux_succ_some",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.ktAtAux_succ_some",
+          "line": 257
+        },
+        {
+          "kind": "theorem",
+          "name": "ktAtAux_succ_none",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.ktAtAux_succ_none",
+          "line": 265
+        },
+        {
+          "kind": "theorem",
+          "name": "ktAtAux_bound_and_sound",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.ktAtAux_bound_and_sound",
+          "line": 273
+        },
+        {
+          "kind": "theorem",
+          "name": "ktAt_sound",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.ktAt_sound",
+          "line": 291
+        },
+        {
+          "kind": "structure",
+          "name": "SoITriple",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.SoITriple",
+          "line": 299
+        },
+        {
+          "kind": "theorem",
+          "name": "fast_inverter_bounds_soi_defect",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.fast_inverter_bounds_soi_defect",
+          "line": 306
+        },
+        {
+          "kind": "theorem",
+          "name": "no_fast_inverter_forces_positive_soi_defect",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.no_fast_inverter_forces_positive_soi_defect",
+          "line": 318
+        },
+        {
+          "kind": "theorem",
+          "name": "identity_zero_soi_defect",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.identity_zero_soi_defect",
+          "line": 348
+        },
+        {
+          "kind": "theorem",
+          "name": "opaque_bijection_positive_soi_defect",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.opaque_bijection_positive_soi_defect",
+          "line": 355
+        },
+        {
+          "kind": "def",
+          "name": "boolEqb",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.boolEqb",
+          "line": 366
+        },
+        {
+          "kind": "def",
+          "name": "boolListEq",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.boolListEq",
+          "line": 371
+        },
+        {
+          "kind": "theorem",
+          "name": "boolListEq_true_self",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.boolListEq_true_self",
+          "line": 377
+        },
+        {
+          "kind": "def",
+          "name": "bitsToNat",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.bitsToNat",
+          "line": 387
+        },
+        {
+          "kind": "def",
+          "name": "recoverPrefixBits",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.recoverPrefixBits",
+          "line": 393
+        },
+        {
+          "kind": "def",
+          "name": "recoverQueryCount",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.recoverQueryCount",
+          "line": 400
+        },
+        {
+          "kind": "theorem",
+          "name": "recoverQueryCount_eq",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.recoverQueryCount_eq",
+          "line": 404
+        },
+        {
+          "kind": "theorem",
+          "name": "exact_mktp_oracle_breaks_forward_injection",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.exact_mktp_oracle_breaks_forward_injection",
+          "line": 416
+        },
+        {
+          "kind": "def",
+          "name": "bitAt8",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.bitAt8",
+          "line": 446
+        },
+        {
+          "kind": "def",
+          "name": "witnessPrefix8",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.witnessPrefix8",
+          "line": 455
+        },
+        {
+          "kind": "theorem",
+          "name": "concrete_bit_shift_oracle_inversion",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.concrete_bit_shift_oracle_inversion",
+          "line": 459
+        },
+        {
+          "kind": "structure",
+          "name": "PerturbationInstance",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.PerturbationInstance",
+          "line": 476
+        },
+        {
+          "kind": "def",
+          "name": "localQuerySummary",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.localQuerySummary",
+          "line": 483
+        },
+        {
+          "kind": "theorem",
+          "name": "localQuerySummary_eq_of_agree",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.localQuerySummary_eq_of_agree",
+          "line": 489
+        },
+        {
+          "kind": "theorem",
+          "name": "choprs_locality_barrier_refutes_q_local_distinguisher",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.choprs_locality_barrier_refutes_q_local_distinguisher",
+          "line": 502
+        },
+        {
+          "kind": "theorem",
+          "name": "non_black_box_code_witness_escapes_locality",
+          "qualified_name_hint": "PnPFrontierBridge.MetaComplexityKt.non_black_box_code_witness_escapes_locality",
+          "line": 522
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 20,
+        "structure": 2,
+        "theorem": 33
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "1608d475b209b4142c8519f0869db71be758d9271309b2b46cfa79e8734fceae": {
       "byte_size": 97387,
       "line_count": 1736,
@@ -115806,6 +116239,98 @@
       ],
       "declaration_counts": {
         "theorem": 5
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "1b9d1b025579b060c800cd4cbcf79b54d3afd1abc2c538605f8d2f9d25d54252": {
+      "byte_size": 3627,
+      "line_count": 89,
+      "imports": [
+        "PnPFrontierBridge"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "contract_exponential_hardware_forces_radius_wall",
+          "qualified_name_hint": "PnPFrontierBridge.HeadlineContracts.contract_exponential_hardware_forces_radius_wall",
+          "line": 17
+        },
+        {
+          "kind": "def",
+          "name": "contract_polytime_1d_tm_obeys_packing_bound",
+          "qualified_name_hint": "PnPFrontierBridge.HeadlineContracts.contract_polytime_1d_tm_obeys_packing_bound",
+          "line": 22
+        },
+        {
+          "kind": "def",
+          "name": "contract_williams_algo_to_lb_contradiction",
+          "qualified_name_hint": "PnPFrontierBridge.HeadlineContracts.contract_williams_algo_to_lb_contradiction",
+          "line": 26
+        },
+        {
+          "kind": "def",
+          "name": "contract_affine_parity_capp_count",
+          "qualified_name_hint": "PnPFrontierBridge.HeadlineContracts.contract_affine_parity_capp_count",
+          "line": 35
+        },
+        {
+          "kind": "def",
+          "name": "contract_nexp_lower_bound_never_entails_np_lower_bound",
+          "qualified_name_hint": "PnPFrontierBridge.HeadlineContracts.contract_nexp_lower_bound_never_entails_np_lower_bound",
+          "line": 40
+        },
+        {
+          "kind": "def",
+          "name": "contract_no_fast_inverter_forces_positive_soi_defect",
+          "qualified_name_hint": "PnPFrontierBridge.HeadlineContracts.contract_no_fast_inverter_forces_positive_soi_defect",
+          "line": 46
+        },
+        {
+          "kind": "def",
+          "name": "contract_exact_mktp_oracle_breaks_forward_injection",
+          "qualified_name_hint": "PnPFrontierBridge.HeadlineContracts.contract_exact_mktp_oracle_breaks_forward_injection",
+          "line": 55
+        },
+        {
+          "kind": "def",
+          "name": "contract_hjkp_quadratic_proxy_ceiling",
+          "qualified_name_hint": "PnPFrontierBridge.HeadlineContracts.contract_hjkp_quadratic_proxy_ceiling",
+          "line": 63
+        },
+        {
+          "kind": "def",
+          "name": "contract_catalytic_three_register_exact_restoration",
+          "qualified_name_hint": "PnPFrontierBridge.HeadlineContracts.contract_catalytic_three_register_exact_restoration",
+          "line": 67
+        },
+        {
+          "kind": "def",
+          "name": "contract_randomized_bgk_collision_strict_gap",
+          "qualified_name_hint": "PnPFrontierBridge.HeadlineContracts.contract_randomized_bgk_collision_strict_gap",
+          "line": 72
+        },
+        {
+          "kind": "def",
+          "name": "contract_noisy_majority3_amplification",
+          "qualified_name_hint": "PnPFrontierBridge.HeadlineContracts.contract_noisy_majority3_amplification",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "contract_spatial_packing_never_entails_p_ne_np",
+          "qualified_name_hint": "PnPFrontierBridge.HeadlineContracts.contract_spatial_packing_never_entails_p_ne_np",
+          "line": 83
+        }
+      ],
+      "declaration_counts": {
+        "def": 12
       },
       "textual_markers": {
         "sorry": [],
@@ -163186,6 +163711,105 @@
       },
       "print_axioms_commands": 0
     },
+    "2a6432c601691af900a07fc7a438ca1b0194ce7f2e773bb59760f56fa0c2e514": {
+      "byte_size": 7796,
+      "line_count": 151,
+      "imports": [
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "PnPFrontierBridge.SpatialPackingWall",
+        "PnPFrontierBridge.MetaComplexityKt",
+        "PnPFrontierBridge.WilliamsBridge",
+        "PnPFrontierBridge.CatalyticAndConvexityWalls"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "ComplexityFrontierRun",
+          "qualified_name_hint": "PnPFrontierBridge.ComplexityFrontierRun",
+          "line": 49
+        },
+        {
+          "kind": "def",
+          "name": "runHorizonPrefix",
+          "qualified_name_hint": "PnPFrontierBridge.runHorizonPrefix",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "pnp_finite_monitors_never_entail_eternal_premise",
+          "qualified_name_hint": "PnPFrontierBridge.pnp_finite_monitors_never_entail_eternal_premise",
+          "line": 60
+        },
+        {
+          "kind": "structure",
+          "name": "ComplexityFrontierState",
+          "qualified_name_hint": "PnPFrontierBridge.ComplexityFrontierState",
+          "line": 77
+        },
+        {
+          "kind": "def",
+          "name": "frontierMechanisticLaw",
+          "qualified_name_hint": "PnPFrontierBridge.frontierMechanisticLaw",
+          "line": 87
+        },
+        {
+          "kind": "def",
+          "name": "normativeOrientationTarget",
+          "qualified_name_hint": "PnPFrontierBridge.normativeOrientationTarget",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "pnp_complexity_invariants_never_entail_orientation",
+          "qualified_name_hint": "PnPFrontierBridge.pnp_complexity_invariants_never_entail_orientation",
+          "line": 97
+        },
+        {
+          "kind": "structure",
+          "name": "PhysicalPackingWorld",
+          "qualified_name_hint": "PnPFrontierBridge.PhysicalPackingWorld",
+          "line": 111
+        },
+        {
+          "kind": "def",
+          "name": "obeysSpatialPacking",
+          "qualified_name_hint": "PnPFrontierBridge.obeysSpatialPacking",
+          "line": 119
+        },
+        {
+          "kind": "def",
+          "name": "asymptoticPNeNPTarget",
+          "qualified_name_hint": "PnPFrontierBridge.asymptoticPNeNPTarget",
+          "line": 124
+        },
+        {
+          "kind": "def",
+          "name": "concretePhysicalPackingWorld",
+          "qualified_name_hint": "PnPFrontierBridge.concretePhysicalPackingWorld",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "spatial_packing_never_entails_p_ne_np",
+          "qualified_name_hint": "PnPFrontierBridge.spatial_packing_never_entails_p_ne_np",
+          "line": 139
+        }
+      ],
+      "declaration_counts": {
+        "def": 6,
+        "structure": 3,
+        "theorem": 3
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "2a7bf199bf7a79a47a4f3057083c0b43f6c30c82bbab52299d38d436c6077bcb": {
       "byte_size": 17,
       "line_count": 2,
@@ -166921,6 +167545,295 @@
         "unsafe": []
       },
       "print_axioms_commands": 21
+    },
+    "2ceaf7ce6fce1a050b7a1e1dd1d763c3b30fd51c09c6cb0c68cbba39e0dd00ec": {
+      "byte_size": 21951,
+      "line_count": 439,
+      "imports": [
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Kernel.Modal",
+        "PnPFrontierBridge.MetaComplexityKt"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "Language",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.Language",
+          "line": 42
+        },
+        {
+          "kind": "structure",
+          "name": "ClockedNondetSystem",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.ClockedNondetSystem",
+          "line": 46
+        },
+        {
+          "kind": "def",
+          "name": "AcceptsWithin",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.AcceptsWithin",
+          "line": 50
+        },
+        {
+          "kind": "def",
+          "name": "InNTIME",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.InNTIME",
+          "line": 54
+        },
+        {
+          "kind": "def",
+          "name": "NTimeHierarchyHyp",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.NTimeHierarchyHyp",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "universal_diagonal_separates_family",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.universal_diagonal_separates_family",
+          "line": 63
+        },
+        {
+          "kind": "def",
+          "name": "toyClockedSystem",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.toyClockedSystem",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "concrete_ntime_hierarchy_witness",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.concrete_ntime_hierarchy_witness",
+          "line": 74
+        },
+        {
+          "kind": "structure",
+          "name": "CircuitClass",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.CircuitClass",
+          "line": 85
+        },
+        {
+          "kind": "def",
+          "name": "NEXPSubset",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.NEXPSubset",
+          "line": 90
+        },
+        {
+          "kind": "structure",
+          "name": "HasFastCAPP",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.HasFastCAPP",
+          "line": 95
+        },
+        {
+          "kind": "def",
+          "name": "HasEasyWitness",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.HasEasyWitness",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "easyWitness_joins_described",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.easyWitness_joins_described",
+          "line": 112
+        },
+        {
+          "kind": "def",
+          "name": "HasSuccinctCookLevin",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.HasSuccinctCookLevin",
+          "line": 120
+        },
+        {
+          "kind": "theorem",
+          "name": "williams_algo_to_lb_contradiction",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.williams_algo_to_lb_contradiction",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "williams_dichotomy_of_fast_capp",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.williams_dichotomy_of_fast_capp",
+          "line": 147
+        },
+        {
+          "kind": "theorem",
+          "name": "pow_two_succ_wb",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.pow_two_succ_wb",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "two_mul_wb",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.two_mul_wb",
+          "line": 163
+        },
+        {
+          "kind": "theorem",
+          "name": "half_add_cancel",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.half_add_cancel",
+          "line": 167
+        },
+        {
+          "kind": "def",
+          "name": "evalAffine",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.evalAffine",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "evalAffine_nil",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.evalAffine_nil",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "evalAffine_cons_true_neg",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.evalAffine_cons_true_neg",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "evalAffine_cons_false_eq",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.evalAffine_cons_false_eq",
+          "line": 197
+        },
+        {
+          "kind": "def",
+          "name": "countAccept",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.countAccept",
+          "line": 203
+        },
+        {
+          "kind": "def",
+          "name": "allZeroMask",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.allZeroMask",
+          "line": 210
+        },
+        {
+          "kind": "theorem",
+          "name": "allZeroMask_length",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.allZeroMask_length",
+          "line": 214
+        },
+        {
+          "kind": "theorem",
+          "name": "allZeroMask_eval",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.allZeroMask_eval",
+          "line": 218
+        },
+        {
+          "kind": "theorem",
+          "name": "countAccept_const_true",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.countAccept_const_true",
+          "line": 227
+        },
+        {
+          "kind": "theorem",
+          "name": "countAccept_const_false",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.countAccept_const_false",
+          "line": 233
+        },
+        {
+          "kind": "theorem",
+          "name": "countAccept_complement",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.countAccept_complement",
+          "line": 239
+        },
+        {
+          "kind": "theorem",
+          "name": "countAccept_eq_of_pointwise",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.countAccept_eq_of_pointwise",
+          "line": 266
+        },
+        {
+          "kind": "theorem",
+          "name": "countAccept_affine_nonzero",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.countAccept_affine_nonzero",
+          "line": 280
+        },
+        {
+          "kind": "def",
+          "name": "hasNonZeroBit",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.hasNonZeroBit",
+          "line": 314
+        },
+        {
+          "kind": "theorem",
+          "name": "hasNonZeroBit_false_iff_allZero",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.hasNonZeroBit_false_iff_allZero",
+          "line": 318
+        },
+        {
+          "kind": "def",
+          "name": "fastAffineCount",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.fastAffineCount",
+          "line": 329
+        },
+        {
+          "kind": "theorem",
+          "name": "affine_parity_capp_count",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.affine_parity_capp_count",
+          "line": 335
+        },
+        {
+          "kind": "def",
+          "name": "affineCircuitClass",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.affineCircuitClass",
+          "line": 372
+        },
+        {
+          "kind": "theorem",
+          "name": "linear_lt_two_pow",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.linear_lt_two_pow",
+          "line": 375
+        },
+        {
+          "kind": "def",
+          "name": "affineCircuitClass_hasFastCAPP",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.affineCircuitClass_hasFastCAPP",
+          "line": 392
+        },
+        {
+          "kind": "structure",
+          "name": "WilliamsWorld",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.WilliamsWorld",
+          "line": 401
+        },
+        {
+          "kind": "def",
+          "name": "williamsWorldWitness",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.williamsWorldWitness",
+          "line": 409
+        },
+        {
+          "kind": "def",
+          "name": "holdsNexpLowerBound",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.holdsNexpLowerBound",
+          "line": 418
+        },
+        {
+          "kind": "def",
+          "name": "npLowerBoundTarget",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.npLowerBoundTarget",
+          "line": 422
+        },
+        {
+          "kind": "theorem",
+          "name": "nexp_lower_bound_never_entails_np_lower_bound",
+          "qualified_name_hint": "PnPFrontierBridge.WilliamsBridge.nexp_lower_bound_never_entails_np_lower_bound",
+          "line": 429
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 17,
+        "structure": 4,
+        "theorem": 22
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "2cfa425f1860f2a398896a15bab8229a5588acecbe5ad5cfb97766d364febb18": {
       "byte_size": 20501,
@@ -324223,6 +325136,148 @@
         "inductive": 4,
         "structure": 3,
         "theorem": 37
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "6243ec7c170d6d4be901182fa7dd9ff846cd5aa59c3c943d7619b24b4fc36018": {
+      "byte_size": 10532,
+      "line_count": 235,
+      "imports": [
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith",
+        "OperationalSpace.Base",
+        "PnPFrontierBridge.SpatialPackingWall"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "ConvexSubadditiveCover",
+          "qualified_name_hint": "PnPFrontierBridge.CatalyticAndConvexityWalls.ConvexSubadditiveCover",
+          "line": 40
+        },
+        {
+          "kind": "theorem",
+          "name": "hjkp_convexity_linear_ceiling",
+          "qualified_name_hint": "PnPFrontierBridge.CatalyticAndConvexityWalls.hjkp_convexity_linear_ceiling",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "hjkp_quadratic_proxy_ceiling",
+          "qualified_name_hint": "PnPFrontierBridge.CatalyticAndConvexityWalls.hjkp_quadratic_proxy_ceiling",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "nonconvex_parity3_escapes_quadratic_ceiling",
+          "qualified_name_hint": "PnPFrontierBridge.CatalyticAndConvexityWalls.nonconvex_parity3_escapes_quadratic_ceiling",
+          "line": 76
+        },
+        {
+          "kind": "abbrev",
+          "name": "CatalyticState",
+          "qualified_name_hint": "PnPFrontierBridge.CatalyticAndConvexityWalls.CatalyticState",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "cook_mertz_catalytic_commutator",
+          "qualified_name_hint": "PnPFrontierBridge.CatalyticAndConvexityWalls.cook_mertz_catalytic_commutator",
+          "line": 103
+        },
+        {
+          "kind": "def",
+          "name": "catalyticMulStep",
+          "qualified_name_hint": "PnPFrontierBridge.CatalyticAndConvexityWalls.catalyticMulStep",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "catalytic_three_register_exact_restoration",
+          "qualified_name_hint": "PnPFrontierBridge.CatalyticAndConvexityWalls.catalytic_three_register_exact_restoration",
+          "line": 125
+        },
+        {
+          "kind": "def",
+          "name": "catalyticEvalList",
+          "qualified_name_hint": "PnPFrontierBridge.CatalyticAndConvexityWalls.catalyticEvalList",
+          "line": 136
+        },
+        {
+          "kind": "def",
+          "name": "productSum",
+          "qualified_name_hint": "PnPFrontierBridge.CatalyticAndConvexityWalls.productSum",
+          "line": 141
+        },
+        {
+          "kind": "theorem",
+          "name": "catalytic_depth_composition",
+          "qualified_name_hint": "PnPFrontierBridge.CatalyticAndConvexityWalls.catalytic_depth_composition",
+          "line": 148
+        },
+        {
+          "kind": "theorem",
+          "name": "randomized_bgk_collision_upper_bound",
+          "qualified_name_hint": "PnPFrontierBridge.CatalyticAndConvexityWalls.randomized_bgk_collision_upper_bound",
+          "line": 170
+        },
+        {
+          "kind": "theorem",
+          "name": "randomized_bgk_collision_strict_gap",
+          "qualified_name_hint": "PnPFrontierBridge.CatalyticAndConvexityWalls.randomized_bgk_collision_strict_gap",
+          "line": 177
+        },
+        {
+          "kind": "def",
+          "name": "maj3",
+          "qualified_name_hint": "PnPFrontierBridge.CatalyticAndConvexityWalls.maj3",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "maj3_diff_identity",
+          "qualified_name_hint": "PnPFrontierBridge.CatalyticAndConvexityWalls.maj3_diff_identity",
+          "line": 192
+        },
+        {
+          "kind": "theorem",
+          "name": "one_sub_maj3_identity",
+          "qualified_name_hint": "PnPFrontierBridge.CatalyticAndConvexityWalls.one_sub_maj3_identity",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "noisy_majority3_amplification",
+          "qualified_name_hint": "PnPFrontierBridge.CatalyticAndConvexityWalls.noisy_majority3_amplification",
+          "line": 204
+        },
+        {
+          "kind": "def",
+          "name": "scalarProbDistinguishability",
+          "qualified_name_hint": "PnPFrontierBridge.CatalyticAndConvexityWalls.scalarProbDistinguishability",
+          "line": 220
+        },
+        {
+          "kind": "theorem",
+          "name": "scalar_dist_from_one_of_strict_gap",
+          "qualified_name_hint": "PnPFrontierBridge.CatalyticAndConvexityWalls.scalar_dist_from_one_of_strict_gap",
+          "line": 228
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 5,
+        "structure": 1,
+        "theorem": 12
       },
       "textual_markers": {
         "sorry": [],
@@ -736383,6 +737438,67 @@
         "unsafe": []
       },
       "print_axioms_commands": 37
+    },
+    "ed2a2da77c6b4e862599679a392ad3e7e18d1a8ea342c72f6afe756eb9aab37b": {
+      "byte_size": 4853,
+      "line_count": 95,
+      "imports": [],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "cubicPackingBound",
+          "qualified_name_hint": "PnPFrontierBridge.SpatialPackingWall.cubicPackingBound",
+          "line": 28
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_pow_three_eq",
+          "qualified_name_hint": "PnPFrontierBridge.SpatialPackingWall.nat_pow_three_eq",
+          "line": 31
+        },
+        {
+          "kind": "theorem",
+          "name": "packing_monotone",
+          "qualified_name_hint": "PnPFrontierBridge.SpatialPackingWall.packing_monotone",
+          "line": 37
+        },
+        {
+          "kind": "theorem",
+          "name": "exponential_hardware_forces_radius_wall",
+          "qualified_name_hint": "PnPFrontierBridge.SpatialPackingWall.exponential_hardware_forces_radius_wall",
+          "line": 50
+        },
+        {
+          "kind": "theorem",
+          "name": "small_radius_insufficient_for_five_bit_exponential",
+          "qualified_name_hint": "PnPFrontierBridge.SpatialPackingWall.small_radius_insufficient_for_five_bit_exponential",
+          "line": 58
+        },
+        {
+          "kind": "def",
+          "name": "linearTapeSites",
+          "qualified_name_hint": "PnPFrontierBridge.SpatialPackingWall.linearTapeSites",
+          "line": 69
+        },
+        {
+          "kind": "theorem",
+          "name": "polytime_1d_tm_obeys_packing_bound",
+          "qualified_name_hint": "PnPFrontierBridge.SpatialPackingWall.polytime_1d_tm_obeys_packing_bound",
+          "line": 75
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "theorem": 5
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "ed32d2491f94629bfcf18888bc2a3dd5ee9064fa7d4c947ce0f3554785ee714c": {
       "byte_size": 217,

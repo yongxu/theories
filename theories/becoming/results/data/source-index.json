@@ -7709,6 +7709,7 @@
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
+        "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.md",
@@ -7805,6 +7806,7 @@
         "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md",
+        "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.zh.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md",
@@ -12770,6 +12772,7 @@
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
+        "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.md",
@@ -12834,6 +12837,7 @@
         "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md",
+        "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.zh.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md",
@@ -12996,7 +13000,7 @@
       ]
     },
     "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md": {
-      "title": "Complexity Boundary & Four-Wall Rejection Filter Charter",
+      "title": "Complexity Boundary & Six-Wall Rejection Filter Charter",
       "local_links": [
         "README.md",
         "TESTS.md",
@@ -13018,7 +13022,9 @@
         "theories/becoming/ONE-PAGE.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
         "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.md",
-        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.zh.md"
+        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.zh.md",
+        "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
+        "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md"
       ]
     },
     "theories/becoming/topics/COMPOSITIONAL-DEPTH.md": {
@@ -13219,6 +13225,7 @@
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
+        "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.md",
@@ -13269,6 +13276,7 @@
         "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md",
+        "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.zh.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md",
@@ -13500,6 +13508,43 @@
         "theories/becoming/topics/COMPLEXITY-BARRIERS.zh.md",
         "theories/becoming/topics/COMPOSITIONAL-DEPTH.zh.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.md"
+      ]
+    },
+    "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md": {
+      "title": "P vs NP Frontier Bridge (`PnPFrontierBridge`)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/CatalyticAndConvexityWalls.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/HeadlineContracts.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/MetaComplexityKt.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SpatialPackingWall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/check_pnp_frontier_bridge.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/pnp-frontier-bridge-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/test_pnp_frontier_bridge_tampers.py",
+        "experiments/krw-frontier-lab",
+        "experiments/pnp-frontier-lab",
+        "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md"
+      ]
+    },
+    "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md": {
+      "title": "P vs NP 前沿桥梁（`PnPFrontierBridge`）",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/CatalyticAndConvexityWalls.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/HeadlineContracts.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/MetaComplexityKt.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SpatialPackingWall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/check_pnp_frontier_bridge.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/pnp-frontier-bridge-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/test_pnp_frontier_bridge_tampers.py",
+        "experiments/krw-frontier-lab",
+        "experiments/pnp-frontier-lab",
+        "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md",
+        "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md"
       ]
     },
     "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md": {
