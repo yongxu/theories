@@ -2,22 +2,23 @@
   "package": "ProbabilityClosure",
   "track": "FPC2",
   "status": "passed",
+  "scope": "FPC2 Probability Minimal Closure (ProbabilityClosure, L1 0-axiom CausalCore + L2 Mathlib SequentialDetection, DriftCoupling, CausalSCM): proves relational SCM do-intervention vs. passive observation separation, sequential detection & drift-coupling bounds. Limitations: finite/discrete probability spaces and stated Markov/bounded-drift premises only; empirical correspondence (Rule 2) and normative selection remain outside Lean.",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "python_optimize": true,
-  "utc": "20261205T060410.351934Z",
-  "source_paths": [
-    "probability-closure/ProbabilityClosure/CausalCore.lean",
-    "probability-closure/ProbabilityClosure/SequentialDetection.lean",
-    "probability-closure/ProbabilityClosure/DriftCoupling.lean",
-    "probability-closure/ProbabilityClosure/CausalSCM.lean",
-    "probability-closure/ProbabilityClosure.lean"
-  ],
+  "utc": "20261205T090929.468009Z",
+  "source_paths": {
+    "ProbabilityClosure.CausalCore": "probability-closure/ProbabilityClosure/CausalCore.lean",
+    "ProbabilityClosure.SequentialDetection": "probability-closure/ProbabilityClosure/SequentialDetection.lean",
+    "ProbabilityClosure.DriftCoupling": "probability-closure/ProbabilityClosure/DriftCoupling.lean",
+    "ProbabilityClosure.CausalSCM": "probability-closure/ProbabilityClosure/CausalSCM.lean",
+    "ProbabilityClosure": "probability-closure/ProbabilityClosure.lean"
+  },
   "source_sha256": {
-    "probability-closure/ProbabilityClosure/CausalCore.lean": "b6109122c6ea7a121c9356bb86d21c551f21083c5ae607ab73e7434ea47f435a",
-    "probability-closure/ProbabilityClosure/SequentialDetection.lean": "ead3ee4b96b07f1bfb07e59b374d83b66eb0b7a4cfe33d60455d0f5b5dd2552f",
-    "probability-closure/ProbabilityClosure/DriftCoupling.lean": "deed7e8d00b15ad1588b99eb54fb9ca9468c4e842bb1848945b5f33ceda8d304",
-    "probability-closure/ProbabilityClosure/CausalSCM.lean": "c64e2cee80e800f7b99e1de6bf570e71cec8b0cca525ae101398b2efb5d4b30f",
-    "probability-closure/ProbabilityClosure.lean": "acda49e12aca91b75ad0f084f1f486264159d981bd7562761ebac8f66b4c2c55"
+    "ProbabilityClosure.CausalCore": "b6109122c6ea7a121c9356bb86d21c551f21083c5ae607ab73e7434ea47f435a",
+    "ProbabilityClosure.SequentialDetection": "ead3ee4b96b07f1bfb07e59b374d83b66eb0b7a4cfe33d60455d0f5b5dd2552f",
+    "ProbabilityClosure.DriftCoupling": "deed7e8d00b15ad1588b99eb54fb9ca9468c4e842bb1848945b5f33ceda8d304",
+    "ProbabilityClosure.CausalSCM": "c64e2cee80e800f7b99e1de6bf570e71cec8b0cca525ae101398b2efb5d4b30f",
+    "ProbabilityClosure": "acda49e12aca91b75ad0f084f1f486264159d981bd7562761ebac8f66b4c2c55"
   },
   "summary": {
     "module_count": 5,

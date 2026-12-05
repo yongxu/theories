@@ -322,11 +322,12 @@
   },
   "package": "TransitionEscape",
   "python_optimize": true,
+  "scope": "FPC6 Deep-Water 2 (TransitionEscape: Meta-Attractor Transition Dynamics & Coalition Basin Equilibrium Selection): L1 0-axiom Core + L2 Mathlib CoalitionBasinDynamics and SynthesisAndFirewalls proving staged commitment escape, KMR basin crossing, and reciprocal coalition thresholds. Limitations: holds under explicit finite-horizon/commitment/mixing premises; finite logs never certify eternal safety (Rule 2) and dynamics never entail ethics.",
   "source_paths": {
-    "TransitionEscape": "integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape.lean",
-    "TransitionEscape.CoalitionBasinDynamics": "integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean",
-    "TransitionEscape.Core": "integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean",
-    "TransitionEscape.SynthesisAndFirewalls": "integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SynthesisAndFirewalls.lean"
+    "TransitionEscape": "transition-escape/TransitionEscape.lean",
+    "TransitionEscape.CoalitionBasinDynamics": "transition-escape/TransitionEscape/CoalitionBasinDynamics.lean",
+    "TransitionEscape.Core": "transition-escape/TransitionEscape/Core.lean",
+    "TransitionEscape.SynthesisAndFirewalls": "transition-escape/TransitionEscape/SynthesisAndFirewalls.lean"
   },
   "source_sha256": {
     "TransitionEscape": "850740fa2e9f14bdb1445e1e2c428309f4f32515f3167a2268a9a1015ff380af",
@@ -337,5 +338,5 @@
   "status": "passed",
   "theorem_count": 53,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261205T064236.710572Z"
+  "utc": "20261205T091005.903188Z"
 }
