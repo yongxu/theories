@@ -49,6 +49,18 @@ SUBMODULES = [
     "QuantumOperatorLayer.GlobalTables",
 ]
 
+ALLOWED_MATRIX_MATHLIB = frozenset({
+    "Mathlib.LinearAlgebra.Matrix.PosDef",
+    "Mathlib.Analysis.Matrix.PosDef",
+    "Mathlib.Analysis.Matrix.Spectrum",
+})
+
+ISOLATION_RULES = {
+    "forbidden_mathlib_prefixes": tuple(
+        p for p in mc.FORBIDDEN_UNBUILT_MATHLIB if p not in ALLOWED_MATRIX_MATHLIB
+    ),
+}
+
 
 def main(argv: list[str] | None = None) -> None:
     mc.run_package_check(
@@ -58,6 +70,7 @@ def main(argv: list[str] | None = None) -> None:
         scope=SCOPE,
         caller_file=Path(__file__),
         mathlib=True,
+        isolation_rules=ISOLATION_RULES,
         layer="L3-operator",
         package="BecomingQuantum",
         argv=argv,

@@ -351,9 +351,9 @@
     ```lean
     theorem catalytic_compression_diagonal {V : Type u} {M : OrderedScale V} {A : Type v} {B : Type w} {C : Type z} {dB : QuasiDist M B} {dC : QuasiDist M C} {obs : B → C} (hDPI : IsScaleDPI dB dC obs) {f : B → B} (ψ : A → A → B) {g : A → B} {r₁ r₂ : V} (hMovesC : ∀ b, ¬ M.le (dC.d (obs b) (obs (f b))) (M.add r₁ r₂)) (hClose : ∀ x, M.le (dB.d (g x) (Diagonal.gap f ψ x)) r₂) : ¬ approx dB ψ g r₁
     ```
-  - `ResourceSpectrum.AsymptoticSpectrum.strassen_fritz_strict_comparison` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean` L2516-L2519)
+  - `ResourceSpectrum.AsymptoticSpectrum.strassen_fritz_strict_comparison` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean` L2214-L2217)
     ```lean
-    theorem strassen_fritz_strict_comparison {α : Type u} (R : ResourceOrder α) (X Y : α) (hStrict : ∀ f ∈ spectralSet R, f X < f Y) : (∃ K : ℕ, 0 < K ∧ ∀ m : ℕ, 1 ≤ m → R.le (R.npow X m) (R.nsmul K (R.npow Y m))) ∧ AsymptoticLe R X Y
+    theorem strassen_fritz_strict_comparison {α : Type u} (R : CancellativeResourceOrder α) (X Y : α) (hStrict : ∀ f ∈ spectralSet R, f X < f Y) : (∃ K : ℕ, 0 < K ∧ ∀ m : ℕ, 1 ≤ m → R.le (R.npow X m) (R.nsmul K (R.npow Y m))) ∧ AsymptoticLe R X Y
     ```
   - `ResourceSpectrum.SharedObservationGeometry.coded_viable_where_steiner_breaches_floor` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/SharedObservationGeometry.lean` L1498-L1515)
     ```lean

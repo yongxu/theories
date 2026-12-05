@@ -81,15 +81,18 @@
   "unreceipted_workstreams": [],
   "lean_theorems": [
     {
-      "id": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder",
+      "id": "ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder",
       "module": "ResourceSpectrum.AsymptoticSpectrum",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean",
-      "line": 72,
+      "line": 87,
       "kind": "structure",
       "axiom_profile": [],
       "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
+        "AsymptoticSpectrum.CancellativeResourceOrder",
+        "CancellativeResourceOrder",
+        "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder",
         "AsymptoticSpectrum.ResourceOrder",
         "ResourceOrder"
       ],
@@ -100,7 +103,7 @@
       "id": "ResourceSpectrum.AsymptoticSpectrum.SpectralPoint",
       "module": "ResourceSpectrum.AsymptoticSpectrum",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean",
-      "line": 245,
+      "line": 291,
       "kind": "structure",
       "axiom_profile": [
         "Classical.choice",
@@ -120,7 +123,7 @@
       "id": "ResourceSpectrum.AsymptoticSpectrum.AsymptoticLe",
       "module": "ResourceSpectrum.AsymptoticSpectrum",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean",
-      "line": 293,
+      "line": 341,
       "kind": "def",
       "axiom_profile": [
         "Classical.choice",
@@ -140,7 +143,7 @@
       "id": "ResourceSpectrum.AsymptoticSpectrum.spectralSet",
       "module": "ResourceSpectrum.AsymptoticSpectrum",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean",
-      "line": 340,
+      "line": 388,
       "kind": "def",
       "axiom_profile": [
         "Classical.choice",
@@ -160,7 +163,7 @@
       "id": "ResourceSpectrum.AsymptoticSpectrum.asymptoticLe_implies_spectral_le",
       "module": "ResourceSpectrum.AsymptoticSpectrum",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean",
-      "line": 299,
+      "line": 347,
       "kind": "theorem",
       "axiom_profile": [
         "Classical.choice",
@@ -180,7 +183,7 @@
       "id": "ResourceSpectrum.AsymptoticSpectrum.isCompact_spectralSet",
       "module": "ResourceSpectrum.AsymptoticSpectrum",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean",
-      "line": 363,
+      "line": 411,
       "kind": "theorem",
       "axiom_profile": [
         "Classical.choice",
@@ -200,7 +203,7 @@
       "id": "ResourceSpectrum.AsymptoticSpectrum.spectrum_nonempty_iff",
       "module": "ResourceSpectrum.AsymptoticSpectrum",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean",
-      "line": 2263,
+      "line": 1935,
       "kind": "theorem",
       "axiom_profile": [
         "Classical.choice",
@@ -220,7 +223,7 @@
       "id": "ResourceSpectrum.AsymptoticSpectrum.collapsing_spectrum_empty",
       "module": "ResourceSpectrum.AsymptoticSpectrum",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean",
-      "line": 2301,
+      "line": 1978,
       "kind": "theorem",
       "axiom_profile": [
         "Classical.choice",
@@ -240,7 +243,7 @@
       "id": "ResourceSpectrum.AsymptoticSpectrum.strict_comparison_integer_multiple",
       "module": "ResourceSpectrum.AsymptoticSpectrum",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean",
-      "line": 2335,
+      "line": 2015,
       "kind": "theorem",
       "axiom_profile": [
         "Classical.choice",
@@ -257,10 +260,10 @@
       "workstream": "FS1"
     },
     {
-      "id": "ResourceSpectrum.AsymptoticSpectrum.strassen_fritz_strict_comparison",
+      "id": "ResourceSpectrum.AsymptoticSpectrum.krivine_kadison_strict_comparison",
       "module": "ResourceSpectrum.AsymptoticSpectrum",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean",
-      "line": 2516,
+      "line": 2201,
       "kind": "theorem",
       "axiom_profile": [
         "Classical.choice",
@@ -270,6 +273,9 @@
       "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
+        "AsymptoticSpectrum.krivine_kadison_strict_comparison",
+        "krivine_kadison_strict_comparison",
+        "ResourceSpectrum.AsymptoticSpectrum.strassen_fritz_strict_comparison",
         "AsymptoticSpectrum.strassen_fritz_strict_comparison",
         "strassen_fritz_strict_comparison"
       ],
@@ -280,7 +286,7 @@
       "id": "ResourceSpectrum.AsymptoticSpectrum.spectral_directSum_branch_bound",
       "module": "ResourceSpectrum.AsymptoticSpectrum",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean",
-      "line": 2597,
+      "line": 2291,
       "kind": "theorem",
       "axiom_profile": [
         "Classical.choice",
@@ -300,7 +306,7 @@
       "id": "ResourceSpectrum.AsymptoticSpectrum.spectralReduction_sublevel_certifies_kernel",
       "module": "ResourceSpectrum.AsymptoticSpectrum",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean",
-      "line": 2671,
+      "line": 2365,
       "kind": "theorem",
       "axiom_profile": [
         "Classical.choice",

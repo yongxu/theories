@@ -66,8 +66,8 @@
       "source_rel": "ResourceSpectrum/AsymptoticSpectrum.lean",
       "mutation": {
         "op": "replace",
-        "old": "theorem strict_comparison_integer_multiple {α : Type u} (R : ResourceOrder α) (X Y : α)\n    (hStrict : ∀ f ∈ spectralSet R, f X < f Y) :",
-        "new": "theorem strict_comparison_integer_multiple {α : Type u} (R : ResourceOrder α) (X Y : α)\n    (_hStrict : True) :"
+        "old": "theorem strict_comparison_integer_multiple {α : Type u} (R : CancellativeResourceOrder α)\n    (X Y : α)\n    (hStrict : ∀ f ∈ spectralSet R, f X < f Y) :",
+        "new": "theorem strict_comparison_integer_multiple {α : Type u} (R : CancellativeResourceOrder α)\n    (X Y : α)\n    (_hStrict : True) :"
       }
     },
     {
