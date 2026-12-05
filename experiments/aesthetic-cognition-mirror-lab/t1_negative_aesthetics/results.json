@@ -1,0 +1,140 @@
+{
+  "n_per_arm": 80,
+  "row": "HA2",
+  "seeds": [
+    75101,
+    75102,
+    75103,
+    75104,
+    75105,
+    75106,
+    75107,
+    75108,
+    75109,
+    75110,
+    75111,
+    75112,
+    75113,
+    75114,
+    75115,
+    75116,
+    75117,
+    75118,
+    75119,
+    75120,
+    75121,
+    75122,
+    75123,
+    75124,
+    75125,
+    75126,
+    75127,
+    75128,
+    75129,
+    75130,
+    75131,
+    75132,
+    75133,
+    75134,
+    75135,
+    75136,
+    75137,
+    75138,
+    75139,
+    75140,
+    75141,
+    75142,
+    75143,
+    75144,
+    75145,
+    75146,
+    75147,
+    75148,
+    75149,
+    75150,
+    75151,
+    75152,
+    75153,
+    75154,
+    75155,
+    75156,
+    75157,
+    75158,
+    75159,
+    75160,
+    75161,
+    75162,
+    75163,
+    75164,
+    75165,
+    75166,
+    75167,
+    75168,
+    75169,
+    75170,
+    75171,
+    75172,
+    75173,
+    75174,
+    75175,
+    75176,
+    75177,
+    75178,
+    75179,
+    75180
+  ],
+  "spec_version": "1.0.0",
+  "summary": {
+    "H1": {
+      "bounded_breach_rate": 0.0,
+      "bounded_he_rate": 1.0,
+      "excess_luan_rate": 1.0,
+      "zero_he_rate": 0.0,
+      "zero_tong_rate": 1.0
+    },
+    "H2": {
+      "funded_cross_rate": 0.85,
+      "funded_floor_kept_rate": 1.0,
+      "monotone_cross_rate": 0.0,
+      "unfunded_cross_rate": 0.0
+    },
+    "H3": {
+      "over_headroom_persistent_rate": 1.0,
+      "sub_headroom_intact_rate": 1.0
+    },
+    "H4": {
+      "chaotic_survival_rate": 0.0,
+      "dead_mean_cocreation": 0.0,
+      "dead_survival_rate": 0.0,
+      "wabi_mean_cocreation": 0.9090000000000001,
+      "wabi_survival_rate": 1.0
+    },
+    "WALL-T1": {
+      "high_variance_breach_rate": 0.5875,
+      "low_variance_breach_rate": 0.0
+    }
+  },
+  "track": "T1",
+  "verdicts": {
+    "H1": {
+      "fisher_p_bounded_vs_zero_he": 1.0864236331466755e-47,
+      "verdict": "PASS"
+    },
+    "H2": {
+      "fisher_p_funded_vs_monotone": 3.9418448577233055e-33,
+      "verdict": "PASS"
+    },
+    "H3": {
+      "fisher_p_trauma_vs_sub_headroom_loss": 1.0864236331466755e-47,
+      "verdict": "PASS"
+    },
+    "H4": {
+      "fisher_p_wabi_vs_dead": 1.0864236331466755e-47,
+      "verdict": "PASS"
+    },
+    "WALL-T1": {
+      "fisher_p_high_vs_low_variance": 3.9005233731174365e-19,
+      "verdict": "WALL CONFIRMED"
+    }
+  }
+}

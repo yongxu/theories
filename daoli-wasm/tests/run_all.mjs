@@ -38,6 +38,7 @@ const ALL_CRATES = [
   "daoli-stage0-wasm",
   "daoli-elab",
   "daoli-elab-wasm",
+  "daoli-goal",
   "daoli-smt",
   "daoli-smt-wasm",
   "daoli-cgg",
@@ -80,6 +81,7 @@ const STAGE_CATALOG = [
   { id: "21", tags: ["cgg"], sealOnly: false },
   { id: "21b", tags: ["cgg"], sealOnly: false },
   { id: "22", tags: ["stage0", "elab", "smt", "web"], sealOnly: false },
+  { id: "23", tags: ["kernel", "lean"], sealOnly: true },
 ];
 const ALL_STAGE_IDS = STAGE_CATALOG.map((s) => s.id);
 const STAGE_MAP = new Map(STAGE_CATALOG.map((s) => [s.id, s]));
@@ -88,7 +90,8 @@ const TAG_CRATES = {
   kernel: ["daoli-kernel", "daoli-kernel-wasm"],
   core: ["daoli-core", "daoli-core-wasm"],
   stage0: ["daoli-stage0", "daoli-stage0-wasm"],
-  elab: ["daoli-elab", "daoli-elab-wasm"],
+  elab: ["daoli-goal", "daoli-elab", "daoli-elab-wasm"],
+  goal: ["daoli-goal", "daoli-elab", "daoli-elab-wasm"],
   smt: ["daoli-smt", "daoli-smt-wasm"],
   cgg: ["daoli-cgg", "daoli-cgg-wasm"],
 };
@@ -239,11 +242,12 @@ function computePlan(opts) {
       ) {
         addBuild(TAG_CRATES.stage0, TAG_WASMS.stage0, ["8", "9", "10", "11"]);
       } else if (
+        f.startsWith("daoli-wasm/crates/daoli-goal/") ||
         f.startsWith("daoli-wasm/crates/daoli-elab/") ||
         f.startsWith("daoli-wasm/crates/daoli-elab-wasm/") ||
         f === "daoli-wasm/tests/test_elab_wasm.mjs"
       ) {
-        addBuild(TAG_CRATES.elab, TAG_WASMS.elab, ["12", "13"]);
+        addBuild(["daoli-goal", ...TAG_CRATES.elab], TAG_WASMS.elab, ["12", "13"]);
       } else if (
         f.startsWith("daoli-wasm/crates/daoli-smt/") ||
         f.startsWith("daoli-wasm/crates/daoli-smt-wasm/") ||
@@ -283,6 +287,12 @@ function computePlan(opts) {
         selectedStages.add("15");
       } else if (f === "daoli-wasm/scripts/verify_op_sim.py") {
         selectedStages.add("16");
+      } else if (
+        f === "daoli-wasm/proofs/KernelSoundness.lean" ||
+        f === "daoli-wasm/scripts/verify_kernel_soundness.py" ||
+        f === "daoli-wasm/tests/test_kernel_soundness_cross.mjs"
+      ) {
+        selectedStages.add("23");
       } else if (f.startsWith("daoli-wasm/")) {
         // Safe conservative fallback for unmapped files inside daoli-wasm/.
         addAll();
@@ -502,7 +512,7 @@ if (activeStages.has("1")) {
     ? []
     : plan.cargo_test_crates.flatMap((c) => ["-p", c]);
   const crateDesc = fullCrateSet
-    ? "12 crates, 0 external deps"
+    ? "13 crates, 0 external deps"
     : `${plan.cargo_test_crates.length} crate(s): ${plan.cargo_test_crates.join(", ")}`;
   if (hasSiblingPrc1) {
     run(`1. Rust workspace tests (${crateDesc})`, "cargo", [
@@ -757,6 +767,17 @@ if (activeStages.has("21b")) {
 if (activeStages.has("22")) {
   run("22. Node 23 PRC6 Offline Browser IDE v1 & Stage 2 100% parity gate", nodeBin, [
     "daoli-wasm/tests/test_web_ide_v1.mjs",
+  ]);
+}
+
+if (activeStages.has("23")) {
+  run("23. KernelSoundness 0-axiom Lean + 3-referee cross-verification", "python3", [
+    "-B",
+    "-O",
+    "daoli-wasm/scripts/verify_kernel_soundness.py",
+  ]);
+  run("23b. 3-referee differential suite (WASM x referee-py x Lean)", nodeBin, [
+    "daoli-wasm/tests/test_kernel_soundness_cross.mjs",
   ]);
 }
 

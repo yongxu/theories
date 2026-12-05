@@ -7,7 +7,7 @@
 ---
 
 <!-- BEGIN GENERATED PAPER CATALOG -->
-## 一、论文总目录（Papers 1–20）
+## 一、论文总目录（Papers 1–21）
 
 | 编号 | 论文题目 | 语言 | 核心议题 | 队列 / 状态 | 本地目录或分支位置 | 自动化核查入口 |
 |---|---|---|---|---|---|---|
@@ -31,8 +31,9 @@
 | **Paper 18** | *Beyond Copenhagen Ontic Foundations: Machine-Checked Proofs of PBR ψ-Onticity, Peres–Mermin Contextuality, Busch Born-Rule Uniqueness, and Falsifiable Collapse Bounds* | EN | 超越哥本哈根的本体基础（`QuantumOnticFoundations` `145` 条定理、`21/21` 篡改对照）：任意角 PBR `ψ`-本体排除、Peres–Mermin 语境性与零公理 `LinearGluing` 桥、Busch POVM Born 律唯一性与可证伪退相干坍缩界 | `CFP6` · **`on_main`** | [beyond-copenhagen-ontic-foundations/paper-en.md](beyond-copenhagen-ontic-foundations/paper-en.md) | `papers/beyond-copenhagen-ontic-foundations/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 19** | *Boundary-Complete Lightweight Alignment Runtimes: 0-Axiom Formal Proofs, Sub-10 µs WASM Implementation, Non-Training Benchmarks, and Deferred Model-Training Predictions (PP7 v2)* | EN+ZH | 边界完备的轻量级对齐运行时（`LightweightRuntimeTheory` `56` 条零公理定理、`daoli-lrt` 无浮点 Rust/WASM `75 KB` 引擎、`320` 条 AgentDojo 基准与 `DEFERRED_PREDICTION_ONLY` 延后训练预测边界） | `PP7` · **`on_main`** | [lightweight-runtime-net-gain-prediction/paper-en.md](lightweight-runtime-net-gain-prediction/paper-en.md) | `papers/lightweight-runtime-net-gain-prediction/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 20** | *和谐、美与六字边界：跨尺度相容性、粘合障碍及人机对齐的不可压缩结构* | ZH+EN | `HarmonyAesthetics`（`Gap 1`–`Gap 10`：`5` 零公理 L1 模块 + `2` Mathlib L2 模块）、音差粘合障碍、`乱/和/同`、留白`空/止`、对角演化、崇高、节律同步、`真·谐·和·好·美·善` 六字边界矩阵与 `v1.0.0` 压力实验室（`HA1`） | `HA1` · **`on_main`** | [harmony-aesthetics-and-six-word-boundaries/paper-zh.md](harmony-aesthetics-and-six-word-boundaries/paper-zh.md) | `papers/harmony-aesthetics-and-six-word-boundaries/verify_citations.py` + `papers/verify_collection.py --gate` |
+| **Paper 21** | *美之镜像、受挫粘合与认知学习的统一边界* | ZH+EN | 美之镜像（`腻/不协和/创伤/侘寂`）、品味共同体与媚俗泡沫（`T2`）、任意长度受挫粘合环与帕累托插值死区（`T3`）、粗观测与古德哈特滞后下的动态六字门控机制（`T4`）、审美—认知—学习同源定理与微型多层感知机验证（`T5`，`HA2`） | `HA2` · **`on_main`** | [aesthetic-mirror-frustration-and-cognitive-learning/paper-zh.md](aesthetic-mirror-frustration-and-cognitive-learning/paper-zh.md) | `papers/aesthetic-mirror-frustration-and-cognitive-learning/verify_citations.py` + `papers/verify_collection.py --gate` |
 
-*(注：Papers 1–20 现已全部登记于总目（由 `papers/*/paper.json` + `papers/render_catalog.py` 自动生成）；`papers/verify_collection.py --gate` 会自动校验全部 20 篇论文与绑定收据。)*
+*(注：Papers 1–21 现已全部登记于总目（由 `papers/*/paper.json` + `papers/render_catalog.py` 自动生成）；`papers/verify_collection.py --gate` 会自动校验全部 21 篇论文与绑定收据。)*
 <!-- END GENERATED PAPER CATALOG -->
 ---
 

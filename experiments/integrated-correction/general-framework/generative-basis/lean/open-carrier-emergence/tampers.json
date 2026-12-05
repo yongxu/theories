@@ -1,0 +1,178 @@
+{
+  "target": "OpenCarrierEmergence",
+  "cases": [
+    {
+      "name": "olean_freshness",
+      "kind": "olean_freshness",
+      "modules": [
+        "OpenCarrierEmergence.CarrierDynamics",
+        "OpenCarrierEmergence.MultiAgentHistory",
+        "OpenCarrierEmergence.RenewalRichness",
+        "OpenCarrierEmergence.Firewall",
+        "OpenCarrierEmergence.Witnesses",
+        "OpenCarrierEmergence"
+      ]
+    },
+    {
+      "name": "isolation_rejects_mathlib_in_carrier_dynamics",
+      "kind": "source_mutation",
+      "module": "OpenCarrierEmergence.CarrierDynamics",
+      "source_rel": "OpenCarrierEmergence/CarrierDynamics.lean",
+      "check": "isolation",
+      "mutation": {
+        "op": "prepend",
+        "text": "import Mathlib.Data.Real.Basic\n"
+      },
+      "expect_error": "Zero-axiom"
+    },
+    {
+      "name": "isolation_rejects_std_in_multi_agent_history",
+      "kind": "source_mutation",
+      "module": "OpenCarrierEmergence.MultiAgentHistory",
+      "source_rel": "OpenCarrierEmergence/MultiAgentHistory.lean",
+      "check": "isolation",
+      "mutation": {
+        "op": "prepend",
+        "text": "import Std.Data.HashMap\n"
+      },
+      "expect_error": "Zero-axiom"
+    },
+    {
+      "name": "isolation_rejects_operational_space_in_renewal_richness",
+      "kind": "source_mutation",
+      "module": "OpenCarrierEmergence.RenewalRichness",
+      "source_rel": "OpenCarrierEmergence/RenewalRichness.lean",
+      "check": "isolation",
+      "mutation": {
+        "op": "prepend",
+        "text": "import OperationalSpace.Base\n"
+      },
+      "expect_error": "Zero-axiom"
+    },
+    {
+      "name": "scan_rejects_sorry_injection",
+      "kind": "source_mutation",
+      "module": "OpenCarrierEmergence.CarrierDynamics",
+      "source_rel": "OpenCarrierEmergence/CarrierDynamics.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem bad_sorry_tamper : True := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "scan_rejects_axiom_injection",
+      "kind": "source_mutation",
+      "module": "OpenCarrierEmergence.Firewall",
+      "source_rel": "OpenCarrierEmergence/Firewall.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\naxiom bad_axiom_tamper : False\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "scan_rejects_non_empty_root_barrel",
+      "kind": "source_mutation",
+      "module": "OpenCarrierEmergence",
+      "check": "scan",
+      "mutation": {
+        "op": "inline_source",
+        "source": "import OpenCarrierEmergence.CarrierDynamics\ndef extra : Nat := 0\n"
+      },
+      "expect_error": "Root umbrella must hold imports only"
+    },
+    {
+      "name": "scan_rejects_private_declaration",
+      "kind": "source_mutation",
+      "module": "OpenCarrierEmergence.RenewalRichness",
+      "source_rel": "OpenCarrierEmergence/RenewalRichness.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\nprivate theorem hidden_priv_tamper : True := trivial\n"
+      },
+      "expect_error": "Private declarations disallowed"
+    },
+    {
+      "name": "scan_rejects_market_word_declaration",
+      "kind": "source_mutation",
+      "module": "OpenCarrierEmergence.Witnesses",
+      "source_rel": "OpenCarrierEmergence/Witnesses.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem badBudgetTamper : True := trivial\n"
+      },
+      "expect_error": "Disallowed market words"
+    },
+    {
+      "name": "env_audit_rejects_propext_in_zero_axiom_module",
+      "kind": "source_mutation",
+      "module": "OpenCarrierEmergence.CarrierDynamics",
+      "check": "env_audit",
+      "registry": [
+        {
+          "kind": "theorem",
+          "name": "OpenCarrierEmergence.CarrierDynamics.ok"
+        }
+      ],
+      "mutation": {
+        "op": "inline_source",
+        "source": "ENV_CONST\tOpenCarrierEmergence.CarrierDynamics.ok\t[propext]\tfalse\ttrue\tfalse\tfalse\tfalse\nENV_AUDIT_DONE COUNT=1\n"
+      },
+      "expect_error": "Disallowed axiom"
+    },
+    {
+      "name": "positive_exports_all_flagships_and_walls",
+      "kind": "lean_positive",
+      "body": "import OpenCarrierEmergence\n#check @OpenCarrierEmergence.openWidens_conservative_splitMerge_and_D6\n#check @OpenCarrierEmergence.nonMarkov_open_scope_emergence_and_obstructions\n#check @OpenCarrierEmergence.structuralRenewal_coherence_invariance_and_mixed_separation\n#check @OpenCarrierEmergence.open_carrier_emergence_non_entailment\n#check @OpenCarrierEmergence.master_open_carrier_witness\n#check @OpenCarrierEmergence.wall1_fixed_carrier_projection_blindness\n#check @OpenCarrierEmergence.wall2_delayed_return_d2_trap\n#check @OpenCarrierEmergence.wall3_split_dilution_vs_joint_pooling\n#check @OpenCarrierEmergence.wall4_one_way_newborn_dependent_vs_returning\n"
+    },
+    {
+      "name": "neg_merge_cannot_preserve_openWidens_without_inj",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import OpenCarrierEmergence\ntheorem ctrl_merge_ok : OpenCarrierEmergence.OpenWidens OpenCarrierEmergence.unitCarrierWeb OpenCarrierEmergence.boolCarrierWeb (fun _ _ => false) := OpenCarrierEmergence.merge_collapses_earlier_openWidens.1\n",
+      "body": "import OpenCarrierEmergence\ntheorem bad_merge_widens : OpenCarrierEmergence.OpenWidens OpenCarrierEmergence.unitCarrierWeb OpenCarrierEmergence.unitCarrierWeb (fun _ _ => ()) := OpenCarrierEmergence.merge_collapses_earlier_openWidens.1\n"
+    },
+    {
+      "name": "neg_delay2_window2_policy_cannot_separate",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import OpenCarrierEmergence\ntheorem ctrl_delay3 : OpenCarrierEmergence.delay3Policy.choose OpenCarrierEmergence.delay2Branch0 = false ∧ OpenCarrierEmergence.delay3Policy.choose OpenCarrierEmergence.delay2Branch1 = true := OpenCarrierEmergence.delay3Policy_succeeds\n",
+      "body": "import OpenCarrierEmergence\ntheorem bad_delay2 (π : OpenCarrierEmergence.HistoryPolicy Nat Bool 2) : π.choose OpenCarrierEmergence.delay2Branch0 = false ∧ π.choose OpenCarrierEmergence.delay2Branch1 = true := OpenCarrierEmergence.delay3Policy_succeeds\n"
+    },
+    {
+      "name": "neg_churn_fails_openFloorSafe",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import OpenCarrierEmergence\ntheorem ctrl_healthy_safe : OpenCarrierEmergence.healthyTurnoverWeb.OpenFloorSafe 0 := by show 1 + 2 ≤ 5; decide\n",
+      "body": "import OpenCarrierEmergence\ntheorem bad_churn_safe : OpenCarrierEmergence.drainingChurnWeb.OpenFloorSafe 0 := by show 4 + 2 ≤ 3; decide\n"
+    },
+    {
+      "name": "neg_oneWayDep_cannot_activate_under_same_rules",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import OpenCarrierEmergence\ntheorem ctrl_ret_active : OpenCarrierEmergence.witnessRunCode.liveScopeAt 3 .retNewborn = true := rfl\n",
+      "body": "import OpenCarrierEmergence\ntheorem bad_oneWay_active : OpenCarrierEmergence.witnessRunCode.liveScopeAt 3 .oneWayDep = true := rfl\n"
+    },
+    {
+      "name": "neg_drop_paramIndep_in_firewall",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "OpenCarrierEmergence/Firewall.lean",
+      "control_mutation": {
+        "op": "insert_before",
+        "marker": "end OpenCarrierEmergence",
+        "text": "\ntheorem firewall_paramIndep_probe {Pos : Type} {Form Cond : Nat → Type}\n    (OpenDynamicsLaw : OpenRunCode Form Cond → OpenStanding Pos Form → Prop)\n    (hInd : ParamIndep OpenDynamicsLaw)\n    {d : OpenRunCode Form Cond} {v : OpenStanding Pos Form}\n    (hOpenHolds : OpenDynamicsLaw d v)\n    (p₀ : Pos) {t₀ : Nat} {g₀ : Form t₀} (hg₀ : d.web.Active t₀ g₀) :\n    ¬ (∀ d' v', OpenDynamicsLaw d' v' → OpenUnrestricted d' v') :=\n  hInd.cannot_entail_dep (Target := OpenUnrestricted) hOpenHolds\n    (v₀ := fun _ _ _ => False) (fun hU => hU p₀ t₀ g₀ hg₀)\n"
+      },
+      "mutation": {
+        "op": "insert_before",
+        "marker": "end OpenCarrierEmergence",
+        "text": "\ntheorem firewall_paramIndep_probe {Pos : Type} {Form Cond : Nat → Type}\n    (OpenDynamicsLaw : OpenRunCode Form Cond → OpenStanding Pos Form → Prop)\n    (hInd : True)\n    {d : OpenRunCode Form Cond} {v : OpenStanding Pos Form}\n    (hOpenHolds : OpenDynamicsLaw d v)\n    (p₀ : Pos) {t₀ : Nat} {g₀ : Form t₀} (hg₀ : d.web.Active t₀ g₀) :\n    ¬ (∀ d' v', OpenDynamicsLaw d' v' → OpenUnrestricted d' v') :=\n  hInd.cannot_entail_dep (Target := OpenUnrestricted) hOpenHolds\n    (v₀ := fun _ _ _ => False) (fun hU => hU p₀ t₀ g₀ hg₀)\n"
+      }
+    }
+  ]
+}

@@ -144,6 +144,102 @@ theorem bad_fw2 : ∀ d' (v' : Bool), L1UnifiedAxesLaw d' → (v' = true) := by
             res_bad = checker.run_lean_cmd([str(bad_fw2)], extra_lean_path=tmp_dir)
             self.assertNotEqual(res_bad.returncode, 0)
 
+    def test_11_live_lean_rejects_linear_stride_monotonicity(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            tmp_dir = Path(td)
+            pkg_dir = tmp_dir / "ScaleRenormalization"
+            pkg_dir.mkdir(parents=True, exist_ok=True)
+            for mod_name, rel in [
+                ("ScaleRenormalization.RenormalizationCore", "RenormalizationCore.lean"),
+                ("ScaleRenormalization.StrideDivisibilityBoundary", "StrideDivisibilityBoundary.lean"),
+            ]:
+                res = checker.run_lean_cmd(
+                    ["-o", str(pkg_dir / rel.replace(".lean", ".olean")), str(HERE / "ScaleRenormalization" / rel)],
+                    extra_lean_path=tmp_dir,
+                )
+                self.assertEqual(res.returncode, 0, f"{mod_name}: {res.stderr}")
+            bad_stride = tmp_dir / "BadLinearStride.lean"
+            bad_stride.write_text(
+                """import ScaleRenormalization.StrideDivisibilityBoundary
+open ScaleRenormalization.StrideDivisibilityBoundary ScaleRenormalization.RenormalizationCore Becoming.Kernel.Modal
+theorem bad_stride3_macro_cert :
+    ∃ C : Bool → Prop, ∀ s, C (ParityStrideWitness.parityProj s) ↔
+      Gfp (guardBoxOp (stepPow ParityStrideWitness.parityUnfolding.step 3)
+        ParityStrideWitness.parityGuard) s := by
+  exact ⟨fun b => b = true, fun s => by simp [ParityStrideWitness.parityProj]⟩
+""",
+                encoding="utf-8",
+            )
+            res_bad = checker.run_lean_cmd([str(bad_stride)], extra_lean_path=tmp_dir)
+            self.assertNotEqual(res_bad.returncode, 0)
+
+    def test_12_live_lean_rejects_unaligned_bilateral_global_ceiling(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            tmp_dir = Path(td)
+            pkg_dir = tmp_dir / "ScaleRenormalization"
+            pkg_dir.mkdir(parents=True, exist_ok=True)
+            res = checker.run_lean_cmd(
+                ["-o", str(pkg_dir / "BilateralTower.olean"), str(HERE / "ScaleRenormalization" / "BilateralTower.lean")],
+                extra_lean_path=tmp_dir,
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+            bad_ceil = tmp_dir / "BadBilateralCeiling.lean"
+            bad_ceil.write_text(
+                """import ScaleRenormalization.BilateralTower
+open ScaleRenormalization.BilateralTower Becoming.Tower
+theorem bad_global_ceiling :
+    ∃ B : Nat, ∀ m : Int,
+      count (steps 0 (B + 1)) (fall fun t => (shiftBilateralTower.web m).stock [()] t) ≤ B := by
+  exact ⟨0, fun _ => Nat.le_refl 0⟩
+""",
+                encoding="utf-8",
+            )
+            res_bad = checker.run_lean_cmd([str(bad_ceil)], extra_lean_path=tmp_dir)
+            self.assertNotEqual(res_bad.returncode, 0)
+
+    def test_13_live_lean_rejects_sub_ballistic_smoothness(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            tmp_dir = Path(td)
+            pkg_dir = tmp_dir / "ScaleRenormalization"
+            pkg_dir.mkdir(parents=True, exist_ok=True)
+            for mod_name, rel in [
+                ("ScaleRenormalization.RenormalizationCore", "RenormalizationCore.lean"),
+                ("ScaleRenormalization.AxisRotationAndDuality", "AxisRotationAndDuality.lean"),
+                ("ScaleRenormalization.PhaseTransitionAndRG", "PhaseTransitionAndRG.lean"),
+                ("ScaleRenormalization.BilateralTower", "BilateralTower.lean"),
+                ("ScaleRenormalization.ContinuousTimeScaling", "ContinuousTimeScaling.lean"),
+            ]:
+                res = checker.run_lean_cmd(
+                    ["-o", str(pkg_dir / rel.replace(".lean", ".olean")), str(HERE / "ScaleRenormalization" / rel)],
+                    extra_lean_path=tmp_dir,
+                )
+                self.assertEqual(res.returncode, 0, f"{mod_name}: {res.stderr}")
+            bad_smooth = tmp_dir / "BadSmoothness.lean"
+            bad_smooth.write_text(
+                """import ScaleRenormalization.ContinuousTimeScaling
+open Filter Topology ScaleRenormalization.ContinuousTimeScaling
+theorem bad_brownian_smooth :
+    ∃ L : ℝ, Tendsto (fun h : ℝ => h ^ (2 * (1 / 2 : ℝ)) / h ^ 2)
+      (nhdsWithin 0 (Set.Ioi 0)) (𝓝 L) := by
+  exact ⟨0, tendsto_const_nhds⟩
+""",
+                encoding="utf-8",
+            )
+            res_bad = checker.run_lean_cmd([str(bad_smooth)], extra_lean_path=tmp_dir)
+            self.assertNotEqual(res_bad.returncode, 0)
+
+    def test_14_rejects_mathlib_in_new_l1_modules(self) -> None:
+        for rel in ["StrideDivisibilityBoundary.lean", "BilateralTower.lean"]:
+            with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+                tmp_src = Path(td) / rel
+                tmp_src.write_text(
+                    "import Mathlib.Data.Real.Basic\n"
+                    + (HERE / "ScaleRenormalization" / rel).read_text(encoding="utf-8"),
+                    encoding="utf-8",
+                )
+                with self.assertRaises(RuntimeError):
+                    checker.scan_source(tmp_src, checker.L1_FORBIDDEN_IMPORTS)
+
 
 if __name__ == "__main__":
     unittest.main()

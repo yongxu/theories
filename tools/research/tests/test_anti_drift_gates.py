@@ -397,7 +397,6 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "LightweightRuntimeTheory",  # Pre-SK1 frozen PP7 v2 standalone receipt folded by HC-TRAIN-21 (SHA-pinned)
     "MovingFeatureCone",
     "ProbabilisticLearning.UpdatesKeepFree",
-    "ScaleRenormalization",  # Sealed RG1 receipt (8fccf40ecc...) landed by HC-TRAIN-31 without rebuild while W3F1 holds solo -j1 slot
     "ScopeOrderFormation",  # Pre-SK1 Wave-B sealed FPC7 receipt landed by HC-TRAIN-23
     "SocietalAllostasis",
     "StructuralBasis",  # Pre-SK1 sealed NDB1 receipt landed by HC-TRAIN-26 (SHA-pinned)

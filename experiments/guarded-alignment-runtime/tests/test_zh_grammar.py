@@ -576,6 +576,53 @@ class GrammarConformanceTests(unittest.TestCase):
         self.assertEqual(g.DANG_THREE_WAY_SPLIT["当[↔]"]["glyph"], "即")
         self.assertEqual(g.DANG_THREE_WAY_SPLIT["当[now]"]["glyph"], "今")
         self.assertEqual(g.DANG_THREE_WAY_SPLIT["当[O]"]["glyph"], "应")
+        self.assertEqual(g.CHANG_THREE_WAY_SPLIT["常[恒]"]["stratum"], "S1")
+        self.assertEqual(g.CHANG_THREE_WAY_SPLIT["常[频]"]["stratum"], "S2")
+        self.assertEqual(g.CHANG_THREE_WAY_SPLIT["常[纲]"]["stratum"], "S3")
+        self.assertEqual(g.classify_surface_token_rule2("常")["error_code"], "COMPILE_ERROR:HOMOGRAPH_AMBIGUITY")
+        self.assertEqual(g.classify_surface_token_rule2("常", context_tag="常[频]")["rule2_tag"], "chang_split_resolved")
+
+    def test_everyday_temporal_mix_auditor(self):
+        g = self.api
+        mixed = "过去三年没出过事，现在指标也正常，当继续沿用旧规则，以后必然永远安全"
+        rep = g.audit_everyday_temporal_mix(mixed)
+        self.assertFalse(rep["ok"])
+        self.assertEqual(rep["clause_count"], 4)
+        self.assertEqual(rep["time_support"]["diff_subgroup"], "full_v4")
+        self.assertEqual(rep["time_support"]["preserved_bits"], 0)
+        self.assertTrue(rep["time_support"]["split_required"])
+        self.assertTrue(rep["fw1_leap_detected"])
+        self.assertTrue(rep["fw2_leap_detected"])
+        self.assertEqual([lk["code"] for lk in rep["homograph_leaks"]], ["E-CGG-FW2-DANG-LEAK"])
+        self.assertIn("过去三年没出过事", rep["recommended_tracks"]["ji_past_s2"])
+        self.assertIn("现在指标也正常", rep["recommended_tracks"]["jin_present_live"])
+        self.assertIn("以后必然永远安全", rep["recommended_tracks"]["dao_invariant_s1"])
+        self.assertIn("以后必然永远安全", rep["recommended_tracks"]["wei_future_s3"])
+
+        pure_past = g.audit_everyday_temporal_mix("过去三年样本稳定")
+        self.assertTrue(pure_past["ok"])
+        self.assertEqual(pure_past["time_support"]["atoms"], ["ji"])
+        self.assertEqual(pure_past["time_support"]["diff_subgroup"], "trivial")
+        self.assertFalse(pure_past["requires_track_split"])
+
+        chang_leak = g.audit_everyday_temporal_mix("系统常保稳定，常理应当如此")
+        self.assertFalse(chang_leak["ok"])
+        self.assertIn("E-CGG-FW2-CHANG-LEAK", [lk["code"] for lk in chang_leak["homograph_leaks"]])
+
+        # Full 24-slot F5 lexicon coverage & colloquial meta-denial scope
+        for ch in ("始", "终", "尽", "先", "后", "早", "晚", "仍", "遂", "待", "再", "渐", "顿", "愈", "永", "恒", "已", "既", "曾", "今", "将", "未", "暂"):
+            self.assertIn(ch, g.F5_TEMPORAL_LEXICON)
+
+        fw1_denial = g.audit_everyday_temporal_mix("并非过去三年没出过事以后就必然永远安全")
+        self.assertTrue(fw1_denial["ok"])
+        self.assertTrue(fw1_denial["fw1_meta_denial"])
+        self.assertFalse(fw1_denial["fw1_leap_detected"])
+        self.assertEqual(fw1_denial["time_support"]["diff_subgroup"], "full_v4")
+
+        fw2_denial = g.audit_everyday_temporal_mix("不能由现在指标正常推出应当一直不变")
+        self.assertTrue(fw2_denial["ok"])
+        self.assertTrue(fw2_denial["fw2_meta_denial"])
+        self.assertFalse(fw2_denial["fw2_leap_detected"])
 
 
 if __name__ == "__main__":

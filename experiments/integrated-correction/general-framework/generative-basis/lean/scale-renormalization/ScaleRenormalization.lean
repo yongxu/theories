@@ -5,26 +5,42 @@ import ScaleRenormalization.AxisRotationAndDuality
 import ScaleRenormalization.AxisIndependence
 import ScaleRenormalization.PhaseTransitionAndRG
 import ScaleRenormalization.WaveParticleDecoherenceRG
+import ScaleRenormalization.StrideDivisibilityBoundary
+import ScaleRenormalization.BilateralTower
+import ScaleRenormalization.ContinuousTimeScaling
 
 /-!
 # ScaleRenormalization — Root Unified Synthesis (`ScaleRenormalization`)
 
-Unified machine-checked theory of structural axes and cross-scale renormalization (Row `RG1`),
-joining zero-axiom `L1` core (`RenormalizationCore`, `AxisRotationAndDuality`, `AxisIndependence`),
-`L2` continuous phase transitions & Willems/Donsker–Varadhan bridges (`PhaseTransitionAndRG`), and
-`L3` quantum wave–particle complementarity & decoherence RG (`WaveParticleDecoherenceRG`) with zero
-`UniversalKernel` imports:
+Unified machine-checked theory of structural axes, cross-scale renormalization, and complete
+time-scale self-similarity boundaries (Rows `RG1` + `RG2`), joining zero-axiom `L1` core
+(`RenormalizationCore`, `AxisRotationAndDuality`, `AxisIndependence`,
+`StrideDivisibilityBoundary`, `BilateralTower`), `L2` continuous phase transitions & scaling limits
+(`PhaseTransitionAndRG`, `ContinuousTimeScaling`), and `L3` quantum wave–particle complementarity &
+decoherence RG (`WaveParticleDecoherenceRG`) with zero `UniversalKernel` imports:
 
 1. **`unified_scale_renormalization_master_theorem`**: proves the complete **Three-Way Cross-Scale
    Trichotomy** (Exact Self-Similarity vs. Relevant-Perturbation Phase Breaking & Fiber
    Irreducibility vs. Qualitative Axis Rotation & Quantum→Classical Decoherence Collapse), together
    with Padoa independence of the axes and the internal observer diagonal/pigeonhole wall.
-2. **`unified_rg_firewall1_finite_prefix_cannot_certify_eternal_self_similarity`** (Firewall 1):
-   no sound finite-prefix monitor certifies eternal cross-scale self-similarity from finite logs.
-3. **`unified_rg_firewall2_not_entails_unrestricted` & `unified_rg_firewall2_cannot_entail_target`**
-   (Firewall 2): via `OperationalSpace.metaethical_firewall_universal` and `ParamIndep`, the
-   unified renormalization and axis-rotation laws never entail `Becoming.Unrestricted` (`生生`) or
+2. **`complete_time_scale_self_similarity_boundary_theorem`**: closes the three time-scale
+   self-similarity boundaries: divisibility `(ℕ₊, ∣)` vs. linear-order parity countermodel
+   (`StrideDivisibilityBoundary`), bilateral `ℤ`-indexed scale towers with vs. without
+   `OriginAligned` IR ceilings (`BilateralTower`), and continuous-time semigroups, Cauchy/Lamperti
+   power-law uniqueness `λ ^ H`, Grönwall-to-RG sign isomorphism, fractional Brownian covariance
+   `H = 1/2` / sub-ballistic smoothness-breaking wall (`ContinuousTimeScaling`).
+3. **`unified_rg_firewall1_finite_prefix_cannot_certify_eternal_self_similarity` &
+   `continuous_finite_horizon_cutoff_wall`** (Model–World Boundary `验 ⊭`): no sound finite-prefix
+   monitor or continuous finite-horizon power-law match certifies eternal self-similarity.
+4. **`unified_rg_firewall2_not_entails_unrestricted`, `unified_rg_firewall2_cannot_entail_target`,
+   & `complete_time_scale_boundary_non_entails`** (Is–Ought Boundary `独 ⊭`): via `ParamIndep`,
+   renormalization and time-scale invariance laws never entail `Becoming.Unrestricted` (`生生`) or
    any target possessing a counter-parameter.
+
+Scope & Limitations (`Rule 2`): theorems prove exact discrete structural, bilateral tower, continuous
+semigroup, power-law, and second-moment covariance conditions; empirical identification on real
+neural, physical, or stochastic systems (and continuous pathwise stochastic calculus / Type II–III
+algebras) remains outside the proved formal scope.
 -/
 
 namespace ScaleRenormalization
@@ -43,6 +59,9 @@ open ScaleRenormalization.AxisRotationAndDuality
 open ScaleRenormalization.AxisIndependence
 open ScaleRenormalization.PhaseTransitionAndRG
 open ScaleRenormalization.WaveParticleDecoherenceRG
+open ScaleRenormalization.StrideDivisibilityBoundary
+open ScaleRenormalization.BilateralTower
+open ScaleRenormalization.ContinuousTimeScaling
 
 universe u v
 
@@ -166,5 +185,69 @@ theorem unified_rg_firewall2_cannot_entail_target {V : Type v} (Target : V → P
   have hInd : ParamIndep (fun d' (_ : V) => UnifiedScaleRenormalizationLaw d') :=
     paramIndep_of_dynamics UnifiedScaleRenormalizationLaw
   hInd.cannot_entail (d := ()) (v := v) unifiedWitness hFails
+
+/-- **Root Complete Time-Scale Self-Similarity Boundary Theorem (`complete_time_scale_self_similarity_boundary_theorem`):**
+Unifies all four pillars of the complete time-scale self-similarity boundary:
+1. Divisibility partial order `(ℕ₊, ∣)` vs. linear-order parity countermodel (`stride_monotonicity_complete_boundary`),
+2. Bilateral `ℤ`-indexed scale towers with `OriginAligned` global ceilings vs. unaligned divergence (`bilateral_tower_complete_boundary`),
+3. Continuous-time semigroup ↔ dyadic tower viability (`contSemigroup_viability_iff_dyadic`),
+4. Cauchy/Lamperti forced power-law uniqueness `t ^ H * S 1` (`self_similar_observable_forced_power_law`),
+5. Continuous Grönwall drift ↔ discrete RG trichotomy (`cont_gronwall_to_discrete_rg_isomorphism`),
+6. Fractional Brownian covariance `2H`-homogeneity & `H < 1` sub-ballistic smoothness-breaking wall (`fbmCov_scale_self_similar`, `fbm_sub_ballistic_breaks_smoothness_wall`), and
+7. Continuous finite-horizon cutoff wall (`continuous_finite_horizon_cutoff_wall`). -/
+theorem complete_time_scale_self_similarity_boundary_theorem :
+    UnifiedScaleRenormalizationLaw () ∧
+    ((∀ {S₁ S₂ : Type} {U₁ : Unfolding S₁} {U₂ : Unfolding S₂}
+        (R : RGMorphism U₁ U₂), ExactLifting R → ∀ (m : Nat) (hm : 0 < m),
+        ExactLifting (rgBlock R m hm)) ∧
+      (¬ ∃ C : Bool → Prop, ∀ s, C (ParityStrideWitness.parityProj s) ↔
+        Gfp (guardBoxOp (stepPow ParityStrideWitness.parityUnfolding.step 3)
+          ParityStrideWitness.parityGuard) s)) ∧
+    ((∀ {F C : Type} [DecidableEq F] (T : BilateralTower F C) (d : Nat) (m : Int),
+        (T.flow (m + Int.ofNat d)).Dissipative → (T.flow m).Dissipative) ∧
+      (∀ B : Nat,
+        B < count (steps 0 (B + 1))
+          (fall fun t => (shiftBilateralTower.web (Int.ofNat (B + 1))).stock (shiftStand (B + 1) t) t))) ∧
+    (∀ {X : Type} [TopologicalSpace X] (T : ContSemigroup X) (x₀ : X) {K : Set X},
+      IsClosed K → ContinuousOn (fun t => T.flow t x₀) (Set.Ici 0) →
+      ((∀ t : ℝ, 0 ≤ t → T.flow t x₀ ∈ K) ↔
+        (∀ n k : ℕ, T.flow (dyadicTime (n : ℤ) k) x₀ ∈ K))) ∧
+    (∀ {S a : ℝ → ℝ}, S 1 ≠ 0 → ContinuousOn a (Set.Ioi 0) → (∀ {x : ℝ}, 0 < x → 0 < a x) →
+      (∀ {lam t : ℝ}, 0 < lam → 0 < t → S (lam * t) = a lam * S t) →
+      ∃! H : ℝ, ∀ {t : ℝ}, 0 < t → S t = t ^ H * S 1) ∧
+    (∀ {K h : ℝ}, 0 < h →
+      ((K < 0 ↔ Real.exp (K * h) < 1) ∧
+       (K = 0 ↔ Real.exp (K * h) = 1) ∧
+       (0 < K ↔ 1 < Real.exp (K * h)) ∧
+       (K < 0 → ∀ V₀ : ℝ, Tendsto (fun n : ℕ => gronwallBound V₀ K 0 ((n : ℝ) * h)) atTop (𝓝 0)))) ∧
+    (∀ {H : ℝ}, H < 1 →
+      Tendsto (fun h : ℝ => h ^ (2 * H) / h ^ 2) (nhdsWithin 0 (Set.Ioi 0)) atTop) ∧
+    (∀ {T H : ℝ}, 0 < T → H ≠ 0 →
+      ∃ f : ℝ → ℝ, ContinuousOn f (Set.Ioi 0) ∧
+        (∀ t : ℝ, 0 < t → t ≤ T → f t = t ^ H) ∧ f (2 * T) ≠ (2 : ℝ) ^ H * f T) := by
+  have hUnified : UnifiedScaleRenormalizationLaw () := unifiedWitness
+  have hStride := stride_monotonicity_complete_boundary
+  have hBilateral := bilateral_tower_complete_boundary
+  refine ⟨hUnified, ⟨hStride.1, hStride.2.2.2⟩, ⟨hBilateral.1, hBilateral.2.2⟩, ?_, ?_, ?_, ?_, ?_⟩
+  · intro X _ T x₀ K hClosed hCont
+    exact contSemigroup_viability_iff_dyadic T x₀ hClosed hCont
+  · intro S a hS1 hCont hPos hScale
+    exact self_similar_observable_forced_power_law hS1 hCont hPos hScale
+  · intro K h hh
+    exact cont_gronwall_to_discrete_rg_isomorphism hh
+  · intro H hH1
+    exact fbm_sub_ballistic_breaks_smoothness_wall hH1
+  · intro T H hT hH
+    exact continuous_finite_horizon_cutoff_wall hT hH
+
+/-- **Is–Ought Non-Entailment (`complete_time_scale_boundary_non_entails`):**
+Neither `UnifiedScaleRenormalizationLaw` nor any invariant discrete/continuous time-scale law
+entails any normative target possessing a counter-parameter `v₀`. -/
+theorem complete_time_scale_boundary_non_entails {V : Type v} (Target : V → Prop)
+    {v₀ : V} (hFails : ¬ Target v₀) (v : V) :
+    ¬ (∀ d' (v' : V), UnifiedScaleRenormalizationLaw d' → Target v') := by
+  have hInd : ParamIndep (fun d' (_ : V) => UnifiedScaleRenormalizationLaw d') :=
+    paramIndep_of_dynamics UnifiedScaleRenormalizationLaw
+  exact hInd.cannot_entail (d := ()) (v := v) unifiedWitness hFails
 
 end ScaleRenormalization

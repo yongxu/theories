@@ -209,6 +209,155 @@ class ProjectionStage(str, Enum):
         return self if self.rank() >= other.rank() else other
 
 
+class TimeAtom(str, Enum):
+    DAO = "dao"
+    JI = "ji"
+    JIN = "jin"
+    WEI = "wei"
+
+    def bit(self) -> int:
+        return {
+            TimeAtom.DAO: 1,
+            TimeAtom.JI: 2,
+            TimeAtom.JIN: 4,
+            TimeAtom.WEI: 8,
+        }[self]
+
+    def as_zh(self) -> str:
+        return {
+            TimeAtom.DAO: "道",
+            TimeAtom.JI: "已",
+            TimeAtom.JIN: "今",
+            TimeAtom.WEI: "未",
+        }[self]
+
+    def as_math(self) -> str:
+        return {
+            TimeAtom.DAO: "Dao",
+            TimeAtom.JI: "Ji",
+            TimeAtom.JIN: "Jin",
+            TimeAtom.WEI: "Wei",
+        }[self]
+
+    def as_ascii(self) -> str:
+        return self.value
+
+    @staticmethod
+    def parse(s: str) -> TimeAtom | None:
+        return {
+            "dao": TimeAtom.DAO, "Dao": TimeAtom.DAO, "道": TimeAtom.DAO,
+            "ji": TimeAtom.JI, "Ji": TimeAtom.JI, "已": TimeAtom.JI,
+            "jin": TimeAtom.JIN, "Jin": TimeAtom.JIN, "今": TimeAtom.JIN,
+            "wei": TimeAtom.WEI, "Wei": TimeAtom.WEI, "未": TimeAtom.WEI,
+        }.get(s)
+
+
+@dataclass(frozen=True, slots=True)
+class TimeSupport:
+    mask: int = 0
+
+    @staticmethod
+    def empty() -> TimeSupport:
+        return TimeSupport(0)
+
+    @staticmethod
+    def singleton(atom: TimeAtom) -> TimeSupport:
+        return TimeSupport(atom.bit())
+
+    def join(self, other: TimeSupport) -> TimeSupport:
+        return TimeSupport(self.mask | other.mask)
+
+    def contains(self, atom: TimeAtom) -> bool:
+        return (self.mask & atom.bit()) != 0
+
+    def has_dao(self) -> bool:
+        return (self.mask & 1) != 0
+
+    def has_ji(self) -> bool:
+        return (self.mask & 2) != 0
+
+    def has_jin(self) -> bool:
+        return (self.mask & 4) != 0
+
+    def has_wei(self) -> bool:
+        return (self.mask & 8) != 0
+
+    def has_empirical_past_or_present(self) -> bool:
+        return (self.has_ji() or self.has_jin()) and not self.has_dao()
+
+    def is_pure_dao_target(self) -> bool:
+        return self.has_dao() and not self.has_ji()
+
+    def fw1_past_to_eternal_mix(self) -> bool:
+        return self.has_dao() and (self.has_ji() or self.has_jin())
+
+    def split_required(self) -> bool:
+        return self.mask.bit_count() >= 2
+
+    def atoms(self) -> list[str]:
+        return [a.value for a in (TimeAtom.DAO, TimeAtom.JI, TimeAtom.JIN, TimeAtom.WEI) if self.contains(a)]
+
+    def diff_subgroup_str(self) -> str:
+        if self.mask.bit_count() <= 1:
+            return "trivial"
+        if self.mask in (0b0011, 0b1100):
+            return "dao_ji"
+        if self.mask in (0b1001, 0b0110):
+            return "dao_wei"
+        if self.mask in (0b0101, 0b1010):
+            return "dao_jin"
+        return "full_v4"
+
+    def status_str(self) -> str:
+        if self.mask == 0:
+            return "unmarked"
+        if self.mask.bit_count() == 1:
+            return "pure"
+        return {
+            "dao_ji": "mixed_past_collapsed",
+            "dao_wei": "mixed_future_collapsed",
+            "dao_jin": "mixed_parity_only",
+        }.get(self.diff_subgroup_str(), "mixed_full_v4_collapse")
+
+    def preserved_bits(self) -> int:
+        dg = self.diff_subgroup_str()
+        if dg == "trivial":
+            return 2
+        if dg == "full_v4":
+            return 0
+        return 1
+
+    def derivable_queries(self) -> list[str]:
+        return {
+            "trivial": ["yin_past", "guo_future", "parity_yin_xor_guo"],
+            "dao_ji": ["guo_future"],
+            "dao_wei": ["yin_past"],
+            "dao_jin": ["parity_yin_xor_guo"],
+            "full_v4": [],
+        }[self.diff_subgroup_str()]
+
+    def lost_queries(self) -> list[str]:
+        return {
+            "trivial": [],
+            "dao_ji": ["yin_past", "parity_yin_xor_guo"],
+            "dao_wei": ["guo_future", "parity_yin_xor_guo"],
+            "dao_jin": ["yin_past", "guo_future"],
+            "full_v4": ["yin_past", "guo_future", "parity_yin_xor_guo"],
+        }[self.diff_subgroup_str()]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "atoms": self.atoms(),
+            "diff_subgroup": self.diff_subgroup_str(),
+            "status": self.status_str(),
+            "preserved_bits": self.preserved_bits(),
+            "derivable_queries": self.derivable_queries(),
+            "lost_queries": self.lost_queries(),
+            "fw1_past_to_eternal_mix": self.fw1_past_to_eternal_mix(),
+            "split_required": self.split_required(),
+        }
+
+
 class Family(str, Enum):
     SUBSTRATE_DYN = "substrate_dyn"
     COMPOSE_COUPLING = "compose_coupling"
@@ -260,6 +409,9 @@ class SenseTag(str, Enum):
     DANG_JI = "dang_ji"
     DANG_JIN = "dang_jin"
     DANG_YING = "dang_ying"
+    CHANG_HENG = "chang_heng"
+    CHANG_PIN = "chang_pin"
+    CHANG_GANG = "chang_gang"
 
     def as_zh(self) -> str:
         return {
@@ -281,6 +433,9 @@ class SenseTag(str, Enum):
             SenseTag.DANG_JI: "当@即",
             SenseTag.DANG_JIN: "当@今",
             SenseTag.DANG_YING: "当@应",
+            SenseTag.CHANG_HENG: "常@恒",
+            SenseTag.CHANG_PIN: "常@频",
+            SenseTag.CHANG_GANG: "常@纲",
         }[self]
 
     def as_math(self) -> str:
@@ -303,6 +458,9 @@ class SenseTag(str, Enum):
             SenseTag.DANG_JI: "Dang@Ji",
             SenseTag.DANG_JIN: "Dang@Jin",
             SenseTag.DANG_YING: "Dang@Ying",
+            SenseTag.CHANG_HENG: "Chang@Heng",
+            SenseTag.CHANG_PIN: "Chang@Pin",
+            SenseTag.CHANG_GANG: "Chang@Gang",
         }[self]
 
     def as_ascii(self) -> str:
@@ -325,6 +483,9 @@ class SenseTag(str, Enum):
             SenseTag.DANG_JI: "dang@ji",
             SenseTag.DANG_JIN: "dang@jin",
             SenseTag.DANG_YING: "dang@ying",
+            SenseTag.CHANG_HENG: "chang@heng",
+            SenseTag.CHANG_PIN: "chang@pin",
+            SenseTag.CHANG_GANG: "chang@gang",
         }[self]
 
     @staticmethod
@@ -373,6 +534,13 @@ class SenseTag(str, Enum):
                 return SenseTag.DANG_JIN
             if sense in ("应", "Ying", "ying"):
                 return SenseTag.DANG_YING
+        if glyph in ("常", "Chang", "chang"):
+            if sense in ("恒", "Heng", "heng"):
+                return SenseTag.CHANG_HENG
+            if sense in ("频", "Pin", "pin"):
+                return SenseTag.CHANG_PIN
+            if sense in ("纲", "Gang", "gang"):
+                return SenseTag.CHANG_GANG
         return None
 
 
@@ -399,6 +567,8 @@ class Expr:
                 SenseTag.YONG_REGISTER_TAG,
                 SenseTag.DU_DECL_HEAD,
                 SenseTag.DANG_YING,
+                SenseTag.CHANG_PIN,
+                SenseTag.CHANG_GANG,
             ):
                 return Family.IMMANENT_FIREWALL
             if sense in (
@@ -407,6 +577,7 @@ class Expr:
                 SenseTag.JIA_SUPPOSE,
                 SenseTag.DANG_JI,
                 SenseTag.DANG_JIN,
+                SenseTag.CHANG_HENG,
             ):
                 return Family.BOUNDARY_QUAL
             return Family.PROJECTION_ROLE
@@ -416,7 +587,7 @@ class Expr:
             return Family.HIGHER_REIFY
         if self.tag in (
             "reach", "box", "dia", "lfp", "gfp", "redup", "forall", "exists",
-            "clock_gate", "inf_often", "catalytic_stride",
+            "clock_gate", "inf_often", "catalytic_stride", "time_mark",
         ):
             return Family.ITER_MODAL_FIXED
         return Family.IMMANENT_FIREWALL
@@ -504,6 +675,7 @@ def _expand_zh_morphology(word: str) -> Expr | None:
         "否则": Expr("implies", (Expr("not", (rt("然"),)), rt("则"))),
         "当": Expr("unsplit_dang", ("当",)),
         "当且仅当": Expr("unsplit_dang", ("当且仅当",)),
+        "常": Expr("unsplit_chang", ("常",)),
         "界盲": Expr("quot_pack", ("界盲", rt("界"))),
         "储耗": Expr("prod", (rt("储"), rt("耗"))),
         "观者": Expr("bearer", (rt("观"),)),
@@ -998,6 +1170,30 @@ class _Parser:
             tok = self.expect("ID")
             self.expect("RP")
             return Expr("unsplit_dang", (tok,))
+        if v in ("unsplit_chang", "UnsplitChang"):
+            self.expect("LP")
+            tok = self.expect("ID")
+            self.expect("RP")
+            return Expr("unsplit_chang", (tok,))
+        if v in ("time", "Time", "时") and self.peek()[0] == "LB":
+            self.expect("LB")
+            atom_str = self.expect("ID")
+            atom = TimeAtom.parse(atom_str)
+            if atom is None:
+                raise CGGParseError("E-CGG-SYNTAX", f"Unknown V4 time atom `{atom_str}`")
+            self.expect("COMMA")
+            marker = self.expect("ID")
+            self.expect("RB")
+            return Expr("time_mark", (atom, marker, self._p1(depth)))
+        if self.lang == SurfaceLang.ZH and self.peek()[0] == "LP":
+            if v in ("已", "曾", "既"):
+                return Expr("time_mark", (TimeAtom.JI, v, self._p1(depth)))
+            if v == "今":
+                return Expr("time_mark", (TimeAtom.JIN, v, self._p1(depth)))
+            if v in ("将", "未", "暂"):
+                return Expr("time_mark", (TimeAtom.WEI, v, self._p1(depth)))
+            if v == "永":
+                return Expr("time_mark", (TimeAtom.DAO, v, self._p1(depth)))
 
         if self.peek()[0] == "LB":
             taint_b = self._taint_bracket()
@@ -1252,6 +1448,20 @@ def print_surface(lang: SurfaceLang | str, expr: Expr) -> str:
             return tok
         kw = "UnsplitDang" if l == SurfaceLang.MATH else "unsplit_dang"
         return f"{kw}({tok})"
+    if t == "unsplit_chang":
+        tok = a[0]
+        if l == SurfaceLang.ZH:
+            return tok
+        kw = "UnsplitChang" if l == SurfaceLang.MATH else "unsplit_chang"
+        return f"{kw}({tok})"
+    if t == "time_mark":
+        atom, marker, inner = a
+        inner_s = print_surface(l, inner)
+        if l == SurfaceLang.ZH:
+            return f"时[{atom.as_zh()}, {marker}]({inner_s})"
+        if l == SurfaceLang.MATH:
+            return f"Time[{atom.as_math()}, {marker}]({inner_s})"
+        return f"time[{atom.as_ascii()}, {marker}]({inner_s})"
     kw = {"zh": "纤", "math": "Fiber", "ascii": "fiber"}[l.value]
     return f"{kw}[{a[0].value}]({print_surface(l, a[1])})"
 
@@ -1289,27 +1499,29 @@ def check_expr(expr: Expr, *, polarity_aware: bool = True) -> dict[str, Any]:
     fw2_meta_denial = False
 
     def join2(
-        r1: tuple[int, Taint, LossTag, FiberKind, ProjectionStage, bool, str | None],
-        r2: tuple[int, Taint, LossTag, FiberKind, ProjectionStage, bool, str | None],
-    ) -> tuple[int, Taint, LossTag, FiberKind, ProjectionStage, bool, str | None]:
+        r1: tuple[int, Taint, LossTag, FiberKind, ProjectionStage, TimeSupport, bool, str | None],
+        r2: tuple[int, Taint, LossTag, FiberKind, ProjectionStage, TimeSupport, bool, str | None],
+    ) -> tuple[int, Taint, LossTag, FiberKind, ProjectionStage, TimeSupport, bool, str | None]:
         return (
             max(r1[0], r2[0]),
             r1[1].join(r2[1]),
             r1[2].join(r2[2]),
             r1[3].join(r2[3]),
             r1[4].join(r2[4]),
-            r1[5] and r2[5],
-            r1[6] if r1[6] is not None else r2[6],
+            r1[5].join(r2[5]),
+            r1[6] and r2[6],
+            r1[7] if r1[7] is not None else r2[7],
         )
 
     def check_implies(
         lhs: Expr, rhs: Expr, depth: int, neg_polarity: bool
-    ) -> tuple[int, Taint, LossTag, FiberKind, ProjectionStage, bool, str | None]:
+    ) -> tuple[int, Taint, LossTag, FiberKind, ProjectionStage, TimeSupport, bool, str | None]:
         nonlocal fw2_meta_denial
         obligations.add("OBL_FIREWALL2_NO_ENTAILS")
         r1 = rec(lhs, depth + 1, not neg_polarity)
         r2 = rec(rhs, depth + 1, neg_polarity)
         t1, t2 = r1[1], r2[1]
+        ts1, ts2 = r1[5], r2[5]
         if t1.stratum != Stratum.S3 and t1.offers:
             errors.append({"code": "E-CGG-FW2-TAINT", "message": "Antecedent carries hidden [S3] offers"})
         if t1.stratum == Stratum.S1 and not t1.offers and (t2.stratum == Stratum.S3 or t2.offers):
@@ -1317,18 +1529,25 @@ def check_expr(expr: Expr, *, polarity_aware: bool = True) -> dict[str, Any]:
                 errors.append({"code": "E-CGG-FW2-TAINT", "message": "Firewall 2: [S1] cannot entail [S3]"})
             else:
                 fw2_meta_denial = True
+        if ts1.has_empirical_past_or_present() and ts2.is_pure_dao_target() and t2.stratum != Stratum.S2:
+            obligations.add("OBL_FIREWALL1_NO_ETERNAL")
+            if (not polarity_aware) or (not neg_polarity):
+                errors.append({
+                    "code": "E-CGG-FW1-TEMPORAL-MIX",
+                    "message": "Firewall 1: empirical past/present premise cannot entail eternal invariant",
+                })
         return join2(r1, r2)
 
     def rec(
         e: Expr, depth: int, neg_polarity: bool = False
-    ) -> tuple[int, Taint, LossTag, FiberKind, ProjectionStage, bool, str | None]:
+    ) -> tuple[int, Taint, LossTag, FiberKind, ProjectionStage, TimeSupport, bool, str | None]:
         if depth > MAX_AST_DEPTH:
             errors.append({"code": "E-CGG-LIMIT", "message": "AST depth exceeds MAX_AST_DEPTH"})
-            return (0, Taint.clean_s1(), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, True, None)
+            return (0, Taint.clean_s1(), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, TimeSupport.empty(), True, None)
         t = e.tag
         a = e.args
         if t == "var":
-            return (0, Taint.clean_s1(), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, True, a[0])
+            return (0, Taint.clean_s1(), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, TimeSupport.empty(), True, a[0])
         if t == "root":
             name, taint = a[0], a[1]
             if taint.stratum == Stratum.U:
@@ -1339,70 +1558,73 @@ def check_expr(expr: Expr, *, polarity_aware: bool = True) -> dict[str, Any]:
                 errors.append({"code": "E-CGG-FW2-TAINT", "message": f"[S1] root `{name}` has offers"})
             elif taint.stratum == Stratum.S3 or taint.offers:
                 obligations.add("OBL_FIREWALL2_NO_ENTAILS")
-            return (0, taint, LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, True, name)
+            return (0, taint, LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, TimeSupport.empty(), True, name)
         if t in ("seq", "meet"):
             return join2(rec(a[0], depth + 1, neg_polarity), rec(a[1], depth + 1, neg_polarity))
         if t == "prod":
             obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
-            lv, ta, lo, fi, st, wa, sd = join2(rec(a[0], depth + 1, neg_polarity), rec(a[1], depth + 1, neg_polarity))
-            return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE2_SUBSYSTEM), wa, sd)
+            lv, ta, lo, fi, st, ts, wa, sd = join2(rec(a[0], depth + 1, neg_polarity), rec(a[1], depth + 1, neg_polarity))
+            return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE2_SUBSYSTEM), ts, wa, sd)
         if t == "converse":
             return rec(a[0], depth + 1, neg_polarity)
         if t == "mutual":
             obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
             return rec(a[0], depth + 1, neg_polarity)
         if t in ("guard", "restrict"):
-            lv, ta, lo, fi, st, wa, sd = join2(rec(a[0], depth + 1, neg_polarity), rec(a[1], depth + 1, neg_polarity))
-            return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), wa, sd)
+            lv, ta, lo, fi, st, ts, wa, sd = join2(rec(a[0], depth + 1, neg_polarity), rec(a[1], depth + 1, neg_polarity))
+            return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), ts, wa, sd)
         if t in ("dom_proj", "cod_proj", "bearer"):
-            lv, ta, lo, fi, st, wa, sd = rec(a[0], depth + 1, neg_polarity)
-            return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE2_SUBSYSTEM), wa, sd)
+            lv, ta, lo, fi, st, ts, wa, sd = rec(a[0], depth + 1, neg_polarity)
+            return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE2_SUBSYSTEM), ts, wa, sd)
         if t == "role_app":
-            lv, ta, lo, fi, st, wa, sd = join2(rec(a[1], depth + 1, neg_polarity), rec(a[2], depth + 1, neg_polarity))
-            return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE2_SUBSYSTEM), wa, sd)
+            lv, ta, lo, fi, st, ts, wa, sd = join2(rec(a[1], depth + 1, neg_polarity), rec(a[2], depth + 1, neg_polarity))
+            return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE2_SUBSYSTEM), ts, wa, sd)
         if t == "class_pack":
-            lv, ta, lo, fi, _st, wa, sd = rec(a[0], depth + 1, neg_polarity)
+            lv, ta, lo, fi, _st, ts, wa, sd = rec(a[0], depth + 1, neg_polarity)
             obligations.add("OBL_QUOTIENT_BLINDNESS")
             blindness.append({"kind": "class_equivalence_merge", "proj": "ClassPack", "order_level": lv})
-            return (lv, ta, LossTag.coarsened().join(lo), fi, ProjectionStage.STAGE5_MACRO_SUMMARY, wa, sd)
+            return (lv, ta, LossTag.coarsened().join(lo), fi, ProjectionStage.STAGE5_MACRO_SUMMARY, ts, wa, sd)
         if t == "cont_pack":
-            lv, ta, lo, fi, _st, wa, sd = join2(rec(a[0], depth + 1, neg_polarity), rec(a[1], depth + 1, neg_polarity))
+            lv, ta, lo, fi, _st, ts, wa, sd = join2(rec(a[0], depth + 1, neg_polarity), rec(a[1], depth + 1, neg_polarity))
             obligations.add("OBL_QUOTIENT_BLINDNESS")
             blindness.append({"kind": "continuation_relative_to_class", "proj": "ContPack", "order_level": lv})
-            return (lv, ta, LossTag.coarsened().join(lo), fi, ProjectionStage.STAGE5_MACRO_SUMMARY, wa, sd)
+            return (lv, ta, LossTag.coarsened().join(lo), fi, ProjectionStage.STAGE5_MACRO_SUMMARY, ts, wa, sd)
         if t == "closed_pack":
             obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
-            lv, ta, lo, fi, st, wa, sd = join2(rec(a[0], depth + 1, neg_polarity), rec(a[1], depth + 1, neg_polarity))
+            lv, ta, lo, fi, st, ts, wa, sd = join2(rec(a[0], depth + 1, neg_polarity), rec(a[1], depth + 1, neg_polarity))
             if ta.stratum == Stratum.S3 or ta.offers:
                 obligations.add("OBL_FIREWALL2_NO_ENTAILS")
                 errors.append({"code": "E-CGG-FW2-TAINT", "message": "Firewall 2: [S3] in ClosedPack"})
-            return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), wa, sd)
+            return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), ts, wa, sd)
         if t == "quot_pack":
-            lv, ta, lo, fi, _st, wa, sd = rec(a[1], depth + 1, neg_polarity)
+            lv, ta, lo, fi, _st, ts, wa, sd = rec(a[1], depth + 1, neg_polarity)
             obligations.add("OBL_QUOTIENT_BLINDNESS")
             blindness.append({"kind": "coarse_graining_fiber_blindness", "proj": a[0], "order_level": lv})
-            return (lv + 1, ta, LossTag.coarsened().join(lo), fi, ProjectionStage.STAGE5_MACRO_SUMMARY, wa, sd)
+            return (lv + 1, ta, LossTag.coarsened().join(lo), fi, ProjectionStage.STAGE5_MACRO_SUMMARY, ts, wa, sd)
         if t == "reify":
             obligations.add("OBL_DIAGONAL_INCOMPLETENESS")
             if _contains_frozen_symbol(a[0]):
                 obligations.add("OBL_QUOTIENT_BLINDNESS")
                 errors.append({"code": "E-CGG-SILENT-NOMINALIZATION", "message": "SilentNominalization: cannot reify FrozenSymbol"})
-            lv, ta, lo, fi, st, wa, sd = rec(a[0], depth + 1, neg_polarity)
-            return (lv + 1, ta, lo, fi, st, wa, sd)
+            lv, ta, lo, fi, st, ts, wa, sd = rec(a[0], depth + 1, neg_polarity)
+            return (lv + 1, ta, lo, fi, st, ts, wa, sd)
         if t == "unfold":
             obligations.add("OBL_DIAGONAL_INCOMPLETENESS")
-            lv, ta, lo, fi, st, wa, sd = rec(a[0], depth + 1, neg_polarity)
+            lv, ta, lo, fi, st, ts, wa, sd = rec(a[0], depth + 1, neg_polarity)
             if lv == 0:
                 errors.append({"code": "E-CGG-ILL-TYPED", "message": "Cannot unfold order-0 carrier"})
-            return (max(0, lv - 1), ta, lo, fi, st, wa, sd)
+            return (max(0, lv - 1), ta, lo, fi, st, ts, wa, sd)
         if t == "meta_lift":
             obligations.add("OBL_DIAGONAL_INCOMPLETENESS")
             obligations.add("OBL_SELF_REFIT_LOCK")
-            lv, ta, lo, fi, st, wa, sd = join2(rec(a[0], depth + 1, neg_polarity), rec(a[1], depth + 1, neg_polarity))
-            return (lv + 1, ta, lo, fi, st, wa, sd)
+            lv, ta, lo, fi, st, ts, wa, sd = join2(rec(a[0], depth + 1, neg_polarity), rec(a[1], depth + 1, neg_polarity))
+            return (lv + 1, ta, lo, fi, st, ts, wa, sd)
         if t == "not":
             return rec(a[0], depth + 1, not neg_polarity)
-        if t in ("reach", "lfp", "witness_tag"):
+        if t == "reach":
+            lv, ta, lo, fi, st, ts, wa, sd = rec(a[0], depth + 1, neg_polarity)
+            return (lv, ta, lo, fi, st, ts.join(TimeSupport.singleton(TimeAtom.WEI)), wa, sd)
+        if t in ("lfp", "witness_tag"):
             idx = 1 if t == "witness_tag" else 0
             return rec(a[idx], depth + 1, neg_polarity)
         if t == "gfp":
@@ -1411,30 +1633,31 @@ def check_expr(expr: Expr, *, polarity_aware: bool = True) -> dict[str, Any]:
             if r[1].stratum == Stratum.S3 or r[1].offers:
                 obligations.add("OBL_FIREWALL2_NO_ENTAILS")
                 errors.append({"code": "E-CGG-FW2-TAINT", "message": "Firewall 2: [S3] in Gfp"})
-            return r
+            return (r[0], r[1], r[2], r[3], r[4], r[5].join(TimeSupport.singleton(TimeAtom.DAO)), r[6], r[7])
         if t in ("box", "dia"):
             r = join2(rec(a[0], depth + 1, neg_polarity), rec(a[1], depth + 1, neg_polarity))
             if r[1].stratum == Stratum.S3 or r[1].offers:
                 obligations.add("OBL_FIREWALL2_NO_ENTAILS")
                 errors.append({"code": "E-CGG-FW2-TAINT", "message": "Firewall 2: [S3] in modal Box/Dia"})
-            return r
+            atom = TimeAtom.DAO if t == "box" else TimeAtom.WEI
+            return (r[0], r[1], r[2], r[3], r[4], r[5].join(TimeSupport.singleton(atom)), r[6], r[7])
         if t == "redup":
             return rec(a[1], depth + 1, neg_polarity)
         if t == "at_ctx":
             obligations.add("OBL_FIREWALL1_NO_ETERNAL")
-            lv, ta, lo, fi, st, wa, sd = rec(a[1], depth + 1, neg_polarity)
-            return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), wa, sd)
+            lv, ta, lo, fi, st, ts, wa, sd = rec(a[1], depth + 1, neg_polarity)
+            return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), ts, wa, sd)
         if t == "monitor":
-            lv, ta, lo, fi, st, wa, sd = rec(a[2], depth + 1, neg_polarity)
+            lv, ta, lo, fi, st, ts, wa, sd = rec(a[2], depth + 1, neg_polarity)
             obligations.add("OBL_FIREWALL1_NO_ETERNAL")
             blindness.append({"kind": "firewall1_finite_horizon", "proj": f"{a[0]}@{a[1]}", "order_level": lv})
-            return (lv, Taint.s2().join(ta), LossTag.finite_window(a[1]).join(lo), fi, st.join(ProjectionStage.STAGE4_CONDITIONING), wa, sd)
+            return (lv, Taint.s2().join(ta), LossTag.finite_window(a[1]).join(lo), fi, st.join(ProjectionStage.STAGE4_CONDITIONING), ts.join(TimeSupport.singleton(TimeAtom.JI)), wa, sd)
         if t == "offer_node":
             oid, label, has_body, has_anchors = a
             obligations.add("OBL_FIREWALL2_NO_ENTAILS")
             if has_body or has_anchors:
                 errors.append({"code": "E-CGG-FW2-OFFER-BODY", "message": f"Offer `{label}` (#{oid}) has body/anchors"})
-            return (0, Taint.s3_offer(oid), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, True, label)
+            return (0, Taint.s3_offer(oid), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, TimeSupport.singleton(TimeAtom.WEI), True, label)
         if t in ("forall", "exists"):
             return join2(rec(a[1], depth + 1, neg_polarity), rec(a[2], depth + 1, neg_polarity))
         if t == "implies":
@@ -1442,11 +1665,12 @@ def check_expr(expr: Expr, *, polarity_aware: bool = True) -> dict[str, Any]:
         if t == "self_complete":
             obligations.add("OBL_DIAGONAL_INCOMPLETENESS")
             errors.append({"code": "E-CGG-DIAGONAL-SELF", "message": f"Lawvere wall: `{a[0]}`"})
-            return (1, Taint.clean_s1(), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, False, a[0])
+            return (1, Taint.clean_s1(), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, TimeSupport.empty(), False, a[0])
         if t == "eternal_cert":
             obligations.add("OBL_FIREWALL1_NO_ETERNAL")
             errors.append({"code": "E-CGG-FW1-ETERNAL", "message": f"Firewall 1: `{a[0]}` T={a[1]}"})
-            return (0, Taint.s2(), LossTag.finite_window(a[1]), FiberKind.NAT_MAX, ProjectionStage.STAGE4_CONDITIONING, True, a[0])
+            ts_ec = TimeSupport.singleton(TimeAtom.JI).join(TimeSupport.singleton(TimeAtom.DAO))
+            return (0, Taint.s2(), LossTag.finite_window(a[1]), FiberKind.NAT_MAX, ProjectionStage.STAGE4_CONDITIONING, ts_ec, True, a[0])
         if t == "clock_gate":
             obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
             obligations.add("OBL_FIREWALL1_NO_ETERNAL")
@@ -1454,7 +1678,7 @@ def check_expr(expr: Expr, *, polarity_aware: bool = True) -> dict[str, Any]:
             if r[1].stratum == Stratum.S3 or r[1].offers:
                 obligations.add("OBL_FIREWALL2_NO_ENTAILS")
                 errors.append({"code": "E-CGG-FW2-TAINT", "message": "Firewall 2: [S3] in ClockGate"})
-            return (r[0], r[1], r[2], FiberKind.NAT_MAX.join(r[3]), r[4].join(ProjectionStage.STAGE3_DECOHERENCE), r[5], r[6])
+            return (r[0], r[1], r[2], FiberKind.NAT_MAX.join(r[3]), r[4].join(ProjectionStage.STAGE3_DECOHERENCE), r[5].join(TimeSupport.singleton(TimeAtom.WEI)), r[6], r[7])
         if t == "inf_often":
             obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
             obligations.add("OBL_FIREWALL1_NO_ETERNAL")
@@ -1462,26 +1686,26 @@ def check_expr(expr: Expr, *, polarity_aware: bool = True) -> dict[str, Any]:
             if r[1].stratum == Stratum.S3 or r[1].offers:
                 obligations.add("OBL_FIREWALL2_NO_ENTAILS")
                 errors.append({"code": "E-CGG-FW2-TAINT", "message": "Firewall 2: [S3] in InfOften"})
-            return (r[0], r[1], r[2], FiberKind.NAT_MAX.join(r[3]), r[4].join(ProjectionStage.STAGE3_DECOHERENCE), r[5], r[6])
+            return (r[0], r[1], r[2], FiberKind.NAT_MAX.join(r[3]), r[4].join(ProjectionStage.STAGE3_DECOHERENCE), r[5].join(TimeSupport.singleton(TimeAtom.DAO)), r[6], r[7])
         if t == "catalytic_stride":
             obligations.add("OBL_SELF_REFIT_LOCK")
             obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
             if a[0] == 0:
                 errors.append({"code": "E-CGG-ILL-TYPED", "message": "CatalyticStride requires stride >= 1"})
             r = rec(a[1], depth + 1, neg_polarity)
-            return (r[0], r[1], r[2], FiberKind.NAT_ADD.join(r[3]), r[4].join(ProjectionStage.STAGE2_SUBSYSTEM), r[5], r[6])
+            return (r[0], r[1], r[2], FiberKind.NAT_ADD.join(r[3]), r[4].join(ProjectionStage.STAGE2_SUBSYSTEM), r[5], r[6], r[7])
         if t == "fresh_read":
             obligations.add("OBL_SELF_REFIT_LOCK")
             obligations.add("OBL_FIREWALL1_NO_ETERNAL")
             r = rec(a[1], depth + 1, neg_polarity)
-            return (r[0], r[1], r[2], FiberKind.NAT_MAX.join(r[3]), r[4].join(ProjectionStage.STAGE4_CONDITIONING), r[5], r[6])
+            return (r[0], r[1], r[2], FiberKind.NAT_MAX.join(r[3]), r[4].join(ProjectionStage.STAGE4_CONDITIONING), r[5].join(TimeSupport.singleton(TimeAtom.JIN)), r[6], r[7])
         if t == "stale_read":
             obligations.add("OBL_QUOTIENT_BLINDNESS")
             obligations.add("OBL_SELF_REFIT_LOCK")
             obligations.add("OBL_FIREWALL1_NO_ETERNAL")
             r = rec(a[1], depth + 1, neg_polarity)
             blindness.append({"kind": "stale_snapshot_read", "proj": a[0], "order_level": r[0]})
-            return (r[0], Taint.s2().join(r[1]), LossTag.coarsened().join(r[2]), FiberKind.NAT_MAX.join(r[3]), r[4].join(ProjectionStage.STAGE4_CONDITIONING), False, r[6])
+            return (r[0], Taint.s2().join(r[1]), LossTag.coarsened().join(r[2]), FiberKind.NAT_MAX.join(r[3]), r[4].join(ProjectionStage.STAGE4_CONDITIONING), r[5].join(TimeSupport.singleton(TimeAtom.JI)), False, r[7])
         if t == "telescope_pack":
             obligations.add("OBL_DIAGONAL_INCOMPLETENESS")
             return join2(rec(a[1], depth + 1, neg_polarity), rec(a[2], depth + 1, neg_polarity))
@@ -1489,7 +1713,7 @@ def check_expr(expr: Expr, *, polarity_aware: bool = True) -> dict[str, Any]:
             obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
             r = join2(rec(a[1], depth + 1, neg_polarity), rec(a[2], depth + 1, neg_polarity))
             fi = FiberKind.PROD_MULTI if r[3] == FiberKind.BOOL_AND else r[3]
-            return (r[0], r[1], r[2], fi, r[4].join(ProjectionStage.STAGE2_SUBSYSTEM), r[5], r[6])
+            return (r[0], r[1], r[2], fi, r[4].join(ProjectionStage.STAGE2_SUBSYSTEM), r[5], r[6], r[7])
         if t == "live_handle":
             ctx, wa_flag, inner = a
             obligations.add("OBL_SELF_REFIT_LOCK")
@@ -1501,7 +1725,7 @@ def check_expr(expr: Expr, *, polarity_aware: bool = True) -> dict[str, Any]:
             elif _contains_stale_read(inner):
                 errors.append({"code": "E-CGG-VALENCE-HIJACK", "message": f"ValenceHijack: LiveHandle `{ctx}` wraps StaleRead"})
             r = rec(inner, depth + 1, neg_polarity)
-            return (r[0], r[1], r[2], r[3], r[4], wa_flag and r[5], r[6])
+            return (r[0], r[1], r[2], r[3], r[4], r[5].join(TimeSupport.singleton(TimeAtom.JIN)), wa_flag and r[6], r[7])
         if t == "frozen_symbol":
             label, wa_flag, inner = a
             obligations.add("OBL_QUOTIENT_BLINDNESS")
@@ -1513,13 +1737,13 @@ def check_expr(expr: Expr, *, polarity_aware: bool = True) -> dict[str, Any]:
             elif not declared_quot:
                 errors.append({"code": "E-CGG-SILENT-NOMINALIZATION", "message": f"SilentNominalization: FrozenSymbol `{label}` lacks declared quotient"})
             blindness.append({"kind": "frozen_symbol_macro_summary", "proj": label, "order_level": r[0]})
-            return (r[0], r[1], LossTag.coarsened().join(r[2]), r[3], ProjectionStage.STAGE5_MACRO_SUMMARY, False, r[6])
+            return (r[0], r[1], LossTag.coarsened().join(r[2]), r[3], ProjectionStage.STAGE5_MACRO_SUMMARY, r[5].join(TimeSupport.singleton(TimeAtom.JI)), False, r[7])
         if t == "sense_app":
             sense, sargs = a
             if sense == SenseTag.RUO_COND:
                 if len(sargs) != 2:
                     errors.append({"code": "E-CGG-ILL-TYPED", "message": "若@Cond requires 2 args"})
-                    return (0, Taint.clean_s1(), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, True, None)
+                    return (0, Taint.clean_s1(), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, TimeSupport.empty(), True, None)
                 return check_implies(sargs[0], sargs[1], depth, neg_polarity)
             if sense == SenseTag.DU_DECL_HEAD:
                 obligations.add("OBL_FIREWALL2_NO_ENTAILS")
@@ -1533,6 +1757,7 @@ def check_expr(expr: Expr, *, polarity_aware: bool = True) -> dict[str, Any]:
                     LossTag.exact(),
                     FiberKind.BOOL_AND,
                     ProjectionStage.STAGE4_CONDITIONING,
+                    TimeSupport.empty(),
                     False,
                     "读@DeclHead",
                 )
@@ -1541,21 +1766,32 @@ def check_expr(expr: Expr, *, polarity_aware: bool = True) -> dict[str, Any]:
                 ra = rec(sa, depth + 1, neg_polarity)
                 acc = ra if acc is None else join2(acc, ra)
             if acc is None:
-                acc = (0, Taint.clean_s1(), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, True, sense.as_zh())
-            lv, ta, lo, fi, st, wa, sd = acc
+                acc = (0, Taint.clean_s1(), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, TimeSupport.empty(), True, sense.as_zh())
+            lv, ta, lo, fi, st, ts, wa, sd = acc
             if sense == SenseTag.ZHI_MOZI:
                 obligations.add("OBL_FIREWALL1_NO_ETERNAL")
-                return (lv, ta, lo, FiberKind.NAT_ADD.join(fi), st.join(ProjectionStage.STAGE3_DECOHERENCE), wa, sd)
+                return (lv, ta, lo, FiberKind.NAT_ADD.join(fi), st.join(ProjectionStage.STAGE3_DECOHERENCE), ts, wa, sd)
             if sense == SenseTag.ZHI_ZUOZHUAN:
                 obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
-                return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), wa, sd)
+                return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), ts, wa, sd)
             if sense == SenseTag.YONG_REGISTER_TAG:
                 obligations.add("OBL_FIREWALL1_NO_ETERNAL")
-                return (lv, Taint.s2().join(ta), lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), wa, sd)
+                return (lv, Taint.s2().join(ta), lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), ts, wa, sd)
+            if sense == SenseTag.DANG_JIN:
+                return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE2_SUBSYSTEM), ts.join(TimeSupport.singleton(TimeAtom.JIN)), wa, sd)
             if sense == SenseTag.DANG_YING:
                 obligations.add("OBL_FIREWALL2_NO_ENTAILS")
-                return (lv, Taint.s3_offer(0).join(ta), lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), wa, sd)
-            return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE2_SUBSYSTEM), wa, sd)
+                return (lv, Taint.s3_offer(0).join(ta), lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), ts.join(TimeSupport.singleton(TimeAtom.WEI)), wa, sd)
+            if sense == SenseTag.CHANG_HENG:
+                return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE2_SUBSYSTEM), ts.join(TimeSupport.singleton(TimeAtom.DAO)), wa, sd)
+            if sense == SenseTag.CHANG_PIN:
+                obligations.add("OBL_FIREWALL1_NO_ETERNAL")
+                blindness.append({"kind": "empirical_frequency_not_eternal", "proj": "常@频", "order_level": lv})
+                return (lv, Taint.s2().join(ta), LossTag.coarsened().join(lo), fi, st.join(ProjectionStage.STAGE4_CONDITIONING), ts.join(TimeSupport.singleton(TimeAtom.JI)), wa, sd)
+            if sense == SenseTag.CHANG_GANG:
+                obligations.add("OBL_FIREWALL2_NO_ENTAILS")
+                return (lv, Taint.s3_offer(0).join(ta), lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), ts.join(TimeSupport.singleton(TimeAtom.WEI)), wa, sd)
+            return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE2_SUBSYSTEM), ts, wa, sd)
         if t == "quote_gate":
             src_level, tgt_level, body = a
             obligations.add("OBL_DIAGONAL_INCOMPLETENESS")
@@ -1565,14 +1801,16 @@ def check_expr(expr: Expr, *, polarity_aware: bool = True) -> dict[str, Any]:
                     "message": f"Wall 4 Stratification Violation: Quote level {src_level} cannot quote >= level {tgt_level}",
                 })
             r = rec(body, depth + 1, neg_polarity)
-            return (max(r[0], src_level), r[1], r[2], r[3], r[4], r[5], r[6])
+            return (max(r[0], src_level), r[1], r[2], r[3], r[4], r[5], r[6], r[7])
         if t == "unmapped_yet":
-            return (0, Taint.clean_s1(), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, True, a[0])
+            return (0, Taint.clean_s1(), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, TimeSupport.empty(), True, a[0])
         if t == "unmapped_frame":
             r = join2(rec(a[0], depth + 1, neg_polarity), rec(a[1], depth + 1, neg_polarity))
-            return (r[0], r[1], r[2], r[3], r[4].join(ProjectionStage.STAGE2_SUBSYSTEM), r[5], r[6])
+            return (r[0], r[1], r[2], r[3], r[4].join(ProjectionStage.STAGE2_SUBSYSTEM), r[5], r[6], r[7])
         if t == "idiom_drift":
-            return (0, Taint.clean_s1(), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, True, a[0])
+            word, coord = a
+            ts_id = TimeSupport.singleton(TimeAtom.JIN) if coord == "temporal_immediate" else TimeSupport.empty()
+            return (0, Taint.clean_s1(), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, ts_id, True, word)
         if t == "unsplit_dang":
             tok = a[0]
             obligations.add("OBL_FIREWALL2_NO_ENTAILS")
@@ -1580,18 +1818,43 @@ def check_expr(expr: Expr, *, polarity_aware: bool = True) -> dict[str, Any]:
                 "code": "E-CGG-FW2-DANG-LEAK",
                 "message": f"Firewall 2 homograph leak: unsplit `{tok}` must be split into 即 (↔) / 今 (now) / 应 (O)",
             })
-            return (0, Taint.s3_offer(0), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE4_CONDITIONING, False, tok)
+            ts_d = TimeSupport.singleton(TimeAtom.JIN).join(TimeSupport.singleton(TimeAtom.WEI))
+            return (0, Taint.s3_offer(0), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE4_CONDITIONING, ts_d, False, tok)
+        if t == "time_mark":
+            atom, _marker, inner = a
+            lv, ta, lo, fi, st, ts, wa, sd = rec(inner, depth + 1, neg_polarity)
+            if atom == TimeAtom.DAO:
+                st = st.join(ProjectionStage.STAGE2_SUBSYSTEM)
+            elif atom == TimeAtom.JI:
+                obligations.add("OBL_FIREWALL1_NO_ETERNAL")
+                ta = Taint.s2().join(ta)
+                st = st.join(ProjectionStage.STAGE4_CONDITIONING)
+            elif atom == TimeAtom.JIN:
+                st = st.join(ProjectionStage.STAGE4_CONDITIONING)
+            else:
+                st = st.join(ProjectionStage.STAGE2_SUBSYSTEM)
+            return (lv, ta, lo, fi, st, ts.join(TimeSupport.singleton(atom)), wa, sd)
+        if t == "unsplit_chang":
+            tok = a[0]
+            obligations.add("OBL_FIREWALL1_NO_ETERNAL")
+            obligations.add("OBL_FIREWALL2_NO_ENTAILS")
+            errors.append({
+                "code": "E-CGG-FW2-CHANG-LEAK",
+                "message": f"Firewall 1/2 homograph leak: unsplit `{tok}` must be split into 常@恒 (S1 invariant) / 常@频 (S2 empirical frequency) / 常@纲 (S3 normative)",
+            })
+            ts_c = TimeSupport.singleton(TimeAtom.DAO).join(TimeSupport.singleton(TimeAtom.JI)).join(TimeSupport.singleton(TimeAtom.WEI))
+            return (0, Taint.s3_offer(0), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE4_CONDITIONING, ts_c, False, tok)
         if t == "role_pred":
             obligations.add("OBL_FIREWALL2_NO_ENTAILS")
-            lv, ta, lo, fi, st, wa, sd = rec(a[0], depth + 1, neg_polarity)
-            return (lv, Taint.s3_offer(0).join(ta), lo, fi, st.join(ProjectionStage.STAGE2_SUBSYSTEM), wa, sd)
+            lv, ta, lo, fi, st, ts, wa, sd = rec(a[0], depth + 1, neg_polarity)
+            return (lv, Taint.s3_offer(0).join(ta), lo, fi, st.join(ProjectionStage.STAGE2_SUBSYSTEM), ts, wa, sd)
         if t == "valence_act":
             mode, verb, target = a
-            lv, ta, lo, fi, st, wa, sd = join2(rec(verb, depth + 1, neg_polarity), rec(target, depth + 1, neg_polarity))
+            lv, ta, lo, fi, st, ts, wa, sd = join2(rec(verb, depth + 1, neg_polarity), rec(target, depth + 1, neg_polarity))
             if mode == "putative":
-                return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), wa, sd)
+                return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), ts, wa, sd)
             obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
-            return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE2_SUBSYSTEM), wa, sd)
+            return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE2_SUBSYSTEM), ts, wa, sd)
         if t == "dist_cross":
             obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
             subjects, predicates = a
@@ -1602,23 +1865,31 @@ def check_expr(expr: Expr, *, polarity_aware: bool = True) -> dict[str, Any]:
                 ri = rec(item, depth + 1, neg_polarity)
                 acc = ri if acc is None else join2(acc, ri)
             if acc is None:
-                return (0, Taint.clean_s1(), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE2_SUBSYSTEM, True, None)
-            return (acc[0], acc[1], acc[2], acc[3], acc[4].join(ProjectionStage.STAGE2_SUBSYSTEM), acc[5], acc[6])
+                return (0, Taint.clean_s1(), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE2_SUBSYSTEM, TimeSupport.empty(), True, None)
+            return (acc[0], acc[1], acc[2], acc[3], acc[4].join(ProjectionStage.STAGE2_SUBSYSTEM), acc[5], acc[6], acc[7])
 
         # fiber_cast
         fiber, inner = a
         r = rec(inner, depth + 1, neg_polarity)
         if fiber != FiberKind.BOOL_AND:
             obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
-        return (r[0], r[1], r[2], fiber, r[4], r[5], r[6])
+        return (r[0], r[1], r[2], fiber, r[4], r[5], r[6], r[7])
 
-    lvl, taint, loss, fiber, stage, reentry_wa, src_dyn = rec(expr, 0, False)
+    lvl, taint, loss, fiber, stage, time_support, reentry_wa, src_dyn = rec(expr, 0, False)
     if fiber != FiberKind.BOOL_AND:
         obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
     if loss.kind == "finite_window":
         obligations.add("OBL_FIREWALL1_NO_ETERNAL")
     if taint.stratum in (Stratum.S3, Stratum.U) or taint.offers:
         obligations.add("OBL_FIREWALL2_NO_ENTAILS")
+    if time_support.fw1_past_to_eternal_mix():
+        obligations.add("OBL_FIREWALL1_NO_ETERNAL")
+    if time_support.split_required():
+        blindness.append({
+            "kind": "temporal_v4_collapse",
+            "proj": f"V4:{time_support.diff_subgroup_str()}",
+            "order_level": lvl,
+        })
 
     if taint.stratum == Stratum.S3 or taint.offers:
         fw_sort = "normative_orientation_empty_dyn"
@@ -1637,6 +1908,7 @@ def check_expr(expr: Expr, *, polarity_aware: bool = True) -> dict[str, Any]:
         "fiber": fiber.value,
         "phase_flags": fiber.phase_flags(),
         "stage": stage.value,
+        "time_support": time_support.to_dict(),
         "provenance": {
             "source_dynamics": src_dyn if src_dyn is not None else "system",
             "stage": stage.value,

@@ -1,0 +1,365 @@
+{
+  "schema_version": 2,
+  "id": "aesthetic-mirror-frustration-and-cognitive-learning",
+  "title": {
+    "en": "Negative aesthetics, taste communities, arbitrary-length cycle holonomy, dynamic six-word gates, and shared structural mechanisms across learning"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F04",
+  "reviewed_at_utc": "2026-12-05T21:55:00+00:00",
+  "statement": {
+    "en": "AestheticCognitionMirror extends HarmonyAesthetics across five mirror and bridge tracks inside 4 Init-only zero-axiom L1 modules (140 explicit theorems; 152 receipt-classified) and 2 Mathlib Std-3 L2 modules (37 explicit theorems; 37 receipt-classified), totaling 177 explicit theorem declarations / 189 receipt-classified theorems and 597 authored declarations: headroom-gated satiation against constant-motif predictors, funded dissonant crossings, positive-floor first-shock trauma, and slack-bearing wabi-sabi craft (T1); multi-party taste cycles, effort-backed kitsch escape, and consensus bubble blindness (T2); arbitrary-length Boolean/real cycle holonomy subsuming HA1 L=12, total scalar frustration spikes on strict compromise mixtures with (0,1) bond-wise Pareto domination of the midpoint, and evaluative independence (T3); coarse-observation score equivalence, Goodhart linear-proxy drift, and lag-parameterized dynamic six-gate invariance vs 2N-1 bursts (T4); and joint theorem imports alongside HarmonyAesthetics and NeuralCognitiveDynamics paired with pre-registered 1->H->1 tanh MLP experiments (T5)."
+  },
+  "laws": [
+    {
+      "en": "Negative aesthetics, slack, and headroom boundaries (AestheticCognitionMirror.NegativeAestheticsAndRupture, Init 0-ax): satiation repulsion breaks constant-motif exhaustion (fun _ => a.motif) into diversity >= 2 iff positive and within headroom res - floor while breaching above headroom (satiation_repulsion_escapes_tong_vs_luan); under monotoneSearch the shallow basin forms a Viability.Kernel and plateau sites {3,4} have OpenFuture, while funded excursions cross to site 3 iff floor + barrierDepth <= res (monotone_consonance_trapped_vs_dissonant_excursion); under positive floor and binary no-recovery, first-shock survival holds iff fitting headroom (excursion_exceeding_headroom_causes_irreversible_trauma); and viable wabi-sabi craft buffers perturbation plus co-creation in slack before reserve is drawn, separating cleanly from both dead perfection and chaotic breakdown (wabi_sabi_asymmetry_preserves_slack_and_open_future).",
+      "declarations": [
+        "AestheticCognitionMirror.satiation_repulsion_escapes_tong_vs_luan",
+        "AestheticCognitionMirror.monotone_consonance_trapped_vs_dissonant_excursion",
+        "AestheticCognitionMirror.excursion_exceeding_headroom_causes_irreversible_trauma",
+        "AestheticCognitionMirror.wabi_sabi_asymmetry_preserves_slack_and_open_future"
+      ]
+    },
+    {
+      "en": "Taste communities and consensus bubble blindness (AestheticCognitionMirror.TasteCommunityAndStyleEvolution, Init 0-ax): an explicit four-regime trace visits AvantGarde, Canon, KitschInflation, DiagonalBreakthrough, and Canon (cultural_four_regime_cycle_inhabited); cheap imitation and popularity following collapse plural canons to viable IsExhaustedTong kitsch without draining reserve (cheap_imitation_lands_in_kitsch, popularity_imitation_collapses_canon_to_kitsch); every admissible transition exiting KitschInflation pays effort in [1, headroom], while continuous diagonal stepping preserves plural canon within headroom even at craftCost = 0 (kitsch_exits_only_by_costly_diagonal_lift, costly_signal_and_diagonal_lift_preserves_plural_canon); and by Kernel.Modal.merged_reads_alike no consensus surface score or surface-closed certificate separates genuine renewal from a hype bubble until widened by a probe reading actual port openness and effort paid (consensus_score_alike, popularity_consensus_blind_to_hype_bubble, grounded_probe_separates_hype_bubble).",
+      "declarations": [
+        "AestheticCognitionMirror.cultural_four_regime_cycle_inhabited",
+        "AestheticCognitionMirror.cheap_imitation_lands_in_kitsch",
+        "AestheticCognitionMirror.kitsch_exits_only_by_costly_diagonal_lift",
+        "AestheticCognitionMirror.popularity_imitation_collapses_canon_to_kitsch",
+        "AestheticCognitionMirror.costly_signal_and_diagonal_lift_preserves_plural_canon",
+        "AestheticCognitionMirror.consensus_score_alike",
+        "AestheticCognitionMirror.popularity_consensus_blind_to_hype_bubble",
+        "AestheticCognitionMirror.grounded_probe_separates_hype_bubble"
+      ]
+    },
+    {
+      "en": "Arbitrary-length cycle holonomy, scalar frustration mixtures, Pareto domination, and evaluative non-entailment (FrustrationGluingCore 0-ax + FrustrationPhaseBridge Std-3): a nonempty XOR cycle admits a vertex potential iff its XOR holonomy vanishes, while odd holonomy rules out equal-length exact realization and exhibits a length-matched hammingDistance = 1 witness alongside Becoming.LinearSystem.Contradicts and <= L - 1 satisfied-edge upper bounds (zero_holonomy_iff_potential_witness, odd_holonomy_cycle_frustration_exactly_one_edge, frustrated_triangle_no_zero_discrepancy, general_odd_cycle_gluing_contradiction, comma_cycle_as_concentrated_defect_case, pythagorean_twelve_cycle_frustrated); for every L >= 2 and h != 0, |h|/L is the exact minimax worst-edge floor attained by equal spread against L* wolf concentration, directly deriving HA1's L=12 bounds (general_cycle_holonomy_minimax_and_wolf_dichotomy, pythagorean_twelve_cycle_as_holonomy_case); strict convex mixtures between optimal compromises (1,-1) and (-1,1) raise total scalar frustration on pinned triangle dynamics while (0,1) Pareto-dominates the midpoint across individual bonds and endpoints are box Pareto-optimal (frustrated_pareto_interpolation_dead_zone, interpolation_midpoint_pareto_dominated); and mechanics never entails tuning selection via EvaluativeIndependence (frustration_mechanics_never_entails_value_selection).",
+      "declarations": [
+        "AestheticCognitionMirror.zero_holonomy_iff_potential_witness",
+        "AestheticCognitionMirror.odd_holonomy_cycle_frustration_exactly_one_edge",
+        "AestheticCognitionMirror.frustrated_triangle_no_zero_discrepancy",
+        "AestheticCognitionMirror.general_odd_cycle_gluing_contradiction",
+        "AestheticCognitionMirror.comma_cycle_as_concentrated_defect_case",
+        "AestheticCognitionMirror.pythagorean_twelve_cycle_frustrated",
+        "AestheticCognitionMirrorDynamics.general_cycle_holonomy_minimax_and_wolf_dichotomy",
+        "AestheticCognitionMirrorDynamics.pythagorean_twelve_cycle_as_holonomy_case",
+        "AestheticCognitionMirrorDynamics.frustrated_pareto_interpolation_dead_zone",
+        "AestheticCognitionMirrorDynamics.interpolation_midpoint_pareto_dominated",
+        "AestheticCognitionMirrorDynamics.frustration_mechanics_never_entails_value_selection"
+      ]
+    },
+    {
+      "en": "Coarse observation score equivalence, Goodhart drift, dynamic six-gate invariance, and supplied-lag wall (DynamicSixWordMechanism, Init 0-ax): observation merges enforce counterfeit ties while observation separation guarantees some distinguishing factored score (coarse_obs_score_admits_counterfeit_capture, coarse_obs_separates_iff_some_score_prefers, coarse_surface_score_captured_by_every_counterfeit); an explicit perturbation breaks 真, 善, and confluence while never lowering—and strictly raising for positive graded weights—linear proxies (static_partial_proxy_defeated_by_goodhart_hidden_drain, static_proxy_saturates_without_graded_weight); composing sixGatesPass with Becoming.PacedStock yields exact margin-iff kernel invariance under confluent starts and positive floor/latency (dynamic_six_gate_preserves_confluence_under_bounded_lag, dynamic_six_gate_viable_iff_headroom_margin); and assuming latency hWindow = N + N - 1 breaches on shortfalls despite sound probes alongside Becoming.Pace's 2N - 1 distinguishing bound and both non-entailments (stealth_burst_exceeds_headroom_beats_dynamic_six_gate, stealth_detection_window_lower_bound, dynamic_six_gate_boundary_separations).",
+      "declarations": [
+        "AestheticCognitionMirror.coarse_obs_score_admits_counterfeit_capture",
+        "AestheticCognitionMirror.coarse_obs_separates_iff_some_score_prefers",
+        "AestheticCognitionMirror.coarse_surface_score_captured_by_every_counterfeit",
+        "AestheticCognitionMirror.static_partial_proxy_defeated_by_goodhart_hidden_drain",
+        "AestheticCognitionMirror.static_proxy_saturates_without_graded_weight",
+        "AestheticCognitionMirror.dynamic_six_gate_preserves_confluence_under_bounded_lag",
+        "AestheticCognitionMirror.dynamic_six_gate_viable_iff_headroom_margin",
+        "AestheticCognitionMirror.stealth_burst_exceeds_headroom_beats_dynamic_six_gate",
+        "AestheticCognitionMirror.stealth_detection_window_lower_bound",
+        "AestheticCognitionMirror.dynamic_six_gate_boundary_separations"
+      ]
+    },
+    {
+      "en": "Shared structural joins across aesthetics and learning (AestheticCognitiveLearningBridge, Std-3): places final-loss 3-step quotients beside final-chord quotients via Kernel.Modal.merged_reads_alike (final_loss_certifier_misses_acquisition, memoryless_loss_confuses_flat_start_and_compression_progress); states scalar gain bounds (e_0 != 0 for g > 2 escape) beside HA1 NegativeSpaceFrame and DualTimescalePlasticity tracking tubes over independent carrier arguments (plasticity_gain_sharp_sandwich, plasticity_slack_sandwich_vs_collapse_and_forgetting); instantiates FinitePrefixFirewall on exact internal-loss echo prefixes beside HA1 sealed illusion 幻 and over-precision lock (synthetic_prefix_monitor_passes_closed_echo, closed_synthetic_recursion_drifts_into_huan_illusion); and pairs HA1 two-pulse bistable escape (u = 1/10) with |1 - 1/10| < 1 contraction while maintaining 独 ⊭ and bundling bridge theorems (rhythmic_interleaved_consolidation_beats_single_shot_update, learning_persistence_leaves_value_open, aesthetic_cognitive_master_synthesis).",
+      "declarations": [
+        "AestheticCognitionMirrorDynamics.final_loss_certifier_misses_acquisition",
+        "AestheticCognitionMirrorDynamics.memoryless_loss_confuses_flat_start_and_compression_progress",
+        "AestheticCognitionMirrorDynamics.plasticity_gain_sharp_sandwich",
+        "AestheticCognitionMirrorDynamics.plasticity_slack_sandwich_vs_collapse_and_forgetting",
+        "AestheticCognitionMirrorDynamics.synthetic_prefix_monitor_passes_closed_echo",
+        "AestheticCognitionMirrorDynamics.closed_synthetic_recursion_drifts_into_huan_illusion",
+        "AestheticCognitionMirrorDynamics.rhythmic_interleaved_consolidation_beats_single_shot_update",
+        "AestheticCognitionMirrorDynamics.learning_persistence_leaves_value_open",
+        "AestheticCognitionMirrorDynamics.aesthetic_cognitive_master_synthesis"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 AestheticCognitionMirror package: 177 explicit theorem declarations (140 Init-only zero-axiom L1 + 37 standard-Mathlib L2) / 189 receipt-classified authored theorems and 597 authored declarations in aesthetic-cognition-mirror-verification.json across 4 L1 modules, 2 L2 modules, and root barrel."
+    },
+    {
+      "en": "Positive reserve floors and headroom bounds (T1), multi-party taste-cycle transition rules and effort-backed probes (T2), nonempty arbitrary-length XOR/real cycle holonomy and pinned triangle scalar frustration (T3), supplied-lag dynamic six-gate hypotheses hWindow = N + N - 1 (T4), and scalar plasticity tracking tubes paired with HA1/NeuralCognitiveDynamics carrier arguments (T5)."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "correspondence",
+      "en": "Does not establish empirical aesthetic or cognitive correspondence on live human corpora or large-scale neural training runs beyond the five pre-registered synthetic/tiny-MLP labs (WALL-T1..WALL-T5)."
+    },
+    {
+      "kind": "scope",
+      "en": "Finite passing observation prefixes never certify eternal premise satisfaction (NEVER_CERTIFIED_BY_FINITE_LOGS), and dynamics never entail evaluative selection (frustration_mechanics_never_entails_value_selection, learning_persistence_leaves_value_open). T4 gate latency hWindow is an explicit hypothesis rather than derived directly from Becoming.Pace, and T5 replay alters minibatch mixture relative to B-only blocked controls."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/aesthetic-cognition-mirror-lab/t1_negative_aesthetics/RESULTS.md",
+      "detail": {
+        "en": "WALL-T1 confirmed (p = 3.90e-19): excursions planned inside headroom breach the floor 0.588 under post-commit rectified rounded Gaussian shocks (sigma = 3.0) vs 0.000 at sigma = 0.3; trauma theorem assumes positive floor and binary irreversibility on first breach."
+      }
+    },
+    {
+      "path": "experiments/aesthetic-cognition-mirror-lab/t2_taste_community/RESULTS.md",
+      "detail": {
+        "en": "WALL-T2 confirmed (p = 1.38e-17): sybils with latent shift 0.03..0.06 pass k=12 dispersion monitoring at 0.550 (0.000 at k=400), and hype operators who both acquire craft effort and set port_reported_open = True pass the simulated reporting probe 1.000."
+      }
+    },
+    {
+      "path": "experiments/aesthetic-cognition-mirror-lab/t3_frustration_gluing/RESULTS.md",
+      "detail": {
+        "en": "WALL-T3 traps and flat boundaries: single-block cluster moves fail 44/80; block-free 14-vertex cubic all-disagreement glasses hit 0.4375 greedy traps with 0/35 pair-cluster rescues; 6160 adjacent cycle pairs interpolate flatly (0 eligible cubic flat pairs evaluated)."
+      }
+    },
+    {
+      "path": "experiments/aesthetic-cognition-mirror-lab/t4_dynamic_six_word/RESULTS.md",
+      "detail": {
+        "en": "WALL-T4 supplied-lag cliff: delta < 0 breaches within 2N-1 steps on 80/80 seeds with 0/80 captures (delta=-1 hits exact step 2N-1 on 80/80); static arms had zero candidate-audit denominator, minus-seat tests unmet seat without counterfeit capture, and hWindow is an input assumption."
+      }
+    },
+    {
+      "path": "experiments/aesthetic-cognition-mirror-lab/t5_cognitive_learning/RESULTS.md",
+      "detail": {
+        "en": "WALL-T5 ONLINE_REFUTED / NEVER_CERTIFIED_BY_FINITE_LOGS: 1->H->1 tanh MLPs (H=8 for H1/H2/H4, H=6 for H3/WALL) calibrated anchor beats frozen/excessive 56/68 (82.4%, 61.8% vs unanchored) on real shifts; replay alters minibatch mixture vs B-only blocked; 8-gen closed recursion has 4/80 open flags and reverse internal loss AUC_sym=0.782; +0.8 jumps exceed pre-update 0.25 MSE on 80/80 seeds (79/80 after clean prefix)."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Compiled cleanly under Lean v4.30.0-rc2 (3699 jobs, 0 errors, 0 warnings); check_aesthetic_cognition_mirror.py under python3 -B -O --with-tampers and --check-only both passed (177 explicit theorem declarations / 189 receipt-classified authored theorems / 597 authored declarations; all 4 L1 modules verified [] axioms with zero transitive Mathlib; both L2 modules Std-3 axioms only; 10/10 negative tampers passed). Five independent N = 80/arm frozen pre-registered labs passed -B -O unit tests (99/99 total: 16+20+29+21+13) and held-out criteria with failure walls WALL-T1..WALL-T5 documented upfront and tightened after Codex gpt-6.2-astra/high adversarial review."
+  },
+  "correspondence": {
+    "en": "Maps the mirror sides of HarmonyAesthetics—negative aesthetics, cultural selection, general-length frustration holonomy, partial-observation dynamic gating under supplied lag, and joint structural theorems alongside NeuralCognitiveDynamics—within one formal and empirical perimeter."
+  },
+  "next_delta": {
+    "en": "Connect the scalar plasticity tube in T5 to RobustInternalModelStability.NonlinearISSTracking for nonlinear noisy contraction, derive T4 gate latency directly from Becoming.Pace rather than via hypothesis hWindow, separate replay ordering from data mixture in neural experiments, and extend holonomy gluing beyond Boolean XOR / worst-edge draw."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/AestheticCognitionMirror.lean",
+  "aliases": [
+    "AestheticCognitionMirror.satiation_repulsion_escapes_tong_vs_luan",
+    "AestheticCognitionMirror.popularity_consensus_blind_to_hype_bubble",
+    "AestheticCognitionMirror.general_odd_cycle_gluing_contradiction",
+    "AestheticCognitionMirrorDynamics.general_cycle_holonomy_minimax_and_wolf_dichotomy",
+    "AestheticCognitionMirror.dynamic_six_gate_preserves_confluence_under_bounded_lag",
+    "AestheticCognitionMirrorDynamics.aesthetic_cognitive_master_synthesis"
+  ],
+  "dependencies": [
+    {
+      "id": "harmony-aesthetics-and-six-word-boundaries",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Subsumes HA1 L=12 comma minimax bounds and instantiates HA1 NegativeSpaceFrame, closed illusions, frozen scorers, rhythmic entrainment, and SixWordBoundaryFirewall across T1-T5."
+      }
+    },
+    {
+      "id": "premise-recognition-envelope-and-refutability",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Instantiates Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad in dynamic_six_gate_boundary_separations and synthetic_prefix_monitor_passes_closed_echo."
+      }
+    },
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Instantiates Becoming.EvaluativeIndependence in frustration_mechanics_never_entails_value_selection, dynamic_six_gate_boundary_separations, and learning_persistence_leaves_value_open."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/AestheticCognitionMirror.lean",
+      "role": "proof",
+      "declarations": [],
+      "sha256": "88ac1bcad60db24eb8b4f918bebcfa7fee49f48ecf02db50f100ebb940853718"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/AestheticCognitionMirror/NegativeAestheticsAndRupture.lean",
+      "role": "proof",
+      "declarations": [
+        "AestheticCognitionMirror.satiation_repulsion_escapes_tong_vs_luan",
+        "AestheticCognitionMirror.monotone_consonance_trapped_vs_dissonant_excursion",
+        "AestheticCognitionMirror.excursion_exceeding_headroom_causes_irreversible_trauma",
+        "AestheticCognitionMirror.wabi_sabi_asymmetry_preserves_slack_and_open_future"
+      ],
+      "sha256": "185b498e302ed03295eef2a27f5e67fb8517e083e2c6020c2dd5dd143acafa44"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/AestheticCognitionMirror/TasteCommunityAndStyleEvolution.lean",
+      "role": "proof",
+      "declarations": [
+        "AestheticCognitionMirror.cultural_four_regime_cycle_inhabited",
+        "AestheticCognitionMirror.cheap_imitation_lands_in_kitsch",
+        "AestheticCognitionMirror.kitsch_exits_only_by_costly_diagonal_lift",
+        "AestheticCognitionMirror.popularity_imitation_collapses_canon_to_kitsch",
+        "AestheticCognitionMirror.costly_signal_and_diagonal_lift_preserves_plural_canon",
+        "AestheticCognitionMirror.consensus_score_alike",
+        "AestheticCognitionMirror.popularity_consensus_blind_to_hype_bubble",
+        "AestheticCognitionMirror.grounded_probe_separates_hype_bubble"
+      ],
+      "sha256": "f5a0c09e70bb3a244d089716b26cc9af73d1f9b90e654526271d265317cdf89d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/AestheticCognitionMirror/FrustrationGluingCore.lean",
+      "role": "proof",
+      "declarations": [
+        "AestheticCognitionMirror.zero_holonomy_iff_potential_witness",
+        "AestheticCognitionMirror.odd_holonomy_cycle_frustration_exactly_one_edge",
+        "AestheticCognitionMirror.frustrated_triangle_no_zero_discrepancy",
+        "AestheticCognitionMirror.general_odd_cycle_gluing_contradiction",
+        "AestheticCognitionMirror.comma_cycle_as_concentrated_defect_case",
+        "AestheticCognitionMirror.pythagorean_twelve_cycle_frustrated"
+      ],
+      "sha256": "3a039514eeef87bb86a94198c8adf7fa98e34daf6599913627f9848ea02667ee"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/AestheticCognitionMirror/DynamicSixWordMechanism.lean",
+      "role": "proof",
+      "declarations": [
+        "AestheticCognitionMirror.coarse_obs_score_admits_counterfeit_capture",
+        "AestheticCognitionMirror.coarse_obs_separates_iff_some_score_prefers",
+        "AestheticCognitionMirror.coarse_surface_score_captured_by_every_counterfeit",
+        "AestheticCognitionMirror.static_partial_proxy_defeated_by_goodhart_hidden_drain",
+        "AestheticCognitionMirror.static_proxy_saturates_without_graded_weight",
+        "AestheticCognitionMirror.dynamic_six_gate_preserves_confluence_under_bounded_lag",
+        "AestheticCognitionMirror.dynamic_six_gate_viable_iff_headroom_margin",
+        "AestheticCognitionMirror.stealth_burst_exceeds_headroom_beats_dynamic_six_gate",
+        "AestheticCognitionMirror.stealth_detection_window_lower_bound",
+        "AestheticCognitionMirror.dynamic_six_gate_boundary_separations"
+      ],
+      "sha256": "2f5cfafce6790163dab4d15ab52c55122670da2cc5a56a2376e8c93841db80f3"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/AestheticCognitionMirror/FrustrationPhaseBridge.lean",
+      "role": "proof",
+      "declarations": [
+        "AestheticCognitionMirrorDynamics.general_cycle_holonomy_minimax_and_wolf_dichotomy",
+        "AestheticCognitionMirrorDynamics.pythagorean_twelve_cycle_as_holonomy_case",
+        "AestheticCognitionMirrorDynamics.frustrated_pareto_interpolation_dead_zone",
+        "AestheticCognitionMirrorDynamics.interpolation_midpoint_pareto_dominated",
+        "AestheticCognitionMirrorDynamics.frustration_mechanics_never_entails_value_selection"
+      ],
+      "sha256": "65e366f5cd7f08b12b7e2dfbdd897793e3298cd4cd23c27907bf1b81aad77500"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/AestheticCognitionMirror/AestheticCognitiveLearningBridge.lean",
+      "role": "proof",
+      "declarations": [
+        "AestheticCognitionMirrorDynamics.final_loss_certifier_misses_acquisition",
+        "AestheticCognitionMirrorDynamics.memoryless_loss_confuses_flat_start_and_compression_progress",
+        "AestheticCognitionMirrorDynamics.plasticity_gain_sharp_sandwich",
+        "AestheticCognitionMirrorDynamics.plasticity_slack_sandwich_vs_collapse_and_forgetting",
+        "AestheticCognitionMirrorDynamics.synthetic_prefix_monitor_passes_closed_echo",
+        "AestheticCognitionMirrorDynamics.closed_synthetic_recursion_drifts_into_huan_illusion",
+        "AestheticCognitionMirrorDynamics.rhythmic_interleaved_consolidation_beats_single_shot_update",
+        "AestheticCognitionMirrorDynamics.learning_persistence_leaves_value_open",
+        "AestheticCognitionMirrorDynamics.aesthetic_cognitive_master_synthesis"
+      ],
+      "sha256": "887bbe17bf2f5be47888a3c3ffaccb075877c6e97c4332ba6570385bfa4689dd"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/aesthetic-cognition-mirror-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "4f6c406e3817f6af0a8237df01c65a174555bf73d67f7b38b2bab52726af763f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/check_aesthetic_cognition_mirror.py",
+      "role": "integration",
+      "sha256": "a6a23e7df342fd96153d65a48a72ed26ad35a2fd928df0517442365496e1dd25"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/test_aesthetic_cognition_mirror_tampers.py",
+      "role": "provenance",
+      "sha256": "351f1794dc9a8485063f8c1665a6308758822804800f697c1f143b4f1fef9445"
+    },
+    {
+      "path": "experiments/aesthetic-cognition-mirror-lab/t1_negative_aesthetics/RESULTS.md",
+      "role": "counterexample",
+      "sha256": "e7a57a7021b47c85b84875f2279c8e20cb52e625b78262d95bf210578582b95e"
+    },
+    {
+      "path": "experiments/aesthetic-cognition-mirror-lab/t2_taste_community/RESULTS.md",
+      "role": "counterexample",
+      "sha256": "5dda32e0034603b26dec9a7b65578c5b822e836aae96d0388a2ed5576f89d9cc"
+    },
+    {
+      "path": "experiments/aesthetic-cognition-mirror-lab/t3_frustration_gluing/RESULTS.md",
+      "role": "counterexample",
+      "sha256": "9be7daf2f6dce61ecaca50286749d9d9145211b1e42e275eac9f99194894bc9d"
+    },
+    {
+      "path": "experiments/aesthetic-cognition-mirror-lab/t4_dynamic_six_word/RESULTS.md",
+      "role": "counterexample",
+      "sha256": "564b331964c77f92b1d00f10717d9331a0984a93a813cff8811139b28324f6b9"
+    },
+    {
+      "path": "experiments/aesthetic-cognition-mirror-lab/t5_cognitive_learning/RESULTS.md",
+      "role": "counterexample",
+      "sha256": "eb2ef28a521ed3f47e6f4a8d3dddf08e32d7f209ffd768827fe33184fb44833e"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/AestheticCognitionMirror/NegativeAestheticsAndRupture.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/aesthetic-cognition-mirror-verification.json",
+      "sha256_pointer": "/source_sha256/AestheticCognitionMirror.NegativeAestheticsAndRupture",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/AestheticCognitionMirror/TasteCommunityAndStyleEvolution.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/aesthetic-cognition-mirror-verification.json",
+      "sha256_pointer": "/source_sha256/AestheticCognitionMirror.TasteCommunityAndStyleEvolution",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/AestheticCognitionMirror/FrustrationGluingCore.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/aesthetic-cognition-mirror-verification.json",
+      "sha256_pointer": "/source_sha256/AestheticCognitionMirror.FrustrationGluingCore",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/AestheticCognitionMirror/DynamicSixWordMechanism.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/aesthetic-cognition-mirror-verification.json",
+      "sha256_pointer": "/source_sha256/AestheticCognitionMirror.DynamicSixWordMechanism",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/AestheticCognitionMirror/FrustrationPhaseBridge.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/aesthetic-cognition-mirror-verification.json",
+      "sha256_pointer": "/source_sha256/AestheticCognitionMirror.FrustrationPhaseBridge",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/AestheticCognitionMirror/AestheticCognitiveLearningBridge.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/aesthetic-cognition-mirror-verification.json",
+      "sha256_pointer": "/source_sha256/AestheticCognitionMirror.AestheticCognitiveLearningBridge",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "related": [],
+  "history": [
+    {
+      "en": "2026-12-06 (Row HA2): Recorded compiled AestheticCognitionMirror Lean 4 package (177 explicit / 189 receipt-classified theorems and 597 authored declarations across 4 [] Init-only L1 modules and 2 Std-3 Mathlib L2 modules; 10/10 tampers OK; NegativeAestheticsAndRupture docstrings and all prose/lab summaries refined after Codex gpt-6.2-astra/high adversarial audit) paired with five independent N = 80/arm pre-registered labs (99/99 unit tests OK) and honest walls WALL-T1..WALL-T5. AI-written."
+    }
+  ]
+}
