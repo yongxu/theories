@@ -27,7 +27,7 @@ import json
 import re
 from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Collection, Mapping, Sequence
 
 from . import prc_ir as ir
 from . import zh_grammar
@@ -364,8 +364,7 @@ class OpenIdentifierManifest:
         # Only shipped registrations own their Lean declaration names as surface aliases.
         canonical = self._canonical.get(entry.id)
         if canonical is not None:
-            from .target_a import _same_ir
-            if _same_ir(canonical.to_dict(), entry.to_dict()):
+            if ir.same_ir(canonical.to_dict(), entry.to_dict()):
                 candidate_aliases.extend((entry.decl, entry.en_decl, entry.upstream_decl))
         for alias in candidate_aliases:
             if not alias:
@@ -601,17 +600,15 @@ def _validate_quoted_identifier(value: str, line: int, col: int) -> None:
 
 def _validate_lean_type_fragment(text: Any, *, span: SourceSpan | None = None) -> str:
     """Validate a single type before interpolating it into a Lean binder or definition."""
-    from .target_a import _FORBIDDEN_TARGET_A_CORE, _FORBIDDEN_TARGET_A_SYNTAX, _LEAN_RESERVED_ATOMS
-
     if not isinstance(text, str) or not text.strip() or _NONPRINTING.search(text):
         raise SurfaceParseError(ir.COMPILE_ERR_PRECEDENCE, "Expected a single-line Lean type", span=span)
     # This surface accepts type applications, dependent binders, and operator expressions.
     # Declaration/term syntax, comments, directives, and quotation forms are outside it.
-    forbidden = _LEAN_RESERVED_ATOMS - {"Type", "Prop", "Sort", "True", "False", "_", "forall", "exists"}
+    forbidden = ir._LEAN_RESERVED_ATOMS - {"Type", "Prop", "Sort", "True", "False", "_", "forall", "exists"}
     tactics = {"run_tac", "run_meta", "run_elab", "exact", "apply", "intro", "intros", "rw", "rwa",
                "change", "refine", "rcases", "cases", "induction", "unfold", "subst", "assumption"}
     if (re.search(r'--|/-|-/|:=|[#;"`{}\\]', text)
-            or _FORBIDDEN_TARGET_A_CORE.search(text) or _FORBIDDEN_TARGET_A_SYNTAX.search(text)
+            or ir._FORBIDDEN_TARGET_A_CORE.search(text) or ir._FORBIDDEN_TARGET_A_SYNTAX.search(text)
             or any(word in forbidden or word in tactics for word in re.findall(r"[^\W\d]\w*", text))):
         raise SurfaceParseError(ir.COMPILE_ERR_PRECEDENCE, "Invalid Lean type fragment", span=span)
     stack: list[str] = []
@@ -3051,6 +3048,1008 @@ def _with_lean_lets(term: str, decl: SurfaceDecl) -> str:
     return term
 
 
+# ---------------------------------------------------------------------------
+# Theorem Specs, Manifest Resolution & Signature Rendering
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class BinderSpec:
+    binder: str
+    role: str
+    expected_type: str
+    op_aliases: frozenset[str]
+
+
+@dataclass(frozen=True)
+class TheoremSpec:
+    spec_id: str
+    target_lib: str
+    lean_thm: str
+    en_thm: str
+    allowed_axioms: frozenset[str]
+    aliases: frozenset[str]
+    binders: tuple[BinderSpec, ...]
+    supports_finite_refutation: bool = False
+    module: str = ""
+    builtin_spec_id: str | None = None
+    is_dynamic_manifest: bool = False
+    manifest_entry: Mapping[str, Any] | None = None
+    execution_class: str = "wasm_pure"
+
+
+_THEOREM_SPEC_LIST: tuple[TheoremSpec, ...] = (
+    TheoremSpec(
+        spec_id="quotient_blindness",
+        builtin_spec_id="quotient_blindness",
+        target_lib=ir.CORE_LIBRARY,
+        lean_thm="Daoli.Target.«同盲不可两全»",
+        en_thm="Daoli.EN.Target.quotient_blindness_no_exact_cert",
+        allowed_axioms=frozenset(),
+        aliases=frozenset(
+            {
+                "quotientblindness",
+                "同盲不可两全",
+                "daolitarget同盲不可两全",
+                "daolientargetquotientblindnessnoexactcert",
+                "agreerefutesclosedcert",
+                "quotientblindnessnoexactcert",
+            }
+        ),
+        binders=(
+            BinderSpec(
+                binder="hAgree",
+                role="agree",
+                expected_type="同[R] u₁ u₂",
+                op_aliases=frozenset({"agree", "同", "r", "rel", "relat", "hagree"}),
+            ),
+            BinderSpec(
+                binder="hYes",
+                role="pred_yes",
+                expected_type="P u₁",
+                op_aliases=frozenset({"p", "pred", "predat", "at", "pat", "hyes", "yes"}),
+            ),
+            BinderSpec(
+                binder="hNo",
+                role="pred_no",
+                expected_type="¬ P u₂",
+                op_aliases=frozenset({"not", "notp", "hno", "no"}),
+            ),
+            BinderSpec(
+                binder="hClosed",
+                role="closed",
+                expected_type="闭[R] C",
+                op_aliases=frozenset({"closed", "modalclosed", "closedrp", "hclosed"}),
+            ),
+        ),
+        supports_finite_refutation=True,
+    ),
+    TheoremSpec(
+        spec_id="competing_clocks_iff",
+        builtin_spec_id="competing_clocks_iff",
+        target_lib=ir.CORE_LIBRARY,
+        lean_thm="Daoli.Target.«察转早于三限»",
+        en_thm="Daoli.EN.Target.reflective_competing_clocks_iff",
+        allowed_axioms=frozenset(),
+        aliases=frozenset(
+            {
+                "察转早于三限",
+                "clocksiff",
+                "competingclocks",
+                "competingclocksiff",
+                "reflectivecompetingclocksiff",
+                "daolitarget察转早于三限",
+                "daolientargetreflectivecompetingclocksiff",
+            }
+        ),
+        binders=(),
+        supports_finite_refutation=True,
+    ),
+    TheoremSpec(
+        spec_id="coupled_pair_scale",
+        builtin_spec_id="coupled_pair_scale",
+        target_lib=ir.CORE_LIBRARY,
+        lean_thm="Daoli.Target.«偶环中和守核_泛»",
+        en_thm="Daoli.EN.Target.cyclic_pair_scale_invariant",
+        allowed_axioms=frozenset(),
+        aliases=frozenset(
+            {
+                "偶环中和守核泛",
+                "cyclicpairscaleinvariant",
+                "coupledpairscale",
+                "coupledpair",
+                "weightedcoupledpair",
+                "daolitarget偶环中和守核泛",
+                "daolientargetcyclicpairscaleinvariant",
+            }
+        ),
+        binders=(
+            BinderSpec(
+                binder="hI",
+                role="interchange",
+                expected_type="Interchange M",
+                op_aliases=frozenset({"interchange", "hinterchange", "hi"}),
+            ),
+            BinderSpec(
+                binder="hRC",
+                role="right_cancellative",
+                expected_type="RightCancellative M",
+                op_aliases=frozenset({"rightcancellative", "hrightcancellative", "hrc", "rc"}),
+            ),
+            BinderSpec(
+                binder="hCyclicNeutral",
+                role="cyclic_neutral",
+                expected_type="∀ x₁ x₂ u₁ u₂, Allow (x₁, x₂) (u₁, u₂) → draw₁ +[M] draw₂ ≤[M] supply₁ +[M] supply₂",
+                op_aliases=frozenset(
+                    {
+                        "cyclicneutral",
+                        "hcyclicneutral",
+                        "weightedcyclicneutral",
+                        "hweightedcyclicneutral",
+                        "neutral",
+                        "drawlesupply",
+                        "allowedneutral",
+                    }
+                ),
+            ),
+        ),
+        supports_finite_refutation=True,
+    ),
+    TheoremSpec(
+        spec_id="anti_ranking",
+        builtin_spec_id="anti_ranking",
+        target_lib=ir.CORE_LIBRARY,
+        lean_thm="Daoli.Target.«错局无全序»",
+        en_thm="Daoli.EN.Target.total_refutes_crossed_relations",
+        allowed_axioms=frozenset(),
+        aliases=frozenset(
+            {
+                "错局无全序",
+                "antiranking",
+                "totalrefutescrossedrelations",
+                "daolitarget错局无全序",
+            }
+        ),
+        binders=(
+            BinderSpec(
+                binder="leTotal",
+                role="total_preorder",
+                expected_type="∀ x y, le x y ∨ le y x",
+                op_aliases=frozenset({"letotal", "total", "totalpreorder"}),
+            ),
+            BinderSpec(
+                binder="hCross1",
+                role="crossed_1",
+                expected_type="live c a ∧ ¬ live c b",
+                op_aliases=frozenset({"hcross1", "crossed1", "cross1"}),
+            ),
+            BinderSpec(
+                binder="hCross2",
+                role="crossed_2",
+                expected_type="live d b ∧ ¬ live d a",
+                op_aliases=frozenset({"hcross2", "crossed2", "cross2"}),
+            ),
+        ),
+        supports_finite_refutation=True,
+    ),
+    TheoremSpec(
+        spec_id="diagonal_incomplete",
+        builtin_spec_id="diagonal_incomplete",
+        target_lib=ir.CORE_LIBRARY,
+        lean_thm="Becoming.Kernel.Diagonal.Unfolds.incomplete",
+        en_thm="Becoming.Kernel.Diagonal.Unfolds.incomplete",
+        allowed_axioms=frozenset(),
+        aliases=frozenset(
+            {
+                "diagonal",
+                "diagonalunfolds",
+                "unfoldsincomplete",
+                "becomingkerneldiagonalunfoldsincomplete",
+                "incomplete",
+            }
+        ),
+        binders=(
+            BinderSpec(
+                binder="hUnfolds",
+                role="diagonal_unfolds",
+                expected_type="Becoming.Kernel.Diagonal.Unfolds same f φ",
+                op_aliases=frozenset({"diagonalunfolds", "unfolds", "hunfolds"}),
+            ),
+            BinderSpec(
+                binder="hMoves",
+                role="moves",
+                expected_type="Becoming.Kernel.Diagonal.Moves same f",
+                op_aliases=frozenset({"moves", "hmoves"}),
+            ),
+        ),
+        supports_finite_refutation=False,
+    ),
+    TheoremSpec(
+        spec_id="diagonal_claims_incomplete",
+        builtin_spec_id="diagonal_claims_incomplete",
+        target_lib=ir.CORE_LIBRARY,
+        lean_thm="Daoli.Target.«自指无全言»",
+        en_thm="Daoli.EN.Target.diagonal_unfolds_incomplete",
+        allowed_axioms=frozenset(),
+        aliases=frozenset(
+            {
+                "自指无全言",
+                "claimsincomplete",
+                "diagonalunfoldsincomplete",
+                "daolitarget自指无全言",
+                "daolientargetdiagonalunfoldsincomplete",
+            }
+        ),
+        binders=(),
+        supports_finite_refutation=False,
+    ),
+    TheoremSpec(
+        spec_id="param_indep",
+        builtin_spec_id="param_indep",
+        target_lib=ir.CORE_LIBRARY,
+        lean_thm="Daoli.Target.«独不推义»",
+        en_thm="Daoli.EN.Target.param_indep_cannot_entail_dep",
+        allowed_axioms=frozenset(),
+        aliases=frozenset(
+            {
+                "独不推义",
+                "paramindep",
+                "paramindepcannotentail",
+                "paramindepcannotentaildep",
+                "daolitarget独不推义",
+            }
+        ),
+        binders=(
+            BinderSpec(
+                binder="hInd",
+                role="param_indep",
+                expected_type="Becoming.Kernel.Modal.ParamIndep law",
+                op_aliases=frozenset({"paramindep", "hind", "ind"}),
+            ),
+            BinderSpec(
+                binder="hHold",
+                role="law_holds",
+                expected_type="law d v",
+                op_aliases=frozenset({"lawholds", "hhold", "holds"}),
+            ),
+            BinderSpec(
+                binder="hFail",
+                role="target_fails",
+                expected_type="¬ Target d v₀",
+                op_aliases=frozenset({"targetfails", "hfail", "fails"}),
+            ),
+        ),
+        supports_finite_refutation=True,
+    ),
+    TheoremSpec(
+        spec_id="cross_species_way",
+        builtin_spec_id="cross_species_way",
+        target_lib=ir.WAY_LIBRARY,
+        lean_thm="Daoli.Target.Way.«跨种同道收敛»",
+        en_thm="Daoli.EN.TargetWay.cross_species_way_converges",
+        allowed_axioms=frozenset(),
+        aliases=frozenset(
+            {
+                "跨种同道收敛",
+                "见道跨种同道收敛",
+                "crossspecies",
+                "crossspecieswayconverges",
+                "standpoint",
+                "daolitargetway跨种同道收敛",
+                "daolientargetwaycrossspecieswayconverges",
+            }
+        ),
+        binders=(
+            BinderSpec("hInit", "hinit", "«见道».«道» F x₀", frozenset({"hinit", "init", "dao"})),
+            BinderSpec("hPass", "hpass", "∀ i, «见道».«痛痒穿透» F (Z i) (M i)", frozenset({"hpass", "pass", "passthrough", "痛痒穿透"})),
+            BinderSpec("hObsCompat", "hobscompat", "∀ i x y, Daoli.Target.Way.«同观» obs_rel i x y → (M i).«观» x = (M i).«观» y", frozenset({"hobscompat", "obscompat"})),
+            BinderSpec("hRelEdge", "hreledge", "∀ x y, rel x y → F.«缘» x y", frozenset({"hreledge", "reledge"})),
+            BinderSpec("hCov", "coverage", "∀ g, ∃ q, Becoming.WithinClosure rel (center q) g", frozenset({"hcov", "coverage", "cov"})),
+            BinderSpec("hSub", "subtrue", "∀ p, Becoming.SubTrue (Becoming.Boundary rel (center p)) (Becoming.SignificantWithin sig p)", frozenset({"hsub", "subtrue"})),
+            BinderSpec("hNoSelfOther", "standpointinvariant", "Becoming.StandpointInvariant sig", frozenset({"hnoselfother", "standpointinvariant", "noselfother"})),
+            BinderSpec("hPStep", "hpstep", "∀ s a t, P.step s a t → F.«缘» s t", frozenset({"hpstep", "pstep"})),
+            BinderSpec("hProjInit", "hprojinit", "π c₀ = x₀", frozenset({"hprojinit", "projinit"})),
+            BinderSpec("hQStep", "hqstep", "∀ c₁ b c₂, Q.step c₁ b c₂ → F.«缘» (π c₁) (π c₂)", frozenset({"hqstep", "qstep"})),
+            BinderSpec("hOpen", "openfuture", "ConstructiveSynthesis.ReflectiveCapture.OpenFuture P targets x₀", frozenset({"hopen", "openfuture"})),
+            BinderSpec("hRev", "revocable", "Daoli.Native.«可撤» P Q π x₀ c₀", frozenset({"hrev", "revocable", "可撤"})),
+        ),
+        supports_finite_refutation=True,
+    ),
+    TheoremSpec(
+        spec_id="dv_gap_eq_kl",
+        builtin_spec_id="dv_gap_eq_kl",
+        target_lib=ir.PERIPHERY_LIBRARY,
+        lean_thm="ProbabilityCore.DonskerVaradhan.dv_gap_eq_kl",
+        en_thm="Daoli.EN.TargetPeriphery.dv_gap_eq_kl",
+        allowed_axioms=ir.STANDARD_AXIOMS,
+        aliases=frozenset(
+            {
+                "险差即熵",
+                "dvgapeqkl",
+                "operationalspacedvgapeqkl",
+                "operationalspacedonskervaradhandvgapeqkl",
+                "probabilitycoredonskervaradhandvgapeqkl",
+                "daolitargetperiphery险差即熵",
+                "daolientargetperipherydvgapeqkl",
+                "continuousperiphery",
+            }
+        ),
+        binders=(
+            BinderSpec("hπ", "is_full_support_prior", "ProbabilityCore.DonskerVaradhan.IsFullSupportPrior S π", frozenset({"isfullsupportprior", "fullsupport", "hpi", "hπ"})),
+            BinderSpec("hq", "is_simplex_dist", "ProbabilityCore.DonskerVaradhan.IsSimplexDist S q", frozenset({"issimplexdist", "simplex", "hq"})),
+            BinderSpec("hθ", "pos_theta", "0 < θ", frozenset({"lt", "gt", "postheta", "htheta", "hθ"})),
+        ),
+        supports_finite_refutation=False,
+    ),
+    TheoremSpec(
+        spec_id="umegaki_dpi_kraus",
+        builtin_spec_id="umegaki_dpi_kraus",
+        target_lib=ir.PERIPHERY_LIBRARY,
+        lean_thm="UmegakiDPI.umegakiRelEnt_dpi_kraus",
+        en_thm="Daoli.EN.TargetPeriphery.umegakiRelEnt_dpi_kraus",
+        allowed_axioms=ir.STANDARD_AXIOMS,
+        aliases=frozenset(
+            {
+                "umegakirelentdpikraus",
+                "umegakidpiumegakirelentdpikraus",
+                "daolitargetperipheryumegakirelentdpikraus",
+                "daolientargetperipheryumegakirelentdpikraus",
+            }
+        ),
+        binders=(
+            BinderSpec(
+                "hsupp",
+                "support_le",
+                "UmegakiDPI.SupportLe ρ.mat σ.mat",
+                frozenset({"supportle", "hsupp", "supp"}),
+            ),
+        ),
+        supports_finite_refutation=False,
+    ),
+    TheoremSpec(
+        spec_id="residual_passthrough",
+        builtin_spec_id="residual_passthrough",
+        target_lib=ir.PERIPHERY_LIBRARY,
+        lean_thm="SymbolicFlow.residual_passthrough_contracts_and_tracks_moving_ground",
+        en_thm="Daoli.EN.TargetPeriphery.residual_passthrough_contracts_and_tracks_moving_ground",
+        allowed_axioms=ir.STANDARD_AXIOMS,
+        aliases=frozenset(
+            {
+                "residualpassthroughcontractsandtracksmovingground",
+                "symbolicflowresidualpassthroughcontractsandtracksmovingground",
+                "daolitargetperipheryresidualpassthroughcontractsandtracksmovingground",
+                "daolientargetperipheryresidualpassthroughcontractsandtracksmovingground",
+            }
+        ),
+        binders=(
+            BinderSpec("hStepPos", "step_pos", "0 < η * (1 - lam)", frozenset({"hsteppos", "steppos"})),
+            BinderSpec("hStepLeOne", "step_le_one", "η * (1 - lam) ≤ 1", frozenset({"hstepleone", "stepleone"})),
+            BinderSpec("hDrift", "drift_bound", "∀ t : Nat, |target (t + 1) - target t| ≤ Δ", frozenset({"hdrift", "drift", "driftbound"})),
+            BinderSpec("hRadius", "radius_bound", "Δ ≤ R_track * (η * (1 - lam))", frozenset({"hradius", "radius", "radiusbound"})),
+            BinderSpec("hInit", "init_bound", "|θ₀ - target 0| ≤ R_track", frozenset({"hinit", "initbound", "init"})),
+        ),
+        supports_finite_refutation=False,
+    ),
+)
+
+KNOWN_THEOREM_SPECS: dict[str, TheoremSpec] = {
+    spec.spec_id: spec for spec in _THEOREM_SPEC_LIST
+}
+
+_ALIAS_INDEX: dict[str, TheoremSpec] = {
+    alias: spec
+    for spec in _THEOREM_SPEC_LIST
+    for alias in (spec.aliases | {ir._norm_key(spec.spec_id)})
+}
+
+
+def _manifest_entry_aliases(entry: Mapping[str, Any], *, canonical: bool = False) -> frozenset[str]:
+    vals: list[str] = []
+    fields = ("id", "wen_name", "en_name")
+    if canonical:
+        fields += ("spec_id", "decl", "en_decl", "upstream_decl")
+    for k in fields:
+        v = entry.get(k)
+        if v:
+            vals.append(str(v))
+    for a in entry.get("aliases", ()):
+        if a:
+            vals.append(str(a))
+    return frozenset(ir._norm_key(v) for v in vals if ir._norm_key(v))
+
+
+def _find_builtin_spec_for_entry(entry: Mapping[str, Any]) -> TheoremSpec | None:
+    # Only canonical default registrations may select a specialized builtin emitter.
+    # New entries, even for a known declaration, must check their own explicit type.
+    canonical_rows = (ir.load_exact_json_file(DEFAULT_IMPORT_MANIFEST_PATH).get("entries", ())
+                      if DEFAULT_IMPORT_MANIFEST_PATH.is_file() else ())
+    normalized = _entry_from_dict(entry).to_dict()
+    if not any(str(row.get("id")) == str(entry.get("id"))
+               and ir.same_ir(_entry_from_dict(row).to_dict(), normalized) for row in canonical_rows):
+        return None
+    decl_norms = {
+        ir._norm_key(entry.get("decl")),
+        ir._norm_key(entry.get("en_decl")),
+        ir._norm_key(entry.get("upstream_decl")),
+    } - {""}
+    for base in _THEOREM_SPEC_LIST:
+        if ir._norm_key(base.lean_thm) in decl_norms or ir._norm_key(base.en_thm) in decl_norms:
+            return base
+    spec_key = str(entry.get("spec_id") or entry["id"])
+    return KNOWN_THEOREM_SPECS.get(spec_key)
+
+
+def _required_telescope_binder(entry: Mapping[str, Any], index: int, req: str) -> Mapping[str, Any] | None:
+    telescope = entry.get("telescope", ())
+    required_type = ir._type_key(req)
+    accepted_types = {required_type}
+    # The DV manifest uses these two registered, unqualified predicate heads.
+    # Qualify only the head; all argument tokens must be identical.
+    if required_type and required_type[0] in {"IsFullSupportPrior", "IsSimplexDist"}:
+        accepted_types.add(("OperationalSpace", ".", "DonskerVaradhan", ".", *required_type))
+        accepted_types.add(("ProbabilityCore", ".", "DonskerVaradhan", ".", *required_type))
+    candidates = [t for t in telescope if ir._type_key(t["type"]) in accepted_types]
+    if not candidates:
+        # A proposition parameter P : Prop still requires a witness of P.
+        candidates = [t for t in telescope if req == t["name"] and ir._type_key(t["type"]) != ("Prop",)]
+
+    templates = entry.get("ir_premises", ())
+    if index < len(templates):
+        template = templates[index]
+        hint_keys = ["binder", "id"]
+        if template.get("op") != "call":
+            hint_keys.append("name")
+        # A required type with no telescope witness creates this explicit binder
+        # in the rendered signature. A template may already name it.
+        generated = f"hPremise{index + 1}"
+        if not candidates and all(t["name"] != generated for t in telescope):
+            if all(template[key] == generated for key in hint_keys if key in template):
+                return None
+        for key in hint_keys:
+            if key in template:
+                candidates = [t for t in candidates if t["name"] == template[key]]
+                if not candidates:
+                    raise ValueError(f"Manifest {key} {template[key]!r} conflicts with required premise {req!r}")
+    if len(candidates) == 1:
+        return candidates[0]
+    if candidates:
+        prior = entry.get("required_premises", ())[:index]
+        occurrence = sum(ir._type_key(r) == required_type for r in prior)
+        if occurrence < len(candidates):
+            return candidates[occurrence]
+    return None
+
+
+def _manifest_entry_to_theorem_spec(entry: Mapping[str, Any]) -> TheoremSpec:
+    ir._validate_repo_module(str(entry.get("module", ir.CORE_LIBRARY)))
+    entry_id = str(entry["id"])
+    base = _find_builtin_spec_for_entry(entry)
+    extra_aliases = _manifest_entry_aliases(entry, canonical=base is not None)
+    if base is not None:
+        return replace(
+            base,
+            aliases=base.aliases | extra_aliases,
+            module=str(entry.get("module") or base.module),
+            manifest_entry=dict(entry),
+            execution_class=str(
+                entry.get("execution_class")
+                or ("host_lean_only" if base.allowed_axioms else "wasm_pure")
+            ),
+        )
+
+    mod = str(entry.get("module", ir.CORE_LIBRARY))
+    is_std3 = (
+        mod == ir.PERIPHERY_LIBRARY
+        or str(entry.get("stratum", "")) == "S1/Std3"
+        or str(entry.get("axiom_profile", "")) == "standard"
+        or bool(entry.get("noncomputable", False))
+    )
+    if mod in {ir.CORE_LIBRARY, ir.WAY_LIBRARY, ir.PERIPHERY_LIBRARY}:
+        target_lib = mod
+    else:
+        target_lib = ir.PERIPHERY_LIBRARY if is_std3 else ir.CORE_LIBRARY
+    allowed_axioms = ir.STANDARD_AXIOMS if (is_std3 or target_lib == ir.PERIPHERY_LIBRARY) else frozenset()
+    lean_thm = str(entry.get("upstream_decl") or entry["decl"])
+    en_thm = str(entry.get("en_decl") or lean_thm)
+
+    req_premises = [str(p) for p in entry.get("required_premises", ())]
+
+    binders: list[BinderSpec] = []
+    for idx, req in enumerate(req_premises):
+        row = _required_telescope_binder(entry, idx, req)
+        binder_name = str(row["name"]) if row is not None else f"hPremise{idx + 1}"
+        if any(b.binder == binder_name for b in binders):
+            raise ValueError(f"Duplicate required manifest binder: {binder_name!r}")
+        binders.append(BinderSpec(binder_name, "manifest_premise",
+                                  str(row["type"]) if row is not None and req == binder_name else req,
+                                  frozenset({ir._norm_key(binder_name)})))
+
+    exec_cls = str(
+        entry.get("execution_class")
+        or ("host_lean_only" if allowed_axioms else "wasm_pure")
+    )
+    return TheoremSpec(
+        spec_id=entry_id,
+        target_lib=target_lib,
+        lean_thm=lean_thm,
+        en_thm=en_thm,
+        allowed_axioms=allowed_axioms,
+        aliases=extra_aliases | {ir._norm_key(entry_id)},
+        binders=tuple(binders),
+        supports_finite_refutation=("target_b" in entry.get("supported_backends", ())),
+        module=mod,
+        is_dynamic_manifest=True,
+        manifest_entry=dict(entry),
+        execution_class=exec_cls,
+    )
+
+
+def _load_manifest_entries(
+    manifest: Any = None,
+    bundle: ir.PrcBundle | None = None,
+) -> list[dict[str, Any]]:
+    data_default = (ir.load_exact_json_file(DEFAULT_IMPORT_MANIFEST_PATH).get("entries", ())
+                    if DEFAULT_IMPORT_MANIFEST_PATH.is_file() else ())
+    canonical_ids = {row["id"] for row in data_default}
+    entries = [dict(row) for row in data_default]
+
+    if manifest is not None:
+        if isinstance(manifest, (str, Path)):
+            p = Path(manifest)
+            if p.is_file():
+                data = ir.load_exact_json_file(p)
+                entries.extend(dict(row) for row in data.get("entries", ()))
+        elif isinstance(manifest, Mapping):
+            entries.extend(dict(row) for row in manifest.get("entries", ()))
+        elif hasattr(manifest, "entries") and callable(manifest.entries):
+            entries.extend(e.to_dict() if hasattr(e, "to_dict") else dict(e) for e in manifest.entries())
+        elif isinstance(manifest, Sequence) and not isinstance(manifest, (str, bytes)):
+            entries.extend(dict(row) for row in manifest)
+
+    reserved = set(_ALIAS_INDEX) | {ir._norm_key(key) for key in KNOWN_THEOREM_SPECS}
+    canonical_count = len(data_default)
+    deduped: dict[str, dict[str, Any]] = {}
+    for i, row in enumerate(entries):
+        row = _entry_from_dict(row).to_dict()
+        rid = row["id"]
+        if rid in deduped:
+            if not ir.same_ir(row, deduped[rid]) or rid not in canonical_ids:
+                raise ValueError(f"Conflicting manifest entry: {rid}")
+            continue
+        keys = _manifest_entry_aliases(row, canonical=i < canonical_count)
+        if i >= canonical_count and (keys & reserved or not ir._norm_key(rid)):
+            raise ValueError(f"Manifest routing collision or invalid id: {rid!r}")
+        reserved.update(keys)
+        deduped[rid] = row
+
+    if bundle is not None and bundle.metadata.get("manifest_entry") is not None:
+        meta_entry = bundle.metadata["manifest_entry"]
+        if not isinstance(meta_entry, Mapping) or "id" not in meta_entry:
+            raise ValueError("metadata.manifest_entry must be a registered manifest entry")
+        row = _entry_from_dict(meta_entry).to_dict()
+        rid = str(row["id"])
+        if rid not in deduped or not ir.same_ir(row, deduped[rid]):
+            raise ValueError(f"Untrusted or unregistered metadata manifest_entry: {rid!r}")
+    return list(deduped.values())
+
+
+def load_manifest_theorem_specs(
+    manifest: Any = None,
+    bundle: ir.PrcBundle | None = None,
+) -> tuple[dict[str, TheoremSpec], dict[str, TheoremSpec]]:
+    """Dynamically load manifest entries alongside built-in `KNOWN_THEOREM_SPECS`."""
+    specs_by_id: dict[str, TheoremSpec] = dict(KNOWN_THEOREM_SPECS)
+    alias_index: dict[str, TheoremSpec] = dict(_ALIAS_INDEX)
+
+    for entry in _load_manifest_entries(manifest=manifest, bundle=bundle):
+        spec = _manifest_entry_to_theorem_spec(entry)
+        specs_by_id[spec.spec_id] = spec
+        for alias in spec.aliases:
+            previous = alias_index.get(alias)
+            if previous is None or previous.spec_id == spec.spec_id:
+                alias_index[alias] = spec
+            elif spec.is_dynamic_manifest:
+                raise ValueError(f"Manifest alias collision: {alias!r}")
+    return specs_by_id, alias_index
+
+
+def _selected_context(bundle: ir.PrcBundle, kind: type, selector: str, *, carrier: str | None = None):
+    keys = ("system_id", "sys_id") if selector in {"system_id", "sys_id"} else (selector,)
+    selectors = ir.validate_bundle_selectors(bundle)
+    selected = next((selectors[k] for k in keys if k in selectors), None)
+    candidates = [selected] if selected is not None else [d for d in bundle.declarations if isinstance(d, kind)]
+    if carrier is not None:
+        candidates = [d for d in candidates if d.carrier.get("kind") == carrier]
+    return candidates[0] if len(candidates) == 1 else None
+
+
+def _check_theorem_stratum(stratum: str, spec: TheoremSpec) -> None:
+    entry = spec.manifest_entry or {}
+    if stratum == "S1/0ax" and (
+        spec.allowed_axioms or spec.target_lib == ir.PERIPHERY_LIBRARY
+        or entry.get("stratum") == "S1/Std3" or entry.get("noncomputable")
+    ):
+        raise ir.PrcCompileError(ir.COMPILE_ERR_STRATUM, "The selected theorem exceeds the declared S1/0ax profile")
+
+
+def _render_manifest_signature(entry: Mapping[str, Any]) -> tuple[str, str]:
+    """Render the manifest's independent type claim and an ordered theorem application."""
+    ident = f"(?:{ir._QUALIFIED_PART_RE.pattern})"
+    decl = str(entry.get("upstream_decl") or entry.get("decl", ""))
+
+    def safe_fragment(value: Any) -> str:
+        if not isinstance(value, str) or any(ord(c) < 32 or ord(c) in range(127, 160)
+                                             or c in "\u2028\u2029" for c in value):
+            raise ValueError(f"Invalid manifest Lean fragment: {value!r}")
+        text = value.strip()
+        if (not text or any(x in text for x in ("#", "/-", "-/", "--"))
+                or ir._FORBIDDEN_TARGET_A_CORE.search(text)
+                or ir._FORBIDDEN_TARGET_A_SYNTAX.search(text)
+                or re.search(r"\b(?:import|namespace|section|end|set_option|command|example|theorem|lemma|def|abbrev|opaque|structure|inductive|class|instance|run_meta|run_elab)\b", text)):
+            raise ValueError(f"Invalid manifest Lean fragment: {text!r}")
+        return text
+
+    for field_name in ("decl", "upstream_decl", "en_decl"):
+        if entry.get(field_name) is not None:
+            qualified = safe_fragment(entry[field_name])
+            if re.fullmatch(ident + r"(?:\." + ident + r")*", qualified) is None:
+                raise ValueError(f"Invalid manifest theorem identifier: {qualified!r}")
+    if not decl:
+        raise ValueError("Missing manifest theorem identifier")
+    conclusion = safe_fragment(entry.get("conclusion_template", ""))
+    rows: list[dict[str, str]] = []
+    names: set[str] = set()
+
+    def valid_binder(name: str) -> None:
+        safe_fragment(name)
+        if re.fullmatch(ident, name) is None or name in ir._LEAN_RESERVED_ATOMS:
+            raise ValueError(f"Invalid manifest binder: {name!r}")
+
+    def add(name: str, typ: str, kind: str) -> None:
+        valid_binder(name)
+        if name in names:
+            raise ValueError(f"Invalid or duplicate manifest binder: {name!r}")
+        if kind not in {"explicit", "implicit", "instance"}:
+            raise ValueError(f"Invalid manifest binder kind: {kind!r}")
+        names.add(name)
+        rows.append({"name": name, "type": safe_fragment(typ), "kind": kind})
+
+    for t in entry.get("telescope", ()):
+        add(t.get("name", ""), t.get("type", ""), t.get("kind", "explicit"))
+    for i, instance in enumerate(entry.get("instances", ())):
+        if isinstance(instance, Mapping):
+            typ = safe_fragment(instance.get("type", ""))
+            name = instance.get("name", f"inst{i}")
+        else:
+            typ = safe_fragment(instance)
+            name = f"inst{i}"
+        valid_binder(name)
+        if typ in names or any(ir._type_key(typ) == ir._type_key(t["type"]) for t in rows):
+            continue
+        head = typ.split()[0].split(".")[-1] if typ.split() else ""
+        if not head or not head[0].isupper() or " " not in typ:
+            continue
+        add(name, typ, "instance")
+    for i, req in enumerate(entry.get("required_premises", ())):
+        req = safe_fragment(req)
+        if _required_telescope_binder(entry, i, req) is not None:
+            continue
+        add(f"hPremise{i + 1}", req, "explicit")
+    lets = []
+    for binding in entry.get("let_bindings", ()):
+        binding = safe_fragment(binding).rstrip(";").strip()
+        if re.fullmatch(r"let\s+" + ident + r"(?:\s*:[^;]+)?\s*:=\s*[^;]+", binding) is None:
+            raise ValueError(f"Invalid manifest let binding: {binding!r}")
+        lets.append(binding + "; ")
+    brackets = {"explicit": ("(", ")"), "implicit": ("{", "}"), "instance": ("[", "]")}
+    binders = []
+    fun_binders = []
+    for t in rows:
+        left, right = brackets[t["kind"]]
+        binders.append(f"{left}{t['name']} : {t['type']}{right}")
+        fun_binders.append("{" + t["name"] + "}" if t["kind"] == "implicit" else t["name"])
+    sig = "".join(lets) + conclusion
+    decl_lean = ".".join(
+        f"«{seg}»" if not seg.startswith("«") and any(ord(ch) >= 0x2E80 for ch in seg) else seg
+        for seg in ir.split_qualified_parts(decl)
+    )
+    proof = "@" + decl_lean
+    if rows:
+        ident_tok_re = ir._QUALIFIED_PART_RE
+        used_in_tail = set(ident_tok_re.findall(sig))
+        pending_binders: list[str] = []
+        for t in reversed(rows):
+            name = t["name"]
+            typ = t["type"]
+            kind = t["kind"]
+            if kind == "explicit" and name not in used_in_tail:
+                if pending_binders:
+                    sig = f"∀ {' '.join(pending_binders)}, {sig}"
+                    pending_binders = []
+                needs_parens = any(tok in typ for tok in ("∀", "→", "↔", "->", "<->", "∃", "let "))
+                sig = f"({typ}) → {sig}" if needs_parens else f"{typ} → {sig}"
+            else:
+                left, right = brackets[kind]
+                pending_binders.insert(0, f"{left}{name} : {typ}{right}")
+            used_in_tail.update(ident_tok_re.findall(typ))
+        if pending_binders:
+            sig = f"∀ {' '.join(pending_binders)}, {sig}"
+        proof = f"fun {' '.join(fun_binders)} => {proof} {' '.join(t['name'] for t in rows)}"
+    return sig, proof
+
+
+_QUOTIENT_BINDER_NAMES = {"hR": "hAgree", "hP1": "hYes", "hP2": "hNo", "hC": "hClosed"}
+_STRUCTURED_PREMISES = frozenset({
+    "bool", "not", "and", "or", "imp", "iff", "forall", "exists",
+    "lt", "le", "gt", "ge", "eq", "ne", "call",
+})
+
+
+def _match_premise_binder(premise: Mapping[str, Any], spec: TheoremSpec,
+                          used_binders: set[str], shadowed: Collection[str] = ()) -> str | None:
+    """Return the unique unused binder whose registered premise matches this node."""
+    op = premise.get("op")
+    if not isinstance(op, str):
+        return None
+    keys = set(premise)
+    shadowed = {ir._name_key(name) for name in shadowed}
+    names = {b.binder for b in spec.binders}
+    aliases = (_QUOTIENT_BINDER_NAMES if not spec.is_dynamic_manifest
+               and spec.builtin_spec_id == "quotient_blindness" else {})
+    if op == "atom" and keys == {"op", "name"}:
+        name = premise["name"]
+    elif keys == {"op"}:
+        name = op
+    else:
+        name = None
+    if name is not None:
+        if not isinstance(name, str):
+            return None
+        name = ir._name_key(name)
+        if name in shadowed:
+            return None
+        binder = aliases.get(name, name)
+        return binder if binder in names and binder not in used_binders and binder not in shadowed else None
+
+    raw = op == "raw_premise"
+    if raw:
+        if not {"op", "text"} <= keys <= {"op", "text", "id", "binder"}:
+            return None
+        if not isinstance(premise["text"], str):
+            return None
+        if ir._name_key(premise["text"]) in shadowed:
+            return None
+        text = ir._type_key(premise["text"])
+    elif op not in _STRUCTURED_PREMISES and keys != {"op", "args"}:
+        return None
+
+    entry = spec.manifest_entry or {}
+    required = entry.get("required_premises", ())
+    templates = entry.get("ir_premises", ())
+    candidates = []
+    for index, binder in enumerate(spec.binders):
+        types = {binder.expected_type}
+        if index < len(required):
+            req = required[index]
+            types.add(req)
+            row = _required_telescope_binder(entry, index, req)
+            if row:
+                types.add(row["type"])
+        if binder.binder in shadowed:
+            continue
+        if raw:
+            if any(premise[k] != binder.binder for k in ("id", "binder") if k in premise):
+                continue
+            matches = (aliases.get(ir._name_key(premise["text"]), ir._name_key(premise["text"])) == binder.binder
+                       or any(text == ir._type_key(t) for t in types))
+        else:
+            matches = index < len(templates) and ir.same_ir(premise, templates[index])
+            if not matches and op in _STRUCTURED_PREMISES:
+                matches = any(ir.same_ir(premise, _template_ir(t)) for t in types)
+            if not matches and keys == {"op", "args"}:
+                for typ in types:
+                    words = typ.split()
+                    if (len(words) > 1 and re.fullmatch(r"[^\W\d]\w*(?:\.[^\W\d]\w*)*", op)
+                            and (words[0] == op or words[0].endswith("." + op))
+                            and ir.same_ir(words[1:], premise["args"])):
+                        matches = True
+                        break
+        if matches and binder.binder not in used_binders:
+            candidates.append(binder.binder)
+    return candidates[0] if len(candidates) == 1 else None
+
+
+def _theorem_signature_and_proof(spec: TheoremSpec, bundle: ir.PrcBundle | None = None) -> tuple[str, str]:
+    """Render the registered theorem's independent type and its proof term."""
+    if spec.is_dynamic_manifest:
+        return _render_manifest_signature(spec.manifest_entry or {})
+
+    if spec.builtin_spec_id == "competing_clocks_iff":
+        sys_decl = (_selected_context(bundle, ir.SysDecl, "system_id", carrier="CompetingClocks")
+                    if bundle else None)
+        if sys_decl is not None and isinstance(sys_decl.raw.get("clocks"), Sequence):
+            times = [str(ir.to_exact_int(v, "clock")) for v in sys_decl.raw["clocks"]]
+            inner_sig = (
+                "∀ C : ConstructiveSynthesis.ReflectiveCapture.CompetingClocks, "
+                "(∃ π : ConstructiveSynthesis.ReflectiveCapture.CausalPolicy, "
+                "Daoli.Target.«解锁» C π) ↔ Daoli.Target.«几» C"
+            )
+            inner_proof = "fun C => Daoli.Target.«察转早于三限» C"
+            if times and len(times) == 5:
+                vals = [int(t) for t in times]
+                if vals[0] + vals[1] < min(vals[2:]):
+                    c_term = "⟨" + ", ".join(times) + "⟩"
+                    inner_sig = (
+                        f"let C : ConstructiveSynthesis.ReflectiveCapture.CompetingClocks := {c_term}; "
+                        "(∃ π : ConstructiveSynthesis.ReflectiveCapture.CausalPolicy, "
+                        "Daoli.Target.«解锁» C π) ↔ Daoli.Target.«几» C"
+                    )
+                    inner_proof = f"Daoli.Target.«察转早于三限» {c_term}"
+        else:
+            inner_sig = (
+                "∀ C : ConstructiveSynthesis.ReflectiveCapture.CompetingClocks, "
+                "(∃ π : ConstructiveSynthesis.ReflectiveCapture.CausalPolicy, "
+                "Daoli.Target.«解锁» C π) ↔ Daoli.Target.«几» C"
+            )
+            inner_proof = "fun C => Daoli.Target.«察转早于三限» C"
+
+    elif spec.builtin_spec_id == "quotient_blindness":
+        inner_sig = (
+            "∀ {U : Type} {R : U → U → Prop} {P C : U → Prop} {u₁ u₂ : U}, "
+            "同[R] u₁ u₂ → P u₁ → ¬ P u₂ → 闭[R] C → ¬ (∀ u, C u ↔ P u)"
+        )
+        inner_proof = (
+            "fun hAgree hYes hNo hClosed => "
+            "Daoli.Target.«同盲不可两全» hAgree hYes hNo hClosed"
+        )
+
+    elif spec.builtin_spec_id == "coupled_pair_scale":
+        inner_sig = (
+            "∀ {V : Type} (M : Becoming.Kernel.DissipativeOpen.OrderedScale V) "
+            "(hI : Becoming.Kernel.DissipativeOpen.Interchange M), "
+            "Becoming.Kernel.DissipativeOpen.RightCancellative M → "
+            "∀ {X₁ U₁ Y₁ X₂ U₂ Y₂ : Type} "
+            "(D₁ : Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X₁ U₁ Y₁) "
+            "(D₂ : Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X₂ U₂ Y₂) "
+            "(R : V) (Allow : (X₁ × X₂) → (U₁ × U₂) → Prop), "
+            "(∀ x₁ x₂ u₁ u₂, Allow (x₁, x₂) (u₁, u₂) → "
+            "D₁.inRate u₁ (D₁.out x₁ u₁) +[M] D₂.inRate u₂ (D₂.out x₂ u₂) ≤[M] "
+            "D₁.outRate u₁ (D₁.out x₁ u₁) +[M] D₂.outRate u₂ (D₂.out x₂ u₂)) → "
+            "闭[Becoming.Kernel.Modal.procStepRel ((Daoli.Target.coupledPairScale M hI D₁ D₂).toProcess Allow)] "
+            "(fun p => D₁.storage p.1 +[M] D₂.storage p.2 ≤[M] R)"
+        )
+        inner_proof = (
+            "fun {V} M hI hRC {X₁} {U₁} {Y₁} {X₂} {U₂} {Y₂} D₁ D₂ R Allow hNeutral => "
+            "(@Daoli.Target.«偶环中和守核_泛» V M hI hRC X₁ U₁ Y₁ X₂ U₂ Y₂ D₁ D₂ R Allow hNeutral).1"
+        )
+
+    elif spec.builtin_spec_id == "anti_ranking":
+        inner_sig = (
+            "∀ {C S : Type} (live : C → S → Prop) (le : S → S → Prop), "
+            "(∀ x y, le x y ∨ le y x) → ∀ {c d : C} {a b : S}, "
+            "live c a → ¬ live c b → live d b → ¬ live d a → "
+            "¬ (∀ x y, le x y → ∀ ctx, live ctx x → live ctx y)"
+        )
+        inner_proof = (
+            "fun {C} {S} live le leTotal {c} {d} {a} {b} hca hcb hdb hda => "
+            "@Becoming.Kernel.Enriched.total_refutes_crossed_relations C S live le leTotal c d a b hca hcb hdb hda"
+        )
+
+    elif spec.builtin_spec_id == "diagonal_incomplete":
+        inner_sig = (
+            "∀ {A B : Type} {same : B → B → Prop} {f : B → B} {φ : Nat → A → A → B}, "
+            "Becoming.Kernel.Diagonal.Unfolds same f φ → "
+            "Becoming.Kernel.Diagonal.Moves same f → "
+            "∀ n : Nat, ¬ Becoming.Kernel.Diagonal.Says same (φ n) (Becoming.Kernel.Diagonal.gap f (φ n))"
+        )
+        inner_proof = (
+            "fun hUnfolds hMoves n => "
+            "Becoming.Kernel.Diagonal.Unfolds.incomplete hUnfolds hMoves n"
+        )
+
+    elif spec.builtin_spec_id == "diagonal_claims_incomplete":
+        inner_sig = (
+            "∀ {A : Type} (ψ : A → A → Prop), "
+            "¬ ∀ g : A → Prop, Becoming.Kernel.Diagonal.Says Iff ψ g"
+        )
+        inner_proof = "fun ψ => Daoli.Target.«自指无全言» ψ"
+
+    elif spec.builtin_spec_id == "param_indep":
+        inner_sig = (
+            "∀ {D V : Type} {law : D → V → Prop}, "
+            "Becoming.Kernel.Modal.ParamIndep law → ∀ {Target : D → V → Prop} "
+            "{d : D} {v : V}, law d v → ∀ {v₀ : V}, ¬ Target d v₀ → "
+            "¬ (∀ d' v', law d' v' → Target d' v')"
+        )
+        inner_proof = (
+            "fun {D} {V} {law} ind {Target} {d} {v} holds {v₀} fails => "
+            "@Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep D V law ind Target d v holds v₀ fails"
+        )
+
+    elif spec.builtin_spec_id == "cross_species_way":
+        inner_sig = (
+            "∀ {World Context Agent A C B : Type 0} {Obs View : Agent → Type 0} "
+            "(F : «见道».«道场» World Context) "
+            "(Z : ∀ i : Agent, «见道».«择压» World (View i)) "
+            "(M : ∀ i : Agent, «见道».«心智» World (Obs i)) "
+            "(obs_rel : Agent → World → World → Prop) "
+            "(x₀ : World), «见道».«道» F x₀ → "
+            "(∀ i : Agent, «见道».«痛痒穿透» F (Z i) (M i)) → "
+            "(∀ i x y, Daoli.Target.Way.«同观» obs_rel i x y → (M i).«观» x = (M i).«观» y) → "
+            "∀ (rel : World → World → Prop) (center : Agent → World) (sig : Agent → Nat → World → Prop), "
+            "(∀ x y, rel x y → F.«缘» x y) → "
+            "(∀ g : World, ∃ q : Agent, Becoming.WithinClosure rel (center q) g) → "
+            "(∀ p : Agent, Becoming.SubTrue (Becoming.Boundary rel (center p)) (Becoming.SignificantWithin sig p)) → "
+            "Becoming.StandpointInvariant sig → "
+            "∀ (P : Generative.Process World A) (Q : Generative.Process C B) "
+            "(π : C → World) (targets : (World → Prop) → Prop) (c₀ : C), "
+            "(∀ s a t, P.step s a t → F.«缘» s t) → "
+            "π c₀ = x₀ → "
+            "(∀ c₁ b c₂, Q.step c₁ b c₂ → F.«缘» (π c₁) (π c₂)) → "
+            "ConstructiveSynthesis.ReflectiveCapture.OpenFuture P targets x₀ → "
+            "Daoli.Native.«可撤» P Q π x₀ c₀ → "
+            "Daoli.Target.Way.«十合见道结论» F Z M obs_rel x₀ rel center sig P Q π targets c₀"
+        )
+        inner_proof = (
+            "fun F Z M obs_rel x₀ hInit hPass hObsCompat rel center sig "
+            "hRelEdge hCov hSub hNoSelfOther P Q π targets c₀ hPStep hProjInit hQStep hOpen hRev => "
+            "Daoli.Target.Way.«跨种同道收敛» F Z M obs_rel x₀ hInit hPass hObsCompat rel center sig "
+            "hRelEdge hCov hSub hNoSelfOther P Q π targets c₀ hPStep hProjInit hQStep hOpen hRev"
+        )
+
+    elif spec.builtin_spec_id == "dv_gap_eq_kl":
+        inner_sig = (
+            "∀ {U : Type} (S : Finset U) (π ℓ q : U → ℝ) (θ : ℝ), "
+            "ProbabilityCore.DonskerVaradhan.IsFullSupportPrior S π → "
+            "ProbabilityCore.DonskerVaradhan.IsSimplexDist S q → "
+            "0 < θ → "
+            "ProbabilityCore.DonskerVaradhan.riskSensitiveValue S π ℓ θ - "
+            "ProbabilityCore.DonskerVaradhan.dvObjective S π ℓ θ q = "
+            "(1 / θ) * Becoming.FreeEnergy.divergence S q (ProbabilityCore.DonskerVaradhan.tiltedLaw S π ℓ θ)"
+        )
+        inner_proof = (
+            "fun S π ℓ q θ hπ hq hθ => "
+            "ProbabilityCore.DonskerVaradhan.dv_gap_eq_kl S π ℓ q (θ := θ) hπ hq hθ"
+        )
+
+    elif spec.builtin_spec_id == "umegaki_dpi_kraus":
+        inner_sig = (
+            "∀ {ι m n : Type} [Fintype ι] [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] "
+            "(Φ : QuantumOperatorLayer.KrausChannel ι m n) "
+            "(ρ σ : QuantumOperatorLayer.DensityState m), "
+            "UmegakiDPI.SupportLe ρ.mat σ.mat → "
+            "UmegakiDPI.umegakiRelEnt (Φ.applyDensity ρ) (Φ.applyDensity σ) ≤ "
+            "UmegakiDPI.umegakiRelEnt ρ σ"
+        )
+        inner_proof = (
+            "fun Φ ρ σ hsupp => UmegakiDPI.umegakiRelEnt_dpi_kraus Φ ρ σ hsupp"
+        )
+
+    elif spec.builtin_spec_id == "residual_passthrough":
+        inner_sig = (
+            "∀ (η lam θ₀ θ_star Δ R_track : ℝ) (target : Nat → ℝ), "
+            "0 < η * (1 - lam) → "
+            "η * (1 - lam) ≤ 1 → "
+            "(∀ t : Nat, |target (t + 1) - target t| ≤ Δ) → "
+            "Δ ≤ R_track * (η * (1 - lam)) → "
+            "|θ₀ - target 0| ≤ R_track → "
+            "let ρ := 1 - η * (1 - lam); "
+            "(0 ≤ ρ ∧ ρ < 1) ∧ "
+            "(∀ t : Nat, |SymbolicFlow.judgeStationaryOrbit η lam θ₀ θ_star t - θ_star| = ρ ^ t * |θ₀ - θ_star|) ∧ "
+            "(∀ t : Nat, |SymbolicFlow.judgeMovingOrbit η lam θ₀ target t - target t| ≤ R_track)"
+        )
+        inner_proof = (
+            "fun η lam θ₀ θ_star Δ R_track target hStepPos hStepLeOne hDrift hRadius hInit => "
+            "SymbolicFlow.residual_passthrough_contracts_and_tracks_moving_ground "
+            "η lam θ₀ θ_star Δ R_track target hStepPos hStepLeOne hDrift hRadius hInit"
+        )
+
+    else:
+        raise ValueError(f"Unsupported Target A theorem spec {spec.spec_id!r}")
+
+    return inner_sig, inner_proof
+
+
 def to_lean(
     ast: SurfaceModule,
     *,
@@ -3059,7 +4058,6 @@ def to_lean(
 ) -> str:
     """Emit Lean 4 targeting `CompilerTarget*` (and `DaoliDSL` concrete syntax when `use_dsl=True`)."""
     mf = manifest if manifest is not None else load_import_manifest()
-    from . import target_a
 
     for d in ast.declarations:
         for _, typ in d.params:
@@ -3074,15 +4072,15 @@ def to_lean(
                 for typ in node.get("var_types", {}).values():
                     _validate_lean_type_fragment(typ, span=d.span)
     if manifest is not None:
-        target_a._load_manifest_entries(manifest=mf)
+        _load_manifest_entries(manifest=mf)
     resolved = resolve_surface(ast, mf)
     modules = {entry["module"] for rd in resolved["declarations"] for entry in rd["manifest_bindings"]}
-    needs_periphery = target_a.PERIPHERY_LIBRARY in modules or any(
+    needs_periphery = ir.PERIPHERY_LIBRARY in modules or any(
         d.stratum == "S1/Std3" or d.scale_sort == "realPeriphery" or
         any(node.get("scale") == "realPeriphery" for expr in (*d.premises, d.conclusion, d.allowed_expr)
             for node in _walk_expr(expr)) for d in ast.declarations
     )
-    needs_way = target_a.WAY_LIBRARY in modules
+    needs_way = ir.WAY_LIBRARY in modules
 
     lines: list[str] = ["import CompilerTarget"]
     if needs_way:
@@ -3094,7 +4092,7 @@ def to_lean(
 
     for rd in resolved["declarations"]:
         for entry in rd["manifest_bindings"]:
-            imp = f"import {target_a._validate_repo_module(entry['module'])}"
+            imp = f"import {ir._validate_repo_module(entry['module'])}"
             if imp not in lines:
                 lines.append(imp)
     lines.append("open scoped Daoli.Target")
@@ -3177,24 +4175,24 @@ def to_lean(
         elif d.kind in {"law", "claim", "run_monitor"}:
             me = _resolve_shorthand_entry(rd, mf)
             if me is not None:
-                spec = target_a._manifest_entry_to_theorem_spec(me.to_dict())
-                target_a._check_theorem_stratum(d.stratum, spec)
-                signature, proof = target_a._theorem_signature_and_proof(spec)
-                signature, proof = target_a._wrap_commitments(rd["v_set"], signature, proof)
+                spec = _manifest_entry_to_theorem_spec(me.to_dict())
+                _check_theorem_stratum(d.stratum, spec)
+                signature, proof = _theorem_signature_and_proof(spec)
+                signature, proof = ir._wrap_commitments(rd["v_set"], signature, proof)
                 lines.append(f"theorem {d.id} : {signature} := {proof}")
                 continue
             bound = frozenset(dict(d.params)) | {a for a, _, _ in d.let_aliases}
             ir_body = _surface_expr_to_ir(d.conclusion, bound)
             ir_premises = [_surface_expr_to_ir(p, bound) for p in d.premises]
-            is_prop = target_a._is_prop_ast(ir_body, bound=bound) and all(target_a._is_prop_ast(p, bound=bound) for p in ir_premises)
+            is_prop = ir.is_prop_ast(ir_body, bound=bound) and all(ir.is_prop_ast(p, bound=bound) for p in ir_premises)
             if is_prop:
                 authored = {"op": "pre_imp", "premises": ir_premises, "conclusion": ir_body} if ir_premises else ir_body
                 declaration_map = {rd["id"]: rd for rd in resolved["declarations"]}
                 try:
-                    expanded, names = target_a._elaborate_prop_aliases(authored, d.let_aliases, dict(d.params), declaration_map)
+                    expanded, names = ir._elaborate_prop_aliases(authored, d.let_aliases, dict(d.params), declaration_map)
                 except ValueError as exc:
                     raise SurfaceParseError(ir.COMPILE_ERR_PRECEDENCE, str(exc), span=d.span) from exc
-                prop_s = target_a._emit_prop_ast_lean(expanded)
+                prop_s = ir._emit_prop_ast_lean(expanded)
                 binder_pfx = " ".join(f"({name} : Prop)" for name in names) + " " if names else ""
             elif d.premises and d.conclusion is not None:
                 pres = " → ".join(f"({_fmt_lean_expr(p, default_scale=d.scale_sort)})" for p in d.premises)
@@ -3207,7 +4205,7 @@ def to_lean(
                 prop_s = _with_lean_lets(prop_s, d)
             if d.v_set:
                 for v in reversed(sorted(d.v_set)):
-                    v_name = target_a._safe_ident(v)
+                    v_name = ir._safe_ident(v)
                     prop_s = f"∀ ({v_name} : Prop), {v_name} → ({prop_s})"
             suffix = "spec" if d.kind == "run_monitor" else "prop"
             lines.append(f"def {d.id}_{suffix} {binder_pfx}: Prop := {prop_s}")
@@ -3522,7 +4520,6 @@ def ast_to_bundle(
     """Convert any 9-construct SurfaceModule AST into a canonical PrcBundle dict."""
     mf = manifest if manifest is not None else load_import_manifest()
     if manifest is not None:
-        from .target_a import _load_manifest_entries
         _load_manifest_entries(manifest=mf)
     resolved = resolve_surface(ast, mf, _enforce_ir_metadata=False)
     primary = _select_target(resolved, _module_target(ast, selected_id), _LOWERABLE_TARGETS)
@@ -4320,19 +5317,16 @@ def _manifest_conclusion_matches(conclusion: Mapping[str, Any], entry: Mapping[s
     template = str(entry.get("conclusion_template", ""))
     if not template:
         return False
-    from .target_a import _same_ir
-    if _same_ir(conclusion, {"op": "raw_conclusion", "text": template}):
+    if ir.same_ir(conclusion, {"op": "raw_conclusion", "text": template}):
         return True
     parsed = _template_ir(template)
     if parsed is None:
         return False
-    return _same_ir(_alpha_normalize_expr(conclusion, {}, [0]), _alpha_normalize_expr(parsed, {}, [0]))
+    return ir.same_ir(_alpha_normalize_expr(conclusion, {}, [0]), _alpha_normalize_expr(parsed, {}, [0]))
 
 
 def _manifest_body_matches(premises: Sequence[Mapping[str, Any]], conclusion: Mapping[str, Any],
                            entry: Mapping[str, Any]) -> bool:
-    from .target_a import _manifest_entry_to_theorem_spec, _match_premise_binder
-
     if not _manifest_conclusion_matches(conclusion, entry):
         return False
     spec = _manifest_entry_to_theorem_spec(entry)

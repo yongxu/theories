@@ -7,7 +7,7 @@ use alloc::vec::Vec;
 use daoli_kernel::lean_export::export_env_to_lean4_with_budget;
 use daoli_kernel::{
     decode_dcert, encode_dcert, verify_dcert_against_goal_bundle, CertBundle, DeclInput, Env,
-    KernelBudget, TaintEffect, Totality, VerifiedCert,
+    KernelBudget, KernelError, TaintEffect, Totality, VerifiedCert,
 };
 
 use crate::ast::{SDecl, SExpr, SModule, STactic};
@@ -94,12 +94,12 @@ pub(crate) fn finish_proof(
     let (verified, env) =
         verify_dcert_against_goal_bundle(&dcert_bytes, &goal_bytes, &mut v_budget)?;
 
-    let lean4 = if export_lean {
-        Some(export_env_to_lean4_with_budget(
-            &env,
-            verified.root_id,
-            &mut v_budget,
-        )?)
+    let lean4 = if export_lean && verified.root_eff.is_clean_s1() {
+        match export_env_to_lean4_with_budget(&env, verified.root_id, &mut v_budget) {
+            Ok(code) => Some(code),
+            Err(KernelError::OfferLeanAnchor | KernelError::TaintDrop) => None,
+            Err(err) => return Err(err.into()),
+        }
     } else {
         None
     };

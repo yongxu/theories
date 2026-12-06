@@ -20,10 +20,10 @@ const manifest = JSON.parse(readFileSync(path.join(root, 'web/dist/manifest.json
 for (const req of ['daoli_core_wasm', 'daoli_kernel_wasm', 'daoli_stage0_wasm', 'daoli_elab_wasm', 'daoli_smt_wasm', 'daoli_cgg_wasm', 'wen-stage2']) {
   assert.ok(manifest[req]?.bytes > 1000, `manifest missing ${req}`);
 }
-assert.equal(manifest.daoli_kernel_wasm.bytes, 155753, 'daoli_kernel_wasm.wasm frozen byte length');
+assert.equal(manifest.daoli_kernel_wasm.bytes, 178251, 'daoli_kernel_wasm.wasm frozen byte length');
 assert.equal(
   manifest.daoli_kernel_wasm.sha256,
-  'ed668410e1ad01cec9e37883c45215913d46d58f8e87087c58f1d6e3435745aa',
+  '18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9',
   'daoli_kernel_wasm.wasm frozen SHA-256',
 );
 {
@@ -330,11 +330,11 @@ const cggKeys = Object.keys(cggExamples);
 assert.ok(cggKeys.length >= 5, 'at least five CGG examples');
 const cgg = async (name) => handler({ tab: 'cgg', input: cggExamples[name] });
 
-const op12Ok = await cgg('Op 12 · S1 若开，则流 (KERNEL_VERIFIED)');
+const op12Ok = await cgg('Op 12 · S1 若开，则流 (SHAPE_AND_TAINT_CHECKED)');
 assert.equal(op12Ok.cgg_op, 12);
 assert.equal(op12Ok.ok, true, JSON.stringify(op12Ok));
-assert.equal(op12Ok.status, 'KERNEL_VERIFIED');
-assert.equal(op12Ok.verdict, 'KERNEL_VERIFIED');
+assert.equal(op12Ok.status, 'SHAPE_AND_TAINT_CHECKED');
+assert.equal(op12Ok.verdict, 'SHAPE_AND_TAINT_CHECKED');
 assert.equal(op12Ok.kernel_verified, true);
 assert.equal(op12Ok.kernel_stratum, 'S1');
 assert.equal(op12Ok.root_id, 34);
@@ -343,9 +343,9 @@ assert.equal(op12Ok.sha256?.length, 64);
 assert.deepEqual(op12Ok.cgg_checker, { ok: true, error_codes: [] }, 'unary K1.App passes cgg_checker');
 assert.equal(op12Ok.overall_certification, 'NEVER_CERTIFIED_BY_FINITE_LOGS');
 // The same wire as `{ op, payload }` and as JSON text yields the same certificate.
-const flatWire = cggExamples['Op 12 · S1 若开，则流 (KERNEL_VERIFIED)'];
+const flatWire = cggExamples['Op 12 · S1 若开，则流 (SHAPE_AND_TAINT_CHECKED)'];
 const op12Env = await handler({ tab: 'cgg', input: JSON.stringify({ op: 12, payload: flatWire }) });
-assert.equal(op12Env.status, 'KERNEL_VERIFIED');
+assert.equal(op12Env.status, 'SHAPE_AND_TAINT_CHECKED');
 assert.equal(op12Env.sha256, op12Ok.sha256);
 
 const op12Fw2 = await cgg('Op 12 · FW2 S1→S3 smuggle (REJECTED_FW2)');
@@ -366,16 +366,16 @@ assert.equal(op12Rule2.kernel_verified, false);
 assert.deepEqual(op12Rule2.unmapped_glyphs, ['鲲'], '依然未知 kept, never erased');
 assert.equal(op12Rule2.dcert_len, undefined);
 assert.equal(op12Rule2.overall_certification, 'NEVER_CERTIFIED_BY_FINITE_LOGS');
-console.log('PASS IDE v2 Tab 语 Op 12: KERNEL_VERIFIED (cgg_checker ok) · REJECTED_FW2 (E-CGG-FW2-TAINT) · UNDECIDED_UNMAPPED_YET (鲲)');
+console.log('PASS IDE v2 Tab 语 Op 12: SHAPE_AND_TAINT_CHECKED (cgg_checker ok) · REJECTED_FW2 (E-CGG-FW2-TAINT) · UNDECIDED_UNMAPPED_YET (鲲)');
 
 // v2-5. Tab 语 · Semantic CGG — Op 13 (`VerbSchema` spec)
-assert.equal(selectCggOp(cggExamples['Op 13 · VerbSchema 抓 neutral S1 (KERNEL_VERIFIED)']).op, 13, 'kind cgg-verb-schema-v1 selects Op 13');
+assert.equal(selectCggOp(cggExamples['Op 13 · VerbSchema 抓 neutral S1 (SHAPE_AND_TAINT_CHECKED)']).op, 13, 'kind cgg-verb-schema-v1 selects Op 13');
 assert.equal(selectCggOp(flatWire).op, 12, 'kind cgg-wall3-v1 selects Op 12');
 assert.equal('kind' in selectCggOp(flatWire).payload, false, 'flat envelope keys are stripped');
-const op13Ok = await cgg('Op 13 · VerbSchema 抓 neutral S1 (KERNEL_VERIFIED)');
+const op13Ok = await cgg('Op 13 · VerbSchema 抓 neutral S1 (SHAPE_AND_TAINT_CHECKED)');
 assert.equal(op13Ok.cgg_op, 13);
 assert.equal(op13Ok.ok, true, JSON.stringify(op13Ok));
-assert.equal(op13Ok.status, 'KERNEL_VERIFIED');
+assert.equal(op13Ok.status, 'SHAPE_AND_TAINT_CHECKED');
 assert.equal(op13Ok.kernel_verified, true);
 assert.equal(op13Ok.verb, '抓');
 assert.equal(op13Ok.stratum, 'S1');
@@ -395,11 +395,11 @@ assert.equal(op13Fw2.errors?.[0]?.python_code, 'E-FW2-SMUGGLE');
 assert.equal(op13Fw2.errors?.[0]?.message, "E-FW2-SMUGGLE: Stratum S3 VerbSchema '指' cannot declare lean_anchors");
 assert.equal(op13Fw2.kernel_verified, false);
 assert.equal(op13Fw2.dcert_len, undefined);
-console.log('PASS IDE v2 Tab 语 Op 13: VerbSchema 抓 S1 KERNEL_VERIFIED · 指 S3 + lean_anchors REJECTED_FW2 (E-FW2-SMUGGLE)');
+console.log('PASS IDE v2 Tab 语 Op 13: VerbSchema 抓 S1 SHAPE_AND_TAINT_CHECKED · 指 S3 + lean_anchors REJECTED_FW2 (E-FW2-SMUGGLE)');
 
 // v2-5b. Tab 语 · Semantic CGG — Op 14 (`execute_verb_transition_cert_op`: 4 unfolding theorems, Lean 4 export, capture, backaction, gates)
-const op14OpenKey = 'Op 14 · 见道 Open Future AG EF + Lean 4 (KERNEL_VERIFIED)';
-const op14TrapKey = 'Op 14 · 自盲吸锁 Capture Basin (KERNEL_VERIFIED)';
+const op14OpenKey = 'Op 14 · 见道 Open Future AG EF + Lean 4 (FINITE_MODEL_PROPERTY_PROVED)';
+const op14TrapKey = 'Op 14 · 自盲吸锁 Capture Basin (FINITE_MODEL_PROPERTY_PROVED)';
 const op14BackKey = 'Op 14 · Performative Backaction Claim (REJECTED_BACKACTION_PRESENT)';
 assert.equal(selectCggOp(cggExamples[op14OpenKey]).op, 14, 'Op 14 open future selects Op 14');
 assert.equal(selectCggOp(cggExamples[op14TrapKey]).op, 14, 'Op 14 capture basin selects Op 14');
@@ -408,8 +408,8 @@ assert.equal(selectCggOp(cggExamples[op14BackKey]).op, 14, 'Op 14 backaction cla
 const op14Open = await cgg(op14OpenKey);
 assert.equal(op14Open.cgg_op, 14);
 assert.equal(op14Open.ok, true, JSON.stringify(op14Open));
-assert.equal(op14Open.status, 'KERNEL_VERIFIED');
-assert.equal(op14Open.verdict, 'KERNEL_VERIFIED');
+assert.equal(op14Open.status, 'FINITE_MODEL_PROPERTY_PROVED');
+assert.equal(op14Open.verdict, 'FINITE_MODEL_PROPERTY_PROVED');
 assert.equal(op14Open.kernel_verified, true);
 assert.equal(op14Open.overall_certification, 'NEVER_CERTIFIED_BY_FINITE_LOGS');
 assert.equal(op14Open.open_future_branch, 'open_future');
@@ -427,7 +427,7 @@ assert.match(op14Open.lean4, /theorem |def |inductive /, 'Op 14 Lean 4 export co
 const op14Trap = await cgg(op14TrapKey);
 assert.equal(op14Trap.cgg_op, 14);
 assert.equal(op14Trap.ok, true, JSON.stringify(op14Trap));
-assert.equal(op14Trap.status, 'KERNEL_VERIFIED');
+assert.equal(op14Trap.status, 'FINITE_MODEL_PROPERTY_PROVED');
 assert.equal(op14Trap.kernel_verified, true);
 assert.equal(op14Trap.open_future_branch, 'post_fixed_capture');
 assert.equal(op14Trap.overall_certification, 'NEVER_CERTIFIED_BY_FINITE_LOGS');

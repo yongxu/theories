@@ -68,7 +68,7 @@ class UnifiedCompilerTests(unittest.TestCase):
         cgg5_files = (
             RUNTIME_PKG / "guarded_alignment/unified_compiler.py",
             RUNTIME_PKG / "guarded_alignment/unified_reverify_cgg4.py",
-            RUNTIME_PKG / "guarded_alignment/unified_cgg4_reverification.json",
+            WORKTREE / "daoli/unified_cgg4_reverification.json",
             RUNTIME_PKG / "tests/test_unified_compiler.py",
         )
         word_re = re.compile(r"[A-Za-z]+")

@@ -2,7 +2,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Tactic
-import ObservationalFidelity
+import ObservationalChannels.ObservationalFidelity
 
 /-!
 # Quantitative Transfer for Four Guarded-Runtime Failure Regimes (`QuantitativeTransfer`)

@@ -213,7 +213,7 @@
         "PolyTimeOversight.parity_stretch_asympIndist",
         "PolyTimeOversight.parity_stretch_unbounded_gap"
       ],
-      "sha256": "f65738eecb490e5695e37ddfbf658a77a8623350a7ede7510a0af4620f1a4db5"
+      "sha256": "526daa6a64ce6a56fe07bd0e3f912a70538a8d20e9c149581d43a63c818b4f54"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/OversightBlindnessAndDelegation.lean",
@@ -232,7 +232,7 @@
         "PolyTimeOversight.keyed_binding_multi_round_soundness",
         "PolyTimeOversight.broken_binding_or_predictable_wall"
       ],
-      "sha256": "c4766f8b0842408e3d02b4fcf818c7a1cf19b8609605dd2feef4f24f8e5ea89b"
+      "sha256": "19478a7e22e6813e348a9ed05d4fa1bf1bf8a3fe07ff93d8e04c17686e4f73d0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight.lean",
@@ -258,7 +258,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/polytime-oversight-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "213813f3bb504d74e92878e27d6466230be38ad95e6712c8f646167834f121e1"
+      "sha256": "1d4e980ba2ffbb0503de24e74b809d83fd5320abf55e7cdc646a3f50c62e5e77"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/check_polytime_oversight.py",
@@ -301,7 +301,6 @@
       "success_value": "passed"
     }
   ],
-  "related": [],
   "history": [
     {
       "en": "2026-12-06: Recorded verified PolyTimeOversight package (#121, 153 authored theorems, 97 authored definitions, 37 headline contracts across 1 [] L1 module and 3 standard-Mathlib L2/root modules). AI-written."

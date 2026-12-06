@@ -4,7 +4,7 @@
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "lakefile": "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
   "single_lakefile_verified": true,
-  "periphery_manifest_module_count": 124,
+  "periphery_manifest_module_count": 126,
   "becoming_dir_total_lean_files": 611,
   "totals": {
     "censused_lean_modules": 97,
@@ -16,7 +16,7 @@
     "total_theorems": 4381,
     "dependency_edges": 963,
     "duplicate_clusters": 5,
-    "daoli_wasm_crates": 13
+    "daoli_wasm_crates": 14
   },
   "packages": [
     {
@@ -602,6 +602,7 @@
   },
   "daoli_wasm": {
     "workspace_members": [
+      "crates/daoli-spec",
       "crates/daoli-kernel",
       "crates/daoli-kernel-wasm",
       "crates/daoli-core",
@@ -616,10 +617,10 @@
       "cgg/daoli-cgg",
       "cgg/daoli-cgg-wasm"
     ],
-    "crate_count": 13,
+    "crate_count": 14,
     "frozen_kernel_wasm_seal": {
-      "bytes": 155753,
-      "sha256": "ed668410e1ad01cec9e37883c45215913d46d58f8e87087c58f1d6e3435745aa",
+      "bytes": 178251,
+      "sha256": "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9",
       "wasm_imports": 0,
       "floats": 0,
       "dcert_magic": "DCERT\\x01",
@@ -651,24 +652,178 @@
     },
     "crates": [
       {
+        "member": "crates/daoli-spec",
+        "name": "daoli-spec",
+        "dependencies": [],
+        "src_files": 5,
+        "src_bytes": 75945,
+        "file_sha256": {
+          "daoli-wasm/crates/daoli-spec/src/const_ids_gen.rs": "caee49f15be0e3b072a489b0b3428bba4153fd13f4c2ba906afde5ff5ba1f464",
+          "daoli-wasm/crates/daoli-spec/src/keywords_gen.rs": "290458b3176b154181751e9c63f53809bad33efa186245aee3e5e2776091c709",
+          "daoli-wasm/crates/daoli-spec/src/lexicon_gen.rs": "c2f3ecccfc6c85c517c1e229df668f96d1faed11d5f62030e388589faa7548e7",
+          "daoli-wasm/crates/daoli-spec/src/lib.rs": "ac48b5591750e46bb0235cd5956852aa814162cd11dce87b67cad6b07e5811a8",
+          "daoli-wasm/crates/daoli-spec/src/stamps_gen.rs": "641ec51a58419df74cdd397a4c70cc5704677c1584ff11e08e92a68bac8c29cd"
+        },
+        "pub_enums": {
+          "CombinatorId": [
+            "CoreRoot",
+            "K1Pi",
+            "K1Lam",
+            "K1App",
+            "K1Let",
+            "K2SigmaRefine",
+            "K2Restrict",
+            "K2ProjDom",
+            "K2ProjCod",
+            "K3Prod",
+            "K3Meet",
+            "K3Swap",
+            "K4ContextEq",
+            "K4ExactSummary",
+            "K4FiberPin",
+            "K4OpSeq",
+            "K5Lfp",
+            "K5Gfp",
+            "K5Box",
+            "K5Reach",
+            "K6aMonitorFW1",
+            "K6bOfferFW2",
+            "K6cQuoteWall4"
+          ],
+          "ElabKw": [
+            "Prelude",
+            "Inductive",
+            "Def",
+            "Theorem",
+            "Partial",
+            "Transparent",
+            "Opaque",
+            "Offer",
+            "Reading",
+            "LeanAnchor",
+            "Where",
+            "Prop",
+            "Type",
+            "Sort",
+            "Max",
+            "IMax",
+            "Succ",
+            "Fun",
+            "Forall",
+            "Let",
+            "In",
+            "By",
+            "If",
+            "Then",
+            "Pre",
+            "With",
+            "UnifyCheck",
+            "Intro",
+            "Apply",
+            "Exact",
+            "Cases",
+            "Induction",
+            "Rfl",
+            "Decide",
+            "Rewrite",
+            "Unify",
+            "Import",
+            "Struct",
+            "Class",
+            "Instance",
+            "Smt",
+            "Simp",
+            "Have",
+            "Calc",
+            "Hole"
+          ],
+          "Stratum": [
+            "S1",
+            "S2",
+            "S3",
+            "U"
+          ],
+          "SurfaceStratum": [
+            "S1",
+            "S2",
+            "S3",
+            "U",
+            "Exec",
+            "Meta"
+          ],
+          "Fiber": [
+            "ClusterHead",
+            "Wall4Head",
+            "DeclHead",
+            "ExprHead",
+            "TacticHead",
+            "RegisterTag"
+          ],
+          "UnfoldingMode": [
+            "CouplingBearing",
+            "HaltingClosing",
+            "OpeningPassthrough",
+            "SplittingMerging",
+            "FeedbackFixpoint",
+            "ProjectingNaming",
+            "TurningReversing",
+            "SustainingDissipating"
+          ],
+          "PositionalShiftMode": [
+            "None",
+            "MingDong",
+            "YiDong",
+            "ShiDong"
+          ],
+          "CompactGlyphKind": [
+            "UnfoldingVerb",
+            "ShiftMarker",
+            "FirewallSplit",
+            "UnmappedYet"
+          ],
+          "ConstIdBand": [
+            "Band0CorePrelude",
+            "Band1CggCombinators",
+            "Band2ImportsAndLocal"
+          ],
+          "PackageKind": [
+            "Inductive",
+            "Ctor",
+            "Recursor",
+            "Def",
+            "Thm"
+          ]
+        },
+        "pub_structs": [
+          "CombinatorSpec",
+          "CompactLexEntry",
+          "KernelPackageDecl",
+          "PositionalShiftSpec",
+          "SurfaceExtension",
+          "UnfoldingModeSpec",
+          "UnifiedWenKeyword"
+        ],
+        "frozen": false
+      },
+      {
         "member": "crates/daoli-kernel",
         "name": "daoli-kernel",
         "dependencies": [],
         "src_files": 12,
-        "src_bytes": 200430,
+        "src_bytes": 237029,
         "file_sha256": {
-          "daoli-wasm/crates/daoli-kernel/src/budget.rs": "b7ac4fdcd0469a57468f03a03b7095a35eb831596201da2e658b9a152e3ba8ad",
-          "daoli-wasm/crates/daoli-kernel/src/check.rs": "02858566e057dd8f59ac81f679dde516f1a76cf1cd74fb85914c09d171ebed16",
+          "daoli-wasm/crates/daoli-kernel/src/budget.rs": "f0b8b78aa880a33d84b0fed0a5ba96608bf420911b966c1b81624a26b40a0cd3",
+          "daoli-wasm/crates/daoli-kernel/src/check.rs": "6376a413575f2428a91a4cdb8f538ea8773111fcb6cceb93aef577209ff78bbf",
           "daoli-wasm/crates/daoli-kernel/src/dcert.rs": "33585bdb3bf963d3c82d5fcc8281379270937a69dcfcf8b727ef888d16c35064",
           "daoli-wasm/crates/daoli-kernel/src/decimal.rs": "6b2f8f13ac13f34e3422127124696038641a99ca5d17414cebeb221075847e2f",
           "daoli-wasm/crates/daoli-kernel/src/env.rs": "20e2b859c6a268109d09c8643680d3807d4dbf85a0969ae9e2b2e1cb9b12efc3",
           "daoli-wasm/crates/daoli-kernel/src/error.rs": "d1829f414686ee33f9094a4a07efd35f470955ef0fb918bde089359a7fe2eaa6",
-          "daoli-wasm/crates/daoli-kernel/src/lean_export.rs": "af0087224cd8e1eee813ab425a2d251d427049e2a8186044f2c22365899bce22",
-          "daoli-wasm/crates/daoli-kernel/src/level.rs": "34b9809dae2d0ab7562cdb0279e3f0e055cd3ea1bec8aa05e35a01374e508cc2",
+          "daoli-wasm/crates/daoli-kernel/src/lean_export.rs": "19bb93a0d942fcb0913b4e5af068b9d55fefd50ca3f7c6084de856ed626d150f",
+          "daoli-wasm/crates/daoli-kernel/src/level.rs": "b5583d8dc75133f65c65581f1da990a79fd0c8182d4b800df7ac5ef80698abe2",
           "daoli-wasm/crates/daoli-kernel/src/lib.rs": "58f8b2db970f79eb0daa36d09532750344ee35eaa00e680ef35cc8d2b2608f9c",
           "daoli-wasm/crates/daoli-kernel/src/sha256.rs": "c46bc2571e1bad14cde4a2dbce9fec7f38af4048e36bd2a263cf86d325e62c5c",
-          "daoli-wasm/crates/daoli-kernel/src/taint.rs": "030e4e25ceff3bd99fdd4558fefda7b25d79a862fab09c8b73731dbb14a0e09f",
-          "daoli-wasm/crates/daoli-kernel/src/term.rs": "1f78427e37466746375db8ec62443c35cf149998dcd78d409b9cd31d1d2b0885"
+          "daoli-wasm/crates/daoli-kernel/src/taint.rs": "c57ce04c78597ef6ee5c314947c4e23767f0a952610f30edcc97f8d061a7200e",
+          "daoli-wasm/crates/daoli-kernel/src/term.rs": "90814699f77f293cd6e8d15361fc0d77cd1f54897e3181e856ed961c9c2e5355"
         },
         "pub_enums": {
           "Totality": [
@@ -798,9 +953,9 @@
           "daoli-kernel"
         ],
         "src_files": 1,
-        "src_bytes": 11790,
+        "src_bytes": 23076,
         "file_sha256": {
-          "daoli-wasm/crates/daoli-kernel-wasm/src/lib.rs": "552a23d73c22b3348d72be3ccf47ed8f7f2675039447c4ed7eaed9336b2ee82f"
+          "daoli-wasm/crates/daoli-kernel-wasm/src/lib.rs": "ff08cb7031fc98f893fa8c34ba43ccc95e283e6c368f30cf8bc883e269fdae22"
         },
         "pub_enums": {},
         "pub_structs": [],
@@ -1123,20 +1278,21 @@
           "daoli-core",
           "daoli-goal",
           "daoli-kernel",
-          "daoli-smt"
+          "daoli-smt",
+          "daoli-spec"
         ],
         "src_files": 12,
-        "src_bytes": 389085,
+        "src_bytes": 390260,
         "file_sha256": {
           "daoli-wasm/crates/daoli-elab/src/ast.rs": "0e990dfb82c14fa88597086a00a71434e614eaa8163ac35a7e014f4fa926ba8c",
-          "daoli-wasm/crates/daoli-elab/src/bundle.rs": "31dbd2a04195c5296f53ec80889d586229faf665f6ec6bc4d31a99954133ace5",
+          "daoli-wasm/crates/daoli-elab/src/bundle.rs": "fc60be9b035dbeca4d799246843336a6014e05b7e9f032144ca9bb9de61ab0bf",
           "daoli-wasm/crates/daoli-elab/src/cgg_hooks.rs": "d394ed463e8089561a3ffa6b6b89905ac82d3b5c566fe137944db55ae780d9de",
           "daoli-wasm/crates/daoli-elab/src/elab.rs": "81379aee41d1dcd4e0833187f8e16a218f764f52f5453327304a925d41af007b",
           "daoli-wasm/crates/daoli-elab/src/error.rs": "0fb82f10ebeba79de03f9be2ed10b668f9f430026fd29ea407c10592cbcb9b65",
           "daoli-wasm/crates/daoli-elab/src/lib.rs": "f6e5a027c3b3053395d2dafe9b300295e2bfbc437854d13cbf3b891c795dc43b",
           "daoli-wasm/crates/daoli-elab/src/module_graph.rs": "57b18ff5149b0f1b3ca6f51da53754d94ac76ca900803b2ce64cc0aa43774abd",
           "daoli-wasm/crates/daoli-elab/src/smt_bridge.rs": "eafa6de1468f49ff58608e3e30b367b126e1504d8900b701b65cb6519a79f1e9",
-          "daoli-wasm/crates/daoli-elab/src/surface.rs": "ded3f59f48f786672539616b18c28e75d53d208c37011ccf8cfc559648bd9b90",
+          "daoli-wasm/crates/daoli-elab/src/surface.rs": "f8f3968b0f527772bee47653a778f87fc601a526282ade3674a21b6e896a8ddf",
           "daoli-wasm/crates/daoli-elab/src/tactic.rs": "6af01b210b447f027a83a4d1019f9aa5bca74dd29c3e4db0ef92c09b5c074b2e",
           "daoli-wasm/crates/daoli-elab/src/unify.rs": "7b8dc67ae2aaa396ffebc96539388478c5e073f9fb9223f10ecde80f3266727e",
           "daoli-wasm/crates/daoli-elab/src/wall_suite.rs": "7ca092b859b5bc87a95f434f71d02acb236ca100b64c416fa2054159a9200478"
@@ -1297,7 +1453,8 @@
             "Smt",
             "Simp",
             "Have",
-            "Calc"
+            "Calc",
+            "Hole"
           ],
           "Sym": [
             "LParen",
@@ -1370,9 +1527,9 @@
           "daoli-kernel"
         ],
         "src_files": 1,
-        "src_bytes": 32033,
+        "src_bytes": 32356,
         "file_sha256": {
-          "daoli-wasm/crates/daoli-elab-wasm/src/lib.rs": "3010b33f15bf94bffbc0773441a35411e11348dbd29820f276f40a576d5ca1fe"
+          "daoli-wasm/crates/daoli-elab-wasm/src/lib.rs": "6460bc4ee09344cf6e81e8909505351547145e5ca35f7ef3f8e5158cef7efff1"
         },
         "pub_enums": {},
         "pub_structs": [],
@@ -1442,24 +1599,24 @@
         "dependencies": [
           "daoli-core",
           "daoli-kernel",
-          "daoli-smt"
+          "daoli-smt",
+          "daoli-spec"
         ],
-        "src_files": 13,
-        "src_bytes": 634606,
+        "src_files": 12,
+        "src_bytes": 620145,
         "file_sha256": {
           "daoli-wasm/cgg/daoli-cgg/src/checker.rs": "e87a8f8e27619ff385d690b5cf90764df6bd1a2bc99b671e2b160a6e045a9525",
           "daoli-wasm/cgg/daoli-cgg/src/field_smt.rs": "c4978bc2e34f073f57219601edbbbba9808149c3cf8e39c502ed9f74f1ed602e",
           "daoli-wasm/cgg/daoli-cgg/src/ir.rs": "155efb6e44c1544db5a8e46d3dd69c4e9c74e16243a2aa34305c5a821b98c06a",
-          "daoli-wasm/cgg/daoli-cgg/src/json.rs": "f83444a538e7a7fba55862c164845436ab054c49e215c22f69e2796d2ed0ec20",
-          "daoli-wasm/cgg/daoli-cgg/src/lib.rs": "fa1390de0aac5b7b55850339ae959c40342f57eb1762a60992acdef70ee37227",
+          "daoli-wasm/cgg/daoli-cgg/src/lib.rs": "e77fb011c46e4d5fa02c059ce03c9569a1efc9c2d5d0c0cb60de218a6c8c7671",
           "daoli-wasm/cgg/daoli-cgg/src/live_ctx.rs": "4ff0858023a6be0008d5920c6622a232e331671ff4dc629eb8b317aa4209b03d",
           "daoli-wasm/cgg/daoli-cgg/src/lower_ucic.rs": "c98843a1d020457293e96d7e74aa483500075e3cb5e9ace962d48b8af1bef343",
           "daoli-wasm/cgg/daoli-cgg/src/pragmatics.rs": "1618fdf688c8c1f94aed659d4d3dce9b014e8bb483bd3733c0ba1da52f48f07c",
           "daoli-wasm/cgg/daoli-cgg/src/prc2_bridge.rs": "d993671a7fb8d6635676ba38bc256548c738413fe671b3414e3b2417fde8bed5",
           "daoli-wasm/cgg/daoli-cgg/src/surface.rs": "55b375d4beac0d585e27248088bea7c4d42950e1b5133a8422fb6c1bab4753a3",
-          "daoli-wasm/cgg/daoli-cgg/src/trajectory_ir.rs": "9d79d3180430cc98029b9dc7a1515b02e27c76cfd6e4632ba6756fcaf118d727",
-          "daoli-wasm/cgg/daoli-cgg/src/unfolding_cert.rs": "19bf741598dd95ec29bb30d9f244b2d0ab4bc73f090630e26d3b90b9b0d57535",
-          "daoli-wasm/cgg/daoli-cgg/src/wire_v1.rs": "5b5800ba6baa662ec6fdfa0b95af1ca5b0b429a01b6e0bf762be8890b9b5ab3c"
+          "daoli-wasm/cgg/daoli-cgg/src/trajectory_ir.rs": "4de81def20d53e7728b7708831e390ebdcde57d566c92b5c0d765138e75f971f",
+          "daoli-wasm/cgg/daoli-cgg/src/unfolding_cert.rs": "bac4e05626e0230c678680d37aa00f8ab7eab90072d1ad57924b697e040ced4d",
+          "daoli-wasm/cgg/daoli-cgg/src/wire_v1.rs": "1e608eb6a3df7c5983036c107f180514605780da9d03255254dfbe89ac5bfbad"
         },
         "pub_enums": {
           "SurfaceLang": [
@@ -26498,12 +26655,12 @@
     {
       "module": "DaoliL2HostBridge",
       "path": "daoli-l2/DaoliL2HostBridge.lean",
-      "sha256": "61cd18b5668f0a353ef58e95fe0a61a679f3c9657013c4f0fddbcd425d509bc7",
-      "bytes": 7355,
+      "sha256": "c2fd17e3b62280891f8ddcc0723f838ef5e65134817201c55fcc445e349b0342",
+      "bytes": 7371,
       "lines": 157,
       "imports": [
         "OperationalSpace.RealScale",
-        "FiniteProbKrylov",
+        "ProbabilityCore.FiniteProbKrylov",
         "Becoming.DescriptionComplexity",
         "DaoliGrammar"
       ],
@@ -32351,7 +32508,7 @@
     },
     {
       "from": "DaoliL2HostBridge",
-      "to": "FiniteProbKrylov"
+      "to": "ProbabilityCore.FiniteProbKrylov"
     },
     {
       "from": "DaoliL2HostBridge",

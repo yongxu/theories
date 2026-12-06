@@ -59,69 +59,52 @@ pub const ALL_UNFOLDING_MODES: [UnfoldingMode; 8] = [
 ];
 
 impl UnfoldingMode {
-    pub fn as_str(self) -> &'static str {
+    const fn to_spec(self) -> daoli_spec::UnfoldingMode {
         match self {
-            Self::CouplingBearing => "coupling_bearing",
-            Self::HaltingClosing => "halting_closing",
-            Self::OpeningPassthrough => "opening_passthrough",
-            Self::SplittingMerging => "splitting_merging",
-            Self::FeedbackFixpoint => "feedback_fixpoint",
-            Self::ProjectingNaming => "projecting_naming",
-            Self::TurningReversing => "turning_reversing",
-            Self::SustainingDissipating => "sustaining_dissipating",
+            Self::CouplingBearing => daoli_spec::UnfoldingMode::CouplingBearing,
+            Self::HaltingClosing => daoli_spec::UnfoldingMode::HaltingClosing,
+            Self::OpeningPassthrough => daoli_spec::UnfoldingMode::OpeningPassthrough,
+            Self::SplittingMerging => daoli_spec::UnfoldingMode::SplittingMerging,
+            Self::FeedbackFixpoint => daoli_spec::UnfoldingMode::FeedbackFixpoint,
+            Self::ProjectingNaming => daoli_spec::UnfoldingMode::ProjectingNaming,
+            Self::TurningReversing => daoli_spec::UnfoldingMode::TurningReversing,
+            Self::SustainingDissipating => daoli_spec::UnfoldingMode::SustainingDissipating,
         }
+    }
+
+    const fn from_spec(m: daoli_spec::UnfoldingMode) -> Self {
+        match m {
+            daoli_spec::UnfoldingMode::CouplingBearing => Self::CouplingBearing,
+            daoli_spec::UnfoldingMode::HaltingClosing => Self::HaltingClosing,
+            daoli_spec::UnfoldingMode::OpeningPassthrough => Self::OpeningPassthrough,
+            daoli_spec::UnfoldingMode::SplittingMerging => Self::SplittingMerging,
+            daoli_spec::UnfoldingMode::FeedbackFixpoint => Self::FeedbackFixpoint,
+            daoli_spec::UnfoldingMode::ProjectingNaming => Self::ProjectingNaming,
+            daoli_spec::UnfoldingMode::TurningReversing => Self::TurningReversing,
+            daoli_spec::UnfoldingMode::SustainingDissipating => Self::SustainingDissipating,
+        }
+    }
+
+    pub fn as_str(self) -> &'static str {
+        daoli_spec::lookup_unfolding_mode_spec(self.to_spec()).id
     }
 
     pub fn from_str(s: &str) -> Option<Self> {
-        match s {
-            "coupling_bearing" => Some(Self::CouplingBearing),
-            "halting_closing" => Some(Self::HaltingClosing),
-            "opening_passthrough" => Some(Self::OpeningPassthrough),
-            "splitting_merging" => Some(Self::SplittingMerging),
-            "feedback_fixpoint" => Some(Self::FeedbackFixpoint),
-            "projecting_naming" => Some(Self::ProjectingNaming),
-            "turning_reversing" => Some(Self::TurningReversing),
-            "sustaining_dissipating" => Some(Self::SustainingDissipating),
-            _ => None,
-        }
+        daoli_spec::UnfoldingMode::from_str(s).map(Self::from_spec)
     }
 
     pub fn zh_label(self) -> &'static str {
-        match self {
-            Self::CouplingBearing => "缘承系",
-            Self::HaltingClosing => "止闭塞",
-            Self::OpeningPassthrough => "开通贯",
-            Self::SplittingMerging => "分合归",
-            Self::FeedbackFixpoint => "复常循",
-            Self::ProjectingNaming => "名指观",
-            Self::TurningReversing => "反化返",
-            Self::SustainingDissipating => "养损竭",
-        }
+        daoli_spec::lookup_unfolding_mode_spec(self.to_spec()).zh_label
     }
 
     pub fn primary_combinator(self) -> CombinatorSymbol {
-        match self {
-            Self::CouplingBearing => CombinatorSymbol::K4FiberPin,
-            Self::HaltingClosing => CombinatorSymbol::K2Restrict,
-            Self::OpeningPassthrough => CombinatorSymbol::K5Reach,
-            Self::SplittingMerging => CombinatorSymbol::K2ProjDom,
-            Self::FeedbackFixpoint => CombinatorSymbol::K5Gfp,
-            Self::ProjectingNaming => CombinatorSymbol::K4ExactSummary,
-            Self::TurningReversing => CombinatorSymbol::K3Swap,
-            Self::SustainingDissipating => CombinatorSymbol::K2SigmaRefine,
-        }
+        combinator_from_spec(daoli_spec::lookup_unfolding_mode_spec(self.to_spec()).primary_combinator)
     }
 
     pub fn secondary_combinator(self) -> Option<CombinatorSymbol> {
-        match self {
-            Self::CouplingBearing => Some(CombinatorSymbol::K1App),
-            Self::HaltingClosing => None,
-            Self::OpeningPassthrough => None,
-            Self::SplittingMerging => Some(CombinatorSymbol::K3Prod),
-            Self::FeedbackFixpoint => Some(CombinatorSymbol::K5Lfp),
-            Self::ProjectingNaming => Some(CombinatorSymbol::K4ContextEq),
-            Self::TurningReversing => Some(CombinatorSymbol::K4OpSeq),
-            Self::SustainingDissipating => Some(CombinatorSymbol::K4OpSeq),
+        match daoli_spec::lookup_unfolding_mode_spec(self.to_spec()).secondary_combinator {
+            Some(c) => Some(combinator_from_spec(c)),
+            None => None,
         }
     }
 }
@@ -142,46 +125,80 @@ pub const ALL_POSITIONAL_SHIFT_MODES: [PositionalShiftMode; 4] = [
 ];
 
 impl PositionalShiftMode {
-    pub fn as_str(self) -> &'static str {
+    const fn to_spec(self) -> daoli_spec::PositionalShiftMode {
         match self {
-            Self::None => "none",
-            Self::MingDong => "ming_dong",
-            Self::YiDong => "yi_dong",
-            Self::ShiDong => "shi_dong",
+            Self::None => daoli_spec::PositionalShiftMode::None,
+            Self::MingDong => daoli_spec::PositionalShiftMode::MingDong,
+            Self::YiDong => daoli_spec::PositionalShiftMode::YiDong,
+            Self::ShiDong => daoli_spec::PositionalShiftMode::ShiDong,
         }
+    }
+
+    const fn from_spec(m: daoli_spec::PositionalShiftMode) -> Self {
+        match m {
+            daoli_spec::PositionalShiftMode::None => Self::None,
+            daoli_spec::PositionalShiftMode::MingDong => Self::MingDong,
+            daoli_spec::PositionalShiftMode::YiDong => Self::YiDong,
+            daoli_spec::PositionalShiftMode::ShiDong => Self::ShiDong,
+        }
+    }
+
+    pub fn as_str(self) -> &'static str {
+        daoli_spec::lookup_positional_shift_spec(self.to_spec()).id
     }
 
     pub fn from_str(s: &str) -> Option<Self> {
-        match s {
-            "none" => Some(Self::None),
-            "ming_dong" => Some(Self::MingDong),
-            "yi_dong" => Some(Self::YiDong),
-            "shi_dong" => Some(Self::ShiDong),
-            _ => None,
-        }
+        daoli_spec::PositionalShiftMode::from_str(s).map(Self::from_spec)
     }
 
     pub fn zh_name(self) -> &'static str {
-        match self {
-            Self::None => "本位",
-            Self::MingDong => "名动",
-            Self::YiDong => "意动",
-            Self::ShiDong => "使动",
-        }
+        daoli_spec::lookup_positional_shift_spec(self.to_spec()).zh_name
     }
 
     pub fn coupling_effect(self) -> &'static str {
-        match self {
-            Self::None => "direct_predicate_unfolding",
-            Self::MingDong => "locus_config_coupling",
-            Self::YiDong => "immanent_zero_disturbance_coupling",
-            Self::ShiDong => "transition_step_intervention",
-        }
+        daoli_spec::lookup_positional_shift_spec(self.to_spec()).coupling_effect
+    }
+}
+
+const fn stratum_from_spec(s: daoli_spec::Stratum) -> Stratum {
+    match s {
+        daoli_spec::Stratum::S1 => Stratum::S1,
+        daoli_spec::Stratum::S2 => Stratum::S2,
+        daoli_spec::Stratum::S3 => Stratum::S3,
+        daoli_spec::Stratum::U => Stratum::U,
+    }
+}
+
+const fn combinator_from_spec(c: daoli_spec::CombinatorId) -> CombinatorSymbol {
+    match c {
+        daoli_spec::CombinatorId::CoreRoot => CombinatorSymbol::CoreRoot,
+        daoli_spec::CombinatorId::K1Pi => CombinatorSymbol::K1Pi,
+        daoli_spec::CombinatorId::K1Lam => CombinatorSymbol::K1Lam,
+        daoli_spec::CombinatorId::K1App => CombinatorSymbol::K1App,
+        daoli_spec::CombinatorId::K1Let => CombinatorSymbol::K1Let,
+        daoli_spec::CombinatorId::K2SigmaRefine => CombinatorSymbol::K2SigmaRefine,
+        daoli_spec::CombinatorId::K2Restrict => CombinatorSymbol::K2Restrict,
+        daoli_spec::CombinatorId::K2ProjDom => CombinatorSymbol::K2ProjDom,
+        daoli_spec::CombinatorId::K2ProjCod => CombinatorSymbol::K2ProjCod,
+        daoli_spec::CombinatorId::K3Prod => CombinatorSymbol::K3Prod,
+        daoli_spec::CombinatorId::K3Meet => CombinatorSymbol::K3Meet,
+        daoli_spec::CombinatorId::K3Swap => CombinatorSymbol::K3Swap,
+        daoli_spec::CombinatorId::K4ContextEq => CombinatorSymbol::K4ContextEq,
+        daoli_spec::CombinatorId::K4ExactSummary => CombinatorSymbol::K4ExactSummary,
+        daoli_spec::CombinatorId::K4FiberPin => CombinatorSymbol::K4FiberPin,
+        daoli_spec::CombinatorId::K4OpSeq => CombinatorSymbol::K4OpSeq,
+        daoli_spec::CombinatorId::K5Lfp => CombinatorSymbol::K5Lfp,
+        daoli_spec::CombinatorId::K5Gfp => CombinatorSymbol::K5Gfp,
+        daoli_spec::CombinatorId::K5Box => CombinatorSymbol::K5Box,
+        daoli_spec::CombinatorId::K5Reach => CombinatorSymbol::K5Reach,
+        daoli_spec::CombinatorId::K6aMonitorFW1 => CombinatorSymbol::K6aMonitorFW1,
+        daoli_spec::CombinatorId::K6bOfferFW2 => CombinatorSymbol::K6bOfferFW2,
+        daoli_spec::CombinatorId::K6cQuoteWall4 => CombinatorSymbol::K6cQuoteWall4,
     }
 }
 
 // ---------------------------------------------------------------------------
-// 2. Compact UTF-8 Lexicon Table (Rule 2 Safe: Never Drops `依然未知`)
+// 2. Compact UTF-8 Lexicon Table (Backed by `daoli_spec`, Rule 2 Safe)
 // ---------------------------------------------------------------------------
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -207,513 +224,63 @@ pub struct CompactLexEntry {
     pub closes_future: bool,
 }
 
-pub const COMPACT_LEXICON: &[CompactLexEntry] = &[
-    // CouplingBearing (缘承系) -> K4.FiberPin / K1.App
-    CompactLexEntry {
-        glyph: "缘",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::CouplingBearing),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K4FiberPin,
-        mutates_target: false,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "承",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::CouplingBearing),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K4FiberPin,
-        mutates_target: false,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "系",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::CouplingBearing),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K4FiberPin,
-        mutates_target: false,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "附",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::CouplingBearing),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K1App,
-        mutates_target: false,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "及",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::CouplingBearing),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K1App,
-        mutates_target: false,
-        opens_future: false,
-        closes_future: false,
-    },
-    // HaltingClosing (止闭塞) -> K2.Restrict
-    CompactLexEntry {
-        glyph: "止",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::HaltingClosing),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K2Restrict,
-        mutates_target: true,
-        opens_future: false,
-        closes_future: true,
-    },
-    CompactLexEntry {
-        glyph: "闭",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::HaltingClosing),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K2Restrict,
-        mutates_target: true,
-        opens_future: false,
-        closes_future: true,
-    },
-    CompactLexEntry {
-        glyph: "塞",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::HaltingClosing),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K2Restrict,
-        mutates_target: true,
-        opens_future: false,
-        closes_future: true,
-    },
-    CompactLexEntry {
-        glyph: "绝",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::HaltingClosing),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K2Restrict,
-        mutates_target: true,
-        opens_future: false,
-        closes_future: true,
-    },
-    CompactLexEntry {
-        glyph: "息",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::HaltingClosing),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K2Restrict,
-        mutates_target: true,
-        opens_future: false,
-        closes_future: true,
-    },
-    CompactLexEntry {
-        glyph: "锁",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::HaltingClosing),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K2Restrict,
-        mutates_target: true,
-        opens_future: false,
-        closes_future: true,
-    },
-    CompactLexEntry {
-        glyph: "抓",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::HaltingClosing),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K2Restrict,
-        mutates_target: true,
-        opens_future: false,
-        closes_future: false,
-    },
-    // OpeningPassthrough (开通贯) -> K5.Reach
-    CompactLexEntry {
-        glyph: "开",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::OpeningPassthrough),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K5Reach,
-        mutates_target: true,
-        opens_future: true,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "通",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::OpeningPassthrough),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K5Reach,
-        mutates_target: true,
-        opens_future: true,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "贯",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::OpeningPassthrough),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K5Reach,
-        mutates_target: true,
-        opens_future: true,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "放",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::OpeningPassthrough),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K5Reach,
-        mutates_target: true,
-        opens_future: true,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "释",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::OpeningPassthrough),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K5Reach,
-        mutates_target: true,
-        opens_future: true,
-        closes_future: false,
-    },
-    // SplittingMerging (分合归) -> K2.ProjDom / K3.Prod
-    CompactLexEntry {
-        glyph: "分",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::SplittingMerging),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K2ProjDom,
-        mutates_target: true,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "离",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::SplittingMerging),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K2ProjDom,
-        mutates_target: true,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "合",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::SplittingMerging),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K3Prod,
-        mutates_target: true,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "同",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::SplittingMerging),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K3Prod,
-        mutates_target: false,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "归",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::SplittingMerging),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K3Prod,
-        mutates_target: true,
-        opens_future: false,
-        closes_future: false,
-    },
-    // FeedbackFixpoint (复常循) -> K5.Gfp / K5.Lfp
-    CompactLexEntry {
-        glyph: "复",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::FeedbackFixpoint),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K5Gfp,
-        mutates_target: true,
-        opens_future: true,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "循",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::FeedbackFixpoint),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K5Gfp,
-        mutates_target: false,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "生生",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::FeedbackFixpoint),
-        stratum: Stratum::S3,
-        combinator: CombinatorSymbol::K6bOfferFW2,
-        mutates_target: false,
-        opens_future: true,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "自",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::FeedbackFixpoint),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K5Lfp,
-        mutates_target: false,
-        opens_future: false,
-        closes_future: false,
-    },
-    // ProjectingNaming (名指观) -> K4.ExactSummary / K4.ContextEq
-    CompactLexEntry {
-        glyph: "名",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::ProjectingNaming),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K4ExactSummary,
-        mutates_target: false,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "指",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::ProjectingNaming),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K4ContextEq,
-        mutates_target: false,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "观",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::ProjectingNaming),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K4ContextEq,
-        mutates_target: false,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "谓",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::ProjectingNaming),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K4ExactSummary,
-        mutates_target: false,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "以为",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::ProjectingNaming),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K4ContextEq,
-        mutates_target: false,
-        opens_future: false,
-        closes_future: false,
-    },
-    // TurningReversing (反化返) -> K3.Swap / K4.OpSeq
-    CompactLexEntry {
-        glyph: "反",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::TurningReversing),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K3Swap,
-        mutates_target: true,
-        opens_future: true,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "化",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::TurningReversing),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K4OpSeq,
-        mutates_target: true,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "变",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::TurningReversing),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K4OpSeq,
-        mutates_target: true,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "移",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::TurningReversing),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K4OpSeq,
-        mutates_target: true,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "返",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::TurningReversing),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K3Swap,
-        mutates_target: true,
-        opens_future: true,
-        closes_future: false,
-    },
-    // SustainingDissipating (养损竭) -> K2.SigmaRefine / K4.OpSeq
-    CompactLexEntry {
-        glyph: "养",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::SustainingDissipating),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K2SigmaRefine,
-        mutates_target: true,
-        opens_future: true,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "损",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::SustainingDissipating),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K4OpSeq,
-        mutates_target: true,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "竭",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::SustainingDissipating),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K2Restrict,
-        mutates_target: true,
-        opens_future: false,
-        closes_future: true,
-    },
-    CompactLexEntry {
-        glyph: "亏",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::SustainingDissipating),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K4OpSeq,
-        mutates_target: true,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "益",
-        kind: CompactGlyphKind::UnfoldingVerb(UnfoldingMode::SustainingDissipating),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K2SigmaRefine,
-        mutates_target: true,
-        opens_future: true,
-        closes_future: false,
-    },
-    // Positional shift markers
-    CompactLexEntry {
-        glyph: "以",
-        kind: CompactGlyphKind::ShiftMarker(PositionalShiftMode::YiDong),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K4ContextEq,
-        mutates_target: false,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "使",
-        kind: CompactGlyphKind::ShiftMarker(PositionalShiftMode::ShiDong),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K1App,
-        mutates_target: true,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "令",
-        kind: CompactGlyphKind::ShiftMarker(PositionalShiftMode::ShiDong),
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K1App,
-        mutates_target: true,
-        opens_future: false,
-        closes_future: false,
-    },
-    // Dual-firewall split tokens (`当@即/今/应` & `常@恒/频/纲`)
-    CompactLexEntry {
-        glyph: "当@即",
-        kind: CompactGlyphKind::FirewallSplit {
-            base: "当",
-            tag: "即",
-            stratum: Stratum::S1,
-        },
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K1App,
-        mutates_target: false,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "当@今",
-        kind: CompactGlyphKind::FirewallSplit {
-            base: "当",
-            tag: "今",
-            stratum: Stratum::S1,
-        },
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K4ContextEq,
-        mutates_target: false,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "当@应",
-        kind: CompactGlyphKind::FirewallSplit {
-            base: "当",
-            tag: "应",
-            stratum: Stratum::S3,
-        },
-        stratum: Stratum::S3,
-        combinator: CombinatorSymbol::K6bOfferFW2,
-        mutates_target: false,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "常@恒",
-        kind: CompactGlyphKind::FirewallSplit {
-            base: "常",
-            tag: "恒",
-            stratum: Stratum::S1,
-        },
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::K5Gfp,
-        mutates_target: false,
-        opens_future: true,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "常@频",
-        kind: CompactGlyphKind::FirewallSplit {
-            base: "常",
-            tag: "频",
-            stratum: Stratum::S2,
-        },
-        stratum: Stratum::S2,
-        combinator: CombinatorSymbol::K6aMonitorFW1,
-        mutates_target: false,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "常@纲",
-        kind: CompactGlyphKind::FirewallSplit {
-            base: "常",
-            tag: "纲",
-            stratum: Stratum::S3,
-        },
-        stratum: Stratum::S3,
-        combinator: CombinatorSymbol::K6bOfferFW2,
-        mutates_target: false,
-        opens_future: false,
-        closes_future: false,
-    },
-    // Rule 2 explicit open unknowns (never treated as deadwood)
-    CompactLexEntry {
-        glyph: "如",
-        kind: CompactGlyphKind::UnmappedYet,
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::CoreRoot,
-        mutates_target: false,
-        opens_future: false,
-        closes_future: false,
-    },
-    CompactLexEntry {
-        glyph: "依然未知",
-        kind: CompactGlyphKind::UnmappedYet,
-        stratum: Stratum::S1,
-        combinator: CombinatorSymbol::CoreRoot,
-        mutates_target: false,
-        opens_future: false,
-        closes_future: false,
-    },
-];
+impl CompactLexEntry {
+    /// Unified Band 1 (`128..=191`) ConstId for this entry's Wall 3 combinator.
+    pub fn unified_combinator_const_id(&self) -> Option<u32> {
+        daoli_spec::relocate_cgg_combinator_id(self.combinator.const_id())
+    }
+}
 
-/// Look up a glyph or `@`-tagged split in `COMPACT_LEXICON`.
+const fn convert_spec_lex_entry(e: &daoli_spec::CompactLexEntry) -> CompactLexEntry {
+    let kind = match e.kind {
+        daoli_spec::CompactGlyphKind::UnfoldingVerb(m) => {
+            CompactGlyphKind::UnfoldingVerb(UnfoldingMode::from_spec(m))
+        }
+        daoli_spec::CompactGlyphKind::ShiftMarker(s) => {
+            CompactGlyphKind::ShiftMarker(PositionalShiftMode::from_spec(s))
+        }
+        daoli_spec::CompactGlyphKind::FirewallSplit { base, tag, stratum } => {
+            CompactGlyphKind::FirewallSplit {
+                base,
+                tag,
+                stratum: stratum_from_spec(stratum),
+            }
+        }
+        daoli_spec::CompactGlyphKind::UnmappedYet => CompactGlyphKind::UnmappedYet,
+    };
+    CompactLexEntry {
+        glyph: e.glyph,
+        kind,
+        stratum: stratum_from_spec(e.stratum),
+        combinator: combinator_from_spec(e.combinator),
+        mutates_target: e.mutates_target,
+        opens_future: e.opens_future,
+        closes_future: e.closes_future,
+    }
+}
+
+const COMPACT_LEXICON_LEN: usize = daoli_spec::COMPACT_LEXICON.len();
+const PLACEHOLDER_LEX_ENTRY: CompactLexEntry = CompactLexEntry {
+    glyph: "",
+    kind: CompactGlyphKind::UnmappedYet,
+    stratum: Stratum::S1,
+    combinator: CombinatorSymbol::CoreRoot,
+    mutates_target: false,
+    opens_future: false,
+    closes_future: false,
+};
+
+pub static COMPACT_LEXICON: [CompactLexEntry; COMPACT_LEXICON_LEN] = {
+    let mut out = [PLACEHOLDER_LEX_ENTRY; COMPACT_LEXICON_LEN];
+    let mut i = 0;
+    while i < COMPACT_LEXICON_LEN {
+        out[i] = convert_spec_lex_entry(&daoli_spec::COMPACT_LEXICON[i]);
+        i += 1;
+    }
+    out
+};
+
+/// Look up a glyph or `@`-tagged split in `COMPACT_LEXICON` (backed by `daoli_spec`).
 /// Returns `None` for any unseen glyph (caller must keep it as `UNMAPPED_YET` per Rule 2).
 pub fn lookup_compact_glyph(glyph: &str) -> Option<&'static CompactLexEntry> {
     COMPACT_LEXICON.iter().find(|entry| entry.glyph == glyph)
@@ -721,13 +288,7 @@ pub fn lookup_compact_glyph(glyph: &str) -> Option<&'static CompactLexEntry> {
 
 /// Return true if `glyph` is explicitly or implicitly `UNMAPPED_YET` under Rule 2.
 pub fn is_unmapped_glyph(glyph: &str) -> bool {
-    if matches!(glyph, "" | "依然未知" | "unmapped_yet" | "UNMAPPED_YET") {
-        return true;
-    }
-    match lookup_compact_glyph(glyph) {
-        Some(entry) => matches!(entry.kind, CompactGlyphKind::UnmappedYet),
-        None => true,
-    }
+    daoli_spec::is_unmapped_glyph(glyph)
 }
 
 // ---------------------------------------------------------------------------

@@ -58,6 +58,8 @@ Pins ontic-state exclusion, contextuality, Born-rule uniqueness, and collapse he
 - **formal-reuse**: [what-the-dynamics-leave-open](what-the-dynamics-leave-open.md). Uses Becoming.Unrestricted and ParamIndep in quantum_ontic_firewall2_not_entails.
 - **formal-reuse**: [causal-flow-physics-decoherence-and-entropy-production](causal-flow-physics-decoherence-and-entropy-production.md). Connects objective collapse realizations to CZ pointer decoherence and entropy production.
 
+**Used by:** [quantum-deep-foundations-measure-pbr-highdim-microcausality](quantum-deep-foundations-measure-pbr-highdim-microcausality.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

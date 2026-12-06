@@ -42,6 +42,10 @@ HOTSPOT_GENERATED = frozenset({
     'theories/becoming/chapters/README.md',
     '_process/research/README.md',
 })
+_WAITING_AT_RE = re.compile(r'`([A-Za-z0-9._/-]+)`\s*@\s*`([0-9a-f]{7,40})`')
+_WAITING_BRANCH_RE = re.compile(r'\bon\s+branch\s+`([A-Za-z0-9._/-]+)`')
+_WAITING_COMMIT_RE = re.compile(r'(?:`commit:\s*([0-9a-f]{7,40})`|\bcommit[:\s]+`?([0-9a-f]{7,40})`?)')
+_WAITING_SALVAGE_RE = re.compile(r'(?:`salvage:\s*(refs/salvage/[^`\s,)]+)`|\bsalvage\s+`(refs/salvage/[^`\s,)]+)`)')
 
 
 def _git(*args: str, cwd: Path, check: bool = True) -> subprocess.CompletedProcess:
@@ -147,6 +151,70 @@ def train_lock(common: Path):
                 fcntl.flock(fh, fcntl.LOCK_UN)
 
 
+def _parse_waiting_card(main_root: Path, body: str) -> dict:
+    """Extract and verify git commit/branch/salvage metadata from a board waiting clause."""
+    branch_hint: str | None = None
+    commit_hint: str | None = None
+    salvage_ref: str | None = None
+
+    m_at = _WAITING_AT_RE.search(body)
+    if m_at:
+        branch_hint, commit_hint = m_at.group(1), m_at.group(2)
+    else:
+        m_br = _WAITING_BRANCH_RE.search(body)
+        if m_br:
+            branch_hint = m_br.group(1)
+        m_cm = _WAITING_COMMIT_RE.search(body)
+        if m_cm:
+            commit_hint = m_cm.group(1) or m_cm.group(2)
+
+    m_sal = _WAITING_SALVAGE_RE.search(body)
+    if m_sal:
+        salvage_ref = m_sal.group(1) or m_sal.group(2)
+
+    resolved_sha: str | None = None
+    resolved_branch = branch_hint
+    for candidate_ref in (commit_hint, salvage_ref, branch_hint):
+        if not candidate_ref:
+            continue
+        proc = _git('rev-parse', '--verify', f'{candidate_ref}^{{commit}}', cwd=main_root, check=False)
+        if proc.returncode == 0:
+            resolved_sha = proc.stdout.strip()
+            break
+
+    branch_head_differs = False
+    if resolved_sha and branch_hint:
+        bproc = _git('rev-parse', '--verify', f'{branch_hint}^{{commit}}', cwd=main_root, check=False)
+        if bproc.returncode == 0 and bproc.stdout.strip() != resolved_sha:
+            branch_head_differs = True
+
+    return {
+        'parseable': bool(resolved_sha),
+        'resolved_branch': resolved_branch,
+        'resolved_sha': resolved_sha,
+        'salvage_ref': salvage_ref,
+        'branch_head_differs': branch_head_differs,
+    }
+
+
+def _mark_waiting_card_landed(worktree: Path, rel: str) -> bool:
+    """Flip `state: waiting` -> `state: landed` in a board queue card's YAML frontmatter."""
+    rel_clean = rel if rel.startswith('_process/board/') else f'_process/board/{rel}'
+    path = worktree / rel_clean
+    if not path.is_file():
+        return False
+    text = path.read_text(encoding='utf-8')
+    parts = text.split('---', 2)
+    if len(parts) < 3 or parts[0] != '':
+        return False
+    fm = parts[1]
+    updated_fm, count = re.subn(r'^state:\s*waiting\b', 'state: landed', fm, count=1, flags=re.MULTILINE)
+    if count == 0:
+        return False
+    path.write_text('---' + updated_fm + '---' + parts[2], encoding='utf-8')
+    return True
+
+
 def _board_head_info(main_root: Path) -> dict:
     try:
         from tools.research import board
@@ -160,7 +228,7 @@ def _board_head_info(main_root: Path) -> dict:
             if meta.get('state') == 'head':
                 heads.append(entry)
             elif meta.get('state') == 'waiting':
-                waiting.append(entry)
+                waiting.append({**entry, **_parse_waiting_card(main_root, body)})
         return {'present': True, 'open': not heads, 'heads': heads, 'waiting_count': len(waiting), 'waiting': waiting}
     except Exception as exc:
         return {'present': False, 'error': str(exc)}
@@ -344,17 +412,484 @@ def _move_ticket(src: Path, dst_dir: Path, updates: dict) -> Path:
     return dst
 
 
+def _should_dispatch_batch(
+    ready_count: int,
+    first_seen: float | None,
+    now: float,
+    batch_size: int = 3,
+    batch_wait: int = 120,
+) -> bool:
+    """True when enough ready items have accumulated or the batch wait window expired."""
+    if ready_count <= 0:
+        return False
+    if ready_count >= max(1, batch_size):
+        return True
+    if first_seen is not None and (now - first_seen) >= max(0, batch_wait):
+        return True
+    return False
+
+
+def _merge_hotspot_or_abort(hot: Path, ref: str) -> tuple[bool, list[str], list[str], str]:
+    """Merge `ref` into `hot`, auto-resolving conflicts restricted to HOTSPOT_GENERATED."""
+    mproc = _git('merge', '--no-ff', '--no-edit', ref, cwd=hot, check=False)
+    if mproc.returncode == 0:
+        return True, [], [], ''
+    conflicts = [p for p in _git('diff', '--name-only', '--diff-filter=U', cwd=hot, check=False).stdout.splitlines() if p]
+    if conflicts and set(conflicts).issubset(HOTSPOT_GENERATED):
+        _git('checkout', '--ours', '--', *conflicts, cwd=hot)
+        _git('add', '--', *conflicts, cwd=hot)
+        _git('commit', '--no-edit', cwd=hot)
+        return True, conflicts, [], ''
+    _git('merge', '--abort', cwd=hot, check=False)
+    return False, [], conflicts, mproc.stderr.strip()[:300]
+
+
+def _save_failed_salvage(hot: Path, source: Path, prefix: str) -> str:
+    head = _git('rev-parse', 'HEAD', cwd=hot).stdout.strip()
+    ref = f'refs/salvage/merge-train/{prefix}'
+    _git('update-ref', ref, head, cwd=source)
+    return ref
+
+
+def _collect_blamed_candidates(gate_res: dict, merged: list[dict]) -> list[dict]:
+    """Map gate.py `--train` landings attribution entries back to candidate dicts."""
+    failed_checks = list(gate_res.get('failed') or ())
+    results = gate_res.get('results') or {}
+    blamed_tokens: set[str] = set()
+    for chk in failed_checks:
+        entry = results.get(chk)
+        if isinstance(entry, dict):
+            for tok in entry.get('landings') or ():
+                blamed_tokens.add(str(tok))
+    if not blamed_tokens:
+        return []
+    out: list[dict] = []
+    for c in merged:
+        if c['sha'] in blamed_tokens or str(c['branch']) in blamed_tokens or c['sha'][:12] in blamed_tokens:
+            out.append(c)
+    return out
+
+
+def _refresh_hot_indexes_and_render(
+    hot: Path,
+    main_sha: str,
+    tid: str,
+    step_names: list[str],
+    auto_render: bool,
+    needs_index_refresh: bool,
+    needs_full_render: bool,
+) -> tuple[bool, dict | None]:
+    changed = _changed_files(hot, main_sha)
+    if any(p.startswith('papers/') and p.endswith('/paper.json') for p in changed):
+        cat_tool = hot / 'papers/render_catalog.py'
+        if cat_tool.is_file():
+            cproc = _run_cmd([*PY, str(cat_tool), '--write'], hot)
+            if cproc.returncode != 0:
+                return False, {'status': 'render_catalog_failed', 'stderr': cproc.stderr[-1500:]}
+            _commit_if_dirty(hot, f'{tid}: update papers/CATALOG.json and papers/README.md')
+
+    if needs_index_refresh or any(
+        p.startswith(('sources/', '_process/research/', 'theories/becoming/chapters/'))
+        for p in changed
+    ):
+        res_tool = hot / 'tools/research/research.py'
+        if res_tool.is_file():
+            iproc = _run_cmd([*PY, str(res_tool), 'render', '--indexes'], hot)
+            if iproc.returncode != 0:
+                return False, {
+                    'status': 'render_indexes_failed',
+                    'stderr': iproc.stderr[-1500:],
+                    'stdout': iproc.stdout[-1500:],
+                }
+            _commit_if_dirty(hot, f'{tid}: refresh directory indexes')
+
+    if auto_render and ('render' in step_names or needs_full_render):
+        res_tool = hot / 'tools/research/research.py'
+        if res_tool.is_file():
+            rproc = _run_cmd([*PY, str(res_tool), 'render'], hot)
+            if rproc.returncode != 0:
+                return False, {
+                    'status': 'render_failed',
+                    'stderr': rproc.stderr[-1500:],
+                    'stdout': rproc.stdout[-1500:],
+                }
+            _commit_if_dirty(hot, f'{tid}: render generated views')
+
+    return True, None
+
+
+def _build_and_verify_batch(
+    batch: list[dict],
+    *,
+    hot: Path,
+    source: Path,
+    main_sha: str,
+    tid: str,
+    close_rows: tuple[str, ...],
+    auto_render: bool,
+    allow_lean: bool,
+    allow_headroom_override: bool,
+    reduce_only: bool,
+) -> dict:
+    """Reset `hot` to `main_sha`, merge `batch`, run ticket checks/renders, and invoke gate."""
+    _git('merge', '--abort', cwd=hot, check=False)
+    _git('switch', '--detach', main_sha, cwd=hot)
+    _git('reset', '--hard', '-q', main_sha, cwd=hot)
+
+    merged: list[dict] = []
+    already_landed: list[dict] = []
+    deferred_conflicts: list[dict] = []
+    hotspot_conflicts_resolved: list[str] = []
+    needs_index_refresh = False
+    needs_full_render = False
+
+    for c in batch:
+        anc = subprocess.run(
+            ['git', 'merge-base', '--is-ancestor', c['sha'], 'HEAD'],
+            cwd=str(hot),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        if anc.returncode == 0:
+            already_landed.append(c)
+            continue
+
+        ok, hot_res, conflicts, err = _merge_hotspot_or_abort(hot, c['sha'])
+        if not ok:
+            deferred_conflicts.append({
+                'branch': c['branch'],
+                'sha': c['sha'][:12],
+                'row': c['row'],
+                'conflict_files': conflicts[:30],
+                'stderr': err,
+                '_candidate': c,
+            })
+            continue
+        if hot_res:
+            hotspot_conflicts_resolved.extend(hot_res)
+            needs_index_refresh = True
+            if '_process/architecture/generated-manifest.json' in hot_res:
+                needs_full_render = True
+        merged.append(c)
+
+    if not merged:
+        return {
+            'status': 'no_clean_merges',
+            'merged': [],
+            'already_landed': already_landed,
+            'deferred_conflicts': deferred_conflicts,
+            'hotspot_conflicts_resolved': sorted(set(hotspot_conflicts_resolved)),
+        }
+
+    verify_logs: list[dict] = []
+    for c in merged:
+        for cmd in c['verify_cmds']:
+            vproc = _run_cmd(cmd, hot)
+            verify_logs.append({'branch': c['branch'], 'cmd': cmd, 'exit': vproc.returncode})
+            if vproc.returncode != 0:
+                return {
+                    'status': 'ticket_verify_failed',
+                    'culprit': c,
+                    'failed_cmd': cmd,
+                    'stdout_tail': vproc.stdout[-1500:],
+                    'stderr_tail': vproc.stderr[-1500:],
+                    'merged': merged,
+                    'already_landed': already_landed,
+                    'deferred_conflicts': deferred_conflicts,
+                    'hotspot_conflicts_resolved': sorted(set(hotspot_conflicts_resolved)),
+                    'verify_logs': verify_logs,
+                }
+
+    rows_to_close: list[tuple[str, str]] = []
+    seen_close: set[str] = set()
+    for c in merged:
+        row_id = c['row']
+        if c['close_row'] and row_id and row_id not in seen_close:
+            seen_close.add(row_id)
+            rows_to_close.append((row_id, c['sha'][:10]))
+    for row_id in close_rows:
+        if row_id and row_id not in seen_close:
+            seen_close.add(row_id)
+            rows_to_close.append((row_id, tid))
+    for row_id, tag in rows_to_close:
+        row_rel = f'_process/board/rows/{row_id}.md'
+        closed_rel = f'_process/board/closed/{row_id}.md'
+        if (hot / row_rel).is_file() and not (hot / closed_rel).exists():
+            (hot / closed_rel).parent.mkdir(parents=True, exist_ok=True)
+            _git('mv', row_rel, closed_rel, cwd=hot)
+            _git('commit', '-q', '-m', f'Row {row_id}: close upon {tid} landing ({tag})', cwd=hot)
+
+    landed_waiting_cards: list[str] = []
+    if not reduce_only:
+        for c in merged:
+            wrel = c.get('waiting_card_rel')
+            if wrel and _mark_waiting_card_landed(hot, wrel):
+                landed_waiting_cards.append(wrel)
+        if landed_waiting_cards:
+            _commit_if_dirty(hot, f'{tid}: mark waiting queue card(s) landed')
+
+    train_refs = [c['sha'] for c in merged]
+    plan = _gate_plan(hot, main_sha, train_refs)
+    step_names = [s.get('step') for s in plan.get('before_the_gate', [])]
+    effective_allow_lean = allow_lean or all(c['allow_lean'] for c in merged)
+    if 'core run' in step_names and not effective_allow_lean:
+        return {
+            'status': 'requires_lean',
+            'before_the_gate': step_names,
+            'merged': merged,
+            'already_landed': already_landed,
+            'deferred_conflicts': deferred_conflicts,
+            'hotspot_conflicts_resolved': sorted(set(hotspot_conflicts_resolved)),
+            'verify_logs': verify_logs,
+            'landed_waiting_cards': landed_waiting_cards,
+        }
+
+    ok_render, render_err = _refresh_hot_indexes_and_render(
+        hot, main_sha, tid, step_names, auto_render, needs_index_refresh, needs_full_render,
+    )
+    if not ok_render:
+        return {
+            **(render_err or {'status': 'render_failed'}),
+            'merged': merged,
+            'already_landed': already_landed,
+            'deferred_conflicts': deferred_conflicts,
+            'hotspot_conflicts_resolved': sorted(set(hotspot_conflicts_resolved)),
+            'verify_logs': verify_logs,
+            'landed_waiting_cards': landed_waiting_cards,
+        }
+
+    gate_code, gate_res = _gate_run(hot, main_sha, train_refs, allow_headroom_override)
+    if gate_code != 0:
+        return {
+            'status': 'gate_failed',
+            'failed': gate_res.get('failed'),
+            'gate': gate_res,
+            'merged': merged,
+            'already_landed': already_landed,
+            'deferred_conflicts': deferred_conflicts,
+            'hotspot_conflicts_resolved': sorted(set(hotspot_conflicts_resolved)),
+            'verify_logs': verify_logs,
+            'landed_waiting_cards': landed_waiting_cards,
+        }
+
+    return {
+        'status': 'ok',
+        'merged': merged,
+        'already_landed': already_landed,
+        'deferred_conflicts': deferred_conflicts,
+        'hotspot_conflicts_resolved': sorted(set(hotspot_conflicts_resolved)),
+        'verify_logs': verify_logs,
+        'landed_waiting_cards': landed_waiting_cards,
+        'gate': gate_res,
+        'train_refs': train_refs,
+        'tip_sha': _git('rev-parse', 'HEAD', cwd=hot).stdout.strip(),
+    }
+
+
+def _reduce_clean_batch(
+    initial_batch: list[dict],
+    *,
+    hot: Path,
+    source: Path,
+    qdirs: dict[str, Path],
+    main_sha: str,
+    tid: str,
+    close_rows: tuple[str, ...],
+    auto_render: bool,
+    allow_lean: bool,
+    allow_headroom_override: bool,
+    drop_on_red: bool,
+    reduce_only: bool,
+) -> tuple[dict | None, list[dict], list[dict], list[dict], list[dict]]:
+    """Find the maximal passing subset via single-blame eviction + binary bisection."""
+    all_already_landed: dict[str, dict] = {}
+    all_conflicts: dict[str, dict] = {}
+    deferred_gate_failures: list[dict] = []
+    round_counter = [0]
+
+    def defer_gate(c: dict, reason: str, failed_checks: list[str], salvage_ref: str) -> None:
+        info = {
+            'branch': c['branch'],
+            'sha': c['sha'][:12],
+            'row': c['row'],
+            'reason': reason,
+            'failed_checks': list(failed_checks or ()),
+            'salvage_ref': salvage_ref,
+        }
+        deferred_gate_failures.append(info)
+        if not reduce_only and c.get('ticket_path') is not None and c['ticket_path'].exists():
+            _move_ticket(c['ticket_path'], qdirs['deferred'], {
+                'deferred_by': tid,
+                'deferred_utc': _utc_stamp(),
+                'reason': reason,
+                'failed_checks': list(failed_checks or ()),
+                'salvage_ref': salvage_ref,
+            })
+
+    def record_side_outcomes(res: dict) -> None:
+        for c in res.get('already_landed') or ():
+            all_already_landed[c['sha']] = c
+        for d in res.get('deferred_conflicts') or ():
+            c = d.get('_candidate')
+            key = c['sha'] if c else d['sha']
+            all_conflicts[key] = {k: v for k, v in d.items() if k != '_candidate'}
+
+    def reduce_slice(slice_batch: list[dict]) -> tuple[dict | None, dict | None]:
+        if not slice_batch:
+            return None, None
+        res = _build_and_verify_batch(
+            slice_batch,
+            hot=hot,
+            source=source,
+            main_sha=main_sha,
+            tid=tid,
+            close_rows=close_rows,
+            auto_render=auto_render,
+            allow_lean=allow_lean,
+            allow_headroom_override=allow_headroom_override,
+            reduce_only=reduce_only,
+        )
+        record_side_outcomes(res)
+        st = res['status']
+        if st == 'ok':
+            return res, None
+        if st == 'no_clean_merges':
+            return None, res
+        if st == 'ticket_verify_failed':
+            culprit = res['culprit']
+            if not drop_on_red or len(res['merged']) <= 1:
+                return None, res
+            salv = _save_failed_salvage(hot, source, f'failed-{tid}-r{round_counter[0]}')
+            round_counter[0] += 1
+            defer_gate(culprit, 'ticket_verify_failed', [res['failed_cmd']], salv)
+            rem = [c for c in res['merged'] if c['sha'] != culprit['sha']]
+            return reduce_slice(rem)
+        if st != 'gate_failed':
+            return None, res
+
+        salv = _save_failed_salvage(hot, source, f'failed-{tid}-r{round_counter[0]}')
+        round_counter[0] += 1
+        merged_here = res['merged']
+        failed_checks = list(res.get('failed') or ())
+
+        if not drop_on_red:
+            res['salvage_ref'] = salv
+            return None, res
+
+        if len(merged_here) == 1:
+            defer_gate(merged_here[0], 'gate_failed', failed_checks, salv)
+            return None, {**res, 'salvage_ref': salv}
+
+        blamed = _collect_blamed_candidates(res['gate'], merged_here)
+        if len(blamed) == 1:
+            defer_gate(blamed[0], 'gate_blame', failed_checks, salv)
+            rem = [c for c in merged_here if c['sha'] != blamed[0]['sha']]
+            return reduce_slice(rem)
+
+        mid = len(merged_here) // 2
+        left_res, left_err = reduce_slice(merged_here[:mid])
+        right_res, right_err = reduce_slice(merged_here[mid:])
+
+        if left_res and right_res:
+            combined_batch = left_res['merged'] + right_res['merged']
+            comb = _build_and_verify_batch(
+                combined_batch,
+                hot=hot,
+                source=source,
+                main_sha=main_sha,
+                tid=tid,
+                close_rows=close_rows,
+                auto_render=auto_render,
+                allow_lean=allow_lean,
+                allow_headroom_override=allow_headroom_override,
+                reduce_only=reduce_only,
+            )
+            record_side_outcomes(comb)
+            if comb['status'] == 'ok':
+                return comb, None
+            salv_comb = _save_failed_salvage(hot, source, f'failed-{tid}-r{round_counter[0]}')
+            round_counter[0] += 1
+            # Keep the larger clean half on pairwise interaction failure
+            keep_left = len(left_res['merged']) >= len(right_res['merged'])
+            winner_batch = left_res['merged'] if keep_left else right_res['merged']
+            loser_batch = right_res['merged'] if keep_left else left_res['merged']
+            for lc in loser_batch:
+                defer_gate(lc, 'batch_interaction_failure', list(comb.get('failed') or ()), salv_comb)
+            rebuilt = _build_and_verify_batch(
+                winner_batch,
+                hot=hot,
+                source=source,
+                main_sha=main_sha,
+                tid=tid,
+                close_rows=close_rows,
+                auto_render=auto_render,
+                allow_lean=allow_lean,
+                allow_headroom_override=allow_headroom_override,
+                reduce_only=reduce_only,
+            )
+            return (rebuilt, None) if rebuilt['status'] == 'ok' else (None, rebuilt)
+
+        winner = left_res or right_res
+        if winner is not None:
+            cur_head = _git('rev-parse', 'HEAD', cwd=hot).stdout.strip()
+            if cur_head != winner.get('tip_sha'):
+                winner = _build_and_verify_batch(
+                    winner['merged'],
+                    hot=hot,
+                    source=source,
+                    main_sha=main_sha,
+                    tid=tid,
+                    close_rows=close_rows,
+                    auto_render=auto_render,
+                    allow_lean=allow_lean,
+                    allow_headroom_override=allow_headroom_override,
+                    reduce_only=reduce_only,
+                )
+                return (winner, None) if winner['status'] == 'ok' else (None, winner)
+            return winner, None
+
+        return None, (right_err or left_err)
+
+    winner, last_err = reduce_slice(initial_batch)
+    already_list = list(all_already_landed.values())
+    conflict_list = list(all_conflicts.values())
+    if not reduce_only:
+        for c in already_list:
+            if c.get('ticket_path') is not None and c['ticket_path'].exists():
+                _move_ticket(c['ticket_path'], qdirs['landed'], {
+                    'train_id': tid,
+                    'landed_utc': _utc_stamp(),
+                    'note': 'already_ancestor_of_main',
+                })
+        for c_sha, info in all_conflicts.items():
+            # Move conflicting dropbox ticket once
+            for orig in initial_batch:
+                if orig['sha'] == c_sha and orig.get('ticket_path') is not None and orig['ticket_path'].exists():
+                    _move_ticket(orig['ticket_path'], qdirs['deferred'], {
+                        'deferred_by': tid,
+                        'deferred_utc': _utc_stamp(),
+                        'conflict_files': info.get('conflict_files', [])[:30],
+                    })
+                    break
+    return winner, already_list, conflict_list, deferred_gate_failures, ([last_err] if last_err else [])
+
+
 def run_train(
     branches: list[str] | None = None,
     *,
     here: Path = ROOT,
     from_queue: bool = False,
+    include_board_waiting: bool = False,
     train_id: str | None = None,
     worktree_path: str = DEFAULT_HOT_WORKTREE_REL,
     close_rows: list[str] | None = None,
     auto_render: bool = False,
     allow_lean: bool = False,
     allow_headroom_override: bool = False,
+    drop_on_red: bool = True,
+    respect_board_head: bool = True,
+    reduce_only: bool = False,
+    output_branch: str | None = None,
     max_retries: int = 3,
     dry_run: bool = False,
 ) -> tuple[int, dict]:
@@ -365,11 +900,22 @@ def run_train(
     stamp = _utc_stamp()
     tid = train_id or f'AUTO-TRAIN-{stamp}'
 
+    board_info = _board_head_info(source)
+    if respect_board_head and not reduce_only and not dry_run and board_info.get('present') and not board_info.get('open', True):
+        return 2, {
+            'train_id': tid,
+            'status': 'board_head_held',
+            'heads': board_info.get('heads', []),
+            'elapsed_seconds': round(time.monotonic() - t0, 2),
+        }
+
     candidates: list[dict] = []
+    unparsed_waiting_cards: list[dict] = []
     if from_queue:
         for p, t in _read_tickets(qdirs['pending']):
             candidates.append({
                 'ticket_path': p,
+                'waiting_card_rel': None,
                 'branch': t.get('branch') or t.get('sha'),
                 'sha': t.get('sha'),
                 'row': t.get('row'),
@@ -381,6 +927,7 @@ def run_train(
     for b in branches or ():
         candidates.append({
             'ticket_path': None,
+            'waiting_card_rel': None,
             'branch': b,
             'sha': None,
             'row': None,
@@ -389,6 +936,26 @@ def run_train(
             'allow_lean': allow_lean,
             'title': b,
         })
+    if include_board_waiting:
+        for w in board_info.get('waiting') or ():
+            if w.get('parseable') and w.get('resolved_sha'):
+                candidates.append({
+                    'ticket_path': None,
+                    'waiting_card_rel': w.get('file'),
+                    'branch': w.get('resolved_branch') or w.get('item') or w.get('resolved_sha'),
+                    'sha': w['resolved_sha'],
+                    'row': w.get('item'),
+                    'close_row': False,
+                    'verify_cmds': [],
+                    'allow_lean': allow_lean,
+                    'title': w.get('summary') or w.get('item'),
+                })
+            else:
+                unparsed_waiting_cards.append({
+                    'file': w.get('file'),
+                    'item': w.get('item'),
+                    'summary': w.get('summary'),
+                })
 
     # Deduplicate by resolved commit SHA
     resolved: list[dict] = []
@@ -402,14 +969,29 @@ def run_train(
         resolved.append({**c, 'sha': sha})
 
     if not resolved:
-        return 0, {'train_id': tid, 'status': 'empty_queue', 'elapsed_seconds': round(time.monotonic() - t0, 2)}
+        return 0, {
+            'train_id': tid,
+            'status': 'empty_queue',
+            'unparsed_waiting_cards': unparsed_waiting_cards,
+            'elapsed_seconds': round(time.monotonic() - t0, 2),
+        }
 
     if dry_run:
         return 0, {
             'train_id': tid,
             'status': 'dry_run',
             'main_sha': _git('rev-parse', 'main', cwd=source).stdout.strip()[:12],
-            'candidates': [{'branch': c['branch'], 'sha': c['sha'][:12], 'row': c['row']} for c in resolved],
+            'board_head_open': board_info.get('open', True),
+            'candidates': [
+                {
+                    'branch': c['branch'],
+                    'sha': c['sha'][:12],
+                    'row': c['row'],
+                    'source': 'waiting_card' if c.get('waiting_card_rel') else ('dropbox' if c.get('ticket_path') else 'cli'),
+                }
+                for c in resolved
+            ],
+            'unparsed_waiting_cards': unparsed_waiting_cards,
             'elapsed_seconds': round(time.monotonic() - t0, 2),
         }
 
@@ -430,185 +1012,127 @@ def run_train(
             hot = (source / hot).resolve()
         wt_mode = _ensure_hot_worktree(source, hot, main_sha)
 
-        merged: list[dict] = []
-        already_landed: list[dict] = []
-        deferred_conflicts: list[dict] = []
-        hotspot_conflicts_resolved: list[str] = []
-        needs_index_refresh = False
-        needs_full_render = False
+        winner, already_landed, deferred_conflicts, deferred_gate_failures, err_list = _reduce_clean_batch(
+            resolved,
+            hot=hot,
+            source=source,
+            qdirs=qdirs,
+            main_sha=main_sha,
+            tid=tid,
+            close_rows=tuple(close_rows or ()),
+            auto_render=auto_render,
+            allow_lean=allow_lean,
+            allow_headroom_override=allow_headroom_override,
+            drop_on_red=drop_on_red,
+            reduce_only=reduce_only,
+        )
 
-        for c in resolved:
-            anc = subprocess.run(
-                ['git', 'merge-base', '--is-ancestor', c['sha'], 'HEAD'],
-                cwd=str(hot),
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-            )
-            if anc.returncode == 0:
-                already_landed.append(c)
-                if c['ticket_path'] is not None:
-                    _move_ticket(c['ticket_path'], qdirs['landed'], {
-                        'train_id': tid,
-                        'landed_utc': _utc_stamp(),
-                        'note': 'already_ancestor_of_main',
-                    })
-                continue
-
-            mproc = _git('merge', '--no-ff', '--no-edit', c['sha'], cwd=hot, check=False)
-            if mproc.returncode != 0:
-                conflicts = [p for p in _git('diff', '--name-only', '--diff-filter=U', cwd=hot, check=False).stdout.splitlines() if p]
-                if conflicts and set(conflicts).issubset(HOTSPOT_GENERATED):
-                    _git('checkout', '--ours', '--', *conflicts, cwd=hot)
-                    _git('add', '--', *conflicts, cwd=hot)
-                    _git('commit', '--no-edit', cwd=hot)
-                    hotspot_conflicts_resolved.extend(conflicts)
-                    needs_index_refresh = True
-                    if '_process/architecture/generated-manifest.json' in conflicts:
-                        needs_full_render = True
-                    merged.append(c)
-                    continue
-                _git('merge', '--abort', cwd=hot, check=False)
-                info = {
-                    'branch': c['branch'],
-                    'sha': c['sha'][:12],
-                    'row': c['row'],
-                    'conflict_files': conflicts[:30],
-                    'stderr': mproc.stderr.strip()[:300],
+        if winner is None:
+            err = err_list[-1] if err_list else {'status': 'no_clean_merges'}
+            st = err.get('status', 'no_clean_merges')
+            if st == 'no_clean_merges' and not deferred_conflicts and not deferred_gate_failures:
+                return 0, {
+                    'train_id': tid,
+                    'status': 'no_clean_merges',
+                    'worktree': str(hot),
+                    'worktree_mode': wt_mode,
+                    'already_landed': [c['branch'] for c in already_landed],
+                    'deferred_conflicts': deferred_conflicts,
+                    'deferred_gate_failures': deferred_gate_failures,
+                    'unparsed_waiting_cards': unparsed_waiting_cards,
+                    'elapsed_seconds': round(time.monotonic() - t0, 2),
                 }
-                deferred_conflicts.append(info)
-                if c['ticket_path'] is not None:
-                    _move_ticket(c['ticket_path'], qdirs['deferred'], {
-                        'deferred_by': tid,
-                        'deferred_utc': _utc_stamp(),
-                        'conflict_files': conflicts[:30],
-                    })
-                continue
-            merged.append(c)
-
-        if not merged:
-            return (1 if deferred_conflicts else 0), {
+            if st == 'requires_lean':
+                return 2, {
+                    'train_id': tid,
+                    'status': 'requires_lean',
+                    'worktree': str(hot),
+                    'before_the_gate': err.get('before_the_gate', []),
+                    'merged': [c['branch'] for c in (err.get('merged') or ())],
+                    'deferred_conflicts': deferred_conflicts,
+                    'deferred_gate_failures': deferred_gate_failures,
+                    'unparsed_waiting_cards': unparsed_waiting_cards,
+                    'elapsed_seconds': round(time.monotonic() - t0, 2),
+                }
+            if st == 'ticket_verify_failed':
+                salvage = _save_failed_salvage(hot, source, f'failed-{tid}')
+                return 1, {
+                    'train_id': tid,
+                    'status': 'ticket_verify_failed',
+                    'salvage_ref': salvage,
+                    'failed_cmd': err.get('failed_cmd'),
+                    'branch': err.get('culprit', {}).get('branch'),
+                    'stdout_tail': err.get('stdout_tail', ''),
+                    'stderr_tail': err.get('stderr_tail', ''),
+                    'elapsed_seconds': round(time.monotonic() - t0, 2),
+                }
+            if st in ('render_catalog_failed', 'render_indexes_failed', 'render_failed'):
+                return 1, {
+                    'train_id': tid,
+                    'status': st,
+                    'stderr': err.get('stderr', ''),
+                    'stdout': err.get('stdout', ''),
+                    'elapsed_seconds': round(time.monotonic() - t0, 2),
+                }
+            if st == 'gate_failed':
+                salvage = err.get('salvage_ref') or _save_failed_salvage(hot, source, f'failed-{tid}')
+                return 1, {
+                    'train_id': tid,
+                    'status': 'gate_failed',
+                    'salvage_ref': salvage,
+                    'failed': err.get('failed'),
+                    'gate': err.get('gate'),
+                    'deferred_conflicts': deferred_conflicts,
+                    'deferred_gate_failures': deferred_gate_failures,
+                    'unparsed_waiting_cards': unparsed_waiting_cards,
+                    'elapsed_seconds': round(time.monotonic() - t0, 2),
+                }
+            return 1, {
                 'train_id': tid,
-                'status': 'no_clean_merges',
+                'status': st,
                 'worktree': str(hot),
                 'worktree_mode': wt_mode,
                 'already_landed': [c['branch'] for c in already_landed],
                 'deferred_conflicts': deferred_conflicts,
+                'deferred_gate_failures': deferred_gate_failures,
+                'unparsed_waiting_cards': unparsed_waiting_cards,
                 'elapsed_seconds': round(time.monotonic() - t0, 2),
             }
 
-        # Run any per-ticket verification commands inside the combined hot worktree
-        verify_logs: list[dict] = []
-        for c in merged:
-            for cmd in c['verify_cmds']:
-                vproc = _run_cmd(cmd, hot)
-                verify_logs.append({'branch': c['branch'], 'cmd': cmd, 'exit': vproc.returncode})
-                if vproc.returncode != 0:
-                    train_head = _git('rev-parse', 'HEAD', cwd=hot).stdout.strip()
-                    salvage = f'refs/salvage/merge-train/failed-{tid}'
-                    _git('update-ref', salvage, train_head, cwd=source)
-                    return 1, {
-                        'train_id': tid,
-                        'status': 'ticket_verify_failed',
-                        'salvage_ref': salvage,
-                        'failed_cmd': cmd,
-                        'branch': c['branch'],
-                        'stdout_tail': vproc.stdout[-1500:],
-                        'stderr_tail': vproc.stderr[-1500:],
-                        'elapsed_seconds': round(time.monotonic() - t0, 2),
-                    }
+        merged = winner['merged']
+        hotspot_conflicts_resolved = list(winner.get('hotspot_conflicts_resolved') or ())
+        verify_logs = list(winner.get('verify_logs') or ())
+        gate_res = winner.get('gate') or {}
+        train_refs = list(winner.get('train_refs') or [c['sha'] for c in merged])
+        landed_waiting_cards = list(winner.get('landed_waiting_cards') or ())
 
-        # Close board rows when requested by ticket or --close-row
-        rows_to_close: list[tuple[str, str]] = []
-        seen_close: set[str] = set()
-        for c in merged:
-            row_id = c['row']
-            if c['close_row'] and row_id and row_id not in seen_close:
-                seen_close.add(row_id)
-                rows_to_close.append((row_id, c['sha'][:10]))
-        for row_id in close_rows or ():
-            if row_id and row_id not in seen_close:
-                seen_close.add(row_id)
-                rows_to_close.append((row_id, tid))
-        for row_id, tag in rows_to_close:
-            row_rel = f'_process/board/rows/{row_id}.md'
-            closed_rel = f'_process/board/closed/{row_id}.md'
-            if (hot / row_rel).is_file() and not (hot / closed_rel).exists():
-                (hot / closed_rel).parent.mkdir(parents=True, exist_ok=True)
-                _git('mv', row_rel, closed_rel, cwd=hot)
-                _git('commit', '-q', '-m', f'Row {row_id}: close upon {tid} landing ({tag})', cwd=hot)
-
-        train_branches = [str(c['branch']) for c in merged]
-        plan = _gate_plan(hot, main_sha, train_branches)
-        step_names = [s.get('step') for s in plan.get('before_the_gate', [])]
-        effective_allow_lean = allow_lean or all(c['allow_lean'] for c in merged)
-        if 'core run' in step_names and not effective_allow_lean:
-            return 2, {
+        if reduce_only:
+            reduce_head = _git('rev-parse', 'HEAD', cwd=hot).stdout.strip()
+            salvage = f'refs/salvage/merge-train/reduce-{tid}'
+            _git('update-ref', salvage, reduce_head, cwd=source)
+            if output_branch:
+                _git('branch', '-f', output_branch, reduce_head, cwd=source)
+            return 0, {
                 'train_id': tid,
-                'status': 'requires_lean',
-                'worktree': str(hot),
-                'before_the_gate': step_names,
-                'merged': [c['branch'] for c in merged],
-                'deferred_conflicts': deferred_conflicts,
-                'elapsed_seconds': round(time.monotonic() - t0, 2),
-            }
-
-        changed = _changed_files(hot, main_sha)
-        if any(p.startswith('papers/') and p.endswith('/paper.json') for p in changed):
-            cat_tool = hot / 'papers/render_catalog.py'
-            if cat_tool.is_file():
-                cproc = _run_cmd([*PY, str(cat_tool), '--write'], hot)
-                if cproc.returncode != 0:
-                    return 1, {
-                        'train_id': tid,
-                        'status': 'render_catalog_failed',
-                        'stderr': cproc.stderr[-1500:],
-                        'elapsed_seconds': round(time.monotonic() - t0, 2),
-                    }
-                _commit_if_dirty(hot, f'{tid}: update papers/CATALOG.json and papers/README.md')
-
-        if needs_index_refresh or any(
-            p.startswith(('sources/', '_process/research/', 'theories/becoming/chapters/'))
-            for p in changed
-        ):
-            res_tool = hot / 'tools/research/research.py'
-            if res_tool.is_file():
-                iproc = _run_cmd([*PY, str(res_tool), 'render', '--indexes'], hot)
-                if iproc.returncode != 0:
-                    return 1, {
-                        'train_id': tid,
-                        'status': 'render_indexes_failed',
-                        'stderr': iproc.stderr[-1500:],
-                        'stdout': iproc.stdout[-1500:],
-                        'elapsed_seconds': round(time.monotonic() - t0, 2),
-                    }
-                _commit_if_dirty(hot, f'{tid}: refresh directory indexes')
-
-        if auto_render and ('render' in step_names or needs_full_render):
-            res_tool = hot / 'tools/research/research.py'
-            if res_tool.is_file():
-                rproc = _run_cmd([*PY, str(res_tool), 'render'], hot)
-                if rproc.returncode != 0:
-                    return 1, {
-                        'train_id': tid,
-                        'status': 'render_failed',
-                        'stderr': rproc.stderr[-1500:],
-                        'stdout': rproc.stdout[-1500:],
-                        'elapsed_seconds': round(time.monotonic() - t0, 2),
-                    }
-                _commit_if_dirty(hot, f'{tid}: render generated views')
-
-        gate_code, gate_res = _gate_run(hot, main_sha, train_branches, allow_headroom_override)
-        if gate_code != 0:
-            train_head = _git('rev-parse', 'HEAD', cwd=hot).stdout.strip()
-            salvage = f'refs/salvage/merge-train/failed-{tid}'
-            _git('update-ref', salvage, train_head, cwd=source)
-            return 1, {
-                'train_id': tid,
-                'status': 'gate_failed',
+                'status': 'reduced',
+                'main_before': main_sha[:12],
+                'reduce_head': reduce_head[:12],
+                'reduce_full_sha': reduce_head,
+                'output_branch': output_branch,
                 'salvage_ref': salvage,
-                'failed': gate_res.get('failed'),
-                'gate': gate_res,
+                'worktree': str(hot),
+                'worktree_mode': wt_mode,
+                'merged': [{'branch': c['branch'], 'sha': c['sha'][:12], 'row': c['row']} for c in merged],
+                'already_landed': [c['branch'] for c in already_landed],
                 'deferred_conflicts': deferred_conflicts,
+                'deferred_gate_failures': deferred_gate_failures,
+                'hotspot_conflicts_resolved': sorted(set(hotspot_conflicts_resolved)),
+                'unparsed_waiting_cards': unparsed_waiting_cards,
+                'verify_logs': verify_logs,
+                'gate_summary': {
+                    'failed': gate_res.get('failed', []),
+                    'checks': {k: v.get('status') for k, v in (gate_res.get('results') or {}).items() if isinstance(v, dict)},
+                },
                 'elapsed_seconds': round(time.monotonic() - t0, 2),
             }
 
@@ -625,7 +1149,7 @@ def run_train(
                     _git('update-ref', salvage, train_head, cwd=source)
                     landed_utc = _utc_stamp()
                     for c in merged:
-                        if c['ticket_path'] is not None:
+                        if c.get('ticket_path') is not None:
                             _move_ticket(c['ticket_path'], qdirs['landed'], {
                                 'train_id': tid,
                                 'landed_commit': train_head,
@@ -641,7 +1165,10 @@ def run_train(
                         'merged': [{'branch': c['branch'], 'sha': c['sha'][:12], 'row': c['row']} for c in merged],
                         'already_landed': [c['branch'] for c in already_landed],
                         'deferred_conflicts': deferred_conflicts,
+                        'deferred_gate_failures': deferred_gate_failures,
                         'hotspot_conflicts_resolved': sorted(set(hotspot_conflicts_resolved)),
+                        'landed_waiting_cards': landed_waiting_cards,
+                        'unparsed_waiting_cards': unparsed_waiting_cards,
                         'verify_logs': verify_logs,
                         'salvage_ref': salvage,
                         'gate_summary': {
@@ -650,16 +1177,13 @@ def run_train(
                         },
                         'elapsed_seconds': round(time.monotonic() - t0, 2),
                     }
-                # Check if main moved right before merge --ff-only
                 recheck_main = _git('rev-parse', 'main', cwd=source).stdout.strip()
                 if recheck_main == expected_main:
                     raise RuntimeError(f'git merge --ff-only on main failed: {ff.stderr.strip() or ff.stdout.strip()}')
                 current_main = recheck_main
 
             if attempt >= max_retries:
-                train_head = _git('rev-parse', 'HEAD', cwd=hot).stdout.strip()
-                salvage = f'refs/salvage/merge-train/max-retries-{tid}'
-                _git('update-ref', salvage, train_head, cwd=source)
+                salvage = _save_failed_salvage(hot, source, f'max-retries-{tid}')
                 return 1, {
                     'train_id': tid,
                     'status': 'max_retries_exceeded',
@@ -669,12 +1193,9 @@ def run_train(
                 }
 
             retries_used += 1
-            sync_m = _git('merge', '--no-ff', '--no-edit', current_main, cwd=hot, check=False)
-            if sync_m.returncode != 0:
-                _git('merge', '--abort', cwd=hot, check=False)
-                train_head = _git('rev-parse', 'HEAD', cwd=hot).stdout.strip()
-                salvage = f'refs/salvage/merge-train/sync-conflict-{tid}'
-                _git('update-ref', salvage, train_head, cwd=source)
+            sync_ok, sync_hot, _, _ = _merge_hotspot_or_abort(hot, current_main)
+            if not sync_ok:
+                salvage = _save_failed_salvage(hot, source, f'sync-conflict-{tid}')
                 return 1, {
                     'train_id': tid,
                     'status': 'main_sync_conflict',
@@ -682,18 +1203,18 @@ def run_train(
                     'main_head': current_main[:12],
                     'elapsed_seconds': round(time.monotonic() - t0, 2),
                 }
+            if sync_hot:
+                hotspot_conflicts_resolved.extend(sync_hot)
             expected_main = current_main
             res_tool = hot / 'tools/research/research.py'
             if res_tool.is_file():
                 idx_chk = _run_cmd([*PY, str(res_tool), 'check', '--indexes'], hot)
-                if idx_chk.returncode != 0:
+                if idx_chk.returncode != 0 or sync_hot:
                     _run_cmd([*PY, str(res_tool), 'render', '--indexes'], hot)
                     _commit_if_dirty(hot, f'{tid}: refresh directory indexes after main sync ({current_main[:10]})')
-            gate_code, gate_res = _gate_run(hot, expected_main, train_branches, allow_headroom_override)
+            gate_code, gate_res = _gate_run(hot, expected_main, train_refs, allow_headroom_override)
             if gate_code != 0:
-                train_head = _git('rev-parse', 'HEAD', cwd=hot).stdout.strip()
-                salvage = f'refs/salvage/merge-train/failed-{tid}'
-                _git('update-ref', salvage, train_head, cwd=source)
+                salvage = _save_failed_salvage(hot, source, f'failed-{tid}')
                 return 1, {
                     'train_id': tid,
                     'status': 'gate_failed_after_sync',
@@ -710,22 +1231,42 @@ def watch(
     here: Path = ROOT,
     interval: int = 30,
     max_trains: int = 0,
+    batch_size: int = 3,
+    batch_wait: int = 120,
+    include_board_waiting: bool = False,
+    drop_on_red: bool = True,
     auto_render: bool = True,
     allow_headroom_override: bool = False,
 ) -> int:
     trains_done = 0
+    first_seen: float | None = None
     source = main_checkout(here)
     common = git_common_dir(source)
     qdirs = queue_dirs(common)
     while True:
-        if _read_tickets(qdirs['pending']):
+        ready_count = len(_read_tickets(qdirs['pending']))
+        binfo = _board_head_info(source)
+        if include_board_waiting and binfo.get('present'):
+            ready_count += sum(1 for w in (binfo.get('waiting') or ()) if w.get('parseable'))
+        head_open = (not binfo.get('present')) or binfo.get('open', True)
+
+        now = time.monotonic()
+        if ready_count > 0 and first_seen is None:
+            first_seen = now
+        elif ready_count == 0:
+            first_seen = None
+
+        if head_open and _should_dispatch_batch(ready_count, first_seen, now, batch_size=batch_size, batch_wait=batch_wait):
             code, res = run_train(
                 here=source,
                 from_queue=True,
+                include_board_waiting=include_board_waiting,
+                drop_on_red=drop_on_red,
                 auto_render=auto_render,
                 allow_headroom_override=allow_headroom_override,
             )
             print(json.dumps(res, ensure_ascii=False), flush=True)
+            first_seen = None
             if code == 0 and res.get('status') == 'landed':
                 trains_done += 1
                 if max_trains > 0 and trains_done >= max_trains:
@@ -753,18 +1294,27 @@ def main(argv: list[str] | None = None) -> int:
     rn = sub.add_parser('run', help='merge, verify, and atomically fast-forward main')
     rn.add_argument('--branch', action='append', default=[], help='explicit branch/SHA to merge (repeatable)')
     rn.add_argument('--from-queue', action='store_true', help='drain pending tickets from train-queue/pending/')
+    rn.add_argument('--include-board-waiting', action='store_true', help='also ingest parseable board queue waiting cards')
     rn.add_argument('--train-id', help='optional train identifier')
     rn.add_argument('--worktree', default=DEFAULT_HOT_WORKTREE_REL, help='hot worktree path')
     rn.add_argument('--close-row', action='append', default=[], help='board row ID to git mv into closed/ (repeatable)')
     rn.add_argument('--auto-render', action='store_true', help='run research.py render when gate plan requires it')
     rn.add_argument('--allow-lean', action='store_true', help='allow trains whose gate plan includes core run')
     rn.add_argument('--allow-headroom-override', action='store_true', help='pass GATE_HEADROOM=off to gate.py run')
+    rn.add_argument('--no-drop-on-red', action='store_true', help='disable automatic Drop-on-Red / Bisect isolation')
+    rn.add_argument('--ignore-board-head', action='store_true', help='run even when a queue card has state: head')
+    rn.add_argument('--reduce-only', action='store_true', help='pre-converge verified batch into salvage/output branch without updating main')
+    rn.add_argument('--output-branch', help='local branch to point at --reduce-only verified head')
     rn.add_argument('--max-retries', type=int, default=3, help='max auto-retries if main moves during validation')
     rn.add_argument('--dry-run', action='store_true', help='inspect planned batch without mutating repo')
 
     wt = sub.add_parser('watch', help='poll train-queue/pending/ and auto-land ready batches')
     wt.add_argument('--interval', type=int, default=30)
     wt.add_argument('--max-trains', type=int, default=0)
+    wt.add_argument('--batch-size', type=int, default=3, help='dispatch micro-batch as soon as N ready branches accumulate')
+    wt.add_argument('--batch-wait', type=int, default=120, help='max wait seconds before dispatching partial micro-batch')
+    wt.add_argument('--include-board-waiting', action='store_true', help='also ingest parseable board queue waiting cards')
+    wt.add_argument('--no-drop-on-red', action='store_true', help='disable automatic Drop-on-Red / Bisect isolation')
     wt.add_argument('--no-auto-render', action='store_true')
     wt.add_argument('--allow-headroom-override', action='store_true')
 
@@ -788,12 +1338,17 @@ def main(argv: list[str] | None = None) -> int:
             code, res = run_train(
                 args.branch,
                 from_queue=args.from_queue,
+                include_board_waiting=args.include_board_waiting,
                 train_id=args.train_id,
                 worktree_path=args.worktree,
                 close_rows=args.close_row,
                 auto_render=args.auto_render,
                 allow_lean=args.allow_lean,
                 allow_headroom_override=args.allow_headroom_override,
+                drop_on_red=not args.no_drop_on_red,
+                respect_board_head=not args.ignore_board_head,
+                reduce_only=args.reduce_only,
+                output_branch=args.output_branch,
                 max_retries=args.max_retries,
                 dry_run=args.dry_run,
             )
@@ -802,6 +1357,10 @@ def main(argv: list[str] | None = None) -> int:
         return watch(
             interval=args.interval,
             max_trains=args.max_trains,
+            batch_size=args.batch_size,
+            batch_wait=args.batch_wait,
+            include_board_waiting=args.include_board_waiting,
+            drop_on_red=not args.no_drop_on_red,
             auto_render=not args.no_auto_render,
             allow_headroom_override=args.allow_headroom_override,
         )

@@ -15,7 +15,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[3]
 RUNTIME = ROOT / "experiments" / "guarded-alignment-runtime"
-CASES = RUNTIME / "guarded_alignment" / "prc_cases"
+CASES = ROOT / "daoli" / "prc_cases"
 CLI = ROOT / "tools" / "daoli.py"
 
 
@@ -374,7 +374,7 @@ class TestDaoliCompilerRuntime(unittest.TestCase):
             source = Path(td) / "law.wen"
             source.write_text("律 dv_gap_eq_kl [S1/Std3] := dv_gap_eq_kl\n", encoding="utf-8")
             manifest = Path(td) / "custom.json"
-            default = json.loads((RUNTIME / "guarded_alignment/prc_import_manifest.json").read_text(encoding="utf-8"))
+            default = json.loads((ROOT / "daoli/prc_import_manifest.json").read_text(encoding="utf-8"))
             entry = next(e for e in default["entries"] if e["id"] == "dv_gap_eq_kl")
             for forged in ("PROVED", "REFUTED", "WITNESS_FOUND"):
                 with self.subTest(forged=forged):
@@ -462,7 +462,7 @@ class TestDaoliCompilerRuntime(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             source = Path(td) / "laws.wen"
             source.write_text("律 good [S1/Std3] := 险差即熵\n律 bad [S1/0ax] := False\n", encoding="utf-8")
-            data = json.loads((RUNTIME / "guarded_alignment/prc_import_manifest.json").read_text(encoding="utf-8"))
+            data = json.loads((ROOT / "daoli/prc_import_manifest.json").read_text(encoding="utf-8"))
             entry = next(e for e in data["entries"] if e["id"] == "dv_gap_eq_kl")
             manifest = Path(td) / "manifest.json"
             for forged in ("PROVED", "REFUTED", "WITNESS_FOUND"):

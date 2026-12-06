@@ -12,7 +12,8 @@ spec = importlib.util.spec_from_file_location('peer_zh_grammar', base/'zh_gramma
 g = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = g
 spec.loader.exec_module(g)
-gold = json.loads((base/'zh_grammar_golden_v1.json').read_text())
+gold_path = root / 'daoli' / 'zh_grammar_golden_v1.json'
+gold = json.loads((gold_path if gold_path.is_file() else (base / 'zh_grammar_golden_v1.json')).read_text())
 cases = []
 def add(label, source, scope='math', expected=None, raw_scope=None):
     raw = raw_scope or gold['scopes'][scope]

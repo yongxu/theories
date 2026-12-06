@@ -232,28 +232,28 @@
         "PnPFrontierBridge.pnp_complexity_invariants_never_entail_orientation",
         "PnPFrontierBridge.spatial_packing_never_entails_p_ne_np"
       ],
-      "sha256": "2a6432c601691af900a07fc7a438ca1b0194ce7f2e773bb59760f56fa0c2e514"
+      "sha256": "7a0ebc4b9467dcfe20b853479d76eacd6ae12b901f756e32e86f028d4f8a7ef5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/HeadlineContracts.lean",
       "role": "integration",
-      "sha256": "1b9d1b025579b060c800cd4cbcf79b54d3afd1abc2c538605f8d2f9d25d54252"
+      "sha256": "8730d2e3db00a2f6cb22b36bab7d08a594683f65f947f75084e11d6654b1b09e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/pnp-frontier-bridge-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "f813eaef83e258848b3ed5c97983799bc98ee5afcd9cea90a89a48e58b9cb3f9"
+      "sha256": "76a15e9e82272940bdc71c75453758c52f6c59d316b8d1953f126fc5455205f3"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/check_pnp_frontier_bridge.py",
       "role": "integration",
-      "sha256": "e07c6284c4dc69cdd3210da0af6e5f1d681d7d597ae9d53bcfae8abb04cabd55"
+      "sha256": "49babfd8da3dcb7110bcbd5e99f6007e84056a2f6eecb38d146932acf2df6a81"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/test_pnp_frontier_bridge_tampers.py",
       "role": "provenance",
-      "sha256": "ddbd3cedc405086d5111be4ccbcf15016caad7ac414a52250a681dd50ef4e631"
+      "sha256": "d80a9fccca197ddd192461710263ba575807411c0862b56410fd86203ec3d46c"
     }
   ],
   "proof_bindings": [
@@ -293,7 +293,6 @@
       "success_value": "passed"
     }
   ],
-  "related": [],
   "history": [
     {
       "en": "2026-12-06: Recorded verified PnPFrontierBridge package (#120, 88 authored theorems and 295 authored declarations across 3 [] L1 modules and 2 standard-Mathlib L2/root modules). AI-written."

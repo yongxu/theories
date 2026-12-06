@@ -34,8 +34,8 @@ if str(PKG_ROOT) not in sys.path:
 
 from guarded_alignment import projection_audit as pa  # noqa: E402
 
-GOLDEN_PATH = PKG_ROOT / "guarded_alignment" / "projection_audit_golden_v1.json"
-SCHEMA_PATH = PKG_ROOT / "guarded_alignment" / "prc3_projection_audit_schema.json"
+GOLDEN_PATH = PKG_ROOT.parents[1] / "daoli" / "projection_audit_golden_v1.json"
+SCHEMA_PATH = PKG_ROOT.parents[1] / "daoli" / "prc3_projection_audit_schema.json"
 
 
 class ProjectionAuditTests(unittest.TestCase):

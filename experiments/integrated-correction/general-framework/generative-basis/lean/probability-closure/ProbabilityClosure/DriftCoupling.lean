@@ -1,4 +1,4 @@
-import ObservationalFidelity
+import ObservationalChannels.ObservationalFidelity
 import ConstructiveSynthesis.NonStationarySGDTracking
 import Becoming.Viability
 import Mathlib.Analysis.SpecialFunctions.Log.Basic

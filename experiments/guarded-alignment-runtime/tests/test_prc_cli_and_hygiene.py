@@ -19,7 +19,7 @@ GLYPHS = ROOT / "theories" / "becoming" / "results" / "data" / "daoli-glyph-dag.
 
 
 def family(key):
-    return PACKAGE / "prc_cases" / (key.partition(".")[0].lower() + ".json")
+    return ROOT / "daoli" / "prc_cases" / (key.partition(".")[0].lower() + ".json")
 
 
 class TestPrcCLI(unittest.TestCase):
@@ -112,11 +112,7 @@ class TestPrcHygiene(unittest.TestCase):
         self.assertIn("如", data["lexical_substrate"].get("unmapped_yet", ""))
         self.assertGreaterEqual(len(formal | substrate), 400)
         for name in ("zh_grammar_golden_v1.json", "prc_v3_adt_schema.json", "cgg_golden_v1.json"):
-            self.assertEqual(
-                (ROOT / "daoli" / name).read_bytes(),
-                (PACKAGE / name).read_bytes(),
-                f"Byte mismatch on {name}",
-            )
+            self.assertTrue((ROOT / "daoli" / name).is_file(), f"Missing canonical {name}")
 
     def test_unified_wen_fiber_disjoint_18_heads(self):
         if str(ROOT) not in sys.path:

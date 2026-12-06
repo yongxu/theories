@@ -28,6 +28,7 @@ from typing import Any
 
 from daoli.semantic_compiler.algebra import OVERALL_CERTIFICATION, Stratum
 from daoli.semantic_compiler.bridge_cgg import (
+    STATUS_FINITE_MODEL_PROPERTY_PROVED,
     STATUS_KERNEL_REJECTED,
     STATUS_KERNEL_VERIFIED,
     STATUS_REJECTED_BACKACTION,
@@ -115,7 +116,7 @@ class TestOpenFutureComposition(unittest.TestCase):
         )
         self.assertIsInstance(traj, ComposedTrajectory)
         self.assertTrue(traj.ok)
-        self.assertEqual(traj.status, STATUS_KERNEL_VERIFIED)
+        self.assertEqual(traj.status, STATUS_FINITE_MODEL_PROPERTY_PROVED)
         self.assertEqual(traj.dynamical_regime, "open_future")
         self.assertTrue(traj.open_future)
         self.assertFalse(traj.post_fixed_capture)
@@ -172,7 +173,7 @@ class TestOpenFutureComposition(unittest.TestCase):
             repo_root=_REPO_ROOT,
         )
         self.assertTrue(traj_sent.ok)
-        self.assertEqual(traj_sent.status, STATUS_KERNEL_VERIFIED)
+        self.assertEqual(traj_sent.status, STATUS_FINITE_MODEL_PROPERTY_PROVED)
         self.assertTrue(traj_sent.open_future)
         self.assertEqual([s.verb for s in traj_sent.steps], ["开", "通", "养", "观"])
         self.assertTrue(traj_sent.differential_check["agree"])
@@ -204,7 +205,7 @@ class TestReflectiveCaptureAndRecovery(unittest.TestCase):
             repo_root=_REPO_ROOT,
         )
         self.assertTrue(traj.ok)
-        self.assertEqual(traj.status, STATUS_KERNEL_VERIFIED)
+        self.assertEqual(traj.status, STATUS_FINITE_MODEL_PROPERTY_PROVED)
         self.assertFalse(traj.open_future)
         self.assertTrue(traj.post_fixed_capture)
         self.assertFalse(traj.causal_pass_through)
@@ -291,7 +292,7 @@ class TestCouplingBackactionAndSupportFlows(unittest.TestCase):
             repo_root=_REPO_ROOT,
         )
         self.assertTrue(classical_traj.ok)
-        self.assertEqual(classical_traj.status, STATUS_KERNEL_VERIFIED)
+        self.assertEqual(classical_traj.status, STATUS_FINITE_MODEL_PROPERTY_PROVED)
         self.assertFalse(classical_traj.coupling_summary["backaction_present"])
         self.assertEqual(classical_traj.coupling_summary["disturbance_branch"], "zero_disturbance")
         self.assertTrue(classical_traj.differential_check["agree"])
@@ -311,7 +312,7 @@ class TestCouplingBackactionAndSupportFlows(unittest.TestCase):
             repo_root=_REPO_ROOT,
         )
         self.assertTrue(perf_open.ok)
-        self.assertEqual(perf_open.status, STATUS_KERNEL_VERIFIED)
+        self.assertEqual(perf_open.status, STATUS_FINITE_MODEL_PROPERTY_PROVED)
         self.assertTrue(perf_open.coupling_summary["backaction_present"])
         self.assertEqual(perf_open.coupling_summary["disturbance_branch"], "performative_backaction")
         self.assertTrue(perf_open.differential_check["agree"])
@@ -399,7 +400,7 @@ class TestCouplingBackactionAndSupportFlows(unittest.TestCase):
         verified = verify_trajectory_op14(traj, repo_root=_REPO_ROOT)
         self.assertIsNotNone(verified.differential_check)
         self.assertTrue(verified.differential_check["agree"])
-        self.assertEqual(verified.status, STATUS_KERNEL_VERIFIED)
+        self.assertEqual(verified.status, STATUS_FINITE_MODEL_PROPERTY_PROVED)
 
 
 class TestGatesRule2FirewallsAndHygiene(unittest.TestCase):

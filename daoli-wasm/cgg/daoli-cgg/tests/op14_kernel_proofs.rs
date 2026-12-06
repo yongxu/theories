@@ -116,7 +116,7 @@ fn op14_verifies_all_four_theorems_cyclic_open_future_and_lean4_export() {
 
     let resp = op14(&bundle);
     assert_eq!(resp.get("ok").and_then(|v| v.as_bool()), Some(true), "{resp:?}");
-    assert_eq!(resp.str("status"), Some("KERNEL_VERIFIED"));
+    assert_eq!(resp.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"));
     assert_eq!(resp.get("kernel_verified").and_then(|v| v.as_bool()), Some(true));
     assert_eq!(resp.str("schema_version"), Some("cgg-wall3-v1"));
     assert_eq!(
@@ -153,26 +153,54 @@ fn op14_verifies_all_four_theorems_cyclic_open_future_and_lean4_export() {
         ("export_lean", Value::Bool(true)),
     ]);
     let w = unfolding_cert::execute_verb_transition_cert_op(&wrapped);
-    assert_eq!(w.str("status"), Some("KERNEL_VERIFIED"), "{w:?}");
+    assert_eq!(w.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"), "{w:?}");
     assert_eq!(w.str("sha256"), resp.str("sha256"));
     let lean4 = w.str("lean4").expect("top-level lean4 export");
     assert!(lean4.contains("DaoliKernelExport"));
     assert!(lean4.contains("#print axioms thm_open_future_or_capture"));
     assert!(lean4.contains("QNode"));
 
-    // Verify S2 and anchor-free S3 also verify at their respective kernel strata.
+    // Non-S1 sealing:
+    // - S2 with empty lean_anchors and export_lean=false proves finite model property with ZERO becoming_anchors & ZERO lean4.
+    // - S2 with lean_anchors or export_lean=true is rejected.
+    // - S3 (even anchor-free) is rejected as NORMATIVE_OFFER_UNANCHORED (never KERNEL_VERIFIED, no anchors, no lean4).
     let mut s2 = base_bundle_json();
     s2.insert("stratum", Value::from("S2"));
+    s2.insert("lean_anchors", Value::Array(Vec::new()));
     let r2 = op14(&s2);
-    assert_eq!(r2.str("status"), Some("KERNEL_VERIFIED"), "{r2:?}");
+    assert_eq!(r2.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"), "{r2:?}");
     assert_eq!(r2.str("kernel_stratum"), Some("S2"));
+    assert!(r2.get("lean4").is_none(), "non-S1 must never emit lean4");
+    for thm in r2.get("theorems").and_then(|v| v.as_array()).unwrap() {
+        assert!(thm.get("becoming_anchor").is_none(), "non-S1 must never emit becoming_anchor: {thm:?}");
+    }
+
+    let mut s2_anchored = base_bundle_json();
+    s2_anchored.insert("stratum", Value::from("S2"));
+    let r2_anch = op14(&s2_anchored);
+    assert_eq!(r2_anch.get("ok").and_then(|v| v.as_bool()), Some(false), "{r2_anch:?}");
+    assert_eq!(r2_anch.str("status"), Some("REJECTED_FW2"));
+    assert_eq!(r2_anch.get("kernel_verified").and_then(|v| v.as_bool()), Some(false));
+
+    let mut s2_export = base_bundle_json();
+    s2_export.insert("stratum", Value::from("S2"));
+    s2_export.insert("lean_anchors", Value::Array(Vec::new()));
+    s2_export.insert("export_lean", Value::Bool(true));
+    let r2_exp = op14(&s2_export);
+    assert_eq!(r2_exp.get("ok").and_then(|v| v.as_bool()), Some(false), "{r2_exp:?}");
+    assert_eq!(r2_exp.get("kernel_verified").and_then(|v| v.as_bool()), Some(false));
+    assert!(r2_exp.get("lean4").is_none());
 
     let mut s3 = base_bundle_json();
     s3.insert("stratum", Value::from("S3"));
     s3.insert("lean_anchors", Value::Array(Vec::new()));
+    s3.insert("export_lean", Value::Bool(true));
     let r3 = op14(&s3);
-    assert_eq!(r3.str("status"), Some("KERNEL_VERIFIED"), "{r3:?}");
-    assert_eq!(r3.str("kernel_stratum"), Some("S3"));
+    assert_eq!(r3.get("ok").and_then(|v| v.as_bool()), Some(false), "{r3:?}");
+    assert_eq!(r3.str("status"), Some("NORMATIVE_OFFER_UNANCHORED"), "{r3:?}");
+    assert_eq!(r3.get("kernel_verified").and_then(|v| v.as_bool()), Some(false));
+    assert!(r3.get("lean4").is_none(), "S3 must never export lean4");
+    assert!(r3.get("theorems").is_none(), "S3 must never emit theorems/anchors");
 }
 
 #[test]
@@ -194,7 +222,7 @@ fn op14_certifies_closed_post_fixed_capture_and_rejects_invalid_basins() {
     )
     .unwrap();
     let resp = op14(&capture);
-    assert_eq!(resp.str("status"), Some("KERNEL_VERIFIED"), "{resp:?}");
+    assert_eq!(resp.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"), "{resp:?}");
     assert_eq!(resp.str("open_future_branch"), Some("post_fixed_capture"));
     let t4 = theorem_by_name(&resp, "thm_open_future_or_capture");
     assert_eq!(t4.str("branch"), Some("post_fixed_capture"));
@@ -217,7 +245,7 @@ fn op14_certifies_closed_post_fixed_capture_and_rejects_invalid_basins() {
     )
     .unwrap();
     let ic = op14(&implicit_capture);
-    assert_eq!(ic.str("status"), Some("KERNEL_VERIFIED"), "{ic:?}");
+    assert_eq!(ic.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"), "{ic:?}");
     assert_eq!(ic.str("open_future_branch"), Some("post_fixed_capture"));
 
     // Invalid explicit basin (leaks from q1 to viable q2): rejected.
@@ -285,7 +313,7 @@ fn op14_certifies_closed_post_fixed_capture_and_rejects_invalid_basins() {
         ))
         .unwrap();
         let ec = op14(&edge_case);
-        assert_eq!(ec.str("status"), Some("KERNEL_VERIFIED"), "{nodes}/{trans}: {ec:?}");
+        assert_eq!(ec.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"), "{nodes}/{trans}: {ec:?}");
         assert_eq!(ec.str("open_future_branch"), Some(expected_branch));
         assert!(ec.str("lean4").is_some());
     }
@@ -322,7 +350,7 @@ fn op14_conditional_non_disturbance_backaction_rejection_and_witness() {
     honest.insert("export_lean", Value::Bool(true));
     let ok = op14(&honest);
     assert_eq!(ok.get("ok").and_then(|v| v.as_bool()), Some(true), "{ok:?}");
-    assert_eq!(ok.str("status"), Some("KERNEL_VERIFIED"));
+    assert_eq!(ok.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"));
     assert_eq!(ok.str("disturbance_branch"), Some("performative_backaction"));
     let t3 = theorem_by_name(&ok, "thm_conditional_non_disturbance");
     assert_eq!(t3.str("branch"), Some("performative_backaction"));
@@ -403,7 +431,7 @@ fn op14_coupled_locus_and_precondition_obstruction() {
     )
     .unwrap();
     let bh = op14(&blocked_honest);
-    assert_eq!(bh.str("status"), Some("KERNEL_VERIFIED"), "{bh:?}");
+    assert_eq!(bh.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"), "{bh:?}");
     let t1_bh = theorem_by_name(&bh, "thm_unfolding_step");
     assert_eq!(t1_bh.str("branch"), Some("precondition_blocked"));
     assert!(t1_bh.str("lean4").is_some());
@@ -526,7 +554,7 @@ fn op14_pre_kernel_gates_and_wall4_bounds() {
             .join(",")
     );
     let r64 = op14_raw(&bound_64);
-    assert_eq!(r64.str("status"), Some("KERNEL_VERIFIED"), "{r64:?}");
+    assert_eq!(r64.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"), "{r64:?}");
     assert_eq!(r64.str("open_future_branch"), Some("open_future"));
 
     // Gate 5: Isolated Reading `[U]` without anchors -> REJECTED_READING_U

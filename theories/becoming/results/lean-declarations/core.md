@@ -1611,63 +1611,63 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean`
 
-Imports: `Mathlib.Analysis.LocallyConvex.Separation`, `Mathlib.Analysis.Convex.StdSimplex`, `Mathlib.Analysis.Normed.Module.FiniteDimension`, `Mathlib.Tactic`, `ProbabilityCore.FiniteProbKrylov`
+Imports: `Mathlib.Analysis.LocallyConvex.Separation`, `Mathlib.Analysis.Convex.StdSimplex`, `Mathlib.Analysis.Normed.Module.FiniteDimension`, `Mathlib.Tactic`, `ProbabilityCore.FiniteProbKrylov`, `ObservationalChannels.ObservationalFidelity`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [ConsequenceDuality.FinDist.ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L52) | 52 |
-| [ConsequenceDuality.pushforward_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L65) | 65 |
-| [ConsequenceDuality.tvDist_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L74) | 74 |
-| [ConsequenceDuality.tvDist_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L77) | 77 |
-| [ConsequenceDuality.tvDist_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L80) | 80 |
-| [ConsequenceDuality.tvDist_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L83) | 83 |
-| [ConsequenceDuality.tvDist_pushforward_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L88) | 88 |
-| [ConsequenceDuality.massOutside_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L98) | 98 |
-| [ConsequenceDuality.optimal_query_tv_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L103) | 103 |
-| [ConsequenceDuality.empty_source_infeasible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L112) | 112 |
-| [ConsequenceDuality.primalGap_le_dualBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L133) | 133 |
-| [ConsequenceDuality.continuous_finset_sup'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L199) | 199 |
-| [ConsequenceDuality.pi_norm_eq_sup'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L218) | 218 |
-| [ConsequenceDuality.dualBound_attained](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L234) | 234 |
-| [ConsequenceDuality.finDistPair_of_zeroSum_l1Le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L359) | 359 |
-| [ConsequenceDuality.consequence_minimax_duality](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L411) | 411 |
-| [ConsequenceDuality.multiQueryDualObj_le_multiQueryTvError](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L720) | 720 |
-| [ConsequenceDuality.common_history_tv_duality](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L788) | 788 |
-| [ConsequenceDuality.one_query_tv_floor_via_duality](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1167) | 1167 |
-| [ConsequenceDuality.diagSupport_fst_eq_snd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1265) | 1265 |
-| [ConsequenceDuality.two_query_diagonal_three_fifths_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1296) | 1296 |
-| [ConsequenceDuality.joint_distribution_one_half_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1366) | 1366 |
-| [ConsequenceDuality.policyMargin_le_fiberBestMargin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1442) | 1442 |
-| [ConsequenceDuality.decision_margin_minimax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1465) | 1465 |
-| [ConsequenceDuality.decision_margin_pos_iff_common_action](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1506) | 1506 |
-| [ConsequenceDuality.two_state_exact_minimax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1531) | 1531 |
-| [ConsequenceDuality.public_port_vs_recipient_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1648) | 1648 |
-| [ConsequenceDuality.b2_aliasing_08_exact_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1801) | 1801 |
-| [ConsequenceDuality.diagSurvivalProb_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1874) | 1874 |
-| [ConsequenceDuality.noisy_short_word_amplification](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1886) | 1886 |
+| [ConsequenceDuality.FinDist.ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L55) | 55 |
+| [ConsequenceDuality.pushforward_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L68) | 68 |
+| [ConsequenceDuality.tvDist_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L77) | 77 |
+| [ConsequenceDuality.tvDist_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L80) | 80 |
+| [ConsequenceDuality.tvDist_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L83) | 83 |
+| [ConsequenceDuality.tvDist_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L86) | 86 |
+| [ConsequenceDuality.tvDist_pushforward_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L91) | 91 |
+| [ConsequenceDuality.massOutside_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L101) | 101 |
+| [ConsequenceDuality.optimal_query_tv_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L106) | 106 |
+| [ConsequenceDuality.empty_source_infeasible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L115) | 115 |
+| [ConsequenceDuality.primalGap_le_dualBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L136) | 136 |
+| [ConsequenceDuality.continuous_finset_sup'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L202) | 202 |
+| [ConsequenceDuality.pi_norm_eq_sup'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L221) | 221 |
+| [ConsequenceDuality.dualBound_attained](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L237) | 237 |
+| [ConsequenceDuality.finDistPair_of_zeroSum_l1Le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L362) | 362 |
+| [ConsequenceDuality.consequence_minimax_duality](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L414) | 414 |
+| [ConsequenceDuality.multiQueryDualObj_le_multiQueryTvError](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L723) | 723 |
+| [ConsequenceDuality.common_history_tv_duality](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L791) | 791 |
+| [ConsequenceDuality.one_query_tv_floor_via_duality](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1170) | 1170 |
+| [ConsequenceDuality.diagSupport_fst_eq_snd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1268) | 1268 |
+| [ConsequenceDuality.two_query_diagonal_three_fifths_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1285) | 1285 |
+| [ConsequenceDuality.joint_distribution_one_half_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1353) | 1353 |
+| [ConsequenceDuality.policyMargin_le_fiberBestMargin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1435) | 1435 |
+| [ConsequenceDuality.decision_margin_minimax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1458) | 1458 |
+| [ConsequenceDuality.decision_margin_pos_iff_common_action](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1499) | 1499 |
+| [ConsequenceDuality.two_state_exact_minimax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1524) | 1524 |
+| [ConsequenceDuality.public_port_vs_recipient_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1641) | 1641 |
+| [ConsequenceDuality.b2_aliasing_08_exact_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1794) | 1794 |
+| [ConsequenceDuality.diagSurvivalProb_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1867) | 1867 |
+| [ConsequenceDuality.noisy_short_word_amplification](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1879) | 1879 |
 
 Definitions and types:
 
-- `abbrev` [ConsequenceDuality.FinDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L50) (L50)
-- `abbrev` [ConsequenceDuality.diracDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L57) (L57)
-- `abbrev` [ConsequenceDuality.pushforward](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L61) (L61)
-- `abbrev` [ConsequenceDuality.tvDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L71) (L71)
-- `abbrev` [ConsequenceDuality.massOutside](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L94) (L94)
-- `def` [ConsequenceDuality.PrimalFeasible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L118) (L118)
-- `def` [ConsequenceDuality.primalGap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L123) (L123)
-- `def` [ConsequenceDuality.dualBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L127) (L127)
-- `def` [ConsequenceDuality.multiQueryTvError](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L707) (L707)
-- `def` [ConsequenceDuality.multiQueryDualObj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L713) (L713)
-- `def` [ConsequenceDuality.diagSupport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1262) (L1262)
-- `def` [ConsequenceDuality.fourFifthsBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1272) (L1272)
-- `def` [ConsequenceDuality.oneFifthBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1278) (L1278)
-- `def` [ConsequenceDuality.diagLift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1284) (L1284)
-- `def` [ConsequenceDuality.uniformPairBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1353) (L1353)
-- `def` [ConsequenceDuality.fairBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1359) (L1359)
-- `def` [ConsequenceDuality.policyMargin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1425) (L1425)
-- `def` [ConsequenceDuality.fiberActionMargin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1430) (L1430)
-- `def` [ConsequenceDuality.fiberBestMargin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1437) (L1437)
-- `def` [ConsequenceDuality.diagSurvivalProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1870) (L1870)
+- `abbrev` [ConsequenceDuality.FinDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L53) (L53)
+- `abbrev` [ConsequenceDuality.diracDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L60) (L60)
+- `abbrev` [ConsequenceDuality.pushforward](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L64) (L64)
+- `abbrev` [ConsequenceDuality.tvDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L74) (L74)
+- `abbrev` [ConsequenceDuality.massOutside](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L97) (L97)
+- `def` [ConsequenceDuality.PrimalFeasible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L121) (L121)
+- `def` [ConsequenceDuality.primalGap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L126) (L126)
+- `def` [ConsequenceDuality.dualBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L130) (L130)
+- `def` [ConsequenceDuality.multiQueryTvError](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L710) (L710)
+- `def` [ConsequenceDuality.multiQueryDualObj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L716) (L716)
+- `abbrev` [ConsequenceDuality.diagSupport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1265) (L1265)
+- `abbrev` [ConsequenceDuality.fourFifthsBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1273) (L1273)
+- `abbrev` [ConsequenceDuality.oneFifthBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1277) (L1277)
+- `abbrev` [ConsequenceDuality.diagLift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1281) (L1281)
+- `abbrev` [ConsequenceDuality.uniformPairBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1344) (L1344)
+- `abbrev` [ConsequenceDuality.fairBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1348) (L1348)
+- `def` [ConsequenceDuality.policyMargin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1418) (L1418)
+- `def` [ConsequenceDuality.fiberActionMargin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1423) (L1423)
+- `def` [ConsequenceDuality.fiberBestMargin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1430) (L1430)
+- `def` [ConsequenceDuality.diagSurvivalProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean#L1863) (L1863)
 
 </details>
 
@@ -1731,38 +1731,38 @@ Imports: `Mathlib.Analysis.LocallyConvex.Separation`, `Mathlib.Analysis.Convex.S
 
 | Theorem or lemma | Line |
 |---|---:|
-| [DualityLifting.sum_stepOp_eq_pushKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L64) | 64 |
-| [DualityLifting.stepOp_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L81) | 81 |
-| [DualityLifting.iterStepOp_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L86) | 86 |
-| [DualityLifting.stepOp_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L92) | 92 |
-| [DualityLifting.stepOp_smul_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L97) | 97 |
-| [DualityLifting.stepOp_finset_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L103) | 103 |
-| [DualityLifting.iterStepOp_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L110) | 110 |
-| [DualityLifting.iterStepOp_finset_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L117) | 117 |
-| [DualityLifting.iterStepOp_smul_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L125) | 125 |
-| [DualityLifting.iterStepOp_linear_residual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L131) | 131 |
-| [DualityLifting.osc_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L143) | 143 |
-| [DualityLifting.abs_sub_mid_le_half_osc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L152) | 152 |
-| [DualityLifting.half_osc_le_sup_abs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L162) | 162 |
-| [DualityLifting.osc_stepOp_le_dobrushin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L176) | 176 |
-| [DualityLifting.osc_iterStepOp_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L225) | 225 |
-| [DualityLifting.dobrushin_dualBound_lift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L237) | 237 |
-| [DualityLifting.dobrushin_horizon_primalGap_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L270) | 270 |
-| [DualityLifting.tensor_dualBound_subadditive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L306) | 306 |
-| [DualityLifting.coupled_relational_gap_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L350) | 350 |
-| [DualityLifting.empirical_estimate_error_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L593) | 593 |
-| [DualityLifting.empirical_threshold_safety_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L688) | 688 |
+| [DualityLifting.sum_stepOp_eq_pushKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L55) | 55 |
+| [DualityLifting.stepOp_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L72) | 72 |
+| [DualityLifting.iterStepOp_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L77) | 77 |
+| [DualityLifting.stepOp_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L83) | 83 |
+| [DualityLifting.stepOp_smul_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L88) | 88 |
+| [DualityLifting.stepOp_finset_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L94) | 94 |
+| [DualityLifting.iterStepOp_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L101) | 101 |
+| [DualityLifting.iterStepOp_finset_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L108) | 108 |
+| [DualityLifting.iterStepOp_smul_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L116) | 116 |
+| [DualityLifting.iterStepOp_linear_residual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L122) | 122 |
+| [DualityLifting.osc_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L134) | 134 |
+| [DualityLifting.abs_sub_mid_le_half_osc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L143) | 143 |
+| [DualityLifting.half_osc_le_sup_abs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L153) | 153 |
+| [DualityLifting.osc_stepOp_le_dobrushin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L167) | 167 |
+| [DualityLifting.osc_iterStepOp_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L216) | 216 |
+| [DualityLifting.dobrushin_dualBound_lift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L228) | 228 |
+| [DualityLifting.dobrushin_horizon_primalGap_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L261) | 261 |
+| [DualityLifting.tensor_dualBound_subadditive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L297) | 297 |
+| [DualityLifting.coupled_relational_gap_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L341) | 341 |
+| [DualityLifting.empirical_estimate_error_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L584) | 584 |
+| [DualityLifting.empirical_threshold_safety_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L679) | 679 |
 
 Definitions and types:
 
 - `structure` [DualityLifting.MarkovKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L29) (L29)
 - `def` [DualityLifting.kernelMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L33) (L33)
-- `def` [DualityLifting.pushKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L37) (L37)
-- `def` [DualityLifting.iterStepOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L51) (L51)
-- `def` [DualityLifting.osc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L57) (L57)
-- `def` [DualityLifting.mid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L61) (L61)
-- `def` [DualityLifting.prodQueryFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L296) (L296)
-- `def` [DualityLifting.prodSumConsequence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L302) (L302)
+- `abbrev` [DualityLifting.pushKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L37) (L37)
+- `def` [DualityLifting.iterStepOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L42) (L42)
+- `def` [DualityLifting.osc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L48) (L48)
+- `def` [DualityLifting.mid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L52) (L52)
+- `def` [DualityLifting.prodQueryFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L287) (L287)
+- `def` [DualityLifting.prodSumConsequence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean#L293) (L293)
 
 </details>
 
@@ -1893,7 +1893,7 @@ Contains 12 textual `#print axioms` commands; their results belong to the origin
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean`
 
-Imports: `OperationalSpace.RealScale`, `FiniteProbKrylov`, `Becoming.DescriptionComplexity`, `DaoliGrammar`
+Imports: `OperationalSpace.RealScale`, `ProbabilityCore.FiniteProbKrylov`, `Becoming.DescriptionComplexity`, `DaoliGrammar`
 
 | Theorem or lemma | Line |
 |---|---:|
@@ -6327,6 +6327,21 @@ Definitions and types:
 - `def` [EvolutionaryWayDynamics.recoveryReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L208) (L208)
 - `def` [EvolutionaryWayDynamics.ProbeSeparation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L256) (L256)
 - `def` [EvolutionaryWayDynamics.AnytimeBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L269) (L269)
+
+</details>
+
+<a id="module-34c21aa6d286"></a>
+
+<details>
+<summary>HeadlineContracts.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/HeadlineContracts.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/HeadlineContracts.lean`
+
+Imports: `FaultTolerantShallowQuantum`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
 </details>
 

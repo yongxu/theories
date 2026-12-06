@@ -2048,8 +2048,6 @@ _REVOCABLE_CLAUSE_RE = re.compile(
 
 
 def _is_evidence_name(text: str) -> bool:
-    from .target_a import _is_valid_lean_atom
-
     return all(_is_valid_lean_atom(part.removeprefix("«").removesuffix("»")) for part in text.split("."))
 
 
@@ -3222,3 +3220,221 @@ def evaluate_reading_lock(
         "conflicts": [],
         "readings_count": len(readings),
     }
+
+
+# ---------------------------------------------------------------------------
+# Shared Lean Identifier, Library & Prop-AST Helpers (Leaf Layer)
+# ---------------------------------------------------------------------------
+
+CORE_LIBRARY = "CompilerTarget"
+WAY_LIBRARY = "CompilerTarget.Way"
+PERIPHERY_LIBRARY = "CompilerTarget.Periphery"
+DSL_LIBRARY = "DaoliDSL"
+
+STANDARD_AXIOMS: frozenset[str] = frozenset(
+    {"propext", "Classical.choice", "Quot.sound"}
+)
+
+_FORBIDDEN_TARGET_A_CORE = re.compile(
+    r"\b(?:sorry(?:Ax)?|axiom|propext|Classical\.choice|Quot\.sound|simp(?:a|_all)?|"
+    r"decide|native_decide|run_cmd|run_elab|run_meta|initialize|builtin_initialize|"
+    r"Nat\.lt_of_sub_eq_succ|Lean\.ofReduceBool|unsafe|implemented_by|admit)\b|#eval\b"
+)
+
+_FORBIDDEN_TARGET_A_PERIPHERY = re.compile(
+    r"\b(?:sorry(?:Ax)?|axiom|decide|native_decide|run_cmd|run_elab|run_meta|initialize|builtin_initialize|"
+    r"Lean\.ofReduceBool|unsafe|implemented_by|admit)\b|#eval\b"
+)
+
+_FORBIDDEN_TARGET_A_SYNTAX = re.compile(
+    r"(?:\b(?:local|scoped)\s+)?\b(?:notation3?|macro(?:_rules)?|syntax(?:_cat)?|"
+    r"declare_syntax_cat|(?:command_|term_)?elab(?:_rules)?|infix[lr]?|prefix|postfix|attribute)\b"
+    r"|\b(?:def|abbrev|opaque|structure|inductive|class|instance|theorem|lemma|axiom)\s+"
+    r"(?:_root_\.)?(?:\b(?:False|True|Nat|Prop|Eq|And|Or|Not|Iff|Bool|Unit|Empty|Type|Sort)\b|"
+    r"«(?:False|True|Nat|Prop|Eq|And|Or|Not|Iff|Bool|Unit|Empty|Type|Sort)»)"
+    r"|\bnamespace\s+(?:Init|Lean|Std|IO|System|Daoli|Becoming|ConstructiveSynthesis|"
+    r"OperationalSpace|UmegakiDPI|SymbolicFlow)\b|\btype_of\s*%"
+)
+
+_LEAN_PROP_ATOM_RE = re.compile(r"[^\W\d]\w*'*!?")
+_LEAN_RESERVED_ATOMS = frozenset("""
+    _ True False Prop Type Sort let fun in by match with where if then else theorem def
+    abbrev axiom sorry admit end namespace section open variable variables structure inductive
+    class instance opaque example lemma import export private protected mutual universe universes
+    deriving set_option attribute macro macro_rules syntax syntax_cat declare_syntax_cat elab
+    elab_rules notation notation3 infix infixl infixr prefix postfix have show suffices calc
+    nomatch do return for unless try catch finally forall exists rec extending extends renaming
+    hiding using at partial unsafe noncomputable scoped local include omit prelude builtin_initialize
+    initialize as from termination_by decreasing_by decreasing_trivial match_syntax quotation
+    while repeat loop break continue else_if inferInstance inferInstanceAs where finally
+    letI haveI let_fun recursion_by implemented_by coinductive public meta module all
+    nonrec add_decl_doc assert_not_exists assert_not_imported init_quot recommended_spelling
+    register_error_explanation register_tactic_tag with_weak_namespace docs_to_verso
+    end_local_scope tactic_extension tactic_alt tactic_tag tactic_name binder_predicate
+    dbg_trace idbg let_expr match_expr let_λ let_delayed let_tmp mdata no_index nofun
+    show_term_elab coinductive_fixpoint inductive_fixpoint partial_fixpoint StateRefT
+    leading_parser trailing_parser logNamedError logNamedErrorAt logNamedWarning
+    logNamedWarningAt throwNamedError throwNamedErrorAt mut λ
+""".split())
+
+_OPERATOR_ALIASES = {"<=": "≤", ">=": "≥", "!=": "≠", "->": "→", "<->": "↔"}
+_TYPE_TOKEN_RE = re.compile(r"«[^«»\r\n]+»|\w+'*|<->|<=|>=|!=|->|\S")
+
+
+def _is_valid_lean_atom(name: Any) -> bool:
+    return (isinstance(name, str) and _LEAN_PROP_ATOM_RE.fullmatch(name) is not None
+            and name not in _LEAN_RESERVED_ATOMS and not _FORBIDDEN_TARGET_A_CORE.search(name))
+
+
+def _validate_repo_module(module: str) -> str:
+    """Only clean identifiers in the explicitly supported repository module families."""
+    if not isinstance(module, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*", module):
+        raise ValueError(f"Invalid Lean module identifier: {module!r}")
+    root = module.split(".", 1)[0]
+    if not (
+        module in {CORE_LIBRARY, WAY_LIBRARY, PERIPHERY_LIBRARY, "DaoliDSL"}
+        or root in {"OperationalSpace", "Becoming", "SeeingTheWay", "UmegakiDPI", "SymbolicFlow"}
+    ):
+        raise ValueError(f"Unauthorized repository module: {module!r}")
+    return module
+
+
+def _norm_key(text: Any) -> str:
+    return re.sub(r"[\s_.\-«»()]", "", str(text or "")).casefold()
+
+
+def _type_key(text: str) -> tuple[str, ...]:
+    return tuple(_OPERATOR_ALIASES.get(t, t) for t in _TYPE_TOKEN_RE.findall(text))
+
+
+def _safe_ident(raw: str, prefix: str = "V_commit_") -> str:
+    cleaned = re.sub(r"[^A-Za-z0-9_]", "_", raw)
+    if not cleaned:
+        cleaned = "item"
+    return f"{prefix}{cleaned}"
+
+
+def _wrap_commitments(
+    v_set: Sequence[str],
+    inner_sig: str,
+    inner_proof: str,
+) -> tuple[str, str]:
+    if not v_set:
+        return inner_sig, inner_proof
+    ordered = sorted(set(v_set))
+    sig = inner_sig
+    for v in reversed(ordered):
+        ident = _safe_ident(v)
+        sig = f"∀ ({ident} : Prop), {ident} → {sig}"
+    intros = " ".join(f"_{_safe_ident(v)} _h_{_safe_ident(v)}" for v in ordered)
+    proof = f"by\n  intro {intros}\n  exact ({inner_proof})"
+    return sig, proof
+
+
+def _collect_prop_atoms(node: Mapping[str, Any]) -> list[str]:
+    seen: list[str] = []
+
+    def _walk(n: Mapping[str, Any]) -> None:
+        op = str(n["op"])
+        if op == "atom":
+            name = str(n["name"])
+            if name not in seen:
+                seen.append(name)
+        elif op == "not":
+            _walk(n["arg"])
+        elif op in {"and", "or", "imp", "iff"}:
+            _walk(n["left"])
+            _walk(n["right"])
+        elif op == "pre_imp":
+            for p in n["premises"]:
+                _walk(p)
+            _walk(n["conclusion"])
+
+    _walk(node)
+    return seen
+
+
+def _elaborate_prop_aliases(
+    node: Mapping[str, Any], aliases: Mapping[str, Any] | Sequence[tuple[str, str, tuple[str, ...]]],
+    params: Mapping[str, Any],
+    declarations: Any = (),
+) -> tuple[dict[str, Any], list[str]]:
+    """Elaborate sequential local proposition aliases without reparsing the authored AST."""
+    def valid_name(name: Any) -> str:
+        if not _is_valid_lean_atom(name):
+            raise ValueError(f"Invalid propositional atom: {name!r}")
+        return name
+
+    ordered = []
+    for name, typ in params.items():
+        valid_name(name)
+        if typ not in ("Prop", "Any"):
+            raise ValueError(f"Propositional parameter {name!r} has non-Prop type {typ!r}")
+        ordered.append(name)
+    if isinstance(declarations, Mapping):
+        declared = dict(declarations)
+    else:
+        declared = {d.id: d for d in declarations}
+    expanded: dict[str, dict[str, Any]] = {}
+    bindings = (list(aliases.items()) if isinstance(aliases, Mapping)
+                else [(name, ref) for name, ref, _ in aliases])
+    pending = {name for name, _ in bindings}
+
+    def expand(n: Mapping[str, Any]) -> dict[str, Any]:
+        bound = frozenset(params) | expanded.keys()
+        n = normalize_prop_ast(n, bound=bound)
+        if not is_prop_ast(n, bound=bound):
+            raise ValueError("Alias/body is not a proposition")
+        op = n["op"]
+        if op == "atom":
+            name = str(n["name"])
+            if name in expanded:
+                return dict(expanded[name])
+            if name in pending and name not in params:
+                raise ValueError(f"Cyclic or unresolved sequential alias: {name!r}")
+            valid_name(name)
+            if name not in params and name in declared:
+                raise ValueError(f"Declaration {name!r} is not a local Prop parameter")
+            return {"op": "atom", "name": name}
+        if op == "bool":
+            return {"op": "bool", "value": n["value"]}
+        if op == "not":
+            return {"op": op, "arg": expand(n["arg"])}
+        if op == "pre_imp":
+            return {"op": op, "premises": [expand(p) for p in n["premises"]],
+                    "conclusion": expand(n["conclusion"])}
+        return {"op": op, "left": expand(n["left"]), "right": expand(n["right"])}
+
+    for name, value in bindings:
+        valid_name(name)
+        if isinstance(value, Mapping) and "ref" in value:
+            value = value["ref"]
+        if isinstance(value, str):
+            value = ({"op": "atom", "name": value} if _is_valid_lean_atom(value) or value in _BOOL_LITERALS
+                     else parse_prop_expr(value, bound=frozenset(params) | expanded.keys()))
+        expanded[name] = expand(value)
+        pending.discard(name)
+    result = expand(node)
+    ordered.extend(a for a in _collect_prop_atoms(result) if a not in ordered)
+    return result, ordered
+
+
+def _emit_prop_ast_lean(node: Mapping[str, Any]) -> str:
+    op = str(node["op"])
+    if op == "bool":
+        return "True" if node["value"] else "False"
+    if op == "atom":
+        return str(node["name"])
+    if op == "not":
+        return f"(¬ ({_emit_prop_ast_lean(node['arg'])}))"
+    if op in {"and", "or", "imp", "iff"}:
+        sym = {"and": "∧", "or": "∨", "imp": "→", "iff": "↔"}[op]
+        lhs = _emit_prop_ast_lean(node["left"])
+        rhs = _emit_prop_ast_lean(node["right"])
+        return f"(({lhs}) {sym} ({rhs}))"
+    if op == "pre_imp":
+        rhs = _emit_prop_ast_lean(node["conclusion"])
+        for prem in reversed(node["premises"]):
+            rhs = f"(({_emit_prop_ast_lean(prem)}) → {rhs})"
+        return rhs
+    raise ValueError(f"Unsupported prop AST node {op!r}")

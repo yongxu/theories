@@ -33,19 +33,10 @@ structure MarkovKernel (S : Type*) [Fintype S] where
 noncomputable def kernelMatrix {S : Type*} [Fintype S] (P : MarkovKernel S) (s s' : S) : ℝ :=
   (P.row s).w s'
 
-/-- One-step pushforward of distribution `μ` through `P`. -/
-noncomputable def pushKernel {S : Type*} [Fintype S] (P : MarkovKernel S)
-    (μ : FinDist S) : FinDist S where
-  w s' := ∑ s : S, μ.w s * (P.row s).w s'
-  nonneg s' := Finset.sum_nonneg fun s _ => mul_nonneg (μ.nonneg s) ((P.row s).nonneg s')
-  sum_eq_one := by
-    rw [Finset.sum_comm]
-    calc ∑ s : S, ∑ s' : S, μ.w s * (P.row s).w s'
-        = ∑ s : S, μ.w s * ∑ s' : S, (P.row s).w s' := by
-          refine Finset.sum_congr rfl fun s _ => (Finset.mul_sum _ _ _).symm
-      _ = ∑ s : S, μ.w s * 1 := by
-          refine Finset.sum_congr rfl fun s _ => by rw [(P.row s).sum_eq_one]
-      _ = 1 := by simp [μ.sum_eq_one]
+/-- One-step pushforward of distribution `μ` through `P` (folded onto `FiniteProb.pushKernel`). -/
+noncomputable abbrev pushKernel {S : Type*} [Fintype S] (P : MarkovKernel S)
+    (μ : FinDist S) : FinDist S :=
+  FiniteProb.pushKernel P.row μ
 
 /-- Iterated backward expectation operator `P^t h`. -/
 noncomputable def iterStepOp {S : Type*} [Fintype S] (P : MarkovKernel S) :
@@ -65,7 +56,7 @@ theorem sum_stepOp_eq_pushKernel {S : Type*} [Fintype S] (P : MarkovKernel S) (h
     (μ ν : FinDist S) :
     ∑ s : S, stepOp (kernelMatrix P) h s * (μ.w s - ν.w s) =
       ∑ s' : S, h s' * ((pushKernel P μ).w s' - (pushKernel P ν).w s') := by
-  simp only [stepOp, FiniteKrylov.stepOp, kernelMatrix, pushKernel]
+  simp only [stepOp, FiniteKrylov.stepOp, kernelMatrix, pushKernel, FiniteProb.pushKernel]
   calc ∑ s : S, (∑ s' : S, (P.row s).w s' * h s') * (μ.w s - ν.w s)
       = ∑ s : S, ∑ s' : S, h s' * ((P.row s).w s' * (μ.w s - ν.w s)) := by
         refine Finset.sum_congr rfl fun s _ => ?_

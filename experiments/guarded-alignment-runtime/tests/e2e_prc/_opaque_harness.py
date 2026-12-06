@@ -308,6 +308,7 @@ def discover_ir_or_case_files(root: Path) -> list[Path]:
     runtime_root = root / "experiments" / "guarded-alignment-runtime"
     candidates: list[Path] = []
     for sub in (
+        root / "daoli" / "prc_cases",
         runtime_root / "guarded_alignment" / "prc_cases",
         runtime_root / "guarded_alignment" / "golden_cases",
         runtime_root / "guarded_alignment" / "cases",
@@ -321,7 +322,7 @@ def discover_ir_or_case_files(root: Path) -> list[Path]:
 
 def load_prc_subcases(root: Path) -> dict[str, tuple[Path, dict[str, Any]]]:
     """Load `{sub_id: (shard_path, sub_obj)}` from `prc_cases/g*.json` (dict or list subcases)."""
-    prc_dir = root / "experiments" / "guarded-alignment-runtime" / "guarded_alignment" / "prc_cases"
+    prc_dir = root / "daoli" / "prc_cases"
     mapping: dict[str, tuple[Path, dict[str, Any]]] = {}
     if not prc_dir.is_dir():
         return mapping

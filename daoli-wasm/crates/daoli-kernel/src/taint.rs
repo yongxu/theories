@@ -37,6 +37,16 @@ impl Stratum {
     }
 
     #[inline]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::S1 => "S1",
+            Self::S2 => "S2",
+            Self::S3 => "S3",
+            Self::U => "U",
+        }
+    }
+
+    #[inline]
     pub fn from_u8(v: u8) -> Option<Self> {
         match v {
             1 => Some(Self::S1),

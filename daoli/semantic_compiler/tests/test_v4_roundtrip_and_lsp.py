@@ -132,7 +132,7 @@ class TestV4CggWasmOp12Roundtrip(unittest.TestCase):
         self.assertEqual(tuple(compiled.unmapped_glyphs), ())
 
         res = self._verify(compiled.expr)
-        self.assertEqual(res["status"], "KERNEL_VERIFIED", res)
+        self.assertEqual(res["status"], "SHAPE_AND_TAINT_CHECKED", res)
         self.assertIs(res["kernel_verified"], True)
         self.assertIs(res["ok"], True)
         self.assertIs(res["python_wire_ok"], True)
@@ -150,7 +150,7 @@ class TestV4CggWasmOp12Roundtrip(unittest.TestCase):
 
         diff = self._diff(compiled.expr)
         self.assertEqual(diff["python_verdict"]["status"], "KERNEL_ADMISSIBLE")
-        self.assertEqual(diff["wasm_result"]["status"], "KERNEL_VERIFIED")
+        self.assertEqual(diff["wasm_result"]["status"], "SHAPE_AND_TAINT_CHECKED")
 
     def test_clean_s2_window_kernel_verified(self) -> None:
         compiled = compile_chinese_sentence("道可道，非常道。")
@@ -158,12 +158,12 @@ class TestV4CggWasmOp12Roundtrip(unittest.TestCase):
         self.assertIs(compiled.expr.kind, OperatorKind.FW1_WINDOW)
 
         res = self._verify(compiled.expr)
-        self.assertEqual(res["status"], "KERNEL_VERIFIED", res)
+        self.assertEqual(res["status"], "SHAPE_AND_TAINT_CHECKED", res)
         self.assertIs(res["kernel_verified"], True)
         self.assertGreater(res["dcert_len"], 0)
 
         diff = self._diff(compiled.expr)
-        self.assertEqual(diff["wasm_result"]["status"], "KERNEL_VERIFIED")
+        self.assertEqual(diff["wasm_result"]["status"], "SHAPE_AND_TAINT_CHECKED")
 
     def test_clean_s3_negative_denial(self) -> None:
         denial = SemExpr(
@@ -180,7 +180,7 @@ class TestV4CggWasmOp12Roundtrip(unittest.TestCase):
         self.assertTrue(py["ok"], py)
         self.assertEqual(wasm["status"], py["expected_wasm_status"])
         if py["status"] == "KERNEL_ADMISSIBLE":
-            self.assertEqual(wasm["status"], "KERNEL_VERIFIED")
+            self.assertEqual(wasm["status"], "SHAPE_AND_TAINT_CHECKED")
             self.assertIs(wasm["kernel_verified"], True)
         self.assertEqual(wasm["stratum"], "S3")
         self.assertEqual(wasm["lean_anchors"], [])
@@ -274,7 +274,7 @@ class TestV4CggWasmOp12Roundtrip(unittest.TestCase):
         self.assertEqual(payload["exit_code"], 0)
         self.assertEqual(payload["verdict"], "COMPILED_OK")
         kv = payload["kernel_verification"]
-        self.assertEqual(kv["status"], "KERNEL_VERIFIED", kv)
+        self.assertEqual(kv["status"], "SHAPE_AND_TAINT_CHECKED", kv)
         self.assertIs(kv["kernel_verified"], True)
         self.assertIs(kv["python_agree"], True)
         self.assertEqual(kv["differential_mismatches"], [])
@@ -321,7 +321,7 @@ class TestV5VerbSchemaWasmOp13Roundtrip(unittest.TestCase):
         return diff
 
     def _assert_verified(self, res: dict[str, Any], schema: VerbSchema, stratum: str = "S1") -> None:
-        self.assertEqual(res["status"], "KERNEL_VERIFIED", res)
+        self.assertEqual(res["status"], "SHAPE_AND_TAINT_CHECKED", res)
         self.assertIs(res["ok"], True)
         self.assertIs(res["kernel_verified"], True)
         self.assertEqual(res["schema_version"], "cgg-wall3-v1")
@@ -356,10 +356,10 @@ class TestV5VerbSchemaWasmOp13Roundtrip(unittest.TestCase):
         self.assertEqual(spec["verb"], "抓")
         raw = self._verify(spec)
         wrapped = self._verify({"spec": spec})
-        self.assertEqual(raw["status"], "KERNEL_VERIFIED", raw)
+        self.assertEqual(raw["status"], "SHAPE_AND_TAINT_CHECKED", raw)
         self.assertEqual(raw["sha256"], wrapped["sha256"])
         lean = self._verify(zhua, export_lean=True)
-        self.assertEqual(lean["status"], "KERNEL_VERIFIED", lean)
+        self.assertEqual(lean["status"], "SHAPE_AND_TAINT_CHECKED", lean)
         self.assertTrue("lean4" in lean or "lean4_error" in lean, lean)
 
     def test_live_definition_schemas_kernel_verified(self) -> None:
@@ -398,7 +398,7 @@ class TestV5VerbSchemaWasmOp13Roundtrip(unittest.TestCase):
         # A hand-built mapping carrying an exact `Fraction` is normalized to "p/q".
         hand = dict(spec)
         hand["effects"] = [dict(spec["effects"][0], delta=Fraction(-7, 3)), spec["effects"][1]]
-        self.assertEqual(self._verify(hand)["status"], "KERNEL_VERIFIED")
+        self.assertEqual(self._verify(hand)["status"], "SHAPE_AND_TAINT_CHECKED")
 
         # Invalid rationals are wire syntax errors in Rust (never coerced to a float).
         for bad in ("1/0", "0.5", "1/2/3", "x/2"):
@@ -485,7 +485,7 @@ class TestV5VerbSchemaWasmOp13Roundtrip(unittest.TestCase):
                 self.assertIn(compiled.expr.taint.stratum, (Stratum.S1, Stratum.S2))
                 res = verify_expr_via_cgg_wasm(compiled.expr)
                 self.assertNotIn(res.get("status"), _ENVIRONMENT_STATUSES, res.get("error"))
-                self.assertEqual(res["status"], "KERNEL_VERIFIED", res)
+                self.assertEqual(res["status"], "SHAPE_AND_TAINT_CHECKED", res)
                 self.assertIs(res["kernel_verified"], True)
                 self.assertIs(res["cgg_checker"]["ok"], True, res)
                 self.assertEqual(res["cgg_checker"]["error_codes"], [])
