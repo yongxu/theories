@@ -1568,6 +1568,20 @@
       "receipt": "quantum-frontier-foundations/quantum-frontier-foundations-verification.json",
       "checker": "quantum-frontier-foundations/check_quantum_frontier_foundations.py",
       "tamper_test": "quantum-frontier-foundations/test_quantum_frontier_foundations_tampers.py"
+    },
+    {
+      "module": "BipolarOpenTower",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "four-layer-bipolar-open-tower-group-slice-degeneration-approximate-seat-tube-and-four-wall-unified-cone",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "bipolar-open-tower/BipolarOpenTower.lean",
+      "receipt": "bipolar-open-tower/bipolar-open-tower-verification.json",
+      "checker": "bipolar-open-tower/check_bipolar_open_tower.py",
+      "tamper_test": "bipolar-open-tower/test_bipolar_open_tower_tampers.py"
     }
   ]
 }

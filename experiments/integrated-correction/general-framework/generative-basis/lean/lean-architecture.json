@@ -267,7 +267,8 @@
         "InstitutionalDynamics",
         "ContinuousConceptEmergence",
         "WorldModelLanguage",
-        "AlignmentLimits"
+        "AlignmentLimits",
+        "BipolarOpenTower"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -328,7 +329,8 @@
         "InstitutionalDynamics",
         "ContinuousConceptEmergence",
         "WorldModelLanguage",
-        "AlignmentLimits"
+        "AlignmentLimits",
+        "BipolarOpenTower"
       ],
       "compat_alias_modules": []
     }

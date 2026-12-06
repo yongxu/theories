@@ -614,3 +614,8 @@ roots = ["AlignmentLimits"]
 name = "QuantumFrontierFoundations"
 srcDir = "quantum-frontier-foundations"
 roots = ["QuantumFrontierFoundations"]
+
+[[lean_lib]]
+name = "BipolarOpenTower"
+srcDir = "bipolar-open-tower"
+roots = ["BipolarOpenTower"]
