@@ -4040,7 +4040,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean`
 
-Imports: `Mathlib.Algebra.BigOperators.Field`, `Mathlib.LinearAlgebra.Dimension.Constructions`, `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas`, `Mathlib.Tactic`, `FiniteProbKrylov`, `Becoming.OplaxHistory`
+Imports: `Mathlib.Algebra.BigOperators.Field`, `Mathlib.LinearAlgebra.Dimension.Constructions`, `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas`, `Mathlib.Tactic`, `ProbabilityCore.FiniteProbKrylov`, `Becoming.OplaxHistory`
 
 | Theorem or lemma | Line |
 |---|---:|

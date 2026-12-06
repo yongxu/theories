@@ -2566,7 +2566,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean`
 
-Imports: `ObservationalFidelity`, `OperationalSpace.Base`, `ObservationalChannels.ClassicalL2`, `Becoming.Kernel.Modal`, `CryptoClosure.CommitmentAndAntiRewrite`, `Mathlib.Tactic`
+Imports: `ObservationalChannels.ObservationalFidelity`, `OperationalSpace.Base`, `ObservationalChannels.ClassicalL2`, `Becoming.Kernel.Modal`, `CryptoClosure.CommitmentAndAntiRewrite`, `Mathlib.Tactic`
 
 | Theorem or lemma | Line |
 |---|---:|
@@ -2624,7 +2624,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean`
 
-Imports: `ObservationalFidelity`, `ConstructiveSynthesis.APSSelfGeneration`, `ConstructiveSynthesis.WaldChernoffDetection`, `CryptoClosure.ZeroKnowledgeAndThreshold`, `CryptoClosure.ComputationalIndistinguishability`, `Mathlib.LinearAlgebra.Lagrange`, `Mathlib.Tactic`
+Imports: `ObservationalChannels.ObservationalFidelity`, `ConstructiveSynthesis.APSSelfGeneration`, `ConstructiveSynthesis.WaldChernoffDetection`, `CryptoClosure.ZeroKnowledgeAndThreshold`, `CryptoClosure.ComputationalIndistinguishability`, `Mathlib.LinearAlgebra.Lagrange`, `Mathlib.Tactic`
 
 | Theorem or lemma | Line |
 |---|---:|

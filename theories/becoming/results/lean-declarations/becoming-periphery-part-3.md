@@ -1791,7 +1791,7 @@ Imports: `PolyTimeOversight.OversightBlindnessAndDelegation`, `ConstructiveSynth
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/DistributionalWall.lean`
 
-Imports: `FiniteProbKrylov`, `EndogenousDiscovery.SemanticGrounding`
+Imports: `ProbabilityCore.FiniteProbKrylov`, `EndogenousDiscovery.SemanticGrounding`
 
 | Theorem or lemma | Line |
 |---|---:|

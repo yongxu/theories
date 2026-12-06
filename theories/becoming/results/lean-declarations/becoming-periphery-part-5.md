@@ -1656,7 +1656,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/AsymptoticIndistinguishability.lean`
 
-Imports: `ObservationalFidelity`, `CryptoClosure.ComputationalIndistinguishability`, `PolyTimeOversight.DelegatedVerification`, `Mathlib.Tactic`
+Imports: `ObservationalChannels.ObservationalFidelity`, `CryptoClosure.ComputationalIndistinguishability`, `PolyTimeOversight.DelegatedVerification`, `Mathlib.Tactic`
 
 | Theorem or lemma | Line |
 |---|---:|
@@ -1840,7 +1840,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/OversightBlindnessAndDelegation.lean`
 
-Imports: `ObservationalFidelity`, `CryptoClosure.ComputationalIndistinguishability`, `PolyTimeOversight.DelegatedVerification`, `PolyTimeOversight.AsymptoticIndistinguishability`, `Mathlib.Tactic`
+Imports: `ObservationalChannels.ObservationalFidelity`, `CryptoClosure.ComputationalIndistinguishability`, `PolyTimeOversight.DelegatedVerification`, `PolyTimeOversight.AsymptoticIndistinguishability`, `Mathlib.Tactic`
 
 | Theorem or lemma | Line |
 |---|---:|
@@ -2128,7 +2128,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalSCM.lean`
 
-Imports: `Becoming.Kernel.Modal`, `Becoming.CausalAbstraction`, `ObservationalFidelity`, `ProbabilityClosure.CausalCore`, `Mathlib.Tactic`
+Imports: `Becoming.Kernel.Modal`, `Becoming.CausalAbstraction`, `ObservationalChannels.ObservationalFidelity`, `ProbabilityClosure.CausalCore`, `Mathlib.Tactic`
 
 | Theorem or lemma | Line |
 |---|---:|
@@ -2193,7 +2193,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/DriftCoupling.lean`
 
-Imports: `ObservationalFidelity`, `ConstructiveSynthesis.NonStationarySGDTracking`, `Becoming.Viability`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Tactic`
+Imports: `ObservationalChannels.ObservationalFidelity`, `ConstructiveSynthesis.NonStationarySGDTracking`, `Becoming.Viability`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Tactic`
 
 | Theorem or lemma | Line |
 |---|---:|
@@ -2227,7 +2227,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/SequentialDetection.lean`
 
-Imports: `ConstructiveSynthesis.WaldChernoffDetection`, `ConstructiveSynthesis.VilleSupermartingale`, `ObservationalFidelity`, `FreeEnergyReals`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Tactic`
+Imports: `ConstructiveSynthesis.WaldChernoffDetection`, `ConstructiveSynthesis.VilleSupermartingale`, `ObservationalChannels.ObservationalFidelity`, `FreeEnergyReals`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Tactic`
 
 | Theorem or lemma | Line |
 |---|---:|
@@ -2650,7 +2650,7 @@ Imports: `ProjectionAudit.Core`, `ProjectionAudit.SeamAndTurn`, `Becoming.Kernel
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/QuantitativeTransfer.lean`
 
-Imports: `Mathlib.Analysis.Calculus.MeanValue`, `Mathlib.Topology.Order.IntermediateValue`, `Mathlib.Probability.Distributions.Gaussian.Real`, `Mathlib.Tactic`, `ObservationalFidelity`
+Imports: `Mathlib.Analysis.Calculus.MeanValue`, `Mathlib.Topology.Order.IntermediateValue`, `Mathlib.Probability.Distributions.Gaussian.Real`, `Mathlib.Tactic`, `ObservationalChannels.ObservationalFidelity`
 
 | Theorem or lemma | Line |
 |---|---:|
