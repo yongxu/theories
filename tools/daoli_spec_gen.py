@@ -34,6 +34,7 @@ SPEC_DIR: Path = REPO_ROOT / "spec"
 SURFACE_SPEC_PATH: Path = SPEC_DIR / "surface_keywords.json"
 LEXICON_SPEC_PATH: Path = SPEC_DIR / "daoli_lexicon.json"
 PACKAGES_SPEC_PATH: Path = SPEC_DIR / "kernel_packages.json"
+WEN_ATOMS_SPEC_PATH: Path = SPEC_DIR / "wen_atoms.json"
 HOVER_DOCS_PATH: Path = SPEC_DIR / "dist" / "hover_docs.json"
 TMLANG_PATH: Path = REPO_ROOT / "tools" / "vscode-daoli" / "syntaxes" / "daoli.tmLanguage.json"
 RUST_SPEC_SRC_DIR: Path = REPO_ROOT / "daoli-wasm" / "crates" / "daoli-spec" / "src"
@@ -378,12 +379,74 @@ def validate_const_id_partition(packages_spec: dict[str, Any]) -> list[str]:
     return errors
 
 
+def validate_wen_atoms(
+    wen_atoms_spec: dict[str, Any],
+    lexicon_spec: dict[str, Any],
+) -> list[str]:
+    """Validate `spec/wen_atoms.json`: uniqueness, FW2 isolation, Guard 1, and head clarity."""
+    errors: list[str] = []
+    if wen_atoms_spec.get("schema_version") != "wen-atoms-v1":
+        errors.append(f"Unexpected wen_atoms schema_version: {wen_atoms_spec.get('schema_version')!r}")
+
+    seen_atoms: set[str] = set()
+    for row in wen_atoms_spec.get("classical_atoms", []):
+        g = str(row["glyph"])
+        if g in seen_atoms:
+            errors.append(f"Duplicate glyph in wen_atoms.classical_atoms: {g!r}")
+        seen_atoms.add(g)
+        st = row.get("stratum")
+        if st in ("S3", "U") and row.get("forbid_lean_anchors") is not True:
+            errors.append(f"FW2 violation in wen_atoms.classical_atoms {g!r}: forbid_lean_anchors must be true")
+        if st in ("S3", "U") and str(row.get("combinator_hint", "")).startswith("Becoming."):
+            errors.append(f"FW2 violation in wen_atoms.classical_atoms {g!r}: forbidden Lean anchor")
+
+    seen_heads: set[str] = set()
+    for row in wen_atoms_spec.get("unambiguous_heads", []):
+        g = str(row["glyph"])
+        if g in seen_heads:
+            errors.append(f"Duplicate glyph in wen_atoms.unambiguous_heads: {g!r}")
+        seen_heads.add(g)
+        st = row.get("stratum")
+        if st in ("S3", "U") and row.get("forbid_lean_anchors") is not True:
+            errors.append(f"FW2 violation in wen_atoms.unambiguous_heads {g!r}: forbid_lean_anchors must be true")
+
+    seen_eng: set[str] = set()
+    for row in wen_atoms_spec.get("english_kernel_anchors", []):
+        tok = str(row["token"])
+        if tok in seen_eng:
+            errors.append(f"Duplicate token in wen_atoms.english_kernel_anchors: {tok!r}")
+        seen_eng.add(tok)
+        st = row.get("stratum")
+        if st in ("S3", "U"):
+            if row.get("forbid_lean_anchors") is not True:
+                errors.append(f"FW2 violation in wen_atoms.english_kernel_anchors {tok!r}: forbid_lean_anchors must be true")
+            if str(row.get("kernel_decl", "")):
+                errors.append(f"FW2 violation in wen_atoms.english_kernel_anchors {tok!r}: kernel_decl must be empty")
+
+    seen_ops: set[str] = set()
+    for row in wen_atoms_spec.get("math_operators", []):
+        sym = str(row["symbol"])
+        if sym in seen_ops:
+            errors.append(f"Duplicate symbol in wen_atoms.math_operators: {sym!r}")
+        seen_ops.add(sym)
+
+    for row in wen_atoms_spec.get("severed_idioms", []):
+        if row.get("stratum") in ("S3", "U") and row.get("forbid_lean_anchors") is not True:
+            errors.append(f"FW2 violation in wen_atoms.severed_idioms {row.get('phrase')!r}")
+
+    req_guard1 = list(lexicon_spec.get("guard1_neutral_measure_nouns", ["分数", "指标", "系统"]))
+    if set(wen_atoms_spec.get("guard1_neutral_nouns", [])) != set(req_guard1):
+        errors.append("Guard 1 mismatch between daoli_lexicon.json and wen_atoms.json")
+    return errors
+
+
 def validate_all_specs(
     surface_spec: dict[str, Any],
     lexicon_spec: dict[str, Any],
     packages_spec: dict[str, Any],
+    wen_atoms_spec: dict[str, Any],
 ) -> dict[str, Any]:
-    """Run all spec invariants (CP1, FW2, Rule 2, Guard 1, ConstId bands)."""
+    """Run all spec invariants (CP1, FW2, Rule 2, Guard 1, ConstId bands, WenAtoms)."""
     cp1 = validate_cp1_fiber_context_disjoint(surface_spec)
     errors: list[str] = []
     if not cp1["ok"]:
@@ -393,6 +456,7 @@ def validate_all_specs(
     errors.extend(validate_rule2_preservation(surface_spec, lexicon_spec))
     errors.extend(validate_guard1_neutral_nouns(lexicon_spec))
     errors.extend(validate_const_id_partition(packages_spec))
+    errors.extend(validate_wen_atoms(wen_atoms_spec, lexicon_spec))
     return {
         "ok": len(errors) == 0,
         "cp1": cp1,
@@ -653,12 +717,109 @@ def render_const_ids_gen_rs(packages_spec: dict[str, Any]) -> str:
     return "".join(lines)
 
 
-def render_stamps_gen_rs(surface_sha: str, lexicon_sha: str, packages_sha: str) -> str:
+def _atom_role_variant(r: str) -> str:
+    mapping = {
+        "function_connective": "AtomRole::FunctionConnective",
+        "logic_restrictor": "AtomRole::LogicRestrictor",
+        "shift_modal": "AtomRole::ShiftModal",
+        "firewall_anchor": "AtomRole::FirewallAnchor",
+        "head_skeleton": "AtomRole::HeadSkeleton",
+        "unfolding_root": "AtomRole::UnfoldingRoot",
+        "carrier_root": "AtomRole::CarrierRoot",
+        "polarity_root": "AtomRole::PolarityRoot",
+        "pronoun_numeral": "AtomRole::PronounNumeral",
+    }
+    if r not in mapping:
+        raise ValueError(f"Invalid atom role: {r!r}")
+    return mapping[r]
+
+
+def _eng_kind_variant(k: str) -> str:
+    mapping = {
+        "kernel_op": "EnglishAnchorKind::KernelOp",
+        "kernel_pred": "EnglishAnchorKind::KernelPred",
+        "kernel_carrier": "EnglishAnchorKind::KernelCarrier",
+        "rule2_open": "EnglishAnchorKind::Rule2Open",
+        "fw2_deontic": "EnglishAnchorKind::Fw2Deontic",
+        "fw1_empirical": "EnglishAnchorKind::Fw1Empirical",
+        "fw1_eternal": "EnglishAnchorKind::Fw1Eternal",
+        "reading_isolated": "EnglishAnchorKind::ReadingIsolated",
+    }
+    if k not in mapping:
+        raise ValueError(f"Invalid english anchor kind: {k!r}")
+    return mapping[k]
+
+
+def render_wen_atoms_gen_rs(wen_atoms_spec: dict[str, Any]) -> str:
+    lines: list[str] = [GENERATED_HEADER]
+    lines.append("pub const WEN_GUARD1_NEUTRAL_NOUNS: &[&str] = &[\n")
+    for n in wen_atoms_spec["guard1_neutral_nouns"]:
+        lines.append(f"    {_rust_str(n)},\n")
+    lines.append("];\n\n")
+
+    lines.append("pub const UNAMBIGUOUS_HEADS: &[UnambiguousHeadSpec] = &[\n")
+    for row in wen_atoms_spec["unambiguous_heads"]:
+        lines.append("    UnambiguousHeadSpec {\n")
+        lines.append(f"        glyph: {_rust_str(row['glyph'])},\n")
+        lines.append(f"        role: {_rust_str(row['role'])},\n")
+        lines.append(f"        stratum: {_surface_stratum_variant(row['stratum'])},\n")
+        lines.append(f"        forbid_lean_anchors: {'true' if row['forbid_lean_anchors'] else 'false'},\n")
+        lines.append("    },\n")
+    lines.append("];\n\n")
+
+    lines.append("pub const WEN_ATOMS: &[WenAtomSpec] = &[\n")
+    for row in wen_atoms_spec["classical_atoms"]:
+        lines.append("    WenAtomSpec {\n")
+        lines.append(f"        glyph: {_rust_str(row['glyph'])},\n")
+        lines.append(f"        role: {_atom_role_variant(row['role'])},\n")
+        lines.append(f"        stratum: {_stratum_variant(row['stratum'])},\n")
+        lines.append(f"        forbid_lean_anchors: {'true' if row['forbid_lean_anchors'] else 'false'},\n")
+        lines.append(f"        combinator_hint: {_rust_str(row.get('combinator_hint', ''))},\n")
+        lines.append("    },\n")
+    lines.append("];\n\n")
+
+    lines.append("pub const SEVERED_IDIOMS: &[(&str, Stratum, bool)] = &[\n")
+    for row in wen_atoms_spec["severed_idioms"]:
+        lines.append(
+            f"    ({_rust_str(row['phrase'])}, {_stratum_variant(row['stratum'])}, "
+            f"{'true' if row['forbid_lean_anchors'] else 'false'}),\n"
+        )
+    lines.append("];\n\n")
+
+    lines.append("pub const ENGLISH_KERNEL_ANCHORS: &[EnglishAnchorSpec] = &[\n")
+    for row in wen_atoms_spec["english_kernel_anchors"]:
+        lines.append("    EnglishAnchorSpec {\n")
+        lines.append(f"        token: {_rust_str(row['token'])},\n")
+        lines.append(f"        stratum: {_stratum_variant(row['stratum'])},\n")
+        lines.append(f"        forbid_lean_anchors: {'true' if row['forbid_lean_anchors'] else 'false'},\n")
+        lines.append(f"        kind: {_eng_kind_variant(row['kind'])},\n")
+        lines.append(f"        kernel_decl: {_rust_str(row.get('kernel_decl', ''))},\n")
+        lines.append(f"        fw_tag: {_rust_str(row.get('fw_tag', 'NONE'))},\n")
+        lines.append("    },\n")
+    lines.append("];\n\n")
+
+    lines.append("pub const MATH_OPERATORS: &[MathOpSpec] = &[\n")
+    for row in wen_atoms_spec["math_operators"]:
+        lines.append("    MathOpSpec {\n")
+        lines.append(f"        symbol: {_rust_str(row['symbol'])},\n")
+        lines.append(f"        precedence: {int(row['precedence'])},\n")
+        lines.append(f"        assoc: {_rust_str(row['assoc'])},\n")
+        lines.append(f"        kind: {_rust_str(row['kind'])},\n")
+        lines.append(f"        combinator_hint: {_rust_str(row.get('combinator_hint', ''))},\n")
+        lines.append("    },\n")
+    lines.append("];\n")
+    return "".join(lines)
+
+
+def render_stamps_gen_rs(
+    surface_sha: str, lexicon_sha: str, packages_sha: str, wen_atoms_sha: str
+) -> str:
     return (
         GENERATED_HEADER
         + f"pub const SPEC_SURFACE_KEYWORDS_SHA256: &str = {_rust_str(surface_sha)};\n"
         + f"pub const SPEC_DAOLI_LEXICON_SHA256: &str = {_rust_str(lexicon_sha)};\n"
         + f"pub const SPEC_KERNEL_PACKAGES_SHA256: &str = {_rust_str(packages_sha)};\n"
+        + f"pub const SPEC_WEN_ATOMS_SHA256: &str = {_rust_str(wen_atoms_sha)};\n"
     )
 
 
@@ -1054,15 +1215,20 @@ def compute_targets(
     surface_spec: dict[str, Any],
     lexicon_spec: dict[str, Any],
     packages_spec: dict[str, Any],
+    wen_atoms_spec: dict[str, Any],
     surface_sha: str,
     lexicon_sha: str,
     packages_sha: str,
+    wen_atoms_sha: str,
 ) -> dict[Path, str]:
     return {
         RUST_SPEC_SRC_DIR / "keywords_gen.rs": render_keywords_gen_rs(surface_spec),
         RUST_SPEC_SRC_DIR / "lexicon_gen.rs": render_lexicon_gen_rs(lexicon_spec),
         RUST_SPEC_SRC_DIR / "const_ids_gen.rs": render_const_ids_gen_rs(packages_spec),
-        RUST_SPEC_SRC_DIR / "stamps_gen.rs": render_stamps_gen_rs(surface_sha, lexicon_sha, packages_sha),
+        RUST_SPEC_SRC_DIR / "wen_atoms_gen.rs": render_wen_atoms_gen_rs(wen_atoms_spec),
+        RUST_SPEC_SRC_DIR / "stamps_gen.rs": render_stamps_gen_rs(
+            surface_sha, lexicon_sha, packages_sha, wen_atoms_sha
+        ),
         TMLANG_PATH: render_tm_language_json(surface_spec),
         HOVER_DOCS_PATH: render_hover_docs_json(
             surface_spec, lexicon_spec, packages_spec, surface_sha, lexicon_sha, packages_sha
@@ -1084,15 +1250,17 @@ def main(argv: list[str] | None = None) -> int:
     surface_spec, surface_sha = _load_spec_json(SURFACE_SPEC_PATH)
     lexicon_spec, lexicon_sha = _load_spec_json(LEXICON_SPEC_PATH)
     packages_spec, packages_sha = _load_spec_json(PACKAGES_SPEC_PATH)
+    wen_atoms_spec, wen_atoms_sha = _load_spec_json(WEN_ATOMS_SPEC_PATH)
 
-    validation = validate_all_specs(surface_spec, lexicon_spec, packages_spec)
+    validation = validate_all_specs(surface_spec, lexicon_spec, packages_spec, wen_atoms_spec)
     if not validation["ok"]:
         for err in validation["errors"]:
             print(f"SPEC ERROR: {err}", file=sys.stderr)
         return 1
 
     targets = compute_targets(
-        surface_spec, lexicon_spec, packages_spec, surface_sha, lexicon_sha, packages_sha
+        surface_spec, lexicon_spec, packages_spec, wen_atoms_spec,
+        surface_sha, lexicon_sha, packages_sha, wen_atoms_sha,
     )
     if args.lean:
         targets = {LEAN_GLYPHS_PATH: targets[LEAN_GLYPHS_PATH]}

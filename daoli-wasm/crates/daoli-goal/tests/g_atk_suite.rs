@@ -417,3 +417,17 @@ fn opus_p1_unbalanced_brackets_and_cumulative_alloc_guard() {
     let oom_err = encode_goal_bundle(&big_src).unwrap_err();
     assert_eq!(oom_err.code, "E-LIMIT:MEMORY_BUDGET");
 }
+
+#[test]
+fn route_a_goal_script_boundaries_and_quotes() {
+    let ok_quote = encode_goal_bundle(
+        "prelude; offer W (id := 1) : 「生生」; def ΔR : DNat := 0; theorem T : DTrue := DTrue.intro;",
+    )
+    .unwrap();
+    let (bundle, _) = decode_dcert(&ok_quote, &mut KernelBudget::default()).unwrap();
+    assert!(bundle.root_id >= 40);
+
+    let err_unbal = encode_goal_bundle("prelude; offer W (id := 1) : 「生生; theorem T : DTrue := DTrue.intro;")
+        .unwrap_err();
+    assert_eq!(err_unbal.code, "E-ELAB-SYNTAX");
+}
