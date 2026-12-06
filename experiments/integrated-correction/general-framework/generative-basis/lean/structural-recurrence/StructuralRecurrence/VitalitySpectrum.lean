@@ -1,18 +1,21 @@
 import Becoming.Kernel.Modal
+import StructuralRecurrence.DynamicalVitality
 
 /-!
 # StructuralRecurrence.VitalitySpectrum — Poset Coupling Hierarchy & External Orientation (`L1`, `0` axioms)
 
-AI-written (Rows `SR1`–`SR2`, 6 December 2026). Pure `0`-axiom, `Init`-only formalization of the
+AI-written (Rows `SR1`–`SR3`, 7 December 2026). Pure `0`-axiom, `Init`-only formalization of the
 Generative Vitality Spectrum as a **partial order (poset)** decoupling:
 - the **ecological / mutual-renewal axis** (`L0` `abides` → `L1` `openFlux` → `L2` `responsiveMutualRenewal`), from
 - the **representational / reflective agency axis** (`A1` `internalSummaryPolicy` → `A2` `reflectiveCapability`).
 
 Row `SR2` narrows `L4` from the over-coupled `reflectiveCaptureRevision` to pure capability
 `reflectiveCapability` (detecting summary merges / hidden drain plus policy-switching capacity,
-without smuggling benevolence), defines `Orientation` (`towardLife | againstLife`) strictly outside
-`VitalityProfile`, and proves `a2_without_l2_software_agent_witness` alongside `l0_separates_from_l1`..
-`l3_separates_from_l4`, `l4_inhabited`, `l3_lossy_summary_blind`, and `l3_blind_vs_l4_separates_witness`.
+without smuggling benevolence) and defines `Orientation` (`towardLife | againstLife`) strictly outside
+`VitalityProfile`. Row `SR3` removes all synthetic `Prop` shells by projecting concrete dynamical
+systems from `StructuralRecurrence.DynamicalVitality` via `.toVitalityProfile` across every separation
+witness (`l0_separates_from_l1`..`l3_separates_from_l4`, `a1_separates_from_a2`,
+`a2_without_l2_software_agent_witness`, `l2_a2_poset_incomparable`, and `l4_inhabited`).
 
 Not proved and outside this module (Rule 2 limitations): empirical assignment of real biological,
 physical, or AI systems to poset rungs `L0–L2`/`A1–A2`, or any derivation of moral orientation from
@@ -20,16 +23,6 @@ structural capability depth (`智 ⊭ 仁`).
 -/
 
 namespace StructuralRecurrence
-
-/-- Five-field structural capability profile decoupling ecological/vitality coupling
-(`abides`, `openFlux`, `responsiveMutualRenewal`) from representational/reflective agency
-(`internalSummaryPolicy`, `reflectiveCapability`). -/
-structure VitalityProfile where
-  abides : Prop
-  openFlux : Prop
-  responsiveMutualRenewal : Prop
-  internalSummaryPolicy : Prop
-  reflectiveCapability : Prop
 
 /-- Ecological rung `L0`: substrate persistence across steps. -/
 def MeetsL0 (v : VitalityProfile) : Prop :=
@@ -97,51 +90,53 @@ theorem l4_iff_l2_and_a2 {v : VitalityProfile} :
 
 /-! ## Strict Separation of Rungs & Poset Incomparability -/
 
-/-- `L0` does not entail `L1`: an abiding passive substrate need not sustain open flux. -/
+/-- `L0` does not entail `L1`: an abiding passive substrate (`rockSystem`) need not sustain open flux. -/
 theorem l0_separates_from_l1 :
     ∃ v : VitalityProfile, MeetsL0 v ∧ ¬ MeetsL1 v :=
-  ⟨⟨True, False, False, False, False⟩, trivial, fun h => h.2⟩
+  ⟨rockSystem.toVitalityProfile, rockSystem_l0, rockSystem_not_l1⟩
 
-/-- `L1` does not entail `L2`: an open dissipative pattern need not possess responsive mutual renewal. -/
+/-- `L1` does not entail `L2`: an open dissipative pattern (`flameSystem`) need not possess responsive mutual renewal. -/
 theorem l1_separates_from_l2 :
     ∃ v : VitalityProfile, MeetsL1 v ∧ ¬ MeetsL2 v :=
-  ⟨⟨True, True, False, False, False⟩, ⟨trivial, trivial⟩, fun h => h.2⟩
+  ⟨flameSystem.toVitalityProfile, flameSystem_l1, flameSystem_not_l2⟩
 
-/-- `L2` does not entail `L3`: a responsive organism/loop need not construct internal summary policies. -/
+/-- `L2` does not entail `L3`: a responsive loop (`symbiosisSystem`) need not construct internal summary policies. -/
 theorem l2_separates_from_l3 :
     ∃ v : VitalityProfile, MeetsL2 v ∧ ¬ MeetsL3 v :=
-  ⟨⟨True, True, True, False, False⟩, ⟨⟨trivial, trivial⟩, trivial⟩, fun h => h.2⟩
+  ⟨symbiosisSystem.toVitalityProfile, symbiosisSystem_l2, fun h => symbiosisSystem_not_a1 h.2⟩
 
-/-- `L3` does not entail `L4`: a summary-guided adaptive agent need not possess reflective capability. -/
+/-- `L3` does not entail `L4`: a summary-guided adaptive agent (`blindSymbiosisSystem`) need not possess reflective capability. -/
 theorem l3_separates_from_l4 :
     ∃ v : VitalityProfile, MeetsL3 v ∧ ¬ MeetsL4 v :=
-  ⟨⟨True, True, True, True, False⟩, ⟨⟨⟨trivial, trivial⟩, trivial⟩, trivial⟩, fun h => h.2⟩
+  ⟨blindSymbiosisSystem.toVitalityProfile, blindSymbiosisSystem_l3, blindSymbiosisSystem_not_l4⟩
 
-/-- `A1` does not entail `A2`: internal summary policy does not imply reflective capability. -/
+/-- `A1` does not entail `A2`: internal summary policy (`blindSymbiosisSystem`) does not imply reflective capability. -/
 theorem a1_separates_from_a2 :
     ∃ v : VitalityProfile, MeetsA1 v ∧ ¬ MeetsA2 v :=
-  ⟨⟨False, False, False, True, False⟩, trivial, fun h => h.2⟩
+  ⟨blindSymbiosisSystem.toVitalityProfile, blindSymbiosisSystem_a1, blindSymbiosisSystem_not_a2⟩
 
 /-- **Software-Agent Witness (`a2_without_l2_software_agent_witness`):**
-A disembodied software AI can achieve full reflective agency (`MeetsA2`) while lacking native
-ecological mutual renewal (`¬ MeetsL2`), demonstrating why the spectrum is a poset rather than
-a linear chain forcing software agents through `L2`. -/
+A disembodied software AI (`softwareAgentSystem`) can achieve full reflective agency (`MeetsA2`) while
+lacking native ecological mutual renewal (`¬ MeetsL2`), demonstrating why the spectrum is a poset
+rather than a linear chain forcing software agents through `L2`. -/
 theorem a2_without_l2_software_agent_witness :
     ∃ v : VitalityProfile, MeetsA2 v ∧ ¬ MeetsL2 v :=
-  ⟨⟨True, True, False, True, True⟩, ⟨trivial, trivial⟩, fun h => h.2⟩
+  ⟨softwareAgentSystem.toVitalityProfile, softwareAgentSystem_a2, softwareAgentSystem_not_l2⟩
 
-/-- **Poset Incomparability:** an ecological `L2` organism without `A1` and a disembodied `A2`
-software agent without `L2` are strictly incomparable under `SpectrumLe`. -/
+/-- **Poset Incomparability:** an ecological `L2` organism without `A1` (`symbiosisSystem`) and a
+disembodied `A2` software agent without `L2` (`softwareAgentSystem`) are strictly incomparable under
+`SpectrumLe`. -/
 theorem l2_a2_poset_incomparable :
     ∃ u v : VitalityProfile, ¬ SpectrumLe u v ∧ ¬ SpectrumLe v u :=
-  ⟨⟨True, True, True, False, False⟩,
-   ⟨True, True, False, True, True⟩,
-   fun h => (h.2.2.1 ⟨⟨trivial, trivial⟩, trivial⟩).2,
-   fun h => h.2.2.2.1 trivial⟩
+  ⟨symbiosisSystem.toVitalityProfile,
+   softwareAgentSystem.toVitalityProfile,
+   fun h => softwareAgentSystem_not_l2 (h.2.2.1 symbiosisSystem_l2),
+   fun h => symbiosisSystem_not_a1 (h.2.2.2.1 softwareAgentSystem_a1)⟩
 
-/-- `L4` is coherently inhabited alongside all lower ecological and agency requirements. -/
+/-- `L4` is coherently inhabited (`reflectiveSymbiosisSystem`) alongside all lower ecological and
+agency requirements. -/
 theorem l4_inhabited : ∃ v : VitalityProfile, MeetsL4 v :=
-  ⟨⟨True, True, True, True, True⟩, ⟨⟨⟨⟨trivial, trivial⟩, trivial⟩, trivial⟩, trivial⟩⟩
+  ⟨reflectiveSymbiosisSystem.toVitalityProfile, reflectiveSymbiosisSystem_l4⟩
 
 /-! ## L3 Summary Blindness vs. L4 Refined Readout (`Becoming.Kernel.Modal`) -/
 
