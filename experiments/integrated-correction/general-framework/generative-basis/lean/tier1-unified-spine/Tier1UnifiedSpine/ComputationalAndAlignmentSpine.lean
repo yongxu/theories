@@ -92,10 +92,12 @@ theorem bgk3_rhg_beats_bgk2_lhv_and_joins_bgk1_lightCone :
       (j : Fin outBits) {T : (Fin inBits → Bool) → Prop} {x x' : Fin inBits → Bool},
       (∀ i, i ∈ C.lightCone j → x i = x' i) → T x → ¬ T x' →
       ¬ ∀ z, C.eval z j = true ↔ T z) := by
-  have hBgk3 := bgk3_headline_fault_tolerant_separation
-  refine ⟨⟨hBgk3.1.1, hBgk3.2.2.1.2.1, fun rng =>
-      lt_of_le_of_lt (mp_randomized_lhv_le_eight_ninths rng) hBgk3.2.2.1.2.2.1⟩,
-    ⟨bgk2_headline_noisy_css_separation.2.2.2.1, bgk2_headline_noisy_css_separation.2.2.1⟩,
+  refine ⟨⟨rhg_prep_depth_eq_six.1,
+      rhg_explicit_threshold_beats_eight_ninths.2.2.1,
+      fun rng =>
+        lt_of_le_of_lt (mp_randomized_lhv_le_eight_ninths rng)
+          rhg_explicit_threshold_beats_eight_ninths.2.2.2.1⟩,
+    ⟨noisy_css_d3_beats_eight_ninths_at_q0.2.1, noisy_css_d3_beats_eight_ninths_at_q0.1⟩,
     @lightCone_blind_to_split_target⟩
 
 /-- Named witness combining `BGK1` (`QNC^0` vs `NC^0` `Ω(log L)`), `WKST1` (collapsed `AC^0`
@@ -109,11 +111,11 @@ structure ShallowQuantumPillarWitness : Prop where
       QuantumShallowAdvantage.mpRandomizedAvgWinProb rng <
         rhgMerminPeresWinLowerBound 7 3 rhgExplicitPCirc
   bgk3BeatsNc0LogDepth :
-    (∀ L K dc m, 12 * K ^ dc + 1 < L → ∀ R : RandomizedMPGridCircuit L K dc m,
-      mpAvgClassicalWinProb R < rhgMerminPeresWinLowerBound 7 3 rhgExplicitPCirc) ∧
-    (∀ L K dc m, 2 ≤ L → 2 ≤ K → ∀ R : RandomizedMPGridCircuit L K dc m,
-      (17 : ℝ) / 18 ≤ mpAvgClassicalWinProb R →
-      Real.log (((L : ℝ) - 1) / 12) / Real.log (K : ℝ) ≤ (dc : ℝ))
+    (∀ (L K dc m : Nat), 112 * K ^ dc + 4 ≤ L → ∀ R : RandomizedMPPauliGridCircuit L K dc m,
+      mpPauliAvgClassicalWinProb R < rhgMerminPeresWinLowerBound 7 3 rhgExplicitPCirc) ∧
+    (∀ (L K dc m : Nat), 4 ≤ L → 2 ≤ K → ∀ R : RandomizedMPPauliGridCircuit L K dc m,
+      (17 : ℝ) / 18 ≤ mpPauliAvgClassicalWinProb R →
+      Real.log ((L : ℝ) / 112) / Real.log (K : ℝ) ≤ (dc : ℝ))
   bgk1Headline :
     ∀ (K d L : Nat), 1728 * K ^ d + 6 ≤ L →
       (∀ m (R : RandomizedGridCircuit L K d m), avgClassicalWinProb R < (7 / 8 : ℝ)) ∧
@@ -135,7 +137,9 @@ structure ShallowQuantumPillarWitness : Prop where
 
 theorem shallow_quantum_pillar_holds : ShallowQuantumPillarWitness where
   bgk3BeatsBgk2Lhv := bgk3_rhg_beats_bgk2_lhv_and_joins_bgk1_lightCone.1
-  bgk3BeatsNc0LogDepth := bgk3_headline_fault_tolerant_separation.2.2.2.1
+  bgk3BeatsNc0LogDepth :=
+    ⟨fun L K dc m hL R => (rhg_beats_randomized_nc0_and_forces_log_depth.1 L K dc m hL R).2,
+     rhg_beats_randomized_nc0_and_forces_log_depth.2⟩
   bgk1Headline := fun K d L hL =>
     ⟨fun m R => ((bgk_headline_separation K d L hL).1 m R).2,
      (bgk_headline_separation K d L hL).2.1⟩
