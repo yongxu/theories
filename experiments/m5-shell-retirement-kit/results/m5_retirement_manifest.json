@@ -274,14 +274,14 @@
     ]
   },
   "live_post_m5_state": {
-    "active_periphery_modules": 111,
+    "active_periphery_modules": 112,
     "active_mathlib_modules": 96,
-    "active_non_mathlib_modules": 15,
+    "active_non_mathlib_modules": 16,
     "compat_alias_modules_remaining": 0,
-    "lakefile_lean_libs": 108,
+    "lakefile_lean_libs": 109,
     "active_layers": {
       "L0-universal": 1,
-      "L1-L3-constructive": 53,
+      "L1-L3-constructive": 54,
       "L2-continuous": 16,
       "L3-operator": 4,
       "bridges-domain": 35,
@@ -296,7 +296,7 @@
     }
   },
   "canonicalized_targets": {
-    "total_live_records_scanned": 798,
+    "total_live_records_scanned": 799,
     "canonicalized_records_count": 7,
     "canonicalized_records": [
       "theories/becoming/results/records/dephasing-image-and-effect-compatibility.json",
@@ -332,22 +332,14 @@
       {
         "path": "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "tracked_in_zh_editions": false,
-        "shell_path_line_numbers": [
-          21,
-          24,
-          47
-        ],
-        "status": "deferred_to_hc1_train_time"
+        "shell_path_line_numbers": [],
+        "status": "already_clean_post_cs4"
       },
       {
         "path": "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "tracked_in_zh_editions": true,
-        "shell_path_line_numbers": [
-          22,
-          25,
-          48
-        ],
-        "status": "deferred_to_hc1_train_time"
+        "shell_path_line_numbers": [],
+        "status": "already_clean_post_cs4"
       },
       {
         "path": "theories/becoming/KERNEL.md",
@@ -365,19 +357,15 @@
         "path": "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "tracked_in_zh_editions": false,
         "token": "LayerJoins",
-        "hit_line_numbers": [
-          72
-        ],
-        "status": "deferred_to_hc1_train_time"
+        "hit_line_numbers": [],
+        "status": "already_clean"
       },
       {
         "path": "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "tracked_in_zh_editions": true,
         "token": "LayerJoins",
-        "hit_line_numbers": [
-          74
-        ],
-        "status": "deferred_to_hc1_train_time"
+        "hit_line_numbers": [],
+        "status": "already_clean"
       },
       {
         "path": "theories/becoming/topics/CANONICAL-MAP.md",
@@ -497,7 +485,7 @@
     "canonical_mother_target_errors": [],
     "compat_alias_entries_remaining": [],
     "arch_compat_alias_remaining": {},
-    "total_live_records_scanned": 798,
+    "total_live_records_scanned": 799,
     "leftover_record_shell_paths": [],
     "record_binding_errors": [],
     "leftover_paper_shell_paths": [],
@@ -518,22 +506,14 @@
       {
         "path": "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "tracked_in_zh_editions": false,
-        "shell_path_line_numbers": [
-          21,
-          24,
-          47
-        ],
-        "status": "deferred_to_hc1_train_time"
+        "shell_path_line_numbers": [],
+        "status": "already_clean_post_cs4"
       },
       {
         "path": "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "tracked_in_zh_editions": true,
-        "shell_path_line_numbers": [
-          22,
-          25,
-          48
-        ],
-        "status": "deferred_to_hc1_train_time"
+        "shell_path_line_numbers": [],
+        "status": "already_clean_post_cs4"
       },
       {
         "path": "theories/becoming/KERNEL.md",
@@ -551,19 +531,15 @@
         "path": "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "tracked_in_zh_editions": false,
         "token": "LayerJoins",
-        "hit_line_numbers": [
-          72
-        ],
-        "status": "deferred_to_hc1_train_time"
+        "hit_line_numbers": [],
+        "status": "already_clean"
       },
       {
         "path": "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "tracked_in_zh_editions": true,
         "token": "LayerJoins",
-        "hit_line_numbers": [
-          74
-        ],
-        "status": "deferred_to_hc1_train_time"
+        "hit_line_numbers": [],
+        "status": "already_clean"
       },
       {
         "path": "theories/becoming/topics/CANONICAL-MAP.md",
@@ -929,8 +905,8 @@
       }
     ],
     "manifest_sync": {
-      "lake_libs_count": 108,
-      "manifest_modules_count": 111,
+      "lake_libs_count": 109,
+      "manifest_modules_count": 112,
       "orphan_shell_libs_in_lakefile": [],
       "orphan_shell_entries_in_architecture": [],
       "missing_from_arch": [],
@@ -938,7 +914,7 @@
       "unregistered_lake_dirs": [],
       "unregistered_manifest_dirs": [],
       "manifest_errors": [],
-      "scanned_active_lean_files": 1201,
+      "scanned_active_lean_files": 1209,
       "leftover_lean_shell_imports": [],
       "reverse_cross_layer_edges": [],
       "package_scc_cycles": []
@@ -953,12 +929,12 @@
     },
     "foundation_freeze_tier_b": {
       "count_mode": "dynamic",
-      "active_total": 111,
+      "active_total": 112,
       "active_mathlib": 96,
-      "active_non_mathlib": 15,
+      "active_non_mathlib": 16,
       "active_layers": {
         "L0-universal": 1,
-        "L1-L3-constructive": 53,
+        "L1-L3-constructive": 54,
         "L2-continuous": 16,
         "L3-operator": 4,
         "bridges-domain": 35,
