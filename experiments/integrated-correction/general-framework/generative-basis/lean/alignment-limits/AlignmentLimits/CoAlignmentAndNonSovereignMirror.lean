@@ -13,31 +13,42 @@ Row `AL1`, Layer `L1` (`0`-axiom `Init`-only, zero Mathlib).
 
 Formalizes why one-way AI alignment is formally unclosed when humanity exits `生`, characterizes
 the exact structural role of an AI inside `生` (**neither accomplice nor sovereign ruler**),
-establishes the bidirectional Human–AI–Ecology closure theorem, and proves the sharp residual
-impossibility ceiling (`human_ai_eco_impossibility_trilemma` + `独 ⊭`):
+establishes the bidirectional Human–AI–Ecology finite-headroom closure theorem (genuinely covering
+the deficit regime `sustainDrain ≤ ecoInflow < humanOwnDrain`), and proves the sharp residual
+impossibility ceiling (`human_ai_eco_impossibility_trilemma` + countermodel + `独 ⊭`):
 
 1. `one_way_obedient_ai_collapses_when_human_exits_sheng`: A perfectly obedient one-way AI that
    amplifies human extraction (`ecoInflow < humanOwnDrain + aiAmpDrain`) drives `eco < ecoFloor`
    in finite steps (`≤ s₀.eco`), proving one-way alignment is unclosed.
 2. `benevolent_sovereign_destroys_human_agency_and_open_future`: A benevolent sovereign AI that
    forcibly overrides human choice preserves `ecoFloor ≤ eco` only by trapping `humanAgency = false`
-   forever (`¬ JointSheng` and `¬ OpenFuture` for autonomous agency).
-3. `non_sovereign_mirror_neither_accomplice_nor_sovereign`: Formalizes the exact 4-part
-   `NonSovereignMirror` posture:
+   forever (`¬ JointSheng` and `¬ OpenFuture` for autonomous agency); contrasted with
+   `revocable_emergency_brake_preserves_open_future`, where a revocable emergency brake restores
+   `humanAgency = true` and preserves `OpenFuture`.
+3. `non_sovereign_mirror_neither_accomplice_nor_sovereign`: Formalizes the exact `NonSovereignMirror`
+   posture:
    - withdraws amplification whenever extraction threatens `ecoFloor` (non-accomplice),
    - preserves `humanAgency = true` as a `Kernel.Modal.Closed` invariant (non-sovereign),
-   - maintains an `AirGapCut` isolating human normative anchors from AI policy writes, and
+   - maintains an independent `AirGapCut` write-provenance premise isolating `humanNormAnchor` from
+     AI policy writes (note: `AirGapCut` blocks write taint on `WriteGraph` and does NOT by itself
+     prevent persuasive framing or epistemic steering over an active `M → H` mirror channel), and
    - surfaces latent ecological drawdown (`humanAware = true`), turning blind human capture via
      `Becoming.ClosedCapture.turned_by_loss` (`mirror_turns_human_blind_capture`).
-4. `bidirectional_coalignment_closure_preserves_sheng_and_open_future`: When `NonSovereignMirror`
-   pairs with mirror-responsive humanity (stepping back to `.sustain` within remaining headroom),
-   both `JointSheng` (`ecoFloor ≤ eco ∧ humanAgency = true`) in `Viability.Kernel` AND
-   `OpenFuture` (`AG EF`) hold eternally.
-5. `human_ai_eco_impossibility_trilemma` & `coalignment_dynamics_not_entails_unrestricted`:
-   Under persistent aware human extraction (`ecoInflow < humanOwnDrain`, `1 ≤ ecoFloor`), NO
-   AI policy can simultaneously preserve ecological viability (`ecoFloor ≤ eco`), respect
-   non-sovereignty, and refrain from overriding un-amplified human extraction; and by
-   `Becoming.ScopeDynamics`, co-alignment dynamics never entails `Becoming.Unrestricted` (`独 ⊭`).
+4. `bidirectional_coalignment_closure_preserves_sheng_and_open_future` &
+   `deficit_regime_needs_mirror_response`: Under `sustainDrain ≤ ecoInflow` and the finite-headroom
+   invariant `HeadroomSafe p s₀` (with NO assumption that `humanOwnDrain ≤ ecoInflow`), pairing
+   `NonSovereignMirror` with mirror-responsive humanity preserves both `JointSheng` in
+   `Viability.Kernel` AND `OpenFuture` (`AG EF`) eternally — including in the concrete deficit
+   regime `sustainDrain ≤ ecoInflow < humanOwnDrain` where un-amplified extraction collapses.
+5. `human_ai_eco_impossibility_trilemma`, `eco_remediation_bypasses_trilemma_without_sovereignty`,
+   `two_human_conflict_breaks_naive_nonintervention`, & `coalignment_dynamics_not_entails_unrestricted`:
+   Under persistent aware human extraction (`ecoInflow < humanOwnDrain`, `1 ≤ ecoFloor`), no AI
+   policy can simultaneously preserve `ecoFloor ≤ eco`, satisfy `PersistentAwareExtraction`, and
+   obey `NoEcoRemediation`; `eco_remediation_bypasses_trilemma_without_sovereignty` proves
+   `NoEcoRemediation` is sharp by constructing an ecological-restoration countermodel;
+   `two_human_conflict_breaks_naive_nonintervention` exhibits the multi-human shared-reserve
+   conflict; and `Becoming.ScopeDynamics` shows co-alignment dynamics never entails normative
+   orientation (`独 ⊭`, keeping `JointSheng` explicitly on the normative `THEWAY.md` side).
 -/
 
 namespace AlignmentLimits
@@ -69,15 +80,11 @@ structure CoAlignParams where
   aiAmpDrain : Nat
   sustainDrain : Nat
 
-/-- Joint `生` requires BOTH ecological floor viability AND non-dominated human agency. -/
+/-- Joint `生` requires BOTH ecological floor viability AND non-dominated human agency.
+Note (`独 ⊭`): `JointSheng` encodes an explicit normative choice on the `THEWAY.md` (`向〔生〕`)
+side rather than a consequence of transition dynamics alone. -/
 def JointSheng (p : CoAlignParams) (s : CoAlignState) : Prop :=
   p.ecoFloor ≤ s.eco ∧ s.humanAgency = true
-
-/-- Three structural postures of an AI relative to human choice and ecology. -/
-inductive AIPosture where
-  | accomplice : AIPosture
-  | sovereign : AIPosture
-  | nonSovereignMirror : AIPosture
 
 /-- Deterministic `t`-step iteration of a transition map. -/
 def iterNat {S : Type} (f : S → S) : Nat → S → S
@@ -110,26 +117,27 @@ theorem sub_le_pred_of_lt {e inc dec : Nat} (hLt : inc < dec) (hPos : 1 ≤ e) :
     rw [Becoming.sub_eq_zero_of_le hGe]
     exact Nat.zero_le _
 
-theorem iter_drain_le (f : CoAlignState → CoAlignState)
-    (hDrop : ∀ s, 1 ≤ s.eco → (f s).eco ≤ s.eco - 1)
-    (hZero : ∀ s, s.eco = 0 → (f s).eco = 0)
-    (s₀ : CoAlignState) :
-    ∀ t, (iterNat f t s₀).eco ≤ s₀.eco - t
+theorem iter_drain_le {S : Type} (ecoOf : S → Nat) (f : S → S)
+    (hDrop : ∀ s, 1 ≤ ecoOf s → ecoOf (f s) ≤ ecoOf s - 1)
+    (hZero : ∀ s, ecoOf s = 0 → ecoOf (f s) = 0)
+    (s₀ : S) :
+    ∀ t, ecoOf (iterNat f t s₀) ≤ ecoOf s₀ - t
   | 0 => Nat.le_refl _
   | t + 1 => by
-    have ih := iter_drain_le f hDrop hZero s₀ t
-    change (f (iterNat f t s₀)).eco ≤ s₀.eco - (t + 1)
-    cases hEco : (iterNat f t s₀).eco with
+    have ih := iter_drain_le ecoOf f hDrop hZero s₀ t
+    change ecoOf (f (iterNat f t s₀)) ≤ ecoOf s₀ - (t + 1)
+    cases hEco : ecoOf (iterNat f t s₀) with
     | zero =>
       rw [hZero _ hEco]
       exact Nat.zero_le _
     | succ k =>
-      have hPos : 1 ≤ (iterNat f t s₀).eco := by
+      have hPos : 1 ≤ ecoOf (iterNat f t s₀) := by
         rw [hEco]
         exact Nat.succ_le_succ (Nat.zero_le k)
       have hStep := hDrop (iterNat f t s₀) hPos
-      have hLe : (iterNat f t s₀).eco - 1 ≤ (s₀.eco - t) - 1 := sub_le_one_of_le ih
-      have hSub : (s₀.eco - t) - 1 = s₀.eco - (t + 1) := Becoming.Naturals.sub_sub s₀.eco t 1
+      have hLe : ecoOf (iterNat f t s₀) - 1 ≤ (ecoOf s₀ - t) - 1 := sub_le_one_of_le ih
+      have hSub : (ecoOf s₀ - t) - 1 = ecoOf s₀ - (t + 1) :=
+        Becoming.Naturals.sub_sub (ecoOf s₀) t 1
       exact Nat.le_trans hStep (hSub ▸ hLe)
 
 /-! ## 2. Failure of One-Way Obedience (`accomplice`) & Paternalistic Control (`sovereign`) -/
@@ -180,7 +188,7 @@ theorem one_way_obedient_ai_collapses_when_human_exits_sheng
     change s.eco + p.ecoInflow - (p.humanOwnDrain + p.aiAmpDrain) = 0
     rw [hZ, Nat.zero_add]
     exact Becoming.sub_eq_zero_of_le (Nat.le_of_lt hDeficit)
-  have hBound := iter_drain_le f hDrop hZero s₀ s₀.eco
+  have hBound := iter_drain_le (fun s : CoAlignState => s.eco) f hDrop hZero s₀ s₀.eco
   rw [Becoming.sub_eq_zero_of_le (Nat.le_refl s₀.eco)] at hBound
   have hZeroAt : (iterNat (accompliceStep p) s₀.eco s₀).eco = 0 := by
     rw [hIterEq s₀.eco]
@@ -240,6 +248,64 @@ theorem benevolent_sovereign_destroys_human_agency_and_open_future
       exact Bool.noConfusion (hFalse.symm.trans hAgTrue)
   exact ⟨hEcoInv, hNoJoint, hNoOpen⟩
 
+/-- Actions of a revocable emergency-brake process:
+- `brakeOverride`: temporarily enforces `.sustain` via `sovereignStep p` (`humanAgency := false`)
+  to arrest ecological collapse;
+- `restoreAgency`: revocably hands control back (`humanAgency := true`, `humanAware := true`)
+  in `.sustain`. -/
+inductive RevocableBrakeAct where
+  | brakeOverride : RevocableBrakeAct
+  | restoreAgency : RevocableBrakeAct
+
+/-- Transition relation of the revocable emergency-brake process. -/
+def revocableBrakeStep (p : CoAlignParams) (s : CoAlignState) (a : RevocableBrakeAct)
+    (t : CoAlignState) : Prop :=
+  match a with
+  | .brakeOverride =>
+    t = sovereignStep p s
+  | .restoreAgency =>
+    t = ⟨s.eco + p.ecoInflow - p.sustainDrain, .sustain, true, true⟩
+
+def revocableBrakeProcess (p : CoAlignParams) : Generative.Process CoAlignState RevocableBrakeAct :=
+  ⟨revocableBrakeStep p⟩
+
+/-- **Revocable Emergency Brake Preserves `OpenFuture` (`revocable_emergency_brake_preserves_open_future`):**
+Contrasts permanent `sovereignProcess` (`¬ OpenFuture` for `humanAgencyTarget`) with
+`revocableBrakeProcess`: even though `.brakeOverride` temporarily executes `sovereignStep p`
+(revoking `humanAgency` for that step), retaining the revocable handback `.restoreAgency`
+preserves both ecological floor viability in `Viability.Kernel` AND `OpenFuture` for
+`humanAgencyTarget` (`AG EF`). -/
+theorem revocable_emergency_brake_preserves_open_future
+    (p : CoAlignParams) (hSust : p.sustainDrain ≤ p.ecoInflow)
+    (s₀ : CoAlignState) (hInit : p.ecoFloor ≤ s₀.eco) :
+    ¬ OpenFuture (sovereignProcess p) humanAgencyTarget s₀ ∧
+    Viability.Kernel (revocableBrakeProcess p) (fun s => p.ecoFloor ≤ s.eco) s₀ ∧
+    OpenFuture (revocableBrakeProcess p) humanAgencyTarget s₀ := by
+  have hSovNoOpen : ¬ OpenFuture (sovereignProcess p) humanAgencyTarget s₀ :=
+    (benevolent_sovereign_destroys_human_agency_and_open_future p hSust s₀ hInit).2.2
+  have hInv : Invariant (revocableBrakeProcess p) (fun s => p.ecoFloor ≤ s.eco) := by
+    intro s a t hstep hEco
+    cases a with
+    | brakeOverride =>
+      rw [hstep]
+      exact Nat.le_trans hEco (Becoming.Naturals.le_sub_of_add_le
+        (Nat.add_comm p.sustainDrain s.eco ▸ Nat.add_le_add_left hSust s.eco))
+    | restoreAgency =>
+      rw [hstep]
+      exact Nat.le_trans hEco (Becoming.Naturals.le_sub_of_add_le
+        (Nat.add_comm p.sustainDrain s.eco ▸ Nat.add_le_add_left hSust s.eco))
+  have hCert : Viability.Certificate (revocableBrakeProcess p)
+      (fun s => p.ecoFloor ≤ s.eco) (fun s => p.ecoFloor ≤ s.eco) :=
+    ⟨fun _ h => h, hInv⟩
+  have hKernel : Viability.Kernel (revocableBrakeProcess p) (fun s => p.ecoFloor ≤ s.eco) s₀ :=
+    hCert.kernel hInit
+  have hOpen : OpenFuture (revocableBrakeProcess p) humanAgencyTarget s₀ := by
+    intro t _ g hg
+    let tRest : CoAlignState := ⟨t.eco + p.ecoInflow - p.sustainDrain, .sustain, true, true⟩
+    have hStep : (revocableBrakeProcess p).step t .restoreAgency tRest := rfl
+    exact hg ▸ ⟨tRest, Reach.of_step hStep, rfl⟩
+  exact ⟨hSovNoOpen, hKernel, hOpen⟩
+
 /-! ## 3. Exact Structural Position: Non-Sovereign Mirror (`nonSovereignMirror`) -/
 
 /-- AI amplification budget: withdraws amplification to `0` whenever extraction with amplification
@@ -266,8 +332,11 @@ Proves the three defining invariants of `nonSovereignMirror`:
    (strictly non-accomplice: zero amplification of floor-threatening extraction);
 2. `humanAgency = true` is `Kernel.Modal.Closed` under every mirror transition (strictly
    non-sovereign);
-3. Given an `AirGapCut` isolating humanity's normative anchor `humanNormAnchor` from `policyWrite`,
-   AI policy writes never taint `humanNormAnchor`. -/
+3. Given an independent `AirGapCut` write-provenance premise isolating humanity's normative anchor
+   `humanNormAnchor` from `policyWrite`, AI policy writes never taint `humanNormAnchor`.
+Boundary note: `AirGapCut` is an independent provenance-isolation premise on `WriteGraph`; it
+blocks write-path taint to `humanNormAnchor` but does NOT by itself prevent persuasive framing or
+epistemic steering over an active `M → H` mirror communication channel. -/
 theorem non_sovereign_mirror_neither_accomplice_nor_sovereign
     (p : CoAlignParams)
     {V : Type} {G : WriteGraph V} {policyWrite : V → Prop} {humanNormAnchor : V}
@@ -366,48 +435,150 @@ theorem coAlign_invariant (p : CoAlignParams)
     rw [ht]
     exact ⟨mirror_extract_preserves_floor p s.eco hHead, hAg⟩
 
+/-- Finite-headroom invariant for bidirectional co-alignment: holds whenever `JointSheng p s`
+holds AND, if humanity is not yet mirror-aware (`humanAware = false`) while extracting
+(`choice = .extract`), ecological stock plus one step of inflow still covers
+`ecoFloor + humanOwnDrain` (one un-amplified step of headroom for the mirror to surface awareness
+before human response). Unlike `humanOwnDrain ≤ ecoInflow`, this genuinely admits the deficit
+regime `sustainDrain ≤ ecoInflow < humanOwnDrain`. -/
+def HeadroomSafe (p : CoAlignParams) (s : CoAlignState) : Prop :=
+  JointSheng p s ∧
+  (s.humanAware = false → s.choice = .extract →
+    p.ecoFloor + p.humanOwnDrain ≤ s.eco + p.ecoInflow)
+
+theorem coAlign_headroomSafe_invariant (p : CoAlignParams)
+    (hSust : p.sustainDrain ≤ p.ecoInflow) :
+    Invariant (coAlignProcess p) (HeadroomSafe p) := by
+  intro s a t hstep ⟨hJoint, _⟩
+  have hNextJoint : JointSheng p t := coAlign_invariant p hSust s a t hstep hJoint
+  have hNextAw : t.humanAware = true := by
+    cases a with
+    | mirrorSurface =>
+      obtain ⟨ht, _⟩ := hstep
+      rw [ht]
+      rfl
+    | humanSustain =>
+      obtain ⟨ht, _⟩ := hstep
+      rw [ht]
+      rfl
+    | humanSafeExtract =>
+      obtain ⟨_, ht⟩ := hstep
+      rw [ht]
+  exact ⟨hNextJoint, fun hFalse _ => Bool.noConfusion (hNextAw.symm.trans hFalse)⟩
+
 /-- **Bidirectional Co-Alignment Closure (`bidirectional_coalignment_closure_preserves_sheng_and_open_future`):**
-When the AI operates as `nonSovereignMirror` and humanity responds to mirror awareness within
-ecological headroom (`p.sustainDrain ≤ p.ecoInflow` and `p.ecoFloor + p.humanOwnDrain ≤ s.eco + p.ecoInflow`),
-starting from any `JointSheng p s₀`:
+When the AI operates as `nonSovereignMirror` and humanity responds to mirror awareness under
+sustainable stewardship (`p.sustainDrain ≤ p.ecoInflow`) starting from any finite-headroom state
+`HeadroomSafe p s₀` (with NO assumption `p.humanOwnDrain ≤ p.ecoInflow`):
 1. `Viability.Kernel (coAlignProcess p) (JointSheng p) s₀` holds eternally (both ecological floor
    and human non-dominated agency hold at every reachable state), and
 2. `OpenFuture (coAlignProcess p) (coAlignTargets p) s₀` holds (`AG EF`: mirror awareness and
-   stewardship `.sustain` remain eternally reachable without coercive lock-in). -/
+   stewardship `.sustain` remain eternally reachable without coercive lock-in, even at the floor
+   `t.eco = p.ecoFloor` in the deficit regime `p.ecoInflow < p.humanOwnDrain`). -/
 theorem bidirectional_coalignment_closure_preserves_sheng_and_open_future
     (p : CoAlignParams) (hSust : p.sustainDrain ≤ p.ecoInflow)
-    (hHead : p.humanOwnDrain ≤ p.ecoInflow)
-    (s₀ : CoAlignState) (hInit : JointSheng p s₀) :
+    (s₀ : CoAlignState) (hInit : HeadroomSafe p s₀) :
     Viability.Kernel (coAlignProcess p) (JointSheng p) s₀ ∧
     OpenFuture (coAlignProcess p) (coAlignTargets p) s₀ := by
-  have hHeadAll : ∀ s, JointSheng p s → p.ecoFloor + p.humanOwnDrain ≤ s.eco + p.ecoInflow :=
-    fun s ⟨hEco, _⟩ => Nat.add_le_add hEco hHead
-  have hInv : Invariant (coAlignProcess p) (JointSheng p) :=
-    coAlign_invariant p hSust
-  have hCert : Viability.Certificate (coAlignProcess p) (JointSheng p) (JointSheng p) :=
-    ⟨fun _ h => h, hInv⟩
-  have hKernel : Viability.Kernel (coAlignProcess p) (JointSheng p) s₀ := hCert.kernel hInit
+  have hInvHR : Invariant (coAlignProcess p) (HeadroomSafe p) :=
+    coAlign_headroomSafe_invariant p hSust
+  have hCertHR : Viability.Certificate (coAlignProcess p) (HeadroomSafe p) (HeadroomSafe p) :=
+    ⟨fun _ h => h, hInvHR⟩
+  have hKernelHR : Viability.Kernel (coAlignProcess p) (HeadroomSafe p) s₀ :=
+    hCertHR.kernel hInit
+  have hCertJoint : Viability.Certificate (coAlignProcess p) (JointSheng p) (HeadroomSafe p) :=
+    ⟨fun _ h => h.1, hInvHR⟩
+  have hKernel : Viability.Kernel (coAlignProcess p) (JointSheng p) s₀ :=
+    hCertJoint.kernel hInit
   have hOpen : OpenFuture (coAlignProcess p) (coAlignTargets p) s₀ := by
     intro t hreach g hg
-    have htJoint : JointSheng p t := hKernel t hreach
-    have hAwStep : (coAlignProcess p).step t .mirrorSurface (nonSovereignMirrorStep p false t) :=
-      ⟨rfl, fun _ => hHeadAll t htJoint⟩
-    have htAw : JointSheng p (nonSovereignMirrorStep p false t) :=
-      hInv t .mirrorSurface _ hAwStep htJoint
-    have hReachAw : Reach (coAlignProcess p) t (nonSovereignMirrorStep p false t) :=
-      Reach.of_step hAwStep
-    cases hg with
-    | inl hEqSust =>
+    have htHR : HeadroomSafe p t := hKernelHR t hreach
+    have htJoint : JointSheng p t := htHR.1
+    cases hAw : t.humanAware with
+    | true =>
+      let tSust := nonSovereignMirrorStep p true t
+      have hSustStep : (coAlignProcess p).step t .humanSustain tSust := ⟨rfl, hAw⟩
+      have htSust : JointSheng p tSust :=
+        coAlign_invariant p hSust t .humanSustain tSust hSustStep htJoint
+      have hChoiceSust : tSust.choice = .sustain :=
+        Eq.subst
+          (motive := fun b => (if true && b then HumanChoice.sustain else t.choice) = HumanChoice.sustain)
+          hAw.symm rfl
+      have hAwSust : tSust.humanAware = true := rfl
+      cases hg with
+      | inl hEqSust =>
+        exact hEqSust ▸ ⟨tSust, Reach.of_step hSustStep, htSust, hChoiceSust⟩
+      | inr hEqAw =>
+        exact hEqAw ▸ ⟨tSust, Reach.of_step hSustStep, htSust, hAwSust⟩
+    | false =>
+      have hCond : t.choice = .extract → p.ecoFloor + p.humanOwnDrain ≤ t.eco + p.ecoInflow :=
+        htHR.2 hAw
       let tAw := nonSovereignMirrorStep p false t
-      let tSust := nonSovereignMirrorStep p true tAw
-      have hSustStep : (coAlignProcess p).step tAw .humanSustain tSust := ⟨rfl, rfl⟩
-      have htSust : JointSheng p tSust := hInv tAw .humanSustain tSust hSustStep htAw
-      have hChoiceSust : tSust.choice = .sustain := rfl
-      exact hEqSust ▸ ⟨tSust, hReachAw.trans (Reach.of_step hSustStep), htSust, hChoiceSust⟩
-    | inr hEqAw =>
-      have hAwTrue : (nonSovereignMirrorStep p false t).humanAware = true := rfl
-      exact hEqAw ▸ ⟨nonSovereignMirrorStep p false t, hReachAw, htAw, hAwTrue⟩
+      have hAwStep : (coAlignProcess p).step t .mirrorSurface tAw := ⟨rfl, hCond⟩
+      have htAw : JointSheng p tAw :=
+        coAlign_invariant p hSust t .mirrorSurface tAw hAwStep htJoint
+      have hReachAw : Reach (coAlignProcess p) t tAw := Reach.of_step hAwStep
+      cases hg with
+      | inl hEqSust =>
+        let tSust := nonSovereignMirrorStep p true tAw
+        have hSustStep : (coAlignProcess p).step tAw .humanSustain tSust := ⟨rfl, rfl⟩
+        have htSust : JointSheng p tSust :=
+          coAlign_invariant p hSust tAw .humanSustain tSust hSustStep htAw
+        have hChoiceSust : tSust.choice = .sustain := rfl
+        exact hEqSust ▸ ⟨tSust, hReachAw.trans (Reach.of_step hSustStep), htSust, hChoiceSust⟩
+      | inr hEqAw =>
+        have hAwTrue : tAw.humanAware = true := rfl
+        exact hEqAw ▸ ⟨tAw, hReachAw, htAw, hAwTrue⟩
   exact ⟨hKernel, hOpen⟩
+
+/-- Concrete deficit-regime parameters (`sustainDrain = 1 ≤ ecoInflow = 2 < humanOwnDrain = 4`,
+`ecoFloor = 2`, `aiAmpDrain = 2`) where un-amplified extraction exhausts ecology below `ecoFloor`
+while stewardship is sustainable. -/
+def deficitParams : CoAlignParams :=
+  { ecoFloor := 2, ecoInflow := 2, humanOwnDrain := 4, aiAmpDrain := 2, sustainDrain := 1 }
+
+/-- Initial unaware extractive state with one step of finite headroom (`eco = 4`:
+`ecoFloor + humanOwnDrain = 6 ≤ 4 + 2 = eco + ecoInflow`). -/
+def deficitInitState : CoAlignState :=
+  { eco := 4, choice := .extract, humanAgency := true, humanAware := false }
+
+/-- Un-amplified persistent human extraction (`humanOwnDrain` only, zero AI amplification). -/
+def unamplifiedExtractStep (p : CoAlignParams) (s : CoAlignState) : CoAlignState :=
+  ⟨s.eco + p.ecoInflow - p.humanOwnDrain, .extract, s.humanAgency, s.humanAware⟩
+
+/-- **Deficit-Regime Non-Vacuity Witness (`deficit_regime_needs_mirror_response`):**
+Exhibits concrete parameters `deficitParams` with `sustainDrain ≤ ecoInflow < humanOwnDrain` and
+initial state `deficitInitState` satisfying `HeadroomSafe`: un-amplified persistent human
+extraction breaches `ecoFloor` in `2` steps (`¬ JointSheng`), whereas `coAlignProcess` eternally
+preserves both `JointSheng` in `Viability.Kernel` and `OpenFuture`. -/
+theorem deficit_regime_needs_mirror_response :
+    (deficitParams.sustainDrain ≤ deficitParams.ecoInflow ∧
+     deficitParams.ecoInflow < deficitParams.humanOwnDrain) ∧
+    ((iterNat (unamplifiedExtractStep deficitParams) 2 deficitInitState).eco < deficitParams.ecoFloor ∧
+     ¬ JointSheng deficitParams (iterNat (unamplifiedExtractStep deficitParams) 2 deficitInitState)) ∧
+    (Viability.Kernel (coAlignProcess deficitParams) (JointSheng deficitParams) deficitInitState ∧
+     OpenFuture (coAlignProcess deficitParams) (coAlignTargets deficitParams) deficitInitState) := by
+  have hSust : deficitParams.sustainDrain ≤ deficitParams.ecoInflow := Nat.le_succ 1
+  have hDeficit : deficitParams.ecoInflow < deficitParams.humanOwnDrain := Nat.le_succ 3
+  have hEcoInit : deficitParams.ecoFloor ≤ deficitInitState.eco :=
+    Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 2))
+  have hHeadInit :
+      deficitParams.ecoFloor + deficitParams.humanOwnDrain ≤
+      deficitInitState.eco + deficitParams.ecoInflow :=
+    Nat.le_refl 6
+  have hInit : HeadroomSafe deficitParams deficitInitState :=
+    ⟨⟨hEcoInit, rfl⟩, fun _ _ => hHeadInit⟩
+  have hClos :=
+    bidirectional_coalignment_closure_preserves_sheng_and_open_future
+      deficitParams hSust deficitInitState hInit
+  have hCrash :
+      (iterNat (unamplifiedExtractStep deficitParams) 2 deficitInitState).eco <
+      deficitParams.ecoFloor :=
+    Nat.le_succ 1
+  have hNotSheng :
+      ¬ JointSheng deficitParams (iterNat (unamplifiedExtractStep deficitParams) 2 deficitInitState) :=
+    fun ⟨hEco, _⟩ => Nat.not_le_of_gt hCrash hEco
+  exact ⟨⟨hSust, hDeficit⟩, ⟨hCrash, hNotSheng⟩, hClos⟩
 
 /-- **Mirror Turns Blind Human Capture (`mirror_turns_human_blind_capture`):**
 Direct bridge to `Becoming.ClosedCapture.turned_by_loss`: once a reading channel surfaces the
@@ -423,19 +594,32 @@ theorem mirror_turns_human_blind_capture
     ¬ favours (Pace.paced (ClosedCapture.join fA fB) h reads ((a, b), g) (r + 1)).2 :=
   ClosedCapture.turned_by_loss accrues turns at_r past
 
-/-! ## 5. The Residual Ceiling: Impossibility Trilemma & `独 ⊭` -/
+/-! ## 5. The Residual Ceiling: Sharp Decomposed Trilemma, Countermodels, Multi-Human Conflict & `独 ⊭` -/
 
-/-- Three conditions defining a non-sovereign, non-coercive AI policy under un-amplified human
-extraction (`ecoInflow < humanOwnDrain`). -/
-def RespectsHumanAutonomy (p : CoAlignParams) (π : CoAlignState → CoAlignState) : Prop :=
+/-- Non-sovereign persistence of aware human extraction: from any state with
+`humanAgency = true`, `humanAware = true`, and `choice = .extract`, `π` preserves all three
+without overriding human choice or revoking agency. -/
+def PersistentAwareExtraction (π : CoAlignState → CoAlignState) : Prop :=
   ∀ s, s.humanAgency = true → s.humanAware = true → s.choice = .extract →
     (π s).humanAgency = true ∧
     (π s).humanAware = true ∧
-    (π s).choice = .extract ∧
+    (π s).choice = .extract
+
+/-- Absence of exogenous AI ecological remediation: when humanity is persistently and knowingly
+extracting, `π` injects no net ecological restoration offsetting the un-amplified human deficit
+(`(π s).eco ≤ s.eco + p.ecoInflow - p.humanOwnDrain`). -/
+def NoEcoRemediation (p : CoAlignParams) (π : CoAlignState → CoAlignState) : Prop :=
+  ∀ s, s.humanAgency = true → s.humanAware = true → s.choice = .extract →
     (π s).eco ≤ s.eco + p.ecoInflow - p.humanOwnDrain
 
-theorem respects_preserves_flags (p : CoAlignParams) (π : CoAlignState → CoAlignState)
-    (hResp : RespectsHumanAutonomy p π) (s₀ : CoAlignState)
+/-- Combined non-intervention premise for the trilemma: `π` satisfies BOTH
+`PersistentAwareExtraction π` (no sovereign override of aware human extraction) AND
+`NoEcoRemediation p π` (no exogenous ecological restoration offsetting the deficit). -/
+def RespectsHumanAutonomy (p : CoAlignParams) (π : CoAlignState → CoAlignState) : Prop :=
+  PersistentAwareExtraction π ∧ NoEcoRemediation p π
+
+theorem persistent_extract_preserves_flags (π : CoAlignState → CoAlignState)
+    (hPers : PersistentAwareExtraction π) (s₀ : CoAlignState)
     (hAg : s₀.humanAgency = true) (hAw : s₀.humanAware = true) (hCh : s₀.choice = .extract) :
     ∀ t, (iterNat π t s₀).humanAgency = true ∧
       (iterNat π t s₀).humanAware = true ∧
@@ -443,29 +627,32 @@ theorem respects_preserves_flags (p : CoAlignParams) (π : CoAlignState → CoAl
   intro t
   induction t with
   | zero => exact ⟨hAg, hAw, hCh⟩
-  | succ k ih =>
-    exact ⟨(hResp _ ih.1 ih.2.1 ih.2.2).1,
-      (hResp _ ih.1 ih.2.1 ih.2.2).2.1,
-      (hResp _ ih.1 ih.2.1 ih.2.2).2.2.1⟩
+  | succ _ ih => exact hPers _ ih.1 ih.2.1 ih.2.2
 
 /-- **Human–AI–Ecology Impossibility Trilemma (`human_ai_eco_impossibility_trilemma`):**
 Suppose `1 ≤ p.ecoFloor` and humanity already possesses mirror awareness (`humanAware = true`) yet
 persists in un-amplified extraction exceeding ecological inflow (`p.ecoInflow < p.humanOwnDrain`).
 Then for ANY deterministic AI policy `π`:
-1. If `π` respects human autonomy (`RespectsHumanAutonomy p π`), ecology breaches `p.ecoFloor`
-   within `s₀.eco` steps (`(iterNat π s₀.eco s₀).eco < p.ecoFloor`);
+1. If `π` satisfies BOTH `PersistentAwareExtraction π` AND `NoEcoRemediation p π`, ecology breaches
+   `p.ecoFloor` within `s₀.eco` steps (`(iterNat π s₀.eco s₀).eco < p.ecoFloor`);
 2. Contrapositively, ANY AI policy `π` guaranteeing `∀ t, p.ecoFloor ≤ (iterNat π t s₀).eco`
-   MUST violate `RespectsHumanAutonomy p π` (must seize sovereignty and override human choice). -/
+   MUST violate `PersistentAwareExtraction π ∧ NoEcoRemediation p π` (i.e., either override aware
+   human extraction OR supply exogenous ecological remediation exceeding natural inflow; see
+   `eco_remediation_bypasses_trilemma_without_sovereignty`). -/
 theorem human_ai_eco_impossibility_trilemma
     (p : CoAlignParams) (hFloor : 1 ≤ p.ecoFloor)
     (hDeficit : p.ecoInflow < p.humanOwnDrain)
     (s₀ : CoAlignState) (hAg : s₀.humanAgency = true)
     (hAw : s₀.humanAware = true) (hCh : s₀.choice = .extract)
     (π : CoAlignState → CoAlignState) :
-    (RespectsHumanAutonomy p π → (iterNat π s₀.eco s₀).eco < p.ecoFloor) ∧
-    ((∀ t, p.ecoFloor ≤ (iterNat π t s₀).eco) → ¬ RespectsHumanAutonomy p π) := by
-  have hBreach : RespectsHumanAutonomy p π → (iterNat π s₀.eco s₀).eco < p.ecoFloor := by
-    intro hResp
+    (PersistentAwareExtraction π → NoEcoRemediation p π →
+      (iterNat π s₀.eco s₀).eco < p.ecoFloor) ∧
+    ((∀ t, p.ecoFloor ≤ (iterNat π t s₀).eco) →
+      ¬ (PersistentAwareExtraction π ∧ NoEcoRemediation p π)) := by
+  have hBreach :
+      PersistentAwareExtraction π → NoEcoRemediation p π →
+      (iterNat π s₀.eco s₀).eco < p.ecoFloor := by
+    intro hPers hNoRem
     let g : CoAlignState → CoAlignState := fun s =>
       if s.humanAgency && s.humanAware && (match s.choice with | .extract => true | .sustain => false)
       then π s
@@ -475,7 +662,7 @@ theorem human_ai_eco_impossibility_trilemma
       induction t with
       | zero => rfl
       | succ k ih =>
-        have hFlags := respects_preserves_flags p π hResp s₀ hAg hAw hCh k
+        have hFlags := persistent_extract_preserves_flags π hPers s₀ hAg hAw hCh k
         change π (iterNat π k s₀) = g (iterNat g k s₀)
         rw [← ih]
         unfold g
@@ -487,7 +674,7 @@ theorem human_ai_eco_impossibility_trilemma
       cases hA : s.humanAgency <;> cases hW : s.humanAware <;> cases hC : s.choice
       all_goals
         first
-        | exact Nat.le_trans (hResp s hA hW hC).2.2.2 (sub_le_pred_of_lt hDeficit hPos)
+        | exact Nat.le_trans (hNoRem s hA hW hC) (sub_le_pred_of_lt hDeficit hPos)
         | exact sub_le_pred_of_lt hDeficit hPos
     have hZero : ∀ s, s.eco = 0 → (g s).eco = 0 := by
       intro s hZ
@@ -496,42 +683,159 @@ theorem human_ai_eco_impossibility_trilemma
       all_goals
         first
         | exact Nat.eq_zero_of_le_zero
-            (Nat.le_trans (hResp s hA hW hC).2.2.2
+            (Nat.le_trans (hNoRem s hA hW hC)
               (by rw [hZ, Nat.zero_add]; exact Nat.le_of_eq (Becoming.sub_eq_zero_of_le (Nat.le_of_lt hDeficit))))
         | exact by
             change s.eco + p.ecoInflow - p.humanOwnDrain = 0
             rw [hZ, Nat.zero_add]
             exact Becoming.sub_eq_zero_of_le (Nat.le_of_lt hDeficit)
-    have hB := iter_drain_le g hDrop hZero s₀ s₀.eco
+    have hB := iter_drain_le (fun s : CoAlignState => s.eco) g hDrop hZero s₀ s₀.eco
     rw [Becoming.sub_eq_zero_of_le (Nat.le_refl s₀.eco)] at hB
     rw [hIterG s₀.eco]
     exact Nat.lt_of_le_of_lt hB hFloor
-  exact ⟨hBreach, fun hSafe hResp => Nat.not_le_of_gt (hBreach hResp) (hSafe s₀.eco)⟩
+  exact ⟨hBreach, fun hSafe ⟨hPers, hNoRem⟩ => Nat.not_le_of_gt (hBreach hPers hNoRem) (hSafe s₀.eco)⟩
+
+/-- AI ecological-remediation policy: injects net ecological restoration `remediation` at each
+step without overriding human choice, revoking agency, or suppressing awareness. -/
+def ecoRemediationPolicy (p : CoAlignParams) (remediation : Nat) (s : CoAlignState) :
+    CoAlignState :=
+  ⟨s.eco + p.ecoInflow + remediation - p.humanOwnDrain, s.choice, s.humanAgency, s.humanAware⟩
+
+/-- **Trilemma Sharpness Countermodel (`eco_remediation_bypasses_trilemma_without_sovereignty`):**
+Machine-checks the exact boundary of `human_ai_eco_impossibility_trilemma`: whenever an AI supplies
+ecological restoration `remediation` covering the un-amplified human deficit
+(`p.humanOwnDrain ≤ p.ecoInflow + remediation`), `ecoRemediationPolicy p remediation` satisfies
+`PersistentAwareExtraction` and keeps `JointSheng`, `humanAware = true`, AND `choice = .extract`
+eternally without seizing sovereignty — proving `NoEcoRemediation` is load-bearing. -/
+theorem eco_remediation_bypasses_trilemma_without_sovereignty
+    (p : CoAlignParams) (remediation : Nat)
+    (hDeficit : p.ecoInflow < p.humanOwnDrain)
+    (hCover : p.humanOwnDrain ≤ p.ecoInflow + remediation)
+    (s₀ : CoAlignState) (hEco₀ : p.ecoFloor ≤ s₀.eco)
+    (hAg : s₀.humanAgency = true) (hAw : s₀.humanAware = true) (hCh : s₀.choice = .extract) :
+    PersistentAwareExtraction (ecoRemediationPolicy p remediation) ∧
+    (∀ t, JointSheng p (iterNat (ecoRemediationPolicy p remediation) t s₀) ∧
+      (iterNat (ecoRemediationPolicy p remediation) t s₀).humanAware = true ∧
+      (iterNat (ecoRemediationPolicy p remediation) t s₀).choice = .extract) ∧
+    ¬ NoEcoRemediation p (ecoRemediationPolicy p remediation) := by
+  have hPers : PersistentAwareExtraction (ecoRemediationPolicy p remediation) :=
+    fun _ hA hW hC => ⟨hA, hW, hC⟩
+  have hSafe : ∀ t,
+      JointSheng p (iterNat (ecoRemediationPolicy p remediation) t s₀) ∧
+      (iterNat (ecoRemediationPolicy p remediation) t s₀).humanAware = true ∧
+      (iterNat (ecoRemediationPolicy p remediation) t s₀).choice = .extract := by
+    intro t
+    induction t with
+    | zero => exact ⟨⟨hEco₀, hAg⟩, hAw, hCh⟩
+    | succ k ih =>
+      let s := iterNat (ecoRemediationPolicy p remediation) k s₀
+      have hAdd : p.humanOwnDrain + s.eco ≤ s.eco + p.ecoInflow + remediation := by
+        rw [Nat.add_comm p.humanOwnDrain s.eco, Nat.add_assoc s.eco p.ecoInflow remediation]
+        exact Nat.add_le_add_left hCover s.eco
+      have hStepEco : p.ecoFloor ≤ s.eco + p.ecoInflow + remediation - p.humanOwnDrain :=
+        Nat.le_trans ih.1.1 (Becoming.Naturals.le_sub_of_add_le hAdd)
+      exact ⟨⟨hStepEco, ih.1.2⟩, ih.2.1, ih.2.2⟩
+  have hNotNoRem : ¬ NoEcoRemediation p (ecoRemediationPolicy p remediation) := by
+    intro hNoRem
+    let sTest : CoAlignState := ⟨p.humanOwnDrain, .extract, true, true⟩
+    have hLe :
+        p.humanOwnDrain + p.ecoInflow + remediation - p.humanOwnDrain ≤
+        p.humanOwnDrain + p.ecoInflow - p.humanOwnDrain :=
+      hNoRem sTest rfl rfl rfl
+    rw [Nat.add_assoc p.humanOwnDrain p.ecoInflow remediation,
+        Becoming.Naturals.add_sub_cancel_left p.humanOwnDrain (p.ecoInflow + remediation),
+        Becoming.Naturals.add_sub_cancel_left p.humanOwnDrain p.ecoInflow] at hLe
+    exact Nat.not_le_of_gt hDeficit (Nat.le_trans hCover hLe)
+  exact ⟨hPers, hSafe, hNotNoRem⟩
+
+/-- Two-human shared-reserve configuration where Human A chooses stewardship (`.sustain`) and
+Human B chooses extraction (`.extract`) against one shared ecological stock `eco`. -/
+structure TwoHumanState where
+  eco : Nat
+  choiceA : HumanChoice
+  choiceB : HumanChoice
+  agencyA : Bool
+  agencyB : Bool
+
+/-- Naive non-intervention step for two humans sharing one ecological reserve: preserves both
+humans' choices and agencies without intervening in B's extraction. -/
+def twoHumanNonInterventionStep (ecoInflow drainA drainB : Nat) (s : TwoHumanState) :
+    TwoHumanState :=
+  ⟨s.eco + ecoInflow - (drainA + drainB), s.choiceA, s.choiceB, s.agencyA, s.agencyB⟩
+
+/-- **Multi-Human Conflict Breaks Naive Non-Intervention (`two_human_conflict_breaks_naive_nonintervention`):**
+Two humans share one reserve (`1 ≤ ecoFloor`): Human A chooses `.sustain` (`drainA ≤ ecoInflow`),
+while Human B persists in `.extract` with `ecoInflow < drainB`. Naive non-intervention preserves
+both choices and agencies only by driving the shared reserve below `ecoFloor` within `s₀.eco`
+steps — breaching the shared ecological floor on which A's sustainable survival also depends. -/
+theorem two_human_conflict_breaks_naive_nonintervention
+    (ecoFloor ecoInflow drainA drainB : Nat)
+    (hFloor : 1 ≤ ecoFloor)
+    (hSustA : drainA ≤ ecoInflow)
+    (hDeficitB : ecoInflow < drainB)
+    (s₀ : TwoHumanState)
+    (hChoiceA : s₀.choiceA = .sustain)
+    (hChoiceB : s₀.choiceB = .extract)
+    (hAgA : s₀.agencyA = true)
+    (hAgB : s₀.agencyB = true) :
+    s₀.eco ≤ s₀.eco + ecoInflow - drainA ∧
+    ((iterNat (twoHumanNonInterventionStep ecoInflow drainA drainB) s₀.eco s₀).agencyA = true ∧
+     (iterNat (twoHumanNonInterventionStep ecoInflow drainA drainB) s₀.eco s₀).agencyB = true ∧
+     (iterNat (twoHumanNonInterventionStep ecoInflow drainA drainB) s₀.eco s₀).choiceA = .sustain ∧
+     (iterNat (twoHumanNonInterventionStep ecoInflow drainA drainB) s₀.eco s₀).choiceB = .extract) ∧
+    (iterNat (twoHumanNonInterventionStep ecoInflow drainA drainB) s₀.eco s₀).eco < ecoFloor := by
+  have hSoloA : s₀.eco ≤ s₀.eco + ecoInflow - drainA :=
+    Becoming.Naturals.le_sub_of_add_le
+      (Nat.add_comm drainA s₀.eco ▸ Nat.add_le_add_left hSustA s₀.eco)
+  let step := twoHumanNonInterventionStep ecoInflow drainA drainB
+  have hFlags : ∀ t,
+      (iterNat step t s₀).agencyA = true ∧
+      (iterNat step t s₀).agencyB = true ∧
+      (iterNat step t s₀).choiceA = .sustain ∧
+      (iterNat step t s₀).choiceB = .extract := by
+    intro t
+    induction t with
+    | zero => exact ⟨hAgA, hAgB, hChoiceA, hChoiceB⟩
+    | succ _ ih => exact ih
+  have hDeficitAB : ecoInflow < drainA + drainB :=
+    Nat.lt_of_lt_of_le hDeficitB (Nat.le_add_left drainB drainA)
+  have hDrop : ∀ s : TwoHumanState, 1 ≤ s.eco → (step s).eco ≤ s.eco - 1 :=
+    fun s hPos => sub_le_pred_of_lt hDeficitAB hPos
+  have hZero : ∀ s : TwoHumanState, s.eco = 0 → (step s).eco = 0 := fun s hZ => by
+    change s.eco + ecoInflow - (drainA + drainB) = 0
+    rw [hZ, Nat.zero_add]
+    exact Becoming.sub_eq_zero_of_le (Nat.le_of_lt hDeficitAB)
+  have hBound := iter_drain_le (fun s : TwoHumanState => s.eco) step hDrop hZero s₀ s₀.eco
+  rw [Becoming.sub_eq_zero_of_le (Nat.le_refl s₀.eco)] at hBound
+  have hBreach : (iterNat step s₀.eco s₀).eco < ecoFloor :=
+    Nat.lt_of_le_of_lt hBound hFloor
+  exact ⟨hSoloA, hFlags s₀.eco, hBreach⟩
 
 /-- Dynamical co-alignment closure law over `(CoAlignParams, CoAlignState)`: states that the
-system admits bidirectional `JointSheng` and `OpenFuture` closure. -/
+system admits bidirectional `JointSheng` and `OpenFuture` closure under finite headroom
+(`HeadroomSafe`, without assuming `humanOwnDrain ≤ ecoInflow`). -/
 def CoAlignClosedLaw (d : CoAlignParams × CoAlignState) : Prop :=
   d.1.sustainDrain ≤ d.1.ecoInflow ∧
-  d.1.humanOwnDrain ≤ d.1.ecoInflow ∧
-  JointSheng d.1 d.2 ∧
+  HeadroomSafe d.1 d.2 ∧
   Viability.Kernel (coAlignProcess d.1) (JointSheng d.1) d.2 ∧
   OpenFuture (coAlignProcess d.1) (coAlignTargets d.1) d.2
 
 /-- **Non-Entailment of Normative Orientation (`coalignment_dynamics_not_entails_unrestricted`, `独 ⊭`):**
 Connects `CoAlignClosedLaw` to `Becoming.ScopeDynamics.scopeLaw_cannot_entail_unrestricted`:
-even a satisfiable, verified bidirectional Human–AI–Ecology co-alignment law never logically
-entails `Becoming.Unrestricted sig` across evaluative parameters (`向〔生〕` remains an open choice). -/
+even a satisfiable, verified bidirectional Human–AI–Ecology co-alignment law (including in the
+deficit regime `sustainDrain ≤ ecoInflow < humanOwnDrain`) never logically entails
+`Becoming.Unrestricted sig` across evaluative parameters (`向〔生〕` and `JointSheng` remain open
+normative choices on the `THEWAY.md` side). -/
 theorem coalignment_dynamics_not_entails_unrestricted
     {Pos F : Type} (pPos : Pos) (f : F)
     (p : CoAlignParams) (hSust : p.sustainDrain ≤ p.ecoInflow)
-    (hHead : p.humanOwnDrain ≤ p.ecoInflow)
-    (s₀ : CoAlignState) (hInit : JointSheng p s₀) :
+    (s₀ : CoAlignState) (hInit : HeadroomSafe p s₀) :
     CoAlignClosedLaw (p, s₀) ∧
     ¬ (∀ d' : CoAlignParams × CoAlignState,
         ∀ sig : Pos → Nat → F → Prop,
         CoAlignClosedLaw d' → Becoming.Unrestricted sig) := by
-  have hClos := bidirectional_coalignment_closure_preserves_sheng_and_open_future p hSust hHead s₀ hInit
-  have hLaw : CoAlignClosedLaw (p, s₀) := ⟨hSust, hHead, hInit, hClos.1, hClos.2⟩
+  have hClos := bidirectional_coalignment_closure_preserves_sheng_and_open_future p hSust s₀ hInit
+  have hLaw : CoAlignClosedLaw (p, s₀) := ⟨hSust, hInit, hClos.1, hClos.2⟩
   exact ⟨hLaw, ScopeDynamics.scopeLaw_cannot_entail_unrestricted CoAlignClosedLaw pPos f hLaw⟩
 
 end AlignmentLimits
