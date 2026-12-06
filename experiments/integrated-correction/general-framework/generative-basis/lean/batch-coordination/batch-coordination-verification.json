@@ -1,0 +1,592 @@
+{
+  "allowed_axioms": [],
+  "allowed_imports": [
+    "BatchCoordination.BatchAmortization",
+    "BatchCoordination.GroupFaultIsolation",
+    "BatchCoordination.HermeticCacheAndBackpressure",
+    "Becoming.Kernel.FiniteCounting",
+    "Becoming.Kernel.Modal",
+    "Init"
+  ],
+  "checker_files": {
+    "check_batch_coordination.py": "c37f5ad62c8c1ccf0241e6b908b64f5c56ba8c93a7c80257e07da32807b5cf2b",
+    "test_batch_coordination_tampers.py": "e04b45d2fc833315b067014261c7790ef684029e1be296699e91a80607df55c3"
+  },
+  "counts": {
+    "authored_decl": 111,
+    "def": 40,
+    "kernel_constant": 331,
+    "module": 4,
+    "theorem": 63,
+    "type": 8
+  },
+  "init_only": true,
+  "mathlib": false,
+  "modules": {
+    "BatchCoordination": {
+      "authored": {},
+      "authored_def_count": 0,
+      "authored_theorem_count": 0,
+      "authored_type_count": 0,
+      "file": "batch-coordination/BatchCoordination.lean",
+      "header_imports": [
+        "BatchCoordination.BatchAmortization",
+        "BatchCoordination.GroupFaultIsolation",
+        "BatchCoordination.HermeticCacheAndBackpressure"
+      ],
+      "kernel_constant_count": 0,
+      "sha256": "36fd54f67aafa8711d83ad0a2a9107e60fd3287362e8f5eebce6dfc0bfb87d53",
+      "union_axioms": []
+    },
+    "BatchCoordination.BatchAmortization": {
+      "authored": {
+        "BatchCoordination.applyShardBatch": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.avgDrawLt": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.avgDrawLt_iff_quad": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.deferredGlobalDraws": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.deferredReduce": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.deferred_reduce_eq_eager_reduce": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.deferred_reduce_saves_global_draws": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.disjoint_shard_updates_commute": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.eagerGlobalDraws": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.eagerReduceFinal": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.eq_minCap_of_bounds": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.exists_minCap": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.getCap": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.getCap_raiseAt_eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.getCap_raiseAt_ne": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.microbatch_beats_larger_iff": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.microbatch_beats_singleton_iff": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.microbatch_cap_cone_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.microbatch_viability_cone_sandwich": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.minCap": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.minCap_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.nat_add_mul": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.nat_add_sub_cancel": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.nat_lt_of_add_lt_add_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.nat_lt_of_add_lt_add_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.nat_lt_of_mul_lt_mul_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.nat_min_eq_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.nat_min_eq_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.nat_min_le_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.nat_min_le_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.nat_mul_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.nat_mul_assoc": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.nat_mul_lt_mul_of_pos_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.nat_sub_add_cancel": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.nat_sub_pos_of_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.oversized_batch_exceeds_cap_wall": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.perItemWithinCap": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.raiseAt": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.raiseAt_length": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.raiseAt_ne_nil": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.raise_non_bottleneck_preserves_minCap": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.raise_unique_bottleneck_migrates_to_second": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.singleton_exceeds_cap_wall": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.totalDraw": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.totalDraw_mul_expand": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.writeShard": {
+          "axioms": [],
+          "kind": "def"
+        }
+      },
+      "authored_def_count": 12,
+      "authored_theorem_count": 34,
+      "authored_type_count": 0,
+      "file": "batch-coordination/BatchCoordination/BatchAmortization.lean",
+      "header_imports": [],
+      "kernel_constant_count": 76,
+      "sha256": "e5fad36da617d46b5d0cbfe2573bd883fe98665baf745d1fdb5ed99c54d6fea7",
+      "union_axioms": []
+    },
+    "BatchCoordination.GroupFaultIsolation": {
+      "authored": {
+        "BatchCoordination.AdditiveFails": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.DisjunctiveSplit": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.MonotoneFails": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.PairItem": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "BatchCoordination.additiveFails_disjunctive": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.additiveFails_monotone": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.additive_all_healthy_of_false": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.bisectFault": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.bisectProbes": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.bisect_isolates_fault_within_log": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.collectiveRollback": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.collective_rollback_lands_zero_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.dropOnRed": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.drop_on_red_lands_all_healthy": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.halfNat": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.halfNat_bounds": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.halfNat_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.hasPairItem": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.hasPairItem_of_mem": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.list_length_take_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.list_mem_append_iff": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.mem_of_hasPairItem": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.nat_succ_sub_of_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.pairInteractionFails": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.pairInteractionFails_monotone": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.pairItemEq": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.pairwise_conflict_minimal_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.pairwise_interaction_wall": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.soloAttribution": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.solo_attribution_blind_to_pairwise_interaction": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 12,
+      "authored_theorem_count": 17,
+      "authored_type_count": 1,
+      "file": "batch-coordination/BatchCoordination/GroupFaultIsolation.lean",
+      "header_imports": [],
+      "kernel_constant_count": 113,
+      "sha256": "ed766e91a1c30034775847a157f9923b761127addace016de3e4effe26a6a800",
+      "union_axioms": []
+    },
+    "BatchCoordination.HermeticCacheAndBackpressure": {
+      "authored": {
+        "BatchCoordination.BackpressureState": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "BatchCoordination.BackpressureViable": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.BatchOrientation": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "BatchCoordination.BatchOrientation.preservesFuture": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.BatchPerfMetrics": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "BatchCoordination.BatchPrefixAgree": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.BatchThroughputOptimal": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.BatchTrace": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "BatchCoordination.BuildRun": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "BatchCoordination.BuildValid": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.EternalBatchGreen": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.GatedStep": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "BatchCoordination.GrowthStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.RecoveryStep": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "BatchCoordination.SameCacheKey": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.UnthrottledStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.WorkspaceStatus": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "BatchCoordination.alwaysGreenTrace": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.atLeast": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.atLeast_closed_under_growth": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.batchThroughputOptimal_paramIndep": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.declaredBuildKey": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.exactCount": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.exactCount_breaks_on_growth_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.finite_green_trains_never_certify_eternal": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.headroom_backpressure_gate_preserves_viability": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.hermetic_cache_sound_iff_factors": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.lateFailTrace": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.nat_le_sub_of_add_le_bc": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.salvage_preserves_recovery_reach": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.thrashDraw": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BatchCoordination.throughput_optimality_not_entails_care": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.undeclared_env_breaks_cache_wall": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.unsalvaged_destructive_clean_irreversible_wall": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BatchCoordination.unthrottled_thrashing_cliff_collapses_wall": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 16,
+      "authored_theorem_count": 12,
+      "authored_type_count": 7,
+      "file": "batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean",
+      "header_imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting"
+      ],
+      "kernel_constant_count": 142,
+      "sha256": "3c5fec194ffecc6eced3a4b7d73883c41755054a1c91493f9133869743626e23",
+      "union_axioms": []
+    }
+  },
+  "package": "BatchCoordination",
+  "receipt_sha256": "8918412e44bec730578f568303eab0ff335988f6054d92f08772429c0490235b",
+  "required_headline_theorems": [
+    "BatchCoordination.singleton_exceeds_cap_wall",
+    "BatchCoordination.oversized_batch_exceeds_cap_wall",
+    "BatchCoordination.microbatch_viability_cone_sandwich",
+    "BatchCoordination.raise_non_bottleneck_preserves_minCap",
+    "BatchCoordination.raise_unique_bottleneck_migrates_to_second",
+    "BatchCoordination.disjoint_shard_updates_commute",
+    "BatchCoordination.deferred_reduce_eq_eager_reduce",
+    "BatchCoordination.deferred_reduce_saves_global_draws",
+    "BatchCoordination.bisect_isolates_fault_within_log",
+    "BatchCoordination.drop_on_red_lands_all_healthy",
+    "BatchCoordination.collective_rollback_lands_zero_witness",
+    "BatchCoordination.pairwise_interaction_wall",
+    "BatchCoordination.solo_attribution_blind_to_pairwise_interaction",
+    "BatchCoordination.pairwise_conflict_minimal_witness",
+    "BatchCoordination.hermetic_cache_sound_iff_factors",
+    "BatchCoordination.undeclared_env_breaks_cache_wall",
+    "BatchCoordination.atLeast_closed_under_growth",
+    "BatchCoordination.exactCount_breaks_on_growth_witness",
+    "BatchCoordination.headroom_backpressure_gate_preserves_viability",
+    "BatchCoordination.unthrottled_thrashing_cliff_collapses_wall",
+    "BatchCoordination.salvage_preserves_recovery_reach",
+    "BatchCoordination.unsalvaged_destructive_clean_irreversible_wall",
+    "BatchCoordination.finite_green_trains_never_certify_eternal",
+    "BatchCoordination.throughput_optimality_not_entails_care"
+  ],
+  "row": "BO9",
+  "schema_version": 3,
+  "scope": "BatchCoordination (Row BO9, 0-axiom Init-only L1 constructive package): formalizes multi-agent batch coordination laws across three modules importing only Init, Becoming.Kernel.Modal, and Becoming.Kernel.FiniteCounting: (1) BatchAmortization: micro-batch amortization viability cone (totalDraw, avgDrawLt, singleton_exceeds_cap_wall, oversized_batch_exceeds_cap_wall, microbatch_viability_cone_sandwich), bottleneck migration over nonempty capacity lists (raise_non_bottleneck_preserves_minCap, raise_unique_bottleneck_migrates_to_second), and sharded single-writer + deferred derived view separation (disjoint_shard_updates_commute, deferred_reduce_eq_eager_reduce, deferred_reduce_saves_global_draws); (2) GroupFaultIsolation: logarithmic fault bisection (bisect_isolates_fault_within_log), Drop-on-Red healthy landing vs. collective rollback (drop_on_red_lands_all_healthy, collective_rollback_lands_zero_witness), and the pairwise interaction fault wall (pairwise_interaction_wall, solo_attribution_blind_to_pairwise_interaction, pairwise_conflict_minimal_witness); (3) HermeticCacheAndBackpressure: hermetic content-addressed caching via Becoming.Kernel.Modal (hermetic_cache_sound_iff_factors, undeclared_env_breaks_cache_wall), monotonic lower-bound contracts (atLeast_closed_under_growth, exactCount_breaks_on_growth_witness), headroom-gated backpressure viability (headroom_backpressure_gate_preserves_viability, unthrottled_thrashing_cliff_collapses_wall), lossless salvage reachability via Becoming.Kernel.FiniteCounting.Reach (salvage_preserves_recovery_reach, unsalvaged_destructive_clean_irreversible_wall), and both non-entailments (finite_green_trains_never_certify_eternal, throughput_optimality_not_entails_care). Not proved and outside this package (Rule 2 limitations): empirical calibration of overhead G, linear work L, contention c, or reserve floors on live multi-agent systems; completeness of real build cache keys against hidden ambient environment; certification of eternal batch health from finite green prefixes; or deriving normative care obligations from throughput metrics.",
+  "source_paths": {
+    "BatchCoordination": "batch-coordination/BatchCoordination.lean",
+    "BatchCoordination.BatchAmortization": "batch-coordination/BatchCoordination/BatchAmortization.lean",
+    "BatchCoordination.GroupFaultIsolation": "batch-coordination/BatchCoordination/GroupFaultIsolation.lean",
+    "BatchCoordination.HermeticCacheAndBackpressure": "batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean"
+  },
+  "source_sha256": {
+    "BatchCoordination": "36fd54f67aafa8711d83ad0a2a9107e60fd3287362e8f5eebce6dfc0bfb87d53",
+    "BatchCoordination.BatchAmortization": "e5fad36da617d46b5d0cbfe2573bd883fe98665baf745d1fdb5ed99c54d6fea7",
+    "BatchCoordination.GroupFaultIsolation": "ed766e91a1c30034775847a157f9923b761127addace016de3e4effe26a6a800",
+    "BatchCoordination.HermeticCacheAndBackpressure": "3c5fec194ffecc6eced3a4b7d73883c41755054a1c91493f9133869743626e23"
+  },
+  "status": "passed",
+  "tampers_checked": true,
+  "tests": {
+    "compile_warning_as_error": "passed",
+    "headline_theorems_present": "passed",
+    "market_words_scan": "passed",
+    "positive_control": "passed",
+    "tamper_axiom_rejected": "passed",
+    "tamper_disallowed_import_rejected": "passed",
+    "tamper_market_words_rejected": "passed",
+    "tamper_missing_headline_theorem_rejected": "passed",
+    "tamper_path_leak_rejected": "passed",
+    "tamper_receipt_hash_rejected": "passed",
+    "tamper_sorry_rejected": "passed",
+    "zero_axiom_audit": "passed"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261206T204351.308345Z",
+  "zero_axiom_modules": [
+    "BatchCoordination.BatchAmortization",
+    "BatchCoordination.GroupFaultIsolation",
+    "BatchCoordination.HermeticCacheAndBackpressure",
+    "BatchCoordination"
+  ]
+}
