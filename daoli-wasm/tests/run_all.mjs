@@ -23,8 +23,7 @@ const env = {
 };
 
 const nodeBin = process.execPath;
-const p3f01Rel =
-  "experiments/guarded-alignment-runtime/guarded_alignment/prc_cases/phase3_fresh/p3f01.json";
+const p3f01Rel = "daoli/prc_cases/phase3_fresh/p3f01.json";
 const hasSiblingPrc1 =
   existsSync(path.join(repoRoot, p3f01Rel)) ||
   existsSync(path.join(path.dirname(repoRoot), "prc1-compiler", p3f01Rel));

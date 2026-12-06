@@ -1775,7 +1775,7 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
 
     # Check 24: Grammar & wire schema contract (PP7)
     try:
-        issues = check_grammar_contract(data, repo_root / RUNTIME / "guarded_alignment")
+        issues = check_grammar_contract(data, repo_root / "daoli")
     except (OSError, KeyError, TypeError, ValueError, ImportError, AttributeError) as exc:
         issues = [str(exc)]
     errors.extend(f"Check 24: {issue}" for issue in issues)

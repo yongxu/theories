@@ -77,7 +77,7 @@ def _find_golden_case_sub_files(root: Path) -> dict[str, tuple[Path, str, dict[s
     out: dict[str, tuple[Path, str, dict[str, Any]]] = {}
     if not runtime_dir.is_dir():
         return out
-    prc_dir = runtime_dir / "guarded_alignment" / "prc_cases"
+    prc_dir = root / "daoli" / "prc_cases"
     candidates = sorted(prc_dir.glob("g*.json")) if prc_dir.is_dir() else []
     if not candidates:
         rx = re.compile(r"^(G(?:0[1-9]|1[0-9]|20))\b")
@@ -823,7 +823,7 @@ end
         self._require_subcommands(("compile",), "M2")
         self._require_lean_libs(("CompilerTarget",), "M2")
 
-        h01_path = self.root / RUNTIME_SUBDIR / "guarded_alignment" / "prc_cases" / "holdout" / "h01.json"
+        h01_path = self.root / "daoli" / "prc_cases" / "holdout" / "h01.json"
         h01_base = loads_exact_json(h01_path.read_text(encoding="utf-8"))["subcases"]["H01.a_orthodox"]
         base_decls = [
             *h01_base["declarations"][:3],

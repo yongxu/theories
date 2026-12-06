@@ -299,14 +299,14 @@ class TestLspV020HoverAndVerifyKernel(unittest.TestCase):
         analysis = analyze_document(doc.text, context_school="zhidao")
         sent = analysis.sentences[0]
         sent.op14_summary = {
-            "status": "KERNEL_VERIFIED",
+            "status": "FINITE_MODEL_PROPERTY_PROVED",
             "sha256": "a" * 64,
             "dcert_len": 4096,
             "thm_unfolding_step": "proved",
             "thm_open_future_or_capture": "OpenFuture",
         }
         md = render_hover_markdown(analysis, sent, sent.result.expr, doc)
-        self.assertIn("Op 14 status: `KERNEL_VERIFIED`", md)
+        self.assertIn("Op 14 status: `FINITE_MODEL_PROPERTY_PROVED`", md)
         self.assertIn("`thm_open_future_or_capture`: `OpenFuture`", md)
 
     def test_verify_kernel_s1_op12_and_op13_local_registry(self) -> None:
@@ -614,6 +614,25 @@ class TestLspFormalWenRouting(unittest.TestCase):
         full_analysis = analyze_document(full_map, uri="file:///tmp/DAOLI-WEN-FULL-MAP.wen")
         full_rule2 = [d for d in full_analysis.diagnostics() if d.code == "RULE2-UNMAPPED-YET"]
         self.assertEqual(full_rule2, [], f"False RULE2-UNMAPPED-YET on DAOLI-WEN-FULL-MAP.wen: {full_rule2[:5]}")
+
+    def test_wen_compiler_seven_files_zero_exceptions_zero_false_rule2(self) -> None:
+        wen_dir = _REPO_ROOT / "daoli-wasm" / "wen-compiler"
+        names = (
+            "lexer.wen",
+            "main.wen",
+            "parser.wen",
+            "runtime.wen",
+            "syntax.wen",
+            "taint_anf.wen",
+            "wasm_emit.wen",
+        )
+        for fname in names:
+            with self.subTest(file=fname):
+                path = wen_dir / fname
+                text = path.read_text(encoding="utf-8")
+                analysis = analyze_document(text, uri=path.resolve().as_uri())
+                rule2 = [d for d in analysis.diagnostics() if d.code == "RULE2-UNMAPPED-YET"]
+                self.assertEqual(rule2, [], f"False RULE2-UNMAPPED-YET on {fname}: {rule2[:5]}")
 
 
 class TestVsCodeExtensionAndHygiene(unittest.TestCase):

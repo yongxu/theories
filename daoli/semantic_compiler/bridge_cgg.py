@@ -641,7 +641,10 @@ CGG_WASM_RELPATH: tuple[str, ...] = (
 _PINNED_NODE = Path("/opt/homebrew/Cellar/node/23.11.0/bin/node")
 _CGG_WASM_TIMEOUT_SECONDS: int = 120
 
-# Statuses shared with `daoli-cgg/src/wire_v1.rs`.
+# Statuses shared with `daoli-cgg/src/wire_v1.rs` and `daoli-cgg/src/unfolding_cert.rs`.
+STATUS_SHAPE_AND_TAINT_CHECKED: str = "SHAPE_AND_TAINT_CHECKED"
+STATUS_FINITE_MODEL_PROPERTY_PROVED: str = "FINITE_MODEL_PROPERTY_PROVED"
+STATUS_NORMATIVE_OFFER_UNANCHORED: str = "NORMATIVE_OFFER_UNANCHORED"
 STATUS_KERNEL_VERIFIED: str = "KERNEL_VERIFIED"
 STATUS_UNMAPPED_YET: str = "UNDECIDED_UNMAPPED_YET"
 STATUS_REJECTED_FW2: str = "REJECTED_FW2"
@@ -880,7 +883,7 @@ def python_cgg_verdict(expr: SemExpr) -> dict[str, Any]:
         ok, status, expected = False, STATUS_REJECTED_READING_U, STATUS_REJECTED_READING_U
         codes = ["E-CGG-FW2-TAINT"]
     else:
-        ok, status, expected = True, STATUS_KERNEL_ADMISSIBLE, STATUS_KERNEL_VERIFIED
+        ok, status, expected = True, STATUS_KERNEL_ADMISSIBLE, STATUS_SHAPE_AND_TAINT_CHECKED
     return {
         "ok": ok,
         "status": status,
@@ -1077,7 +1080,7 @@ def python_verb_schema_verdict(spec: Mapping[str, Any]) -> dict[str, Any]:
         ok, status, expected = False, STATUS_REJECTED_READING_U, STATUS_REJECTED_READING_U
         codes = ["E-CGG-FW2-TAINT"]
     else:
-        ok, status, expected, codes = True, STATUS_KERNEL_ADMISSIBLE, STATUS_KERNEL_VERIFIED, []
+        ok, status, expected, codes = True, STATUS_KERNEL_ADMISSIBLE, STATUS_SHAPE_AND_TAINT_CHECKED, []
     return {
         "ok": ok,
         "status": status,
@@ -1851,7 +1854,7 @@ def oracle_verify_verb_transition_op14(spec: Mapping[str, Any]) -> dict[str, Any
             return _op14_syntax_error(f"`trajectory.captured_basin[{i}]` `{cn}` is not in `trajectory.nodes`")
 
     # Gate 2: Firewall 2 (`REJECTED_FW2`)
-    if stratum in ("S3", "U") and lean_anchors:
+    if stratum != "S1" and lean_anchors:
         msg = f"E-FW2-SMUGGLE: Stratum {stratum} Op 14 bundle cannot declare lean_anchors"
         return {
             "ok": False,
@@ -1911,12 +1914,22 @@ def oracle_verify_verb_transition_op14(spec: Mapping[str, Any]) -> dict[str, Any
             "overall_certification": OVERALL_CERTIFICATION,
         }
 
-    # Gate 5: Isolated reading `[U]` (`REJECTED_READING_U`)
+    # Gate 5: Isolated reading `[U]` (`REJECTED_READING_U`) and unanchored `[S3]` (`NORMATIVE_OFFER_UNANCHORED`)
     if stratum == "U":
         return {
             "ok": False,
             "schema_version": "cgg-wall3-v1",
             "status": STATUS_REJECTED_READING_U,
+            "kernel_verified": False,
+            "stratum": stratum,
+            "error_codes": ["E-CGG-FW2-TAINT"],
+            "overall_certification": OVERALL_CERTIFICATION,
+        }
+    if stratum == "S3":
+        return {
+            "ok": False,
+            "schema_version": "cgg-wall3-v1",
+            "status": STATUS_NORMATIVE_OFFER_UNANCHORED,
             "kernel_verified": False,
             "stratum": stratum,
             "error_codes": ["E-CGG-FW2-TAINT"],
@@ -1948,7 +1961,7 @@ def oracle_verify_verb_transition_op14(spec: Mapping[str, Any]) -> dict[str, Any
             theorems.append({
                 "name": "thm_unfolding_step",
                 "branch": "admissible" if preconditions_hold else "precondition_blocked",
-                "becoming_anchor": "Becoming.Kernel.Modal",
+                "becoming_anchor": "Becoming.Kernel.Modal" if stratum == "S1" else None,
             })
 
         elif target == "thm_uncoupled_invariance":
@@ -2031,7 +2044,7 @@ def oracle_verify_verb_transition_op14(spec: Mapping[str, Any]) -> dict[str, Any
             theorems.append({
                 "name": "thm_uncoupled_invariance",
                 "branch": "uncoupled_invariant",
-                "becoming_anchor": "OperationalSpace",
+                "becoming_anchor": "OperationalSpace" if stratum == "S1" else None,
             })
 
         elif target == "thm_conditional_non_disturbance":
@@ -2056,7 +2069,7 @@ def oracle_verify_verb_transition_op14(spec: Mapping[str, Any]) -> dict[str, Any
             theorems.append({
                 "name": "thm_conditional_non_disturbance",
                 "branch": disturbance_branch,
-                "becoming_anchor": "OperationalSpace",
+                "becoming_anchor": "OperationalSpace" if stratum == "S1" else None,
             })
 
         elif target == "thm_open_future_or_capture":
@@ -2135,10 +2148,10 @@ def oracle_verify_verb_transition_op14(spec: Mapping[str, Any]) -> dict[str, Any
 
             if open_future_holds and not explicit_basin:
                 open_future_branch = "open_future"
-                anchor = "ConstructiveSynthesis"
+                anchor = "ConstructiveSynthesis" if stratum == "S1" else None
             else:
                 open_future_branch = "post_fixed_capture"
-                anchor = "Becoming.Kernel.Modal"
+                anchor = "Becoming.Kernel.Modal" if stratum == "S1" else None
             theorems.append({
                 "name": "thm_open_future_or_capture",
                 "branch": open_future_branch,
@@ -2148,7 +2161,7 @@ def oracle_verify_verb_transition_op14(spec: Mapping[str, Any]) -> dict[str, Any
     return {
         "ok": True,
         "schema_version": "cgg-wall3-v1",
-        "status": STATUS_KERNEL_VERIFIED,
+        "status": STATUS_FINITE_MODEL_PROPERTY_PROVED,
         "kernel_verified": False,
         "kernel_admissible": True,
         "stratum": stratum,
@@ -2257,7 +2270,7 @@ def differential_check_verb_transition_wasm(
         checks["refutation_witness_branch"] = (
             isinstance(ref_wit, Mapping) and ref_wit.get("branch") == "backaction_refuted"
         )
-    if py["status"] == STATUS_KERNEL_VERIFIED:
+    if py["status"] == STATUS_FINITE_MODEL_PROPERTY_PROVED:
         checks["kernel_verified"] = wasm.get("kernel_verified") is True
         checks["open_future_branch"] = wasm.get("open_future_branch") == py.get("open_future_branch")
         checks["disturbance_branch"] = wasm.get("disturbance_branch") == py.get("disturbance_branch")
@@ -2298,6 +2311,9 @@ __all__ = [
     "MAX_CGG_COUPLINGS",
     "MAX_CGG_TRAJECTORY_EDGES",
     "OP14_THEOREM_TARGETS",
+    "STATUS_SHAPE_AND_TAINT_CHECKED",
+    "STATUS_FINITE_MODEL_PROPERTY_PROVED",
+    "STATUS_NORMATIVE_OFFER_UNANCHORED",
     "STATUS_KERNEL_VERIFIED",
     "STATUS_UNMAPPED_YET",
     "STATUS_REJECTED_FW2",

@@ -197,6 +197,11 @@ _FORMAL_ELAB_HEADS: frozenset[str] = frozenset({
     "offer",
 })
 _NON_ELAB_DIALECT_RE = re.compile(r"(?:^|\s)(?:归图|函|系|monitor|law|sys)\b")
+_FORMAL_ELAB_HEAD_RE = re.compile(
+    r"^(?:\[[^\]]+\]\s*)*(?:"
+    + "|".join(re.escape(h) for h in sorted(_FORMAL_ELAB_HEADS, key=len, reverse=True))
+    + r")(?:\s*(?:[:;；{([]|:=)|(?:\s+|$))"
+)
 _VERIFIED_STATUSES: frozenset[str] = frozenset({
     "KERNEL_VERIFIED",
     "SHAPE_AND_TAINT_CHECKED",
@@ -614,7 +619,7 @@ def _route_formal_wen_to_elab(source: str) -> dict[str, Any] | None:
     if _NON_ELAB_DIALECT_RE.search(cleaned):
         return None
     has_elab_head = any(
-        re.match(r"^(?:\[[^\]]+\]\s*)*(?:" + re.escape(h) + r")(?:\s*(?:[:;；{([]|:=)|(?:\s+))", line.strip())
+        _FORMAL_ELAB_HEAD_RE.match(line.strip())
         for line in cleaned.splitlines()
         if line.strip()
     )
