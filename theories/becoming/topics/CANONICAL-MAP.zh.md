@@ -2,6 +2,8 @@
 
 [首页](../../../README.zh.md) · [English](CANONICAL-MAP.md) · [形式数学核](../KERNEL.zh.md) · [道理简核](../daoli/WISDOM-KERNEL.zh.md) · [一页](../ONE-PAGE.zh.md) · [道理地图](../daoli/THE-MAP-OF-WISDOM.zh.md) · [道理罗塞塔](../daoli/DAOLI-ROSETTA.zh.md) · [破缺图谱](../daoli/BREAKAGE-ATLAS.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [动态图集（英文）](../results/atlas/ATLAS.md) · [结果总表](../../../RESULTS.md)
 
+*本版落后于英文版：它依 2026 年 12 月 6 日的[英文版](CANONICAL-MAP.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
+
 *核验总账，同步至核心验凭 `20261205T111018.802869Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准；地图从 [§1](#quick-tour) 读起，总账在 [§6](#live-repository-ledger)。英文版约 30–39 分钟读完。*
 
 ---

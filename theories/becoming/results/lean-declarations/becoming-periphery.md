@@ -11,14 +11,14 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 
 ## Becoming active periphery
 
-This group's 501 modules are listed on 6 parts of about equal size, the largest 758,353 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 501 modules are listed on 6 parts of about equal size, the largest 758,508 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
 | [Part 1 of 6](../lean-declarations/becoming-periphery-part-1.md) | 52, from AestheticCognitionMirror.lean to CausalLoopAndNonlinearCollapse.lean | 1,637 |
 | [Part 2 of 6](../lean-declarations/becoming-periphery-part-2.md) | 90, from CompositionalScaffolding.lean to CarneiroSoundness.lean | 1,846 |
-| [Part 3 of 6](../lean-declarations/becoming-periphery-part-3.md) | 56, from ClassicalConsistency.lean to ReserveCoupledReadingBridgesTheory.lean | 1,677 |
-| [Part 4 of 6](../lean-declarations/becoming-periphery-part-4.md) | 123, from ReserveCoupledReadingBridgesWitnesses.lean to Base.lean | 1,719 |
+| [Part 3 of 6](../lean-declarations/becoming-periphery-part-3.md) | 57, from ClassicalConsistency.lean to ReserveCoupledReadingBridgesWitnesses.lean | 1,696 |
+| [Part 4 of 6](../lean-declarations/becoming-periphery-part-4.md) | 122, from ReserveCoupledReadingTheory.lean to Base.lean | 1,700 |
 | [Part 5 of 6](../lean-declarations/becoming-periphery-part-5.md) | 92, from Classicality.lean to QuantumOperatorBase.lean | 2,073 |
 | [Part 6 of 6](../lean-declarations/becoming-periphery-part-6.md) | 88, from SharpCompatibility.lean to SlowingDown.lean | 1,816 |
 
@@ -222,7 +222,7 @@ This group's 501 modules are listed on 6 parts of about equal size, the largest 
 | <a id="module-8bb741027f62"></a>[ReserveCoupledReading.lean](../lean-declarations/becoming-periphery-part-3.md#module-8bb741027f62) | part 3 | 0 |
 | <a id="module-42a1400f52d2"></a>[ReserveCoupledReadingBridges.lean](../lean-declarations/becoming-periphery-part-3.md#module-42a1400f52d2) | part 3 | 0 |
 | <a id="module-c7f64c0d866a"></a>[ReserveCoupledReadingBridgesTheory.lean](../lean-declarations/becoming-periphery-part-3.md#module-c7f64c0d866a) | part 3 | 9 |
-| <a id="module-eddc1d7ed268"></a>[ReserveCoupledReadingBridgesWitnesses.lean](../lean-declarations/becoming-periphery-part-4.md#module-eddc1d7ed268) | part 4 | 19 |
+| <a id="module-eddc1d7ed268"></a>[ReserveCoupledReadingBridgesWitnesses.lean](../lean-declarations/becoming-periphery-part-3.md#module-eddc1d7ed268) | part 3 | 19 |
 | <a id="module-f4434a9885ae"></a>[ReserveCoupledReadingTheory.lean](../lean-declarations/becoming-periphery-part-4.md#module-f4434a9885ae) | part 4 | 32 |
 | <a id="module-bfcafbbd71d4"></a>[ReserveCoupledReadingWitnesses.lean](../lean-declarations/becoming-periphery-part-4.md#module-bfcafbbd71d4) | part 4 | 12 |
 | <a id="module-bc80a443bcd9"></a>[HarmonyAesthetics.lean](../lean-declarations/becoming-periphery-part-4.md#module-bc80a443bcd9) | part 4 | 0 |
