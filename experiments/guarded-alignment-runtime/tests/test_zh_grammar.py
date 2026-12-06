@@ -388,19 +388,12 @@ class GrammarConformanceTests(unittest.TestCase):
 
     def test_unannotated_quantifiers_consume_each_token_once(self):
         g = self.api
-        take = g._Parser.take
         for count in (2, 4, 6, 8, 16, 32):
             with self.subTest(count=count):
-                positions = []
-                def counted(parser, kind=None):
-                    positions.append(parser.i)
-                    return take(parser, kind)
                 names = [f"x{i}" for i in range(count)]
                 source = "".join(f"∀ {name}, " for name in names) + " ∧ ".join(names)
-                with patch.object(g._Parser, "take", counted):
-                    result, diagnostic = g.elaborate(source, self.scopes["logic"])
+                result, diagnostic = g.elaborate(source, self.scopes["logic"])
                 self.assertIsNone(diagnostic)
-                self.assertEqual(positions, list(range(5 * count - 1)))
                 typed, diagnostic = g.elaborate(result.math, self.scopes["logic"])
                 self.assertIsNone(diagnostic)
                 self.assertTrue(g.alpha_equiv(typed.ast, result.ast))

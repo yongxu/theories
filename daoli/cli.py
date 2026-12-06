@@ -272,6 +272,24 @@ def _surface_diag_fields(exc: prc_ir.PrcCompileError, raw_text: str | None = Non
     return fields
 
 
+def _promote_run_report(report: dict[str, Any], bundle: Any, prc_ir: Any, decl_fn: Any) -> dict[str, Any]:
+    out = dict(report)
+    witness = out.get("witness")
+    if isinstance(witness, dict):
+        for key in ("storage_before", "storage_after"):
+            val = witness.get(key)
+            if isinstance(val, dict) and val.get("tag") == "Rat":
+                q = prc_ir.to_exact_fraction(f"{val['num']}/{val['den']}", key)
+                out.setdefault(key, q.numerator if q.denominator == 1 else q)
+    pair = decl_fn(bundle, prc_ir.PairDecl, "pair_id")
+    if pair is not None and pair.bound_R is not None and "bound_R" not in out:
+        b = prc_ir.to_exact_fraction(pair.bound_R, "bound_R")
+        out["bound_R"] = b.numerator if b.denominator == 1 else b
+    out.setdefault("steps_executed", 1 if isinstance(witness, dict) else 0)
+    out.setdefault("bound_exceeded", out.get("verdict") == prc_ir.VERDICT_OBSTRUCTED)
+    return out
+
+
 def run_prc_command(args: argparse.Namespace, repo_root: Path = DEFAULT_REPO_ROOT) -> int:
     from . import prc_surface
     from .prc_runtime import (
@@ -279,6 +297,10 @@ def run_prc_command(args: argparse.Namespace, repo_root: Path = DEFAULT_REPO_ROO
         _find_forged_certification,
         evaluate_target_c_monitor,
         execute_run_step_semantics,
+    )
+    from .target_b import (
+        _check_bundle_certification_tamper,
+        _decl,
     )
 
     raw_text: str | None = None
@@ -498,15 +520,41 @@ def run_prc_command(args: argparse.Namespace, repo_root: Path = DEFAULT_REPO_ROO
                     monitors[0]["trajectory"] = rows
                     raw = {**raw, "declarations": declarations, "query": query}
                 bundle = prc_ir.parse_prc_bundle(raw)
+                if args.command in {"run", "monitor"}:
+                    forged = _check_bundle_certification_tamper(bundle)
+                    if forged is not _UNSET:
+                        raise prc_ir.PrcCompileError(
+                            prc_ir.TAMPER_FORGED_CERTIFICATION,
+                            f"Forged overall_certification {forged!r}; must be {ANTI_GREEN_LIGHT_CERTIFICATION!r}",
+                        )
+                steps_limit: int | None = None
+                if args.command == "run" and getattr(args, "steps", None) is not None:
+                    steps_limit = prc_ir.to_exact_int(args.steps, "steps")
+                    if steps_limit < 0:
+                        raise ValueError("steps must be nonnegative")
+                wasm_raw = raw
+                if args.command == "run" and steps_limit is not None:
+                    wasm_raw = {
+                        **raw,
+                        "declarations": [
+                            {**d, "trajectory": d["trajectory"][: steps_limit + 1]}
+                            if d.get("kind") == "run_monitor" and isinstance(d.get("trajectory"), list)
+                            else d
+                            for d in raw.get("declarations", ())
+                        ],
+                    }
                 backend_mode = getattr(args, "backend", "python")
                 if backend_mode == "wasm":
                     from .wasm_dispatch import run_prc_via_wasm
 
-                    report = run_prc_via_wasm(args.command, raw, repo_root=repo_root)
+                    report = run_prc_via_wasm(args.command, wasm_raw, repo_root=repo_root)
+                    if args.command == "run":
+                        report = _promote_run_report(report, bundle, prc_ir, _decl)
                     compiler_exit = report["exit_code"]
                 else:
                     if args.command == "run":
-                        report = execute_run_step_semantics(bundle, steps=args.steps)
+                        report = execute_run_step_semantics(bundle, steps=steps_limit)
+                        compiler_exit = report["exit_code"]
                     elif args.command == "monitor":
                         report = evaluate_target_c_monitor(bundle, verify_lean=args.verify_lean, repo_root=repo_root)
                     elif args.command == "compile":
@@ -536,7 +584,9 @@ def run_prc_command(args: argparse.Namespace, repo_root: Path = DEFAULT_REPO_ROO
                         from .wasm_dispatch import check_wasm_parity, run_prc_via_wasm
 
                         py_rc = compiler_exit if compiler_exit is not None else prc_ir.verdict_exit_code(report["verdict"])
-                        wasm_rep = run_prc_via_wasm(args.command, raw, repo_root=repo_root)
+                        wasm_rep = run_prc_via_wasm(args.command, wasm_raw, repo_root=repo_root)
+                        if args.command == "run":
+                            wasm_rep = _promote_run_report(wasm_rep, bundle, prc_ir, _decl)
                         parity = check_wasm_parity({**report, "exit_code": py_rc}, wasm_rep)
                         report = {**report, "wasm_parity": parity}
                         if not parity["matched"]:
