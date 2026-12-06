@@ -7233,7 +7233,7 @@
     },
     {
       "path": "daoli-wasm/proofs/KernelSoundness.lean",
-      "sha256": "b1bc2db10c71699bbbec0d367dad4731b83e34d87acfee103001e85e8e733ef3",
+      "sha256": "b35aa0fa866747da752bbad6099c688a07d5831ed81123671e9e35d3454a6fef",
       "role": "working-source",
       "group": "other",
       "package_readme": null,
@@ -561312,1914 +561312,6 @@
       },
       "print_axioms_commands": 0
     },
-    "b1bc2db10c71699bbbec0d367dad4731b83e34d87acfee103001e85e8e733ef3": {
-      "byte_size": 192655,
-      "line_count": 4305,
-      "imports": [
-        "Init"
-      ],
-      "declarations": [
-        {
-          "kind": "inductive",
-          "name": "Stratum",
-          "qualified_name_hint": "KernelSoundness.Stratum",
-          "line": 27
-        },
-        {
-          "kind": "def",
-          "name": "Stratum.rank",
-          "qualified_name_hint": "KernelSoundness.Stratum.rank",
-          "line": 34
-        },
-        {
-          "kind": "structure",
-          "name": "TaintEffect",
-          "qualified_name_hint": "KernelSoundness.TaintEffect",
-          "line": 40
-        },
-        {
-          "kind": "def",
-          "name": "cleanS1",
-          "qualified_name_hint": "KernelSoundness.cleanS1",
-          "line": 46
-        },
-        {
-          "kind": "def",
-          "name": "readingU",
-          "qualified_name_hint": "KernelSoundness.readingU",
-          "line": 47
-        },
-        {
-          "kind": "def",
-          "name": "stratumNonU",
-          "qualified_name_hint": "KernelSoundness.stratumNonU",
-          "line": 49
-        },
-        {
-          "kind": "theorem",
-          "name": "mem_append_split",
-          "qualified_name_hint": "KernelSoundness.mem_append_split",
-          "line": 55
-        },
-        {
-          "kind": "def",
-          "name": "leTaint",
-          "qualified_name_hint": "KernelSoundness.leTaint",
-          "line": 68
-        },
-        {
-          "kind": "theorem",
-          "name": "leTaint_refl",
-          "qualified_name_hint": "KernelSoundness.leTaint_refl",
-          "line": 82
-        },
-        {
-          "kind": "theorem",
-          "name": "leTaint_trans",
-          "qualified_name_hint": "KernelSoundness.leTaint_trans",
-          "line": 89
-        },
-        {
-          "kind": "theorem",
-          "name": "leTaint_u_iff",
-          "qualified_name_hint": "KernelSoundness.leTaint_u_iff",
-          "line": 106
-        },
-        {
-          "kind": "theorem",
-          "name": "leTaint_nonU_right",
-          "qualified_name_hint": "KernelSoundness.leTaint_nonU_right",
-          "line": 118
-        },
-        {
-          "kind": "theorem",
-          "name": "leTaint_cleanS1",
-          "qualified_name_hint": "KernelSoundness.leTaint_cleanS1",
-          "line": 121
-        },
-        {
-          "kind": "theorem",
-          "name": "leTaint_below_cleanS1",
-          "qualified_name_hint": "KernelSoundness.leTaint_below_cleanS1",
-          "line": 130
-        },
-        {
-          "kind": "theorem",
-          "name": "s1_le_s2_le_s3",
-          "qualified_name_hint": "KernelSoundness.s1_le_s2_le_s3",
-          "line": 151
-        },
-        {
-          "kind": "theorem",
-          "name": "s3_not_le_s1",
-          "qualified_name_hint": "KernelSoundness.s3_not_le_s1",
-          "line": 155
-        },
-        {
-          "kind": "theorem",
-          "name": "u_not_le_s1",
-          "qualified_name_hint": "KernelSoundness.u_not_le_s1",
-          "line": 161
-        },
-        {
-          "kind": "def",
-          "name": "promoteS1",
-          "qualified_name_hint": "KernelSoundness.promoteS1",
-          "line": 166
-        },
-        {
-          "kind": "theorem",
-          "name": "promoteS1_S2",
-          "qualified_name_hint": "KernelSoundness.promoteS1_S2",
-          "line": 173
-        },
-        {
-          "kind": "theorem",
-          "name": "promoteS1_S3",
-          "qualified_name_hint": "KernelSoundness.promoteS1_S3",
-          "line": 175
-        },
-        {
-          "kind": "theorem",
-          "name": "promoteS1_S1_nonU",
-          "qualified_name_hint": "KernelSoundness.promoteS1_S1_nonU",
-          "line": 177
-        },
-        {
-          "kind": "theorem",
-          "name": "promoteS1_S1_ge_s1",
-          "qualified_name_hint": "KernelSoundness.promoteS1_S1_ge_s1",
-          "line": 180
-        },
-        {
-          "kind": "theorem",
-          "name": "promoteS1_S1_le_s2",
-          "qualified_name_hint": "KernelSoundness.promoteS1_S1_le_s2",
-          "line": 184
-        },
-        {
-          "kind": "theorem",
-          "name": "promoteS1_S1_le_s3",
-          "qualified_name_hint": "KernelSoundness.promoteS1_S1_le_s3",
-          "line": 188
-        },
-        {
-          "kind": "def",
-          "name": "maxStratum",
-          "qualified_name_hint": "KernelSoundness.maxStratum",
-          "line": 192
-        },
-        {
-          "kind": "def",
-          "name": "join",
-          "qualified_name_hint": "KernelSoundness.join",
-          "line": 199
-        },
-        {
-          "kind": "theorem",
-          "name": "join_nonU",
-          "qualified_name_hint": "KernelSoundness.join_nonU",
-          "line": 214
-        },
-        {
-          "kind": "theorem",
-          "name": "join_nonU_exists",
-          "qualified_name_hint": "KernelSoundness.join_nonU_exists",
-          "line": 228
-        },
-        {
-          "kind": "theorem",
-          "name": "leTaint_nonU",
-          "qualified_name_hint": "KernelSoundness.leTaint_nonU",
-          "line": 241
-        },
-        {
-          "kind": "theorem",
-          "name": "join_le_left",
-          "qualified_name_hint": "KernelSoundness.join_le_left",
-          "line": 253
-        },
-        {
-          "kind": "theorem",
-          "name": "join_le_right",
-          "qualified_name_hint": "KernelSoundness.join_le_right",
-          "line": 278
-        },
-        {
-          "kind": "theorem",
-          "name": "promoteS1_S1_mono",
-          "qualified_name_hint": "KernelSoundness.promoteS1_S1_mono",
-          "line": 303
-        },
-        {
-          "kind": "theorem",
-          "name": "join_mono",
-          "qualified_name_hint": "KernelSoundness.join_mono",
-          "line": 318
-        },
-        {
-          "kind": "def",
-          "name": "joinAll",
-          "qualified_name_hint": "KernelSoundness.joinAll",
-          "line": 362
-        },
-        {
-          "kind": "theorem",
-          "name": "joinAll_nonU_exists",
-          "qualified_name_hint": "KernelSoundness.joinAll_nonU_exists",
-          "line": 368
-        },
-        {
-          "kind": "theorem",
-          "name": "joinAll_mem_le",
-          "qualified_name_hint": "KernelSoundness.joinAll_mem_le",
-          "line": 383
-        },
-        {
-          "kind": "theorem",
-          "name": "joinAll_nonU",
-          "qualified_name_hint": "KernelSoundness.joinAll_nonU",
-          "line": 400
-        },
-        {
-          "kind": "theorem",
-          "name": "joinAll_head_nonU",
-          "qualified_name_hint": "KernelSoundness.joinAll_head_nonU",
-          "line": 405
-        },
-        {
-          "kind": "inductive",
-          "name": "AllLe",
-          "qualified_name_hint": "KernelSoundness.AllLe",
-          "line": 416
-        },
-        {
-          "kind": "theorem",
-          "name": "joinAll_mono",
-          "qualified_name_hint": "KernelSoundness.joinAll_mono",
-          "line": 421
-        },
-        {
-          "kind": "inductive",
-          "name": "Level",
-          "qualified_name_hint": "KernelSoundness.Level",
-          "line": 449
-        },
-        {
-          "kind": "inductive",
-          "name": "RoleSlot",
-          "qualified_name_hint": "KernelSoundness.RoleSlot",
-          "line": 457
-        },
-        {
-          "kind": "inductive",
-          "name": "Term",
-          "qualified_name_hint": "KernelSoundness.Term",
-          "line": 461
-        },
-        {
-          "kind": "def",
-          "name": "listGetD",
-          "qualified_name_hint": "KernelSoundness.listGetD",
-          "line": 471
-        },
-        {
-          "kind": "def",
-          "name": "instLevel",
-          "qualified_name_hint": "KernelSoundness.instLevel",
-          "line": 476
-        },
-        {
-          "kind": "def",
-          "name": "instEff",
-          "qualified_name_hint": "KernelSoundness.instEff",
-          "line": 483
-        },
-        {
-          "kind": "def",
-          "name": "instTerm",
-          "qualified_name_hint": "KernelSoundness.instTerm",
-          "line": 496
-        },
-        {
-          "kind": "def",
-          "name": "liftRen",
-          "qualified_name_hint": "KernelSoundness.liftRen",
-          "line": 508
-        },
-        {
-          "kind": "def",
-          "name": "rename",
-          "qualified_name_hint": "KernelSoundness.rename",
-          "line": 512
-        },
-        {
-          "kind": "def",
-          "name": "liftSubst",
-          "qualified_name_hint": "KernelSoundness.liftSubst",
-          "line": 521
-        },
-        {
-          "kind": "def",
-          "name": "subst",
-          "qualified_name_hint": "KernelSoundness.subst",
-          "line": 525
-        },
-        {
-          "kind": "def",
-          "name": "betaEnv",
-          "qualified_name_hint": "KernelSoundness.betaEnv",
-          "line": 534
-        },
-        {
-          "kind": "def",
-          "name": "betaSubst",
-          "qualified_name_hint": "KernelSoundness.betaSubst",
-          "line": 538
-        },
-        {
-          "kind": "theorem",
-          "name": "liftRen_ext",
-          "qualified_name_hint": "KernelSoundness.liftRen_ext",
-          "line": 541
-        },
-        {
-          "kind": "theorem",
-          "name": "rename_ext",
-          "qualified_name_hint": "KernelSoundness.rename_ext",
-          "line": 546
-        },
-        {
-          "kind": "theorem",
-          "name": "rename_id",
-          "qualified_name_hint": "KernelSoundness.rename_id",
-          "line": 560
-        },
-        {
-          "kind": "theorem",
-          "name": "rename_comp",
-          "qualified_name_hint": "KernelSoundness.rename_comp",
-          "line": 577
-        },
-        {
-          "kind": "theorem",
-          "name": "liftSubst_ext",
-          "qualified_name_hint": "KernelSoundness.liftSubst_ext",
-          "line": 599
-        },
-        {
-          "kind": "theorem",
-          "name": "subst_ext",
-          "qualified_name_hint": "KernelSoundness.subst_ext",
-          "line": 604
-        },
-        {
-          "kind": "theorem",
-          "name": "subst_var_ren",
-          "qualified_name_hint": "KernelSoundness.subst_var_ren",
-          "line": 618
-        },
-        {
-          "kind": "theorem",
-          "name": "subst_var",
-          "qualified_name_hint": "KernelSoundness.subst_var",
-          "line": 640
-        },
-        {
-          "kind": "theorem",
-          "name": "rename_subst",
-          "qualified_name_hint": "KernelSoundness.rename_subst",
-          "line": 643
-        },
-        {
-          "kind": "theorem",
-          "name": "subst_rename",
-          "qualified_name_hint": "KernelSoundness.subst_rename",
-          "line": 665
-        },
-        {
-          "kind": "theorem",
-          "name": "subst_comp",
-          "qualified_name_hint": "KernelSoundness.subst_comp",
-          "line": 693
-        },
-        {
-          "kind": "theorem",
-          "name": "subst_beta_comm",
-          "qualified_name_hint": "KernelSoundness.subst_beta_comm",
-          "line": 721
-        },
-        {
-          "kind": "theorem",
-          "name": "rename_beta_comm",
-          "qualified_name_hint": "KernelSoundness.rename_beta_comm",
-          "line": 734
-        },
-        {
-          "kind": "def",
-          "name": "isClosed",
-          "qualified_name_hint": "KernelSoundness.isClosed",
-          "line": 741
-        },
-        {
-          "kind": "theorem",
-          "name": "isClosed_instTerm",
-          "qualified_name_hint": "KernelSoundness.isClosed_instTerm",
-          "line": 750
-        },
-        {
-          "kind": "theorem",
-          "name": "bool_and_split",
-          "qualified_name_hint": "KernelSoundness.bool_and_split",
-          "line": 763
-        },
-        {
-          "kind": "theorem",
-          "name": "rename_closed_above",
-          "qualified_name_hint": "KernelSoundness.rename_closed_above",
-          "line": 766
-        },
-        {
-          "kind": "theorem",
-          "name": "subst_closed_above",
-          "qualified_name_hint": "KernelSoundness.subst_closed_above",
-          "line": 808
-        },
-        {
-          "kind": "theorem",
-          "name": "rename_closed",
-          "qualified_name_hint": "KernelSoundness.rename_closed",
-          "line": 859
-        },
-        {
-          "kind": "theorem",
-          "name": "subst_closed",
-          "qualified_name_hint": "KernelSoundness.subst_closed",
-          "line": 863
-        },
-        {
-          "kind": "def",
-          "name": "cBoolId",
-          "qualified_name_hint": "KernelSoundness.cBoolId",
-          "line": 871
-        },
-        {
-          "kind": "def",
-          "name": "cTrueId",
-          "qualified_name_hint": "KernelSoundness.cTrueId",
-          "line": 872
-        },
-        {
-          "kind": "def",
-          "name": "cFalseId",
-          "qualified_name_hint": "KernelSoundness.cFalseId",
-          "line": 873
-        },
-        {
-          "kind": "def",
-          "name": "cBoolRecId",
-          "qualified_name_hint": "KernelSoundness.cBoolRecId",
-          "line": 874
-        },
-        {
-          "kind": "def",
-          "name": "cNatId",
-          "qualified_name_hint": "KernelSoundness.cNatId",
-          "line": 875
-        },
-        {
-          "kind": "def",
-          "name": "cZeroId",
-          "qualified_name_hint": "KernelSoundness.cZeroId",
-          "line": 876
-        },
-        {
-          "kind": "def",
-          "name": "cSuccId",
-          "qualified_name_hint": "KernelSoundness.cSuccId",
-          "line": 877
-        },
-        {
-          "kind": "def",
-          "name": "cNatRecId",
-          "qualified_name_hint": "KernelSoundness.cNatRecId",
-          "line": 878
-        },
-        {
-          "kind": "inductive",
-          "name": "Step",
-          "qualified_name_hint": "KernelSoundness.Step",
-          "line": 880
-        },
-        {
-          "kind": "inductive",
-          "name": "ParStep",
-          "qualified_name_hint": "KernelSoundness.ParStep",
-          "line": 915
-        },
-        {
-          "kind": "theorem",
-          "name": "par_refl",
-          "qualified_name_hint": "KernelSoundness.par_refl",
-          "line": 959
-        },
-        {
-          "kind": "theorem",
-          "name": "step_to_par",
-          "qualified_name_hint": "KernelSoundness.step_to_par",
-          "line": 969
-        },
-        {
-          "kind": "theorem",
-          "name": "par_rename",
-          "qualified_name_hint": "KernelSoundness.par_rename",
-          "line": 988
-        },
-        {
-          "kind": "theorem",
-          "name": "par_liftSubst",
-          "qualified_name_hint": "KernelSoundness.par_liftSubst",
-          "line": 1015
-        },
-        {
-          "kind": "theorem",
-          "name": "par_subst",
-          "qualified_name_hint": "KernelSoundness.par_subst",
-          "line": 1020
-        },
-        {
-          "kind": "theorem",
-          "name": "par_betaSubst",
-          "qualified_name_hint": "KernelSoundness.par_betaSubst",
-          "line": 1048
-        },
-        {
-          "kind": "theorem",
-          "name": "par_const_inv",
-          "qualified_name_hint": "KernelSoundness.par_const_inv",
-          "line": 1053
-        },
-        {
-          "kind": "theorem",
-          "name": "par_sort_inv",
-          "qualified_name_hint": "KernelSoundness.par_sort_inv",
-          "line": 1057
-        },
-        {
-          "kind": "theorem",
-          "name": "par_pi_inv",
-          "qualified_name_hint": "KernelSoundness.par_pi_inv",
-          "line": 1060
-        },
-        {
-          "kind": "theorem",
-          "name": "par_lam_inv",
-          "qualified_name_hint": "KernelSoundness.par_lam_inv",
-          "line": 1066
-        },
-        {
-          "kind": "theorem",
-          "name": "par_app_const_inv",
-          "qualified_name_hint": "KernelSoundness.par_app_const_inv",
-          "line": 1072
-        },
-        {
-          "kind": "theorem",
-          "name": "par_app2_const_inv",
-          "qualified_name_hint": "KernelSoundness.par_app2_const_inv",
-          "line": 1080
-        },
-        {
-          "kind": "theorem",
-          "name": "par_app3_const_inv",
-          "qualified_name_hint": "KernelSoundness.par_app3_const_inv",
-          "line": 1088
-        },
-        {
-          "kind": "theorem",
-          "name": "par_diamond",
-          "qualified_name_hint": "KernelSoundness.par_diamond",
-          "line": 1097
-        },
-        {
-          "kind": "inductive",
-          "name": "MultiPar",
-          "qualified_name_hint": "KernelSoundness.MultiPar",
-          "line": 1257
-        },
-        {
-          "kind": "theorem",
-          "name": "multipar_trans",
-          "qualified_name_hint": "KernelSoundness.multipar_trans",
-          "line": 1261
-        },
-        {
-          "kind": "theorem",
-          "name": "par_strip",
-          "qualified_name_hint": "KernelSoundness.par_strip",
-          "line": 1267
-        },
-        {
-          "kind": "theorem",
-          "name": "multipar_confluence",
-          "qualified_name_hint": "KernelSoundness.multipar_confluence",
-          "line": 1276
-        },
-        {
-          "kind": "inductive",
-          "name": "DefEq",
-          "qualified_name_hint": "KernelSoundness.DefEq",
-          "line": 1285
-        },
-        {
-          "kind": "theorem",
-          "name": "defEq_church_rosser",
-          "qualified_name_hint": "KernelSoundness.defEq_church_rosser",
-          "line": 1291
-        },
-        {
-          "kind": "theorem",
-          "name": "defEq_congr1",
-          "qualified_name_hint": "KernelSoundness.defEq_congr1",
-          "line": 1305
-        },
-        {
-          "kind": "theorem",
-          "name": "defEq_pi_congr",
-          "qualified_name_hint": "KernelSoundness.defEq_pi_congr",
-          "line": 1314
-        },
-        {
-          "kind": "theorem",
-          "name": "defEq_lam_congr",
-          "qualified_name_hint": "KernelSoundness.defEq_lam_congr",
-          "line": 1321
-        },
-        {
-          "kind": "theorem",
-          "name": "defEq_app_congr",
-          "qualified_name_hint": "KernelSoundness.defEq_app_congr",
-          "line": 1328
-        },
-        {
-          "kind": "theorem",
-          "name": "defEq_let_congr",
-          "qualified_name_hint": "KernelSoundness.defEq_let_congr",
-          "line": 1334
-        },
-        {
-          "kind": "theorem",
-          "name": "par_to_defEq",
-          "qualified_name_hint": "KernelSoundness.par_to_defEq",
-          "line": 1343
-        },
-        {
-          "kind": "theorem",
-          "name": "multipar_to_defEq",
-          "qualified_name_hint": "KernelSoundness.multipar_to_defEq",
-          "line": 1386
-        },
-        {
-          "kind": "theorem",
-          "name": "step_rename",
-          "qualified_name_hint": "KernelSoundness.step_rename",
-          "line": 1391
-        },
-        {
-          "kind": "theorem",
-          "name": "defEq_rename",
-          "qualified_name_hint": "KernelSoundness.defEq_rename",
-          "line": 1412
-        },
-        {
-          "kind": "theorem",
-          "name": "multipar_subst",
-          "qualified_name_hint": "KernelSoundness.multipar_subst",
-          "line": 1420
-        },
-        {
-          "kind": "theorem",
-          "name": "multipar_betaSubst_left",
-          "qualified_name_hint": "KernelSoundness.multipar_betaSubst_left",
-          "line": 1426
-        },
-        {
-          "kind": "theorem",
-          "name": "multipar_betaSubst_right",
-          "qualified_name_hint": "KernelSoundness.multipar_betaSubst_right",
-          "line": 1432
-        },
-        {
-          "kind": "theorem",
-          "name": "defEq_subst",
-          "qualified_name_hint": "KernelSoundness.defEq_subst",
-          "line": 1438
-        },
-        {
-          "kind": "theorem",
-          "name": "defEq_betaSubst",
-          "qualified_name_hint": "KernelSoundness.defEq_betaSubst",
-          "line": 1444
-        },
-        {
-          "kind": "theorem",
-          "name": "multipar_pi_inv_aux",
-          "qualified_name_hint": "KernelSoundness.multipar_pi_inv_aux",
-          "line": 1453
-        },
-        {
-          "kind": "theorem",
-          "name": "defEq_pi_inv",
-          "qualified_name_hint": "KernelSoundness.defEq_pi_inv",
-          "line": 1469
-        },
-        {
-          "kind": "theorem",
-          "name": "multipar_sort_inv_aux",
-          "qualified_name_hint": "KernelSoundness.multipar_sort_inv_aux",
-          "line": 1480
-        },
-        {
-          "kind": "theorem",
-          "name": "defEq_sort_inv",
-          "qualified_name_hint": "KernelSoundness.defEq_sort_inv",
-          "line": 1489
-        },
-        {
-          "kind": "structure",
-          "name": "ConstDecl",
-          "qualified_name_hint": "KernelSoundness.ConstDecl",
-          "line": 1500
-        },
-        {
-          "kind": "def",
-          "name": "boolRecTy",
-          "qualified_name_hint": "KernelSoundness.boolRecTy",
-          "line": 1507
-        },
-        {
-          "kind": "def",
-          "name": "natRecTy",
-          "qualified_name_hint": "KernelSoundness.natRecTy",
-          "line": 1515
-        },
-        {
-          "kind": "def",
-          "name": "preludeConst",
-          "qualified_name_hint": "KernelSoundness.preludeConst",
-          "line": 1528
-        },
-        {
-          "kind": "abbrev",
-          "name": "Env",
-          "qualified_name_hint": "KernelSoundness.Env",
-          "line": 1539
-        },
-        {
-          "kind": "def",
-          "name": "lookupUserEnv",
-          "qualified_name_hint": "KernelSoundness.lookupUserEnv",
-          "line": 1541
-        },
-        {
-          "kind": "def",
-          "name": "lookupConst",
-          "qualified_name_hint": "KernelSoundness.lookupConst",
-          "line": 1545
-        },
-        {
-          "kind": "structure",
-          "name": "LocalEntry",
-          "qualified_name_hint": "KernelSoundness.LocalEntry",
-          "line": 1550
-        },
-        {
-          "kind": "abbrev",
-          "name": "Ctx",
-          "qualified_name_hint": "KernelSoundness.Ctx",
-          "line": 1555
-        },
-        {
-          "kind": "def",
-          "name": "lookupTy",
-          "qualified_name_hint": "KernelSoundness.lookupTy",
-          "line": 1557
-        },
-        {
-          "kind": "inductive",
-          "name": "HasType",
-          "qualified_name_hint": "KernelSoundness.HasType",
-          "line": 1565
-        },
-        {
-          "kind": "def",
-          "name": "WFDecl",
-          "qualified_name_hint": "KernelSoundness.WFDecl",
-          "line": 1619
-        },
-        {
-          "kind": "def",
-          "name": "WFEnv",
-          "qualified_name_hint": "KernelSoundness.WFEnv",
-          "line": 1629
-        },
-        {
-          "kind": "def",
-          "name": "WFCtx",
-          "qualified_name_hint": "KernelSoundness.WFCtx",
-          "line": 1632
-        },
-        {
-          "kind": "theorem",
-          "name": "hasType_nonU",
-          "qualified_name_hint": "KernelSoundness.hasType_nonU",
-          "line": 1637
-        },
-        {
-          "kind": "def",
-          "name": "CtxRen",
-          "qualified_name_hint": "KernelSoundness.CtxRen",
-          "line": 1654
-        },
-        {
-          "kind": "theorem",
-          "name": "ctxRen_lift",
-          "qualified_name_hint": "KernelSoundness.ctxRen_lift",
-          "line": 1659
-        },
-        {
-          "kind": "theorem",
-          "name": "ctxRen_shift",
-          "qualified_name_hint": "KernelSoundness.ctxRen_shift",
-          "line": 1684
-        },
-        {
-          "kind": "theorem",
-          "name": "ctxRen_empty",
-          "qualified_name_hint": "KernelSoundness.ctxRen_empty",
-          "line": 1690
-        },
-        {
-          "kind": "theorem",
-          "name": "hasType_rename",
-          "qualified_name_hint": "KernelSoundness.hasType_rename",
-          "line": 1694
-        },
-        {
-          "kind": "theorem",
-          "name": "wfCtx_cons",
-          "qualified_name_hint": "KernelSoundness.wfCtx_cons",
-          "line": 1727
-        },
-        {
-          "kind": "def",
-          "name": "CtxMorph",
-          "qualified_name_hint": "KernelSoundness.CtxMorph",
-          "line": 1745
-        },
-        {
-          "kind": "theorem",
-          "name": "ctxMorph_lift",
-          "qualified_name_hint": "KernelSoundness.ctxMorph_lift",
-          "line": 1754
-        },
-        {
-          "kind": "theorem",
-          "name": "ctxMorph_head",
-          "qualified_name_hint": "KernelSoundness.ctxMorph_head",
-          "line": 1775
-        },
-        {
-          "kind": "theorem",
-          "name": "hasType_ctx_morph",
-          "qualified_name_hint": "KernelSoundness.hasType_ctx_morph",
-          "line": 1799
-        },
-        {
-          "kind": "def",
-          "name": "CtxSubst",
-          "qualified_name_hint": "KernelSoundness.CtxSubst",
-          "line": 1891
-        },
-        {
-          "kind": "theorem",
-          "name": "ctxSubst_lift_le",
-          "qualified_name_hint": "KernelSoundness.ctxSubst_lift_le",
-          "line": 1897
-        },
-        {
-          "kind": "theorem",
-          "name": "ctxSubst_lift",
-          "qualified_name_hint": "KernelSoundness.ctxSubst_lift",
-          "line": 1923
-        },
-        {
-          "kind": "theorem",
-          "name": "ctxSubst_beta",
-          "qualified_name_hint": "KernelSoundness.ctxSubst_beta",
-          "line": 1928
-        },
-        {
-          "kind": "theorem",
-          "name": "hasType_subst",
-          "qualified_name_hint": "KernelSoundness.hasType_subst",
-          "line": 1952
-        },
-        {
-          "kind": "theorem",
-          "name": "hasType_pi_inv_aux",
-          "qualified_name_hint": "KernelSoundness.hasType_pi_inv_aux",
-          "line": 2036
-        },
-        {
-          "kind": "theorem",
-          "name": "hasType_pi_inv",
-          "qualified_name_hint": "KernelSoundness.hasType_pi_inv",
-          "line": 2056
-        },
-        {
-          "kind": "theorem",
-          "name": "hasType_lam_inv_aux",
-          "qualified_name_hint": "KernelSoundness.hasType_lam_inv_aux",
-          "line": 2066
-        },
-        {
-          "kind": "theorem",
-          "name": "hasType_lam_inv",
-          "qualified_name_hint": "KernelSoundness.hasType_lam_inv",
-          "line": 2088
-        },
-        {
-          "kind": "theorem",
-          "name": "hasType_app_inv_aux",
-          "qualified_name_hint": "KernelSoundness.hasType_app_inv_aux",
-          "line": 2100
-        },
-        {
-          "kind": "theorem",
-          "name": "hasType_app_inv",
-          "qualified_name_hint": "KernelSoundness.hasType_app_inv",
-          "line": 2120
-        },
-        {
-          "kind": "theorem",
-          "name": "hasType_const_inv_aux",
-          "qualified_name_hint": "KernelSoundness.hasType_const_inv_aux",
-          "line": 2130
-        },
-        {
-          "kind": "theorem",
-          "name": "hasType_const_inv",
-          "qualified_name_hint": "KernelSoundness.hasType_const_inv",
-          "line": 2153
-        },
-        {
-          "kind": "theorem",
-          "name": "type_validity",
-          "qualified_name_hint": "KernelSoundness.type_validity",
-          "line": 2166
-        },
-        {
-          "kind": "theorem",
-          "name": "shift_down_beta",
-          "qualified_name_hint": "KernelSoundness.shift_down_beta",
-          "line": 2219
-        },
-        {
-          "kind": "theorem",
-          "name": "betaSubst_shift2",
-          "qualified_name_hint": "KernelSoundness.betaSubst_shift2",
-          "line": 2225
-        },
-        {
-          "kind": "theorem",
-          "name": "betaSubst_shift3",
-          "qualified_name_hint": "KernelSoundness.betaSubst_shift3",
-          "line": 2230
-        },
-        {
-          "kind": "def",
-          "name": "boolRecCod1",
-          "qualified_name_hint": "KernelSoundness.boolRecCod1",
-          "line": 2239
-        },
-        {
-          "kind": "def",
-          "name": "boolRecCod2",
-          "qualified_name_hint": "KernelSoundness.boolRecCod2",
-          "line": 2244
-        },
-        {
-          "kind": "def",
-          "name": "boolRecCod3",
-          "qualified_name_hint": "KernelSoundness.boolRecCod3",
-          "line": 2249
-        },
-        {
-          "kind": "def",
-          "name": "boolRecCod4",
-          "qualified_name_hint": "KernelSoundness.boolRecCod4",
-          "line": 2253
-        },
-        {
-          "kind": "theorem",
-          "name": "boolRecCod2_beta",
-          "qualified_name_hint": "KernelSoundness.boolRecCod2_beta",
-          "line": 2256
-        },
-        {
-          "kind": "theorem",
-          "name": "boolRecCod3_beta",
-          "qualified_name_hint": "KernelSoundness.boolRecCod3_beta",
-          "line": 2265
-        },
-        {
-          "kind": "theorem",
-          "name": "boolRecCod4_beta",
-          "qualified_name_hint": "KernelSoundness.boolRecCod4_beta",
-          "line": 2272
-        },
-        {
-          "kind": "def",
-          "name": "natRecSTy",
-          "qualified_name_hint": "KernelSoundness.natRecSTy",
-          "line": 2280
-        },
-        {
-          "kind": "def",
-          "name": "natRecCod1",
-          "qualified_name_hint": "KernelSoundness.natRecCod1",
-          "line": 2285
-        },
-        {
-          "kind": "def",
-          "name": "natRecCod2",
-          "qualified_name_hint": "KernelSoundness.natRecCod2",
-          "line": 2296
-        },
-        {
-          "kind": "def",
-          "name": "natRecCod3",
-          "qualified_name_hint": "KernelSoundness.natRecCod3",
-          "line": 2307
-        },
-        {
-          "kind": "def",
-          "name": "natRecCod4",
-          "qualified_name_hint": "KernelSoundness.natRecCod4",
-          "line": 2311
-        },
-        {
-          "kind": "theorem",
-          "name": "natRecCod2_beta",
-          "qualified_name_hint": "KernelSoundness.natRecCod2_beta",
-          "line": 2314
-        },
-        {
-          "kind": "theorem",
-          "name": "natRecCod3_beta",
-          "qualified_name_hint": "KernelSoundness.natRecCod3_beta",
-          "line": 2322
-        },
-        {
-          "kind": "theorem",
-          "name": "natRecCod4_beta",
-          "qualified_name_hint": "KernelSoundness.natRecCod4_beta",
-          "line": 2329
-        },
-        {
-          "kind": "theorem",
-          "name": "natRec_s_n_ty",
-          "qualified_name_hint": "KernelSoundness.natRec_s_n_ty",
-          "line": 2337
-        },
-        {
-          "kind": "theorem",
-          "name": "natRec_s_n_ih_ty",
-          "qualified_name_hint": "KernelSoundness.natRec_s_n_ih_ty",
-          "line": 2350
-        },
-        {
-          "kind": "theorem",
-          "name": "list_len_one",
-          "qualified_name_hint": "KernelSoundness.list_len_one",
-          "line": 2360
-        },
-        {
-          "kind": "theorem",
-          "name": "list_len_zero",
-          "qualified_name_hint": "KernelSoundness.list_len_zero",
-          "line": 2369
-        },
-        {
-          "kind": "theorem",
-          "name": "cleanS1_ne_U",
-          "qualified_name_hint": "KernelSoundness.cleanS1_ne_U",
-          "line": 2375
-        },
-        {
-          "kind": "theorem",
-          "name": "joinAll_cleanS1_3",
-          "qualified_name_hint": "KernelSoundness.joinAll_cleanS1_3",
-          "line": 2377
-        },
-        {
-          "kind": "theorem",
-          "name": "joinAll_cleanS1_4",
-          "qualified_name_hint": "KernelSoundness.joinAll_cleanS1_4",
-          "line": 2380
-        },
-        {
-          "kind": "theorem",
-          "name": "boolRec_step_true",
-          "qualified_name_hint": "KernelSoundness.boolRec_step_true",
-          "line": 2383
-        },
-        {
-          "kind": "theorem",
-          "name": "boolRec_step_false",
-          "qualified_name_hint": "KernelSoundness.boolRec_step_false",
-          "line": 2425
-        },
-        {
-          "kind": "theorem",
-          "name": "natRec_step_zero",
-          "qualified_name_hint": "KernelSoundness.natRec_step_zero",
-          "line": 2467
-        },
-        {
-          "kind": "theorem",
-          "name": "natRec_step_succ",
-          "qualified_name_hint": "KernelSoundness.natRec_step_succ",
-          "line": 2509
-        },
-        {
-          "kind": "theorem",
-          "name": "subject_reduction",
-          "qualified_name_hint": "KernelSoundness.subject_reduction",
-          "line": 2662
-        },
-        {
-          "kind": "def",
-          "name": "AllEffectsBounded",
-          "qualified_name_hint": "KernelSoundness.AllEffectsBounded",
-          "line": 2841
-        },
-        {
-          "kind": "inductive",
-          "name": "FreeVar",
-          "qualified_name_hint": "KernelSoundness.FreeVar",
-          "line": 2853
-        },
-        {
-          "kind": "theorem",
-          "name": "hasType_s1_bounded",
-          "qualified_name_hint": "KernelSoundness.hasType_s1_bounded",
-          "line": 2869
-        },
-        {
-          "kind": "theorem",
-          "name": "fw2_taint_noninterference",
-          "qualified_name_hint": "KernelSoundness.fw2_taint_noninterference",
-          "line": 2961
-        },
-        {
-          "kind": "abbrev",
-          "name": "Byte",
-          "qualified_name_hint": "KernelSoundness.Byte",
-          "line": 2981
-        },
-        {
-          "kind": "abbrev",
-          "name": "Bytes",
-          "qualified_name_hint": "KernelSoundness.Bytes",
-          "line": 2982
-        },
-        {
-          "kind": "def",
-          "name": "dcertMagic",
-          "qualified_name_hint": "KernelSoundness.dcertMagic",
-          "line": 2984
-        },
-        {
-          "kind": "def",
-          "name": "dcertVersion",
-          "qualified_name_hint": "KernelSoundness.dcertVersion",
-          "line": 2985
-        },
-        {
-          "kind": "def",
-          "name": "encodeU32",
-          "qualified_name_hint": "KernelSoundness.encodeU32",
-          "line": 2987
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_add_left_cancel",
-          "qualified_name_hint": "KernelSoundness.nat_add_left_cancel",
-          "line": 2994
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_sub_add_cancel",
-          "qualified_name_hint": "KernelSoundness.nat_sub_add_cancel",
-          "line": 3001
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_mul_assoc",
-          "qualified_name_hint": "KernelSoundness.nat_mul_assoc",
-          "line": 3012
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_add_sub_cancel",
-          "qualified_name_hint": "KernelSoundness.nat_add_sub_cancel",
-          "line": 3019
-        },
-        {
-          "kind": "theorem",
-          "name": "list_length_append",
-          "qualified_name_hint": "KernelSoundness.list_length_append",
-          "line": 3026
-        },
-        {
-          "kind": "theorem",
-          "name": "fin_ext",
-          "qualified_name_hint": "KernelSoundness.fin_ext",
-          "line": 3035
-        },
-        {
-          "kind": "theorem",
-          "name": "bv_ext",
-          "qualified_name_hint": "KernelSoundness.bv_ext",
-          "line": 3038
-        },
-        {
-          "kind": "theorem",
-          "name": "u32_ext",
-          "qualified_name_hint": "KernelSoundness.u32_ext",
-          "line": 3041
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_mod_eq_of_lt",
-          "qualified_name_hint": "KernelSoundness.nat_mod_eq_of_lt",
-          "line": 3044
-        },
-        {
-          "kind": "theorem",
-          "name": "u32_ofNat_toNat",
-          "qualified_name_hint": "KernelSoundness.u32_ofNat_toNat",
-          "line": 3052
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_div_go_add_mod_go",
-          "qualified_name_hint": "KernelSoundness.nat_div_go_add_mod_go",
-          "line": 3057
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_mod_add_div",
-          "qualified_name_hint": "KernelSoundness.nat_mod_add_div",
-          "line": 3072
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_div_lt_of_lt_mul",
-          "qualified_name_hint": "KernelSoundness.nat_div_lt_of_lt_mul",
-          "line": 3090
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_euclid_unique",
-          "qualified_name_hint": "KernelSoundness.nat_euclid_unique",
-          "line": 3099
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_div_div",
-          "qualified_name_hint": "KernelSoundness.nat_div_div",
-          "line": 3139
-        },
-        {
-          "kind": "def",
-          "name": "decodeU32",
-          "qualified_name_hint": "KernelSoundness.decodeU32",
-          "line": 3161
-        },
-        {
-          "kind": "theorem",
-          "name": "u8_mod_256",
-          "qualified_name_hint": "KernelSoundness.u8_mod_256",
-          "line": 3174
-        },
-        {
-          "kind": "theorem",
-          "name": "decodeU32_encodeU32",
-          "qualified_name_hint": "KernelSoundness.decodeU32_encodeU32",
-          "line": 3178
-        },
-        {
-          "kind": "def",
-          "name": "encodeBool",
-          "qualified_name_hint": "KernelSoundness.encodeBool",
-          "line": 3200
-        },
-        {
-          "kind": "def",
-          "name": "decodeBool",
-          "qualified_name_hint": "KernelSoundness.decodeBool",
-          "line": 3202
-        },
-        {
-          "kind": "theorem",
-          "name": "decodeBool_encodeBool",
-          "qualified_name_hint": "KernelSoundness.decodeBool_encodeBool",
-          "line": 3210
-        },
-        {
-          "kind": "def",
-          "name": "encodeBytes",
-          "qualified_name_hint": "KernelSoundness.encodeBytes",
-          "line": 3214
-        },
-        {
-          "kind": "def",
-          "name": "decodeBytes",
-          "qualified_name_hint": "KernelSoundness.decodeBytes",
-          "line": 3217
-        },
-        {
-          "kind": "theorem",
-          "name": "append_assoc",
-          "qualified_name_hint": "KernelSoundness.append_assoc",
-          "line": 3223
-        },
-        {
-          "kind": "theorem",
-          "name": "decodeBytes_encodeBytes",
-          "qualified_name_hint": "KernelSoundness.decodeBytes_encodeBytes",
-          "line": 3229
-        },
-        {
-          "kind": "def",
-          "name": "concatMap",
-          "qualified_name_hint": "KernelSoundness.concatMap",
-          "line": 3243
-        },
-        {
-          "kind": "def",
-          "name": "encodeList",
-          "qualified_name_hint": "KernelSoundness.encodeList",
-          "line": 3247
-        },
-        {
-          "kind": "def",
-          "name": "decodeListN",
-          "qualified_name_hint": "KernelSoundness.decodeListN",
-          "line": 3250
-        },
-        {
-          "kind": "def",
-          "name": "decodeList",
-          "qualified_name_hint": "KernelSoundness.decodeList",
-          "line": 3258
-        },
-        {
-          "kind": "theorem",
-          "name": "decodeListN_concatMap",
-          "qualified_name_hint": "KernelSoundness.decodeListN_concatMap",
-          "line": 3263
-        },
-        {
-          "kind": "theorem",
-          "name": "decodeList_encodeList",
-          "qualified_name_hint": "KernelSoundness.decodeList_encodeList",
-          "line": 3276
-        },
-        {
-          "kind": "def",
-          "name": "roleToByte",
-          "qualified_name_hint": "KernelSoundness.roleToByte",
-          "line": 3290
-        },
-        {
-          "kind": "def",
-          "name": "byteToRole",
-          "qualified_name_hint": "KernelSoundness.byteToRole",
-          "line": 3294
-        },
-        {
-          "kind": "theorem",
-          "name": "byteToRole_roleToByte",
-          "qualified_name_hint": "KernelSoundness.byteToRole_roleToByte",
-          "line": 3299
-        },
-        {
-          "kind": "def",
-          "name": "stratumToByte",
-          "qualified_name_hint": "KernelSoundness.stratumToByte",
-          "line": 3302
-        },
-        {
-          "kind": "def",
-          "name": "byteToStratum",
-          "qualified_name_hint": "KernelSoundness.byteToStratum",
-          "line": 3305
-        },
-        {
-          "kind": "theorem",
-          "name": "byteToStratum_stratumToByte",
-          "qualified_name_hint": "KernelSoundness.byteToStratum_stratumToByte",
-          "line": 3309
-        },
-        {
-          "kind": "structure",
-          "name": "WireTaint",
-          "qualified_name_hint": "KernelSoundness.WireTaint",
-          "line": 3312
-        },
-        {
-          "kind": "def",
-          "name": "strictAscFrom",
-          "qualified_name_hint": "KernelSoundness.strictAscFrom",
-          "line": 3318
-        },
-        {
-          "kind": "def",
-          "name": "strictAsc",
-          "qualified_name_hint": "KernelSoundness.strictAsc",
-          "line": 3322
-        },
-        {
-          "kind": "def",
-          "name": "WFWireTaint",
-          "qualified_name_hint": "KernelSoundness.WFWireTaint",
-          "line": 3326
-        },
-        {
-          "kind": "def",
-          "name": "encodeWireTaint",
-          "qualified_name_hint": "KernelSoundness.encodeWireTaint",
-          "line": 3330
-        },
-        {
-          "kind": "def",
-          "name": "decodeTaintSetAux",
-          "qualified_name_hint": "KernelSoundness.decodeTaintSetAux",
-          "line": 3333
-        },
-        {
-          "kind": "def",
-          "name": "decodeTaintSet",
-          "qualified_name_hint": "KernelSoundness.decodeTaintSet",
-          "line": 3347
-        },
-        {
-          "kind": "theorem",
-          "name": "decodeTaintSetAux_encode",
-          "qualified_name_hint": "KernelSoundness.decodeTaintSetAux_encode",
-          "line": 3351
-        },
-        {
-          "kind": "theorem",
-          "name": "decodeTaintSet_encode",
-          "qualified_name_hint": "KernelSoundness.decodeTaintSet_encode",
-          "line": 3372
-        },
-        {
-          "kind": "def",
-          "name": "decodeWireTaint",
-          "qualified_name_hint": "KernelSoundness.decodeWireTaint",
-          "line": 3384
-        },
-        {
-          "kind": "theorem",
-          "name": "decodeWireTaint_encode",
-          "qualified_name_hint": "KernelSoundness.decodeWireTaint_encode",
-          "line": 3392
-        },
-        {
-          "kind": "inductive",
-          "name": "WireLevel",
-          "qualified_name_hint": "KernelSoundness.WireLevel",
-          "line": 3405
-        },
-        {
-          "kind": "def",
-          "name": "encodeLevel",
-          "qualified_name_hint": "KernelSoundness.encodeLevel",
-          "line": 3413
-        },
-        {
-          "kind": "def",
-          "name": "decodeLevelFuel",
-          "qualified_name_hint": "KernelSoundness.decodeLevelFuel",
-          "line": 3420
-        },
-        {
-          "kind": "def",
-          "name": "decodeLevel",
-          "qualified_name_hint": "KernelSoundness.decodeLevel",
-          "line": 3443
-        },
-        {
-          "kind": "def",
-          "name": "levelNodes",
-          "qualified_name_hint": "KernelSoundness.levelNodes",
-          "line": 3446
-        },
-        {
-          "kind": "theorem",
-          "name": "levelNodes_le_len",
-          "qualified_name_hint": "KernelSoundness.levelNodes_le_len",
-          "line": 3453
-        },
-        {
-          "kind": "theorem",
-          "name": "decodeLevelFuel_encode",
-          "qualified_name_hint": "KernelSoundness.decodeLevelFuel_encode",
-          "line": 3469
-        },
-        {
-          "kind": "theorem",
-          "name": "decodeLevel_encodeLevel",
-          "qualified_name_hint": "KernelSoundness.decodeLevel_encodeLevel",
-          "line": 3520
-        },
-        {
-          "kind": "inductive",
-          "name": "WireTerm",
-          "qualified_name_hint": "KernelSoundness.WireTerm",
-          "line": 3526
-        },
-        {
-          "kind": "def",
-          "name": "WFWireTerm",
-          "qualified_name_hint": "KernelSoundness.WFWireTerm",
-          "line": 3536
-        },
-        {
-          "kind": "def",
-          "name": "encodeTerm",
-          "qualified_name_hint": "KernelSoundness.encodeTerm",
-          "line": 3549
-        },
-        {
-          "kind": "def",
-          "name": "decodeTermFuel",
-          "qualified_name_hint": "KernelSoundness.decodeTermFuel",
-          "line": 3561
-        },
-        {
-          "kind": "def",
-          "name": "decodeTerm",
-          "qualified_name_hint": "KernelSoundness.decodeTerm",
-          "line": 3609
-        },
-        {
-          "kind": "def",
-          "name": "termNodes",
-          "qualified_name_hint": "KernelSoundness.termNodes",
-          "line": 3612
-        },
-        {
-          "kind": "theorem",
-          "name": "termNodes_le_len",
-          "qualified_name_hint": "KernelSoundness.termNodes_le_len",
-          "line": 3621
-        },
-        {
-          "kind": "theorem",
-          "name": "decodeTermFuel_encode",
-          "qualified_name_hint": "KernelSoundness.decodeTermFuel_encode",
-          "line": 3657
-        },
-        {
-          "kind": "theorem",
-          "name": "decodeTerm_encodeTerm",
-          "qualified_name_hint": "KernelSoundness.decodeTerm_encodeTerm",
-          "line": 3771
-        },
-        {
-          "kind": "structure",
-          "name": "WireCtor",
-          "qualified_name_hint": "KernelSoundness.WireCtor",
-          "line": 3777
-        },
-        {
-          "kind": "def",
-          "name": "WFWireCtor",
-          "qualified_name_hint": "KernelSoundness.WFWireCtor",
-          "line": 3783
-        },
-        {
-          "kind": "def",
-          "name": "encodeCtor",
-          "qualified_name_hint": "KernelSoundness.encodeCtor",
-          "line": 3786
-        },
-        {
-          "kind": "def",
-          "name": "decodeCtor",
-          "qualified_name_hint": "KernelSoundness.decodeCtor",
-          "line": 3789
-        },
-        {
-          "kind": "theorem",
-          "name": "decodeCtor_encodeCtor",
-          "qualified_name_hint": "KernelSoundness.decodeCtor_encodeCtor",
-          "line": 3795
-        },
-        {
-          "kind": "def",
-          "name": "encodeConstraint",
-          "qualified_name_hint": "KernelSoundness.encodeConstraint",
-          "line": 3806
-        },
-        {
-          "kind": "def",
-          "name": "decodeConstraint",
-          "qualified_name_hint": "KernelSoundness.decodeConstraint",
-          "line": 3809
-        },
-        {
-          "kind": "theorem",
-          "name": "decodeConstraint_encode",
-          "qualified_name_hint": "KernelSoundness.decodeConstraint_encode",
-          "line": 3814
-        },
-        {
-          "kind": "inductive",
-          "name": "WireDecl",
-          "qualified_name_hint": "KernelSoundness.WireDecl",
-          "line": 3823
-        },
-        {
-          "kind": "def",
-          "name": "WFDeclWire",
-          "qualified_name_hint": "KernelSoundness.WFDeclWire",
-          "line": 3837
-        },
-        {
-          "kind": "def",
-          "name": "encodeDecl",
-          "qualified_name_hint": "KernelSoundness.encodeDecl",
-          "line": 3853
-        },
-        {
-          "kind": "def",
-          "name": "decodeDecl",
-          "qualified_name_hint": "KernelSoundness.decodeDecl",
-          "line": 3872
-        },
-        {
-          "kind": "theorem",
-          "name": "decodeDecl_tag1",
-          "qualified_name_hint": "KernelSoundness.decodeDecl_tag1",
-          "line": 3926
-        },
-        {
-          "kind": "theorem",
-          "name": "decodeDecl_tag2",
-          "qualified_name_hint": "KernelSoundness.decodeDecl_tag2",
-          "line": 3940
-        },
-        {
-          "kind": "theorem",
-          "name": "decodeDecl_tag3",
-          "qualified_name_hint": "KernelSoundness.decodeDecl_tag3",
-          "line": 3953
-        },
-        {
-          "kind": "theorem",
-          "name": "decodeDecl_tag4",
-          "qualified_name_hint": "KernelSoundness.decodeDecl_tag4",
-          "line": 3969
-        },
-        {
-          "kind": "theorem",
-          "name": "decodeDecl_tag5",
-          "qualified_name_hint": "KernelSoundness.decodeDecl_tag5",
-          "line": 3977
-        },
-        {
-          "kind": "theorem",
-          "name": "decodeDecl_encodeDecl",
-          "qualified_name_hint": "KernelSoundness.decodeDecl_encodeDecl",
-          "line": 3984
-        },
-        {
-          "kind": "structure",
-          "name": "WireBundle",
-          "qualified_name_hint": "KernelSoundness.WireBundle",
-          "line": 4088
-        },
-        {
-          "kind": "def",
-          "name": "WFBundle",
-          "qualified_name_hint": "KernelSoundness.WFBundle",
-          "line": 4093
-        },
-        {
-          "kind": "def",
-          "name": "encodePayload",
-          "qualified_name_hint": "KernelSoundness.encodePayload",
-          "line": 4096
-        },
-        {
-          "kind": "def",
-          "name": "consumePrefix",
-          "qualified_name_hint": "KernelSoundness.consumePrefix",
-          "line": 4099
-        },
-        {
-          "kind": "theorem",
-          "name": "consumePrefix_append",
-          "qualified_name_hint": "KernelSoundness.consumePrefix_append",
-          "line": 4104
-        },
-        {
-          "kind": "def",
-          "name": "decodePayload",
-          "qualified_name_hint": "KernelSoundness.decodePayload",
-          "line": 4112
-        },
-        {
-          "kind": "theorem",
-          "name": "decodePayload_encodePayload",
-          "qualified_name_hint": "KernelSoundness.decodePayload_encodePayload",
-          "line": 4121
-        },
-        {
-          "kind": "def",
-          "name": "shaRoundConstants",
-          "qualified_name_hint": "KernelSoundness.shaRoundConstants",
-          "line": 4137
-        },
-        {
-          "kind": "def",
-          "name": "atOr",
-          "qualified_name_hint": "KernelSoundness.atOr",
-          "line": 4147
-        },
-        {
-          "kind": "def",
-          "name": "beBytes",
-          "qualified_name_hint": "KernelSoundness.beBytes",
-          "line": 4152
-        },
-        {
-          "kind": "def",
-          "name": "shaBitwise",
-          "qualified_name_hint": "KernelSoundness.shaBitwise",
-          "line": 4155
-        },
-        {
-          "kind": "def",
-          "name": "shaNibbleTable",
-          "qualified_name_hint": "KernelSoundness.shaNibbleTable",
-          "line": 4159
-        },
-        {
-          "kind": "def",
-          "name": "shaXorTable",
-          "qualified_name_hint": "KernelSoundness.shaXorTable",
-          "line": 4162
-        },
-        {
-          "kind": "def",
-          "name": "shaAndTable",
-          "qualified_name_hint": "KernelSoundness.shaAndTable",
-          "line": 4163
-        },
-        {
-          "kind": "def",
-          "name": "shaWordwise",
-          "qualified_name_hint": "KernelSoundness.shaWordwise",
-          "line": 4165
-        },
-        {
-          "kind": "def",
-          "name": "shaWord",
-          "qualified_name_hint": "KernelSoundness.shaWord",
-          "line": 4169
-        },
-        {
-          "kind": "def",
-          "name": "shaXor32",
-          "qualified_name_hint": "KernelSoundness.shaXor32",
-          "line": 4170
-        },
-        {
-          "kind": "def",
-          "name": "shaAnd32",
-          "qualified_name_hint": "KernelSoundness.shaAnd32",
-          "line": 4171
-        },
-        {
-          "kind": "def",
-          "name": "shaRot",
-          "qualified_name_hint": "KernelSoundness.shaRot",
-          "line": 4172
-        },
-        {
-          "kind": "def",
-          "name": "shaMix",
-          "qualified_name_hint": "KernelSoundness.shaMix",
-          "line": 4173
-        },
-        {
-          "kind": "def",
-          "name": "shaSchedule",
-          "qualified_name_hint": "KernelSoundness.shaSchedule",
-          "line": 4175
-        },
-        {
-          "kind": "def",
-          "name": "shaRound",
-          "qualified_name_hint": "KernelSoundness.shaRound",
-          "line": 4185
-        },
-        {
-          "kind": "def",
-          "name": "shaHashBlocks",
-          "qualified_name_hint": "KernelSoundness.shaHashBlocks",
-          "line": 4203
-        },
-        {
-          "kind": "def",
-          "name": "sha256",
-          "qualified_name_hint": "KernelSoundness.sha256",
-          "line": 4210
-        },
-        {
-          "kind": "theorem",
-          "name": "sha256_length",
-          "qualified_name_hint": "KernelSoundness.sha256_length",
-          "line": 4216
-        },
-        {
-          "kind": "def",
-          "name": "encodeDcert",
-          "qualified_name_hint": "KernelSoundness.encodeDcert",
-          "line": 4218
-        },
-        {
-          "kind": "def",
-          "name": "decodeDcert",
-          "qualified_name_hint": "KernelSoundness.decodeDcert",
-          "line": 4222
-        },
-        {
-          "kind": "theorem",
-          "name": "encodePayload_min_len",
-          "qualified_name_hint": "KernelSoundness.encodePayload_min_len",
-          "line": 4237
-        },
-        {
-          "kind": "theorem",
-          "name": "dcert_encode_decode_roundtrip",
-          "qualified_name_hint": "KernelSoundness.dcert_encode_decode_roundtrip",
-          "line": 4249
-        },
-        {
-          "kind": "theorem",
-          "name": "dcert_encode_injective",
-          "qualified_name_hint": "KernelSoundness.dcert_encode_injective",
-          "line": 4272
-        },
-        {
-          "kind": "theorem",
-          "name": "dcert_term_encode_injective",
-          "qualified_name_hint": "KernelSoundness.dcert_term_encode_injective",
-          "line": 4282
-        },
-        {
-          "kind": "theorem",
-          "name": "dcert_trailing_bytes_rejected",
-          "qualified_name_hint": "KernelSoundness.dcert_trailing_bytes_rejected",
-          "line": 4297
-        }
-      ],
-      "declaration_counts": {
-        "abbrev": 4,
-        "def": 113,
-        "inductive": 14,
-        "structure": 6,
-        "theorem": 177
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "b1c39d150e3badfc8efc85c638be911ede74b498a4b6aabb20cd02de8bdd7937": {
       "byte_size": 3786,
       "line_count": 75,
@@ -569162,6 +567254,1914 @@
         "unsafe": []
       },
       "print_axioms_commands": 3
+    },
+    "b35aa0fa866747da752bbad6099c688a07d5831ed81123671e9e35d3454a6fef": {
+      "byte_size": 193472,
+      "line_count": 4317,
+      "imports": [
+        "Init"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "Stratum",
+          "qualified_name_hint": "KernelSoundness.Stratum",
+          "line": 37
+        },
+        {
+          "kind": "def",
+          "name": "Stratum.rank",
+          "qualified_name_hint": "KernelSoundness.Stratum.rank",
+          "line": 44
+        },
+        {
+          "kind": "structure",
+          "name": "TaintEffect",
+          "qualified_name_hint": "KernelSoundness.TaintEffect",
+          "line": 50
+        },
+        {
+          "kind": "def",
+          "name": "cleanS1",
+          "qualified_name_hint": "KernelSoundness.cleanS1",
+          "line": 56
+        },
+        {
+          "kind": "def",
+          "name": "readingU",
+          "qualified_name_hint": "KernelSoundness.readingU",
+          "line": 57
+        },
+        {
+          "kind": "def",
+          "name": "stratumNonU",
+          "qualified_name_hint": "KernelSoundness.stratumNonU",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_append_split",
+          "qualified_name_hint": "KernelSoundness.mem_append_split",
+          "line": 65
+        },
+        {
+          "kind": "def",
+          "name": "leTaint",
+          "qualified_name_hint": "KernelSoundness.leTaint",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "leTaint_refl",
+          "qualified_name_hint": "KernelSoundness.leTaint_refl",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "leTaint_trans",
+          "qualified_name_hint": "KernelSoundness.leTaint_trans",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "leTaint_u_iff",
+          "qualified_name_hint": "KernelSoundness.leTaint_u_iff",
+          "line": 116
+        },
+        {
+          "kind": "theorem",
+          "name": "leTaint_nonU_right",
+          "qualified_name_hint": "KernelSoundness.leTaint_nonU_right",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "leTaint_cleanS1",
+          "qualified_name_hint": "KernelSoundness.leTaint_cleanS1",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "leTaint_below_cleanS1",
+          "qualified_name_hint": "KernelSoundness.leTaint_below_cleanS1",
+          "line": 140
+        },
+        {
+          "kind": "theorem",
+          "name": "s1_le_s2_le_s3",
+          "qualified_name_hint": "KernelSoundness.s1_le_s2_le_s3",
+          "line": 161
+        },
+        {
+          "kind": "theorem",
+          "name": "s3_not_le_s1",
+          "qualified_name_hint": "KernelSoundness.s3_not_le_s1",
+          "line": 165
+        },
+        {
+          "kind": "theorem",
+          "name": "u_not_le_s1",
+          "qualified_name_hint": "KernelSoundness.u_not_le_s1",
+          "line": 171
+        },
+        {
+          "kind": "def",
+          "name": "promoteS1",
+          "qualified_name_hint": "KernelSoundness.promoteS1",
+          "line": 176
+        },
+        {
+          "kind": "theorem",
+          "name": "promoteS1_S2",
+          "qualified_name_hint": "KernelSoundness.promoteS1_S2",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "promoteS1_S3",
+          "qualified_name_hint": "KernelSoundness.promoteS1_S3",
+          "line": 185
+        },
+        {
+          "kind": "theorem",
+          "name": "promoteS1_S1_nonU",
+          "qualified_name_hint": "KernelSoundness.promoteS1_S1_nonU",
+          "line": 187
+        },
+        {
+          "kind": "theorem",
+          "name": "promoteS1_S1_ge_s1",
+          "qualified_name_hint": "KernelSoundness.promoteS1_S1_ge_s1",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "promoteS1_S1_le_s2",
+          "qualified_name_hint": "KernelSoundness.promoteS1_S1_le_s2",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "promoteS1_S1_le_s3",
+          "qualified_name_hint": "KernelSoundness.promoteS1_S1_le_s3",
+          "line": 198
+        },
+        {
+          "kind": "def",
+          "name": "maxStratum",
+          "qualified_name_hint": "KernelSoundness.maxStratum",
+          "line": 202
+        },
+        {
+          "kind": "def",
+          "name": "join",
+          "qualified_name_hint": "KernelSoundness.join",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "join_nonU",
+          "qualified_name_hint": "KernelSoundness.join_nonU",
+          "line": 224
+        },
+        {
+          "kind": "theorem",
+          "name": "join_nonU_exists",
+          "qualified_name_hint": "KernelSoundness.join_nonU_exists",
+          "line": 238
+        },
+        {
+          "kind": "theorem",
+          "name": "leTaint_nonU",
+          "qualified_name_hint": "KernelSoundness.leTaint_nonU",
+          "line": 251
+        },
+        {
+          "kind": "theorem",
+          "name": "join_le_left",
+          "qualified_name_hint": "KernelSoundness.join_le_left",
+          "line": 263
+        },
+        {
+          "kind": "theorem",
+          "name": "join_le_right",
+          "qualified_name_hint": "KernelSoundness.join_le_right",
+          "line": 288
+        },
+        {
+          "kind": "theorem",
+          "name": "promoteS1_S1_mono",
+          "qualified_name_hint": "KernelSoundness.promoteS1_S1_mono",
+          "line": 313
+        },
+        {
+          "kind": "theorem",
+          "name": "join_mono",
+          "qualified_name_hint": "KernelSoundness.join_mono",
+          "line": 328
+        },
+        {
+          "kind": "def",
+          "name": "joinAll",
+          "qualified_name_hint": "KernelSoundness.joinAll",
+          "line": 372
+        },
+        {
+          "kind": "theorem",
+          "name": "joinAll_nonU_exists",
+          "qualified_name_hint": "KernelSoundness.joinAll_nonU_exists",
+          "line": 378
+        },
+        {
+          "kind": "theorem",
+          "name": "joinAll_mem_le",
+          "qualified_name_hint": "KernelSoundness.joinAll_mem_le",
+          "line": 393
+        },
+        {
+          "kind": "theorem",
+          "name": "joinAll_nonU",
+          "qualified_name_hint": "KernelSoundness.joinAll_nonU",
+          "line": 410
+        },
+        {
+          "kind": "theorem",
+          "name": "joinAll_head_nonU",
+          "qualified_name_hint": "KernelSoundness.joinAll_head_nonU",
+          "line": 415
+        },
+        {
+          "kind": "inductive",
+          "name": "AllLe",
+          "qualified_name_hint": "KernelSoundness.AllLe",
+          "line": 426
+        },
+        {
+          "kind": "theorem",
+          "name": "joinAll_mono",
+          "qualified_name_hint": "KernelSoundness.joinAll_mono",
+          "line": 431
+        },
+        {
+          "kind": "inductive",
+          "name": "Level",
+          "qualified_name_hint": "KernelSoundness.Level",
+          "line": 459
+        },
+        {
+          "kind": "inductive",
+          "name": "RoleSlot",
+          "qualified_name_hint": "KernelSoundness.RoleSlot",
+          "line": 467
+        },
+        {
+          "kind": "inductive",
+          "name": "Term",
+          "qualified_name_hint": "KernelSoundness.Term",
+          "line": 471
+        },
+        {
+          "kind": "def",
+          "name": "listGetD",
+          "qualified_name_hint": "KernelSoundness.listGetD",
+          "line": 481
+        },
+        {
+          "kind": "def",
+          "name": "instLevel",
+          "qualified_name_hint": "KernelSoundness.instLevel",
+          "line": 486
+        },
+        {
+          "kind": "def",
+          "name": "instEff",
+          "qualified_name_hint": "KernelSoundness.instEff",
+          "line": 493
+        },
+        {
+          "kind": "def",
+          "name": "instTerm",
+          "qualified_name_hint": "KernelSoundness.instTerm",
+          "line": 506
+        },
+        {
+          "kind": "def",
+          "name": "liftRen",
+          "qualified_name_hint": "KernelSoundness.liftRen",
+          "line": 518
+        },
+        {
+          "kind": "def",
+          "name": "rename",
+          "qualified_name_hint": "KernelSoundness.rename",
+          "line": 522
+        },
+        {
+          "kind": "def",
+          "name": "liftSubst",
+          "qualified_name_hint": "KernelSoundness.liftSubst",
+          "line": 531
+        },
+        {
+          "kind": "def",
+          "name": "subst",
+          "qualified_name_hint": "KernelSoundness.subst",
+          "line": 535
+        },
+        {
+          "kind": "def",
+          "name": "betaEnv",
+          "qualified_name_hint": "KernelSoundness.betaEnv",
+          "line": 544
+        },
+        {
+          "kind": "def",
+          "name": "betaSubst",
+          "qualified_name_hint": "KernelSoundness.betaSubst",
+          "line": 548
+        },
+        {
+          "kind": "theorem",
+          "name": "liftRen_ext",
+          "qualified_name_hint": "KernelSoundness.liftRen_ext",
+          "line": 551
+        },
+        {
+          "kind": "theorem",
+          "name": "rename_ext",
+          "qualified_name_hint": "KernelSoundness.rename_ext",
+          "line": 556
+        },
+        {
+          "kind": "theorem",
+          "name": "rename_id",
+          "qualified_name_hint": "KernelSoundness.rename_id",
+          "line": 570
+        },
+        {
+          "kind": "theorem",
+          "name": "rename_comp",
+          "qualified_name_hint": "KernelSoundness.rename_comp",
+          "line": 587
+        },
+        {
+          "kind": "theorem",
+          "name": "liftSubst_ext",
+          "qualified_name_hint": "KernelSoundness.liftSubst_ext",
+          "line": 609
+        },
+        {
+          "kind": "theorem",
+          "name": "subst_ext",
+          "qualified_name_hint": "KernelSoundness.subst_ext",
+          "line": 614
+        },
+        {
+          "kind": "theorem",
+          "name": "subst_var_ren",
+          "qualified_name_hint": "KernelSoundness.subst_var_ren",
+          "line": 628
+        },
+        {
+          "kind": "theorem",
+          "name": "subst_var",
+          "qualified_name_hint": "KernelSoundness.subst_var",
+          "line": 650
+        },
+        {
+          "kind": "theorem",
+          "name": "rename_subst",
+          "qualified_name_hint": "KernelSoundness.rename_subst",
+          "line": 653
+        },
+        {
+          "kind": "theorem",
+          "name": "subst_rename",
+          "qualified_name_hint": "KernelSoundness.subst_rename",
+          "line": 675
+        },
+        {
+          "kind": "theorem",
+          "name": "subst_comp",
+          "qualified_name_hint": "KernelSoundness.subst_comp",
+          "line": 703
+        },
+        {
+          "kind": "theorem",
+          "name": "subst_beta_comm",
+          "qualified_name_hint": "KernelSoundness.subst_beta_comm",
+          "line": 731
+        },
+        {
+          "kind": "theorem",
+          "name": "rename_beta_comm",
+          "qualified_name_hint": "KernelSoundness.rename_beta_comm",
+          "line": 744
+        },
+        {
+          "kind": "def",
+          "name": "isClosed",
+          "qualified_name_hint": "KernelSoundness.isClosed",
+          "line": 751
+        },
+        {
+          "kind": "theorem",
+          "name": "isClosed_instTerm",
+          "qualified_name_hint": "KernelSoundness.isClosed_instTerm",
+          "line": 760
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_and_split",
+          "qualified_name_hint": "KernelSoundness.bool_and_split",
+          "line": 773
+        },
+        {
+          "kind": "theorem",
+          "name": "rename_closed_above",
+          "qualified_name_hint": "KernelSoundness.rename_closed_above",
+          "line": 776
+        },
+        {
+          "kind": "theorem",
+          "name": "subst_closed_above",
+          "qualified_name_hint": "KernelSoundness.subst_closed_above",
+          "line": 818
+        },
+        {
+          "kind": "theorem",
+          "name": "rename_closed",
+          "qualified_name_hint": "KernelSoundness.rename_closed",
+          "line": 869
+        },
+        {
+          "kind": "theorem",
+          "name": "subst_closed",
+          "qualified_name_hint": "KernelSoundness.subst_closed",
+          "line": 873
+        },
+        {
+          "kind": "def",
+          "name": "cBoolId",
+          "qualified_name_hint": "KernelSoundness.cBoolId",
+          "line": 881
+        },
+        {
+          "kind": "def",
+          "name": "cTrueId",
+          "qualified_name_hint": "KernelSoundness.cTrueId",
+          "line": 882
+        },
+        {
+          "kind": "def",
+          "name": "cFalseId",
+          "qualified_name_hint": "KernelSoundness.cFalseId",
+          "line": 883
+        },
+        {
+          "kind": "def",
+          "name": "cBoolRecId",
+          "qualified_name_hint": "KernelSoundness.cBoolRecId",
+          "line": 884
+        },
+        {
+          "kind": "def",
+          "name": "cNatId",
+          "qualified_name_hint": "KernelSoundness.cNatId",
+          "line": 885
+        },
+        {
+          "kind": "def",
+          "name": "cZeroId",
+          "qualified_name_hint": "KernelSoundness.cZeroId",
+          "line": 886
+        },
+        {
+          "kind": "def",
+          "name": "cSuccId",
+          "qualified_name_hint": "KernelSoundness.cSuccId",
+          "line": 887
+        },
+        {
+          "kind": "def",
+          "name": "cNatRecId",
+          "qualified_name_hint": "KernelSoundness.cNatRecId",
+          "line": 888
+        },
+        {
+          "kind": "inductive",
+          "name": "Step",
+          "qualified_name_hint": "KernelSoundness.Step",
+          "line": 890
+        },
+        {
+          "kind": "inductive",
+          "name": "ParStep",
+          "qualified_name_hint": "KernelSoundness.ParStep",
+          "line": 925
+        },
+        {
+          "kind": "theorem",
+          "name": "par_refl",
+          "qualified_name_hint": "KernelSoundness.par_refl",
+          "line": 969
+        },
+        {
+          "kind": "theorem",
+          "name": "step_to_par",
+          "qualified_name_hint": "KernelSoundness.step_to_par",
+          "line": 979
+        },
+        {
+          "kind": "theorem",
+          "name": "par_rename",
+          "qualified_name_hint": "KernelSoundness.par_rename",
+          "line": 998
+        },
+        {
+          "kind": "theorem",
+          "name": "par_liftSubst",
+          "qualified_name_hint": "KernelSoundness.par_liftSubst",
+          "line": 1025
+        },
+        {
+          "kind": "theorem",
+          "name": "par_subst",
+          "qualified_name_hint": "KernelSoundness.par_subst",
+          "line": 1030
+        },
+        {
+          "kind": "theorem",
+          "name": "par_betaSubst",
+          "qualified_name_hint": "KernelSoundness.par_betaSubst",
+          "line": 1058
+        },
+        {
+          "kind": "theorem",
+          "name": "par_const_inv",
+          "qualified_name_hint": "KernelSoundness.par_const_inv",
+          "line": 1063
+        },
+        {
+          "kind": "theorem",
+          "name": "par_sort_inv",
+          "qualified_name_hint": "KernelSoundness.par_sort_inv",
+          "line": 1067
+        },
+        {
+          "kind": "theorem",
+          "name": "par_pi_inv",
+          "qualified_name_hint": "KernelSoundness.par_pi_inv",
+          "line": 1070
+        },
+        {
+          "kind": "theorem",
+          "name": "par_lam_inv",
+          "qualified_name_hint": "KernelSoundness.par_lam_inv",
+          "line": 1076
+        },
+        {
+          "kind": "theorem",
+          "name": "par_app_const_inv",
+          "qualified_name_hint": "KernelSoundness.par_app_const_inv",
+          "line": 1082
+        },
+        {
+          "kind": "theorem",
+          "name": "par_app2_const_inv",
+          "qualified_name_hint": "KernelSoundness.par_app2_const_inv",
+          "line": 1090
+        },
+        {
+          "kind": "theorem",
+          "name": "par_app3_const_inv",
+          "qualified_name_hint": "KernelSoundness.par_app3_const_inv",
+          "line": 1098
+        },
+        {
+          "kind": "theorem",
+          "name": "par_diamond",
+          "qualified_name_hint": "KernelSoundness.par_diamond",
+          "line": 1107
+        },
+        {
+          "kind": "inductive",
+          "name": "MultiPar",
+          "qualified_name_hint": "KernelSoundness.MultiPar",
+          "line": 1267
+        },
+        {
+          "kind": "theorem",
+          "name": "multipar_trans",
+          "qualified_name_hint": "KernelSoundness.multipar_trans",
+          "line": 1271
+        },
+        {
+          "kind": "theorem",
+          "name": "par_strip",
+          "qualified_name_hint": "KernelSoundness.par_strip",
+          "line": 1277
+        },
+        {
+          "kind": "theorem",
+          "name": "multipar_confluence",
+          "qualified_name_hint": "KernelSoundness.multipar_confluence",
+          "line": 1286
+        },
+        {
+          "kind": "inductive",
+          "name": "DefEq",
+          "qualified_name_hint": "KernelSoundness.DefEq",
+          "line": 1295
+        },
+        {
+          "kind": "theorem",
+          "name": "defEq_church_rosser",
+          "qualified_name_hint": "KernelSoundness.defEq_church_rosser",
+          "line": 1301
+        },
+        {
+          "kind": "theorem",
+          "name": "defEq_congr1",
+          "qualified_name_hint": "KernelSoundness.defEq_congr1",
+          "line": 1315
+        },
+        {
+          "kind": "theorem",
+          "name": "defEq_pi_congr",
+          "qualified_name_hint": "KernelSoundness.defEq_pi_congr",
+          "line": 1324
+        },
+        {
+          "kind": "theorem",
+          "name": "defEq_lam_congr",
+          "qualified_name_hint": "KernelSoundness.defEq_lam_congr",
+          "line": 1331
+        },
+        {
+          "kind": "theorem",
+          "name": "defEq_app_congr",
+          "qualified_name_hint": "KernelSoundness.defEq_app_congr",
+          "line": 1338
+        },
+        {
+          "kind": "theorem",
+          "name": "defEq_let_congr",
+          "qualified_name_hint": "KernelSoundness.defEq_let_congr",
+          "line": 1344
+        },
+        {
+          "kind": "theorem",
+          "name": "par_to_defEq",
+          "qualified_name_hint": "KernelSoundness.par_to_defEq",
+          "line": 1353
+        },
+        {
+          "kind": "theorem",
+          "name": "multipar_to_defEq",
+          "qualified_name_hint": "KernelSoundness.multipar_to_defEq",
+          "line": 1396
+        },
+        {
+          "kind": "theorem",
+          "name": "step_rename",
+          "qualified_name_hint": "KernelSoundness.step_rename",
+          "line": 1401
+        },
+        {
+          "kind": "theorem",
+          "name": "defEq_rename",
+          "qualified_name_hint": "KernelSoundness.defEq_rename",
+          "line": 1422
+        },
+        {
+          "kind": "theorem",
+          "name": "multipar_subst",
+          "qualified_name_hint": "KernelSoundness.multipar_subst",
+          "line": 1430
+        },
+        {
+          "kind": "theorem",
+          "name": "multipar_betaSubst_left",
+          "qualified_name_hint": "KernelSoundness.multipar_betaSubst_left",
+          "line": 1436
+        },
+        {
+          "kind": "theorem",
+          "name": "multipar_betaSubst_right",
+          "qualified_name_hint": "KernelSoundness.multipar_betaSubst_right",
+          "line": 1442
+        },
+        {
+          "kind": "theorem",
+          "name": "defEq_subst",
+          "qualified_name_hint": "KernelSoundness.defEq_subst",
+          "line": 1448
+        },
+        {
+          "kind": "theorem",
+          "name": "defEq_betaSubst",
+          "qualified_name_hint": "KernelSoundness.defEq_betaSubst",
+          "line": 1454
+        },
+        {
+          "kind": "theorem",
+          "name": "multipar_pi_inv_aux",
+          "qualified_name_hint": "KernelSoundness.multipar_pi_inv_aux",
+          "line": 1463
+        },
+        {
+          "kind": "theorem",
+          "name": "defEq_pi_inv",
+          "qualified_name_hint": "KernelSoundness.defEq_pi_inv",
+          "line": 1481
+        },
+        {
+          "kind": "theorem",
+          "name": "multipar_sort_inv_aux",
+          "qualified_name_hint": "KernelSoundness.multipar_sort_inv_aux",
+          "line": 1492
+        },
+        {
+          "kind": "theorem",
+          "name": "defEq_sort_inv",
+          "qualified_name_hint": "KernelSoundness.defEq_sort_inv",
+          "line": 1501
+        },
+        {
+          "kind": "structure",
+          "name": "ConstDecl",
+          "qualified_name_hint": "KernelSoundness.ConstDecl",
+          "line": 1512
+        },
+        {
+          "kind": "def",
+          "name": "boolRecTy",
+          "qualified_name_hint": "KernelSoundness.boolRecTy",
+          "line": 1519
+        },
+        {
+          "kind": "def",
+          "name": "natRecTy",
+          "qualified_name_hint": "KernelSoundness.natRecTy",
+          "line": 1527
+        },
+        {
+          "kind": "def",
+          "name": "preludeConst",
+          "qualified_name_hint": "KernelSoundness.preludeConst",
+          "line": 1540
+        },
+        {
+          "kind": "abbrev",
+          "name": "Env",
+          "qualified_name_hint": "KernelSoundness.Env",
+          "line": 1551
+        },
+        {
+          "kind": "def",
+          "name": "lookupUserEnv",
+          "qualified_name_hint": "KernelSoundness.lookupUserEnv",
+          "line": 1553
+        },
+        {
+          "kind": "def",
+          "name": "lookupConst",
+          "qualified_name_hint": "KernelSoundness.lookupConst",
+          "line": 1557
+        },
+        {
+          "kind": "structure",
+          "name": "LocalEntry",
+          "qualified_name_hint": "KernelSoundness.LocalEntry",
+          "line": 1562
+        },
+        {
+          "kind": "abbrev",
+          "name": "Ctx",
+          "qualified_name_hint": "KernelSoundness.Ctx",
+          "line": 1567
+        },
+        {
+          "kind": "def",
+          "name": "lookupTy",
+          "qualified_name_hint": "KernelSoundness.lookupTy",
+          "line": 1569
+        },
+        {
+          "kind": "inductive",
+          "name": "HasType",
+          "qualified_name_hint": "KernelSoundness.HasType",
+          "line": 1577
+        },
+        {
+          "kind": "def",
+          "name": "WFDecl",
+          "qualified_name_hint": "KernelSoundness.WFDecl",
+          "line": 1631
+        },
+        {
+          "kind": "def",
+          "name": "WFEnv",
+          "qualified_name_hint": "KernelSoundness.WFEnv",
+          "line": 1641
+        },
+        {
+          "kind": "def",
+          "name": "WFCtx",
+          "qualified_name_hint": "KernelSoundness.WFCtx",
+          "line": 1644
+        },
+        {
+          "kind": "theorem",
+          "name": "hasType_nonU",
+          "qualified_name_hint": "KernelSoundness.hasType_nonU",
+          "line": 1649
+        },
+        {
+          "kind": "def",
+          "name": "CtxRen",
+          "qualified_name_hint": "KernelSoundness.CtxRen",
+          "line": 1666
+        },
+        {
+          "kind": "theorem",
+          "name": "ctxRen_lift",
+          "qualified_name_hint": "KernelSoundness.ctxRen_lift",
+          "line": 1671
+        },
+        {
+          "kind": "theorem",
+          "name": "ctxRen_shift",
+          "qualified_name_hint": "KernelSoundness.ctxRen_shift",
+          "line": 1696
+        },
+        {
+          "kind": "theorem",
+          "name": "ctxRen_empty",
+          "qualified_name_hint": "KernelSoundness.ctxRen_empty",
+          "line": 1702
+        },
+        {
+          "kind": "theorem",
+          "name": "hasType_rename",
+          "qualified_name_hint": "KernelSoundness.hasType_rename",
+          "line": 1706
+        },
+        {
+          "kind": "theorem",
+          "name": "wfCtx_cons",
+          "qualified_name_hint": "KernelSoundness.wfCtx_cons",
+          "line": 1739
+        },
+        {
+          "kind": "def",
+          "name": "CtxMorph",
+          "qualified_name_hint": "KernelSoundness.CtxMorph",
+          "line": 1757
+        },
+        {
+          "kind": "theorem",
+          "name": "ctxMorph_lift",
+          "qualified_name_hint": "KernelSoundness.ctxMorph_lift",
+          "line": 1766
+        },
+        {
+          "kind": "theorem",
+          "name": "ctxMorph_head",
+          "qualified_name_hint": "KernelSoundness.ctxMorph_head",
+          "line": 1787
+        },
+        {
+          "kind": "theorem",
+          "name": "hasType_ctx_morph",
+          "qualified_name_hint": "KernelSoundness.hasType_ctx_morph",
+          "line": 1811
+        },
+        {
+          "kind": "def",
+          "name": "CtxSubst",
+          "qualified_name_hint": "KernelSoundness.CtxSubst",
+          "line": 1903
+        },
+        {
+          "kind": "theorem",
+          "name": "ctxSubst_lift_le",
+          "qualified_name_hint": "KernelSoundness.ctxSubst_lift_le",
+          "line": 1909
+        },
+        {
+          "kind": "theorem",
+          "name": "ctxSubst_lift",
+          "qualified_name_hint": "KernelSoundness.ctxSubst_lift",
+          "line": 1935
+        },
+        {
+          "kind": "theorem",
+          "name": "ctxSubst_beta",
+          "qualified_name_hint": "KernelSoundness.ctxSubst_beta",
+          "line": 1940
+        },
+        {
+          "kind": "theorem",
+          "name": "hasType_subst",
+          "qualified_name_hint": "KernelSoundness.hasType_subst",
+          "line": 1964
+        },
+        {
+          "kind": "theorem",
+          "name": "hasType_pi_inv_aux",
+          "qualified_name_hint": "KernelSoundness.hasType_pi_inv_aux",
+          "line": 2048
+        },
+        {
+          "kind": "theorem",
+          "name": "hasType_pi_inv",
+          "qualified_name_hint": "KernelSoundness.hasType_pi_inv",
+          "line": 2068
+        },
+        {
+          "kind": "theorem",
+          "name": "hasType_lam_inv_aux",
+          "qualified_name_hint": "KernelSoundness.hasType_lam_inv_aux",
+          "line": 2078
+        },
+        {
+          "kind": "theorem",
+          "name": "hasType_lam_inv",
+          "qualified_name_hint": "KernelSoundness.hasType_lam_inv",
+          "line": 2100
+        },
+        {
+          "kind": "theorem",
+          "name": "hasType_app_inv_aux",
+          "qualified_name_hint": "KernelSoundness.hasType_app_inv_aux",
+          "line": 2112
+        },
+        {
+          "kind": "theorem",
+          "name": "hasType_app_inv",
+          "qualified_name_hint": "KernelSoundness.hasType_app_inv",
+          "line": 2132
+        },
+        {
+          "kind": "theorem",
+          "name": "hasType_const_inv_aux",
+          "qualified_name_hint": "KernelSoundness.hasType_const_inv_aux",
+          "line": 2142
+        },
+        {
+          "kind": "theorem",
+          "name": "hasType_const_inv",
+          "qualified_name_hint": "KernelSoundness.hasType_const_inv",
+          "line": 2165
+        },
+        {
+          "kind": "theorem",
+          "name": "type_validity",
+          "qualified_name_hint": "KernelSoundness.type_validity",
+          "line": 2178
+        },
+        {
+          "kind": "theorem",
+          "name": "shift_down_beta",
+          "qualified_name_hint": "KernelSoundness.shift_down_beta",
+          "line": 2231
+        },
+        {
+          "kind": "theorem",
+          "name": "betaSubst_shift2",
+          "qualified_name_hint": "KernelSoundness.betaSubst_shift2",
+          "line": 2237
+        },
+        {
+          "kind": "theorem",
+          "name": "betaSubst_shift3",
+          "qualified_name_hint": "KernelSoundness.betaSubst_shift3",
+          "line": 2242
+        },
+        {
+          "kind": "def",
+          "name": "boolRecCod1",
+          "qualified_name_hint": "KernelSoundness.boolRecCod1",
+          "line": 2251
+        },
+        {
+          "kind": "def",
+          "name": "boolRecCod2",
+          "qualified_name_hint": "KernelSoundness.boolRecCod2",
+          "line": 2256
+        },
+        {
+          "kind": "def",
+          "name": "boolRecCod3",
+          "qualified_name_hint": "KernelSoundness.boolRecCod3",
+          "line": 2261
+        },
+        {
+          "kind": "def",
+          "name": "boolRecCod4",
+          "qualified_name_hint": "KernelSoundness.boolRecCod4",
+          "line": 2265
+        },
+        {
+          "kind": "theorem",
+          "name": "boolRecCod2_beta",
+          "qualified_name_hint": "KernelSoundness.boolRecCod2_beta",
+          "line": 2268
+        },
+        {
+          "kind": "theorem",
+          "name": "boolRecCod3_beta",
+          "qualified_name_hint": "KernelSoundness.boolRecCod3_beta",
+          "line": 2277
+        },
+        {
+          "kind": "theorem",
+          "name": "boolRecCod4_beta",
+          "qualified_name_hint": "KernelSoundness.boolRecCod4_beta",
+          "line": 2284
+        },
+        {
+          "kind": "def",
+          "name": "natRecSTy",
+          "qualified_name_hint": "KernelSoundness.natRecSTy",
+          "line": 2292
+        },
+        {
+          "kind": "def",
+          "name": "natRecCod1",
+          "qualified_name_hint": "KernelSoundness.natRecCod1",
+          "line": 2297
+        },
+        {
+          "kind": "def",
+          "name": "natRecCod2",
+          "qualified_name_hint": "KernelSoundness.natRecCod2",
+          "line": 2308
+        },
+        {
+          "kind": "def",
+          "name": "natRecCod3",
+          "qualified_name_hint": "KernelSoundness.natRecCod3",
+          "line": 2319
+        },
+        {
+          "kind": "def",
+          "name": "natRecCod4",
+          "qualified_name_hint": "KernelSoundness.natRecCod4",
+          "line": 2323
+        },
+        {
+          "kind": "theorem",
+          "name": "natRecCod2_beta",
+          "qualified_name_hint": "KernelSoundness.natRecCod2_beta",
+          "line": 2326
+        },
+        {
+          "kind": "theorem",
+          "name": "natRecCod3_beta",
+          "qualified_name_hint": "KernelSoundness.natRecCod3_beta",
+          "line": 2334
+        },
+        {
+          "kind": "theorem",
+          "name": "natRecCod4_beta",
+          "qualified_name_hint": "KernelSoundness.natRecCod4_beta",
+          "line": 2341
+        },
+        {
+          "kind": "theorem",
+          "name": "natRec_s_n_ty",
+          "qualified_name_hint": "KernelSoundness.natRec_s_n_ty",
+          "line": 2349
+        },
+        {
+          "kind": "theorem",
+          "name": "natRec_s_n_ih_ty",
+          "qualified_name_hint": "KernelSoundness.natRec_s_n_ih_ty",
+          "line": 2362
+        },
+        {
+          "kind": "theorem",
+          "name": "list_len_one",
+          "qualified_name_hint": "KernelSoundness.list_len_one",
+          "line": 2372
+        },
+        {
+          "kind": "theorem",
+          "name": "list_len_zero",
+          "qualified_name_hint": "KernelSoundness.list_len_zero",
+          "line": 2381
+        },
+        {
+          "kind": "theorem",
+          "name": "cleanS1_ne_U",
+          "qualified_name_hint": "KernelSoundness.cleanS1_ne_U",
+          "line": 2387
+        },
+        {
+          "kind": "theorem",
+          "name": "joinAll_cleanS1_3",
+          "qualified_name_hint": "KernelSoundness.joinAll_cleanS1_3",
+          "line": 2389
+        },
+        {
+          "kind": "theorem",
+          "name": "joinAll_cleanS1_4",
+          "qualified_name_hint": "KernelSoundness.joinAll_cleanS1_4",
+          "line": 2392
+        },
+        {
+          "kind": "theorem",
+          "name": "boolRec_step_true",
+          "qualified_name_hint": "KernelSoundness.boolRec_step_true",
+          "line": 2395
+        },
+        {
+          "kind": "theorem",
+          "name": "boolRec_step_false",
+          "qualified_name_hint": "KernelSoundness.boolRec_step_false",
+          "line": 2437
+        },
+        {
+          "kind": "theorem",
+          "name": "natRec_step_zero",
+          "qualified_name_hint": "KernelSoundness.natRec_step_zero",
+          "line": 2479
+        },
+        {
+          "kind": "theorem",
+          "name": "natRec_step_succ",
+          "qualified_name_hint": "KernelSoundness.natRec_step_succ",
+          "line": 2521
+        },
+        {
+          "kind": "theorem",
+          "name": "subject_reduction",
+          "qualified_name_hint": "KernelSoundness.subject_reduction",
+          "line": 2674
+        },
+        {
+          "kind": "def",
+          "name": "AllEffectsBounded",
+          "qualified_name_hint": "KernelSoundness.AllEffectsBounded",
+          "line": 2853
+        },
+        {
+          "kind": "inductive",
+          "name": "FreeVar",
+          "qualified_name_hint": "KernelSoundness.FreeVar",
+          "line": 2865
+        },
+        {
+          "kind": "theorem",
+          "name": "hasType_s1_bounded",
+          "qualified_name_hint": "KernelSoundness.hasType_s1_bounded",
+          "line": 2881
+        },
+        {
+          "kind": "theorem",
+          "name": "fw2_taint_noninterference",
+          "qualified_name_hint": "KernelSoundness.fw2_taint_noninterference",
+          "line": 2973
+        },
+        {
+          "kind": "abbrev",
+          "name": "Byte",
+          "qualified_name_hint": "KernelSoundness.Byte",
+          "line": 2993
+        },
+        {
+          "kind": "abbrev",
+          "name": "Bytes",
+          "qualified_name_hint": "KernelSoundness.Bytes",
+          "line": 2994
+        },
+        {
+          "kind": "def",
+          "name": "dcertMagic",
+          "qualified_name_hint": "KernelSoundness.dcertMagic",
+          "line": 2996
+        },
+        {
+          "kind": "def",
+          "name": "dcertVersion",
+          "qualified_name_hint": "KernelSoundness.dcertVersion",
+          "line": 2997
+        },
+        {
+          "kind": "def",
+          "name": "encodeU32",
+          "qualified_name_hint": "KernelSoundness.encodeU32",
+          "line": 2999
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_left_cancel",
+          "qualified_name_hint": "KernelSoundness.nat_add_left_cancel",
+          "line": 3006
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_add_cancel",
+          "qualified_name_hint": "KernelSoundness.nat_sub_add_cancel",
+          "line": 3013
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_assoc",
+          "qualified_name_hint": "KernelSoundness.nat_mul_assoc",
+          "line": 3024
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_sub_cancel",
+          "qualified_name_hint": "KernelSoundness.nat_add_sub_cancel",
+          "line": 3031
+        },
+        {
+          "kind": "theorem",
+          "name": "list_length_append",
+          "qualified_name_hint": "KernelSoundness.list_length_append",
+          "line": 3038
+        },
+        {
+          "kind": "theorem",
+          "name": "fin_ext",
+          "qualified_name_hint": "KernelSoundness.fin_ext",
+          "line": 3047
+        },
+        {
+          "kind": "theorem",
+          "name": "bv_ext",
+          "qualified_name_hint": "KernelSoundness.bv_ext",
+          "line": 3050
+        },
+        {
+          "kind": "theorem",
+          "name": "u32_ext",
+          "qualified_name_hint": "KernelSoundness.u32_ext",
+          "line": 3053
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mod_eq_of_lt",
+          "qualified_name_hint": "KernelSoundness.nat_mod_eq_of_lt",
+          "line": 3056
+        },
+        {
+          "kind": "theorem",
+          "name": "u32_ofNat_toNat",
+          "qualified_name_hint": "KernelSoundness.u32_ofNat_toNat",
+          "line": 3064
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_div_go_add_mod_go",
+          "qualified_name_hint": "KernelSoundness.nat_div_go_add_mod_go",
+          "line": 3069
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mod_add_div",
+          "qualified_name_hint": "KernelSoundness.nat_mod_add_div",
+          "line": 3084
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_div_lt_of_lt_mul",
+          "qualified_name_hint": "KernelSoundness.nat_div_lt_of_lt_mul",
+          "line": 3102
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_euclid_unique",
+          "qualified_name_hint": "KernelSoundness.nat_euclid_unique",
+          "line": 3111
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_div_div",
+          "qualified_name_hint": "KernelSoundness.nat_div_div",
+          "line": 3151
+        },
+        {
+          "kind": "def",
+          "name": "decodeU32",
+          "qualified_name_hint": "KernelSoundness.decodeU32",
+          "line": 3173
+        },
+        {
+          "kind": "theorem",
+          "name": "u8_mod_256",
+          "qualified_name_hint": "KernelSoundness.u8_mod_256",
+          "line": 3186
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeU32_encodeU32",
+          "qualified_name_hint": "KernelSoundness.decodeU32_encodeU32",
+          "line": 3190
+        },
+        {
+          "kind": "def",
+          "name": "encodeBool",
+          "qualified_name_hint": "KernelSoundness.encodeBool",
+          "line": 3212
+        },
+        {
+          "kind": "def",
+          "name": "decodeBool",
+          "qualified_name_hint": "KernelSoundness.decodeBool",
+          "line": 3214
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeBool_encodeBool",
+          "qualified_name_hint": "KernelSoundness.decodeBool_encodeBool",
+          "line": 3222
+        },
+        {
+          "kind": "def",
+          "name": "encodeBytes",
+          "qualified_name_hint": "KernelSoundness.encodeBytes",
+          "line": 3226
+        },
+        {
+          "kind": "def",
+          "name": "decodeBytes",
+          "qualified_name_hint": "KernelSoundness.decodeBytes",
+          "line": 3229
+        },
+        {
+          "kind": "theorem",
+          "name": "append_assoc",
+          "qualified_name_hint": "KernelSoundness.append_assoc",
+          "line": 3235
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeBytes_encodeBytes",
+          "qualified_name_hint": "KernelSoundness.decodeBytes_encodeBytes",
+          "line": 3241
+        },
+        {
+          "kind": "def",
+          "name": "concatMap",
+          "qualified_name_hint": "KernelSoundness.concatMap",
+          "line": 3255
+        },
+        {
+          "kind": "def",
+          "name": "encodeList",
+          "qualified_name_hint": "KernelSoundness.encodeList",
+          "line": 3259
+        },
+        {
+          "kind": "def",
+          "name": "decodeListN",
+          "qualified_name_hint": "KernelSoundness.decodeListN",
+          "line": 3262
+        },
+        {
+          "kind": "def",
+          "name": "decodeList",
+          "qualified_name_hint": "KernelSoundness.decodeList",
+          "line": 3270
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeListN_concatMap",
+          "qualified_name_hint": "KernelSoundness.decodeListN_concatMap",
+          "line": 3275
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeList_encodeList",
+          "qualified_name_hint": "KernelSoundness.decodeList_encodeList",
+          "line": 3288
+        },
+        {
+          "kind": "def",
+          "name": "roleToByte",
+          "qualified_name_hint": "KernelSoundness.roleToByte",
+          "line": 3302
+        },
+        {
+          "kind": "def",
+          "name": "byteToRole",
+          "qualified_name_hint": "KernelSoundness.byteToRole",
+          "line": 3306
+        },
+        {
+          "kind": "theorem",
+          "name": "byteToRole_roleToByte",
+          "qualified_name_hint": "KernelSoundness.byteToRole_roleToByte",
+          "line": 3311
+        },
+        {
+          "kind": "def",
+          "name": "stratumToByte",
+          "qualified_name_hint": "KernelSoundness.stratumToByte",
+          "line": 3314
+        },
+        {
+          "kind": "def",
+          "name": "byteToStratum",
+          "qualified_name_hint": "KernelSoundness.byteToStratum",
+          "line": 3317
+        },
+        {
+          "kind": "theorem",
+          "name": "byteToStratum_stratumToByte",
+          "qualified_name_hint": "KernelSoundness.byteToStratum_stratumToByte",
+          "line": 3321
+        },
+        {
+          "kind": "structure",
+          "name": "WireTaint",
+          "qualified_name_hint": "KernelSoundness.WireTaint",
+          "line": 3324
+        },
+        {
+          "kind": "def",
+          "name": "strictAscFrom",
+          "qualified_name_hint": "KernelSoundness.strictAscFrom",
+          "line": 3330
+        },
+        {
+          "kind": "def",
+          "name": "strictAsc",
+          "qualified_name_hint": "KernelSoundness.strictAsc",
+          "line": 3334
+        },
+        {
+          "kind": "def",
+          "name": "WFWireTaint",
+          "qualified_name_hint": "KernelSoundness.WFWireTaint",
+          "line": 3338
+        },
+        {
+          "kind": "def",
+          "name": "encodeWireTaint",
+          "qualified_name_hint": "KernelSoundness.encodeWireTaint",
+          "line": 3342
+        },
+        {
+          "kind": "def",
+          "name": "decodeTaintSetAux",
+          "qualified_name_hint": "KernelSoundness.decodeTaintSetAux",
+          "line": 3345
+        },
+        {
+          "kind": "def",
+          "name": "decodeTaintSet",
+          "qualified_name_hint": "KernelSoundness.decodeTaintSet",
+          "line": 3359
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeTaintSetAux_encode",
+          "qualified_name_hint": "KernelSoundness.decodeTaintSetAux_encode",
+          "line": 3363
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeTaintSet_encode",
+          "qualified_name_hint": "KernelSoundness.decodeTaintSet_encode",
+          "line": 3384
+        },
+        {
+          "kind": "def",
+          "name": "decodeWireTaint",
+          "qualified_name_hint": "KernelSoundness.decodeWireTaint",
+          "line": 3396
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeWireTaint_encode",
+          "qualified_name_hint": "KernelSoundness.decodeWireTaint_encode",
+          "line": 3404
+        },
+        {
+          "kind": "inductive",
+          "name": "WireLevel",
+          "qualified_name_hint": "KernelSoundness.WireLevel",
+          "line": 3417
+        },
+        {
+          "kind": "def",
+          "name": "encodeLevel",
+          "qualified_name_hint": "KernelSoundness.encodeLevel",
+          "line": 3425
+        },
+        {
+          "kind": "def",
+          "name": "decodeLevelFuel",
+          "qualified_name_hint": "KernelSoundness.decodeLevelFuel",
+          "line": 3432
+        },
+        {
+          "kind": "def",
+          "name": "decodeLevel",
+          "qualified_name_hint": "KernelSoundness.decodeLevel",
+          "line": 3455
+        },
+        {
+          "kind": "def",
+          "name": "levelNodes",
+          "qualified_name_hint": "KernelSoundness.levelNodes",
+          "line": 3458
+        },
+        {
+          "kind": "theorem",
+          "name": "levelNodes_le_len",
+          "qualified_name_hint": "KernelSoundness.levelNodes_le_len",
+          "line": 3465
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeLevelFuel_encode",
+          "qualified_name_hint": "KernelSoundness.decodeLevelFuel_encode",
+          "line": 3481
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeLevel_encodeLevel",
+          "qualified_name_hint": "KernelSoundness.decodeLevel_encodeLevel",
+          "line": 3532
+        },
+        {
+          "kind": "inductive",
+          "name": "WireTerm",
+          "qualified_name_hint": "KernelSoundness.WireTerm",
+          "line": 3538
+        },
+        {
+          "kind": "def",
+          "name": "WFWireTerm",
+          "qualified_name_hint": "KernelSoundness.WFWireTerm",
+          "line": 3548
+        },
+        {
+          "kind": "def",
+          "name": "encodeTerm",
+          "qualified_name_hint": "KernelSoundness.encodeTerm",
+          "line": 3561
+        },
+        {
+          "kind": "def",
+          "name": "decodeTermFuel",
+          "qualified_name_hint": "KernelSoundness.decodeTermFuel",
+          "line": 3573
+        },
+        {
+          "kind": "def",
+          "name": "decodeTerm",
+          "qualified_name_hint": "KernelSoundness.decodeTerm",
+          "line": 3621
+        },
+        {
+          "kind": "def",
+          "name": "termNodes",
+          "qualified_name_hint": "KernelSoundness.termNodes",
+          "line": 3624
+        },
+        {
+          "kind": "theorem",
+          "name": "termNodes_le_len",
+          "qualified_name_hint": "KernelSoundness.termNodes_le_len",
+          "line": 3633
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeTermFuel_encode",
+          "qualified_name_hint": "KernelSoundness.decodeTermFuel_encode",
+          "line": 3669
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeTerm_encodeTerm",
+          "qualified_name_hint": "KernelSoundness.decodeTerm_encodeTerm",
+          "line": 3783
+        },
+        {
+          "kind": "structure",
+          "name": "WireCtor",
+          "qualified_name_hint": "KernelSoundness.WireCtor",
+          "line": 3789
+        },
+        {
+          "kind": "def",
+          "name": "WFWireCtor",
+          "qualified_name_hint": "KernelSoundness.WFWireCtor",
+          "line": 3795
+        },
+        {
+          "kind": "def",
+          "name": "encodeCtor",
+          "qualified_name_hint": "KernelSoundness.encodeCtor",
+          "line": 3798
+        },
+        {
+          "kind": "def",
+          "name": "decodeCtor",
+          "qualified_name_hint": "KernelSoundness.decodeCtor",
+          "line": 3801
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeCtor_encodeCtor",
+          "qualified_name_hint": "KernelSoundness.decodeCtor_encodeCtor",
+          "line": 3807
+        },
+        {
+          "kind": "def",
+          "name": "encodeConstraint",
+          "qualified_name_hint": "KernelSoundness.encodeConstraint",
+          "line": 3818
+        },
+        {
+          "kind": "def",
+          "name": "decodeConstraint",
+          "qualified_name_hint": "KernelSoundness.decodeConstraint",
+          "line": 3821
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeConstraint_encode",
+          "qualified_name_hint": "KernelSoundness.decodeConstraint_encode",
+          "line": 3826
+        },
+        {
+          "kind": "inductive",
+          "name": "WireDecl",
+          "qualified_name_hint": "KernelSoundness.WireDecl",
+          "line": 3835
+        },
+        {
+          "kind": "def",
+          "name": "WFDeclWire",
+          "qualified_name_hint": "KernelSoundness.WFDeclWire",
+          "line": 3849
+        },
+        {
+          "kind": "def",
+          "name": "encodeDecl",
+          "qualified_name_hint": "KernelSoundness.encodeDecl",
+          "line": 3865
+        },
+        {
+          "kind": "def",
+          "name": "decodeDecl",
+          "qualified_name_hint": "KernelSoundness.decodeDecl",
+          "line": 3884
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeDecl_tag1",
+          "qualified_name_hint": "KernelSoundness.decodeDecl_tag1",
+          "line": 3938
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeDecl_tag2",
+          "qualified_name_hint": "KernelSoundness.decodeDecl_tag2",
+          "line": 3952
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeDecl_tag3",
+          "qualified_name_hint": "KernelSoundness.decodeDecl_tag3",
+          "line": 3965
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeDecl_tag4",
+          "qualified_name_hint": "KernelSoundness.decodeDecl_tag4",
+          "line": 3981
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeDecl_tag5",
+          "qualified_name_hint": "KernelSoundness.decodeDecl_tag5",
+          "line": 3989
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeDecl_encodeDecl",
+          "qualified_name_hint": "KernelSoundness.decodeDecl_encodeDecl",
+          "line": 3996
+        },
+        {
+          "kind": "structure",
+          "name": "WireBundle",
+          "qualified_name_hint": "KernelSoundness.WireBundle",
+          "line": 4100
+        },
+        {
+          "kind": "def",
+          "name": "WFBundle",
+          "qualified_name_hint": "KernelSoundness.WFBundle",
+          "line": 4105
+        },
+        {
+          "kind": "def",
+          "name": "encodePayload",
+          "qualified_name_hint": "KernelSoundness.encodePayload",
+          "line": 4108
+        },
+        {
+          "kind": "def",
+          "name": "consumePrefix",
+          "qualified_name_hint": "KernelSoundness.consumePrefix",
+          "line": 4111
+        },
+        {
+          "kind": "theorem",
+          "name": "consumePrefix_append",
+          "qualified_name_hint": "KernelSoundness.consumePrefix_append",
+          "line": 4116
+        },
+        {
+          "kind": "def",
+          "name": "decodePayload",
+          "qualified_name_hint": "KernelSoundness.decodePayload",
+          "line": 4124
+        },
+        {
+          "kind": "theorem",
+          "name": "decodePayload_encodePayload",
+          "qualified_name_hint": "KernelSoundness.decodePayload_encodePayload",
+          "line": 4133
+        },
+        {
+          "kind": "def",
+          "name": "shaRoundConstants",
+          "qualified_name_hint": "KernelSoundness.shaRoundConstants",
+          "line": 4149
+        },
+        {
+          "kind": "def",
+          "name": "atOr",
+          "qualified_name_hint": "KernelSoundness.atOr",
+          "line": 4159
+        },
+        {
+          "kind": "def",
+          "name": "beBytes",
+          "qualified_name_hint": "KernelSoundness.beBytes",
+          "line": 4164
+        },
+        {
+          "kind": "def",
+          "name": "shaBitwise",
+          "qualified_name_hint": "KernelSoundness.shaBitwise",
+          "line": 4167
+        },
+        {
+          "kind": "def",
+          "name": "shaNibbleTable",
+          "qualified_name_hint": "KernelSoundness.shaNibbleTable",
+          "line": 4171
+        },
+        {
+          "kind": "def",
+          "name": "shaXorTable",
+          "qualified_name_hint": "KernelSoundness.shaXorTable",
+          "line": 4174
+        },
+        {
+          "kind": "def",
+          "name": "shaAndTable",
+          "qualified_name_hint": "KernelSoundness.shaAndTable",
+          "line": 4175
+        },
+        {
+          "kind": "def",
+          "name": "shaWordwise",
+          "qualified_name_hint": "KernelSoundness.shaWordwise",
+          "line": 4177
+        },
+        {
+          "kind": "def",
+          "name": "shaWord",
+          "qualified_name_hint": "KernelSoundness.shaWord",
+          "line": 4181
+        },
+        {
+          "kind": "def",
+          "name": "shaXor32",
+          "qualified_name_hint": "KernelSoundness.shaXor32",
+          "line": 4182
+        },
+        {
+          "kind": "def",
+          "name": "shaAnd32",
+          "qualified_name_hint": "KernelSoundness.shaAnd32",
+          "line": 4183
+        },
+        {
+          "kind": "def",
+          "name": "shaRot",
+          "qualified_name_hint": "KernelSoundness.shaRot",
+          "line": 4184
+        },
+        {
+          "kind": "def",
+          "name": "shaMix",
+          "qualified_name_hint": "KernelSoundness.shaMix",
+          "line": 4185
+        },
+        {
+          "kind": "def",
+          "name": "shaSchedule",
+          "qualified_name_hint": "KernelSoundness.shaSchedule",
+          "line": 4187
+        },
+        {
+          "kind": "def",
+          "name": "shaRound",
+          "qualified_name_hint": "KernelSoundness.shaRound",
+          "line": 4197
+        },
+        {
+          "kind": "def",
+          "name": "shaHashBlocks",
+          "qualified_name_hint": "KernelSoundness.shaHashBlocks",
+          "line": 4215
+        },
+        {
+          "kind": "def",
+          "name": "sha256",
+          "qualified_name_hint": "KernelSoundness.sha256",
+          "line": 4222
+        },
+        {
+          "kind": "theorem",
+          "name": "sha256_length",
+          "qualified_name_hint": "KernelSoundness.sha256_length",
+          "line": 4228
+        },
+        {
+          "kind": "def",
+          "name": "encodeDcert",
+          "qualified_name_hint": "KernelSoundness.encodeDcert",
+          "line": 4230
+        },
+        {
+          "kind": "def",
+          "name": "decodeDcert",
+          "qualified_name_hint": "KernelSoundness.decodeDcert",
+          "line": 4234
+        },
+        {
+          "kind": "theorem",
+          "name": "encodePayload_min_len",
+          "qualified_name_hint": "KernelSoundness.encodePayload_min_len",
+          "line": 4249
+        },
+        {
+          "kind": "theorem",
+          "name": "dcert_encode_decode_roundtrip",
+          "qualified_name_hint": "KernelSoundness.dcert_encode_decode_roundtrip",
+          "line": 4261
+        },
+        {
+          "kind": "theorem",
+          "name": "dcert_encode_injective",
+          "qualified_name_hint": "KernelSoundness.dcert_encode_injective",
+          "line": 4284
+        },
+        {
+          "kind": "theorem",
+          "name": "dcert_term_encode_injective",
+          "qualified_name_hint": "KernelSoundness.dcert_term_encode_injective",
+          "line": 4294
+        },
+        {
+          "kind": "theorem",
+          "name": "dcert_trailing_bytes_rejected",
+          "qualified_name_hint": "KernelSoundness.dcert_trailing_bytes_rejected",
+          "line": 4309
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 4,
+        "def": 113,
+        "inductive": 14,
+        "structure": 6,
+        "theorem": 177
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "b36ea4f3949ccb1354fdb4e5bb5bc6a46ee50f097f96e0996526b977cb1c8d12": {
       "byte_size": 12344,
