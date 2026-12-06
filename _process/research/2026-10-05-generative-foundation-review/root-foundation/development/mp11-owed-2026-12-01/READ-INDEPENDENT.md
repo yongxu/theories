@@ -56,8 +56,8 @@ I did not read the cited external publications, unrelated theorem bodies, or the
 [cstep]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Correlation.lean#L61
 [per]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L814
 [star]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WebEnsembles.lean#L692
-[cross]: ../../../../../../theories/becoming/results/atlas/entries/correspondences.json#L78018
-[entry]: ../../../../../../theories/becoming/results/atlas/entries/correspondences.json#L77986
+[cross]: ../../../../../../theories/becoming/results/wisdom/history/correspondences.json#L78018
+[entry]: ../../../../../../theories/becoming/results/wisdom/history/correspondences.json#L77986
 [mdef]: https://github.com/leanprover-community/mathlib4/blob/ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa/Mathlib/LinearAlgebra/Matrix/Irreducible/Defs.lean#L88
 [mnorm]: https://github.com/leanprover-community/mathlib4/blob/ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa/Mathlib/Analysis/Matrix/Normed.lean#L453
 [edge]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousTurning.lean#L270

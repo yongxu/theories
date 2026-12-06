@@ -44,7 +44,7 @@ Freeze the reversed-endpoint implication above as the falsifier. In-memory enume
 
 ## Map and verdict
 
-Add `mean-and-typical-growth-on-a-course` beside `03-KNOWING.md#r-typicality-by-counting`, with its own `r-` anchor. Link from `04-LIFE.md#blind-selection` and `05-COLLECTIVES.md#optimum-cases`. Settle only **bet-hedging** in “Life-history and genome-decay classics: senescence, Gompertz, Muller's ratchet, mutational meltdown, Dollo's law, the Baldwin effect, bet-hedging”. [Atlas source](../../../../../../../theories/becoming/results/atlas/entries/correspondence_groups.json)
+Add `mean-and-typical-growth-on-a-course` beside `03-KNOWING.md#r-typicality-by-counting`, with its own `r-` anchor. Link from `04-LIFE.md#blind-selection` and `05-COLLECTIVES.md#optimum-cases`. Settle only **bet-hedging** in “Life-history and genome-decay classics: senescence, Gompertz, Muller's ratchet, mutational meltdown, Dollo's law, the Baldwin effect, bet-hedging”. [Atlas source](../../../../../../../theories/becoming/results/wisdom/history/correspondence_groups.json)
 
 **Build** the typical-course comparison and even-money specialization. The substantive gap in the proofs read is why higher mean offspring can lose on a share of courses tending to one. The stock supplies the mean identity and allocation inequality within a few rewrites. This read-only scout ran no Lean compile.
 

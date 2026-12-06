@@ -13,7 +13,7 @@ Every entry is an AI reading. No person has read any of it.
 
 ## What was built
 
-- **The crosswalk** ([page](../../../../../../theories/becoming/results/atlas/CROSSWALK.md), [entries](../../../../../../theories/becoming/results/atlas/entries/correspondences.json)) has 1,183 entries in 28 groups: 16 earlier folders and 12 domains. Each entry gives:
+- **The crosswalk** ([page](../../../../../../theories/becoming/results/atlas/CROSSWALK.md), [entries](../../../../../../theories/becoming/results/wisdom/history/correspondences.json)) has 1,183 entries in 28 groups: 16 earlier folders and 12 domains. Each entry gives:
   - one claim in its source's own sense, with a quotation where the source is stored here;
   - what became of it in the live account;
   - its relation to the account: agreement 相合, scope 定域, divergence 相分 or contrary reading 反读;

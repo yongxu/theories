@@ -1,6 +1,6 @@
 Reviewed **`ca34a6772`**. High and medium findings remain for landing or a reasoned handoff.
 
-**Crosswalk** = [correspondences.json](../../../../../../../../theories/becoming/results/atlas/entries/correspondences.json); **Dynamics** = [dynamics.json](../../../../../../../../theories/becoming/results/atlas/entries/dynamics.json). Repeated occurrences of one error share a row.
+**Crosswalk** = [correspondences.json](../../../../../../../../theories/becoming/results/wisdom/history/correspondences.json); **Dynamics** = [dynamics.json](../../../../../../../../theories/becoming/results/atlas/entries/dynamics.json). Repeated occurrences of one error share a row.
 
 | File | Line | Quoted — ≤25 words | Severity | What is wrong | Exact replacement |
 |---|---|---|---|---|---|

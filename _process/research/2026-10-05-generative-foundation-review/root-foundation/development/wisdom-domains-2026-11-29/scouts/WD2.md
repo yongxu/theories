@@ -59,7 +59,7 @@ arrow {A : Type} [DecidableEq A] (a b c : A) (h : PairwiseDistinct a b c)
 
 ### Landing
 
-`Becoming/JudgingTogether.lean`, approximately 250–330 lines including the cycle, is a Rule 9 leaf specializing product courses and copying. Add `odd-jury-error` beside `05-COLLECTIVES.md#r-a-pool-read-by-its-majority`; link from `03-KNOWING.md#r-typicality-by-counting`. Condorcet upgrades an existing correspondence at line 3464. No “Absent” entry closes. Line 3569 reads “Arrow's impossibility and the Paretian liberal. 'Arrow' in the live text is Arrow and Fisher 1974.” Full Arrow would settle only its first clause. [Crosswalk source](../../../../../../../theories/becoming/results/atlas/entries/correspondence_groups.json)
+`Becoming/JudgingTogether.lean`, approximately 250–330 lines including the cycle, is a Rule 9 leaf specializing product courses and copying. Add `odd-jury-error` beside `05-COLLECTIVES.md#r-a-pool-read-by-its-majority`; link from `03-KNOWING.md#r-typicality-by-counting`. Condorcet upgrades an existing correspondence at line 3464. No “Absent” entry closes. Line 3569 reads “Arrow's impossibility and the Paretian liberal. 'Arrow' in the live text is Arrow and Fisher 1974.” Full Arrow would settle only its first clause. [Crosswalk source](../../../../../../../theories/becoming/results/wisdom/history/correspondence_groups.json)
 
 PL’s worktree still has the base sources. Cite its overlays `SurvivingDraws.copied_share_eq` (:226, unanimity on copied draws) and `VotedElimination.halving` (:242, surviving rules). Cite EV17’s `SelectionHorizon` for horizon effects, SY’s `LocksAndSpread` for urn dependence, KJ/RA’s fibre laws, CE’s minority-erasure witness and LG’s `Soundness` for evaluation against a target.
 

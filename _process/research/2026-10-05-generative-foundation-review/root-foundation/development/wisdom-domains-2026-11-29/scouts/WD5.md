@@ -55,7 +55,7 @@ Freeze direct tape enumeration against the proposed formulas. All 648 combinatio
 
 Allow 140–190 lines in `Becoming/PairForgiveness.lean`. A focused compile must check tape order, projection to `answering`, product arithmetic and the empty axiom report. This scout ran no Lean compile.
 
-Home the record `mutual-giving-after-a-breach` in [05 §5, `#giving-waits`](../../../../../../../theories/becoming/chapters/05-COLLECTIVES.md). Link it from both the window and chance records. No crosswalk “Absent” line closes outright. The nearest reads “Rate-induced tipping by name, a critical rate of a regime, noise-induced transition, escape times beyond one pair's geometric bound”. [Atlas source](../../../../../../../theories/becoming/results/atlas/entries/correspondence_groups.json)
+Home the record `mutual-giving-after-a-breach` in [05 §5, `#giving-waits`](../../../../../../../theories/becoming/chapters/05-COLLECTIVES.md). Link it from both the window and chance records. No crosswalk “Absent” line closes outright. The nearest reads “Rate-induced tipping by name, a critical rate of a regime, noise-induced transition, escape times beyond one pair's geometric bound”. [Atlas source](../../../../../../../theories/becoming/results/wisdom/history/correspondence_groups.json)
 
 Cite PL’s `mass_all` and copied-draw wall, EV17’s `SelectionHorizon` for selection comparisons, SY’s `LocksAndSpread` for closed classes, KJ/RA’s `GfpBridge` for APS, CE’s hysteresis theorem and LG’s `Soundness` for evaluative claims. [Workboard](../../../../../../../_process/BECOMING-WORKBOARD.md)
 

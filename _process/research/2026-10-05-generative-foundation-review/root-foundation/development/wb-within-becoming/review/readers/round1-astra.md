@@ -54,7 +54,7 @@ I found no mismatch in the changed navigation/spine quotation strings I inspecte
 [Collective]: ../../../../../../../../theories/becoming/topics/COLLECTIVE-DIRECTION.md
 [Examples]: ../../../../../../../../theories/becoming/topics/USES-EXAMPLES.md
 [Examples ZH]: ../../../../../../../../theories/becoming/topics/USES-EXAMPLES.zh.md
-[Atlas]: ../../../../../../../../theories/becoming/results/atlas/entries/correspondences.json
+[Atlas]: ../../../../../../../../theories/becoming/results/wisdom/history/correspondences.json
 [AGENTS]: ../../../../../../../../AGENTS.md
 [Self-concern record]: ../../../../../../../../theories/becoming/results/records/self-concern-and-c-under-the-condition.json
 [Root-edge record]: ../../../../../../../../theories/becoming/results/records/one-root-to-its-edge.json

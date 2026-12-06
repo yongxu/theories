@@ -59,7 +59,7 @@ Extend the existing records at `02-MAP.md#r-a-need-with-a-cap` and `05-COLLECTIV
 
 > A need with an upper bound: too much of a thing as what ends a formation. A need here is met from below. Thin neighbours only: overcompensating giving can cycle for ever (02) and end levels above a top (review/SCIENCES.md), and the optimum laws of 05 name it as not shown
 
-Replace with “A required level can fall below need or exceed cap. `a-need-with-a-cap` gives both margins exactly under balance. Excess entails inactivity when activity requires band membership.” A constantly active formation at level 2 with need and cap 1 witnesses the missing premise. [correspondence_groups.json:2190](../../../../../../../theories/becoming/results/atlas/entries/correspondence_groups.json)
+Replace with “A required level can fall below need or exceed cap. `a-need-with-a-cap` gives both margins exactly under balance. Excess entails inactivity when activity requires band membership.” A constantly active formation at level 2 with need and cap 1 witnesses the missing premise. [correspondence_groups.json:2190](../../../../../../../theories/becoming/results/wisdom/history/correspondence_groups.json)
 
 **Build the finite stopping join.** Cite PL’s off-support indistinguishability, EV17’s horizon-dependent selection, SY’s `ReturnInReadings`, KJ/RA’s reserve drain and fibre judges, CE’s harm-aware quotient, and LG’s evaluation soundness. The new result connects a measurable pre-decision comparison to the exact intake where a rising proxy begins costing condition grade.
 

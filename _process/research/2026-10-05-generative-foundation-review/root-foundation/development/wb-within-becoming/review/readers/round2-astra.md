@@ -35,7 +35,7 @@ The recurring problem remains scope during restatement: particular assumptions b
 [ZH screen]: ../../../../../../../navigation/README-ZH.md
 [One]: ../../../../../../../../theories/becoming/ONE-PAGE.md
 [Opening]: ../../../../../../../../theories/becoming/topics/OPENING.md
-[Atlas]: ../../../../../../../../theories/becoming/results/atlas/entries/correspondences.json
+[Atlas]: ../../../../../../../../theories/becoming/results/wisdom/history/correspondences.json
 [Philosophy]: ../../../../../../../../theories/becoming/review/PHILOSOPHY.md
 [Classical dossier]: ../../../../../../../../theories/becoming/review/CLASSICAL-TEXTS.md
 [AGENTS]: ../../../../../../../../AGENTS.md

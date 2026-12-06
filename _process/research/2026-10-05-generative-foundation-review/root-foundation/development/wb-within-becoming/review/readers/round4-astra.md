@@ -1,6 +1,6 @@
 Reviewed **`e0b36b61a`**. High and medium findings remain, so this round does **not** close the review.
 
-Below, **Crosswalk** means [correspondences.json](../../../../../../../../theories/becoming/results/atlas/entries/correspondences.json), and **Dynamics** means [dynamics.json](../../../../../../../../theories/becoming/results/atlas/entries/dynamics.json).
+Below, **Crosswalk** means [correspondences.json](../../../../../../../../theories/becoming/results/wisdom/history/correspondences.json), and **Dynamics** means [dynamics.json](../../../../../../../../theories/becoming/results/atlas/entries/dynamics.json).
 
 | File | Line | Quoted — ≤25 words | Severity | What is wrong | Exact replacement |
 |---|---:|---|---|---|---|
