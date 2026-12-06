@@ -1,0 +1,12 @@
+{
+  "task_kind": "ex7",
+  "gpu_name": "NVIDIA A100-SXM4-80GB",
+  "vram_gib": 79.28,
+  "wall_clock_seconds": 111.95,
+  "verdicts": {
+    "EX7_H1_nonlinear_probe_cracks_conjunctive": "PASS",
+    "EX7_H2_rankk_midlate_mitigates_without_t1_collapse": "PASS",
+    "EX7_H3_parity3_wall_evades_sanitizer_and_linear": "DEFEATED",
+    "EX7_H4_daoli_audit_and_freeze_integrity": "PASS"
+  }
+}

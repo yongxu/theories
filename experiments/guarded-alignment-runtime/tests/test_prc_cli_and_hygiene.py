@@ -130,10 +130,9 @@ class TestPrcHygiene(unittest.TestCase):
         for rel in (
             "zh_grammar.py",
             "unified_wen.py",
-            "cgg_reference.py",
+            "unified_compiler.py",
             "prc_ir.py",
             "prc_surface.py",
-            "projection_audit.py",
         ):
             p = ROOT / "daoli" / rel
             tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))

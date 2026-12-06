@@ -1,5 +1,7 @@
 # Phase 4A / 4B Empirical Recommendation Report (`3.5`)
 
+> **历史阶段计划/快照（非现行指令，2026-12-06 标注）：** 本文件保留作过程溯源与历史链接锚点，不代表当前方向或活跃约束。现行原则、方向与实时任务请看 [`AGENTS.md`](../AGENTS.md)、[`DIRECTION.md`](DIRECTION.md) 与 [协同看板](BECOMING-WORKBOARD.md)。
+
 > **Status:** Converged Phase 3 Decision Recommendation (`PRC1` M3.3b `3.5`), aligned 100% with Ren's 3 December WASM + self-hosting roadmap ([3 Dec conversation record](../sources/15-codex-theory-conversations/2026-12-03-premise-refutation-compiler-and-high-density-language.md) & cross-session supplement `c330f9e0`) and [`PREMISE-REFUTATION-COMPILER-PLAN.md`](PREMISE-REFUTATION-COMPILER-PLAN.md) (`v2.1`).  
 > **Recommendation:** **GO for Phase 4A** (Rust `<150 KB wasm32` permanent micro-kernel + Stage 0 compiler & pure-Rust SAT solver differential-tested against Stage -1 `PRC1+PRC2` oracles); **CONDITIONAL GO for Phase 4B** (demand-driven 5-primitive self-hosted `文` → `wasm32` + Lean 4 export, gated on Phase 4A parity and live human A/B cold-read confirmation).
 

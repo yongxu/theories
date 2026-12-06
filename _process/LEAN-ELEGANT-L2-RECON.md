@@ -1,5 +1,7 @@
 # Phase L2 technical recon
 
+> **历史阶段计划/快照（非现行指令，2026-12-06 标注）：** 本文件保留作过程溯源与历史链接锚点，不代表当前方向或活跃约束。现行原则、方向与实时任务请看 [`AGENTS.md`](../AGENTS.md)、[`DIRECTION.md`](DIRECTION.md) 与 [协同看板](BECOMING-WORKBOARD.md)。
+
 AI-written, 29 November 2026. Proposed theorem designs. The local Lean workspace pins Lean 4.30.0-rc2 and Mathlib `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`. A local Lean signature probe compiled the Willems, pullback, Grönwall, Picard–Lindelöf, joint-eigenspace, Kraus and sector-law interfaces used below. The two additional Mathlib targets built locally were `Mathlib.Analysis.ODE.DiscreteGronwall` and `Mathlib.Analysis.InnerProductSpace.JointEigenspace`. [Phase L1 result](../theories/becoming/KERNEL.md) · [Roadmap](../sources/15-codex-theory-conversations/2026-11-29-lean-elegant-completion-roadmap-and-pause-neural-c.md)
 
 ## L2a. Coupled open handoffs

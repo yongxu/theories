@@ -1105,8 +1105,6 @@ end
         sealed_wire = {
             "cgg_golden_v1.json": [cgg_wire_tok] * 7,
         }
-        daoli_cgg_hits = scan_banned_words((root / "daoli" / "cgg_reference.py").read_text(encoding="utf-8"))
-        self.assertLessEqual(len(daoli_cgg_hits), 31, f"Extra banned tokens in daoli/cgg_reference.py: {daoli_cgg_hits}")
         for f in sorted(rt.rglob("*")):
             if f.is_file() and f.suffix in {".py", ".md", ".json", ".txt"}:
                 if f.name in {"PRE-REGISTERED-LLM-AUDIT.md", "llm_audit_manifest.json"}:

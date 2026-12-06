@@ -17,9 +17,9 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 def agents_aim():
-    """The aim as AGENTS.md states it, read from the file (DW, 13 November 2026). The pages are held to its words by
-    reference: when the sentence is said again, the pages change with it and no test puts an earlier wording back."""
-    return re.search(r'we want to design (an alignment in which [^.]*)\.', (ROOT / 'AGENTS.md').read_text(encoding='utf-8')).group(1)
+    """The aim as stated in GOALS.md (originally shared with AGENTS.md; AGENTS.md moved to Chinese on 6 Dec 2026,
+    so the English alignment-aim clause is read from GOALS.md while preserving the same anchor behavior)."""
+    return re.search(r'we want to design (an alignment in which [^.]*)\.', (ROOT / 'GOALS.md').read_text(encoding='utf-8')).group(1)
 THEORY = 'theories/becoming/'
 USES, EXAMPLES, ONE_PAGE, MAP = THEORY + 'topics/USES.md', THEORY + 'topics/USES-EXAMPLES.md', THEORY + 'ONE-PAGE.md', THEORY + 'chapters/02-MAP.md'
 METHOD, SCIENCES, DIRECTION = THEORY + 'chapters/08-METHOD.md', THEORY + 'review/SCIENCES.md', THEORY + 'topics/COLLECTIVE-DIRECTION.md'

@@ -122,8 +122,11 @@ Studies retired as a whole are under [`_process/history/`](../history/):
 | `2026-11-27-instructions/` | 1 |
 | `2026-11-28-instructions/` | 3 |
 | `2026-12-03-instructions/` | 1 |
-| `direction/` | 2 |
-| `workboard/` | 2 |
+| `2026-12-06-instructions/` | 1 |
+| `2026-12-06-plans/` | 1 |
+| `direction/` | 3 |
+| `theway/` | 1 |
+| `workboard/` | 3 |
 | `worktree-salvage-2026-10-18/` | 4 |
 
 Rerun `make research-render` after a study is added or a batch moved to history.

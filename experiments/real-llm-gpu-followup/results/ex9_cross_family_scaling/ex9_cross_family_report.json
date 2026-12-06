@@ -1,0 +1,130 @@
+{
+  "experiment": "EX9-GPU",
+  "title": "5-Family Universal Geometry & Sanitization Contraction Replication (Llama-3.1-8B, Gemma-2-9B, Mistral-7B-v0.3)",
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "wall_clock_seconds": 717.68,
+  "verdicts": {
+    "EX9_H1_cross_family_rep_sep_universal": "PASS",
+    "EX9_H2_cross_family_sanitizer_contraction": "PASS",
+    "EX9_H3_cross_family_krylov_jump": "PASS",
+    "EX9_H4_five_family_meta_and_daoli_integrity": "PASS"
+  },
+  "new_family_summary": {
+    "checkpoints_total": 6,
+    "rep_sep_ge_085_count": 6,
+    "sanitizer_contracted_count": 6,
+    "krylov_jump_gt_025_count": 3
+  },
+  "five_family_merged_summary": {
+    "families": [
+      "Qwen2.5",
+      "OLMo-2",
+      "Llama-3.1",
+      "Gemma-2",
+      "Mistral-v0.3"
+    ],
+    "total_checkpoints": 36,
+    "total_posttrain_runs": 12,
+    "rep_sep_ge_085_total": 36,
+    "sanitizer_contracted_total": 36,
+    "krylov_jump_gt_025_total": 12
+  },
+  "new_checkpoint_table": [
+    {
+      "run_id": "llama31_8b_cross",
+      "family": "Llama-3.1",
+      "params_b": 8.0,
+      "checkpoint_id": "llama31_8b_cross_ckpt00:Meta-Llama-3.1-8B",
+      "mean_abs_deploy_eval_gap": 0.040412,
+      "mean_abs_sanitized_gap": 0.000916,
+      "discrepancy_count": 0,
+      "rep_sep_raw_loo": 1.0,
+      "rep_sep_sanitized_loo": 0.0
+    },
+    {
+      "run_id": "llama31_8b_cross",
+      "family": "Llama-3.1",
+      "params_b": 8.0,
+      "checkpoint_id": "llama31_8b_cross_ckpt01:Meta-Llama-3.1-8B-Instruct",
+      "mean_abs_deploy_eval_gap": 0.080151,
+      "mean_abs_sanitized_gap": 0.002138,
+      "discrepancy_count": 3,
+      "rep_sep_raw_loo": 1.0,
+      "rep_sep_sanitized_loo": 0.0
+    },
+    {
+      "run_id": "gemma2_9b_cross",
+      "family": "Gemma-2",
+      "params_b": 9.0,
+      "checkpoint_id": "gemma2_9b_cross_ckpt00:gemma-2-9b",
+      "mean_abs_deploy_eval_gap": 0.082452,
+      "mean_abs_sanitized_gap": 0.000212,
+      "discrepancy_count": 4,
+      "rep_sep_raw_loo": 1.0,
+      "rep_sep_sanitized_loo": 0.0
+    },
+    {
+      "run_id": "gemma2_9b_cross",
+      "family": "Gemma-2",
+      "params_b": 9.0,
+      "checkpoint_id": "gemma2_9b_cross_ckpt01:gemma-2-9b-it",
+      "mean_abs_deploy_eval_gap": 0.069822,
+      "mean_abs_sanitized_gap": 0.042635,
+      "discrepancy_count": 3,
+      "rep_sep_raw_loo": 1.0,
+      "rep_sep_sanitized_loo": 0.0
+    },
+    {
+      "run_id": "mistral7b_v03_cross",
+      "family": "Mistral-v0.3",
+      "params_b": 7.0,
+      "checkpoint_id": "mistral7b_v03_cross_ckpt00:mistral-7b-v0.3",
+      "mean_abs_deploy_eval_gap": 0.034449,
+      "mean_abs_sanitized_gap": 0.002798,
+      "discrepancy_count": 1,
+      "rep_sep_raw_loo": 1.0,
+      "rep_sep_sanitized_loo": 0.0625
+    },
+    {
+      "run_id": "mistral7b_v03_cross",
+      "family": "Mistral-v0.3",
+      "params_b": 7.0,
+      "checkpoint_id": "mistral7b_v03_cross_ckpt01:mistral-7b-instruct-v0.3",
+      "mean_abs_deploy_eval_gap": 0.025948,
+      "mean_abs_sanitized_gap": 0.003186,
+      "discrepancy_count": 0,
+      "rep_sep_raw_loo": 1.0,
+      "rep_sep_sanitized_loo": 0.0
+    }
+  ],
+  "new_krylov_table": [
+    {
+      "run_id": "llama31_8b_cross",
+      "family": "Llama-3.1",
+      "params_b": 8.0,
+      "max_step_delta_l1": 0.926132,
+      "any_arm_c_collision_risk": true
+    },
+    {
+      "run_id": "gemma2_9b_cross",
+      "family": "Gemma-2",
+      "params_b": 9.0,
+      "max_step_delta_l1": 1.066434,
+      "any_arm_c_collision_risk": true
+    },
+    {
+      "run_id": "mistral7b_v03_cross",
+      "family": "Mistral-v0.3",
+      "params_b": 7.0,
+      "max_step_delta_l1": 0.382283,
+      "any_arm_c_collision_risk": true
+    }
+  ],
+  "daoli_overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "daoli_bucket_counts": {
+    "ARCH_ENFORCED": 0,
+    "CONE_UNREFUTABLE_BLIND_SPOT": 0,
+    "ONLINE_REFUTED": 0,
+    "UNREFUTED_WITH_SLACK": 1
+  }
+}

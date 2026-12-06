@@ -45,7 +45,7 @@
   - Pure `wasm32-unknown-unknown` release binary (`daoli_cgg_wasm.wasm`): **`394,753` bytes**, **`0` host/WASI imports**, exports `memory`, `daoli_alloc`, `daoli_reset`, `daoli_invoke` (**Ops `1..8`**).
   - Node 23 headless test ([`test_cgg_wasm.mjs`](../../../daoli-wasm/cgg/test_cgg_wasm.mjs)): **all Ops `1..8` passed**, including in-WASM `daoli_kernel::verify_dcert_against_goal_bundle` (`"DCERT\x01"`), `daoli_kernel::export_env_to_lean4`, `Op 6` live revision, `Op 7` `6/6` pragmatics + firewall rejections, and `Op 8` compiler manifest.
 - **Python Reference & Differential Corpus (`experiments/guarded-alignment-runtime/`):**
-  - [`cgg_reference.py`](../../../experiments/guarded-alignment-runtime/guarded_alignment/cgg_reference.py), [`cgg_golden_v1.json`](../../../daoli/cgg_golden_v1.json) (**`92` cases `G01–G92`**), [`test_cgg.py`](../../../experiments/guarded-alignment-runtime/tests/test_cgg.py): **`3/3` `-B -O` unittest suites passed (`0.290s`)**, verifying 100% parity across Python, pure `wasm32`, and the Lean 4 `0`-axiom receipt.
+  - [`unified_compiler.py`](../../../daoli/unified_compiler.py) (replacing retired `cgg_reference.py` via `daoli_cgg_wasm`, archived at `refs/salvage/prc10-retired-parsers-20261206`), [`cgg_golden_v1.json`](../../../daoli/cgg_golden_v1.json) (**`92` cases `G01–G92`**), [`test_cgg.py`](../../../experiments/guarded-alignment-runtime/tests/test_cgg.py): **`3/3` `-B -O` unittest suites passed (`0.290s`)**, verifying 100% parity across Python, pure `wasm32`, and the Lean 4 `0`-axiom receipt.
 
 ---
 

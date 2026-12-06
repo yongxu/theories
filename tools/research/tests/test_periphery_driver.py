@@ -72,7 +72,7 @@ class Case(unittest.TestCase):
             self.addCleanup(patcher.stop)
         self.entries = []
 
-    def package(self, name, reads=(), receipt=True, tampers=None, **how):
+    def package(self, name, reads=(), receipt=True, tampers=None, mathlib=True, **how):
         """A package `name/` with one source and a checker; its receipt binds its own source and `reads`."""
         folder = self.root / name
         folder.mkdir()
@@ -89,8 +89,11 @@ class Case(unittest.TestCase):
             if tampers is not None:
                 data['tampers_checked'] = tampers
             (folder / 'receipt.json').write_text(json.dumps(data))
-        self.entries.append({'module': name, 'layer': 'L2-continuous', 'toolchain': TOOLCHAIN, 'source': source,
-                             'receipt': f'{name}/receipt.json', 'checker': f'{name}/check_{name}.py'})
+        entry = {'module': name, 'layer': 'L2-continuous', 'toolchain': TOOLCHAIN, 'source': source,
+                 'receipt': f'{name}/receipt.json', 'checker': f'{name}/check_{name}.py'}
+        if mathlib is not True:
+            entry['mathlib'] = mathlib
+        self.entries.append(entry)
         return source
 
     def run_driver(self, *arguments):
@@ -259,6 +262,22 @@ class TransitiveArtifactTests(Case):
         (self.root / dep_source).write_text('-- modified dep\n')
         code, out = self.run_driver('--stale-only', '--jobs', '2')
         self.assertEqual((code, out['ran']), (0, ['dep', 'consumer']))
+
+
+class TwoLaneTests(Case):
+    def test_two_lane_light_packages_run_concurrently_under_solo_heavy_jobs(self):
+        self.package('heavy1', mathlib=True, meets='light1')
+        self.package('heavy2', mathlib=True)
+        self.package('light1', mathlib=False, meets='light2')
+        self.package('light2', mathlib=False, meets='light1')
+        code, out = self.run_driver('--all', '--jobs', '1', '--light-jobs', '2')
+        self.assertEqual((code, out['failed'], out['jobs'], out['light_jobs']), (0, [], 1, 2))
+        log = self.log()
+        self.assertNotIn(('alone', 'heavy1'), log)
+        self.assertNotIn(('alone', 'light1'), log)
+        self.assertNotIn(('alone', 'light2'), log)
+        # Heavy lane stays strictly serialized at --jobs 1 while light lane runs alongside it
+        self.assertLess(log.index(('end', 'heavy1')), log.index(('start', 'heavy2')))
 
 
 if __name__ == '__main__':

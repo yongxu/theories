@@ -184,7 +184,8 @@
         "CrossScaleUnification",
         "AestheticMirrorDeepening",
         "QuantumDeepFoundations",
-        "AestheticMirrorHA4"
+        "AestheticMirrorHA4",
+        "Tier1UnifiedSpine"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -224,7 +225,8 @@
         "CrossScaleUnification",
         "AestheticMirrorDeepening",
         "QuantumDeepFoundations",
-        "AestheticMirrorHA4"
+        "AestheticMirrorHA4",
+        "Tier1UnifiedSpine"
       ]
     },
     "bridges-legacy": {

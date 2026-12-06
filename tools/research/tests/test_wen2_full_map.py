@@ -98,17 +98,41 @@ MINIMAL_VALID_WEN = """-- Minimal valid M5.0 .wen fixture
 
 
 class Wen2FullMapTests(unittest.TestCase):
-    def test_dag_baseline_alignment_v260_and_v300(self) -> None:
+    @staticmethod
+    def _make_v30_mock(dag_data: dict) -> dict:
+        v30 = copy.deepcopy(dag_data)
+        if str(v30.get("schema_version", "")).startswith("3.0"):
+            return v30
+        v30["schema_version"] = "3.0.0"
+        liberated = set("间中实随共未先后")
+        ls = v30["lexical_substrate"]
+        for bucket in vwm.V26_EXT_BUCKETS:
+            ls[bucket] = "".join(ch for ch in str(ls.get(bucket, "")) if ch not in liberated)
+        existing_der = {d.get("char") for d in v30["derived"]}
+        for ch in sorted(liberated - existing_der):
+            v30["derived"].append({"char": ch, "role": "invariant"})
+        hijack_entries = v30["domain_hijack_registry"]["entries"]
+        if not any(e.get("hijacked_glyph") == "实" for e in hijack_entries):
+            hijack_entries.append({"hijacked_glyph": "实", "canonical_domain_alias": "有限实"})
+        return v30
+
+    def test_dag_baseline_alignment_v260_v300_and_v310(self) -> None:
         dag_path = WORKTREE_ROOT / vwm.DAG_REL_PATH
         dag_data = json.loads(dag_path.read_text(encoding="utf-8"))
-        self.assertEqual(dag_data.get("schema_version"), "3.0.0")
+        self.assertEqual(dag_data.get("schema_version"), "3.1.0")
         self.assertEqual(vwm.validate_dag_baseline(dag_data), [])
         self.assertEqual(vwm.validate_unmapped_yet_policy(dag_data), [])
 
-        v26_mock = copy.deepcopy(dag_data)
+        v30_mock = self._make_v30_mock(dag_data)
+        self.assertEqual(vwm.validate_dag_baseline(v30_mock), [])
+
+        v26_mock = copy.deepcopy(v30_mock)
         v26_mock["schema_version"] = "2.6.0"
         v26_mock["lexical_substrate"]["pure_grammar"] = v26_mock["lexical_substrate"]["pure_grammar"] + "当"
-        v26_mock["derived"] = v26_mock["derived"][:223]
+        der_ptrs = set(vwm.EXPECTED_DER_POINTERS_34)
+        pinned_der = [d for d in v26_mock["derived"] if d.get("char") in der_ptrs]
+        other_der = [d for d in v26_mock["derived"] if d.get("char") not in der_ptrs]
+        v26_mock["derived"] = (pinned_der + other_der)[:223]
         self.assertEqual(vwm.validate_dag_baseline(v26_mock), [])
 
         bad_role = copy.deepcopy(dag_data)
