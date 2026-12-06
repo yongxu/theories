@@ -591,7 +591,7 @@ Preserves verbatim `TC1` Stage 0's honest kill-wall defeat (`Arm4` `birth = 0.24
 theorem w_subthreshold_snr_birth_without_survival_witness :
     let pBirth : ℝ := 6 / 25
     let K : List Bool → ObservationalFidelity.FinDist Bool :=
-      fun _ => bernoulliDist pBirth (by norm_num) (by norm_num)
+      fun _ => bernoulliDist pBirth (by norm_num [pBirth]) (by norm_num [pBirth])
     IsNonnegSupermartingale K (sharpVilleWealth pBirth) ∧
     sharpVilleWealth pBirth [] = 1 ∧
     treeProb K (crossed (sharpVilleWealth pBirth) (1 / pBirth)) [] 1 = 6 / 25 ∧
