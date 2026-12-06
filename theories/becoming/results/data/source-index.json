@@ -3904,6 +3904,17 @@
         "experiments/wenli-reading-transfer/WholeReading.lean"
       ]
     },
+    "experiments/corpus-coevolution-lab/README.md": {
+      "title": "Corpus ↔ Model Co-Evolution Boundary Lab (`WM4`)",
+      "local_links": [
+        "experiments/corpus-coevolution-lab/FREEZE-SPEC.json",
+        "experiments/corpus-coevolution-lab/PROTOCOL.md",
+        "experiments/corpus-coevolution-lab/RESULTS.md",
+        "experiments/corpus-coevolution-lab/TESTS_ENTRY.json",
+        "experiments/corpus-coevolution-lab/results.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution.lean"
+      ]
+    },
     "experiments/critical-mass-located/DESIGN.md": {
       "title": "CMT: the critical mass located before the adoption data (design)",
       "local_links": [
@@ -5463,6 +5474,16 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/HeadlineContracts.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/compositional-depth-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/test_compositional_depth_tampers.py"
+      ]
+    },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/README.md": {
+      "title": "CompressionSpillover (`Row CS1`, L1 `0`-Axiom `Init`-Only)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/EvaluativeBoundaryAndSynthesis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/FiberSpilloverGenesis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/FourPhaseRegimes.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean"
       ]
     },
     "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/README.md": {
@@ -7854,14 +7875,17 @@
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.md",
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md",
+        "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
         "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.md",
+        "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.md",
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
+        "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
         "theories/becoming/topics/POLYTIME-OVERSIGHT.md",
@@ -7962,14 +7986,17 @@
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.zh.md",
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md",
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md",
+        "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.zh.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
         "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.zh.md",
+        "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.zh.md",
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
+        "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.zh.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md",
         "theories/becoming/topics/POLYTIME-OVERSIGHT.zh.md",
@@ -13335,6 +13362,52 @@
         "theories/becoming/topics/IMMANENT-CAUSAL-CHAIN.zh.md"
       ]
     },
+    "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.md": {
+      "title": "Multi-Generation Corpus ↔ Model Co-Evolution: Thresholds, Provenance-Grounded Renewal & `PRC11` Bridge (`Pillar II` · `Row WM4`)",
+      "local_links": [
+        "README.md",
+        "TERMINOLOGY.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "experiments/corpus-coevolution-lab/FREEZE-SPEC.json",
+        "experiments/corpus-coevolution-lab/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/Boundaries.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/RenewalAndCollapse.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/Threshold.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/MultiGenCorpusRenewal.lean",
+        "sources/15-codex-theory-conversations/2026-12-07-wm4-corpus-coevolution-and-open-renewal.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/CANONICAL-MAP.md",
+        "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.zh.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
+        "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.md"
+      ]
+    },
+    "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.zh.md": {
+      "title": "多代「语料 ↔ 模型」共演化：非平稳临界带宽、溯源更新与 `PRC11` 活文接口（支柱二 · `Row WM4`）",
+      "local_links": [
+        "README.zh.md",
+        "TERMINOLOGY.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "experiments/corpus-coevolution-lab/FREEZE-SPEC.json",
+        "experiments/corpus-coevolution-lab/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/Boundaries.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/RenewalAndCollapse.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/Threshold.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/MultiGenCorpusRenewal.lean",
+        "sources/15-codex-theory-conversations/2026-12-07-wm4-corpus-coevolution-and-open-renewal.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/topics/CANONICAL-MAP.zh.md",
+        "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
+        "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.zh.md"
+      ]
+    },
     "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md": {
       "title": "深度学习与系统神经科学桥接总览（`NCD1` · Phase 0–3 汇流页）",
       "local_links": [
@@ -13807,14 +13880,17 @@
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.md",
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md",
+        "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
         "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.md",
+        "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.md",
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
+        "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
         "theories/becoming/topics/POLYTIME-OVERSIGHT.md",
@@ -13866,14 +13942,17 @@
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.zh.md",
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md",
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md",
+        "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.zh.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
         "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.zh.md",
+        "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.zh.md",
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
+        "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.zh.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md",
         "theories/becoming/topics/POLYTIME-OVERSIGHT.zh.md",
@@ -14076,6 +14155,42 @@
         "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.md"
       ]
     },
+    "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.md": {
+      "title": "Living Language Dynamics: Open Analogy (`如`), Diachronic Drift & Arbiter-Free Co-Lexicalization (`Pillar II` · `Row LD1`)",
+      "local_links": [
+        "README.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/CoLexicalization.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/DiachronicDrift.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/OpenAnalogyRu.lean",
+        "sources/15-codex-theory-conversations/2026-12-05-no-dead-characters-still-unknown.md",
+        "sources/15-codex-theory-conversations/2026-12-07-ld1-living-language-dynamics-and-ru.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.md",
+        "theories/becoming/topics/CANONICAL-MAP.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
+        "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.zh.md"
+      ]
+    },
+    "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.zh.md": {
+      "title": "活语言动力学：`如` 之松弛类比、历时漂移与无裁定共词（`支柱二` · `Row LD1`）",
+      "local_links": [
+        "README.zh.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/CoLexicalization.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/DiachronicDrift.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/OpenAnalogyRu.lean",
+        "sources/15-codex-theory-conversations/2026-12-05-no-dead-characters-still-unknown.md",
+        "sources/15-codex-theory-conversations/2026-12-07-ld1-living-language-dynamics-and-ru.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.zh.md",
+        "theories/becoming/topics/CANONICAL-MAP.zh.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
+        "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.md"
+      ]
+    },
     "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md": {
       "title": "Multi-Agent Batch Coordination and Engineering Collaboration (`Row BO9`)",
       "local_links": [
@@ -14150,6 +14265,30 @@
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md"
+      ]
+    },
+    "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md": {
+      "title": "Neuro-Boundary Bridges (`NS-09 -> NS-08 -> NS-10`): Dual-Trace Extinction, Neuromodulator Routing & Functional Architecture Walls",
+      "local_links": [
+        "drafts/2026-12-05-dl-neuroscience-roadmap/crosswalk-neuroscience.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean",
+        "experiments/neuro-boundary-bridges-lab/RESULTS.md",
+        "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.zh.md"
+      ]
+    },
+    "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.zh.md": {
+      "title": "神经边界三桥（`NS-09 -> NS-08 -> NS-10`）：双迹消退、神经调质路由与功能意识边界墙",
+      "local_links": [
+        "drafts/2026-12-05-dl-neuroscience-roadmap/crosswalk-neuroscience.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean",
+        "experiments/neuro-boundary-bridges-lab/RESULTS.md",
+        "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md"
       ]
     },
     "theories/becoming/topics/OVERLAP-GAP-GLUING.md": {

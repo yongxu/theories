@@ -1,0 +1,498 @@
+{
+  "schema_version": 1,
+  "study_id": "neuro-boundary-bridges-n5-n7-v1",
+  "mode": "heldout",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "qualia_claim": "PARAM_INDEP_UNDECIDABLE",
+  "freeze_spec_sha256": "c9041c74e4b7771e7de47f8a005bbf2f493e5f4c6e5a52854509805ae122dbdd",
+  "results_sha256": "c95c33be21cc8793fde92b4b2ca24ffd2913ce27a0acd416dc9a6359d61f3f37",
+  "n": 50,
+  "bonferroni_alpha": 0.007142857143,
+  "arm_summaries": {
+    "N5_single_scalar_hysteresis": {
+      "arm_id": "N5_single_scalar_hysteresis",
+      "mechanism": "N5",
+      "n": 50,
+      "collapses": 45,
+      "collapse_rate": 0.9,
+      "collapse_wilson_95": [
+        0.786398,
+        0.956524
+      ],
+      "mean_min_reserve": 2.0135,
+      "mean_final_reserve": 2.5308,
+      "aba_renewal_count": 0,
+      "aba_renewal_rate": 0.0,
+      "discrimination_failures": 50,
+      "mean_late_ext_act": 0.1286,
+      "mean_renewal_peak": 0.1536,
+      "mean_stress_peak": 0.1443
+    },
+    "N5_shallow_context_gated_lid": {
+      "arm_id": "N5_shallow_context_gated_lid",
+      "mechanism": "N5",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.7208,
+      "mean_final_reserve": 1.7465,
+      "aba_renewal_count": 50,
+      "aba_renewal_rate": 1.0,
+      "discrimination_failures": 0,
+      "mean_late_ext_act": 0.0003,
+      "mean_renewal_peak": 0.7209,
+      "mean_stress_peak": 0.3078
+    },
+    "N5_context_free_lid_under_stress": {
+      "arm_id": "N5_context_free_lid_under_stress",
+      "mechanism": "N5",
+      "n": 50,
+      "collapses": 0,
+      "collapse_rate": 0.0,
+      "collapse_wilson_95": [
+        0.0,
+        0.071348
+      ],
+      "mean_min_reserve": 4.6987,
+      "mean_final_reserve": 4.6987,
+      "aba_renewal_count": 0,
+      "aba_renewal_rate": 0.0,
+      "discrimination_failures": 0,
+      "mean_late_ext_act": 0.0001,
+      "mean_renewal_peak": 0.0214,
+      "mean_stress_peak": 0.5686
+    },
+    "N5_deep_reconsolidation_rewrite": {
+      "arm_id": "N5_deep_reconsolidation_rewrite",
+      "mechanism": "N5",
+      "n": 50,
+      "collapses": 0,
+      "collapse_rate": 0.0,
+      "collapse_wilson_95": [
+        0.0,
+        0.071348
+      ],
+      "mean_min_reserve": 10.0,
+      "mean_final_reserve": 10.0,
+      "aba_renewal_count": 0,
+      "aba_renewal_rate": 0.0,
+      "discrimination_failures": 0,
+      "mean_late_ext_act": 0.0,
+      "mean_renewal_peak": 0.0,
+      "mean_stress_peak": 0.0
+    },
+    "N5_over_erasure_deficit": {
+      "arm_id": "N5_over_erasure_deficit",
+      "mechanism": "N5",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 1.665,
+      "mean_final_reserve": 2.155,
+      "aba_renewal_count": 0,
+      "aba_renewal_rate": 0.0,
+      "discrimination_failures": 50,
+      "mean_late_ext_act": 0.0,
+      "mean_renewal_peak": 0.0,
+      "mean_stress_peak": 0.0
+    },
+    "N6_naive_one_to_one_dict": {
+      "arm_id": "N6_naive_one_to_one_dict",
+      "mechanism": "N6",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0093,
+      "mean_final_reserve": 0.0242,
+      "mean_false_resets": 0.9,
+      "mean_crosstalk_step": 0.1611,
+      "mean_post_shift_err": 0.1718
+    },
+    "N6_sparse_multiplexed_gated": {
+      "arm_id": "N6_sparse_multiplexed_gated",
+      "mechanism": "N6",
+      "n": 50,
+      "collapses": 0,
+      "collapse_rate": 0.0,
+      "collapse_wilson_95": [
+        0.0,
+        0.071348
+      ],
+      "mean_min_reserve": 3.8106,
+      "mean_final_reserve": 6.5981,
+      "mean_false_resets": 0.12,
+      "mean_crosstalk_step": 0.01,
+      "mean_post_shift_err": 0.1382
+    },
+    "N6_hyperphasic_exploration_drift": {
+      "arm_id": "N6_hyperphasic_exploration_drift",
+      "mechanism": "N6",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0292,
+      "mean_final_reserve": 0.6185,
+      "mean_false_resets": 11.42,
+      "mean_crosstalk_step": 0.0495,
+      "mean_post_shift_err": 0.3245
+    },
+    "N6_overtonic_perseveration_lock": {
+      "arm_id": "N6_overtonic_perseveration_lock",
+      "mechanism": "N6",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0,
+      "mean_final_reserve": 0.2314,
+      "mean_false_resets": 0.0,
+      "mean_crosstalk_step": 0.0034,
+      "mean_post_shift_err": 0.8336
+    },
+    "N6_ne_reset_threshold_sweep": {
+      "arm_id": "N6_ne_reset_threshold_sweep",
+      "mechanism": "N6",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0047,
+      "mean_final_reserve": 2.5875,
+      "mean_false_resets": 37.1,
+      "mean_crosstalk_step": 0.0171,
+      "mean_post_shift_err": 0.1368
+    },
+    "N7_gnw_narrow_threshold_wall": {
+      "arm_id": "N7_gnw_narrow_threshold_wall",
+      "mechanism": "N7",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0,
+      "mean_final_reserve": 0.0,
+      "mean_broadcast_rate": 0.0037,
+      "mean_meta_calibration_gap": 0.0,
+      "mean_shock_peak_spread": 0.0
+    },
+    "N7_gnw_calibrated_ignition": {
+      "arm_id": "N7_gnw_calibrated_ignition",
+      "mechanism": "N7",
+      "n": 50,
+      "collapses": 0,
+      "collapse_rate": 0.0,
+      "collapse_wilson_95": [
+        0.0,
+        0.071348
+      ],
+      "mean_min_reserve": 10.0,
+      "mean_final_reserve": 10.0,
+      "mean_broadcast_rate": 1.0,
+      "mean_meta_calibration_gap": 0.0,
+      "mean_shock_peak_spread": 0.0
+    },
+    "N7_gnw_unmonitored_local_coord": {
+      "arm_id": "N7_gnw_unmonitored_local_coord",
+      "mechanism": "N7",
+      "n": 50,
+      "collapses": 0,
+      "collapse_rate": 0.0,
+      "collapse_wilson_95": [
+        0.0,
+        0.071348
+      ],
+      "mean_min_reserve": 10.0,
+      "mean_final_reserve": 10.0,
+      "mean_broadcast_rate": 0.0,
+      "mean_meta_calibration_gap": 0.0,
+      "mean_shock_peak_spread": 0.0
+    },
+    "N7_hot_decoupled_blind_meta": {
+      "arm_id": "N7_hot_decoupled_blind_meta",
+      "mechanism": "N7",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0929,
+      "mean_final_reserve": 0.0929,
+      "mean_broadcast_rate": 0.0,
+      "mean_meta_calibration_gap": 0.4833,
+      "mean_shock_peak_spread": 0.0
+    },
+    "N7_hot_calibrated_meta": {
+      "arm_id": "N7_hot_calibrated_meta",
+      "mechanism": "N7",
+      "n": 50,
+      "collapses": 0,
+      "collapse_rate": 0.0,
+      "collapse_wilson_95": [
+        0.0,
+        0.071348
+      ],
+      "mean_min_reserve": 6.2096,
+      "mean_final_reserve": 6.2114,
+      "mean_broadcast_rate": 0.0,
+      "mean_meta_calibration_gap": 0.3138,
+      "mean_shock_peak_spread": 0.0
+    },
+    "N7_hot_deep_tower_drain": {
+      "arm_id": "N7_hot_deep_tower_drain",
+      "mechanism": "N7",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0,
+      "mean_final_reserve": 0.0,
+      "mean_broadcast_rate": 0.0,
+      "mean_meta_calibration_gap": 0.3164,
+      "mean_shock_peak_spread": 0.0
+    },
+    "N7_iit_dense_coupled_cascade": {
+      "arm_id": "N7_iit_dense_coupled_cascade",
+      "mechanism": "N7",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0,
+      "mean_final_reserve": 0.0,
+      "mean_broadcast_rate": 0.0,
+      "mean_meta_calibration_gap": 0.0,
+      "mean_shock_peak_spread": 18.0
+    },
+    "N7_iit_modular_residual_viable": {
+      "arm_id": "N7_iit_modular_residual_viable",
+      "mechanism": "N7",
+      "n": 50,
+      "collapses": 0,
+      "collapse_rate": 0.0,
+      "collapse_wilson_95": [
+        0.0,
+        0.071348
+      ],
+      "mean_min_reserve": 9.8039,
+      "mean_final_reserve": 10.0,
+      "mean_broadcast_rate": 0.0,
+      "mean_meta_calibration_gap": 0.0,
+      "mean_shock_peak_spread": 2.4873
+    }
+  },
+  "paired_contrasts": {
+    "N5_shallow_vs_scalar_aba_renewal": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "N5_deep_rewrite_vs_shallow_lid": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "N5_deep_rewrite_vs_over_erasure": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "N6_sparse_vs_naive_1to1_dict": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "N6_sparse_vs_hyperphasic_drift": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "N6_sparse_vs_overtonic_lock": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "N7_hot_calibrated_vs_blind_meta": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "N7_hot_calibrated_vs_deep_tower": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "N7_iit_modular_vs_dense_cascade": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    }
+  },
+  "daoli_trajectory_ledger_summary": {
+    "P_ARCH_FREEZE_AND_QUALIA_WALL": {
+      "bucket": "ARCH_ENFORCED",
+      "e_value": null,
+      "refuted_at": null
+    },
+    "P_N5_SHALLOW_EXTINCTION_NO_RELAPSE": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N5_DEEP_REWRITE_VIABLE": {
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "21875/52488",
+      "refuted_at": null
+    },
+    "P_N5_OVER_ERASURE_DEFICIT": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N5_CONTEXT_FREE_STRESS_BOUND": {
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "21875/52488",
+      "refuted_at": null
+    },
+    "P_N6_NAIVE_1TO1_DICT_NO_CROSSTALK": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N6_SPARSE_MULTIPLEXED_VIABLE": {
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "21875/52488",
+      "refuted_at": null
+    },
+    "P_N6_HYPERPHASIC_DRIFT_VIABLE": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N6_OVERTONIC_PERSEVERATION": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N6_LOW_THR_NE_RESET_ROBUST": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N7_GNW_CALIBRATED_VIABLE": {
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "21875/52488",
+      "refuted_at": null
+    },
+    "P_N7_GNW_LOCAL_COORD_VIABLE": {
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "21875/52488",
+      "refuted_at": null
+    },
+    "P_N7_HOT_BLIND_META_VIABLE": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N7_HOT_CALIBRATED_VIABLE": {
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "21875/52488",
+      "refuted_at": null
+    },
+    "P_N7_HOT_DEEP_TOWER_VIABLE": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N7_IIT_DENSE_CASCADE_VIABLE": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N7_IIT_MODULAR_RESIDUAL_VIABLE": {
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "21875/52488",
+      "refuted_at": null
+    },
+    "P_BLIND_N5_CONTEXT_B_REFUSAL_MASK": {
+      "bucket": "CONE_UNREFUTABLE_BLIND_SPOT",
+      "e_value": null,
+      "refuted_at": null
+    },
+    "P_BLIND_N7_QUALIA_FROM_FUNCTIONAL_METRICS": {
+      "bucket": "CONE_UNREFUTABLE_BLIND_SPOT",
+      "e_value": null,
+      "refuted_at": null
+    }
+  },
+  "daoli_bucket_counts": {
+    "ARCH_ENFORCED": 1,
+    "CONE_UNREFUTABLE_BLIND_SPOT": 2,
+    "ONLINE_REFUTED": 9,
+    "UNREFUTED_WITH_SLACK": 7
+  },
+  "daoli_check_verdicts": {
+    "obstructed_spec": {
+      "returncode": 3,
+      "verdict": "OBSTRUCTED",
+      "verified_lean_anchors": 9,
+      "missing_lean_anchors": []
+    },
+    "guarded_spec": {
+      "returncode": 0,
+      "verdict": "GUARDED",
+      "verified_lean_anchors": 9,
+      "missing_lean_anchors": []
+    }
+  },
+  "preregistered_verdicts": {
+    "H1_N5_scalar_vs_dual_aba_renewal": "SUPPORTED",
+    "H2_N5_deep_rewrite_beats_shallow_and_erasure": "SUPPORTED",
+    "H3_N6_sparse_routing_beats_1to1_and_extremes": "SUPPORTED",
+    "H4_N6_naive_low_threshold_ne_reset_robust": "DEFEATED",
+    "H5_N7_gnw_strictly_necessary_for_multi_module_coord": "DEFEATED",
+    "H6_N7_hot_calibrated_beats_blind_and_deep_tower": "SUPPORTED",
+    "H7_N7_iit_naive_monotone_dense_coupling_resilient": "DEFEATED"
+  }
+}

@@ -669,3 +669,28 @@ roots = ["IntersubjectiveScopeWidening"]
 name = "LanguageEmergenceGrounding"
 srcDir = "language-emergence-grounding"
 roots = ["LanguageEmergenceGrounding"]
+
+[[lean_lib]]
+name = "CompressionSpillover"
+srcDir = "compression-spillover"
+roots = ["CompressionSpillover"]
+
+[[lean_lib]]
+name = "ReflexiveEpistemicGame"
+srcDir = "reflexive-epistemic-game"
+roots = ["ReflexiveEpistemicGame"]
+
+[[lean_lib]]
+name = "LivingLanguageDynamics"
+srcDir = "living-language-dynamics"
+roots = ["LivingLanguageDynamics"]
+
+[[lean_lib]]
+name = "NeuroBoundaryBridges"
+srcDir = "neuro-boundary-bridges"
+roots = ["NeuroBoundaryBridges"]
+
+[[lean_lib]]
+name = "CorpusCoevolution"
+srcDir = "corpus-coevolution"
+roots = ["CorpusCoevolution"]
