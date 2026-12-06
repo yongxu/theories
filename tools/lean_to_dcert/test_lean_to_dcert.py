@@ -876,6 +876,110 @@ class LeanToDcertPipelineTests(unittest.TestCase):
         self.assertEqual(tight_receipt["totals"]["failure_buckets"]["budget"], 1)
         self.assertEqual(tight_receipt["items"][0]["code"], "E-LIMIT:TRAVERSAL")
 
+    def test_14_preserve_std3_from_checks_grade_and_fresh_source_sha256(self) -> None:
+        fresh_sha = census._module_source_hash("OperationalSpace.Base")
+        self.assertIsNotNone(fresh_sha)
+        self.assertEqual(len(str(fresh_sha)), 64)
+
+        mock_dump = self._build_object_mock_dump()
+        base_std3_item = {
+            "name": "OperationalSpace.OperationalChannel.baseDist_dpi",
+            "module": "OperationalSpace.Base",
+            "grade": "lean_checked_std3_cited",
+            "axioms": ["Classical.choice", "Quot.sound", "propext"],
+        }
+        base_per_mod = {
+            "module": "OperationalSpace.Base",
+            "source_sha256": fresh_sha,
+            "targets": 1,
+            "dual_checked": 0,
+            "lean_checked_0ax": 0,
+            "lean_checked_std3_cited": 1,
+        }
+
+        class _FakeEncodeServer:
+            def __enter__(self) -> "_FakeEncodeServer":
+                return self
+
+            def __exit__(self, *_exc: object) -> None:
+                return None
+
+            def request(self, payload: dict[str, object]) -> dict[str, object]:
+                act = payload.get("action")
+                if act == "info":
+                    return {"ok": True, "info": {"kernel": "daoli-ucic", "version": 1}}
+                if act == "set_dump":
+                    return {"ok": True, "count": len(mock_dump["decls"])}  # type: ignore[arg-type]
+                if act == "verify_target":
+                    return {
+                        "ok": True,
+                        "stratum": "S1",
+                        "sha256": "0" * 64,
+                        "steps": 4,
+                        "closure_size": 2,
+                        "cert_len": 128,
+                        "twins": [],
+                        "goal_source": "lean-exported",
+                    }
+                return {"ok": False, "code": "E-MOCK"}
+
+        with mock.patch.object(census, "EncodeServer", _FakeEncodeServer):
+            with tempfile.TemporaryDirectory() as td:
+                td_path = Path(td)
+                dump_path = td_path / "dump.json"
+                dump_path.write_text(json.dumps(mock_dump), encoding="utf-8")
+
+                # 1. Fresh source_sha256 + valid grade -> preserved cleanly
+                fresh_prev = td_path / "fresh_prev.json"
+                fresh_out = td_path / "fresh_out.json"
+                fresh_prev.write_text(
+                    json.dumps({"std3_sample": [base_std3_item], "per_module": [base_per_mod]}),
+                    encoding="utf-8",
+                )
+                rc = census.main(
+                    [
+                        "--dump-json",
+                        str(dump_path),
+                        "--preserve-std3-from",
+                        str(fresh_prev),
+                        "--out",
+                        str(fresh_out),
+                    ]
+                )
+                self.assertEqual(rc, 0)
+                receipt = json.loads(fresh_out.read_text(encoding="utf-8"))
+                self.assertEqual(receipt["totals"]["lean_checked_std3_cited"], 1)
+                self.assertEqual(receipt["totals"]["targets"], 2)
+                self.assertEqual(len(receipt["std3_sample"]), 1)
+
+                # 2. Stale source_sha256 -> rejected cleanly
+                stale_prev = td_path / "stale_prev.json"
+                stale_prev.write_text(
+                    json.dumps(
+                        {
+                            "std3_sample": [base_std3_item],
+                            "per_module": [{**base_per_mod, "source_sha256": "f" * 64}],
+                        }
+                    ),
+                    encoding="utf-8",
+                )
+                with self.assertRaisesRegex(ValueError, "stale source_sha256"):
+                    census.main(["--dump-json", str(dump_path), "--preserve-std3-from", str(stale_prev)])
+
+                # 3. Wrong grade in std3_sample -> rejected cleanly
+                bad_grade_prev = td_path / "bad_grade_prev.json"
+                bad_grade_prev.write_text(
+                    json.dumps(
+                        {
+                            "std3_sample": [{**base_std3_item, "grade": "dual_checked"}],
+                            "per_module": [base_per_mod],
+                        }
+                    ),
+                    encoding="utf-8",
+                )
+                with self.assertRaisesRegex(ValueError, "invalid grade"):
+                    census.main(["--dump-json", str(dump_path), "--preserve-std3-from", str(bad_grade_prev)])
+
 
 if __name__ == "__main__":
     unittest.main()

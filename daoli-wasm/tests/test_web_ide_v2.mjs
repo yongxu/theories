@@ -733,11 +733,32 @@ assert.equal(kunMaterializedRes.has_open_locus, false, 'materialized Wen re-pars
 assert.equal(kunMaterializedRes.unmapped_glyphs.length, 0);
 assert.equal(kunMaterializedRes.stratum, 'S2');
 
-// Live Op 15 round-trip 2: Downgrade "义" to S1 via overlay -> rejected with E-FW2-SMUGGLE / REJECTED_FW2
+// Live Op 15 round-trip 2: Downgrade "义" / "生生" to S1/S2 -> rejected client-side AND in Rust WASM Op 15 (defense-in-depth)
+assert.throws(
+  () => buildInteractiveOverlayEntry({ glyph: '义', category: 'CARRIER', stratum: 'S1' }),
+  /E-FW2-SMUGGLE/,
+  'client buildInteractiveOverlayEntry must reject static S3 glyph downgrade',
+);
+assert.throws(
+  () => materializeOverlayToWen([{ glyph: '生生', category: 'CARRIER', stratum: 'S2' }]),
+  /E-FW2-SMUGGLE/,
+  'client materializeOverlayToWen must reject static S3 glyph downgrade',
+);
+await assert.rejects(
+  () => handler({
+    tab: 'cgg',
+    input: '律推义',
+    lexicon_overlay: { custom_entries: [{ glyph: '义', category: 'CARRIER', stratum: 'S1' }] },
+  }),
+  /E-FW2-SMUGGLE/,
+  'session lexicon_overlay object form must route entries through buildInteractiveOverlayEntry',
+);
 const yiDowngradeRes = await handler({
   tab: 'cgg',
-  input: '律推义',
-  lexicon_overlay: { custom_entries: [{ glyph: '义', category: 'CARRIER', stratum: 'S1' }] },
+  input: JSON.stringify({
+    text: '律推义',
+    lexicon_overlay: { custom_entries: [{ glyph: '义', category: 'CARRIER', stratum: 'S1' }] },
+  }),
 });
 assert.equal(yiDowngradeRes.cgg_op, 15);
 assert.equal(yiDowngradeRes.ok, false);

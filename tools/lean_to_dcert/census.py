@@ -738,6 +738,50 @@ def run_census_on_dump(
     }
 
 
+def _preserve_verified_std3_sample(prev: dict[str, Any], receipt: dict[str, Any]) -> None:
+    """Validate grade and on-disk source_sha256 freshness before preserving std3_sample."""
+    prev_std3 = list(prev.get("std3_sample") or [])
+    if not prev_std3:
+        return
+    prev_per_mod: dict[str, dict[str, Any]] = {}
+    for pm in prev.get("per_module") or ():
+        if isinstance(pm, dict) and pm.get("module"):
+            prev_per_mod[str(pm["module"])] = pm
+
+    validated_mods: dict[str, dict[str, Any]] = {}
+    for idx, it in enumerate(prev_std3):
+        if not isinstance(it, dict):
+            raise ValueError(f"--preserve-std3-from std3_sample[{idx}] must be an object")
+        grade = it.get("grade")
+        if grade != "lean_checked_std3_cited":
+            raise ValueError(
+                f"--preserve-std3-from std3_sample[{idx}] has invalid grade {grade!r}; expected 'lean_checked_std3_cited'"
+            )
+        mod = str(it.get("module") or "").strip()
+        if not mod:
+            raise ValueError(f"--preserve-std3-from std3_sample[{idx}] missing module")
+        if mod not in validated_mods:
+            pm = prev_per_mod.get(mod)
+            if pm is None:
+                raise ValueError(f"--preserve-std3-from missing per_module receipt for {mod}")
+            prev_sha = pm.get("source_sha256")
+            current_sha = _module_source_hash(mod)
+            if not isinstance(prev_sha, str) or not current_sha or prev_sha != current_sha:
+                raise ValueError(
+                    f"--preserve-std3-from stale source_sha256 for {mod}: recorded={prev_sha!r}, disk={current_sha!r}"
+                )
+            validated_mods[mod] = pm
+
+    receipt["std3_sample"] = prev_std3
+    receipt["totals"]["lean_checked_std3_cited"] += len(prev_std3)
+    receipt["totals"]["targets"] += len(prev_std3)
+    existing_mods = {str(m.get("module")) for m in receipt["per_module"]}
+    for mod, pm in validated_mods.items():
+        if mod not in existing_mods:
+            receipt["per_module"].append(pm)
+    receipt["per_module"] = sorted(receipt["per_module"], key=lambda r: r["module"])
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="census",
@@ -799,19 +843,11 @@ def main(argv: list[str] | None = None) -> int:
         receipt["totals"]["lean_checked_std3_cited"] += std3_receipt["totals"]["lean_checked_std3_cited"]
         receipt["totals"]["targets"] += std3_receipt["totals"]["targets"]
         receipt["per_module"].extend(std3_receipt["per_module"])
-    elif args.preserve_std3_from and args.preserve_std3_from.is_file():
+    elif args.preserve_std3_from is not None:
+        if not args.preserve_std3_from.is_file():
+            raise ValueError(f"--preserve-std3-from path not found: {args.preserve_std3_from}")
         prev = json.loads(args.preserve_std3_from.read_text(encoding="utf-8"))
-        prev_std3 = list(prev.get("std3_sample") or [])
-        if prev_std3:
-            receipt["std3_sample"] = prev_std3
-            receipt["totals"]["lean_checked_std3_cited"] += len(prev_std3)
-            receipt["totals"]["targets"] += len(prev_std3)
-            std3_mods = {str(it.get("module")) for it in prev_std3}
-            existing_mods = {str(m.get("module")) for m in receipt["per_module"]}
-            for pm in prev.get("per_module") or ():
-                if str(pm.get("module")) in std3_mods and str(pm.get("module")) not in existing_mods:
-                    receipt["per_module"].append(pm)
-            receipt["per_module"] = sorted(receipt["per_module"], key=lambda r: r["module"])
+        _preserve_verified_std3_sample(prev, receipt)
 
     text = json.dumps(receipt, indent=2, ensure_ascii=False)
     if args.out:

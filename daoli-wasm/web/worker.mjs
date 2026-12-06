@@ -245,8 +245,30 @@ function normalizeAnchorsList(rawAnchors) {
   throw new Error('OverlayEntry.lean_anchors must be a string or array of strings');
 }
 
+const OVERLAY_STRATUM_RANK = Object.freeze({ S1: 1, S2: 2, S3: 3, U: 4 });
+const STATIC_FW2_FLOORS = Object.freeze({
+  '义': 'S3',
+  '勿': 'S3',
+  '向': 'S3',
+  '宜': 'S3',
+  '常@gang': 'S3',
+  '常@纲': 'S3',
+  '应': 'S3',
+  '应当': 'S3',
+  '应该': 'S3',
+  '当': 'S3',
+  '当@deontic': 'S3',
+  '当@应': 'S3',
+  '必须': 'S3',
+  '愿': 'S3',
+  '敢': 'S3',
+  '欲': 'S3',
+  '生生': 'S3',
+});
+
 // Pure deterministic helper matching `daoli/semantic_compiler/interactive.py` (0 floats, 0 DOM deps):
-// defaults omitted `stratum` to `"S2"` and enforces the FW2 client guard forbidding `lean_anchors` on `S3`/`U`.
+// defaults omitted `stratum` to `"S2"` and enforces the FW2 client guard forbidding `lean_anchors` on `S3`/`U`
+// and forbidding downgrades of static `S3`/`U` glyphs below their static floor.
 export function buildInteractiveOverlayEntry({
   glyph,
   category = 'CARRIER',
@@ -280,6 +302,11 @@ export function buildInteractiveOverlayEntry({
   const stratumClean = rawStratum.trim();
   if (!OVERLAY_VALID_STRATA.has(stratumClean)) {
     throw new Error(`Invalid stratum ${rawStratum}; expected one of S1, S2, S3, U`);
+  }
+
+  const staticFloor = STATIC_FW2_FLOORS[glyphClean];
+  if (staticFloor && OVERLAY_STRATUM_RANK[stratumClean] < OVERLAY_STRATUM_RANK[staticFloor]) {
+    throw new Error(`E-FW2-SMUGGLE: cannot downgrade statically ${staticFloor} glyph \`${glyphClean}\` to stratum \`${stratumClean}\``);
   }
 
   const rawProv = provenance === undefined || provenance === null || provenance === '' ? 'interactive_overlay' : provenance;
@@ -386,10 +413,19 @@ function normalizeSessionLexiconOverlay(rawOverlay) {
     throw new Error('lexicon_overlay must be an object { custom_entries: [...] }');
   }
   assertNoFloatsDeep(rawOverlay, 'lexicon_overlay');
+  const out = { ...rawOverlay };
+  let hasEntries = false;
+  if (rawOverlay.custom_entries !== undefined && rawOverlay.custom_entries !== null) {
+    if (!Array.isArray(rawOverlay.custom_entries)) {
+      throw new Error('lexicon_overlay.custom_entries must be an array');
+    }
+    const normalizedEntries = rawOverlay.custom_entries.map((item) => buildInteractiveOverlayEntry(item));
+    out.custom_entries = normalizedEntries;
+    hasEntries = normalizedEntries.length > 0;
+  }
   const hasOtherKeys = Object.keys(rawOverlay).some((k) => k !== 'custom_entries' && rawOverlay[k] !== undefined && rawOverlay[k] !== null);
-  const hasEntries = Array.isArray(rawOverlay.custom_entries) && rawOverlay.custom_entries.length > 0;
   if (!hasOtherKeys && !hasEntries) return null;
-  return { ...rawOverlay };
+  return out;
 }
 
 function attachOp15SessionOptions(selected, opts = {}) {
