@@ -293,11 +293,11 @@ def contract_hoeffding_freezing_union_bound_soundness :
       (gEval : Fin s1 → List Bool → Bool) (kFrozen : Fin s1 → Kleene3)
       (deltaGate : Fin s1 → ℝ),
       (∀ j : Fin s1,
-        (sumListNat (fun x => cond (decide (¬ (kFrozen j).refines (gEval j x))) 1 0) xs : ℝ) ≤
+        (sumListNat (fun x => cond (!kleeneRefinesBool (kFrozen j) (gEval j x)) 1 0) xs : ℝ) ≤
           (xs.length : ℝ) * deltaGate j) →
       (sumListNat (fun x =>
-        cond (decide (¬ (evalUpperKleene U kFrozen).refines
-          (evalUpperBool U (fun j => gEval j x)))) 1 0) xs : ℝ) ≤
+        cond (!kleeneRefinesBool (evalUpperKleene U kFrozen)
+          (evalUpperBool U (fun j => gEval j x))) 1 0) xs : ℝ) ≤
       (xs.length : ℝ) * sumFinReal deltaGate :=
   @hoeffding_freezing_union_bound_soundness
 
@@ -438,8 +438,8 @@ def contract_int_vectors_dependent_of_lt :
   @int_vectors_dependent_of_lt
 
 def contract_wall_1b2_is_collapse_forced_singleton :
-    ∀ {n s1 : Nat} {C : Depth2THRCircuit n s1}
-      (exp : DenseFullRankExpander n s1 C),
+    ∀ {n s1 : Nat} {C : Depth2THRCircuit n s1},
+      DenseFullRankExpander n s1 C →
       1 ≤ s1 →
       ∀ (part : CooccurrenceISPartition C),
       2 ≤ n →
@@ -448,9 +448,9 @@ def contract_wall_1b2_is_collapse_forced_singleton :
   @wall_1b2_is_collapse_forced_singleton
 
 def contract_wall_1b2_low_rank_forced_full_rank :
-    ∀ {n s1 r : Nat} {C : Depth2THRCircuit n s1}
-      (exp : DenseFullRankExpander n s1 C)
-      (fac : LowRankFactorization n s1 r C),
+    ∀ {n s1 r : Nat} {C : Depth2THRCircuit n s1},
+      DenseFullRankExpander n s1 C →
+      LowRankFactorization n s1 r C →
       s1 ≤ r :=
   @wall_1b2_low_rank_forced_full_rank
 

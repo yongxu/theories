@@ -143,15 +143,17 @@ theorem sumFinNat_indicator_le_one {n : Nat} (p : Fin n → Bool)
       omega
     | true =>
       have hZero : sumFinNat (fun i : Fin n => cond (p i.succ) 1 0) = 0 := by
-        rw [← sumFinNat_zero n]
-        apply sumFinNat_eq_of_pointwise
-        intro i
-        cases hi : p i.succ with
-        | false => rfl
-        | true =>
-          have hEq := hUniq ⟨0, Nat.succ_pos n⟩ i.succ h0 hi
-          have hVal : (0 : Nat) = i.val + 1 := congrArg Fin.val hEq
-          omega
+        calc sumFinNat (fun i : Fin n => cond (p i.succ) 1 0)
+            = sumFinNat (fun _ : Fin n => 0) := by
+              apply sumFinNat_eq_of_pointwise
+              intro i
+              cases hi : p i.succ with
+              | false => rfl
+              | true =>
+                have hEq := hUniq ⟨0, Nat.succ_pos n⟩ i.succ h0 hi
+                have hVal : (0 : Nat) = i.val + 1 := congrArg Fin.val hEq
+                omega
+          _ = 0 := sumFinNat_zero n
       change 1 + sumFinNat (fun i : Fin n => cond (p i.succ) 1 0) ≤ 1
       omega
 
@@ -262,13 +264,13 @@ theorem sumFinInt_single {n : Nat} (k0 : Fin n) (f : Fin n → Int)
         apply hNe
         apply Fin.ext
         have hVal : i.val + 1 = v + 1 := (congrArg Fin.val hEq).trans hk
-        omega
+        exact Nat.succ.inj hVal
       rw [h0Zero, hRec, hkEq]
       omega
 
 /-- Index-skipping injection `Fin m → Fin (m + 1)` omitting `j0`. -/
 def finSkip {m : Nat} (j0 : Fin (m + 1)) (k : Fin m) : Fin (m + 1) :=
-  if h : k.val < j0.val then
+  if k.val < j0.val then
     ⟨k.val, Nat.lt_trans k.isLt (Nat.lt_succ_self m)⟩
   else
     k.succ
@@ -276,11 +278,11 @@ def finSkip {m : Nat} (j0 : Fin (m + 1)) (k : Fin m) : Fin (m + 1) :=
 theorem finSkip_ne {m : Nat} (j0 : Fin (m + 1)) (k : Fin m) : finSkip j0 k ≠ j0 := by
   unfold finSkip
   by_cases h : k.val < j0.val
-  · rw [dif_pos h]
+  · rw [if_pos h]
     intro hEq
     have hVal : k.val = j0.val := congrArg Fin.val hEq
     omega
-  · rw [dif_neg h]
+  · rw [if_neg h]
     intro hEq
     have hVal : k.val + 1 = j0.val := congrArg Fin.val hEq
     omega
@@ -299,12 +301,14 @@ theorem sumFinInt_split_at : ∀ {m : Nat} (j0 : Fin (m + 1)) (f : Fin (m + 1) �
       rw [hEq]
       change f ⟨0, Nat.succ_pos (m + 1)⟩ + sumFinInt (fun k : Fin (m + 1) => f k.succ) =
         f ⟨0, Nat.succ_pos (m + 1)⟩ + sumFinInt (fun k : Fin (m + 1) => f (finSkip ⟨0, Nat.succ_pos (m + 1)⟩ k))
-      congr 1
-      apply sumFinInt_eq_of_pointwise
-      intro k
-      unfold finSkip
-      have hNot : ¬ (k.val < 0) := by omega
-      rw [dif_neg hNot]
+      have hTail : sumFinInt (fun k : Fin (m + 1) => f k.succ) =
+          sumFinInt (fun k : Fin (m + 1) => f (finSkip ⟨0, Nat.succ_pos (m + 1)⟩ k)) := by
+        apply sumFinInt_eq_of_pointwise
+        intro k
+        unfold finSkip
+        have hNot : ¬ (k.val < 0) := by omega
+        rw [if_neg hNot]
+      rw [hTail]
     | succ v =>
       let j0' : Fin (m + 1) := ⟨v, by omega⟩
       have hEq : j0 = j0'.succ := Fin.ext hv
@@ -312,7 +316,7 @@ theorem sumFinInt_split_at : ∀ {m : Nat} (j0 : Fin (m + 1)) (f : Fin (m + 1) �
       have hSkip0 : finSkip j0 ⟨0, Nat.succ_pos m⟩ = ⟨0, Nat.succ_pos (m + 1)⟩ := by
         unfold finSkip
         have hPos : (0 : Nat) < j0.val := by omega
-        rw [dif_pos hPos]
+        rw [if_pos hPos]
       have hSkipSucc : ∀ k : Fin m, finSkip j0 k.succ = (finSkip j0' k).succ := by
         intro k
         unfold finSkip
@@ -321,14 +325,13 @@ theorem sumFinInt_split_at : ∀ {m : Nat} (j0 : Fin (m + 1)) (f : Fin (m + 1) �
             change k.val + 1 < j0.val
             omega
           have hk2 : k.val < j0'.val := hk
-          rw [dif_pos hk1, dif_pos hk2]
+          rw [if_pos hk1, if_pos hk2]
           exact Fin.ext rfl
         · have hk1 : ¬ (k.succ.val < j0.val) := by
             change ¬ (k.val + 1 < j0.val)
             omega
           have hk2 : ¬ (k.val < j0'.val) := hk
-          rw [dif_neg hk1, dif_neg hk2]
-          exact Fin.ext rfl
+          rw [if_neg hk1, if_neg hk2]
       have hTailEq : sumFinInt (fun k : Fin m => f (finSkip j0 k.succ)) =
           sumFinInt (fun k : Fin m => f (finSkip j0' k).succ) := by
         apply sumFinInt_eq_of_pointwise
@@ -359,8 +362,8 @@ theorem finInsert_skip {m : Nat} (j0 : Fin (m + 1)) (c0 : Int) (c' : Fin m → I
     finInsert j0 c0 c' (finSkip j0 k) = c' k := by
   unfold finInsert finSkip
   by_cases h : k.val < j0.val
-  · rw [dif_pos h, dif_pos h]
-  · rw [dif_neg h]
+  · rw [if_pos h, dif_pos h]
+  · rw [if_neg h]
     have hNotLt : ¬ (k.succ.val < j0.val) := by
       change ¬ (k.val + 1 < j0.val)
       omega
@@ -635,13 +638,14 @@ theorem gate_exact_affine_on_K {n s1 : Nat} (C : Depth2THRCircuit n s1)
   | none =>
     rw [hVar] at hSpec
     have hKZero : sumFinInt (fun i => if part.inK i then if xK i then C.layer1W j i else 0 else 0) = 0 := by
-      rw [← sumFinInt_zero n]
-      apply sumFinInt_eq_of_pointwise
-      intro i
-      cases hK : part.inK i with
-      | false => rfl
-      | true =>
-        simp [hSpec i hK]
+      calc sumFinInt (fun i => if part.inK i then if xK i then C.layer1W j i else 0 else 0)
+          = sumFinInt (fun _ : Fin n => (0 : Int)) := by
+            apply sumFinInt_eq_of_pointwise
+            intro i
+            cases hK : part.inK i with
+            | false => rfl
+            | true => simp [hSpec i hK]
+        _ = 0 := sumFinInt_zero n
     rw [hKZero]
     simp
   | some k0 =>
@@ -651,20 +655,27 @@ theorem gate_exact_affine_on_K {n s1 : Nat} (C : Depth2THRCircuit n s1)
       have hS := sumFinInt_single k0
         (fun i => if part.inK i then if xK i then C.layer1W j i else 0 else 0)
         (fun i hNe => by
+          dsimp only
           cases hK : part.inK i with
           | false => rfl
           | true => simp [hSpec.2 i hK hNe])
-      rw [hS, hSpec.1]
+      rw [hS]
+      dsimp only
+      rw [hSpec.1]
       rfl
     rw [hSingle]
     cases hxK : xK k0 with
     | false =>
-      simp
+      simp [hxK]
     | true =>
-      dsimp only
-      cases decide (C.layer1Theta j ≤ gateElimSum C part j xE) <;>
-        cases decide (C.layer1Theta j ≤ gateElimSum C part j xE + C.layer1W j k0) <;>
-        simp <;> ring
+      simp only [hxK, ↓reduceIte]
+      by_cases h0 : C.layer1Theta j ≤ gateElimSum C part j xE
+      · by_cases h1 : C.layer1Theta j ≤ gateElimSum C part j xE + C.layer1W j k0
+        · simp [h0, h1]
+        · simp [h0, h1]
+      · by_cases h1 : C.layer1Theta j ≤ gateElimSum C part j xE + C.layer1W j k0
+        · simp [h0, h1]
+        · simp [h0, h1]
 
 /-- **Theorem 1A Core — Exact Depth-2 `IS-Collapse` Equivalence (`is_collapse_exact_ltf_equiv`):**
 For ANY arbitrary unbounded integer-weight depth-2 `THR ∘ THR` circuit `C`, ANY co-occurrence
@@ -715,21 +726,26 @@ theorem is_collapse_exact_ltf_equiv {n s1 : Nat} (C : Depth2THRCircuit n s1)
       apply sumFinInt_eq_of_pointwise
       intro i
       cases xK i with
-      | false => rw [sumFinInt_zero]
+      | false =>
+        change (0 : Int) = sumFinInt (fun _ : Fin s1 => (0 : Int))
+        rw [sumFinInt_zero]
       | true => rfl
     rw [hMoveIn, sumFinInt_swap]
     apply sumFinInt_eq_of_pointwise
     intro j
     cases hVar : part.gateKVar j with
     | none =>
-      rw [← sumFinInt_zero n]
-      apply sumFinInt_eq_of_pointwise
-      intro i
-      cases xK i <;> rfl
+      calc sumFinInt (fun i : Fin n => if xK i = true then (0 : Int) else 0)
+          = sumFinInt (fun _ : Fin n => (0 : Int)) := by
+            apply sumFinInt_eq_of_pointwise
+            intro i
+            cases xK i <;> rfl
+        _ = 0 := sumFinInt_zero n
     | some k0 =>
       have hSing := sumFinInt_single k0
         (fun i => if xK i then if k0 = i then C.topW j * gateLinearDelta C part j xE else 0 else 0)
         (fun i hNe => by
+          dsimp only
           cases xK i with
           | false => rfl
           | true =>
@@ -1132,6 +1148,16 @@ theorem hoeffding_disagreement_implies_deviation_ge_margin2
     right
     omega
 
+/-- Computable Boolean version of `Kleene3.refines` for exact Hoeffding-disagreement counting. -/
+def kleeneRefinesBool : Kleene3 → Bool → Bool
+  | .kFalse, b => !b
+  | .kTrue, b => b
+  | .kBot, _ => true
+
+theorem kleeneRefinesBool_eq_true_iff (k : Kleene3) (b : Bool) :
+    kleeneRefinesBool k b = true ↔ k.refines b := by
+  cases k <;> cases b <;> simp [kleeneRefinesBool, Kleene3.refines]
+
 /-- **Lemma 1B.1 Union-Bound Soundness (`hoeffding_freezing_union_bound_soundness` — Zero Cross-Gate
 Independence Assumption):**
 For ANY arbitrary-depth upper threshold circuit `U : UpperThresholdCircuit s1`, ANY leaf domain
@@ -1146,44 +1172,51 @@ theorem hoeffding_freezing_union_bound_soundness {s1 : Nat}
     (kFrozen : Fin s1 → Kleene3)
     (deltaGate : Fin s1 → ℝ)
     (hGateFail : ∀ j : Fin s1,
-      (sumListNat (fun x => cond (decide (¬ (kFrozen j).refines (gEval j x))) 1 0) xs : ℝ) ≤
+      (sumListNat (fun x => cond (!kleeneRefinesBool (kFrozen j) (gEval j x)) 1 0) xs : ℝ) ≤
         (xs.length : ℝ) * deltaGate j) :
     (sumListNat (fun x =>
-      cond (decide (¬ (evalUpperKleene U kFrozen).refines
-        (evalUpperBool U (fun j => gEval j x)))) 1 0) xs : ℝ) ≤
+      cond (!kleeneRefinesBool (evalUpperKleene U kFrozen)
+        (evalUpperBool U (fun j => gEval j x))) 1 0) xs : ℝ) ≤
     (xs.length : ℝ) * sumFinReal deltaGate := by
   have hPointNat : ∀ x : List Bool, x ∈ xs →
-      cond (decide (¬ (evalUpperKleene U kFrozen).refines
-        (evalUpperBool U (fun j => gEval j x)))) 1 0 ≤
+      cond (!kleeneRefinesBool (evalUpperKleene U kFrozen)
+        (evalUpperBool U (fun j => gEval j x))) 1 0 ≤
       sumFinNat (fun j : Fin s1 =>
-        cond (decide (¬ (kFrozen j).refines (gEval j x))) 1 0) := by
+        cond (!kleeneRefinesBool (kFrozen j) (gEval j x)) 1 0) := by
     intro x _
     apply indicator_le_sumFinNat_of_exists
-    intro hDec
-    have hNotRef : ¬ (evalUpperKleene U kFrozen).refines (evalUpperBool U (fun j => gEval j x)) :=
-      of_decide_eq_true hDec
+    intro hBadOut
+    have hNotRef : ¬ (evalUpperKleene U kFrozen).refines (evalUpperBool U (fun j => gEval j x)) := by
+      intro hRef
+      have hT := (kleeneRefinesBool_eq_true_iff _ _).mpr hRef
+      rw [hT] at hBadOut
+      exact Bool.noConfusion hBadOut
     have hExists : ∃ j : Fin s1, ¬ (kFrozen j).refines (gEval j x) :=
       Classical.byContradiction fun hNone =>
         hNotRef (upper_threshold_kleene_sound U kFrozen (fun j => gEval j x)
           (fun j => Classical.byContradiction fun hBad => hNone ⟨j, hBad⟩))
     match hExists with
-    | ⟨j, hj⟩ => exact ⟨j, decide_eq_true hj⟩
+    | ⟨j, hj⟩ =>
+      refine ⟨j, ?_⟩
+      cases hb : kleeneRefinesBool (kFrozen j) (gEval j x) with
+      | false => rfl
+      | true => exact absurd ((kleeneRefinesBool_eq_true_iff _ _).mp hb) hj
   have hSumNat : sumListNat (fun x =>
-      cond (decide (¬ (evalUpperKleene U kFrozen).refines
-        (evalUpperBool U (fun j => gEval j x)))) 1 0) xs ≤
+      cond (!kleeneRefinesBool (evalUpperKleene U kFrozen)
+        (evalUpperBool U (fun j => gEval j x))) 1 0) xs ≤
       sumFinNat (fun j : Fin s1 =>
-        sumListNat (fun x => cond (decide (¬ (kFrozen j).refines (gEval j x))) 1 0) xs) := by
+        sumListNat (fun x => cond (!kleeneRefinesBool (kFrozen j) (gEval j x)) 1 0) xs) := by
     rw [← sumListNat_sumFinNat_swap]
     exact sumListNat_le_of_pointwise _ _ xs hPointNat
   have hCastLe : (sumListNat (fun x =>
-      cond (decide (¬ (evalUpperKleene U kFrozen).refines
-        (evalUpperBool U (fun j => gEval j x)))) 1 0) xs : ℝ) ≤
+      cond (!kleeneRefinesBool (evalUpperKleene U kFrozen)
+        (evalUpperBool U (fun j => gEval j x))) 1 0) xs : ℝ) ≤
       sumFinReal (fun j : Fin s1 =>
-        (sumListNat (fun x => cond (decide (¬ (kFrozen j).refines (gEval j x))) 1 0) xs : ℝ)) := by
+        (sumListNat (fun x => cond (!kleeneRefinesBool (kFrozen j) (gEval j x)) 1 0) xs : ℝ)) := by
     rw [sumFinReal_cast_nat]
     exact Nat.cast_le.mpr hSumNat
   have hFinBound : sumFinReal (fun j : Fin s1 =>
-      (sumListNat (fun x => cond (decide (¬ (kFrozen j).refines (gEval j x))) 1 0) xs : ℝ)) ≤
+      (sumListNat (fun x => cond (!kleeneRefinesBool (kFrozen j) (gEval j x)) 1 0) xs : ℝ)) ≤
       sumFinReal (fun j : Fin s1 => (xs.length : ℝ) * deltaGate j) :=
     sumFinReal_le_of_pointwise _ _ hGateFail
   have hPull : ∀ {m : Nat} (c : ℝ) (f : Fin m → ℝ),
@@ -1513,6 +1546,7 @@ theorem low_rank_dot_factors_through_latent {n s1 r : Nat} {C : Depth2THRCircuit
   rw [hStep, sumFinInt_swap]
   apply sumFinInt_eq_of_pointwise
   intro t
+  unfold dotFinInt
   rw [sumFinInt_mul_left]
   apply sumFinInt_eq_of_pointwise
   intro i
@@ -1963,7 +1997,7 @@ theorem dense_expander_wire_count {n s1 : Nat} {C : Depth2THRCircuit n s1}
   have hPairs : cooccurrencePairSum C = s1 * (n * (n - 1)) := by
     unfold cooccurrencePairSum
     rw [sumFinNat_eq_of_pointwise (fun j => gateFanin C j * (gateFanin C j - 1))
-      (fun _ => n * (n - 1)) (fun j => by rw [hFanin j]), sumFinNat_const]
+      (fun _ => n * (n - 1)) (fun j => by dsimp only; rw [hFanin j]), sumFinNat_const]
   exact ⟨hFanin, hWires, hPairs⟩
 
 /-- Whenever `1 ≤ s1`, a `DenseFullRankExpander` induces the complete co-occurrence graph `G_C = K_n`. -/
@@ -2075,6 +2109,7 @@ def concreteExpanderCircuit2x2 : Depth2THRCircuit 2 2 where
 def concreteDenseExpander2x2 : DenseFullRankExpander 2 2 concreteExpanderCircuit2x2 where
   allNonZero := fun j i => by
     unfold concreteExpanderCircuit2x2
+    dsimp only
     by_cases h : j.val = 1 ∧ i.val = 1
     · rw [if_pos h]; decide
     · rw [if_neg h]; decide
@@ -2085,21 +2120,21 @@ def concreteDenseExpander2x2 : DenseFullRankExpander 2 2 concreteExpanderCircuit
     change c ⟨0, by decide⟩ * 1 + (c ⟨1, by decide⟩ * (-1) + 0) = 0 at h1
     have hc0 : c ⟨0, by decide⟩ = 0 := by omega
     have hc1 : c ⟨1, by decide⟩ = 0 := by omega
-    cases hv : j.val with
-    | zero =>
-      have hj : j = ⟨0, by decide⟩ := Fin.ext hv
-      rw [hj]; exact hc0
-    | succ _ =>
-      have hj : j = ⟨1, by decide⟩ := Fin.ext (by omega)
-      rw [hj]; exact hc1
+    cases j with
+    | mk jv hjLt =>
+      match jv, hjLt with
+      | 0, _ => exact hc0
+      | 1, _ => exact hc1
+      | _ + 2, h => omega
   magLo := 1
   magHi := 1
   magLo_pos := by decide
   magBounds := fun j i => by
     unfold concreteExpanderCircuit2x2
+    dsimp only
     by_cases h : j.val = 1 ∧ i.val = 1
-    · rw [if_pos h]; decide
-    · rw [if_neg h]; decide
+    · simp [h]
+    · simp [h]
 
 /-- Concrete Wall 1B-2 witness: on `concreteExpanderCircuit2x2`, every independent set has `|K| ≤ 1`
 and every exact low-rank factorization has rank `2 ≤ r`. -/

@@ -5,16 +5,17 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T133955.007625Z",
+  "utc": "20261206T191332.730627Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
-  "scope": "Constructive P vs NP Frontier Lean 4 bridge under Seeing the Way across three zero-axiom Init+Becoming.Kernel L1 modules (SpatialPackingWall, MetaComplexityKt, WilliamsBridge) and three standard-Mathlib L2 modules (CatalyticAndConvexityWalls, WhiteBoxTC0FastCAPP, root PnPFrontierBridge). Per CC2 cross-session deduplication arbitration (6 Dec 2026), 2D Manhattan physical light-cone geometry (dist_1 <= T -> Omega(L)) lives authoritatively in OGP1 (OverlapGapGluing). This package covers: (1) 3D lattice packing radius wall 2^n <= (2*R + 1)^3 and poly-time 1D TM compliance; (2) Ryan Williams FastCAPP and EasyWitness contradiction for NEXP not subset C plus concrete GF(2) affine parity #SAT witness; (3) clocked K^t Symmetry-of-Information defect, conditional Liu-Pass adaptive n-query prefix inversion, and CHOPRS locality barrier vs non-black-box code access; (4) HJKP convexity ceilings vs Parity_3 (10 > 9), Cook-Mertz ZMod m 3-register catalytic commutator restoration, collision-bounded randomized gap < 1, and noisy majority-3 amplification; (5) Tier 1.3 white-box TC^0[s_1 = O(n / log n)] arbitrary-weight LTF quantile/boundary-refinement FastCAPP (zero weight bound W for soundness/error, arbitrary depth d >= 2, certified additive error <= s_1/(2*B) <= eps, CAPP (2/3,1/3) promise decision soundness, and unit-integer-op budget 2^(n - n/16) / 2^(n - Omega(n^(1/3))) without materializing 2^n truth tables) wired via a conditional WilliamsBridge wrapper, Quantile-Tensor-MITM Wall 1B budget boundary (L*s_1 <= n/4 vs s_1 >= n + 1), Theorem A4a exact t-wise polynomial/L_inf/sandwiching obstruction, and arithmetic cores of Theorem A4b-c (parity-free escapes, DNF grouping lower bound, magnification padding collapse). Limitations and failure walls: Wall 1B general TC^0 (s_1 = n^(1+delta)), GAP_1 general CAPP, and GAP_2 NEXP-to-NP non-entailment remain open, the 4-link OWF-to-NP-completeness missing middle is unclosed, finite empirical benchmarks never certify eternal asymptotic separation (Finite not-entails Eternal), complexity bounds never entail normative orientation (Dynamics not-entails Orientation), and 3D packing bounds never rule out poly-time SAT (SpatialPacking not-entails P != NP).",
+  "scope": "Constructive P vs NP Frontier Lean 4 bridge under Seeing the Way across three zero-axiom Init+Becoming.Kernel L1 modules (SpatialPackingWall, MetaComplexityKt, WilliamsBridge) and four standard-Mathlib L2 modules (CatalyticAndConvexityWalls, WhiteBoxTC0FastCAPP, SuperlinearWireTC0FastCAPP, root PnPFrontierBridge). Per CC2 cross-session deduplication arbitration (6 Dec 2026), 2D Manhattan physical light-cone geometry (dist_1 <= T -> Omega(L)) lives authoritatively in OGP1 (OverlapGapGluing). This package covers: (1) 3D lattice packing radius wall 2^n <= (2*R + 1)^3 and poly-time 1D TM compliance; (2) Ryan Williams FastCAPP and EasyWitness contradiction for NEXP not subset C plus concrete GF(2) affine parity #SAT witness; (3) clocked K^t Symmetry-of-Information defect, conditional Liu-Pass adaptive n-query prefix inversion, and CHOPRS locality barrier vs non-black-box code access; (4) HJKP convexity ceilings vs Parity_3 (10 > 9), Cook-Mertz ZMod m 3-register catalytic commutator restoration, collision-bounded randomized gap < 1, and noisy majority-3 amplification; (5) Tier 1.3 white-box TC^0[s_1 = O(n / log n)] arbitrary-weight LTF quantile/boundary-refinement FastCAPP wired via WilliamsBridge, Wall 1B budget boundary, and Theorem A4a-c anti-CHOPRS conservation; (6) Tier 2 (PNP5 / TC0-2) superlinear-width and superlinear-wire white-box TC^0 FastCAPP breaking PNP4's s_1 = O(n / log n) Wall 1B via Route 1A exact 0.0-error IS-Collapse (|K| >= n / (1 + D_2), superlinear width s_1 = n^(1+delta) and balanced wires w = n^(1+delta), wired into WilliamsBridge.williams_algo_to_lb_contradiction), Route 1B integer-safe Hoeffding-margin integrality, cross-gate union-bound freezing soundness, critical-index leaf-partition certified error, leaf Q-MITM budget, and the exponent-balancing arithmetic cores for unbalanced wires (w = n^(9/8-gamma) under explicit ServedioRegularityPremise, w = n^(6/5-gamma) general regular, w = n^(5/4-gamma) regular with fan-in gap; Hoeffding exponential tail, Berry-Esseen, Servedio junta, and MCE potential lemmas remain cited from TC0-2), Route 2 exact rank-1 and constant-rank W = U*V latent collapse eliminating exponential (2*B)^s_1 empty-cell blowup + Gaussian sketch counterexample, and Route 3 sharp Wall 1B-2 dense full-rank expander obstruction (w = s_1*n, G_C = K_n, |K| <= 1, s_1 <= r, plus Route 1B single-round leaf-capacity arithmetic core). Limitations and failure walls: Wall 1B-2 (dense full-rank regular THR o THR at s_1 = Theta(n), w = Theta(n^2)), the depth-independent wire exponent required for general NEXP not subset TC^0 / HasSuccinctCookLevin, GAP_1 general CAPP, and GAP_2 NEXP-to-NP non-entailment remain open; depth-2 superlinear-wire separations never entail general TC^0 separation, the 4-link OWF-to-NP-completeness missing middle is unclosed, finite empirical benchmarks never certify eternal asymptotic separation (Finite not-entails Eternal), complexity bounds never entail normative orientation (Dynamics not-entails Orientation), and 3D packing bounds never rule out poly-time SAT (SpatialPacking not-entails P != NP).",
   "source_paths": {
     "PnPFrontierBridge.SpatialPackingWall": "pnp-frontier-bridge/PnPFrontierBridge/SpatialPackingWall.lean",
     "PnPFrontierBridge.MetaComplexityKt": "pnp-frontier-bridge/PnPFrontierBridge/MetaComplexityKt.lean",
     "PnPFrontierBridge.WilliamsBridge": "pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean",
     "PnPFrontierBridge.CatalyticAndConvexityWalls": "pnp-frontier-bridge/PnPFrontierBridge/CatalyticAndConvexityWalls.lean",
     "PnPFrontierBridge.WhiteBoxTC0FastCAPP": "pnp-frontier-bridge/PnPFrontierBridge/WhiteBoxTC0FastCAPP.lean",
+    "PnPFrontierBridge.SuperlinearWireTC0FastCAPP": "pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean",
     "PnPFrontierBridge": "pnp-frontier-bridge/PnPFrontierBridge.lean"
   },
   "source_sha256": {
@@ -23,7 +24,8 @@
     "PnPFrontierBridge.WilliamsBridge": "2ceaf7ce6fce1a050b7a1e1dd1d763c3b30fd51c09c6cb0c68cbba39e0dd00ec",
     "PnPFrontierBridge.CatalyticAndConvexityWalls": "6243ec7c170d6d4be901182fa7dd9ff846cd5aa59c3c943d7619b24b4fc36018",
     "PnPFrontierBridge.WhiteBoxTC0FastCAPP": "255d9512ab66f3a8d3b076324e0f25d2b01e6b4de1d902934f4e7738dde270a0",
-    "PnPFrontierBridge": "7a0ebc4b9467dcfe20b853479d76eacd6ae12b901f756e32e86f028d4f8a7ef5"
+    "PnPFrontierBridge.SuperlinearWireTC0FastCAPP": "cc1a9dbc7cf58692c6e6830ced624439307a64267c9abab3b26dfd31775a14b6",
+    "PnPFrontierBridge": "40fdb836df2deca233bb41fddc7c98dadd1103ab658361388418235d962a98b8"
   },
   "modules": [
     {
@@ -5467,9 +5469,3391 @@
       }
     },
     {
+      "module": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP",
+      "file": "pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean",
+      "sha256": "cc1a9dbc7cf58692c6e6830ced624439307a64267c9abab3b26dfd31775a14b6",
+      "layer": "L2",
+      "layer_role": "L2-mathlib-bridges",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Init",
+        "Init",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring",
+        "PnPFrontierBridge.WhiteBoxTC0FastCAPP",
+        "PnPFrontierBridge.WilliamsBridge"
+      ],
+      "transitive_import_count": 3092,
+      "total_env_constants": 535,
+      "authored_theorem_count": 90,
+      "authored_def_and_type_count": 190,
+      "compiler_helper_count": 255,
+      "authored_theorems": {
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.lower_sound": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.sat_le_size": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.upper_sound": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition.gateKVar_spec": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition.isIndependent": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.allNonZero": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.fullRowRank": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.magBounds": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.magLo_pos": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.superlinearSeparated": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization.denom_pos": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization.factorEq": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.contains": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.lo_le_hi": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.zeroEmptyCells": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise.gapHalf": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise.servedioQuarter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.opsBound": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.isSize_le": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.isSize_le_pow": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.saving_pos": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.slack_bound": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.soundForClass": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.superlinearWidth": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.superlinearWires": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.turanConsistent": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.wires_le_pow": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ci_branch_prune_certified_error": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concrete_superlinear_width_breaks_pnp4": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concrete_wall_1b2_expander_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.const_rank_matousek_breaks_dense_tensor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.cooccurrence_degree_sum_le_pair_sum": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.cooccurrence_is_turan_lower_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.dense_expander_cooccurrence_complete": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.dense_expander_wire_count": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.depth2_superlinear_never_entails_general_tc0": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.depth2_superlinear_not_entails_general_tc0": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.dotFinInt_split_by_K": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finInsert_at": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finInsert_skip": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finSkip_ne": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.gate_exact_affine_on_K": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.gaussian_moment_sketch_counterexample": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffdingMargin2_pos": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffding_disagreement_implies_deviation_ge_margin2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffding_freezing_union_bound_soundness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.int_vectors_dependent_of_lt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_breaks_wall_1b_superlinear_width": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_exact_ltf_equiv": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_exact_sat_soundness": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_subexp_ops_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_superlinear_balanced_wires": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_partition_at_most_one_K_var": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.kleeneRefinesBool_eq_true_iff": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.low_rank_circuit_factors_through_latent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.low_rank_dot_factors_through_latent": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.low_rank_gate_equiv_latent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.one_sided_tight_partition_soundness": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.rank1_exact_latent_collapse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.rank1_ops_breaks_wall_1b": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_arbitrary_weights_nine_eighths": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_derandomized_leaf_budget_subexp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_general_regular_six_fifths": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_regular_gap_five_fourths": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_unbalanced_wire_saving_positive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.six_mul_add_one_le_pow_div_128": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_add": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_mul_left": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_mul_right": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_single": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_split_at": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_sub": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_swap": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_zero": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinNat_add": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinNat_eq_of_pointwise": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinNat_indicator_le_one": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinNat_swap": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinNat_zero": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinReal_inv_mul_sumFinReal_ge_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinReal_nonneg_of_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinear_finite_benchmarks_never_entail_asymptotic_separation": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinear_tc0_bounds_never_entail_orientation": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinear_tc0_nexp_never_entails_np": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinear_tc0_not_entails_orientation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.tc0_superlinear_wire_williams_dichotomy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.tc0_superlinear_wire_williams_separation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.wall_1b2_is_collapse_forced_singleton": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.wall_1b2_low_rank_forced_full_rank": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.wall_1b2_route1b_single_round_obstruction": [
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf._sizeOf_1": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf._sizeOf_inst": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.ambig": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.casesOn": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.exactSat": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.freezeBad": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.leafSize": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.mk._flat_ctor": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.mk.noConfusion": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.noConfusion": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.recOn": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.sureOne": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition._sizeOf_1": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition._sizeOf_inst": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition.casesOn": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition.gateKVar": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition.inK": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition.mk._flat_ctor": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition.mk.noConfusion": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition.noConfusion": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition.recOn": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander._sizeOf_1": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander._sizeOf_inst": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.casesOn": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.magHi": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.magLo": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.mk._flat_ctor": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.mk.noConfusion": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.noConfusion": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.recOn": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.T_exp": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld._sizeOf_1": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld._sizeOf_inst": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.casesOn": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.mk._flat_ctor": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.mk.noConfusion": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.noConfusion": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.recOn": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.spec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.sys": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit._sizeOf_1": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit._sizeOf_inst": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit.casesOn": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit.layer1Theta": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit.layer1W": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit.mk._flat_ctor": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit.mk.noConfusion": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit.noConfusion": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit.recOn": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit.topTheta": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit.topW": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization._sizeOf_1": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization._sizeOf_inst": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization.basis": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization.casesOn": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization.coeff": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization.denom": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization.mk._flat_ctor": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization.mk.noConfusion": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization.noConfusion": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization.recOn": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition._sizeOf_1": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition._sizeOf_inst": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.casesOn": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.cellHi": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.cellLo": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.cellOf": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.mk._flat_ctor": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.mk.noConfusion": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.noConfusion": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.numCells": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.recOn": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise.survExp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise.survExp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearBenchmarkRun": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearBenchmarkRun._sizeOf_1": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearBenchmarkRun._sizeOf_inst": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearBenchmarkRun.asymptoticSeparated": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearBenchmarkRun.casesOn": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearBenchmarkRun.finiteScalePass": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearBenchmarkRun.mk._flat_ctor": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearBenchmarkRun.mk.noConfusion": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearBenchmarkRun.noConfusion": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearBenchmarkRun.recOn": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State._sizeOf_1": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State._sizeOf_inst": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.casesOn": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.k": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.mk._flat_ctor": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.mk.noConfusion": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.n": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.noConfusion": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.recOn": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.s": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.w": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.C": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec._sizeOf_1": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec._sizeOf_inst": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.casesOn": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.d2BoundOf": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.distinguish": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.isSizeOf": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.logOf": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.mk._flat_ctor": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.mk.noConfusion": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.n0": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.noConfusion": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.recOn": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.s1Of": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.savingOf": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.wireOf": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.bottomWireCount": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.collapsedTopTheta": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.collapsedTopW": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteCIBranchLeaf": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteDenseExpander2x2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteDepth2SuperlinearWorld": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteExpanderCircuit2x2": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteFalseSuperlinearSpec": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteRank1Factorization": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteRank1SuperlinearCircuit": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteRegularGapPremise": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteServedioPremise": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteSuperlinearISCircuit": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteSuperlinearISPartition": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteSuperlinearTC0State": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteTC0SuperlinearWireSpec": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.constRankMatousekOps": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.cooccurrenceDegBound": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.cooccurrencePairSum": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.cooccurs": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.derandomizedRRCIOps": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.dotFinInt": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.evalBottomFromLatent": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.evalBottomGate": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.evalCollapsedLeafLTF": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.evalDepth2": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.evalTightPartitionKleene": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finInsert": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finSkip": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.gateBaseBit": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.gateElimSum": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.gateFanin": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.gateLinearDelta": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.generalDepthIndepTC0Target": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffdingDiff2": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffdingMajBit": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffdingMargin2": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.holdsDepth2SuperlinearSeparation": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.int_vectors_dependent_of_lt._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.isCollapseOps": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.isCollapseSpace": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.kleeneRefinesBool": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.latentCoord": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.mergeAssign": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.rank1Ops": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_split_at._f": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinReal_inv_mul_sumFinReal_ge_sq._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinReal_nonneg_of_pos._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinearBenchmarkPrefix": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinearMechanisticLaw": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinearOrientationTarget": [],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.tc0SuperlinearHasFastCAPP": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.tc0SuperlinearOps": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.trivialTightPartition": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declarations": [
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.lower_sound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.sat_le_size",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.upper_sound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition.gateKVar_spec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition.isIndependent",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.allNonZero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.fullRowRank",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.magBounds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.magLo_pos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.superlinearSeparated",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization.denom_pos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization.factorEq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.contains",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.lo_le_hi",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.zeroEmptyCells",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise.gapHalf",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise.servedioQuarter",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.opsBound",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.isSize_le",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.isSize_le_pow",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.saving_pos",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.slack_bound",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.soundForClass",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.superlinearWidth",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.superlinearWires",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.turanConsistent",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.wires_le_pow",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ci_branch_prune_certified_error",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concrete_superlinear_width_breaks_pnp4",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concrete_wall_1b2_expander_witness",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.const_rank_matousek_breaks_dense_tensor",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.cooccurrence_degree_sum_le_pair_sum",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.cooccurrence_is_turan_lower_bound",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.dense_expander_cooccurrence_complete",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.dense_expander_wire_count",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.depth2_superlinear_never_entails_general_tc0",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.depth2_superlinear_not_entails_general_tc0",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.dotFinInt_split_by_K",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finInsert_at",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finInsert_skip",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finSkip_ne",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.gate_exact_affine_on_K",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.gaussian_moment_sketch_counterexample",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffdingMargin2_pos",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffding_disagreement_implies_deviation_ge_margin2",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffding_freezing_union_bound_soundness",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.int_vectors_dependent_of_lt",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_breaks_wall_1b_superlinear_width",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_exact_ltf_equiv",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_exact_sat_soundness",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_subexp_ops_bound",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_superlinear_balanced_wires",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_partition_at_most_one_K_var",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.kleeneRefinesBool_eq_true_iff",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.low_rank_circuit_factors_through_latent",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.low_rank_dot_factors_through_latent",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.low_rank_gate_equiv_latent",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.one_sided_tight_partition_soundness",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.rank1_exact_latent_collapse",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.rank1_ops_breaks_wall_1b",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_arbitrary_weights_nine_eighths",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_derandomized_leaf_budget_subexp",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_general_regular_six_fifths",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_regular_gap_five_fourths",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_unbalanced_wire_saving_positive",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.six_mul_add_one_le_pow_div_128",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_add",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_mul_left",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_mul_right",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_single",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_split_at",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_sub",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_swap",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_zero",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinNat_add",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinNat_eq_of_pointwise",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinNat_indicator_le_one",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinNat_swap",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinNat_zero",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinReal_inv_mul_sumFinReal_ge_sq",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinReal_nonneg_of_pos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinear_finite_benchmarks_never_entail_asymptotic_separation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinear_tc0_bounds_never_entail_orientation",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinear_tc0_nexp_never_entails_np",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinear_tc0_not_entails_orientation",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.tc0_superlinear_wire_williams_dichotomy",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.tc0_superlinear_wire_williams_separation",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.wall_1b2_is_collapse_forced_singleton",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.wall_1b2_low_rank_forced_full_rank",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.wall_1b2_route1b_single_round_obstruction",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.ambig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.exactSat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.freezeBad",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.leafSize",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.sureOne",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition.gateKVar",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition.inK",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.magHi",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.magLo",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.T_exp",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.recOn",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.spec",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.sys",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit.layer1Theta",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit.layer1W",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit.topTheta",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit.topW",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization.basis",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization.coeff",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization.denom",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.cellHi",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.cellLo",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.cellOf",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.numCells",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.recOn",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise.survExp",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise.survExp",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearBenchmarkRun",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearBenchmarkRun._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearBenchmarkRun._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearBenchmarkRun.asymptoticSeparated",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearBenchmarkRun.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearBenchmarkRun.finiteScalePass",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearBenchmarkRun.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearBenchmarkRun.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearBenchmarkRun.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearBenchmarkRun.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.k",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.n",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.recOn",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.s",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.w",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.C",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.d2BoundOf",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.distinguish",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.isSizeOf",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.logOf",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.n0",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.recOn",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.s1Of",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.savingOf",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.wireOf",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.bottomWireCount",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.collapsedTopTheta",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.collapsedTopW",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteCIBranchLeaf",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteDenseExpander2x2",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteDepth2SuperlinearWorld",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteExpanderCircuit2x2",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteFalseSuperlinearSpec",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteRank1Factorization",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteRank1SuperlinearCircuit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteRegularGapPremise",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteServedioPremise",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteSuperlinearISCircuit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteSuperlinearISPartition",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteSuperlinearTC0State",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteTC0SuperlinearWireSpec",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.constRankMatousekOps",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.cooccurrenceDegBound",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.cooccurrencePairSum",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.cooccurs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.derandomizedRRCIOps",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.dotFinInt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.evalBottomFromLatent",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.evalBottomGate",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.evalCollapsedLeafLTF",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.evalDepth2",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.evalTightPartitionKleene",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finInsert",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finSkip",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.gateBaseBit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.gateElimSum",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.gateFanin",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.gateLinearDelta",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.generalDepthIndepTC0Target",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffdingDiff2",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffdingMajBit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffdingMargin2",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.holdsDepth2SuperlinearSeparation",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.int_vectors_dependent_of_lt._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.isCollapseOps",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.isCollapseSpace",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.kleeneRefinesBool",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.latentCoord",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.mergeAssign",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.rank1Ops",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_split_at._f",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinReal_inv_mul_sumFinReal_ge_sq._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinReal_nonneg_of_pos._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinearBenchmarkPrefix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinearMechanisticLaw",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinearOrientationTarget",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.tc0SuperlinearHasFastCAPP",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.tc0SuperlinearOps",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.trivialTightPartition",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ],
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf.mk.injEq": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition.mk.injEq": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander.mk.injEq": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.ctorIdx": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.mk": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.mk.inj": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.mk.injEq": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.mk.sizeOf_spec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.noConfusionType": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld.rec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit.mk.injEq": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization.mk.injEq": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.ctorIdx": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.mk": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.mk.inj": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.mk.injEq": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.mk.sizeOf_spec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.noConfusionType": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition.rec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearBenchmarkRun.mk.injEq": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.ctorIdx": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.mk": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.mk.inj": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.mk.injEq": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.mk.sizeOf_spec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.noConfusionType": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State.rec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.ctorIdx": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.mk": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.mk.inj": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.mk.injEq": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.mk.sizeOf_spec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.noConfusionType": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec.rec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteDenseExpander2x2._proof_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteDenseExpander2x2._proof_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteDenseExpander2x2._proof_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteDenseExpander2x2._proof_5": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteDenseExpander2x2._proof_7": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteDepth2SuperlinearWorld._proof_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteDepth2SuperlinearWorld.match_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteDepth2SuperlinearWorld.match_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteRank1Factorization._proof_2": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteRegularGapPremise._proof_1": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteRegularGapPremise._proof_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteServedioPremise._proof_1": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteServedioPremise._proof_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteSuperlinearISPartition._proof_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteSuperlinearISPartition._proof_12": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteSuperlinearISPartition._proof_13": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteSuperlinearISPartition._proof_14": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteSuperlinearISPartition._proof_4": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteSuperlinearISPartition._proof_5": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteSuperlinearISPartition._proof_6": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteSuperlinearISPartition._proof_7": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteSuperlinearISPartition._proof_8": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteSuperlinearISPartition._proof_9": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteSuperlinearTC0State._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteTC0SuperlinearWireSpec._proof_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteTC0SuperlinearWireSpec._proof_11": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteTC0SuperlinearWireSpec._proof_12": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteTC0SuperlinearWireSpec._proof_13": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteTC0SuperlinearWireSpec._proof_14": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteTC0SuperlinearWireSpec._proof_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteTC0SuperlinearWireSpec._proof_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteTC0SuperlinearWireSpec._proof_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteTC0SuperlinearWireSpec._proof_5": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteTC0SuperlinearWireSpec._proof_6": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteTC0SuperlinearWireSpec._proof_8": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteTC0SuperlinearWireSpec._proof_9": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.const_rank_matousek_breaks_dense_tensor._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.const_rank_matousek_breaks_dense_tensor._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.const_rank_matousek_breaks_dense_tensor._proof_1_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.const_rank_matousek_breaks_dense_tensor._proof_1_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.const_rank_matousek_breaks_dense_tensor._proof_1_5": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.const_rank_matousek_breaks_dense_tensor._proof_1_6": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.evalTightPartitionKleene._proof_1": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finInsert._proof_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finInsert._proof_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finInsert._proof_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finInsert._proof_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finInsert_at._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finInsert_skip._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finInsert_skip._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finInsert_skip._proof_1_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finInsert_skip._proof_1_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finSkip_ne._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finSkip_ne._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.gaussian_moment_sketch_counterexample._proof_1_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.gaussian_moment_sketch_counterexample._proof_1_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffdingMargin2_pos._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffdingMargin2_pos._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffding_disagreement_implies_deviation_ge_margin2._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffding_disagreement_implies_deviation_ge_margin2._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffding_disagreement_implies_deviation_ge_margin2._proof_1_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffding_disagreement_implies_deviation_ge_margin2._proof_1_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffding_disagreement_implies_deviation_ge_margin2._proof_1_5": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.int_vectors_dependent_of_lt._proof_1_10": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.int_vectors_dependent_of_lt._proof_1_13": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.int_vectors_dependent_of_lt._proof_1_14": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.int_vectors_dependent_of_lt._proof_1_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.int_vectors_dependent_of_lt._proof_1_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.int_vectors_dependent_of_lt._proof_1_7": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_exact_ltf_equiv._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_exact_ltf_equiv._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_subexp_ops_bound._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_subexp_ops_bound._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_subexp_ops_bound._proof_1_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_subexp_ops_bound._proof_1_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_subexp_ops_bound._proof_1_5": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_subexp_ops_bound._proof_1_6": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_subexp_ops_bound._proof_1_7": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_subexp_ops_bound._proof_1_8": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_superlinear_balanced_wires._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.low_rank_gate_equiv_latent._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.low_rank_gate_equiv_latent._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.low_rank_gate_equiv_latent._proof_1_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.low_rank_gate_equiv_latent._proof_1_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.one_sided_tight_partition_soundness.match_1_1": [
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.rank1_exact_latent_collapse._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.rank1_ops_breaks_wall_1b._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.rank1_ops_breaks_wall_1b._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_derandomized_leaf_budget_subexp._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_derandomized_leaf_budget_subexp._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.six_mul_add_one_le_pow_div_128._proof_1_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.six_mul_add_one_le_pow_div_128._proof_1_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.six_mul_add_one_le_pow_div_128._proof_1_5": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.six_mul_add_one_le_pow_div_128._proof_1_6": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.six_mul_add_one_le_pow_div_128._proof_1_7": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.six_mul_add_one_le_pow_div_128._proof_1_8": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_add._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_single._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_single._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_single._proof_1_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_single._proof_1_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_single._proof_1_5": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_split_at._proof_1_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_split_at._proof_1_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_split_at._proof_1_5": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_split_at._proof_1_6": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_split_at._proof_1_7": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_split_at._proof_1_8": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_split_at._proof_1_9": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_sub._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_zero._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinNat_add._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinNat_indicator_le_one._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinNat_indicator_le_one._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinNat_indicator_le_one._proof_1_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinReal_inv_mul_sumFinReal_ge_sq.match_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinReal_nonneg_of_pos.match_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.tc0SuperlinearHasFastCAPP._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.trivialTightPartition._proof_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.trivialTightPartition._proof_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.trivialTightPartition._proof_5": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.wall_1b2_is_collapse_forced_singleton._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.wall_1b2_is_collapse_forced_singleton._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.wall_1b2_low_rank_forced_full_rank._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.wall_1b2_low_rank_forced_full_rank._proof_1_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.wall_1b2_route1b_single_round_obstruction._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.wall_1b2_route1b_single_round_obstruction._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
       "module": "PnPFrontierBridge",
       "file": "pnp-frontier-bridge/PnPFrontierBridge.lean",
-      "sha256": "7a0ebc4b9467dcfe20b853479d76eacd6ae12b901f756e32e86f028d4f8a7ef5",
+      "sha256": "40fdb836df2deca233bb41fddc7c98dadd1103ab658361388418235d962a98b8",
       "layer": "L2",
       "layer_role": "L2-mathlib-bridges",
       "axiom_policy": "standard-mathlib",
@@ -5481,10 +8865,11 @@
         "PnPFrontierBridge.CatalyticAndConvexityWalls",
         "PnPFrontierBridge.MetaComplexityKt",
         "PnPFrontierBridge.SpatialPackingWall",
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP",
         "PnPFrontierBridge.WhiteBoxTC0FastCAPP",
         "PnPFrontierBridge.WilliamsBridge"
       ],
-      "transitive_import_count": 5481,
+      "transitive_import_count": 5482,
       "total_env_constants": 71,
       "authored_theorem_count": 7,
       "authored_def_and_type_count": 40,
@@ -5966,6 +9351,6 @@
       }
     }
   ],
-  "total_authored_theorems": 192,
-  "total_authored_declarations": 615
+  "total_authored_theorems": 282,
+  "total_authored_declarations": 895
 }
