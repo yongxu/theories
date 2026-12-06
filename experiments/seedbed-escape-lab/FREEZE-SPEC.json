@@ -1,0 +1,18 @@
+{
+  "experiment": "EXP-1-seedbed-escape-lab",
+  "row": "SS1",
+  "heldout_scored": false,
+  "dev_seeds": [
+    7001,
+    7010
+  ],
+  "heldout_seeds": [
+    70001,
+    70080
+  ],
+  "file_sha256": {
+    "experiments/seedbed-escape-lab/PROTOCOL.md": "37291bd87f7ca1f6cb8dcbebd3a0866397f77b46f5f4d54c77f08d7c36418d03",
+    "experiments/seedbed-escape-lab/sim_engine.py": "c74eb0b0f9d1a5c147ce66b831639d38083df9284f32f81e8a0bb93df523e45f",
+    "experiments/seedbed-escape-lab/run_lab.py": "3ccd2ac0f086082b25ea4fd863e407b59150405bfdbb6b4bba2d0e94ebdb571d"
+  }
+}
