@@ -1,13 +1,14 @@
 {
   "module": "DualityLifting",
   "source_file": "DualityLifting.lean",
-  "source_sha256": "9d6a64ce8d7d0bdf0c0ddb37d6561e1ebb8faa43d03d16747df226b848d5ec02",
+  "source_sha256": "7cdefe983623dfccbef2f57d3b74ee0417fd2d9d00c988067a02e28bcf290a52",
   "dependency_sha256": {
-    "FiniteProbKrylov": "b0052f7194c1a2699ca69189eb171bd80855e558ce6ab581fc4f8f1fd427a64f",
-    "ConsequenceDuality": "dad6f4d1c81ccc740265f43f0432e48aad88e63c50d9a1219bfedec5f36c5e0d",
-    "DualityBridges": "d80978edfbac42510a3ca29a4aee6ba8c1d4691211198419aa36eca8d9dc324f"
+    "ProbabilityCore.FiniteProbKrylov": "819dbe7e3924cfa497d5ad81952d63d6b7117cad6ec9f11ebcac85bfd52467a6",
+    "ObservationalChannels.ObservationalFidelity": "448715ef255d250597d6438e0dcaccaec44bd831e1d84e20a8cfda37596d83bc",
+    "ConsequenceDuality": "01806c7ad0821d0afd71e6dfb709b836516cfd2a3404f16e9f531c31afb06418",
+    "DualityBridges": "6bc9ef02bbc75412ce388f8c3635b1d8367ee9f4e0b82aaf0cbe98129c024ca7"
   },
-  "verified_at_utc": "2026-11-24T17:10:46.344367+00:00",
+  "verified_at_utc": "2026-12-06T14:12:35.838326+00:00",
   "ai_written": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
@@ -31,9 +32,9 @@
     "market_word_hits": [],
     "missing_required_declarations": []
   },
-  "declaration_count": 29,
-  "theorem_count": 21,
-  "definition_count": 7,
+  "declaration_count": 40,
+  "theorem_count": 30,
+  "definition_count": 9,
   "structure_count": 1,
   "required_declarations_verified": [
     "DualityLifting.MarkovKernel",
@@ -56,116 +57,8 @@
   ],
   "declarations": [
     {
-      "kind": "structure",
-      "name": "DualityLifting.MarkovKernel",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "def",
-      "name": "DualityLifting.kernelMatrix",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "def",
-      "name": "DualityLifting.pushKernel",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "def",
-      "name": "DualityLifting.iterStepOp",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "def",
-      "name": "DualityLifting.osc",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "def",
-      "name": "DualityLifting.mid",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
       "kind": "theorem",
-      "name": "DualityLifting.sum_stepOp_eq_pushKernel",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "theorem",
-      "name": "DualityLifting.stepOp_const",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "theorem",
-      "name": "DualityLifting.iterStepOp_const",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "theorem",
-      "name": "DualityLifting.stepOp_sub",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "theorem",
-      "name": "DualityLifting.stepOp_smul_right",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "theorem",
-      "name": "DualityLifting.stepOp_finset_sum",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "theorem",
-      "name": "DualityLifting.iterStepOp_sub",
+      "name": "DualityLifting.tensor_dualBound_subadditive",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -183,7 +76,7 @@
     },
     {
       "kind": "theorem",
-      "name": "DualityLifting.iterStepOp_smul_right",
+      "name": "DualityLifting.coupled_relational_gap_witness",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -192,7 +85,70 @@
     },
     {
       "kind": "theorem",
-      "name": "DualityLifting.iterStepOp_linear_residual",
+      "name": "DualityLifting.prodQueryFamily.eq_2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "structure",
+      "name": "DualityLifting.MarkovKernel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityLifting.prodQueryFamily.eq_1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityLifting.iterStepOp_const",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityLifting.stepOp_finset_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "def",
+      "name": "DualityLifting.prodQueryFamily",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityLifting.empirical_threshold_safety_certificate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityLifting.stepOp_const",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -209,26 +165,8 @@
       ]
     },
     {
-      "kind": "theorem",
-      "name": "DualityLifting.abs_sub_mid_le_half_osc",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "theorem",
-      "name": "DualityLifting.half_osc_le_sup_abs",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "theorem",
-      "name": "DualityLifting.osc_stepOp_le_dobrushin",
+      "kind": "def",
+      "name": "DualityLifting.mid",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -238,33 +176,6 @@
     {
       "kind": "theorem",
       "name": "DualityLifting.osc_iterStepOp_le",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "theorem",
-      "name": "DualityLifting.dobrushin_dualBound_lift",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "theorem",
-      "name": "DualityLifting.dobrushin_horizon_primalGap_bound",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "def",
-      "name": "DualityLifting.prodQueryFamily",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -282,7 +193,7 @@
     },
     {
       "kind": "theorem",
-      "name": "DualityLifting.tensor_dualBound_subadditive",
+      "name": "DualityLifting.abs_sub_mid_le_half_osc",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -291,7 +202,133 @@
     },
     {
       "kind": "theorem",
-      "name": "DualityLifting.coupled_relational_gap_witness",
+      "name": "DualityLifting.dobrushin_dualBound_lift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityLifting.osc_stepOp_le_dobrushin",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityLifting.osc.congr_simp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "def",
+      "name": "DualityLifting.MarkovKernel.ctorIdx",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "def",
+      "name": "DualityLifting.pushKernel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityLifting.stepOp_sub",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "def",
+      "name": "DualityLifting.kernelMatrix",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "def",
+      "name": "DualityLifting.MarkovKernel.row",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityLifting.iterStepOp.eq_def",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityLifting.MarkovKernel.mk.sizeOf_spec",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityLifting.sum_stepOp_eq_pushKernel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityLifting.half_osc_le_sup_abs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "def",
+      "name": "DualityLifting.osc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "def",
+      "name": "DualityLifting.iterStepOp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityLifting.stepOp_smul_right",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -309,7 +346,70 @@
     },
     {
       "kind": "theorem",
-      "name": "DualityLifting.empirical_threshold_safety_certificate",
+      "name": "DualityLifting.iterStepOp_linear_residual",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityLifting.mid.congr_simp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityLifting.iterStepOp.eq_2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityLifting.iterStepOp.eq_1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityLifting.iterStepOp_sub",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityLifting.dobrushin_horizon_primalGap_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityLifting.kernelMatrix.eq_1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityLifting.iterStepOp_smul_right",
       "axioms": [
         "propext",
         "Classical.choice",
