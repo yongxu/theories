@@ -271,7 +271,14 @@
         "WorldModelLanguage",
         "AlignmentLimits",
         "BipolarOpenTower",
-        "BipolarOpenTowerContinuous"
+        "BipolarOpenTowerContinuous",
+        "StructuralRecurrenceDynamics",
+        "CFP9DiscreteGaugeGravity",
+        "Item12ScopePhaseBoundary",
+        "ProtoValenceGenesis",
+        "BatchCoordination",
+        "OrderCondensation",
+        "IntersubjectiveScopeWidening"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -334,7 +341,14 @@
         "WorldModelLanguage",
         "AlignmentLimits",
         "BipolarOpenTower",
-        "BipolarOpenTowerContinuous"
+        "BipolarOpenTowerContinuous",
+        "StructuralRecurrenceDynamics",
+        "CFP9DiscreteGaugeGravity",
+        "Item12ScopePhaseBoundary",
+        "ProtoValenceGenesis",
+        "BatchCoordination",
+        "OrderCondensation",
+        "IntersubjectiveScopeWidening"
       ],
       "compat_alias_modules": []
     }

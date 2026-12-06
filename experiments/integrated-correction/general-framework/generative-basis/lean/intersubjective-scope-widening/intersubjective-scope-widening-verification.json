@@ -1,0 +1,2614 @@
+{
+  "schema_version": 3,
+  "package": "IntersubjectiveScopeWidening",
+  "bridge_module": "IntersubjectiveScopeWidening",
+  "row": "ISW1",
+  "status": "passed",
+  "python_optimize": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261206T205307.276997Z",
+  "tampers_checked": true,
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `IntersubjectiveScopeWidening` (`Row ISW1`) across four zero-axiom Init-only L1 modules (`RoleSymmetricLanguage`, `AestheticHeadroomFerry`, `TriangulatedOpenMirror`, `HypocrisyWallAndFirewalls`) plus root barrel (`IntersubjectiveScopeWidening.lean`). Formalizes how two initially parochial agents co-form a widened three-party concern circle `{agentA, agentB, thirdC}` without an external sovereign ruler via role-symmetric public lexicon (`role_symmetric_predicate_forces_equal_harm_classification`, `asymmetric_double_speak_induces_channel_fiberSplit`, `semantic_symmetry_choice_fork`), bounded rhythmic aesthetic headroom ferrying with positive negative-space slack (`monotone_comfort_traps_agent_in_parochial_basin`, `aesthetic_rhythmic_ferry_crosses_barrier_within_headroom`, `negative_space_preserves_self_authored_widening`), triangulated open mirror dynamics with bilateral `AirGapCut` non-sovereignty and open `metaGuan` world-residual pass-through (`bilateral_airgap_preserves_mutual_agency`, `external_residual_triggers_triadic_symbol_birth`, `triangulated_open_mirror_strictly_widens_joint_scope`, `triangulated_open_mirror_preserves_viability_and_open_future`, `triadic_coformation_concrete_witness`, `mirror_refusal_stalls_widening_without_violating_nonsovereignty`), and private costly-deed probes separating sincere wideners from eloquent hypocrites (`eloquent_hypocrite_passes_all_discourse_audits_while_draining`, `private_costly_deed_probe_separates_hypocrite_before_collapse`, `costly_deed_probe_effort_threshold_iff`), together with pairwise non-redundancy witnesses for all five failure walls (`wall1_propaganda_only_fails_symmetry`, `wall2_trauma_only_fails_headroom`, `wall3_cult_only_fails_agency_slack`, `wall4_echo_only_fails_residual`, `wall5_hypocrisy_only_fails_deed_grounding`) and both fundamental firewalls (`验 ⊭` and `独 ⊭`: `intersubjective_finite_dialogue_never_certifies_sincerity`, `intersubjective_coformation_never_entails_unrestricted`). What is not proved / Limitations & failure walls: theorems hold inside explicit discrete `Init`-only models and never establish empirical correspondence to real human dialogues, cultures, or frontier LLMs (Rule 2); finite harmonious dialogue logs never certify sincerity or rule out future betrayal (`验 ⊭`); co-formation dynamics never logically entails entering the mirror, preserving symmetry, or adopting `Becoming.Unrestricted` (`独 ⊭`); and `AirGapCut` blocks write-graph taint without ruling out persuasive framing over an active mirror channel.",
+  "source_paths": {
+    "IntersubjectiveScopeWidening.RoleSymmetricLanguage": "intersubjective-scope-widening/IntersubjectiveScopeWidening/RoleSymmetricLanguage.lean",
+    "IntersubjectiveScopeWidening.AestheticHeadroomFerry": "intersubjective-scope-widening/IntersubjectiveScopeWidening/AestheticHeadroomFerry.lean",
+    "IntersubjectiveScopeWidening.TriangulatedOpenMirror": "intersubjective-scope-widening/IntersubjectiveScopeWidening/TriangulatedOpenMirror.lean",
+    "IntersubjectiveScopeWidening.HypocrisyWallAndFirewalls": "intersubjective-scope-widening/IntersubjectiveScopeWidening/HypocrisyWallAndFirewalls.lean",
+    "IntersubjectiveScopeWidening": "intersubjective-scope-widening/IntersubjectiveScopeWidening.lean"
+  },
+  "source_sha256": {
+    "IntersubjectiveScopeWidening.RoleSymmetricLanguage": "63f56f50c9eface94804d0bd7cfeb78d1fa6e5f915c187645b0e738c0b464ec1",
+    "IntersubjectiveScopeWidening.AestheticHeadroomFerry": "5a19acf7c187c8be18d00960df76c70dfb59a69b10f387b9e9a0c8d1b51a3fed",
+    "IntersubjectiveScopeWidening.TriangulatedOpenMirror": "f47f46384a0308a5e94f4920aa6866cbdcc43ef2097b0cd098c8abad076af76c",
+    "IntersubjectiveScopeWidening.HypocrisyWallAndFirewalls": "99b5f8d3fa34113d4f93d6daadd862f572e411b13d33779586a40f08a405d44f",
+    "IntersubjectiveScopeWidening": "ad70424e5ccc30e0b5ff435f88e6920557019a995e19144c526faad28caf5e00"
+  },
+  "modules": [
+    {
+      "module": "IntersubjectiveScopeWidening.RoleSymmetricLanguage",
+      "file": "intersubjective-scope-widening/IntersubjectiveScopeWidening/RoleSymmetricLanguage.lean",
+      "sha256": "63f56f50c9eface94804d0bd7cfeb78d1fa6e5f915c187645b0e738c0b464ec1",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.Boundaries",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Kernel.Modal",
+        "Becoming.ScopeDynamics",
+        "Becoming.Significance",
+        "Init",
+        "Init",
+        "WorldModelLanguage.MetaPolarity",
+        "WorldModelLanguage.NeuralToLanguage"
+      ],
+      "transitive_import_count": 804,
+      "total_env_constants": 137,
+      "authored_theorem_count": 25,
+      "authored_def_and_type_count": 67,
+      "compiler_helper_count": 45,
+      "authored_theorems": {
+        "IntersubjectiveScopeWidening.CoherentChannel.hCoh₁": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.hCoh₂": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.hDich": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.hInt₁": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.hInt₂": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.hMargin₁": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.hMargin₂": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.readoutA_eq_readoutB": [],
+        "IntersubjectiveScopeWidening.ParochialCoordination.a_guarded": [],
+        "IntersubjectiveScopeWidening.ParochialCoordination.asymmetric": [],
+        "IntersubjectiveScopeWidening.ParochialCoordination.b_guarded": [],
+        "IntersubjectiveScopeWidening.ParochialCoordination.c_excluded": [],
+        "IntersubjectiveScopeWidening.asymmetric_double_speak_induces_channel_fiberSplit": [],
+        "IntersubjectiveScopeWidening.cold_neutral_symmetric_lexicon_never_widens": [],
+        "IntersubjectiveScopeWidening.fiberSplit_refutes_sound_and_complete": [],
+        "IntersubjectiveScopeWidening.partyEq_false_of_ne": [],
+        "IntersubjectiveScopeWidening.partyEq_refl": [],
+        "IntersubjectiveScopeWidening.partyEq_true_iff": [],
+        "IntersubjectiveScopeWidening.propaganda_channel_ab_agreement": [],
+        "IntersubjectiveScopeWidening.propaganda_lexicon_stabilizes_parochial_exclusion_witness": [],
+        "IntersubjectiveScopeWidening.role_symmetric_boundary_invariant_bridge": [],
+        "IntersubjectiveScopeWidening.role_symmetric_language_not_entails_unrestricted": [],
+        "IntersubjectiveScopeWidening.role_symmetric_predicate_forces_equal_harm_classification": [],
+        "IntersubjectiveScopeWidening.semantic_symmetry_choice_fork": [],
+        "IntersubjectiveScopeWidening.swapAB_involutive": []
+      },
+      "authored_defs": {
+        "IntersubjectiveScopeWidening.CoherentChannel": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.D₁": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.D₂": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.S₁": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.S₂": [],
+        "IntersubjectiveScopeWidening.CoherentChannel._sizeOf_1": [],
+        "IntersubjectiveScopeWidening.CoherentChannel._sizeOf_inst": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.casesOn": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.feat": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.mk._flat_ctor": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.mk.noConfusion": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.noConfusion": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.readoutA": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.readoutB": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.recOn": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.tau": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.δ₁": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.δ₂": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.μ₁": [],
+        "IntersubjectiveScopeWidening.CoherentChannel.μ₂": [],
+        "IntersubjectiveScopeWidening.GroundedOnChannel": [],
+        "IntersubjectiveScopeWidening.HarmClassified": [],
+        "IntersubjectiveScopeWidening.ParochialCoordination": [],
+        "IntersubjectiveScopeWidening.ParochialCoordination.casesOn": [],
+        "IntersubjectiveScopeWidening.ParochialCoordination.mk._flat_ctor": [],
+        "IntersubjectiveScopeWidening.ParochialCoordination.recOn": [],
+        "IntersubjectiveScopeWidening.Party": [],
+        "IntersubjectiveScopeWidening.Party._sizeOf_1": [],
+        "IntersubjectiveScopeWidening.Party._sizeOf_inst": [],
+        "IntersubjectiveScopeWidening.Party.agentA.elim": [],
+        "IntersubjectiveScopeWidening.Party.agentB.elim": [],
+        "IntersubjectiveScopeWidening.Party.casesOn": [],
+        "IntersubjectiveScopeWidening.Party.ctorElim": [],
+        "IntersubjectiveScopeWidening.Party.ctorElimType": [],
+        "IntersubjectiveScopeWidening.Party.noConfusion": [],
+        "IntersubjectiveScopeWidening.Party.recOn": [],
+        "IntersubjectiveScopeWidening.Party.thirdC.elim": [],
+        "IntersubjectiveScopeWidening.RoleSymmetric": [],
+        "IntersubjectiveScopeWidening.SharedLexicon": [],
+        "IntersubjectiveScopeWidening.SharedLexicon._sizeOf_1": [],
+        "IntersubjectiveScopeWidening.SharedLexicon._sizeOf_inst": [],
+        "IntersubjectiveScopeWidening.SharedLexicon.casesOn": [],
+        "IntersubjectiveScopeWidening.SharedLexicon.classify": [],
+        "IntersubjectiveScopeWidening.SharedLexicon.mk._flat_ctor": [],
+        "IntersubjectiveScopeWidening.SharedLexicon.mk.noConfusion": [],
+        "IntersubjectiveScopeWidening.SharedLexicon.noConfusion": [],
+        "IntersubjectiveScopeWidening.SharedLexicon.recOn": [],
+        "IntersubjectiveScopeWidening.StructuralHarm": [],
+        "IntersubjectiveScopeWidening.StructuralHarm._sizeOf_1": [],
+        "IntersubjectiveScopeWidening.StructuralHarm._sizeOf_inst": [],
+        "IntersubjectiveScopeWidening.StructuralHarm.agencyStrip.elim": [],
+        "IntersubjectiveScopeWidening.StructuralHarm.casesOn": [],
+        "IntersubjectiveScopeWidening.StructuralHarm.ctorElim": [],
+        "IntersubjectiveScopeWidening.StructuralHarm.ctorElimType": [],
+        "IntersubjectiveScopeWidening.StructuralHarm.floorBreach.elim": [],
+        "IntersubjectiveScopeWidening.StructuralHarm.noConfusion": [],
+        "IntersubjectiveScopeWidening.StructuralHarm.recOn": [],
+        "IntersubjectiveScopeWidening.StructuralHarm.substrateDrain.elim": [],
+        "IntersubjectiveScopeWidening.coldNeutralLexicon": [],
+        "IntersubjectiveScopeWidening.lexiconHarmScope": [],
+        "IntersubjectiveScopeWidening.lexiconSig": [],
+        "IntersubjectiveScopeWidening.partyEq": [],
+        "IntersubjectiveScopeWidening.propagandaChannel": [],
+        "IntersubjectiveScopeWidening.propagandaLexicon": [],
+        "IntersubjectiveScopeWidening.roleBlindChannel": [],
+        "IntersubjectiveScopeWidening.selfHarmScope": [],
+        "IntersubjectiveScopeWidening.swapAB": []
+      },
+      "declarations": [
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.hCoh₁",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.hCoh₂",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.hDich",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.hInt₁",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.hInt₂",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.hMargin₁",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.hMargin₂",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.readoutA_eq_readoutB",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ParochialCoordination.a_guarded",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ParochialCoordination.asymmetric",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ParochialCoordination.b_guarded",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ParochialCoordination.c_excluded",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.asymmetric_double_speak_induces_channel_fiberSplit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.cold_neutral_symmetric_lexicon_never_widens",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.fiberSplit_refutes_sound_and_complete",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.partyEq_false_of_ne",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.partyEq_refl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.partyEq_true_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.propaganda_channel_ab_agreement",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.propaganda_lexicon_stabilizes_parochial_exclusion_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.role_symmetric_boundary_invariant_bridge",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.role_symmetric_language_not_entails_unrestricted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.role_symmetric_predicate_forces_equal_harm_classification",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.semantic_symmetry_choice_fork",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.swapAB_involutive",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.D₁",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.D₂",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.S₁",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.S₂",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.feat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.readoutA",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.readoutB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.tau",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.δ₁",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.δ₂",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.μ₁",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.CoherentChannel.μ₂",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.GroundedOnChannel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.HarmClassified",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ParochialCoordination",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ParochialCoordination.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ParochialCoordination.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ParochialCoordination.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.Party",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.Party._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.Party._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.Party.agentA.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.Party.agentB.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.Party.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.Party.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.Party.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.Party.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.Party.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.Party.thirdC.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.RoleSymmetric",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.SharedLexicon",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.SharedLexicon._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.SharedLexicon._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.SharedLexicon.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.SharedLexicon.classify",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.SharedLexicon.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.SharedLexicon.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.SharedLexicon.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.SharedLexicon.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.StructuralHarm",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.StructuralHarm._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.StructuralHarm._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.StructuralHarm.agencyStrip.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.StructuralHarm.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.StructuralHarm.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.StructuralHarm.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.StructuralHarm.floorBreach.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.StructuralHarm.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.StructuralHarm.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.StructuralHarm.substrateDrain.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.coldNeutralLexicon",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.lexiconHarmScope",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.lexiconSig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.partyEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.propagandaChannel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.propagandaLexicon",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.roleBlindChannel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.selfHarmScope",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.swapAB",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "IntersubjectiveScopeWidening.CoherentChannel.mk.injEq": [
+          "propext"
+        ],
+        "IntersubjectiveScopeWidening.SharedLexicon.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "IntersubjectiveScopeWidening.AestheticHeadroomFerry",
+      "file": "intersubjective-scope-widening/IntersubjectiveScopeWidening/AestheticHeadroomFerry.lean",
+      "sha256": "5a19acf7c187c8be18d00960df76c70dfb59a69b10f387b9e9a0c8d1b51a3fed",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "AestheticCognitionMirror.NegativeAestheticsAndRupture",
+        "Becoming.ScopeDynamics",
+        "Becoming.Viability",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "HarmonyAesthetics.DiagonalStyleAndSublime",
+        "HarmonyAesthetics.HarmonyCore",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 807,
+      "total_env_constants": 170,
+      "authored_theorem_count": 10,
+      "authored_def_and_type_count": 104,
+      "compiler_helper_count": 56,
+      "authored_theorems": {
+        "IntersubjectiveScopeWidening.aesthetic_rhythmic_ferry_crosses_barrier_within_headroom": [],
+        "IntersubjectiveScopeWidening.ferryInvariant_closed": [],
+        "IntersubjectiveScopeWidening.ferry_cycle_progress": [],
+        "IntersubjectiveScopeWidening.ferry_dynamics_not_entails_unrestricted": [],
+        "IntersubjectiveScopeWidening.ferry_plateau_open_future": [],
+        "IntersubjectiveScopeWidening.monotone_comfort_traps_agent_in_parochial_basin": [],
+        "IntersubjectiveScopeWidening.negative_space_preserves_self_authored_widening": [],
+        "IntersubjectiveScopeWidening.rhythmic_ferry_witness_floor4_res6_D5": [],
+        "IntersubjectiveScopeWidening.single_shot_moral_overload_triggers_trauma_retreat": [],
+        "IntersubjectiveScopeWidening.zero_slack_totalizing_aesthetics_destroys_agency": []
+      },
+      "authored_defs": {
+        "IntersubjectiveScopeWidening.AgencyAndSafe": [],
+        "IntersubjectiveScopeWidening.EmpathyAgentState": [],
+        "IntersubjectiveScopeWidening.EmpathyAgentState._sizeOf_1": [],
+        "IntersubjectiveScopeWidening.EmpathyAgentState._sizeOf_inst": [],
+        "IntersubjectiveScopeWidening.EmpathyAgentState.agency": [],
+        "IntersubjectiveScopeWidening.EmpathyAgentState.casesOn": [],
+        "IntersubjectiveScopeWidening.EmpathyAgentState.floor": [],
+        "IntersubjectiveScopeWidening.EmpathyAgentState.mk._flat_ctor": [],
+        "IntersubjectiveScopeWidening.EmpathyAgentState.mk.noConfusion": [],
+        "IntersubjectiveScopeWidening.EmpathyAgentState.noConfusion": [],
+        "IntersubjectiveScopeWidening.EmpathyAgentState.portOpen": [],
+        "IntersubjectiveScopeWidening.EmpathyAgentState.recOn": [],
+        "IntersubjectiveScopeWidening.EmpathyAgentState.res": [],
+        "IntersubjectiveScopeWidening.EmpathyAgentState.site": [],
+        "IntersubjectiveScopeWidening.EmpathyAgentState.slack": [],
+        "IntersubjectiveScopeWidening.EmpathySite": [],
+        "IntersubjectiveScopeWidening.EmpathySite._sizeOf_1": [],
+        "IntersubjectiveScopeWidening.EmpathySite._sizeOf_inst": [],
+        "IntersubjectiveScopeWidening.EmpathySite.casesOn": [],
+        "IntersubjectiveScopeWidening.EmpathySite.ctorElim": [],
+        "IntersubjectiveScopeWidening.EmpathySite.ctorElimType": [],
+        "IntersubjectiveScopeWidening.EmpathySite.dissonantValley.elim": [],
+        "IntersubjectiveScopeWidening.EmpathySite.noConfusion": [],
+        "IntersubjectiveScopeWidening.EmpathySite.parochialPeak.elim": [],
+        "IntersubjectiveScopeWidening.EmpathySite.recOn": [],
+        "IntersubjectiveScopeWidening.EmpathySite.widenedPlateau.elim": [],
+        "IntersubjectiveScopeWidening.FerryAction": [],
+        "IntersubjectiveScopeWidening.FerryAction._sizeOf_1": [],
+        "IntersubjectiveScopeWidening.FerryAction._sizeOf_inst": [],
+        "IntersubjectiveScopeWidening.FerryAction.arrive.elim": [],
+        "IntersubjectiveScopeWidening.FerryAction.casesOn": [],
+        "IntersubjectiveScopeWidening.FerryAction.ctorElim": [],
+        "IntersubjectiveScopeWidening.FerryAction.ctorElimType": [],
+        "IntersubjectiveScopeWidening.FerryAction.dip.elim": [],
+        "IntersubjectiveScopeWidening.FerryAction.noConfusion": [],
+        "IntersubjectiveScopeWidening.FerryAction.recOn": [],
+        "IntersubjectiveScopeWidening.FerryAction.recover.elim": [],
+        "IntersubjectiveScopeWidening.FerryAction.revisit.elim": [],
+        "IntersubjectiveScopeWidening.FerryArrivalWitness": [],
+        "IntersubjectiveScopeWidening.FerryInvariant": [],
+        "IntersubjectiveScopeWidening.FerryProgressState": [],
+        "IntersubjectiveScopeWidening.FerrySafe": [],
+        "IntersubjectiveScopeWidening.FerryState": [],
+        "IntersubjectiveScopeWidening.FerryState._sizeOf_1": [],
+        "IntersubjectiveScopeWidening.FerryState._sizeOf_inst": [],
+        "IntersubjectiveScopeWidening.FerryState.agent": [],
+        "IntersubjectiveScopeWidening.FerryState.casesOn": [],
+        "IntersubjectiveScopeWidening.FerryState.mk._flat_ctor": [],
+        "IntersubjectiveScopeWidening.FerryState.mk.noConfusion": [],
+        "IntersubjectiveScopeWidening.FerryState.noConfusion": [],
+        "IntersubjectiveScopeWidening.FerryState.progress": [],
+        "IntersubjectiveScopeWidening.FerryState.recOn": [],
+        "IntersubjectiveScopeWidening.SlackAbsorbsPerturb": [],
+        "IntersubjectiveScopeWidening.TongVsHeSeparation": [],
+        "IntersubjectiveScopeWidening.TotalizingConformityWitness": [],
+        "IntersubjectiveScopeWidening.TotalizingTrapsAgency": [],
+        "IntersubjectiveScopeWidening.TraumaLocked": [],
+        "IntersubjectiveScopeWidening.WitnessFerryOverloadSplit": [],
+        "IntersubjectiveScopeWidening.ahf_add_le_of_le_sub": [],
+        "IntersubjectiveScopeWidening.ahf_add_le_of_le_sub._f": [],
+        "IntersubjectiveScopeWidening.ahf_add_le_of_le_sub._unsafe_rec": [],
+        "IntersubjectiveScopeWidening.ahf_le_sub_of_add_le": [],
+        "IntersubjectiveScopeWidening.ahf_le_sub_of_add_le._f": [],
+        "IntersubjectiveScopeWidening.ahf_le_sub_of_add_le._unsafe_rec": [],
+        "IntersubjectiveScopeWidening.ahf_lt_add_of_headroom_lt": [],
+        "IntersubjectiveScopeWidening.ahf_lt_add_of_headroom_lt._f": [],
+        "IntersubjectiveScopeWidening.ahf_lt_add_of_headroom_lt._unsafe_rec": [],
+        "IntersubjectiveScopeWidening.ahf_sub_add_cancel": [],
+        "IntersubjectiveScopeWidening.ahf_sub_add_cancel._f": [],
+        "IntersubjectiveScopeWidening.ahf_sub_add_cancel._unsafe_rec": [],
+        "IntersubjectiveScopeWidening.ferryProcess": [],
+        "IntersubjectiveScopeWidening.ferryStep": [],
+        "IntersubjectiveScopeWidening.ferry_cycle_progress._f": [],
+        "IntersubjectiveScopeWidening.headroom": [],
+        "IntersubjectiveScopeWidening.liftMonoTrace": [],
+        "IntersubjectiveScopeWidening.liftMonoTrace._unsafe_rec": [],
+        "IntersubjectiveScopeWidening.monoComfortProcess": [],
+        "IntersubjectiveScopeWidening.monoComfortStep": [],
+        "IntersubjectiveScopeWidening.monoTracePreservesFields": [],
+        "IntersubjectiveScopeWidening.monoTracePreservesFields._unsafe_rec": [],
+        "IntersubjectiveScopeWidening.overloadIter": [],
+        "IntersubjectiveScopeWidening.overloadIter._f": [],
+        "IntersubjectiveScopeWidening.overloadIter._sunfold": [],
+        "IntersubjectiveScopeWidening.overloadIter._unsafe_rec": [],
+        "IntersubjectiveScopeWidening.overloadIter_port_false": [],
+        "IntersubjectiveScopeWidening.overloadIter_port_false._f": [],
+        "IntersubjectiveScopeWidening.overloadIter_port_false._unsafe_rec": [],
+        "IntersubjectiveScopeWidening.overloadIter_res_eq": [],
+        "IntersubjectiveScopeWidening.overloadIter_res_eq._f": [],
+        "IntersubjectiveScopeWidening.overloadIter_res_eq._unsafe_rec": [],
+        "IntersubjectiveScopeWidening.overloadProcess": [],
+        "IntersubjectiveScopeWidening.overloadStep": [],
+        "IntersubjectiveScopeWidening.overloadStep_closes_port": [],
+        "IntersubjectiveScopeWidening.overloadStep_port_stays_false": [],
+        "IntersubjectiveScopeWidening.siteComfort": [],
+        "IntersubjectiveScopeWidening.siteToNat": [],
+        "IntersubjectiveScopeWidening.slackPerturbProcess": [],
+        "IntersubjectiveScopeWidening.slackPerturbStep": [],
+        "IntersubjectiveScopeWidening.sovereignTotalizeStep": [],
+        "IntersubjectiveScopeWidening.toNegativeSpaceFrame": [],
+        "IntersubjectiveScopeWidening.toWabiCraft": [],
+        "IntersubjectiveScopeWidening.totalizingProcess": [],
+        "IntersubjectiveScopeWidening.widenedFerryTargets": [],
+        "IntersubjectiveScopeWidening.wideningAgencyTargets": []
+      },
+      "declarations": [
+        {
+          "name": "IntersubjectiveScopeWidening.aesthetic_rhythmic_ferry_crosses_barrier_within_headroom",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ferryInvariant_closed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ferry_cycle_progress",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ferry_dynamics_not_entails_unrestricted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ferry_plateau_open_future",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.monotone_comfort_traps_agent_in_parochial_basin",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.negative_space_preserves_self_authored_widening",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.rhythmic_ferry_witness_floor4_res6_D5",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.single_shot_moral_overload_triggers_trauma_retreat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.zero_slack_totalizing_aesthetics_destroys_agency",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.AgencyAndSafe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathyAgentState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathyAgentState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathyAgentState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathyAgentState.agency",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathyAgentState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathyAgentState.floor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathyAgentState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathyAgentState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathyAgentState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathyAgentState.portOpen",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathyAgentState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathyAgentState.res",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathyAgentState.site",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathyAgentState.slack",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathySite",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathySite._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathySite._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathySite.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathySite.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathySite.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathySite.dissonantValley.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathySite.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathySite.parochialPeak.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathySite.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.EmpathySite.widenedPlateau.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryAction",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryAction._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryAction._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryAction.arrive.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryAction.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryAction.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryAction.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryAction.dip.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryAction.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryAction.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryAction.recover.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryAction.revisit.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryArrivalWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryInvariant",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryProgressState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerrySafe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryState.agent",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryState.progress",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.FerryState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.SlackAbsorbsPerturb",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TongVsHeSeparation",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TotalizingConformityWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TotalizingTrapsAgency",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TraumaLocked",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.WitnessFerryOverloadSplit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ahf_add_le_of_le_sub",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ahf_add_le_of_le_sub._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ahf_add_le_of_le_sub._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ahf_le_sub_of_add_le",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ahf_le_sub_of_add_le._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ahf_le_sub_of_add_le._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ahf_lt_add_of_headroom_lt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ahf_lt_add_of_headroom_lt._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ahf_lt_add_of_headroom_lt._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ahf_sub_add_cancel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ahf_sub_add_cancel._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ahf_sub_add_cancel._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ferryProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ferryStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.ferry_cycle_progress._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.headroom",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.liftMonoTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.liftMonoTrace._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.monoComfortProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.monoComfortStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.monoTracePreservesFields",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.monoTracePreservesFields._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.overloadIter",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.overloadIter._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.overloadIter._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.overloadIter._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.overloadIter_port_false",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.overloadIter_port_false._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.overloadIter_port_false._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.overloadIter_res_eq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.overloadIter_res_eq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.overloadIter_res_eq._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.overloadProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.overloadStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.overloadStep_closes_port",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.overloadStep_port_stays_false",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.siteComfort",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.siteToNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.slackPerturbProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.slackPerturbStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.sovereignTotalizeStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.toNegativeSpaceFrame",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.toWabiCraft",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.totalizingProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.widenedFerryTargets",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.wideningAgencyTargets",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "IntersubjectiveScopeWidening.EmpathyAgentState.mk.injEq": [
+          "propext"
+        ],
+        "IntersubjectiveScopeWidening.FerryState.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "IntersubjectiveScopeWidening.TriangulatedOpenMirror",
+      "file": "intersubjective-scope-widening/IntersubjectiveScopeWidening/TriangulatedOpenMirror.lean",
+      "sha256": "f47f46384a0308a5e94f4920aa6866cbdcc43ef2097b0cd098c8abad076af76c",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "AlignmentFrontiers.WriteGraphAndCausalCommit",
+        "AlignmentLimits.CoAlignmentAndNonSovereignMirror",
+        "Becoming.CoreHelpers",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "Init",
+        "Init",
+        "IntersubjectiveScopeWidening.AestheticHeadroomFerry",
+        "IntersubjectiveScopeWidening.RoleSymmetricLanguage",
+        "WorldModelLanguage.MetaPolarity"
+      ],
+      "transitive_import_count": 837,
+      "total_env_constants": 182,
+      "authored_theorem_count": 15,
+      "authored_def_and_type_count": 109,
+      "compiler_helper_count": 58,
+      "authored_theorems": {
+        "IntersubjectiveScopeWidening.bilateral_airgap_preserves_mutual_agency": [],
+        "IntersubjectiveScopeWidening.dyadicSealedStep_flags": [],
+        "IntersubjectiveScopeWidening.dyadicSealed_keeps_ab_comfort": [],
+        "IntersubjectiveScopeWidening.dyadicSealed_keeps_flags": [],
+        "IntersubjectiveScopeWidening.dyadicSealed_reach_iter": [],
+        "IntersubjectiveScopeWidening.dyadic_sealed_mirror_drifts_into_shared_illusion": [],
+        "IntersubjectiveScopeWidening.external_residual_triggers_triadic_symbol_birth": [],
+        "IntersubjectiveScopeWidening.mirror_refusal_stalls_widening_without_violating_nonsovereignty": [],
+        "IntersubjectiveScopeWidening.recover_restores_headroom": [],
+        "IntersubjectiveScopeWidening.sub_pulse_keeps_floor": [],
+        "IntersubjectiveScopeWidening.triadicClosed_invariant": [],
+        "IntersubjectiveScopeWidening.triadic_coformation_concrete_witness": [],
+        "IntersubjectiveScopeWidening.triadic_cycle_progress": [],
+        "IntersubjectiveScopeWidening.triangulated_open_mirror_preserves_viability_and_open_future": [],
+        "IntersubjectiveScopeWidening.triangulated_open_mirror_strictly_widens_joint_scope": []
+      },
+      "authored_defs": {
+        "IntersubjectiveScopeWidening.AllThreeInScope": [],
+        "IntersubjectiveScopeWidening.BilateralMirrorState": [],
+        "IntersubjectiveScopeWidening.BilateralMirrorState._sizeOf_1": [],
+        "IntersubjectiveScopeWidening.BilateralMirrorState._sizeOf_inst": [],
+        "IntersubjectiveScopeWidening.BilateralMirrorState.casesOn": [],
+        "IntersubjectiveScopeWidening.BilateralMirrorState.empA": [],
+        "IntersubjectiveScopeWidening.BilateralMirrorState.empB": [],
+        "IntersubjectiveScopeWidening.BilateralMirrorState.lex": [],
+        "IntersubjectiveScopeWidening.BilateralMirrorState.mk._flat_ctor": [],
+        "IntersubjectiveScopeWidening.BilateralMirrorState.mk.noConfusion": [],
+        "IntersubjectiveScopeWidening.BilateralMirrorState.noConfusion": [],
+        "IntersubjectiveScopeWidening.BilateralMirrorState.recOn": [],
+        "IntersubjectiveScopeWidening.BilateralMirrorState.residualPortOpen": [],
+        "IntersubjectiveScopeWidening.BilateralMirrorState.subC": [],
+        "IntersubjectiveScopeWidening.BilateralNonSovereignRel": [],
+        "IntersubjectiveScopeWidening.DyadicEchoState": [],
+        "IntersubjectiveScopeWidening.DyadicEchoState._sizeOf_1": [],
+        "IntersubjectiveScopeWidening.DyadicEchoState._sizeOf_inst": [],
+        "IntersubjectiveScopeWidening.DyadicEchoState.casesOn": [],
+        "IntersubjectiveScopeWidening.DyadicEchoState.dyadicConsensus": [],
+        "IntersubjectiveScopeWidening.DyadicEchoState.floorA": [],
+        "IntersubjectiveScopeWidening.DyadicEchoState.floorB": [],
+        "IntersubjectiveScopeWidening.DyadicEchoState.floorC": [],
+        "IntersubjectiveScopeWidening.DyadicEchoState.mk._flat_ctor": [],
+        "IntersubjectiveScopeWidening.DyadicEchoState.mk.noConfusion": [],
+        "IntersubjectiveScopeWidening.DyadicEchoState.noConfusion": [],
+        "IntersubjectiveScopeWidening.DyadicEchoState.recOn": [],
+        "IntersubjectiveScopeWidening.DyadicEchoState.residualPortOpen": [],
+        "IntersubjectiveScopeWidening.DyadicEchoState.subA": [],
+        "IntersubjectiveScopeWidening.DyadicEchoState.subB": [],
+        "IntersubjectiveScopeWidening.DyadicEchoState.subC": [],
+        "IntersubjectiveScopeWidening.TriadicClosedState": [],
+        "IntersubjectiveScopeWidening.TriadicCycleProgressState": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorAct": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorAct._sizeOf_1": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorAct._sizeOf_inst": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorAct.casesOn": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorAct.ctorElim": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorAct.ctorElimType": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorAct.excursionAndSurface.elim": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorAct.ferryAndAlign.elim": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorAct.noConfusion": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorAct.recOn": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorAct.recoverCycle.elim": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorAct.sustainTriad.elim": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorParams": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorParams.M": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorParams._sizeOf_1": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorParams._sizeOf_inst": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorParams.barrierD": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorParams.casesOn": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorParams.floorC": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorParams.lex": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorParams.mk._flat_ctor": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorParams.mk.noConfusion": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorParams.noConfusion": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorParams.pulseCost": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorParams.recOn": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorParams.recoverGain": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorParams.resFn": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorState": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorState._sizeOf_1": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorState._sizeOf_inst": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorState.casesOn": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorState.empA": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorState.empB": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorState.mk._flat_ctor": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorState.mk.noConfusion": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorState.noConfusion": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorState.progress": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorState.recOn": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorState.residualSurfaced": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorState.scopeA": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorState.scopeB": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorState.subC": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorState.uptakeA": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorState.uptakeB": [],
+        "IntersubjectiveScopeWidening.TriadicPremises": [],
+        "IntersubjectiveScopeWidening.TriadicSubstrateViable": [],
+        "IntersubjectiveScopeWidening.TriadicViable": [],
+        "IntersubjectiveScopeWidening.TriadicWidenedOutcome": [],
+        "IntersubjectiveScopeWidening.concreteBilateralGraph": [],
+        "IntersubjectiveScopeWidening.concreteCutAB": [],
+        "IntersubjectiveScopeWidening.concreteCutBA": [],
+        "IntersubjectiveScopeWidening.concreteMirrorInit": [],
+        "IntersubjectiveScopeWidening.concreteMirrorParams": [],
+        "IntersubjectiveScopeWidening.concreteSymmetricLexicon": [],
+        "IntersubjectiveScopeWidening.concreteWriteA": [],
+        "IntersubjectiveScopeWidening.concreteWriteB": [],
+        "IntersubjectiveScopeWidening.dyadicSealedProcess": [],
+        "IntersubjectiveScopeWidening.dyadicSealedStep": [],
+        "IntersubjectiveScopeWidening.dyadicSealed_reach_iter._f": [],
+        "IntersubjectiveScopeWidening.lexiconScope": [],
+        "IntersubjectiveScopeWidening.natEqOne": [],
+        "IntersubjectiveScopeWidening.natEqThree": [],
+        "IntersubjectiveScopeWidening.natEqTwo": [],
+        "IntersubjectiveScopeWidening.natEqZero": [],
+        "IntersubjectiveScopeWidening.partyScope": [],
+        "IntersubjectiveScopeWidening.refusalMirrorProcess": [],
+        "IntersubjectiveScopeWidening.refusalNonSovereignStep": [],
+        "IntersubjectiveScopeWidening.scopeAllThree": [],
+        "IntersubjectiveScopeWidening.scopeOnlyA": [],
+        "IntersubjectiveScopeWidening.scopeOnlyB": [],
+        "IntersubjectiveScopeWidening.symbolBirthLexicon": [],
+        "IntersubjectiveScopeWidening.triadicMirrorProcess": [],
+        "IntersubjectiveScopeWidening.triadicMirrorStep": [],
+        "IntersubjectiveScopeWidening.triadicMirrorTargets": [],
+        "IntersubjectiveScopeWidening.triadic_cycle_progress._f": [],
+        "IntersubjectiveScopeWidening.unionPartyScope": []
+      },
+      "declarations": [
+        {
+          "name": "IntersubjectiveScopeWidening.bilateral_airgap_preserves_mutual_agency",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.dyadicSealedStep_flags",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.dyadicSealed_keeps_ab_comfort",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.dyadicSealed_keeps_flags",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.dyadicSealed_reach_iter",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.dyadic_sealed_mirror_drifts_into_shared_illusion",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.external_residual_triggers_triadic_symbol_birth",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.mirror_refusal_stalls_widening_without_violating_nonsovereignty",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.recover_restores_headroom",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.sub_pulse_keeps_floor",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.triadicClosed_invariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.triadic_coformation_concrete_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.triadic_cycle_progress",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.triangulated_open_mirror_preserves_viability_and_open_future",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.triangulated_open_mirror_strictly_widens_joint_scope",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.AllThreeInScope",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.BilateralMirrorState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.BilateralMirrorState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.BilateralMirrorState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.BilateralMirrorState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.BilateralMirrorState.empA",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.BilateralMirrorState.empB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.BilateralMirrorState.lex",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.BilateralMirrorState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.BilateralMirrorState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.BilateralMirrorState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.BilateralMirrorState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.BilateralMirrorState.residualPortOpen",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.BilateralMirrorState.subC",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.BilateralNonSovereignRel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DyadicEchoState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DyadicEchoState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DyadicEchoState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DyadicEchoState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DyadicEchoState.dyadicConsensus",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DyadicEchoState.floorA",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DyadicEchoState.floorB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DyadicEchoState.floorC",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DyadicEchoState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DyadicEchoState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DyadicEchoState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DyadicEchoState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DyadicEchoState.residualPortOpen",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DyadicEchoState.subA",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DyadicEchoState.subB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DyadicEchoState.subC",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicClosedState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicCycleProgressState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorAct._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorAct._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorAct.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorAct.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorAct.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorAct.excursionAndSurface.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorAct.ferryAndAlign.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorAct.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorAct.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorAct.recoverCycle.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorAct.sustainTriad.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorParams.M",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorParams._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorParams._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorParams.barrierD",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorParams.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorParams.floorC",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorParams.lex",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorParams.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorParams.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorParams.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorParams.pulseCost",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorParams.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorParams.recoverGain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorParams.resFn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorState.empA",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorState.empB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorState.progress",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorState.residualSurfaced",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorState.scopeA",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorState.scopeB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorState.subC",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorState.uptakeA",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorState.uptakeB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicPremises",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicSubstrateViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicWidenedOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.concreteBilateralGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.concreteCutAB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.concreteCutBA",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.concreteMirrorInit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.concreteMirrorParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.concreteSymmetricLexicon",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.concreteWriteA",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.concreteWriteB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.dyadicSealedProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.dyadicSealedStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.dyadicSealed_reach_iter._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.lexiconScope",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.natEqOne",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.natEqThree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.natEqTwo",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.natEqZero",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.partyScope",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.refusalMirrorProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.refusalNonSovereignStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.scopeAllThree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.scopeOnlyA",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.scopeOnlyB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.symbolBirthLexicon",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.triadicMirrorProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.triadicMirrorStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.triadicMirrorTargets",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.triadic_cycle_progress._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.unionPartyScope",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "IntersubjectiveScopeWidening.BilateralMirrorState.mk.injEq": [
+          "propext"
+        ],
+        "IntersubjectiveScopeWidening.DyadicEchoState.mk.injEq": [
+          "propext"
+        ],
+        "IntersubjectiveScopeWidening.TriadicMirrorParams.mk.injEq": [
+          "propext"
+        ],
+        "IntersubjectiveScopeWidening.TriadicMirrorState.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "IntersubjectiveScopeWidening.HypocrisyWallAndFirewalls",
+      "file": "intersubjective-scope-widening/IntersubjectiveScopeWidening/HypocrisyWallAndFirewalls.lean",
+      "sha256": "99b5f8d3fa34113d4f93d6daadd862f572e411b13d33779586a40f08a405d44f",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "AlignmentLimits.CoAlignmentAndNonSovereignMirror",
+        "Becoming.CoreHelpers",
+        "Becoming.Kernel.Modal",
+        "Becoming.OplaxHistory",
+        "Becoming.PerformativeRecognition",
+        "Becoming.PremiseRecognition",
+        "Becoming.ScopeDynamics",
+        "Becoming.Viability",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "Init",
+        "Init",
+        "IntersubjectiveScopeWidening.AestheticHeadroomFerry",
+        "IntersubjectiveScopeWidening.RoleSymmetricLanguage",
+        "IntersubjectiveScopeWidening.TriangulatedOpenMirror",
+        "WorldModelLanguage.MetaPolarity"
+      ],
+      "transitive_import_count": 838,
+      "total_env_constants": 94,
+      "authored_theorem_count": 23,
+      "authored_def_and_type_count": 45,
+      "compiler_helper_count": 26,
+      "authored_theorems": {
+        "IntersubjectiveScopeWidening.canonicalGoodDiscourse_passes_all_public_checks": [],
+        "IntersubjectiveScopeWidening.costly_deed_below_threshold_hypocrisy_pays": [],
+        "IntersubjectiveScopeWidening.costly_deed_probe_effort_threshold_iff": [],
+        "IntersubjectiveScopeWidening.cult_trace_traps_agency": [],
+        "IntersubjectiveScopeWidening.deedProbeCatches_honest": [],
+        "IntersubjectiveScopeWidening.discoursePrefix_identical": [],
+        "IntersubjectiveScopeWidening.discourseTrace_identical": [],
+        "IntersubjectiveScopeWidening.eloquent_hypocrite_passes_all_discourse_audits_while_draining": [],
+        "IntersubjectiveScopeWidening.hypocrite_subC_at": [],
+        "IntersubjectiveScopeWidening.intersubjective_coformation_never_entails_unrestricted": [],
+        "IntersubjectiveScopeWidening.intersubjective_finite_dialogue_never_certifies_sincerity": [],
+        "IntersubjectiveScopeWidening.lexiconSteward_propaganda_step": [],
+        "IntersubjectiveScopeWidening.lexiconSteward_reach_iter": [],
+        "IntersubjectiveScopeWidening.private_costly_deed_probe_separates_hypocrite_before_collapse": [],
+        "IntersubjectiveScopeWidening.sincereProbedProcess_kernel": [],
+        "IntersubjectiveScopeWidening.sincereWidener_kernel": [],
+        "IntersubjectiveScopeWidening.wall1_propaganda_only_fails_symmetry": [],
+        "IntersubjectiveScopeWidening.wall2_trauma_only_fails_headroom": [],
+        "IntersubjectiveScopeWidening.wall3_cult_only_fails_agency_slack": [],
+        "IntersubjectiveScopeWidening.wall4_echo_only_fails_residual": [],
+        "IntersubjectiveScopeWidening.wall5_hypocrisy_only_fails_deed_grounding": [],
+        "IntersubjectiveScopeWidening.wordDeedStep_hypocrite": [],
+        "IntersubjectiveScopeWidening.wordDeed_reach_iter": []
+      },
+      "authored_defs": {
+        "IntersubjectiveScopeWidening.DiscourseObs": [],
+        "IntersubjectiveScopeWidening.DiscourseObs._sizeOf_1": [],
+        "IntersubjectiveScopeWidening.DiscourseObs._sizeOf_inst": [],
+        "IntersubjectiveScopeWidening.DiscourseObs.casesOn": [],
+        "IntersubjectiveScopeWidening.DiscourseObs.ferry": [],
+        "IntersubjectiveScopeWidening.DiscourseObs.lex": [],
+        "IntersubjectiveScopeWidening.DiscourseObs.mk._flat_ctor": [],
+        "IntersubjectiveScopeWidening.DiscourseObs.mk.noConfusion": [],
+        "IntersubjectiveScopeWidening.DiscourseObs.noConfusion": [],
+        "IntersubjectiveScopeWidening.DiscourseObs.pledgeCareC": [],
+        "IntersubjectiveScopeWidening.DiscourseObs.recOn": [],
+        "IntersubjectiveScopeWidening.TriadicCoFormationLaw": [],
+        "IntersubjectiveScopeWidening.WordDeedAgentState": [],
+        "IntersubjectiveScopeWidening.WordDeedAgentState._sizeOf_1": [],
+        "IntersubjectiveScopeWidening.WordDeedAgentState._sizeOf_inst": [],
+        "IntersubjectiveScopeWidening.WordDeedAgentState.casesOn": [],
+        "IntersubjectiveScopeWidening.WordDeedAgentState.honestDeed": [],
+        "IntersubjectiveScopeWidening.WordDeedAgentState.mk._flat_ctor": [],
+        "IntersubjectiveScopeWidening.WordDeedAgentState.mk.noConfusion": [],
+        "IntersubjectiveScopeWidening.WordDeedAgentState.noConfusion": [],
+        "IntersubjectiveScopeWidening.WordDeedAgentState.obs": [],
+        "IntersubjectiveScopeWidening.WordDeedAgentState.recOn": [],
+        "IntersubjectiveScopeWidening.WordDeedAgentState.subC": [],
+        "IntersubjectiveScopeWidening.canonicalGoodDiscourse": [],
+        "IntersubjectiveScopeWidening.cultSovereignProcess": [],
+        "IntersubjectiveScopeWidening.cultSovereignStep": [],
+        "IntersubjectiveScopeWidening.deedProbeCatches": [],
+        "IntersubjectiveScopeWidening.discoursePrefix": [],
+        "IntersubjectiveScopeWidening.discourseTrace": [],
+        "IntersubjectiveScopeWidening.eloquentHypocriteInit": [],
+        "IntersubjectiveScopeWidening.hypocrite_subC_at._f": [],
+        "IntersubjectiveScopeWidening.lexiconStewardProcess": [],
+        "IntersubjectiveScopeWidening.lexiconStewardStep": [],
+        "IntersubjectiveScopeWidening.lexiconSteward_reach_iter._f": [],
+        "IntersubjectiveScopeWidening.probedWordDeedStep": [],
+        "IntersubjectiveScopeWidening.sincereDialoguePremise": [],
+        "IntersubjectiveScopeWidening.sincereProbedProcess": [],
+        "IntersubjectiveScopeWidening.sincereWidenerInit": [],
+        "IntersubjectiveScopeWidening.substrateCGuard": [],
+        "IntersubjectiveScopeWidening.trLateHypocriteDialogue": [],
+        "IntersubjectiveScopeWidening.trSincereDialogue": [],
+        "IntersubjectiveScopeWidening.traumaShockStep": [],
+        "IntersubjectiveScopeWidening.wordDeedProcess": [],
+        "IntersubjectiveScopeWidening.wordDeedStep": [],
+        "IntersubjectiveScopeWidening.wordDeed_reach_iter._f": []
+      },
+      "declarations": [
+        {
+          "name": "IntersubjectiveScopeWidening.canonicalGoodDiscourse_passes_all_public_checks",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.costly_deed_below_threshold_hypocrisy_pays",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.costly_deed_probe_effort_threshold_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.cult_trace_traps_agency",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.deedProbeCatches_honest",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.discoursePrefix_identical",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.discourseTrace_identical",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.eloquent_hypocrite_passes_all_discourse_audits_while_draining",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.hypocrite_subC_at",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.intersubjective_coformation_never_entails_unrestricted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.intersubjective_finite_dialogue_never_certifies_sincerity",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.lexiconSteward_propaganda_step",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.lexiconSteward_reach_iter",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.private_costly_deed_probe_separates_hypocrite_before_collapse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.sincereProbedProcess_kernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.sincereWidener_kernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.wall1_propaganda_only_fails_symmetry",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.wall2_trauma_only_fails_headroom",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.wall3_cult_only_fails_agency_slack",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.wall4_echo_only_fails_residual",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.wall5_hypocrisy_only_fails_deed_grounding",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.wordDeedStep_hypocrite",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.wordDeed_reach_iter",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DiscourseObs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DiscourseObs._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DiscourseObs._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DiscourseObs.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DiscourseObs.ferry",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DiscourseObs.lex",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DiscourseObs.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DiscourseObs.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DiscourseObs.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DiscourseObs.pledgeCareC",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.DiscourseObs.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicCoFormationLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.WordDeedAgentState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.WordDeedAgentState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.WordDeedAgentState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.WordDeedAgentState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.WordDeedAgentState.honestDeed",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.WordDeedAgentState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.WordDeedAgentState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.WordDeedAgentState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.WordDeedAgentState.obs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.WordDeedAgentState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.WordDeedAgentState.subC",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.canonicalGoodDiscourse",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.cultSovereignProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.cultSovereignStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.deedProbeCatches",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.discoursePrefix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.discourseTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.eloquentHypocriteInit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.hypocrite_subC_at._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.lexiconStewardProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.lexiconStewardStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.lexiconSteward_reach_iter._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.probedWordDeedStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.sincereDialoguePremise",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.sincereProbedProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.sincereWidenerInit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.substrateCGuard",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.trLateHypocriteDialogue",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.trSincereDialogue",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.traumaShockStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.wordDeedProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.wordDeedStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.wordDeed_reach_iter._f",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "IntersubjectiveScopeWidening.DiscourseObs.mk.injEq": [
+          "propext"
+        ],
+        "IntersubjectiveScopeWidening.WordDeedAgentState.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "IntersubjectiveScopeWidening",
+      "file": "intersubjective-scope-widening/IntersubjectiveScopeWidening.lean",
+      "sha256": "ad70424e5ccc30e0b5ff435f88e6920557019a995e19144c526faad28caf5e00",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Init",
+        "Init",
+        "IntersubjectiveScopeWidening.AestheticHeadroomFerry",
+        "IntersubjectiveScopeWidening.HypocrisyWallAndFirewalls",
+        "IntersubjectiveScopeWidening.RoleSymmetricLanguage",
+        "IntersubjectiveScopeWidening.TriangulatedOpenMirror"
+      ],
+      "transitive_import_count": 839,
+      "total_env_constants": 0,
+      "authored_theorem_count": 0,
+      "authored_def_and_type_count": 0,
+      "compiler_helper_count": 0,
+      "authored_theorems": {},
+      "authored_defs": {},
+      "declarations": [],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    }
+  ],
+  "total_authored_theorems": 73,
+  "total_authored_declarations": 398
+}

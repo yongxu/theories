@@ -1,0 +1,251 @@
+{
+  "schema_version": 2,
+  "id": "batch-coordination-and-multi-agent-engineering",
+  "title": {
+    "en": "Zero-axiom multi-agent batch coordination: micro-batch viability, bottleneck migration, sharded views, group fault isolation, hermetic caching, and backpressure"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-06T20:43:51+00:00",
+  "statement": {
+    "en": "BatchCoordination formalizes seven multi-agent batch coordination invariants and failure walls across 4 zero-axiom Init-only modules (63 theorems, 40 defs, 8 types, 111 authored declarations, 331 kernel constants): micro-batch amortization viability cones, bottleneck migration, sharded single-writer deferred derived views, monotone Drop-on-Red bisection vs. pairwise interaction walls, hermetic content-addressed caching, monotonic atLeast growth contracts, headroom-gated backpressure, lossless salvage reachability, and both non-entailments."
+  },
+  "laws": [
+    {
+      "en": "Micro-batch amortization viability cone, bottleneck migration, and sharded deferred reduction (BatchCoordination.BatchAmortization, Init 0-ax): proves interior micro-batches strictly beat both singletons and oversized batches under quadratic contention, raising a non-bottleneck preserves minCap while raising a unique bottleneck migrates to the second smallest cap, and disjoint single-writer shards commute and save (k - 1) * G global passes under deferred view reduction (singleton_exceeds_cap_wall, oversized_batch_exceeds_cap_wall, microbatch_viability_cone_sandwich, raise_non_bottleneck_preserves_minCap, raise_unique_bottleneck_migrates_to_second, disjoint_shard_updates_commute, deferred_reduce_eq_eager_reduce, deferred_reduce_saves_global_draws).",
+      "declarations": [
+        "BatchCoordination.singleton_exceeds_cap_wall",
+        "BatchCoordination.oversized_batch_exceeds_cap_wall",
+        "BatchCoordination.microbatch_viability_cone_sandwich",
+        "BatchCoordination.raise_non_bottleneck_preserves_minCap",
+        "BatchCoordination.raise_unique_bottleneck_migrates_to_second",
+        "BatchCoordination.disjoint_shard_updates_commute",
+        "BatchCoordination.deferred_reduce_eq_eager_reduce",
+        "BatchCoordination.deferred_reduce_saves_global_draws"
+      ]
+    },
+    {
+      "en": "Monotone group fault isolation and the pairwise interaction wall (BatchCoordination.GroupFaultIsolation, Init 0-ax): proves binary bisection isolates a fault within at most d probes on length at most 2^d and Drop-on-Red lands all healthy candidates whereas collective rollback lands zero, while constructing solo-passing pairs that fail jointly so solo attribution is blind to pairwise conflicts (bisect_isolates_fault_within_log, drop_on_red_lands_all_healthy, collective_rollback_lands_zero_witness, pairwise_interaction_wall, solo_attribution_blind_to_pairwise_interaction, pairwise_conflict_minimal_witness).",
+      "declarations": [
+        "BatchCoordination.bisect_isolates_fault_within_log",
+        "BatchCoordination.drop_on_red_lands_all_healthy",
+        "BatchCoordination.collective_rollback_lands_zero_witness",
+        "BatchCoordination.pairwise_interaction_wall",
+        "BatchCoordination.solo_attribution_blind_to_pairwise_interaction",
+        "BatchCoordination.pairwise_conflict_minimal_witness"
+      ]
+    },
+    {
+      "en": "Hermetic content-addressed caching, monotonic lower-bound contracts, headroom backpressure, lossless salvage, and both non-entailments (BatchCoordination.HermeticCacheAndBackpressure, Init 0-ax): proves cache soundness iff the predicate factors through the declared key while undeclared environment drift breaks caching, atLeast lower bounds are closed under growth whereas exact counts break, headroom-gated backpressure preserves Gfp viability while unthrottled bursts hit a thrashing cliff, salvage preserves recovery reachability while destructive cleanup is irreversible, finite green trains never certify eternal health, and high throughput never entails normative care (hermetic_cache_sound_iff_factors, undeclared_env_breaks_cache_wall, atLeast_closed_under_growth, exactCount_breaks_on_growth_witness, headroom_backpressure_gate_preserves_viability, unthrottled_thrashing_cliff_collapses_wall, salvage_preserves_recovery_reach, unsalvaged_destructive_clean_irreversible_wall, finite_green_trains_never_certify_eternal, throughput_optimality_not_entails_care).",
+      "declarations": [
+        "BatchCoordination.hermetic_cache_sound_iff_factors",
+        "BatchCoordination.undeclared_env_breaks_cache_wall",
+        "BatchCoordination.atLeast_closed_under_growth",
+        "BatchCoordination.exactCount_breaks_on_growth_witness",
+        "BatchCoordination.headroom_backpressure_gate_preserves_viability",
+        "BatchCoordination.unthrottled_thrashing_cliff_collapses_wall",
+        "BatchCoordination.salvage_preserves_recovery_reach",
+        "BatchCoordination.unsalvaged_destructive_clean_irreversible_wall",
+        "BatchCoordination.finite_green_trains_never_certify_eternal",
+        "BatchCoordination.throughput_optimality_not_entails_care"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 BatchCoordination package: strictly zero-axiom Init-only formalization across 4 modules (63 theorems, 40 defs, 8 types, 111 authored declarations, 331 kernel constants), importing only Init, Becoming.Kernel.Modal, and Becoming.Kernel.FiniteCounting."
+    },
+    {
+      "en": "Viability and isolation theorems assume quadratic contention totalDraw G L c B, disjoint shard footprints, monotone superset failure predicates, hermetic cache factorization, and timely headroom gating."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "High coordination throughput, micro-batch efficiency, and clean merge trains entail neither normative care nor humane pacing.",
+      "witness": "BatchCoordination.throughput_optimality_not_entails_care"
+    },
+    {
+      "kind": "scope",
+      "en": "Finite passing merge-train histories never certify eternal health, solo Drop-on-Red misses pairwise interaction faults, and omitted ambient environment keys poison content-addressed caches.",
+      "witness": "BatchCoordination.finite_green_trains_never_certify_eternal"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Whether live Git worktrees, OS swap limits, and Lean build caches satisfy disjointness, monotonicity, and hermetic factorization is an empirical recognition under Rule 2."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean",
+      "detail": {
+        "en": "pairwise_interaction_wall, solo_attribution_blind_to_pairwise_interaction, and pairwise_conflict_minimal_witness exhibit solo-passing branches that fail jointly, plus collective_rollback_lands_zero_witness."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean",
+      "detail": {
+        "en": "undeclared_env_breaks_cache_wall, exactCount_breaks_on_growth_witness, unthrottled_thrashing_cliff_collapses_wall, and unsalvaged_destructive_clean_irreversible_wall construct explicit failure witnesses."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in batch-coordination-verification.json (status: passed, init_only: true, axioms: [], tampers_checked: true, receipt_sha256: 8918412e44bec730578f568303eab0ff335988f6054d92f08772429c0490235b): 4 modules, 63 theorems, 40 defs, 8 types (111 authored declarations, 331 kernel constants), paired with the deterministic Boundary Trial in experiments/multi-agent-merge-train-trial/ (6/6 unit tests OK under -B -O -W error, NEVER_CERTIFIED_BY_FINITE_LOGS)."
+  },
+  "correspondence": {
+    "en": "Formalizes the seven engineering laws observed across BO2-BO7 (micro-batch amortization, bottleneck migration, sharded single-writer deferred reduction, Drop-on-Red fault isolation, hermetic caching, monotonic atLeast counts, and headroom-gated backpressure with lossless salvage) and projects them across the 2D skeleton in MULTI-AGENT-ENGINEERING-PROJECTION.md."
+  },
+  "next_delta": {
+    "en": "Track 2-ary/k-ary fault isolation probe overhead and unshardable core-hub contention when real repository modules share tight coupling."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination.lean",
+  "aliases": [
+    "BatchCoordination.microbatch_viability_cone_sandwich",
+    "BatchCoordination.bisect_isolates_fault_within_log",
+    "BatchCoordination.pairwise_interaction_wall",
+    "BatchCoordination.hermetic_cache_sound_iff_factors",
+    "BatchCoordination.headroom_backpressure_gate_preserves_viability",
+    "BatchCoordination.finite_green_trains_never_certify_eternal",
+    "BatchCoordination.throughput_optimality_not_entails_care"
+  ],
+  "dependencies": [
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses Becoming.Kernel.Modal.ParamIndep.cannot_entail in throughput_optimality_not_entails_care."
+      }
+    },
+    {
+      "id": "what-a-finite-history-refutes",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Shares finite-prefix non-certification structure in finite_green_trains_never_certify_eternal."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination.lean",
+      "role": "proof",
+      "declarations": [],
+      "sha256": "36fd54f67aafa8711d83ad0a2a9107e60fd3287362e8f5eebce6dfc0bfb87d53"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean",
+      "role": "proof",
+      "declarations": [
+        "BatchCoordination.singleton_exceeds_cap_wall",
+        "BatchCoordination.oversized_batch_exceeds_cap_wall",
+        "BatchCoordination.microbatch_viability_cone_sandwich",
+        "BatchCoordination.raise_non_bottleneck_preserves_minCap",
+        "BatchCoordination.raise_unique_bottleneck_migrates_to_second",
+        "BatchCoordination.disjoint_shard_updates_commute",
+        "BatchCoordination.deferred_reduce_eq_eager_reduce",
+        "BatchCoordination.deferred_reduce_saves_global_draws"
+      ],
+      "sha256": "e5fad36da617d46b5d0cbfe2573bd883fe98665baf745d1fdb5ed99c54d6fea7"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean",
+      "role": "proof",
+      "declarations": [
+        "BatchCoordination.bisect_isolates_fault_within_log",
+        "BatchCoordination.drop_on_red_lands_all_healthy",
+        "BatchCoordination.collective_rollback_lands_zero_witness",
+        "BatchCoordination.pairwise_interaction_wall",
+        "BatchCoordination.solo_attribution_blind_to_pairwise_interaction",
+        "BatchCoordination.pairwise_conflict_minimal_witness"
+      ],
+      "sha256": "ed766e91a1c30034775847a157f9923b761127addace016de3e4effe26a6a800"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean",
+      "role": "proof",
+      "declarations": [
+        "BatchCoordination.hermetic_cache_sound_iff_factors",
+        "BatchCoordination.undeclared_env_breaks_cache_wall",
+        "BatchCoordination.atLeast_closed_under_growth",
+        "BatchCoordination.exactCount_breaks_on_growth_witness",
+        "BatchCoordination.headroom_backpressure_gate_preserves_viability",
+        "BatchCoordination.unthrottled_thrashing_cliff_collapses_wall",
+        "BatchCoordination.salvage_preserves_recovery_reach",
+        "BatchCoordination.unsalvaged_destructive_clean_irreversible_wall",
+        "BatchCoordination.finite_green_trains_never_certify_eternal",
+        "BatchCoordination.throughput_optimality_not_entails_care"
+      ],
+      "sha256": "3c5fec194ffecc6eced3a4b7d73883c41755054a1c91493f9133869743626e23"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/batch-coordination-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "d81db2714a42d95fba60c1a0cf0f74bd6ca4606c4ed74616657b73b6a2619fb6"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/check_batch_coordination.py",
+      "role": "integration",
+      "sha256": "c37f5ad62c8c1ccf0241e6b908b64f5c56ba8c93a7c80257e07da32807b5cf2b"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/test_batch_coordination_tampers.py",
+      "role": "provenance",
+      "sha256": "e04b45d2fc833315b067014261c7790ef684029e1be296699e91a80607df55c3"
+    },
+    {
+      "path": "experiments/multi-agent-merge-train-trial/sim.py",
+      "role": "integration",
+      "sha256": "5dc6a65a4db048228740126a5b258ece2c7ba86dc77019071136b7aabcd4719a"
+    },
+    {
+      "path": "experiments/multi-agent-merge-train-trial/RESULTS.json",
+      "role": "provenance",
+      "sha256": "e90894ed109c8e1427dcf7e58325120a5eb49fbc202c90061f0c2a73a8b5e822"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/batch-coordination-verification.json",
+      "sha256_pointer": "/source_sha256/BatchCoordination",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/batch-coordination-verification.json",
+      "sha256_pointer": "/source_sha256/BatchCoordination.BatchAmortization",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/batch-coordination-verification.json",
+      "sha256_pointer": "/source_sha256/BatchCoordination.GroupFaultIsolation",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/batch-coordination-verification.json",
+      "sha256_pointer": "/source_sha256/BatchCoordination.HermeticCacheAndBackpressure",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-06 (Row BO9): Added Schema-2 record for verified BatchCoordination package and merge-train Boundary Trial. AI-written."
+    }
+  ]
+}

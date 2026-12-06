@@ -1,13 +1,14 @@
 import WorldModelLanguage.MetaPolarity
 import WorldModelLanguage.NeuralToLanguage
 import WorldModelLanguage.LanguageToLearning
+import WorldModelLanguage.CoLanguage
 
 /-!
-# WorldModelLanguage — Root Barrel (`WM1`, `0` axioms)
+# WorldModelLanguage — Root Barrel (`WM1` + `WM2`, `0` axioms)
 
-AI-written (Row `WM1`, 6 December 2026). Import-only root module exposing the zero-axiom
-(`import Init`-only, `[]` axiom profile) formalization of the `World ↔ Neural ↔ Language`
-map across three constructive modules:
+AI-written (Row `WM1`, 6 December 2026; extended Row `WM2`, 7 December 2026). Import-only root
+module exposing the zero-axiom (`import Init`-only, `[]` axiom profile) formalization of the
+`World ↔ Neural ↔ Language` map across four constructive modules:
 
 - `WorldModelLanguage.MetaPolarity`: formalizes the `元` polarity triad (`升`/`落`/`贯`),
   functional/quotational towers (`DynObj`, `OrderTower`, `LayerExpr`, `quoteExpr`, `unquote?`),
@@ -32,6 +33,14 @@ map across three constructive modules:
   `sweet_beta_survives_shift`, `overreg_lock_drains_after_shift`,
   `guarded_posttrain_rescues_shift`), and closed-loop `验 ⊭` / `独 ⊭`
   (`closed_loop_prefix_undecided`, `closed_loop_dynamics_eval_indep`).
+- `WorldModelLanguage.CoLanguage`: formalizes heterogeneous co-language without co-blindness
+  (`Row WM2`): three-way separation (`misaligned_lexicon_fiber_split` vs
+  `assimilation_total_agreement`/`assimilation_refutes_sound_cert` vs
+  `disagreement_triggers_lexicon_split`/`complementary_colanguage_preserves_viability`),
+  external-renewal residual wall (`complementary_without_ext_residual_drains`), cone anti-bloat
+  and revocable scaffold (`complementary_sweet_spot_sandwich`, `revocable_scaffold_preserves_direct_obs`),
+  `IT12` scope lift (`complementary_naming_lifts_scope_margin`), and `验 ⊭` / `独 ⊭`
+  (`colanguage_finite_prefix_undecided`, `colanguage_eval_param_indep`).
 
 Not proved and outside this package (Rule 2 limitations): continuous measure spaces, infinite-
 dimensional activation embeddings, empirical SGD/RLHF training trajectories on real neural

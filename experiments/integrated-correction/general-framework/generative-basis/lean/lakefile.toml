@@ -629,3 +629,38 @@ roots = ["EpistemicConcernUnification"]
 name = "BipolarOpenTowerContinuous"
 srcDir = "bipolar-open-tower-continuous"
 roots = ["BipolarOpenTowerContinuous"]
+
+[[lean_lib]]
+name = "StructuralRecurrenceDynamics"
+srcDir = "structural-recurrence-dynamics"
+roots = ["StructuralRecurrenceDynamics"]
+
+[[lean_lib]]
+name = "CFP9DiscreteGaugeGravity"
+srcDir = "cfp9-discrete-gauge-gravity"
+roots = ["CFP9DiscreteGaugeGravity"]
+
+[[lean_lib]]
+name = "Item12ScopePhaseBoundary"
+srcDir = "item12-scope-phase-boundary"
+roots = ["Item12ScopePhaseBoundary"]
+
+[[lean_lib]]
+name = "ProtoValenceGenesis"
+srcDir = "proto-valence-genesis"
+roots = ["ProtoValenceGenesis"]
+
+[[lean_lib]]
+name = "BatchCoordination"
+srcDir = "batch-coordination"
+roots = ["BatchCoordination"]
+
+[[lean_lib]]
+name = "OrderCondensation"
+srcDir = "order-condensation"
+roots = ["OrderCondensation"]
+
+[[lean_lib]]
+name = "IntersubjectiveScopeWidening"
+srcDir = "intersubjective-scope-widening"
+roots = ["IntersubjectiveScopeWidening"]

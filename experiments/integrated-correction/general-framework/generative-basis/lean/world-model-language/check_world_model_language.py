@@ -21,8 +21,8 @@ LEAN_DIR = PKG_DIR.parent
 RECEIPT_PATH = PKG_DIR / "world-model-language-verification.json"
 
 SCOPE = (
-    "WorldModelLanguage (Row WM1, 0-axiom Init-only L1-L3 constructive package): "
-    "formalizes the World <-> Neural <-> Language map across three modules: "
+    "WorldModelLanguage (Rows WM1-WM2, 0-axiom Init-only L1-L3 constructive package): "
+    "formalizes the World <-> Neural <-> Language map across four modules: "
     "(1) WorldModelLanguage.MetaPolarity (up/down/pass-through polarity, quotient packaging "
     "vs FiberSplit via exists_sound_package_iff_viable_fiberClosed, guarded oplax viability kernels, "
     "multi-layer handoff option loss, higher-order lift vs scale-condensation non-conflation, "
@@ -34,7 +34,11 @@ SCOPE = (
     "(3) WorldModelLanguage.LanguageToLearning (pre-training corpus sediment inheritance via "
     "corpus_only_blind_orbit and world_residual_passthrough_separates, externalized CoT/tape "
     "capacity vs ungrounded symbolic attractor drain, 3-way RLHF/DPO beta regime dual wall and "
-    "guarded pass-through rescue, plus closed-loop finite-prefix and ParamIndep boundaries). "
+    "guarded pass-through rescue, plus closed-loop finite-prefix and ParamIndep boundaries); "
+    "(4) WorldModelLanguage.CoLanguage (heterogeneous co-language without co-blindness: "
+    "misaligned lexicon vs assimilated consensus zero-gain FiberSplit vs disagreement-triggered "
+    "non-possessive complementary split with external residual, cone anti-bloat sandwich, revocable "
+    "scaffold against atrophy, IT12 scope-margin lift, plus finite-prefix and ParamIndep boundaries). "
     "Not proved and outside this package (Rule 2 limitations): continuous measure spaces, "
     "infinite-dimensional activation embeddings, empirical SGD/RLHF training trajectories on real "
     "neural networks, eternal closed-loop certification from finite logs, and derivation of "
@@ -45,6 +49,7 @@ MODULE_SPECS: list[tuple[str, pathlib.Path]] = [
     ("WorldModelLanguage.MetaPolarity", PKG_DIR / "WorldModelLanguage" / "MetaPolarity.lean"),
     ("WorldModelLanguage.NeuralToLanguage", PKG_DIR / "WorldModelLanguage" / "NeuralToLanguage.lean"),
     ("WorldModelLanguage.LanguageToLearning", PKG_DIR / "WorldModelLanguage" / "LanguageToLearning.lean"),
+    ("WorldModelLanguage.CoLanguage", PKG_DIR / "WorldModelLanguage" / "CoLanguage.lean"),
     ("WorldModelLanguage", PKG_DIR / "WorldModelLanguage.lean"),
 ]
 
@@ -53,6 +58,7 @@ ALLOWED_IMPORTS = {
     "WorldModelLanguage.MetaPolarity",
     "WorldModelLanguage.NeuralToLanguage",
     "WorldModelLanguage.LanguageToLearning",
+    "WorldModelLanguage.CoLanguage",
 }
 
 MARKET_WORDS = (
@@ -390,7 +396,7 @@ def main() -> int:
         "counts": total_counts,
         "modules": mod_reports,
         "package": "WorldModelLanguage",
-        "row": "WM1",
+        "row": "WM1-WM2",
         "schema_version": 3,
         "scope": SCOPE,
         "source_paths": {

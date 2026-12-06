@@ -431,7 +431,7 @@ def audit_bipolar_two_wall_cone(spec: Mapping[str, Any]) -> dict[str, Any]:
     if burdens is not None:
         worst_fiber_burden: Fraction | None = max(burdens)
     else:
-        worst_fiber_burden = _opt_fraction(spec, "worst_fiber_burden", "max_fiber_burden")
+        worst_fiber_burden = _opt_fraction(spec, "worst_fiber_burden", "max_fiber_burden", "coarse_draw")
     iface_draw = _opt_fraction(spec, "iface_draw")
     left_wall_breached = bool(
         _opt_bool(spec, "left_wall_breached", "coarse_fiber_split", "arm_c_collision_risk") or False
@@ -542,13 +542,200 @@ def audit_bipolar_two_wall_cone(spec: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
+def audit_four_wall_cone(spec: Mapping[str, Any]) -> dict[str, Any]:
+    """Audit the unified NX5 / BOT1 four-wall viability envelope in exact rationals.
+
+    Threshold from `BipolarOpenTower.FourWall.unified_four_wall_headroom_iff` and
+    `StructuralRecurrence.FullPictureBridge`:
+      `floor + coarseDraw + ifaceDraw + lagSteps * lagRate + pooledDeficit <= reserve`
+      and `not left_wall_breached`.
+    """
+    if not isinstance(spec, Mapping):
+        raise TypeError(f"spec must be a mapping, got {type(spec).__name__}")
+
+    floor = _opt_fraction(spec, "floor", "cone_floor", "irreversible_gate")
+    reserve = _opt_fraction(spec, "reserve", "cone_reserve", "min_stock_observed", "reserve_min")
+    burdens = _opt_fraction_list(spec, "fiber_burdens")
+    if burdens is not None:
+        coarse_draw: Fraction | None = max(burdens)
+    else:
+        coarse_draw = _opt_fraction(spec, "coarse_draw", "worst_fiber_burden", "max_fiber_burden")
+    iface_draw = _opt_fraction(spec, "iface_draw")
+    lag_steps = _opt_fraction(spec, "lag_steps", "feedback_delay")
+    lag_rate = _opt_fraction(spec, "lag_rate")
+    pooled_deficit = _opt_fraction(spec, "pooled_deficit")
+    left_wall_breached = bool(
+        _opt_bool(spec, "left_wall_breached", "coarse_fiber_split", "arm_c_collision_risk") or False
+    )
+
+    anchors = {
+        "zero_lag_slice_iff": "StructuralRecurrence.FullPictureBridge.bipolarCone_iff_fourWall_zeroLag_zeroPooled",
+        "cut_at_turnaround": "StructuralRecurrence.FullPictureBridge.fourWall_cutAt_turnaround_controls_bipolarCone_recurrence",
+        "four_wall_headroom_iff": "BipolarOpenTower.FourWall.unified_four_wall_headroom_iff",
+        "four_wall_gfp": "BipolarOpenTower.FourWall.unified_four_wall_certifies_gfp",
+    }
+
+    if floor is None or reserve is None:
+        return {
+            "regime": spec.get("regime"),
+            "cone_status": "INSUFFICIENT_CONE_FIELDS",
+            "left_wall_breached": left_wall_breached,
+            "right_or_lag_or_pooled_breached": None,
+            "strict_interior_slack": None,
+            "breached_walls": ["coarse_blindness"] if left_wall_breached else [],
+            "surgical_single_walls": [],
+            "cut_at_margin_steps": None,
+            "floor_exact": _frac_pair(floor)[0],
+            "floor": _frac_pair(floor)[1],
+            "reserve_exact": _frac_pair(reserve)[0],
+            "reserve": _frac_pair(reserve)[1],
+            "coarse_draw_exact": _frac_pair(coarse_draw)[0],
+            "coarse_draw": _frac_pair(coarse_draw)[1],
+            "iface_draw_exact": _frac_pair(iface_draw)[0],
+            "iface_draw": _frac_pair(iface_draw)[1],
+            "lag_steps_exact": _frac_pair(lag_steps)[0],
+            "lag_steps": _frac_pair(lag_steps)[1],
+            "lag_rate_exact": _frac_pair(lag_rate)[0],
+            "lag_rate": _frac_pair(lag_rate)[1],
+            "lag_draw_exact": None,
+            "lag_draw": None,
+            "pooled_deficit_exact": _frac_pair(pooled_deficit)[0],
+            "pooled_deficit": _frac_pair(pooled_deficit)[1],
+            "total_four_wall_draw_exact": None,
+            "total_four_wall_draw": None,
+            "required_reserve_threshold_exact": None,
+            "required_reserve_threshold": None,
+            "cone_headroom_exact": None,
+            "cone_headroom": None,
+            "lean_anchors": anchors,
+            "orientation_status": ORIENTATION_STATUS,
+            "eternal_certification": ETERNAL_CERTIFICATION,
+            "certifies_good_sheng": False,
+            "reason": "Missing required `floor` or `reserve` field; refusing to fabricate four-wall metrics.",
+        }
+
+    cdraw = coarse_draw if coarse_draw is not None else Fraction(0)
+    idraw = iface_draw if iface_draw is not None else Fraction(0)
+    lsteps = lag_steps if lag_steps is not None else Fraction(0)
+    lrate = lag_rate if lag_rate is not None else Fraction(0)
+    pdef = pooled_deficit if pooled_deficit is not None else Fraction(0)
+
+    lag_draw = lsteps * lrate
+    total_draw = cdraw + idraw + lag_draw + pdef
+    required_reserve = floor + total_draw
+    cone_headroom = reserve - required_reserve
+    envelope_breached = cone_headroom < 0
+    strict_interior_slack = (not left_wall_breached) and (cone_headroom > 0)
+
+    if lrate > 0:
+        non_lag_req = floor + cdraw + idraw + pdef
+        avail_for_lag = reserve - non_lag_req
+        cut_at_margin_steps: int | None = int(avail_for_lag // lrate) if avail_for_lag >= 0 else -1
+    else:
+        cut_at_margin_steps = None
+
+    breached_walls: list[str] = []
+    surgical_single_walls: list[str] = []
+    if left_wall_breached:
+        breached_walls.append("coarse_blindness")
+    if envelope_breached:
+        if reserve < floor:
+            breached_walls.append("reserve_below_floor")
+        for wall_name, wall_draw in (
+            ("coarse_draw", cdraw),
+            ("interface_upkeep", idraw),
+            ("turnaround_lag", lag_draw),
+            ("pooled_deficit", pdef),
+        ):
+            if wall_draw > 0:
+                breached_walls.append(wall_name)
+                if floor + (total_draw - wall_draw) <= reserve:
+                    surgical_single_walls.append(wall_name)
+
+    if left_wall_breached and envelope_breached:
+        cone_status = "BOTH_WALLS_BREACHED"
+        reason = (
+            "Both left-wall coarse blindness and four-wall reserve envelope breached "
+            f"(deficit {cone_headroom}, walls={breached_walls})."
+        )
+    elif left_wall_breached:
+        cone_status = "LEFT_WALL_BLINDNESS_BREACHED"
+        reason = (
+            f"Left wall breached (coarse fiber split) despite four-wall headroom {cone_headroom}."
+        )
+    elif envelope_breached:
+        cone_status = "FOUR_WALL_ENVELOPE_BREACHED"
+        reason = (
+            f"Four-wall envelope breached: reserve {reserve} < required threshold "
+            f"{required_reserve} (deficit {cone_headroom}, walls={breached_walls})."
+        )
+    else:
+        cone_status = "INSIDE_FOUR_WALL_CONE"
+        edge_note = "strict sweet-spot interior" if strict_interior_slack else "exact boundary (zero slack)"
+        reason = (
+            f"Inside four-wall feasibility cone ({edge_note}: reserve {reserve} >= "
+            f"{required_reserve}, headroom {cone_headroom})."
+        )
+
+    floor_exact, floor_num = _frac_pair(floor)
+    reserve_exact, reserve_num = _frac_pair(reserve)
+    cdraw_exact, cdraw_num = _frac_pair(cdraw)
+    idraw_exact, idraw_num = _frac_pair(idraw)
+    lsteps_exact, lsteps_num = _frac_pair(lsteps)
+    lrate_exact, lrate_num = _frac_pair(lrate)
+    ldraw_exact, ldraw_num = _frac_pair(lag_draw)
+    pdef_exact, pdef_num = _frac_pair(pdef)
+    tdraw_exact, tdraw_num = _frac_pair(total_draw)
+    req_exact, req_num = _frac_pair(required_reserve)
+    head_exact, head_num = _frac_pair(cone_headroom)
+
+    return {
+        "regime": spec.get("regime"),
+        "cone_status": cone_status,
+        "left_wall_breached": left_wall_breached,
+        "right_or_lag_or_pooled_breached": envelope_breached,
+        "strict_interior_slack": strict_interior_slack,
+        "breached_walls": breached_walls,
+        "surgical_single_walls": surgical_single_walls,
+        "cut_at_margin_steps": cut_at_margin_steps,
+        "floor_exact": floor_exact,
+        "floor": floor_num,
+        "reserve_exact": reserve_exact,
+        "reserve": reserve_num,
+        "coarse_draw_exact": cdraw_exact,
+        "coarse_draw": cdraw_num,
+        "iface_draw_exact": idraw_exact,
+        "iface_draw": idraw_num,
+        "lag_steps_exact": lsteps_exact,
+        "lag_steps": lsteps_num,
+        "lag_rate_exact": lrate_exact,
+        "lag_rate": lrate_num,
+        "lag_draw_exact": ldraw_exact,
+        "lag_draw": ldraw_num,
+        "pooled_deficit_exact": pdef_exact,
+        "pooled_deficit": pdef_num,
+        "total_four_wall_draw_exact": tdraw_exact,
+        "total_four_wall_draw": tdraw_num,
+        "required_reserve_threshold_exact": req_exact,
+        "required_reserve_threshold": req_num,
+        "cone_headroom_exact": head_exact,
+        "cone_headroom": head_num,
+        "lean_anchors": anchors,
+        "orientation_status": ORIENTATION_STATUS,
+        "eternal_certification": ETERNAL_CERTIFICATION,
+        "certifies_good_sheng": False,
+        "reason": reason,
+    }
+
+
 def audit_nexus_full(spec: Mapping[str, Any]) -> dict[str, Any]:
-    """Run unified bipolar balance, two-wall cone, and Full Picture seam audits."""
+    """Run unified bipolar balance, two-wall cone, four-wall cone, and seam audits."""
     if not isinstance(spec, Mapping):
         raise TypeError(f"spec must be a mapping, got {type(spec).__name__}")
 
     bipolar_balance = audit_bipolar_nexus_balance(spec)
     two_wall_cone = audit_bipolar_two_wall_cone(spec)
+    four_wall_cone = audit_four_wall_cone(spec)
     seams = audit_full_picture_seams(spec)
 
     obstruction_reasons: list[str] = []
@@ -558,6 +745,13 @@ def audit_nexus_full(spec: Mapping[str, Any]) -> dict[str, Any]:
         "BOTH_WALLS_BREACHED",
     }:
         obstruction_reasons.append(f"cone:{two_wall_cone['cone_status']}")
+    if four_wall_cone["cone_status"] == "FOUR_WALL_ENVELOPE_BREACHED":
+        obstruction_reasons.append(f"four_wall:{four_wall_cone['cone_status']}")
+    elif (
+        four_wall_cone["cone_status"] in {"LEFT_WALL_BLINDNESS_BREACHED", "BOTH_WALLS_BREACHED"}
+        and two_wall_cone["cone_status"] == "INSIDE_TWO_WALL_CONE"
+    ):
+        obstruction_reasons.append(f"four_wall:{four_wall_cone['cone_status']}")
     if bipolar_balance["bipolar_status"] in {
         "LEFT_POLE_LOCK_OR_DRAIN",
         "RIGHT_POLE_FLUX_WITHOUT_INSTANTIATION",
@@ -582,6 +776,7 @@ def audit_nexus_full(spec: Mapping[str, Any]) -> dict[str, Any]:
         "obstruction_reasons": obstruction_reasons,
         "bipolar_balance": bipolar_balance,
         "two_wall_cone": two_wall_cone,
+        "four_wall_cone": four_wall_cone,
         "seams": seams,
         "orientation_status": ORIENTATION_STATUS,
         "eternal_certification": ETERNAL_CERTIFICATION,

@@ -136,6 +136,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/AlignmentReals.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/BecomingReals.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ActivationCapacity.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ActiveInquiryLoop.lean",
@@ -5980,6 +5981,16 @@
         "sources/15-codex-theory-conversations/2026-11-28-open-ontology-deep-water-track-a.md"
       ]
     },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/README.md": {
+      "title": "`OrderCondensation` — Order Condensation (`立心`), Seeing vs. Counting, Awakening Phase Transition, & Open Boundaries (`OC1`)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean"
+      ]
+    },
     "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/README.md": {
       "title": "Probabilistic learning",
       "local_links": [
@@ -5987,6 +5998,16 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean"
+      ]
+    },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md": {
+      "title": "ProtoValenceGenesis (`PV1`) — 从物理维续到原生价值与内生偏序",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/AnticipatoryPullback.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/AutopoieticLadder.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/MultiChannelAndBudget.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean"
       ]
     },
     "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md": {
@@ -7789,12 +7810,14 @@
         "theories/becoming/topics/BOUNDARY-CALCULUS-AND-WORDS.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
+        "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
@@ -7894,12 +7917,14 @@
         "theories/becoming/topics/CANONICAL-MAP.md",
         "theories/becoming/topics/CANONICAL-MAP.zh.md",
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.zh.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md",
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
+        "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md",
@@ -12865,12 +12890,14 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean",
         "sources/07-shengsheng-buxi/ssbx-repo/义理/I_八卦全集.md",
         "sources/15-codex-theory-conversations/2026-12-07-bipolar-open-tower-swarm-directive.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/topics/BIPOLAR-OPEN-TOWER.zh.md",
-        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md"
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
+        "tools/daoli.py"
       ]
     },
     "theories/becoming/topics/BIPOLAR-OPEN-TOWER.zh.md": {
@@ -12893,12 +12920,14 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean",
         "sources/07-shengsheng-buxi/ssbx-repo/义理/I_八卦全集.md",
         "sources/15-codex-theory-conversations/2026-12-07-bipolar-open-tower-swarm-directive.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/BIPOLAR-OPEN-TOWER.md",
-        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md"
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md",
+        "tools/daoli.py"
       ]
     },
     "theories/becoming/topics/BOUNDARY-CALCULUS-AND-WORDS.md": {
@@ -12937,6 +12966,11 @@
         "TERMINOLOGY.md",
         "THEWAY.md",
         "daoli/full_picture_audit.py",
+        "daoli/nexus_online.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/ReservePhaseTransition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/RiskSensitiveRecurrence.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/structural-recurrence-dynamics-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean",
@@ -12955,6 +12989,8 @@
         "theories/becoming/KERNEL.md",
         "theories/becoming/daoli/DAOLI-GLYPH-ATLAS.zh.md",
         "theories/becoming/daoli/DAOLI-WISDOM-LEXICON.zh.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER-CONTINUOUS.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER.md",
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md"
       ]
     },
@@ -12966,6 +13002,11 @@
         "TERMINOLOGY.md",
         "THEWAY.md",
         "daoli/full_picture_audit.py",
+        "daoli/nexus_online.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/ReservePhaseTransition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/RiskSensitiveRecurrence.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/structural-recurrence-dynamics-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean",
@@ -12984,6 +13025,8 @@
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/daoli/DAOLI-GLYPH-ATLAS.zh.md",
         "theories/becoming/daoli/DAOLI-WISDOM-LEXICON.zh.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER-CONTINUOUS.zh.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER.zh.md",
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md"
       ]
     },
@@ -13283,8 +13326,10 @@
         "TERMINOLOGY.md",
         "TESTS.md",
         "THEWAY.md",
+        "experiments/co-language-without-coblindness-lab/RESULTS.md",
         "experiments/computational-neuro-mechanisms/RESULTS.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/MetaPolarity.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NeuralToLanguage.lean",
@@ -13292,6 +13337,7 @@
         "experiments/real-llm-gpu-followup/results/ex8_hybrid_airgap/ex8_hybrid_airgap_report.json",
         "experiments/real-llm-gpu-followup/results/ex9_cross_family_scaling/ex9_cross_family_report.json",
         "experiments/transformer-superposition-guard/RESULTS.md",
+        "sources/15-codex-theory-conversations/2026-12-07-co-language-without-coblindness.md",
         "sources/15-codex-theory-conversations/2026-12-07-meta-operator-and-world-model-language-map.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/KERNEL.md",
@@ -13310,8 +13356,10 @@
         "TERMINOLOGY.md",
         "TESTS.zh.md",
         "THEWAY.md",
+        "experiments/co-language-without-coblindness-lab/RESULTS.md",
         "experiments/computational-neuro-mechanisms/RESULTS.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/MetaPolarity.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NeuralToLanguage.lean",
@@ -13319,6 +13367,7 @@
         "experiments/real-llm-gpu-followup/results/ex8_hybrid_airgap/ex8_hybrid_airgap_report.json",
         "experiments/real-llm-gpu-followup/results/ex9_cross_family_scaling/ex9_cross_family_report.json",
         "experiments/transformer-superposition-guard/RESULTS.md",
+        "sources/15-codex-theory-conversations/2026-12-07-co-language-without-coblindness.md",
         "sources/15-codex-theory-conversations/2026-12-07-meta-operator-and-world-model-language-map.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/KERNEL.zh.md",
@@ -13712,12 +13761,14 @@
         "theories/becoming/topics/BIPOLAR-OPEN-TOWER.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
+        "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
@@ -13768,12 +13819,14 @@
         "theories/becoming/topics/CANONICAL-MAP.md",
         "theories/becoming/topics/CANONICAL-MAP.zh.md",
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.zh.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md",
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
+        "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md",
@@ -13923,6 +13976,42 @@
         "theories/becoming/ONE-PAGE.zh.md",
         "theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md"
+      ]
+    },
+    "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md": {
+      "title": "Multi-Agent Batch Coordination and Engineering Collaboration (`Row BO9`)",
+      "local_links": [
+        "README.md",
+        "TERMINOLOGY.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/batch-coordination-verification.json",
+        "experiments/multi-agent-merge-train-trial/README.md",
+        "experiments/multi-agent-merge-train-trial/RESULTS.json",
+        "sources/15-codex-theory-conversations/2026-12-06-bo9-batch-coordination-full-picture.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/daoli/THE-MAP-OF-WISDOM.md",
+        "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.zh.md",
+        "theories/becoming/topics/USES.md"
+      ]
+    },
+    "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.zh.md": {
+      "title": "多智能体批量协作与工程协同投影（`Row BO9`）",
+      "local_links": [
+        "README.zh.md",
+        "TERMINOLOGY.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/batch-coordination-verification.json",
+        "experiments/multi-agent-merge-train-trial/README.md",
+        "experiments/multi-agent-merge-train-trial/RESULTS.json",
+        "sources/15-codex-theory-conversations/2026-12-06-bo9-batch-coordination-full-picture.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md",
+        "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md",
+        "theories/becoming/topics/USES.zh.md"
       ]
     },
     "theories/becoming/topics/MULTI-OBSERVER-NOGO.md": {

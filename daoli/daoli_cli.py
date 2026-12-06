@@ -71,6 +71,7 @@ from .object_lineage import (  # noqa: E402
     trace_from_yu_prose,
 )
 from .full_picture_audit import audit_nexus_full  # noqa: E402
+from .nexus_online import run_online_stream_monitor  # noqa: E402
 
 try:  # optional sibling hook for verify_dcert_cmd if present
     from . import verify_dcert_cmd as _verify_dcert_mod
@@ -898,6 +899,76 @@ def _handle_nexus(args: argparse.Namespace, repo_root: Path) -> int:
             print(mod.format_real_nexus_text(report))
         return 0
 
+    if subcmd == "monitor":
+        path = Path(args.stream_path)
+        try:
+            raw_text = path.read_text(encoding="utf-8")
+            stripped = raw_text.lstrip()
+            if stripped.startswith("["):
+                loaded = json.loads(raw_text, parse_float=Fraction)
+                if not isinstance(loaded, list):
+                    raise ValueError(f"Stream {path} JSON array expected")
+                events = loaded
+            else:
+                events = []
+                for idx, line in enumerate(raw_text.splitlines(), 1):
+                    s = line.strip()
+                    if not s:
+                        continue
+                    item = json.loads(s, parse_float=Fraction)
+                    if not isinstance(item, dict):
+                        raise ValueError(f"Line {idx} in {path} must be a JSON object")
+                    events.append(item)
+            if not events:
+                raise ValueError(f"No event frames found in {path}")
+            report = run_online_stream_monitor(
+                events,
+                warning_slack=args.warning_slack,
+                lead_time_steps=args.lead_time,
+            )
+        except (OSError, json.JSONDecodeError, TypeError, ValueError) as exc:
+            print(f"Nexus monitor failed for {path}: {exc}", file=sys.stderr)
+            return 2
+
+        if args.as_json:
+            print(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False))
+        else:
+            print(
+                f"Nexus Monitor ({path.name}): status={report['overall_status']}, "
+                f"steps={report['total_steps']}, warnings={report['warning_count']}, "
+                f"breaches={report['breach_count']}, first_warn={report['first_warning_step']}, "
+                f"first_breach={report['first_breach_step']}"
+            )
+        return 3 if report["breach_count"] > 0 else 0
+
+    if subcmd == "intervene":
+        script_path = repo_root / "experiments" / "structural-recurrence-boundary-trial" / "online_nexus_trial.py"
+        if not script_path.is_file():
+            print(f"Missing online intervention trial script: {script_path}", file=sys.stderr)
+            return 2
+        try:
+            mod = _load_script_module("_daoli_cli_online_nexus_trial", script_path)
+            report = mod.run_online_nexus_trial(repo_root)
+            if args.write:
+                out_dir = script_path.parent
+                (out_dir / "ONLINE-NEXUS-TRIAL.json").write_text(
+                    json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
+                    encoding="utf-8",
+                )
+                (out_dir / "ONLINE-NEXUS-TRIAL.md").write_text(
+                    mod.format_online_nexus_md(report),
+                    encoding="utf-8",
+                )
+        except (OSError, ImportError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
+            print(f"Nexus online intervention trial failed: {exc}", file=sys.stderr)
+            return 2
+
+        if args.as_json:
+            print(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False))
+        else:
+            print(mod.format_online_nexus_text(report))
+        return 0
+
     return 2
 
 
@@ -1044,6 +1115,27 @@ def build_parser() -> argparse.ArgumentParser:
         "--write",
         action="store_true",
         help="Write REAL-NEXUS-AUDIT.json and REAL-NEXUS-AUDIT.md under experiments/structural-recurrence-boundary-trial/.",
+    )
+
+    p_nexus_mon = nexus_sub.add_parser(
+        "monitor",
+        help="Stream-audit a JSONL or JSON-array trajectory frame by frame with OnlineNexusMonitor.",
+        description="Exit codes: 0 no wall breach observed, 3 wall/seam breach observed, 2 bad input.",
+    )
+    p_nexus_mon.add_argument("stream_path", help="Path to .jsonl or JSON array event stream.")
+    p_nexus_mon.add_argument("--warning-slack", default="1", help="Exact rational headroom warning threshold (default: 1).")
+    p_nexus_mon.add_argument("--lead-time", type=int, default=2, help="Projected horizon steps warning threshold (default: 2).")
+    p_nexus_mon.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+
+    p_nexus_int = nexus_sub.add_parser(
+        "intervene",
+        help="Run deterministic NX5 closed-loop online intervention trial across Commons & live-queue streams.",
+    )
+    p_nexus_int.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+    p_nexus_int.add_argument(
+        "--write",
+        action="store_true",
+        help="Write ONLINE-NEXUS-TRIAL.json and ONLINE-NEXUS-TRIAL.md under experiments/structural-recurrence-boundary-trial/.",
     )
 
     add_prc_commands(sub)
