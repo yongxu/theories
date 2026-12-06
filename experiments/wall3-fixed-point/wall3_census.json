@@ -8,8 +8,8 @@
   "becoming_dir_total_lean_files": 611,
   "totals": {
     "censused_lean_modules": 100,
-    "wall3_internal_modules": 84,
-    "wall3_external_modules": 14,
+    "wall3_internal_modules": 83,
+    "wall3_external_modules": 15,
     "wall4_boundary_modules": 2,
     "total_type_constructors": 341,
     "total_relations_and_operators": 2552,
@@ -105,8 +105,8 @@
       "layer": "L1-L3-constructive",
       "read_only": false,
       "censused_modules": 7,
-      "wall3_internal_modules": 3,
-      "wall3_external_modules": 4,
+      "wall3_internal_modules": 2,
+      "wall3_external_modules": 5,
       "wall4_boundary_modules": 0,
       "type_constructors": 18,
       "relations_and_operators": 104,
@@ -444,7 +444,7 @@
     },
     "wall3_internal_decidable_core": {
       "symbol": "可判定墙内 (0-ax Init Decidable Core)",
-      "module_count": 84,
+      "module_count": 83,
       "modules": [
         "Becoming",
         "Becoming.ClosedCapture",
@@ -481,7 +481,6 @@
         "CharacterPolymorphism.Core",
         "CompilerTarget",
         "CompilerTarget.Way",
-        "DaoliDSL.Object",
         "DaoliGrammar",
         "DaoliGrammar.Alignment.AlignmentPathologies",
         "DaoliGrammar.Alignment.Core",
@@ -541,7 +540,7 @@
     },
     "wall3_external_host_lean_only": {
       "symbol": "可判定墙外 (host_lean_only / Mathlib / Std 3)",
-      "module_count": 14,
+      "module_count": 15,
       "modules": [
         "CharacterPolymorphism",
         "CharacterPolymorphism.InformationBounds",
@@ -549,6 +548,7 @@
         "DaoliDSL",
         "DaoliDSL.Glyphs",
         "DaoliDSL.Notation",
+        "DaoliDSL.Object",
         "DaoliL2",
         "DaoliL2HostBridge",
         "DaoliL2Periphery",
@@ -20024,11 +20024,11 @@
       "axioms": [],
       "receipt_verified": true,
       "env_constants": 130,
-      "boundary": "wall3_internal",
+      "boundary": "wall3_external_host_lean_only",
       "boundary_detail": {
-        "boundary": "wall3_internal",
-        "wall3_status": "WALL3_INTERNAL_DECIDABLE_CORE",
-        "wall_notes": "0-axiom Init-only constructive core inside Wall 3."
+        "boundary": "wall3_external_host_lean_only",
+        "wall3_status": "WALL3_EXTERNAL_HOST_LEAN_ONLY",
+        "wall_notes": "Mathlib/Std 3/Lean-meta continuous, information-theoretic, or host-elaboration module outside decidable 0-ax Wall 3 core."
       }
     },
     {

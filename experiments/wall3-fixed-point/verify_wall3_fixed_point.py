@@ -601,6 +601,7 @@ def classify_module_boundary(pkg_name: str, mod_name: str, ax_info: dict[str, An
         "DaoliDSL",
         "DaoliDSL.Notation",
         "DaoliDSL.Glyphs",
+        "DaoliDSL.Object",
         "DaoliNativePeriphery",
         "DaoliNativeSynthesis",
         "DaoliL2",
