@@ -1,10 +1,13 @@
 import ProbabilityCore.RelativeEntropyDPI
+import ScaleRenormalization.PhaseTransitionAndRG
+import KRWComposition.FrontierBridge
 
 /-!
 # Pillar 2 — One conditioning identity for relative entropy
 (`CrossScaleUnification.ConditioningLedger`)
 
-Joins `ProbabilityCore.{FiniteProbKrylov, DonskerVaradhan, RelativeEntropyDPI}` with no new
+Joins `ProbabilityCore.{FiniteProbKrylov, DonskerVaradhan, RelativeEntropyDPI}`,
+`ScaleRenormalization.PhaseTransitionAndRG`, and `KRWComposition.FrontierBridge` with no new
 divergence. For a distribution `q` on `S` supported inside `E ⊆ S` and weights `π` positive on `E`
 with mass `P = ∑_{E} π`:
 
@@ -16,18 +19,16 @@ with mass `P = ∑_{E} π`:
    (`kl_support_density_uniform_case`).
 3. **`kl_condLaw_eq_log_inv_mass`:** the conditioned law `π|_E` attains the bound:
    `KL_S(π|_E ‖ π) = log (1 / P)`. The Dirac identity `KL(δ_h ‖ π) = log (1 / π h)` (studied in
-   `WF1`'s `PACBayes`, not yet on `main`) is the case `E = {h}` (`kl_dirac_eq_log_inv_mass`).
+   `WF1`'s `PACBayes`) is the case `E = {h}` (`kl_dirac_eq_log_inv_mass`).
 4. **`kl_exceeds_of_small_mass`:** a distribution living on a set of mass `< e^{-M}` has
    divergence `> M` from the prior (the general form of the vanishing-prior wall).
-5. **`dv_conditioning_gap_eq`, `dv_conditioning_le`:** on the Donsker–Varadhan axis
-   `θ ∈ (0, ∞)`, entering `E` lowers the variational objective by exactly `(1 / θ) log (1 / P)`,
-   and the remaining gap to the risk-sensitive value is `(1 / θ) KL(π|_E ‖ π_θ)`.
-
-The identity in (1) is algebra on `ProbabilityCore.klDiv` (`divergence_div_const` and support
-restriction); Donsker–Varadhan enters only in (5), and only for `0 < θ` (finite `θ`). The
-`θ → ∞` (min-entropy) end is not stated or called here: it is proved on `main` in
-`ScaleRenormalization.PhaseTransitionAndRG.rg_dv_averaging_to_minimax_axis` and
-`KRWComposition.min_entropy_heavy_branch_drift`, and joining it to (5) is a later step.
+5. **`dv_conditioning_gap_eq`, `dv_conditioning_le`, `tendsto_dv_conditioning_atTop`,
+   `conditioning_axis_full_bridge`, `min_entropy_bound_via_conditioning`:** on the full
+   Donsker–Varadhan axis `θ ∈ (0, ∞]`, entering `E` lowers the variational objective by
+   `(1 / θ) log (1 / P)`, the penalty `(1 / θ) log (1 / P)` vanishes as `θ → +∞` while the
+   conditioned risk-sensitive value converges to `E.sup' ℓ` and the ambient value converges to
+   `S.sup' ℓ` (`rg_dv_averaging_to_minimax_axis`), and `log (1 / P)` bounds both the `KL` gap
+   and `KRW1`'s `θ = ∞` min-entropy branch drift (`min_entropy_heavy_branch_drift`).
 -/
 
 namespace CrossScaleUnification
@@ -233,6 +234,114 @@ theorem dv_conditioning_le {U : Type*} [DecidableEq U] (S E : Finset U) (π ℓ 
     (condLaw_isSimplexDist hπE hES hE) hθ
   unfold dvObjective at hle
   rwa [kl_condLaw_eq_log_inv_mass S E π hπE hES hE] at hle
+
+/-! ## 4. Closing the `θ → +∞` endpoint (`RG1` & `KRW1` join) -/
+
+/-- The conditioned law `condLaw E π` is a full-support prior on `E` whenever `π > 0` on
+nonempty `E`. -/
+theorem condLaw_isFullSupportPrior {U : Type*} [DecidableEq U] {E : Finset U} {π : U → ℝ}
+    (hπE : ∀ u ∈ E, 0 < π u) (hE : E.Nonempty) :
+    IsFullSupportPrior E (condLaw E π) := by
+  have hP : 0 < ∑ v ∈ E, π v := Finset.sum_pos hπE hE
+  refine ⟨fun u hu => ?_, ?_⟩
+  · unfold condLaw
+    rw [if_pos hu]
+    exact div_pos (hπE u hu) hP
+  · have hEq : ∑ u ∈ E, condLaw E π u = ∑ u ∈ E, π u / ∑ v ∈ E, π v :=
+      Finset.sum_congr rfl fun u hu => by
+        unfold condLaw
+        exact if_pos hu
+    rw [hEq, ← Finset.sum_div, div_self hP.ne']
+
+/-- **Asymptotic `θ → +∞` limit of conditioned Donsker–Varadhan:**
+1. The conditioned variational lower bound converges to `E_{π|_E}[ℓ]` as the penalty
+   `(1 / θ) log (1 / P) → 0`.
+2. The conditioned risk-sensitive value on `E` converges to the subset minimax `E.sup' hE ℓ`.
+3. The ambient risk-sensitive value on `S` converges to `S.sup' hS ℓ` (`E.sup' ≤ S.sup'`). -/
+theorem tendsto_dv_conditioning_atTop {U : Type*} [DecidableEq U] (S E : Finset U) (π ℓ : U → ℝ)
+    (hπ : IsFullSupportPrior S π) (hES : E ⊆ S) (hE : E.Nonempty) :
+    Filter.Tendsto
+        (fun θ : ℝ =>
+          (∑ u ∈ S, condLaw E π u * ℓ u) - (1 / θ) * Real.log (1 / ∑ v ∈ E, π v))
+        Filter.atTop (nhds (∑ u ∈ S, condLaw E π u * ℓ u)) ∧
+      Filter.Tendsto (fun θ : ℝ => riskSensitiveValue E (condLaw E π) ℓ θ)
+        Filter.atTop (nhds (E.sup' hE ℓ)) ∧
+      Filter.Tendsto (fun θ : ℝ => riskSensitiveValue S π ℓ θ)
+        Filter.atTop (nhds (S.sup' (nonempty_of_isFullSupportPrior hπ) ℓ)) ∧
+      E.sup' hE ℓ ≤ S.sup' (nonempty_of_isFullSupportPrior hπ) ℓ := by
+  have hπE : ∀ u ∈ E, 0 < π u := fun u hu => hπ.1 u (hES hu)
+  have hDivZero :
+      Filter.Tendsto (fun θ : ℝ => Real.log (1 / ∑ v ∈ E, π v) / θ) Filter.atTop (nhds 0) :=
+    tendsto_const_nhds.div_atTop Filter.tendsto_id
+  have hPenalty :
+      Filter.Tendsto (fun θ : ℝ => (1 / θ) * Real.log (1 / ∑ v ∈ E, π v))
+        Filter.atTop (nhds 0) := by
+    have hEq :
+        (fun θ : ℝ => (1 / θ) * Real.log (1 / ∑ v ∈ E, π v)) =
+          fun θ : ℝ => Real.log (1 / ∑ v ∈ E, π v) / θ := by
+      funext θ
+      ring
+    rwa [hEq]
+  have hLower :
+      Filter.Tendsto
+        (fun θ : ℝ =>
+          (∑ u ∈ S, condLaw E π u * ℓ u) - (1 / θ) * Real.log (1 / ∑ v ∈ E, π v))
+        Filter.atTop (nhds (∑ u ∈ S, condLaw E π u * ℓ u)) := by
+    simpa using tendsto_const_nhds.sub hPenalty
+  have hSupLe : E.sup' hE ℓ ≤ S.sup' (nonempty_of_isFullSupportPrior hπ) ℓ :=
+    Finset.sup'_le hE _ fun u hu => Finset.le_sup' ℓ (hES hu)
+  exact ⟨hLower,
+    tendsto_riskSensitiveValue_atTop E hE (condLaw E π) (condLaw_isFullSupportPrior hπE hE),
+    tendsto_riskSensitiveValue_atTop S (nonempty_of_isFullSupportPrior hπ) π ℓ hπ,
+    hSupLe⟩
+
+/-- **Full `θ ∈ (0, ∞]` conditioning & RG axis bridge:** joins `ScaleRenormalization`'s
+`rg_dv_averaging_to_minimax_axis` (`0⁺` expectation, `θ`-monotonicity, `+∞` minimax) with the
+exact conditioning gap `dv_conditioning_gap_eq` and conditioned `+∞` minimax limit. -/
+theorem conditioning_axis_full_bridge {U : Type*} [DecidableEq U] (S E : Finset U) (π ℓ : U → ℝ)
+    (hπ : IsFullSupportPrior S π) (hES : E ⊆ S) (hE : E.Nonempty) :
+    (∀ {θ₁ θ₂ : ℝ}, 0 < θ₁ → θ₁ ≤ θ₂ →
+      riskSensitiveValue S π ℓ θ₁ ≤ riskSensitiveValue S π ℓ θ₂) ∧
+    (∀ (θ : ℝ), 0 < θ →
+      riskSensitiveValue S π ℓ θ -
+          ((∑ u ∈ S, condLaw E π u * ℓ u) - (1 / θ) * Real.log (1 / ∑ v ∈ E, π v)) =
+        (1 / θ) * ProbabilityCore.klDiv S (condLaw E π) (tiltedLaw S π ℓ θ)) ∧
+    Filter.Tendsto (fun θ => riskSensitiveValue S π ℓ θ) (nhdsWithin 0 (Set.Ioi 0))
+      (nhds (∑ u ∈ S, π u * ℓ u)) ∧
+    Filter.Tendsto (fun θ => riskSensitiveValue S π ℓ θ) Filter.atTop
+      (nhds (S.sup' (nonempty_of_isFullSupportPrior hπ) ℓ)) ∧
+    Filter.Tendsto (fun θ => riskSensitiveValue E (condLaw E π) ℓ θ) Filter.atTop
+      (nhds (E.sup' hE ℓ)) := by
+  have hRG := ScaleRenormalization.PhaseTransitionAndRG.rg_dv_averaging_to_minimax_axis
+    S (nonempty_of_isFullSupportPrior hπ) π ℓ hπ
+  have hTop := tendsto_dv_conditioning_atTop S E π ℓ hπ hES hE
+  exact ⟨hRG.1, fun θ hθ => dv_conditioning_gap_eq S E π ℓ hπ hES hE hθ,
+    hRG.2.2.1, hRG.2.2.2, hTop.2.1⟩
+
+/-- **Unified `θ = ∞` min-entropy and KL conditioning bound (`KRW1` `O3` join):**
+For any nonempty subset `B ⊆ A` of finite words, the KL conditioning remainder `log (|A| / |B|)`
+equals `log (1 / p)` (`p = |B| / |A|`), bounding both any distribution supported in `B`
+(`log_inv_mass_le_kl`) and `KRWComposition`'s `θ = ∞` min-entropy heavy-branch drift
+(`min_entropy_heavy_branch_drift`). -/
+theorem min_entropy_bound_via_conditioning {m : Nat} {α : Type*} [Fintype α] [DecidableEq α]
+    (hα : (Finset.univ : Finset α).Nonempty)
+    (A B : Finset (Fin m → α)) (i : Fin m) (hBA : B ⊆ A) (hB : B.Nonempty)
+    (q : (Fin m → α) → ℝ) (hq : IsSimplexDist A q)
+    (hsupp : ∀ u ∈ A, u ∉ B → q u = 0) :
+    let p : ℝ := (B.card : ℝ) / (A.card : ℝ)
+    Real.log (1 / p) ≤
+        ProbabilityCore.klDiv A q (fun _ => (1 : ℝ) / (A.card : ℝ)) ∧
+      KRWComposition.minEntropyBlockDeficiency hα B i ≤
+        KRWComposition.minEntropyBlockDeficiency hα A i + Real.log (1 / p) := by
+  intro p
+  have hA : A.Nonempty := hB.mono hBA
+  have hApos : (0 : ℝ) < (A.card : ℝ) := by exact_mod_cast hA.card_pos
+  have hSum : ∑ _v ∈ B, (1 : ℝ) / (A.card : ℝ) = p := by
+    rw [Finset.sum_const, nsmul_eq_mul, mul_one_div]
+  have hKL := log_inv_mass_le_kl A B (fun _ => (1 : ℝ) / (A.card : ℝ)) q
+    (fun _ _ => div_pos one_pos hApos) hq hBA hsupp
+  rw [hSum] at hKL
+  exact ⟨hKL, KRWComposition.min_entropy_heavy_branch_drift hα A B i hBA hB⟩
 
 end
 

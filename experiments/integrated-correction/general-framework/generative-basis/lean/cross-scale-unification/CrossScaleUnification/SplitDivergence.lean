@@ -22,11 +22,9 @@ one way, from a split pair to a divergence witness:
   vanishes while the property's divergence does not, and `p` then violates the data-processing
   inequality through `q`.
 * **`fiberSplit_kl_witness`:** the same statement from a `FiberSplit` on a finite carrier.
-
-Not stated here: the converse (a pair of distributions with equal `q`-push and different `p`-push
-yields a split pair of `q` for `p`). It follows from the landed DPI and `reads_off_iff_fibers`
-on paper, but no Lean theorem in this package states it, so the qualitative walls are shown to
-*lie in* the zero set of the coarse divergence, not to *be* it.
+* **`kl_witness_implies_fiberSplit`, `fiberSplit_iff_exists_kl_witness`:** the converse on finite
+  carriers, making qualitative `FiberSplit` and positive divergence under zero coarse divergence
+  an exact biconditional (`↔`).
 -/
 
 namespace CrossScaleUnification
@@ -139,6 +137,82 @@ theorem fiberSplit_kl_witness {U W : Type*} [Fintype U] [DecidableEq U] [Decidab
   have ht' : ¬ p t = true := ht
   exact fiber_split_kl_witness Finset.univ T q p ν hν (Finset.mem_univ s) (Finset.mem_univ t) hq
     (fun h => ht' (h ▸ hs'))
+
+/-- **Zero coarse divergence with positive property divergence yields a split pair.** If `μ`
+and `ν` have equal `q`-pushforward (`KL = 0`) and distinct `p`-pushforwards (`0 < KL`), then `p`
+cannot factor through `q` on `S`, so some `s, t ∈ S` satisfy `q s = q t` and `p s ≠ p t`. -/
+theorem kl_witness_implies_fiberSplit {U W : Type*} [DecidableEq U] [DecidableEq W]
+    (S : Finset U) (T : Finset W) (q : U → W) (p : U → Bool) (ν μ : U → ℝ)
+    (hqS : ∀ u ∈ S, q u ∈ T) (hcover : ∀ w ∈ T, ∃ u ∈ S, q u = w)
+    (hν : IsFullSupportPrior S ν) (hμ : IsSimplexDist S μ)
+    (hZero : ProbabilityCore.klDiv T (push S q μ) (push S q ν) = 0)
+    (hPos : 0 < ProbabilityCore.klDiv (S.image p) (push S p μ) (push S p ν)) :
+    ∃ s ∈ S, ∃ t ∈ S, q s = q t ∧ p s ≠ p t := by
+  classical
+  by_contra hNo
+  push_neg at hNo
+  let d : W → Bool := fun w =>
+    if hw : ∃ u ∈ S, q u = w then p (Classical.choose hw) else false
+  have hFactor : ∀ u ∈ S, p u = d (q u) := by
+    intro u hu
+    have hw : ∃ v ∈ S, q v = q u := ⟨u, hu, rfl⟩
+    dsimp only [d]
+    rw [dif_pos hw]
+    exact hNo u hu (Classical.choose hw) (Classical.choose_spec hw).1
+      ((Classical.choose_spec hw).2.symm)
+  have hμq := push_isSimplexDist hqS hμ
+  have hνq := push_isFullSupportPrior hqS hcover hν
+  have hAgree : ∀ w ∈ T, push S q μ w = push S q ν w :=
+    (ProbabilityCore.klDiv_eq_zero_iff T (push S q μ) (push S q ν)
+      hμq.1 hμq.2 (fun w hw => (hνq.1 w hw).le) hνq.2
+      (fun w hw h0 => absurd h0 (hνq.1 w hw).ne')).mp hZero
+  have hPushEq : ∀ b : Bool, push S p μ b = push S p ν b := by
+    intro b
+    have hAsSum : ∀ a : U → ℝ,
+        push S p a b = ∑ w ∈ T, push S q a w * (if d w = b then (1 : ℝ) else 0) := by
+      intro a
+      rw [← sum_mul_comp_eq_sum_push S T q hqS a (fun w => if d w = b then (1 : ℝ) else 0)]
+      unfold push
+      rw [Finset.sum_filter]
+      refine Finset.sum_congr rfl fun u hu => ?_
+      rw [hFactor u hu]
+      by_cases hdb : d (q u) = b <;> simp [hdb]
+    rw [hAsSum μ, hAsSum ν]
+    refine Finset.sum_congr rfl fun w hw => ?_
+    rw [hAgree w hw]
+  have hKLZero : ProbabilityCore.klDiv (S.image p) (push S p μ) (push S p ν) = 0 := by
+    rw [ProbabilityCore.klDiv_congr (S.image p) (fun b _ => hPushEq b) (fun _ _ => rfl)]
+    exact ProbabilityCore.klDiv_self (S.image p) (push S p ν)
+  exact hPos.ne' hKLZero
+
+/-- **Exact biconditional between qualitative `FiberSplit` and quantitative divergence witness.**
+On finite carriers, `p` splits a fibre of `q` if and only if for a full-support prior `ν` there
+exists a full-support distribution `μ` invisible to `q` (`KL = 0`) and visible to `p` (`0 < KL`). -/
+theorem fiberSplit_iff_exists_kl_witness {U W : Type*} [Fintype U] [DecidableEq U] [DecidableEq W]
+    (q : U → W) (p : U → Bool) (ν : U → ℝ)
+    (hν : IsFullSupportPrior Finset.univ ν) :
+    Becoming.Kernel.Modal.FiberSplit q (fun u => p u = true) ↔
+      ∃ μ : U → ℝ, IsFullSupportPrior Finset.univ μ ∧
+        ProbabilityCore.klDiv (Finset.univ.image q)
+          (push Finset.univ q μ) (push Finset.univ q ν) = 0 ∧
+        0 < ProbabilityCore.klDiv (Finset.univ.image p)
+          (push Finset.univ p μ) (push Finset.univ p ν) := by
+  constructor
+  · intro hSplit
+    exact fiberSplit_kl_witness (Finset.univ.image q) q p ν hν hSplit
+  · rintro ⟨μ, hμ, hZero, hPos⟩
+    have hqS : ∀ u ∈ (Finset.univ : Finset U), q u ∈ Finset.univ.image q :=
+      fun u hu => Finset.mem_image_of_mem q hu
+    have hcover : ∀ w ∈ Finset.univ.image q, ∃ u ∈ (Finset.univ : Finset U), q u = w :=
+      fun w hw => Finset.mem_image.mp hw
+    obtain ⟨s, _, t, _, hq, hp⟩ :=
+      kl_witness_implies_fiberSplit Finset.univ (Finset.univ.image q) q p ν μ hqS hcover
+        hν (isSimplexDist_of_isFullSupportPrior hμ) hZero hPos
+    cases hps : p s <;> cases hpt : p t
+    · exact False.elim (hp (hps.trans hpt.symm))
+    · exact ⟨t, s, hq.symm, hpt, fun h => Bool.noConfusion (hps.symm.trans h)⟩
+    · exact ⟨s, t, hq, hps, fun h => Bool.noConfusion (hpt.symm.trans h)⟩
+    · exact False.elim (hp (hps.trans hpt.symm))
 
 end
 
