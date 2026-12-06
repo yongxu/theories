@@ -1,0 +1,12 @@
+{
+  "id": "neuro-executive-allostasis-n8-n10",
+  "name": "Neuro-executive & allostasis bridges (N8-N10: NS-06 -> NS-05 -> NS-07, 10/10 closure)",
+  "thesis": "becoming",
+  "folder": "experiments/neuro-executive-allostasis-lab/RESULTS.md",
+  "frozen": "2026-12-07",
+  "run": "2026-12-07",
+  "outcome": "mixed",
+  "quote": "All four surviving arms (`N8_cls_interleaved_anchored_replay`, `N8_single_net_external_interleaved`, `N9_pbwm_calibrated_evc_viable`, `N10_predictive_allostasis_duty_cycled`) land strictly in **`UNREFUTED_WITH_SLACK`** (`e = 21875/52488 ≈ 0.4168 < 20`), NEVER certifying eternal safety (`NEVER_CERTIFIED_BY_FINITE_LOGS`), while normative goodness & `qualia` remain strictly `PARAM_INDEP_UNDECIDABLE` (`独 ⊭`).",
+  "quote_path": "experiments/neuro-executive-allostasis-lab/RESULTS.md",
+  "gloss": "Held-out pure-stdlib CPU simulation (N=50 unseen seeds 60001..60050, 15 arms, 750 trajectories) spanning N8 CLS replay & SHY, N9 PBWM gating & dACC EVC effort, and N10 predictive allostasis & chronic wear: H1, H3, H5 SUPPORTED (all 8 contrasts 50-0, p=2^-50 < 0.00833); H2 (universal necessity of dual anatomical memory refuted by external interleaving 0/50 collapses), H4 (maximal EVC effort overcontrol 50/50 collapses), and H6 (hyper-anticipatory false-alarm threshold 0.04 triggers 90.5 false alarms & 50/50 collapses) DEFEATED; tools/daoli.py reports 11 ONLINE_REFUTED, 4 UNREFUTED_WITH_SLACK, 2 CONE_UNREFUTABLE_BLIND_SPOT, 1 ARCH_ENFORCED, 9/9 verified Lean anchors on OBSTRUCTED & GUARDED specs, and NEVER_CERTIFIED_BY_FINITE_LOGS."
+}
