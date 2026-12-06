@@ -192,8 +192,16 @@ class MergeTrainTests(unittest.TestCase):
         self.assertEqual(merge_train._recommended_lean_slots({'swap_used_gb': 15.0, 'free_disk_gb': 45.0, 'short': []}), 1)
         self.assertEqual(merge_train._recommended_lean_slots({'swap_used_gb': 12.5, 'free_disk_gb': 25.0, 'short': []}), 1)
         self.assertEqual(merge_train._recommended_lean_slots({'swap_used_gb': 25.0, 'free_disk_gb': 45.0, 'short': ['swap']}), 0)
+        self.assertEqual(merge_train._recommended_lean_light_slots({'swap_used_gb': 12.5, 'free_disk_gb': 45.0, 'short': []}), 4)
+        self.assertEqual(merge_train._recommended_lean_light_slots({'swap_used_gb': 20.0, 'free_disk_gb': 45.0, 'short': []}), 2)
+        self.assertEqual(merge_train._recommended_lean_light_slots({'swap_used_gb': 25.0, 'free_disk_gb': 45.0, 'short': ['swap']}), 0)
+        self.assertEqual(merge_train._recommended_lean_threads(1, cpus=12), 4)
+        self.assertEqual(merge_train._recommended_lean_threads(2, cpus=12), 2)
+        self.assertEqual(merge_train._recommended_lean_threads(0, cpus=12), 0)
         st = merge_train.status(here=self.root)
         self.assertIn(st['lean_slots_recommended'], (0, 1, 2))
+        self.assertIn(st['lean_light_slots_recommended'], (0, 2, 4))
+        self.assertIn(st['lean_threads_recommended'], (0, 2, 3, 4))
 
         self._make_branch(
             'feat-hot-1',

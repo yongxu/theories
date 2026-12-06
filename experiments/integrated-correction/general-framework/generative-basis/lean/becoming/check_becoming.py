@@ -4737,7 +4737,7 @@ def _system_ram_gib():
 
 
 def _default_lean_slots():
-    """Default machine-wide Lean process cap: bounded by both CPU cores and ~6 GiB/slot RAM."""
+    """Default machine-wide heavy (Mathlib) Lean process cap: bounded by both CPU cores and ~6 GiB/slot RAM."""
     given = os.environ.get("BECOMING_LEAN_SLOTS")
     if given:
         return max(1, int(given))
@@ -4748,30 +4748,58 @@ def _default_lean_slots():
     return max(1, cpus)
 
 
+def _default_light_lean_slots(cpus=None):
+    """Default lightweight (`Init`-only, non-Mathlib) Lean slot cap so fast modules never queue behind Mathlib."""
+    given = os.environ.get("BECOMING_LIGHT_LEAN_SLOTS")
+    if given:
+        return max(1, int(given))
+    c = cpus or os.cpu_count() or 2
+    return max(2, min(4, c // 3))
+
+
+def _default_lean_threads(slots=None, cpus=None):
+    """Default per-process `-j` worker threads: up to 4 under Solo (1 heavy slot) to use idle cores without duplicating Mathlib RAM."""
+    given = os.environ.get("BECOMING_LEAN_THREADS")
+    if given:
+        return max(1, int(given))
+    s = max(1, int(slots if slots is not None else _default_lean_slots()))
+    c = cpus or os.cpu_count() or 2
+    if s == 1:
+        return max(2, min(4, c // 3))
+    return max(1, min(2, c // s))
+
+
 SLOTS = CACHE / "slots"
 # Lean processes run at once by this checker, check_fallible_inquiry.py and scratch_build.py, in every
-# worktree sharing the cache (`BECOMING_LEAN_SLOTS`).
+# worktree sharing the cache (`BECOMING_LEAN_SLOTS`, plus `BECOMING_LIGHT_LEAN_SLOTS` for Init-only builds).
 LEAN_SLOTS = _default_lean_slots()
-LEAN_THREADS = max(1, int(os.environ.get("BECOMING_LEAN_THREADS") or max(1, min(2, (os.cpu_count() or 2) // LEAN_SLOTS))))
+LIGHT_LEAN_SLOTS = _default_light_lean_slots()
+LEAN_THREADS = _default_lean_threads(LEAN_SLOTS)
 
 
 @contextmanager
-def lean_slot(beat=None):
-    """One of the machine's Lean slots, held while a Lean process runs, so runs going at once share
-    the cores rather than each starting `JOBS` processes. The wait ends only when a slot is free or the
-    run stops, noted on stderr every five minutes; `beat` is called while it waits. Without a writable
-    cache, or on a file system that cannot lock, Lean runs without a slot."""
+def lean_slot(beat=None, lane="heavy"):
+    """One of the machine's Lean slots (`heavy` for Mathlib or `light` for Init-only builds), held while a Lean
+    process runs so concurrent sessions share cores without starving lightweight checks behind heavy ones."""
     try:
         SLOTS.mkdir(parents=True, exist_ok=True)
     except OSError:
         yield
         return
-    start, held = threading.get_ident() % LEAN_SLOTS, []
+    if lane == "light":
+        cap = LIGHT_LEAN_SLOTS
+        prefix = "lean-light"
+        label = "a light Lean slot"
+    else:
+        cap = LEAN_SLOTS
+        prefix = "lean"
+        label = "a Lean slot"
+    start, held = threading.get_ident() % cap, []
 
     def take():
-        for i in range(LEAN_SLOTS):
+        for i in range(cap):
             try:
-                handle = open(SLOTS / f"lean-{(start + i) % LEAN_SLOTS}.lock", "a")
+                handle = open(SLOTS / f"{prefix}-{(start + i) % cap}.lock", "a")
             except OSError:
                 return True
             state = try_flock(handle)
@@ -4783,7 +4811,7 @@ def lean_slot(beat=None):
                 return True
         return False
 
-    wait_for(take, "a Lean slot", beat=beat)
+    wait_for(take, label, beat=beat)
     try:
         yield
     finally:
