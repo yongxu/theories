@@ -593,3 +593,8 @@ roots = ["QuantumDeepFoundations"]
 name = "FaultTolerantShallowQuantum"
 srcDir = "fault-tolerant-shallow-quantum"
 roots = ["FaultTolerantShallowQuantum"]
+
+[[lean_lib]]
+name = "StructuralRecurrence"
+srcDir = "structural-recurrence"
+roots = ["StructuralRecurrence"]
