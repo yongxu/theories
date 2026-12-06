@@ -22,6 +22,11 @@ TIERS.update(ClassicalConsistency="classical_choice", CarneiroSoundness="std3_cl
 NAME = r"[^\W\d][\w'!?]*(?:\.[^\W\d][\w'!?]*)*"
 STD3 = {"Classical.choice", "Quot.sound", "propext"}
 CONTROLS = {"sorry", "axiom", "core_propext", "unsafe_char_literal"}
+PROD_WASM_CAMPAIGNS = {
+    "4A.prod_wasm_erasure",
+    "4B.prod_wasm_exact_arithmetic",
+    "4C.prod_wasm_kernel_arena",
+}
 
 
 def require(condition, detail):
@@ -111,6 +116,11 @@ def check_probe(probe):
         require(re.search(rf"\bfn\s+{re.escape(name)}\s*\(", text(fuzz / "rust_prop_runner/src/checker.rs")),
                 f"missing local fixture: {probe}")
         return
+    if probe.startswith("wasm_prod_probe.mjs::"):
+        fn_name = probe.removeprefix("wasm_prod_probe.mjs::")
+        require(re.search(rf"\basync\s+function\s+{re.escape(fn_name)}\s*\(", text(fuzz / "wasm_prod_probe.mjs")),
+                f"missing local WASM probe: {probe}")
+        return
     if probe == "axiom_guard_negative_control":
         require(probe in text(fuzz / "run_fuzz_suite.py"), f"missing local diagnostic: {probe}")
         return
@@ -168,6 +178,10 @@ def exact(label, seen, expected):
 def main():
     cells = read_json(HERE / "matrix.json")["cells"]
     campaigns = read_json(HERE / "fuzz/fuzz-report.json")["campaigns"]
+    prod_wasm_source = text(HERE / "fuzz/wasm_prod_probe.mjs")
+    for campaign_key in sorted(PROD_WASM_CAMPAIGNS):
+        require(f"'{campaign_key}'" in prod_wasm_source, f"missing prod WASM campaign in wasm_prod_probe.mjs: {campaign_key}")
+    known_campaigns = campaigns.keys() | PROD_WASM_CAMPAIGNS
     markdown = (HERE / "FIVE-PLANE-INVARIANT-MATRIX.md").read_text(encoding="utf-8")
     receipt = read_json(LEAN.parent / "daoli-ucic-verification.json")
     check_receipt(receipt, markdown)
@@ -196,7 +210,7 @@ def main():
         audits.update(string_list(cell, "audit_refs"))
         local_probes = string_list(cell, "minimal_probes", minimum=1, maximum=3)
         local_links = string_list(cell, "fuzz_campaigns", minimum=1)
-        require(local_links <= campaigns.keys(), f"{cell_id}: unknown campaigns {local_links - campaigns.keys()}")
+        require(local_links <= known_campaigns, f"{cell_id}: unknown campaigns {local_links - known_campaigns}")
         probes.update(local_probes)
         linked.update(local_links)
         legacy = ", ".join(cell["k_atk_refs"] + cell["audit_refs"]) or "—"
@@ -220,6 +234,10 @@ def main():
     exact("cell IDs", seen, set(ids))
     exact("attack coverage", attacks, {f"K-ATK-{number}" for number in range(1, 16)})
     exact("audit coverage", audits, {f"A-{number}" for number in range(1, 8)})
+    p1_1 = next(cell for cell in cells if cell["id"] == "P1.1")
+    require(p1_1["status"] == "oracle_known_quirk" and "findings/imax-max-reflexivity.lean" in p1_1["minimal_probes"],
+            "P1.1 must record findings/imax-max-reflexivity.lean as oracle_known_quirk")
+    require(PROD_WASM_CAMPAIGNS <= linked, f"unlinked prod WASM campaigns: {sorted(PROD_WASM_CAMPAIGNS - linked)}")
     absent = {worktree for probe in probes if (worktree := check_probe(probe))}
     reject_control(lambda: check_receipt({**receipt, "declarations": receipt["declarations"] + 1}, markdown),
                    "kernel receipt total mismatch")
@@ -230,14 +248,16 @@ def main():
                 "public_symbols": {core_anchor["symbol"]: ["propext"]}}}
     reject_control(lambda: check_anchor(core_anchor, tampered), "outside tier")
     reject_control(lambda: check_probe("erasure dropped effect [missing control]"), "missing local diagnostic")
+    reject_control(lambda: check_probe("wasm_prod_probe.mjs::missing_probe_control"), "missing local WASM probe")
     print("Plane    Cells    Lean refs    Probe refs    Campaign refs")
     for plane, counts in enumerate(totals, 1):
         print(f"P{plane:<6} {counts[0]:>5} {counts[1]:>12} {counts[2]:>13} {counts[3]:>16}")
     print("Total   {:>5} {:>12} {:>13} {:>16}".format(*map(sum, zip(*totals))))
     print(f"PASS: {len(seen)}/27 cells and Markdown rows; {len(attacks)}/15 K-ATK; {len(audits)}/7 audit.")
     print(f"{len(anchors)} distinct live declarations in {len({module for module, _ in anchors})} modules; "
-          f"{len(probes)} distinct probe IDs; {len(linked)}/{len(campaigns)} report campaigns linked.")
-    print("Kernel receipt, local probes, relative links and four matrix negative controls passed.")
+          f"{len(probes)} distinct probe IDs; {len(linked & campaigns.keys())}/{len(campaigns)} report + "
+          f"{len(linked & PROD_WASM_CAMPAIGNS)}/{len(PROD_WASM_CAMPAIGNS)} prod-wasm campaigns linked.")
+    print("Kernel receipt, local probes, relative links and five matrix negative controls passed.")
     print("External receipts only: " + ", ".join(sorted(absent)) if absent else "Both external worktrees' probes resolved.")
 
 

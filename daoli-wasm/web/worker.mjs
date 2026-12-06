@@ -163,40 +163,325 @@ export function moduleEnvelope(input) {
 
 const CGG_ENVELOPE_KEYS = new Set(['op', 'payload', 'kind', 'mode', 'replay_trace']);
 
+const OVERLAY_VALID_STRATA = new Set(['S1', 'S2', 'S3', 'U']);
+const OVERLAY_VALID_PROVENANCES = new Set(['interactive_overlay', 'wen_definition']);
+const OVERLAY_VALID_CATEGORIES = new Set([
+  'CARRIER',
+  'PRED',
+  'PREDICATE',
+  'VERB_ACTION',
+  'VERB',
+  'DO_INTERVENE',
+  'OBSERVE',
+  'PROPERTY',
+  'ADJ',
+  'QUOTIENT',
+  'QUOTIENT_REL',
+  'FW2_OFFER',
+  'MODAL_DEONTIC',
+  'ADVERB',
+  'ADV_DEGREE',
+  'ASPECT_TIME',
+  'PARTICLE_COMP',
+  'UNMAPPED_YET',
+]);
+const OVERLAY_CATEGORY_CANONICAL = Object.freeze({
+  PREDICATE: 'PRED',
+  VERB: 'VERB_ACTION',
+  ADJ: 'PROPERTY',
+  QUOTIENT_REL: 'QUOTIENT',
+  MODAL_DEONTIC: 'FW2_OFFER',
+});
+const WEN_RHS_BY_CATEGORY = Object.freeze({
+  CARRIER: '物',
+  PRED: '同',
+  VERB_ACTION: '行',
+  DO_INTERVENE: '控',
+  OBSERVE: '观',
+  PROPERTY: '实',
+  QUOTIENT: '概',
+  FW2_OFFER: '愿',
+  ADVERB: '尚',
+  ADV_DEGREE: '尚',
+  ASPECT_TIME: '时',
+  PARTICLE_COMP: '同',
+  UNMAPPED_YET: '物',
+});
+
+function assertNoFloatsDeep(value, path = 'overlay') {
+  if (typeof value === 'number') {
+    if (!Number.isInteger(value)) {
+      throw new Error(`Float values are forbidden in ${path}`);
+    }
+    return;
+  }
+  if (Array.isArray(value)) {
+    for (let i = 0; i < value.length; i++) {
+      assertNoFloatsDeep(value[i], `${path}[${i}]`);
+    }
+    return;
+  }
+  if (value && typeof value === 'object') {
+    for (const [k, v] of Object.entries(value)) {
+      assertNoFloatsDeep(v, `${path}.${k}`);
+    }
+  }
+}
+
+function normalizeAnchorsList(rawAnchors) {
+  if (rawAnchors === undefined || rawAnchors === null) return [];
+  if (typeof rawAnchors === 'string') {
+    const trimmed = rawAnchors.trim();
+    return trimmed ? [trimmed] : [];
+  }
+  if (Array.isArray(rawAnchors)) {
+    const out = [];
+    for (const item of rawAnchors) {
+      const s = String(item ?? '').trim();
+      if (s) out.push(s);
+    }
+    return out;
+  }
+  throw new Error('OverlayEntry.lean_anchors must be a string or array of strings');
+}
+
+const OVERLAY_STRATUM_RANK = Object.freeze({ S1: 1, S2: 2, S3: 3, U: 4 });
+const STATIC_FW2_FLOORS = Object.freeze({
+  '义': 'S3',
+  '勿': 'S3',
+  '向': 'S3',
+  '宜': 'S3',
+  '常@gang': 'S3',
+  '常@纲': 'S3',
+  '应': 'S3',
+  '应当': 'S3',
+  '应该': 'S3',
+  '当': 'S3',
+  '当@deontic': 'S3',
+  '当@应': 'S3',
+  '必须': 'S3',
+  '愿': 'S3',
+  '敢': 'S3',
+  '欲': 'S3',
+  '生生': 'S3',
+});
+
+// Pure deterministic helper matching `daoli/semantic_compiler/interactive.py` (0 floats, 0 DOM deps):
+// defaults omitted `stratum` to `"S2"` and enforces the FW2 client guard forbidding `lean_anchors` on `S3`/`U`
+// and forbidding downgrades of static `S3`/`U` glyphs below their static floor.
+export function buildInteractiveOverlayEntry({
+  glyph,
+  category = 'CARRIER',
+  stratum = 'S2',
+  offer_tag = null,
+  provenance = 'interactive_overlay',
+  sense_tag = null,
+  triggers_projected = false,
+  role_frame = null,
+  lean_anchors = [],
+} = {}) {
+  if (typeof glyph !== 'string' || !glyph.trim()) {
+    throw new Error('OverlayEntry.glyph must be a non-empty string');
+  }
+  const glyphClean = glyph.trim();
+
+  const rawCat = category === undefined || category === null || category === '' ? 'CARRIER' : category;
+  if (typeof rawCat !== 'string') {
+    throw new Error(`Invalid category type: ${typeof rawCat}`);
+  }
+  const catUpper = rawCat.trim().toUpperCase();
+  if (!OVERLAY_VALID_CATEGORIES.has(catUpper)) {
+    throw new Error(`Invalid overlay category: ${rawCat}`);
+  }
+  const catClean = OVERLAY_CATEGORY_CANONICAL[catUpper] ?? catUpper;
+
+  const rawStratum = stratum === undefined || stratum === null || stratum === '' ? 'S2' : stratum;
+  if (typeof rawStratum !== 'string') {
+    throw new Error(`Invalid stratum type: ${typeof rawStratum}`);
+  }
+  const stratumClean = rawStratum.trim();
+  if (!OVERLAY_VALID_STRATA.has(stratumClean)) {
+    throw new Error(`Invalid stratum ${rawStratum}; expected one of S1, S2, S3, U`);
+  }
+
+  const staticFloor = STATIC_FW2_FLOORS[glyphClean];
+  if (staticFloor && OVERLAY_STRATUM_RANK[stratumClean] < OVERLAY_STRATUM_RANK[staticFloor]) {
+    throw new Error(`E-FW2-SMUGGLE: cannot downgrade statically ${staticFloor} glyph \`${glyphClean}\` to stratum \`${stratumClean}\``);
+  }
+
+  const rawProv = provenance === undefined || provenance === null || provenance === '' ? 'interactive_overlay' : provenance;
+  if (typeof rawProv !== 'string' || !OVERLAY_VALID_PROVENANCES.has(rawProv)) {
+    throw new Error(`Invalid provenance ${String(rawProv)}; expected 'interactive_overlay' or 'wen_definition'`);
+  }
+
+  if (typeof triggers_projected !== 'boolean') {
+    throw new Error('OverlayEntry.triggers_projected must be a boolean');
+  }
+
+  const anchors = normalizeAnchorsList(lean_anchors);
+  if ((stratumClean === 'S3' || stratumClean === 'U') && anchors.length > 0) {
+    throw new Error(`E-FW2-SMUGGLE: Stratum ${stratumClean} overlay entry \`${glyphClean}\` cannot declare lean_anchors`);
+  }
+
+  let offerClean = null;
+  if (offer_tag !== undefined && offer_tag !== null) {
+    if (typeof offer_tag !== 'string') {
+      throw new Error('OverlayEntry.offer_tag must be a string or null');
+    }
+    offerClean = offer_tag.trim() || null;
+  }
+
+  let senseClean = null;
+  if (sense_tag !== undefined && sense_tag !== null) {
+    if (typeof sense_tag !== 'string') {
+      throw new Error('OverlayEntry.sense_tag must be a string or null');
+    }
+    senseClean = sense_tag.trim() || null;
+  }
+
+  if (role_frame !== undefined && role_frame !== null) {
+    assertNoFloatsDeep(role_frame, 'role_frame');
+  }
+
+  const entry = {
+    glyph: glyphClean,
+    category: catClean,
+    stratum: stratumClean,
+    triggers_projected,
+    provenance: rawProv,
+  };
+  if (stratumClean === 'S3' || stratumClean === 'U') {
+    entry.offer_tag = offerClean ?? `fw2:${glyphClean}`;
+  } else if (offerClean !== null) {
+    entry.offer_tag = offerClean;
+  }
+  if (senseClean !== null) {
+    entry.sense_tag = senseClean;
+  }
+  if (role_frame !== undefined && role_frame !== null) {
+    entry.role_frame = role_frame;
+  }
+  return entry;
+}
+
+// Pure deterministic helper matching `daoli/semantic_compiler/interactive.py::materialize_overlay_to_wen` & Op 15.
+export function materializeOverlayToWen(entries) {
+  if (!Array.isArray(entries)) {
+    throw new Error('materializeOverlayToWen expects an array of overlay entries');
+  }
+  const lines = [];
+  for (const raw of entries) {
+    const entry = buildInteractiveOverlayEntry(raw);
+    const tags = [entry.stratum, entry.category];
+    if (entry.stratum === 'S3' || entry.stratum === 'U') {
+      tags.push(`offer=${entry.offer_tag ?? `fw2:${entry.glyph}`}`);
+    } else if (entry.offer_tag) {
+      tags.push(`offer=${entry.offer_tag}`);
+    }
+    if (entry.triggers_projected) {
+      tags.push('projected');
+    }
+    if (entry.sense_tag) {
+      tags.push(`sense=${entry.sense_tag}`);
+    }
+    const rhs = entry.stratum === 'S3' ? '愿' : (WEN_RHS_BY_CATEGORY[entry.category] ?? '物');
+    lines.push(`[${tags.join(' ')}] ${entry.glyph}者，${rhs}也。`);
+  }
+  return lines.join('\n');
+}
+
+function normalizeDisambiguationPin(rawPin) {
+  if (rawPin === undefined || rawPin === null) return null;
+  if (typeof rawPin === 'string') {
+    const h = rawPin.trim();
+    return h ? { ast_hash: h } : null;
+  }
+  if (typeof rawPin === 'object' && !Array.isArray(rawPin)) {
+    const h = typeof rawPin.ast_hash === 'string' ? rawPin.ast_hash.trim() : '';
+    return h ? { ast_hash: h } : null;
+  }
+  throw new Error('disambiguation_pin must be { ast_hash } or a non-empty hash string');
+}
+
+function normalizeSessionLexiconOverlay(rawOverlay) {
+  if (rawOverlay === undefined || rawOverlay === null) return null;
+  if (Array.isArray(rawOverlay)) {
+    if (!rawOverlay.length) return null;
+    return { custom_entries: rawOverlay.map((item) => buildInteractiveOverlayEntry(item)) };
+  }
+  if (typeof rawOverlay !== 'object') {
+    throw new Error('lexicon_overlay must be an object { custom_entries: [...] }');
+  }
+  assertNoFloatsDeep(rawOverlay, 'lexicon_overlay');
+  const out = { ...rawOverlay };
+  let hasEntries = false;
+  if (rawOverlay.custom_entries !== undefined && rawOverlay.custom_entries !== null) {
+    if (!Array.isArray(rawOverlay.custom_entries)) {
+      throw new Error('lexicon_overlay.custom_entries must be an array');
+    }
+    const normalizedEntries = rawOverlay.custom_entries.map((item) => buildInteractiveOverlayEntry(item));
+    out.custom_entries = normalizedEntries;
+    hasEntries = normalizedEntries.length > 0;
+  }
+  const hasOtherKeys = Object.keys(rawOverlay).some((k) => k !== 'custom_entries' && rawOverlay[k] !== undefined && rawOverlay[k] !== null);
+  if (!hasOtherKeys && !hasEntries) return null;
+  return out;
+}
+
+function attachOp15SessionOptions(selected, opts = {}) {
+  if (selected.op !== 15) return selected;
+  const payload = { ...selected.payload };
+  if (payload.lexicon_overlay === undefined && opts?.lexicon_overlay !== undefined && opts?.lexicon_overlay !== null) {
+    const ov = normalizeSessionLexiconOverlay(opts.lexicon_overlay);
+    if (ov) payload.lexicon_overlay = ov;
+  } else if (payload.lexicon_overlay !== undefined && payload.lexicon_overlay !== null) {
+    assertNoFloatsDeep(payload.lexicon_overlay, 'lexicon_overlay');
+  }
+  if (payload.disambiguation_pin === undefined && opts?.disambiguation_pin !== undefined && opts?.disambiguation_pin !== null) {
+    const pin = normalizeDisambiguationPin(opts.disambiguation_pin);
+    if (pin) payload.disambiguation_pin = pin;
+  } else if (payload.disambiguation_pin !== undefined && payload.disambiguation_pin !== null) {
+    const pin = normalizeDisambiguationPin(payload.disambiguation_pin);
+    if (pin) payload.disambiguation_pin = pin;
+    else delete payload.disambiguation_pin;
+  }
+  return { op: 15, payload };
+}
+
 // `daoli-cgg` request: `{ op, payload }`, raw Chinese prose (Op 15), or a flat payload whose
 // shape selects Op 12 / 13 / 14 / 15.
-export function selectCggOp(input) {
+export function selectCggOp(input, opts = {}) {
   if (typeof input === 'string' && !input.trimStart().startsWith('{')) {
     const text = input.trim();
     if (!text) throw new Error('CGG input cannot be empty');
-    return {
+    return attachOp15SessionOptions({
       op: 15,
       payload: {
         schema_version: 'cgg-wall3-v1',
         mode: 'fiber_chart',
         text,
       },
-    };
+    }, opts);
   }
   const req = typeof input === 'string' ? JSON.parse(input) : input;
   if (!req || typeof req !== 'object' || Array.isArray(req)) throw new Error('CGG request must be a JSON object or Chinese prose');
   if (Number.isInteger(req.op)) {
     const payload = 'payload' in req ? req.payload : Object.fromEntries(Object.entries(req).filter(([k]) => !CGG_ENVELOPE_KEYS.has(k)));
-    return { op: req.op, payload };
+    return attachOp15SessionOptions({ op: req.op, payload }, opts);
   }
   const payload = Object.fromEntries(Object.entries(req).filter(([k]) => !CGG_ENVELOPE_KEYS.has(k)));
   if (
     req.mode === 'fiber_chart' ||
     (typeof req.text === 'string' && !('ast' in req) && !('node' in req) && !('wire' in req) && !('bundle' in req) && !('loci' in req) && !('effects' in req))
   ) {
-    return {
+    return attachOp15SessionOptions({
       op: 15,
       payload: {
         schema_version: 'cgg-wall3-v1',
         mode: 'fiber_chart',
         ...payload,
       },
-    };
+    }, opts);
   }
   if (
     req.kind === 'cgg-unfolding-cert-v1' ||
@@ -206,6 +491,7 @@ export function selectCggOp(input) {
     'unfolding_step' in req ||
     'trajectory' in req ||
     'theorem_targets' in req ||
+    'support_flows' in req ||
     ('loci' in req && 'couplings' in req)
   ) {
     return { op: 14, payload };
@@ -1548,7 +1834,18 @@ export async function createHandler(readBytes = null, options = {}) {
     };
   }
 
-  return async function handle({ tab, input, profile = 'mvp', compiler = 'stage0', execute = true, runtimeInput = [], op = 0, surface = 'wen' }) {
+  return async function handle({
+    tab,
+    input,
+    profile = 'mvp',
+    compiler = 'stage0',
+    execute = true,
+    runtimeInput = [],
+    op = 0,
+    surface = 'wen',
+    lexicon_overlay = null,
+    disambiguation_pin = null,
+  }) {
     switch (tab) {
       case 'project':
         return { surface, projected: projectUnifiedSurface(String(input ?? ''), surface) };
@@ -1835,7 +2132,7 @@ export async function createHandler(readBytes = null, options = {}) {
             input,
           });
         }
-        const { op: cggOp, payload } = selectCggOp(input);
+        const { op: cggOp, payload } = selectCggOp(input, { lexicon_overlay, disambiguation_pin });
         const res = json(cggMod, cggOp, payload);
         if (cggOp === 15 && res?.ok === false && res?.error?.code === 'E-CGG-SYNTAX' && /Unknown op/i.test(String(res?.error?.message ?? ''))) {
           return {

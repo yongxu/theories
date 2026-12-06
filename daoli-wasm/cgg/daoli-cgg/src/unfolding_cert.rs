@@ -44,8 +44,16 @@ use crate::wire_v1::{
 pub const MAX_CGG_UNFOLDING_NODES: usize = 64;
 pub const MAX_CGG_COUPLINGS: usize = 128;
 pub const MAX_CGG_TRAJECTORY_EDGES: usize = 256;
+pub const MAX_SUPPORT_FLOW_DEN: u64 = 256;
+pub const MAX_SUPPORT_FLOW_NAT: u64 = 256;
 const MAX_RATIONAL_DIGITS: usize = 4096;
 const GOAL_ROOT_ID: u32 = 10_000;
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum TargetBranch {
+    OpenFuture,
+    Capture,
+}
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Op14TheoremKind {
@@ -247,6 +255,92 @@ fn parse_string_list(v: &Value, key: &str) -> Result<Vec<String>, Diagnostic> {
     }
 }
 
+#[derive(Clone, Debug)]
+struct ScaledSupportFlow {
+    locus: String,
+    reserve_before: u64,
+    supply: u64,
+    draw: u64,
+    floor: u64,
+}
+
+#[derive(Clone, Debug)]
+struct SupportFlowTable {
+    common_den: u64,
+    flows: Vec<ScaledSupportFlow>,
+}
+
+impl SupportFlowTable {
+    fn empty() -> Self {
+        Self {
+            common_den: 1,
+            flows: Vec::new(),
+        }
+    }
+
+    fn is_empty(&self) -> bool {
+        self.flows.is_empty()
+    }
+
+    fn first_depleted_index(&self) -> Option<usize> {
+        self.flows
+            .iter()
+            .position(|f| f.reserve_before + f.supply < f.draw + f.floor)
+    }
+}
+
+#[derive(Clone, Debug)]
+struct FiberTableSpec {
+    states: Vec<String>,
+    obs_vals: Vec<String>,
+    /// `fiber_map[s_idx] = obs_idx`
+    fiber_map: Vec<usize>,
+    /// `post_step[s_idx] = next_s_idx`
+    post_step: Vec<usize>,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum FiberTableOutcome {
+    Clean,
+    DynamicFiberSplit { s1: usize, s2: usize },
+    StaticCollision { s1: usize, s2: usize },
+    StepDisturbed { s1: usize, s2: usize },
+}
+
+impl FiberTableSpec {
+    fn classify(&self) -> FiberTableOutcome {
+        let n = self.states.len();
+        // Prefer dynamic FiberSplit: same pre-observation, distinct states, distinct post-observations.
+        for i in 0..n {
+            for j in (i + 1)..n {
+                if self.fiber_map[i] == self.fiber_map[j]
+                    && self.fiber_map[self.post_step[i]] != self.fiber_map[self.post_step[j]]
+                {
+                    return FiberTableOutcome::DynamicFiberSplit { s1: i, s2: j };
+                }
+            }
+        }
+        // Static observational collision: distinct states merged by fiberMap.
+        for i in 0..n {
+            for j in (i + 1)..n {
+                if self.fiber_map[i] == self.fiber_map[j] {
+                    return FiberTableOutcome::StaticCollision { s1: i, s2: j };
+                }
+            }
+        }
+        // Direct postStep state disturbance.
+        for i in 0..n {
+            if self.post_step[i] != i {
+                return FiberTableOutcome::StepDisturbed {
+                    s1: i,
+                    s2: self.post_step[i],
+                };
+            }
+        }
+        FiberTableOutcome::Clean
+    }
+}
+
 #[derive(Clone)]
 struct ParsedLocus {
     id: String,
@@ -259,6 +353,7 @@ struct ParsedCoupling {
     observer: String,
     observed: String,
     has_disturbance: bool,
+    fiber_table: Option<FiberTableSpec>,
 }
 
 #[derive(Clone)]
@@ -330,6 +425,7 @@ struct ParsedBundle {
     unmapped_slots: Vec<String>,
     unbounded: bool,
     claim_non_disturbance: bool,
+    target_branch: Option<TargetBranch>,
     theorem_targets: Vec<String>,
     caller_goal_dcert: Option<Vec<u8>>,
     caller_goal_dcerts: BTreeMap<String, Vec<u8>>,
@@ -337,6 +433,7 @@ struct ParsedBundle {
     caller_goal_sha256s: BTreeMap<String, String>,
     loci: Vec<ParsedLocus>,
     couplings: Vec<ParsedCoupling>,
+    support_flows: SupportFlowTable,
     step: ParsedStep,
     steps: Vec<ParsedMultiStep>,
     trajectory: ParsedTrajectory,
@@ -494,6 +591,506 @@ fn parse_caller_goals(
     Ok((flat, by_thm, flat_sha, sha_by_thm))
 }
 
+fn gcd_u128(mut a: u128, mut b: u128) -> u128 {
+    while b != 0 {
+        let r = a % b;
+        a = b;
+        b = r;
+    }
+    a
+}
+
+fn lcm_u128(a: u128, b: u128) -> Option<u128> {
+    if a == 0 || b == 0 {
+        return Some(0);
+    }
+    let g = gcd_u128(a, b);
+    (a / g).checked_mul(b)
+}
+
+fn parse_nonneg_exact_rat(
+    v: &Value,
+    path: &str,
+    unmapped: &mut Vec<String>,
+) -> Result<Option<(u128, u128)>, Diagnostic> {
+    match v {
+        Value::Int(n) => {
+            if *n < 0 {
+                return Err(syntax(format!(
+                    "`{path}` = {n} must be a non-negative integer or exact \"p/q\" rational"
+                )));
+            }
+            Ok(Some((*n as u128, 1)))
+        }
+        Value::String(s) => {
+            if is_unmapped_marker(s) {
+                push_unique(unmapped, String::from(path));
+                return Ok(None);
+            }
+            if let Some((num_s, den_s)) = s.split_once('/') {
+                if num_s.starts_with('-') {
+                    return Err(syntax(format!(
+                        "`{path}` = `{s}` must be non-negative"
+                    )));
+                }
+                if !all_digits(num_s) || !all_digits(den_s) || !den_s.bytes().any(|b| b != b'0') {
+                    return Err(syntax(format!(
+                        "`{path}` = `{s}` is not a non-negative exact \"p/q\" rational (q > 0)"
+                    )));
+                }
+                let num = num_s.parse::<u128>().map_err(|_| {
+                    Diagnostic::err(
+                        "E-CGG-LIMIT",
+                        format!("`{path}` numerator exceeds bounded exact rational range"),
+                    )
+                })?;
+                let den = den_s.parse::<u128>().map_err(|_| {
+                    Diagnostic::err(
+                        "E-CGG-LIMIT",
+                        format!("`{path}` denominator exceeds bounded exact rational range"),
+                    )
+                })?;
+                let g = gcd_u128(num, den);
+                Ok(Some((num / g, den / g)))
+            } else {
+                if s.starts_with('-') {
+                    return Err(syntax(format!(
+                        "`{path}` = `{s}` must be non-negative"
+                    )));
+                }
+                if !all_digits(s) {
+                    return Err(syntax(format!(
+                        "`{path}` = `{s}` must be a non-negative integer or exact \"p/q\" rational"
+                    )));
+                }
+                let num = s.parse::<u128>().map_err(|_| {
+                    Diagnostic::err(
+                        "E-CGG-LIMIT",
+                        format!("`{path}` integer exceeds bounded exact rational range"),
+                    )
+                })?;
+                Ok(Some((num, 1)))
+            }
+        }
+        _ => Err(syntax(format!(
+            "`{path}` must be a non-negative integer or exact \"p/q\" rational string"
+        ))),
+    }
+}
+
+fn parse_support_flows(
+    bundle: &Value,
+    step_obj: Option<&Value>,
+    unmapped: &mut Vec<String>,
+) -> Result<SupportFlowTable, Diagnostic> {
+    let raw = match bundle.get("support_flows") {
+        Some(v) if !matches!(v, Value::Null) => Some(v),
+        _ => match step_obj.and_then(|s| s.get("support_flows")) {
+            Some(v) if !matches!(v, Value::Null) => Some(v),
+            _ => None,
+        },
+    };
+    let Some(val) = raw else {
+        return Ok(SupportFlowTable::empty());
+    };
+    let arr = val
+        .as_array()
+        .ok_or_else(|| syntax("`support_flows` must be an array"))?;
+    if arr.is_empty() {
+        return Ok(SupportFlowTable::empty());
+    }
+    if arr.len() > MAX_CGG_UNFOLDING_NODES {
+        return Err(Diagnostic::err(
+            "E-CGG-LIMIT",
+            format!(
+                "`support_flows` length {} exceeds MAX_CGG_UNFOLDING_NODES ({MAX_CGG_UNFOLDING_NODES})",
+                arr.len()
+            ),
+        ));
+    }
+
+    let mut raw_flows: Vec<(String, (u128, u128), (u128, u128), (u128, u128), (u128, u128))> =
+        Vec::with_capacity(arr.len());
+    let mut saw_unmapped = false;
+    let mut common_den: u128 = 1;
+
+    for (i, item) in arr.iter().enumerate() {
+        if item.as_object().is_none() {
+            return Err(syntax(format!("`support_flows[{i}]` must be an object")));
+        }
+        let locus = item
+            .str("locus")
+            .ok_or_else(|| syntax(format!("`support_flows[{i}].locus` must be a string")))?;
+        if locus.is_empty() {
+            return Err(syntax(format!("`support_flows[{i}].locus` must be non-empty")));
+        }
+        if is_unmapped_marker(locus) {
+            push_unique(unmapped, format!("support_flows[{i}].locus"));
+            saw_unmapped = true;
+        }
+        let mut get_rat = |field: &str| -> Result<Option<(u128, u128)>, Diagnostic> {
+            let v = item.get(field).ok_or_else(|| {
+                syntax(format!("missing `support_flows[{i}].{field}`"))
+            })?;
+            parse_nonneg_exact_rat(v, &format!("support_flows[{i}].{field}"), unmapped)
+        };
+        let r = get_rat("reserve_before")?;
+        let s = get_rat("supply")?;
+        let d = get_rat("draw")?;
+        let f = get_rat("floor")?;
+        let (Some(r), Some(s), Some(d), Some(f)) = (r, s, d, f) else {
+            saw_unmapped = true;
+            continue;
+        };
+        for &(_, q) in &[r, s, d, f] {
+            common_den = lcm_u128(common_den, q).ok_or_else(|| {
+                Diagnostic::err(
+                    "E-CGG-LIMIT",
+                    format!("`support_flows` common denominator overflowed > {MAX_SUPPORT_FLOW_DEN}"),
+                )
+            })?;
+            if common_den > MAX_SUPPORT_FLOW_DEN as u128 {
+                return Err(Diagnostic::err(
+                    "E-CGG-LIMIT",
+                    format!(
+                        "`support_flows` common denominator {common_den} exceeds limit {MAX_SUPPORT_FLOW_DEN}"
+                    ),
+                ));
+            }
+        }
+        raw_flows.push((String::from(locus), r, s, d, f));
+    }
+
+    if saw_unmapped {
+        return Ok(SupportFlowTable::empty());
+    }
+
+    let mut scaled = Vec::with_capacity(raw_flows.len());
+    for (i, (locus, (rn, rd), (sn, sd), (dn, dd), (fn_, fd))) in raw_flows.into_iter().enumerate() {
+        let scale = |num: u128, den: u128, field: &str| -> Result<u64, Diagnostic> {
+            let mult = common_den / den;
+            let v = num.checked_mul(mult).ok_or_else(|| {
+                Diagnostic::err(
+                    "E-CGG-LIMIT",
+                    format!("`support_flows[{i}].{field}` scaled value overflowed > {MAX_SUPPORT_FLOW_NAT}"),
+                )
+            })?;
+            if v > MAX_SUPPORT_FLOW_NAT as u128 {
+                return Err(Diagnostic::err(
+                    "E-CGG-LIMIT",
+                    format!(
+                        "`support_flows[{i}].{field}` scaled Nat {v} exceeds limit {MAX_SUPPORT_FLOW_NAT}"
+                    ),
+                ));
+            }
+            Ok(v as u64)
+        };
+        let reserve_before = scale(rn, rd, "reserve_before")?;
+        let supply = scale(sn, sd, "supply")?;
+        let draw = scale(dn, dd, "draw")?;
+        let floor = scale(fn_, fd, "floor")?;
+        if reserve_before.saturating_add(supply) > MAX_SUPPORT_FLOW_NAT {
+            return Err(Diagnostic::err(
+                "E-CGG-LIMIT",
+                format!(
+                    "`support_flows[{i}]` scaled reserve_before + supply ({}) exceeds limit {MAX_SUPPORT_FLOW_NAT}",
+                    reserve_before.saturating_add(supply)
+                ),
+            ));
+        }
+        if draw.saturating_add(floor) > MAX_SUPPORT_FLOW_NAT {
+            return Err(Diagnostic::err(
+                "E-CGG-LIMIT",
+                format!(
+                    "`support_flows[{i}]` scaled draw + floor ({}) exceeds limit {MAX_SUPPORT_FLOW_NAT}",
+                    draw.saturating_add(floor)
+                ),
+            ));
+        }
+        scaled.push(ScaledSupportFlow {
+            locus,
+            reserve_before,
+            supply,
+            draw,
+            floor,
+        });
+    }
+
+    Ok(SupportFlowTable {
+        common_den: common_den as u64,
+        flows: scaled,
+    })
+}
+
+fn extract_str_pairs_if_all_strings(v: Option<&Value>) -> Option<Vec<(String, String)>> {
+    match v {
+        Some(Value::Array(arr)) if !arr.is_empty() => {
+            let mut pairs = Vec::with_capacity(arr.len());
+            for item in arr {
+                let pair = item.as_array()?;
+                if pair.len() != 2 {
+                    return None;
+                }
+                let k = pair[0].as_str()?;
+                let val = pair[1].as_str()?;
+                pairs.push((String::from(k), String::from(val)));
+            }
+            Some(pairs)
+        }
+        Some(Value::Object(map)) if !map.is_empty() => {
+            let mut pairs = Vec::with_capacity(map.len());
+            for (k, val) in map {
+                let s = val.as_str()?;
+                pairs.push((k.clone(), String::from(s)));
+            }
+            Some(pairs)
+        }
+        _ => None,
+    }
+}
+
+fn extract_str_pairs_best_effort(v: Option<&Value>) -> Vec<(String, String)> {
+    let mut out = Vec::new();
+    match v {
+        Some(Value::Array(arr)) => {
+            for item in arr {
+                if let Some(pair) = item.as_array() {
+                    if pair.len() == 2 {
+                        if let (Some(k), Some(val)) = (pair[0].as_str(), pair[1].as_str()) {
+                            out.push((String::from(k), String::from(val)));
+                        }
+                    }
+                }
+            }
+        }
+        Some(Value::Object(map)) => {
+            for (k, val) in map {
+                if let Some(s) = val.as_str() {
+                    out.push((k.clone(), String::from(s)));
+                }
+            }
+        }
+        _ => {}
+    }
+    out
+}
+
+fn parse_step_relation_pairs(
+    v: Option<&Value>,
+    path: &str,
+    unmapped: &mut Vec<String>,
+) -> Result<Vec<(String, String)>, Diagnostic> {
+    match v {
+        None | Some(Value::Null) => Ok(Vec::new()),
+        Some(Value::Array(arr)) => {
+            let mut out = Vec::with_capacity(arr.len());
+            for (i, item) in arr.iter().enumerate() {
+                let pair = item.as_array().ok_or_else(|| {
+                    syntax(format!("`{path}[{i}]` must be a [state_pre, state_post] pair"))
+                })?;
+                if pair.len() != 2 {
+                    return Err(syntax(format!("`{path}[{i}]` must have length 2")));
+                }
+                let u = pair[0].as_str().ok_or_else(|| {
+                    syntax(format!("`{path}[{i}][0]` must be a string state label"))
+                })?;
+                let w = pair[1].as_str().ok_or_else(|| {
+                    syntax(format!("`{path}[{i}][1]` must be a string state label"))
+                })?;
+                if u.is_empty() || w.is_empty() {
+                    return Err(syntax(format!("`{path}[{i}]` state labels must be non-empty")));
+                }
+                if is_unmapped_marker(u) || is_unmapped_marker(w) {
+                    push_unique(unmapped, format!("{path}[{i}]"));
+                }
+                out.push((String::from(u), String::from(w)));
+            }
+            Ok(out)
+        }
+        Some(Value::Object(map)) => {
+            let mut out = Vec::with_capacity(map.len());
+            for (k, val) in map {
+                let w = val.as_str().ok_or_else(|| {
+                    syntax(format!("`{path}.{k}` must be a string state label"))
+                })?;
+                if k.is_empty() || w.is_empty() {
+                    return Err(syntax(format!("`{path}.{k}` state labels must be non-empty")));
+                }
+                if is_unmapped_marker(k) || is_unmapped_marker(w) {
+                    push_unique(unmapped, format!("{path}.{k}"));
+                }
+                out.push((k.clone(), String::from(w)));
+            }
+            Ok(out)
+        }
+        Some(_) => Err(syntax(format!(
+            "`{path}` must be an array of [state_pre, state_post] pairs or an object"
+        ))),
+    }
+}
+
+fn parse_coupling_fiber_table(
+    item: &Value,
+    path: &str,
+    step_obj: Option<&Value>,
+    bundle: &Value,
+    has_dist_entries: bool,
+    unmapped: &mut Vec<String>,
+) -> Result<Option<FiberTableSpec>, Diagnostic> {
+    let step_rel_val = match item.get("step_relation") {
+        Some(v) if !matches!(v, Value::Null) => Some((v, format!("{path}.step_relation"))),
+        _ => match step_obj.and_then(|s| s.get("step_relation")) {
+            Some(v) if !matches!(v, Value::Null) => {
+                Some((v, String::from("unfolding_step.step_relation")))
+            }
+            _ => match bundle.get("step_relation") {
+                Some(v) if !matches!(v, Value::Null) => Some((v, String::from("step_relation"))),
+                _ => None,
+            },
+        },
+    };
+
+    let step_rel_pairs = match step_rel_val {
+        Some((v, spath)) => parse_step_relation_pairs(Some(v), &spath, unmapped)?,
+        None => Vec::new(),
+    };
+
+    let Some(fiber_pairs) = extract_str_pairs_if_all_strings(item.get("fiber_map")) else {
+        return Ok(None);
+    };
+    // If any unmapped marker appeared in fiber_map or step_relation, let Rule 2 handle it.
+    if fiber_pairs
+        .iter()
+        .any(|(s, o)| is_unmapped_marker(s) || is_unmapped_marker(o))
+        || step_rel_pairs
+            .iter()
+            .any(|(u, v)| is_unmapped_marker(u) || is_unmapped_marker(v))
+    {
+        return Ok(None);
+    }
+
+    let mut states: Vec<String> = Vec::new();
+    let mut state_idx: BTreeMap<String, usize> = BTreeMap::new();
+    let mut obs_set: BTreeSet<String> = BTreeSet::new();
+
+    for (i, (st, ob)) in fiber_pairs.iter().enumerate() {
+        if st.is_empty() || ob.is_empty() {
+            return Err(syntax(format!(
+                "`{path}.fiber_map[{i}]` state and observation labels must be non-empty"
+            )));
+        }
+        if state_idx.contains_key(st.as_str()) {
+            return Err(syntax(format!(
+                "`{path}.fiber_map` has duplicate state label `{st}`"
+            )));
+        }
+        let s_id = states.len();
+        states.push(st.clone());
+        state_idx.insert(st.clone(), s_id);
+        obs_set.insert(ob.clone());
+    }
+
+    let obs_vals: Vec<String> = obs_set.into_iter().collect();
+    let mut obs_idx: BTreeMap<String, usize> = BTreeMap::new();
+    for (oid, ob) in obs_vals.iter().enumerate() {
+        obs_idx.insert(ob.clone(), oid);
+    }
+    let mut fiber_map: Vec<usize> = Vec::with_capacity(fiber_pairs.len());
+    for (_, ob) in &fiber_pairs {
+        fiber_map.push(obs_idx[ob.as_str()]);
+    }
+
+    let mut post_step: Vec<usize> = (0..states.len()).collect();
+    let mut step_seen = vec![false; states.len()];
+    for (i, (u, v)) in step_rel_pairs.iter().enumerate() {
+        let ui = *state_idx.get(u.as_str()).ok_or_else(|| {
+            syntax(format!(
+                "`{path}.step_relation[{i}]` references unknown state `{u}` (not in `fiber_map`)"
+            ))
+        })?;
+        let vi = *state_idx.get(v.as_str()).ok_or_else(|| {
+            syntax(format!(
+                "`{path}.step_relation[{i}]` references unknown state `{v}` (not in `fiber_map`)"
+            ))
+        })?;
+        if step_seen[ui] && post_step[ui] != vi {
+            return Err(syntax(format!(
+                "`{path}.step_relation` defines conflicting transitions for state `{u}`"
+            )));
+        }
+        step_seen[ui] = true;
+        post_step[ui] = vi;
+    }
+
+    // Also allow state-to-state disturbance pairs `[["s0", "s1"]]` to specify `postStep`.
+    let dist_str_pairs = extract_str_pairs_best_effort(item.get("disturbance"));
+    for (u, v) in &dist_str_pairs {
+        if let (Some(&ui), Some(&vi)) = (state_idx.get(u.as_str()), state_idx.get(v.as_str())) {
+            if !step_seen[ui] {
+                post_step[ui] = vi;
+            }
+        }
+    }
+
+    // If `disturbance` is non-empty with abstract non-state entries (e.g. `[["delta", "1/4"]]`)
+    // and neither `fiber_map` collision nor `postStep` movement already reflects it, add an
+    // explicit perturbed post-state so `postStep(S_0) = S_perturbed != S_0` is kernel-witnessed.
+    let mut spec = FiberTableSpec {
+        states,
+        obs_vals,
+        fiber_map,
+        post_step,
+    };
+    if has_dist_entries && spec.classify() == FiberTableOutcome::Clean {
+        let p_state = spec.states.len();
+        let p_obs = spec.obs_vals.len();
+        spec.states.push(String::from("_perturbed_state"));
+        spec.obs_vals.push(String::from("_perturbed_obs"));
+        spec.fiber_map.push(p_obs);
+        spec.post_step.push(p_state);
+        spec.post_step[0] = p_state;
+    }
+
+    if spec.states.len() > MAX_CGG_UNFOLDING_NODES || spec.obs_vals.len() > MAX_CGG_UNFOLDING_NODES {
+        return Err(Diagnostic::err(
+            "E-CGG-LIMIT",
+            format!(
+                "`{path}.fiber_map` state/observation count exceeds MAX_CGG_UNFOLDING_NODES ({MAX_CGG_UNFOLDING_NODES})"
+            ),
+        ));
+    }
+
+    Ok(Some(spec))
+}
+
+fn parse_target_branch(
+    root: &Value,
+    bundle: &Value,
+    traj_obj: Option<&Value>,
+) -> Result<Option<TargetBranch>, Diagnostic> {
+    let raw = match root.get("target_branch") {
+        Some(v) if !matches!(v, Value::Null) => Some(v),
+        _ => match bundle.get("target_branch") {
+            Some(v) if !matches!(v, Value::Null) => Some(v),
+            _ => match traj_obj.and_then(|t| t.get("target_branch")) {
+                Some(v) if !matches!(v, Value::Null) => Some(v),
+                _ => None,
+            },
+        },
+    };
+    match raw {
+        None => Ok(None),
+        Some(Value::String(s)) if s == "open_future" => Ok(Some(TargetBranch::OpenFuture)),
+        Some(Value::String(s)) if s == "capture" => Ok(Some(TargetBranch::Capture)),
+        Some(Value::String(s)) => Err(syntax(format!(
+            "unsupported `target_branch` `{s}` (expected `\"open_future\"` or `\"capture\"`)"
+        ))),
+        Some(_) => Err(syntax(
+            "`target_branch` must be a string (`\"open_future\"` or `\"capture\"`)",
+        )),
+    }
+}
+
 fn parse_kv_pairs_or_object(
     v: Option<&Value>,
     path: &str,
@@ -535,6 +1132,8 @@ fn parse_kv_pairs_or_object(
 fn parse_couplings_array(
     v: Option<&Value>,
     path: &str,
+    step_obj: Option<&Value>,
+    bundle: &Value,
     unmapped: &mut Vec<String>,
 ) -> Result<Vec<ParsedCoupling>, Diagnostic> {
     let mut couplings = Vec::new();
@@ -574,10 +1173,22 @@ fn parse_couplings_array(
                     &format!("{path}[{i}].disturbance"),
                     unmapped,
                 )?;
+                let fiber_table = parse_coupling_fiber_table(
+                    item,
+                    &format!("{path}[{i}]"),
+                    step_obj,
+                    bundle,
+                    dist_len > 0,
+                    unmapped,
+                )?;
+                let step_moved = fiber_table
+                    .as_ref()
+                    .is_some_and(|ft| ft.post_step.iter().enumerate().any(|(s, &nxt)| nxt != s));
                 couplings.push(ParsedCoupling {
                     observer: String::from(observer),
                     observed: String::from(observed),
-                    has_disturbance: dist_len > 0,
+                    has_disturbance: dist_len > 0 || step_moved,
+                    fiber_table,
                 });
             }
         }
@@ -798,16 +1409,26 @@ fn parse_bundle(root: &Value) -> Result<ParsedBundle, Diagnostic> {
         Some(_) => return Err(syntax("`loci` must be an array")),
     }
 
-    // Parse `couplings`.
-    let couplings =
-        parse_couplings_array(bundle.get("couplings"), "couplings", &mut unmapped_slots)?;
-
-    // Parse `unfolding_step`.
+    // Parse `unfolding_step` object reference early so `couplings` & `support_flows` can inspect it.
     let step_obj = match bundle.get("unfolding_step") {
         None | Some(Value::Null) => None,
         Some(s @ Value::Object(_)) => Some(s),
         Some(_) => return Err(syntax("`unfolding_step` must be an object")),
     };
+
+    // Parse optional `support_flows` (`[{"locus", "reserve_before", "supply", "draw", "floor"}]`).
+    let support_flows = parse_support_flows(bundle, step_obj, &mut unmapped_slots)?;
+
+    // Parse `couplings`.
+    let couplings = parse_couplings_array(
+        bundle.get("couplings"),
+        "couplings",
+        step_obj,
+        bundle,
+        &mut unmapped_slots,
+    )?;
+
+    // Parse `unfolding_step`.
     let step = if let Some(s) = step_obj {
         let verb = String::from(s.str("verb").unwrap_or("step"));
         if is_unmapped_marker(&verb) {
@@ -978,6 +1599,8 @@ fn parse_bundle(root: &Value) -> Result<ParsedBundle, Diagnostic> {
                         let parsed = parse_couplings_array(
                             Some(cv),
                             &format!("steps[{i}].couplings"),
+                            Some(item),
+                            bundle,
                             &mut unmapped_slots,
                         )?;
                         (parsed, Some(cv.clone()))
@@ -1190,6 +1813,8 @@ fn parse_bundle(root: &Value) -> Result<ParsedBundle, Diagnostic> {
         }
     };
 
+    let target_branch = parse_target_branch(root, bundle, traj_obj)?;
+
     Ok(ParsedBundle {
         stratum,
         effective_stratum,
@@ -1202,6 +1827,7 @@ fn parse_bundle(root: &Value) -> Result<ParsedBundle, Diagnostic> {
         unmapped_slots,
         unbounded,
         claim_non_disturbance,
+        target_branch,
         theorem_targets,
         caller_goal_dcert,
         caller_goal_dcerts,
@@ -1209,6 +1835,7 @@ fn parse_bundle(root: &Value) -> Result<ParsedBundle, Diagnostic> {
         caller_goal_sha256s,
         loci,
         couplings,
+        support_flows,
         step,
         steps,
         trajectory,
@@ -1318,6 +1945,26 @@ struct CoreHelpers {
     or_inr_id: u32,
     exists_id: u32,
     exists_intro_id: u32,
+    exists_rec_id: u32,
+}
+
+struct UNatHelpers {
+    unat_id: u32,
+    zero_id: u32,
+    succ_id: u32,
+    unat_rec_id: u32,
+    add_id: u32,
+    le_id: u32,
+}
+
+impl UNatHelpers {
+    fn lit(&self, n: u64) -> Term {
+        let mut t = c(self.zero_id);
+        for _ in 0..n {
+            t = app(c(self.succ_id), t);
+        }
+        t
+    }
 }
 
 enum VerifyErr {
@@ -1576,7 +2223,185 @@ impl KernelBuilder {
             or_inr_id,
             exists_id,
             exists_intro_id,
+            exists_rec_id,
         }
+    }
+
+    fn add_unat_helpers(&mut self, h: &CoreHelpers) -> UNatHelpers {
+        let unat_id = self.alloc_id();
+        let zero_id = self.alloc_id();
+        let succ_id = self.alloc_id();
+        let unat_rec_id = self.alloc_id();
+        self.decls.push(DeclInput::Inductive(InductiveInput {
+            id: unat_id,
+            name: String::from("UNat"),
+            level_params: 0,
+            eff_params: 0,
+            declared_eff: s1(),
+            num_params: 0,
+            mutual_count: 1,
+            ty: type0(),
+            ctors: vec![
+                CtorInput {
+                    id: zero_id,
+                    name: String::from("UNat.zero"),
+                    ty: c(unat_id),
+                },
+                CtorInput {
+                    id: succ_id,
+                    name: String::from("UNat.succ"),
+                    ty: arrow(c(unat_id), c(unat_id)),
+                },
+            ],
+            rec_id: unat_rec_id,
+            rec_name: String::from("UNat.rec"),
+            level_constraints: Vec::new(),
+        }));
+
+        let add_id = self.add_def(
+            "unatAdd",
+            arrow(c(unat_id), arrow(c(unat_id), c(unat_id))),
+            lam(
+                KRole::Domain,
+                c(unat_id),
+                lam(
+                    KRole::Domain,
+                    c(unat_id),
+                    apps(
+                        c_lvls(unat_rec_id, vec![Level::one()]),
+                        &[
+                            lam(KRole::Domain, c(unat_id), c(unat_id)),
+                            Term::Var(0),
+                            lam(
+                                KRole::Domain,
+                                c(unat_id),
+                                lam(KRole::Domain, c(unat_id), app(c(succ_id), Term::Var(0))),
+                            ),
+                            Term::Var(1),
+                        ],
+                    ),
+                ),
+            ),
+        );
+
+        let le_id = self.add_def(
+            "UNatLe",
+            arrow(c(unat_id), arrow(c(unat_id), prop())),
+            lam(
+                KRole::Domain,
+                c(unat_id),
+                lam(
+                    KRole::Domain,
+                    c(unat_id),
+                    apps(
+                        c(h.exists_id),
+                        &[
+                            c(unat_id),
+                            lam(
+                                KRole::Domain,
+                                c(unat_id),
+                                apps(
+                                    c_lvls(CONST_EQ, vec![Level::one()]),
+                                    &[
+                                        c(unat_id),
+                                        apps(c(add_id), &[Term::Var(2), Term::Var(0)]),
+                                        Term::Var(1),
+                                    ],
+                                ),
+                            ),
+                        ],
+                    ),
+                ),
+            ),
+        );
+
+        UNatHelpers {
+            unat_id,
+            zero_id,
+            succ_id,
+            unat_rec_id,
+            add_id,
+            le_id,
+        }
+    }
+
+    /// Proof-only `UNat` helpers (`unatPred`, `unatDrop`, `isNonZero`) for arithmetic refutation.
+    fn add_unat_refutation_helpers(&mut self, h: &CoreHelpers, u: &UNatHelpers) -> (u32, u32) {
+        let pred_id = self.add_def(
+            "unatPred",
+            arrow(c(u.unat_id), c(u.unat_id)),
+            lam(
+                KRole::Domain,
+                c(u.unat_id),
+                apps(
+                    c_lvls(u.unat_rec_id, vec![Level::one()]),
+                    &[
+                        lam(KRole::Domain, c(u.unat_id), c(u.unat_id)),
+                        c(u.zero_id),
+                        lam(
+                            KRole::Domain,
+                            c(u.unat_id),
+                            lam(KRole::Domain, c(u.unat_id), Term::Var(1)),
+                        ),
+                        Term::Var(0),
+                    ],
+                ),
+            ),
+        );
+
+        let drop_id = self.add_def(
+            "unatDrop",
+            arrow(c(u.unat_id), arrow(c(u.unat_id), c(u.unat_id))),
+            lam(
+                KRole::Domain,
+                c(u.unat_id),
+                apps(
+                    c_lvls(u.unat_rec_id, vec![Level::one()]),
+                    &[
+                        lam(KRole::Domain, c(u.unat_id), arrow(c(u.unat_id), c(u.unat_id))),
+                        lam(KRole::Domain, c(u.unat_id), Term::Var(0)),
+                        lam(
+                            KRole::Domain,
+                            c(u.unat_id),
+                            lam(
+                                KRole::Domain,
+                                arrow(c(u.unat_id), c(u.unat_id)),
+                                lam(
+                                    KRole::Domain,
+                                    c(u.unat_id),
+                                    app(Term::Var(1), app(c(pred_id), Term::Var(0))),
+                                ),
+                            ),
+                        ),
+                        Term::Var(0),
+                    ],
+                ),
+            ),
+        );
+
+        let is_nonzero_id = self.add_def(
+            "isNonZero",
+            arrow(c(u.unat_id), prop()),
+            lam(
+                KRole::Domain,
+                c(u.unat_id),
+                apps(
+                    c_lvls(u.unat_rec_id, vec![Level::one()]),
+                    &[
+                        lam(KRole::Domain, c(u.unat_id), prop()),
+                        c(h.empty_id),
+                        lam(
+                            KRole::Domain,
+                            c(u.unat_id),
+                            lam(KRole::Domain, prop(), c(h.unit_prop_id)),
+                        ),
+                        Term::Var(0),
+                    ],
+                ),
+            ),
+        );
+
+        (drop_id, is_nonzero_id)
     }
 
     fn add_def(&mut self, name: &str, ty: Term, val: Term) -> u32 {
@@ -1596,29 +2421,30 @@ impl KernelBuilder {
         id
     }
 
-    /// Prove `Empty` from `h_eq : CGGEq.{1} enum_id ctor_a ctor_b` where `enum_id` has 2 ctors.
-    fn refute_two_ctor_eq(
+    /// Prove `Empty` from `h_eq : CGGEq.{1} enum_id ctor_a ctor_b` where `enum_id` has `num_ctors` ctors
+    /// and `ctor_a` is at `ctor_a_idx` (`ctor_a != ctor_b`).
+    fn refute_enum_eq(
         &self,
         h: &CoreHelpers,
         enum_id: u32,
+        num_ctors: usize,
+        ctor_a_idx: usize,
         ctor_a: u32,
         ctor_b: u32,
         rec_id: u32,
-        a_is_first: bool,
         h_eq: Term,
     ) -> Term {
         let disc_motive = lam(KRole::Domain, c(enum_id), prop());
-        let (m0, m1) = if a_is_first {
-            (c(h.unit_prop_id), c(h.empty_id))
-        } else {
-            (c(h.empty_id), c(h.unit_prop_id))
-        };
-        let disc_app = |x: Term| {
-            apps(
-                c_lvls(rec_id, vec![Level::one()]),
-                &[disc_motive.clone(), m0.clone(), m1.clone(), x],
-            )
-        };
+        let mut rec_args = Vec::with_capacity(num_ctors + 2);
+        rec_args.push(disc_motive);
+        for idx in 0..num_ctors {
+            rec_args.push(c(if idx == ctor_a_idx {
+                h.unit_prop_id
+            } else {
+                h.empty_id
+            }));
+        }
+        rec_args.push(Term::Var(1));
         let eq_motive = lam(
             KRole::Value,
             c(enum_id),
@@ -1628,7 +2454,7 @@ impl KernelBuilder {
                     c_lvls(CONST_EQ, vec![Level::one()]),
                     &[c(enum_id), c(ctor_a), Term::Var(0)],
                 ),
-                disc_app(Term::Var(1)),
+                apps(c_lvls(rec_id, vec![Level::one()]), &rec_args),
             ),
         );
         apps(
@@ -1641,6 +2467,29 @@ impl KernelBuilder {
                 c(ctor_b),
                 h_eq,
             ],
+        )
+    }
+
+    /// Prove `Empty` from `h_eq : CGGEq.{1} enum_id ctor_a ctor_b` where `enum_id` has 2 ctors.
+    fn refute_two_ctor_eq(
+        &self,
+        h: &CoreHelpers,
+        enum_id: u32,
+        ctor_a: u32,
+        ctor_b: u32,
+        rec_id: u32,
+        a_is_first: bool,
+        h_eq: Term,
+    ) -> Term {
+        self.refute_enum_eq(
+            h,
+            enum_id,
+            2,
+            if a_is_first { 0 } else { 1 },
+            ctor_a,
+            ctor_b,
+            rec_id,
+            h_eq,
         )
     }
 
@@ -1691,7 +2540,10 @@ struct VerifiedTheorem {
     root_id: u32,
     dcert_len: usize,
     sha256: String,
+    independent_goal_sha256: String,
     goal_sha256: String,
+    caller_goal_sha256: Option<String>,
+    caller_goal_verified: Option<bool>,
     goal_origin: &'static str,
     goal_dcert: Option<Vec<u8>>,
     steps_used: u64,
@@ -1708,10 +2560,20 @@ impl VerifiedTheorem {
             ("root_id", Value::number(self.root_id as usize)),
             ("dcert_len", Value::number(self.dcert_len)),
             ("sha256", Value::from(self.sha256.as_str())),
+            (
+                "independent_goal_sha256",
+                Value::from(self.independent_goal_sha256.as_str()),
+            ),
             ("goal_sha256", Value::from(self.goal_sha256.as_str())),
             ("goal_origin", Value::from(self.goal_origin)),
             ("steps_used", Value::u64_num(self.steps_used)),
         ]);
+        if let Some(ref csha) = self.caller_goal_sha256 {
+            obj.insert("caller_goal_sha256", Value::from(csha.as_str()));
+        }
+        if let Some(cver) = self.caller_goal_verified {
+            obj.insert("caller_goal_verified", Value::Bool(cver));
+        }
         if let Some(bytes) = &self.goal_dcert {
             obj.insert("goal_dcert", Value::from(hex_bytes(bytes)));
         }
@@ -1790,10 +2652,26 @@ fn extract_goal_bundle_root(situation: &Value) -> Result<(&Value, Stratum), Diag
     Ok((bundle, effective_stratum))
 }
 
-fn raw_goal_loci_count(bundle: &Value) -> Result<usize, Diagnostic> {
+fn raw_goal_loci_ids(bundle: &Value) -> Result<Vec<String>, Diagnostic> {
+    let mut ids = Vec::new();
     match bundle.get("loci") {
-        None | Some(Value::Null) => Ok(1),
-        Some(Value::Array(arr)) => Ok(arr.len().max(1)),
+        None | Some(Value::Null) => Ok(ids),
+        Some(Value::Array(arr)) => {
+            for (i, item) in arr.iter().enumerate() {
+                if item.as_object().is_none() {
+                    return Err(syntax(format!("`loci[{i}]` must be an object")));
+                }
+                let id = item
+                    .str("id")
+                    .or_else(|| item.str("locus_id"))
+                    .ok_or_else(|| syntax(format!("`loci[{i}].id` must be a string")))?;
+                if id.is_empty() {
+                    return Err(syntax(format!("`loci[{i}].id` must be non-empty")));
+                }
+                ids.push(String::from(id));
+            }
+            Ok(ids)
+        }
         Some(_) => Err(syntax("`loci` must be an array")),
     }
 }
@@ -1842,6 +2720,305 @@ fn raw_goal_preconditions_hold(bundle: &Value) -> Result<bool, Diagnostic> {
     }
 }
 
+fn collect_step_locus_universe(
+    loci_ids: &[String],
+    support_flows: &SupportFlowTable,
+) -> Result<(usize, BTreeMap<String, usize>), Diagnostic> {
+    if support_flows.is_empty() {
+        return Ok((loci_ids.len().max(1), BTreeMap::new()));
+    }
+    let mut names: Vec<String> = Vec::new();
+    let mut idx: BTreeMap<String, usize> = BTreeMap::new();
+    let mut add = |name: &str| {
+        if !name.is_empty() && !idx.contains_key(name) {
+            let k = names.len();
+            names.push(String::from(name));
+            idx.insert(String::from(name), k);
+        }
+    };
+    for id in loci_ids {
+        add(id);
+    }
+    for f in &support_flows.flows {
+        add(&f.locus);
+    }
+    drop(add);
+    if names.is_empty() {
+        names.push(String::from("_locus_0"));
+        idx.insert(String::from("_locus_0"), 0);
+    }
+    if names.len() > MAX_CGG_UNFOLDING_NODES {
+        return Err(Diagnostic::err(
+            "E-CGG-LIMIT",
+            format!("step loci + support_flows exceed {MAX_CGG_UNFOLDING_NODES}"),
+        ));
+    }
+    Ok((names.len(), idx))
+}
+
+struct StepFlowVocab {
+    unat: UNatHelpers,
+    flow_id: u32,
+    flow_ctors: Vec<u32>,
+    flow_rec_id: u32,
+    reserve_flow_id: u32,
+    supply_flow_id: u32,
+    draw_flow_id: u32,
+    floor_flow_id: u32,
+    flow_budget_holds_id: u32,
+}
+
+struct StepSharedVocab {
+    s_pre: u32,
+    s_post: u32,
+    pre_check_id: u32,
+    pre_hold_id: u32,
+    step_guard_id: u32,
+    step_witness_id: u32,
+    step_witness_mk_id: u32,
+    flows: Option<StepFlowVocab>,
+}
+
+fn add_step_shared_vocab(
+    kb: &mut KernelBuilder,
+    h: &CoreHelpers,
+    loci_ids: &[String],
+    preconditions_hold: bool,
+    support_flows: &SupportFlowTable,
+) -> Result<StepSharedVocab, Diagnostic> {
+    let (locus_count, locus_idx) = collect_step_locus_universe(loci_ids, support_flows)?;
+    let locus_ctors: Vec<String> = (0..locus_count).map(|i| format!("L_{i}")).collect();
+    let locus_refs: Vec<&str> = locus_ctors.iter().map(|s| s.as_str()).collect();
+    let (ulocus_id, ulocus_ctors, _) = kb.add_enum("ULocus", &locus_refs);
+
+    let (state_tag_id, state_ctors, _) = kb.add_enum("StateTag", &["s_pre", "s_post"]);
+    let s_pre = state_ctors[0];
+    let s_post = state_ctors[1];
+
+    let pre_check_id = kb.add_def(
+        "preCheck",
+        c(h.ubool_id),
+        c(if preconditions_hold {
+            h.btrue_id
+        } else {
+            h.bfalse_id
+        }),
+    );
+    let pre_hold_id = kb.add_def(
+        "PreHold",
+        prop(),
+        apps(
+            c_lvls(CONST_EQ, vec![Level::one()]),
+            &[c(h.ubool_id), c(h.btrue_id), c(pre_check_id)],
+        ),
+    );
+    let step_guard_id = kb.add_def(
+        "stepGuard",
+        arrow(c(h.ubool_id), prop()),
+        lam(
+            KRole::Domain,
+            c(h.ubool_id),
+            apps(
+                c_lvls(h.ubool_rec_id, vec![Level::one()]),
+                &[
+                    lam(KRole::Domain, c(h.ubool_id), prop()),
+                    c(h.unit_prop_id),
+                    c(h.empty_id),
+                    Term::Var(0),
+                ],
+            ),
+        ),
+    );
+
+    let step_witness_id = kb.alloc_id();
+    let step_witness_mk_id = kb.alloc_id();
+    let step_witness_rec_id = kb.alloc_id();
+    kb.decls.push(DeclInput::Inductive(InductiveInput {
+        id: step_witness_id,
+        name: String::from("StepWitness"),
+        level_params: 0,
+        eff_params: 0,
+        declared_eff: s1(),
+        num_params: 0,
+        mutual_count: 1,
+        ty: arrow(c(h.ubool_id), arrow(c(state_tag_id), arrow(c(state_tag_id), prop()))),
+        ctors: vec![CtorInput {
+            id: step_witness_mk_id,
+            name: String::from("StepWitness.mk"),
+            ty: apps(c(step_witness_id), &[c(h.btrue_id), c(s_pre), c(s_post)]),
+        }],
+        rec_id: step_witness_rec_id,
+        rec_name: String::from("StepWitness.rec"),
+        level_constraints: Vec::new(),
+    }));
+
+    let flows = if support_flows.is_empty() {
+        None
+    } else {
+        let unat = kb.add_unat_helpers(h);
+        let m = support_flows.flows.len();
+        let flow_labels: Vec<String> = (0..m).map(|i| format!("F_{i}")).collect();
+        let flow_refs: Vec<&str> = flow_labels.iter().map(|s| s.as_str()).collect();
+        let (flow_id, flow_ctors, flow_rec_id) = kb.add_enum("FlowIdx", &flow_refs);
+
+        let _common_den_id = kb.add_def(
+            "commonDenom",
+            c(unat.unat_id),
+            unat.lit(support_flows.common_den),
+        );
+
+        let mut fl_args = vec![lam(KRole::Domain, c(flow_id), c(ulocus_id))];
+        for f in &support_flows.flows {
+            let lidx = locus_idx[&f.locus];
+            fl_args.push(c(ulocus_ctors[lidx]));
+        }
+        fl_args.push(Term::Var(0));
+        let _flow_locus_id = kb.add_def(
+            "flowLocus",
+            arrow(c(flow_id), c(ulocus_id)),
+            lam(
+                KRole::Domain,
+                c(flow_id),
+                apps(c_lvls(flow_rec_id, vec![Level::one()]), &fl_args),
+            ),
+        );
+
+        let add_nat_table = |kb: &mut KernelBuilder, name: &str, vals: Vec<u64>| -> u32 {
+            let mut args = vec![lam(KRole::Domain, c(flow_id), c(unat.unat_id))];
+            for v in vals {
+                args.push(unat.lit(v));
+            }
+            args.push(Term::Var(0));
+            kb.add_def(
+                name,
+                arrow(c(flow_id), c(unat.unat_id)),
+                lam(
+                    KRole::Domain,
+                    c(flow_id),
+                    apps(c_lvls(flow_rec_id, vec![Level::one()]), &args),
+                ),
+            )
+        };
+
+        let reserve_flow_id = add_nat_table(
+            kb,
+            "reserveFlow",
+            support_flows.flows.iter().map(|f| f.reserve_before).collect(),
+        );
+        let supply_flow_id = add_nat_table(
+            kb,
+            "supplyFlow",
+            support_flows.flows.iter().map(|f| f.supply).collect(),
+        );
+        let draw_flow_id = add_nat_table(
+            kb,
+            "drawFlow",
+            support_flows.flows.iter().map(|f| f.draw).collect(),
+        );
+        let floor_flow_id = add_nat_table(
+            kb,
+            "floorFlow",
+            support_flows.flows.iter().map(|f| f.floor).collect(),
+        );
+
+        let flow_budget_holds_id = kb.add_def(
+            "FlowBudgetHolds",
+            prop(),
+            pi(
+                KRole::Domain,
+                c(flow_id),
+                apps(
+                    c(unat.le_id),
+                    &[
+                        apps(
+                            c(unat.add_id),
+                            &[
+                                app(c(draw_flow_id), Term::Var(0)),
+                                app(c(floor_flow_id), Term::Var(0)),
+                            ],
+                        ),
+                        apps(
+                            c(unat.add_id),
+                            &[
+                                app(c(reserve_flow_id), Term::Var(0)),
+                                app(c(supply_flow_id), Term::Var(0)),
+                            ],
+                        ),
+                    ],
+                ),
+            ),
+        );
+
+        Some(StepFlowVocab {
+            unat,
+            flow_id,
+            flow_ctors,
+            flow_rec_id,
+            reserve_flow_id,
+            supply_flow_id,
+            draw_flow_id,
+            floor_flow_id,
+            flow_budget_holds_id,
+        })
+    };
+
+    Ok(StepSharedVocab {
+        s_pre,
+        s_post,
+        pre_check_id,
+        pre_hold_id,
+        step_guard_id,
+        step_witness_id,
+        step_witness_mk_id,
+        flows,
+    })
+}
+
+fn step_transport_ty(h: &CoreHelpers, v: &StepSharedVocab) -> Term {
+    pi(
+        KRole::Domain,
+        c(h.ubool_id),
+        pi(
+            KRole::Premise,
+            apps(
+                c_lvls(CONST_EQ, vec![Level::one()]),
+                &[c(h.ubool_id), c(h.btrue_id), Term::Var(0)],
+            ),
+            apps(c(v.step_witness_id), &[Term::Var(1), c(v.s_pre), c(v.s_post)]),
+        ),
+    )
+}
+
+fn step_theorem_ty(
+    h: &CoreHelpers,
+    v: &StepSharedVocab,
+    preconditions_hold: bool,
+    all_flows_ok: bool,
+) -> Term {
+    match &v.flows {
+        None => {
+            if preconditions_hold {
+                apps(c(h.and_id), &[c(v.pre_hold_id), step_transport_ty(h, v)])
+            } else {
+                arrow(c(v.pre_hold_id), c(h.empty_id))
+            }
+        }
+        Some(fv) => {
+            if !all_flows_ok {
+                arrow(c(fv.flow_budget_holds_id), c(h.empty_id))
+            } else if preconditions_hold {
+                let rhs = apps(
+                    c(h.and_id),
+                    &[c(fv.flow_budget_holds_id), step_transport_ty(h, v)],
+                );
+                apps(c(h.and_id), &[c(v.pre_hold_id), rhs])
+            } else {
+                arrow(c(v.pre_hold_id), c(h.empty_id))
+            }
+        }
+    }
+}
+
 struct RawGoalLocusSpec {
     names: Vec<String>,
     mut_set: Vec<bool>,
@@ -1850,6 +3027,41 @@ struct RawGoalLocusSpec {
     direct_edges: Vec<(usize, usize)>,
     has_disturbance: bool,
     dist_tgt_idx: usize,
+    fiber_table: Option<(FiberTableSpec, FiberTableOutcome, usize)>,
+}
+
+fn select_fiber_table<'a, T>(
+    couplings: &'a [T],
+    get_table: impl Fn(&'a T) -> Option<&'a FiberTableSpec>,
+    get_tgt_idx: impl Fn(&'a T) -> usize,
+    get_has_disturbance: impl Fn(&'a T) -> bool,
+) -> Option<(&'a FiberTableSpec, FiberTableOutcome, usize)> {
+    let any_disturbed = couplings.iter().any(|c| get_has_disturbance(c));
+    let mut best: Option<(&'a FiberTableSpec, FiberTableOutcome, usize, u8)> = None;
+    for c in couplings {
+        if let Some(ft) = get_table(c) {
+            let outcome = ft.classify();
+            let prio = match outcome {
+                FiberTableOutcome::DynamicFiberSplit { .. } => 3,
+                FiberTableOutcome::StaticCollision { .. } => 2,
+                FiberTableOutcome::StepDisturbed { .. } => 1,
+                FiberTableOutcome::Clean => 0,
+            };
+            if best.as_ref().map_or(true, |b| prio > b.3) {
+                best = Some((ft, outcome, get_tgt_idx(c), prio));
+            }
+        }
+    }
+    match best {
+        Some((ft, outcome, tgt, _)) => {
+            if outcome == FiberTableOutcome::Clean && any_disturbed {
+                None
+            } else {
+                Some((ft, outcome, tgt))
+            }
+        }
+        None => None,
+    }
 }
 
 fn raw_goal_locus_spec(bundle: &Value) -> Result<RawGoalLocusSpec, Diagnostic> {
@@ -1885,7 +3097,13 @@ fn raw_goal_locus_spec(bundle: &Value) -> Result<RawGoalLocusSpec, Diagnostic> {
         }
     }
 
-    let mut couplings_raw: Vec<(String, String, bool)> = Vec::new();
+    let step_obj = match bundle.get("unfolding_step") {
+        None | Some(Value::Null) => None,
+        Some(s @ Value::Object(_)) => Some(s),
+        Some(_) => return Err(syntax("`unfolding_step` must be an object")),
+    };
+
+    let mut couplings_raw: Vec<(String, String, bool, Option<FiberTableSpec>)> = Vec::new();
     if let Some(v) = bundle.get("couplings") {
         if !matches!(v, Value::Null) {
             let arr = v
@@ -1914,7 +3132,23 @@ fn raw_goal_locus_spec(bundle: &Value) -> Result<RawGoalLocusSpec, Diagnostic> {
                     &format!("couplings[{i}].disturbance"),
                     &mut dummy_unmapped,
                 )?;
-                couplings_raw.push((String::from(obs), String::from(tgt), dist_len > 0));
+                let fiber_table = parse_coupling_fiber_table(
+                    item,
+                    &format!("couplings[{i}]"),
+                    step_obj,
+                    bundle,
+                    dist_len > 0,
+                    &mut dummy_unmapped,
+                )?;
+                let step_moved = fiber_table
+                    .as_ref()
+                    .is_some_and(|ft| ft.post_step.iter().enumerate().any(|(s, &nxt)| nxt != s));
+                couplings_raw.push((
+                    String::from(obs),
+                    String::from(tgt),
+                    dist_len > 0 || step_moved,
+                    fiber_table,
+                ));
             }
         }
     }
@@ -1929,12 +3163,12 @@ fn raw_goal_locus_spec(bundle: &Value) -> Result<RawGoalLocusSpec, Diagnostic> {
                     "`steps` must be non-empty when present (1 <= steps.len() <= 64)",
                 ));
             }
-            let top_default_obs = match bundle.get("unfolding_step") {
-                None | Some(Value::Null) => couplings_raw
+            let top_default_obs = match step_obj {
+                None => couplings_raw
                     .first()
                     .map(|c| c.1.clone())
                     .unwrap_or_else(|| String::from("_obs_locus")),
-                Some(s @ Value::Object(_)) => match s.get("observed_locus") {
+                Some(s) => match s.get("observed_locus") {
                     None | Some(Value::Null) => couplings_raw
                         .first()
                         .map(|c| c.1.clone())
@@ -1947,7 +3181,6 @@ fn raw_goal_locus_spec(bundle: &Value) -> Result<RawGoalLocusSpec, Diagnostic> {
                         return Err(syntax("`unfolding_step.observed_locus` must be a string"))
                     }
                 },
-                Some(_) => return Err(syntax("`unfolding_step` must be an object")),
             };
 
             struct RawStepSpec {
@@ -1955,7 +3188,7 @@ fn raw_goal_locus_spec(bundle: &Value) -> Result<RawGoalLocusSpec, Diagnostic> {
                 observed_locus: String,
                 coupled_loci: Vec<String>,
                 causal_edges: Vec<(String, String)>,
-                couplings: Vec<(String, String, bool)>,
+                couplings: Vec<(String, String, bool, Option<FiberTableSpec>)>,
             }
 
             let mut parsed_steps = Vec::with_capacity(arr.len());
@@ -1969,10 +3202,12 @@ fn raw_goal_locus_spec(bundle: &Value) -> Result<RawGoalLocusSpec, Diagnostic> {
                     Some(cv) => parse_couplings_array(
                         Some(cv),
                         &format!("steps[{i}].couplings"),
+                        Some(item),
+                        bundle,
                         &mut dummy_unmapped,
                     )?
                     .into_iter()
-                    .map(|c| (c.observer, c.observed, c.has_disturbance))
+                    .map(|c| (c.observer, c.observed, c.has_disturbance, c.fiber_table))
                     .collect(),
                 };
                 let s_mutated = parse_string_list(item, "mutated_loci")?;
@@ -2010,7 +3245,7 @@ fn raw_goal_locus_spec(bundle: &Value) -> Result<RawGoalLocusSpec, Diagnostic> {
             for id in &locus_ids {
                 push_name(id);
             }
-            for (o, t, _) in &couplings_raw {
+            for (o, t, _, _) in &couplings_raw {
                 push_name(o);
                 push_name(t);
             }
@@ -2019,7 +3254,7 @@ fn raw_goal_locus_spec(bundle: &Value) -> Result<RawGoalLocusSpec, Diagnostic> {
                     push_name(m);
                 }
                 push_name(&ps.observed_locus);
-                for (o, t, _) in &ps.couplings {
+                for (o, t, _, _) in &ps.couplings {
                     push_name(o);
                     push_name(t);
                 }
@@ -2065,7 +3300,7 @@ fn raw_goal_locus_spec(bundle: &Value) -> Result<RawGoalLocusSpec, Diagnostic> {
                     direct_edges.push((ui, vi));
                 }
             }
-            for (o, t, has_dist) in &last.couplings {
+            for (o, t, has_dist, _) in &last.couplings {
                 if *has_dist {
                     if let (Some(&oi), Some(&di)) = (index.get(o), index.get(t)) {
                         direct_edges.push((oi, di));
@@ -2085,6 +3320,13 @@ fn raw_goal_locus_spec(bundle: &Value) -> Result<RawGoalLocusSpec, Diagnostic> {
                 .and_then(|c| index.get(&c.1).copied())
                 .or_else(|| dist_step.couplings.first().and_then(|c| index.get(&c.1).copied()))
                 .unwrap_or(0);
+            let fiber_table = select_fiber_table(
+                &dist_step.couplings,
+                |c| c.3.as_ref(),
+                |c| index.get(&c.1).copied().unwrap_or(0),
+                |c| c.2,
+            )
+            .map(|(ft, outcome, tgt)| (ft.clone(), outcome, tgt));
 
             return Ok(RawGoalLocusSpec {
                 names,
@@ -2094,15 +3336,10 @@ fn raw_goal_locus_spec(bundle: &Value) -> Result<RawGoalLocusSpec, Diagnostic> {
                 direct_edges,
                 has_disturbance,
                 dist_tgt_idx,
+                fiber_table,
             });
         }
     }
-
-    let step_obj = match bundle.get("unfolding_step") {
-        None | Some(Value::Null) => None,
-        Some(s @ Value::Object(_)) => Some(s),
-        Some(_) => return Err(syntax("`unfolding_step` must be an object")),
-    };
     let mutated_loci = match step_obj {
         Some(s) => parse_string_list(s, "mutated_loci")?,
         None => Vec::new(),
@@ -2157,7 +3394,7 @@ fn raw_goal_locus_spec(bundle: &Value) -> Result<RawGoalLocusSpec, Diagnostic> {
         push_name(m);
     }
     push_name(&observed_locus);
-    for (o, t, _) in &couplings_raw {
+    for (o, t, _, _) in &couplings_raw {
         push_name(o);
         push_name(t);
     }
@@ -2202,7 +3439,7 @@ fn raw_goal_locus_spec(bundle: &Value) -> Result<RawGoalLocusSpec, Diagnostic> {
             direct_edges.push((ui, vi));
         }
     }
-    for (o, t, has_dist) in &couplings_raw {
+    for (o, t, has_dist, _) in &couplings_raw {
         if *has_dist {
             if let (Some(&oi), Some(&di)) = (index.get(o), index.get(t)) {
                 direct_edges.push((oi, di));
@@ -2218,6 +3455,14 @@ fn raw_goal_locus_spec(bundle: &Value) -> Result<RawGoalLocusSpec, Diagnostic> {
         .or_else(|| couplings_raw.first().and_then(|c| index.get(&c.1).copied()))
         .unwrap_or(0);
 
+    let fiber_table = select_fiber_table(
+        &couplings_raw,
+        |c| c.3.as_ref(),
+        |c| index.get(&c.1).copied().unwrap_or(0),
+        |c| c.2,
+    )
+    .map(|(ft, outcome, tgt)| (ft.clone(), outcome, tgt));
+
     Ok(RawGoalLocusSpec {
         names,
         mut_set,
@@ -2226,6 +3471,7 @@ fn raw_goal_locus_spec(bundle: &Value) -> Result<RawGoalLocusSpec, Diagnostic> {
         direct_edges,
         has_disturbance,
         dist_tgt_idx,
+        fiber_table,
     })
 }
 
@@ -2265,94 +3511,21 @@ fn encode_goal_bundle(
 }
 
 fn build_goal_unfolding_step(bundle: &Value, stratum: Stratum) -> Result<Vec<u8>, Diagnostic> {
-    let locus_count = raw_goal_loci_count(bundle)?;
+    let loci_ids = raw_goal_loci_ids(bundle)?;
     let preconditions_hold = raw_goal_preconditions_hold(bundle)?;
+    let step_obj = match bundle.get("unfolding_step") {
+        None | Some(Value::Null) => None,
+        Some(s @ Value::Object(_)) => Some(s),
+        Some(_) => return Err(syntax("`unfolding_step` must be an object")),
+    };
+    let mut dummy_unmapped = Vec::new();
+    let support_flows = parse_support_flows(bundle, step_obj, &mut dummy_unmapped)?;
+    let all_flows_ok = support_flows.first_depleted_index().is_none();
 
     let mut kb = KernelBuilder::new();
     let h = kb.add_core_helpers();
-
-    let locus_ctors: Vec<String> = (0..locus_count).map(|i| format!("L_{i}")).collect();
-    let locus_refs: Vec<&str> = locus_ctors.iter().map(|s| s.as_str()).collect();
-    let (_ulocus_id, _, _) = kb.add_enum("ULocus", &locus_refs);
-
-    let (state_tag_id, state_ctors, _) = kb.add_enum("StateTag", &["s_pre", "s_post"]);
-    let s_pre = state_ctors[0];
-    let s_post = state_ctors[1];
-
-    let pre_check_id = kb.add_def(
-        "preCheck",
-        c(h.ubool_id),
-        c(if preconditions_hold {
-            h.btrue_id
-        } else {
-            h.bfalse_id
-        }),
-    );
-    let pre_hold_id = kb.add_def(
-        "PreHold",
-        prop(),
-        apps(
-            c_lvls(CONST_EQ, vec![Level::one()]),
-            &[c(h.ubool_id), c(h.btrue_id), c(pre_check_id)],
-        ),
-    );
-    let _step_guard_id = kb.add_def(
-        "stepGuard",
-        arrow(c(h.ubool_id), prop()),
-        lam(
-            KRole::Domain,
-            c(h.ubool_id),
-            apps(
-                c_lvls(h.ubool_rec_id, vec![Level::one()]),
-                &[
-                    lam(KRole::Domain, c(h.ubool_id), prop()),
-                    c(h.unit_prop_id),
-                    c(h.empty_id),
-                    Term::Var(0),
-                ],
-            ),
-        ),
-    );
-
-    let step_witness_id = kb.alloc_id();
-    let step_witness_mk_id = kb.alloc_id();
-    let step_witness_rec_id = kb.alloc_id();
-    kb.decls.push(DeclInput::Inductive(InductiveInput {
-        id: step_witness_id,
-        name: String::from("StepWitness"),
-        level_params: 0,
-        eff_params: 0,
-        declared_eff: s1(),
-        num_params: 0,
-        mutual_count: 1,
-        ty: arrow(c(h.ubool_id), arrow(c(state_tag_id), arrow(c(state_tag_id), prop()))),
-        ctors: vec![CtorInput {
-            id: step_witness_mk_id,
-            name: String::from("StepWitness.mk"),
-            ty: apps(c(step_witness_id), &[c(h.btrue_id), c(s_pre), c(s_post)]),
-        }],
-        rec_id: step_witness_rec_id,
-        rec_name: String::from("StepWitness.rec"),
-        level_constraints: Vec::new(),
-    }));
-
-    let thm_ty = if preconditions_hold {
-        let rhs_ty = pi(
-            KRole::Domain,
-            c(h.ubool_id),
-            pi(
-                KRole::Premise,
-                apps(
-                    c_lvls(CONST_EQ, vec![Level::one()]),
-                    &[c(h.ubool_id), c(h.btrue_id), Term::Var(0)],
-                ),
-                apps(c(step_witness_id), &[Term::Var(1), c(s_pre), c(s_post)]),
-            ),
-        );
-        apps(c(h.and_id), &[c(pre_hold_id), rhs_ty])
-    } else {
-        arrow(c(pre_hold_id), c(h.empty_id))
-    };
+    let vocab = add_step_shared_vocab(&mut kb, &h, &loci_ids, preconditions_hold, &support_flows)?;
+    let thm_ty = step_theorem_ty(&h, &vocab, preconditions_hold, all_flows_ok);
 
     encode_goal_bundle(kb, "thm_unfolding_step", stratum, thm_ty)
 }
@@ -2653,6 +3826,275 @@ fn build_goal_uncoupled_invariance(bundle: &Value, stratum: Stratum) -> Result<V
     encode_goal_bundle(kb, "thm_uncoupled_invariance", stratum, thm_ty)
 }
 
+struct FiberTableVocab {
+    state_id: u32,
+    state_ctors: Vec<u32>,
+    state_rec_id: u32,
+    obs_id: u32,
+    obs_ctors: Vec<u32>,
+    obs_rec_id: u32,
+    fiber_map_id: u32,
+    post_step_id: u32,
+    non_collision_id: u32,
+    step_non_disturb_id: u32,
+}
+
+fn add_fiber_table_vocab(
+    kb: &mut KernelBuilder,
+    h: &CoreHelpers,
+    locus_count: usize,
+    tgt_idx: usize,
+    ft: &FiberTableSpec,
+) -> FiberTableVocab {
+    let locus_labels: Vec<String> = (0..locus_count).map(|i| format!("L_{i}")).collect();
+    let locus_refs: Vec<&str> = locus_labels.iter().map(|s| s.as_str()).collect();
+    let (ulocus_id, ulocus_ctors, _) = kb.add_enum("ULocus", &locus_refs);
+    let _target_locus_id = kb.add_def("targetLocus", c(ulocus_id), c(ulocus_ctors[tgt_idx]));
+
+    let label_tag = |s: &str| -> String {
+        let d = Sha256::digest(s.as_bytes());
+        hex_bytes(&d[..4])
+    };
+    let state_labels: Vec<String> = ft
+        .states
+        .iter()
+        .enumerate()
+        .map(|(i, s)| format!("S_{i}_{}", label_tag(s)))
+        .collect();
+    let state_refs: Vec<&str> = state_labels.iter().map(|s| s.as_str()).collect();
+    let (state_id, state_ctors, state_rec_id) = kb.add_enum("State", &state_refs);
+
+    let obs_labels: Vec<String> = ft
+        .obs_vals
+        .iter()
+        .enumerate()
+        .map(|(i, o)| format!("O_{i}_{}", label_tag(o)))
+        .collect();
+    let obs_refs: Vec<&str> = obs_labels.iter().map(|s| s.as_str()).collect();
+    let (obs_id, obs_ctors, obs_rec_id) = kb.add_enum("ObsVal", &obs_refs);
+
+    let mut fm_args = vec![lam(KRole::Domain, c(state_id), c(obs_id))];
+    for &oid in &ft.fiber_map {
+        fm_args.push(c(obs_ctors[oid]));
+    }
+    fm_args.push(Term::Var(0));
+    let fiber_map_id = kb.add_def(
+        "fiberMap",
+        arrow(c(state_id), c(obs_id)),
+        lam(
+            KRole::Domain,
+            c(state_id),
+            apps(c_lvls(state_rec_id, vec![Level::one()]), &fm_args),
+        ),
+    );
+
+    let mut ps_args = vec![lam(KRole::Domain, c(state_id), c(state_id))];
+    for &nxt in &ft.post_step {
+        ps_args.push(c(state_ctors[nxt]));
+    }
+    ps_args.push(Term::Var(0));
+    let post_step_id = kb.add_def(
+        "postStep",
+        arrow(c(state_id), c(state_id)),
+        lam(
+            KRole::Domain,
+            c(state_id),
+            apps(c_lvls(state_rec_id, vec![Level::one()]), &ps_args),
+        ),
+    );
+
+    let non_collision_id = kb.add_def(
+        "FiberNonCollision",
+        prop(),
+        pi(
+            KRole::Domain,
+            c(state_id),
+            pi(
+                KRole::Domain,
+                c(state_id),
+                arrow(
+                    apps(
+                        c_lvls(CONST_EQ, vec![Level::one()]),
+                        &[
+                            c(obs_id),
+                            app(c(fiber_map_id), Term::Var(1)),
+                            app(c(fiber_map_id), Term::Var(0)),
+                        ],
+                    ),
+                    apps(
+                        c_lvls(CONST_EQ, vec![Level::one()]),
+                        &[c(state_id), Term::Var(2), Term::Var(1)],
+                    ),
+                ),
+            ),
+        ),
+    );
+
+    let step_non_disturb_id = kb.add_def(
+        "StepNonDisturb",
+        prop(),
+        pi(
+            KRole::Domain,
+            c(state_id),
+            apps(
+                c_lvls(CONST_EQ, vec![Level::one()]),
+                &[c(state_id), app(c(post_step_id), Term::Var(0)), Term::Var(0)],
+            ),
+        ),
+    );
+
+    let _ = h;
+    FiberTableVocab {
+        state_id,
+        state_ctors,
+        state_rec_id,
+        obs_id,
+        obs_ctors,
+        obs_rec_id,
+        fiber_map_id,
+        post_step_id,
+        non_collision_id,
+        step_non_disturb_id,
+    }
+}
+
+fn fiber_table_theorem_ty(
+    h: &CoreHelpers,
+    v: &FiberTableVocab,
+    outcome: FiberTableOutcome,
+) -> Term {
+    match outcome {
+        FiberTableOutcome::Clean => apps(
+            c(h.and_id),
+            &[c(v.non_collision_id), c(v.step_non_disturb_id)],
+        ),
+        FiberTableOutcome::DynamicFiberSplit { .. } => {
+            let body = apps(
+                c(h.and_id),
+                &[
+                    apps(
+                        c_lvls(CONST_EQ, vec![Level::one()]),
+                        &[
+                            c(v.obs_id),
+                            app(c(v.fiber_map_id), Term::Var(1)),
+                            app(c(v.fiber_map_id), Term::Var(0)),
+                        ],
+                    ),
+                    apps(
+                        c(h.and_id),
+                        &[
+                            arrow(
+                                apps(
+                                    c_lvls(CONST_EQ, vec![Level::one()]),
+                                    &[c(v.state_id), Term::Var(1), Term::Var(0)],
+                                ),
+                                c(h.empty_id),
+                            ),
+                            arrow(
+                                apps(
+                                    c_lvls(CONST_EQ, vec![Level::one()]),
+                                    &[
+                                        c(v.obs_id),
+                                        app(c(v.fiber_map_id), app(c(v.post_step_id), Term::Var(1))),
+                                        app(c(v.fiber_map_id), app(c(v.post_step_id), Term::Var(0))),
+                                    ],
+                                ),
+                                c(h.empty_id),
+                            ),
+                        ],
+                    ),
+                ],
+            );
+            apps(
+                c(h.exists_id),
+                &[
+                    c(v.state_id),
+                    lam(
+                        KRole::Domain,
+                        c(v.state_id),
+                        apps(
+                            c(h.exists_id),
+                            &[c(v.state_id), lam(KRole::Domain, c(v.state_id), body)],
+                        ),
+                    ),
+                ],
+            )
+        }
+        FiberTableOutcome::StaticCollision { .. } => {
+            let body = apps(
+                c(h.and_id),
+                &[
+                    apps(
+                        c_lvls(CONST_EQ, vec![Level::one()]),
+                        &[
+                            c(v.obs_id),
+                            app(c(v.fiber_map_id), Term::Var(1)),
+                            app(c(v.fiber_map_id), Term::Var(0)),
+                        ],
+                    ),
+                    arrow(
+                        apps(
+                            c_lvls(CONST_EQ, vec![Level::one()]),
+                            &[c(v.state_id), Term::Var(1), Term::Var(0)],
+                        ),
+                        c(h.empty_id),
+                    ),
+                ],
+            );
+            apps(
+                c(h.exists_id),
+                &[
+                    c(v.state_id),
+                    lam(
+                        KRole::Domain,
+                        c(v.state_id),
+                        apps(
+                            c(h.exists_id),
+                            &[c(v.state_id), lam(KRole::Domain, c(v.state_id), body)],
+                        ),
+                    ),
+                ],
+            )
+        }
+        FiberTableOutcome::StepDisturbed { .. } => {
+            let body = apps(
+                c(h.and_id),
+                &[
+                    apps(
+                        c_lvls(CONST_EQ, vec![Level::one()]),
+                        &[
+                            c(v.state_id),
+                            app(c(v.post_step_id), Term::Var(1)),
+                            Term::Var(0),
+                        ],
+                    ),
+                    arrow(
+                        apps(
+                            c_lvls(CONST_EQ, vec![Level::one()]),
+                            &[c(v.state_id), Term::Var(1), Term::Var(0)],
+                        ),
+                        c(h.empty_id),
+                    ),
+                ],
+            );
+            apps(
+                c(h.exists_id),
+                &[
+                    c(v.state_id),
+                    lam(
+                        KRole::Domain,
+                        c(v.state_id),
+                        apps(
+                            c(h.exists_id),
+                            &[c(v.state_id), lam(KRole::Domain, c(v.state_id), body)],
+                        ),
+                    ),
+                ],
+            )
+        }
+    }
+}
+
 fn build_goal_conditional_non_disturbance(
     bundle: &Value,
     stratum: Stratum,
@@ -2662,6 +4104,14 @@ fn build_goal_conditional_non_disturbance(
 
     let mut kb = KernelBuilder::new();
     let h = kb.add_core_helpers();
+
+    if let Some((ft, outcome, tgt_idx)) = spec.fiber_table {
+        if outcome != FiberTableOutcome::Clean || !spec.has_disturbance {
+            let v = add_fiber_table_vocab(&mut kb, &h, n, tgt_idx, &ft);
+            let thm_ty = fiber_table_theorem_ty(&h, &v, outcome);
+            return encode_goal_bundle(kb, "thm_conditional_non_disturbance", stratum, thm_ty);
+        }
+    }
 
     let ctor_labels: Vec<String> = (0..n).map(|i| format!("L_{i}")).collect();
     let ctor_refs: Vec<&str> = ctor_labels.iter().map(|s| s.as_str()).collect();
@@ -2791,6 +4241,7 @@ fn build_goal_conditional_non_disturbance(
 }
 
 fn build_goal_open_future_or_capture(
+    root: &Value,
     bundle: &Value,
     stratum: Stratum,
 ) -> Result<Vec<u8>, Diagnostic> {
@@ -2826,6 +4277,7 @@ fn build_goal_open_future_or_capture(
         (None | Some(Value::Null), Some(st)) => st,
         _ => return Err(syntax("`trajectory.nodes` must be non-empty")),
     };
+    let target_branch = parse_target_branch(root, bundle, Some(traj_obj))?;
     let nodes = parse_string_list(traj_obj, "nodes")?;
     let n = nodes.len();
     if n == 0 {
@@ -3094,7 +4546,17 @@ fn build_goal_open_future_or_capture(
         ],
     );
 
-    let thm_ty = apps(c(h.or_id), &[open_future_prop, capture_prop]);
+    let thm_ty = match target_branch {
+        None => apps(c(h.or_id), &[open_future_prop, capture_prop]),
+        Some(TargetBranch::OpenFuture) => {
+            let witness_id = kb.add_def("OpenFutureWitness", prop(), open_future_prop);
+            c(witness_id)
+        }
+        Some(TargetBranch::Capture) => {
+            let witness_id = kb.add_def("CaptureWitness", prop(), capture_prop);
+            c(witness_id)
+        }
+    };
     encode_goal_bundle(kb, "thm_open_future_or_capture", stratum, thm_ty)
 }
 
@@ -3111,7 +4573,9 @@ pub fn build_independent_goal_bundle(
         Op14TheoremKind::ConditionalNonDisturbance => {
             build_goal_conditional_non_disturbance(bundle, stratum)
         }
-        Op14TheoremKind::OpenFutureOrCapture => build_goal_open_future_or_capture(bundle, stratum),
+        Op14TheoremKind::OpenFutureOrCapture => {
+            build_goal_open_future_or_capture(situation, bundle, stratum)
+        }
     }
 }
 
@@ -3153,100 +4617,35 @@ fn resolve_goal_bytes(
 
 // ---------------------------------------------------------------------------
 // Theorem 1: `thm_unfolding_step`
-// Rule 1 calibration: proves the boolean `preCheck` gate (`PreHold` and
-// `StepWitness` transport via `CGGEq.rec` when `preconditions_hold = true`,
-// or `PreHold -> Empty` when `false`); internal verb effects stay in JSON/IR.
+// Proves the `preCheck` gate (`PreHold` & `StepWitness` transport), AND when
+// `support_flows` is non-empty, proves genuine `UNat` support-flow arithmetic
+// `∀ f : FlowIdx, UNatLe (drawFlow f + floorFlow f) (reserveFlow f + supplyFlow f)`
+// (or constructively refutes `FlowBudgetHolds -> Empty` when depleted).
 // ---------------------------------------------------------------------------
 
 enum StepOutcome {
     Verified(VerifiedTheorem),
     RejectedPrecondition(VerifiedTheorem),
+    RejectedSupportFlow(VerifiedTheorem),
 }
 
 fn build_unfolding_step_cert(bundle: &ParsedBundle) -> Result<(&'static str, Vec<u8>), Diagnostic> {
     let mut kb = KernelBuilder::new();
     let h = kb.add_core_helpers();
+    let loci_ids: Vec<String> = bundle.loci.iter().map(|l| l.id.clone()).collect();
+    let depleted_idx = bundle.support_flows.first_depleted_index();
+    let all_flows_ok = depleted_idx.is_none();
 
-    let locus_count = bundle.loci.len().max(1);
-    let mut locus_ctors: Vec<String> = Vec::with_capacity(locus_count);
-    for i in 0..locus_count {
-        locus_ctors.push(format!("L_{i}"));
-    }
-    let locus_refs: Vec<&str> = locus_ctors.iter().map(|s| s.as_str()).collect();
-    let (_ulocus_id, _, _) = kb.add_enum("ULocus", &locus_refs);
+    let v = add_step_shared_vocab(
+        &mut kb,
+        &h,
+        &loci_ids,
+        bundle.step.preconditions_hold,
+        &bundle.support_flows,
+    )?;
+    let thm_ty = step_theorem_ty(&h, &v, bundle.step.preconditions_hold, all_flows_ok);
 
-    let (state_tag_id, state_ctors, _) = kb.add_enum("StateTag", &["s_pre", "s_post"]);
-    let s_pre = state_ctors[0];
-    let s_post = state_ctors[1];
-
-    let pre_check_val = if bundle.step.preconditions_hold {
-        c(h.btrue_id)
-    } else {
-        c(h.bfalse_id)
-    };
-    let pre_check_id = kb.add_def("preCheck", c(h.ubool_id), pre_check_val);
-    let pre_hold_id = kb.add_def(
-        "PreHold",
-        prop(),
-        apps(
-            c_lvls(CONST_EQ, vec![Level::one()]),
-            &[c(h.ubool_id), c(h.btrue_id), c(pre_check_id)],
-        ),
-    );
-    let step_guard_id = kb.add_def(
-        "stepGuard",
-        arrow(c(h.ubool_id), prop()),
-        lam(
-            KRole::Domain,
-            c(h.ubool_id),
-            apps(
-                c_lvls(h.ubool_rec_id, vec![Level::one()]),
-                &[
-                    lam(KRole::Domain, c(h.ubool_id), prop()),
-                    c(h.unit_prop_id),
-                    c(h.empty_id),
-                    Term::Var(0),
-                ],
-            ),
-        ),
-    );
-
-    let step_witness_id = kb.alloc_id();
-    let step_witness_mk_id = kb.alloc_id();
-    let step_witness_rec_id = kb.alloc_id();
-    kb.decls.push(DeclInput::Inductive(InductiveInput {
-        id: step_witness_id,
-        name: String::from("StepWitness"),
-        level_params: 0,
-        eff_params: 0,
-        declared_eff: s1(),
-        num_params: 0,
-        mutual_count: 1,
-        ty: arrow(c(h.ubool_id), arrow(c(state_tag_id), arrow(c(state_tag_id), prop()))),
-        ctors: vec![CtorInput {
-            id: step_witness_mk_id,
-            name: String::from("StepWitness.mk"),
-            ty: apps(c(step_witness_id), &[c(h.btrue_id), c(s_pre), c(s_post)]),
-        }],
-        rec_id: step_witness_rec_id,
-        rec_name: String::from("StepWitness.rec"),
-        level_constraints: Vec::new(),
-    }));
-
-    if bundle.step.preconditions_hold {
-        let rhs_ty = pi(
-            KRole::Domain,
-            c(h.ubool_id),
-            pi(
-                KRole::Premise,
-                apps(
-                    c_lvls(CONST_EQ, vec![Level::one()]),
-                    &[c(h.ubool_id), c(h.btrue_id), Term::Var(0)],
-                ),
-                apps(c(step_witness_id), &[Term::Var(1), c(s_pre), c(s_post)]),
-            ),
-        );
-        let thm_ty = apps(c(h.and_id), &[c(pre_hold_id), rhs_ty.clone()]);
+    let build_transport_proof = || -> Term {
         let transport_motive = lam(
             KRole::Value,
             c(h.ubool_id),
@@ -3256,10 +4655,10 @@ fn build_unfolding_step_cert(bundle: &ParsedBundle) -> Result<(&'static str, Vec
                     c_lvls(CONST_EQ, vec![Level::one()]),
                     &[c(h.ubool_id), c(h.btrue_id), Term::Var(0)],
                 ),
-                apps(c(step_witness_id), &[Term::Var(1), c(s_pre), c(s_post)]),
+                apps(c(v.step_witness_id), &[Term::Var(1), c(v.s_pre), c(v.s_post)]),
             ),
         );
-        let rhs_proof = lam(
+        lam(
             KRole::Domain,
             c(h.ubool_id),
             lam(
@@ -3274,17 +4673,275 @@ fn build_unfolding_step_cert(bundle: &ParsedBundle) -> Result<(&'static str, Vec
                         c(h.ubool_id),
                         c(h.btrue_id),
                         transport_motive,
-                        c(step_witness_mk_id),
+                        c(v.step_witness_mk_id),
                         Term::Var(1),
                         Term::Var(0),
                     ],
                 ),
             ),
+        )
+    };
+
+    let build_precondition_refute = || -> Term {
+        let refute_motive = lam(
+            KRole::Value,
+            c(h.ubool_id),
+            lam(
+                KRole::Proof,
+                apps(
+                    c_lvls(CONST_EQ, vec![Level::one()]),
+                    &[c(h.ubool_id), c(h.btrue_id), Term::Var(0)],
+                ),
+                app(c(v.step_guard_id), Term::Var(1)),
+            ),
         );
+        lam(
+            KRole::Premise,
+            c(v.pre_hold_id),
+            apps(
+                c_lvls(CONST_EQ_REC, vec![Level::one(), Level::Zero]),
+                &[
+                    c(h.ubool_id),
+                    c(h.btrue_id),
+                    refute_motive,
+                    c(h.unit_prop_intro_id),
+                    c(v.pre_check_id),
+                    Term::Var(0),
+                ],
+            ),
+        )
+    };
+
+    if let Some(fv) = &v.flows {
+        if let Some(bad_idx) = depleted_idx {
+            // Proof-only helpers (placed AFTER shared goal vocabulary).
+            let (drop_id, is_nonzero_id) = kb.add_unat_refutation_helpers(&h, &fv.unat);
+            let bad_flow = &bundle.support_flows.flows[bad_idx];
+            let r_sum = bad_flow.reserve_before + bad_flow.supply;
+            let r_lit = fv.unat.lit(r_sum);
+            let f_bad = c(fv.flow_ctors[bad_idx]);
+
+            let lhs_bad = apps(
+                c(fv.unat.add_id),
+                &[
+                    app(c(fv.draw_flow_id), f_bad.clone()),
+                    app(c(fv.floor_flow_id), f_bad.clone()),
+                ],
+            );
+            let rhs_bad = apps(
+                c(fv.unat.add_id),
+                &[
+                    app(c(fv.reserve_flow_id), f_bad.clone()),
+                    app(c(fv.supply_flow_id), f_bad.clone()),
+                ],
+            );
+            let pred_bad = lam(
+                KRole::Domain,
+                c(fv.unat.unat_id),
+                apps(
+                    c_lvls(CONST_EQ, vec![Level::one()]),
+                    &[
+                        c(fv.unat.unat_id),
+                        apps(c(fv.unat.add_id), &[lhs_bad.clone(), Term::Var(0)]),
+                        rhs_bad.clone(),
+                    ],
+                ),
+            );
+            let ex_ty = apps(c(h.exists_id), &[c(fv.unat.unat_id), pred_bad.clone()]);
+            let eq_motive = lam(
+                KRole::Value,
+                c(fv.unat.unat_id),
+                lam(
+                    KRole::Proof,
+                    apps(
+                        c_lvls(CONST_EQ, vec![Level::one()]),
+                        &[
+                            c(fv.unat.unat_id),
+                            apps(c(fv.unat.add_id), &[lhs_bad.clone(), Term::Var(2)]),
+                            Term::Var(0),
+                        ],
+                    ),
+                    app(c(is_nonzero_id), apps(c(drop_id), &[r_lit, Term::Var(1)])),
+                ),
+            );
+            let minor = lam(
+                KRole::Domain,
+                c(fv.unat.unat_id),
+                lam(
+                    KRole::Premise,
+                    apps(
+                        c_lvls(CONST_EQ, vec![Level::one()]),
+                        &[
+                            c(fv.unat.unat_id),
+                            apps(c(fv.unat.add_id), &[lhs_bad.clone(), Term::Var(0)]),
+                            rhs_bad.clone(),
+                        ],
+                    ),
+                    apps(
+                        c_lvls(CONST_EQ_REC, vec![Level::one(), Level::Zero]),
+                        &[
+                            c(fv.unat.unat_id),
+                            apps(c(fv.unat.add_id), &[lhs_bad, Term::Var(1)]),
+                            eq_motive,
+                            c(h.unit_prop_intro_id),
+                            rhs_bad,
+                            Term::Var(0),
+                        ],
+                    ),
+                ),
+            );
+            let thm_proof = lam(
+                KRole::Premise,
+                c(fv.flow_budget_holds_id),
+                apps(
+                    c(h.exists_rec_id),
+                    &[
+                        c(fv.unat.unat_id),
+                        pred_bad,
+                        lam(KRole::Domain, ex_ty, c(h.empty_id)),
+                        minor,
+                        app(Term::Var(0), f_bad),
+                    ],
+                ),
+            );
+            let (_, cert_bytes) = kb.encode_proof_cert(
+                "thm_unfolding_step",
+                bundle.stratum,
+                thm_ty,
+                thm_proof,
+            )?;
+            return Ok(("support_flow_depleted", cert_bytes));
+        } else if bundle.step.preconditions_hold {
+            let flow_motive = lam(
+                KRole::Domain,
+                c(fv.flow_id),
+                apps(
+                    c(fv.unat.le_id),
+                    &[
+                        apps(
+                            c(fv.unat.add_id),
+                            &[
+                                app(c(fv.draw_flow_id), Term::Var(0)),
+                                app(c(fv.floor_flow_id), Term::Var(0)),
+                            ],
+                        ),
+                        apps(
+                            c(fv.unat.add_id),
+                            &[
+                                app(c(fv.reserve_flow_id), Term::Var(0)),
+                                app(c(fv.supply_flow_id), Term::Var(0)),
+                            ],
+                        ),
+                    ],
+                ),
+            );
+            let mut rec_args = Vec::with_capacity(bundle.support_flows.flows.len() + 2);
+            rec_args.push(flow_motive);
+            for (i, f) in bundle.support_flows.flows.iter().enumerate() {
+                let fi = c(fv.flow_ctors[i]);
+                let lhs_i = apps(
+                    c(fv.unat.add_id),
+                    &[
+                        app(c(fv.draw_flow_id), fi.clone()),
+                        app(c(fv.floor_flow_id), fi.clone()),
+                    ],
+                );
+                let rhs_i = apps(
+                    c(fv.unat.add_id),
+                    &[
+                        app(c(fv.reserve_flow_id), fi.clone()),
+                        app(c(fv.supply_flow_id), fi),
+                    ],
+                );
+                let pred_i = lam(
+                    KRole::Domain,
+                    c(fv.unat.unat_id),
+                    apps(
+                        c_lvls(CONST_EQ, vec![Level::one()]),
+                        &[
+                            c(fv.unat.unat_id),
+                            apps(c(fv.unat.add_id), &[lhs_i, Term::Var(0)]),
+                            rhs_i,
+                        ],
+                    ),
+                );
+                let avail = f.reserve_before + f.supply;
+                let need = f.draw + f.floor;
+                let slack = avail - need;
+                let witness = apps(
+                    c(h.exists_intro_id),
+                    &[
+                        c(fv.unat.unat_id),
+                        pred_i,
+                        fv.unat.lit(slack),
+                        apps(
+                            c_lvls(CONST_EQ_REFL, vec![Level::one()]),
+                            &[c(fv.unat.unat_id), fv.unat.lit(avail)],
+                        ),
+                    ],
+                );
+                rec_args.push(witness);
+            }
+            rec_args.push(Term::Var(0));
+            let flow_proof = lam(
+                KRole::Domain,
+                c(fv.flow_id),
+                apps(c_lvls(fv.flow_rec_id, vec![Level::Zero]), &rec_args),
+            );
+
+            let transport_ty = step_transport_ty(&h, &v);
+            let transport_proof = build_transport_proof();
+            let rhs_ty = apps(
+                c(h.and_id),
+                &[c(fv.flow_budget_holds_id), transport_ty.clone()],
+            );
+            let rhs_proof = apps(
+                c(h.and_intro_id),
+                &[
+                    c(fv.flow_budget_holds_id),
+                    transport_ty,
+                    flow_proof,
+                    transport_proof,
+                ],
+            );
+            let thm_proof = apps(
+                c(h.and_intro_id),
+                &[
+                    c(v.pre_hold_id),
+                    rhs_ty,
+                    apps(
+                        c_lvls(CONST_EQ_REFL, vec![Level::one()]),
+                        &[c(h.ubool_id), c(h.btrue_id)],
+                    ),
+                    rhs_proof,
+                ],
+            );
+            let (_, cert_bytes) = kb.encode_proof_cert(
+                "thm_unfolding_step",
+                bundle.stratum,
+                thm_ty,
+                thm_proof,
+            )?;
+            return Ok(("admissible", cert_bytes));
+        } else {
+            let thm_proof = build_precondition_refute();
+            let (_, cert_bytes) = kb.encode_proof_cert(
+                "thm_unfolding_step",
+                bundle.stratum,
+                thm_ty,
+                thm_proof,
+            )?;
+            return Ok(("precondition_blocked", cert_bytes));
+        }
+    }
+
+    if bundle.step.preconditions_hold {
+        let rhs_ty = step_transport_ty(&h, &v);
+        let rhs_proof = build_transport_proof();
         let thm_proof = apps(
             c(h.and_intro_id),
             &[
-                c(pre_hold_id),
+                c(v.pre_hold_id),
                 rhs_ty,
                 apps(
                     c_lvls(CONST_EQ_REFL, vec![Level::one()]),
@@ -3297,34 +4954,7 @@ fn build_unfolding_step_cert(bundle: &ParsedBundle) -> Result<(&'static str, Vec
             kb.encode_proof_cert("thm_unfolding_step", bundle.stratum, thm_ty, thm_proof)?;
         Ok(("admissible", cert_bytes))
     } else {
-        let thm_ty = arrow(c(pre_hold_id), c(h.empty_id));
-        let refute_motive = lam(
-            KRole::Value,
-            c(h.ubool_id),
-            lam(
-                KRole::Proof,
-                apps(
-                    c_lvls(CONST_EQ, vec![Level::one()]),
-                    &[c(h.ubool_id), c(h.btrue_id), Term::Var(0)],
-                ),
-                app(c(step_guard_id), Term::Var(1)),
-            ),
-        );
-        let thm_proof = lam(
-            KRole::Premise,
-            c(pre_hold_id),
-            apps(
-                c_lvls(CONST_EQ_REC, vec![Level::one(), Level::Zero]),
-                &[
-                    c(h.ubool_id),
-                    c(h.btrue_id),
-                    refute_motive,
-                    c(h.unit_prop_intro_id),
-                    c(pre_check_id),
-                    Term::Var(0),
-                ],
-            ),
-        );
+        let thm_proof = build_precondition_refute();
         let (_, cert_bytes) =
             kb.encode_proof_cert("thm_unfolding_step", bundle.stratum, thm_ty, thm_proof)?;
         Ok(("precondition_blocked", cert_bytes))
@@ -3344,7 +4974,11 @@ fn prove_unfolding_step(bundle: &ParsedBundle, raw_val: &Value) -> Result<StepOu
         bundle.emit_goal_dcert,
         bundle.export_lean,
     )?;
-    if !bundle.step.preconditions_hold && bundle.step.expected_step_admissible {
+    if bundle.support_flows.first_depleted_index().is_some()
+        && bundle.step.expected_step_admissible
+    {
+        Ok(StepOutcome::RejectedSupportFlow(vt))
+    } else if !bundle.step.preconditions_hold && bundle.step.expected_step_admissible {
         Ok(StepOutcome::RejectedPrecondition(vt))
     } else {
         Ok(StepOutcome::Verified(vt))
@@ -3378,7 +5012,10 @@ fn verify_cert_against_goal_bytes(
 
     let indep_sha256 = hex_bytes(&Sha256::digest(&goal_plan.independent_bytes));
 
-    let goal_sha256 = if let Some(ref caller_bytes) = goal_plan.caller_bytes {
+    let mut caller_goal_sha256: Option<String> = None;
+    let mut caller_goal_verified: Option<bool> = None;
+
+    if let Some(ref caller_bytes) = goal_plan.caller_bytes {
         let mut caller_budget = KernelBudget::default();
         verify_dcert_against_goal_bundle(&cert_bytes, caller_bytes, &mut caller_budget).map_err(
             |e| {
@@ -3388,17 +5025,32 @@ fn verify_cert_against_goal_bytes(
                 ))
             },
         )?;
-        hex_bytes(&Sha256::digest(caller_bytes))
-    } else {
-        indep_sha256.clone()
-    };
+        caller_goal_sha256 = Some(hex_bytes(&Sha256::digest(caller_bytes)));
+        caller_goal_verified = Some(true);
+    }
 
     if let Some(ref expected_sha) = goal_plan.caller_sha256 {
-        if expected_sha != &indep_sha256 || expected_sha != &goal_sha256 {
+        let matches_indep = expected_sha == &indep_sha256;
+        let matches_caller = caller_goal_sha256
+            .as_ref()
+            .is_some_and(|csha| expected_sha == csha);
+        if goal_plan.caller_bytes.is_none() {
+            if !matches_indep {
+                return Err(VerifyErr::KernelRejected(Diagnostic::err(
+                    "E-CERT-ROOT-MISMATCH",
+                    format!(
+                        "caller goal_sha256 `{expected_sha}` mismatches independent goal `{indep_sha256}` for `{name}`"
+                    ),
+                )));
+            }
+            caller_goal_sha256 = Some(expected_sha.clone());
+            caller_goal_verified = Some(true);
+        } else if !matches_indep && !matches_caller {
+            let csha = caller_goal_sha256.as_deref().unwrap_or("");
             return Err(VerifyErr::KernelRejected(Diagnostic::err(
                 "E-CERT-ROOT-MISMATCH",
                 format!(
-                    "caller goal_sha256 `{expected_sha}` mismatches independent goal `{indep_sha256}` for `{name}`"
+                    "caller goal_sha256 `{expected_sha}` mismatches caller goal `{csha}` and independent goal `{indep_sha256}` for `{name}`"
                 ),
             )));
         }
@@ -3423,7 +5075,10 @@ fn verify_cert_against_goal_bytes(
         root_id: verified.root_id,
         dcert_len: cert_bytes.len(),
         sha256: hex_bytes(&verified.sha256),
-        goal_sha256,
+        independent_goal_sha256: indep_sha256.clone(),
+        goal_sha256: indep_sha256,
+        caller_goal_sha256,
+        caller_goal_verified,
         goal_origin: goal_plan.goal_origin,
         goal_dcert: if emit_goal_dcert {
             Some(goal_plan.independent_bytes.clone())
@@ -4359,14 +6014,697 @@ enum DisturbanceOutcome {
     RejectedBackaction(VerifiedTheorem),
 }
 
+fn build_fiber_table_cert(
+    bundle: &ParsedBundle,
+    locus_count: usize,
+    tgt_idx: usize,
+    ft: &FiberTableSpec,
+    outcome: FiberTableOutcome,
+) -> Result<(&'static str, Vec<u8>), Diagnostic> {
+    let mut kb = KernelBuilder::new();
+    let h = kb.add_core_helpers();
+    let v = add_fiber_table_vocab(&mut kb, &h, locus_count, tgt_idx, ft);
+    let thm_ty = fiber_table_theorem_ty(&h, &v, outcome);
+
+    let k = ft.states.len();
+    let m = ft.obs_vals.len();
+
+    match outcome {
+        FiberTableOutcome::Clean => {
+            // Proof-only left-inverse `invFiber : ObsVal -> State` + `leftInv : ∀ s, invFiber (fiberMap s) = s`
+            // gives an O(k) constructive proof of `FiberNonCollision`!
+            let mut inv_table = vec![0usize; m];
+            for (s_i, &o_i) in ft.fiber_map.iter().enumerate() {
+                inv_table[o_i] = s_i;
+            }
+            let mut inv_args = vec![lam(KRole::Domain, c(v.obs_id), c(v.state_id))];
+            for &s_i in &inv_table {
+                inv_args.push(c(v.state_ctors[s_i]));
+            }
+            inv_args.push(Term::Var(0));
+            let inv_fiber_id = kb.add_def(
+                "invFiber",
+                arrow(c(v.obs_id), c(v.state_id)),
+                lam(
+                    KRole::Domain,
+                    c(v.obs_id),
+                    apps(c_lvls(v.obs_rec_id, vec![Level::one()]), &inv_args),
+                ),
+            );
+
+            let left_inv_motive = lam(
+                KRole::Domain,
+                c(v.state_id),
+                apps(
+                    c_lvls(CONST_EQ, vec![Level::one()]),
+                    &[
+                        c(v.state_id),
+                        app(c(inv_fiber_id), app(c(v.fiber_map_id), Term::Var(0))),
+                        Term::Var(0),
+                    ],
+                ),
+            );
+            let mut left_inv_args = vec![left_inv_motive];
+            for &sc in &v.state_ctors {
+                left_inv_args.push(apps(
+                    c_lvls(CONST_EQ_REFL, vec![Level::one()]),
+                    &[c(v.state_id), c(sc)],
+                ));
+            }
+            left_inv_args.push(Term::Var(0));
+            let left_inv_id = kb.add_def(
+                "leftInv",
+                pi(
+                    KRole::Domain,
+                    c(v.state_id),
+                    apps(
+                        c_lvls(CONST_EQ, vec![Level::one()]),
+                        &[
+                            c(v.state_id),
+                            app(c(inv_fiber_id), app(c(v.fiber_map_id), Term::Var(0))),
+                            Term::Var(0),
+                        ],
+                    ),
+                ),
+                lam(
+                    KRole::Domain,
+                    c(v.state_id),
+                    apps(c_lvls(v.state_rec_id, vec![Level::Zero]), &left_inv_args),
+                ),
+            );
+
+            // Inside `lam s1, lam s2, lam h`: h=Var(0), s2=Var(1), s1=Var(2)
+            let p1_motive = lam(
+                KRole::Value,
+                c(v.obs_id),
+                lam(
+                    KRole::Proof,
+                    apps(
+                        c_lvls(CONST_EQ, vec![Level::one()]),
+                        &[
+                            c(v.obs_id),
+                            app(c(v.fiber_map_id), Term::Var(3)),
+                            Term::Var(0),
+                        ],
+                    ),
+                    apps(
+                        c_lvls(CONST_EQ, vec![Level::one()]),
+                        &[
+                            c(v.state_id),
+                            app(c(inv_fiber_id), app(c(v.fiber_map_id), Term::Var(4))),
+                            app(c(inv_fiber_id), Term::Var(1)),
+                        ],
+                    ),
+                ),
+            );
+            let p1 = apps(
+                c_lvls(CONST_EQ_REC, vec![Level::one(), Level::Zero]),
+                &[
+                    c(v.obs_id),
+                    app(c(v.fiber_map_id), Term::Var(2)),
+                    p1_motive,
+                    apps(
+                        c_lvls(CONST_EQ_REFL, vec![Level::one()]),
+                        &[
+                            c(v.state_id),
+                            app(c(inv_fiber_id), app(c(v.fiber_map_id), Term::Var(2))),
+                        ],
+                    ),
+                    app(c(v.fiber_map_id), Term::Var(1)),
+                    Term::Var(0),
+                ],
+            );
+            let p2_motive = lam(
+                KRole::Value,
+                c(v.state_id),
+                lam(
+                    KRole::Proof,
+                    apps(
+                        c_lvls(CONST_EQ, vec![Level::one()]),
+                        &[
+                            c(v.state_id),
+                            app(c(inv_fiber_id), app(c(v.fiber_map_id), Term::Var(3))),
+                            Term::Var(0),
+                        ],
+                    ),
+                    apps(
+                        c_lvls(CONST_EQ, vec![Level::one()]),
+                        &[
+                            c(v.state_id),
+                            Term::Var(1),
+                            app(c(inv_fiber_id), app(c(v.fiber_map_id), Term::Var(3))),
+                        ],
+                    ),
+                ),
+            );
+            let p2 = apps(
+                c_lvls(CONST_EQ_REC, vec![Level::one(), Level::Zero]),
+                &[
+                    c(v.state_id),
+                    app(c(inv_fiber_id), app(c(v.fiber_map_id), Term::Var(2))),
+                    p2_motive,
+                    p1,
+                    Term::Var(2),
+                    app(c(left_inv_id), Term::Var(2)),
+                ],
+            );
+            let p3_motive = lam(
+                KRole::Value,
+                c(v.state_id),
+                lam(
+                    KRole::Proof,
+                    apps(
+                        c_lvls(CONST_EQ, vec![Level::one()]),
+                        &[
+                            c(v.state_id),
+                            app(c(inv_fiber_id), app(c(v.fiber_map_id), Term::Var(2))),
+                            Term::Var(0),
+                        ],
+                    ),
+                    apps(
+                        c_lvls(CONST_EQ, vec![Level::one()]),
+                        &[c(v.state_id), Term::Var(4), Term::Var(1)],
+                    ),
+                ),
+            );
+            let p3 = apps(
+                c_lvls(CONST_EQ_REC, vec![Level::one(), Level::Zero]),
+                &[
+                    c(v.state_id),
+                    app(c(inv_fiber_id), app(c(v.fiber_map_id), Term::Var(1))),
+                    p3_motive,
+                    p2,
+                    Term::Var(1),
+                    app(c(left_inv_id), Term::Var(1)),
+                ],
+            );
+            let non_collision_proof = lam(
+                KRole::Domain,
+                c(v.state_id),
+                lam(
+                    KRole::Domain,
+                    c(v.state_id),
+                    lam(
+                        KRole::Premise,
+                        apps(
+                            c_lvls(CONST_EQ, vec![Level::one()]),
+                            &[
+                                c(v.obs_id),
+                                app(c(v.fiber_map_id), Term::Var(1)),
+                                app(c(v.fiber_map_id), Term::Var(0)),
+                            ],
+                        ),
+                        p3,
+                    ),
+                ),
+            );
+
+            let ps_motive = lam(
+                KRole::Domain,
+                c(v.state_id),
+                apps(
+                    c_lvls(CONST_EQ, vec![Level::one()]),
+                    &[c(v.state_id), app(c(v.post_step_id), Term::Var(0)), Term::Var(0)],
+                ),
+            );
+            let mut ps_rec_args = vec![ps_motive];
+            for &sc in &v.state_ctors {
+                ps_rec_args.push(apps(
+                    c_lvls(CONST_EQ_REFL, vec![Level::one()]),
+                    &[c(v.state_id), c(sc)],
+                ));
+            }
+            ps_rec_args.push(Term::Var(0));
+            let step_non_disturb_proof = lam(
+                KRole::Domain,
+                c(v.state_id),
+                apps(c_lvls(v.state_rec_id, vec![Level::Zero]), &ps_rec_args),
+            );
+
+            let thm_proof = apps(
+                c(h.and_intro_id),
+                &[
+                    c(v.non_collision_id),
+                    c(v.step_non_disturb_id),
+                    non_collision_proof,
+                    step_non_disturb_proof,
+                ],
+            );
+            let (_, cert_bytes) = kb.encode_proof_cert(
+                "thm_conditional_non_disturbance",
+                bundle.stratum,
+                thm_ty,
+                thm_proof,
+            )?;
+            Ok(("zero_disturbance", cert_bytes))
+        }
+        FiberTableOutcome::DynamicFiberSplit { s1, s2 } => {
+            let s1_t = c(v.state_ctors[s1]);
+            let s2_t = c(v.state_ctors[s2]);
+            let o_shared = v.obs_ctors[ft.fiber_map[s1]];
+            let post_o1_idx = ft.fiber_map[ft.post_step[s1]];
+            let post_o2_idx = ft.fiber_map[ft.post_step[s2]];
+
+            let obs_eq_ty = apps(
+                c_lvls(CONST_EQ, vec![Level::one()]),
+                &[
+                    c(v.obs_id),
+                    app(c(v.fiber_map_id), s1_t.clone()),
+                    app(c(v.fiber_map_id), s2_t.clone()),
+                ],
+            );
+            let obs_eq_pf = apps(
+                c_lvls(CONST_EQ_REFL, vec![Level::one()]),
+                &[c(v.obs_id), c(o_shared)],
+            );
+
+            let s_eq = apps(
+                c_lvls(CONST_EQ, vec![Level::one()]),
+                &[c(v.state_id), s1_t.clone(), s2_t.clone()],
+            );
+            let state_neq_ty = arrow(s_eq.clone(), c(h.empty_id));
+            let state_neq_pf = lam(
+                KRole::Premise,
+                s_eq,
+                kb.refute_enum_eq(
+                    &h,
+                    v.state_id,
+                    k,
+                    s1,
+                    v.state_ctors[s1],
+                    v.state_ctors[s2],
+                    v.state_rec_id,
+                    Term::Var(0),
+                ),
+            );
+
+            let post_eq = apps(
+                c_lvls(CONST_EQ, vec![Level::one()]),
+                &[
+                    c(v.obs_id),
+                    app(c(v.fiber_map_id), app(c(v.post_step_id), s1_t.clone())),
+                    app(c(v.fiber_map_id), app(c(v.post_step_id), s2_t.clone())),
+                ],
+            );
+            let post_neq_ty = arrow(post_eq.clone(), c(h.empty_id));
+            let post_neq_pf = lam(
+                KRole::Premise,
+                post_eq,
+                kb.refute_enum_eq(
+                    &h,
+                    v.obs_id,
+                    m,
+                    post_o1_idx,
+                    v.obs_ctors[post_o1_idx],
+                    v.obs_ctors[post_o2_idx],
+                    v.obs_rec_id,
+                    Term::Var(0),
+                ),
+            );
+
+            let right_ty = apps(c(h.and_id), &[state_neq_ty.clone(), post_neq_ty.clone()]);
+            let right_pf = apps(
+                c(h.and_intro_id),
+                &[state_neq_ty, post_neq_ty, state_neq_pf, post_neq_pf],
+            );
+            let body_pf = apps(
+                c(h.and_intro_id),
+                &[obs_eq_ty, right_ty, obs_eq_pf, right_pf],
+            );
+
+            let inner_pred = lam(
+                KRole::Domain,
+                c(v.state_id),
+                apps(
+                    c(h.and_id),
+                    &[
+                        apps(
+                            c_lvls(CONST_EQ, vec![Level::one()]),
+                            &[
+                                c(v.obs_id),
+                                app(c(v.fiber_map_id), s1_t.clone()),
+                                app(c(v.fiber_map_id), Term::Var(0)),
+                            ],
+                        ),
+                        apps(
+                            c(h.and_id),
+                            &[
+                                arrow(
+                                    apps(
+                                        c_lvls(CONST_EQ, vec![Level::one()]),
+                                        &[c(v.state_id), s1_t.clone(), Term::Var(0)],
+                                    ),
+                                    c(h.empty_id),
+                                ),
+                                arrow(
+                                    apps(
+                                        c_lvls(CONST_EQ, vec![Level::one()]),
+                                        &[
+                                            c(v.obs_id),
+                                            app(c(v.fiber_map_id), app(c(v.post_step_id), s1_t.clone())),
+                                            app(c(v.fiber_map_id), app(c(v.post_step_id), Term::Var(0))),
+                                        ],
+                                    ),
+                                    c(h.empty_id),
+                                ),
+                            ],
+                        ),
+                    ],
+                ),
+            );
+            let inner_ex = apps(
+                c(h.exists_intro_id),
+                &[c(v.state_id), inner_pred, s2_t, body_pf],
+            );
+
+            let outer_pred = lam(
+                KRole::Domain,
+                c(v.state_id),
+                apps(
+                    c(h.exists_id),
+                    &[
+                        c(v.state_id),
+                        lam(
+                            KRole::Domain,
+                            c(v.state_id),
+                            apps(
+                                c(h.and_id),
+                                &[
+                                    apps(
+                                        c_lvls(CONST_EQ, vec![Level::one()]),
+                                        &[
+                                            c(v.obs_id),
+                                            app(c(v.fiber_map_id), Term::Var(1)),
+                                            app(c(v.fiber_map_id), Term::Var(0)),
+                                        ],
+                                    ),
+                                    apps(
+                                        c(h.and_id),
+                                        &[
+                                            arrow(
+                                                apps(
+                                                    c_lvls(CONST_EQ, vec![Level::one()]),
+                                                    &[c(v.state_id), Term::Var(1), Term::Var(0)],
+                                                ),
+                                                c(h.empty_id),
+                                            ),
+                                            arrow(
+                                                apps(
+                                                    c_lvls(CONST_EQ, vec![Level::one()]),
+                                                    &[
+                                                        c(v.obs_id),
+                                                        app(
+                                                            c(v.fiber_map_id),
+                                                            app(c(v.post_step_id), Term::Var(1)),
+                                                        ),
+                                                        app(
+                                                            c(v.fiber_map_id),
+                                                            app(c(v.post_step_id), Term::Var(0)),
+                                                        ),
+                                                    ],
+                                                ),
+                                                c(h.empty_id),
+                                            ),
+                                        ],
+                                    ),
+                                ],
+                            ),
+                        ),
+                    ],
+                ),
+            );
+            let thm_proof = apps(
+                c(h.exists_intro_id),
+                &[c(v.state_id), outer_pred, s1_t, inner_ex],
+            );
+            let branch = if bundle.claim_non_disturbance {
+                "backaction_refuted"
+            } else {
+                "fiber_split_witness"
+            };
+            let (_, cert_bytes) = kb.encode_proof_cert(
+                "thm_conditional_non_disturbance",
+                bundle.stratum,
+                thm_ty,
+                thm_proof,
+            )?;
+            Ok((branch, cert_bytes))
+        }
+        FiberTableOutcome::StaticCollision { s1, s2 } => {
+            let s1_t = c(v.state_ctors[s1]);
+            let s2_t = c(v.state_ctors[s2]);
+            let o_shared = v.obs_ctors[ft.fiber_map[s1]];
+
+            let obs_eq_ty = apps(
+                c_lvls(CONST_EQ, vec![Level::one()]),
+                &[
+                    c(v.obs_id),
+                    app(c(v.fiber_map_id), s1_t.clone()),
+                    app(c(v.fiber_map_id), s2_t.clone()),
+                ],
+            );
+            let obs_eq_pf = apps(
+                c_lvls(CONST_EQ_REFL, vec![Level::one()]),
+                &[c(v.obs_id), c(o_shared)],
+            );
+
+            let s_eq = apps(
+                c_lvls(CONST_EQ, vec![Level::one()]),
+                &[c(v.state_id), s1_t.clone(), s2_t.clone()],
+            );
+            let state_neq_ty = arrow(s_eq.clone(), c(h.empty_id));
+            let state_neq_pf = lam(
+                KRole::Premise,
+                s_eq,
+                kb.refute_enum_eq(
+                    &h,
+                    v.state_id,
+                    k,
+                    s1,
+                    v.state_ctors[s1],
+                    v.state_ctors[s2],
+                    v.state_rec_id,
+                    Term::Var(0),
+                ),
+            );
+            let body_pf = apps(
+                c(h.and_intro_id),
+                &[obs_eq_ty, state_neq_ty, obs_eq_pf, state_neq_pf],
+            );
+            let inner_pred = lam(
+                KRole::Domain,
+                c(v.state_id),
+                apps(
+                    c(h.and_id),
+                    &[
+                        apps(
+                            c_lvls(CONST_EQ, vec![Level::one()]),
+                            &[
+                                c(v.obs_id),
+                                app(c(v.fiber_map_id), s1_t.clone()),
+                                app(c(v.fiber_map_id), Term::Var(0)),
+                            ],
+                        ),
+                        arrow(
+                            apps(
+                                c_lvls(CONST_EQ, vec![Level::one()]),
+                                &[c(v.state_id), s1_t.clone(), Term::Var(0)],
+                            ),
+                            c(h.empty_id),
+                        ),
+                    ],
+                ),
+            );
+            let inner_ex = apps(
+                c(h.exists_intro_id),
+                &[c(v.state_id), inner_pred, s2_t, body_pf],
+            );
+            let outer_pred = lam(
+                KRole::Domain,
+                c(v.state_id),
+                apps(
+                    c(h.exists_id),
+                    &[
+                        c(v.state_id),
+                        lam(
+                            KRole::Domain,
+                            c(v.state_id),
+                            apps(
+                                c(h.and_id),
+                                &[
+                                    apps(
+                                        c_lvls(CONST_EQ, vec![Level::one()]),
+                                        &[
+                                            c(v.obs_id),
+                                            app(c(v.fiber_map_id), Term::Var(1)),
+                                            app(c(v.fiber_map_id), Term::Var(0)),
+                                        ],
+                                    ),
+                                    arrow(
+                                        apps(
+                                            c_lvls(CONST_EQ, vec![Level::one()]),
+                                            &[c(v.state_id), Term::Var(1), Term::Var(0)],
+                                        ),
+                                        c(h.empty_id),
+                                    ),
+                                ],
+                            ),
+                        ),
+                    ],
+                ),
+            );
+            let thm_proof = apps(
+                c(h.exists_intro_id),
+                &[c(v.state_id), outer_pred, s1_t, inner_ex],
+            );
+            let branch = if bundle.claim_non_disturbance {
+                "backaction_refuted"
+            } else {
+                "fiber_split_witness"
+            };
+            let (_, cert_bytes) = kb.encode_proof_cert(
+                "thm_conditional_non_disturbance",
+                bundle.stratum,
+                thm_ty,
+                thm_proof,
+            )?;
+            Ok((branch, cert_bytes))
+        }
+        FiberTableOutcome::StepDisturbed { s1, s2 } => {
+            let s1_t = c(v.state_ctors[s1]);
+            let s2_t = c(v.state_ctors[s2]);
+
+            let step_eq_ty = apps(
+                c_lvls(CONST_EQ, vec![Level::one()]),
+                &[c(v.state_id), app(c(v.post_step_id), s1_t.clone()), s2_t.clone()],
+            );
+            let step_eq_pf = apps(
+                c_lvls(CONST_EQ_REFL, vec![Level::one()]),
+                &[c(v.state_id), s2_t.clone()],
+            );
+
+            let s_eq = apps(
+                c_lvls(CONST_EQ, vec![Level::one()]),
+                &[c(v.state_id), s1_t.clone(), s2_t.clone()],
+            );
+            let state_neq_ty = arrow(s_eq.clone(), c(h.empty_id));
+            let state_neq_pf = lam(
+                KRole::Premise,
+                s_eq,
+                kb.refute_enum_eq(
+                    &h,
+                    v.state_id,
+                    k,
+                    s1,
+                    v.state_ctors[s1],
+                    v.state_ctors[s2],
+                    v.state_rec_id,
+                    Term::Var(0),
+                ),
+            );
+            let body_pf = apps(
+                c(h.and_intro_id),
+                &[step_eq_ty, state_neq_ty, step_eq_pf, state_neq_pf],
+            );
+            let inner_pred = lam(
+                KRole::Domain,
+                c(v.state_id),
+                apps(
+                    c(h.and_id),
+                    &[
+                        apps(
+                            c_lvls(CONST_EQ, vec![Level::one()]),
+                            &[c(v.state_id), app(c(v.post_step_id), s1_t.clone()), Term::Var(0)],
+                        ),
+                        arrow(
+                            apps(
+                                c_lvls(CONST_EQ, vec![Level::one()]),
+                                &[c(v.state_id), s1_t.clone(), Term::Var(0)],
+                            ),
+                            c(h.empty_id),
+                        ),
+                    ],
+                ),
+            );
+            let inner_ex = apps(
+                c(h.exists_intro_id),
+                &[c(v.state_id), inner_pred, s2_t, body_pf],
+            );
+            let outer_pred = lam(
+                KRole::Domain,
+                c(v.state_id),
+                apps(
+                    c(h.exists_id),
+                    &[
+                        c(v.state_id),
+                        lam(
+                            KRole::Domain,
+                            c(v.state_id),
+                            apps(
+                                c(h.and_id),
+                                &[
+                                    apps(
+                                        c_lvls(CONST_EQ, vec![Level::one()]),
+                                        &[
+                                            c(v.state_id),
+                                            app(c(v.post_step_id), Term::Var(1)),
+                                            Term::Var(0),
+                                        ],
+                                    ),
+                                    arrow(
+                                        apps(
+                                            c_lvls(CONST_EQ, vec![Level::one()]),
+                                            &[c(v.state_id), Term::Var(1), Term::Var(0)],
+                                        ),
+                                        c(h.empty_id),
+                                    ),
+                                ],
+                            ),
+                        ),
+                    ],
+                ),
+            );
+            let thm_proof = apps(
+                c(h.exists_intro_id),
+                &[c(v.state_id), outer_pred, s1_t, inner_ex],
+            );
+            let branch = if bundle.claim_non_disturbance {
+                "backaction_refuted"
+            } else {
+                "performative_backaction"
+            };
+            let (_, cert_bytes) = kb.encode_proof_cert(
+                "thm_conditional_non_disturbance",
+                bundle.stratum,
+                thm_ty,
+                thm_proof,
+            )?;
+            Ok((branch, cert_bytes))
+        }
+    }
+}
+
 fn build_conditional_non_disturbance_cert(
     bundle: &ParsedBundle,
 ) -> Result<(&'static str, Vec<u8>), Diagnostic> {
+    let (locus_names, locus_idx) = build_locus_universe(bundle)?;
+    let n = locus_names.len();
+
+    let has_any_disturbance = bundle.couplings.iter().any(|c| c.has_disturbance);
+    if let Some((ft, outcome, tgt_idx)) = select_fiber_table(
+        &bundle.couplings,
+        |c| c.fiber_table.as_ref(),
+        |c| locus_idx.get(&c.observed).copied().unwrap_or(0),
+        |c| c.has_disturbance,
+    ) {
+        if outcome != FiberTableOutcome::Clean || !has_any_disturbance {
+            return build_fiber_table_cert(bundle, n, tgt_idx, ft, outcome);
+        }
+    }
+
     let disturbed_coupling = bundle.couplings.iter().find(|c| c.has_disturbance);
     let has_disturbance = disturbed_coupling.is_some();
 
-    let (locus_names, locus_idx) = build_locus_universe(bundle)?;
-    let n = locus_names.len();
     let tgt_idx = disturbed_coupling
         .and_then(|c| locus_idx.get(&c.observed).copied())
         .or_else(|| {
@@ -4599,7 +6937,12 @@ fn prove_conditional_non_disturbance(
     bundle: &ParsedBundle,
     raw_val: &Value,
 ) -> Result<DisturbanceOutcome, VerifyErr> {
-    let has_disturbance = bundle.couplings.iter().any(|c| c.has_disturbance);
+    let fiber_violated = bundle.couplings.iter().any(|c| {
+        c.fiber_table
+            .as_ref()
+            .is_some_and(|ft| ft.classify() != FiberTableOutcome::Clean)
+    });
+    let has_disturbance = fiber_violated || bundle.couplings.iter().any(|c| c.has_disturbance);
     let (branch, cert_bytes) = build_conditional_non_disturbance_cert(bundle)?;
     let goal_plan =
         resolve_goal_bytes(bundle, raw_val, Op14TheoremKind::ConditionalNonDisturbance)?;
@@ -4740,10 +7083,28 @@ fn build_open_future_or_capture_cert(bundle: &ParsedBundle) -> Result<Trajectory
             "explicit `captured_basin` violates InBasin(q0), closure under Trans, or disjointness from Viable",
         )));
     }
-    if !open_future_holds && !capture_holds {
-        return Ok(TrajectoryBuild::Rejected(String::from(
-            "trajectory satisfies neither AG EF open_future (a dead-end trap is reachable) nor q0 post-fixed capture",
-        )));
+    match bundle.target_branch {
+        Some(TargetBranch::OpenFuture) => {
+            if !open_future_holds || explicit_basin {
+                return Ok(TrajectoryBuild::Rejected(String::from(
+                    "target_branch is `open_future` but trajectory does not satisfy AG EF open_future",
+                )));
+            }
+        }
+        Some(TargetBranch::Capture) => {
+            if !capture_holds {
+                return Ok(TrajectoryBuild::Rejected(String::from(
+                    "target_branch is `capture` but trajectory does not satisfy post-fixed capture",
+                )));
+            }
+        }
+        None => {
+            if !open_future_holds && !capture_holds {
+                return Ok(TrajectoryBuild::Rejected(String::from(
+                    "trajectory satisfies neither AG EF open_future (a dead-end trap is reachable) nor q0 post-fixed capture",
+                )));
+            }
+        }
     }
 
     // Shared specification declarations (matching `build_goal_open_future_or_capture` ConstIds).
@@ -4935,10 +7296,20 @@ fn build_open_future_or_capture_cert(bundle: &ParsedBundle) -> Result<Trajectory
             apps(c(h.and_id), &[closed_prop.clone(), disjoint_prop.clone()]),
         ],
     );
-    let thm_ty = apps(
-        c(h.or_id),
-        &[open_future_prop.clone(), capture_prop.clone()],
-    );
+    let thm_ty = match bundle.target_branch {
+        None => apps(
+            c(h.or_id),
+            &[open_future_prop.clone(), capture_prop.clone()],
+        ),
+        Some(TargetBranch::OpenFuture) => {
+            let witness_id = kb.add_def("OpenFutureWitness", prop(), open_future_prop.clone());
+            c(witness_id)
+        }
+        Some(TargetBranch::Capture) => {
+            let witness_id = kb.add_def("CaptureWitness", prop(), capture_prop.clone());
+            c(witness_id)
+        }
+    };
 
     // Proof-only helper defs (`IsReachable`, `transPreservesReach`, `reachPreservesReach`)
     let add_reach_helpers = |kb: &mut KernelBuilder| -> u32 {
@@ -5221,10 +7592,13 @@ fn build_open_future_or_capture_cert(bundle: &ParsedBundle) -> Result<Trajectory
             c(qnode_id),
             apps(c_lvls(qnode_rec_id, vec![Level::Zero]), &q_rec_args),
         );
-        let thm_proof = apps(
-            c(h.or_inl_id),
-            &[open_future_prop, capture_prop, open_proof],
-        );
+        let thm_proof = match bundle.target_branch {
+            Some(TargetBranch::OpenFuture) => open_proof,
+            _ => apps(
+                c(h.or_inl_id),
+                &[open_future_prop, capture_prop, open_proof],
+            ),
+        };
         let (_, cert_bytes) = kb.encode_proof_cert(
             "thm_open_future_or_capture",
             bundle.stratum,
@@ -5345,10 +7719,13 @@ fn build_open_future_or_capture_cert(bundle: &ParsedBundle) -> Result<Trajectory
             c(h.and_intro_id),
             &[init_prop, right_conj, init_proof, right_proof],
         );
-        let thm_proof = apps(
-            c(h.or_inr_id),
-            &[open_future_prop, capture_prop, capture_proof],
-        );
+        let thm_proof = match bundle.target_branch {
+            Some(TargetBranch::Capture) => capture_proof,
+            _ => apps(
+                c(h.or_inr_id),
+                &[open_future_prop, capture_prop, capture_proof],
+            ),
+        };
         let (_, cert_bytes) = kb.encode_proof_cert(
             "thm_open_future_or_capture",
             bundle.stratum,
@@ -5587,10 +7964,13 @@ fn build_open_future_or_capture_cert(bundle: &ParsedBundle) -> Result<Trajectory
             c(h.and_intro_id),
             &[init_prop, right_conj, init_proof, right_proof],
         );
-        let thm_proof = apps(
-            c(h.or_inr_id),
-            &[open_future_prop, capture_prop, capture_proof],
-        );
+        let thm_proof = match bundle.target_branch {
+            Some(TargetBranch::Capture) => capture_proof,
+            _ => apps(
+                c(h.or_inr_id),
+                &[open_future_prop, capture_prop, capture_proof],
+            ),
+        };
         let (_, cert_bytes) = kb.encode_proof_cert(
             "thm_open_future_or_capture",
             bundle.stratum,
@@ -5732,6 +8112,9 @@ fn step_to_situation_value(
     } else if let Some(c_v) = raw_bundle_val.get("couplings") {
         items.push(("couplings", c_v.clone()));
     }
+    if let Some(sf_v) = raw_bundle_val.get("support_flows") {
+        items.push(("support_flows", sf_v.clone()));
+    }
     Value::object(&items)
 }
 
@@ -5840,6 +8223,30 @@ fn execute_multi_step(
                         out.insert(
                             "error_codes",
                             str_array(["E-CGG-PRECONDITION-BLOCKED"].into_iter()),
+                        );
+                        out.insert("failing_step_index", Value::u64_num(ms.step_index as u64));
+                        out.insert("steps_folded", Value::number(step_verdicts.len()));
+                        out.insert("total_steps", Value::number(total_steps));
+                        out.insert("reserve_depleted", Value::Bool(any_reserve_depleted));
+                        out.insert("step_verdicts", Value::Array(step_verdicts));
+                        out.insert("refutation_witness", vt.to_json());
+                        return Ok(out);
+                    }
+                    Ok(StepOutcome::RejectedSupportFlow(vt)) => {
+                        let msg = format!(
+                            "step {} support_flows budget depleted (reserve_before + supply < draw + floor) while expected_step_admissible=true",
+                            ms.step_index
+                        );
+                        sv.insert("ok", Value::Bool(false));
+                        sv.insert("status", Value::from(STATUS_KERNEL_REJECTED));
+                        sv.insert("error_code", Value::from("E-CGG-SUPPORT-FLOW-DEPLETED"));
+                        step_verdicts.push(sv);
+                        out.insert("ok", Value::Bool(false));
+                        out.insert("status", Value::from(STATUS_KERNEL_REJECTED));
+                        out.insert("error", diag_json("E-CGG-SUPPORT-FLOW-DEPLETED", &msg));
+                        out.insert(
+                            "error_codes",
+                            str_array(["E-CGG-SUPPORT-FLOW-DEPLETED"].into_iter()),
                         );
                         out.insert("failing_step_index", Value::u64_num(ms.step_index as u64));
                         out.insert("steps_folded", Value::number(step_verdicts.len()));
@@ -6084,6 +8491,28 @@ fn execute_multi_step(
                         out.insert("refutation_witness", vt.to_json());
                         return Ok(out);
                     }
+                    Ok(StepOutcome::RejectedSupportFlow(vt)) => {
+                        out.insert("ok", Value::Bool(false));
+                        out.insert("status", Value::from(STATUS_KERNEL_REJECTED));
+                        out.insert(
+                            "error",
+                            diag_json(
+                                "E-CGG-SUPPORT-FLOW-DEPLETED",
+                                "folded support_flows budget depleted (reserve_before + supply < draw + floor) while expected_step_admissible=true",
+                            ),
+                        );
+                        out.insert(
+                            "error_codes",
+                            str_array(["E-CGG-SUPPORT-FLOW-DEPLETED"].into_iter()),
+                        );
+                        out.insert("failing_step_index", Value::u64_num(last_step_index as u64));
+                        out.insert("steps_folded", Value::number(step_verdicts.len()));
+                        out.insert("total_steps", Value::number(total_steps));
+                        out.insert("reserve_depleted", Value::Bool(any_reserve_depleted));
+                        out.insert("step_verdicts", Value::Array(step_verdicts));
+                        out.insert("refutation_witness", vt.to_json());
+                        return Ok(out);
+                    }
                     Err(e) => Err(e),
                 }
             }
@@ -6220,10 +8649,17 @@ fn execute_multi_step(
         .last()
         .map(|t| t.sha256.clone())
         .unwrap_or_default();
-    let goal_sha256 = verified_theorems
+    let independent_goal_sha256 = verified_theorems
         .last()
-        .map(|t| t.goal_sha256.clone())
+        .map(|t| t.independent_goal_sha256.clone())
         .unwrap_or_default();
+    let goal_sha256 = independent_goal_sha256.clone();
+    let caller_goal_sha256 = verified_theorems
+        .last()
+        .and_then(|t| t.caller_goal_sha256.clone());
+    let any_caller_goal = verified_theorems
+        .iter()
+        .any(|t| t.caller_goal_verified.is_some());
     let goal_origin = verified_theorems
         .last()
         .map(|t| t.goal_origin)
@@ -6255,7 +8691,17 @@ fn execute_multi_step(
     out.insert("kernel_stratum", Value::from(kernel_stratum));
     out.insert("dcert_len", Value::number(total_dcert_len));
     out.insert("sha256", Value::from(sha256.as_str()));
+    out.insert(
+        "independent_goal_sha256",
+        Value::from(independent_goal_sha256.as_str()),
+    );
     out.insert("goal_sha256", Value::from(goal_sha256.as_str()));
+    if let Some(ref csha) = caller_goal_sha256 {
+        out.insert("caller_goal_sha256", Value::from(csha.as_str()));
+    }
+    if any_caller_goal {
+        out.insert("caller_goal_verified", Value::Bool(true));
+    }
     out.insert("goal_origin", Value::from(goal_origin));
     if bundle.emit_goal_dcert {
         if let Some(bytes) = verified_theorems.last().and_then(|t| t.goal_dcert.as_ref()) {
@@ -6461,6 +8907,18 @@ fn execute_inner(val: &Value) -> Result<Value, Diagnostic> {
                     out.insert("refutation_witness", vt.to_json());
                     return Ok(out);
                 }
+                Ok(StepOutcome::RejectedSupportFlow(vt)) => {
+                    let msg = "support_flows budget depleted (reserve_before + supply < draw + floor) while expected_step_admissible=true";
+                    out.insert("ok", Value::Bool(false));
+                    out.insert("status", Value::from(STATUS_KERNEL_REJECTED));
+                    out.insert("error", diag_json("E-CGG-SUPPORT-FLOW-DEPLETED", msg));
+                    out.insert(
+                        "error_codes",
+                        str_array(["E-CGG-SUPPORT-FLOW-DEPLETED"].into_iter()),
+                    );
+                    out.insert("refutation_witness", vt.to_json());
+                    return Ok(out);
+                }
                 Err(e) => Err(e),
             },
             "thm_uncoupled_invariance" => match prove_uncoupled_invariance(&bundle, val) {
@@ -6542,10 +9000,17 @@ fn execute_inner(val: &Value) -> Result<Value, Diagnostic> {
         .last()
         .map(|t| t.sha256.clone())
         .unwrap_or_default();
-    let goal_sha256 = verified_theorems
+    let independent_goal_sha256 = verified_theorems
         .last()
-        .map(|t| t.goal_sha256.clone())
+        .map(|t| t.independent_goal_sha256.clone())
         .unwrap_or_default();
+    let goal_sha256 = independent_goal_sha256.clone();
+    let caller_goal_sha256 = verified_theorems
+        .last()
+        .and_then(|t| t.caller_goal_sha256.clone());
+    let any_caller_goal = verified_theorems
+        .iter()
+        .any(|t| t.caller_goal_verified.is_some());
     let goal_origin = verified_theorems
         .last()
         .map(|t| t.goal_origin)
@@ -6577,7 +9042,17 @@ fn execute_inner(val: &Value) -> Result<Value, Diagnostic> {
     out.insert("kernel_stratum", Value::from(kernel_stratum));
     out.insert("dcert_len", Value::number(total_dcert_len));
     out.insert("sha256", Value::from(sha256.as_str()));
+    out.insert(
+        "independent_goal_sha256",
+        Value::from(independent_goal_sha256.as_str()),
+    );
     out.insert("goal_sha256", Value::from(goal_sha256.as_str()));
+    if let Some(ref csha) = caller_goal_sha256 {
+        out.insert("caller_goal_sha256", Value::from(csha.as_str()));
+    }
+    if any_caller_goal {
+        out.insert("caller_goal_verified", Value::Bool(true));
+    }
     out.insert("goal_origin", Value::from(goal_origin));
     if bundle.emit_goal_dcert {
         if let Some(bytes) = verified_theorems.last().and_then(|t| t.goal_dcert.as_ref()) {
