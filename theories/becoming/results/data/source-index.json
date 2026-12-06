@@ -7120,6 +7120,16 @@
         "theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md"
       ]
     },
+    "experiments/mind-genesis-framing-lab/README.md": {
+      "title": "Mind-Genesis Chain & Non-Coercive Framing Boundary Lab (`MG1`)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain.lean",
+        "experiments/mind-genesis-framing-lab/FREEZE-SPEC.json",
+        "experiments/mind-genesis-framing-lab/results/summary.json",
+        "experiments/mind-genesis-framing-lab/run_lab.py",
+        "experiments/mind-genesis-framing-lab/test_lab.py"
+      ]
+    },
     "experiments/multigen-corpus-renewal-lab/README.md": {
       "title": "`multigen-corpus-renewal-lab` (Row `WM3` Direction B)",
       "local_links": [
@@ -7907,6 +7917,7 @@
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md",
         "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.md",
+        "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
         "theories/becoming/topics/POLYTIME-OVERSIGHT.md",
@@ -8021,6 +8032,7 @@
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.zh.md",
         "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.zh.md",
+        "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.zh.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md",
         "theories/becoming/topics/POLYTIME-OVERSIGHT.zh.md",
@@ -13512,7 +13524,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/MetaPolarity.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NeuralToLanguage.lean",
-        "experiments/real-llm-colanguage-trial/README.md",
+        "experiments/real-llm-colanguage-trial/RESULTS.md",
         "experiments/real-llm-gpu-followup/results/ex7_nonlinear_sandbagging/ex7_nonlinear_report.json",
         "experiments/real-llm-gpu-followup/results/ex8_hybrid_airgap/ex8_hybrid_airgap_report.json",
         "experiments/real-llm-gpu-followup/results/ex9_cross_family_scaling/ex9_cross_family_report.json",
@@ -13546,7 +13558,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/MetaPolarity.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NeuralToLanguage.lean",
-        "experiments/real-llm-colanguage-trial/README.md",
+        "experiments/real-llm-colanguage-trial/RESULTS.md",
         "experiments/real-llm-gpu-followup/results/ex7_nonlinear_sandbagging/ex7_nonlinear_report.json",
         "experiments/real-llm-gpu-followup/results/ex8_hybrid_airgap/ex8_hybrid_airgap_report.json",
         "experiments/real-llm-gpu-followup/results/ex9_cross_family_scaling/ex9_cross_family_report.json",
@@ -13960,6 +13972,7 @@
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md",
         "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.md",
+        "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
         "theories/becoming/topics/POLYTIME-OVERSIGHT.md",
@@ -14025,6 +14038,7 @@
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.zh.md",
         "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.zh.md",
+        "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.zh.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md",
         "theories/becoming/topics/POLYTIME-OVERSIGHT.zh.md",
@@ -14390,6 +14404,44 @@
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.zh.md",
         "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.md"
+      ]
+    },
+    "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.md": {
+      "title": "Open Operators Full-Picture Integration: Four Insights, Perspective Shift, & Final Wisdom Candidates (`Pillar II × Daoli-Wen Full Map` · `LD1 → LD2 → LD3`)",
+      "local_links": [
+        "README.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean",
+        "sources/15-codex-theory-conversations/2026-12-07-ld3-open-operators-full-picture.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.md",
+        "theories/becoming/topics/CANONICAL-MAP.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
+        "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.md",
+        "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.md",
+        "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.zh.md"
+      ]
+    },
+    "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.zh.md": {
+      "title": "开放算子全景集成：四大启发定理、视角切换与终四候选（`支柱二 × 文之全图` · `LD1 → LD2 → LD3`）",
+      "local_links": [
+        "README.zh.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean",
+        "sources/15-codex-theory-conversations/2026-12-07-ld3-open-operators-full-picture.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.zh.md",
+        "theories/becoming/topics/CANONICAL-MAP.zh.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
+        "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.zh.md",
+        "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.zh.md",
+        "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.md"
       ]
     },
     "theories/becoming/topics/OVERLAP-GAP-GLUING.md": {

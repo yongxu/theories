@@ -775,6 +775,149 @@ Definitions and types:
 
 </details>
 
+<a id="module-7d865afa6ce0"></a>
+
+<details>
+<summary>OpenOperatorsFullPicture.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture.lean) · [Theory](../../topics/OPEN-OPERATORS-FULL-PICTURE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture.lean`
+
+Imports: `OpenOperatorsFullPicture.FourInsightsGeneral`, `OpenOperatorsFullPicture.PerspectiveShift`, `OpenOperatorsFullPicture.WisdomCandidates`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-9fd928ea21db"></a>
+
+<details>
+<summary>FourInsightsGeneral.lean — 30 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean) · [Theory](../../topics/OPEN-OPERATORS-FULL-PICTURE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean`
+
+Imports: `Init`, `Becoming.Kernel.Modal`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenOperatorsFullPicture.FourInsightsGeneral.ltBool_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L49) | 49 |
+| [OpenOperatorsFullPicture.FourInsightsGeneral.ltBool_to_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L54) | 54 |
+| [OpenOperatorsFullPicture.FourInsightsGeneral.ltBool_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L60) | 60 |
+| [OpenOperatorsFullPicture.FourInsightsGeneral.ltBool_false_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L64) | 64 |
+| [OpenOperatorsFullPicture.FourInsightsGeneral.nat_lt_of_add_lt_add_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L70) | 70 |
+| [OpenOperatorsFullPicture.FourInsightsGeneral.nat_sub_lt_of_pos_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L78) | 78 |
+| [OpenOperatorsFullPicture.FourInsightsGeneral.iterStep_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L92) | 92 |
+| [OpenOperatorsFullPicture.FourInsightsGeneral.precursor_implies_coarse_doubt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L112) | 112 |
+| [OpenOperatorsFullPicture.FourInsightsGeneral.flattening_doubt_blinds_precursor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L120) | 120 |
+| [OpenOperatorsFullPicture.FourInsightsGeneral.residual_channel_restores_precursor_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L133) | 133 |
+| [OpenOperatorsFullPicture.FourInsightsGeneral.future_accuracy_blind_to_scar_bifurcation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L157) | 157 |
+| [OpenOperatorsFullPicture.FourInsightsGeneral.scar_strictly_lowers_secondary_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L168) | 168 |
+| [OpenOperatorsFullPicture.FourInsightsGeneral.competing_clocks_exact_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L179) | 179 |
+| [OpenOperatorsFullPicture.FourInsightsGeneral.competing_clocks_safe_below_lead](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L185) | 185 |
+| [OpenOperatorsFullPicture.FourInsightsGeneral.competing_clocks_collapse_at_or_above_lead](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L190) | 190 |
+| [OpenOperatorsFullPicture.FourInsightsGeneral.closing_either_ru_or_wei_refutes_soundness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L201) | 201 |
+| [OpenOperatorsFullPicture.FourInsightsGeneral.double_open_ru_wei_preserves_soundness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L219) | 219 |
+| [OpenOperatorsFullPicture.FourInsightsGeneral.four_insights_finite_prefix_undecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L228) | 228 |
+| [OpenOperatorsFullPicture.FourInsightsGeneral.four_insights_not_entails_normative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L250) | 250 |
+
+Definitions and types:
+
+- `def` [OpenOperatorsFullPicture.FourInsightsGeneral.ltBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L44) (L44)
+- `def` [OpenOperatorsFullPicture.FourInsightsGeneral.iterStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L88) (L88)
+- `def` [OpenOperatorsFullPicture.FourInsightsGeneral.CoarsePrecursorSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L101) (L101)
+- `def` [OpenOperatorsFullPicture.FourInsightsGeneral.CoarseDoubt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L107) (L107)
+- `structure` [OpenOperatorsFullPicture.FourInsightsGeneral.HistoryTrajectory](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L143) (L143)
+- `def` [OpenOperatorsFullPicture.FourInsightsGeneral.SurfaceTrajAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L148) (L148)
+- `def` [OpenOperatorsFullPicture.FourInsightsGeneral.TrulyUnscarredTraj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L151) (L151)
+- `def` [OpenOperatorsFullPicture.FourInsightsGeneral.OpenHorizonNotYet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L213) (L213)
+- `structure` [OpenOperatorsFullPicture.FourInsightsGeneral.FourInsightsRecord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L235) (L235)
+- `def` [OpenOperatorsFullPicture.FourInsightsGeneral.FourInsightsDynamics](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L241) (L241)
+- `def` [OpenOperatorsFullPicture.FourInsightsGeneral.fourInsightsWithEval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean#L245) (L245)
+
+</details>
+
+<a id="module-33efedc37a32"></a>
+
+<details>
+<summary>PerspectiveShift.lean — 18 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean) · [Theory](../../topics/OPEN-OPERATORS-FULL-PICTURE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean`
+
+Imports: `Init`, `Becoming.Kernel.Modal`, `OpenOperatorsFullPicture.FourInsightsGeneral`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenOperatorsFullPicture.PerspectiveShift.self_only_readout_blind_to_thirdParty_scar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean#L51) | 51 |
+| [OpenOperatorsFullPicture.PerspectiveShift.dialogue_counterpart_exposes_self_blindspot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean#L66) | 66 |
+| [OpenOperatorsFullPicture.PerspectiveShift.revocableStep_ge_2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean#L90) | 90 |
+| [OpenOperatorsFullPicture.PerspectiveShift.revocable_invariant_ge_2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean#L100) | 100 |
+| [OpenOperatorsFullPicture.PerspectiveShift.revocable_delegation_preserves_principal_horizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean#L120) | 120 |
+| [OpenOperatorsFullPicture.PerspectiveShift.irrevocable_capture_drains_principal_and_scars_thirdParty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean#L162) | 162 |
+| [OpenOperatorsFullPicture.PerspectiveShift.asymmetric_scar_dumping_fails_role_swap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean#L178) | 178 |
+| [OpenOperatorsFullPicture.PerspectiveShift.perspective_finite_harmony_never_certifies_no_external_scar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean#L186) | 186 |
+| [OpenOperatorsFullPicture.PerspectiveShift.perspective_dynamics_not_entails_normative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean#L208) | 208 |
+
+Definitions and types:
+
+- `structure` [OpenOperatorsFullPicture.PerspectiveShift.PerspectiveState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean#L35) (L35)
+- `def` [OpenOperatorsFullPicture.PerspectiveShift.SelfViewAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean#L42) (L42)
+- `def` [OpenOperatorsFullPicture.PerspectiveShift.AllAgentsUnscarred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean#L45) (L45)
+- `def` [OpenOperatorsFullPicture.PerspectiveShift.revocableDelegationStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean#L75) (L75)
+- `def` [OpenOperatorsFullPicture.PerspectiveShift.irrevocableCaptureStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean#L144) (L144)
+- `def` [OpenOperatorsFullPicture.PerspectiveShift.swapPerspectiveScars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean#L169) (L169)
+- `structure` [OpenOperatorsFullPicture.PerspectiveShift.PerspectiveRecord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean#L193) (L193)
+- `def` [OpenOperatorsFullPicture.PerspectiveShift.PerspectiveDynamics](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean#L199) (L199)
+- `def` [OpenOperatorsFullPicture.PerspectiveShift.perspectiveWithEval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean#L203) (L203)
+
+</details>
+
+<a id="module-4320062838b3"></a>
+
+<details>
+<summary>WisdomCandidates.lean — 23 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean) · [Theory](../../topics/OPEN-OPERATORS-FULL-PICTURE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean`
+
+Imports: `Init`, `Becoming.Kernel.Modal`, `OpenOperatorsFullPicture.FourInsightsGeneral`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenOperatorsFullPicture.WisdomCandidates.li_yield_step_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L44) | 44 |
+| [OpenOperatorsFullPicture.WisdomCandidates.li_mutual_yield_preserves_corridor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L51) | 51 |
+| [OpenOperatorsFullPicture.WisdomCandidates.li_unilateral_overreach_collapses_corridor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L67) | 67 |
+| [OpenOperatorsFullPicture.WisdomCandidates.gang_zero_yield_snaps_above_rigid_cap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L91) | 91 |
+| [OpenOperatorsFullPicture.WisdomCandidates.renStep_normal_gt_0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L128) | 128 |
+| [OpenOperatorsFullPicture.WisdomCandidates.ren_elastic_window_absorbs_transient_overload](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L136) | 136 |
+| [OpenOperatorsFullPicture.WisdomCandidates.ren_overload_beyond_slack_collapses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L168) | 168 |
+| [OpenOperatorsFullPicture.WisdomCandidates.yong_moderate_step_stays_in_band_forever](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L192) | 192 |
+| [OpenOperatorsFullPicture.WisdomCandidates.extreme_step_overshoots_band_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L210) | 210 |
+| [OpenOperatorsFullPicture.WisdomCandidates.wisdom_candidates_finite_calm_never_certifies_eternal_margin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L217) | 217 |
+| [OpenOperatorsFullPicture.WisdomCandidates.wisdom_candidates_dynamics_not_entails_normative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L239) | 239 |
+
+Definitions and types:
+
+- `structure` [OpenOperatorsFullPicture.WisdomCandidates.LiCorridorState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L37) (L37)
+- `def` [OpenOperatorsFullPicture.WisdomCandidates.liStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L41) (L41)
+- `structure` [OpenOperatorsFullPicture.WisdomCandidates.StressState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L75) (L75)
+- `def` [OpenOperatorsFullPicture.WisdomCandidates.gangStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L82) (L82)
+- `def` [OpenOperatorsFullPicture.WisdomCandidates.renStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L118) (L118)
+- `structure` [OpenOperatorsFullPicture.WisdomCandidates.YongState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L176) (L176)
+- `def` [OpenOperatorsFullPicture.WisdomCandidates.yongModerateStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L179) (L179)
+- `def` [OpenOperatorsFullPicture.WisdomCandidates.extremeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L184) (L184)
+- `def` [OpenOperatorsFullPicture.WisdomCandidates.InModerateBand](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L187) (L187)
+- `structure` [OpenOperatorsFullPicture.WisdomCandidates.WisdomCandidateRecord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L224) (L224)
+- `def` [OpenOperatorsFullPicture.WisdomCandidates.WisdomCandidateDynamics](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L230) (L230)
+- `def` [OpenOperatorsFullPicture.WisdomCandidates.wisdomCandidatesWithEval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean#L234) (L234)
+
+</details>
+
 <a id="module-0cf9bf6190ee"></a>
 
 <details>
@@ -4700,85 +4843,6 @@ Definitions and types:
 - `def` [QuantumDeepFoundations.epistemicZModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L647) (L647)
 - `def` [QuantumDeepFoundations.epistemicXModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L666) (L666)
 - `def` [QuantumDeepFoundations.deterministicMeasurePBRModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L1053) (L1053)
-
-</details>
-
-<a id="module-8a76a8ec6890"></a>
-
-<details>
-<summary>SpatialCollapseAndMicrocausality.lean — 60 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean) · [Theory](../../topics/QUANTUM-DEEP-FOUNDATIONS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean`
-
-Imports: `InfiniteDimOperational.InfiniteDimNoBroadcasting`, `InfiniteDimOperational.ExergyWillemsBridge`, `OperationalSpace.InfiniteDim`, `QuantumOperatorLayer.QuantumOperatorBase`, `QuantumOperatorLayer.PartialTrace`, `QuantumOperatorLayer.IncompatibleObservables`, `QuantumOperatorLayer.BellBlindness`, `QuantumOnticFoundations.ObjectiveCollapseBounds`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumDeepFoundations.spatialCollapseRate_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L105) | 105 |
-| [QuantumDeepFoundations.spatialCollapseRate_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L115) | 115 |
-| [QuantumDeepFoundations.spatialCollapseRate_zero_dx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L127) | 127 |
-| [QuantumDeepFoundations.spatialCollapseRate_lt_lam](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L131) | 131 |
-| [QuantumDeepFoundations.spatialHeatingPower_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L141) | 141 |
-| [QuantumDeepFoundations.spatialHeatingPower_mono_lam](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L150) | 150 |
-| [QuantumDeepFoundations.spatialHeatingPower_antimono_rC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L160) | 160 |
-| [QuantumDeepFoundations.spatialCollapseRate_mono_lam](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L174) | 174 |
-| [QuantumDeepFoundations.spatialCollapseRate_mono_dx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L184) | 184 |
-| [QuantumDeepFoundations.spatialCollapseRate_antimono_rC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L199) | 199 |
-| [QuantumDeepFoundations.spatialCollapse_heatingDrift_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L222) | 222 |
-| [QuantumDeepFoundations.cslKineticEnergy_eq_momentumVar_div](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L227) | 227 |
-| [QuantumDeepFoundations.spatialCollapse_visibility_and_heating](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L235) | 235 |
-| [QuantumDeepFoundations.spatialCollapse_heating_coupling_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L245) | 245 |
-| [QuantumDeepFoundations.spatialCSL_ratio_eliminates_lam](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L256) | 256 |
-| [QuantumDeepFoundations.spatialCSL_observable_ratio_eliminates_lam](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L268) | 268 |
-| [QuantumDeepFoundations.spatialCSL_lam_upper_bound_from_visibility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L281) | 281 |
-| [QuantumDeepFoundations.spatialCSL_lam_upper_bound_from_heating](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L298) | 298 |
-| [QuantumDeepFoundations.spatialCSL_joint_falsification_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L310) | 310 |
-| [QuantumDeepFoundations.spatialModeFlip0_star](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L350) | 350 |
-| [QuantumDeepFoundations.spatialModeFlip0_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L358) | 358 |
-| [QuantumDeepFoundations.spatialModeFlip0_apply_basis_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L368) | 368 |
-| [QuantumDeepFoundations.spatialModeFlip0_apply_basis_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L379) | 379 |
-| [QuantumDeepFoundations.l2MinusVec_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L390) | 390 |
-| [QuantumDeepFoundations.l2Plus_l2Minus_inner_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L405) | 405 |
-| [QuantumDeepFoundations.spatialModeFlip0_apply_l2PlusVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L411) | 411 |
-| [QuantumDeepFoundations.spatialDephaseHeis_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L475) | 475 |
-| [QuantumDeepFoundations.vectorFunctional_conj_flip0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L482) | 482 |
-| [QuantumDeepFoundations.spatialDephaseMap_fixes_basis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L496) | 496 |
-| [QuantumDeepFoundations.spatialDephaseMap_l2PlusVec_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L518) | 518 |
-| [QuantumDeepFoundations.spatialDephase_l2Nat_coherence_and_baseDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L535) | 535 |
-| [QuantumDeepFoundations.spatialDephase_contracts_l2Nat_baseDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L635) | 635 |
-| [QuantumDeepFoundations.spatial_wh1_no_broadcasting_and_pointer_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L676) | 676 |
-| [QuantumDeepFoundations.microcausality_heisenberg_no_signaling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L710) | 710 |
-| [QuantumDeepFoundations.microcausality_expectation_no_signaling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L728) | 728 |
-| [QuantumDeepFoundations.no_instantaneous_spacelike_collapse_signaling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L750) | 750 |
-| [QuantumDeepFoundations.microcausality_entangled_bell_no_signaling_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L881) | 881 |
-| [QuantumDeepFoundations.spatial_csl_undetectability_window](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L899) | 899 |
-
-Definitions and types:
-
-- `structure` [QuantumDeepFoundations.SpatialCSLParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L72) (L72)
-- `def` [QuantumDeepFoundations.spatialCollapseRate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L84) (L84)
-- `def` [QuantumDeepFoundations.spatialHeatingPower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L88) (L88)
-- `def` [QuantumDeepFoundations.cslMomentumVar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L92) (L92)
-- `def` [QuantumDeepFoundations.cslKineticEnergy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L96) (L96)
-- `def` [QuantumDeepFoundations.cslPositionVar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L101) (L101)
-- `def` [QuantumDeepFoundations.spatialCollapseChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L218) (L218)
-- `def` [QuantumDeepFoundations.spatialModeFlip0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L347) (L347)
-- `def` [QuantumDeepFoundations.l2MinusVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L387) (L387)
-- `def` [QuantumDeepFoundations.spatialDephaseHeis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L418) (L418)
-- `def` [QuantumDeepFoundations.spatialDephaseMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L471) (L471)
-- `def` [QuantumDeepFoundations.spatialDephaseWillemsSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L614) (L614)
-- `def` [QuantumDeepFoundations.SpatialContractiveBroadcastable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L644) (L644)
-- `def` [QuantumDeepFoundations.SpatialUnitBroadcastable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L658) (L658)
-- `structure` [QuantumDeepFoundations.MicrocausalityNet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L687) (L687)
-- `def` [QuantumDeepFoundations.IsLocalKrausChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L702) (L702)
-- `def` [QuantumDeepFoundations.IsLocallyRealizableUpdate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L740) (L740)
-- `inductive` [QuantumDeepFoundations.BipartiteRegion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L763) (L763)
-- `def` [QuantumDeepFoundations.leftDiamondSubalgebra](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L770) (L770)
-- `def` [QuantumDeepFoundations.rightDiamondSubalgebra](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L795) (L795)
-- `def` [QuantumDeepFoundations.bipartiteDiamondNet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L820) (L820)
-- `def` [QuantumDeepFoundations.leftBitFlipChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L865) (L865)
 
 </details>
 

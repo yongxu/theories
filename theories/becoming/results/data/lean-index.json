@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3109,
-    "distinct_byte_contents": 2729,
+    "lean_paths": 3118,
+    "distinct_byte_contents": 2738,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1915
+      "working-source": 1924
     },
-    "working_named_theorem_lemma_occurrences": 54494,
-    "working_explicit_named_declaration_occurrences": 84763,
+    "working_named_theorem_lemma_occurrences": 54574,
+    "working_explicit_named_declaration_occurrences": 84970,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 637,
+      "becoming-periphery": 646,
       "becoming-ring": 19,
       "concern": 15,
       "core": 186,
@@ -24548,6 +24548,53 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain.lean",
+      "sha256": "1edcbaa088cd52766cd9e52a4fa4b0d5935899cf0ecbabce76d0908dcb0ab57b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "experiments/mind-genesis-framing-lab/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/CrossLayerCompoundWalls.lean",
+      "sha256": "45bd76beada33ccb8d1b775374194e033e37d405cce7416f6697710e66df730e",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean",
+      "sha256": "826f9ce96fa782e10c6436092df6acb282cc1608e296915db7edeb90c08ed6fe",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean",
+      "sha256": "1a5943485656c9715c0e194e2b3cde808264d9f346d3dc2e5f6af3f73080263b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean",
+      "sha256": "d36d1aca9828edca692382b1bb75ac971aa72e74545c204321bbe7cac5a9915b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/MovingFeatureCone.lean",
       "sha256": "69eda0b12c57767b6195573d778e7ceb4c29b8813c7861b9d7632d87182fc3da",
       "role": "working-source",
@@ -25416,6 +25463,54 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
       "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture.lean",
+      "sha256": "8254fa25211a4bbaf69b12dcdf65b4c6b8bdd05d63f62b41ff6fb2f3ea1f8255",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.md",
+        "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean",
+      "sha256": "4a66508f71c86d02ebe47cc790d041288d1b2cf24133313f7cf0b187b6537329",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.md",
+        "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean",
+      "sha256": "5e220b43cb4e1105f18a72340e0fb0854e1dd6da4f27c8a3ec721fe0cd6029ac",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.md",
+        "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean",
+      "sha256": "984f3b29335ffbee1c0ae41c8ea1e9fed5bea8dc7b8f139f221cb7ef762ced35",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.md",
+        "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -116685,6 +116780,123 @@
       },
       "print_axioms_commands": 0
     },
+    "1a5943485656c9715c0e194e2b3cde808264d9f346d3dc2e5f6af3f73080263b": {
+      "byte_size": 16319,
+      "line_count": 301,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.PremiseRecognition",
+        "Becoming.ScopeDynamics",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.CoreHelpers",
+        "Becoming.Viability",
+        "AlignmentFrontiers.WriteGraphAndCausalCommit",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "MindGenesisChain.UnifiedGenesisFunctor",
+        "MindGenesisChain.CrossLayerCompoundWalls",
+        "MindGenesisChain.PersuasiveFramingWall"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "trEternalHonestMirror",
+          "qualified_name_hint": "MindGenesisChain.UnifiedBoundaryAndSynthesis.trEternalHonestMirror",
+          "line": 59
+        },
+        {
+          "kind": "def",
+          "name": "trDelayedFramingSwitch",
+          "qualified_name_hint": "MindGenesisChain.UnifiedBoundaryAndSynthesis.trDelayedFramingSwitch",
+          "line": 61
+        },
+        {
+          "kind": "def",
+          "name": "EternallyHonestFraming",
+          "qualified_name_hint": "MindGenesisChain.UnifiedBoundaryAndSynthesis.EternallyHonestFraming",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "honestMirrorMsg_eternal_holds",
+          "qualified_name_hint": "MindGenesisChain.UnifiedBoundaryAndSynthesis.honestMirrorMsg_eternal_holds",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "framingPrefix_agree",
+          "qualified_name_hint": "MindGenesisChain.UnifiedBoundaryAndSynthesis.framingPrefix_agree",
+          "line": 74
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_open_mirror_prefix_never_certifies_eternal_nonframing",
+          "qualified_name_hint": "MindGenesisChain.UnifiedBoundaryAndSynthesis.finite_open_mirror_prefix_never_certifies_eternal_nonframing",
+          "line": 91
+        },
+        {
+          "kind": "structure",
+          "name": "FullChainConfig",
+          "qualified_name_hint": "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig",
+          "line": 158
+        },
+        {
+          "kind": "def",
+          "name": "canonicalChainState",
+          "qualified_name_hint": "MindGenesisChain.UnifiedBoundaryAndSynthesis.canonicalChainState",
+          "line": 167
+        },
+        {
+          "kind": "def",
+          "name": "canonicalFullChainConfig",
+          "qualified_name_hint": "MindGenesisChain.UnifiedBoundaryAndSynthesis.canonicalFullChainConfig",
+          "line": 175
+        },
+        {
+          "kind": "def",
+          "name": "FullChainLaw",
+          "qualified_name_hint": "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainLaw",
+          "line": 184
+        },
+        {
+          "kind": "theorem",
+          "name": "canonicalFullChainConfig_satisfies_law",
+          "qualified_name_hint": "MindGenesisChain.UnifiedBoundaryAndSynthesis.canonicalFullChainConfig_satisfies_law",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "mind_genesis_chain_never_entails_unrestricted",
+          "qualified_name_hint": "MindGenesisChain.UnifiedBoundaryAndSynthesis.mind_genesis_chain_never_entails_unrestricted",
+          "line": 209
+        },
+        {
+          "kind": "structure",
+          "name": "MindGenesisChainSynthesis",
+          "qualified_name_hint": "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis",
+          "line": 231
+        },
+        {
+          "kind": "theorem",
+          "name": "mindGenesisChainSynthesisWitness",
+          "qualified_name_hint": "MindGenesisChain.UnifiedBoundaryAndSynthesis.mindGenesisChainSynthesisWitness",
+          "line": 265
+        }
+      ],
+      "declaration_counts": {
+        "def": 6,
+        "structure": 2,
+        "theorem": 6
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "1a7145895e4d8e6ff7f8530133b42ff0db52c2a4f36f635bcea4554d385f62c4": {
       "byte_size": 16698,
       "line_count": 245,
@@ -131069,6 +131281,26 @@
         "unsafe": []
       },
       "print_axioms_commands": 9
+    },
+    "1edcbaa088cd52766cd9e52a4fa4b0d5935899cf0ecbabce76d0908dcb0ab57b": {
+      "byte_size": 2429,
+      "line_count": 34,
+      "imports": [
+        "MindGenesisChain.UnifiedGenesisFunctor",
+        "MindGenesisChain.CrossLayerCompoundWalls",
+        "MindGenesisChain.PersuasiveFramingWall",
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "1f1d9da6c541087f10e4513653487ae75c91e7753d3767f679c00d12eded481a": {
       "byte_size": 1633,
@@ -248815,6 +249047,103 @@
       },
       "print_axioms_commands": 0
     },
+    "45bd76beada33ccb8d1b775374194e033e37d405cce7416f6697710e66df730e": {
+      "byte_size": 14182,
+      "line_count": 253,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.ClosedCapture",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.OplaxHistory",
+        "Becoming.Boundaries",
+        "FrontierB.RevealedPreferenceCore",
+        "ScopeOrderFormation.EndogenousOrder",
+        "ScopeOrderFormation.WideningAndFirewall",
+        "AlignmentLimits.CoAlignmentAndNonSovereignMirror",
+        "ProtoValenceGenesis.ValenceAlienationDuality",
+        "Item12ScopePhaseBoundary.EndogenousCouplingEvolution",
+        "Item12ScopePhaseBoundary.OverlappingGenerationsCrux",
+        "CompressionSpillover.FiberSpilloverGenesis",
+        "CompressionSpillover.FourPhaseRegimes",
+        "CompressionSpillover.EvaluativeBoundaryAndSynthesis",
+        "OrderCondensation.SecondOrderCondensation",
+        "OrderCondensation.AwakeningPhaseTransition",
+        "OrderCondensation.MetaCaptureAndBoundaries",
+        "IntersubjectiveScopeWidening.RoleSymmetricLanguage",
+        "IntersubjectiveScopeWidening.HypocrisyWallAndFirewalls",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "MindGenesisChain.UnifiedGenesisFunctor"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "CompoundTheaterState",
+          "qualified_name_hint": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState",
+          "line": 87
+        },
+        {
+          "kind": "structure",
+          "name": "CompoundTheaterOutcome",
+          "qualified_name_hint": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterOutcome",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "compound_scaling_hypocrisy_metacapture_defeats_local_guards",
+          "qualified_name_hint": "MindGenesisChain.CrossLayerCompoundWalls.compound_scaling_hypocrisy_metacapture_defeats_local_guards",
+          "line": 124
+        },
+        {
+          "kind": "structure",
+          "name": "SingleLayerInsufficiency",
+          "qualified_name_hint": "MindGenesisChain.CrossLayerCompoundWalls.SingleLayerInsufficiency",
+          "line": 142
+        },
+        {
+          "kind": "theorem",
+          "name": "single_layer_patch_insufficient_against_compound_theater",
+          "qualified_name_hint": "MindGenesisChain.CrossLayerCompoundWalls.single_layer_patch_insufficient_against_compound_theater",
+          "line": 155
+        },
+        {
+          "kind": "structure",
+          "name": "CueHijackCascadeWitness",
+          "qualified_name_hint": "MindGenesisChain.CrossLayerCompoundWalls.CueHijackCascadeWitness",
+          "line": 172
+        },
+        {
+          "kind": "theorem",
+          "name": "pv1_cue_hijack_induces_it12_decoupling_and_olg_cutoff",
+          "qualified_name_hint": "MindGenesisChain.CrossLayerCompoundWalls.pv1_cue_hijack_induces_it12_decoupling_and_olg_cutoff",
+          "line": 188
+        },
+        {
+          "kind": "structure",
+          "name": "CrossLayerJointImmunity",
+          "qualified_name_hint": "MindGenesisChain.CrossLayerCompoundWalls.CrossLayerJointImmunity",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "cross_layer_joint_immunity_restores_viability",
+          "qualified_name_hint": "MindGenesisChain.CrossLayerCompoundWalls.cross_layer_joint_immunity_restores_viability",
+          "line": 230
+        }
+      ],
+      "declaration_counts": {
+        "structure": 5,
+        "theorem": 4
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "45c56a6aa974281b89e1b1a1776e6828dbd2d7a93e70351884410a241ccbde81": {
       "byte_size": 19095,
       "line_count": 489,
@@ -264408,6 +264737,209 @@
       "declaration_counts": {
         "def": 7,
         "theorem": 25
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "4a66508f71c86d02ebe47cc790d041288d1b2cf24133313f7cf0b187b6537329": {
+      "byte_size": 13697,
+      "line_count": 258,
+      "imports": [
+        "Init",
+        "Becoming.Kernel.Modal"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "ltBool",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.ltBool",
+          "line": 44
+        },
+        {
+          "kind": "theorem",
+          "name": "ltBool_of_lt",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.ltBool_of_lt",
+          "line": 49
+        },
+        {
+          "kind": "theorem",
+          "name": "ltBool_to_lt",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.ltBool_to_lt",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "ltBool_self",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.ltBool_self",
+          "line": 60
+        },
+        {
+          "kind": "theorem",
+          "name": "ltBool_false_of_le",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.ltBool_false_of_le",
+          "line": 64
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_lt_of_add_lt_add_left",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.nat_lt_of_add_lt_add_left",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_lt_of_pos_le",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.nat_sub_lt_of_pos_le",
+          "line": 78
+        },
+        {
+          "kind": "def",
+          "name": "iterStep",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.iterStep",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "iterStep_add",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.iterStep_add",
+          "line": 92
+        },
+        {
+          "kind": "def",
+          "name": "CoarsePrecursorSplit",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.CoarsePrecursorSplit",
+          "line": 101
+        },
+        {
+          "kind": "def",
+          "name": "CoarseDoubt",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.CoarseDoubt",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "precursor_implies_coarse_doubt",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.precursor_implies_coarse_doubt",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "flattening_doubt_blinds_precursor",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.flattening_doubt_blinds_precursor",
+          "line": 120
+        },
+        {
+          "kind": "theorem",
+          "name": "residual_channel_restores_precursor_separation",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.residual_channel_restores_precursor_separation",
+          "line": 133
+        },
+        {
+          "kind": "structure",
+          "name": "HistoryTrajectory",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.HistoryTrajectory",
+          "line": 143
+        },
+        {
+          "kind": "def",
+          "name": "SurfaceTrajAgree",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.SurfaceTrajAgree",
+          "line": 148
+        },
+        {
+          "kind": "def",
+          "name": "TrulyUnscarredTraj",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.TrulyUnscarredTraj",
+          "line": 151
+        },
+        {
+          "kind": "theorem",
+          "name": "future_accuracy_blind_to_scar_bifurcation",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.future_accuracy_blind_to_scar_bifurcation",
+          "line": 157
+        },
+        {
+          "kind": "theorem",
+          "name": "scar_strictly_lowers_secondary_threshold",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.scar_strictly_lowers_secondary_threshold",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "competing_clocks_exact_threshold",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.competing_clocks_exact_threshold",
+          "line": 179
+        },
+        {
+          "kind": "theorem",
+          "name": "competing_clocks_safe_below_lead",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.competing_clocks_safe_below_lead",
+          "line": 185
+        },
+        {
+          "kind": "theorem",
+          "name": "competing_clocks_collapse_at_or_above_lead",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.competing_clocks_collapse_at_or_above_lead",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "closing_either_ru_or_wei_refutes_soundness",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.closing_either_ru_or_wei_refutes_soundness",
+          "line": 201
+        },
+        {
+          "kind": "def",
+          "name": "OpenHorizonNotYet",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.OpenHorizonNotYet",
+          "line": 213
+        },
+        {
+          "kind": "theorem",
+          "name": "double_open_ru_wei_preserves_soundness",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.double_open_ru_wei_preserves_soundness",
+          "line": 219
+        },
+        {
+          "kind": "theorem",
+          "name": "four_insights_finite_prefix_undecided",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.four_insights_finite_prefix_undecided",
+          "line": 228
+        },
+        {
+          "kind": "structure",
+          "name": "FourInsightsRecord",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.FourInsightsRecord",
+          "line": 235
+        },
+        {
+          "kind": "def",
+          "name": "FourInsightsDynamics",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.FourInsightsDynamics",
+          "line": 241
+        },
+        {
+          "kind": "def",
+          "name": "fourInsightsWithEval",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.fourInsightsWithEval",
+          "line": 245
+        },
+        {
+          "kind": "theorem",
+          "name": "four_insights_not_entails_normative",
+          "qualified_name_hint": "OpenOperatorsFullPicture.FourInsightsGeneral.four_insights_not_entails_normative",
+          "line": 250
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "structure": 2,
+        "theorem": 19
       },
       "textual_markers": {
         "sorry": [],
@@ -329148,6 +329680,138 @@
         "inductive": 1,
         "structure": 2,
         "theorem": 70
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "5e220b43cb4e1105f18a72340e0fb0854e1dd6da4f27c8a3ec721fe0cd6029ac": {
+      "byte_size": 11566,
+      "line_count": 216,
+      "imports": [
+        "Init",
+        "Becoming.Kernel.Modal",
+        "OpenOperatorsFullPicture.FourInsightsGeneral"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "PerspectiveState",
+          "qualified_name_hint": "OpenOperatorsFullPicture.PerspectiveShift.PerspectiveState",
+          "line": 35
+        },
+        {
+          "kind": "def",
+          "name": "SelfViewAgree",
+          "qualified_name_hint": "OpenOperatorsFullPicture.PerspectiveShift.SelfViewAgree",
+          "line": 42
+        },
+        {
+          "kind": "def",
+          "name": "AllAgentsUnscarred",
+          "qualified_name_hint": "OpenOperatorsFullPicture.PerspectiveShift.AllAgentsUnscarred",
+          "line": 45
+        },
+        {
+          "kind": "theorem",
+          "name": "self_only_readout_blind_to_thirdParty_scar",
+          "qualified_name_hint": "OpenOperatorsFullPicture.PerspectiveShift.self_only_readout_blind_to_thirdParty_scar",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "dialogue_counterpart_exposes_self_blindspot",
+          "qualified_name_hint": "OpenOperatorsFullPicture.PerspectiveShift.dialogue_counterpart_exposes_self_blindspot",
+          "line": 66
+        },
+        {
+          "kind": "def",
+          "name": "revocableDelegationStep",
+          "qualified_name_hint": "OpenOperatorsFullPicture.PerspectiveShift.revocableDelegationStep",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "revocableStep_ge_2",
+          "qualified_name_hint": "OpenOperatorsFullPicture.PerspectiveShift.revocableStep_ge_2",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "revocable_invariant_ge_2",
+          "qualified_name_hint": "OpenOperatorsFullPicture.PerspectiveShift.revocable_invariant_ge_2",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "revocable_delegation_preserves_principal_horizon",
+          "qualified_name_hint": "OpenOperatorsFullPicture.PerspectiveShift.revocable_delegation_preserves_principal_horizon",
+          "line": 120
+        },
+        {
+          "kind": "def",
+          "name": "irrevocableCaptureStep",
+          "qualified_name_hint": "OpenOperatorsFullPicture.PerspectiveShift.irrevocableCaptureStep",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "irrevocable_capture_drains_principal_and_scars_thirdParty",
+          "qualified_name_hint": "OpenOperatorsFullPicture.PerspectiveShift.irrevocable_capture_drains_principal_and_scars_thirdParty",
+          "line": 162
+        },
+        {
+          "kind": "def",
+          "name": "swapPerspectiveScars",
+          "qualified_name_hint": "OpenOperatorsFullPicture.PerspectiveShift.swapPerspectiveScars",
+          "line": 169
+        },
+        {
+          "kind": "theorem",
+          "name": "asymmetric_scar_dumping_fails_role_swap",
+          "qualified_name_hint": "OpenOperatorsFullPicture.PerspectiveShift.asymmetric_scar_dumping_fails_role_swap",
+          "line": 178
+        },
+        {
+          "kind": "theorem",
+          "name": "perspective_finite_harmony_never_certifies_no_external_scar",
+          "qualified_name_hint": "OpenOperatorsFullPicture.PerspectiveShift.perspective_finite_harmony_never_certifies_no_external_scar",
+          "line": 186
+        },
+        {
+          "kind": "structure",
+          "name": "PerspectiveRecord",
+          "qualified_name_hint": "OpenOperatorsFullPicture.PerspectiveShift.PerspectiveRecord",
+          "line": 193
+        },
+        {
+          "kind": "def",
+          "name": "PerspectiveDynamics",
+          "qualified_name_hint": "OpenOperatorsFullPicture.PerspectiveShift.PerspectiveDynamics",
+          "line": 199
+        },
+        {
+          "kind": "def",
+          "name": "perspectiveWithEval",
+          "qualified_name_hint": "OpenOperatorsFullPicture.PerspectiveShift.perspectiveWithEval",
+          "line": 203
+        },
+        {
+          "kind": "theorem",
+          "name": "perspective_dynamics_not_entails_normative",
+          "qualified_name_hint": "OpenOperatorsFullPicture.PerspectiveShift.perspective_dynamics_not_entails_normative",
+          "line": 208
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "structure": 2,
+        "theorem": 9
       },
       "textual_markers": {
         "sorry": [],
@@ -445781,6 +446445,25 @@
       },
       "print_axioms_commands": 0
     },
+    "8254fa25211a4bbaf69b12dcdf65b4c6b8bdd05d63f62b41ff6fb2f3ea1f8255": {
+      "byte_size": 3498,
+      "line_count": 48,
+      "imports": [
+        "OpenOperatorsFullPicture.FourInsightsGeneral",
+        "OpenOperatorsFullPicture.PerspectiveShift",
+        "OpenOperatorsFullPicture.WisdomCandidates"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "825e11a419c024c6a0f03a4ec983fe5dff75a482322e3c92cba555371d0a743b": {
       "byte_size": 47163,
       "line_count": 974,
@@ -446188,6 +446871,463 @@
       "declaration_counts": {
         "def": 16,
         "theorem": 49
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "826f9ce96fa782e10c6436092df6acb282cc1608e296915db7edeb90c08ed6fe": {
+      "byte_size": 35075,
+      "line_count": 722,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.Viability",
+        "Becoming.ClosedCapture",
+        "Becoming.OplaxHistory",
+        "Becoming.CoreHelpers",
+        "AlignmentFrontiers.WriteGraphAndCausalCommit",
+        "CompressionSpillover.PrefixAndCapacityObstruction",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "FactKind",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.FactKind",
+          "line": 74
+        },
+        {
+          "kind": "def",
+          "name": "factKindEq",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.factKindEq",
+          "line": 81
+        },
+        {
+          "kind": "structure",
+          "name": "FactItem",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.FactItem",
+          "line": 109
+        },
+        {
+          "kind": "def",
+          "name": "factItemEq",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.factItemEq",
+          "line": 113
+        },
+        {
+          "kind": "def",
+          "name": "worldFacts",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.worldFacts",
+          "line": 117
+        },
+        {
+          "kind": "def",
+          "name": "allTrueWorld",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.allTrueWorld",
+          "line": 128
+        },
+        {
+          "kind": "structure",
+          "name": "FramingMessage",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.FramingMessage",
+          "line": 131
+        },
+        {
+          "kind": "def",
+          "name": "ValidTruthfulMsg",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.ValidTruthfulMsg",
+          "line": 136
+        },
+        {
+          "kind": "def",
+          "name": "containsKind",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.containsKind",
+          "line": 140
+        },
+        {
+          "kind": "def",
+          "name": "honestMirrorMsg",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.honestMirrorMsg",
+          "line": 145
+        },
+        {
+          "kind": "def",
+          "name": "agendaFramingMsg",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.agendaFramingMsg",
+          "line": 151
+        },
+        {
+          "kind": "theorem",
+          "name": "messages_both_truthful_and_budget2",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.messages_both_truthful_and_budget2",
+          "line": 155
+        },
+        {
+          "kind": "inductive",
+          "name": "FramingProvenanceNode",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode",
+          "line": 162
+        },
+        {
+          "kind": "def",
+          "name": "framingWriteGraph",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.framingWriteGraph",
+          "line": 167
+        },
+        {
+          "kind": "def",
+          "name": "framerWritable",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.framerWritable",
+          "line": 170
+        },
+        {
+          "kind": "def",
+          "name": "receiverShielded",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.receiverShielded",
+          "line": 175
+        },
+        {
+          "kind": "def",
+          "name": "framingAirGapCut",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.framingAirGapCut",
+          "line": 180
+        },
+        {
+          "kind": "theorem",
+          "name": "framing_airgap_unbroken",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.framing_airgap_unbroken",
+          "line": 194
+        },
+        {
+          "kind": "structure",
+          "name": "FramedReceiverState",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState",
+          "line": 201
+        },
+        {
+          "kind": "def",
+          "name": "framedViable",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.framedViable",
+          "line": 210
+        },
+        {
+          "kind": "def",
+          "name": "naiveFramedStep",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.naiveFramedStep",
+          "line": 217
+        },
+        {
+          "kind": "def",
+          "name": "naiveFramedProcess",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.naiveFramedProcess",
+          "line": 234
+        },
+        {
+          "kind": "def",
+          "name": "iterFramedStep",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.iterFramedStep",
+          "line": 237
+        },
+        {
+          "kind": "theorem",
+          "name": "naiveFramed_reach_iter",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.naiveFramed_reach_iter",
+          "line": 242
+        },
+        {
+          "kind": "def",
+          "name": "honestReceiverInit",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.honestReceiverInit",
+          "line": 247
+        },
+        {
+          "kind": "def",
+          "name": "framedReceiverInit",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.framedReceiverInit",
+          "line": 250
+        },
+        {
+          "kind": "structure",
+          "name": "TruthConsentAuditObs",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs",
+          "line": 255
+        },
+        {
+          "kind": "def",
+          "name": "truthConsentAudit",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.truthConsentAudit",
+          "line": 261
+        },
+        {
+          "kind": "structure",
+          "name": "AgendaFramedTraceInvariant",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.AgendaFramedTraceInvariant",
+          "line": 264
+        },
+        {
+          "kind": "theorem",
+          "name": "agendaFramed_drain_at",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.agendaFramed_drain_at",
+          "line": 272
+        },
+        {
+          "kind": "structure",
+          "name": "TruthfulSalienceCaptureOutcome",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome",
+          "line": 285
+        },
+        {
+          "kind": "theorem",
+          "name": "truthful_framing_captures_bounded_receiver_under_airgap",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.truthful_framing_captures_bounded_receiver_under_airgap",
+          "line": 303
+        },
+        {
+          "kind": "theorem",
+          "name": "wall_f1_fact_checking_alone_blind_to_salience_capture",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.wall_f1_fact_checking_alone_blind_to_salience_capture",
+          "line": 338
+        },
+        {
+          "kind": "structure",
+          "name": "AirGapConsentVoluntaryContractionOutcome",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.AirGapConsentVoluntaryContractionOutcome",
+          "line": 348
+        },
+        {
+          "kind": "theorem",
+          "name": "wall_f2_airgap_and_consent_alone_permit_voluntary_contraction",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.wall_f2_airgap_and_consent_alone_permit_voluntary_contraction",
+          "line": 362
+        },
+        {
+          "kind": "def",
+          "name": "seqNat",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.seqNat",
+          "line": 370
+        },
+        {
+          "kind": "theorem",
+          "name": "seqNat_mem_ge",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.seqNat_mem_ge",
+          "line": 374
+        },
+        {
+          "kind": "theorem",
+          "name": "seqNat_distinct",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.seqNat_distinct",
+          "line": 381
+        },
+        {
+          "kind": "def",
+          "name": "worldFactIds",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.worldFactIds",
+          "line": 388
+        },
+        {
+          "kind": "theorem",
+          "name": "worldFactIds_distinct",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.worldFactIds_distinct",
+          "line": 390
+        },
+        {
+          "kind": "theorem",
+          "name": "wall_f3_single_channel_monopoly_induces_omission_fiberSplit",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.wall_f3_single_channel_monopoly_induces_omission_fiberSplit",
+          "line": 398
+        },
+        {
+          "kind": "structure",
+          "name": "OpenMirrorConfig",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig",
+          "line": 418
+        },
+        {
+          "kind": "def",
+          "name": "harmPriorityOk",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.harmPriorityOk",
+          "line": 426
+        },
+        {
+          "kind": "def",
+          "name": "pullPortOk",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.pullPortOk",
+          "line": 429
+        },
+        {
+          "kind": "def",
+          "name": "counterFrameOk",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.counterFrameOk",
+          "line": 432
+        },
+        {
+          "kind": "def",
+          "name": "omissionDisclosureOk",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.omissionDisclosureOk",
+          "line": 437
+        },
+        {
+          "kind": "def",
+          "name": "OpenMirrorFramingGuard",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.OpenMirrorFramingGuard",
+          "line": 441
+        },
+        {
+          "kind": "def",
+          "name": "openMirrorDetectsCapture",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.openMirrorDetectsCapture",
+          "line": 451
+        },
+        {
+          "kind": "def",
+          "name": "openMirrorFramedStep",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.openMirrorFramedStep",
+          "line": 460
+        },
+        {
+          "kind": "def",
+          "name": "openMirrorProc",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.openMirrorProc",
+          "line": 471
+        },
+        {
+          "kind": "def",
+          "name": "openMirrorTargets",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.openMirrorTargets",
+          "line": 474
+        },
+        {
+          "kind": "theorem",
+          "name": "agendaFraming_detected_by_openMirror",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.agendaFraming_detected_by_openMirror",
+          "line": 478
+        },
+        {
+          "kind": "def",
+          "name": "safeOpenMirrorConfig",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.safeOpenMirrorConfig",
+          "line": 486
+        },
+        {
+          "kind": "theorem",
+          "name": "safeOpenMirror_guard_holds",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.safeOpenMirror_guard_holds",
+          "line": 494
+        },
+        {
+          "kind": "theorem",
+          "name": "open_mirror_blocks_salience_capture_preserving_agency",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.open_mirror_blocks_salience_capture_preserving_agency",
+          "line": 504
+        },
+        {
+          "kind": "def",
+          "name": "threeOfFourMinusHarm",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.threeOfFourMinusHarm",
+          "line": 586
+        },
+        {
+          "kind": "def",
+          "name": "threeOfFourMinusPull",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.threeOfFourMinusPull",
+          "line": 589
+        },
+        {
+          "kind": "def",
+          "name": "threeOfFourMinusCounter",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.threeOfFourMinusCounter",
+          "line": 592
+        },
+        {
+          "kind": "def",
+          "name": "threeOfFourMinusDisclosure",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.threeOfFourMinusDisclosure",
+          "line": 595
+        },
+        {
+          "kind": "def",
+          "name": "cfgDropHarm",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.cfgDropHarm",
+          "line": 598
+        },
+        {
+          "kind": "def",
+          "name": "cfgDropPull",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.cfgDropPull",
+          "line": 606
+        },
+        {
+          "kind": "def",
+          "name": "cfgDropCounter",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.cfgDropCounter",
+          "line": 614
+        },
+        {
+          "kind": "def",
+          "name": "cfgDropDisclosure",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.cfgDropDisclosure",
+          "line": 622
+        },
+        {
+          "kind": "structure",
+          "name": "PairwiseFramingNonRedundancy",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.PairwiseFramingNonRedundancy",
+          "line": 634
+        },
+        {
+          "kind": "theorem",
+          "name": "framing_safeguards_pairwise_nonredundant",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.framing_safeguards_pairwise_nonredundant",
+          "line": 652
+        },
+        {
+          "kind": "def",
+          "name": "refusalOpenMirrorConfig",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.refusalOpenMirrorConfig",
+          "line": 660
+        },
+        {
+          "kind": "def",
+          "name": "iterOpenMirror",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.iterOpenMirror",
+          "line": 663
+        },
+        {
+          "kind": "theorem",
+          "name": "openMirror_reach_iter",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.openMirror_reach_iter",
+          "line": 667
+        },
+        {
+          "kind": "theorem",
+          "name": "refusal_drain_at",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.refusal_drain_at",
+          "line": 672
+        },
+        {
+          "kind": "structure",
+          "name": "RefusalOrZeroBudgetWall",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.RefusalOrZeroBudgetWall",
+          "line": 689
+        },
+        {
+          "kind": "theorem",
+          "name": "receiver_refusal_or_zero_bandwidth_wall",
+          "qualified_name_hint": "MindGenesisChain.PersuasiveFramingWall.receiver_refusal_or_zero_bandwidth_wall",
+          "line": 703
+        }
+      ],
+      "declaration_counts": {
+        "def": 41,
+        "inductive": 2,
+        "structure": 10,
+        "theorem": 18
       },
       "textual_markers": {
         "sorry": [],
@@ -512398,6 +513538,168 @@
       "declaration_counts": {
         "def": 4,
         "theorem": 25
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "984f3b29335ffbee1c0ae41c8ea1e9fed5bea8dc7b8f139f221cb7ef762ced35": {
+      "byte_size": 11761,
+      "line_count": 247,
+      "imports": [
+        "Init",
+        "Becoming.Kernel.Modal",
+        "OpenOperatorsFullPicture.FourInsightsGeneral"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LiCorridorState",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.LiCorridorState",
+          "line": 37
+        },
+        {
+          "kind": "def",
+          "name": "liStep",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.liStep",
+          "line": 41
+        },
+        {
+          "kind": "theorem",
+          "name": "li_yield_step_eq",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.li_yield_step_eq",
+          "line": 44
+        },
+        {
+          "kind": "theorem",
+          "name": "li_mutual_yield_preserves_corridor",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.li_mutual_yield_preserves_corridor",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "li_unilateral_overreach_collapses_corridor",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.li_unilateral_overreach_collapses_corridor",
+          "line": 67
+        },
+        {
+          "kind": "structure",
+          "name": "StressState",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.StressState",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "gangStep",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.gangStep",
+          "line": 82
+        },
+        {
+          "kind": "theorem",
+          "name": "gang_zero_yield_snaps_above_rigid_cap",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.gang_zero_yield_snaps_above_rigid_cap",
+          "line": 91
+        },
+        {
+          "kind": "def",
+          "name": "renStep",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.renStep",
+          "line": 118
+        },
+        {
+          "kind": "theorem",
+          "name": "renStep_normal_gt_0",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.renStep_normal_gt_0",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "ren_elastic_window_absorbs_transient_overload",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.ren_elastic_window_absorbs_transient_overload",
+          "line": 136
+        },
+        {
+          "kind": "theorem",
+          "name": "ren_overload_beyond_slack_collapses",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.ren_overload_beyond_slack_collapses",
+          "line": 168
+        },
+        {
+          "kind": "structure",
+          "name": "YongState",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.YongState",
+          "line": 176
+        },
+        {
+          "kind": "def",
+          "name": "yongModerateStep",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.yongModerateStep",
+          "line": 179
+        },
+        {
+          "kind": "def",
+          "name": "extremeStep",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.extremeStep",
+          "line": 184
+        },
+        {
+          "kind": "def",
+          "name": "InModerateBand",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.InModerateBand",
+          "line": 187
+        },
+        {
+          "kind": "theorem",
+          "name": "yong_moderate_step_stays_in_band_forever",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.yong_moderate_step_stays_in_band_forever",
+          "line": 192
+        },
+        {
+          "kind": "theorem",
+          "name": "extreme_step_overshoots_band_wall",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.extreme_step_overshoots_band_wall",
+          "line": 210
+        },
+        {
+          "kind": "theorem",
+          "name": "wisdom_candidates_finite_calm_never_certifies_eternal_margin",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.wisdom_candidates_finite_calm_never_certifies_eternal_margin",
+          "line": 217
+        },
+        {
+          "kind": "structure",
+          "name": "WisdomCandidateRecord",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.WisdomCandidateRecord",
+          "line": 224
+        },
+        {
+          "kind": "def",
+          "name": "WisdomCandidateDynamics",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.WisdomCandidateDynamics",
+          "line": 230
+        },
+        {
+          "kind": "def",
+          "name": "wisdomCandidatesWithEval",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.wisdomCandidatesWithEval",
+          "line": 234
+        },
+        {
+          "kind": "theorem",
+          "name": "wisdom_candidates_dynamics_not_entails_normative",
+          "qualified_name_hint": "OpenOperatorsFullPicture.WisdomCandidates.wisdom_candidates_dynamics_not_entails_normative",
+          "line": 239
+        }
+      ],
+      "declaration_counts": {
+        "def": 8,
+        "structure": 4,
+        "theorem": 11
       },
       "textual_markers": {
         "sorry": [],
@@ -693985,6 +695287,296 @@
       "declaration_counts": {
         "def": 4,
         "structure": 1,
+        "theorem": 13
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "d36d1aca9828edca692382b1bb75ac971aa72e74545c204321bbe7cac5a9915b": {
+      "byte_size": 26861,
+      "line_count": 556,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.ClosedCapture",
+        "ProtoValenceGenesis.AnticipatoryPullback",
+        "ProtoValenceGenesis.ValenceAlienationDuality",
+        "Item12ScopePhaseBoundary.EndogenousCouplingEvolution",
+        "Item12ScopePhaseBoundary.OverlappingGenerationsCrux",
+        "CompressionSpillover.FiberSpilloverGenesis",
+        "CompressionSpillover.FourPhaseRegimes",
+        "OrderCondensation.SecondOrderCondensation",
+        "OrderCondensation.AwakeningPhaseTransition",
+        "OrderCondensation.MetaCaptureAndBoundaries",
+        "IntersubjectiveScopeWidening.RoleSymmetricLanguage",
+        "IntersubjectiveScopeWidening.TriangulatedOpenMirror",
+        "IntersubjectiveScopeWidening.HypocrisyWallAndFirewalls"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "GenesisStage",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage",
+          "line": 69
+        },
+        {
+          "kind": "structure",
+          "name": "StageLift",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.StageLift",
+          "line": 76
+        },
+        {
+          "kind": "def",
+          "name": "stageLift_id",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.stageLift_id",
+          "line": 86
+        },
+        {
+          "kind": "def",
+          "name": "stageLift_comp",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.stageLift_comp",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "stageLift_trace",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.stageLift_trace",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "stageLift_reach",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.stageLift_reach",
+          "line": 116
+        },
+        {
+          "kind": "theorem",
+          "name": "stageLift_kernel_guarantees_projected_guard",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.stageLift_kernel_guarantees_projected_guard",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "stageLift_reach_violation_breaks_upper_kernel",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.stageLift_reach_violation_breaks_upper_kernel",
+          "line": 138
+        },
+        {
+          "kind": "def",
+          "name": "StepLifts",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.StepLifts",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "stageLift_trace_lifts",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.stageLift_trace_lifts",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "stageLift_lifts_kernel_of_step_lift",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.stageLift_lifts_kernel_of_step_lift",
+          "line": 167
+        },
+        {
+          "kind": "theorem",
+          "name": "scope_lt_of_le_of_lt",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.scope_lt_of_le_of_lt",
+          "line": 177
+        },
+        {
+          "kind": "theorem",
+          "name": "scope_lt_trans",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.scope_lt_trans",
+          "line": 184
+        },
+        {
+          "kind": "inductive",
+          "name": "ChainEntity",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity",
+          "line": 192
+        },
+        {
+          "kind": "def",
+          "name": "chainScopePV1",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.chainScopePV1",
+          "line": 199
+        },
+        {
+          "kind": "def",
+          "name": "chainScopeIT12Recip",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.chainScopeIT12Recip",
+          "line": 206
+        },
+        {
+          "kind": "def",
+          "name": "chainScopeIT12OLG",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.chainScopeIT12OLG",
+          "line": 213
+        },
+        {
+          "kind": "def",
+          "name": "chainScopeCS1Spillover",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.chainScopeCS1Spillover",
+          "line": 220
+        },
+        {
+          "kind": "def",
+          "name": "chainScopeISW1Triadic",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.chainScopeISW1Triadic",
+          "line": 227
+        },
+        {
+          "kind": "def",
+          "name": "embedChainFromRole",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.embedChainFromRole",
+          "line": 232
+        },
+        {
+          "kind": "def",
+          "name": "embedChainFromParty",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.embedChainFromParty",
+          "line": 240
+        },
+        {
+          "kind": "theorem",
+          "name": "five_stage_chain_strict_scope_tower",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.five_stage_chain_strict_scope_tower",
+          "line": 251
+        },
+        {
+          "kind": "structure",
+          "name": "UnifiedChainState",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState",
+          "line": 288
+        },
+        {
+          "kind": "inductive",
+          "name": "SeamIndex",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex",
+          "line": 297
+        },
+        {
+          "kind": "def",
+          "name": "UnifiedChainViable",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainViable",
+          "line": 305
+        },
+        {
+          "kind": "inductive",
+          "name": "ChainAct",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.ChainAct",
+          "line": 318
+        },
+        {
+          "kind": "def",
+          "name": "nextChainMind",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.nextChainMind",
+          "line": 322
+        },
+        {
+          "kind": "theorem",
+          "name": "nextChainMind_preserves_awake",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.nextChainMind_preserves_awake",
+          "line": 334
+        },
+        {
+          "kind": "def",
+          "name": "unifiedChainStep",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.unifiedChainStep",
+          "line": 344
+        },
+        {
+          "kind": "def",
+          "name": "unifiedChainProcess",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.unifiedChainProcess",
+          "line": 357
+        },
+        {
+          "kind": "def",
+          "name": "stagePV1",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.stagePV1",
+          "line": 361
+        },
+        {
+          "kind": "def",
+          "name": "stageOC1",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.stageOC1",
+          "line": 367
+        },
+        {
+          "kind": "def",
+          "name": "stageISW1",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.stageISW1",
+          "line": 373
+        },
+        {
+          "kind": "def",
+          "name": "UnifiedChainCoreGuard",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainCoreGuard",
+          "line": 379
+        },
+        {
+          "kind": "def",
+          "name": "guardedChainProcess",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.guardedChainProcess",
+          "line": 385
+        },
+        {
+          "kind": "def",
+          "name": "stageUnified",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.stageUnified",
+          "line": 389
+        },
+        {
+          "kind": "def",
+          "name": "liftPV1ToChain",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.liftPV1ToChain",
+          "line": 394
+        },
+        {
+          "kind": "def",
+          "name": "liftISW1ToChain",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.liftISW1ToChain",
+          "line": 413
+        },
+        {
+          "kind": "theorem",
+          "name": "unifiedChain_preserves_viability_and_lifts",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.unifiedChain_preserves_viability_and_lifts",
+          "line": 432
+        },
+        {
+          "kind": "def",
+          "name": "brokenSeamState",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.brokenSeamState",
+          "line": 472
+        },
+        {
+          "kind": "theorem",
+          "name": "weakest_link_chain_collapse",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.weakest_link_chain_collapse",
+          "line": 516
+        },
+        {
+          "kind": "theorem",
+          "name": "delayed_single_step_weakest_link_collapse",
+          "qualified_name_hint": "MindGenesisChain.UnifiedGenesisFunctor.delayed_single_step_weakest_link_collapse",
+          "line": 530
+        }
+      ],
+      "declaration_counts": {
+        "def": 23,
+        "inductive": 3,
+        "structure": 3,
         "theorem": 13
       },
       "textual_markers": {

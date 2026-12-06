@@ -11,197 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 5 of 8
 
-<a id="module-569bca11f16e"></a>
-
-<details>
-<summary>ExitVsVoiceFeedback.lean — 32 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean`
-
-Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [InstitutionalDynamics.ExitVsVoiceFeedback.internal_voice_blind_to_captured_degradation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L83) | 83 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.inductive_partition_voice_invariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L102) | 102 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.captured_voice_trace_stays_silent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L119) | 119 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.stepReserve_sub_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L164) | 164 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.reserveTrace_eq_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L171) | 171 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.sub_le_of_sub_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L182) | 182 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.stepReserve_ge_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L188) | 188 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.reserveTrace_ge_init](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L193) | 193 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.netExitGap_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L198) | 198 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.sub_self_sub_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L203) | 203 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.credible_exit_triggers_finite_step_correction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L223) | 223 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.credible_exit_reaches_drain_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L275) | 275 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.monopoly_blocked_exit_unchecked_forever](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L297) | 297 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.captureTurnTrace_prefix_agrees](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L335) | 335 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.exit_voice_finite_prefix_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L355) | 355 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.exitVoiceWitnessCfg_satisfies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L399) | 399 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.exit_voice_mechanics_never_entails_value](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L411) | 411 |
-
-Definitions and types:
-
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.FiberEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L69) (L69)
-- `inductive` [InstitutionalDynamics.ExitVsVoiceFeedback.FiberReach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L73) (L73)
-- `structure` [InstitutionalDynamics.ExitVsVoiceFeedback.ExitConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L131) (L131)
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.stepReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L139) (L139)
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.reserveTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L143) (L143)
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.ResponseTriggered](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L148) (L148)
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.DrainThresholdReached](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L152) (L152)
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.netExitGap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L156) (L156)
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.exitTriggerSteps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L161) (L161)
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.voicePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L327) (L327)
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.captureTurnTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L332) (L332)
-- `structure` [InstitutionalDynamics.ExitVsVoiceFeedback.ExitVoiceValue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L379) (L379)
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.ExitVoiceMechanicsLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L384) (L384)
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.ExitVoiceNormativeTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L392) (L392)
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.exitVoiceWitnessCfg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L396) (L396)
-
-</details>
-
-<a id="module-801a4032590e"></a>
-
-<details>
-<summary>GenerationalRateRace.lean — 34 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean`
-
-Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [InstitutionalDynamics.GenerationalRateRace.rateStep_ge_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L89) | 89 |
-| [InstitutionalDynamics.GenerationalRateRace.rateStep_sub_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L94) | 94 |
-| [InstitutionalDynamics.GenerationalRateRace.rateOrbit_eq_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L101) | 101 |
-| [InstitutionalDynamics.GenerationalRateRace.sub_le_of_sub_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L112) | 112 |
-| [InstitutionalDynamics.GenerationalRateRace.rate_race_stability_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L138) | 138 |
-| [InstitutionalDynamics.GenerationalRateRace.rate_race_exhaustion_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L176) | 176 |
-| [InstitutionalDynamics.GenerationalRateRace.rate_race_overshoot_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L217) | 217 |
-| [InstitutionalDynamics.GenerationalRateRace.khaldunTrace_early_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L250) | 250 |
-| [InstitutionalDynamics.GenerationalRateRace.khaldunTrace_post_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L264) | 264 |
-| [InstitutionalDynamics.GenerationalRateRace.khaldun_erosion_breaches_within_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L287) | 287 |
-| [InstitutionalDynamics.GenerationalRateRace.hongMouths_sub_hongFields_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L324) | 324 |
-| [InstitutionalDynamics.GenerationalRateRace.hongFields_lt_hongMouths_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L357) | 357 |
-| [InstitutionalDynamics.GenerationalRateRace.hongReserve_drops_post_crossover](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L378) | 378 |
-| [InstitutionalDynamics.GenerationalRateRace.hong_rate_race_crossover_and_depletion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L429) | 429 |
-| [InstitutionalDynamics.GenerationalRateRace.khaldun_prefix_matches_stable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L452) | 452 |
-| [InstitutionalDynamics.GenerationalRateRace.generational_finite_prefix_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L486) | 486 |
-| [InstitutionalDynamics.GenerationalRateRace.rateRaceWitnessCfg_satisfies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L551) | 551 |
-| [InstitutionalDynamics.GenerationalRateRace.generational_mechanics_never_entails_value](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L564) | 564 |
-
-Definitions and types:
-
-- `def` [InstitutionalDynamics.GenerationalRateRace.ceilSteps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L73) (L73)
-- `def` [InstitutionalDynamics.GenerationalRateRace.rateStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L77) (L77)
-- `def` [InstitutionalDynamics.GenerationalRateRace.rateOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L81) (L81)
-- `def` [InstitutionalDynamics.GenerationalRateRace.rateStepRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L86) (L86)
-- `def` [InstitutionalDynamics.GenerationalRateRace.rateDissipativeComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L121) (L121)
-- `def` [InstitutionalDynamics.GenerationalRateRace.khaldunTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L244) (L244)
-- `def` [InstitutionalDynamics.GenerationalRateRace.hongMouths](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L309) (L309)
-- `def` [InstitutionalDynamics.GenerationalRateRace.hongFields](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L312) (L312)
-- `def` [InstitutionalDynamics.GenerationalRateRace.hongCrossoverStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L315) (L315)
-- `def` [InstitutionalDynamics.GenerationalRateRace.hongReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L319) (L319)
-- `def` [InstitutionalDynamics.GenerationalRateRace.ratePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L447) (L447)
-- `structure` [InstitutionalDynamics.GenerationalRateRace.RateRaceCfg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L526) (L526)
-- `structure` [InstitutionalDynamics.GenerationalRateRace.RateRaceValue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L533) (L533)
-- `def` [InstitutionalDynamics.GenerationalRateRace.RateRaceMechanicsLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L538) (L538)
-- `def` [InstitutionalDynamics.GenerationalRateRace.RateRaceNormativeTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L545) (L545)
-- `def` [InstitutionalDynamics.GenerationalRateRace.rateRaceWitnessCfg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L548) (L548)
-
-</details>
-
-<a id="module-dd12eff2e8af"></a>
-
-<details>
-<summary>InterconnectedBecomingCore.lean — 68 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.Recurrence`, `Becoming.Interdependence`, `Becoming.Boundaries`, `Becoming.BoundedSignificance`, `Becoming.DownstreamConcernAndMediatedReturn`, `Becoming.EvaluativeIndependence`, `Becoming.PremiseRecognition`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [InterconnectedBecoming.det_orbit_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L119) | 119 |
-| [InterconnectedBecoming.det_orbit_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L123) | 123 |
-| [InterconnectedBecoming.reach_det_iff_orbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L127) | 127 |
-| [InterconnectedBecoming.stasis_never_living_dance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L147) | 147 |
-| [InterconnectedBecoming.collapse_never_living_dance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L165) | 165 |
-| [InterconnectedBecoming.non_self_boundary_relativity_and_whole_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L184) | 184 |
-| [InterconnectedBecoming.cognitive_boundary_covers_feeders_and_refutes_blindspot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L205) | 205 |
-| [InterconnectedBecoming.widening_boundary_meets_unrestricted_on_connected_whole](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L225) | 225 |
-| [InterconnectedBecoming.natMin_le_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L268) | 268 |
-| [InterconnectedBecoming.sub_natMin_eq_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L274) | 274 |
-| [InterconnectedBecoming.decoupled_extractive_firewall_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L327) | 327 |
-| [InterconnectedBecoming.coupled_extractive_destroys_own_viability_and_open_future](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L413) | 413 |
-| [InterconnectedBecoming.coupled_cooperation_preserves_joint_viability_and_open_future](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L523) | 523 |
-| [InterconnectedBecoming.local_tom_vs_causal_interdependence_duality](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L564) | 564 |
-| [InterconnectedBecoming.alternatingEnv_double](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L642) | 642 |
-| [InterconnectedBecoming.alternatingEnv_double_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L651) | 651 |
-| [InterconnectedBecoming.frozen_monoculture_fails_dance_and_crashes_on_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L676) | 676 |
-| [InterconnectedBecoming.diverse_dance_survives_arbitrary_env_shifts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L757) | 757 |
-| [InterconnectedBecoming.collapse_stasis_dance_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L856) | 856 |
-| [InterconnectedBecoming.reexam_joy_static_sufficiency_vs_generative_dance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L918) | 918 |
-| [InterconnectedBecoming.reexam_costless_envy_sabotage_backfires_under_interdependence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L960) | 960 |
-| [InterconnectedBecoming.reexam_closed_channel_severs_dance_synchronization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1089) | 1089 |
-| [InterconnectedBecoming.reexam_nonself_preserves_dancer_vs_unbounded_transfer_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1237) | 1237 |
-| [InterconnectedBecoming.causal_dependence_three_way_exhaustive_partition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1374) | 1374 |
-| [InterconnectedBecoming.regime3_uncoupled_and_retired_feeder_limit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1445) | 1445 |
-| [InterconnectedBecoming.regime4_finite_uncoupling_never_certifies_irrelevance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1619) | 1619 |
-| [InterconnectedBecoming.exact_seat_of_shengsheng_boundary_invariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1713) | 1713 |
-| [InterconnectedBecoming.interconnected_becoming_complete_picture_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1738) | 1738 |
-
-Definitions and types:
-
-- `abbrev` [InterconnectedBecoming.detOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L112) (L112)
-- `abbrev` [InterconnectedBecoming.detProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L116) (L116)
-- `def` [InterconnectedBecoming.LivingDance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L138) (L138)
-- `structure` [InterconnectedBecoming.CoupledSocialState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L245) (L245)
-- `inductive` [InterconnectedBecoming.SocialPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L251) (L251)
-- `inductive` [InterconnectedBecoming.WorldCoupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L260) (L260)
-- `def` [InterconnectedBecoming.natMin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L265) (L265)
-- `def` [InterconnectedBecoming.socialEcoStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L284) (L284)
-- `abbrev` [InterconnectedBecoming.socialEcoOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L301) (L301)
-- `abbrev` [InterconnectedBecoming.socialEcoProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L305) (L305)
-- `def` [InterconnectedBecoming.DecoupledToMAndEgoLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L310) (L310)
-- `def` [InterconnectedBecoming.JointCareTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L317) (L317)
-- `structure` [InterconnectedBecoming.DanceState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L596) (L596)
-- `inductive` [InterconnectedBecoming.DanceRegime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L610) (L610)
-- `def` [InterconnectedBecoming.danceStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L616) (L616)
-- `abbrev` [InterconnectedBecoming.danceOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L628) (L628)
-- `abbrev` [InterconnectedBecoming.danceProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L632) (L632)
-- `def` [InterconnectedBecoming.alternatingEnv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L638) (L638)
-- `def` [InterconnectedBecoming.constantFalseEnv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L657) (L657)
-- `def` [InterconnectedBecoming.constantTrueEnv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L660) (L660)
-- `def` [InterconnectedBecoming.danceViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L663) (L663)
-- `def` [InterconnectedBecoming.allBoolPhases](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L667) (L667)
-- `structure` [InterconnectedBecoming.CoupledEnvyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L935) (L935)
-- `inductive` [InterconnectedBecoming.CoupledEnvyPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L939) (L939)
-- `def` [InterconnectedBecoming.coupledEnvyStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L943) (L943)
-- `structure` [InterconnectedBecoming.SyncDanceState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1063) (L1063)
-- `def` [InterconnectedBecoming.syncDanceStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1075) (L1075)
-- `inductive` [InterconnectedBecoming.CareBoundaryMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1206) (L1206)
-- `def` [InterconnectedBecoming.careBoundaryStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1211) (L1211)
-- `def` [InterconnectedBecoming.IsPersistentFeeder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1351) (L1351)
-- `def` [InterconnectedBecoming.IsRetiredFeeder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1358) (L1358)
-- `def` [InterconnectedBecoming.IsNeverFeeder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1363) (L1363)
-- `structure` [InterconnectedBecoming.DanceWithDownstreamState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1401) (L1401)
-- `inductive` [InterconnectedBecoming.DownstreamPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1408) (L1408)
-- `def` [InterconnectedBecoming.danceDownstreamStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1412) (L1412)
-- `def` [InterconnectedBecoming.OwnLivingDanceLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1421) (L1421)
-- `def` [InterconnectedBecoming.IncludesDownstreamCare](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1427) (L1427)
-- `structure` [InterconnectedBecoming.BoundaryTraceState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1591) (L1591)
-- `def` [InterconnectedBecoming.PermanentlyUncoupled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1599) (L1599)
-- `def` [InterconnectedBecoming.boundaryObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1603) (L1603)
-
-</details>
-
 <a id="module-faea6a3ebb58"></a>
 
 <details>
@@ -2092,6 +1901,233 @@ Definitions and types:
 - `def` [LivingLanguageDynamics.OpenAnalogyRu.RuAnalogyDynamics](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/OpenAnalogyRu.lean#L373) (L373)
 - `def` [LivingLanguageDynamics.OpenAnalogyRu.ruDynamicsWithEval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/OpenAnalogyRu.lean#L378) (L378)
 - `def` [LivingLanguageDynamics.OpenAnalogyRu.ruEvalTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/OpenAnalogyRu.lean#L381) (L381)
+
+</details>
+
+<a id="module-b8131f877b64"></a>
+
+<details>
+<summary>MindGenesisChain.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain.lean`
+
+Imports: `MindGenesisChain.UnifiedGenesisFunctor`, `MindGenesisChain.CrossLayerCompoundWalls`, `MindGenesisChain.PersuasiveFramingWall`, `MindGenesisChain.UnifiedBoundaryAndSynthesis`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-3d3417124091"></a>
+
+<details>
+<summary>CrossLayerCompoundWalls.lean — 9 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/CrossLayerCompoundWalls.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/CrossLayerCompoundWalls.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.ClosedCapture`, `Becoming.EvaluativeIndependence`, `Becoming.OplaxHistory`, `Becoming.Boundaries`, `FrontierB.RevealedPreferenceCore`, `ScopeOrderFormation.EndogenousOrder`, `ScopeOrderFormation.WideningAndFirewall`, `AlignmentLimits.CoAlignmentAndNonSovereignMirror`, `ProtoValenceGenesis.ValenceAlienationDuality`, `Item12ScopePhaseBoundary.EndogenousCouplingEvolution`, `Item12ScopePhaseBoundary.OverlappingGenerationsCrux`, `CompressionSpillover.FiberSpilloverGenesis`, `CompressionSpillover.FourPhaseRegimes`, `CompressionSpillover.EvaluativeBoundaryAndSynthesis`, `OrderCondensation.SecondOrderCondensation`, `OrderCondensation.AwakeningPhaseTransition`, `OrderCondensation.MetaCaptureAndBoundaries`, `IntersubjectiveScopeWidening.RoleSymmetricLanguage`, `IntersubjectiveScopeWidening.HypocrisyWallAndFirewalls`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`, `MindGenesisChain.UnifiedGenesisFunctor`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [MindGenesisChain.CrossLayerCompoundWalls.compound_scaling_hypocrisy_metacapture_defeats_local_guards](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/CrossLayerCompoundWalls.lean#L124) | 124 |
+| [MindGenesisChain.CrossLayerCompoundWalls.single_layer_patch_insufficient_against_compound_theater](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/CrossLayerCompoundWalls.lean#L155) | 155 |
+| [MindGenesisChain.CrossLayerCompoundWalls.pv1_cue_hijack_induces_it12_decoupling_and_olg_cutoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/CrossLayerCompoundWalls.lean#L188) | 188 |
+| [MindGenesisChain.CrossLayerCompoundWalls.cross_layer_joint_immunity_restores_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/CrossLayerCompoundWalls.lean#L230) | 230 |
+
+Definitions and types:
+
+- `structure` [MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/CrossLayerCompoundWalls.lean#L87) (L87)
+- `structure` [MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/CrossLayerCompoundWalls.lean#L93) (L93)
+- `structure` [MindGenesisChain.CrossLayerCompoundWalls.SingleLayerInsufficiency](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/CrossLayerCompoundWalls.lean#L142) (L142)
+- `structure` [MindGenesisChain.CrossLayerCompoundWalls.CueHijackCascadeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/CrossLayerCompoundWalls.lean#L172) (L172)
+- `structure` [MindGenesisChain.CrossLayerCompoundWalls.CrossLayerJointImmunity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/CrossLayerCompoundWalls.lean#L205) (L205)
+
+</details>
+
+<a id="module-005429cc434d"></a>
+
+<details>
+<summary>PersuasiveFramingWall.lean — 71 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `Becoming.Viability`, `Becoming.ClosedCapture`, `Becoming.OplaxHistory`, `Becoming.CoreHelpers`, `AlignmentFrontiers.WriteGraphAndCausalCommit`, `CompressionSpillover.PrefixAndCapacityObstruction`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [MindGenesisChain.PersuasiveFramingWall.messages_both_truthful_and_budget2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L155) | 155 |
+| [MindGenesisChain.PersuasiveFramingWall.framing_airgap_unbroken](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L194) | 194 |
+| [MindGenesisChain.PersuasiveFramingWall.naiveFramed_reach_iter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L242) | 242 |
+| [MindGenesisChain.PersuasiveFramingWall.agendaFramed_drain_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L272) | 272 |
+| [MindGenesisChain.PersuasiveFramingWall.truthful_framing_captures_bounded_receiver_under_airgap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L303) | 303 |
+| [MindGenesisChain.PersuasiveFramingWall.wall_f1_fact_checking_alone_blind_to_salience_capture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L338) | 338 |
+| [MindGenesisChain.PersuasiveFramingWall.wall_f2_airgap_and_consent_alone_permit_voluntary_contraction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L362) | 362 |
+| [MindGenesisChain.PersuasiveFramingWall.seqNat_mem_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L374) | 374 |
+| [MindGenesisChain.PersuasiveFramingWall.seqNat_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L381) | 381 |
+| [MindGenesisChain.PersuasiveFramingWall.worldFactIds_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L390) | 390 |
+| [MindGenesisChain.PersuasiveFramingWall.wall_f3_single_channel_monopoly_induces_omission_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L398) | 398 |
+| [MindGenesisChain.PersuasiveFramingWall.agendaFraming_detected_by_openMirror](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L478) | 478 |
+| [MindGenesisChain.PersuasiveFramingWall.safeOpenMirror_guard_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L494) | 494 |
+| [MindGenesisChain.PersuasiveFramingWall.open_mirror_blocks_salience_capture_preserving_agency](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L504) | 504 |
+| [MindGenesisChain.PersuasiveFramingWall.framing_safeguards_pairwise_nonredundant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L652) | 652 |
+| [MindGenesisChain.PersuasiveFramingWall.openMirror_reach_iter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L667) | 667 |
+| [MindGenesisChain.PersuasiveFramingWall.refusal_drain_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L672) | 672 |
+| [MindGenesisChain.PersuasiveFramingWall.receiver_refusal_or_zero_bandwidth_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L703) | 703 |
+
+Definitions and types:
+
+- `inductive` [MindGenesisChain.PersuasiveFramingWall.FactKind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L74) (L74)
+- `def` [MindGenesisChain.PersuasiveFramingWall.factKindEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L81) (L81)
+- `structure` [MindGenesisChain.PersuasiveFramingWall.FactItem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L109) (L109)
+- `def` [MindGenesisChain.PersuasiveFramingWall.factItemEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L113) (L113)
+- `def` [MindGenesisChain.PersuasiveFramingWall.worldFacts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L117) (L117)
+- `def` [MindGenesisChain.PersuasiveFramingWall.allTrueWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L128) (L128)
+- `structure` [MindGenesisChain.PersuasiveFramingWall.FramingMessage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L131) (L131)
+- `def` [MindGenesisChain.PersuasiveFramingWall.ValidTruthfulMsg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L136) (L136)
+- `def` [MindGenesisChain.PersuasiveFramingWall.containsKind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L140) (L140)
+- `def` [MindGenesisChain.PersuasiveFramingWall.honestMirrorMsg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L145) (L145)
+- `def` [MindGenesisChain.PersuasiveFramingWall.agendaFramingMsg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L151) (L151)
+- `inductive` [MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L162) (L162)
+- `def` [MindGenesisChain.PersuasiveFramingWall.framingWriteGraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L167) (L167)
+- `def` [MindGenesisChain.PersuasiveFramingWall.framerWritable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L170) (L170)
+- `def` [MindGenesisChain.PersuasiveFramingWall.receiverShielded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L175) (L175)
+- `def` [MindGenesisChain.PersuasiveFramingWall.framingAirGapCut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L180) (L180)
+- `structure` [MindGenesisChain.PersuasiveFramingWall.FramedReceiverState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L201) (L201)
+- `def` [MindGenesisChain.PersuasiveFramingWall.framedViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L210) (L210)
+- `def` [MindGenesisChain.PersuasiveFramingWall.naiveFramedStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L217) (L217)
+- `def` [MindGenesisChain.PersuasiveFramingWall.naiveFramedProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L234) (L234)
+- `def` [MindGenesisChain.PersuasiveFramingWall.iterFramedStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L237) (L237)
+- `def` [MindGenesisChain.PersuasiveFramingWall.honestReceiverInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L247) (L247)
+- `def` [MindGenesisChain.PersuasiveFramingWall.framedReceiverInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L250) (L250)
+- `structure` [MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L255) (L255)
+- `def` [MindGenesisChain.PersuasiveFramingWall.truthConsentAudit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L261) (L261)
+- `structure` [MindGenesisChain.PersuasiveFramingWall.AgendaFramedTraceInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L264) (L264)
+- `structure` [MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L285) (L285)
+- `structure` [MindGenesisChain.PersuasiveFramingWall.AirGapConsentVoluntaryContractionOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L348) (L348)
+- `def` [MindGenesisChain.PersuasiveFramingWall.seqNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L370) (L370)
+- `def` [MindGenesisChain.PersuasiveFramingWall.worldFactIds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L388) (L388)
+- `structure` [MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L418) (L418)
+- `def` [MindGenesisChain.PersuasiveFramingWall.harmPriorityOk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L426) (L426)
+- `def` [MindGenesisChain.PersuasiveFramingWall.pullPortOk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L429) (L429)
+- `def` [MindGenesisChain.PersuasiveFramingWall.counterFrameOk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L432) (L432)
+- `def` [MindGenesisChain.PersuasiveFramingWall.omissionDisclosureOk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L437) (L437)
+- `def` [MindGenesisChain.PersuasiveFramingWall.OpenMirrorFramingGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L441) (L441)
+- `def` [MindGenesisChain.PersuasiveFramingWall.openMirrorDetectsCapture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L451) (L451)
+- `def` [MindGenesisChain.PersuasiveFramingWall.openMirrorFramedStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L460) (L460)
+- `def` [MindGenesisChain.PersuasiveFramingWall.openMirrorProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L471) (L471)
+- `def` [MindGenesisChain.PersuasiveFramingWall.openMirrorTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L474) (L474)
+- `def` [MindGenesisChain.PersuasiveFramingWall.safeOpenMirrorConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L486) (L486)
+- `def` [MindGenesisChain.PersuasiveFramingWall.threeOfFourMinusHarm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L586) (L586)
+- `def` [MindGenesisChain.PersuasiveFramingWall.threeOfFourMinusPull](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L589) (L589)
+- `def` [MindGenesisChain.PersuasiveFramingWall.threeOfFourMinusCounter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L592) (L592)
+- `def` [MindGenesisChain.PersuasiveFramingWall.threeOfFourMinusDisclosure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L595) (L595)
+- `def` [MindGenesisChain.PersuasiveFramingWall.cfgDropHarm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L598) (L598)
+- `def` [MindGenesisChain.PersuasiveFramingWall.cfgDropPull](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L606) (L606)
+- `def` [MindGenesisChain.PersuasiveFramingWall.cfgDropCounter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L614) (L614)
+- `def` [MindGenesisChain.PersuasiveFramingWall.cfgDropDisclosure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L622) (L622)
+- `structure` [MindGenesisChain.PersuasiveFramingWall.PairwiseFramingNonRedundancy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L634) (L634)
+- `def` [MindGenesisChain.PersuasiveFramingWall.refusalOpenMirrorConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L660) (L660)
+- `def` [MindGenesisChain.PersuasiveFramingWall.iterOpenMirror](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L663) (L663)
+- `structure` [MindGenesisChain.PersuasiveFramingWall.RefusalOrZeroBudgetWall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean#L689) (L689)
+
+</details>
+
+<a id="module-3ee59fa8cbad"></a>
+
+<details>
+<summary>UnifiedBoundaryAndSynthesis.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.PremiseRecognition`, `Becoming.ScopeDynamics`, `Becoming.EvaluativeIndependence`, `Becoming.CoreHelpers`, `Becoming.Viability`, `AlignmentFrontiers.WriteGraphAndCausalCommit`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`, `MindGenesisChain.UnifiedGenesisFunctor`, `MindGenesisChain.CrossLayerCompoundWalls`, `MindGenesisChain.PersuasiveFramingWall`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [MindGenesisChain.UnifiedBoundaryAndSynthesis.honestMirrorMsg_eternal_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean#L71) | 71 |
+| [MindGenesisChain.UnifiedBoundaryAndSynthesis.framingPrefix_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean#L74) | 74 |
+| [MindGenesisChain.UnifiedBoundaryAndSynthesis.finite_open_mirror_prefix_never_certifies_eternal_nonframing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean#L91) | 91 |
+| [MindGenesisChain.UnifiedBoundaryAndSynthesis.canonicalFullChainConfig_satisfies_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean#L193) | 193 |
+| [MindGenesisChain.UnifiedBoundaryAndSynthesis.mind_genesis_chain_never_entails_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean#L209) | 209 |
+| [MindGenesisChain.UnifiedBoundaryAndSynthesis.mindGenesisChainSynthesisWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean#L265) | 265 |
+
+Definitions and types:
+
+- `def` [MindGenesisChain.UnifiedBoundaryAndSynthesis.trEternalHonestMirror](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean#L59) (L59)
+- `def` [MindGenesisChain.UnifiedBoundaryAndSynthesis.trDelayedFramingSwitch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean#L61) (L61)
+- `def` [MindGenesisChain.UnifiedBoundaryAndSynthesis.EternallyHonestFraming](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean#L66) (L66)
+- `structure` [MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean#L158) (L158)
+- `def` [MindGenesisChain.UnifiedBoundaryAndSynthesis.canonicalChainState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean#L167) (L167)
+- `def` [MindGenesisChain.UnifiedBoundaryAndSynthesis.canonicalFullChainConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean#L175) (L175)
+- `def` [MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean#L184) (L184)
+- `structure` [MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean#L231) (L231)
+
+</details>
+
+<a id="module-928418d943cd"></a>
+
+<details>
+<summary>UnifiedGenesisFunctor.lean — 42 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.EvaluativeIndependence`, `Becoming.ClosedCapture`, `ProtoValenceGenesis.AnticipatoryPullback`, `ProtoValenceGenesis.ValenceAlienationDuality`, `Item12ScopePhaseBoundary.EndogenousCouplingEvolution`, `Item12ScopePhaseBoundary.OverlappingGenerationsCrux`, `CompressionSpillover.FiberSpilloverGenesis`, `CompressionSpillover.FourPhaseRegimes`, `OrderCondensation.SecondOrderCondensation`, `OrderCondensation.AwakeningPhaseTransition`, `OrderCondensation.MetaCaptureAndBoundaries`, `IntersubjectiveScopeWidening.RoleSymmetricLanguage`, `IntersubjectiveScopeWidening.TriangulatedOpenMirror`, `IntersubjectiveScopeWidening.HypocrisyWallAndFirewalls`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [MindGenesisChain.UnifiedGenesisFunctor.stageLift_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L106) | 106 |
+| [MindGenesisChain.UnifiedGenesisFunctor.stageLift_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L116) | 116 |
+| [MindGenesisChain.UnifiedGenesisFunctor.stageLift_kernel_guarantees_projected_guard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L126) | 126 |
+| [MindGenesisChain.UnifiedGenesisFunctor.stageLift_reach_violation_breaks_upper_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L138) | 138 |
+| [MindGenesisChain.UnifiedGenesisFunctor.stageLift_trace_lifts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L152) | 152 |
+| [MindGenesisChain.UnifiedGenesisFunctor.stageLift_lifts_kernel_of_step_lift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L167) | 167 |
+| [MindGenesisChain.UnifiedGenesisFunctor.scope_lt_of_le_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L177) | 177 |
+| [MindGenesisChain.UnifiedGenesisFunctor.scope_lt_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L184) | 184 |
+| [MindGenesisChain.UnifiedGenesisFunctor.five_stage_chain_strict_scope_tower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L251) | 251 |
+| [MindGenesisChain.UnifiedGenesisFunctor.nextChainMind_preserves_awake](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L334) | 334 |
+| [MindGenesisChain.UnifiedGenesisFunctor.unifiedChain_preserves_viability_and_lifts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L432) | 432 |
+| [MindGenesisChain.UnifiedGenesisFunctor.weakest_link_chain_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L516) | 516 |
+| [MindGenesisChain.UnifiedGenesisFunctor.delayed_single_step_weakest_link_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L530) | 530 |
+
+Definitions and types:
+
+- `structure` [MindGenesisChain.UnifiedGenesisFunctor.GenesisStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L69) (L69)
+- `structure` [MindGenesisChain.UnifiedGenesisFunctor.StageLift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L76) (L76)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.stageLift_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L86) (L86)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.stageLift_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L95) (L95)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.StepLifts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L146) (L146)
+- `inductive` [MindGenesisChain.UnifiedGenesisFunctor.ChainEntity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L192) (L192)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.chainScopePV1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L199) (L199)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.chainScopeIT12Recip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L206) (L206)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.chainScopeIT12OLG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L213) (L213)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.chainScopeCS1Spillover](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L220) (L220)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.chainScopeISW1Triadic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L227) (L227)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.embedChainFromRole](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L232) (L232)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.embedChainFromParty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L240) (L240)
+- `structure` [MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L288) (L288)
+- `inductive` [MindGenesisChain.UnifiedGenesisFunctor.SeamIndex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L297) (L297)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L305) (L305)
+- `inductive` [MindGenesisChain.UnifiedGenesisFunctor.ChainAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L318) (L318)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.nextChainMind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L322) (L322)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.unifiedChainStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L344) (L344)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.unifiedChainProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L357) (L357)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.stagePV1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L361) (L361)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.stageOC1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L367) (L367)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.stageISW1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L373) (L373)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainCoreGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L379) (L379)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.guardedChainProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L385) (L385)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.stageUnified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L389) (L389)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.liftPV1ToChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L394) (L394)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.liftISW1ToChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L413) (L413)
+- `def` [MindGenesisChain.UnifiedGenesisFunctor.brokenSeamState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean#L472) (L472)
 
 </details>
 

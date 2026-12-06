@@ -11,6 +11,46 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 8 of 8
 
+<a id="module-f852dc501c89"></a>
+
+<details>
+<summary>PerronPrimitive.lean — 9 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronPrimitive.lean) · [Theory](../../chapters/08-METHOD.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp4-next-step-2026-11-30/README.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronPrimitive.lean`
+
+Imports: `Representation.PerronGap`, `Mathlib.Algebra.Ring.GeomSum`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.Representation.PerronPrimitive.range_preserved](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronPrimitive.lean#L43) | 43 |
+| [Becoming.Representation.PerronPrimitive.spread_nonincreasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronPrimitive.lean#L55) | 55 |
+| [Becoming.Representation.PerronPrimitive.primitive_left_eigen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronPrimitive.lean#L65) | 65 |
+| [Becoming.Representation.PerronPrimitive.primitive_settles](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronPrimitive.lean#L81) | 81 |
+| [Becoming.Representation.PerronPrimitive.exists_primitive_settling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronPrimitive.lean#L145) | 145 |
+| [Becoming.Representation.PerronPrimitive.primitive_generalized](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronPrimitive.lean#L162) | 162 |
+| [Becoming.Representation.PerronPrimitive.swap_settling_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronPrimitive.lean#L181) | 181 |
+| [Becoming.Representation.PerronPrimitive.identity_generalized_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronPrimitive.lean#L212) | 212 |
+| [Becoming.Representation.PerronPrimitive.triangular_left_eigen_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronPrimitive.lean#L237) | 237 |
+
+</details>
+
+<a id="module-59fe2d77bb31"></a>
+
+<details>
+<summary>ResourceSpectrum.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum.lean`
+
+Imports: `ResourceSpectrum.AsymptoticSpectrum`, `ResourceSpectrum.SharedObservationGeometry`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
 <a id="module-799d7e039935"></a>
 
 <details>

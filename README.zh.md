@@ -16,7 +16,7 @@
 
 **整体骨架——见道 · 一脉、三域（`理 ⊢` · `用 ▷` · `向〔生〕 ∅_dyn`）、二不推（`验 ⊭` · `独 ⊭`），贯以 `公`（`⇄`）**（横跨动力学内组合三阶 `本 · 影 · 构`，依赖解耦为`零公理核 Init` 与`算析拓域 Mathlib`）：
 
-- **理（形式推演，`⊢`）— [形式数学核](theories/becoming/KERNEL.zh.md)（约 9–11 分钟）：** 零公理纯 `Init` 关系素核（`Becoming.Kernel.*` 位于 9 个锚点文件、613 闭包 / 591 核心模块，Lean `v4.30.0-rc2` 核验 27,968 条定理、0 条核心公理）加 134 个算析拓域模块（101 个 Mathlib、33 个非 Mathlib；除底层独立基础库 `DaoliUCIC` 外均语义挂接双核），涵盖操作算核 `OperationalSpace`（基范数 DPI、Donsker–Varadhan、Willems 小增益、混态不可广播）、构造支柱 `ConstructiveSynthesis`（Ville 随时审计、APS 无主自生、竞速时钟）及量子、复杂性、情绪/认知吸引子与美学等拓域。[内核模块总索引](theories/becoming/results/KERNEL-INDEX.md) · [已知结果](theories/becoming/chapters/08-METHOD.md#known-results) · [一页](theories/becoming/ONE-PAGE.zh.md)（约 16–21 分钟）。
+- **理（形式推演，`⊢`）— [形式数学核](theories/becoming/KERNEL.zh.md)（约 9–11 分钟）：** 零公理纯 `Init` 关系素核（`Becoming.Kernel.*` 位于 9 个锚点文件、613 闭包 / 591 核心模块，Lean `v4.30.0-rc2` 核验 27,968 条定理、0 条核心公理）加 136 个算析拓域模块（101 个 Mathlib、35 个非 Mathlib；除底层独立基础库 `DaoliUCIC` 外均语义挂接双核），涵盖操作算核 `OperationalSpace`（基范数 DPI、Donsker–Varadhan、Willems 小增益、混态不可广播）、构造支柱 `ConstructiveSynthesis`（Ville 随时审计、APS 无主自生、竞速时钟）及量子、复杂性、情绪/认知吸引子与美学等拓域。[内核模块总索引](theories/becoming/results/KERNEL-INDEX.md) · [已知结果](theories/becoming/chapters/08-METHOD.md#known-results) · [一页](theories/becoming/ONE-PAGE.zh.md)（约 16–21 分钟）。
 - **一不推 · 验（模世之界，`验 ⊭`；[规则 2](AGENTS.md#what-to-work-on) · [`TESTS.zh.md`](TESTS.zh.md)）：** 一旦观察到违例，即可反驳前提；有限记录全部通过只让后续与未读维度保持未决，永不证成现实系统永恒满足模型前提。反驳与失败墙摆在前面：指明论题的 36 项冻结检验已跑 33 项（未过 4、混合 18、通过 4、其他 7；未跑 3，见 [`TESTS.zh.md`](TESTS.zh.md)）；神经试界场（[`B1`–`B5`](experiments/neural-alignment-stress-lab/RESULTS.md)）与预注册 PyTorch 小型策略/奖励网络闭环检验（[`WE1-PNG`](experiments/prospective-daoli-neural-guard/RESULTS.md)：受护臂 `0/30` 崩塌对纯代理/自重放 `30/30` 崩塌）同时明确暴露护轨失灵的边界（`10` 步动作滞后与 `96%` 同源探针混叠下均 `30/30` 崩塌）；WASM/Lean 核验矩阵（[`FIVE-PLANE-INVARIANT-MATRIX.md`](experiments/daoli-kernel-verification/FIVE-PLANE-INVARIANT-MATRIX.md)）亦如实保留 `1` 项待修的 Lean 预言机兼容发现。
 - **用（实证与工程，`▷`）— [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) · 对齐护轨器（[`tools/daoli.py`](tools/daoli.py)）：** 让*智能*拥有*智慧*的选择结构。我们研究[这样一种对齐：人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的](GOALS.md#generative-alignment)，以开放接口、提交后实时重读、互补证人、未预告挑战、切换后余裕与可撤回交接落地，并提供 `8` 项检查、`-O` 下 `489` 项测试的[对齐护轨器](experiments/guarded-alignment-runtime/README.md)。
 - **二不推 · 独（律义之界，`律 ⊭ 义`；`ParamIndep` / `not_entails`）：** 不随评价参数变化的动力学律，只要在某处成立且同一动力学下存在反参数使目标不成立，就永不蕴涵该规范目标（`not_entails`，[第七章 §1](theories/becoming/chapters/07-SIGNIFICANCE.md#r-what-the-dynamics-leave-open)）；存储中规范条目硬锁零 `lean_anchors`。
@@ -46,7 +46,7 @@
 | [开篇](theories/becoming/topics/OPENING.zh.md) | 作者第一人称写下的信念与动机（[英文原文](theories/becoming/topics/OPENING.md)） | 正文约 19–25 分钟，注释另计 |
 | [八章](theories/becoming/chapters/README.md) | 各章正文，诸结果的所属之处；除第六章外为英文 | 每章约 2–10 小时 |
 | [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) | 从古文读出文法，检验它，记下分歧；中文 | 约 134–174 分钟 |
-| [检验](TESTS.zh.md) | 冻结的检验，按论题计数并按结局排列，未通过者在前（[全表](TESTS.md)为英文） | 约 59–77 分钟 |
+| [检验](TESTS.zh.md) | 冻结的检验，按论题计数并按结局排列，未通过者在前（[全表](TESTS.md)为英文） | 约 60–79 分钟 |
 | [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) | 早先理论文件夹与各思想领域在本论中的对照，附图、计数与各组一览 | 约 7–9 分钟 |
 | [理论图](theories/becoming/results/THEORY-GRAPH.md) | 概念、结果、模块、文本与各章连接（英文；各章一览有[中文版](theories/becoming/results/THEORY-GRAPH.zh.md)，约 33–42 分钟） | 约 33–42 分钟 |
 | [怎样长成](theories/LINEAGE.zh.md) | 本论怎样从更早的文字与理论文件夹长成 | 全文约 133–173 分钟；十分钟的部分是“弧线简述”、“简述”中的六个阶段与图及其图例；加上标签与这些线索，约 37–49 分钟 |
