@@ -4,7 +4,7 @@
 
 [Home](../../README.md) · [中文](LIVING-LENSES.zh.md) · [Formal Kernel](KERNEL.md) · [Start Here](topics/START-HERE.md) · [Terminology](../../TERMINOLOGY.md) · [Wisdom Kernel](daoli/WISDOM-KERNEL.md) · [Tests](../../TESTS.md) · [Direction](../../_process/DIRECTION.md)
 
-> **One generative tension, four irreducible mathematical pillars (the Warp), open situational toolboxes (the Weft), joined by one open common ground.** Generated directly by [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) scanning `periphery-manifest.json` (**137** active domains) and actual Lean `import` graphs—adding `+0` wrapper packages and keeping all sealed receipts intact.
+> **One generative tension, four irreducible mathematical pillars (the Warp), open situational toolboxes (the Weft), joined by one open common ground.** Generated directly by [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) scanning `periphery-manifest.json` (**138** active domains) and actual Lean `import` graphs—adding `+0` wrapper packages and keeping all sealed receipts intact.
 
 ## 1. Three Doors In (Enter From Your Question)
 
@@ -43,7 +43,7 @@ All older top-level lists converge cleanly onto one orthogonal coordinate system
 
 ## 4. The Weft: Open Situational Lenses & Irreducible Carrier Razor
 
-Current `periphery-manifest.json` count: **137** active domains (`spine=6` · `living-lens=121` across 6 open situational clusters · `transverse-bridge=6` · `archived-capstone=4` · `unmapped_yet=0`).
+Current `periphery-manifest.json` count: **138** active domains (`spine=6` · `living-lens=122` across 6 open situational clusters · `transverse-bridge=6` · `archived-capstone=4` · `unmapped_yet=0`).
 
 Every top-level lens earns its seat via four non-negotiable cards (**Irreducible Carrier Razor**): *(1) Native Predicament · (2) Irreducible Carrier Structure beyond bare `Becoming.Kernel.*` · (3) Static Import-Verified Spine Pillars · (4) Divergence & Failure Walls (`TESTS.md`)*.
 
@@ -79,11 +79,11 @@ Every top-level lens earns its seat via four non-negotiable cards (**Irreducible
 - **4. Divergence & Failure Walls:** Explicitly carries Mathlib analytic axioms (`propext`, `Classical.choice`, `Quot.sound`) outside L0 zero-axiom reach, and `ScaleRenormalization` / `CFP9` fail wherever RG flow loses Markov closure or gauge slicing hits Gribov horizons.
 - **Entry Points:** [Cross-Scale Unification](results/records/cross-scale-unification-windows-and-conditioning.md) · [Quantum Deep Foundations](results/records/quantum-deep-foundations-measure-pbr-highdim-microcausality.md) · [Infinite-Dim OperationalSpace](results/records/infinite-dimensional-operational-base-and-exergy-bridge.md)
 
-### Computation, Circuits & Combinatorial Barriers (`L-computation-complexity` · `17` domains: `1` 0-ax / `16` Mathlib)
+### Computation, Circuits & Combinatorial Barriers (`L-computation-complexity` · `18` domains: `2` 0-ax / `16` Mathlib)
 
 - **1. Native Predicament:** Why do local step-bounded solvers fail across overlap gaps while global algebra leaps over them, why do shallow quantum circuits beat classical light cones, and how far do circuit-compression lower bounds actually reach?
 - **2. Irreducible Carrier:** 3D RHG syndrome spacetime distance (`p_circ`), 2D GHZ parity light-cone isolation, Williams `FastCAPP → NEXP ⊄ C` non-black-box diagonalization, OGP local-stability gaps, and Kolmogorov incompressibility.
-- **3. Verified Spine Pillar Coverage (static imports):** `P1:14, P2:14, P3:11, P4:12` (`CatClosure`, `ComplexityBarriers`, `CompositionalDepth`, `ComputationalArrow`, `DualGluing`, `FaultTolerantShallowQuantum`, `InfoTheoryClosure`, `KRWComposition` (+9 more; **17** total))
+- **3. Verified Spine Pillar Coverage (static imports):** `P1:15, P2:14, P3:11, P4:13` (`CatClosure`, `ComplexityBarriers`, `CompositionalDepth`, `ComputationalArrow`, `DualGluing`, `FaultTolerantShallowQuantum`, `InfoTheoryClosure`, `KRWComposition` (+10 more; **18** total))
 - **4. Divergence & Failure Walls:** Explicitly proves `ParamIndep` scope boundaries (`NEXP ⊭ NP`, `QNC⁰ ≠ NC⁰ ⊭ P ≠ BQP`): none of these circuit/query separations resolve ZFC-open `P vs NP`.
 - **Entry Points:** [PnP Frontier Bridge](results/records/pnp-frontier-bridge-and-complexity-walls.md) · [Quantum Shallow Advantage](results/records/quantum-shallow-circuit-advantage-and-light-cone-bound.md) · [Overlap-Gap Gluing](results/records/overlap-gap-gluing-and-step-stability.md)
 
@@ -105,7 +105,7 @@ Every top-level lens earns its seat via four non-negotiable cards (**Irreducible
 
 ## 5. Subtraction Ledger & Anti-Bloat Admission Gate
 
-- **Live Topology Reality:** **54** modules have `fan-in = 0` in `periphery-manifest.json`; **4** historical shells/capstones are explicitly separated as `archived-capstone` (`Becoming.FallibleInquiry`(`fi=0`), `BecomingReals`(`fi=0`), `RenewalBridge`(`fi=0`), `UniversalKernel`(`fi=0`)) rather than displayed as mathematical spine.
+- **Live Topology Reality:** **55** modules have `fan-in = 0` in `periphery-manifest.json`; **4** historical shells/capstones are explicitly separated as `archived-capstone` (`Becoming.FallibleInquiry`(`fi=0`), `BecomingReals`(`fi=0`), `RenewalBridge`(`fi=0`), `UniversalKernel`(`fi=0`)) rather than displayed as mathematical spine.
 - **Duplicate-Primitive Ratchet (non-`Becoming` `.lean` files; monotonic non-increasing):** `FiberSplit = 5/5` · `ParamIndep = 3/3` · `FinitePrefix* = 1/1`.
 - **Rule 2 `unmapped_yet` Reserve:** currently `0` domains.
 - **Three-Question Admission Gate:** Before adding any future Lean package, state which single contribution it makes: *(a) sharpens P1–P4 directly*, *(b) contributes an irreducible carrier or empirical recognition eye*, or *(c) confronts existing premises with a non-synthetic external counterexample*—otherwise fold downward into [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) or merge into an existing lens.

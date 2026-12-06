@@ -4,7 +4,7 @@
 
 [首页](../../README.zh.md) · [English](LIVING-LENSES.md) · [形式数学核](KERNEL.zh.md) · [快速入门](topics/START-HERE.zh.md) · [现行术语](../../TERMINOLOGY.md) · [智慧内核](daoli/WISDOM-KERNEL.md) · [实验检验](../../TESTS.zh.md) · [研究方向](../../_process/DIRECTION.md)
 
-> **一干四柱为经，开放活棱镜为纬，公共桥面贯通其中。** 本文档由 [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) 直接静态扫描 `periphery-manifest.json`（当前 **137** 个活跃扩展域）与全部 `.lean` 实际 `import` 生成，不新建第 `138` 个包装包，不触碰核心哈希，只把真实结构照亮。
+> **一干四柱为经，开放活棱镜为纬，公共桥面贯通其中。** 本文档由 [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) 直接静态扫描 `periphery-manifest.json`（当前 **138** 个活跃扩展域）与全部 `.lean` 实际 `import` 生成，不新建第 `139` 个包装包，不触碰核心哈希，只把真实结构照亮。
 
 ## 1. 三扇门入口（按你的来意走进来）
 
@@ -43,7 +43,7 @@
 
 ## 4. 纬轴：开放情境棱镜（独见四底牌 + 公共桥面 `公 ⇄`）
 
-当前活跃 `periphery-manifest.json` 共 **137** 域：`spine=6` · `living-lens=121`（暂聚 `6` 组，**表列永远敞开，拒绝封死为固定学科抽屉**）· `transverse-bridge=6` · `archived-capstone=4` · `unmapped_yet=0`。
+当前活跃 `periphery-manifest.json` 共 **138** 域：`spine=6` · `living-lens=122`（暂聚 `6` 组，**表列永远敞开，拒绝封死为固定学科抽屉**）· `transverse-bridge=6` · `archived-capstone=4` · `unmapped_yet=0`。
 
 每一面活棱镜必须交出**四张底牌（独见剃刀）**：*(1) 本域真问 · (2) 不可约载体独见 · (3) 静态 `import` 实证所映母柱 · (4) 与主干相分及 `TESTS.md` 失败墙*。
 
@@ -79,11 +79,11 @@
 - **④ 相分与失败墙：** 明确需要 Mathlib 连续分析公理体系（超出零公理素核边界），且在 RG 失去马尔可夫闭合或规范场遇 Gribov 视界处给出明确失灵边界。
 - **直接入口：** [Cross-Scale Unification](results/records/cross-scale-unification-windows-and-conditioning.md) · [Quantum Deep Foundations](results/records/quantum-deep-foundations-measure-pbr-highdim-microcausality.md) · [Infinite-Dim OperationalSpace](results/records/infinite-dimensional-operational-base-and-exergy-bridge.md)
 
-### 计算、电路与组合复杂度壁垒（`L-computation-complexity` · `17` 域：`1` 零公理 / `16` Mathlib）
+### 计算、电路与组合复杂度壁垒（`L-computation-complexity` · `18` 域：`2` 零公理 / `16` Mathlib）
 
 - **① 本域真问：** 为什么受限局域求解器在重叠间隙（OGP）前卡死、全局消元却能一步跳越？浅层量子光锥为何胜过经典电路？Williams 与超线性线电路 `FastCAPP` 下界的真范围壁垒究竟划在哪里？
 - **② 不可约载体独见：** 三维 RHG 时空码距与容错阈值、二维 GHZ 奇偶光锥隔离、Williams 非黑盒对角化、XORSAT 重叠间隙及柯尔莫哥洛夫不可压缩计数。
-- **③ 实扫所映母柱（静态 `import` 计数）：** `P1:14, P2:14, P3:11, P4:12`（覆盖域：`CatClosure`, `ComplexityBarriers`, `CompositionalDepth`, `ComputationalArrow`, `DualGluing`, `FaultTolerantShallowQuantum`, `InfoTheoryClosure`, `KRWComposition` 等共 **17** 域）
+- **③ 实扫所映母柱（静态 `import` 计数）：** `P1:15, P2:14, P3:11, P4:13`（覆盖域：`CatClosure`, `ComplexityBarriers`, `CompositionalDepth`, `ComputationalArrow`, `DualGluing`, `FaultTolerantShallowQuantum`, `InfoTheoryClosure`, `KRWComposition` 等共 **18** 域）
 - **④ 相分与失败墙：** 严格显式标明复杂度作用域界（`NEXP ⊭ NP`、`QNC⁰ ≠ NC⁰ ⊭ P ≠ BQP`）：没有任何条定理越界宣称证明了 `P ≠ NP`。
 - **直接入口：** [PnP Frontier Bridge](results/records/pnp-frontier-bridge-and-complexity-walls.md) · [Quantum Shallow Advantage](results/records/quantum-shallow-circuit-advantage-and-light-cone-bound.md) · [Overlap-Gap Gluing](results/records/overlap-gap-gluing-and-step-stability.md)
 
@@ -105,7 +105,7 @@
 
 ## 5. 净减法账本与反膨胀准入门槛
 
-- **当前实扫现状（`EXACT_LEAN=0`）：** `periphery-manifest.json` 共有 **54** 个 `fan-in = 0` 叶子（其中历史汇总壳 `archived-capstone` 共 **4** 个：`Becoming.FallibleInquiry`(`fi=0`), `BecomingReals`(`fi=0`), `RenewalBridge`(`fi=0`), `UniversalKernel`(`fi=0`)；保留历史与 SHA-256 验凭不强删，但移出数学脊梁视野）。
+- **当前实扫现状（`EXACT_LEAN=0`）：** `periphery-manifest.json` 共有 **55** 个 `fan-in = 0` 叶子（其中历史汇总壳 `archived-capstone` 共 **4** 个：`Becoming.FallibleInquiry`(`fi=0`), `BecomingReals`(`fi=0`), `RenewalBridge`(`fi=0`), `UniversalKernel`(`fi=0`)；保留历史与 SHA-256 验凭不强删，但移出数学脊梁视野）。
 - **重复原语棘轮基线（非 Becoming 核心 `.lean` 声明数，只许降不许升）：** `FiberSplit = 5/5` · `ParamIndep = 3/3` · `FinitePrefix* = 1/1`。由 `test_living_lenses.py` 强制锁定，随 `WM7`/`KD1`/后续折叠逐步消零。
 - **Rule 2 未知保留区（`unmapped_yet`）：** 当前 `0` 域。未来未归类探索先诚实静置在此，不乱并、不静默删除。
 - **新建工作“三问准入门槛”（新增包前必须先答一问）：** *(a) 把四柱中某一柱削得更尖？* *(b) 带来现有棱镜没有的不可约载体与真实辨认眼？* *(c) 拿非自造的外部真实反例撞破现有假设？* —— 三者皆非，直接并入既有棱镜或向下折叠进 [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean)。
