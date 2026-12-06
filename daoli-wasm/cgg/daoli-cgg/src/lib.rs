@@ -1,7 +1,8 @@
 //! `daoli-cgg`: Unified Cognitive-Generative Grammar (`CGG v3.1`) compiler +
 //! Live Context Revision (`Op 6`) + Pragmatics Engine (`Op 7`) +
 //! Compiler Bridge (`Op 8`) + `daoli-smt` `field_wother` Bridge (`Op 9`) +
-//! `cgg-wall3-v1` `SemExpr` wire verifier (`Op 12`) + `VerbSchema` spec verifier (`Op 13`).
+//! `cgg-wall3-v1` `SemExpr` wire verifier (`Op 12`) + `VerbSchema` spec verifier (`Op 13`) +
+//! `Op 14` Unfolding Cert + `#![no_std]` SPPF Fiber-Chart 4-Fate Engine (`Op 15`).
 //!
 //! `#![no_std]`, `#![forbid(unsafe_code)]`, zero floats, wired directly to `daoli-kernel` & `daoli-smt`.
 
@@ -11,6 +12,7 @@
 extern crate alloc;
 
 pub mod checker;
+pub mod fiber_chart;
 pub mod field_smt;
 pub mod ir;
 pub mod json {
@@ -606,6 +608,8 @@ pub fn execute_json_op(op: u32, input: &[u8]) -> Vec<u8> {
             // Op 14: `cgg-wall3-v1` immanent unfolding & transition certification (`thm_unfolding_step`,
             // `thm_uncoupled_invariance`, `thm_conditional_non_disturbance`, `thm_open_future_or_capture`)
             14 => Ok(unfolding_cert::execute_verb_transition_cert_op(&v)),
+            // Op 15: `#![no_std]` SPPF Fiber-Chart 4-Fate Algebraic Compiler Engine
+            15 => fiber_chart::execute_fiber_chart_op(&v),
             _ => Err(Diagnostic::err("E-CGG-SYNTAX", String::from("Unknown op"))),
         }
     })();

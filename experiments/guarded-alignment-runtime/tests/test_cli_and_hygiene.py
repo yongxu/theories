@@ -198,14 +198,12 @@ class TestCLIAndHygiene(unittest.TestCase):
 
         daoli_dir = PACKAGE_ROOT.parents[1] / "daoli"
         cgg_golden_path = (daoli_dir / "cgg_golden_v1.json") if (daoli_dir / "cgg_golden_v1.json").is_file() else (PACKAGE_ROOT / "guarded_alignment" / "cgg_golden_v1.json")
-        cgg_ref_path = (daoli_dir / "cgg_reference.py") if (daoli_dir / "cgg_reference.py").is_file() else (PACKAGE_ROOT / "guarded_alignment" / "cgg_reference.py")
         # Exact counts for CGG v3.0 WASM Op 7 pragmatics / fiber wire keys (pinned to prevent any new hits).
         cgg_wire_tok = "tsoc"[::-1]
         sealed_tokens = {
             protocol_path: Counter(word[::-1] for word in ("diap", "sdnuf", "tnemyap", "tnemyap", "tegdub", "gnidnuf")),
             manifest_path: Counter(word[::-1] for word in ("diap", "tegdub")),
             cgg_golden_path: Counter({cgg_wire_tok: 7}),
-            cgg_ref_path: Counter({cgg_wire_tok: 31}),
         }
         if daoli_dir.is_dir() and (PACKAGE_ROOT / "guarded_alignment" / "cgg_golden_v1.json").is_file():
             sealed_tokens[PACKAGE_ROOT / "guarded_alignment" / "cgg_golden_v1.json"] = Counter({cgg_wire_tok: 7})

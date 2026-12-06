@@ -45,7 +45,7 @@
   - 纯 `wasm32-unknown-unknown` 发行产物（`daoli_cgg_wasm.wasm`）：**`394,753` 字节**，**`0` 宿主/WASI 导入**，导出 `memory`、`daoli_alloc`、`daoli_reset`、`daoli_invoke`（**Ops `1..8`**）。
   - Node 23 无头验证（[`test_cgg_wasm.mjs`](../../../daoli-wasm/cgg/test_cgg_wasm.mjs)）：**Ops `1..8` 全部通过**，包含 WASM 内实时执行 `daoli_kernel::verify_dcert_against_goal_bundle`（`"DCERT\x01"`）、`daoli_kernel::export_env_to_lean4`、`Op 6` 活认知、`Op 7` 语用 `6/6` 场景与双防火墙拦截、以及 `Op 8` 编译器桥接清单。
 - **Python 参考与差分语料库（`experiments/guarded-alignment-runtime/`）：**
-  - [`cgg_reference.py`](../../../experiments/guarded-alignment-runtime/guarded_alignment/cgg_reference.py)、[`cgg_golden_v1.json`](../../../daoli/cgg_golden_v1.json)（**`92` 项黄金用例 `G01–G92`**）、[`test_cgg.py`](../../../experiments/guarded-alignment-runtime/tests/test_cgg.py)：在 `python3 -B -O` 下 **`3/3` 测试全绿（`0.290s`）**，实现 Python、纯 `wasm32` 与 Lean 4 零公理收据的 100% 差分一致。
+  - [`unified_compiler.py`](../../../daoli/unified_compiler.py)（接替已退役并经 `daoli_cgg_wasm` 承载的 `cgg_reference.py`，存档于 `refs/salvage/prc10-retired-parsers-20261206`）、[`cgg_golden_v1.json`](../../../daoli/cgg_golden_v1.json)（**`92` 项黄金用例 `G01–G92`**）、[`test_cgg.py`](../../../experiments/guarded-alignment-runtime/tests/test_cgg.py)：在 `python3 -B -O` 下 **`3/3` 测试全绿（`0.290s`）**，实现 Python、纯 `wasm32` 与 Lean 4 零公理收据的 100% 差分一致。
 
 ---
 
