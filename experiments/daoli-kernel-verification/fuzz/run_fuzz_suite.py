@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -41,7 +42,60 @@ PROD_WASM_CAMPAIGNS = (
     '4B.prod_wasm_exact_arithmetic',
     '4C.prod_wasm_kernel_arena',
 )
+IMAX_MAX_QUIRK_RE = re.compile(r'\bimax\s+(?:\(0\s*\+\s*1\)|1)\s+\(max\b')
 sys.dont_write_bytecode = True
+
+
+def sanitize_command_arg(arg, is_executable=False):
+    raw = str(arg)
+    path = Path(raw)
+    if not path.is_absolute():
+        return raw
+    try:
+        resolved = path.resolve()
+    except OSError:
+        resolved = path
+    try:
+        return resolved.relative_to(REPO).as_posix()
+    except ValueError:
+        pass
+    if is_executable:
+        return path.name
+    return os.path.relpath(resolved, REPO).replace(os.sep, '/')
+
+
+def sanitize_command(cmd):
+    return [
+        sanitize_command_arg(arg, is_executable=(idx == 0))
+        for idx, arg in enumerate(cmd)
+    ]
+
+
+def matches_imax_max_reflexivity_quirk(identity, lean_output, levels_source, reflexivity_repro_confirmed):
+    if not reflexivity_repro_confirmed:
+        return False
+    left = str(identity.get('left', ''))
+    right = str(identity.get('right', ''))
+    if not IMAX_MAX_QUIRK_RE.search(left):
+        return False
+    if right not in (left, f'(max {left} {left})'):
+        return False
+    ident_id = str(identity.get('id', ''))
+    if not ident_id or f'AXIOMS_OK {ident_id}\n' in lean_output:
+        return False
+    if levels_source:
+        def_prefix = f'def {ident_id}.'
+        def_line = next(
+            (lineno for lineno, line in enumerate(levels_source.splitlines(), 1)
+             if line.startswith(def_prefix) or line.startswith(f'def {ident_id} ')),
+            None,
+        )
+        if def_line is not None:
+            return bool(re.search(
+                rf':{def_line}:\d+:\s*error:\s*\(kernel\) application type mismatch',
+                lean_output,
+            ))
+    return '(kernel) application type mismatch' in lean_output
 
 
 def require(ok, detail):
@@ -92,7 +146,7 @@ def run(cmd, cwd, env, log, timeout=600):
             timeout=timeout,
         )
         result = {
-            'command': [str(x) for x in cmd],
+            'command': sanitize_command(cmd),
             'returncode': p.returncode,
             'seconds': round(time.monotonic() - start, 3),
             'log': str(log.relative_to(HERE)),
@@ -105,7 +159,7 @@ def run(cmd, cwd, env, log, timeout=600):
             text = text.decode(errors='replace')
         log.write_text(text)
         return {
-            'command': [str(x) for x in cmd],
+            'command': sanitize_command(cmd),
             'returncode': 'timeout',
             'seconds': timeout,
             'log': str(log.relative_to(HERE)),
@@ -251,41 +305,75 @@ def main():
                 'failed': 256 - markers,
                 'returncode': result['returncode'],
             }
-            if result['returncode'] != 0 or markers != 256:
-                manifest = [json.loads(line) for line in (work / 'level-identities.jsonl').read_text().splitlines()]
-                for identity in manifest:
-                    if f"AXIOMS_OK {identity['id']}\n" not in text:
-                        report['findings'].append({
-                            'campaign': '1.lean',
-                            'kind': 'differential_mismatch',
-                            'classification': 'oracle_known_quirk',
-                            **identity,
-                            'log': str((work / 'levels-lean.log').relative_to(HERE)),
-                        })
-                if markers == 256:
-                    report['findings'].append({'campaign': '1.lean', 'kind': 'compiler_diagnostic', 'detail': text[-6000:]})
             regression_results = []
             for source in sorted((HERE / 'findings').glob('*.lean')):
                 outcome, output = run(command + ['-DwarningAsError=true', source], work, env, work / (source.stem + '.log'))
                 report['processes'].append(outcome)
+                src_text = source.read_text()
+                matches_quirk = (
+                    outcome['returncode'] != 0
+                    and '(kernel) application type mismatch' in output
+                    and bool(IMAX_MAX_QUIRK_RE.search(src_text))
+                )
                 regression_results.append({
                     'source': str(source.relative_to(HERE)),
                     'returncode': outcome['returncode'],
                     'axioms_zero': outcome['returncode'] == 0 and 'AXIOMS_OK' in output,
+                    'matches_quirk': matches_quirk,
                     'log': outcome['log'],
                 })
             report['lean']['minimized_regressions'] = regression_results
-            if any(x['returncode'] != 0 for x in regression_results):
-                report['differential_finding'] = ORACLE_KNOWN_QUIRK
-                for finding in report['findings']:
-                    if finding.get('campaign') == '1.lean':
-                        finding['minimized'] = ORACLE_KNOWN_QUIRK
-                if not any(x.get('campaign') == '1.lean' for x in report['findings']):
+            reflexivity_repro_confirmed = any(
+                x['source'] == ORACLE_KNOWN_QUIRK['finding'] and x['matches_quirk']
+                for x in regression_results
+            )
+            if result['returncode'] != 0 or markers != 256:
+                levels_source = (work / 'Levels.lean').read_text()
+                manifest = [json.loads(line) for line in (work / 'level-identities.jsonl').read_text().splitlines()]
+                for identity in manifest:
+                    if f"AXIOMS_OK {identity['id']}\n" not in text:
+                        is_known_quirk = matches_imax_max_reflexivity_quirk(
+                            identity,
+                            text,
+                            levels_source,
+                            reflexivity_repro_confirmed,
+                        )
+                        entry = {
+                            'campaign': '1.lean',
+                            'kind': 'differential_mismatch',
+                            'classification': 'oracle_known_quirk' if is_known_quirk else 'FAIL',
+                            **identity,
+                            'log': str((work / 'levels-lean.log').relative_to(HERE)),
+                        }
+                        if is_known_quirk:
+                            entry['minimized'] = ORACLE_KNOWN_QUIRK
+                        report['findings'].append(entry)
+                if markers == 256:
                     report['findings'].append({
-                        'campaign': '1.lean.minimized',
-                        'kind': 'differential_mismatch',
-                        **ORACLE_KNOWN_QUIRK,
+                        'campaign': '1.lean',
+                        'kind': 'compiler_diagnostic',
+                        'classification': 'FAIL',
+                        'detail': text[-6000:],
                     })
+            if any(x['returncode'] != 0 for x in regression_results):
+                if reflexivity_repro_confirmed:
+                    report['differential_finding'] = ORACLE_KNOWN_QUIRK
+                if not any(x.get('campaign') == '1.lean' for x in report['findings']):
+                    if reflexivity_repro_confirmed and all(
+                        x['returncode'] == 0 or x['matches_quirk'] for x in regression_results
+                    ):
+                        report['findings'].append({
+                            'campaign': '1.lean.minimized',
+                            'kind': 'differential_mismatch',
+                            **ORACLE_KNOWN_QUIRK,
+                        })
+                    else:
+                        report['findings'].append({
+                            'campaign': '1.lean.minimized',
+                            'kind': 'differential_mismatch',
+                            'classification': 'FAIL',
+                            'regressions': [x for x in regression_results if x['returncode'] != 0],
+                        })
             sources = sorted(work.glob('Env*.lean'))
             lean_results = []
             batches = []
