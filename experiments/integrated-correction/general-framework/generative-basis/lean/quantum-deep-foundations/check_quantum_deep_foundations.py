@@ -834,6 +834,8 @@ def main() -> int:
     parser.add_argument('--strict-pillars', action='store_true',
                         help='Require all 3 pillar .lean modules to be present in --static-only.')
     parser.add_argument('--skip-tampers', action='store_true')
+    parser.add_argument('--with-tampers', action='store_false', dest='skip_tampers',
+                        help='Phase-2: explicitly enable all mandatory and semantic-wall tampers (default).')
     parser.add_argument('--check-only', action='store_true',
                         help='Phase-2: verify fresh build and compare against existing receipt without overwriting.')
     parser.add_argument('--jobs', type=int, default=1)
