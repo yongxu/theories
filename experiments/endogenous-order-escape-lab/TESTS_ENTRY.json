@@ -1,0 +1,12 @@
+{
+  "id": "endogenous-order-escape-g1-g2",
+  "name": "Bare-dynamics emergence of VetoGuardedOrder & WALL_IT12_1 escapes (G1-G2)",
+  "thesis": "becoming",
+  "folder": "experiments/endogenous-order-escape-lab/RESULTS.md",
+  "frozen": "2026-12-07",
+  "run": "2026-12-07",
+  "outcome": "mixed",
+  "quote": "All four surviving arms (`G1_multiplicative_ruin_emergent_veto`, `G2_horizon_bridged_coupled`, `G2_pipelined_reflux_coupled`, `G2_local_shock_insurance_coupled`) land strictly in **`UNREFUTED_WITH_SLACK`** (`e = 21875/52488 ≈ 0.4168 < 20`), NEVER certifying eternal safety (`NEVER_CERTIFIED_BY_FINITE_LOGS`), while counting uncoupled one-way bearers remains strictly `PARAM_INDEP_UNDECIDABLE` (`独 ⊭`).",
+  "quote_path": "experiments/endogenous-order-escape-lab/RESULTS.md",
+  "gloss": "Held-out pure-stdlib CPU simulation (N=50 unseen seeds 70001..70050, 10 arms, 500 trajectories) testing bare absorbing-ruin VetoGuardedOrder genesis (G1) and three non-circular escapes from WALL_IT12_1 (G2): H1 and H3 SUPPORTED (all 6 contrasts 50-0, p=2^-50 < 0.0125); H2 (finite-horizon multiplicative ruin blocks delayed ruin past H=4, 50/50 collapses) and H4 (reciprocal shock insurance survives 100%-correlated simultaneous outages, 50/50 collapses) DEFEATED; tools/daoli.py reports 6 ONLINE_REFUTED, 4 UNREFUTED_WITH_SLACK, 2 CONE_UNREFUTABLE_BLIND_SPOT, 1 ARCH_ENFORCED, 9/9 verified Lean anchors, and NEVER_CERTIFIED_BY_FINITE_LOGS."
+}
