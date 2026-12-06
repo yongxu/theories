@@ -280,7 +280,11 @@
         "OrderCondensation",
         "IntersubjectiveScopeWidening",
         "LanguageEmergenceGrounding",
-        "CompressionSpillover"
+        "CompressionSpillover",
+        "ReflexiveEpistemicGame",
+        "LivingLanguageDynamics",
+        "NeuroBoundaryBridges",
+        "CorpusCoevolution"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -352,7 +356,11 @@
         "OrderCondensation",
         "IntersubjectiveScopeWidening",
         "LanguageEmergenceGrounding",
-        "CompressionSpillover"
+        "CompressionSpillover",
+        "ReflexiveEpistemicGame",
+        "LivingLanguageDynamics",
+        "NeuroBoundaryBridges",
+        "CorpusCoevolution"
       ],
       "compat_alias_modules": []
     }
