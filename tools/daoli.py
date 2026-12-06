@@ -2,7 +2,7 @@
 """Thin compatibility shim for the promoted top-level `daoli` package (`RS-B1`).
 
 Preserves `python3 -B tools/daoli.py ...` and all subcommands (`check`, `diagnose`,
-`colearning`, `ir`, `unify`, `contract`, `refute`, `run`, `monitor`, `compile`,
+`colearning`, `nexus`, `ir`, `unify`, `contract`, `refute`, `run`, `monitor`, `compile`,
 `parse`, `roundtrip`, `audit-trajectory`, `audit-demo`, `audit-real`, `audit-llm`).
 """
 from __future__ import annotations
