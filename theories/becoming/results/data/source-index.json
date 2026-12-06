@@ -7693,6 +7693,15 @@
         "theories/becoming/topics/SYMBOLIC-FLOW-AND-LIVE-DUALITY.zh.md"
       ]
     },
+    "experiments/unification-frontiers-lab/README.md": {
+      "title": "`UF1` Boundary Trial Lab (`试界场`): `UnificationFrontiers`",
+      "local_links": [
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers.lean",
+        "theories/becoming/topics/UNIFICATION-FRONTIERS.md",
+        "theories/becoming/topics/UNIFICATION-FRONTIERS.zh.md"
+      ]
+    },
     "experiments/valuation-development/README.md": {
       "title": "Valuation development: formal companion",
       "local_links": [
@@ -7893,6 +7902,7 @@
         "theories/becoming/topics/QUANTUM-UNIQUENESS.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md",
+        "theories/becoming/topics/UNIFICATION-FRONTIERS.md",
         "theories/becoming/topics/USES-EXAMPLES.md",
         "tools/daoli.py"
       ]
@@ -8004,6 +8014,7 @@
         "theories/becoming/topics/QUANTUM-UNIQUENESS.zh.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.zh.md",
+        "theories/becoming/topics/UNIFICATION-FRONTIERS.zh.md",
         "theories/becoming/topics/USES-EXAMPLES.zh.md",
         "tools/daoli.py"
       ]
@@ -13898,6 +13909,7 @@
         "theories/becoming/topics/QUANTUM-UNIQUENESS.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md",
+        "theories/becoming/topics/UNIFICATION-FRONTIERS.md",
         "tools/research/tests/test_universal_kernel_tampers.py"
       ]
     },
@@ -13960,6 +13972,7 @@
         "theories/becoming/topics/QUANTUM-UNIQUENESS.zh.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.zh.md",
+        "theories/becoming/topics/UNIFICATION-FRONTIERS.zh.md",
         "tools/research/tests/test_universal_kernel_tampers.py"
       ]
     },
@@ -14688,6 +14701,40 @@
         "theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md",
         "theories/becoming/topics/CANONICAL-MAP.zh.md",
         "theories/becoming/topics/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md"
+      ]
+    },
+    "theories/becoming/topics/UNIFICATION-FRONTIERS.md": {
+      "title": "Unification Frontiers (`UnificationFrontiers`, Row `UF1`)",
+      "local_links": [
+        "README.md",
+        "TERMINOLOGY.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/unification-frontiers-verification.json",
+        "experiments/unification-frontiers-lab/README.md",
+        "experiments/unification-frontiers-lab/RESULTS.json",
+        "experiments/unification-frontiers-lab/run_trial.py",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER.md",
+        "theories/becoming/topics/UNIFICATION-FRONTIERS.zh.md"
+      ]
+    },
+    "theories/becoming/topics/UNIFICATION-FRONTIERS.zh.md": {
+      "title": "统一前沿形式化总汇（`UnificationFrontiers`，看板行 `UF1`）",
+      "local_links": [
+        "README.zh.md",
+        "TERMINOLOGY.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/unification-frontiers-verification.json",
+        "experiments/unification-frontiers-lab/README.md",
+        "experiments/unification-frontiers-lab/RESULTS.json",
+        "experiments/unification-frontiers-lab/run_trial.py",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER.zh.md",
+        "theories/becoming/topics/UNIFICATION-FRONTIERS.md"
       ]
     },
     "theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md": {

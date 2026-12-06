@@ -284,7 +284,8 @@
         "ReflexiveEpistemicGame",
         "LivingLanguageDynamics",
         "NeuroBoundaryBridges",
-        "CorpusCoevolution"
+        "CorpusCoevolution",
+        "UnificationFrontiers"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -360,7 +361,8 @@
         "ReflexiveEpistemicGame",
         "LivingLanguageDynamics",
         "NeuroBoundaryBridges",
-        "CorpusCoevolution"
+        "CorpusCoevolution",
+        "UnificationFrontiers"
       ],
       "compat_alias_modules": []
     }

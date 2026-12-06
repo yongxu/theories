@@ -11,6 +11,331 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 8 of 8
 
+<a id="module-a88fb6266990"></a>
+
+<details>
+<summary>Instances.lean — 21 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean`
+
+Imports: `UniversalKernel.ClassicalitySeparations`, `Becoming.SeamLoop`, `ProbabilityCore.ClassicalRecovery`, `ObservationalChannels.ClassicalL2`, `OperationalSpace.SimplexBase`, `QuantumOperatorLayer.QuantumL3`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [UniversalKernel.l1_discrete_map_trivial_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean#L64) | 64 |
+| [UniversalKernel.l1_seamloop_factorizing_via_frame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean#L105) | 105 |
+| [UniversalKernel.l2_kernel_tv_dpi_via_operational_space](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean#L140) | 140 |
+| [UniversalKernel.l2_kernel_tv_dpi_from_quantum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean#L150) | 150 |
+| [UniversalKernel.l3_kraus_obeys_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean#L196) | 196 |
+| [UniversalKernel.densityToState_mixDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean#L219) | 219 |
+| [UniversalKernel.l3_mixDensity_contractive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean#L236) | 236 |
+| [UniversalKernel.l3_commutant_drain_viability_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean#L305) | 305 |
+| [UniversalKernel.l3_commutant_widening_heals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean#L337) | 337 |
+
+Definitions and types:
+
+- `def` [UniversalKernel.discreteDistinguishability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean#L53) (L53)
+- `def` [UniversalKernel.l1InvariantTube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean#L76) (L76)
+- `def` [UniversalKernel.l2FinDistMetric](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean#L114) (L114)
+- `def` [UniversalKernel.l2FinKernelMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean#L132) (L132)
+- `def` [UniversalKernel.metricLaxContractiveTube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean#L157) (L157)
+- `def` [UniversalKernel.l3DensityMetric](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean#L180) (L180)
+- `def` [UniversalKernel.l3KrausMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean#L189) (L189)
+- `def` [UniversalKernel.mixDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean#L202) (L202)
+- `def` [UniversalKernel.l3MixDensityContractiveTube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean#L251) (L251)
+- `def` [UniversalKernel.LocalSubalgebraAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean#L281) (L281)
+- `def` [UniversalKernel.quantumExpectGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean#L288) (L288)
+- `def` [UniversalKernel.WidenedSubalgebraAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean#L293) (L293)
+
+</details>
+
+<a id="module-75e7ec686e56"></a>
+
+<details>
+<summary>UniversalLaws.lean — 9 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/UniversalLaws.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/UniversalLaws.lean`
+
+Imports: `UniversalKernel.Base`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [UniversalKernel.dpi_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/UniversalLaws.lean#L29) | 29 |
+| [UniversalKernel.dpi_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/UniversalLaws.lean#L34) | 34 |
+| [UniversalKernel.iterMap_eq_iterate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/UniversalLaws.lean#L43) | 43 |
+| [UniversalKernel.dpi_iter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/UniversalLaws.lean#L48) | 48 |
+| [UniversalKernel.contractive_iter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/UniversalLaws.lean#L55) | 55 |
+| [UniversalKernel.ContractiveTube.toViabilityInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/UniversalLaws.lean#L70) | 70 |
+| [UniversalKernel.ContractiveTube.toViabilityCertificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/UniversalLaws.lean#L75) | 75 |
+| [UniversalKernel.ContractiveTube.certifies_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/UniversalLaws.lean#L80) | 80 |
+
+Definitions and types:
+
+- `abbrev` [UniversalKernel.ContractiveTube.tubeSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/UniversalLaws.lean#L66) (L66)
+
+</details>
+
+<a id="module-daa761f686b4"></a>
+
+<details>
+<summary>FoldBifurcation.lean — 15 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean`
+
+Imports: `SlowingDown`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.FoldBifurcation.foldStep_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L45) | 45 |
+| [Becoming.FoldBifurcation.foldStep_hasDerivAt_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L48) | 48 |
+| [Becoming.FoldBifurcation.foldStep_rest_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L58) | 58 |
+| [Becoming.FoldBifurcation.fold_no_rest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L71) | 71 |
+| [Becoming.FoldBifurcation.fold_two_rests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L77) | 77 |
+| [Becoming.FoldBifurcation.fold_node_multiplier_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L98) | 98 |
+| [Becoming.FoldBifurcation.fold_rests_stability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L111) | 111 |
+| [Becoming.FoldBifurcation.foldStep_sub_sqrt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L132) | 132 |
+| [Becoming.FoldBifurcation.foldStep_add_sqrt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L139) | 139 |
+| [Becoming.FoldBifurcation.fold_node_draws_closer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L149) | 149 |
+| [Becoming.FoldBifurcation.fold_node_step_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L164) | 164 |
+| [Becoming.FoldBifurcation.fold_node_attracts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L182) | 182 |
+| [Becoming.FoldBifurcation.fold_saddle_pushes_away](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L233) | 233 |
+| [Becoming.FoldBifurcation.fold_bottleneck](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L249) | 249 |
+| [Becoming.FoldBifurcation.fold_bottleneck_exits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L285) | 285 |
+
+</details>
+
+<a id="module-c24e6fba1313"></a>
+
+<details>
+<summary>SlowingDown.lean — 32 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean`
+
+Imports: `Becoming.RegimeMargin`, `Mathlib.Probability.Moments.Variance`, `Mathlib.Probability.Independence.Basic`, `Mathlib.Analysis.SpecialFunctions.Sqrt`, `Mathlib.Analysis.Calculus.Deriv.Pow`, `Mathlib.Analysis.Calculus.Deriv.Mul`, `Mathlib.Analysis.Calculus.Deriv.Add`, `Mathlib.Topology.Algebra.Order.Field`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.SlowingDown.memLp_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L68) | 68 |
+| [Becoming.SlowingDown.variance_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L73) | 73 |
+| [Becoming.SlowingDown.covariance_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L81) | 81 |
+| [Becoming.SlowingDown.stationary_variance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L92) | 92 |
+| [Becoming.SlowingDown.stationary_lag1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L107) | 107 |
+| [Becoming.SlowingDown.stationaryVariance_tendsto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L119) | 119 |
+| [Becoming.SlowingDown.stationaryVariance_strictMonoOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L136) | 136 |
+| [Becoming.SlowingDown.foldStep_rest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L150) | 150 |
+| [Becoming.SlowingDown.foldStep_hasDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L157) | 157 |
+| [Becoming.SlowingDown.foldMultiplier_tendsto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L167) | 167 |
+| [Becoming.SlowingDown.fold_variance_tendsto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L179) | 179 |
+| [Becoming.SlowingDown.fold_variance_strictAntiOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L185) | 185 |
+| [Becoming.SlowingDown.fold_margin_read](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L205) | 205 |
+| [Becoming.SlowingDown.drawnStep_rest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L222) | 222 |
+| [Becoming.SlowingDown.drawnStep_hasDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L232) | 232 |
+| [Becoming.SlowingDown.drawn_multiplier_level](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L249) | 249 |
+| [Becoming.SlowingDown.drawn_level_read](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L255) | 255 |
+| [Becoming.SlowingDown.drawnMultiplier_tendsto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L262) | 262 |
+| [Becoming.SlowingDown.drawn_variance_tendsto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L273) | 273 |
+| [Becoming.SlowingDown.drawn_variance_strictMonoOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L279) | 279 |
+| [Becoming.SlowingDown.need_not_read](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L298) | 298 |
+| [Becoming.SlowingDown.need_margin_read](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L303) | 303 |
+| [Becoming.SlowingDown.drawn_safe_with_regime_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L314) | 314 |
+| [Becoming.SlowingDown.regime_below_threshold_vs_need_not_read](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L335) | 335 |
+
+Definitions and types:
+
+- `def` [Becoming.SlowingDown.step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L66) (L66)
+- `def` [Becoming.SlowingDown.stationaryVariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L88) (L88)
+- `def` [Becoming.SlowingDown.lag1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L102) (L102)
+- `def` [Becoming.SlowingDown.foldStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L147) (L147)
+- `def` [Becoming.SlowingDown.foldMultiplier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L154) (L154)
+- `def` [Becoming.SlowingDown.drawnStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L217) (L217)
+- `def` [Becoming.SlowingDown.drawnRest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L220) (L220)
+- `def` [Becoming.SlowingDown.drawnMultiplier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean#L229) (L229)
+
+</details>
+
+<a id="module-744d8609f162"></a>
+
+<details>
+<summary>WorldModelLanguage.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean) · [Theory](../../topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean`
+
+Imports: `WorldModelLanguage.MetaPolarity`, `WorldModelLanguage.NeuralToLanguage`, `WorldModelLanguage.LanguageToLearning`, `WorldModelLanguage.CoLanguage`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-20316f57757b"></a>
+
+<details>
+<summary>CoLanguage.lean — 66 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean) · [Theory](../../topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean`
+
+Imports: `Init`, `WorldModelLanguage.NeuralToLanguage`, `WorldModelLanguage.LanguageToLearning`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [WorldModelLanguage.CoLanguage.bool_xor_self_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L51) | 51 |
+| [WorldModelLanguage.CoLanguage.bool_beq_eq_true_iff_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L55) | 55 |
+| [WorldModelLanguage.CoLanguage.nat_le_of_add_right_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L59) | 59 |
+| [WorldModelLanguage.CoLanguage.nat_add_le_add_left_only](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L62) | 62 |
+| [WorldModelLanguage.CoLanguage.nat_sub_self_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L95) | 95 |
+| [WorldModelLanguage.CoLanguage.coReserveRun_const_unsafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L102) | 102 |
+| [WorldModelLanguage.CoLanguage.coReserveRun_drains_to_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L111) | 111 |
+| [WorldModelLanguage.CoLanguage.coReserveRun_safe_stays](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L117) | 117 |
+| [WorldModelLanguage.CoLanguage.solo_H_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L127) | 127 |
+| [WorldModelLanguage.CoLanguage.solo_A_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L133) | 133 |
+| [WorldModelLanguage.CoLanguage.cert_not_sound_complete_of_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L139) | 139 |
+| [WorldModelLanguage.CoLanguage.solo_H_refutes_sound_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L149) | 149 |
+| [WorldModelLanguage.CoLanguage.solo_A_refutes_sound_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L155) | 155 |
+| [WorldModelLanguage.CoLanguage.solo_H_drains_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L161) | 161 |
+| [WorldModelLanguage.CoLanguage.solo_A_drains_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L175) | 175 |
+| [WorldModelLanguage.CoLanguage.misaligned_lexicon_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L197) | 197 |
+| [WorldModelLanguage.CoLanguage.misaligned_lexicon_drains](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L203) | 203 |
+| [WorldModelLanguage.CoLanguage.assimilation_total_agreement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L232) | 232 |
+| [WorldModelLanguage.CoLanguage.assimilation_zero_joint_gain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L236) | 236 |
+| [WorldModelLanguage.CoLanguage.assimilation_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L241) | 241 |
+| [WorldModelLanguage.CoLanguage.assimilation_refutes_sound_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L247) | 247 |
+| [WorldModelLanguage.CoLanguage.assimilated_consensus_drains](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L253) | 253 |
+| [WorldModelLanguage.CoLanguage.complementary_without_ext_residual_drains](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L273) | 273 |
+| [WorldModelLanguage.CoLanguage.complementary_lexicon_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L295) | 295 |
+| [WorldModelLanguage.CoLanguage.complementary_refines_H](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L306) | 306 |
+| [WorldModelLanguage.CoLanguage.complementary_refines_A](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L310) | 310 |
+| [WorldModelLanguage.CoLanguage.disagreement_triggers_lexicon_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L324) | 324 |
+| [WorldModelLanguage.CoLanguage.complementary_policy_safe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L330) | 330 |
+| [WorldModelLanguage.CoLanguage.complementary_colanguage_preserves_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L342) | 342 |
+| [WorldModelLanguage.CoLanguage.redundant_split_worsens_burden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L357) | 357 |
+| [WorldModelLanguage.CoLanguage.redundant_split_breaches_reserve_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L362) | 362 |
+| [WorldModelLanguage.CoLanguage.complementary_sweet_spot_sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L377) | 377 |
+| [WorldModelLanguage.CoLanguage.revocable_scaffold_preserves_direct_obs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L388) | 388 |
+| [WorldModelLanguage.CoLanguage.atrophied_human_inherits_ai_blindspot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L396) | 396 |
+| [WorldModelLanguage.CoLanguage.solo_weak_signal_below_margin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L409) | 409 |
+| [WorldModelLanguage.CoLanguage.complementary_naming_lifts_scope_margin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L414) | 414 |
+| [WorldModelLanguage.CoLanguage.scope_lift_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L420) | 420 |
+| [WorldModelLanguage.CoLanguage.colanguage_finite_prefix_undecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L433) | 433 |
+| [WorldModelLanguage.CoLanguage.coLanguageSpec_witness_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L479) | 479 |
+| [WorldModelLanguage.CoLanguage.colanguage_eval_param_indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L485) | 485 |
+
+Definitions and types:
+
+- `def` [WorldModelLanguage.CoLanguage.CoWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L68) (L68)
+- `def` [WorldModelLanguage.CoLanguage.obsH](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L70) (L70)
+- `def` [WorldModelLanguage.CoLanguage.obsA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L72) (L72)
+- `def` [WorldModelLanguage.CoLanguage.extAlive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L74) (L74)
+- `def` [WorldModelLanguage.CoLanguage.xorTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L76) (L76)
+- `def` [WorldModelLanguage.CoLanguage.worldSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L78) (L78)
+- `def` [WorldModelLanguage.CoLanguage.worldSafeProp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L81) (L81)
+- `def` [WorldModelLanguage.CoLanguage.coFloor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L84) (L84)
+- `def` [WorldModelLanguage.CoLanguage.coStepDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L87) (L87)
+- `def` [WorldModelLanguage.CoLanguage.coReserveRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L91) (L91)
+- `def` [WorldModelLanguage.CoLanguage.misalignedLex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L195) (L195)
+- `def` [WorldModelLanguage.CoLanguage.prodView](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L218) (L218)
+- `def` [WorldModelLanguage.CoLanguage.assimilatedLex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L222) (L222)
+- `def` [WorldModelLanguage.CoLanguage.binaryFiberAmbiguity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L227) (L227)
+- `def` [WorldModelLanguage.CoLanguage.internalComplementaryOnly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L270) (L270)
+- `def` [WorldModelLanguage.CoLanguage.NonPossessiveRefinement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L284) (L284)
+- `def` [WorldModelLanguage.CoLanguage.lexComplementary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L289) (L289)
+- `def` [WorldModelLanguage.CoLanguage.coLanguagePolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L292) (L292)
+- `structure` [WorldModelLanguage.CoLanguage.LexiconSplitWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L314) (L314)
+- `def` [WorldModelLanguage.CoLanguage.coneNeed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L354) (L354)
+- `def` [WorldModelLanguage.CoLanguage.soloSignal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L405) (L405)
+- `def` [WorldModelLanguage.CoLanguage.jointSignal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L407) (L407)
+- `def` [WorldModelLanguage.CoLanguage.CoLexState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L426) (L426)
+- `def` [WorldModelLanguage.CoLanguage.coLexViableTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L428) (L428)
+- `structure` [WorldModelLanguage.CoLanguage.CoLanguageSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L467) (L467)
+- `def` [WorldModelLanguage.CoLanguage.CoLanguageViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean#L473) (L473)
+
+</details>
+
+<a id="module-75e22988e59b"></a>
+
+<details>
+<summary>LanguageToLearning.lean — 56 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean) · [Theory](../../topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean`
+
+Imports: `WorldModelLanguage.NeuralToLanguage`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [WorldModelLanguage.LanguageToLearning.nat_sub_le_right_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L48) | 48 |
+| [WorldModelLanguage.LanguageToLearning.nat_sub_le_right_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L53) | 53 |
+| [WorldModelLanguage.LanguageToLearning.nat_le_of_sub_eq_zero_plus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L56) | 56 |
+| [WorldModelLanguage.LanguageToLearning.not_four_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L65) | 65 |
+| [WorldModelLanguage.LanguageToLearning.corpus_only_blind_orbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L100) | 100 |
+| [WorldModelLanguage.LanguageToLearning.corpus_cert_refutes_soundness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L139) | 139 |
+| [WorldModelLanguage.LanguageToLearning.resCorpus_fiberSplit_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L163) | 163 |
+| [WorldModelLanguage.LanguageToLearning.passthroughRun_preserves_sub_ge_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L178) | 178 |
+| [WorldModelLanguage.LanguageToLearning.world_residual_passthrough_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L218) | 218 |
+| [WorldModelLanguage.LanguageToLearning.bounded_state_no_tape_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L238) | 238 |
+| [WorldModelLanguage.LanguageToLearning.grounded_tape_succeeds_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L281) | 281 |
+| [WorldModelLanguage.LanguageToLearning.ungroundedRun_tape0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L303) | 303 |
+| [WorldModelLanguage.LanguageToLearning.ungroundedRun_tape1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L307) | 307 |
+| [WorldModelLanguage.LanguageToLearning.ungroundedRun_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L311) | 311 |
+| [WorldModelLanguage.LanguageToLearning.ungrounded_symbolic_attractor_drains](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L321) | 321 |
+| [WorldModelLanguage.LanguageToLearning.selectByBeta_under](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L339) | 339 |
+| [WorldModelLanguage.LanguageToLearning.selectByBeta_sweet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L345) | 345 |
+| [WorldModelLanguage.LanguageToLearning.selectByBeta_over](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L347) | 347 |
+| [WorldModelLanguage.LanguageToLearning.underreg_goodhart_drains](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L371) | 371 |
+| [WorldModelLanguage.LanguageToLearning.sweet_beta_survives_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L377) | 377 |
+| [WorldModelLanguage.LanguageToLearning.overreg_lock_drains_after_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L387) | 387 |
+| [WorldModelLanguage.LanguageToLearning.guarded_posttrain_rescues_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L407) | 407 |
+| [WorldModelLanguage.LanguageToLearning.takePrefix_eq_of_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L449) | 449 |
+| [WorldModelLanguage.LanguageToLearning.closed_loop_prefix_undecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L479) | 479 |
+| [WorldModelLanguage.LanguageToLearning.closed_loop_dynamics_eval_indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L524) | 524 |
+| [WorldModelLanguage.LanguageToLearning.closedLoopProc_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L542) | 542 |
+| [WorldModelLanguage.LanguageToLearning.closedLoop_viable_eval_indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L551) | 551 |
+
+Definitions and types:
+
+- `structure` [WorldModelLanguage.LanguageToLearning.CorpusOnlyLearner](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L72) (L72)
+- `def` [WorldModelLanguage.LanguageToLearning.CorpusOnlyLearner.run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L77) (L77)
+- `structure` [WorldModelLanguage.LanguageToLearning.CorpusBlindnessEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L87) (L87)
+- `structure` [WorldModelLanguage.LanguageToLearning.ResWorldState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L151) (L151)
+- `def` [WorldModelLanguage.LanguageToLearning.resCorpus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L155) (L155)
+- `def` [WorldModelLanguage.LanguageToLearning.resStepW](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L158) (L158)
+- `def` [WorldModelLanguage.LanguageToLearning.resFiber](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L161) (L161)
+- `def` [WorldModelLanguage.LanguageToLearning.passthroughAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L169) (L169)
+- `def` [WorldModelLanguage.LanguageToLearning.passthroughRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L172) (L172)
+- `structure` [WorldModelLanguage.LanguageToLearning.PassthroughSeparation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L207) (L207)
+- `structure` [WorldModelLanguage.LanguageToLearning.TapeState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L265) (L265)
+- `def` [WorldModelLanguage.LanguageToLearning.historyTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L271) (L271)
+- `def` [WorldModelLanguage.LanguageToLearning.groundedTapeRead](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L275) (L275)
+- `def` [WorldModelLanguage.LanguageToLearning.ungroundedSymbStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L296) (L296)
+- `def` [WorldModelLanguage.LanguageToLearning.ungroundedRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L299) (L299)
+- `inductive` [WorldModelLanguage.LanguageToLearning.BetaRegime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L331) (L331)
+- `def` [WorldModelLanguage.LanguageToLearning.selectByBeta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L336) (L336)
+- `def` [WorldModelLanguage.LanguageToLearning.postShiftSubStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L362) (L362)
+- `def` [WorldModelLanguage.LanguageToLearning.postShiftRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L367) (L367)
+- `def` [WorldModelLanguage.LanguageToLearning.guardedPostTrainSelect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L398) (L398)
+- `def` [WorldModelLanguage.LanguageToLearning.guardedPostTrainRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L401) (L401)
+- `structure` [WorldModelLanguage.LanguageToLearning.LoopObsState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L438) (L438)
+- `def` [WorldModelLanguage.LanguageToLearning.loopPremise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L442) (L442)
+- `def` [WorldModelLanguage.LanguageToLearning.takePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L445) (L445)
+- `def` [WorldModelLanguage.LanguageToLearning.MonitorSound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L461) (L461)
+- `structure` [WorldModelLanguage.LanguageToLearning.FinitePrefixObstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L466) (L466)
+- `def` [WorldModelLanguage.LanguageToLearning.ClosedLoopEvalLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L521) (L521)
+- `def` [WorldModelLanguage.LanguageToLearning.closedLoopProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L536) (L536)
+- `def` [WorldModelLanguage.LanguageToLearning.ClosedLoopViableLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean#L539) (L539)
+
+</details>
+
 <a id="module-4799e784eb67"></a>
 
 <details>

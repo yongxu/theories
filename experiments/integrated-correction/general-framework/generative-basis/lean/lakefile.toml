@@ -694,3 +694,8 @@ roots = ["NeuroBoundaryBridges"]
 name = "CorpusCoevolution"
 srcDir = "corpus-coevolution"
 roots = ["CorpusCoevolution"]
+
+[[lean_lib]]
+name = "UnificationFrontiers"
+srcDir = "unification-frontiers"
+roots = ["UnificationFrontiers"]
