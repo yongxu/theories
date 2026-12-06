@@ -190,7 +190,7 @@ theorem sumCircuitBits_coversMask (p : ℝ) :
       p ^ (circuitBitWeight mask)
   | 0, .nil => by
     simp [sumCircuitBits, coversMask, circuitBernWeight, circuitBitWeight]
-  | _ + 1, .cons m ms => by
+  | n + 1, .cons m ms => by
     cases m with
     | false =>
       simp only [sumCircuitBits, coversMask, circuitBernWeight, circuitBitWeight,
@@ -214,7 +214,7 @@ theorem sumCircuitBits_coversMask (p : ℝ) :
     | true =>
       simp only [sumCircuitBits, coversMask, circuitBernWeight, circuitBitWeight,
         Bool.false_eq_true, ↓reduceIte, Bool.false_and, Bool.true_and]
-      have h0 : sumCircuitBits (fun _ : CircuitBits _ => (0 : ℝ)) = 0 := sumCircuitBits_zero _
+      have h0 : sumCircuitBits (fun _ : CircuitBits n => (0 : ℝ)) = 0 := sumCircuitBits_zero n
       have h1 :
           sumCircuitBits (fun xs => if coversMask ms xs = true then p * circuitBernWeight p xs else 0) =
           p * sumCircuitBits (fun xs => if coversMask ms xs = true then circuitBernWeight p xs else 0) := by
@@ -248,7 +248,10 @@ theorem percolation_witness_union_bound (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1
       have hnn := circuitBernWeight_nonneg p hp0 hp1 e
       unfold anyMaskCovered
       simp only [List.any_cons]
-      cases coversMask w e <;> cases ws.any (fun m => coversMask m e) <;> simp <;> linarith
+      by_cases h1 : coversMask w e = true <;>
+        by_cases h2 : ws.any (fun m => coversMask m e) = true <;>
+        simp [h1, h2]
+      linarith
     have hsum := sumCircuitBits_le _ _ hpt
     rw [sumCircuitBits_add, sumCircuitBits_coversMask] at hsum
     have ih := percolation_witness_union_bound p hp0 hp1 ws
@@ -269,6 +272,7 @@ theorem choose_le_two_pow : ∀ (n k : Nat), Nat.choose n k ≤ 2 ^ n
     rw [Nat.choose_succ_succ, Nat.pow_succ]
     have h1 := choose_le_two_pow n k
     have h2 := choose_le_two_pow n (k + 1)
+    simp only [Nat.succ_eq_add_one] at *
     omega
 
 /-- **3D RHG Walk-Counting Arithmetic Bound (`rhg_3d_walk_witness_count_le`):**
@@ -365,7 +369,7 @@ theorem mem_rangeFrom_ge : ∀ (a M k : Nat), k ∈ rangeFrom a M → a ≤ k
   | a, M + 1, k, hm => by
     simp only [rangeFrom, List.mem_cons] at hm
     rcases hm with rfl | hrest
-    · exact Nat.le_refl a
+    · exact Nat.le_refl k
     · exact Nat.le_trans (Nat.le_succ a) (mem_rangeFrom_ge (a + 1) M k hrest)
 
 /-- Exact grouping of `∑_{m ∈ witnesses} p^(weight m)` by weight `k ∈ rangeFrom a M`. -/
@@ -380,8 +384,11 @@ theorem sum_witness_pows_eq_grouped (p : ℝ) {n : Nat} (a M : Nat) :
       intro b K
       induction K generalizing b with
       | zero => rfl
-      | succ K ih => simp [rangeFrom, ih (b + 1)]
-    simpa using (hz a M).symm
+      | succ K ih =>
+        simp only [rangeFrom, List.map_cons, List.sum_cons, zero_add]
+        exact ih (b + 1)
+    simp only [List.map_nil, List.sum_nil, List.countP_nil, Nat.cast_zero, zero_mul]
+    exact (hz a M).symm
   | w :: ws, hbounds => by
     simp only [List.map_cons, List.sum_cons]
     have hw := hbounds w (by simp)
@@ -638,6 +645,42 @@ theorem mp3AliceCircuit_comm_pauli23 (r : MPIdx3) (fx0 fz0 fx1 fz1 : Bool)
     simp only [mp3AliceCircuit, applyH0, applyH1, applyCNOT01, applyPauli23]
     ring
 
+theorem mp3Sign_sq (b : Bool) : (mp3Sign b) ^ 2 = 1 := by
+  cases b <;> norm_num [mp3Sign, mp3Sel]
+
+theorem applyH2_pauli23 (fx0 fz0 fx1 fz1 : Bool) (ψ : Bool → Bool → Bool → Bool → ℝ)
+    (z0 z1 z2 z3 : Bool) :
+    applyH2 (applyPauli23 fx0 fz0 fx1 fz1 ψ) z0 z1 z2 z3 =
+      mp3Sign (fx0 && z2) * mp3Sign (fz1 && xor z3 fx1) *
+        applyH2 ψ z0 z1 (xor z2 fz0) (xor z3 fx1) := by
+  cases fx0 <;> cases fz0 <;> cases z2 <;>
+    (simp only [applyH2, applyPauli23, Bool.false_and, Bool.true_and,
+      Bool.xor_false, Bool.xor_true, Bool.not_false, Bool.not_true,
+      mp3Sign, mp3Sel]; ring)
+
+theorem applyH3_pauli23 (fx0 fz0 fx1 fz1 : Bool) (ψ : Bool → Bool → Bool → Bool → ℝ)
+    (z0 z1 z2 z3 : Bool) :
+    applyH3 (applyPauli23 fx0 fz0 fx1 fz1 ψ) z0 z1 z2 z3 =
+      mp3Sign (fx1 && z3) * mp3Sign (fz0 && xor z2 fx0) *
+        applyH3 ψ z0 z1 (xor z2 fx0) (xor z3 fz1) := by
+  cases fx1 <;> cases fz1 <;> cases z3 <;>
+    (simp only [applyH3, applyPauli23, Bool.false_and, Bool.true_and,
+      Bool.xor_false, Bool.xor_true, Bool.not_false, Bool.not_true,
+      mp3Sign, mp3Sel]; ring)
+
+theorem applyCNOT23_pauli23 (fx0 fz0 fx1 fz1 : Bool) (ψ : Bool → Bool → Bool → Bool → ℝ)
+    (z0 z1 z2 z3 : Bool) :
+    applyCNOT23 (applyPauli23 fx0 fz0 fx1 fz1 ψ) z0 z1 z2 z3 =
+      applyPauli23 fx0 (xor fz0 fz1) (xor fx0 fx1) fz1 (applyCNOT23 ψ) z0 z1 z2 z3 := by
+  have harg : xor (xor z2 z3) fx1 = xor (xor z2 fx0) (xor z3 (xor fx0 fx1)) := by
+    cases z2 <;> cases z3 <;> cases fx0 <;> cases fx1 <;> rfl
+  have hsign (a b : Bool) :
+      mp3Sign (fz0 && a) * mp3Sign (fz1 && xor a b) =
+        mp3Sign (xor fz0 fz1 && a) * mp3Sign (fz1 && b) := by
+    cases fz0 <;> cases fz1 <;> cases a <;> cases b <;> norm_num [mp3Sign, mp3Sel]
+  unfold applyCNOT23 applyPauli23
+  rw [harg, hsign (xor z2 fx0) (xor z3 (xor fx0 fx1))]
+
 theorem mp3BobCircuit_pauli23_sq (c : MPIdx3) (fx0 fz0 fx1 fz1 : Bool)
     (ψ : Bool → Bool → Bool → Bool → ℝ) (z0 z1 z2 z3 : Bool) :
     let dz := bobFrameReadoutFlip c fx0 fz0 fx1 fz1
@@ -645,15 +688,18 @@ theorem mp3BobCircuit_pauli23_sq (c : MPIdx3) (fx0 fz0 fx1 fz1 : Bool)
     (mp3BobCircuit c ψ z0 z1 (xor z2 dz.1) (xor z3 dz.2)) ^ 2 := by
   cases c with
   | i0 =>
-    cases fx0 <;> cases fz0 <;> cases fx1 <;> cases fz1 <;> cases z2 <;> cases z3 <;>
-      (dsimp only [mp3BobCircuit, applyH2, applyPauli23, bobFrameReadoutFlip, mp3Sign, mp3Sel]; ring)
+    simp only [mp3BobCircuit, bobFrameReadoutFlip]
+    rw [applyH2_pauli23, mul_pow, mul_pow, mp3Sign_sq, mp3Sign_sq, one_mul, one_mul]
   | i1 =>
-    cases fx0 <;> cases fz0 <;> cases fx1 <;> cases fz1 <;> cases z2 <;> cases z3 <;>
-      (dsimp only [mp3BobCircuit, applyH3, applyPauli23, bobFrameReadoutFlip, mp3Sign, mp3Sel]; ring)
+    simp only [mp3BobCircuit, bobFrameReadoutFlip]
+    rw [applyH3_pauli23, mul_pow, mul_pow, mp3Sign_sq, mp3Sign_sq, one_mul, one_mul]
   | i2 =>
-    cases fx0 <;> cases fz0 <;> cases fx1 <;> cases fz1 <;> cases z2 <;> cases z3 <;>
-      (dsimp only [mp3BobCircuit, applyH2, applyCNOT23, applyPauli23, bobFrameReadoutFlip,
-        mp3Sign, mp3Sel]; ring)
+    have hc : applyCNOT23 (applyPauli23 fx0 fz0 fx1 fz1 ψ) =
+        applyPauli23 fx0 (xor fz0 fz1) (xor fx0 fx1) fz1 (applyCNOT23 ψ) := by
+      funext b0 b1 b2 b3
+      exact applyCNOT23_pauli23 fx0 fz0 fx1 fz1 ψ b0 b1 b2 b3
+    simp only [mp3BobCircuit, bobFrameReadoutFlip]
+    rw [hc, applyH2_pauli23, mul_pow, mul_pow, mp3Sign_sq, mp3Sign_sq, one_mul, one_mul]
 
 theorem mp3BobTuple_xor_frame (c : MPIdx3) (fx0 fz0 fx1 fz1 z2 z3 : Bool) :
     let dz := bobFrameReadoutFlip c fx0 fz0 fx1 fz1
@@ -747,6 +793,11 @@ theorem mp3IdealBornWinProb_one (r c : MPIdx3) : mp3IdealBornWinProb r c = 1 := 
   · exact mp3IdealBornWinProb_21
   · exact mp3IdealBornWinProb_22
 
+theorem mp3SumBool_congr {f g : Bool → ℝ} (h : ∀ b, f b = g b) :
+    mp3SumBool f = mp3SumBool g := by
+  unfold mp3SumBool
+  rw [h false, h true]
+
 /-- **Exact Pauli-Framed 4-Qubit Born Win Probability `= 1` (`pauliFramed_mp3_born_win_prob_one`):**
     For EVERY one of the `9` Mermin-Peres queries `(r, c)` and EVERY one of the `16` bulk
     3D RHG foliation Pauli frames `(fx0, fz0, fx1, fz1)`, the local `{CNOT, H, Z-meas}` circuit
@@ -760,12 +811,14 @@ theorem pauliFramed_mp3_born_win_prob_one (r c : MPIdx3) (fx0 fz0 fx1 fz1 : Bool
     funext b0 b1 b2 b3
     exact mp3AliceCircuit_comm_pauli23 r fx0 fz0 fx1 fz1 mp3BellInit b0 b1 b2 b3
   have hpoint (z0 z1 z2 z3 : Bool) :
-      let a := mp3AliceTuple r z0 z1
-      let b := mp3BobTuple c z2 z3
-      let b' := mp3BobTuple c (xor z2 dz.1) (xor z3 dz.2)
-      mp3Sel (pauliFramedMP3Wins r c a.1 a.2.1 a.2.2 b.1 b.2.1 b.2.2 fx0 fz0 fx1 fz1)
+      mp3Sel (pauliFramedMP3Wins r c (mp3AliceTuple r z0 z1).1 (mp3AliceTuple r z0 z1).2.1
+        (mp3AliceTuple r z0 z1).2.2 (mp3BobTuple c z2 z3).1 (mp3BobTuple c z2 z3).2.1
+        (mp3BobTuple c z2 z3).2.2 fx0 fz0 fx1 fz1)
         ((mp3BobCircuit c (mp3AliceCircuit r (mp3BellFramed fx0 fz0 fx1 fz1)) z0 z1 z2 z3) ^ 2) 0 =
-      mp3Sel (mp3RawTripleWins r c a.1 a.2.1 a.2.2 b'.1 b'.2.1 b'.2.2)
+      mp3Sel (mp3RawTripleWins r c (mp3AliceTuple r z0 z1).1 (mp3AliceTuple r z0 z1).2.1
+        (mp3AliceTuple r z0 z1).2.2 (mp3BobTuple c (xor z2 dz.1) (xor z3 dz.2)).1
+        (mp3BobTuple c (xor z2 dz.1) (xor z3 dz.2)).2.1
+        (mp3BobTuple c (xor z2 dz.1) (xor z3 dz.2)).2.2)
         ((mp3BobCircuit c (mp3AliceCircuit r mp3BellInit) z0 z1 (xor z2 dz.1) (xor z3 dz.2)) ^ 2) 0 := by
     rw [hcomm]
     have hsq := mp3BobCircuit_pauli23_sq c fx0 fz0 fx1 fz1 (mp3AliceCircuit r mp3BellInit) z0 z1 z2 z3
@@ -781,50 +834,31 @@ theorem pauliFramed_mp3_born_win_prob_one (r c : MPIdx3) (fx0 fz0 fx1 fz1 : Bool
     rw [h1, h2, h3]
   have heq : mp3FramedBornWinProb r c fx0 fz0 fx1 fz1 = mp3IdealBornWinProb r c := by
     unfold mp3FramedBornWinProb mp3IdealBornWinProb mp3SumBool4
-    have hstep1 (z0 z1 : Bool) :
-        (mp3SumBool fun z2 => mp3SumBool fun z3 =>
+    apply mp3SumBool_congr; intro z0
+    apply mp3SumBool_congr; intro z1
+    have hinner (z2 : Bool) :
+        (mp3SumBool fun z3 =>
           mp3Sel (pauliFramedMP3Wins r c (mp3AliceTuple r z0 z1).1 (mp3AliceTuple r z0 z1).2.1
             (mp3AliceTuple r z0 z1).2.2 (mp3BobTuple c z2 z3).1 (mp3BobTuple c z2 z3).2.1
             (mp3BobTuple c z2 z3).2.2 fx0 fz0 fx1 fz1)
             ((mp3BobCircuit c (mp3AliceCircuit r (mp3BellFramed fx0 fz0 fx1 fz1)) z0 z1 z2 z3) ^ 2) 0) =
-        (mp3SumBool fun z2 => mp3SumBool fun z3 =>
+        (mp3SumBool fun z3 =>
           mp3Sel (mp3RawTripleWins r c (mp3AliceTuple r z0 z1).1 (mp3AliceTuple r z0 z1).2.1
-            (mp3AliceTuple r z0 z1).2.2 (mp3BobTuple c z2 z3).1 (mp3BobTuple c z2 z3).2.1
-            (mp3BobTuple c z2 z3).2.2)
-            ((mp3BobCircuit c (mp3AliceCircuit r mp3BellInit) z0 z1 z2 z3) ^ 2) 0) := by
-      have hinner (z2 : Bool) :
-          (mp3SumBool fun z3 =>
-            mp3Sel (pauliFramedMP3Wins r c (mp3AliceTuple r z0 z1).1 (mp3AliceTuple r z0 z1).2.1
-              (mp3AliceTuple r z0 z1).2.2 (mp3BobTuple c z2 z3).1 (mp3BobTuple c z2 z3).2.1
-              (mp3BobTuple c z2 z3).2.2 fx0 fz0 fx1 fz1)
-              ((mp3BobCircuit c (mp3AliceCircuit r (mp3BellFramed fx0 fz0 fx1 fz1)) z0 z1 z2 z3) ^ 2) 0) =
-          (mp3SumBool fun z3 =>
-            mp3Sel (mp3RawTripleWins r c (mp3AliceTuple r z0 z1).1 (mp3AliceTuple r z0 z1).2.1
-              (mp3AliceTuple r z0 z1).2.2 (mp3BobTuple c (xor z2 dz.1) z3).1
-              (mp3BobTuple c (xor z2 dz.1) z3).2.1 (mp3BobTuple c (xor z2 dz.1) z3).2.2)
-              ((mp3BobCircuit c (mp3AliceCircuit r mp3BellInit) z0 z1 (xor z2 dz.1) z3) ^ 2) 0) := by
-        rw [← mp3SumBool_xor dz.2]
-        unfold mp3SumBool
-        rw [hpoint z0 z1 z2 false, hpoint z0 z1 z2 true]
-      have houter :
-          (mp3SumBool fun z2 =>
-            mp3SumBool fun z3 =>
-              mp3Sel (pauliFramedMP3Wins r c (mp3AliceTuple r z0 z1).1 (mp3AliceTuple r z0 z1).2.1
-                (mp3AliceTuple r z0 z1).2.2 (mp3BobTuple c z2 z3).1 (mp3BobTuple c z2 z3).2.1
-                (mp3BobTuple c z2 z3).2.2 fx0 fz0 fx1 fz1)
-                ((mp3BobCircuit c (mp3AliceCircuit r (mp3BellFramed fx0 fz0 fx1 fz1)) z0 z1 z2 z3) ^ 2) 0) =
-          (mp3SumBool fun z2 =>
-            mp3SumBool fun z3 =>
-              mp3Sel (mp3RawTripleWins r c (mp3AliceTuple r z0 z1).1 (mp3AliceTuple r z0 z1).2.1
-                (mp3AliceTuple r z0 z1).2.2 (mp3BobTuple c (xor z2 dz.1) z3).1
-                (mp3BobTuple c (xor z2 dz.1) z3).2.1 (mp3BobTuple c (xor z2 dz.1) z3).2.2)
-                ((mp3BobCircuit c (mp3AliceCircuit r mp3BellInit) z0 z1 (xor z2 dz.1) z3) ^ 2) 0) := by
-        unfold mp3SumBool
-        rw [hinner false, hinner true]
-      rw [houter]
-      exact mp3SumBool_xor dz.1 _
-    unfold mp3SumBool
-    rw [hstep1 false false, hstep1 false true, hstep1 true false, hstep1 true true]
+            (mp3AliceTuple r z0 z1).2.2 (mp3BobTuple c (xor z2 dz.1) z3).1
+            (mp3BobTuple c (xor z2 dz.1) z3).2.1 (mp3BobTuple c (xor z2 dz.1) z3).2.2)
+            ((mp3BobCircuit c (mp3AliceCircuit r mp3BellInit) z0 z1 (xor z2 dz.1) z3) ^ 2) 0) := by
+      rw [← mp3SumBool_xor dz.2 (fun z3 =>
+          mp3Sel (mp3RawTripleWins r c (mp3AliceTuple r z0 z1).1 (mp3AliceTuple r z0 z1).2.1
+            (mp3AliceTuple r z0 z1).2.2 (mp3BobTuple c (xor z2 dz.1) z3).1
+            (mp3BobTuple c (xor z2 dz.1) z3).2.1 (mp3BobTuple c (xor z2 dz.1) z3).2.2)
+            ((mp3BobCircuit c (mp3AliceCircuit r mp3BellInit) z0 z1 (xor z2 dz.1) z3) ^ 2) 0)]
+      exact mp3SumBool_congr (fun z3 => hpoint z0 z1 z2 z3)
+    rw [mp3SumBool_congr hinner]
+    exact mp3SumBool_xor dz.1 (fun z2 => mp3SumBool fun z3 =>
+        mp3Sel (mp3RawTripleWins r c (mp3AliceTuple r z0 z1).1 (mp3AliceTuple r z0 z1).2.1
+          (mp3AliceTuple r z0 z1).2.2 (mp3BobTuple c z2 z3).1 (mp3BobTuple c z2 z3).2.1
+          (mp3BobTuple c z2 z3).2.2)
+          ((mp3BobCircuit c (mp3AliceCircuit r mp3BellInit) z0 z1 z2 z3) ^ 2) 0)
   rw [heq]
   exact mp3IdealBornWinProb_one r c
 
@@ -914,7 +948,7 @@ theorem noisyRHGMPWinProb_ge (N d t : Nat) (p_circ : ℝ)
           rw [ht] at hall
           exact Bool.noConfusion hall
         by_contra hnone
-        push_neg at hnone
+        push Not at hnone
         apply hnotall
         intro s _
         have hf : sectorFails s e = false := Bool.eq_false_iff.mpr (hnone s)
@@ -927,7 +961,7 @@ theorem noisyRHGMPWinProb_ge (N d t : Nat) (p_circ : ℝ)
             (if sectorFails s0 e = true then circuitBernWeight p_circ e else 0) ≤
               ∑ s : Fin 8, if sectorFails s e = true then circuitBernWeight p_circ e else 0 :=
           Finset.single_le_sum (f := fun s : Fin 8 => if sectorFails s e = true then circuitBernWeight p_circ e else 0)
-            (fun s _ => by cases sectorFails s e <;> simp [hnn]) (Finset.mem_univ s0)
+            (fun s _ => by by_cases hs : sectorFails s e = true <;> simp [hs, hnn]) (Finset.mem_univ s0)
         rw [if_pos hs0] at hsingle
         exact hsingle
       linarith
@@ -947,7 +981,7 @@ theorem noisyRHGMPWinProb_ge (N d t : Nat) (p_circ : ℝ)
     have hconst : (∑ _ : Fin 8, rhgBlockFailBound d t p_circ) = 8 * rhgBlockFailBound d t p_circ := by
       simp
     linarith
-  unfold rhgMerminPeresWinLowerBound noisyRHGMPWinProb at hsum ⊢
+  unfold rhgMerminPeresWinLowerBound noisyRHGMPWinProb
   linarith
 
 /-- Boolean-valued Mermin-Peres win indicator over `ℝ`. -/
@@ -1218,6 +1252,7 @@ theorem mem_mpSiteCone3_of_wire {L K dc : Nat} (C : MPPauliGridCircuit L K dc) (
     u ∈ mpSiteCone3 C v := by
   have hm : u ∈ (C.lightCone (v, j)).map Prod.fst := List.mem_map_of_mem hmem
   rcases j with ⟨jv, hjv⟩
+  simp only at hj
   have hcases : jv = 0 ∨ jv = 1 ∨ jv = 2 := by omega
   unfold mpSiteCone3
   rcases hcases with rfl | rfl | rfl
@@ -1233,6 +1268,7 @@ theorem mem_mpSiteCone4_of_wire {L K dc : Nat} (C : MPPauliGridCircuit L K dc) (
   by_cases hj : j.val < 3
   · exact List.mem_append_left _ (mem_mpSiteCone3_of_wire C v u j hj bit hmem)
   · rcases j with ⟨jv, hjv⟩
+    simp only at hj
     have h3 : jv = 3 := by omega
     subst h3
     exact List.mem_append_right _ (List.mem_map_of_mem hmem)
@@ -1375,6 +1411,7 @@ theorem distinctSiteTriples_card (L : Nat) :
         rw [Finset.sum_congr rfl hinner, Finset.sum_const, fin_filter_ne_card]
         simp
       · intro b₁ _ b₂ _ hne
+        dsimp only [Function.onFun]
         rw [Finset.disjoint_left]
         intro t ht1 ht2
         simp only [Finset.mem_map, Function.Embedding.coeFn_mk] at ht1 ht2
@@ -1386,6 +1423,7 @@ theorem distinctSiteTriples_card (L : Nat) :
     simp only [smul_eq_mul]
     ring
   · intro a₁ _ a₂ _ hne
+    dsimp only [Function.onFun]
     rw [Finset.disjoint_left]
     intro t ht1 ht2
     simp only [Finset.mem_biUnion, Finset.mem_map, Function.Embedding.coeFn_mk] at ht1 ht2
@@ -1507,7 +1545,7 @@ theorem mpPauli_classical_nc0_win_count_le {L K dc : Nat} (C : MPPauliGridCircui
           Finset.sum_add_distrib
     _ = 8 * (distinctSiteTriples L).card +
           ((distinctSiteTriples L).filter (fun t => t ∈ badTriples)).card := by
-          simp [Finset.sum_const, Nat.mul_comm]
+          simp [Finset.sum_const, Nat.mul_comm, Finset.filter_mem_eq_inter]
     _ = 8 * (L * (L - 1) * (L - 2)) + badTriples.card := by
           rw [distinctSiteTriples_card]
           congr 1

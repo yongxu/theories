@@ -118,7 +118,7 @@ theorem natAbsDiff_triangle : ∀ a b c : Nat, natAbsDiff a c ≤ natAbsDiff a b
     Nat.le_trans (natAbsDiff_le_sum a c) (Nat.add_le_add (Nat.le_succ a) (Nat.le_succ c))
   | a + 1, b + 1, 0 => by
     change a + 1 ≤ natAbsDiff a b + (b + 1)
-    rw [Nat.add_comm, Nat.succ_add]
+    rw [Nat.add_comm (natAbsDiff a b) (b + 1), Nat.succ_add]
     exact Nat.succ_le_succ (by
       rw [natAbsDiff_symm]
       exact natAbsDiff_le_add_right b a)
@@ -159,11 +159,12 @@ def boolToNat : Bool → Nat
   | false => 0
   | true => 1
 
-/-- Boolean conjunction helper without typeclasses. -/
+/-- Boolean equality helper without typeclasses (`0` axioms). -/
 def rhgBoolEq : Bool → Bool → Bool
   | false, false => true
+  | false, true => false
+  | true, false => false
   | true, true => true
-  | _, _ => false
 
 theorem rhgBoolEq_true_eq {a b : Bool} (h : rhgBoolEq a b = true) : a = b := by
   cases a <;> cases b
@@ -263,9 +264,10 @@ def rhgRole (p : RHGCoord) : RHGCellRole :=
 /-- Predicate picking out physical cluster-state qubits (primal edges and primal faces). -/
 def isRHGQubit (p : RHGCoord) : Bool :=
   match rhgRole p with
+  | .primalVertex => false
   | .primalEdge => true
   | .primalFace => true
-  | _ => false
+  | .primalCell => false
 
 /-- Orientation of a primal edge qubit (`parityWeight = 1`). -/
 inductive EdgeAxis : Type
@@ -315,7 +317,7 @@ theorem stepCoord_l1Dist_one (p q : RHGCoord) (dir : StepDir)
     rw [natAbsDiff_succ_right, natAbsDiff_self, natAbsDiff_self]
   | nx =>
     cases px with
-    | zero => exact Option.noConfusion h
+    | zero => cases h
     | succ k =>
       cases h
       unfold l1Dist
@@ -326,7 +328,7 @@ theorem stepCoord_l1Dist_one (p q : RHGCoord) (dir : StepDir)
     rw [natAbsDiff_self, natAbsDiff_succ_right, natAbsDiff_self]
   | ny =>
     cases py with
-    | zero => exact Option.noConfusion h
+    | zero => cases h
     | succ k =>
       cases h
       unfold l1Dist
@@ -337,7 +339,7 @@ theorem stepCoord_l1Dist_one (p q : RHGCoord) (dir : StepDir)
     rw [natAbsDiff_self, natAbsDiff_self, natAbsDiff_succ_right]
   | nz =>
     cases pz with
-    | zero => exact Option.noConfusion h
+    | zero => cases h
     | succ k =>
       cases h
       unfold l1Dist
@@ -360,34 +362,60 @@ theorem stepCoord_opposite (p q : RHGCoord) (dir : StepDir)
   | px => cases h; rfl
   | nx =>
     cases px with
-    | zero => exact Option.noConfusion h
+    | zero => cases h
     | succ k => cases h; rfl
   | py => cases h; rfl
   | ny =>
     cases py with
-    | zero => exact Option.noConfusion h
+    | zero => cases h
     | succ k => cases h; rfl
   | pz => cases h; rfl
   | nz =>
     cases pz with
-    | zero => exact Option.noConfusion h
+    | zero => cases h
     | succ k => cases h; rfl
 
 /-- Extract the primal edge axis whenever `p` has parity weight `1`. -/
 def edgeAxisOf (p : RHGCoord) : Option EdgeAxis :=
-  match isOddNat p.x, isOddNat p.y, isOddNat p.z with
-  | true, false, false => some .axX
-  | false, true, false => some .axY
-  | false, false, true => some .axZ
-  | _, _, _ => none
+  match isOddNat p.x with
+  | true =>
+    match isOddNat p.y with
+    | true => none
+    | false =>
+      match isOddNat p.z with
+      | true => none
+      | false => some .axX
+  | false =>
+    match isOddNat p.y with
+    | true =>
+      match isOddNat p.z with
+      | true => none
+      | false => some .axY
+    | false =>
+      match isOddNat p.z with
+      | true => some .axZ
+      | false => none
 
 /-- Extract the primal face plane whenever `p` has parity weight `2`. -/
 def facePlaneOf (p : RHGCoord) : Option FacePlane :=
-  match isOddNat p.x, isOddNat p.y, isOddNat p.z with
-  | true, true, false => some .plXY
-  | true, false, true => some .plXZ
-  | false, true, true => some .plYZ
-  | _, _, _ => none
+  match isOddNat p.x with
+  | true =>
+    match isOddNat p.y with
+    | true =>
+      match isOddNat p.z with
+      | true => none
+      | false => some .plXY
+    | false =>
+      match isOddNat p.z with
+      | true => some .plXZ
+      | false => none
+  | false =>
+    match isOddNat p.y with
+    | true =>
+      match isOddNat p.z with
+      | true => some .plYZ
+      | false => none
+    | false => none
 
 /-- Cyclic 4-layer `CZ` edge-coloring schedule assigning each `(primal edge axis, orthogonal step)`
     to one of the `4` parallel layers `{c0, c1, c2, c3}`:
@@ -398,20 +426,31 @@ def facePlaneOf (p : RHGCoord) : Option FacePlane :=
     edge qubit are always adjacent sides of the square plaquette, so every post-`CZ` hook error
     projects to a single diagonal edge in the 3D circuit-level syndrome graph. -/
 def czColorOf (ax : EdgeAxis) (dir : StepDir) : Option Color4 :=
-  match ax, dir with
-  | .axX, .py => some .c0
-  | .axX, .pz => some .c1
-  | .axX, .ny => some .c2
-  | .axX, .nz => some .c3
-  | .axY, .pz => some .c0
-  | .axY, .px => some .c1
-  | .axY, .nz => some .c2
-  | .axY, .nx => some .c3
-  | .axZ, .px => some .c0
-  | .axZ, .py => some .c1
-  | .axZ, .nx => some .c2
-  | .axZ, .ny => some .c3
-  | _, _ => none
+  match ax with
+  | .axX =>
+    match dir with
+    | .px => none
+    | .nx => none
+    | .py => some .c0
+    | .ny => some .c2
+    | .pz => some .c1
+    | .nz => some .c3
+  | .axY =>
+    match dir with
+    | .px => some .c1
+    | .nx => some .c3
+    | .py => none
+    | .ny => none
+    | .pz => some .c0
+    | .nz => some .c2
+  | .axZ =>
+    match dir with
+    | .px => some .c0
+    | .nx => some .c2
+    | .py => some .c1
+    | .ny => some .c3
+    | .pz => none
+    | .nz => none
 
 /-- Predicate asserting that `(e, f)` is an active 3D RHG `CZ` gate in layer `c`
     (with `e` a primal edge qubit, `f` a primal face qubit, and `f = stepCoord e dir`). -/
@@ -432,19 +471,19 @@ theorem rhgCZGate_bipartite_and_local (c : Color4) (e f : RHGCoord)
     unfold edgeAxisOf at hax
     cases hx : isOddNat ex <;> cases hy : isOddNat ey <;> cases hz : isOddNat ez <;>
       rw [hx, hy, hz] at hax <;>
-      first | rfl | exact Option.noConfusion hax
+      first | rfl | cases hax
   · cases e with | mk ex ey ez =>
     unfold edgeAxisOf at hax
     cases hx : isOddNat ex <;> cases hy : isOddNat ey <;> cases hz : isOddNat ez <;>
       rw [hx, hy, hz] at hax
-    · exact Option.noConfusion hax
+    · cases hax
     · cases hax
       cases dir <;> unfold czColorOf at hcol
       · cases hstep
         unfold rhgRole parityWeight
         rw [isOddNat_succ, hx, hy, hz]; rfl
       · cases ex with
-        | zero => exact Option.noConfusion hstep
+        | zero => cases hstep
         | succ k =>
           cases hstep
           have hk : isOddNat k = true := by
@@ -459,7 +498,7 @@ theorem rhgCZGate_bipartite_and_local (c : Color4) (e f : RHGCoord)
         unfold rhgRole parityWeight
         rw [hx, isOddNat_succ, hy, hz]; rfl
       · cases ey with
-        | zero => exact Option.noConfusion hstep
+        | zero => cases hstep
         | succ k =>
           cases hstep
           have hk : isOddNat k = true := by
@@ -470,15 +509,15 @@ theorem rhgCZGate_bipartite_and_local (c : Color4) (e f : RHGCoord)
             · rfl
           unfold rhgRole parityWeight
           rw [hx, hk, hz]; rfl
-      · exact Option.noConfusion hcol
-      · exact Option.noConfusion hcol
+      · cases hcol
+      · cases hcol
     · cases hax
       cases dir <;> unfold czColorOf at hcol
       · cases hstep
         unfold rhgRole parityWeight
         rw [isOddNat_succ, hx, hy, hz]; rfl
       · cases ex with
-        | zero => exact Option.noConfusion hstep
+        | zero => cases hstep
         | succ k =>
           cases hstep
           have hk : isOddNat k = true := by
@@ -489,13 +528,13 @@ theorem rhgCZGate_bipartite_and_local (c : Color4) (e f : RHGCoord)
             · rfl
           unfold rhgRole parityWeight
           rw [hk, hy, hz]; rfl
-      · exact Option.noConfusion hcol
-      · exact Option.noConfusion hcol
+      · cases hcol
+      · cases hcol
       · cases hstep
         unfold rhgRole parityWeight
         rw [hx, hy, isOddNat_succ, hz]; rfl
       · cases ez with
-        | zero => exact Option.noConfusion hstep
+        | zero => cases hstep
         | succ k =>
           cases hstep
           have hk : isOddNat k = true := by
@@ -506,16 +545,16 @@ theorem rhgCZGate_bipartite_and_local (c : Color4) (e f : RHGCoord)
             · rfl
           unfold rhgRole parityWeight
           rw [hx, hy, hk]; rfl
-    · exact Option.noConfusion hax
+    · cases hax
     · cases hax
       cases dir <;> unfold czColorOf at hcol
-      · exact Option.noConfusion hcol
-      · exact Option.noConfusion hcol
+      · cases hcol
+      · cases hcol
       · cases hstep
         unfold rhgRole parityWeight
         rw [hx, isOddNat_succ, hy, hz]; rfl
       · cases ey with
-        | zero => exact Option.noConfusion hstep
+        | zero => cases hstep
         | succ k =>
           cases hstep
           have hk : isOddNat k = true := by
@@ -530,7 +569,7 @@ theorem rhgCZGate_bipartite_and_local (c : Color4) (e f : RHGCoord)
         unfold rhgRole parityWeight
         rw [hx, hy, isOddNat_succ, hz]; rfl
       · cases ez with
-        | zero => exact Option.noConfusion hstep
+        | zero => cases hstep
         | succ k =>
           cases hstep
           have hk : isOddNat k = true := by
@@ -541,36 +580,56 @@ theorem rhgCZGate_bipartite_and_local (c : Color4) (e f : RHGCoord)
             · rfl
           unfold rhgRole parityWeight
           rw [hx, hy, hk]; rfl
-    · exact Option.noConfusion hax
-    · exact Option.noConfusion hax
-    · exact Option.noConfusion hax
+    · cases hax
+    · cases hax
+    · cases hax
+
+def optIsSome {α : Type} : Option α → Bool
+  | none => false
+  | some _ => true
+
+theorem opt_none_ne_some {α : Type} {a : α} (h : (none : Option α) = some a) : False :=
+  Bool.noConfusion (congrArg optIsSome h)
+
+theorem opt_some_ne_none {α : Type} {a : α} (h : (some a : Option α) = none) : False :=
+  Bool.noConfusion (congrArg optIsSome h)
 
 /-- At any primal edge axis, the 4 `CZ` colors uniquely determine the orthogonal step direction. -/
 theorem czColorOf_edge_injective (ax : EdgeAxis) (d₁ d₂ : StepDir) (c : Color4)
     (h₁ : czColorOf ax d₁ = some c) (h₂ : czColorOf ax d₂ = some c) : d₁ = d₂ := by
-  cases ax <;> cases d₁ <;> cases d₂ <;>
-    first
+  cases ax <;> cases d₁ <;> cases d₂ <;> dsimp only [czColorOf] at h₁ h₂ <;> first
     | rfl
-    | exact Option.noConfusion h₁
-    | exact Option.noConfusion h₂
-    | exact Color4.noConfusion (Option.some.inj (h₁.symm.trans h₂))
+    | exact False.elim (opt_none_ne_some h₁)
+    | exact False.elim (opt_none_ne_some h₂)
+    | exact Color4.noConfusion (Option.some.inj (h₁.trans h₂.symm))
 
 /-- Which face plane is reached by stepping from edge axis `ax` along `dir`. -/
 def targetFacePlane (ax : EdgeAxis) (dir : StepDir) : Option FacePlane :=
-  match ax, dir with
-  | .axX, .py => some .plXY
-  | .axX, .ny => some .plXY
-  | .axX, .pz => some .plXZ
-  | .axX, .nz => some .plXZ
-  | .axY, .px => some .plXY
-  | .axY, .nx => some .plXY
-  | .axY, .pz => some .plYZ
-  | .axY, .nz => some .plYZ
-  | .axZ, .px => some .plXZ
-  | .axZ, .nx => some .plXZ
-  | .axZ, .py => some .plYZ
-  | .axZ, .ny => some .plYZ
-  | _, _ => none
+  match ax with
+  | .axX =>
+    match dir with
+    | .px => none
+    | .nx => none
+    | .py => some .plXY
+    | .ny => some .plXY
+    | .pz => some .plXZ
+    | .nz => some .plXZ
+  | .axY =>
+    match dir with
+    | .px => some .plXY
+    | .nx => some .plXY
+    | .py => none
+    | .ny => none
+    | .pz => some .plYZ
+    | .nz => some .plYZ
+  | .axZ =>
+    match dir with
+    | .px => some .plXZ
+    | .nx => some .plXZ
+    | .py => some .plYZ
+    | .ny => some .plYZ
+    | .pz => none
+    | .nz => none
 
 /-- Stepping from a primal edge `e` of axis `ax` along a colored direction `dir` lands on
     a primal face of plane `targetFacePlane ax dir`. -/
@@ -582,12 +641,12 @@ theorem stepCoord_facePlane (e f : RHGCoord) (ax : EdgeAxis) (dir : StepDir) (c 
   unfold edgeAxisOf at hax
   cases hx : isOddNat ex <;> cases hy : isOddNat ey <;> cases hz : isOddNat ez <;>
     rw [hx, hy, hz] at hax
-  · exact Option.noConfusion hax
+  · cases hax
   · cases hax
     cases dir <;> unfold czColorOf at hcol
-    · cases hstep; unfold facePlaneOf targetFacePlane; rw [isOddNat_succ, hx, hy, hz]
+    · cases hstep; unfold facePlaneOf targetFacePlane; rw [isOddNat_succ, hx, hy, hz]; rfl
     · cases ex with
-      | zero => exact Option.noConfusion hstep
+      | zero => cases hstep
       | succ k =>
         cases hstep
         have hk : isOddNat k = true := by
@@ -596,9 +655,9 @@ theorem stepCoord_facePlane (e f : RHGCoord) (ax : EdgeAxis) (dir : StepDir) (c 
           · rw [hkv] at hs; exact Bool.noConfusion hs
           · rfl
         unfold facePlaneOf targetFacePlane; rw [hk, hy, hz]
-    · cases hstep; unfold facePlaneOf targetFacePlane; rw [hx, isOddNat_succ, hy, hz]
+    · cases hstep; unfold facePlaneOf targetFacePlane; rw [hx, isOddNat_succ, hy, hz]; rfl
     · cases ey with
-      | zero => exact Option.noConfusion hstep
+      | zero => cases hstep
       | succ k =>
         cases hstep
         have hk : isOddNat k = true := by
@@ -607,13 +666,13 @@ theorem stepCoord_facePlane (e f : RHGCoord) (ax : EdgeAxis) (dir : StepDir) (c 
           · rw [hkv] at hs; exact Bool.noConfusion hs
           · rfl
         unfold facePlaneOf targetFacePlane; rw [hx, hk, hz]
-    · exact Option.noConfusion hcol
-    · exact Option.noConfusion hcol
+    · cases hcol
+    · cases hcol
   · cases hax
     cases dir <;> unfold czColorOf at hcol
-    · cases hstep; unfold facePlaneOf targetFacePlane; rw [isOddNat_succ, hx, hy, hz]
+    · cases hstep; unfold facePlaneOf targetFacePlane; rw [isOddNat_succ, hx, hy, hz]; rfl
     · cases ex with
-      | zero => exact Option.noConfusion hstep
+      | zero => cases hstep
       | succ k =>
         cases hstep
         have hk : isOddNat k = true := by
@@ -622,11 +681,11 @@ theorem stepCoord_facePlane (e f : RHGCoord) (ax : EdgeAxis) (dir : StepDir) (c 
           · rw [hkv] at hs; exact Bool.noConfusion hs
           · rfl
         unfold facePlaneOf targetFacePlane; rw [hk, hy, hz]
-    · exact Option.noConfusion hcol
-    · exact Option.noConfusion hcol
-    · cases hstep; unfold facePlaneOf targetFacePlane; rw [hx, hy, isOddNat_succ, hz]
+    · cases hcol
+    · cases hcol
+    · cases hstep; unfold facePlaneOf targetFacePlane; rw [hx, hy, isOddNat_succ, hz]; rfl
     · cases ez with
-      | zero => exact Option.noConfusion hstep
+      | zero => cases hstep
       | succ k =>
         cases hstep
         have hk : isOddNat k = true := by
@@ -635,14 +694,14 @@ theorem stepCoord_facePlane (e f : RHGCoord) (ax : EdgeAxis) (dir : StepDir) (c 
           · rw [hkv] at hs; exact Bool.noConfusion hs
           · rfl
         unfold facePlaneOf targetFacePlane; rw [hx, hy, hk]
-  · exact Option.noConfusion hax
+  · cases hax
   · cases hax
     cases dir <;> unfold czColorOf at hcol
-    · exact Option.noConfusion hcol
-    · exact Option.noConfusion hcol
-    · cases hstep; unfold facePlaneOf targetFacePlane; rw [hx, isOddNat_succ, hy, hz]
+    · cases hcol
+    · cases hcol
+    · cases hstep; unfold facePlaneOf targetFacePlane; rw [hx, isOddNat_succ, hy, hz]; rfl
     · cases ey with
-      | zero => exact Option.noConfusion hstep
+      | zero => cases hstep
       | succ k =>
         cases hstep
         have hk : isOddNat k = true := by
@@ -651,9 +710,9 @@ theorem stepCoord_facePlane (e f : RHGCoord) (ax : EdgeAxis) (dir : StepDir) (c 
           · rw [hkv] at hs; exact Bool.noConfusion hs
           · rfl
         unfold facePlaneOf targetFacePlane; rw [hx, hk, hz]
-    · cases hstep; unfold facePlaneOf targetFacePlane; rw [hx, hy, isOddNat_succ, hz]
+    · cases hstep; unfold facePlaneOf targetFacePlane; rw [hx, hy, isOddNat_succ, hz]; rfl
     · cases ez with
-      | zero => exact Option.noConfusion hstep
+      | zero => cases hstep
       | succ k =>
         cases hstep
         have hk : isOddNat k = true := by
@@ -662,9 +721,9 @@ theorem stepCoord_facePlane (e f : RHGCoord) (ax : EdgeAxis) (dir : StepDir) (c 
           · rw [hkv] at hs; exact Bool.noConfusion hs
           · rfl
         unfold facePlaneOf targetFacePlane; rw [hx, hy, hk]
-  · exact Option.noConfusion hax
-  · exact Option.noConfusion hax
-  · exact Option.noConfusion hax
+  · cases hax
+  · cases hax
+  · cases hax
 
 /-- At any primal face plane, the color `c` uniquely determines both the incoming primal edge axis
     and the step direction. -/
@@ -674,14 +733,14 @@ theorem czColorOf_face_injective (pl : FacePlane) (ax₁ ax₂ : EdgeAxis) (d₁
     (hc₁ : czColorOf ax₁ d₁ = some c) (hc₂ : czColorOf ax₂ d₂ = some c) :
     ax₁ = ax₂ ∧ d₁ = d₂ := by
   cases ax₁ <;> cases d₁ <;> cases ax₂ <;> cases d₂ <;>
-    first
+    dsimp only [targetFacePlane, czColorOf] at hp₁ hp₂ hc₁ hc₂ <;> first
     | exact ⟨rfl, rfl⟩
-    | exact Option.noConfusion hp₁
-    | exact Option.noConfusion hp₂
-    | exact Option.noConfusion hc₁
-    | exact Option.noConfusion hc₂
-    | exact FacePlane.noConfusion (Option.some.inj (hp₁.symm.trans hp₂))
-    | exact Color4.noConfusion (Option.some.inj (hc₁.symm.trans hc₂))
+    | exact False.elim (opt_none_ne_some hp₁)
+    | exact False.elim (opt_none_ne_some hp₂)
+    | exact False.elim (opt_none_ne_some hc₁)
+    | exact False.elim (opt_none_ne_some hc₂)
+    | exact FacePlane.noConfusion (Option.some.inj (hp₁.trans hp₂.symm))
+    | exact Color4.noConfusion (Option.some.inj (hc₁.trans hc₂.symm))
 
 /-- **Pairwise Disjointness of All 4 RHG `CZ` Layers (`rhg_cz_layer_pairwise_disjoint`):**
     Within any single color layer `c : Color4`:
@@ -705,8 +764,9 @@ theorem rhg_cz_layer_pairwise_disjoint (c : Color4) :
     cases hpl : facePlaneOf f with
     | none =>
       rw [hpl] at hp₁
-      cases ax₁ <;> cases d₁ <;>
-        first | exact Option.noConfusion hp₁ | exact Option.noConfusion hc₁
+      cases ax₁ <;> cases d₁ <;> dsimp only [targetFacePlane, czColorOf] at hp₁ hc₁ <;> first
+        | exact False.elim (opt_none_ne_some hp₁)
+        | exact False.elim (opt_none_ne_some hc₁)
     | some pl =>
       rw [hpl] at hp₁ hp₂
       have ⟨_, hdEq⟩ := czColorOf_face_injective pl ax₁ ax₂ d₁ d₂ c hp₁.symm hp₂.symm hc₁ hc₂
@@ -1121,8 +1181,8 @@ theorem rhg_mp_det_no_all_nine (s : DetMP3Strategy)
         (xor (xor s.c01 (xor s.c11 s.c21)) (xor s.c02 (xor s.c12 s.c22))) = true := by
     rw [hc0, hc1, hc2]; rfl
   have hbridge := mp3_nine_xor_row_eq_col s.r00 s.r01 s.r02 s.r10 s.r11 s.r12 s.r20 s.r21 s.r22
-  rw [e00, e01, e02, e10, e11, e12, e20, e21, e22, hcolSum] at hbridge
   rw [hrowSum] at hbridge
+  rw [e00, e01, e02, e10, e11, e12, e20, e21, e22, hcolSum] at hbridge
   exact Bool.noConfusion hbridge
 
 def mp3AllTrue : List Bool → Bool
@@ -1186,11 +1246,12 @@ theorem mp3_not_all_nine_bool (s : DetMP3Strategy) :
   · exact False.elim (hall hm)
 
 /-- Every deterministic local Mermin-Peres strategy wins at most `8` of `9` queries (`0` axioms). -/
-theorem rhg_mp_det_win_count_le_eight (s : DetMP3Strategy) : mp3DetWinCount s ≤ 8 :=
-  Nat.le_of_succ_le_succ
-    (mp3CountTrue_lt_of_not_allTrue
+theorem rhg_mp_det_win_count_le_eight (s : DetMP3Strategy) : mp3DetWinCount s ≤ 8 := by
+  have hlt :=
+    mp3CountTrue_lt_of_not_allTrue
       (allMP3Queries.map (fun qc => mp3DetWins s qc.1 qc.2))
-      (mp3_not_all_nine_bool s))
+      (mp3_not_all_nine_bool s)
+  exact Nat.le_of_succ_le_succ hlt
 
 /-- Explicit tight witness attaining `8` of `9` queries. -/
 def mp3EightWinStrategy : DetMP3Strategy :=

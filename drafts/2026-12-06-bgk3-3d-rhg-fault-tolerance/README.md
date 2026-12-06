@@ -2,7 +2,7 @@
 
 *Workstream `BGK3` (`order: 212`), anchored on Ren's [6 December 2026 Tier-1 directive](../../sources/15-codex-theory-conversations/2026-12-06-tier1-complete-and-unified-directive.md) at `main` `c12d97090a`. Lean package: [`FaultTolerantShallowQuantum`](../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean) (`100%` disjoint from `lean/quantum-shallow-advantage/`, which hosts `BGK1` and `BGK2`'s track).*
 
-**Verification Status:** Phase 1 (`EXACT_LEAN=0`, zero `lean`/`lake` invocations) complete with static hygiene, `39` headline contract coverage, static tamper controls, and read-only Claude Opus (`--effort high`) hostile audit with all P0/P1 findings resolved; queued for `CC2` (`44cfe6c9`) Solo `-j 1` Slot 5 Lean compilation and full tamper verification.
+**Verification Status:** **Phase 2 (`CC2` Solo `-j 1` Slot 5) PASSED** on `leanprover/lean4:v4.30.0-rc2` (`Mathlib` `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`): `4` modules, `374` authored theorems, `440` authored defs, `39` headline contracts, strictly `0`-axiom pure-`Init` L1 (`l1_axioms: []`), `23/23` tampers passed (`7` semantic Lean walls + `16` hygiene/audit/receipt tampers), `15/15` `tools.research.tests.test_anti_drift_gates` (including Gate 3b) passed, zero home-path leaks, zero broken markdown links. Receipt: [`fault-tolerant-shallow-quantum-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/fault-tolerant-shallow-quantum-verification.json) (`utc: 2026-12-06T13:26:45Z`, `sha256: 887a5ab292fa5c75177117288e50dee66b6126c3a30035135f4cce2a662c51f4`). Queued on `main` for `HC1` landing (`state: waiting`).
 
 ---
 

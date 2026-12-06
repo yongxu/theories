@@ -298,8 +298,7 @@ theorem crossing_edge_wall_mod_two (m : Nat) (x₀ : Fin m) (x : Fin (m + 1))
     by_cases h0 : 0 < x.val
     · simp only [h0, ↓reduceDIte, Option.some.injEq, Fin.ext_iff, finSucc]
       by_cases hEq : x.val = x₀.val + 1
-      · have h1 : x.val - 1 = x₀.val := by omega
-        simp [hEq, h1]
+      · simp [hEq]
       · have h1 : x.val - 1 ≠ x₀.val := by omega
         simp [hEq, h1]
     · simp only [h0, ↓reduceDIte, Option.some.injEq, Fin.ext_iff, finSucc]
@@ -337,16 +336,20 @@ theorem edge_wallSum_mod_two (m : Nat) (x₀ : Fin m) (e : GCircEdge m) :
   | hXZ_pos x y z => exact crossing_edge_wall_mod_two m x₀ x y (finCastSucc z) y (finSucc z)
   | hXZ_neg x y z => exact crossing_edge_wall_mod_two m x₀ x y (finSucc z) y (finCastSucc z)
   | eY x y z =>
-    simp only [GCircEdge.leftNode, GCircEdge.rightNode, GCircEdge.cutSlice, wallSum_option_eq]
+    rw [wallSum_option_eq, wallSum_option_eq]
+    simp only [GCircEdge.leftNode, GCircEdge.rightNode, GCircEdge.cutSlice]
     by_cases hx : x = x₀ <;> simp [hx]
   | eZ x y z =>
-    simp only [GCircEdge.leftNode, GCircEdge.rightNode, GCircEdge.cutSlice, wallSum_option_eq]
+    rw [wallSum_option_eq, wallSum_option_eq]
+    simp only [GCircEdge.leftNode, GCircEdge.rightNode, GCircEdge.cutSlice]
     by_cases hx : x = x₀ <;> simp [hx]
   | hYZ_pos x y z =>
-    simp only [GCircEdge.leftNode, GCircEdge.rightNode, GCircEdge.cutSlice, wallSum_option_eq]
+    rw [wallSum_option_eq, wallSum_option_eq]
+    simp only [GCircEdge.leftNode, GCircEdge.rightNode, GCircEdge.cutSlice]
     by_cases hx : x = x₀ <;> simp [hx]
   | hYZ_neg x y z =>
-    simp only [GCircEdge.leftNode, GCircEdge.rightNode, GCircEdge.cutSlice, wallSum_option_eq]
+    rw [wallSum_option_eq, wallSum_option_eq]
+    simp only [GCircEdge.leftNode, GCircEdge.rightNode, GCircEdge.cutSlice]
     by_cases hx : x = x₀ <;> simp [hx]
 
 /-- **3D Spacetime Homological Wall-Parity Identity (`wallSum_syndromeCount_mod_two`):**
@@ -474,12 +477,12 @@ theorem list_sum_map_finRange_ite_eq : ∀ (n : Nat) (a : Fin n),
     cases av with
     | zero =>
       have hhead : (if (0 : Fin (n + 1)) = ⟨0, hav⟩ then (1 : Nat) else 0) = 1 := by
-        simp [Fin.ext_iff]
+        simp
       have hrest :
           ((List.finRange n).map ((fun x : Fin (n + 1) => if x = ⟨0, hav⟩ then (1 : Nat) else 0) ∘ Fin.succ)) =
             (List.finRange n).map (fun _ => (0 : Nat)) := by
-        congr 1
-        funext x
+        apply List.map_congr_left
+        intro x _
         simp only [Function.comp_def, Fin.ext_iff, Fin.val_succ]
         exact if_neg (Nat.succ_ne_zero x.val)
       rw [hhead, hrest, list_sum_map_zero]
@@ -507,31 +510,31 @@ theorem gcirc_homological_distance_tight (m : Nat) :
     rcases v with ⟨vx, vy, vz⟩
     simp only [syndromeBit, decide_eq_false_iff_not, syndromeCount, straightLogicalChain,
       List.map_map, Function.comp_def, edgeIncNat, GCircEdge.leftNode, GCircEdge.rightNode]
-    by_cases hyz : vy = ⟨0, Nat.zero_lt_succ m⟩ ∧ vz = ⟨0, Nat.zero_lt_succ m⟩
+    let z0 : Fin (m + 1) := ⟨0, Nat.zero_lt_succ m⟩
+    by_cases hyz : vy = z0 ∧ vz = z0
     · rcases hyz with ⟨rfl, rfl⟩
       have hterm (x : Fin (m + 1)) :
-          ((if (if h : 0 < x.val then some (⟨x.val - 1, by omega⟩, ⟨0, Nat.zero_lt_succ m⟩, ⟨0, Nat.zero_lt_succ m⟩) else none) =
-              some (vx, ⟨0, Nat.zero_lt_succ m⟩, ⟨0, Nat.zero_lt_succ m⟩) then 1 else 0) +
-           (if (if h : x.val < m then some (⟨x.val, h⟩, ⟨0, Nat.zero_lt_succ m⟩, ⟨0, Nat.zero_lt_succ m⟩) else none) =
-              some (vx, ⟨0, Nat.zero_lt_succ m⟩, ⟨0, Nat.zero_lt_succ m⟩) then 1 else 0)) =
+          ((if (if h : 0 < x.val then (some (⟨x.val - 1, by omega⟩, z0, z0) : Option (CheckNode m)) else none) =
+              some (vx, z0, z0) then 1 else 0) +
+           (if (if h : x.val < m then (some (⟨x.val, h⟩, z0, z0) : Option (CheckNode m)) else none) =
+              some (vx, z0, z0) then 1 else 0)) =
           (if x = finSucc vx then 1 else 0) + (if x = finCastSucc vx then 1 else 0) := by
         have hL :
-            (if (if h : 0 < x.val then some (⟨x.val - 1, by omega⟩, ⟨0, Nat.zero_lt_succ m⟩, ⟨0, Nat.zero_lt_succ m⟩) else none) =
-                some (vx, ⟨0, Nat.zero_lt_succ m⟩, ⟨0, Nat.zero_lt_succ m⟩) then 1 else 0) =
+            (if (if h : 0 < x.val then (some (⟨x.val - 1, by omega⟩, z0, z0) : Option (CheckNode m)) else none) =
+                some (vx, z0, z0) then 1 else 0) =
             (if x = finSucc vx then 1 else 0) := by
           by_cases h0 : 0 < x.val
           · simp only [h0, ↓reduceDIte, Option.some.injEq, Prod.mk.injEq, and_true, Fin.ext_iff, finSucc]
             by_cases hEq : x.val = vx.val + 1
-            · have h1 : x.val - 1 = vx.val := by omega
-              simp [hEq, h1]
+            · simp [hEq]
             · have h1 : x.val - 1 ≠ vx.val := by omega
               simp [hEq, h1]
           · simp only [h0, ↓reduceDIte, Fin.ext_iff, finSucc]
             have hne : x.val ≠ vx.val + 1 := by omega
             simp [hne]
         have hR :
-            (if (if h : x.val < m then some (⟨x.val, h⟩, ⟨0, Nat.zero_lt_succ m⟩, ⟨0, Nat.zero_lt_succ m⟩) else none) =
-                some (vx, ⟨0, Nat.zero_lt_succ m⟩, ⟨0, Nat.zero_lt_succ m⟩) then 1 else 0) =
+            (if (if h : x.val < m then (some (⟨x.val, h⟩, z0, z0) : Option (CheckNode m)) else none) =
+                some (vx, z0, z0) then 1 else 0) =
             (if x = finCastSucc vx then 1 else 0) := by
           by_cases hm : x.val < m
           · simp only [hm, ↓reduceDIte, Option.some.injEq, Prod.mk.injEq, and_true, Fin.ext_iff, finCastSucc]
@@ -541,7 +544,21 @@ theorem gcirc_homological_distance_tight (m : Nat) :
               omega
             simp [hne]
         rw [hL, hR]
-      simp_rw [hterm]
+      have hmap :
+          ((List.finRange (m + 1)).map fun x =>
+            (if (if h : 0 < x.val then (some (⟨x.val - 1, by omega⟩, z0, z0) : Option (CheckNode m)) else none) =
+                some (vx, z0, z0) then 1 else 0) +
+            (if (if h : x.val < m then (some (⟨x.val, h⟩, z0, z0) : Option (CheckNode m)) else none) =
+                some (vx, z0, z0) then 1 else 0)) =
+          ((List.finRange (m + 1)).map fun x =>
+            (if x = finSucc vx then 1 else 0) + (if x = finCastSucc vx then 1 else 0)) :=
+        List.map_congr_left (fun x _ => hterm x)
+      change (((List.finRange (m + 1)).map fun x =>
+            (if (if h : 0 < x.val then (some (⟨x.val - 1, by omega⟩, z0, z0) : Option (CheckNode m)) else none) =
+                some (vx, z0, z0) then 1 else 0) +
+            (if (if h : x.val < m then (some (⟨x.val, h⟩, z0, z0) : Option (CheckNode m)) else none) =
+                some (vx, z0, z0) then 1 else 0)).sum % 2 ≠ 1)
+      rw [hmap]
       have hsum :
           ((List.finRange (m + 1)).map fun x =>
             (if x = finSucc vx then 1 else 0) + (if x = finCastSucc vx then 1 else 0)).sum = 2 := by
@@ -557,12 +574,10 @@ theorem gcirc_homological_distance_tight (m : Nat) :
       rw [hsum]
       omega
     · have hzero (x : Fin (m + 1)) :
-          ((if (if h : 0 < x.val then some (⟨x.val - 1, by omega⟩, ⟨0, Nat.zero_lt_succ m⟩, ⟨0, Nat.zero_lt_succ m⟩) else none) =
-              some (vx, vy, vz) then 1 else 0) +
-           (if (if h : x.val < m then some (⟨x.val, h⟩, ⟨0, Nat.zero_lt_succ m⟩, ⟨0, Nat.zero_lt_succ m⟩) else none) =
-              some (vx, vy, vz) then 1 else 0)) = 0 := by
+          edgeIncNat (GCircEdge.eX x z0 z0) (vx, vy, vz) = 0 := by
+        simp only [edgeIncNat, GCircEdge.leftNode, GCircEdge.rightNode]
         have hL0 :
-            (if (if h : 0 < x.val then some (⟨x.val - 1, by omega⟩, ⟨0, Nat.zero_lt_succ m⟩, ⟨0, Nat.zero_lt_succ m⟩) else none) =
+            (if (if h : 0 < x.val then (some (⟨x.val - 1, by omega⟩, z0, z0) : Option (CheckNode m)) else none) =
               some (vx, vy, vz) then 1 else 0) = 0 := by
           by_cases h0 : 0 < x.val
           · rw [dif_pos h0]
@@ -571,9 +586,9 @@ theorem gcirc_homological_distance_tight (m : Nat) :
             have hp := Option.some.inj hEq
             exact hyz ⟨(Prod.mk.inj (Prod.mk.inj hp).2).1.symm, (Prod.mk.inj (Prod.mk.inj hp).2).2.symm⟩
           · rw [dif_neg h0]
-            exact if_neg Option.noConfusion
+            exact if_neg (by intro hEq; cases hEq)
         have hR0 :
-            (if (if h : x.val < m then some (⟨x.val, h⟩, ⟨0, Nat.zero_lt_succ m⟩, ⟨0, Nat.zero_lt_succ m⟩) else none) =
+            (if (if h : x.val < m then (some (⟨x.val, h⟩, z0, z0) : Option (CheckNode m)) else none) =
               some (vx, vy, vz) then 1 else 0) = 0 := by
           by_cases hm : x.val < m
           · rw [dif_pos hm]
@@ -582,10 +597,22 @@ theorem gcirc_homological_distance_tight (m : Nat) :
             have hp := Option.some.inj hEq
             exact hyz ⟨(Prod.mk.inj (Prod.mk.inj hp).2).1.symm, (Prod.mk.inj (Prod.mk.inj hp).2).2.symm⟩
           · rw [dif_neg hm]
-            exact if_neg Option.noConfusion
-        rw [hL0, hR0]
-      simp_rw [hzero]
-      rw [list_sum_map_zero]
+            exact if_neg (by intro hEq; cases hEq)
+        exact Nat.add_eq_zero_iff.mpr ⟨hL0, hR0⟩
+      have hmap0 :
+          ((List.finRange (m + 1)).map fun x =>
+            (if (if h : 0 < x.val then (some (⟨x.val - 1, by omega⟩, z0, z0) : Option (CheckNode m)) else none) =
+                some (vx, vy, vz) then 1 else 0) +
+            (if (if h : x.val < m then (some (⟨x.val, h⟩, z0, z0) : Option (CheckNode m)) else none) =
+                some (vx, vy, vz) then 1 else 0)) =
+          (List.finRange (m + 1)).map (fun _ => (0 : Nat)) :=
+        List.map_congr_left (fun x _ => hzero x)
+      change (((List.finRange (m + 1)).map fun x =>
+            (if (if h : 0 < x.val then (some (⟨x.val - 1, by omega⟩, z0, z0) : Option (CheckNode m)) else none) =
+                some (vx, vy, vz) then 1 else 0) +
+            (if (if h : x.val < m then (some (⟨x.val, h⟩, z0, z0) : Option (CheckNode m)) else none) =
+                some (vx, vy, vz) then 1 else 0)).sum % 2 ≠ 1)
+      rw [hmap0, list_sum_map_zero]
       omega
   · simp only [primalLogicalFlip, cutCount, straightLogicalChain, List.map_map, Function.comp_def,
       GCircEdge.cutSlice, Option.some.injEq]
@@ -645,13 +672,19 @@ theorem plaq_hook_syndrome_and_cut_equiv {m : Nat} (plaq : RHGPlaquette m) :
           List.filterMap_cons, List.filterMap_nil, id_eq, syndromeBit, syndromeCount,
           List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Nat.add_zero,
           edgeIncNat, GCircEdge.leftNode, GCircEdge.rightNode]
+        have hmod (a₁ a₂ b₁ b₂ c₁ c₂ : Nat) (ha : a₁ = a₂) (hb : b₁ = b₂) (hc : c₁ = c₂) :
+            ((a₁ + b₁) + (c₁ + a₂)) % 2 = (c₂ + b₂) % 2 := by omega
         apply Bool.eq_iff_iff.mpr
         simp only [decide_eq_true_eq]
-        omega
+        exact iff_of_eq (congrArg (· = 1) (hmod _ _ _ _ _ _
+          (by split_ifs <;> rfl)
+          (by split_ifs <;> rfl)
+          (by split_ifs <;> rfl)))
       · simp only [RHGPlaquette.edge2, RHGPlaquette.edge3, RHGPlaquette.diag23, h0, ↓reduceDIte,
           List.filterMap_cons, List.filterMap_nil, id_eq, syndromeBit, syndromeCount,
           List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Nat.add_zero,
           edgeIncNat, GCircEdge.leftNode, GCircEdge.rightNode]
+        rfl
     · intro k
       by_cases h0 : 0 < x.val <;>
         simp [RHGPlaquette.edge2, RHGPlaquette.edge3, RHGPlaquette.diag23, h0,
@@ -664,13 +697,19 @@ theorem plaq_hook_syndrome_and_cut_equiv {m : Nat} (plaq : RHGPlaquette m) :
           List.filterMap_cons, List.filterMap_nil, id_eq, syndromeBit, syndromeCount,
           List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Nat.add_zero,
           edgeIncNat, GCircEdge.leftNode, GCircEdge.rightNode]
+        have hmod (a₁ a₂ b₁ b₂ c₁ c₂ : Nat) (ha : a₁ = a₂) (hb : b₁ = b₂) (hc : c₁ = c₂) :
+            ((a₁ + b₁) + (c₁ + a₂)) % 2 = (c₂ + b₂) % 2 := by omega
         apply Bool.eq_iff_iff.mpr
         simp only [decide_eq_true_eq]
-        omega
+        exact iff_of_eq (congrArg (· = 1) (hmod _ _ _ _ _ _
+          (by split_ifs <;> rfl)
+          (by split_ifs <;> rfl)
+          (by split_ifs <;> rfl)))
       · simp only [RHGPlaquette.edge2, RHGPlaquette.edge3, RHGPlaquette.diag23, h0, ↓reduceDIte,
           List.filterMap_cons, List.filterMap_nil, id_eq, syndromeBit, syndromeCount,
           List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Nat.add_zero,
           edgeIncNat, GCircEdge.leftNode, GCircEdge.rightNode]
+        rfl
     · intro k
       by_cases h0 : 0 < x.val <;>
         simp [RHGPlaquette.edge2, RHGPlaquette.edge3, RHGPlaquette.diag23, h0,
@@ -682,9 +721,14 @@ theorem plaq_hook_syndrome_and_cut_equiv {m : Nat} (plaq : RHGPlaquette m) :
         List.filterMap_cons, List.filterMap_nil, id_eq, syndromeBit, syndromeCount,
         List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Nat.add_zero,
         edgeIncNat, GCircEdge.leftNode, GCircEdge.rightNode]
+      have hmod (a₁ a₂ b₁ b₂ c₁ c₂ : Nat) (ha : a₁ = a₂) (hb : b₁ = b₂) (hc : c₁ = c₂) :
+          ((a₁ + b₁) + (c₁ + a₂)) % 2 = (c₂ + b₂) % 2 := by omega
       apply Bool.eq_iff_iff.mpr
       simp only [decide_eq_true_eq]
-      omega
+      exact iff_of_eq (congrArg (· = 1) (hmod _ _ _ _ _ _
+        (by split_ifs <;> rfl)
+        (by split_ifs <;> rfl)
+        (by split_ifs <;> rfl)))
     · intro k
       simp [RHGPlaquette.edge2, RHGPlaquette.edge3, RHGPlaquette.diag23,
         cutCount, GCircEdge.cutSlice]
@@ -781,7 +825,7 @@ theorem rhg_same_syndrome_le_t_same_logical (m t : Nat) (hd : 2 * t + 1 ≤ m + 
     | true =>
       have hge := gcirc_homological_distance_ge_d m E hsyn0 hfl
       omega
-  simp only [E, primalLogicalFlip, cutCount_append, decide_eq_false_iff_not] at hnoflip
+  simp only [E, E₁, E₂, primalLogicalFlip, cutCount_append, decide_eq_false_iff_not] at hnoflip
   simp only [primalLogicalFlip, decide_eq_decide]
   omega
 
@@ -983,11 +1027,11 @@ theorem dualEdgeIncNat_eq_primal {m : Nat} (e : DualGCircEdge m) (v : DualCheckN
       simp only [Option.map_some, Option.some.injEq]
       exact ⟨fun h => h ▸ rfl, fun h => dualToPrimalNode_inj u (vx, vy, vz) h⟩
   have hlow : (e.lowNode).map dualToPrimalNode = (dualEdgeToPrimal e).leftNode := by
-    cases e <;> simp only [DualGCircEdge.lowNode, dualEdgeToPrimal, GCircEdge.leftNode,
-      dualToPrimalNode] <;> split_ifs <;> rfl
+    cases e <;> simp only [DualGCircEdge.lowNode, dualEdgeToPrimal, GCircEdge.leftNode] <;>
+      first | rfl | (split_ifs <;> rfl)
   have hhigh : (e.highNode).map dualToPrimalNode = (dualEdgeToPrimal e).rightNode := by
-    cases e <;> simp only [DualGCircEdge.highNode, dualEdgeToPrimal, GCircEdge.rightNode,
-      dualToPrimalNode] <;> split_ifs <;> rfl
+    cases e <;> simp only [DualGCircEdge.highNode, dualEdgeToPrimal, GCircEdge.rightNode] <;>
+      first | rfl | (split_ifs <;> rfl)
   unfold dualEdgeIncNat edgeIncNat dualToPrimalNode
   rw [← hlow, ← hhigh]
   have h1 := hopt e.lowNode
@@ -1107,13 +1151,13 @@ theorem propagateDual_map_eq {m : Nat} (F : List (DualCircuitFault m)) :
       | dualPrepZ e => rfl
       | dualMeasX e => rfl
       | dualCZFault k pF pE plaq =>
-        unfold propagateDualCircuitFault dualFaultToPrimal propagateCircuitFault
+        simp only [propagateDualCircuitFault, dualFaultToPrimal, propagateCircuitFault]
         cases reduceCZPrimalFault k pF pE with
         | noneEdge => rfl
         | axis0 => cases plaq <;> rfl
-        | axis1 => cases plaq <;> simp only [DualRHGPlaquette.edge1, DualRHGPlaquette.toPrimal, RHGPlaquette.edge1] <;> split_ifs <;> rfl
+        | axis1 => cases plaq <;> simp only [DualRHGPlaquette.edge1, DualRHGPlaquette.toPrimal, RHGPlaquette.edge1] <;> first | rfl | (split_ifs <;> rfl)
         | axis2 => cases plaq <;> rfl
-        | axis3 => cases plaq <;> simp only [DualRHGPlaquette.edge3, DualRHGPlaquette.toPrimal, RHGPlaquette.edge3] <;> split_ifs <;> rfl
+        | axis3 => cases plaq <;> simp only [DualRHGPlaquette.edge3, DualRHGPlaquette.toPrimal, RHGPlaquette.edge3] <;> first | rfl | (split_ifs <;> rfl)
         | hookDiag23 => cases plaq <;> rfl
     unfold propagateDualPattern propagateCircuitPattern at ih ⊢
     simp only [List.map_cons, List.filterMap_cons]
@@ -1195,7 +1239,7 @@ theorem rhg_dual_unique_decoding_zero_logical_flip_le_t (m t : Nat) (hd : 2 * t 
         minWeightCircuitDecoder (F.map dualFaultToPrimal) := by
     unfold minWeightDualCircuitDecoder
     rw [List.map_map]
-    have hid : dualFaultToPrimal ∘ primalFaultToDual = id := by
+    have hid : (@dualFaultToPrimal m) ∘ (@primalFaultToDual m) = id := by
       funext f
       exact dualFaultToPrimal_primalFaultToDual f
     rw [hid, List.map_id]
