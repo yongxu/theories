@@ -198,7 +198,7 @@
       "path": "tools/research/tests/test_daoli_glyph_dag.py",
       "role": "counterexample",
       "declarations": [],
-      "sha256": "aa9eee619baf86e72f8d83ecb731cb30d4c49398b6a874413c1410ef9233d6ed"
+      "sha256": "273dace50e81ccd640d7200b6e1775696a795d45796d54670ab9c068058bc88e"
     }
   ],
   "related": [],
