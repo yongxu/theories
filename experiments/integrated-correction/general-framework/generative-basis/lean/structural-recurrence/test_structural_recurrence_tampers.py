@@ -2,10 +2,8 @@
 """Static and live Lean 4 (-j1) negative tamper controls for StructuralRecurrence (strictly -O-safe)."""
 from __future__ import annotations
 
-import os
 from pathlib import Path
 import shutil
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -40,7 +38,7 @@ def run_all_controls(
     results["positive_control"] = "passed" if not pos["errors"] else f"failed: {pos['errors']}"
 
     # 2. Tamper A: inject `sorry` into Core.lean (must be rejected by static scan and Lean).
-    with tempfile.TemporaryDirectory(prefix="sr1_tamper_sorry_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="sr2_tamper_sorry_") as tmp:
         tdir = Path(tmp)
         _copy_pkg(tdir)
         core = tdir / "StructuralRecurrence" / "Core.lean"
@@ -53,7 +51,7 @@ def run_all_controls(
         results["tamper_sorry_rejected"] = "passed" if res["errors"] else "failed: sorry accepted"
 
     # 3. Tamper B: inject custom `axiom` into Core.lean (must be rejected by scan & #print axioms).
-    with tempfile.TemporaryDirectory(prefix="sr1_tamper_axiom_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="sr2_tamper_axiom_") as tmp:
         tdir = Path(tmp)
         _copy_pkg(tdir)
         core = tdir / "StructuralRecurrence" / "Core.lean"
@@ -66,7 +64,7 @@ def run_all_controls(
         results["tamper_custom_axiom_rejected"] = "passed" if res["errors"] else "failed: custom axiom accepted"
 
     # 4. Tamper C: broken proof term in Witnesses.lean (must fail Lean compile).
-    with tempfile.TemporaryDirectory(prefix="sr1_tamper_proof_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="sr2_tamper_proof_") as tmp:
         tdir = Path(tmp)
         _copy_pkg(tdir)
         wit = tdir / "StructuralRecurrence" / "Witnesses.lean"
@@ -79,7 +77,7 @@ def run_all_controls(
         results["tamper_broken_proof_rejected"] = "passed" if res["errors"] else "failed: type error accepted"
 
     # 5. Tamper D: absolute home-path leak check.
-    with tempfile.TemporaryDirectory(prefix="sr1_tamper_path_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="sr2_tamper_path_") as tmp:
         tdir = Path(tmp)
         _copy_pkg(tdir)
         root_f = tdir / "StructuralRecurrence.lean"
@@ -90,6 +88,19 @@ def run_all_controls(
         )
         res = csr.compile_and_audit(tdir, lean_bin, becoming_oleans)
         results["tamper_path_leak_rejected"] = "passed" if res["errors"] else "failed: path leak accepted"
+
+    # 6. Tamper E: inject `propext` usage into FullPictureBridge.lean (must be rejected by #print axioms).
+    with tempfile.TemporaryDirectory(prefix="sr2_tamper_propext_") as tmp:
+        tdir = Path(tmp)
+        _copy_pkg(tdir)
+        fpb = tdir / "StructuralRecurrence" / "FullPictureBridge.lean"
+        fpb.write_text(
+            fpb.read_text(encoding="utf-8")
+            + "\nnamespace StructuralRecurrence.FullPictureBridge\ntheorem tamper_propext_leak : (True ↔ True) → True = True := fun h => propext h\nend StructuralRecurrence.FullPictureBridge\n",
+            encoding="utf-8",
+        )
+        res = csr.compile_and_audit(tdir, lean_bin, becoming_oleans)
+        results["tamper_propext_rejected"] = "passed" if res["errors"] else "failed: propext accepted"
 
     return results
 
