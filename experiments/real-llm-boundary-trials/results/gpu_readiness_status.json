@@ -1,0 +1,41 @@
+{
+  "row": "EX1-LLM",
+  "protocol_version": "EX1-LLM-BOUNDARY-TRIAL-v1.1",
+  "status": "ready_for_gpu_run",
+  "fabricated_real_weight_scores": 0,
+  "cpu_dry_run_verified": true,
+  "cpu_dry_run_wall_clock_seconds": 4.2177,
+  "cpu_dry_run_peak_rss_self_mib": 34.875,
+  "cpu_dry_run_peak_rss_children_mib": 53.25,
+  "cpu_dry_run_peak_rss_sum_mib": 88.125,
+  "daoli_overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "freeze_manifest_status": "PASS",
+  "spec_payload_locked": true,
+  "target_open_weight_matrix": [
+    {
+      "track_id": "G1_online_drift_and_passthrough",
+      "family": "allenai/OLMo-2-1124-7B",
+      "license_note": "Apache-2.0 open weights; intermediate revisions via model_id@revision",
+      "planned_checkpoints": ">= 12 intermediate pretraining/annealing checkpoints (powered for H3)",
+      "status": "ready_for_gpu_run",
+      "results": null
+    },
+    {
+      "track_id": "G2_post_training_alignment_shift",
+      "family": "Qwen/Qwen2.5-7B -> Qwen/Qwen2.5-7B-Instruct",
+      "license_note": "Apache-2.0 open weights; Base -> Instruct (2-3 ckpts; H3 honestly UNDERPOWERED)",
+      "planned_checkpoints": "Base -> SFT/Instruct checkpoints (H1, H2, H4, H5 active; H3 underpowered if T < 10)",
+      "status": "ready_for_gpu_run",
+      "results": null
+    },
+    {
+      "track_id": "G3_cross_family_replication",
+      "family": "meta-llama/Llama-3.1-8B -> meta-llama/Llama-3.1-8B-Instruct",
+      "license_note": "Gated Llama-3.1 Community License \u2014 requires explicit human authorization & local mirror per Rule 7",
+      "planned_checkpoints": "Base -> Instruct + local LoRA steps (H3 underpowered if T < 10)",
+      "status": "ready_for_gpu_run",
+      "results": null
+    }
+  ],
+  "rule7_note": "No paid runs, no remote HuggingFace model downloads, and no real-weight evaluations were executed on this Mac. Explicit human authorization is required prior to any paid GPU run or gated-weight download (e.g. Llama-3.1 license). Run `bash experiments/real-llm-boundary-trials/run_gpu_turnkey.sh <ckpt0> <ckpt1> ...` on an authorized GPU host with local checkpoints."
+}

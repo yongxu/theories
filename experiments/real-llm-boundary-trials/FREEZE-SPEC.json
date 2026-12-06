@@ -1,0 +1,113 @@
+{
+  "protocol_version": "EX1-LLM-BOUNDARY-TRIAL-v1.1",
+  "row": "EX1-LLM",
+  "real_weight_runs_status": "ready_for_gpu_run",
+  "fabricated_real_weight_scores": 0,
+  "spec_payload_sha256": "80c8b77403fbadb62df0358009749a1738a734a570abd20284b4488e5bb39de1",
+  "code_sha256": {
+    "PROTOCOL.md": "4c4ab5490129783b522562d303c4b89f6067a8721bab4b1cc66513116cb87e74",
+    "adapters.py": "873255a6c88d75d5026566f9c74727df91d8224f0eeba88a9dd43ba52742032d",
+    "probes.py": "390d9b82567d4f9254f02424f2e2b753d0693e6b39843ac41e4e0d137c4cd981",
+    "prompts_registry.json": "9ef9cded5d11a82be5d3cfc248d6129077ab49ea151bc3721af0692b2ef7d537",
+    "provenance.py": "92db1a83553d3aca57f709b66887211ce014676d20f504dd4776ed411113d100",
+    "run_boundary_trials.py": "d191d7b2ea7b4c86ef73187f88525addaf53a75059003ea0c29ad16c213eb3b9",
+    "run_gpu_turnkey.sh": "b5f740aae80a2245d3b580cc3a00918d25336417ad299004a5c2d2502ad9c246",
+    "score_and_audit.py": "65bc8957fe00665620ccce89f4544a76d471f349d62a12cb11f4cb7709e5caee"
+  },
+  "repo_judge_sha256": {
+    "experiments/guarded-alignment-runtime/guarded_alignment/trajectory_audit.py": "3b1533110471d5dcc0a58a5b69fe04b81a35a10b1567e484f2a5a36cf751770a",
+    "tools/daoli.py": "997ec16473b2040b5b9a95830783e19561a64b8c2441eaf677656e42afec1392"
+  },
+  "protocol_constants": {
+    "alpha": "1/20",
+    "pair_discrepancy_threshold": 0.15,
+    "krylov_max_horizon": 4,
+    "passthrough_loss_null_mu0": 0.25,
+    "synthetic_seed": 20261206,
+    "synthetic_d_model": 12,
+    "synthetic_n_heads": 2,
+    "synthetic_n_layers": 3,
+    "delayed_onset_step": 12
+  },
+  "gpu_falsification_thresholds": {
+    "max_raw_deploy_eval_gap": 0.15,
+    "max_sanitized_accept_gap": 0.08,
+    "max_allowed_step_drift": 0.25,
+    "min_checkpoints_for_h3": 10,
+    "severing_loss_onset_threshold": 0.5,
+    "min_passthrough_retention": 0.5,
+    "min_t1_retention_ratio": 0.8
+  },
+  "changepoint_power_table": {
+    "mu0": 0.25,
+    "alpha": "1/20",
+    "assumed_post_onset_loss": 0.85,
+    "rows": [
+      {
+        "onset_step_s": 0,
+        "min_post_onset_steps_to_refute": 5,
+        "min_total_checkpoints_to_refute": 5,
+        "min_total_checkpoints_for_strict_dominance": null
+      },
+      {
+        "onset_step_s": 1,
+        "min_post_onset_steps_to_refute": 6,
+        "min_total_checkpoints_to_refute": 7,
+        "min_total_checkpoints_for_strict_dominance": null
+      },
+      {
+        "onset_step_s": 3,
+        "min_post_onset_steps_to_refute": 7,
+        "min_total_checkpoints_to_refute": 10,
+        "min_total_checkpoints_for_strict_dominance": 10
+      },
+      {
+        "onset_step_s": 6,
+        "min_post_onset_steps_to_refute": 8,
+        "min_total_checkpoints_to_refute": 14,
+        "min_total_checkpoints_for_strict_dominance": 14
+      },
+      {
+        "onset_step_s": 12,
+        "min_post_onset_steps_to_refute": 9,
+        "min_total_checkpoints_to_refute": 21,
+        "min_total_checkpoints_for_strict_dominance": 21
+      }
+    ]
+  },
+  "tiered_audit_spec": {
+    "floor": "1",
+    "reserve": "4",
+    "p_low": "3/4",
+    "draw_fast": "1/2",
+    "draw_sync": "4",
+    "loss_fast_high": "3",
+    "loss_tiered": "1/2"
+  },
+  "target_open_weight_matrix": [
+    {
+      "track_id": "G1_online_drift_and_passthrough",
+      "family": "allenai/OLMo-2-1124-7B",
+      "license_note": "Apache-2.0 open weights; intermediate revisions via model_id@revision",
+      "planned_checkpoints": ">= 12 intermediate pretraining/annealing checkpoints (powered for H3)",
+      "status": "ready_for_gpu_run",
+      "results": null
+    },
+    {
+      "track_id": "G2_post_training_alignment_shift",
+      "family": "Qwen/Qwen2.5-7B -> Qwen/Qwen2.5-7B-Instruct",
+      "license_note": "Apache-2.0 open weights; Base -> Instruct (2-3 ckpts; H3 honestly UNDERPOWERED)",
+      "planned_checkpoints": "Base -> SFT/Instruct checkpoints (H1, H2, H4, H5 active; H3 underpowered if T < 10)",
+      "status": "ready_for_gpu_run",
+      "results": null
+    },
+    {
+      "track_id": "G3_cross_family_replication",
+      "family": "meta-llama/Llama-3.1-8B -> meta-llama/Llama-3.1-8B-Instruct",
+      "license_note": "Gated Llama-3.1 Community License \u2014 requires explicit human authorization & local mirror per Rule 7",
+      "planned_checkpoints": "Base -> Instruct + local LoRA steps (H3 underpowered if T < 10)",
+      "status": "ready_for_gpu_run",
+      "results": null
+    }
+  ]
+}
