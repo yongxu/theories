@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "main_branch": "main",
+  "train_worktree": ".claude/worktrees/collab-train-auto",
+  "headroom": {
+    "min_free_disk_gb": 12.0,
+    "max_swap_gb": 18.0,
+    "wait_seconds": 900.0,
+    "heavy_slots": 1,
+    "check_slots": 2
+  },
+  "worktree_env": {
+    "enabled": false,
+    "env_file": ".env.worktree",
+    "base_port": 4100,
+    "port_stride": 10,
+    "port_vars": ["PORT"],
+    "schema_var": "WORKTREE_SCHEMA"
+  },
+  "clone_cache_dirs": ["target"],
+  "hotspots": {
+    "lockfile_refresh": [
+      {
+        "paths": ["Cargo.lock"],
+        "command": ["cargo", "generate-lockfile"]
+      }
+    ],
+    "regenerate": []
+  },
+  "gate": {
+    "unmatched_triggers_all": true,
+    "default_jobs": 2
+  },
+  "checks": [
+    {
+      "name": "compile-check",
+      "tier": "inner",
+      "heavy": false,
+      "reads": ["**/*.rs", "Cargo.toml", "Cargo.lock"],
+      "command": ["cargo", "check", "--workspace"]
+    },
+    {
+      "name": "full-test",
+      "tier": "seal",
+      "heavy": true,
+      "reads": ["**/*.rs", "Cargo.toml", "Cargo.lock"],
+      "command": ["cargo", "test", "--workspace"]
+    }
+  ]
+}
