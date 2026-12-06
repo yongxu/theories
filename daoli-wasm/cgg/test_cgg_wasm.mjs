@@ -658,4 +658,103 @@ assert.equal(r15Proj.projected_triggered, true);
 assert.equal(r15Proj.fate, 'PROJECTED');
 assert.equal(r15Proj.parse_count_saturated, false);
 
+// M2: Multi-step Op 14 folding (pass, fail-closed step, reserve drain -> REJECTED_RESERVE_DEPLETED vs post_fixed_capture, Rule 2, FW2)
+const r14MultiOk = callOp(14, {
+  schema_version: 'cgg-wall3-v1',
+  stratum: 'S1',
+  lean_anchors: ['Becoming.Kernel.Modal', 'OperationalSpace'],
+  emit_goal_dcert: true,
+  claim_non_disturbance: true,
+  loci: [
+    { id: 'tgt', kind: 'entity' },
+    { id: 'obs', kind: 'observer' },
+    { id: 'unrelated', kind: 'entity' },
+  ],
+  couplings: [{ observer: 'obs', observed: 'tgt', fiber_map: [['open', true]], disturbance: [] }],
+  steps: [
+    { step_index: 0, verb: '观', mutated_loci: ['tgt'], observed_locus: 'unrelated', reserve_before: '3/2', reserve_after: '5/4', floor: '1/2' },
+    { step_index: 1, verb: '开', mutated_loci: ['tgt'], observed_locus: 'unrelated', reserve_before: '5/4', reserve_after: '1/1', floor: '1/2' },
+    { step_index: 2, verb: '养', mutated_loci: ['tgt'], observed_locus: 'unrelated', reserve_before: '1/1', reserve_after: '3/4', floor: '1/2' },
+  ],
+});
+assert.equal(r14MultiOk.ok, true);
+assert.equal(r14MultiOk.status, 'FINITE_MODEL_PROPERTY_PROVED');
+assert.equal(r14MultiOk.kernel_verified, true);
+assert.equal(r14MultiOk.steps_folded, 3);
+assert.equal(r14MultiOk.total_steps, 3);
+assert.equal(r14MultiOk.reserve_depleted, false);
+assert.equal(r14MultiOk.step_verdicts.length, 3);
+assert.equal(r14MultiOk.open_future_branch, 'open_future');
+
+const r14MultiDepletedOpen = callOp(14, {
+  schema_version: 'cgg-wall3-v1',
+  stratum: 'S1',
+  loci: [{ id: 'tgt' }, { id: 'unrelated' }],
+  steps: [
+    { step_index: 0, verb: '养', mutated_loci: ['tgt'], observed_locus: 'unrelated', reserve_after: '1000000000000000001/2000000000000000000', floor: '1/2' },
+    { step_index: 1, verb: '耗', mutated_loci: ['tgt'], observed_locus: 'unrelated', reserve_after: '999999999999999999/2000000000000000000', floor: '1/2' },
+  ],
+  trajectory: {
+    nodes: ['q0', 'q1', 'q2'],
+    initial: 'q0',
+    transitions: [['q0', 'q1'], ['q1', 'q2'], ['q2', 'q2']],
+    viable_nodes: ['q2'],
+    captured_basin: [],
+  },
+});
+assert.equal(r14MultiDepletedOpen.ok, false);
+assert.equal(r14MultiDepletedOpen.status, 'REJECTED_RESERVE_DEPLETED');
+assert.deepEqual(r14MultiDepletedOpen.error_codes, ['E-CGG-RESERVE-DEPLETED']);
+assert.equal(r14MultiDepletedOpen.reserve_depleted, true);
+assert.equal(r14MultiDepletedOpen.failing_step_index, 1);
+
+const r14MultiDepletedCap = callOp(14, {
+  schema_version: 'cgg-wall3-v1',
+  stratum: 'S1',
+  loci: [{ id: 'tgt' }, { id: 'unrelated' }],
+  steps: [
+    { step_index: 0, verb: '观', mutated_loci: ['tgt'], observed_locus: 'unrelated', reserve_after: '1/2', floor: '1/2' },
+    { step_index: 1, verb: '锁', mutated_loci: ['tgt'], observed_locus: 'unrelated', reserve_after: '1/4', floor: '1/2' },
+  ],
+  trajectory: {
+    nodes: ['q0', 'q1', 'q_viable'],
+    initial: 'q0',
+    transitions: [['q0', 'q1'], ['q1', 'q0'], ['q_viable', 'q_viable']],
+    viable_nodes: ['q_viable'],
+    captured_basin: ['q0', 'q1'],
+  },
+});
+assert.equal(r14MultiDepletedCap.ok, true);
+assert.equal(r14MultiCapStatus(r14MultiDepletedCap), 'FINITE_MODEL_PROPERTY_PROVED');
+assert.equal(r14MultiDepletedCap.reserve_depleted, true);
+assert.equal(r14MultiDepletedCap.open_future_branch, 'post_fixed_capture');
+
+const r14MultiBackaction = callOp(14, {
+  schema_version: 'cgg-wall3-v1',
+  stratum: 'S1',
+  claim_non_disturbance: true,
+  loci: [{ id: 'tgt' }, { id: 'obs' }, { id: 'unrelated' }],
+  steps: [
+    { step_index: 0, verb: '观', mutated_loci: ['tgt'], observed_locus: 'unrelated', couplings: [{ observer: 'obs', observed: 'tgt', disturbance: [] }] },
+    { step_index: 1, verb: '观', mutated_loci: ['tgt'], observed_locus: 'unrelated', couplings: [{ observer: 'obs', observed: 'tgt', disturbance: [['drift', '-1/3']] }] },
+  ],
+});
+assert.equal(r14MultiBackaction.ok, false);
+assert.equal(r14MultiBackaction.status, 'REJECTED_BACKACTION_PRESENT');
+assert.equal(r14MultiBackaction.failing_step_index, 1);
+assert.equal(r14MultiBackaction.refutation_witness.branch, 'backaction_refuted');
+
+const r14MultiRule2 = callOp(14, {
+  schema_version: 'cgg-wall3-v1',
+  stratum: 'S1',
+  steps: [{ verb: '观' }, { verb: '依然未知' }],
+});
+assert.equal(r14MultiRule2.ok, true);
+assert.equal(r14MultiRule2.status, 'UNDECIDED_UNMAPPED_YET');
+assert.equal(r14MultiRule2.kernel_verified, false);
+
+function r14MultiCapStatus(r) {
+  return r.status;
+}
+
 console.log(`OK: daoli_cgg_wasm.wasm (${wasmBytes.length} bytes, 0 imports, 0 floats, all ops 1..15 + E2/E4/E5/F5 + Op14/Op15 hardened passed)`);

@@ -1043,3 +1043,442 @@ fn op14_thm3_locus_sensitivity_and_caller_goal_cannot_downgrade_independent_chec
     assert_eq!(ok_resp.str("goal_origin"), Some("caller"));
     assert_eq!(ok_resp.str("goal_sha256"), Some(emitted_sha));
 }
+
+#[test]
+fn op14_multi_step_folding_passes_and_emits_step_verdicts_and_goal_roundtrip() {
+    let multi = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "lean_anchors": ["Becoming.Kernel.Modal", "OperationalSpace"],
+            "emit_goal_dcert": true,
+            "export_lean": true,
+            "claim_non_disturbance": true,
+            "loci": [
+                {"id": "tgt", "kind": "entity"},
+                {"id": "obs", "kind": "observer"},
+                {"id": "unrelated", "kind": "entity"}
+            ],
+            "couplings": [
+                {"observer": "obs", "observed": "tgt", "fiber_map": [["open", true]], "disturbance": []}
+            ],
+            "steps": [
+                {
+                    "step_index": 0,
+                    "verb": "观",
+                    "preconditions_hold": true,
+                    "mutated_loci": ["tgt"],
+                    "observed_locus": "unrelated",
+                    "reserve_before": "3/2",
+                    "reserve_after": "5/4",
+                    "floor": "1/2"
+                },
+                {
+                    "step_index": 1,
+                    "verb": "开",
+                    "preconditions_hold": true,
+                    "mutated_loci": ["tgt"],
+                    "observed_locus": "unrelated",
+                    "reserve_before": "5/4",
+                    "reserve_after": "1/1",
+                    "floor": "1/2"
+                },
+                {
+                    "step_index": 2,
+                    "verb": "养",
+                    "preconditions_hold": true,
+                    "mutated_loci": ["tgt"],
+                    "observed_locus": "unrelated",
+                    "reserve_before": "1/1",
+                    "reserve_after": "3/4",
+                    "floor": "1/2"
+                }
+            ]
+        }"#,
+    )
+    .unwrap();
+
+    let resp = op14(&multi);
+    assert_eq!(resp.get("ok").and_then(|v| v.as_bool()), Some(true), "{resp:?}");
+    assert_eq!(resp.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"));
+    assert_eq!(resp.get("kernel_verified").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(resp.get("steps_folded").and_then(|v| v.as_u64()), Some(3));
+    assert_eq!(resp.get("total_steps").and_then(|v| v.as_u64()), Some(3));
+    assert_eq!(resp.get("reserve_depleted").and_then(|v| v.as_bool()), Some(false));
+    assert_eq!(resp.str("open_future_branch"), Some("open_future"));
+    assert_eq!(resp.str("disturbance_branch"), Some("zero_disturbance"));
+    assert!(resp.str("lean4").is_some_and(|s| s.contains("DaoliKernelExport")));
+
+    let verdicts = resp
+        .get("step_verdicts")
+        .and_then(|v| v.as_array())
+        .expect("step_verdicts array");
+    assert_eq!(verdicts.len(), 3);
+    for (i, sv) in verdicts.iter().enumerate() {
+        assert_eq!(sv.get("step_index").and_then(|v| v.as_u64()), Some(i as u64));
+        assert_eq!(sv.get("ok").and_then(|v| v.as_bool()), Some(true));
+        assert_eq!(sv.get("reserve_depleted").and_then(|v| v.as_bool()), Some(false));
+        assert_eq!(
+            sv.get("thm_unfolding_step")
+                .and_then(|t| t.str("sha256"))
+                .map(|s| s.len()),
+            Some(64)
+        );
+        assert_eq!(
+            sv.get("thm_uncoupled_invariance")
+                .and_then(|t| t.str("sha256"))
+                .map(|s| s.len()),
+            Some(64)
+        );
+        assert_eq!(
+            sv.get("thm_conditional_non_disturbance")
+                .and_then(|t| t.str("sha256"))
+                .map(|s| s.len()),
+            Some(64)
+        );
+    }
+
+    // Round-trip caller `goal_dcerts` on the multi-step bundle
+    let thms = resp.get("theorems").and_then(|v| v.as_array()).unwrap();
+    let mut goal_map = Value::object(&[]);
+    for thm in thms {
+        goal_map.insert(thm.str("name").unwrap(), thm.get("goal_dcert").unwrap().clone());
+    }
+    let mut rt_req = multi.clone();
+    rt_req.insert("emit_goal_dcert", Value::Bool(false));
+    rt_req.insert("export_lean", Value::Bool(false));
+    rt_req.insert("goal_dcerts", goal_map);
+    let rt_resp = op14(&rt_req);
+    assert_eq!(rt_resp.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"), "{rt_resp:?}");
+    assert_eq!(rt_resp.str("goal_origin"), Some("caller"));
+    assert_eq!(rt_resp.str("goal_sha256"), resp.str("goal_sha256"));
+}
+
+#[test]
+fn op14_multi_step_fails_closed_at_first_failing_step() {
+    // 1. Precondition failure at step 1
+    let bad_pre = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "loci": [{"id": "tgt"}, {"id": "unrelated"}],
+            "steps": [
+                {"step_index": 0, "verb": "观", "preconditions_hold": true, "mutated_loci": ["tgt"], "observed_locus": "unrelated"},
+                {"step_index": 1, "verb": "开", "preconditions_hold": false, "expected_step_admissible": true, "mutated_loci": ["tgt"], "observed_locus": "unrelated"},
+                {"step_index": 2, "verb": "养", "preconditions_hold": true, "mutated_loci": ["tgt"], "observed_locus": "unrelated"}
+            ]
+        }"#,
+    )
+    .unwrap();
+    let r_pre = op14(&bad_pre);
+    assert_eq!(r_pre.get("ok").and_then(|v| v.as_bool()), Some(false), "{r_pre:?}");
+    assert_eq!(r_pre.str("status"), Some("KERNEL_REJECTED"));
+    assert_eq!(err_codes(&r_pre), vec![String::from("E-CGG-PRECONDITION-BLOCKED")]);
+    assert_eq!(r_pre.get("failing_step_index").and_then(|v| v.as_u64()), Some(1));
+    assert_eq!(r_pre.get("steps_folded").and_then(|v| v.as_u64()), Some(2));
+    assert_eq!(r_pre.get("step_verdicts").and_then(|v| v.as_array()).map(|a| a.len()), Some(2));
+    assert!(r_pre.get("refutation_witness").is_some());
+
+    // 2. Coupled locus failure at step 1
+    let bad_coupled = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "loci": [{"id": "tgt"}, {"id": "mid"}, {"id": "obs_locus"}],
+            "steps": [
+                {"step_index": 0, "verb": "观", "mutated_loci": ["tgt"], "observed_locus": "obs_locus"},
+                {"step_index": 1, "verb": "耦", "mutated_loci": ["tgt"], "observed_locus": "obs_locus", "causal_edges": [["tgt", "mid"], ["mid", "obs_locus"]]}
+            ]
+        }"#,
+    )
+    .unwrap();
+    let r_cpl = op14(&bad_coupled);
+    assert_eq!(r_cpl.get("ok").and_then(|v| v.as_bool()), Some(false), "{r_cpl:?}");
+    assert_eq!(r_cpl.str("status"), Some("REJECTED_COUPLED_LOCUS"));
+    assert_eq!(err_codes(&r_cpl), vec![String::from("E-CGG-COUPLED-LOCUS")]);
+    assert_eq!(r_cpl.get("failing_step_index").and_then(|v| v.as_u64()), Some(1));
+    assert_eq!(
+        r_cpl.get("refutation_witness").and_then(|w| w.str("branch")),
+        Some("coupled_locus_refuted")
+    );
+
+    // 3. Undeclared backaction at step 1
+    let bad_dist = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "claim_non_disturbance": true,
+            "loci": [{"id": "tgt"}, {"id": "obs"}, {"id": "unrelated"}],
+            "steps": [
+                {
+                    "step_index": 0,
+                    "verb": "观",
+                    "mutated_loci": ["tgt"],
+                    "observed_locus": "unrelated",
+                    "couplings": [{"observer": "obs", "observed": "tgt", "disturbance": []}]
+                },
+                {
+                    "step_index": 1,
+                    "verb": "观",
+                    "mutated_loci": ["tgt"],
+                    "observed_locus": "unrelated",
+                    "couplings": [{"observer": "obs", "observed": "tgt", "disturbance": [["drift", "-1/3"]]}]
+                }
+            ]
+        }"#,
+    )
+    .unwrap();
+    let r_dist = op14(&bad_dist);
+    assert_eq!(r_dist.get("ok").and_then(|v| v.as_bool()), Some(false), "{r_dist:?}");
+    assert_eq!(r_dist.str("status"), Some("REJECTED_BACKACTION_PRESENT"));
+    assert_eq!(err_codes(&r_dist), vec![String::from("E-CGG-BACKACTION")]);
+    assert_eq!(r_dist.get("failing_step_index").and_then(|v| v.as_u64()), Some(1));
+    assert_eq!(
+        r_dist.get("refutation_witness").and_then(|w| w.str("branch")),
+        Some("backaction_refuted")
+    );
+}
+
+#[test]
+fn op14_multi_step_reserve_drain_enforces_exact_rationals_and_capture_basin() {
+    // 1. Depleted reserve (`999999999999999999/2000000000000000000 < 1/2`) while claiming open viability -> REJECTED_RESERVE_DEPLETED
+    let depleted_open = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "loci": [{"id": "tgt"}, {"id": "unrelated"}],
+            "steps": [
+                {
+                    "step_index": 0,
+                    "verb": "养",
+                    "mutated_loci": ["tgt"],
+                    "observed_locus": "unrelated",
+                    "reserve_before": "1/1",
+                    "reserve_after": "1000000000000000001/2000000000000000000",
+                    "floor": "1/2"
+                },
+                {
+                    "step_index": 1,
+                    "verb": "耗",
+                    "mutated_loci": ["tgt"],
+                    "observed_locus": "unrelated",
+                    "reserve_before": "1000000000000000001/2000000000000000000",
+                    "reserve_after": "999999999999999999/2000000000000000000",
+                    "floor": "1/2"
+                }
+            ],
+            "trajectory": {
+                "nodes": ["q0", "q1", "q2"],
+                "initial": "q0",
+                "transitions": [["q0", "q1"], ["q1", "q2"], ["q2", "q2"]],
+                "viable_nodes": ["q2"],
+                "captured_basin": []
+            }
+        }"#,
+    )
+    .unwrap();
+    let r_dep = op14(&depleted_open);
+    assert_eq!(r_dep.get("ok").and_then(|v| v.as_bool()), Some(false), "{r_dep:?}");
+    assert_eq!(r_dep.str("status"), Some("REJECTED_RESERVE_DEPLETED"));
+    assert_eq!(err_codes(&r_dep), vec![String::from("E-CGG-RESERVE-DEPLETED")]);
+    assert_eq!(r_dep.get("reserve_depleted").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(r_dep.get("failing_step_index").and_then(|v| v.as_u64()), Some(1));
+    assert_eq!(
+        r_dep.get("refutation_witness").and_then(|w| w.str("branch")),
+        Some("reserve_depleted_refuted")
+    );
+
+    // 2. Depleted reserve modeled explicitly as `captured_basin` -> emits `post_fixed_capture` DCERT\x01
+    let depleted_captured = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "loci": [{"id": "tgt"}, {"id": "unrelated"}],
+            "steps": [
+                {
+                    "step_index": 0,
+                    "verb": "观",
+                    "mutated_loci": ["tgt"],
+                    "observed_locus": "unrelated",
+                    "reserve_before": "3/4",
+                    "reserve_after": "1/2",
+                    "floor": "1/2"
+                },
+                {
+                    "step_index": 1,
+                    "verb": "锁",
+                    "mutated_loci": ["tgt"],
+                    "observed_locus": "unrelated",
+                    "reserve_before": "1/2",
+                    "reserve_after": "1/4",
+                    "floor": "1/2"
+                }
+            ],
+            "trajectory": {
+                "nodes": ["q0", "q1", "q_viable"],
+                "initial": "q0",
+                "transitions": [["q0", "q1"], ["q1", "q0"], ["q_viable", "q_viable"]],
+                "viable_nodes": ["q_viable"],
+                "captured_basin": ["q0", "q1"]
+            }
+        }"#,
+    )
+    .unwrap();
+    let r_cap = op14(&depleted_captured);
+    assert_eq!(r_cap.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_cap:?}");
+    assert_eq!(r_cap.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"));
+    assert_eq!(r_cap.get("kernel_verified").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(r_cap.get("reserve_depleted").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(r_cap.str("open_future_branch"), Some("post_fixed_capture"));
+    let t4 = theorem_by_name(&r_cap, "thm_open_future_or_capture");
+    assert_eq!(t4.str("branch"), Some("post_fixed_capture"));
+    assert_eq!(t4.str("becoming_anchor"), Some("Becoming.Kernel.Modal"));
+}
+
+#[test]
+fn op14_multi_step_preserves_rule2_fw2_u_isolation_s3_and_wall4() {
+    // Rule 2 (`依然未知`) inside a step keeps the bundle UNDECIDED_UNMAPPED_YET
+    let rule2 = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "steps": [
+                {"verb": "观", "reserve_after": "1/2", "floor": "1/4"},
+                {"verb": "依然未知"}
+            ]
+        }"#,
+    )
+    .unwrap();
+    let r2 = op14(&rule2);
+    assert_eq!(r2.get("ok").and_then(|v| v.as_bool()), Some(true), "{r2:?}");
+    assert_eq!(r2.str("status"), Some("UNDECIDED_UNMAPPED_YET"));
+    assert_eq!(r2.get("kernel_verified").and_then(|v| v.as_bool()), Some(false));
+
+    // FW2: S2 or S3 step inside S1 anchored bundle -> REJECTED_FW2
+    for st in ["S2", "S3"] {
+        let fw2 = json::parse(&format!(
+            r#"{{
+                "schema_version": "cgg-wall3-v1",
+                "stratum": "S1",
+                "lean_anchors": ["Becoming.Kernel.Modal"],
+                "steps": [{{"verb": "行", "stratum": "{st}"}}]
+            }}"#
+        ))
+        .unwrap();
+        let rf = op14(&fw2);
+        assert_eq!(rf.get("ok").and_then(|v| v.as_bool()), Some(false), "{rf:?}");
+        assert_eq!(rf.str("status"), Some("REJECTED_FW2"));
+        assert_eq!(err_codes(&rf), vec![String::from("E-CGG-FW2-SMUGGLE")]);
+    }
+
+    // Isolated reading `[U]` inside steps -> REJECTED_READING_U
+    let u_step = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "steps": [{"verb": "读", "stratum": "U"}]
+        }"#,
+    )
+    .unwrap();
+    let ru = op14(&u_step);
+    assert_eq!(ru.get("ok").and_then(|v| v.as_bool()), Some(false), "{ru:?}");
+    assert_eq!(ru.str("status"), Some("REJECTED_READING_U"));
+    assert_eq!(err_codes(&ru), vec![String::from("E-CGG-FW2-TAINT")]);
+
+    // Wall 4: 65 steps -> WALL_UNDECIDABLE_DELEGATE; 64 steps -> FINITE_MODEL_PROPERTY_PROVED
+    let steps_65 = format!(
+        r#"{{"schema_version":"cgg-wall3-v1","stratum":"S1","steps":[{}]}}"#,
+        (0..65)
+            .map(|i| format!(r#"{{"step_index":{i},"verb":"观"}}"#))
+            .collect::<Vec<_>>()
+            .join(",")
+    );
+    let r65 = op14_raw(&steps_65);
+    assert_eq!(r65.get("ok").and_then(|v| v.as_bool()), Some(false), "{r65:?}");
+    assert_eq!(r65.str("status"), Some("WALL_UNDECIDABLE_DELEGATE"));
+
+    let steps_64 = format!(
+        r#"{{"schema_version":"cgg-wall3-v1","stratum":"S1","steps":[{}]}}"#,
+        (0..64)
+            .map(|i| format!(r#"{{"step_index":{i},"verb":"观"}}"#))
+            .collect::<Vec<_>>()
+            .join(",")
+    );
+    let r64 = op14_raw(&steps_64);
+    assert_eq!(r64.get("ok").and_then(|v| v.as_bool()), Some(true), "{r64:?}");
+    assert_eq!(r64.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"));
+    assert_eq!(r64.get("steps_folded").and_then(|v| v.as_u64()), Some(64));
+
+    // Invalid rational inside `steps` -> E-CGG-SYNTAX
+    let bad_rat = op14_raw(
+        r#"{"schema_version":"cgg-wall3-v1","stratum":"S1","steps":[{"verb":"养","reserve_after":"0.5","floor":"1/4"}]}"#,
+    );
+    assert_eq!(
+        bad_rat.get("error").and_then(|e| e.str("code")),
+        Some("E-CGG-SYNTAX")
+    );
+}
+
+#[test]
+fn op14_multi_step_s1_header_with_s2_step_unanchored_verifies_at_joined_s2_stratum() {
+    let s1_with_s2_step = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "lean_anchors": [],
+            "emit_goal_dcert": true,
+            "claim_non_disturbance": true,
+            "loci": [{"id": "tgt"}, {"id": "obs"}, {"id": "unrelated"}],
+            "couplings": [{"observer": "obs", "observed": "tgt", "disturbance": []}],
+            "steps": [
+                {
+                    "step_index": 0,
+                    "stratum": "S1",
+                    "verb": "观",
+                    "mutated_loci": ["tgt"],
+                    "observed_locus": "unrelated",
+                    "reserve_after": "3/4",
+                    "floor": "1/2"
+                },
+                {
+                    "step_index": 1,
+                    "stratum": "S2",
+                    "verb": "测",
+                    "mutated_loci": ["tgt"],
+                    "observed_locus": "unrelated",
+                    "reserve_after": "5/8",
+                    "floor": "1/2"
+                }
+            ]
+        }"#,
+    )
+    .unwrap();
+
+    let resp = op14(&s1_with_s2_step);
+    assert_eq!(resp.get("ok").and_then(|v| v.as_bool()), Some(true), "{resp:?}");
+    assert_eq!(resp.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"));
+    assert_eq!(resp.get("kernel_verified").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(resp.str("stratum"), Some("S2"));
+    assert_eq!(resp.str("kernel_stratum"), Some("S2"));
+    assert!(resp.get("lean4").is_none());
+    for thm in resp.get("theorems").and_then(|v| v.as_array()).unwrap() {
+        assert_eq!(thm.str("kernel_stratum"), Some("S2"));
+        assert!(
+            thm.get("becoming_anchor").is_none(),
+            "joined S2 must never emit becoming_anchor: {thm:?}"
+        );
+    }
+
+    // Round-trip caller `goal_dcerts` also verifies cleanly at S2
+    let mut goal_map = Value::object(&[]);
+    for thm in resp.get("theorems").and_then(|v| v.as_array()).unwrap() {
+        goal_map.insert(thm.str("name").unwrap(), thm.get("goal_dcert").unwrap().clone());
+    }
+    let mut rt_req = s1_with_s2_step;
+    rt_req.insert("emit_goal_dcert", Value::Bool(false));
+    rt_req.insert("goal_dcerts", goal_map);
+    let rt_resp = op14(&rt_req);
+    assert_eq!(rt_resp.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"), "{rt_resp:?}");
+    assert_eq!(rt_resp.str("goal_origin"), Some("caller"));
+    assert_eq!(rt_resp.str("goal_sha256"), resp.str("goal_sha256"));
+}
