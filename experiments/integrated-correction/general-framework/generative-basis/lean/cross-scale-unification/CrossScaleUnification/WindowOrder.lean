@@ -1,16 +1,18 @@
 import ScaleRenormalization.RenormalizationCore
+import ScaleRenormalization.BilateralTower
 import OpenCarrierEmergence.MultiAgentHistory
 import QuantumShallowAdvantage.ClassicalLightCone
+import PolyTimeOversight.DelegatedVerification
 
 /-!
 # Pillar 3 — One order on windows; frontier walls as split pairs
 (`CrossScaleUnification.WindowOrder`)
 
 A *window* is a map `q : S → Q` (or, more generally, an agreement relation) through which an
-observer, monitor, policy, circuit output, or macro scale sees a state. Windows are ordered by
-fibre inclusion: `q₂` is coarser than `q₁` when `q₁ s = q₁ t → q₂ s = q₂ t`. One kernel theorem,
-`Becoming.Kernel.Modal.agree_refutes_closed_cert`, says that a predicate closed under a window
-cannot be exact for a property the window splits. What is proved here:
+observer, monitor, policy, circuit output, query tree, or macro scale sees a state. Windows are
+ordered by fibre inclusion: `q₂` is coarser than `q₁` when `q₁ s = q₁ t → q₂ s = q₂ t`. One kernel
+theorem, `Becoming.Kernel.Modal.agree_refutes_closed_cert`, says that a predicate closed under a
+window cannot be exact for a property the window splits. What is proved here:
 
 1. **`fiberSplit_coarsen`, `readable_refine` (qualitative data processing):** a split pair stays
    split under every coarser window; a property readable through a coarser window is readable
@@ -23,6 +25,14 @@ cannot be exact for a property the window splits. What is proved here:
 4. **`lag_window_closed`, `lag_window_wall_via_kernel` (`WG1`, #110):** a window-`w` history
    policy's choice is closed under agreement on the last `d ≥ w` pairs; `WG1`'s lockstep wall is
    the kernel theorem at that window.
+5. **`qtree_path_window_closed`, `qtree_path_window_wall_via_kernel` (`PTO1`, #121):** an adaptive
+   query tree `t : QTree X`'s verdict is closed under agreement on `t.path`, so any target
+   splitting two oracles that agree on `t.path o` refutes exactness of `t.run` via the kernel
+   theorem.
+6. **`sampleWindow`, `bilateralTower_window_coarsen`, `bilateralTower_preserves_fiberSplit`,
+   `bilateralTower_originAligned_vs_unaligned` (`RG2`, #109):** a `ℤ`-indexed `BilateralTower`
+   induces a monotone window chain along `readsDelta_cocycle`, propagating `FiberSplit` across
+   arbitrarily coarse scales alongside the `OriginAligned` vs. unaligned IR boundary.
 
 The finite-prefix firewall (`Becoming.FinitePrefixFirewall`) and the parameter firewall
 (`Becoming.Kernel.Modal.paramIndep_iff_closed`: closure under the window `Prod.fst`) already route
@@ -108,5 +118,77 @@ theorem lag_window_wall_via_kernel {Obs Act : Type} {w d : Nat}
         hAgree hBoth.1 (fun h => hne (h.symm.trans hBoth.2)) (fun h => π.choose h = a₁)
         (lag_window_closed π hle a₁)).2.2
       ⟨fun _ hu => hu, fun _ hu => hu⟩
+
+/-! ## 4. `PTO1`: the adaptive query-tree path is a window -/
+
+/-- **An adaptive `QTree`'s verdict is closed under agreement on its own query path.** -/
+theorem qtree_path_window_closed {X : Type} (t : PolyTimeOversight.QTree X) (b : Bool) :
+    Closed (fun o o' : X → Bool => ∀ x, x ∈ t.path o → o x = o' x)
+      (fun o => t.run o = b) :=
+  fun o ho o' hAgree => (PolyTimeOversight.QTree.run_eq_of_agree_on_path t o o' hAgree).symm.trans ho
+
+/-- **`PTO1`'s query-tree blindness is the kernel theorem at the path window.** Any two oracles
+agreeing on `t.path o₁` that split a target `T` refute exactness of `t.run`. -/
+theorem qtree_path_window_wall_via_kernel {X : Type} (t : PolyTimeOversight.QTree X)
+    {T : (X → Bool) → Prop} {o₁ o₂ : X → Bool}
+    (hAgree : ∀ x, x ∈ t.path o₁ → o₁ x = o₂ x) (hYes : T o₁) (hNo : ¬ T o₂) :
+    ¬ ∀ o, t.run o = true ↔ T o :=
+  fun hExact =>
+    (agree_refutes_closed_cert
+        (Agree := fun o o' : X → Bool => ∀ x, x ∈ t.path o → o x = o' x)
+        hAgree hYes hNo (fun o => t.run o = true)
+        (qtree_path_window_closed t true)).2.2
+      ⟨fun o ho => (hExact o).mpr ho, fun o ho => (hExact o).mp ho⟩
+
+/-! ## 5. `RG2`: bilateral `ℤ`-indexed sampling towers in `WindowOrder` -/
+
+/-- Window formed by sampling a trace `tr : Nat → α` along an increasing step map `f : Nat → Nat`. -/
+def sampleWindow {α : Type u} (f : Nat → Nat) (tr : Nat → α) : Nat → α :=
+  fun n => tr (f n)
+
+/-- **Bilateral tower coarsening (`bilateralTower_window_coarsen`):** in any `BilateralTower`,
+the composite sampling window at coarse scale `m` reading `d₁ + d₂` steps ahead factors through
+the intermediate scale `m + d₁` reading `d₂` steps ahead via `readsDelta_cocycle`. -/
+theorem bilateralTower_window_coarsen {F C : Type} [DecidableEq F]
+    {α : Type u} (T : ScaleRenormalization.BilateralTower.BilateralTower F C)
+    (m : Int) (d₁ d₂ : Nat) (tr₁ tr₂ : Nat → α)
+    (hEq : sampleWindow (T.readsDelta (m + Int.ofNat d₁) d₂) tr₁ =
+      sampleWindow (T.readsDelta (m + Int.ofNat d₁) d₂) tr₂) :
+    sampleWindow (T.readsDelta m (d₁ + d₂)) tr₁ =
+      sampleWindow (T.readsDelta m (d₁ + d₂)) tr₂ := by
+  funext s
+  change tr₁ (T.readsDelta m (d₁ + d₂) s) = tr₂ (T.readsDelta m (d₁ + d₂) s)
+  rw [T.readsDelta_cocycle m d₁ d₂ s]
+  exact congrFun hEq (T.readsDelta m d₁ s)
+
+/-- **Blindness persists down a bilateral `ℤ`-indexed tower (`bilateralTower_preserves_fiberSplit`):**
+a trace property splitting a fibre of the intermediate sampling window remains split at every
+coarser scale `m`. -/
+theorem bilateralTower_preserves_fiberSplit {F C : Type} [DecidableEq F]
+    {α : Type u} (T : ScaleRenormalization.BilateralTower.BilateralTower F C)
+    (m : Int) (d₁ d₂ : Nat) {P : (Nat → α) → Prop}
+    (hSplit : FiberSplit (sampleWindow (T.readsDelta (m + Int.ofNat d₁) d₂)) P) :
+    FiberSplit (sampleWindow (T.readsDelta m (d₁ + d₂))) P :=
+  fiberSplit_coarsen (bilateralTower_window_coarsen T m d₁ d₂) hSplit
+
+/-- **Bilateral tower boundary joined to `WindowOrder`:** combines `BilateralTower`'s
+`OriginAligned` vs. unaligned IR ceiling boundary with downward window coarsening along `ℤ`. -/
+theorem bilateralTower_originAligned_vs_unaligned :
+    (∀ {F C : Type} [DecidableEq F] (T : ScaleRenormalization.BilateralTower.BilateralTower F C)
+      {α : Type} (m : Int) (d₁ d₂ : Nat) {P : (Nat → α) → Prop},
+      FiberSplit (sampleWindow (T.readsDelta (m + Int.ofNat d₁) d₂)) P →
+      FiberSplit (sampleWindow (T.readsDelta m (d₁ + d₂))) P) ∧
+    (∀ {F C : Type} [DecidableEq F] (T : ScaleRenormalization.BilateralTower.BilateralTower F C),
+      T.OriginAligned → ∀ m n c, (T.web m).level 0 c = (T.web n).level 0 c) ∧
+    (∀ B : Nat,
+      B < Becoming.count (Becoming.steps 0 (B + 1))
+        (Becoming.fall fun t =>
+          (ScaleRenormalization.BilateralTower.shiftBilateralTower.web (Int.ofNat (B + 1))).stock
+            (ScaleRenormalization.BilateralTower.shiftStand (B + 1) t) t)) :=
+  by refine ⟨?_,
+      ScaleRenormalization.BilateralTower.bilateral_tower_complete_boundary.2.1,
+      ScaleRenormalization.BilateralTower.bilateral_tower_complete_boundary.2.2⟩
+     intro F C _ T α m d₁ d₂ P hSplit
+     exact bilateralTower_preserves_fiberSplit T m d₁ d₂ hSplit
 
 end CrossScaleUnification
