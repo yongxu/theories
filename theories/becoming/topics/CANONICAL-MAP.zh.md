@@ -1,30 +1,33 @@
 # 见道总图（道理总图）
 
-[首页](../../../README.zh.md) · [English](CANONICAL-MAP.md) · [形式数学核](../KERNEL.zh.md) · [道理简核](../daoli/WISDOM-KERNEL.zh.md) · [一页](../ONE-PAGE.zh.md) · [道理地图](../daoli/THE-MAP-OF-WISDOM.zh.md) · [道理罗塞塔](../daoli/DAOLI-ROSETTA.zh.md) · [破缺图谱](../daoli/BREAKAGE-ATLAS.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [动态图集（英文）](../results/atlas/ATLAS.md) · [结果总表](../../../RESULTS.md)
+[首页](../../../README.zh.md) · [English](CANONICAL-MAP.md) · [形式数学核](../KERNEL.zh.md) · [内生建模与语言](ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md) · [道理简核](../daoli/WISDOM-KERNEL.zh.md) · [一页](../ONE-PAGE.zh.md) · [道理地图](../daoli/THE-MAP-OF-WISDOM.zh.md) · [道理罗塞塔](../daoli/DAOLI-ROSETTA.zh.md) · [破缺图谱](../daoli/BREAKAGE-ATLAS.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [动态图集（英文）](../results/atlas/ATLAS.md) · [结果总表](../../../RESULTS.md)
 
-*核验总账，同步至核心验凭 `20261206T092755.622078Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准；地图从 [§1](#quick-tour) 读起，总账在 [§6](#live-repository-ledger)。英文版约 30–39 分钟读完。*
+*核验总账，同步至核心验凭 `20261206T092755.622078Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准；地图从 [§1](#quick-tour) 读起，总账在 [§6](#live-repository-ledger)。*
 
 ---
 
 <a id="quick-tour"></a>
-## 1. 三分钟导览：测绘「道理 / Wisdom」——事物为何延续、崩塌或协同
+## 1. 三分钟导览：三支柱、双向 `元` 与「道理 / Wisdom」
 
-系统每走一步，哪些性质能够保持？形式数学核从这个问题出发。给定允许的状态转移，就能研究哪些性质在每一步都保持。当状态可以混合、测量时，还能量出差别的大小。把两个状态送入同一信道，输出的可区分程度不会超过输入。有限经典概率分布与有限维量子态都遵循这条规律。
+系统每走一步，哪些性质能够保持？生长在因果流内部的系统，如何把世界规律凝结为表征与语言、又在反馈训练中自我重塑？多主体如何在没有外部执宰下跨尺度协同？
 
 > **世界坐标（2026 年 11 月 28 日）：** *我们正在测绘本来就在那里的**「道理」（wisdom）**——如同素数一样并非发明、而是一直嵌在事物肌理里的延续、盲区、暗耗、锁定与跨尺度组合不变量。用 Lean 将其最小核心形式化，是为了让不同语言、学科、传统、人类与 AI 拥有一块无需守护者、可共同核验的公共地面，同时保持地图本身开放可改（`道可道，非常道`，规则二）。*
 >
-> **北极星之问（2026 年 11 月 23 日）：** *我们能否发展一套复杂适应系统的组合数学，在允许系统学习、变化与协同的同时，跨尺度保全或演化有意义的性质与未来生成——从物理组件与软件智能体到组织、生态与社会？*
+> **三根主题支柱（与二维认识论坐标 `理 ⊢ · 用 ▷ · 向〔生〕 ∅_dyn · 公 ⇄` 正交）：**
+> 1. **支柱一 · 存续与演化底图：** 何者延续、何者耗竭、跨载体再现（`同位异命`），以及微观过程何时凝结为宏观单元（`X → X元`）。
+> 2. **支柱二 · 世界↔建模：内生建模（表征 · 学习 · 训练 · 语言）（[`ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md`](ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md)）：** 以 **`内生建模`（`Endogenous Modeling`）** 取代狭窄的“元认知”——贯通连续叠加与概念诞生（`X → X元`）、双时间尺度可塑性与神经网络训练（`元化`）、外置语言对学习的反馈重塑（`元X → 落 × 贯`），并严格区分其在支柱二内的动力学席位与在 **`公 ⇄`** 上的无主协议席位。
+> 3. **支柱三 · 多主体协同与对齐（`元选 × 贯`）：** 让维续彼此的条件及时到达共同选择，而不把塑造选择的方式异化为目标。
 
 ### 朴素语言中的核心图景
 
-**凡能延续者，皆由周围同时行进的诸过程步步再生而成。** 无论细胞、强化学习策略、企业还是渔业，持久存续同时面对**两堵墙**：
+**凡能延续者，皆由周围同时行进的诸过程步步再生而成。** 无论细胞、强化学习策略、大语言模型还是渔业，持久存续同时面对**两堵墙**：
 
-1. **过粗（`盲区与暗耗`）：** 若模型或奖励把不同状态混成一桶，同一个动作必须应付相互冲突的需求，最坏情况下的储备消耗便陡然飙升；或者选择者只凭自己已经偏好的份额重设规则，就可能锁定（**自盲吸锁**，旧称*元吸引子*），而它读不到的损失继续增长。
-2. **过细（`接口耗竭`）：** 若为消除一切意外而把每个微观细节切碎，维护传感器、探针、记忆与协调本身的开销就会吃光生存底线之上的储备。
+1. **过粗（`盲区与暗耗`）：** 若模型或奖励把不同状态混成一桶（`FiberSplit`），同一个动作必须应付相互冲突的需求，最坏情况下的储备消耗便陡然飙升；或者选择者只凭自己已经偏好的份额重设规则，就可能锁定（**自盲吸锁**，旧称*元吸引子*），而它读不到的损失继续增长。
+2. **过细（`接口与对角耗竭`）：** 若为消除一切意外而把每个微观细节切碎，或无止境追逐完备自省的对角高塔（`metacognitive_diagonal_tower_breaches_cone`），维护传感器、探针、记忆与协调本身的开销就会吃光生存底线之上的储备。
 
 **存活性只落在两堵墙之间的锥体之内：**
 $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
-其中 $V_O(b)$ 是当前观测类 $b$ 内的最坏动作余裕，$\mathrm{ifaceDraw}(O)$ 是维持划分 $O$ 运转的接口代价。面对变化的世界，开放系统必须**依证据精细化**、**汇集互补见证**、**在节律滞后越过余裕前及时转向**，并**开放边界**使承受单向损失的一方仍能改变选择如何运作。
+其中 $V_O(b)$ 是当前观测类 $b$ 内的最坏动作余裕，$\mathrm{ifaceDraw}(O)$ 是维持划分 $O$ 运转的接口代价。面对变化的世界，开放系统必须**依证据精细化**、**汇集互补见证**、**在节律滞后越过余裕前及时转向**，并保持跨层**因果贯通（`贯`：$x + f(x)$）**畅通，使承受单向损失的一方仍能改变选择如何运作。
 
 ### 两个具体运行实例（先看机制，后看模块名）
 
@@ -81,7 +84,15 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 
 ---
 
-## 3. 统一综合：阻碍律、建设性核心与跨层桥接
+## 3. 统一综合：三支柱、阻碍律与跨层桥接
+
+### 3.0 三根主题支柱与语言的双重席位（`元` 的双向极性）
+
+在不向 `Becoming.Kernel.*` 搬运任何一条定理的前提下（遵守 [`KERNEL.md`](../KERNEL.zh.md) §1 反搬运律），全仓结果自然收束为三大主题大陆，贯穿双向 `元`（`X → X元 ↔ 元X → 落 × 贯`），并受 `验 ⊭` 与 `独 ⊭` 约束：
+
+1. **支柱一 · 存续与演化底图：** `Becoming.Kernel.*`、`OperationalSpace`、`ScaleIrreducibility`、`ScaleRenormalization`、`CrossScaleUnification`、`StructuralRecurrence`（`同位异命` 与 `B1–B8`）。微观动力学无损打包为宏观单元（`X → X元`）成立，当且仅当存续与转移尊重商纤维（`exactSummary_iff_fibers`）；非精确尺度须靠带余裕吸收的残差护栏（`lax_kernel_of_certificate`）。
+2. **支柱二 · 世界↔建模：内生建模（表征 · 学习 · 训练 · 语言）（[`ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md`](ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md)）：** 汇合 `NeuralCognitiveDynamics`（`NCD1`）、`GenerativeViability`（`RefinedReadingPartitions`）、`OpenOntology`、`CharacterPolymorphism`（`CP1`）、`ProbabilisticLearning`、`StatisticalLearningBounds`、`SymbolicFlow`、`DaoliGrammar`/`DaoliUCIC`、`StructuralRecurrence.VitalitySpectrum`（`L0–L4`）与 `WorldModelLanguage`（`0` 公理 `Init`，`237` 条定理：`MetaPolarity`、`NeuralToLanguage`、`LanguageToLearning`）。语言拥有**两个不混同的席位**：（a）在支柱二内部作为有限容量的因果介质——从稀疏低相干叠加凝结（`X → X元`：`coherent_sparse_recovers_masks`、`intersubjective_symbol_alignment`）、在 `flow_tension` 驱动下诞生新词元（`flow_tension_triggers_symbol_birth`），并通过接地 CoT 纸带与 RLHF/DPO `β` 塑形回作用于学习（`元X → 落 × 贯`：`grounded_tape_succeeds_all`、`guarded_posttrain_rescues_shift`），同时受限于稠密混叠壁（`aliasing_forces_fiberSplit`、`T1_dense_aliased_wall`、`EX7_H3`）、无回执迎合吸锁（`ungrounded_symbolic_attractor_drains`、`T2`、`EX8_H2`）与同层自指崩塌（`Diagonal` / `LobDerivability`）；（b）在 **`公 ⇄`**（`CROSSWALK`、`DAOLI-ROSETTA`、`DAOLI-WEN-FULL-MAP`、`PRC10`/`PRC11` `OPEN_LOCUS`）作为无执宰公共互核协议（`U` 与 `S1–S3` 隔离）。
+3. **支柱三 · 多主体协同与对齐（`元选 × 贯`）：** `ConstructiveSynthesis`、`OpenConcern`、`HumanAICoLearning`、`BoundaryCalculus`（`BC1`）、`AlignmentFrontiers`、`PolyTimeOversight`、`SocietalAllostasis`、`LivingCoexistence`、`PassThrough`、`tools/daoli.py` 与 `daoli-wasm/`。
 
 ### 3.1 三个相互耦合的问题（`Q1–Q3`）与建设性对偶
 
@@ -147,7 +158,7 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 | 组件 | 已核验状态 | 权威来源与入口 |
 |---|---|---|
 | **核心 Lean 主干（层级 A，`0` 公理）** | `613` 个核心闭包模块（`591` 核心、`9` `L0-kernel` 锚定 `Becoming.Kernel.*`、`3` 根基、`12` 实例、`7` 应用）；`27,968` 条定理（核心 `26,806`）；`39,864` 条撰写声明（`leanprover/lean4:v4.30.0-rc2`，核心回执 `20261206T092755.622078Z`）；拓展 `K3` `0` 发现（`65/65`） | [KERNEL.zh.md](../KERNEL.zh.md)、[RESULTS.md](../../../RESULTS.md)、[对齐基础](../ALIGNMENT-FOUNDATION.zh.md) |
-| **算析拓域（层级 B）**<a id="pl-tier-b"></a> | `128/128` 个 `leanprover/lean4:v4.30.0-rc2` 新鲜模块（`stale_count: 0`）：`114` 个 Mathlib `v4.30.0-rc2`（`ea11ccc`）模块（`1` 项 `L0-universal` [`OperationalSpace` `#24`] + `40` 项 Mathlib `L1-L3-constructive` [`GenerativeViability` `#21`、`ScaleIrreducibility` `#22`、`OpenOntology` `#23`、`ConstructiveSynthesis` `#25`、`OpenConcern` `#26`、`PassThrough`、`OverlappingBoundaries`、`MultiLevelCodes`、`OpenFrontier`、`SymbolicFlow`、[`AffectiveAttractors`](AFFECTIVE-ATTRACTORS.zh.md)、`CognitiveAttractors`、[`InterconnectedBecoming`](INTERCONNECTED-BECOMING.zh.md)、[`SocietalAllostasis`](SOCIETAL-ALLOSTASIS.zh.md)、[`EvolutionaryWay`](../../../papers/evolution-selecting-the-way-and-conscience/paper-zh.md)、`ImmanentChain`、`DaoliL2`、`FrontierB`、`CompilerTarget`、`ComplexityBarriers`、`CompositionalDepth`、`InfoTheoryClosure`、`ProbabilityClosure`、`CryptoClosure`、`EndogenousDiscovery`、`TransitionEscape`、`CharacterPolymorphism`、[`HarmonyAesthetics`](../../../papers/harmony-aesthetics-and-six-word-boundaries/paper-zh.md)、[`NeuralCognitiveDynamics`](DL-NEUROSCIENCE-BRIDGE.zh.md)、[`ScaleRenormalization`](SCALE-RENORMALIZATION.zh.md)、`KRWComposition`、[`QuantumShallowAdvantage`](QUANTUM-SHALLOW-ADVANTAGE.zh.md)、[`OverlapGapGluing`](OVERLAP-GAP-GLUING.zh.md)、[`AestheticCognitionMirror`](../../../papers/aesthetic-mirror-frustration-and-cognitive-learning/paper-zh.md)、`QuantumAC0Advantage`、[`PnPFrontierBridge`](PNP-FRONTIER-BRIDGE.zh.md)、[`PolyTimeOversight`](POLYTIME-OVERSIGHT.zh.md)、[`AlignmentFrontiers`](ALIGNMENT-FRONTIERS.zh.md)、`LivingCoexistence`、`FaultTolerantShallowQuantum`] + `18` 项 `L2-continuous`（含 `ProbabilityCore`、`ObservationalChannels`、`RealDynamics`、`ResourceSpectrum`、`FiniteProbKrylov`、`InterfaceBits`） + `20` 项 `L3-operator` [`QuantumOperatorLayer` `#19`、`UniversalKernel` `#20`、`16` 项 `LayerJoins.*` 模块、`UmegakiDPI`、`QuantumMultiBody`] + `35` 项 `bridges-domain`（含四个模块的 `ProbabilisticLearning` 库、[`CausalFlowPhysics`](CAUSAL-FLOW-PHYSICS.zh.md)、[`AlgebraicCancellation`](ALGEBRAIC-CANCELLATION.zh.md)、[`CausalSpaceProjection`](CAUSAL-SPACES-AND-PROJECTIONS.zh.md)、[`InevitableLaws`](INEVITABLE-LAWS-AND-LOSS.zh.md)、[`MultiObserverNoGo`](MULTI-OBSERVER-NOGO.zh.md)、[`QuantumUniqueness`](QUANTUM-UNIQUENESS.zh.md)、[`QuantumOnticFoundations`](BEYOND-COPENHAGEN-FOUNDATIONS.zh.md)、`ComputationalArrow`、`RobustInternalModelStability`、`StatisticalLearningBounds`、`InfiniteDimOperational`、`CrossScaleUnification`、`AestheticMirrorDeepening`、`QuantumDeepFoundations`、`AestheticMirrorHA4`、`Tier1UnifiedSpine`））+ `14` 个非 Mathlib `v4.30.0-rc2`（`12` 项零公理 `L1-L3-constructive`：`SeeingTheWay`、`HumanAICoLearning`、`ProjectionAudit`、[`BoundaryCalculus`](BOUNDARY-CALCULUS-AND-WORDS.zh.md)、`DaoliGrammar`、`DaoliUCIC`、`LightweightRuntimeTheory`、`CatClosure`、`ScopeOrderFormation`、`StructuralBasis`、`OpenCarrierEmergence`、`StructuralRecurrence`；`2` 项 `bridges-legacy`：`Becoming.FallibleInquiry`、`RenewalBridge`） | [periphery-manifest.json](../../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json)、[lakefile.toml](../../../experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml)、[lean-architecture.json](../../../experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json) |
+| **算析拓域（层级 B）**<a id="pl-tier-b"></a> | `129/129` 个 `leanprover/lean4:v4.30.0-rc2` 新鲜模块（`stale_count: 0`）：`114` 个 Mathlib `v4.30.0-rc2`（`ea11ccc`）模块（`1` 项 `L0-universal` [`OperationalSpace` `#24`] + `40` 项 Mathlib `L1-L3-constructive` [`GenerativeViability` `#21`、`ScaleIrreducibility` `#22`、`OpenOntology` `#23`、`ConstructiveSynthesis` `#25`、`OpenConcern` `#26`、`PassThrough`、`OverlappingBoundaries`、`MultiLevelCodes`、`OpenFrontier`、`SymbolicFlow`、[`AffectiveAttractors`](AFFECTIVE-ATTRACTORS.zh.md)、`CognitiveAttractors`、[`InterconnectedBecoming`](INTERCONNECTED-BECOMING.zh.md)、[`SocietalAllostasis`](SOCIETAL-ALLOSTASIS.zh.md)、[`EvolutionaryWay`](../../../papers/evolution-selecting-the-way-and-conscience/paper-zh.md)、`ImmanentChain`、`DaoliL2`、`FrontierB`、`CompilerTarget`、`ComplexityBarriers`、`CompositionalDepth`、`InfoTheoryClosure`、`ProbabilityClosure`、`CryptoClosure`、`EndogenousDiscovery`、`TransitionEscape`、`CharacterPolymorphism`、[`HarmonyAesthetics`](../../../papers/harmony-aesthetics-and-six-word-boundaries/paper-zh.md)、[`NeuralCognitiveDynamics`](DL-NEUROSCIENCE-BRIDGE.zh.md)、[`ScaleRenormalization`](SCALE-RENORMALIZATION.zh.md)、`KRWComposition`、[`QuantumShallowAdvantage`](QUANTUM-SHALLOW-ADVANTAGE.zh.md)、[`OverlapGapGluing`](OVERLAP-GAP-GLUING.zh.md)、[`AestheticCognitionMirror`](../../../papers/aesthetic-mirror-frustration-and-cognitive-learning/paper-zh.md)、`QuantumAC0Advantage`、[`PnPFrontierBridge`](PNP-FRONTIER-BRIDGE.zh.md)、[`PolyTimeOversight`](POLYTIME-OVERSIGHT.zh.md)、[`AlignmentFrontiers`](ALIGNMENT-FRONTIERS.zh.md)、`LivingCoexistence`、`FaultTolerantShallowQuantum`] + `18` 项 `L2-continuous`（含 `ProbabilityCore`、`ObservationalChannels`、`RealDynamics`、`ResourceSpectrum`、`FiniteProbKrylov`、`InterfaceBits`） + `20` 项 `L3-operator` [`QuantumOperatorLayer` `#19`、`UniversalKernel` `#20`、`16` 项 `LayerJoins.*` 模块、`UmegakiDPI`、`QuantumMultiBody`] + `35` 项 `bridges-domain`（含四个模块的 `ProbabilisticLearning` 库、[`CausalFlowPhysics`](CAUSAL-FLOW-PHYSICS.zh.md)、[`AlgebraicCancellation`](ALGEBRAIC-CANCELLATION.zh.md)、[`CausalSpaceProjection`](CAUSAL-SPACES-AND-PROJECTIONS.zh.md)、[`InevitableLaws`](INEVITABLE-LAWS-AND-LOSS.zh.md)、[`MultiObserverNoGo`](MULTI-OBSERVER-NOGO.zh.md)、[`QuantumUniqueness`](QUANTUM-UNIQUENESS.zh.md)、[`QuantumOnticFoundations`](BEYOND-COPENHAGEN-FOUNDATIONS.zh.md)、`ComputationalArrow`、`RobustInternalModelStability`、`StatisticalLearningBounds`、`InfiniteDimOperational`、`CrossScaleUnification`、`AestheticMirrorDeepening`、`QuantumDeepFoundations`、`AestheticMirrorHA4`、`Tier1UnifiedSpine`））+ `15` 个非 Mathlib `v4.30.0-rc2`（`13` 项零公理 `L1-L3-constructive`：`SeeingTheWay`、`HumanAICoLearning`、`ProjectionAudit`、[`BoundaryCalculus`](BOUNDARY-CALCULUS-AND-WORDS.zh.md)、`DaoliGrammar`、`DaoliUCIC`、`LightweightRuntimeTheory`、`CatClosure`、`ScopeOrderFormation`、`StructuralBasis`、`OpenCarrierEmergence`、`StructuralRecurrence`、[`WorldModelLanguage`](ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md)；`2` 项 `bridges-legacy`：`Becoming.FallibleInquiry`、`RenewalBridge`） | [periphery-manifest.json](../../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json)、[lakefile.toml](../../../experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml)、[lean-architecture.json](../../../experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json) |
 | **图集、记录与智慧对照表** | `752` 条记录（`721` `recorded-checked`、`20` `reviewed-scoped`、`3` `open`、`7` `superseded`、`1` `withdrawn`）；`262` 条动态；[检验覆盖与图集对应关系](../results/atlas/JOINS.md#tests)；`1,187` 条智慧条目分 `28` 组；`2026-11-23` 冻结快照归档于 [history/results-map-2026-11-23/](../history/results-map-2026-11-23/README.md) | [ATLAS.md](../results/atlas/ATLAS.md)、[PREMISES.md](../results/atlas/PREMISES.md)、[JOINS.md](../results/atlas/JOINS.md)、[COMPLETION.md](../results/completion/COMPLETION.md)、[对照表](../results/atlas/CROSSWALK.zh.md)、[results/map/README.md](../results/map/README.md) |
 
 **接下来三条活跃前沿：**

@@ -1738,6 +1738,20 @@
       "tamper_test": "structural-recurrence/test_structural_recurrence_tampers.py"
     },
     {
+      "module": "WorldModelLanguage",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "meta-polarity-neural-to-language-condensation-and-grounded-closed-loop-learning",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "world-model-language/WorldModelLanguage.lean",
+      "receipt": "world-model-language/world-model-language-verification.json",
+      "checker": "world-model-language/check_world_model_language.py",
+      "tamper_test": "world-model-language/test_world_model_language_tampers.py"
+    },
+    {
       "module": "AestheticMirrorHA4",
       "region": "knowing",
       "layer": "bridges-domain",

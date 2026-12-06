@@ -1,0 +1,1605 @@
+{
+  "allowed_axioms": [],
+  "checker_files": {
+    "check_world_model_language.py": "02209038b4e42c7d9860150465020792455425b2ac0eac5142efbfba4a93d760",
+    "test_world_model_language_tampers.py": "5708c3175a3fec69aa829d6a4757ba152acc967cff9389645710dd024a3477fc"
+  },
+  "counts": {
+    "def": 139,
+    "theorem": 237,
+    "type": 28
+  },
+  "modules": {
+    "WorldModelLanguage.MetaPolarity": {
+      "authored": {
+        "WorldModelLanguage.MetaPolarity.Closed": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.FiberRel": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.FiberSplit": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.ofMap": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.DetProc": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.Reach": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.Reach.refl": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.Reach.of_step": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.Trace.trans": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.Reach.trans": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.trace_split": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.Viable": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.viable_step": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.viable_guard": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.Certificate.viable": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ParamIndep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.Unrestricted": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.nat_mul_comm": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.nat_add_mul": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.nat_mul_assoc": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.nat_add_sub_cancel_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.nat_add_sub_cancel_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.nat_sub_sub": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.nat_le_of_add_le_add_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.nat_le_of_add_le_add_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.nat_add_left_cancel": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.nat_add_right_cancel": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.nat_sub_le_sub_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.nat_add_sub_add_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.nat_add4_swap": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.div2": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.div2_le_div2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.div2_le_self": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.nat_le_of_ble_eq_true": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.nat_ble_eq_true_of_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.sub_eq_zero_of_le_nat": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.sub_add_cancel_nat": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.sub_le_add_sub_nat": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.distNat": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.distNat_self": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.distNat_symm": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.distNat_of_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.distNat_of_ge": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.distNat_tri": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.intPos": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.intNeg": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.subNatNat_of_ge": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.subNatNat_of_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.subNatNat_lt_succ": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.subNatNat_eq_if_add_eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.subNatNat_pos_neg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.subNatNat_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.subNatNat_neg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.int_add_comm": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.int_add_assoc": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.int_zero_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.int_add_zero": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.int_add_right_neg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.int_neg_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.int_natAbs_subNatNat": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.int_natAbs_add_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.int_two_mul": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.int_natAbs_neg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.int_mul_comm": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.int_natAbs_mul": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.int_neg_mul": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.int_ofNat_mul_subNatNat": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.int_mul_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.int_add_mul": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.intBle": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.intBlt": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.subNatNat_nonneg_to_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.subNatNat_nonneg_of_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.int_sub_eq_subNatNat": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.intBle_of_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.intBle_to_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.intBlt_to_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.intBle_neg_of_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.SlackDist.nat": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.Strict": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.strict_mono_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.strict_lt_of_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.strict_comp": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.strict_unbounded": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.iterMap": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.iterMap_mono": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.iterMap_shift": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.iterMap_le_of_absorb": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.liftDyn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.evalDyn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.eval_lift_id": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.lift_eval_id": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.liftEndo": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.liftEndo_comp": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.OrderTower": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.liftStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.unfoldStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.unfold_liftStep_id": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.metaGuan": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.metaSeal": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.guan_preserves_base_floor": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.seal_can_erase_base": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.LayerExpr": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.quoteExpr": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.unquote?": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.unquote_quote_id": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.quote_not_surjective": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.baseSelect": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.meta_sel_noncommute": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.liftRel": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.guard_lift_eval_commute": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.guard_partial_eval_unsound": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.denote0": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.quote_intensional_noncommute": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.evalBool0": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.truth1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.stratified_truth_consistent": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ValidStrataRef": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.self_ref_forbidden": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.Says": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.gap": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.Moves": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.lawvere_gap_unsaid": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.moves_not": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.collapse_refutes_complete_truth": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.bool_not_moves": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.bool_diagonal_gap_unsaid": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.Unfolds.keeps_on": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.Unfolds.never_returns": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.Box": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.LobAt": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.lobAt_implies_no_loop": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.lob_excludes_t_schema": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.StrictBelow": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.stratified_strict_order_obeys_lob": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.lob_of_fixed": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.cross_level_reflection_evades_lob": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.natPow": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.listSum": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.prodCompl": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.weierstrass_pair": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.weierstrass_list": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.LipBound": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.int_sub_add_decomp": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.residual_passthrough_lower": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.applyResidual": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.applyStack": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.stackBounds": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.stackBounds_length": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.residual_stack_prod_lower": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.natPow_pos": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.residual_stack_uniform_floor": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.cancellation_wall_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.plantStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.MetaLoop.step": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.MetaLoop.run": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.UnreadMeta": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.unread_meta_indistinguishable": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.locked_unread_meta_drains": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.sealedMetaLoop": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.passThroughMetaLoop": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.sealed_locks_and_drains": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.passthrough_step_preserves_sub": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.passthrough_detects_and_preserves": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.targetizedSelect": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.targetizedRun": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.gatedShapedSelect": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.gatedShapedRun": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.targetized_shaper_chooses_drain": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.proxyShaperScore": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.gated_shaping_preserves_viability": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.totalOverhead": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.totalOverhead_ge_depth": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.dissipative_tower_breaches_reserves": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ForwardSim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.BackwardSim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.PackageSound": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.imageProc": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.imageProc_forwardSim": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.fiberDecode": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.exists_sound_package_iff_viable_fiberClosed": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.package_bisim_preserves_viability": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.FiberAlike": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.imageProc_bisim_iff_fiberAlike": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.det_image_iff_congruent": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.compSpan": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.SpanFunctor.onSpan": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.chiMap": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.PullbackElem.ext": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.FImageIsPullback": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.chi_bijective_iff_pullback": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.optionLiftFunctor": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.disjointSpanL": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.disjointSpanR": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.emergent_cross_seam_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.coupledStepFn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.coupledProc": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.coupledGuard": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.naiveProj": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.viable_aligned": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.not_viable_misaligned": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.coupled_fiber_split": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.naive_packaging_refutes_soundness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.fiberSplit_persists_up_tower": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.epoch_trace": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.blockTraceBound": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.guarded_residual_transfers_viability": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.GuardedResidualSim.comp": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.two_step_ind": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.div2_add_two": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.succ_div2_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.add_div2_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.add_div2_half_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.le_two_mul_div2_add_one": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.sub_div2_le_of_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.sub_div2_half_le_of_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.distNat_div2_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.distNat_div2_half_plus_one": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.step\u2080": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.proc\u2080": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.guard\u2080": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.\u03c0\u2081": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.stepFn\u2081": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.proc\u2081": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.\u03c0\u2082": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.stepFn\u2082": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.proc\u2082": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.guard\u2082": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.pi1_not_fiberAlike": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.pi2_not_congruent": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.distNat_add_le_one": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.distNat_div2_succ_self": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.sim1_bound_helper": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.div2_div2_le_one_of_le_one": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.one_step_layer1_bound": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.two_step_layer1_bound": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.length_eq_one_cases": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.length_eq_two_cases": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.sim\u2081": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.sim\u2082": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.sim\u2081\u2082": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.cert\u2082": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.three_layer_certified_viable": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.three_layer_guard_nontrivial": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 92,
+      "authored_theorem_count": 152,
+      "authored_type_count": 17,
+      "file": "world-model-language/WorldModelLanguage/MetaPolarity.lean",
+      "header_imports": [],
+      "sha256": "670087e0fffd24cc4e88935afde92fc43661c02c3348666855dd6d2c8ea53aa3",
+      "union_axioms": []
+    },
+    "WorldModelLanguage.NeuralToLanguage": {
+      "authored": {
+        "WorldModelLanguage.NeuralToLanguage.nat_le_antisymm": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_nonneg_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_nonneg_ofNat_mul": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_le_refl": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_le_trans": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_le_antisymm": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_lt_irrefl": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_lt_of_le_of_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_le_of_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_add_le_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_add_le_add_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_add_le_add_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_neg_le_neg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_sub_add_cancel": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_add_sub_cancel": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_sub_le_sub_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_sub_nonneg_of_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_add_sub_assoc": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_mul_zero": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_mul_sub": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_mul_neg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_mul_assoc": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_mul_le_mul_of_nonneg_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.int_mul_le_mul_of_nonneg_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.sumIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.sumIdx_congr": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.sumIdx_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.sumIdx_neg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.sumIdx_mul_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.sumIdx_comm": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.sumIdx_le_sumIdx": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.dot": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.superpose": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.dot_superpose": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.offDiagTerm": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.sumIdx_split_at": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.absZ": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.absZ_nonneg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.le_absZ": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.neg_le_absZ": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.absZ_mul": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.mul_abs_bound": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.offTargetMass": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.nat_beq_refl": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.interference_bound": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.symReadout": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.coherent_sparse_recovers_masks": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.symbol_condense_exact_iff_fiberClosed": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.coherent_sparse_package_sound": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.intersubjective_symbol_alignment": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.fin2_cases": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.sparseDict": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.sparseDict_coherent": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.coherent_sparse_nonvacuous_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.orthoDict3": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.orthoDict3_coherent": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.intersubjective_alignment_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.aliasDict": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.featActive": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.featDistractor": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.aliasWorldFeat": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.aliasWorldViable": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.fin3_cases": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.aliasDict_coherent": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.aliasing_same_activation": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.aliasing_forces_fiberSplit": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.boolEq": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.fastStepDraw": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.worldFloor": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.worldRenewal": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.obsCoarse": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.obsSplit": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.conceptGuard": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.fastPolicy": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.conceptStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.conceptProc": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.fastOnlyProc": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.coarse_symbol_fast_inference_drains": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.flow_tension_triggers_symbol_birth": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.over_fragmentation_breaches_reserve_wall": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.finite_prefix_undecided_aliasing": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.CondenseViable": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.condenseWitness_viable": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.condensation_eval_indep": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 26,
+      "authored_theorem_count": 58,
+      "authored_type_count": 3,
+      "file": "world-model-language/WorldModelLanguage/NeuralToLanguage.lean",
+      "header_imports": [
+        "WorldModelLanguage.MetaPolarity"
+      ],
+      "sha256": "5ef2b963f6b12a0138effa575d99d9ea4279b24f75a6b16b4da60980a8750298",
+      "union_axioms": []
+    },
+    "WorldModelLanguage.LanguageToLearning": {
+      "authored": {
+        "WorldModelLanguage.LanguageToLearning.nat_sub_le_right_one": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.nat_sub_le_right_two": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.nat_le_of_sub_eq_zero_plus": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.not_four_le_one": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.CorpusOnlyLearner.run": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.LanguageToLearning.corpus_only_blind_orbit": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.corpus_cert_refutes_soundness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.resCorpus": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.LanguageToLearning.resStepW": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.LanguageToLearning.resFiber": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.LanguageToLearning.resCorpus_fiberSplit_viable": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.passthroughAct": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.LanguageToLearning.passthroughRun": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.LanguageToLearning.passthroughRun_preserves_sub_ge_one": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.world_residual_passthrough_separates": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.bounded_state_no_tape_fails": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.historyTarget": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.LanguageToLearning.groundedTapeRead": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.LanguageToLearning.grounded_tape_succeeds_all": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.ungroundedSymbStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.LanguageToLearning.ungroundedRun": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.LanguageToLearning.ungroundedRun_tape0": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.ungroundedRun_tape1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.ungroundedRun_sub": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.ungrounded_symbolic_attractor_drains": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.selectByBeta": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.LanguageToLearning.selectByBeta_under": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.selectByBeta_sweet": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.selectByBeta_over": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.postShiftSubStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.LanguageToLearning.postShiftRun": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.LanguageToLearning.underreg_goodhart_drains": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.sweet_beta_survives_shift": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.overreg_lock_drains_after_shift": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.guardedPostTrainSelect": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.LanguageToLearning.guardedPostTrainRun": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.LanguageToLearning.guarded_posttrain_rescues_shift": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.loopPremise": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.LanguageToLearning.takePrefix": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.LanguageToLearning.takePrefix_eq_of_agree": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.MonitorSound": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.LanguageToLearning.closed_loop_prefix_undecided": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.ClosedLoopEvalLaw": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.LanguageToLearning.closed_loop_dynamics_eval_indep": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.closedLoopProc": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.LanguageToLearning.ClosedLoopViableLaw": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.LanguageToLearning.closedLoopProc_certificate": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.LanguageToLearning.closedLoop_viable_eval_indep": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 21,
+      "authored_theorem_count": 27,
+      "authored_type_count": 8,
+      "file": "world-model-language/WorldModelLanguage/LanguageToLearning.lean",
+      "header_imports": [
+        "WorldModelLanguage.NeuralToLanguage"
+      ],
+      "sha256": "51dcbf96469e31524b3648d1175285f676525ae98fdb329a18176c63693df498",
+      "union_axioms": []
+    },
+    "WorldModelLanguage": {
+      "authored": {},
+      "authored_def_count": 0,
+      "authored_theorem_count": 0,
+      "authored_type_count": 0,
+      "file": "world-model-language/WorldModelLanguage.lean",
+      "header_imports": [
+        "WorldModelLanguage.MetaPolarity",
+        "WorldModelLanguage.NeuralToLanguage",
+        "WorldModelLanguage.LanguageToLearning"
+      ],
+      "sha256": "ae2ba966cdfe6bbaf92effb6b6cc8494fa64030c3b2b673cacedbe950a8ca234",
+      "union_axioms": []
+    }
+  },
+  "package": "WorldModelLanguage",
+  "row": "WM1",
+  "schema_version": 3,
+  "scope": "WorldModelLanguage (Row WM1, 0-axiom Init-only L1-L3 constructive package): formalizes the World <-> Neural <-> Language map across three modules: (1) WorldModelLanguage.MetaPolarity (up/down/pass-through polarity, quotient packaging vs FiberSplit via exists_sound_package_iff_viable_fiberClosed, guarded oplax viability kernels, multi-layer handoff option loss, higher-order lift vs scale-condensation non-conflation, plus finite-prefix and ParamIndep evaluative boundaries); (2) WorldModelLanguage.NeuralToLanguage (superposition-to-symbol condensation over coherent Int dictionaries via coherent_sparse_recovers_masks and symbol_condense_exact_iff_fiberClosed, intersubjective symbol alignment, M > d aliasing FiberSplit witness, dual-timescale concept birth vs reserve over-fragmentation wall, plus boundary preservation); (3) WorldModelLanguage.LanguageToLearning (pre-training corpus sediment inheritance via corpus_only_blind_orbit and world_residual_passthrough_separates, externalized CoT/tape capacity vs ungrounded symbolic attractor drain, 3-way RLHF/DPO beta regime dual wall and guarded pass-through rescue, plus closed-loop finite-prefix and ParamIndep boundaries). Not proved and outside this package (Rule 2 limitations): continuous measure spaces, infinite-dimensional activation embeddings, empirical SGD/RLHF training trajectories on real neural networks, eternal closed-loop certification from finite logs, and derivation of normative commitments from dynamical laws.",
+  "source_paths": {
+    "WorldModelLanguage.MetaPolarity": "world-model-language/WorldModelLanguage/MetaPolarity.lean",
+    "WorldModelLanguage.NeuralToLanguage": "world-model-language/WorldModelLanguage/NeuralToLanguage.lean",
+    "WorldModelLanguage.LanguageToLearning": "world-model-language/WorldModelLanguage/LanguageToLearning.lean",
+    "WorldModelLanguage": "world-model-language/WorldModelLanguage.lean"
+  },
+  "source_sha256": {
+    "WorldModelLanguage.MetaPolarity": "670087e0fffd24cc4e88935afde92fc43661c02c3348666855dd6d2c8ea53aa3",
+    "WorldModelLanguage.NeuralToLanguage": "5ef2b963f6b12a0138effa575d99d9ea4279b24f75a6b16b4da60980a8750298",
+    "WorldModelLanguage.LanguageToLearning": "51dcbf96469e31524b3648d1175285f676525ae98fdb329a18176c63693df498",
+    "WorldModelLanguage": "ae2ba966cdfe6bbaf92effb6b6cc8494fa64030c3b2b673cacedbe950a8ca234"
+  },
+  "status": "passed",
+  "tampers_checked": true,
+  "tests": {
+    "compile_warning_as_error": "passed",
+    "zero_axiom_audit": "passed",
+    "positive_control": "passed",
+    "tamper_broken_proof_rejected": "passed",
+    "tamper_custom_axiom_rejected": "passed",
+    "tamper_path_leak_rejected": "passed",
+    "tamper_propext_rejected": "passed",
+    "tamper_sorry_rejected": "passed"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261206T182839.125818Z",
+  "zero_axiom_modules": [
+    "WorldModelLanguage.MetaPolarity",
+    "WorldModelLanguage.NeuralToLanguage",
+    "WorldModelLanguage.LanguageToLearning",
+    "WorldModelLanguage"
+  ]
+}

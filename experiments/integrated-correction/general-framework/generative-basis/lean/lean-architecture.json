@@ -303,7 +303,8 @@
         "AlignmentFrontiers",
         "LivingCoexistence",
         "FaultTolerantShallowQuantum",
-        "StructuralRecurrence"
+        "StructuralRecurrence",
+        "WorldModelLanguage"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -361,7 +362,8 @@
         "AlignmentFrontiers",
         "LivingCoexistence",
         "FaultTolerantShallowQuantum",
-        "StructuralRecurrence"
+        "StructuralRecurrence",
+        "WorldModelLanguage"
       ],
       "compat_alias_modules": [
         "PassThrough"
