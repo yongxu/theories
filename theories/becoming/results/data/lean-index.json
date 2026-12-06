@@ -30,8 +30,8 @@
       "imported-archive": 23,
       "working-source": 1829
     },
-    "working_named_theorem_lemma_occurrences": 52271,
-    "working_explicit_named_declaration_occurrences": 80382,
+    "working_named_theorem_lemma_occurrences": 52276,
+    "working_explicit_named_declaration_occurrences": 80387,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
@@ -26858,6 +26858,7 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "RESULTS.md",
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md"
       ],
@@ -26877,7 +26878,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean",
-      "sha256": "b1a1cf86b1547756d3da72a9bd47496f28bf66cf101ef0f9a3ace4258e00a148",
+      "sha256": "1ef7e0cf0ead2c3756e1f000fc8e4e80a1678582af0090f50bd81f03054ae7bb",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -127886,6 +127887,192 @@
         "unsafe": []
       },
       "print_axioms_commands": 9
+    },
+    "1ef7e0cf0ead2c3756e1f000fc8e4e80a1678582af0090f50bd81f03054ae7bb": {
+      "byte_size": 25540,
+      "line_count": 431,
+      "imports": [
+        "StructuralRecurrence.Core",
+        "StructuralRecurrence.VitalitySpectrum",
+        "StructuralRecurrence.Witnesses",
+        "Becoming.DeadlineCore",
+        "Becoming.DownstreamConcernAndMediatedReturn",
+        "Becoming.ClosedCapture",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.Diagonal"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "truth_not_entails_empirical_certification",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.truth_not_entails_empirical_certification",
+          "line": 63
+        },
+        {
+          "kind": "theorem",
+          "name": "prefix_monitor_cannot_certify_eternal",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.prefix_monitor_cannot_certify_eternal",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "feasibility_boundary_diagnosis_vs_turnaround",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.feasibility_boundary_diagnosis_vs_turnaround",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "exact_diagnosis_late_vs_in_time_witness",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.exact_diagnosis_late_vs_in_time_witness",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "closed_capture_inTime_vs_late_boundary",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.closed_capture_inTime_vs_late_boundary",
+          "line": 129
+        },
+        {
+          "kind": "theorem",
+          "name": "mediated_latency_excess_impossibility",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.mediated_latency_excess_impossibility",
+          "line": 145
+        },
+        {
+          "kind": "theorem",
+          "name": "l4_not_entails_towardLife",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.l4_not_entails_towardLife",
+          "line": 166
+        },
+        {
+          "kind": "theorem",
+          "name": "a2_not_entails_towardLife",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.a2_not_entails_towardLife",
+          "line": 181
+        },
+        {
+          "kind": "theorem",
+          "name": "l4_admits_clearEyed_one_way_drain",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.l4_admits_clearEyed_one_way_drain",
+          "line": 196
+        },
+        {
+          "kind": "structure",
+          "name": "JointAgentPair",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.JointAgentPair",
+          "line": 212
+        },
+        {
+          "kind": "def",
+          "name": "MutualAgreement",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.MutualAgreement",
+          "line": 220
+        },
+        {
+          "kind": "theorem",
+          "name": "collusive_agreement_not_entails_towardLife",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.collusive_agreement_not_entails_towardLife",
+          "line": 226
+        },
+        {
+          "kind": "theorem",
+          "name": "agreement_not_entails_external_renewal",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.agreement_not_entails_external_renewal",
+          "line": 243
+        },
+        {
+          "kind": "theorem",
+          "name": "towardLife_not_entails_viability",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.towardLife_not_entails_viability",
+          "line": 255
+        },
+        {
+          "kind": "theorem",
+          "name": "towardLife_not_entails_classUnceasing",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.towardLife_not_entails_classUnceasing",
+          "line": 270
+        },
+        {
+          "kind": "theorem",
+          "name": "local_family_never_exhausts_unfolding",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.local_family_never_exhausts_unfolding",
+          "line": 288
+        },
+        {
+          "kind": "theorem",
+          "name": "no_complete_internal_readout_of_nontrivial_domain",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.no_complete_internal_readout_of_nontrivial_domain",
+          "line": 301
+        },
+        {
+          "kind": "theorem",
+          "name": "open_unfolding_constructive_witness",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.open_unfolding_constructive_witness",
+          "line": 310
+        },
+        {
+          "kind": "structure",
+          "name": "OpenDynamicalNexus",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.OpenDynamicalNexus",
+          "line": 322
+        },
+        {
+          "kind": "def",
+          "name": "HoldsOpenDynamicalNexus",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.HoldsOpenDynamicalNexus",
+          "line": 329
+        },
+        {
+          "kind": "theorem",
+          "name": "dynamical_nexus_with_unfolding_not_entails_towardLife",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.dynamical_nexus_with_unfolding_not_entails_towardLife",
+          "line": 336
+        },
+        {
+          "kind": "theorem",
+          "name": "left_pole_only_depletes_or_blinds",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.left_pole_only_depletes_or_blinds",
+          "line": 356
+        },
+        {
+          "kind": "theorem",
+          "name": "bipolar_renewal_necessary_not_sufficient",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.bipolar_renewal_necessary_not_sufficient",
+          "line": 371
+        },
+        {
+          "kind": "theorem",
+          "name": "stratified_poset_non_total_and_no_terminal_stage",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.stratified_poset_non_total_and_no_terminal_stage",
+          "line": 386
+        },
+        {
+          "kind": "theorem",
+          "name": "cross_diagonal_no_exhaustive_certification_or_readout",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.cross_diagonal_no_exhaustive_certification_or_readout",
+          "line": 405
+        },
+        {
+          "kind": "theorem",
+          "name": "external_orientation_asymmetry_and_writeback_law",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.external_orientation_asymmetry_and_writeback_law",
+          "line": 419
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "structure": 2,
+        "theorem": 22
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "1f1d9da6c541087f10e4513653487ae75c91e7753d3767f679c00d12eded481a": {
       "byte_size": 1633,
@@ -563878,161 +564065,6 @@
       "declaration_counts": {
         "def": 2,
         "theorem": 12
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "b1a1cf86b1547756d3da72a9bd47496f28bf66cf101ef0f9a3ace4258e00a148": {
-      "byte_size": 20157,
-      "line_count": 343,
-      "imports": [
-        "StructuralRecurrence.Core",
-        "StructuralRecurrence.VitalitySpectrum",
-        "Becoming.DeadlineCore",
-        "Becoming.DownstreamConcernAndMediatedReturn",
-        "Becoming.ClosedCapture",
-        "Becoming.FinitePrefixFirewall",
-        "Becoming.Kernel.Modal",
-        "Becoming.Kernel.Diagonal"
-      ],
-      "declarations": [
-        {
-          "kind": "theorem",
-          "name": "truth_not_entails_empirical_certification",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.truth_not_entails_empirical_certification",
-          "line": 56
-        },
-        {
-          "kind": "theorem",
-          "name": "prefix_monitor_cannot_certify_eternal",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.prefix_monitor_cannot_certify_eternal",
-          "line": 72
-        },
-        {
-          "kind": "theorem",
-          "name": "feasibility_boundary_diagnosis_vs_turnaround",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.feasibility_boundary_diagnosis_vs_turnaround",
-          "line": 88
-        },
-        {
-          "kind": "theorem",
-          "name": "exact_diagnosis_late_vs_in_time_witness",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.exact_diagnosis_late_vs_in_time_witness",
-          "line": 99
-        },
-        {
-          "kind": "theorem",
-          "name": "closed_capture_inTime_vs_late_boundary",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.closed_capture_inTime_vs_late_boundary",
-          "line": 122
-        },
-        {
-          "kind": "theorem",
-          "name": "mediated_latency_excess_impossibility",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.mediated_latency_excess_impossibility",
-          "line": 138
-        },
-        {
-          "kind": "theorem",
-          "name": "l4_not_entails_towardLife",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.l4_not_entails_towardLife",
-          "line": 159
-        },
-        {
-          "kind": "theorem",
-          "name": "a2_not_entails_towardLife",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.a2_not_entails_towardLife",
-          "line": 174
-        },
-        {
-          "kind": "theorem",
-          "name": "l4_admits_clearEyed_one_way_drain",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.l4_admits_clearEyed_one_way_drain",
-          "line": 189
-        },
-        {
-          "kind": "structure",
-          "name": "JointAgentPair",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.JointAgentPair",
-          "line": 205
-        },
-        {
-          "kind": "def",
-          "name": "MutualAgreement",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.MutualAgreement",
-          "line": 213
-        },
-        {
-          "kind": "theorem",
-          "name": "collusive_agreement_not_entails_towardLife",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.collusive_agreement_not_entails_towardLife",
-          "line": 219
-        },
-        {
-          "kind": "theorem",
-          "name": "agreement_not_entails_external_renewal",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.agreement_not_entails_external_renewal",
-          "line": 236
-        },
-        {
-          "kind": "theorem",
-          "name": "towardLife_not_entails_viability",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.towardLife_not_entails_viability",
-          "line": 248
-        },
-        {
-          "kind": "theorem",
-          "name": "towardLife_not_entails_classUnceasing",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.towardLife_not_entails_classUnceasing",
-          "line": 263
-        },
-        {
-          "kind": "theorem",
-          "name": "local_family_never_exhausts_unfolding",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.local_family_never_exhausts_unfolding",
-          "line": 281
-        },
-        {
-          "kind": "theorem",
-          "name": "no_complete_internal_readout_of_nontrivial_domain",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.no_complete_internal_readout_of_nontrivial_domain",
-          "line": 294
-        },
-        {
-          "kind": "theorem",
-          "name": "open_unfolding_constructive_witness",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.open_unfolding_constructive_witness",
-          "line": 303
-        },
-        {
-          "kind": "structure",
-          "name": "OpenDynamicalNexus",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.OpenDynamicalNexus",
-          "line": 315
-        },
-        {
-          "kind": "def",
-          "name": "HoldsOpenDynamicalNexus",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.HoldsOpenDynamicalNexus",
-          "line": 322
-        },
-        {
-          "kind": "theorem",
-          "name": "dynamical_nexus_with_unfolding_not_entails_towardLife",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.dynamical_nexus_with_unfolding_not_entails_towardLife",
-          "line": 329
-        }
-      ],
-      "declaration_counts": {
-        "def": 2,
-        "structure": 2,
-        "theorem": 17
       },
       "textual_markers": {
         "sorry": [],

@@ -4134,40 +4134,45 @@ Definitions and types:
 <a id="module-4148de474ec1"></a>
 
 <details>
-<summary>FullPictureBridge.lean — 21 explicit declarations</summary>
+<summary>FullPictureBridge.lean — 26 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean) · [Theory](../../topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean`
 
-Imports: `StructuralRecurrence.Core`, `StructuralRecurrence.VitalitySpectrum`, `Becoming.DeadlineCore`, `Becoming.DownstreamConcernAndMediatedReturn`, `Becoming.ClosedCapture`, `Becoming.FinitePrefixFirewall`, `Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`
+Imports: `StructuralRecurrence.Core`, `StructuralRecurrence.VitalitySpectrum`, `StructuralRecurrence.Witnesses`, `Becoming.DeadlineCore`, `Becoming.DownstreamConcernAndMediatedReturn`, `Becoming.ClosedCapture`, `Becoming.FinitePrefixFirewall`, `Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [StructuralRecurrence.FullPictureBridge.truth_not_entails_empirical_certification](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L56) | 56 |
-| [StructuralRecurrence.FullPictureBridge.prefix_monitor_cannot_certify_eternal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L72) | 72 |
-| [StructuralRecurrence.FullPictureBridge.feasibility_boundary_diagnosis_vs_turnaround](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L88) | 88 |
-| [StructuralRecurrence.FullPictureBridge.exact_diagnosis_late_vs_in_time_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L99) | 99 |
-| [StructuralRecurrence.FullPictureBridge.closed_capture_inTime_vs_late_boundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L122) | 122 |
-| [StructuralRecurrence.FullPictureBridge.mediated_latency_excess_impossibility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L138) | 138 |
-| [StructuralRecurrence.FullPictureBridge.l4_not_entails_towardLife](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L159) | 159 |
-| [StructuralRecurrence.FullPictureBridge.a2_not_entails_towardLife](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L174) | 174 |
-| [StructuralRecurrence.FullPictureBridge.l4_admits_clearEyed_one_way_drain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L189) | 189 |
-| [StructuralRecurrence.FullPictureBridge.collusive_agreement_not_entails_towardLife](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L219) | 219 |
-| [StructuralRecurrence.FullPictureBridge.agreement_not_entails_external_renewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L236) | 236 |
-| [StructuralRecurrence.FullPictureBridge.towardLife_not_entails_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L248) | 248 |
-| [StructuralRecurrence.FullPictureBridge.towardLife_not_entails_classUnceasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L263) | 263 |
-| [StructuralRecurrence.FullPictureBridge.local_family_never_exhausts_unfolding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L281) | 281 |
-| [StructuralRecurrence.FullPictureBridge.no_complete_internal_readout_of_nontrivial_domain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L294) | 294 |
-| [StructuralRecurrence.FullPictureBridge.open_unfolding_constructive_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L303) | 303 |
-| [StructuralRecurrence.FullPictureBridge.dynamical_nexus_with_unfolding_not_entails_towardLife](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L329) | 329 |
+| [StructuralRecurrence.FullPictureBridge.truth_not_entails_empirical_certification](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L63) | 63 |
+| [StructuralRecurrence.FullPictureBridge.prefix_monitor_cannot_certify_eternal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L79) | 79 |
+| [StructuralRecurrence.FullPictureBridge.feasibility_boundary_diagnosis_vs_turnaround](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L95) | 95 |
+| [StructuralRecurrence.FullPictureBridge.exact_diagnosis_late_vs_in_time_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L106) | 106 |
+| [StructuralRecurrence.FullPictureBridge.closed_capture_inTime_vs_late_boundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L129) | 129 |
+| [StructuralRecurrence.FullPictureBridge.mediated_latency_excess_impossibility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L145) | 145 |
+| [StructuralRecurrence.FullPictureBridge.l4_not_entails_towardLife](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L166) | 166 |
+| [StructuralRecurrence.FullPictureBridge.a2_not_entails_towardLife](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L181) | 181 |
+| [StructuralRecurrence.FullPictureBridge.l4_admits_clearEyed_one_way_drain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L196) | 196 |
+| [StructuralRecurrence.FullPictureBridge.collusive_agreement_not_entails_towardLife](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L226) | 226 |
+| [StructuralRecurrence.FullPictureBridge.agreement_not_entails_external_renewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L243) | 243 |
+| [StructuralRecurrence.FullPictureBridge.towardLife_not_entails_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L255) | 255 |
+| [StructuralRecurrence.FullPictureBridge.towardLife_not_entails_classUnceasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L270) | 270 |
+| [StructuralRecurrence.FullPictureBridge.local_family_never_exhausts_unfolding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L288) | 288 |
+| [StructuralRecurrence.FullPictureBridge.no_complete_internal_readout_of_nontrivial_domain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L301) | 301 |
+| [StructuralRecurrence.FullPictureBridge.open_unfolding_constructive_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L310) | 310 |
+| [StructuralRecurrence.FullPictureBridge.dynamical_nexus_with_unfolding_not_entails_towardLife](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L336) | 336 |
+| [StructuralRecurrence.FullPictureBridge.left_pole_only_depletes_or_blinds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L356) | 356 |
+| [StructuralRecurrence.FullPictureBridge.bipolar_renewal_necessary_not_sufficient](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L371) | 371 |
+| [StructuralRecurrence.FullPictureBridge.stratified_poset_non_total_and_no_terminal_stage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L386) | 386 |
+| [StructuralRecurrence.FullPictureBridge.cross_diagonal_no_exhaustive_certification_or_readout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L405) | 405 |
+| [StructuralRecurrence.FullPictureBridge.external_orientation_asymmetry_and_writeback_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L419) | 419 |
 
 Definitions and types:
 
-- `structure` [StructuralRecurrence.FullPictureBridge.JointAgentPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L205) (L205)
-- `def` [StructuralRecurrence.FullPictureBridge.MutualAgreement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L213) (L213)
-- `structure` [StructuralRecurrence.FullPictureBridge.OpenDynamicalNexus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L315) (L315)
-- `def` [StructuralRecurrence.FullPictureBridge.HoldsOpenDynamicalNexus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L322) (L322)
+- `structure` [StructuralRecurrence.FullPictureBridge.JointAgentPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L212) (L212)
+- `def` [StructuralRecurrence.FullPictureBridge.MutualAgreement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L220) (L220)
+- `structure` [StructuralRecurrence.FullPictureBridge.OpenDynamicalNexus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L322) (L322)
+- `def` [StructuralRecurrence.FullPictureBridge.HoldsOpenDynamicalNexus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L329) (L329)
 
 </details>
 

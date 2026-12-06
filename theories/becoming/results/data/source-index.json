@@ -653,6 +653,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/ContinuationAdequacy.lean",
@@ -7969,6 +7970,7 @@
         "theories/becoming/daoli/WISDOM-KERNEL.md",
         "theories/becoming/review/README.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/topics/OPENING.md",
         "theories/becoming/topics/START-HERE.md",
@@ -8009,6 +8011,7 @@
         "theories/becoming/daoli/WISDOM-KERNEL.zh.md",
         "theories/becoming/review/README.zh.md",
         "theories/becoming/topics/CANONICAL-MAP.zh.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/topics/OPENING.zh.md",
         "theories/becoming/topics/START-HERE.zh.md",
@@ -14092,6 +14095,7 @@
         "theories/becoming/KERNEL.md",
         "theories/becoming/ONE-PAGE.md",
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/topics/START-HERE.zh.md"
       ]
@@ -14113,6 +14117,7 @@
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/ONE-PAGE.zh.md",
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/topics/START-HERE.md"
       ]

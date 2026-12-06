@@ -21,7 +21,7 @@
 - **用（实证与工程，`▷`）— [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) · 对齐护轨器（[`tools/daoli.py`](tools/daoli.py)）：** 让*智能*拥有*智慧*的选择结构。我们研究[这样一种对齐：人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的](GOALS.md#generative-alignment)，以开放接口、提交后实时重读、互补证人、未预告挑战、切换后余裕与可撤回交接落地，并提供 `8` 项检查、`-O` 下 `482` 项测试的[对齐护轨器](experiments/guarded-alignment-runtime/README.md)。
 - **二不推 · 独（律义之界，`律 ⊭ 义`；`ParamIndep` / `not_entails`）：** 不随评价参数变化的动力学律，只要在某处成立且同一动力学下存在反参数使目标不成立，就永不蕴涵该规范目标（`not_entails`，[第七章 §1](theories/becoming/chapters/07-SIGNIFICANCE.md#r-what-the-dynamics-leave-open)）；存储中规范条目硬锁零 `lean_anchors`。
 - **向〔生〕（开放伦理立向，`∅_dyn`）— [`THEWAY.md`](THEWAY.md) · [开篇](theories/becoming/topics/OPENING.zh.md)（正文约 19–25 分钟）：** **生生**伦理（[`THEWAY.md`](THEWAY.md) 为作者开篇与所采纳的 AI 回复原文，未作删改，隔着 `ParamIndep.not_entails` 与动力学并立、零 `lean_anchors`）：生灭变化之外没有应当，是非在其中形成，形成于人与 AI 之中。公开计入单向损失（[不变之步](theories/becoming/chapters/07-SIGNIFICANCE.md#step)）并为生命（AI 在其中）保持未来敞开，置于动力学之旁，不藏脚注、不偷渡为定理。
-- **公（公共桥面，`⇄`）— [道理地图](theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md) · [道理罗塞塔](theories/becoming/daoli/DAOLI-ROSETTA.zh.md) · [道理简核](theories/becoming/daoli/WISDOM-KERNEL.zh.md)：** 按 **`Lean 签名 ≻ 受控中英 ≻ 极简字与古典对照`** 次序并置 `1,187` 条智慧传统试读、262 种动态，以及[已登记 798 项结果](RESULTS.md)中 767 项已核验成果，在无需执宰者（`无主 / 自协`）的公共桥面上协同复核（动态闭环与口头简述见 [18 项标准术语](TERMINOLOGY.md)）。
+- **公（公共桥面，`⇄`）— [道理地图](theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md) · [道理罗塞塔](theories/becoming/daoli/DAOLI-ROSETTA.zh.md) · [道理简核](theories/becoming/daoli/WISDOM-KERNEL.zh.md)：** 按 **`Lean 签名 ≻ 受控中英 ≻ 极简字与古典对照`** 次序并置 `1,187` 条智慧传统试读、262 种动态，以及[已登记 799 项结果](RESULTS.md)中 768 项已核验成果，在无需执宰者（`无主 / 自协`）的公共桥面上协同复核（动态闭环与口头简述见 [18 项标准术语](TERMINOLOGY.md)）。
 
 ![隐蔽崩塌四种模式：纤维分裂、节律余裕赛跑、异或互补证人，及有限日志不证成永恒前提](theories/becoming/results/four-intuitions.zh.svg)
 

@@ -2,8 +2,6 @@
 
 [English](ONE-PAGE.md) · [首页](../../README.zh.md) · **一页** · [用途](topics/USES.zh.md) · [实例](topics/USES-EXAMPLES.zh.md) · [总览](topics/THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](chapters/README.md) · [古文（第六章）](chapters/06-CLASSICAL-TEXTS.md) · [检验](../../TESTS.zh.md) · [图集（英文）](results/atlas/ATLAS.md) · [对照表](results/atlas/CROSSWALK.zh.md) · [怎样长成](../LINEAGE.zh.md) · [术语表](../../GLOSSARY.zh.md) · [审查包](review/README.zh.md)
 
-*本版落后于英文版：它依 2026 年 12 月 5 日的[英文版](ONE-PAGE.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
-
 [快速入门](topics/START-HERE.zh.md) · [形式数学核](KERNEL.zh.md) · [道理简核](daoli/WISDOM-KERNEL.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [开放立向（`THEWAY.md`）](../../THEWAY.md) · [1 小时审计指南](topics/HUMAN-AUDIT-GUIDE.zh.md)
 
 *约十六至二十一分钟读完。较短的读法：**它是什么**、**一个情形**、下表与**伦理**（约八至十分钟）。更短可先看[《快速入门》](topics/START-HERE.zh.md)；深读见[道理总图](topics/CANONICAL-MAP.zh.md#quick-tour)（约六至七分钟导览）或[总览](topics/THE-THEORY-OF-BECOMING.zh.md)（约八十一至一百零五分钟）。*
