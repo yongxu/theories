@@ -9,7 +9,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 3](../lean-declarations/becoming-periphery-part-3.md) · [part 5](../lean-declarations/becoming-periphery-part-5.md)
 
-## Becoming active periphery, part 4 of 6
+## Becoming active periphery, part 4 of 7
 
 <a id="module-5a2941fe5793"></a>
 
@@ -2579,246 +2579,6 @@ Definitions and types:
 
 </details>
 
-<a id="module-79e9d8071811"></a>
-
-<details>
-<summary>ClassicalFamilies.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean`
-
-Imports: `QuantumOperatorLayer.ClassicalFamilies`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-d4f59359cb6b"></a>
-
-<details>
-<summary>ClosedCones.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean`
-
-Imports: `OperationalSpace.Cones.ClosedCones`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-bf924997fdb5"></a>
-
-<details>
-<summary>ContextJoin.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean`
-
-Imports: `QuantumOperatorLayer.ContextJoin`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-8f6489c900eb"></a>
-
-<details>
-<summary>Dephasing.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean`
-
-Imports: `QuantumOperatorLayer.Dephasing`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-962527c0a7bc"></a>
-
-<details>
-<summary>DiagonalImage.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean`
-
-Imports: `QuantumOperatorLayer.DiagonalImage`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-52bf082efb92"></a>
-
-<details>
-<summary>DiscCone.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean`
-
-Imports: `OperationalSpace.Cones.DiscCone`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-1117a2caf028"></a>
-
-<details>
-<summary>DualClosed.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean`
-
-Imports: `OperationalSpace.Cones.DualClosed`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-0a0a95f9d2cd"></a>
-
-<details>
-<summary>FiniteSeparation.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean`
-
-Imports: `OperationalSpace.Cones.FiniteSeparation`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-77994eaed8e2"></a>
-
-<details>
-<summary>FinitelyGeneratedCones.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean`
-
-Imports: `OperationalSpace.Cones.FinitelyGeneratedCones`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-e0493e5516c5"></a>
-
-<details>
-<summary>GeneratedCones.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean`
-
-Imports: `OperationalSpace.Cones.GeneratedCones`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-8d8729ac0dba"></a>
-
-<details>
-<summary>GlobalTables.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean`
-
-Imports: `QuantumOperatorLayer.GlobalTables`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-698ec068aa5e"></a>
-
-<details>
-<summary>PairwiseTables.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PairwiseTables.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PairwiseTables.lean`
-
-Imports: `OperationalSpace.Cones.PairwiseTables`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-6bbb37765dcb"></a>
-
-<details>
-<summary>PauliCompatibility.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean`
-
-Imports: `QuantumOperatorLayer.PauliCompatibility`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-e5a190e02eda"></a>
-
-<details>
-<summary>QuantumCone.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/QuantumCone.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/pairwise-tables-2026-11-30/README.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/QuantumCone.lean`
-
-Imports: `QuantumOperatorLayer.QuantumCone`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-99775b1539c6"></a>
-
-<details>
-<summary>SharpCompatibility.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean`
-
-Imports: `QuantumOperatorLayer.SharpCompatibility`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-8e7ee957d453"></a>
-
-<details>
-<summary>SureSafety.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean`
-
-Imports: `ObservationalChannels.SureSafety`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
 <a id="module-d5c92756d5a9"></a>
 
 <details>
@@ -3984,7 +3744,7 @@ Definitions and types:
 <details>
 <summary>ObservationalFidelity.lean — 93 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean`
 
@@ -4096,7 +3856,7 @@ Definitions and types:
 <details>
 <summary>SureSafety.lean — 16 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean`
 
@@ -4123,21 +3883,6 @@ Definitions and types:
 - `def` [LayerJoins.biasedBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean#L199) (L199)
 - `def` [LayerJoins.halfKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean#L212) (L212)
 - `def` [LayerJoins.quarterKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean#L216) (L216)
-
-</details>
-
-<a id="module-46c8172f5cac"></a>
-
-<details>
-<summary>ObservationalFidelity.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean`
-
-Imports: `ObservationalChannels.ObservationalFidelity`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
 </details>
 
@@ -5573,6 +5318,102 @@ Definitions and types:
 Imports: `OperationalSpace.RealScale`, `OperationalSpace.Base`, `OperationalSpace.SimplexBase`, `OperationalSpace.Classicality`, `OperationalSpace.WillemsDissipative`, `OperationalSpace.DPIAsDissipation`, `OperationalSpace.InfiniteDim`, `OperationalSpace.ContinuousDissipative`, `OperationalSpace.Cones.PairwiseTables`, `OperationalSpace.Cones.GeneratedCones`, `OperationalSpace.Cones.FiniteSeparation`, `OperationalSpace.Cones.FinitelyGeneratedCones`, `OperationalSpace.Cones.DualClosed`, `OperationalSpace.Cones.ClosedCones`, `OperationalSpace.Cones.DiscCone`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-29357bbaa4bf"></a>
+
+<details>
+<summary>Base.lean — 77 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean) · [Theory](../../KERNEL.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean`
+
+Imports: `Mathlib.Data.Real.Basic`, `Mathlib.Algebra.Module.LinearMap.Defs`, `Mathlib.Algebra.Module.LinearMap.Basic`, `Mathlib.Algebra.Module.Prod`, `Mathlib.Order.ConditionallyCompleteLattice.Basic`, `Mathlib.Analysis.Convex.Cone.Extension`, `Mathlib.Tactic`, `Becoming.Frame`, `Becoming.Viability`, `Becoming.Significance`, `OperationalSpace.RealScale`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OperationalSpace.dpi_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L104) | 104 |
+| [OperationalSpace.dpi_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L109) | 109 |
+| [OperationalSpace.iterMap_eq_iterate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L118) | 118 |
+| [OperationalSpace.dpi_iter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L124) | 124 |
+| [OperationalSpace.contractive_iter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L133) | 133 |
+| [OperationalSpace.ContractiveTube.toViabilityInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L188) | 188 |
+| [OperationalSpace.ContractiveTube.toViabilityCertificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L194) | 194 |
+| [OperationalSpace.ContractiveTube.certifies_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L200) | 200 |
+| [OperationalSpace.metaethical_firewall_universal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L220) | 220 |
+| [OperationalSpace.BaseNormSpace.splitSet_nonempty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L253) | 253 |
+| [OperationalSpace.BaseNormSpace.splitSet_bddBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L258) | 258 |
+| [OperationalSpace.BaseNormSpace.baseSeminorm_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L264) | 264 |
+| [OperationalSpace.BaseNormSpace.baseSeminorm_le_of_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L269) | 269 |
+| [OperationalSpace.BaseNormSpace.le_baseSeminorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L274) | 274 |
+| [OperationalSpace.BaseNormSpace.baseSeminorm_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L281) | 281 |
+| [OperationalSpace.BaseNormSpace.abs_trace_le_baseSeminorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L287) | 287 |
+| [OperationalSpace.BaseNormSpace.baseSeminorm_of_cone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L295) | 295 |
+| [OperationalSpace.BaseNormSpace.baseSeminorm_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L303) | 303 |
+| [OperationalSpace.BaseNormSpace.baseSeminorm_add_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L316) | 316 |
+| [OperationalSpace.BaseNormSpace.baseSeminorm_sub_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L333) | 333 |
+| [OperationalSpace.BaseNormSpace.baseSeminorm_smul_nonneg_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L338) | 338 |
+| [OperationalSpace.BaseNormSpace.baseSeminorm_smul_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L353) | 353 |
+| [OperationalSpace.BaseNormSpace.baseSeminorm_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L364) | 364 |
+| [OperationalSpace.State.ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L381) | 381 |
+| [OperationalSpace.mixState_val](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L398) | 398 |
+| [OperationalSpace.BaseNormSpace.baseDist_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L408) | 408 |
+| [OperationalSpace.BaseNormSpace.baseDist_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L412) | 412 |
+| [OperationalSpace.BaseNormSpace.baseDist_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L416) | 416 |
+| [OperationalSpace.BaseNormSpace.baseDist_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L421) | 421 |
+| [OperationalSpace.baseDist_mixState_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L454) | 454 |
+| [OperationalSpace.baseDist_mixState_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L468) | 468 |
+| [OperationalSpace.baseDist_mixState_pair_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L475) | 475 |
+| [OperationalSpace.mixState_isContractiveMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L489) | 489 |
+| [OperationalSpace.strict_pos_not_implies_separated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L540) | 540 |
+| [OperationalSpace.PositiveUnitMap.baseSeminorm_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L621) | 621 |
+| [OperationalSpace.PositiveUnitMap.baseDist_vec_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L632) | 632 |
+| [OperationalSpace.PositiveUnitMap.baseDist_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L643) | 643 |
+| [OperationalSpace.PositiveUnitMap.isNonExpansiveDPI](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L651) | 651 |
+| [OperationalSpace.OperationalChannel.baseNorm_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L679) | 679 |
+| [OperationalSpace.OperationalChannel.baseDist_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L686) | 686 |
+| [OperationalSpace.BaseNormSpace.exists_unit_dual_attaining_baseSeminorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L699) | 699 |
+| [OperationalSpace.abs_two_mul_effect_sub_trace_le_baseSeminorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L739) | 739 |
+| [OperationalSpace.exists_abstractEffect_attaining_baseSeminorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L756) | 756 |
+| [OperationalSpace.helstrom_baseSeminorm_eq_sSup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L782) | 782 |
+
+Definitions and types:
+
+- `abbrev` [OperationalSpace.detProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L59) (L59)
+- `abbrev` [OperationalSpace.AdmissibleMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L64) (L64)
+- `abbrev` [OperationalSpace.AdmissibleMap.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L68) (L68)
+- `abbrev` [OperationalSpace.AdmissibleMap.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L72) (L72)
+- `structure` [OperationalSpace.Distinguishability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L77) (L77)
+- `def` [OperationalSpace.Distinguishability.toQuasiDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L85) (L85)
+- `def` [OperationalSpace.IsNonExpansiveDPI](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L92) (L92)
+- `def` [OperationalSpace.IsContractiveMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L98) (L98)
+- `structure` [OperationalSpace.ContractiveTube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L150) (L150)
+- `def` [OperationalSpace.ContractiveTube.toScaleTube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L168) (L168)
+- `def` [OperationalSpace.ContractiveTube.tubeSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L183) (L183)
+- `structure` [OperationalSpace.MetaethicalFirewallWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L207) (L207)
+- `structure` [OperationalSpace.BaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L233) (L233)
+- `def` [OperationalSpace.BaseNormSpace.splitSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L243) (L243)
+- `def` [OperationalSpace.BaseNormSpace.baseSeminorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L249) (L249)
+- `structure` [OperationalSpace.State](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L376) (L376)
+- `def` [OperationalSpace.mixState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L390) (L390)
+- `def` [OperationalSpace.BaseNormSpace.baseDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L404) (L404)
+- `def` [OperationalSpace.BaseNormSpace.toDistinguishability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L431) (L431)
+- `def` [OperationalSpace.BaseNormSpace.baseDist_toQuasiDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L440) (L440)
+- `def` [OperationalSpace.BaseNormSpace.stateDistinguishability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L445) (L445)
+- `def` [OperationalSpace.BaseNormSpace.IsSeparated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L498) (L498)
+- `def` [OperationalSpace.nonSeparatedCounterexample](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L504) (L504)
+- `structure` [OperationalSpace.PositiveUnitMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L577) (L577)
+- `def` [OperationalSpace.PositiveUnitMap.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L585) (L585)
+- `def` [OperationalSpace.PositiveUnitMap.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L592) (L592)
+- `def` [OperationalSpace.PositiveUnitMap.applyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L603) (L603)
+- `def` [OperationalSpace.PositiveUnitMap.toAdmissibleMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L612) (L612)
+- `abbrev` [OperationalSpace.OperationalChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L659) (L659)
+- `abbrev` [OperationalSpace.OperationalChannel.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L661) (L661)
+- `abbrev` [OperationalSpace.OperationalChannel.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L665) (L665)
+- `abbrev` [OperationalSpace.OperationalChannel.applyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L673) (L673)
+- `def` [OperationalSpace.BaseNormSpace.IsAbstractEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L732) (L732)
 
 </details>
 

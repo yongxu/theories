@@ -9,7 +9,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 2](../lean-declarations/becoming-periphery-part-2.md) · [part 4](../lean-declarations/becoming-periphery-part-4.md)
 
-## Becoming active periphery, part 3 of 6
+## Becoming active periphery, part 3 of 7
 
 <a id="module-fe7e88e44e4d"></a>
 
@@ -3108,21 +3108,6 @@ Definitions and types:
 - `def` [FaultTolerantShallowQuantum.primalPlaqToDual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1124) (L1124)
 - `def` [FaultTolerantShallowQuantum.primalFaultToDual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1129) (L1129)
 - `def` [FaultTolerantShallowQuantum.minWeightDualCircuitDecoder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1201) (L1201)
-
-</details>
-
-<a id="module-df9d4f725566"></a>
-
-<details>
-<summary>FiniteProbKrylov.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean`
-
-Imports: `ProbabilityCore.FiniteProbKrylov`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
 </details>
 

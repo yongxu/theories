@@ -1,6 +1,7 @@
 import StructuralRecurrence.Core
 import StructuralRecurrence.DynamicalVitality
 import StructuralRecurrence.VitalitySpectrum
+import StructuralRecurrence.Witnesses
 import Becoming.DeadlineCore
 import Becoming.DownstreamConcernAndMediatedReturn
 import Becoming.ClosedCapture
@@ -38,6 +39,12 @@ and the `Becoming` core spine:
    `no_complete_internal_readout_of_nontrivial_domain`, `open_unfolding_constructive_witness`) and
    even the full open dynamical nexus (`OpenDynamicalNexus`, backed by `reflectiveSymbiosisSystem.toVitalityProfile`)
    never entails `Orientation.towardLife` (`dynamical_nexus_with_unfolding_not_entails_towardLife`, `独 ⊭`).
+6. **Four Structural Laws of the 4×2 Dynamical Matrix (`NX1`):**
+   Formalizes the bipolar persistence law (`left_pole_only_depletes_or_blinds`,
+   `bipolar_renewal_necessary_not_sufficient`), stratified 4-layer non-entailment & non-totality
+   (`stratified_poset_non_total_and_no_terminal_stage`), cross-diagonal non-exhaustiveness
+   (`cross_diagonal_no_exhaustive_certification_or_readout`), and external orientation asymmetry with
+   causal writeback (`external_orientation_asymmetry_and_writeback_law`).
 
 Not proved and outside this module (Rule 2 limitations): empirical premise recognition on physical,
 biological, or neural substrates; certification of eternal recurrence from finite logs; or
@@ -424,5 +431,86 @@ theorem dynamical_nexus_with_unfolding_not_entails_towardLife :
     (v := Orientation.towardLife) (v₀ := Orientation.againstLife)
     ⟨reflectiveSymbiosisSystem_l4, Becoming.Kernel.Diagonal.unfolding_unfolds⟩
     (fun hEq => Orientation.noConfusion hEq)
+
+/-! ## 6. Four Structural Laws of the 4×2 Dynamical Matrix & External Orientation -/
+
+/-- **Law 1a (Left-Pole Lock or Drain Failure):**
+Closed stagnation without replenishment terminates class recurrence
+(`dissipation_ends_classUnceasing`), while purely internal coarse readout merges distinct world
+states blindly (`l3_lossy_summary_blind`). -/
+theorem left_pole_only_depletes_or_blinds
+    {F C S St Q Act : Type} {W : Becoming.Web F C} {cls : F → S} {s : S}
+    {cs : List C} {T : Nat}
+    (hDepletes : W.Depletes cs fun t => ∃ f, W.Arises t f)
+    (hStill : ∀ t, T ≤ t → W.Still cs t)
+    (q : St → Q) {s₁ s₂ : St} (hMerged : q s₁ = q s₂) :
+    (¬ ClassUnceasing W cls s) ∧
+    (∀ policy : Q → Act, policy (q s₁) = policy (q s₂)) :=
+  ⟨fun hCls => classUnceasing_needs_renewal hDepletes hCls T hStill,
+   fun policy => l3_lossy_summary_blind q policy hMerged⟩
+
+/-- **Law 1b (Bipolar Persistence: Renewal Necessary Under Depletion, Never Sufficient Alone):**
+On any depleting web achieving `DiverseReinstantiation`, conditions cannot stay permanently still,
+while conversely infinite condition rising alone never implies `ClassUnceasing` across arbitrary webs
+(`Becoming.Tide.still`). -/
+theorem bipolar_renewal_necessary_not_sufficient
+    {F C S Ctx : Type} {W : Becoming.Web F C} {cls : F → S} {ctx : Nat → F → Ctx} {s : S}
+    {cs : List C} (hDepletes : W.Depletes cs fun t => ∃ f, W.Arises t f)
+    (hDiv : DiverseReinstantiation W cls ctx s) (T : Nat) :
+    (¬ ∀ t, T ≤ t → W.Still cs t) ∧
+    (¬ ∀ w : Becoming.Web Becoming.Tide.Formation Unit,
+        (∀ N, ∃ t, N ≤ t ∧ w.Rises t ()) → ClassUnceasing w (fun _ => ()) ()) :=
+  ⟨diverseReinstantiation_needs_renewal hDepletes hDiv T,
+   fun hAll =>
+     Witnesses.renewal_without_classUnceasing_witness.2.2
+       (hAll Becoming.Tide.still Witnesses.renewal_without_classUnceasing_witness.2.1)⟩
+
+/-- **Law 2 (Stratified Poset Non-Totality & Absence of Any Terminal Unfolding Stage):**
+`SpectrumLe` is strictly a partial order rather than a linear ladder (`¬ ∀ u v, SpectrumLe u v ∨ SpectrumLe v u`),
+and along any open diagonal unfolding `U` no stage `n` ever dominates all later stages `m`. -/
+theorem stratified_poset_non_total_and_no_terminal_stage
+    {A B : Type} {same : B → B → Prop} {f : B → B} {φ : Nat → A → A → B}
+    (U : Becoming.Kernel.Diagonal.Unfolds same f φ)
+    (moves : Becoming.Kernel.Diagonal.Moves same f) :
+    (¬ ∀ u v : VitalityProfile, SpectrumLe u v ∨ SpectrumLe v u) ∧
+    (¬ ∃ n, ∀ m g, Becoming.Kernel.Diagonal.Says same (φ m) g →
+        Becoming.Kernel.Diagonal.Says same (φ n) g) :=
+  ⟨fun hTotal =>
+     match l2_a2_poset_incomparable with
+     | ⟨u, v, hNotUV, hNotVU⟩ =>
+       match hTotal u v with
+       | Or.inl hUV => hNotUV hUV
+       | Or.inr hVU => hNotVU hVU,
+   fun ⟨n, hDom⟩ =>
+     U.never_returns moves n 0 (hDom (n + 1))⟩
+
+/-- **Law 3 (Cross-Diagonal Non-Exhaustiveness of Finite Logs & Internal Readouts):**
+Neither can any prefix-closed finite monitor certify both soundness and completeness for
+`ClassUnceasing`, nor can any self-indexed readout family exhaust a non-trivial target domain. -/
+theorem cross_diagonal_no_exhaustive_certification_or_readout
+    {A B : Type} [DecidableEq B] (a₀ : A) {b₀ b₁ : B} (hDiff : b₀ ≠ b₁)
+    (T : Nat) (cert : Becoming.Web Witnesses.PairCarrier Unit → Prop)
+    (hClosed : Becoming.Kernel.Modal.Closed (Witnesses.ActiveAgreeUpTo T) cert) :
+    (¬ ((∀ w, ClassUnceasing w (fun _ => ()) () → cert w) ∧
+        (∀ w, cert w → ClassUnceasing w (fun _ => ()) ()))) ∧
+    (¬ ∃ ψ : A → A → B, ∀ g, Becoming.Kernel.Diagonal.Says Eq ψ g) :=
+  ⟨(Witnesses.finite_prefix_cannot_certify_witness T cert hClosed).2,
+   no_complete_internal_readout_of_nontrivial_domain a₀ hDiff⟩
+
+/-- **Law 4 (External Orientation Asymmetry & Landscape Writeback Condition):**
+The full `OpenDynamicalNexus` never entails `Orientation.towardLife` (`独 ⊭`), whereas any goal
+condition ensuring `ClassUnceasing` must be refuted whenever conditions stay exhausted on `W`
+(`conditional_stewardship_bridge`). -/
+theorem external_orientation_asymmetry_and_writeback_law
+    {F C S : Type} {W : Becoming.Web F C} {cls : F → S} {s : S}
+    {cs : List C} {T : Nat}
+    (hDepletes : W.Depletes cs fun t => ∃ f, W.Arises t f)
+    (hStill : ∀ t, T ≤ t → W.Still cs t) :
+    (¬ (∀ (d : OpenDynamicalNexus) (o : Orientation),
+          HoldsOpenDynamicalNexus d → o = Orientation.towardLife)) ∧
+    (∀ Goal : Becoming.Web F C → Prop,
+        (∀ w, Goal w → ClassUnceasing w cls s) → ¬ Goal W) :=
+  ⟨dynamical_nexus_with_unfolding_not_entails_towardLife,
+   fun _ hGoal => conditional_stewardship_bridge (hGoal W) hDepletes hStill⟩
 
 end StructuralRecurrence.FullPictureBridge

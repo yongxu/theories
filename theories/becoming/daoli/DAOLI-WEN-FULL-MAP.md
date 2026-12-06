@@ -87,7 +87,7 @@ $$\mathrm{Coord}(g, s) = \big(\text{Cluster} \in \{\text{化, 形, 关, 合, 界
 
 | Bare Glyph (Reclaimed as Tier B) | `v3.0` Narrow Domain Compound | Reclaimed Tier B Universal Sense (`Init 0-ax`) | Narrow Domain Anchor (Migrated in `v3.0.0`) |
 | :---: | :---: | :--- | :--- |
-| `退` | `退相` | Retreat / step back / exit boundary (dual of `进`) | Quantum dephasing pinch (`LayerJoins/Dephasing.lean`: `pinch`) |
+| `退` | `退相` | Retreat / step back / exit boundary (dual of `进`) | Quantum dephasing pinch (`QuantumOperatorLayer/Dephasing.lean`: `pinch`) |
 | `聚` | `鞅聚` | Converge / aggregate (dual of `散`) | Positive supermartingale posterior concentration (`ratio_supermartingale`) |
 | `破` | `扰破` | Break / breach boundary | Quantum incompatible-measurement disturbance (`incompatible_implies_instrument_disturbs`) |
 | `显` | `共显` | Manifest / become visible (dual of `隐`) | Joint POVM compatible pair (`JointPOVMCompatiblePair`) |

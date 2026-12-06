@@ -38,10 +38,10 @@
 - In the finite quantum model, every pair of effects has a joint table if and only if the index type has at most one element. For a family containing every computational-basis projector, every pair in the family has a joint table if and only if every member is diagonal in that basis. The record pairwise-tables-and-independent-generating-points characterizes when every pair of effects has a joint table on a finite-dimensional real base-norm space with a dual-closed positive cone and bounded states. Its characterization by equivalence to a finite classical model covers only finite dimension.
 - The basis-family criterion concerns a specified family of quantum effects. The whole-space equivalence with a finite classical model assumes finite dimension, a dual-closed cone and bounded states.
 - Classical models whose outcomes are random given the point are outside the statement: the readouts are deterministic and the same in every context.
-- **Counterexample:** Two kernels on two states with one support leave the guard in one step with probability one half and three quarters. (LayerJoins.support_forgets_amounts) [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean)
-- **Counterexample:** The projectors onto the first basis vector and onto the plus vector do not commute (LayerJoins.projZ0_mul_projXPlus_ne), and their effects have no joint table (OperationalSpace.Models.QuantumL3.l3_pauli_not_joint_effect_compatible). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean)
-- **Counterexample:** Two cells sharing no row and no column have no joint table, for either sign of each. (LayerJoins.square_off_line_not_joint) [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean)
-- **Counterexample:** Two unsharp effects on two levels have a joint table while their matrices do not commute. (LayerJoins.unsharp_joint_without_commuting) [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean)
+- **Counterexample:** Two kernels on two states with one support leave the guard in one step with probability one half and three quarters. (LayerJoins.support_forgets_amounts) [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean)
+- **Counterexample:** The projectors onto the first basis vector and onto the plus vector do not commute (LayerJoins.projZ0_mul_projXPlus_ne), and their effects have no joint table (OperationalSpace.Models.QuantumL3.l3_pauli_not_joint_effect_compatible). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean)
+- **Counterexample:** Two cells sharing no row and no column have no joint table, for either sign of each. (LayerJoins.square_off_line_not_joint) [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ContextJoin.lean)
+- **Counterexample:** Two unsharp effects on two levels have a joint table while their matrices do not commute. (LayerJoins.unsharp_joint_without_commuting) [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean)
 
 **Standard boundaries:** No ethical premise is used. The core declarations use no Lean axiom; the periphery declarations cited use only Lean's standard axioms (propext, Quot.sound, Classical.choice), as their receipts report. · A law of the formal model; its correspondence to actual systems is a separate obligation. · Names follow the structural naming criteria and are adopted only where the statement has their exact meaning; readings are interpretations, open to revision.
 
@@ -50,7 +50,7 @@
 
 Each of the five modules has a verification receipt recording its compiled declarations, source hash and axiom dependencies: Lean's three standard axioms, and none for the classical statement at a point. One independent reader, who wrote none of the modules, read every headline statement against the definitions it rests on.
 
-Canonical source: [LayerJoins.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean)
+Canonical source: [QuantumOperatorLayer.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean)
 
 <a id="next--下一步"></a>
 ## Next
@@ -80,22 +80,9 @@ Kochen and Specker (1967) for the theorem; Mermin (1990) and Peres (1990) for th
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [LayerJoins.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean) | — |
-| proof | [SureSafety.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean) | — |
-| proof | [SharpCompatibility.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean) | — |
-| proof | [ContextJoin.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean) | — |
-| proof | [DiagonalImage.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean) | — |
-| proof | [ClassicalFamilies.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean) | — |
-| integration | [check_sure_safety.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sure_safety.py) | — |
-| integration | [check_sharp_compatibility.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sharp_compatibility.py) | — |
-| integration | [check_context_join.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_context_join.py) | — |
-| integration | [check_diagonal_image.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_diagonal_image.py) | — |
-| integration | [check_classical_families.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_classical_families.py) | — |
-| receipt | [sure-safety-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sure-safety-verification.json) | — |
-| receipt | [sharp-compatibility-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json) | — |
-| receipt | [context-join-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/context-join-verification.json) | — |
-| receipt | [diagonal-image-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/diagonal-image-verification.json) | — |
-| receipt | [classical-families-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json) | — |
+| proof | [QuantumOperatorLayer.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean) | — |
+| integration | [check_observational_channels.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/check_observational_channels.py) | — |
+| integration | [check_quantum_operator_layer.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py) | — |
 | receipt | [operational-space-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json) | — |
 | review | [README.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/layer-joins-2026-11-30/README.md) | — |
 | provenance | [2026-11-30-why-are-there-layers.md](../../../../sources/15-codex-theory-conversations/2026-11-30-why-are-there-layers.md) | — |

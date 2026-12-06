@@ -13,6 +13,7 @@
 - **Operational Situational-Awareness Loop (non-architectural):** `见理 → 验实 → 立向 ↔ 构用 → 通公`
 - **10-Second Verbal Summary（口头简述；形式推演与经验检验仍分开核验）:** `图（理·用） · 向〔生〕 · 公`
 - **Decoupled Dependency Tiers (retiring `Periphery`):** **`Zero-Axiom Core`** (`Init 0-ax` / `零公理核`) vs. **`Extended Domains`** (`Mathlib` / `算析拓域`), orthogonal to compositional role.
+- **Three Thematic Continents (Orthogonal to the 2D Epistemic Registers):** *I. Persistence, Dissipation & Scale Recurrence* (`存续与演化底图`) · *II. World ↔ Model: Endogenous Modeling — Representation, Learning, Training & Language* (`世界↔建模：内生建模〔表征·学习·训练·语言〕`, spanning `X → X元` condensation and `元X → 落×贯` symbolic feedback without Cartesian detachment or `独 ⊭` leakage; see [`ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md`](theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md)) · *III. Multi-Agent Coordination & Alignment* (`多主体协同与对齐`).
 
 | Epistemic Register \ Compositional Role | **`Invariant` (`本`)** | **`Projection` (`影`)** | **`Construction` (`构`)** |
 |---|---|---|---|
