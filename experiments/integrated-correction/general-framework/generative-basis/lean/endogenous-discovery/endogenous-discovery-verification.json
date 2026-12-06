@@ -3,7 +3,7 @@
   "target": "EndogenousDiscovery",
   "row": "FPC5",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T073440.775416Z",
+  "utc": "20261206T140132.342101Z",
   "python_optimize": true,
   "scope": "FPC5 Deep-Water 1 + Row CS2 Wave D1-D2 Stage 2 (Endogenous Concept Discovery & Semantic Grounding): L1 0-axiom Init-only MeasurementAndHandoff (history-driven Site/cap acquisition, OpenConcern relabeling trap neutralization, matched handoff + erasure/headroom walls), SemanticGrounding (Paper 15 Wall 1 passive mimicry wall, active counterfactual probing, Firewall 1 delayed-shift non-certification, Firewall 2 ParamIndep), CrossTrackBridges (FPC1/FPC2/FPC4 interfaces), HistorySplitting (oracle-free Myhill-Nerode action-suffix coordinate synthesis + redundant suffix wall), DynamicStageHandoff (coupled z_t=(m_t,x_t) stage dynamics, T-derived handoff record, HistPolicy, EnabledStep + Viability.Kernel + 3-step deadline, plus erasure/silent-flip/headroom walls), and L2 Mathlib Std 3 DistributionalWall (tvDist = 0 vs tvDist = 1 collapse) + DiscoveryPhaseBoundary (QTree headroom blindness, Wald-Chernoff impossibility wall, constructive 1-step separation).",
   "source_paths": {
@@ -22,7 +22,7 @@
     "EndogenousDiscovery.CrossTrackBridges": "027110e11f8f3ed6ce52459b89e4ab32979b4d09a1e015bb5b196e0305a630c5",
     "EndogenousDiscovery.HistorySplitting": "3089e6769ed08e3819cfd200b8caff3003f1316839a30e6ace60b26091b093e5",
     "EndogenousDiscovery.DynamicStageHandoff": "5664112e04afadafe124e81291f3f5d00187128f8c1f543d0138eccafff499f5",
-    "EndogenousDiscovery.DistributionalWall": "7c2edc7c43911b52818ab75ce109ff1707cb14c9f2e24a2cb882e40f69342fa0",
+    "EndogenousDiscovery.DistributionalWall": "b23ede80babbcdd95095f83d272fc051ecd194974cffd7d9fc60ccdecf8736de",
     "EndogenousDiscovery.DiscoveryPhaseBoundary": "2374ad3b1cbc07321d9a10b2d5ba8ff8810da2aa166826d511dad2d39385128a",
     "EndogenousDiscovery": "11a1207384bcd30e9b50747702b47166d758c10608e3546ac2bcb5859bdaf260"
   },

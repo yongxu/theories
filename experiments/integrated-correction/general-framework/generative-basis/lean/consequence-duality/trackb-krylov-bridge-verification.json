@@ -3,13 +3,14 @@
   "source_file": "TrackBKrylovBridge.lean",
   "source_sha256": "7ac29b75150a147660541a81eb3b4a19a219462ebcb0a4f6c70257ca546d435a",
   "imported_unmodified_sha256": {
-    "FiniteProbKrylov": "b0052f7194c1a2699ca69189eb171bd80855e558ce6ab581fc4f8f1fd427a64f",
-    "ConsequenceDuality": "dad6f4d1c81ccc740265f43f0432e48aad88e63c50d9a1219bfedec5f36c5e0d",
-    "DualityBridges": "d80978edfbac42510a3ca29a4aee6ba8c1d4691211198419aa36eca8d9dc324f",
-    "SurvivalDistinguishability": "64e4d9757051c817012cac345e0541ae3e76e228527b22fb7de036326dff2929"
+    "ProbabilityCore.FiniteProbKrylov": "819dbe7e3924cfa497d5ad81952d63d6b7117cad6ec9f11ebcac85bfd52467a6",
+    "ObservationalChannels.ObservationalFidelity": "448715ef255d250597d6438e0dcaccaec44bd831e1d84e20a8cfda37596d83bc",
+    "ConsequenceDuality": "01806c7ad0821d0afd71e6dfb709b836516cfd2a3404f16e9f531c31afb06418",
+    "DualityBridges": "6bc9ef02bbc75412ce388f8c3635b1d8367ee9f4e0b82aaf0cbe98129c024ca7",
+    "SurvivalDistinguishability": "520ec70197306a22ae42fc7ffe822e17b4521fcad4d56082765db0cfbf984d11"
   },
   "track_b_inherited_modules": 127,
-  "verified_at_utc": "2026-11-24T17:32:48.127255+00:00",
+  "verified_at_utc": "2026-12-06T14:12:35.838326+00:00",
   "ai_written": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
@@ -47,16 +48,7 @@
   "declarations": [
     {
       "kind": "theorem",
-      "name": "TrackBKrylovBridge.stepOp_eq",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "theorem",
-      "name": "TrackBKrylovBridge.survVec_eq",
+      "name": "TrackBKrylovBridge.short_word_agreement_lifts",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -74,7 +66,16 @@
     },
     {
       "kind": "theorem",
-      "name": "TrackBKrylovBridge.short_word_agreement_lifts",
+      "name": "TrackBKrylovBridge.survVec_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "TrackBKrylovBridge.stepOp_eq",
       "axioms": [
         "propext",
         "Classical.choice",

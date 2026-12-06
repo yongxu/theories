@@ -1,7 +1,8 @@
 //! `daoli-cgg`: Unified Cognitive-Generative Grammar (`CGG v3.1`) compiler +
 //! Live Context Revision (`Op 6`) + Pragmatics Engine (`Op 7`) +
 //! Compiler Bridge (`Op 8`) + `daoli-smt` `field_wother` Bridge (`Op 9`) +
-//! `cgg-wall3-v1` `SemExpr` wire verifier (`Op 12`) + `VerbSchema` spec verifier (`Op 13`).
+//! `cgg-wall3-v1` `SemExpr` wire verifier (`Op 12`) + `VerbSchema` spec verifier (`Op 13`) +
+//! `Op 14` Unfolding Cert + `#![no_std]` SPPF Fiber-Chart 4-Fate Engine (`Op 15`).
 //!
 //! `#![no_std]`, `#![forbid(unsafe_code)]`, zero floats, wired directly to `daoli-kernel` & `daoli-smt`.
 
@@ -11,9 +12,261 @@
 extern crate alloc;
 
 pub mod checker;
+pub mod fiber_chart;
 pub mod field_smt;
 pub mod ir;
-pub mod json;
+pub mod json {
+    //! Adapter over `daoli_core::json` (`#![no_std]`, zero floats, iterative parse/stringify).
+
+    use alloc::collections::BTreeMap;
+    use alloc::string::{String, ToString};
+    use alloc::vec;
+    use alloc::vec::Vec;
+    use daoli_core::json::{parse as core_parse, stringify as core_stringify, Value as CoreValue};
+
+    #[derive(Clone, Debug, Eq, PartialEq)]
+    pub enum Value {
+        Null,
+        Bool(bool),
+        Int(i64),
+        String(String),
+        Array(Vec<Value>),
+        Object(BTreeMap<String, Value>),
+    }
+
+    impl From<&str> for Value {
+        fn from(s: &str) -> Self {
+            Self::String(String::from(s))
+        }
+    }
+
+    impl From<String> for Value {
+        fn from(s: String) -> Self {
+            Self::String(s)
+        }
+    }
+
+    impl From<bool> for Value {
+        fn from(b: bool) -> Self {
+            Self::Bool(b)
+        }
+    }
+
+    impl Value {
+        pub fn object(items: &[(&str, Value)]) -> Self {
+            let mut map = BTreeMap::new();
+            for (k, v) in items {
+                map.insert(String::from(*k), v.clone());
+            }
+            Self::Object(map)
+        }
+
+        pub fn number(n: usize) -> Self {
+            Self::Int(n as i64)
+        }
+
+        pub fn u64_num(n: u64) -> Self {
+            Self::Int(n as i64)
+        }
+
+        pub fn i64_num(n: i64) -> Self {
+            Self::Int(n)
+        }
+
+        pub fn get(&self, k: &str) -> Option<&Value> {
+            match self {
+                Self::Object(m) => m.get(k),
+                _ => None,
+            }
+        }
+
+        pub fn str(&self, k: &str) -> Option<&str> {
+            self.get(k).and_then(|v| match v {
+                Self::String(s) => Some(s.as_str()),
+                _ => None,
+            })
+        }
+
+        pub fn as_str(&self) -> Option<&str> {
+            match self {
+                Self::String(s) => Some(s.as_str()),
+                _ => None,
+            }
+        }
+
+        pub fn as_bool(&self) -> Option<bool> {
+            match self {
+                Self::Bool(b) => Some(*b),
+                _ => None,
+            }
+        }
+
+        pub fn as_u64(&self) -> Option<u64> {
+            match self {
+                Self::Int(n) if *n >= 0 => Some(*n as u64),
+                _ => None,
+            }
+        }
+
+        pub fn as_i64(&self) -> Option<i64> {
+            match self {
+                Self::Int(n) => Some(*n),
+                _ => None,
+            }
+        }
+
+        pub fn as_array(&self) -> Option<&[Value]> {
+            match self {
+                Self::Array(a) => Some(a.as_slice()),
+                _ => None,
+            }
+        }
+
+        pub fn as_object(&self) -> Option<&BTreeMap<String, Value>> {
+            match self {
+                Self::Object(m) => Some(m),
+                _ => None,
+            }
+        }
+
+        pub fn insert(&mut self, k: &str, v: Value) {
+            if let Self::Object(m) = self {
+                m.insert(String::from(k), v);
+            }
+        }
+    }
+
+    fn from_core(root: CoreValue) -> Result<Value, &'static str> {
+        enum Frame {
+            Array {
+                len: usize,
+            },
+            Object {
+                keys: Vec<String>,
+            },
+        }
+        enum Task {
+            Convert(CoreValue),
+            Finish(Frame),
+        }
+        let mut tasks = vec![Task::Convert(root)];
+        let mut results: Vec<Value> = Vec::new();
+        while let Some(task) = tasks.pop() {
+            match task {
+                Task::Convert(cv) => match cv {
+                    CoreValue::Null => results.push(Value::Null),
+                    CoreValue::Bool(b) => results.push(Value::Bool(b)),
+                    CoreValue::Number(s) => {
+                        let n = s.parse::<i64>().map_err(|_| "E-CGG-LIMIT")?;
+                        results.push(Value::Int(n));
+                    }
+                    CoreValue::String(s) => results.push(Value::String(s)),
+                    CoreValue::Array(arr) => {
+                        let len = arr.len();
+                        tasks.push(Task::Finish(Frame::Array { len }));
+                        for item in arr.into_iter().rev() {
+                            tasks.push(Task::Convert(item));
+                        }
+                    }
+                    CoreValue::Object(map) => {
+                        let mut keys = Vec::with_capacity(map.len());
+                        let mut vals = Vec::with_capacity(map.len());
+                        for (k, v) in map {
+                            keys.push(k);
+                            vals.push(v);
+                        }
+                        tasks.push(Task::Finish(Frame::Object { keys }));
+                        for v in vals.into_iter().rev() {
+                            tasks.push(Task::Convert(v));
+                        }
+                    }
+                },
+                Task::Finish(Frame::Array { len }) => {
+                    let start = results.len() - len;
+                    let items: Vec<Value> = results.drain(start..).collect();
+                    results.push(Value::Array(items));
+                }
+                Task::Finish(Frame::Object { keys }) => {
+                    let start = results.len() - keys.len();
+                    let vals: Vec<Value> = results.drain(start..).collect();
+                    let mut map = BTreeMap::new();
+                    for (k, v) in keys.into_iter().zip(vals.into_iter()) {
+                        map.insert(k, v);
+                    }
+                    results.push(Value::Object(map));
+                }
+            }
+        }
+        Ok(results.pop().unwrap_or(Value::Null))
+    }
+
+    fn to_core(root: &Value) -> CoreValue {
+        enum Frame<'a> {
+            Array(usize),
+            Object(Vec<&'a str>),
+        }
+        enum Task<'a> {
+            Convert(&'a Value),
+            Finish(Frame<'a>),
+        }
+        let mut tasks = vec![Task::Convert(root)];
+        let mut results: Vec<CoreValue> = Vec::new();
+        while let Some(task) = tasks.pop() {
+            match task {
+                Task::Convert(v) => match v {
+                    Value::Null => results.push(CoreValue::Null),
+                    Value::Bool(b) => results.push(CoreValue::Bool(*b)),
+                    Value::Int(n) => results.push(CoreValue::Number(n.to_string())),
+                    Value::String(s) => results.push(CoreValue::String(s.clone())),
+                    Value::Array(arr) => {
+                        tasks.push(Task::Finish(Frame::Array(arr.len())));
+                        for item in arr.iter().rev() {
+                            tasks.push(Task::Convert(item));
+                        }
+                    }
+                    Value::Object(map) => {
+                        let keys: Vec<&str> = map.keys().map(|k| k.as_str()).collect();
+                        let vals: Vec<&Value> = map.values().collect();
+                        tasks.push(Task::Finish(Frame::Object(keys)));
+                        for val in vals.into_iter().rev() {
+                            tasks.push(Task::Convert(val));
+                        }
+                    }
+                },
+                Task::Finish(Frame::Array(len)) => {
+                    let start = results.len() - len;
+                    let items: Vec<CoreValue> = results.drain(start..).collect();
+                    results.push(CoreValue::Array(items));
+                }
+                Task::Finish(Frame::Object(keys)) => {
+                    let start = results.len() - keys.len();
+                    let vals: Vec<CoreValue> = results.drain(start..).collect();
+                    let mut map = BTreeMap::new();
+                    for (k, val) in keys.into_iter().zip(vals.into_iter()) {
+                        map.insert(String::from(k), val);
+                    }
+                    results.push(CoreValue::Object(map));
+                }
+            }
+        }
+        results.pop().unwrap_or(CoreValue::Null)
+    }
+
+    pub fn parse(input: &str) -> Result<Value, &'static str> {
+        let core = core_parse(input).map_err(|code| {
+            if code.starts_with("E-LIMIT:") {
+                "E-CGG-LIMIT"
+            } else {
+                "E-CGG-SYNTAX"
+            }
+        })?;
+        from_core(core)
+    }
+
+    pub fn stringify(v: &Value) -> String {
+        core_stringify(&to_core(v))
+    }
+}
 pub mod live_ctx;
 pub mod lower_ucic;
 pub mod pragmatics;
@@ -355,6 +608,8 @@ pub fn execute_json_op(op: u32, input: &[u8]) -> Vec<u8> {
             // Op 14: `cgg-wall3-v1` immanent unfolding & transition certification (`thm_unfolding_step`,
             // `thm_uncoupled_invariance`, `thm_conditional_non_disturbance`, `thm_open_future_or_capture`)
             14 => Ok(unfolding_cert::execute_verb_transition_cert_op(&v)),
+            // Op 15: `#![no_std]` SPPF Fiber-Chart 4-Fate Algebraic Compiler Engine
+            15 => fiber_chart::execute_fiber_chart_op(&v),
             _ => Err(Diagnostic::err("E-CGG-SYNTAX", String::from("Unknown op"))),
         }
     })();

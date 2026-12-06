@@ -1,4 +1,7 @@
 # 前提与反驳编译器 × 最高信息密度「文」语言：收敛施工总纲（v2.1）
+
+> **历史阶段计划/快照（非现行指令，2026-12-06 标注）：** 本文件保留作过程溯源与历史链接锚点，不代表当前方向或活跃约束。现行原则、方向与实时任务请看 [`AGENTS.md`](../AGENTS.md)、[`DIRECTION.md`](DIRECTION.md) 与 [协同看板](BECOMING-WORKBOARD.md)。
+
 # Premise & Refutation Compiler & Highest-Information-Density Formal Language — Converged Specification (v2.1)
 
 > **状态**：Phase 0 收敛冻结版 `v2.1`（2026-12-03，`Primer v1` 与 `20+5+5` 黄金/盲测基准已根据实证挑战修补并冻结；严格遵守 Rule 7 纯本地运行）  

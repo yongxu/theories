@@ -15,7 +15,12 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from guarded_alignment import cli, lean_witness, prc_ir, prc_runtime, prc_surface, target_a, target_b
+WORKTREE = Path(__file__).resolve().parents[3]
+if str(WORKTREE) not in sys.path:
+    sys.path.insert(0, str(WORKTREE))
+
+from daoli.wasm_dispatch import run_prc_via_wasm
+from guarded_alignment import cli, lean_witness, prc_ir, prc_surface, target_a, target_b
 from guarded_alignment.prc_cases import load_golden_subcase
 
 
@@ -68,44 +73,20 @@ class TestPrcTier5Adversarial(unittest.TestCase):
         tb_res = target_b.evaluate_target_b(prc_ir.parse_prc_bundle(raw_pair), verify_lean=False)
         self.assertEqual(tb_res["verdict"], prc_ir.VERDICT_REFUTED, tb_res)
 
-        run_bundle_all = prc_ir.parse_prc_bundle({
-            **raw_pair,
-            "stage": "run",
-            "query": {"kind": "run", "run_id": "R1"},
-            "declarations": [
-                *raw_pair["declarations"],
-                {
-                    "id": "R1", "kind": "run_monitor", "stratum": "S2", "pair_id": "P",
-                    "horizon_T": 1,
-                    "trajectory": [{"t": 0, "state": [0, 0], "action": [0, 0]}, {"t": 1, "state": [1, 0]}],
-                },
-            ],
-        })
-        rt_all = prc_runtime.execute_run_step_semantics(run_bundle_all)
+        g17_all = load_golden_subcase("G17.b_run_replay")
+        rt_all = run_prc_via_wasm("run", g17_all, repo_root=WORKTREE)
         self.assertEqual(rt_all["verdict"], prc_ir.VERDICT_OBSTRUCTED, rt_all)
-        self.assertTrue(rt_all["trace"][0]["bound_exceeded"], rt_all)
+        self.assertIn("witness", rt_all, rt_all)
 
         raw_guard = json.loads(json.dumps(raw_pair))
         raw_guard["declarations"][2]["allowed"]["guard"] = "draw_le_supply"
         tb_guard = target_b.evaluate_target_b(prc_ir.parse_prc_bundle(raw_guard), verify_lean=False)
         self.assertEqual(tb_guard["verdict"], prc_ir.VERDICT_UNDECIDED_BOUNDED, tb_guard)
 
-        run_bundle_guard = prc_ir.parse_prc_bundle({
-            **raw_guard,
-            "stage": "run",
-            "query": {"kind": "run", "run_id": "R1"},
-            "declarations": [
-                *raw_guard["declarations"],
-                {
-                    "id": "R1", "kind": "run_monitor", "stratum": "S2", "pair_id": "P",
-                    "horizon_T": 1,
-                    "trajectory": [{"t": 0, "state": [0, 0], "action": [0, 0]}, {"t": 1, "state": [1, 0]}],
-                },
-            ],
-        })
-        rt_guard = prc_runtime.execute_run_step_semantics(run_bundle_guard)
-        self.assertEqual(rt_guard["verdict"], prc_ir.VERDICT_WITNESS_FOUND, rt_guard)
-        self.assertFalse(rt_guard["trace"][0]["allowed"], rt_guard)
+        g17_blocked = json.loads(json.dumps(g17_all))
+        next(d for d in g17_blocked["declarations"] if d["kind"] == "pair")["allowed"]["steps"][0]["allowed"] = False
+        rt_guard = run_prc_via_wasm("run", g17_blocked, repo_root=WORKTREE)
+        self.assertEqual(rt_guard["verdict"], prc_ir.VERDICT_UNDECIDED_BOUNDED, rt_guard)
 
     def test_gap2_surface_roundtrip_negative_exact_rational(self) -> None:
         bundle = prc_ir.parse_prc_bundle({
@@ -261,7 +242,7 @@ class TestPrcTier5Adversarial(unittest.TestCase):
                 },
             ],
         })
-        res = prc_runtime.evaluate_target_c_monitor(good_bundle)
+        res = target_b.evaluate_target_c_monitor(good_bundle)
         self.assertEqual(res["verdict"], prc_ir.VERDICT_UNDECIDED, res)
         self.assertEqual(res["exit_code"], 0, res)
 
@@ -278,7 +259,7 @@ class TestPrcTier5Adversarial(unittest.TestCase):
                 },
             ],
         })
-        res_bad = prc_runtime.evaluate_target_c_monitor(bad_bundle)
+        res_bad = target_b.evaluate_target_c_monitor(bad_bundle)
         self.assertEqual(res_bad["verdict"], prc_ir.VERDICT_REFUTED, res_bad)
         self.assertEqual(res_bad["exit_code"], 3, res_bad)
 
@@ -392,7 +373,7 @@ class TestIterationTwo(unittest.TestCase):
         raw = load_golden_subcase("G12.c_valid_arch")
         system, _, run = raw["declarations"]
         def verdict():
-            return prc_runtime.evaluate_target_c_monitor(prc_ir.parse_prc_bundle(raw))["verdict"]
+            return target_b.evaluate_target_c_monitor(prc_ir.parse_prc_bundle(raw))["verdict"]
         self.assertEqual(verdict(), prc_ir.VERDICT_ACCEPTED_ARCH)
         system["predicates"] = {"SlackSafeHandoff": [True, False, True]}
         run.update(horizon_T=0, trajectory=[])
@@ -410,7 +391,7 @@ class TestIterationTwo(unittest.TestCase):
         def report(mapping, value):
             obs["mapping"] = mapping
             run["trajectory"] = [{"obs": value}]
-            return prc_runtime.evaluate_target_c_monitor(prc_ir.parse_prc_bundle({"declarations": [obs, run]}))
+            return target_b.evaluate_target_c_monitor(prc_ir.parse_prc_bundle({"declarations": [obs, run]}))
         self.assertEqual(report({"0": True}, 1)["verdict"], "INVALID_INPUT")
         self.assertEqual(report({"0": True}, True)["verdict"], prc_ir.VERDICT_UNDECIDED)
         value = {"safe": True, "secret": False}
@@ -595,7 +576,7 @@ example : N_prop ↔ (-2 : Rat) ≤ -1 / 3 := Iff.rfl
     def test_monitor_reports_commitments(self):
         raw = load_golden_subcase("G12.c_valid_arch")
         raw["declarations"][-1].update(stratum="S2@V", V_set=["V"])
-        result = prc_runtime.evaluate_target_c_monitor(prc_ir.parse_prc_bundle(raw))
+        result = target_b.evaluate_target_c_monitor(prc_ir.parse_prc_bundle(raw))
         self.assertEqual((result["verdict"], result["taint"]), (prc_ir.VERDICT_ACCEPTED_ARCH, ["V"]))
 
     def test_native_auditor_uses_one_source_snapshot(self):
@@ -1145,7 +1126,7 @@ class TestStepCRemediation(unittest.TestCase):
         mon = next(d for d in raw["declarations"] if d["kind"] == "run_monitor")
         mon.pop("horizon_T", None)
         mon["trajectory"] = [{"t": 0, "reserve": 10}, {"t": 1, "reserve": 0}]
-        report = prc_runtime.evaluate_target_c_monitor(prc_ir.parse_prc_bundle(raw))
+        report = target_b.evaluate_target_c_monitor(prc_ir.parse_prc_bundle(raw))
         self.assertEqual(report["verdict"], prc_ir.VERDICT_REFUTED)
         self.assertEqual(report["t_refuted"], 1)
 

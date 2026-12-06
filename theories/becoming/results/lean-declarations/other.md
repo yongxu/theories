@@ -160,323 +160,323 @@ Imports: `Init`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [KernelSoundness.mem_append_split](../../../../daoli-wasm/proofs/KernelSoundness.lean#L55) | 55 |
-| [KernelSoundness.leTaint_refl](../../../../daoli-wasm/proofs/KernelSoundness.lean#L82) | 82 |
-| [KernelSoundness.leTaint_trans](../../../../daoli-wasm/proofs/KernelSoundness.lean#L89) | 89 |
-| [KernelSoundness.leTaint_u_iff](../../../../daoli-wasm/proofs/KernelSoundness.lean#L106) | 106 |
-| [KernelSoundness.leTaint_nonU_right](../../../../daoli-wasm/proofs/KernelSoundness.lean#L118) | 118 |
-| [KernelSoundness.leTaint_cleanS1](../../../../daoli-wasm/proofs/KernelSoundness.lean#L121) | 121 |
-| [KernelSoundness.leTaint_below_cleanS1](../../../../daoli-wasm/proofs/KernelSoundness.lean#L130) | 130 |
-| [KernelSoundness.s1_le_s2_le_s3](../../../../daoli-wasm/proofs/KernelSoundness.lean#L151) | 151 |
-| [KernelSoundness.s3_not_le_s1](../../../../daoli-wasm/proofs/KernelSoundness.lean#L155) | 155 |
-| [KernelSoundness.u_not_le_s1](../../../../daoli-wasm/proofs/KernelSoundness.lean#L161) | 161 |
-| [KernelSoundness.promoteS1_S2](../../../../daoli-wasm/proofs/KernelSoundness.lean#L173) | 173 |
-| [KernelSoundness.promoteS1_S3](../../../../daoli-wasm/proofs/KernelSoundness.lean#L175) | 175 |
-| [KernelSoundness.promoteS1_S1_nonU](../../../../daoli-wasm/proofs/KernelSoundness.lean#L177) | 177 |
-| [KernelSoundness.promoteS1_S1_ge_s1](../../../../daoli-wasm/proofs/KernelSoundness.lean#L180) | 180 |
-| [KernelSoundness.promoteS1_S1_le_s2](../../../../daoli-wasm/proofs/KernelSoundness.lean#L184) | 184 |
-| [KernelSoundness.promoteS1_S1_le_s3](../../../../daoli-wasm/proofs/KernelSoundness.lean#L188) | 188 |
-| [KernelSoundness.join_nonU](../../../../daoli-wasm/proofs/KernelSoundness.lean#L214) | 214 |
-| [KernelSoundness.join_nonU_exists](../../../../daoli-wasm/proofs/KernelSoundness.lean#L228) | 228 |
-| [KernelSoundness.leTaint_nonU](../../../../daoli-wasm/proofs/KernelSoundness.lean#L241) | 241 |
-| [KernelSoundness.join_le_left](../../../../daoli-wasm/proofs/KernelSoundness.lean#L253) | 253 |
-| [KernelSoundness.join_le_right](../../../../daoli-wasm/proofs/KernelSoundness.lean#L278) | 278 |
-| [KernelSoundness.promoteS1_S1_mono](../../../../daoli-wasm/proofs/KernelSoundness.lean#L303) | 303 |
-| [KernelSoundness.join_mono](../../../../daoli-wasm/proofs/KernelSoundness.lean#L318) | 318 |
-| [KernelSoundness.joinAll_nonU_exists](../../../../daoli-wasm/proofs/KernelSoundness.lean#L368) | 368 |
-| [KernelSoundness.joinAll_mem_le](../../../../daoli-wasm/proofs/KernelSoundness.lean#L383) | 383 |
-| [KernelSoundness.joinAll_nonU](../../../../daoli-wasm/proofs/KernelSoundness.lean#L400) | 400 |
-| [KernelSoundness.joinAll_head_nonU](../../../../daoli-wasm/proofs/KernelSoundness.lean#L405) | 405 |
-| [KernelSoundness.joinAll_mono](../../../../daoli-wasm/proofs/KernelSoundness.lean#L421) | 421 |
-| [KernelSoundness.liftRen_ext](../../../../daoli-wasm/proofs/KernelSoundness.lean#L541) | 541 |
-| [KernelSoundness.rename_ext](../../../../daoli-wasm/proofs/KernelSoundness.lean#L546) | 546 |
-| [KernelSoundness.rename_id](../../../../daoli-wasm/proofs/KernelSoundness.lean#L560) | 560 |
-| [KernelSoundness.rename_comp](../../../../daoli-wasm/proofs/KernelSoundness.lean#L577) | 577 |
-| [KernelSoundness.liftSubst_ext](../../../../daoli-wasm/proofs/KernelSoundness.lean#L599) | 599 |
-| [KernelSoundness.subst_ext](../../../../daoli-wasm/proofs/KernelSoundness.lean#L604) | 604 |
-| [KernelSoundness.subst_var_ren](../../../../daoli-wasm/proofs/KernelSoundness.lean#L618) | 618 |
-| [KernelSoundness.subst_var](../../../../daoli-wasm/proofs/KernelSoundness.lean#L640) | 640 |
-| [KernelSoundness.rename_subst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L643) | 643 |
-| [KernelSoundness.subst_rename](../../../../daoli-wasm/proofs/KernelSoundness.lean#L665) | 665 |
-| [KernelSoundness.subst_comp](../../../../daoli-wasm/proofs/KernelSoundness.lean#L693) | 693 |
-| [KernelSoundness.subst_beta_comm](../../../../daoli-wasm/proofs/KernelSoundness.lean#L721) | 721 |
-| [KernelSoundness.rename_beta_comm](../../../../daoli-wasm/proofs/KernelSoundness.lean#L734) | 734 |
-| [KernelSoundness.isClosed_instTerm](../../../../daoli-wasm/proofs/KernelSoundness.lean#L750) | 750 |
-| [KernelSoundness.bool_and_split](../../../../daoli-wasm/proofs/KernelSoundness.lean#L763) | 763 |
-| [KernelSoundness.rename_closed_above](../../../../daoli-wasm/proofs/KernelSoundness.lean#L766) | 766 |
-| [KernelSoundness.subst_closed_above](../../../../daoli-wasm/proofs/KernelSoundness.lean#L808) | 808 |
-| [KernelSoundness.rename_closed](../../../../daoli-wasm/proofs/KernelSoundness.lean#L859) | 859 |
-| [KernelSoundness.subst_closed](../../../../daoli-wasm/proofs/KernelSoundness.lean#L863) | 863 |
-| [KernelSoundness.par_refl](../../../../daoli-wasm/proofs/KernelSoundness.lean#L959) | 959 |
-| [KernelSoundness.step_to_par](../../../../daoli-wasm/proofs/KernelSoundness.lean#L969) | 969 |
-| [KernelSoundness.par_rename](../../../../daoli-wasm/proofs/KernelSoundness.lean#L988) | 988 |
-| [KernelSoundness.par_liftSubst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1015) | 1015 |
-| [KernelSoundness.par_subst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1020) | 1020 |
-| [KernelSoundness.par_betaSubst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1048) | 1048 |
-| [KernelSoundness.par_const_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1053) | 1053 |
-| [KernelSoundness.par_sort_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1057) | 1057 |
-| [KernelSoundness.par_pi_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1060) | 1060 |
-| [KernelSoundness.par_lam_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1066) | 1066 |
-| [KernelSoundness.par_app_const_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1072) | 1072 |
-| [KernelSoundness.par_app2_const_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1080) | 1080 |
-| [KernelSoundness.par_app3_const_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1088) | 1088 |
-| [KernelSoundness.par_diamond](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1097) | 1097 |
-| [KernelSoundness.multipar_trans](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1261) | 1261 |
-| [KernelSoundness.par_strip](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1267) | 1267 |
-| [KernelSoundness.multipar_confluence](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1276) | 1276 |
-| [KernelSoundness.defEq_church_rosser](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1291) | 1291 |
-| [KernelSoundness.defEq_congr1](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1305) | 1305 |
-| [KernelSoundness.defEq_pi_congr](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1314) | 1314 |
-| [KernelSoundness.defEq_lam_congr](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1321) | 1321 |
-| [KernelSoundness.defEq_app_congr](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1328) | 1328 |
-| [KernelSoundness.defEq_let_congr](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1334) | 1334 |
-| [KernelSoundness.par_to_defEq](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1343) | 1343 |
-| [KernelSoundness.multipar_to_defEq](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1386) | 1386 |
-| [KernelSoundness.step_rename](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1391) | 1391 |
-| [KernelSoundness.defEq_rename](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1412) | 1412 |
-| [KernelSoundness.multipar_subst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1420) | 1420 |
-| [KernelSoundness.multipar_betaSubst_left](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1426) | 1426 |
-| [KernelSoundness.multipar_betaSubst_right](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1432) | 1432 |
-| [KernelSoundness.defEq_subst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1438) | 1438 |
-| [KernelSoundness.defEq_betaSubst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1444) | 1444 |
-| [KernelSoundness.multipar_pi_inv_aux](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1453) | 1453 |
-| [KernelSoundness.defEq_pi_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1469) | 1469 |
-| [KernelSoundness.multipar_sort_inv_aux](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1480) | 1480 |
-| [KernelSoundness.defEq_sort_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1489) | 1489 |
-| [KernelSoundness.hasType_nonU](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1637) | 1637 |
-| [KernelSoundness.ctxRen_lift](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1659) | 1659 |
-| [KernelSoundness.ctxRen_shift](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1684) | 1684 |
-| [KernelSoundness.ctxRen_empty](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1690) | 1690 |
-| [KernelSoundness.hasType_rename](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1694) | 1694 |
-| [KernelSoundness.wfCtx_cons](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1727) | 1727 |
-| [KernelSoundness.ctxMorph_lift](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1754) | 1754 |
-| [KernelSoundness.ctxMorph_head](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1775) | 1775 |
-| [KernelSoundness.hasType_ctx_morph](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1799) | 1799 |
-| [KernelSoundness.ctxSubst_lift_le](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1897) | 1897 |
-| [KernelSoundness.ctxSubst_lift](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1923) | 1923 |
-| [KernelSoundness.ctxSubst_beta](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1928) | 1928 |
-| [KernelSoundness.hasType_subst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1952) | 1952 |
-| [KernelSoundness.hasType_pi_inv_aux](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2036) | 2036 |
-| [KernelSoundness.hasType_pi_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2056) | 2056 |
-| [KernelSoundness.hasType_lam_inv_aux](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2066) | 2066 |
-| [KernelSoundness.hasType_lam_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2088) | 2088 |
-| [KernelSoundness.hasType_app_inv_aux](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2100) | 2100 |
-| [KernelSoundness.hasType_app_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2120) | 2120 |
-| [KernelSoundness.hasType_const_inv_aux](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2130) | 2130 |
-| [KernelSoundness.hasType_const_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2153) | 2153 |
-| [KernelSoundness.type_validity](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2166) | 2166 |
-| [KernelSoundness.shift_down_beta](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2219) | 2219 |
-| [KernelSoundness.betaSubst_shift2](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2225) | 2225 |
-| [KernelSoundness.betaSubst_shift3](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2230) | 2230 |
-| [KernelSoundness.boolRecCod2_beta](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2256) | 2256 |
-| [KernelSoundness.boolRecCod3_beta](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2265) | 2265 |
-| [KernelSoundness.boolRecCod4_beta](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2272) | 2272 |
-| [KernelSoundness.natRecCod2_beta](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2314) | 2314 |
-| [KernelSoundness.natRecCod3_beta](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2322) | 2322 |
-| [KernelSoundness.natRecCod4_beta](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2329) | 2329 |
-| [KernelSoundness.natRec_s_n_ty](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2337) | 2337 |
-| [KernelSoundness.natRec_s_n_ih_ty](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2350) | 2350 |
-| [KernelSoundness.list_len_one](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2360) | 2360 |
-| [KernelSoundness.list_len_zero](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2369) | 2369 |
-| [KernelSoundness.cleanS1_ne_U](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2375) | 2375 |
-| [KernelSoundness.joinAll_cleanS1_3](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2377) | 2377 |
-| [KernelSoundness.joinAll_cleanS1_4](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2380) | 2380 |
-| [KernelSoundness.boolRec_step_true](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2383) | 2383 |
-| [KernelSoundness.boolRec_step_false](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2425) | 2425 |
-| [KernelSoundness.natRec_step_zero](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2467) | 2467 |
-| [KernelSoundness.natRec_step_succ](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2509) | 2509 |
-| [KernelSoundness.subject_reduction](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2662) | 2662 |
-| [KernelSoundness.hasType_s1_bounded](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2869) | 2869 |
-| [KernelSoundness.fw2_taint_noninterference](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2961) | 2961 |
-| [KernelSoundness.nat_add_left_cancel](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2994) | 2994 |
-| [KernelSoundness.nat_sub_add_cancel](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3001) | 3001 |
-| [KernelSoundness.nat_mul_assoc](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3012) | 3012 |
-| [KernelSoundness.nat_add_sub_cancel](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3019) | 3019 |
-| [KernelSoundness.list_length_append](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3026) | 3026 |
-| [KernelSoundness.fin_ext](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3035) | 3035 |
-| [KernelSoundness.bv_ext](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3038) | 3038 |
-| [KernelSoundness.u32_ext](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3041) | 3041 |
-| [KernelSoundness.nat_mod_eq_of_lt](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3044) | 3044 |
-| [KernelSoundness.u32_ofNat_toNat](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3052) | 3052 |
-| [KernelSoundness.nat_div_go_add_mod_go](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3057) | 3057 |
-| [KernelSoundness.nat_mod_add_div](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3072) | 3072 |
-| [KernelSoundness.nat_div_lt_of_lt_mul](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3090) | 3090 |
-| [KernelSoundness.nat_euclid_unique](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3099) | 3099 |
-| [KernelSoundness.nat_div_div](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3139) | 3139 |
-| [KernelSoundness.u8_mod_256](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3174) | 3174 |
-| [KernelSoundness.decodeU32_encodeU32](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3178) | 3178 |
-| [KernelSoundness.decodeBool_encodeBool](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3210) | 3210 |
-| [KernelSoundness.append_assoc](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3223) | 3223 |
-| [KernelSoundness.decodeBytes_encodeBytes](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3229) | 3229 |
-| [KernelSoundness.decodeListN_concatMap](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3263) | 3263 |
-| [KernelSoundness.decodeList_encodeList](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3276) | 3276 |
-| [KernelSoundness.byteToRole_roleToByte](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3299) | 3299 |
-| [KernelSoundness.byteToStratum_stratumToByte](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3309) | 3309 |
-| [KernelSoundness.decodeTaintSetAux_encode](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3351) | 3351 |
-| [KernelSoundness.decodeTaintSet_encode](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3372) | 3372 |
-| [KernelSoundness.decodeWireTaint_encode](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3392) | 3392 |
-| [KernelSoundness.levelNodes_le_len](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3453) | 3453 |
-| [KernelSoundness.decodeLevelFuel_encode](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3469) | 3469 |
-| [KernelSoundness.decodeLevel_encodeLevel](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3520) | 3520 |
-| [KernelSoundness.termNodes_le_len](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3621) | 3621 |
-| [KernelSoundness.decodeTermFuel_encode](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3657) | 3657 |
-| [KernelSoundness.decodeTerm_encodeTerm](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3771) | 3771 |
-| [KernelSoundness.decodeCtor_encodeCtor](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3795) | 3795 |
-| [KernelSoundness.decodeConstraint_encode](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3814) | 3814 |
-| [KernelSoundness.decodeDecl_tag1](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3926) | 3926 |
-| [KernelSoundness.decodeDecl_tag2](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3940) | 3940 |
-| [KernelSoundness.decodeDecl_tag3](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3953) | 3953 |
-| [KernelSoundness.decodeDecl_tag4](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3969) | 3969 |
-| [KernelSoundness.decodeDecl_tag5](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3977) | 3977 |
-| [KernelSoundness.decodeDecl_encodeDecl](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3984) | 3984 |
-| [KernelSoundness.consumePrefix_append](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4104) | 4104 |
-| [KernelSoundness.decodePayload_encodePayload](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4121) | 4121 |
-| [KernelSoundness.sha256_length](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4216) | 4216 |
-| [KernelSoundness.encodePayload_min_len](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4237) | 4237 |
-| [KernelSoundness.dcert_encode_decode_roundtrip](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4249) | 4249 |
-| [KernelSoundness.dcert_encode_injective](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4272) | 4272 |
-| [KernelSoundness.dcert_term_encode_injective](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4282) | 4282 |
-| [KernelSoundness.dcert_trailing_bytes_rejected](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4297) | 4297 |
+| [KernelSoundness.mem_append_split](../../../../daoli-wasm/proofs/KernelSoundness.lean#L65) | 65 |
+| [KernelSoundness.leTaint_refl](../../../../daoli-wasm/proofs/KernelSoundness.lean#L92) | 92 |
+| [KernelSoundness.leTaint_trans](../../../../daoli-wasm/proofs/KernelSoundness.lean#L99) | 99 |
+| [KernelSoundness.leTaint_u_iff](../../../../daoli-wasm/proofs/KernelSoundness.lean#L116) | 116 |
+| [KernelSoundness.leTaint_nonU_right](../../../../daoli-wasm/proofs/KernelSoundness.lean#L128) | 128 |
+| [KernelSoundness.leTaint_cleanS1](../../../../daoli-wasm/proofs/KernelSoundness.lean#L131) | 131 |
+| [KernelSoundness.leTaint_below_cleanS1](../../../../daoli-wasm/proofs/KernelSoundness.lean#L140) | 140 |
+| [KernelSoundness.s1_le_s2_le_s3](../../../../daoli-wasm/proofs/KernelSoundness.lean#L161) | 161 |
+| [KernelSoundness.s3_not_le_s1](../../../../daoli-wasm/proofs/KernelSoundness.lean#L165) | 165 |
+| [KernelSoundness.u_not_le_s1](../../../../daoli-wasm/proofs/KernelSoundness.lean#L171) | 171 |
+| [KernelSoundness.promoteS1_S2](../../../../daoli-wasm/proofs/KernelSoundness.lean#L183) | 183 |
+| [KernelSoundness.promoteS1_S3](../../../../daoli-wasm/proofs/KernelSoundness.lean#L185) | 185 |
+| [KernelSoundness.promoteS1_S1_nonU](../../../../daoli-wasm/proofs/KernelSoundness.lean#L187) | 187 |
+| [KernelSoundness.promoteS1_S1_ge_s1](../../../../daoli-wasm/proofs/KernelSoundness.lean#L190) | 190 |
+| [KernelSoundness.promoteS1_S1_le_s2](../../../../daoli-wasm/proofs/KernelSoundness.lean#L194) | 194 |
+| [KernelSoundness.promoteS1_S1_le_s3](../../../../daoli-wasm/proofs/KernelSoundness.lean#L198) | 198 |
+| [KernelSoundness.join_nonU](../../../../daoli-wasm/proofs/KernelSoundness.lean#L224) | 224 |
+| [KernelSoundness.join_nonU_exists](../../../../daoli-wasm/proofs/KernelSoundness.lean#L238) | 238 |
+| [KernelSoundness.leTaint_nonU](../../../../daoli-wasm/proofs/KernelSoundness.lean#L251) | 251 |
+| [KernelSoundness.join_le_left](../../../../daoli-wasm/proofs/KernelSoundness.lean#L263) | 263 |
+| [KernelSoundness.join_le_right](../../../../daoli-wasm/proofs/KernelSoundness.lean#L288) | 288 |
+| [KernelSoundness.promoteS1_S1_mono](../../../../daoli-wasm/proofs/KernelSoundness.lean#L313) | 313 |
+| [KernelSoundness.join_mono](../../../../daoli-wasm/proofs/KernelSoundness.lean#L328) | 328 |
+| [KernelSoundness.joinAll_nonU_exists](../../../../daoli-wasm/proofs/KernelSoundness.lean#L378) | 378 |
+| [KernelSoundness.joinAll_mem_le](../../../../daoli-wasm/proofs/KernelSoundness.lean#L393) | 393 |
+| [KernelSoundness.joinAll_nonU](../../../../daoli-wasm/proofs/KernelSoundness.lean#L410) | 410 |
+| [KernelSoundness.joinAll_head_nonU](../../../../daoli-wasm/proofs/KernelSoundness.lean#L415) | 415 |
+| [KernelSoundness.joinAll_mono](../../../../daoli-wasm/proofs/KernelSoundness.lean#L431) | 431 |
+| [KernelSoundness.liftRen_ext](../../../../daoli-wasm/proofs/KernelSoundness.lean#L551) | 551 |
+| [KernelSoundness.rename_ext](../../../../daoli-wasm/proofs/KernelSoundness.lean#L556) | 556 |
+| [KernelSoundness.rename_id](../../../../daoli-wasm/proofs/KernelSoundness.lean#L570) | 570 |
+| [KernelSoundness.rename_comp](../../../../daoli-wasm/proofs/KernelSoundness.lean#L587) | 587 |
+| [KernelSoundness.liftSubst_ext](../../../../daoli-wasm/proofs/KernelSoundness.lean#L609) | 609 |
+| [KernelSoundness.subst_ext](../../../../daoli-wasm/proofs/KernelSoundness.lean#L614) | 614 |
+| [KernelSoundness.subst_var_ren](../../../../daoli-wasm/proofs/KernelSoundness.lean#L628) | 628 |
+| [KernelSoundness.subst_var](../../../../daoli-wasm/proofs/KernelSoundness.lean#L650) | 650 |
+| [KernelSoundness.rename_subst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L653) | 653 |
+| [KernelSoundness.subst_rename](../../../../daoli-wasm/proofs/KernelSoundness.lean#L675) | 675 |
+| [KernelSoundness.subst_comp](../../../../daoli-wasm/proofs/KernelSoundness.lean#L703) | 703 |
+| [KernelSoundness.subst_beta_comm](../../../../daoli-wasm/proofs/KernelSoundness.lean#L731) | 731 |
+| [KernelSoundness.rename_beta_comm](../../../../daoli-wasm/proofs/KernelSoundness.lean#L744) | 744 |
+| [KernelSoundness.isClosed_instTerm](../../../../daoli-wasm/proofs/KernelSoundness.lean#L760) | 760 |
+| [KernelSoundness.bool_and_split](../../../../daoli-wasm/proofs/KernelSoundness.lean#L773) | 773 |
+| [KernelSoundness.rename_closed_above](../../../../daoli-wasm/proofs/KernelSoundness.lean#L776) | 776 |
+| [KernelSoundness.subst_closed_above](../../../../daoli-wasm/proofs/KernelSoundness.lean#L818) | 818 |
+| [KernelSoundness.rename_closed](../../../../daoli-wasm/proofs/KernelSoundness.lean#L869) | 869 |
+| [KernelSoundness.subst_closed](../../../../daoli-wasm/proofs/KernelSoundness.lean#L873) | 873 |
+| [KernelSoundness.par_refl](../../../../daoli-wasm/proofs/KernelSoundness.lean#L969) | 969 |
+| [KernelSoundness.step_to_par](../../../../daoli-wasm/proofs/KernelSoundness.lean#L979) | 979 |
+| [KernelSoundness.par_rename](../../../../daoli-wasm/proofs/KernelSoundness.lean#L998) | 998 |
+| [KernelSoundness.par_liftSubst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1025) | 1025 |
+| [KernelSoundness.par_subst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1030) | 1030 |
+| [KernelSoundness.par_betaSubst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1058) | 1058 |
+| [KernelSoundness.par_const_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1063) | 1063 |
+| [KernelSoundness.par_sort_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1067) | 1067 |
+| [KernelSoundness.par_pi_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1070) | 1070 |
+| [KernelSoundness.par_lam_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1076) | 1076 |
+| [KernelSoundness.par_app_const_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1082) | 1082 |
+| [KernelSoundness.par_app2_const_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1090) | 1090 |
+| [KernelSoundness.par_app3_const_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1098) | 1098 |
+| [KernelSoundness.par_diamond](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1107) | 1107 |
+| [KernelSoundness.multipar_trans](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1271) | 1271 |
+| [KernelSoundness.par_strip](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1277) | 1277 |
+| [KernelSoundness.multipar_confluence](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1286) | 1286 |
+| [KernelSoundness.defEq_church_rosser](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1301) | 1301 |
+| [KernelSoundness.defEq_congr1](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1315) | 1315 |
+| [KernelSoundness.defEq_pi_congr](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1324) | 1324 |
+| [KernelSoundness.defEq_lam_congr](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1331) | 1331 |
+| [KernelSoundness.defEq_app_congr](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1338) | 1338 |
+| [KernelSoundness.defEq_let_congr](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1344) | 1344 |
+| [KernelSoundness.par_to_defEq](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1353) | 1353 |
+| [KernelSoundness.multipar_to_defEq](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1396) | 1396 |
+| [KernelSoundness.step_rename](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1401) | 1401 |
+| [KernelSoundness.defEq_rename](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1422) | 1422 |
+| [KernelSoundness.multipar_subst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1430) | 1430 |
+| [KernelSoundness.multipar_betaSubst_left](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1436) | 1436 |
+| [KernelSoundness.multipar_betaSubst_right](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1442) | 1442 |
+| [KernelSoundness.defEq_subst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1448) | 1448 |
+| [KernelSoundness.defEq_betaSubst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1454) | 1454 |
+| [KernelSoundness.multipar_pi_inv_aux](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1463) | 1463 |
+| [KernelSoundness.defEq_pi_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1481) | 1481 |
+| [KernelSoundness.multipar_sort_inv_aux](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1492) | 1492 |
+| [KernelSoundness.defEq_sort_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1501) | 1501 |
+| [KernelSoundness.hasType_nonU](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1649) | 1649 |
+| [KernelSoundness.ctxRen_lift](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1671) | 1671 |
+| [KernelSoundness.ctxRen_shift](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1696) | 1696 |
+| [KernelSoundness.ctxRen_empty](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1702) | 1702 |
+| [KernelSoundness.hasType_rename](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1706) | 1706 |
+| [KernelSoundness.wfCtx_cons](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1739) | 1739 |
+| [KernelSoundness.ctxMorph_lift](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1766) | 1766 |
+| [KernelSoundness.ctxMorph_head](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1787) | 1787 |
+| [KernelSoundness.hasType_ctx_morph](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1811) | 1811 |
+| [KernelSoundness.ctxSubst_lift_le](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1909) | 1909 |
+| [KernelSoundness.ctxSubst_lift](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1935) | 1935 |
+| [KernelSoundness.ctxSubst_beta](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1940) | 1940 |
+| [KernelSoundness.hasType_subst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1964) | 1964 |
+| [KernelSoundness.hasType_pi_inv_aux](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2048) | 2048 |
+| [KernelSoundness.hasType_pi_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2068) | 2068 |
+| [KernelSoundness.hasType_lam_inv_aux](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2078) | 2078 |
+| [KernelSoundness.hasType_lam_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2100) | 2100 |
+| [KernelSoundness.hasType_app_inv_aux](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2112) | 2112 |
+| [KernelSoundness.hasType_app_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2132) | 2132 |
+| [KernelSoundness.hasType_const_inv_aux](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2142) | 2142 |
+| [KernelSoundness.hasType_const_inv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2165) | 2165 |
+| [KernelSoundness.type_validity](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2178) | 2178 |
+| [KernelSoundness.shift_down_beta](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2231) | 2231 |
+| [KernelSoundness.betaSubst_shift2](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2237) | 2237 |
+| [KernelSoundness.betaSubst_shift3](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2242) | 2242 |
+| [KernelSoundness.boolRecCod2_beta](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2268) | 2268 |
+| [KernelSoundness.boolRecCod3_beta](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2277) | 2277 |
+| [KernelSoundness.boolRecCod4_beta](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2284) | 2284 |
+| [KernelSoundness.natRecCod2_beta](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2326) | 2326 |
+| [KernelSoundness.natRecCod3_beta](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2334) | 2334 |
+| [KernelSoundness.natRecCod4_beta](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2341) | 2341 |
+| [KernelSoundness.natRec_s_n_ty](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2349) | 2349 |
+| [KernelSoundness.natRec_s_n_ih_ty](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2362) | 2362 |
+| [KernelSoundness.list_len_one](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2372) | 2372 |
+| [KernelSoundness.list_len_zero](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2381) | 2381 |
+| [KernelSoundness.cleanS1_ne_U](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2387) | 2387 |
+| [KernelSoundness.joinAll_cleanS1_3](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2389) | 2389 |
+| [KernelSoundness.joinAll_cleanS1_4](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2392) | 2392 |
+| [KernelSoundness.boolRec_step_true](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2395) | 2395 |
+| [KernelSoundness.boolRec_step_false](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2437) | 2437 |
+| [KernelSoundness.natRec_step_zero](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2479) | 2479 |
+| [KernelSoundness.natRec_step_succ](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2521) | 2521 |
+| [KernelSoundness.subject_reduction](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2674) | 2674 |
+| [KernelSoundness.hasType_s1_bounded](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2881) | 2881 |
+| [KernelSoundness.fw2_taint_noninterference](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2973) | 2973 |
+| [KernelSoundness.nat_add_left_cancel](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3006) | 3006 |
+| [KernelSoundness.nat_sub_add_cancel](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3013) | 3013 |
+| [KernelSoundness.nat_mul_assoc](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3024) | 3024 |
+| [KernelSoundness.nat_add_sub_cancel](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3031) | 3031 |
+| [KernelSoundness.list_length_append](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3038) | 3038 |
+| [KernelSoundness.fin_ext](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3047) | 3047 |
+| [KernelSoundness.bv_ext](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3050) | 3050 |
+| [KernelSoundness.u32_ext](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3053) | 3053 |
+| [KernelSoundness.nat_mod_eq_of_lt](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3056) | 3056 |
+| [KernelSoundness.u32_ofNat_toNat](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3064) | 3064 |
+| [KernelSoundness.nat_div_go_add_mod_go](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3069) | 3069 |
+| [KernelSoundness.nat_mod_add_div](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3084) | 3084 |
+| [KernelSoundness.nat_div_lt_of_lt_mul](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3102) | 3102 |
+| [KernelSoundness.nat_euclid_unique](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3111) | 3111 |
+| [KernelSoundness.nat_div_div](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3151) | 3151 |
+| [KernelSoundness.u8_mod_256](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3186) | 3186 |
+| [KernelSoundness.decodeU32_encodeU32](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3190) | 3190 |
+| [KernelSoundness.decodeBool_encodeBool](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3222) | 3222 |
+| [KernelSoundness.append_assoc](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3235) | 3235 |
+| [KernelSoundness.decodeBytes_encodeBytes](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3241) | 3241 |
+| [KernelSoundness.decodeListN_concatMap](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3275) | 3275 |
+| [KernelSoundness.decodeList_encodeList](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3288) | 3288 |
+| [KernelSoundness.byteToRole_roleToByte](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3311) | 3311 |
+| [KernelSoundness.byteToStratum_stratumToByte](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3321) | 3321 |
+| [KernelSoundness.decodeTaintSetAux_encode](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3363) | 3363 |
+| [KernelSoundness.decodeTaintSet_encode](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3384) | 3384 |
+| [KernelSoundness.decodeWireTaint_encode](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3404) | 3404 |
+| [KernelSoundness.levelNodes_le_len](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3465) | 3465 |
+| [KernelSoundness.decodeLevelFuel_encode](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3481) | 3481 |
+| [KernelSoundness.decodeLevel_encodeLevel](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3532) | 3532 |
+| [KernelSoundness.termNodes_le_len](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3633) | 3633 |
+| [KernelSoundness.decodeTermFuel_encode](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3669) | 3669 |
+| [KernelSoundness.decodeTerm_encodeTerm](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3783) | 3783 |
+| [KernelSoundness.decodeCtor_encodeCtor](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3807) | 3807 |
+| [KernelSoundness.decodeConstraint_encode](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3826) | 3826 |
+| [KernelSoundness.decodeDecl_tag1](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3938) | 3938 |
+| [KernelSoundness.decodeDecl_tag2](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3952) | 3952 |
+| [KernelSoundness.decodeDecl_tag3](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3965) | 3965 |
+| [KernelSoundness.decodeDecl_tag4](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3981) | 3981 |
+| [KernelSoundness.decodeDecl_tag5](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3989) | 3989 |
+| [KernelSoundness.decodeDecl_encodeDecl](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3996) | 3996 |
+| [KernelSoundness.consumePrefix_append](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4116) | 4116 |
+| [KernelSoundness.decodePayload_encodePayload](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4133) | 4133 |
+| [KernelSoundness.sha256_length](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4228) | 4228 |
+| [KernelSoundness.encodePayload_min_len](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4249) | 4249 |
+| [KernelSoundness.dcert_encode_decode_roundtrip](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4261) | 4261 |
+| [KernelSoundness.dcert_encode_injective](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4284) | 4284 |
+| [KernelSoundness.dcert_term_encode_injective](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4294) | 4294 |
+| [KernelSoundness.dcert_trailing_bytes_rejected](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4309) | 4309 |
 
 Definitions and types:
 
-- `inductive` [KernelSoundness.Stratum](../../../../daoli-wasm/proofs/KernelSoundness.lean#L27) (L27)
-- `def` [KernelSoundness.Stratum.rank](../../../../daoli-wasm/proofs/KernelSoundness.lean#L34) (L34)
-- `structure` [KernelSoundness.TaintEffect](../../../../daoli-wasm/proofs/KernelSoundness.lean#L40) (L40)
-- `def` [KernelSoundness.cleanS1](../../../../daoli-wasm/proofs/KernelSoundness.lean#L46) (L46)
-- `def` [KernelSoundness.readingU](../../../../daoli-wasm/proofs/KernelSoundness.lean#L47) (L47)
-- `def` [KernelSoundness.stratumNonU](../../../../daoli-wasm/proofs/KernelSoundness.lean#L49) (L49)
-- `def` [KernelSoundness.leTaint](../../../../daoli-wasm/proofs/KernelSoundness.lean#L68) (L68)
-- `def` [KernelSoundness.promoteS1](../../../../daoli-wasm/proofs/KernelSoundness.lean#L166) (L166)
-- `def` [KernelSoundness.maxStratum](../../../../daoli-wasm/proofs/KernelSoundness.lean#L192) (L192)
-- `def` [KernelSoundness.join](../../../../daoli-wasm/proofs/KernelSoundness.lean#L199) (L199)
-- `def` [KernelSoundness.joinAll](../../../../daoli-wasm/proofs/KernelSoundness.lean#L362) (L362)
-- `inductive` [KernelSoundness.AllLe](../../../../daoli-wasm/proofs/KernelSoundness.lean#L416) (L416)
-- `inductive` [KernelSoundness.Level](../../../../daoli-wasm/proofs/KernelSoundness.lean#L449) (L449)
-- `inductive` [KernelSoundness.RoleSlot](../../../../daoli-wasm/proofs/KernelSoundness.lean#L457) (L457)
-- `inductive` [KernelSoundness.Term](../../../../daoli-wasm/proofs/KernelSoundness.lean#L461) (L461)
-- `def` [KernelSoundness.listGetD](../../../../daoli-wasm/proofs/KernelSoundness.lean#L471) (L471)
-- `def` [KernelSoundness.instLevel](../../../../daoli-wasm/proofs/KernelSoundness.lean#L476) (L476)
-- `def` [KernelSoundness.instEff](../../../../daoli-wasm/proofs/KernelSoundness.lean#L483) (L483)
-- `def` [KernelSoundness.instTerm](../../../../daoli-wasm/proofs/KernelSoundness.lean#L496) (L496)
-- `def` [KernelSoundness.liftRen](../../../../daoli-wasm/proofs/KernelSoundness.lean#L508) (L508)
-- `def` [KernelSoundness.rename](../../../../daoli-wasm/proofs/KernelSoundness.lean#L512) (L512)
-- `def` [KernelSoundness.liftSubst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L521) (L521)
-- `def` [KernelSoundness.subst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L525) (L525)
-- `def` [KernelSoundness.betaEnv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L534) (L534)
-- `def` [KernelSoundness.betaSubst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L538) (L538)
-- `def` [KernelSoundness.isClosed](../../../../daoli-wasm/proofs/KernelSoundness.lean#L741) (L741)
-- `def` [KernelSoundness.cBoolId](../../../../daoli-wasm/proofs/KernelSoundness.lean#L871) (L871)
-- `def` [KernelSoundness.cTrueId](../../../../daoli-wasm/proofs/KernelSoundness.lean#L872) (L872)
-- `def` [KernelSoundness.cFalseId](../../../../daoli-wasm/proofs/KernelSoundness.lean#L873) (L873)
-- `def` [KernelSoundness.cBoolRecId](../../../../daoli-wasm/proofs/KernelSoundness.lean#L874) (L874)
-- `def` [KernelSoundness.cNatId](../../../../daoli-wasm/proofs/KernelSoundness.lean#L875) (L875)
-- `def` [KernelSoundness.cZeroId](../../../../daoli-wasm/proofs/KernelSoundness.lean#L876) (L876)
-- `def` [KernelSoundness.cSuccId](../../../../daoli-wasm/proofs/KernelSoundness.lean#L877) (L877)
-- `def` [KernelSoundness.cNatRecId](../../../../daoli-wasm/proofs/KernelSoundness.lean#L878) (L878)
-- `inductive` [KernelSoundness.Step](../../../../daoli-wasm/proofs/KernelSoundness.lean#L880) (L880)
-- `inductive` [KernelSoundness.ParStep](../../../../daoli-wasm/proofs/KernelSoundness.lean#L915) (L915)
-- `inductive` [KernelSoundness.MultiPar](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1257) (L1257)
-- `inductive` [KernelSoundness.DefEq](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1285) (L1285)
-- `structure` [KernelSoundness.ConstDecl](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1500) (L1500)
-- `def` [KernelSoundness.boolRecTy](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1507) (L1507)
-- `def` [KernelSoundness.natRecTy](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1515) (L1515)
-- `def` [KernelSoundness.preludeConst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1528) (L1528)
-- `abbrev` [KernelSoundness.Env](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1539) (L1539)
-- `def` [KernelSoundness.lookupUserEnv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1541) (L1541)
-- `def` [KernelSoundness.lookupConst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1545) (L1545)
-- `structure` [KernelSoundness.LocalEntry](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1550) (L1550)
-- `abbrev` [KernelSoundness.Ctx](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1555) (L1555)
-- `def` [KernelSoundness.lookupTy](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1557) (L1557)
-- `inductive` [KernelSoundness.HasType](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1565) (L1565)
-- `def` [KernelSoundness.WFDecl](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1619) (L1619)
-- `def` [KernelSoundness.WFEnv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1629) (L1629)
-- `def` [KernelSoundness.WFCtx](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1632) (L1632)
-- `def` [KernelSoundness.CtxRen](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1654) (L1654)
-- `def` [KernelSoundness.CtxMorph](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1745) (L1745)
-- `def` [KernelSoundness.CtxSubst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1891) (L1891)
-- `def` [KernelSoundness.boolRecCod1](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2239) (L2239)
-- `def` [KernelSoundness.boolRecCod2](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2244) (L2244)
-- `def` [KernelSoundness.boolRecCod3](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2249) (L2249)
-- `def` [KernelSoundness.boolRecCod4](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2253) (L2253)
-- `def` [KernelSoundness.natRecSTy](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2280) (L2280)
-- `def` [KernelSoundness.natRecCod1](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2285) (L2285)
-- `def` [KernelSoundness.natRecCod2](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2296) (L2296)
-- `def` [KernelSoundness.natRecCod3](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2307) (L2307)
-- `def` [KernelSoundness.natRecCod4](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2311) (L2311)
-- `def` [KernelSoundness.AllEffectsBounded](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2841) (L2841)
-- `inductive` [KernelSoundness.FreeVar](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2853) (L2853)
-- `abbrev` [KernelSoundness.Byte](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2981) (L2981)
-- `abbrev` [KernelSoundness.Bytes](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2982) (L2982)
-- `def` [KernelSoundness.dcertMagic](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2984) (L2984)
-- `def` [KernelSoundness.dcertVersion](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2985) (L2985)
-- `def` [KernelSoundness.encodeU32](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2987) (L2987)
-- `def` [KernelSoundness.decodeU32](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3161) (L3161)
-- `def` [KernelSoundness.encodeBool](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3200) (L3200)
-- `def` [KernelSoundness.decodeBool](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3202) (L3202)
-- `def` [KernelSoundness.encodeBytes](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3214) (L3214)
-- `def` [KernelSoundness.decodeBytes](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3217) (L3217)
-- `def` [KernelSoundness.concatMap](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3243) (L3243)
-- `def` [KernelSoundness.encodeList](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3247) (L3247)
-- `def` [KernelSoundness.decodeListN](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3250) (L3250)
-- `def` [KernelSoundness.decodeList](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3258) (L3258)
-- `def` [KernelSoundness.roleToByte](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3290) (L3290)
-- `def` [KernelSoundness.byteToRole](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3294) (L3294)
-- `def` [KernelSoundness.stratumToByte](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3302) (L3302)
-- `def` [KernelSoundness.byteToStratum](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3305) (L3305)
-- `structure` [KernelSoundness.WireTaint](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3312) (L3312)
-- `def` [KernelSoundness.strictAscFrom](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3318) (L3318)
-- `def` [KernelSoundness.strictAsc](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3322) (L3322)
-- `def` [KernelSoundness.WFWireTaint](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3326) (L3326)
-- `def` [KernelSoundness.encodeWireTaint](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3330) (L3330)
-- `def` [KernelSoundness.decodeTaintSetAux](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3333) (L3333)
-- `def` [KernelSoundness.decodeTaintSet](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3347) (L3347)
-- `def` [KernelSoundness.decodeWireTaint](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3384) (L3384)
-- `inductive` [KernelSoundness.WireLevel](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3405) (L3405)
-- `def` [KernelSoundness.encodeLevel](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3413) (L3413)
-- `def` [KernelSoundness.decodeLevelFuel](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3420) (L3420)
-- `def` [KernelSoundness.decodeLevel](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3443) (L3443)
-- `def` [KernelSoundness.levelNodes](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3446) (L3446)
-- `inductive` [KernelSoundness.WireTerm](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3526) (L3526)
-- `def` [KernelSoundness.WFWireTerm](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3536) (L3536)
-- `def` [KernelSoundness.encodeTerm](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3549) (L3549)
-- `def` [KernelSoundness.decodeTermFuel](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3561) (L3561)
-- `def` [KernelSoundness.decodeTerm](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3609) (L3609)
-- `def` [KernelSoundness.termNodes](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3612) (L3612)
-- `structure` [KernelSoundness.WireCtor](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3777) (L3777)
-- `def` [KernelSoundness.WFWireCtor](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3783) (L3783)
-- `def` [KernelSoundness.encodeCtor](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3786) (L3786)
-- `def` [KernelSoundness.decodeCtor](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3789) (L3789)
-- `def` [KernelSoundness.encodeConstraint](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3806) (L3806)
-- `def` [KernelSoundness.decodeConstraint](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3809) (L3809)
-- `inductive` [KernelSoundness.WireDecl](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3823) (L3823)
-- `def` [KernelSoundness.WFDeclWire](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3837) (L3837)
-- `def` [KernelSoundness.encodeDecl](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3853) (L3853)
-- `def` [KernelSoundness.decodeDecl](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3872) (L3872)
-- `structure` [KernelSoundness.WireBundle](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4088) (L4088)
-- `def` [KernelSoundness.WFBundle](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4093) (L4093)
-- `def` [KernelSoundness.encodePayload](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4096) (L4096)
-- `def` [KernelSoundness.consumePrefix](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4099) (L4099)
-- `def` [KernelSoundness.decodePayload](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4112) (L4112)
-- `def` [KernelSoundness.shaRoundConstants](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4137) (L4137)
-- `def` [KernelSoundness.atOr](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4147) (L4147)
-- `def` [KernelSoundness.beBytes](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4152) (L4152)
-- `def` [KernelSoundness.shaBitwise](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4155) (L4155)
-- `def` [KernelSoundness.shaNibbleTable](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4159) (L4159)
-- `def` [KernelSoundness.shaXorTable](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4162) (L4162)
-- `def` [KernelSoundness.shaAndTable](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4163) (L4163)
-- `def` [KernelSoundness.shaWordwise](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4165) (L4165)
-- `def` [KernelSoundness.shaWord](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4169) (L4169)
-- `def` [KernelSoundness.shaXor32](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4170) (L4170)
-- `def` [KernelSoundness.shaAnd32](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4171) (L4171)
-- `def` [KernelSoundness.shaRot](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4172) (L4172)
-- `def` [KernelSoundness.shaMix](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4173) (L4173)
-- `def` [KernelSoundness.shaSchedule](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4175) (L4175)
-- `def` [KernelSoundness.shaRound](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4185) (L4185)
-- `def` [KernelSoundness.shaHashBlocks](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4203) (L4203)
-- `def` [KernelSoundness.sha256](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4210) (L4210)
-- `def` [KernelSoundness.encodeDcert](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4218) (L4218)
-- `def` [KernelSoundness.decodeDcert](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4222) (L4222)
+- `inductive` [KernelSoundness.Stratum](../../../../daoli-wasm/proofs/KernelSoundness.lean#L37) (L37)
+- `def` [KernelSoundness.Stratum.rank](../../../../daoli-wasm/proofs/KernelSoundness.lean#L44) (L44)
+- `structure` [KernelSoundness.TaintEffect](../../../../daoli-wasm/proofs/KernelSoundness.lean#L50) (L50)
+- `def` [KernelSoundness.cleanS1](../../../../daoli-wasm/proofs/KernelSoundness.lean#L56) (L56)
+- `def` [KernelSoundness.readingU](../../../../daoli-wasm/proofs/KernelSoundness.lean#L57) (L57)
+- `def` [KernelSoundness.stratumNonU](../../../../daoli-wasm/proofs/KernelSoundness.lean#L59) (L59)
+- `def` [KernelSoundness.leTaint](../../../../daoli-wasm/proofs/KernelSoundness.lean#L78) (L78)
+- `def` [KernelSoundness.promoteS1](../../../../daoli-wasm/proofs/KernelSoundness.lean#L176) (L176)
+- `def` [KernelSoundness.maxStratum](../../../../daoli-wasm/proofs/KernelSoundness.lean#L202) (L202)
+- `def` [KernelSoundness.join](../../../../daoli-wasm/proofs/KernelSoundness.lean#L209) (L209)
+- `def` [KernelSoundness.joinAll](../../../../daoli-wasm/proofs/KernelSoundness.lean#L372) (L372)
+- `inductive` [KernelSoundness.AllLe](../../../../daoli-wasm/proofs/KernelSoundness.lean#L426) (L426)
+- `inductive` [KernelSoundness.Level](../../../../daoli-wasm/proofs/KernelSoundness.lean#L459) (L459)
+- `inductive` [KernelSoundness.RoleSlot](../../../../daoli-wasm/proofs/KernelSoundness.lean#L467) (L467)
+- `inductive` [KernelSoundness.Term](../../../../daoli-wasm/proofs/KernelSoundness.lean#L471) (L471)
+- `def` [KernelSoundness.listGetD](../../../../daoli-wasm/proofs/KernelSoundness.lean#L481) (L481)
+- `def` [KernelSoundness.instLevel](../../../../daoli-wasm/proofs/KernelSoundness.lean#L486) (L486)
+- `def` [KernelSoundness.instEff](../../../../daoli-wasm/proofs/KernelSoundness.lean#L493) (L493)
+- `def` [KernelSoundness.instTerm](../../../../daoli-wasm/proofs/KernelSoundness.lean#L506) (L506)
+- `def` [KernelSoundness.liftRen](../../../../daoli-wasm/proofs/KernelSoundness.lean#L518) (L518)
+- `def` [KernelSoundness.rename](../../../../daoli-wasm/proofs/KernelSoundness.lean#L522) (L522)
+- `def` [KernelSoundness.liftSubst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L531) (L531)
+- `def` [KernelSoundness.subst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L535) (L535)
+- `def` [KernelSoundness.betaEnv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L544) (L544)
+- `def` [KernelSoundness.betaSubst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L548) (L548)
+- `def` [KernelSoundness.isClosed](../../../../daoli-wasm/proofs/KernelSoundness.lean#L751) (L751)
+- `def` [KernelSoundness.cBoolId](../../../../daoli-wasm/proofs/KernelSoundness.lean#L881) (L881)
+- `def` [KernelSoundness.cTrueId](../../../../daoli-wasm/proofs/KernelSoundness.lean#L882) (L882)
+- `def` [KernelSoundness.cFalseId](../../../../daoli-wasm/proofs/KernelSoundness.lean#L883) (L883)
+- `def` [KernelSoundness.cBoolRecId](../../../../daoli-wasm/proofs/KernelSoundness.lean#L884) (L884)
+- `def` [KernelSoundness.cNatId](../../../../daoli-wasm/proofs/KernelSoundness.lean#L885) (L885)
+- `def` [KernelSoundness.cZeroId](../../../../daoli-wasm/proofs/KernelSoundness.lean#L886) (L886)
+- `def` [KernelSoundness.cSuccId](../../../../daoli-wasm/proofs/KernelSoundness.lean#L887) (L887)
+- `def` [KernelSoundness.cNatRecId](../../../../daoli-wasm/proofs/KernelSoundness.lean#L888) (L888)
+- `inductive` [KernelSoundness.Step](../../../../daoli-wasm/proofs/KernelSoundness.lean#L890) (L890)
+- `inductive` [KernelSoundness.ParStep](../../../../daoli-wasm/proofs/KernelSoundness.lean#L925) (L925)
+- `inductive` [KernelSoundness.MultiPar](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1267) (L1267)
+- `inductive` [KernelSoundness.DefEq](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1295) (L1295)
+- `structure` [KernelSoundness.ConstDecl](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1512) (L1512)
+- `def` [KernelSoundness.boolRecTy](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1519) (L1519)
+- `def` [KernelSoundness.natRecTy](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1527) (L1527)
+- `def` [KernelSoundness.preludeConst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1540) (L1540)
+- `abbrev` [KernelSoundness.Env](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1551) (L1551)
+- `def` [KernelSoundness.lookupUserEnv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1553) (L1553)
+- `def` [KernelSoundness.lookupConst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1557) (L1557)
+- `structure` [KernelSoundness.LocalEntry](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1562) (L1562)
+- `abbrev` [KernelSoundness.Ctx](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1567) (L1567)
+- `def` [KernelSoundness.lookupTy](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1569) (L1569)
+- `inductive` [KernelSoundness.HasType](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1577) (L1577)
+- `def` [KernelSoundness.WFDecl](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1631) (L1631)
+- `def` [KernelSoundness.WFEnv](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1641) (L1641)
+- `def` [KernelSoundness.WFCtx](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1644) (L1644)
+- `def` [KernelSoundness.CtxRen](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1666) (L1666)
+- `def` [KernelSoundness.CtxMorph](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1757) (L1757)
+- `def` [KernelSoundness.CtxSubst](../../../../daoli-wasm/proofs/KernelSoundness.lean#L1903) (L1903)
+- `def` [KernelSoundness.boolRecCod1](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2251) (L2251)
+- `def` [KernelSoundness.boolRecCod2](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2256) (L2256)
+- `def` [KernelSoundness.boolRecCod3](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2261) (L2261)
+- `def` [KernelSoundness.boolRecCod4](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2265) (L2265)
+- `def` [KernelSoundness.natRecSTy](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2292) (L2292)
+- `def` [KernelSoundness.natRecCod1](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2297) (L2297)
+- `def` [KernelSoundness.natRecCod2](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2308) (L2308)
+- `def` [KernelSoundness.natRecCod3](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2319) (L2319)
+- `def` [KernelSoundness.natRecCod4](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2323) (L2323)
+- `def` [KernelSoundness.AllEffectsBounded](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2853) (L2853)
+- `inductive` [KernelSoundness.FreeVar](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2865) (L2865)
+- `abbrev` [KernelSoundness.Byte](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2993) (L2993)
+- `abbrev` [KernelSoundness.Bytes](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2994) (L2994)
+- `def` [KernelSoundness.dcertMagic](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2996) (L2996)
+- `def` [KernelSoundness.dcertVersion](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2997) (L2997)
+- `def` [KernelSoundness.encodeU32](../../../../daoli-wasm/proofs/KernelSoundness.lean#L2999) (L2999)
+- `def` [KernelSoundness.decodeU32](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3173) (L3173)
+- `def` [KernelSoundness.encodeBool](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3212) (L3212)
+- `def` [KernelSoundness.decodeBool](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3214) (L3214)
+- `def` [KernelSoundness.encodeBytes](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3226) (L3226)
+- `def` [KernelSoundness.decodeBytes](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3229) (L3229)
+- `def` [KernelSoundness.concatMap](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3255) (L3255)
+- `def` [KernelSoundness.encodeList](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3259) (L3259)
+- `def` [KernelSoundness.decodeListN](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3262) (L3262)
+- `def` [KernelSoundness.decodeList](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3270) (L3270)
+- `def` [KernelSoundness.roleToByte](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3302) (L3302)
+- `def` [KernelSoundness.byteToRole](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3306) (L3306)
+- `def` [KernelSoundness.stratumToByte](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3314) (L3314)
+- `def` [KernelSoundness.byteToStratum](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3317) (L3317)
+- `structure` [KernelSoundness.WireTaint](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3324) (L3324)
+- `def` [KernelSoundness.strictAscFrom](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3330) (L3330)
+- `def` [KernelSoundness.strictAsc](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3334) (L3334)
+- `def` [KernelSoundness.WFWireTaint](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3338) (L3338)
+- `def` [KernelSoundness.encodeWireTaint](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3342) (L3342)
+- `def` [KernelSoundness.decodeTaintSetAux](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3345) (L3345)
+- `def` [KernelSoundness.decodeTaintSet](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3359) (L3359)
+- `def` [KernelSoundness.decodeWireTaint](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3396) (L3396)
+- `inductive` [KernelSoundness.WireLevel](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3417) (L3417)
+- `def` [KernelSoundness.encodeLevel](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3425) (L3425)
+- `def` [KernelSoundness.decodeLevelFuel](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3432) (L3432)
+- `def` [KernelSoundness.decodeLevel](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3455) (L3455)
+- `def` [KernelSoundness.levelNodes](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3458) (L3458)
+- `inductive` [KernelSoundness.WireTerm](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3538) (L3538)
+- `def` [KernelSoundness.WFWireTerm](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3548) (L3548)
+- `def` [KernelSoundness.encodeTerm](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3561) (L3561)
+- `def` [KernelSoundness.decodeTermFuel](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3573) (L3573)
+- `def` [KernelSoundness.decodeTerm](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3621) (L3621)
+- `def` [KernelSoundness.termNodes](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3624) (L3624)
+- `structure` [KernelSoundness.WireCtor](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3789) (L3789)
+- `def` [KernelSoundness.WFWireCtor](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3795) (L3795)
+- `def` [KernelSoundness.encodeCtor](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3798) (L3798)
+- `def` [KernelSoundness.decodeCtor](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3801) (L3801)
+- `def` [KernelSoundness.encodeConstraint](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3818) (L3818)
+- `def` [KernelSoundness.decodeConstraint](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3821) (L3821)
+- `inductive` [KernelSoundness.WireDecl](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3835) (L3835)
+- `def` [KernelSoundness.WFDeclWire](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3849) (L3849)
+- `def` [KernelSoundness.encodeDecl](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3865) (L3865)
+- `def` [KernelSoundness.decodeDecl](../../../../daoli-wasm/proofs/KernelSoundness.lean#L3884) (L3884)
+- `structure` [KernelSoundness.WireBundle](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4100) (L4100)
+- `def` [KernelSoundness.WFBundle](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4105) (L4105)
+- `def` [KernelSoundness.encodePayload](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4108) (L4108)
+- `def` [KernelSoundness.consumePrefix](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4111) (L4111)
+- `def` [KernelSoundness.decodePayload](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4124) (L4124)
+- `def` [KernelSoundness.shaRoundConstants](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4149) (L4149)
+- `def` [KernelSoundness.atOr](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4159) (L4159)
+- `def` [KernelSoundness.beBytes](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4164) (L4164)
+- `def` [KernelSoundness.shaBitwise](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4167) (L4167)
+- `def` [KernelSoundness.shaNibbleTable](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4171) (L4171)
+- `def` [KernelSoundness.shaXorTable](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4174) (L4174)
+- `def` [KernelSoundness.shaAndTable](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4175) (L4175)
+- `def` [KernelSoundness.shaWordwise](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4177) (L4177)
+- `def` [KernelSoundness.shaWord](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4181) (L4181)
+- `def` [KernelSoundness.shaXor32](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4182) (L4182)
+- `def` [KernelSoundness.shaAnd32](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4183) (L4183)
+- `def` [KernelSoundness.shaRot](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4184) (L4184)
+- `def` [KernelSoundness.shaMix](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4185) (L4185)
+- `def` [KernelSoundness.shaSchedule](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4187) (L4187)
+- `def` [KernelSoundness.shaRound](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4197) (L4197)
+- `def` [KernelSoundness.shaHashBlocks](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4215) (L4215)
+- `def` [KernelSoundness.sha256](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4222) (L4222)
+- `def` [KernelSoundness.encodeDcert](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4230) (L4230)
+- `def` [KernelSoundness.decodeDcert](../../../../daoli-wasm/proofs/KernelSoundness.lean#L4234) (L4234)
 
 </details>
 

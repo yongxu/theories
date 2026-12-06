@@ -17,11 +17,11 @@ LANG_DIR = WORKTREE / "experiments/formal-chinese-contract/lang"
 EXPERIMENTS_DIR = WORKTREE / "experiments/formal-chinese-contract"
 RUNTIME_PKG = WORKTREE / "experiments/guarded-alignment-runtime"
 
-for p in (str(EXPERIMENTS_DIR), str(RUNTIME_PKG)):
+for p in (str(WORKTREE), str(EXPERIMENTS_DIR), str(RUNTIME_PKG)):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-from guarded_alignment.cgg_reference import check_expr, parse_surface  # noqa: E402
+from daoli.unified_compiler import check_expr, parse_surface  # noqa: E402
 
 from lang import (  # noqa: E402
     OVERALL_CERTIFICATION,

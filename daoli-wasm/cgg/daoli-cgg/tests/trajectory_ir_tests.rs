@@ -125,7 +125,7 @@ fn native_lowering_to_op14_verifies_open_future_and_lean4_export() {
     let resp = invoke_op14_json(&raw);
 
     assert_eq!(resp.get("ok").and_then(|v| v.as_bool()), Some(true), "{resp:?}");
-    assert_eq!(resp.str("status"), Some("KERNEL_VERIFIED"));
+    assert_eq!(resp.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"));
     assert_eq!(resp.get("kernel_verified").and_then(|v| v.as_bool()), Some(true));
     assert_eq!(resp.str("open_future_branch"), Some("open_future"));
     assert_eq!(resp.str("disturbance_branch"), Some("zero_disturbance"));
@@ -185,9 +185,13 @@ fn native_lowering_to_op14_verifies_post_fixed_capture() {
 
     let resp = invoke_op14_json(&ir.lower_sequence_to_op14_json());
     assert_eq!(resp.get("ok").and_then(|v| v.as_bool()), Some(true), "{resp:?}");
-    assert_eq!(resp.str("status"), Some("KERNEL_VERIFIED"));
+    assert_eq!(resp.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"));
     assert_eq!(resp.str("kernel_stratum"), Some("S2"));
     assert_eq!(resp.str("open_future_branch"), Some("post_fixed_capture"));
+    assert!(resp.get("lean4").is_none());
+    for thm in resp.get("theorems").and_then(|v| v.as_array()).unwrap() {
+        assert!(thm.get("becoming_anchor").is_none(), "non-S1 must not emit becoming_anchor: {thm:?}");
+    }
 }
 
 #[test]
@@ -260,7 +264,7 @@ fn native_sequence_lowering_distinguishes_open_future_and_capture_sequences() {
     )
     .expect("open sequence lowers");
     let open_resp = invoke_op14_json(&open_json);
-    assert_eq!(open_resp.str("status"), Some("KERNEL_VERIFIED"), "{open_resp:?}");
+    assert_eq!(open_resp.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"), "{open_resp:?}");
     assert_eq!(open_resp.str("open_future_branch"), Some("open_future"));
 
     let capture_json = lower_sequence_to_op14_json(
@@ -274,7 +278,7 @@ fn native_sequence_lowering_distinguishes_open_future_and_capture_sequences() {
     )
     .expect("capture sequence lowers");
     let cap_resp = invoke_op14_json(&capture_json);
-    assert_eq!(cap_resp.str("status"), Some("KERNEL_VERIFIED"), "{cap_resp:?}");
+    assert_eq!(cap_resp.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"), "{cap_resp:?}");
     assert_eq!(cap_resp.str("open_future_branch"), Some("post_fixed_capture"));
 
     // Over-limit verb sequence fails closed with E-CGG-WALL4-UNBOUNDED
@@ -311,7 +315,7 @@ fn lower_verb_sequence_to_ir_63_closing_verbs_never_violates_validate_bounds() {
                 ir.trajectory.nodes.len()
             );
             let resp = ir.verify_via_op14();
-            assert_eq!(resp.str("status"), Some("KERNEL_VERIFIED"), "{resp:?}");
+            assert_eq!(resp.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"), "{resp:?}");
         }
         Err(diag) => {
             assert_eq!(diag.code, "E-CGG-WALL4-UNBOUNDED");

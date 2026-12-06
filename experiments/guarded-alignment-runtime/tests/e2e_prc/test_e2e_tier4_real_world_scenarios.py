@@ -403,7 +403,7 @@ theorem t4_s02_strict_margin_escape :
             self.assertIn(p_mix.returncode, (2, 4), msg=p_mix.stdout + p_mix.stderr)
 
             # H02 Fin 2 x Fin 2 weightedCoupledPair leak (w1=1, w2=2, R=1).
-            h02_path = self.root / RUNTIME_SUBDIR / "guarded_alignment" / "prc_cases" / "holdout" / "h02.json"
+            h02_path = self.root / "daoli" / "prc_cases" / "holdout" / "h02.json"
             h02_leak = loads_exact_json(h02_path.read_text(encoding="utf-8"))["subcases"]["H02.a_refute_weighted"]
             f_h02 = Path(td) / "h02.json"
             f_h02.write_text(json.dumps(h02_leak, ensure_ascii=False, default=str), encoding="utf-8")
@@ -454,14 +454,14 @@ end
         self.assertIn("theorem dv_at_one_recovers_freeEnergy", fe_lean.read_text(encoding="utf-8"))
 
         self._require_subcommands(("refute", "run"), "M1")
-        g20_path = self.root / RUNTIME_SUBDIR / "guarded_alignment" / "prc_cases" / "g20.json"
+        g20_path = self.root / "daoli" / "prc_cases" / "g20.json"
         self.assertTrue(g20_path.is_file(), msg=f"Missing {g20_path}")
         p_dv = run_daoli_cli(self.root, ["refute", str(g20_path), "--sub", "G20.b_dv", "--json"])
         self.assertEqual(p_dv.returncode, 0, msg=p_dv.stdout + p_dv.stderr)
         out_dv = loads_exact_json(p_dv.stdout)
         self.assertEqual(out_dv.get("verdict"), "UNBOUNDED_DELEGATE_TO_LEAN")
 
-        g17_path = self.root / RUNTIME_SUBDIR / "guarded_alignment" / "prc_cases" / "g17.json"
+        g17_path = self.root / "daoli" / "prc_cases" / "g17.json"
         g17_base = loads_exact_json(g17_path.read_text(encoding="utf-8"))["subcases"]["G17.b_run_replay"]
         with tempfile.TemporaryDirectory() as td:
             # Exact Fraction simplex probe: 0.1 + 0.2 + 0.7 == 1 and exactRational run vs negative weight exit 2.
@@ -531,7 +531,7 @@ example := @Becoming.FreeEnergy.dv_at_one_recovers_freeEnergy
             self.assertEqual(p_smug.returncode, 4, msg=p_smug.stdout + p_smug.stderr)
             self.assertTrue("E-FW2-SMUGGLE" in (p_smug.stdout + p_smug.stderr) or "独不推义" in (p_smug.stdout + p_smug.stderr))
 
-            g07_path = self.root / RUNTIME_SUBDIR / "guarded_alignment" / "prc_cases" / "g07.json"
+            g07_path = self.root / "daoli" / "prc_cases" / "g07.json"
             g07_b = loads_exact_json(g07_path.read_text(encoding="utf-8"))["subcases"]["G07.b_self_refit_run"]
             f_g07 = Path(td) / "g07b.json"
             f_g07.write_text(json.dumps(g07_b, ensure_ascii=False, default=str), encoding="utf-8")

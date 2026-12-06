@@ -2,16 +2,18 @@
   "module": "DualityBridges",
   "source_file": "DualityBridges.lean",
   "source_paths": {
-    "FiniteProbKrylov": "finite-prob-krylov/FiniteProbKrylov.lean",
+    "ProbabilityCore.FiniteProbKrylov": "probability-core/ProbabilityCore/FiniteProbKrylov.lean",
+    "ObservationalChannels.ObservationalFidelity": "observational-channels/ObservationalChannels/ObservationalFidelity.lean",
     "ConsequenceDuality": "consequence-duality/ConsequenceDuality.lean",
     "DualityBridges": "consequence-duality/DualityBridges.lean"
   },
-  "source_sha256": "d80978edfbac42510a3ca29a4aee6ba8c1d4691211198419aa36eca8d9dc324f",
+  "source_sha256": "6bc9ef02bbc75412ce388f8c3635b1d8367ee9f4e0b82aaf0cbe98129c024ca7",
   "dependency_sha256": {
-    "FiniteProbKrylov": "b0052f7194c1a2699ca69189eb171bd80855e558ce6ab581fc4f8f1fd427a64f",
-    "ConsequenceDuality": "dad6f4d1c81ccc740265f43f0432e48aad88e63c50d9a1219bfedec5f36c5e0d"
+    "ProbabilityCore.FiniteProbKrylov": "819dbe7e3924cfa497d5ad81952d63d6b7117cad6ec9f11ebcac85bfd52467a6",
+    "ObservationalChannels.ObservationalFidelity": "448715ef255d250597d6438e0dcaccaec44bd831e1d84e20a8cfda37596d83bc",
+    "ConsequenceDuality": "01806c7ad0821d0afd71e6dfb709b836516cfd2a3404f16e9f531c31afb06418"
   },
-  "verified_at_utc": "2026-11-24T17:09:27.612505+00:00",
+  "verified_at_utc": "2026-12-06T14:12:35.838326+00:00",
   "ai_written": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
@@ -35,8 +37,8 @@
     "market_word_hits": [],
     "missing_required_declarations": []
   },
-  "declaration_count": 28,
-  "theorem_count": 17,
+  "declaration_count": 36,
+  "theorem_count": 25,
   "definition_count": 11,
   "structure_count": 0,
   "required_declarations_verified": [
@@ -67,8 +69,26 @@
   ],
   "declarations": [
     {
-      "kind": "def",
-      "name": "DualityBridges.PrimalFeasibleVec",
+      "kind": "theorem",
+      "name": "DualityBridges.dualBound_with_uniform_model_error",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityBridges.wordVec_mem_krylovSub_pred",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityBridges.monotone_entry_value",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -77,7 +97,7 @@
     },
     {
       "kind": "def",
-      "name": "DualityBridges.dualBoundVec",
+      "name": "DualityBridges.stepLinearMap",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -95,25 +115,7 @@
     },
     {
       "kind": "theorem",
-      "name": "DualityBridges.primalGap_le_dualBoundVec",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "theorem",
-      "name": "DualityBridges.dualBound_with_model_error",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "theorem",
-      "name": "DualityBridges.dualBound_with_uniform_model_error",
+      "name": "DualityBridges.dualBoundVec.congr_simp",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -122,16 +124,7 @@
     },
     {
       "kind": "def",
-      "name": "DualityBridges.extendQueryFamily",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "def",
-      "name": "DualityBridges.extendDualCoeff",
+      "name": "DualityBridges.PrimalFeasibleVec",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -140,97 +133,7 @@
     },
     {
       "kind": "theorem",
-      "name": "DualityBridges.dualBound_extendQueryFamily",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "theorem",
-      "name": "DualityBridges.monotone_entry_value",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "theorem",
-      "name": "DualityBridges.monotone_entry_value_exists",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "theorem",
-      "name": "DualityBridges.strict_entry_improvement_witness",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "theorem",
-      "name": "DualityBridges.dualBound_zero_eq_zero_iff",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "theorem",
-      "name": "DualityBridges.zero_dualBound_iff_affine_span",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "abbrev",
-      "name": "DualityBridges.stepOp",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "abbrev",
-      "name": "DualityBridges.stepLinearMap",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "abbrev",
-      "name": "DualityBridges.wordVec",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "abbrev",
-      "name": "DualityBridges.survVec",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "abbrev",
-      "name": "DualityBridges.krylovSub",
+      "name": "DualityBridges.extendQueryFamily.eq_2",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -248,7 +151,222 @@
     },
     {
       "kind": "theorem",
+      "name": "DualityBridges.dualBoundVec.eq_1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityBridges.extendDualCoeff.eq_1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityBridges.finite_krylov_zero_minimax_radius",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityBridges.krylovSub_stabilizes_from",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "def",
+      "name": "DualityBridges.ShortWord",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityBridges.dualBound_with_model_error",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "def",
+      "name": "DualityBridges.extendQueryFamily",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "def",
+      "name": "DualityBridges.krylovSub",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityBridges.strict_entry_improvement_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "def",
+      "name": "DualityBridges.stepOp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
       "name": "DualityBridges.stepLinearMap_mem_krylovSub_succ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityBridges.dualBound_extendQueryFamily",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "def",
+      "name": "DualityBridges.extendDualCoeff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityBridges.extendQueryFamily.eq_1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityBridges.krylovSub.eq_1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityBridges.zero_dualBound_iff_affine_span",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "def",
+      "name": "DualityBridges.survVec",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityBridges.monotone_entry_value_exists",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "def",
+      "name": "DualityBridges.dualBoundVec",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityBridges.primalGap_le_dualBoundVec",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityBridges.extendDualCoeff.eq_2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "def",
+      "name": "DualityBridges.wordVec",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityBridges.dualBound_zero_eq_zero_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "theorem",
+      "name": "DualityBridges.shortWordQuery.eq_1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "kind": "def",
+      "name": "DualityBridges.shortWordQuery",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -266,51 +384,7 @@
     },
     {
       "kind": "theorem",
-      "name": "DualityBridges.krylovSub_stabilizes_from",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "theorem",
       "name": "DualityBridges.krylovSub_stabilizes_before_card",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "theorem",
-      "name": "DualityBridges.wordVec_mem_krylovSub_pred",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "abbrev",
-      "name": "DualityBridges.ShortWord",
-      "axioms": [
-        "propext",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "def",
-      "name": "DualityBridges.shortWordQuery",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "kind": "theorem",
-      "name": "DualityBridges.finite_krylov_zero_minimax_radius",
       "axioms": [
         "propext",
         "Classical.choice",

@@ -4,7 +4,8 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-Operational soundness companion for `daoli-kernel` (`daoli-wasm/crates/daoli-kernel`).
+Operational soundness companion for the core β/ζ/ι subset of `daoli-kernel`
+(`daoli-wasm/crates/daoli-kernel`).
 
 Complementary to `DaoliUCIC` (core metatheory) and `DaoliGrammar.Metatheory` (Padoa
 independence), this standalone `Init`-only zero-axiom (`[]`) module proves:
@@ -16,6 +17,15 @@ independence), this standalone `Init`-only zero-axiom (`[]`) module proves:
    syntactic/context non-interference against `S2`/`S3` perturbations.
 3. `dcert_encode_decode_roundtrip` & `dcert_encode_injective`: exact roundtrip
    and injectivity of the `"DCERT\x01"` wire codec matching `daoli-kernel/src/dcert.rs`.
+
+Scope boundary vs. `daoli-kernel/src/check.rs` (v1.1):
+- `KernelSoundness` models only the core β/ζ/ι reduction subset and Bool/Nat prelude;
+  it does not model transparent `delta` unfolding (lazy same-head `delta`), function
+  `eta` conversion, proof irrelevance (`PI`), or `KernelBudget` resource metering.
+- In `KernelSoundness`, `Term.pi` carries `RoleSlot` strictly (`defEq_pi_inv` proves
+  `r1 = r2`), whereas Rust `daoli-kernel/src/check.rs` erases `RoleSlot` during
+  definitional equality (`is_def_eq`) so surface role-annotated types (`若 P 则 Q`)
+  remain definitionally equal to `P → Q`.
 -/
 
 namespace KernelSoundness
@@ -1466,6 +1476,8 @@ private theorem multipar_pi_inv_aux {x u : Term} (h : MultiPar x u) :
     obtain ⟨dom2, cod2, rfl, hd2, hc2⟩ := ih rfl
     exact ⟨dom2, cod2, rfl, .step hd1 hd2, .step hc1 hc2⟩
 
+-- Note: this β/ζ/ι model retains `RoleSlot` syntactically (`r1 = r2`), whereas Rust
+-- `daoli-kernel/src/check.rs` erases `RoleSlot` in `is_def_eq` (`若 P 则 Q ≡ P → Q`).
 theorem defEq_pi_inv {r1 r2 : RoleSlot} {de1 de2 le1 le2 : TaintEffect} {d1 d2 c1 c2 : Term}
     (h : DefEq (.pi r1 de1 le1 d1 c1) (.pi r2 de2 le2 d2 c2)) :
     r1 = r2 ∧ de1 = de2 ∧ le1 = le2 ∧ DefEq d1 d2 ∧ DefEq c1 c2 := by

@@ -16,10 +16,13 @@ RUNTIME = Path("experiments/guarded-alignment-runtime/guarded_alignment")
 
 
 def corpus(train, filename):
-    for base in (ROOT.parent / train, ROOT):
-        path = base / RUNTIME / filename
-        if path.is_file():
-            return json.loads(path.read_text(encoding="utf-8"))
+    for cand in (
+        ROOT / "daoli" / filename,
+        ROOT / RUNTIME / filename,
+        ROOT.parent / train / RUNTIME / filename,
+    ):
+        if cand.is_file():
+            return json.loads(cand.read_text(encoding="utf-8"))
     raise FileNotFoundError(filename)
 
 
@@ -58,7 +61,7 @@ class WasmBackendTest(unittest.TestCase):
         self.assertEqual(report["result"]["exit_code"], case["expected_exit_code"])
 
     def test_projection_audit(self):
-        golden = json.loads((ROOT / RUNTIME / "projection_audit_golden_v1.json").read_text())
+        golden = json.loads((ROOT / "daoli" / "projection_audit_golden_v1.json").read_text())
         case = next(c for c in golden["cases"] if c["id"] == "PA01")
         report = backend.run_prc3_audit({k: v for k, v in case.items() if not k.startswith("expected_")})
         for k in ("verdict", "exit_code", "situational_class"):

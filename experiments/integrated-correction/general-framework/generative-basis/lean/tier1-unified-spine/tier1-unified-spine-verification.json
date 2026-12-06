@@ -1,0 +1,1302 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "bridge_module": "Tier1UnifiedSpine",
+  "checker_files": {
+    "HeadlineContracts.lean": "1c30bce1e201a93ec3bf354ba7d962a000fff944ddb8cd18691b8680a63e7e74",
+    "check_tier1_unified_spine.py": "fad375774486ddf8a4fc01e4d9b92d8462701a19cd3805a691d15a3f2281baec",
+    "test_tier1_unified_spine_tampers.py": "4eb373c674f049c731dbc22b90d8396a3210615872f18eb08604f265f41feedf"
+  },
+  "counts": {
+    "def": 11,
+    "theorem": 21,
+    "type": 10
+  },
+  "frozen": {
+    "diff_main_tip": [
+      "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json"
+    ],
+    "diff_merge_base": [],
+    "head": "b03132d41194dd88ef8f17b55013a879254b1bae",
+    "main": "1674f99dd538857ac087e0eafe52f0786c4ae0ed",
+    "paths": [
+      "becoming/GenerativeCore.lean",
+      "GenerativeCore.lean",
+      "lean-toolchain",
+      "lakefile.toml",
+      "periphery-manifest.json",
+      "lean-architecture.json"
+    ],
+    "status": []
+  },
+  "frozen_paths_checked_untouched": true,
+  "modules": {
+    "Tier1UnifiedSpine": {
+      "authored": {
+        "Tier1UnifiedSpine.EternallyPremiseSound": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1AuditTrace": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "Tier1UnifiedSpine.Tier1ScopeNonEntailments": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive"
+        },
+        "Tier1UnifiedSpine.Tier1SpineLaw": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1SpineSystem": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive"
+        },
+        "Tier1UnifiedSpine.Tier1UnifiedMasterWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive"
+        },
+        "Tier1UnifiedSpine.delayedCollapseTier1Trace": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.idealTier1Trace": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.ideal_delayed_tier1Prefix_eq": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.tier1AuditPrefix": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.tier1EvaluativeWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.tier1SpineLaw_inhabited": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.tier1SpineWitnessSystem": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.tier1_complexity_scope_non_entailments": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.tier1_evaluative_non_entails": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.tier1_model_world_prefix_wall": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.tier1_unified_master_synthesis": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 7,
+      "authored_theorem_count": 6,
+      "authored_type_count": 4,
+      "expected_theorems": [
+        "Tier1UnifiedSpine.tier1_unified_master_synthesis",
+        "Tier1UnifiedSpine.tier1SpineLaw_inhabited",
+        "Tier1UnifiedSpine.ideal_delayed_tier1Prefix_eq",
+        "Tier1UnifiedSpine.tier1_model_world_prefix_wall",
+        "Tier1UnifiedSpine.tier1_evaluative_non_entails",
+        "Tier1UnifiedSpine.tier1_complexity_scope_non_entailments"
+      ],
+      "file": "Tier1UnifiedSpine.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "Tier1UnifiedSpine.QuantumFoundationsBridge",
+        "Tier1UnifiedSpine.ComputationalAndAlignmentSpine",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "OperationalSpace.Base"
+      ],
+      "other_constants": {
+        "Tier1UnifiedSpine.Tier1AuditTrace._sizeOf_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1AuditTrace._sizeOf_inst": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1AuditTrace.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1AuditTrace.ctorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1AuditTrace.mk": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "Tier1UnifiedSpine.Tier1AuditTrace.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1AuditTrace.mk.inj": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.Tier1AuditTrace.mk.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.Tier1AuditTrace.mk.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1AuditTrace.mk.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.Tier1AuditTrace.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1AuditTrace.noConfusionType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1AuditTrace.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "Tier1UnifiedSpine.Tier1AuditTrace.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1AuditTrace.stepCheckPass": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1ScopeNonEntailments.bgk1AndBgk3NotEntailPNeBqp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.Tier1ScopeNonEntailments.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1ScopeNonEntailments.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "Tier1UnifiedSpine.Tier1ScopeNonEntailments.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1ScopeNonEntailments.nexpNotEntailsNp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.Tier1ScopeNonEntailments.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "Tier1UnifiedSpine.Tier1ScopeNonEntailments.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1ScopeNonEntailments.sparseTc0NotEntailsGeneralTc0": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.Tier1ScopeNonEntailments.spineNotEntailsExternalTarget": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.Tier1SpineSystem._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1SpineSystem._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1SpineSystem.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1SpineSystem.cfg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1SpineSystem.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1SpineSystem.gapDelta": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1SpineSystem.gapN": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1SpineSystem.hDelta": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.Tier1SpineSystem.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "Tier1UnifiedSpine.Tier1SpineSystem.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1SpineSystem.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.Tier1SpineSystem.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.Tier1SpineSystem.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1SpineSystem.mk.sizeOf_spec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.Tier1SpineSystem.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1SpineSystem.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1SpineSystem.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "Tier1UnifiedSpine.Tier1SpineSystem.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1UnifiedMasterWitness.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1UnifiedMasterWitness.computationalAndAlignment": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.Tier1UnifiedMasterWitness.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "Tier1UnifiedSpine.Tier1UnifiedMasterWitness.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.Tier1UnifiedMasterWitness.quantumFoundationsBridge": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.Tier1UnifiedMasterWitness.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "Tier1UnifiedSpine.Tier1UnifiedMasterWitness.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.tier1EvaluativeWitness._proof_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.tier1SpineWitnessSystem._proof_1": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "1b6403ded49cb1ae57599042f468af2669ba60580f22b977a6cbf52be4b51a68",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Tier1UnifiedSpine.ComputationalAndAlignmentSpine": {
+      "authored": {
+        "Tier1UnifiedSpine.AlignmentAndPassThroughWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive"
+        },
+        "Tier1UnifiedSpine.ComputationalAndAlignmentSpineWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive"
+        },
+        "Tier1UnifiedSpine.ShallowQuantumPillarWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive"
+        },
+        "Tier1UnifiedSpine.WhiteBoxTC0AndWilliamsWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive"
+        },
+        "Tier1UnifiedSpine.alignment_and_passthrough_holds": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.bgk3_rhg_beats_bgk2_lhv_and_joins_bgk1_lightCone": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.computational_and_alignment_spine_synthesis": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.shallow_quantum_pillar_holds": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.whitebox_tc0_williams_wall1b_holds": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.writeClosureWindow": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.writeClosure_window_fiberSplit_coarsen": {
+          "axioms": [
+            "Quot.sound"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 1,
+      "authored_theorem_count": 6,
+      "authored_type_count": 4,
+      "expected_theorems": [
+        "Tier1UnifiedSpine.bgk3_rhg_beats_bgk2_lhv_and_joins_bgk1_lightCone",
+        "Tier1UnifiedSpine.shallow_quantum_pillar_holds",
+        "Tier1UnifiedSpine.whitebox_tc0_williams_wall1b_holds",
+        "Tier1UnifiedSpine.writeClosure_window_fiberSplit_coarsen",
+        "Tier1UnifiedSpine.alignment_and_passthrough_holds",
+        "Tier1UnifiedSpine.computational_and_alignment_spine_synthesis"
+      ],
+      "file": "Tier1UnifiedSpine/ComputationalAndAlignmentSpine.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "CrossScaleUnification",
+        "QuantumShallowAdvantage",
+        "QuantumAC0Advantage",
+        "FaultTolerantShallowQuantum",
+        "PnPFrontierBridge",
+        "PnPFrontierBridge.WhiteBoxTC0FastCAPP",
+        "AlignmentFrontiers",
+        "RealDynamics.OperationalDichotomy",
+        "Becoming.Kernel.Modal"
+      ],
+      "other_constants": {
+        "Tier1UnifiedSpine.AlignmentAndPassThroughWitness.airGapAndTieredCone": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.AlignmentAndPassThroughWitness.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.AlignmentAndPassThroughWitness.causalPassThroughDichotomy": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.AlignmentAndPassThroughWitness.evalAwareAndSanitization": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.AlignmentAndPassThroughWitness.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "Tier1UnifiedSpine.AlignmentAndPassThroughWitness.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.AlignmentAndPassThroughWitness.onlineDriftAndVille": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.AlignmentAndPassThroughWitness.qtreePathWindowWall": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.AlignmentAndPassThroughWitness.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "Tier1UnifiedSpine.AlignmentAndPassThroughWitness.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.ComputationalAndAlignmentSpineWitness.alignmentAndPassThrough": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.ComputationalAndAlignmentSpineWitness.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.ComputationalAndAlignmentSpineWitness.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "Tier1UnifiedSpine.ComputationalAndAlignmentSpineWitness.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.ComputationalAndAlignmentSpineWitness.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "Tier1UnifiedSpine.ComputationalAndAlignmentSpineWitness.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.ComputationalAndAlignmentSpineWitness.shallowQuantum": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.ComputationalAndAlignmentSpineWitness.twoLayerAndW1Coupling": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.ComputationalAndAlignmentSpineWitness.whiteBoxTc0Williams": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.ShallowQuantumPillarWitness.bgk1Headline": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.ShallowQuantumPillarWitness.bgk3BeatsBgk2Lhv": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.ShallowQuantumPillarWitness.bgk3BeatsNc0LogDepth": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.ShallowQuantumPillarWitness.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.ShallowQuantumPillarWitness.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "Tier1UnifiedSpine.ShallowQuantumPillarWitness.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.ShallowQuantumPillarWitness.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "Tier1UnifiedSpine.ShallowQuantumPillarWitness.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.ShallowQuantumPillarWitness.wkst1CollapsedRphpWall": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.WhiteBoxTC0AndWilliamsWitness.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.WhiteBoxTC0AndWilliamsWitness.compositionGapTowerBlind": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.WhiteBoxTC0AndWilliamsWitness.concreteSpecBelowBrute": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.WhiteBoxTC0AndWilliamsWitness.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "Tier1UnifiedSpine.WhiteBoxTC0AndWilliamsWitness.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.WhiteBoxTC0AndWilliamsWitness.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "Tier1UnifiedSpine.WhiteBoxTC0AndWilliamsWitness.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.WhiteBoxTC0AndWilliamsWitness.sparseBottomWilliamsSep": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.WhiteBoxTC0AndWilliamsWitness.theoremA4cDnfLowerBound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.WhiteBoxTC0AndWilliamsWitness.wall1bDichotomy": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "00eb62ef4fd3c32538b0b8ec46c9928c33224a03eb499ddd717b29bf18a57728",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Tier1UnifiedSpine.QuantumFoundationsBridge": {
+      "authored": {
+        "Tier1UnifiedSpine.CslVsW1Coupling": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive"
+        },
+        "Tier1UnifiedSpine.QuantumFoundationsBridgeWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive"
+        },
+        "Tier1UnifiedSpine.csl_baseDist_dpi_vs_w1_kl_coupling": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.microcausality_spacelike_coarsen_blind": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.microcausality_spacelike_window_agree": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.mutuallySingular_prob_implies_klDiv_top_both": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.pbr_continuous_vs_single_copy_epistemic_wall": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.pbr_measure_kl_top_vs_markovKernel_blindness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.quantum_foundations_bridge_synthesis": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.realHiddenCorrelationTarget": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.realLocalTomoWindow": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.real_local_tomography_coarsen_and_complex_selection": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.real_local_tomography_window_fiberSplit": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.regionExpWindow": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        }
+      },
+      "authored_def_count": 3,
+      "authored_theorem_count": 9,
+      "authored_type_count": 2,
+      "expected_theorems": [
+        "Tier1UnifiedSpine.mutuallySingular_prob_implies_klDiv_top_both",
+        "Tier1UnifiedSpine.pbr_measure_kl_top_vs_markovKernel_blindness",
+        "Tier1UnifiedSpine.pbr_continuous_vs_single_copy_epistemic_wall",
+        "Tier1UnifiedSpine.real_local_tomography_window_fiberSplit",
+        "Tier1UnifiedSpine.real_local_tomography_coarsen_and_complex_selection",
+        "Tier1UnifiedSpine.microcausality_spacelike_window_agree",
+        "Tier1UnifiedSpine.microcausality_spacelike_coarsen_blind",
+        "Tier1UnifiedSpine.csl_baseDist_dpi_vs_w1_kl_coupling",
+        "Tier1UnifiedSpine.quantum_foundations_bridge_synthesis"
+      ],
+      "file": "Tier1UnifiedSpine/QuantumFoundationsBridge.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "QuantumDeepFoundations",
+        "CrossScaleUnification",
+        "Becoming.Kernel.Modal"
+      ],
+      "other_constants": {
+        "Tier1UnifiedSpine.CslVsW1Coupling.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.CslVsW1Coupling.cslBaseDistContract": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.CslVsW1Coupling.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "Tier1UnifiedSpine.CslVsW1Coupling.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.CslVsW1Coupling.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "Tier1UnifiedSpine.CslVsW1Coupling.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.CslVsW1Coupling.sphereS2BreaksCat0": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.CslVsW1Coupling.w1KlZeroCoarsePosTarget": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.CslVsW1Coupling.w1WindowFiberSplit": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.QuantumFoundationsBridgeWitness.bipartiteSpacelikeWindowAgree": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.QuantumFoundationsBridgeWitness.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.QuantumFoundationsBridgeWitness.complexSelection": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.QuantumFoundationsBridgeWitness.cslAndGeometricCapacity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.QuantumFoundationsBridgeWitness.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "Tier1UnifiedSpine.QuantumFoundationsBridgeWitness.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.QuantumFoundationsBridgeWitness.pbrKlTopVsKernelBlind": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.QuantumFoundationsBridgeWitness.realLocalTomoFiberSplit": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Tier1UnifiedSpine.QuantumFoundationsBridgeWitness.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "Tier1UnifiedSpine.QuantumFoundationsBridgeWitness.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "Tier1UnifiedSpine.regionExpWindow._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "0de7f40a810b57bef1544a4f2b5f86e77c1d934ce853cd796f3521113dab31c6",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "order": 215,
+  "package": "Tier1UnifiedSpine",
+  "python_optimize": true,
+  "row": "UNIFY1",
+  "scope": "Tier1UnifiedSpine (Row UNIFY1, order 215, bridges-domain additive downward cross-pillar unification capstone over all 5 Tier-1 pillars, zero UniversalKernel, zero retired compatibility shells, Lean 4 three standard axioms): (1) QuantumFoundationsBridge proves two-sided continuous PBR mutual singularity forces MeasureLedger klDiv = top on both sides vs coarse Markov-kernel DPI blindness and n=1 Lebesgue 1/2 overlap wall, seats real Y x Y local-tomography blindness inside WindowOrder FiberSplit vs arbitrary-dim d >= 3 complex reconstruction, proves relativistic MicrocausalityNet spacelike regionExpWindow invariance & coarsening blindness, and couples spatial CSL l2(N, C) baseDist contraction beside CS3 w1_tv_window_split_coarsens_to_kl_witness, MeanWidthCapacity, CAT(0) vs S^2, and 0-axiom Z ExteriorCAR; (2) ComputationalAndAlignmentSpine directly imports BGK3 FaultTolerantShallowQuantum and chains BGK2 8/9 LHV ceiling strictly below BGK3 3D RHG circuit-level threshold (951/1000, depth=6, p_circ=1/259200) beside BGK1 WindowOrder light-cone blindness and WKST1 collapsed RPHP separation, joins PNP4 white-box TC^0[s_1 = O(n/log n)] FastCAPP x WilliamsBridge vs Wall 1B & Theorem A4c to CrossScaleUnification composed_gap_blind_up_the_tower, and lifts AF1 WriteClosure self-refit wall into WindowOrder FiberSplit vs AirGapCut alongside EvalAware/Dobrushin/Ville/PTO1 QTree and Causal Pass-Through (RealDynamics.OperationalDichotomy); (3) Tier1UnifiedSpine root proves tier1_unified_master_synthesis beside Model-World prefix non-certification (Finite not_entails Eternal), Is-Ought evaluative independence (Dynamics not_entails Orientation), and pillar-grounded complexity scope boundaries (NEXP not_entails NP, sparse TC^0 not_entails general TC^0, QNC^0/3D-RHG not_entails P != BQP). Limitations & what is not proved (Rule 2): Phase 2 compiled and audited under Solo -j 1 Slot 8 after Slots 1-7 landed (zero sorry, zero non-standard axioms, zero unused kernel premises, 23/23 tamper and semantic-wall controls); ParamIndep complexity boundaries establish formal scope independence of our laws (not metamathematical ZFC independence); not proved: P != NP, P != BQP, NP not subseteq P/poly, NEXP not subseteq general TC^0 (s_1 = n^(1+delta)), Hastad switching lemma, interacting Type III QFT, non-Markovian crosstalk resilience, or empirical premise satisfaction.",
+  "source_paths": {
+    "Tier1UnifiedSpine": "tier1-unified-spine/Tier1UnifiedSpine.lean",
+    "Tier1UnifiedSpine.ComputationalAndAlignmentSpine": "tier1-unified-spine/Tier1UnifiedSpine/ComputationalAndAlignmentSpine.lean",
+    "Tier1UnifiedSpine.QuantumFoundationsBridge": "tier1-unified-spine/Tier1UnifiedSpine/QuantumFoundationsBridge.lean"
+  },
+  "source_sha256": {
+    "Tier1UnifiedSpine": "1b6403ded49cb1ae57599042f468af2669ba60580f22b977a6cbf52be4b51a68",
+    "Tier1UnifiedSpine.ComputationalAndAlignmentSpine": "00eb62ef4fd3c32538b0b8ec46c9928c33224a03eb499ddd717b29bf18a57728",
+    "Tier1UnifiedSpine.QuantumFoundationsBridge": "0de7f40a810b57bef1544a4f2b5f86e77c1d934ce853cd796f3521113dab31c6"
+  },
+  "status": "passed",
+  "tampers_checked": true,
+  "tests": {
+    "absolute_path_leak": "passed",
+    "char_literal_positive_control": "passed",
+    "check_only_receipt_mismatch": "passed",
+    "environment_attribute": "passed",
+    "environment_extern": "passed",
+    "environment_implemented_by": "passed",
+    "environment_unsafe": "passed",
+    "firewall_decl_name": "passed",
+    "forbidden_imports": "passed",
+    "headline_type_drift": "passed",
+    "lexical_injection": "passed",
+    "microcausality_signaling_bypass": "passed",
+    "missing_or_renamed_tamper_receipt": "passed",
+    "pbr_single_copy_kl_top_bypass": "passed",
+    "positive_control": "passed",
+    "real_local_tomo_exact_bypass": "passed",
+    "retired_shell_imports": "passed",
+    "source_hygiene": "passed",
+    "tier1_evaluative_entailment_bypass": "passed",
+    "unreferenced_axiom_leak": "passed",
+    "unused_kernel_premise": "passed",
+    "unused_variable_warning": "passed",
+    "write_closure_backedge_bypass": "passed"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261206T152301.768445Z"
+}

@@ -1,4 +1,4 @@
-import ObservationalFidelity
+import ObservationalChannels.ObservationalFidelity
 import ConstructiveSynthesis.APSSelfGeneration
 import ConstructiveSynthesis.WaldChernoffDetection
 import CryptoClosure.ZeroKnowledgeAndThreshold

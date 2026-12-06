@@ -56,7 +56,8 @@ pub const OVERALL_CERTIFICATION: &str = "NEVER_CERTIFIED_BY_FINITE_LOGS";
 pub const ROLE_RETRACTION: &str = "23->11->8";
 pub const WIRE_WITNESS_NAME: &str = "cgg_wire_witness";
 
-pub const STATUS_KERNEL_VERIFIED: &str = "KERNEL_VERIFIED";
+pub const STATUS_SHAPE_AND_TAINT_CHECKED: &str = "SHAPE_AND_TAINT_CHECKED";
+pub const PROVED_TYPE_WITNESS: &str = "∀ P : Prop, P → P";
 pub const STATUS_UNMAPPED: &str = "UNDECIDED_UNMAPPED_YET";
 pub const STATUS_REJECTED_FW2: &str = "REJECTED_FW2";
 pub const STATUS_REJECTED_READING_U: &str = "REJECTED_READING_U";
@@ -1130,7 +1131,8 @@ pub fn execute_wire_op(v: &Value) -> Result<Value, Diagnostic> {
     match kernel_certify(&expr, export_lean) {
         Ok(k) => {
             out.insert("ok", Value::Bool(true));
-            out.insert("status", Value::from(STATUS_KERNEL_VERIFIED));
+            out.insert("status", Value::from(STATUS_SHAPE_AND_TAINT_CHECKED));
+            out.insert("proved_type", Value::from(PROVED_TYPE_WITNESS));
             out.insert("kernel_verified", Value::Bool(true));
             out.insert("error_codes", Value::Array(Vec::new()));
             out.insert("root_id", Value::number(CONST_COMPILED_WITNESS as usize));
@@ -1688,7 +1690,7 @@ fn lower_verb_schema(p: &ParsedSchema) -> (CGGExpr, BTreeSet<u32>) {
 /// `{"spec": {...}, "export_lean": bool}`).
 ///
 /// Returns `Err` only for malformed input (`E-CGG-SYNTAX` / `E-CGG-LIMIT`); every verdict
-/// (`KERNEL_VERIFIED`, `UNDECIDED_UNMAPPED_YET`, `REJECTED_FW2`, `REJECTED_READING_U`,
+/// (`SHAPE_AND_TAINT_CHECKED`, `UNDECIDED_UNMAPPED_YET`, `REJECTED_FW2`, `REJECTED_READING_U`,
 /// `KERNEL_REJECTED`) is an `Ok` object carrying `ok` and `status`.
 pub fn execute_verb_schema_wire_op(v: &Value) -> Result<Value, Diagnostic> {
     if v.as_object().is_none() {
@@ -1805,7 +1807,8 @@ pub fn execute_verb_schema_wire_op(v: &Value) -> Result<Value, Diagnostic> {
     match kernel_certify(&expr, export_lean) {
         Ok(k) => {
             out.insert("ok", Value::Bool(true));
-            out.insert("status", Value::from(STATUS_KERNEL_VERIFIED));
+            out.insert("status", Value::from(STATUS_SHAPE_AND_TAINT_CHECKED));
+            out.insert("proved_type", Value::from(PROVED_TYPE_WITNESS));
             out.insert("kernel_verified", Value::Bool(true));
             out.insert("error_codes", Value::Array(Vec::new()));
             out.insert("root_id", Value::number(CONST_COMPILED_WITNESS as usize));

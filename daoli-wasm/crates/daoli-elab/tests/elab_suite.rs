@@ -16,8 +16,12 @@ fn wall_witness_suite_all_cases_pass() {
     assert_eq!(report.passed, report.total);
     assert!(compiled.len() >= 10);
     for (id, p) in compiled {
-        let lean = p.lean4.as_ref().expect("lean4 exported");
-        assert!(lean.contains("#print axioms "), "missing #print axioms for {}", id);
+        if p.root_eff.stratum == Stratum::S1 {
+            let lean = p.lean4.as_ref().expect("lean4 exported");
+            assert!(lean.contains("#print axioms "), "missing #print axioms for {}", id);
+        } else {
+            assert!(p.lean4.is_none(), "non-S1 {} must not export Lean 4", id);
+        }
     }
 }
 
@@ -178,8 +182,16 @@ fn cgg_op8_hooks_elaborate_and_verify() {
         let outcome = daoli_elab::elaborate_cgg_hook(id, true)
             .unwrap_or_else(|e| panic!("hook {} failed: {:?}", id, e));
         assert!(outcome.proof.dcert_bytes.starts_with(b"DCERT\x01"));
-        let lean = outcome.proof.lean4.as_ref().expect("lean4 exported");
-        assert!(lean.contains("#print axioms "), "missing axioms line for {}", outcome.spec.id);
+        if outcome.proof.root_eff.stratum == Stratum::S1 {
+            let lean = outcome.proof.lean4.as_ref().expect("lean4 exported");
+            assert!(lean.contains("#print axioms "), "missing axioms line for {}", outcome.spec.id);
+        } else {
+            assert!(
+                outcome.proof.lean4.is_none(),
+                "non-S1 hook {} must not export Lean 4",
+                outcome.spec.id
+            );
+        }
     }
 }
 
@@ -200,6 +212,7 @@ fn w3f1_cp1_canonical_shi_eff_brackets_and_dang_split() {
     let out = compile_and_verify(ok_src, None, true)
         .expect("canonical 施 + [用]/[愿]/[应] must elaborate");
     assert!(out.dcert_bytes.starts_with(b"DCERT\x01"));
+    assert!(out.lean4.is_none(), "S3 root must skip Lean 4 export");
 
     // 2. `[读]` / `[U]` isolated reading cannot enter S1/S2/S3 theorem (`E-READ-IMPORT`)
     let u_leak_src = r#"

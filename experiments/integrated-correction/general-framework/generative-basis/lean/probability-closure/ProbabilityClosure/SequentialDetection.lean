@@ -1,6 +1,6 @@
 import ConstructiveSynthesis.WaldChernoffDetection
 import ConstructiveSynthesis.VilleSupermartingale
-import ObservationalFidelity
+import ObservationalChannels.ObservationalFidelity
 import FreeEnergyReals
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic

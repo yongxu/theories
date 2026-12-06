@@ -348,8 +348,6 @@ TESTS = {
                              'daoli/zh_grammar_golden_v1.json',
                              'daoli/prc_v3_adt_schema.json',
                              'experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar.py',
-                             'experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar_golden_v1.json',
-                             'experiments/guarded-alignment-runtime/guarded_alignment/prc_v3_adt_schema.json',
                              'theories/becoming/daoli/DAOLI-*.zh.md', LEAN + '/**/*.lean',
                              LEAN + '/daoli-l2/**', 'daoli-wasm/**'),
     'test_index_render': (),

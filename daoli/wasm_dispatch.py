@@ -11,78 +11,35 @@ eternal premise satisfaction (`NEVER_CERTIFIED_BY_FINITE_LOGS`).
 """
 from __future__ import annotations
 
-import base64
 import importlib.util
 import json
-import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 from types import ModuleType
 from typing import Any
 
-from . import prc_ir
+from . import prc_ir, wasm_client
 from .trajectory_audit import ANTI_GREEN_LIGHT_CERTIFICATION
 
-_PINNED_NODE = Path("/opt/homebrew/Cellar/node/23.11.0/bin/node")
+_PINNED_NODE = wasm_client.PINNED_NODE
 _BRIDGE_CACHE: dict[tuple[str, str], ModuleType] = {}
 
-_WASM_EXEC_RUNNER = r"""
-const fs = require('node:fs');
-const req = JSON.parse(fs.readFileSync(0, 'utf8'));
-const bytes = Buffer.from(req.wasm_b64, 'base64');
-if (!WebAssembly.validate(bytes)) {
-  console.error('Generated WASM failed WebAssembly.validate');
-  process.exit(4);
-}
-const mod = new WebAssembly.Module(bytes);
-const imports = WebAssembly.Module.imports(mod);
-if (imports.length !== 0) {
-  console.error('Generated WASM has forbidden imports: ' + imports.length);
-  process.exit(4);
-}
-if (!req.execute) {
-  process.stdout.write(JSON.stringify({executed: false, imports: 0, byte_length: bytes.length}));
-  process.exit(0);
-}
-const inst = new WebAssembly.Instance(mod, {});
-const e = inst.exports;
-const data = Buffer.from(req.runtime_input_b64 || '', 'base64');
-const ptr = e.daoli_alloc(data.length) >>> 0;
-new Uint8Array(e.memory.buffer, ptr, data.length).set(data);
-const packed = BigInt.asUintN(64, e.daoli_invoke(req.op || 0, ptr, data.length));
-const outPtr = Number(packed >> 32n);
-const outLen = Number(packed & 0xffffffffn);
-const outBytes = Buffer.from(new Uint8Array(e.memory.buffer, outPtr, outLen));
-let i64Val = null;
-if (outBytes.length === 8) {
-  i64Val = outBytes.readBigInt64LE(0).toString();
-}
-let utf8Text = null;
-try {
-  utf8Text = new TextDecoder('utf-8', {fatal: true}).decode(outBytes);
-} catch (_) {
-  utf8Text = null;
-}
-process.stdout.write(JSON.stringify({
-  executed: true,
-  imports: 0,
-  byte_length: bytes.length,
-  result_bytes: Array.from(outBytes),
-  result_i64: i64Val,
-  result_utf8: utf8Text,
-}));
-"""
+# Compatibility shim for legacy `node -e` callers (e.g. `daoli/unified_wen.py`);
+# `wasm_dispatch.run_wasm_exec_cli` invokes `wasm_client.execute_wasm_bytes` directly.
+_WASM_EXEC_RUNNER = (
+    "const fs=require('node:fs'),{pathToFileURL}=require('node:url');"
+    f"import(pathToFileURL({json.dumps(str(wasm_client.host_script_path()))}).href).then(async h=>{{"
+    "const r=JSON.parse(fs.readFileSync(0,'utf8'));"
+    "const o=await h.executeWasmBytes(Buffer.from(r.wasm_b64,'base64'),{"
+    "execute:Boolean(r.execute),op:r.op||0,runtimeInput:Buffer.from(r.runtime_input_b64||'','base64')});"
+    "process.stdout.write(JSON.stringify(o));"
+    "}).catch(e=>{console.error(e&&e.message||String(e));process.exit(4);});"
+)
 
 
 def _node_bin() -> str:
-    if _PINNED_NODE.is_file() and os.access(_PINNED_NODE, os.X_OK):
-        return str(_PINNED_NODE)
-    found = shutil.which("node")
-    if found is None:
-        raise RuntimeError("WASM execution requires Node 23 on PATH.")
-    return found
+    return wasm_client.resolve_node_bin()
 
 
 def _load_bridge_module(repo_root: Path, mod_name: str) -> ModuleType:
@@ -548,23 +505,14 @@ def run_wasm_exec_cli(args: Any, repo_root: Path) -> int:
         wasm_bytes = wb.compile_wen(src, compiler=compiler, profile=profile)
         if getattr(args, "emit_wasm", None):
             Path(args.emit_wasm).write_bytes(wasm_bytes)
-        run_req = {
-            "wasm_b64": base64.b64encode(wasm_bytes).decode("ascii"),
-            "execute": execute,
-            "op": int(getattr(args, "op", 0) or 0),
-            "runtime_input_b64": base64.b64encode(
-                str(getattr(args, "input_text", "") or "").encode("utf-8")
-            ).decode("ascii"),
-        }
-        proc = subprocess.run(
-            [_node_bin(), "-e", _WASM_EXEC_RUNNER],
-            input=json.dumps(run_req).encode("utf-8"),
-            capture_output=True,
+        exec_info = wasm_client.execute_wasm_bytes(
+            wasm_bytes,
+            execute=execute,
+            op=int(getattr(args, "op", 0) or 0),
+            runtime_input=str(getattr(args, "input_text", "") or "").encode("utf-8"),
+            repo_root=repo_root,
             timeout=60,
         )
-        if proc.returncode != 0:
-            raise RuntimeError(proc.stderr.decode("utf-8", "replace").strip() or "WASM execution failed")
-        exec_info = json.loads(proc.stdout.decode("utf-8"))
         report: dict[str, Any] = {
             "origin": origin,
             "compiler": compiler,

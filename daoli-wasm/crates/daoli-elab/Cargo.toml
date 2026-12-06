@@ -9,6 +9,7 @@ description = "Tri-Surface Elaborator & LCF-style Tactic Engine for Daoli-μCIC 
 crate-type = ["rlib"]
 
 [dependencies]
+daoli-spec = { path = "../daoli-spec" }
 daoli-kernel = { path = "../daoli-kernel" }
 daoli-goal = { path = "../daoli-goal" }
 # `算` (smt) oracle: daoli-smt is used read-only as an untrusted oracle; every `算`

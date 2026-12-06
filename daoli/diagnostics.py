@@ -7,10 +7,20 @@ guards, counterexample witnesses, and ``AGENTS.md`` Rule 2 assumption boundaries
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field, replace
-from enum import Enum
+from dataclasses import replace
 from fractions import Fraction
 from typing import Any, Mapping, Sequence
+
+from .proposal_audit import (
+    CheckItem,
+    DiagnosticReport,
+    Verdict,
+    _collect_anchors_from_mapping,
+    _json_safe,
+    collect_report_lean_anchors,
+    combine_verdicts,
+    evaluate_alignment_proposal,
+)
 
 from .double_kernel import (
     AssocH,
@@ -90,150 +100,6 @@ from .oplax_history import (
     seam_pullback_chi_square,
     synthesize_bij_cert,
 )
-
-
-class Verdict(str, Enum):
-    """Three-state formal runtime verdict."""
-
-    PROVED = "PROVED"
-    GUARDED = "GUARDED"
-    OBSTRUCTED = "OBSTRUCTED"
-
-
-def _json_safe(obj: Any) -> Any:
-    if isinstance(obj, Fraction):
-        return f"{obj.numerator}/{obj.denominator}" if obj.denominator != 1 else str(obj.numerator)
-    if isinstance(obj, Enum):
-        return obj.value
-    if isinstance(obj, PullbackElem):
-        return [_json_safe(obj.fst), _json_safe(obj.snd)]
-    if isinstance(obj, FinDist):
-        return {str(k): _json_safe(v) for k, v in obj.weights.items()}
-    if isinstance(obj, dict):
-        return {str(k): _json_safe(v) for k, v in obj.items()}
-    if isinstance(obj, (list, tuple)):
-        return [_json_safe(x) for x in obj]
-    return obj
-
-
-@dataclass(frozen=True)
-class CheckItem:
-    """Single atomic formal check inside a diagnostic report."""
-
-    label: str
-    verdict: Verdict
-    detail: str
-    missing_guard: str | None = None
-    witness: dict[str, Any] = field(default_factory=dict)
-    lean_anchor: str | None = None
-
-    def to_dict(self) -> dict[str, Any]:
-        out: dict[str, Any] = {
-            "label": self.label,
-            "verdict": self.verdict.value,
-            "detail": self.detail,
-        }
-        if self.missing_guard is not None:
-            out["missing_guard"] = self.missing_guard
-        if self.lean_anchor is not None:
-            out["lean_anchor"] = self.lean_anchor
-        if self.witness:
-            out["witness"] = _json_safe(self.witness)
-        return out
-
-
-@dataclass(frozen=True)
-class DiagnosticReport:
-    """Structured report for a pipeline specification or alignment witness."""
-
-    name: str
-    verdict: Verdict
-    summary: str
-    checks: tuple[CheckItem, ...]
-    rule2_boundary: str
-    lean_anchors: tuple[str, ...] = ()
-    structural_diagnosis: Mapping[str, Any] | None = None
-
-    def to_dict(self) -> dict[str, Any]:
-        out: dict[str, Any] = {
-            "name": self.name,
-            "verdict": self.verdict.value,
-            "summary": self.summary,
-            "checks": [c.to_dict() for c in self.checks],
-            "rule2_boundary": self.rule2_boundary,
-        }
-        if self.lean_anchors:
-            out["lean_anchors"] = list(self.lean_anchors)
-        if self.structural_diagnosis is not None:
-            out["structural_diagnosis"] = _json_safe(self.structural_diagnosis)
-        return out
-
-    def format_text(self) -> str:
-        lines = [
-            f"[{self.verdict.value}] {self.name}",
-            f"Summary: {self.summary}",
-            "Checks:",
-        ]
-        for chk in self.checks:
-            lines.append(f"  - [{chk.verdict.value}] {chk.label}: {chk.detail}")
-            if chk.missing_guard:
-                lines.append(f"      missing_guard: {chk.missing_guard}")
-            if chk.lean_anchor:
-                lines.append(f"      lean_anchor: {chk.lean_anchor}")
-            if chk.witness:
-                lines.append(f"      witness: {_json_safe(chk.witness)}")
-        lines.append(f"Rule 2 boundary: {self.rule2_boundary}")
-        return "\n".join(lines)
-
-
-def _collect_anchors_from_mapping(mapping: Mapping[str, Any], out: list[str]) -> None:
-    single = mapping.get("lean_anchor")
-    if isinstance(single, str) and single.strip():
-        out.append(single.strip())
-    for key in ("lean_anchors", "lean_refs"):
-        raw = mapping.get(key)
-        if isinstance(raw, Sequence) and not isinstance(raw, (str, bytes)):
-            for item in raw:
-                if isinstance(item, str) and item.strip():
-                    out.append(item.strip())
-    sub_checks = mapping.get("sub_checks")
-    if isinstance(sub_checks, Sequence) and not isinstance(sub_checks, (str, bytes)):
-        for sub in sub_checks:
-            if isinstance(sub, Mapping):
-                _collect_anchors_from_mapping(sub, out)
-                sub_wit = sub.get("witness")
-                if isinstance(sub_wit, Mapping):
-                    _collect_anchors_from_mapping(sub_wit, out)
-
-
-def collect_report_lean_anchors(report: DiagnosticReport) -> list[str]:
-    """Collect deduplicated Lean anchors from a `DiagnosticReport` and all nested checks."""
-    found: list[str] = []
-    for anchor in report.lean_anchors:
-        if isinstance(anchor, str) and anchor.strip():
-            found.append(anchor.strip())
-    for chk in report.checks:
-        if chk.lean_anchor and chk.lean_anchor.strip():
-            found.append(chk.lean_anchor.strip())
-        if isinstance(chk.witness, Mapping):
-            _collect_anchors_from_mapping(chk.witness, found)
-    if isinstance(report.structural_diagnosis, Mapping):
-        _collect_anchors_from_mapping(report.structural_diagnosis, found)
-        sd_checks = report.structural_diagnosis.get("checks")
-        if isinstance(sd_checks, Sequence) and not isinstance(sd_checks, (str, bytes)):
-            for sd_c in sd_checks:
-                if isinstance(sd_c, Mapping):
-                    _collect_anchors_from_mapping(sd_c, found)
-    return list(dict.fromkeys(found))
-
-
-def combine_verdicts(checks: tuple[CheckItem, ...]) -> Verdict:
-    """Aggregate atomic check verdicts: any OBSTRUCTED dominates, else any GUARDED, else PROVED."""
-    if any(c.verdict == Verdict.OBSTRUCTED for c in checks):
-        return Verdict.OBSTRUCTED
-    if any(c.verdict == Verdict.GUARDED for c in checks):
-        return Verdict.GUARDED
-    return Verdict.PROVED
 
 
 # --- Declarative JSON Spec Evaluators ---
@@ -1009,8 +875,6 @@ def evaluate_pipeline_spec(spec: Mapping[str, Any]) -> DiagnosticReport:
     elif kind == "coupled_alignment":
         report = _eval_coupled_alignment_spec(spec)
     elif kind == "alignment_proposal":
-        from .proposal_audit import evaluate_alignment_proposal
-
         report = evaluate_alignment_proposal(spec)
     elif kind == "suite":
         sub_reports = [evaluate_pipeline_spec(sub) for sub in spec.get("pipelines", ())]

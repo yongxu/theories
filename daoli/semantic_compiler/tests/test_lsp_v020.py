@@ -299,14 +299,14 @@ class TestLspV020HoverAndVerifyKernel(unittest.TestCase):
         analysis = analyze_document(doc.text, context_school="zhidao")
         sent = analysis.sentences[0]
         sent.op14_summary = {
-            "status": "KERNEL_VERIFIED",
+            "status": "FINITE_MODEL_PROPERTY_PROVED",
             "sha256": "a" * 64,
             "dcert_len": 4096,
             "thm_unfolding_step": "proved",
             "thm_open_future_or_capture": "OpenFuture",
         }
         md = render_hover_markdown(analysis, sent, sent.result.expr, doc)
-        self.assertIn("Op 14 status: `KERNEL_VERIFIED`", md)
+        self.assertIn("Op 14 status: `FINITE_MODEL_PROPERTY_PROVED`", md)
         self.assertIn("`thm_open_future_or_capture`: `OpenFuture`", md)
 
     def test_verify_kernel_s1_op12_and_op13_local_registry(self) -> None:
@@ -341,7 +341,7 @@ class TestLspV020HoverAndVerifyKernel(unittest.TestCase):
 
         v12 = by_id[2]["result"]
         self.assertIs(v12["ok"], True, v12)
-        self.assertEqual(v12["status"], "KERNEL_VERIFIED")
+        self.assertEqual(v12["status"], "SHAPE_AND_TAINT_CHECKED")
         self.assertIs(v12["kernel_verified"], True)
         self.assertEqual(v12["overall_certification"], OVERALL_CERTIFICATION)
         self.assertEqual(v12["op"], 12)
@@ -349,11 +349,14 @@ class TestLspV020HoverAndVerifyKernel(unittest.TestCase):
         self.assertEqual(v12["sentence"], "外推则坠。")
         self.assertRegex(v12["sha256"], r"^[0-9a-f]{64}$")
         self.assertGreater(v12["dcert_len"], 0)
-        self.assertIn("DaoliKernelExport", v12["lean4"])
+        # Op 12 lowers via effect-polymorphic combinators (eff_params > 0), so
+        # daoli-kernel v1.1's clean-S1 Lean 4 export gate emits TaintDrop.
+        self.assertIsNone(v12["lean4"])
+        self.assertEqual(v12["op12"].get("lean4_error"), "TaintDrop")
 
         v13_def = by_id[3]["result"]
         self.assertIs(v13_def["ok"], True, v13_def)
-        self.assertEqual(v13_def["status"], "KERNEL_VERIFIED")
+        self.assertEqual(v13_def["status"], "SHAPE_AND_TAINT_CHECKED")
         self.assertIs(v13_def["kernel_verified"], True)
         self.assertEqual(v13_def["op"], 13)
         self.assertEqual(v13_def["verb"], "遮")
@@ -363,12 +366,12 @@ class TestLspV020HoverAndVerifyKernel(unittest.TestCase):
 
         v13_claim = by_id[4]["result"]
         self.assertIs(v13_claim["ok"], True, v13_claim)
-        self.assertEqual(v13_claim["status"], "KERNEL_VERIFIED")
+        self.assertEqual(v13_claim["status"], "SHAPE_AND_TAINT_CHECKED")
         self.assertIs(v13_claim["kernel_verified"], True)
         self.assertEqual(v13_claim["op"], 13)
         self.assertEqual(v13_claim["verb"], "遮")
         self.assertIsNotNone(v13_claim["op12"])
-        self.assertEqual(v13_claim["op12"]["status"], "KERNEL_VERIFIED")
+        self.assertEqual(v13_claim["op12"]["status"], "SHAPE_AND_TAINT_CHECKED")
         self.assertRegex(v13_claim["sha256"], r"^[0-9a-f]{64}$")
 
     def test_verify_kernel_fw2_s3_anchor_and_rule2_undecided(self) -> None:
@@ -542,8 +545,97 @@ class TestLspV020HoverAndVerifyKernel(unittest.TestCase):
         msgs = _parse_frames(proc.stdout)
         by_id = _responses_by_id(msgs)
         self.assertEqual(by_id[1]["result"]["serverInfo"]["version"], "0.2.0")
-        self.assertEqual(by_id[2]["result"]["status"], "KERNEL_VERIFIED")
+        self.assertEqual(by_id[2]["result"]["status"], "SHAPE_AND_TAINT_CHECKED")
         self.assertEqual(by_id[2]["result"]["school"], "daoist")
+
+
+class TestLspFormalWenRouting(unittest.TestCase):
+    """Formal `.wen` routing: no false `RULE2-UNMAPPED-YET`, elab routing, prose preserved."""
+
+    def test_formal_wen_declarations_do_not_spam_rule2_and_route_to_elab(self) -> None:
+        uri = "file:///tmp/formal-sample.wen"
+        wen_text = (
+            "-- formal comment mentioning 鲲 and 东西\n"
+            "引入序;\n"
+            "型 MyNat : Type := zero | succ MyNat;\n"
+            "定 id_nat (x : DNat) : DNat := x;\n"
+            "定理 u : 凡 (x : DNat), DEq DNat x x := 以证 {\n"
+            "  引入 x;\n"
+            "  同反\n"
+            "};\n"
+        )
+        seen_elab_sources: list[str] = []
+
+        def fake_elab(source: str) -> dict[str, Any]:
+            seen_elab_sources.append(source)
+            return {"ok": True, "verdict": "ELAB_OK"}
+
+        with patch.object(daoli_lsp, "_route_formal_wen_to_elab", side_effect=fake_elab):
+            stream = b"".join([
+                _req(1, "initialize", {"capabilities": {}}),
+                _notif("initialized", {}),
+                _notif("textDocument/didOpen", {
+                    "textDocument": {"uri": uri, "languageId": "daoli", "version": 1, "text": wen_text},
+                }),
+                _req(2, "textDocument/hover", {
+                    "textDocument": {"uri": uri},
+                    "position": {"line": 4, "character": 0},
+                }),
+                _req(3, "textDocument/documentSymbol", {
+                    "textDocument": {"uri": uri},
+                }),
+                _req(4, "shutdown"),
+                _notif("exit"),
+            ])
+            _, msgs = _run_session(stream)
+
+        diags = _published_diags(msgs)
+        self.assertEqual(len(diags), 1)
+        rule2_diags = [d for d in diags[0]["diagnostics"] if d["code"] == "RULE2-UNMAPPED-YET"]
+        self.assertEqual(rule2_diags, [], diags)
+        self.assertEqual(diags[0]["diagnostics"], [])
+        self.assertEqual(len(seen_elab_sources), 1)
+        self.assertIn("定理 u", seen_elab_sources[0])
+
+        by_id = _responses_by_id(msgs)
+        hover_md = by_id[2]["result"]["contents"]["value"]
+        self.assertIn("formal `文` declaration", hover_md)
+        self.assertIn("ELAB_OK", hover_md)
+        symbols = by_id[3]["result"]
+        self.assertTrue(any("定理 u" in s["name"] for s in symbols), symbols)
+
+    def test_mixed_wen_and_prose_keeps_rule2_on_prose_and_clears_full_map(self) -> None:
+        mixed = "序;\n[理×本] 归图 Entropy {\n  native := [\"Entropy\", \"熵\"];\n  taint := S1;\n};\n鲲。\n"
+        analysis = analyze_document(mixed, uri="file:///tmp/mixed.wen")
+        rule2 = [d for d in analysis.diagnostics() if d.code == "RULE2-UNMAPPED-YET"]
+        self.assertEqual(len(rule2), 1, analysis.diagnostics())
+        self.assertIn("鲲", rule2[0].message)
+
+        full_map = (_REPO_ROOT / "theories" / "becoming" / "daoli" / "DAOLI-WEN-FULL-MAP.wen").read_text(
+            encoding="utf-8"
+        )
+        full_analysis = analyze_document(full_map, uri="file:///tmp/DAOLI-WEN-FULL-MAP.wen")
+        full_rule2 = [d for d in full_analysis.diagnostics() if d.code == "RULE2-UNMAPPED-YET"]
+        self.assertEqual(full_rule2, [], f"False RULE2-UNMAPPED-YET on DAOLI-WEN-FULL-MAP.wen: {full_rule2[:5]}")
+
+    def test_wen_compiler_seven_files_zero_exceptions_zero_false_rule2(self) -> None:
+        wen_dir = _REPO_ROOT / "daoli-wasm" / "wen-compiler"
+        names = (
+            "lexer.wen",
+            "main.wen",
+            "parser.wen",
+            "runtime.wen",
+            "syntax.wen",
+            "taint_anf.wen",
+            "wasm_emit.wen",
+        )
+        for fname in names:
+            with self.subTest(file=fname):
+                path = wen_dir / fname
+                text = path.read_text(encoding="utf-8")
+                analysis = analyze_document(text, uri=path.resolve().as_uri())
+                rule2 = [d for d in analysis.diagnostics() if d.code == "RULE2-UNMAPPED-YET"]
+                self.assertEqual(rule2, [], f"False RULE2-UNMAPPED-YET on {fname}: {rule2[:5]}")
 
 
 class TestVsCodeExtensionAndHygiene(unittest.TestCase):

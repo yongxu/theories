@@ -23,8 +23,7 @@ const env = {
 };
 
 const nodeBin = process.execPath;
-const p3f01Rel =
-  "experiments/guarded-alignment-runtime/guarded_alignment/prc_cases/phase3_fresh/p3f01.json";
+const p3f01Rel = "daoli/prc_cases/phase3_fresh/p3f01.json";
 const hasSiblingPrc1 =
   existsSync(path.join(repoRoot, p3f01Rel)) ||
   existsSync(path.join(path.dirname(repoRoot), "prc1-compiler", p3f01Rel));
@@ -32,6 +31,7 @@ const hasSiblingPrc1 =
 const ALL_CRATES = [
   "daoli-kernel",
   "daoli-kernel-wasm",
+  "daoli-spec",
   "daoli-core",
   "daoli-core-wasm",
   "daoli-stage0",
@@ -213,6 +213,16 @@ function computePlan(opts) {
       ) {
         addAll();
       } else if (
+        f.startsWith("daoli-wasm/crates/daoli-spec/") ||
+        f.startsWith("spec/") ||
+        f === "tools/daoli_spec_gen.py"
+      ) {
+        addBuild(
+          ["daoli-spec", ...TAG_CRATES.elab, ...TAG_CRATES.cgg],
+          [...TAG_WASMS.elab, ...TAG_WASMS.cgg],
+          ["12", "13", "21", "21b", "22"],
+        );
+      } else if (
         f.startsWith("daoli-wasm/crates/daoli-core/") ||
         f.startsWith("daoli-wasm/crates/daoli-core-wasm/")
       ) {
@@ -265,7 +275,7 @@ function computePlan(opts) {
         f.startsWith("daoli/semantic_compiler/") ||
         f === "daoli/canonical_lexicon.py" ||
         f === "daoli/zh_grammar.py" ||
-        f === "daoli/cgg_reference.py" ||
+        f === "daoli/unified_compiler.py" ||
         f === "daoli/cgg_golden_v1.json" ||
         f === "daoli/wasm_dispatch.py"
       ) {

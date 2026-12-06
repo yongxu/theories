@@ -87,6 +87,7 @@ def _find_benchmark_shards(root: Path) -> list[Path]:
     runtime_root = root / "experiments" / "guarded-alignment-runtime"
     shards: list[Path] = []
     for sub in (
+        root / "daoli" / "prc_cases",
         runtime_root / "guarded_alignment" / "prc_cases",
         runtime_root / "guarded_alignment" / "golden_cases",
         runtime_root / "guarded_alignment" / "cases",
@@ -1204,7 +1205,6 @@ class TestE2EA3TargetBRefuterAndLeanWitness(unittest.TestCase):
             "typed_ir.py",
             "unified_runtime.py",
             "prc_ir.py",
-            "prc_runtime.py",
             "target_a.py",
             "prc_surface.py",
         ):

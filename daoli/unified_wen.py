@@ -30,6 +30,22 @@ import base64
 import subprocess
 
 
+def _reject_spec_float(token: str) -> Any:
+    raise ValueError(f"Floating-point literal forbidden in surface_keywords spec: {token!r}")
+
+
+def _reject_spec_nonfinite(token: str) -> Any:
+    raise ValueError(f"Non-finite constant forbidden in surface_keywords spec: {token!r}")
+
+
+_SURFACE_SPEC_PATH: Path = Path(__file__).resolve().parent.parent / "spec" / "surface_keywords.json"
+_SURFACE_SPEC: dict[str, Any] = json.loads(
+    _SURFACE_SPEC_PATH.read_text(encoding="utf-8"),
+    parse_float=_reject_spec_float,
+    parse_constant=_reject_spec_nonfinite,
+)
+
+
 @dataclass(frozen=True)
 class UnifiedKeywordEntry:
     concept_id: str
@@ -41,92 +57,39 @@ class UnifiedKeywordEntry:
     compat_aliases: tuple[str, ...] = ()
 
 
-# Canonical Unified 文 1.0 Keyword Table (`CP1` FiberContextDisjoint-verified, M2 Wall 3 aligned).
-UNIFIED_WEN_1_0_KEYWORDS: tuple[UnifiedKeywordEntry, ...] = (
-    # --- ClusterHead & Wall4Head fibers (M2 18 syntactic/register heads) ---
-    UnifiedKeywordEntry("cluster.shape", "ClusterHead", "S1", "形", "整体形", "Obj.Shape"),
-    UnifiedKeywordEntry("cluster.rel", "ClusterHead", "S1", "关", "关系簇", "Rel.Cluster"),
-    UnifiedKeywordEntry("wall4.quote", "Wall4Head", "META", "称", "分层称", "Quote_n"),
-    # --- DeclHead fiber ---
-    UnifiedKeywordEntry("decl.prelude", "DeclHead", "META", "序", "引入序", "prelude"),
-    UnifiedKeywordEntry("decl.entry", "DeclHead", "EXEC", "入口", "程序入口", "entry"),
-    UnifiedKeywordEntry("decl.domain", "DeclHead", "S1", "域", "论域", "domain"),
-    UnifiedKeywordEntry("decl.sys", "DeclHead", "S1", "系", "系统", "sys"),
-    UnifiedKeywordEntry("decl.scale", "DeclHead", "S1", "尺", "尺度", "scale"),
-    UnifiedKeywordEntry("decl.pair", "DeclHead", "S1", "耦", "耦合", "couple"),
-    UnifiedKeywordEntry("decl.map", "DeclHead", "S1", "映", "映射", "map"),
-    UnifiedKeywordEntry("decl.law", "DeclHead", "S1", "律", "定理", "theorem", ("law",)),
-    UnifiedKeywordEntry("decl.struct", "DeclHead", "S1", "构", "结构体", "struct"),
-    UnifiedKeywordEntry("decl.class", "DeclHead", "S1", "类", "类型类", "class"),
-    UnifiedKeywordEntry("decl.inductive", "DeclHead", "S1", "型", "归纳", "inductive"),
-    UnifiedKeywordEntry("decl.fn", "DeclHead", "EXEC", "函", "定义", "fn", ("def", "定", "术")),
-    UnifiedKeywordEntry("decl.anchor", "DeclHead", "S1", "锚", "形式锚", "lean_anchor"),
-    UnifiedKeywordEntry("decl.claim", "DeclHead", "S2", "测", "检验", "check"),
-    UnifiedKeywordEntry("decl.monitor", "DeclHead", "S2", "监", "监控", "monitor"),
-    UnifiedKeywordEntry("decl.run", "DeclHead", "S2", "行", "执行", "run"),
-    UnifiedKeywordEntry("decl.offer", "DeclHead", "S3", "愿", "愿景", "offer"),
-    UnifiedKeywordEntry("decl.reading", "DeclHead", "U", "读", "解读", "reading"),
-    # --- ExprHead fiber (disjoint from DeclHead; lawful operator ⊥ domain reuse of 函/令/若/配/返/假) ---
-    UnifiedKeywordEntry("expr.let", "ExprHead", "EXEC", "令", "设", "let"),
-    UnifiedKeywordEntry("expr.if", "ExprHead", "EXEC", "若", "如果", "if"),
-    UnifiedKeywordEntry("expr.suppose", "ExprHead", "S1", "假", "假如框", "suppose"),
-    UnifiedKeywordEntry("expr.match", "ExprHead", "EXEC", "配", "匹配", "match"),
-    UnifiedKeywordEntry("expr.return", "ExprHead", "EXEC", "返", "返回", "return"),
-    UnifiedKeywordEntry("expr.lambda", "ExprHead", "S1", "函", "映射函", "lam", ("fun", "λ")),
-    UnifiedKeywordEntry("expr.forall", "ExprHead", "S1", "∀", "凡", "forall"),
-    UnifiedKeywordEntry("expr.exists", "ExprHead", "S1", "∃", "存在", "exists"),
-    UnifiedKeywordEntry("expr.pre", "ExprHead", "S1", "前", "前提", "pre"),
-    UnifiedKeywordEntry("expr.by", "ExprHead", "S1", "证", "以证", "by"),
-    UnifiedKeywordEntry("expr.where", "ExprHead", "S1", "曰", "其中", "where"),
-    UnifiedKeywordEntry("expr.prop", "ExprHead", "S1", "命", "命题", "Prop"),
-    UnifiedKeywordEntry("expr.bytes", "ExprHead", "EXEC", "字节", "字节列", "bytes"),
-    # --- TacticHead fiber (canonical 施 deprecates 用 to prevent Register-2 collision) ---
-    UnifiedKeywordEntry("tac.intro", "TacticHead", "S1", "引", "引入", "intro", ("入",)),
-    UnifiedKeywordEntry("tac.apply", "TacticHead", "S1", "施", "施用", "apply", ("用",)),
-    UnifiedKeywordEntry("tac.exact", "TacticHead", "S1", "确", "确证", "exact", ("正",)),
-    UnifiedKeywordEntry("tac.cases", "TacticHead", "S1", "分", "分析", "cases"),
-    UnifiedKeywordEntry("tac.induction", "TacticHead", "S1", "归", "归纳证", "induction"),
-    UnifiedKeywordEntry("tac.calc", "TacticHead", "S1", "链", "推演链", "calc"),
-    UnifiedKeywordEntry("tac.rfl", "TacticHead", "S1", "自反", "同反", "rfl"),
-    UnifiedKeywordEntry("tac.decide", "TacticHead", "S1", "决", "判定", "decide"),
-    UnifiedKeywordEntry("tac.rewrite", "TacticHead", "S1", "改写", "重写", "rw", ("rewrite",)),
-    UnifiedKeywordEntry("tac.unify", "TacticHead", "S1", "合一", "统一", "unify"),
-    # --- RegisterTag fiber (2D Seeing the Way Skeleton) ---
-    UnifiedKeywordEntry("reg.theory", "RegisterTag", "S1", "理", "形式理", "Register.Theory"),
-    UnifiedKeywordEntry("reg.contact", "RegisterTag", "S2", "用", "经验用", "Register.Contact"),
-    UnifiedKeywordEntry("reg.way", "RegisterTag", "S3", "向", "生生向", "Register.Way"),
-    UnifiedKeywordEntry("reg.commons", "RegisterTag", "META", "公", "无主公", "Register.Commons"),
+# Canonical Unified 文 1.0 Keyword Table loaded from `spec/surface_keywords.json` (`CP1` verified).
+UNIFIED_WEN_1_0_KEYWORDS: tuple[UnifiedKeywordEntry, ...] = tuple(
+    UnifiedKeywordEntry(
+        concept_id=str(row["concept_id"]),
+        fiber=str(row["fiber"]),
+        stratum=str(row["stratum"]),
+        wen=str(row["wen"]),
+        zh=str(row["zh"]),
+        ascii=str(row["ascii"]),
+        compat_aliases=tuple(str(a) for a in row.get("compat_aliases", ())),
+    )
+    for row in _SURFACE_SPEC["unified_wen_keywords"]
 )
 
-UNIFIED_WEN_18_HEADS: tuple[str, ...] = tuple("形关称构类型函系尺监锚令配施前链理公")
+UNIFIED_WEN_18_HEADS: tuple[str, ...] = tuple(str(h) for h in _SURFACE_SPEC["unified_wen_18_heads"])
 
 CP1_FIBER_TABLE: dict[str, tuple[dict[str, str], ...]] = {
-    "用": (
-        {"fiber": "RegisterTag", "concept_id": "reg.contact", "stratum": "S2"},
-        {"fiber": "TierB0_ProcessOp", "concept_id": "tierB.yong", "stratum": "S1"},
-        {"fiber": "TacticHead_Deprecated", "concept_id": "tac.apply (REPLACED BY 施)", "stratum": "S1"},
-    ),
-    "读": (
-        {"fiber": "DeclHead", "concept_id": "decl.reading", "stratum": "U"},
-        {"fiber": "DomainRoot_Expr", "concept_id": "root.du", "stratum": "S1"},
-    ),
-    "引": (
-        {"fiber": "TacticHead", "concept_id": "tac.intro", "stratum": "S1"},
-        {"fiber": "DomainDerived_Expr", "concept_id": "der.yin", "stratum": "S1"},
-        {"fiber": "DeclHead_M53", "concept_id": "decl.import", "stratum": "META"},
-    ),
-    "假": (
-        {"fiber": "ExprHead", "concept_id": "expr.suppose", "stratum": "S1"},
-        {"fiber": "LogicalValue_Legacy", "concept_id": "der.jia", "stratum": "S1"},
-    ),
+    str(k): tuple({str(fk): str(fv) for fk, fv in item.items()} for item in rows)
+    for k, rows in _SURFACE_SPEC["cp1_fiber_table"].items()
 }
 
-STRATUM_ORDER_WALL3: dict[str, int] = {"S1": 1, "S2": 2, "S3": 3}
-UNMAPPED_YET_GLYPHS: frozenset[str] = frozenset({"如"})
+STRATUM_ORDER_WALL3: dict[str, int] = {
+    str(k): int(v) for k, v in _SURFACE_SPEC["stratum_order_wall3"].items()
+}
+UNMAPPED_YET_GLYPHS: frozenset[str] = frozenset(
+    str(x) for x in _SURFACE_SPEC["unmapped_yet_glyphs"]
+)
 IDIOM_DRIFT_LEXICON: dict[str, dict[str, Any]] = {
-    "东西": {"tag": "idiom_drift", "criteria": ("T1", "T2", "T3", "T4"), "literal_parts": ("东", "西")},
-    "马上": {"tag": "idiom_drift", "criteria": ("T1", "T2", "T3", "T4"), "literal_parts": ("马", "上")},
-    "左右": {"tag": "idiom_drift", "criteria": ("T1", "T2", "T4"), "literal_parts": ("左", "右"), "note": "approx sense only"},
+    str(k): {
+        kk: (tuple(str(x) for x in vv) if isinstance(vv, list) else vv)
+        for kk, vv in v.items()
+    }
+    for k, v in _SURFACE_SPEC["idiom_drift_lexicon"].items()
 }
 
 

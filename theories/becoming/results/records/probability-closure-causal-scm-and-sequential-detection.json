@@ -158,7 +158,7 @@
         "ProbabilityClosure.CausalSCM.backdoor_widening_separates_scm",
         "ProbabilityClosure.CausalSCM.prob_scm_firewall2"
       ],
-      "sha256": "c64e2cee80e800f7b99e1de6bf570e71cec8b0cca525ae101398b2efb5d4b30f"
+      "sha256": "a70dc7635d6c04b070297564421494027cf711e74632f2acc2e50c031a4e1803"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/DriftCoupling.lean",
@@ -170,7 +170,7 @@
         "ProbabilityClosure.DriftCoupling.tv_drift_exceeds_contraction_wall",
         "ProbabilityClosure.DriftCoupling.continuous_drift_exceeds_contraction_wall"
       ],
-      "sha256": "deed7e8d00b15ad1588b99eb54fb9ca9468c4e842bb1848945b5f33ceda8d304"
+      "sha256": "be29a175e4901c10aa6e17f49fdcdc3f0b02b67f371d05fe0ba0656b57464010"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/SequentialDetection.lean",
@@ -181,13 +181,13 @@
         "ProbabilityClosure.SequentialDetection.adaptive_distinguishing_advantage_le",
         "ProbabilityClosure.SequentialDetection.statIndist_query_wall"
       ],
-      "sha256": "ead3ee4b96b07f1bfb07e59b374d83b66eb0b7a4cfe33d60455d0f5b5dd2552f"
+      "sha256": "969b3cf7b06c820c17b64871fb6dc11d7e735d1030e11eab777a4b7049e7b3c1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/probability-closure-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "0e1d4cce1d5574d9607d5d49b8b7174d70e25712e847416144e436b731989aaf"
+      "sha256": "a29359e88bf195587a042955ee3dc6a20ed0cb9865c127b13d3cf1f621c6ac14"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/check_probability_closure.py",

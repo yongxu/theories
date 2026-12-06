@@ -1,5 +1,7 @@
 # The Lean toward the direction
 
+> **历史阶段计划/快照（非现行指令，2026-12-06 标注）：** 本文件保留作过程溯源与历史链接锚点，不代表当前方向或活跃约束。现行原则、方向与实时任务请看 [`AGENTS.md`](../AGENTS.md)、[`DIRECTION.md`](DIRECTION.md) 与 [协同看板](BECOMING-WORKBOARD.md)。
+
 *AI-written (Fable), 15 November 2026. The order of work on the Lean as it looked on the morning of 16 November; the order since is on [the direction page](DIRECTION.md), under "What we are trying next". It will change as the work teaches us. About ten minutes. It goes with [the direction](DIRECTION.md). Steps 3 to 7 were re-said on 16 November, after they were tried as one model. A first draft was attacked by another AI reader and three of its statements were tried by hand before any Lean; no person has checked it.*
 
 ## How this came up

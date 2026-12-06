@@ -1,0 +1,1747 @@
+{
+  "schema_version": 3,
+  "package": "AestheticMirrorHA4",
+  "bridge_module": "AestheticMirrorHA4",
+  "row": "HA4",
+  "status": "passed",
+  "python_optimize": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261206T144636.762362Z",
+  "tampers_checked": true,
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification for `Row HA4` (`AestheticMirrorHA4`) across two zero-axiom Init-only L1 modules (ProbeAliasingObstruction, MultiCycleGraphFrustration) and one standard-Mathlib L2 module (AsymmetricTwoTimescaleISS) plus root barrel. Formalizes WALL-HA3-2 same-origin probe aliasing and constructive minimum distinct-origin coverage (k <= P) with cross-origin restoration, generalizes Z/mZ holonomy to multi-cycle graph conservation and additive disjoint-cycle frustration (contrasted against shared-edge absorption), and constructs an asymmetric fast-slow nonlinear quadratic-ISS witness (`paramSatPhi (1/3)` gain 1 stabilized by `paramSatPhi (1/6)` gain 1/4) plus non-degenerate `独 ⊭` and `验 ⊭` walls. Limitations and failure walls: theorems hold only inside explicit finite-binary, closed-cycle, or scalar quadratic-ISS models (Rule 2 empirical correspondence boundary), finite passing traces never certify eternal confluence (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`), formal counterexamples defeat viability under runaway linear gain, DualTimescale frozen slow weights, or single-step shock R < eps^2 (matching WALL-HA3-2 same-origin probe aliasing in empirical trials), and mechanistic invariants never entail ethical selections (`独 ⊭`).",
+  "source_paths": {
+    "AestheticMirrorHA4.ProbeAliasingObstruction": "aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean",
+    "AestheticMirrorHA4.MultiCycleGraphFrustration": "aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean",
+    "AestheticMirrorHA4.AsymmetricTwoTimescaleISS": "aesthetic-mirror-ha4/AestheticMirrorHA4/AsymmetricTwoTimescaleISS.lean",
+    "AestheticMirrorHA4": "aesthetic-mirror-ha4/AestheticMirrorHA4.lean"
+  },
+  "source_sha256": {
+    "AestheticMirrorHA4.ProbeAliasingObstruction": "9458a8ec430f41f42f4ef7843848eb0e15385c6fdcce710e7b440541c50de198",
+    "AestheticMirrorHA4.MultiCycleGraphFrustration": "d480cfd76e7427ca4900bf723bf1ca5c454f8b9dedea76340f6b63bc17d497f0",
+    "AestheticMirrorHA4.AsymmetricTwoTimescaleISS": "7ad359a609b1c4fee94e7ce29f222a779e4ffaca470aff01e160b95d794cdecb",
+    "AestheticMirrorHA4": "4fa95c69fd01abc9f5679b3db6ff2d5641fe5321c0f6cad2cfb763226aaf376b"
+  },
+  "modules": [
+    {
+      "module": "AestheticMirrorHA4.ProbeAliasingObstruction",
+      "file": "aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean",
+      "sha256": "9458a8ec430f41f42f4ef7843848eb0e15385c6fdcce710e7b440541c50de198",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.CoreHelpers",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "HarmonyAesthetics.SixWordBoundaryFirewall",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 693,
+      "total_env_constants": 152,
+      "authored_theorem_count": 29,
+      "authored_def_and_type_count": 74,
+      "compiler_helper_count": 49,
+      "authored_theorems": {
+        "AestheticMirrorHA4.aliased_probe_blind_to_uncovered_face": [],
+        "AestheticMirrorHA4.allSafeProfile_safe": [],
+        "AestheticMirrorHA4.breachStream_unsafe": [],
+        "AestheticMirrorHA4.cross_origin_probe_restores_separation": [],
+        "AestheticMirrorHA4.descIndices_length": [],
+        "AestheticMirrorHA4.descIndices_pairwise_ne": [],
+        "AestheticMirrorHA4.distinct_origin_coverage_lower_bound": [],
+        "AestheticMirrorHA4.faceBreachProfile_unsafe": [],
+        "AestheticMirrorHA4.filterNatList_length_le": [],
+        "AestheticMirrorHA4.findOriginHit_none_all": [],
+        "AestheticMirrorHA4.findOriginHit_none_lt": [],
+        "AestheticMirrorHA4.findOriginHit_some": [],
+        "AestheticMirrorHA4.findUncoveredOrigin_none": [],
+        "AestheticMirrorHA4.findUncoveredOrigin_some": [],
+        "AestheticMirrorHA4.mapNatList_length": [],
+        "AestheticMirrorHA4.mem_descIndices_lt": [],
+        "AestheticMirrorHA4.mem_descIndices_of_lt": [],
+        "AestheticMirrorHA4.mem_filterNatList": [],
+        "AestheticMirrorHA4.mem_mapNatList": [],
+        "AestheticMirrorHA4.natEqb_iff": [],
+        "AestheticMirrorHA4.pairwise_sublist_nat_length_le": [],
+        "AestheticMirrorHA4.probeObsList_eq_when_uncovered": [],
+        "AestheticMirrorHA4.probeObs_eq_when_uncovered": [],
+        "AestheticMirrorHA4.probeOriginVal_eq": [],
+        "AestheticMirrorHA4.probe_aliasing_boundary_separations": [],
+        "AestheticMirrorHA4.probe_aliasing_prefix_sound_monitor_passes_bad": [],
+        "AestheticMirrorHA4.probe_separation_forces_surjective": [],
+        "AestheticMirrorHA4.refProbeCoverageParams_satisfies": [],
+        "AestheticMirrorHA4.surjective_fin_le": []
+      },
+      "authored_defs": {
+        "AestheticMirrorHA4.AllFacesSafe": [],
+        "AestheticMirrorHA4.FaceProfile": [],
+        "AestheticMirrorHA4.FaceStream": [],
+        "AestheticMirrorHA4.ProbeAgree": [],
+        "AestheticMirrorHA4.ProbeCoverageParams": [],
+        "AestheticMirrorHA4.ProbeCoverageParams._sizeOf_1": [],
+        "AestheticMirrorHA4.ProbeCoverageParams._sizeOf_inst": [],
+        "AestheticMirrorHA4.ProbeCoverageParams.casesOn": [],
+        "AestheticMirrorHA4.ProbeCoverageParams.faces": [],
+        "AestheticMirrorHA4.ProbeCoverageParams.mk._flat_ctor": [],
+        "AestheticMirrorHA4.ProbeCoverageParams.mk.noConfusion": [],
+        "AestheticMirrorHA4.ProbeCoverageParams.noConfusion": [],
+        "AestheticMirrorHA4.ProbeCoverageParams.probes": [],
+        "AestheticMirrorHA4.ProbeCoverageParams.recOn": [],
+        "AestheticMirrorHA4.SafeStream": [],
+        "AestheticMirrorHA4.UncoveredOrigin": [],
+        "AestheticMirrorHA4.allSafeProfile": [],
+        "AestheticMirrorHA4.augmentedProbeObs": [],
+        "AestheticMirrorHA4.descIndices": [],
+        "AestheticMirrorHA4.descIndices._f": [],
+        "AestheticMirrorHA4.descIndices._sunfold": [],
+        "AestheticMirrorHA4.descIndices._unsafe_rec": [],
+        "AestheticMirrorHA4.descIndices_length._f": [],
+        "AestheticMirrorHA4.descIndices_pairwise_ne._f": [],
+        "AestheticMirrorHA4.faceBreachProfile": [],
+        "AestheticMirrorHA4.faceIsUncovered": [],
+        "AestheticMirrorHA4.filterNatList": [],
+        "AestheticMirrorHA4.filterNatList._f": [],
+        "AestheticMirrorHA4.filterNatList._sunfold": [],
+        "AestheticMirrorHA4.filterNatList._unsafe_rec": [],
+        "AestheticMirrorHA4.filterNatList_length_le._f": [],
+        "AestheticMirrorHA4.findOriginHit": [],
+        "AestheticMirrorHA4.findOriginHit._f": [],
+        "AestheticMirrorHA4.findOriginHit._sunfold": [],
+        "AestheticMirrorHA4.findOriginHit._unsafe_rec": [],
+        "AestheticMirrorHA4.findOriginHit_none_lt._f": [],
+        "AestheticMirrorHA4.findOriginHit_some._f": [],
+        "AestheticMirrorHA4.findUncoveredOrigin": [],
+        "AestheticMirrorHA4.findUncoveredOrigin._f": [],
+        "AestheticMirrorHA4.findUncoveredOrigin._sunfold": [],
+        "AestheticMirrorHA4.findUncoveredOrigin._unsafe_rec": [],
+        "AestheticMirrorHA4.findUncoveredOrigin_none._f": [],
+        "AestheticMirrorHA4.findUncoveredOrigin_some._f": [],
+        "AestheticMirrorHA4.mapNatList": [],
+        "AestheticMirrorHA4.mapNatList._f": [],
+        "AestheticMirrorHA4.mapNatList._sunfold": [],
+        "AestheticMirrorHA4.mapNatList._unsafe_rec": [],
+        "AestheticMirrorHA4.mapNatList_length._f": [],
+        "AestheticMirrorHA4.mem_descIndices_lt._f": [],
+        "AestheticMirrorHA4.mem_descIndices_of_lt._f": [],
+        "AestheticMirrorHA4.mem_filterNatList._f": [],
+        "AestheticMirrorHA4.mem_mapNatList._f": [],
+        "AestheticMirrorHA4.natEqb": [],
+        "AestheticMirrorHA4.natEqb._f": [],
+        "AestheticMirrorHA4.natEqb._sunfold": [],
+        "AestheticMirrorHA4.natEqb._unsafe_rec": [],
+        "AestheticMirrorHA4.natEqb_iff._f": [],
+        "AestheticMirrorHA4.pairwise_sublist_nat_length_le._f": [],
+        "AestheticMirrorHA4.probeAesthTarget": [],
+        "AestheticMirrorHA4.probeCoverageMechanicsLaw": [],
+        "AestheticMirrorHA4.probeEthTarget": [],
+        "AestheticMirrorHA4.probeObs": [],
+        "AestheticMirrorHA4.probeObsList": [],
+        "AestheticMirrorHA4.probeObsList._f": [],
+        "AestheticMirrorHA4.probeObsList._sunfold": [],
+        "AestheticMirrorHA4.probeObsList._unsafe_rec": [],
+        "AestheticMirrorHA4.probeObsList_eq_when_uncovered._f": [],
+        "AestheticMirrorHA4.probeOriginVal": [],
+        "AestheticMirrorHA4.probePrefTarget": [],
+        "AestheticMirrorHA4.probePrefix": [],
+        "AestheticMirrorHA4.probePrefix._f": [],
+        "AestheticMirrorHA4.probePrefix._sunfold": [],
+        "AestheticMirrorHA4.probePrefix._unsafe_rec": [],
+        "AestheticMirrorHA4.refProbeCoverageParams": []
+      },
+      "declarations": [
+        {
+          "name": "AestheticMirrorHA4.aliased_probe_blind_to_uncovered_face",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.allSafeProfile_safe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.breachStream_unsafe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.cross_origin_probe_restores_separation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.descIndices_length",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.descIndices_pairwise_ne",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.distinct_origin_coverage_lower_bound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.faceBreachProfile_unsafe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.filterNatList_length_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.findOriginHit_none_all",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.findOriginHit_none_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.findOriginHit_some",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.findUncoveredOrigin_none",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.findUncoveredOrigin_some",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.mapNatList_length",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.mem_descIndices_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.mem_descIndices_of_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.mem_filterNatList",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.mem_mapNatList",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.natEqb_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.pairwise_sublist_nat_length_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.probeObsList_eq_when_uncovered",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.probeObs_eq_when_uncovered",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.probeOriginVal_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.probe_aliasing_boundary_separations",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.probe_aliasing_prefix_sound_monitor_passes_bad",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.probe_separation_forces_surjective",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.refProbeCoverageParams_satisfies",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.surjective_fin_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.AllFacesSafe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.FaceProfile",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.FaceStream",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.ProbeAgree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.ProbeCoverageParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.ProbeCoverageParams._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.ProbeCoverageParams._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.ProbeCoverageParams.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.ProbeCoverageParams.faces",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.ProbeCoverageParams.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.ProbeCoverageParams.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.ProbeCoverageParams.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.ProbeCoverageParams.probes",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.ProbeCoverageParams.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.SafeStream",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.UncoveredOrigin",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.allSafeProfile",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.augmentedProbeObs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.descIndices",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.descIndices._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.descIndices._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.descIndices._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.descIndices_length._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.descIndices_pairwise_ne._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.faceBreachProfile",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.faceIsUncovered",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.filterNatList",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.filterNatList._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.filterNatList._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.filterNatList._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.filterNatList_length_le._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.findOriginHit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.findOriginHit._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.findOriginHit._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.findOriginHit._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.findOriginHit_none_lt._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.findOriginHit_some._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.findUncoveredOrigin",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.findUncoveredOrigin._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.findUncoveredOrigin._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.findUncoveredOrigin._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.findUncoveredOrigin_none._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.findUncoveredOrigin_some._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.mapNatList",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.mapNatList._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.mapNatList._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.mapNatList._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.mapNatList_length._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.mem_descIndices_lt._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.mem_descIndices_of_lt._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.mem_filterNatList._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.mem_mapNatList._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.natEqb",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.natEqb._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.natEqb._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.natEqb._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.natEqb_iff._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.pairwise_sublist_nat_length_le._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.probeAesthTarget",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.probeCoverageMechanicsLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.probeEthTarget",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.probeObs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.probeObsList",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.probeObsList._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.probeObsList._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.probeObsList._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.probeObsList_eq_when_uncovered._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.probeOriginVal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.probePrefTarget",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.probePrefix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.probePrefix._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.probePrefix._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.probePrefix._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.refProbeCoverageParams",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "AestheticMirrorHA4.ProbeCoverageParams.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "AestheticMirrorHA4.MultiCycleGraphFrustration",
+      "file": "aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean",
+      "sha256": "d480cfd76e7427ca4900bf723bf1ca5c454f8b9dedea76340f6b63bc17d497f0",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "AestheticMirrorDeepening.AbelianGroupHolonomy",
+        "Becoming.CoreHelpers",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 690,
+      "total_env_constants": 123,
+      "authored_theorem_count": 13,
+      "authored_def_and_type_count": 75,
+      "compiler_helper_count": 35,
+      "authored_theorems": {
+        "AestheticMirrorHA4.ClosedCycleSpec.closed": [],
+        "AestheticMirrorHA4.DisjointCycleDecomposition.permWitness": [],
+        "AestheticMirrorHA4.cycleResidual_sum_mod_eq": [],
+        "AestheticMirrorHA4.cycle_frustrated_at_least_one_mismatch": [],
+        "AestheticMirrorHA4.disjoint_frustrated_cycles_additive_unmet_lower_bound": [],
+        "AestheticMirrorHA4.graphTotalMismatchZ_append": [],
+        "AestheticMirrorHA4.graphTotalResidualZ_append": [],
+        "AestheticMirrorHA4.graphTotalResidualZ_cycleEdgeList_eq": [],
+        "AestheticMirrorHA4.local_gauge_shift_preserves_cycle_residual_mod": [],
+        "AestheticMirrorHA4.shared_edge_frustration_absorption_witness": [],
+        "AestheticMirrorHA4.sumCycle_le_decomposition": [],
+        "AestheticMirrorHA4.weightedGraphResidualZ_floor": [],
+        "AestheticMirrorHA4.weighted_multicycle_frustration_lower_bound": []
+      },
+      "authored_defs": {
+        "AestheticMirrorHA4.ClosedCycleSpec": [],
+        "AestheticMirrorHA4.ClosedCycleSpec._sizeOf_1": [],
+        "AestheticMirrorHA4.ClosedCycleSpec._sizeOf_inst": [],
+        "AestheticMirrorHA4.ClosedCycleSpec.casesOn": [],
+        "AestheticMirrorHA4.ClosedCycleSpec.defects": [],
+        "AestheticMirrorHA4.ClosedCycleSpec.len": [],
+        "AestheticMirrorHA4.ClosedCycleSpec.mk._flat_ctor": [],
+        "AestheticMirrorHA4.ClosedCycleSpec.mk.noConfusion": [],
+        "AestheticMirrorHA4.ClosedCycleSpec.noConfusion": [],
+        "AestheticMirrorHA4.ClosedCycleSpec.recOn": [],
+        "AestheticMirrorHA4.ClosedCycleSpec.verts": [],
+        "AestheticMirrorHA4.DisjointCycleDecomposition": [],
+        "AestheticMirrorHA4.DisjointCycleDecomposition._sizeOf_1": [],
+        "AestheticMirrorHA4.DisjointCycleDecomposition._sizeOf_inst": [],
+        "AestheticMirrorHA4.DisjointCycleDecomposition.casesOn": [],
+        "AestheticMirrorHA4.DisjointCycleDecomposition.mk._flat_ctor": [],
+        "AestheticMirrorHA4.DisjointCycleDecomposition.mk.noConfusion": [],
+        "AestheticMirrorHA4.DisjointCycleDecomposition.noConfusion": [],
+        "AestheticMirrorHA4.DisjointCycleDecomposition.recOn": [],
+        "AestheticMirrorHA4.DisjointCycleDecomposition.slackEdges": [],
+        "AestheticMirrorHA4.GraphEdge": [],
+        "AestheticMirrorHA4.GraphEdge._sizeOf_1": [],
+        "AestheticMirrorHA4.GraphEdge._sizeOf_inst": [],
+        "AestheticMirrorHA4.GraphEdge.casesOn": [],
+        "AestheticMirrorHA4.GraphEdge.defect": [],
+        "AestheticMirrorHA4.GraphEdge.mk._flat_ctor": [],
+        "AestheticMirrorHA4.GraphEdge.mk.noConfusion": [],
+        "AestheticMirrorHA4.GraphEdge.noConfusion": [],
+        "AestheticMirrorHA4.GraphEdge.recOn": [],
+        "AestheticMirrorHA4.GraphEdge.u": [],
+        "AestheticMirrorHA4.GraphEdge.v": [],
+        "AestheticMirrorHA4.cycleEdgeList": [],
+        "AestheticMirrorHA4.cycleHolonomyZ": [],
+        "AestheticMirrorHA4.cycleMismatchSumZ": [],
+        "AestheticMirrorHA4.cycleResidualSumZ": [],
+        "AestheticMirrorHA4.decompositionOfExactPack": [],
+        "AestheticMirrorHA4.decompositionOfPackedAppend": [],
+        "AestheticMirrorHA4.graphEdgeMismatchZ": [],
+        "AestheticMirrorHA4.graphEdgeResidualZ": [],
+        "AestheticMirrorHA4.graphTotalMismatchZ": [],
+        "AestheticMirrorHA4.graphTotalMismatchZ._f": [],
+        "AestheticMirrorHA4.graphTotalMismatchZ._sunfold": [],
+        "AestheticMirrorHA4.graphTotalMismatchZ._unsafe_rec": [],
+        "AestheticMirrorHA4.graphTotalMismatchZ_append._f": [],
+        "AestheticMirrorHA4.graphTotalResidualZ": [],
+        "AestheticMirrorHA4.graphTotalResidualZ._f": [],
+        "AestheticMirrorHA4.graphTotalResidualZ._sunfold": [],
+        "AestheticMirrorHA4.graphTotalResidualZ._unsafe_rec": [],
+        "AestheticMirrorHA4.graphTotalResidualZ_append._f": [],
+        "AestheticMirrorHA4.graphTotalResidualZ_cycleEdgeList_eq._f": [],
+        "AestheticMirrorHA4.packDisjointCycles": [],
+        "AestheticMirrorHA4.packDisjointCycles._f": [],
+        "AestheticMirrorHA4.packDisjointCycles._sunfold": [],
+        "AestheticMirrorHA4.packDisjointCycles._unsafe_rec": [],
+        "AestheticMirrorHA4.sumCycleHolonomies": [],
+        "AestheticMirrorHA4.sumCycleHolonomies._f": [],
+        "AestheticMirrorHA4.sumCycleHolonomies._sunfold": [],
+        "AestheticMirrorHA4.sumCycleHolonomies._unsafe_rec": [],
+        "AestheticMirrorHA4.sumCycleMismatches": [],
+        "AestheticMirrorHA4.sumCycleMismatches._f": [],
+        "AestheticMirrorHA4.sumCycleMismatches._sunfold": [],
+        "AestheticMirrorHA4.sumCycleMismatches._unsafe_rec": [],
+        "AestheticMirrorHA4.sumCycleResiduals": [],
+        "AestheticMirrorHA4.sumCycleResiduals._f": [],
+        "AestheticMirrorHA4.sumCycleResiduals._sunfold": [],
+        "AestheticMirrorHA4.sumCycleResiduals._unsafe_rec": [],
+        "AestheticMirrorHA4.thetaSharedCycle1": [],
+        "AestheticMirrorHA4.thetaSharedCycle2": [],
+        "AestheticMirrorHA4.thetaSharedGraphZ3": [],
+        "AestheticMirrorHA4.vertexGaugeShift": [],
+        "AestheticMirrorHA4.weightedGraphResidualZ": [],
+        "AestheticMirrorHA4.weightedGraphResidualZ._f": [],
+        "AestheticMirrorHA4.weightedGraphResidualZ._sunfold": [],
+        "AestheticMirrorHA4.weightedGraphResidualZ._unsafe_rec": [],
+        "AestheticMirrorHA4.weightedGraphResidualZ_floor._f": []
+      },
+      "declarations": [
+        {
+          "name": "AestheticMirrorHA4.ClosedCycleSpec.closed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.DisjointCycleDecomposition.permWitness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.cycleResidual_sum_mod_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.cycle_frustrated_at_least_one_mismatch",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.disjoint_frustrated_cycles_additive_unmet_lower_bound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.graphTotalMismatchZ_append",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.graphTotalResidualZ_append",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.graphTotalResidualZ_cycleEdgeList_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.local_gauge_shift_preserves_cycle_residual_mod",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.shared_edge_frustration_absorption_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.sumCycle_le_decomposition",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.weightedGraphResidualZ_floor",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.weighted_multicycle_frustration_lower_bound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.ClosedCycleSpec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.ClosedCycleSpec._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.ClosedCycleSpec._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.ClosedCycleSpec.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.ClosedCycleSpec.defects",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.ClosedCycleSpec.len",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.ClosedCycleSpec.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.ClosedCycleSpec.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.ClosedCycleSpec.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.ClosedCycleSpec.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.ClosedCycleSpec.verts",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.DisjointCycleDecomposition",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.DisjointCycleDecomposition._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.DisjointCycleDecomposition._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.DisjointCycleDecomposition.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.DisjointCycleDecomposition.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.DisjointCycleDecomposition.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.DisjointCycleDecomposition.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.DisjointCycleDecomposition.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.DisjointCycleDecomposition.slackEdges",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.GraphEdge",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.GraphEdge._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.GraphEdge._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.GraphEdge.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.GraphEdge.defect",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.GraphEdge.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.GraphEdge.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.GraphEdge.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.GraphEdge.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.GraphEdge.u",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.GraphEdge.v",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.cycleEdgeList",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.cycleHolonomyZ",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.cycleMismatchSumZ",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.cycleResidualSumZ",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.decompositionOfExactPack",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.decompositionOfPackedAppend",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.graphEdgeMismatchZ",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.graphEdgeResidualZ",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.graphTotalMismatchZ",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.graphTotalMismatchZ._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.graphTotalMismatchZ._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.graphTotalMismatchZ._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.graphTotalMismatchZ_append._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.graphTotalResidualZ",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.graphTotalResidualZ._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.graphTotalResidualZ._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.graphTotalResidualZ._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.graphTotalResidualZ_append._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.graphTotalResidualZ_cycleEdgeList_eq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.packDisjointCycles",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.packDisjointCycles._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.packDisjointCycles._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.packDisjointCycles._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.sumCycleHolonomies",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.sumCycleHolonomies._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.sumCycleHolonomies._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.sumCycleHolonomies._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.sumCycleMismatches",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.sumCycleMismatches._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.sumCycleMismatches._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.sumCycleMismatches._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.sumCycleResiduals",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.sumCycleResiduals._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.sumCycleResiduals._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.sumCycleResiduals._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.thetaSharedCycle1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.thetaSharedCycle2",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.thetaSharedGraphZ3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.vertexGaugeShift",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.weightedGraphResidualZ",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.weightedGraphResidualZ._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.weightedGraphResidualZ._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.weightedGraphResidualZ._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AestheticMirrorHA4.weightedGraphResidualZ_floor._f",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "AestheticMirrorHA4.ClosedCycleSpec.mk.injEq": [
+          "propext"
+        ],
+        "AestheticMirrorHA4.DisjointCycleDecomposition.mk.injEq": [
+          "propext"
+        ],
+        "AestheticMirrorHA4.GraphEdge.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "AestheticMirrorHA4.AsymmetricTwoTimescaleISS",
+      "file": "aesthetic-mirror-ha4/AestheticMirrorHA4/AsymmetricTwoTimescaleISS.lean",
+      "sha256": "7ad359a609b1c4fee94e7ce29f222a779e4ffaca470aff01e160b95d794cdecb",
+      "layer": "L2",
+      "layer_role": "L2-mathlib-phase-transitions",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "AestheticMirrorDeepening.NonlinearISSLearningBridge",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Init",
+        "Init",
+        "Mathlib.Tactic",
+        "RobustInternalModelStability.NonlinearISSTracking"
+      ],
+      "transitive_import_count": 5838,
+      "total_env_constants": 40,
+      "authored_theorem_count": 7,
+      "authored_def_and_type_count": 21,
+      "compiler_helper_count": 12,
+      "authored_theorems": {
+        "AestheticMirrorHA4Dynamics.asymRefParams_satisfies": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.asymmetric_iss_boundary_separations": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.asymmetric_iss_failure_counterexamples": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.asymmetric_nonlinear_iss_viable_with_fast_gain_ge_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.asymmetric_nonlinear_iss_witness_tuple": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.paramSatPhi_nonlinear": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.paramSatPhi_sector": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "AestheticMirrorHA4Dynamics.AsymISSParams": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.AsymISSParams._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.AsymISSParams._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.AsymISSParams.a_fs": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.AsymISSParams.a_sf": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.AsymISSParams.c_f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.AsymISSParams.c_s": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.AsymISSParams.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.AsymISSParams.eps": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.AsymISSParams.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.AsymISSParams.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.AsymISSParams.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.AsymISSParams.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.AsymISSParams.rho_f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.AsymISSParams.rho_s": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.asymAesthTarget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.asymEthTarget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.asymISSMechanicsLaw": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.asymPrefTarget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.asymRefParams": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.paramSatPhi": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declarations": [
+        {
+          "name": "AestheticMirrorHA4Dynamics.asymRefParams_satisfies",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.asymmetric_iss_boundary_separations",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.asymmetric_iss_failure_counterexamples",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.asymmetric_nonlinear_iss_viable_with_fast_gain_ge_one",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.asymmetric_nonlinear_iss_witness_tuple",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.paramSatPhi_nonlinear",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.paramSatPhi_sector",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.AsymISSParams",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.AsymISSParams._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.AsymISSParams._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.AsymISSParams.a_fs",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.AsymISSParams.a_sf",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.AsymISSParams.c_f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.AsymISSParams.c_s",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.AsymISSParams.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.AsymISSParams.eps",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.AsymISSParams.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.AsymISSParams.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.AsymISSParams.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.AsymISSParams.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.AsymISSParams.rho_f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.AsymISSParams.rho_s",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.asymAesthTarget",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.asymEthTarget",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.asymISSMechanicsLaw",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.asymPrefTarget",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.asymRefParams",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AestheticMirrorHA4Dynamics.paramSatPhi",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ],
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "AestheticMirrorHA4Dynamics.AsymISSParams.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.AsymISSParams.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.AsymISSParams.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.AsymISSParams.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.AsymISSParams.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.AsymISSParams.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.AsymISSParams.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.asymISSMechanicsLaw._proof_1": [
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.asymRefParams._proof_1": [
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.asymRefParams._proof_2": [
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.asymRefParams._proof_3": [
+          "propext"
+        ],
+        "AestheticMirrorHA4Dynamics.asymRefParams._proof_4": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "AestheticMirrorHA4",
+      "file": "aesthetic-mirror-ha4/AestheticMirrorHA4.lean",
+      "sha256": "4fa95c69fd01abc9f5679b3db6ff2d5641fe5321c0f6cad2cfb763226aaf376b",
+      "layer": "L2",
+      "layer_role": "L2-mathlib-phase-transitions",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "AestheticMirrorHA4.AsymmetricTwoTimescaleISS",
+        "AestheticMirrorHA4.MultiCycleGraphFrustration",
+        "AestheticMirrorHA4.ProbeAliasingObstruction",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 5843,
+      "total_env_constants": 0,
+      "authored_theorem_count": 0,
+      "authored_def_and_type_count": 0,
+      "compiler_helper_count": 0,
+      "authored_theorems": {},
+      "authored_defs": {},
+      "declarations": [],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    }
+  ],
+  "total_authored_theorems": 49,
+  "total_authored_declarations": 219
+}

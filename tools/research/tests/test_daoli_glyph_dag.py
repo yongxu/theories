@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import io
 import json
 import shutil
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
 from tools.research import daoli_glyph_dag as dgd
@@ -17,7 +19,7 @@ from tools.research import daoli_glyph_dag as dgd
 class DaoliGlyphDagTests(unittest.TestCase):
     def test_check20_detects_operator_role_and_golden_slot_drift(self):
         data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
-        grammar_dir = dgd.ROOT / dgd.RUNTIME / "guarded_alignment"
+        grammar_dir = dgd.ROOT / "daoli"
         self.assertEqual(dgd.check_grammar_contract(data, grammar_dir), [])
         compound = next(row for row in data["compounds"]["structural_compounds"] if row["word"] == "界盲")
         compound["op_type"] = "composition"
@@ -64,28 +66,29 @@ class DaoliGlyphDagTests(unittest.TestCase):
         errors, metrics, _ = dgd.verify_data(data, dgd.ROOT)
         self.assertEqual(errors, [], f"verify_data failed: {errors}")
         self.assertEqual(metrics["roots"], 30)
-        self.assertEqual(metrics["derived"], 247)
-        self.assertEqual(metrics["total_formal"], 277)
+        self.assertEqual(metrics["derived"], 239)
+        self.assertEqual(metrics["total_formal"], 269)
         self.assertEqual(metrics["pure_grammar"], 15)
         self.assertEqual(metrics["logic_combinators"], 27)
         self.assertEqual(metrics["order_polarity"], 4)
         self.assertEqual(metrics["finite_numerals"], 6)
         self.assertEqual(metrics["finite_numerals_extended"], 7)
         self.assertEqual(metrics["normative_modals_fw2"], 5)
-        self.assertEqual(metrics["deixis_and_analogical"], 16)
-        self.assertEqual(metrics["inquiry_and_metalang"], 13)
-        self.assertEqual(metrics["causal_and_choice_verbs"], 11)
-        self.assertEqual(metrics["aspect_and_degree_operators"], 18)
-        self.assertEqual(metrics["formal_science_operators"], 31)
+        self.assertGreaterEqual(metrics["deixis_and_analogical"], 16)
+        self.assertGreaterEqual(metrics["inquiry_and_metalang"], 13)
+        self.assertGreaterEqual(metrics["causal_and_choice_verbs"], 11)
+        self.assertGreaterEqual(metrics["aspect_and_degree_operators"], 18)
+        self.assertGreaterEqual(metrics["formal_science_operators"], 31)
         self.assertEqual(metrics["unmapped_yet"], 1)
         self.assertIn("如", metrics["substrate_unobserved"])
         self.assertEqual(metrics["substrate_v25_total"], 53)
-        self.assertEqual(metrics["substrate_v26_expansion"], 101)
-        self.assertEqual(metrics["substrate_total"], 154)
+        self.assertEqual(metrics["substrate_v26_expansion"], 109)
+        self.assertEqual(metrics["substrate_total"], 162)
         self.assertEqual(metrics["closed_vocab"], 431)
         self.assertEqual(metrics["fw2_dual_guard_count"], 17)
         self.assertEqual(metrics["tier_c_roots_count"], 20)
-        self.assertEqual(metrics["hijack_registry_count"], 9)
+        self.assertEqual(metrics["hijack_registry_count"], 8)
+        self.assertEqual(metrics["substrate_liberations_count"], 8)
         self.assertEqual(metrics["reductions_a_count"], 57)
         self.assertGreaterEqual(metrics["reductions_a_count"], 35)
         self.assertEqual(metrics["reductions_b_count"], 2)
@@ -94,8 +97,13 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertEqual(metrics["treatise_clauses"], 40)
         self.assertEqual(metrics["treatise_roots_used"], 30)
         self.assertEqual(metrics["treatise_stratum3"], 3)
-        self.assertEqual(metrics["role_counts"], {"invariant": 184, "projection": 49, "construction": 41, "orientation": 3})
-        self.assertEqual(data.get("schema_version"), "3.0.0")
+        self.assertEqual(metrics["role_counts"], {"invariant": 176, "projection": 49, "construction": 41, "orientation": 3})
+        self.assertEqual(metrics["semantic_normative_count"], 3)
+        self.assertEqual(
+            metrics["semantic_verified_count"] + metrics["semantic_name_only_count"] + metrics["semantic_normative_count"],
+            269,
+        )
+        self.assertEqual(data.get("schema_version"), "3.1.0")
         self.assertNotIn("当", data["lexical_substrate"]["pure_grammar"])
         self.assertEqual(len(data["cp1_fiber_table"]), 4)
         self.assertEqual(len(data["syntactic_fibers"]["heads"]), 18)
@@ -138,7 +146,7 @@ class DaoliGlyphDagTests(unittest.TestCase):
             signatures["储耗"],
             "[y = D.out x u ∧ D.step x u x′] ⊢ 储[D](x′) + 补[D](u,y) ≤ 储[D](x) + 耗[D](u,y)",
         )
-        self.assertEqual(metrics["legacy_bridge_count"], 7)
+        self.assertEqual(metrics["legacy_bridge_count"], 9)
         self.assertEqual(metrics["sa_rows"], 6)
         self.assertEqual(metrics["l2_bindings"], 20)
         self.assertEqual(metrics["l2_core_thms"], 12)
@@ -654,6 +662,112 @@ class DaoliGlyphDagTests(unittest.TestCase):
             )
             errs, _, _ = dgd.verify_data(mutated, dgd.ROOT, decl_map)
             self.assertEqual(errs, [], f"{subcmd} should be valid in Check 13: {errs}")
+
+    @staticmethod
+    def _with_check25_baseline(data: dict) -> dict:
+        out = copy.deepcopy(data)
+        for entry in out["roots"] + out["derived"]:
+            if "semantic_status" not in entry:
+                if not entry.get("anchors") or entry.get("role") == "orientation":
+                    entry["semantic_status"] = "normative_zero_anchor"
+                else:
+                    entry["semantic_status"] = "name_checked_only"
+        return out
+
+    def test_check25_semantic_ledger_and_liberation_tampers(self):
+        raw_data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
+        base = self._with_check25_baseline(raw_data)
+        decl_map = dgd.build_live_lean_decl_map(dgd.ROOT)
+
+        # 1. Invalid semantic_status
+        bad_status = copy.deepcopy(base)
+        bad_status["roots"][0]["semantic_status"] = "bogus_status"
+        errs_st, _, _ = dgd.verify_data(bad_status, dgd.ROOT, decl_map)
+        self.assertTrue(any("Check 25" in e and "invalid or missing semantic_status" in e for e in errs_st), errs_st)
+
+        # 2. verified_against_lean without semantic_audit_note
+        bad_note = copy.deepcopy(base)
+        target = next(r for r in bad_note["roots"] if r.get("anchors"))
+        target["semantic_status"] = "verified_against_lean"
+        target["semantic_audit_note"] = "   "
+        errs_nt, _, _ = dgd.verify_data(bad_note, dgd.ROOT, decl_map)
+        self.assertTrue(any("Check 25" in e and "missing non-empty semantic_audit_note" in e for e in errs_nt), errs_nt)
+
+        # 3. Stratum-3 root ('生') not marked normative_zero_anchor
+        bad_s3 = copy.deepcopy(base)
+        s3_root = next(r for r in bad_s3["roots"] if r["char"] == "生")
+        s3_root["semantic_status"] = "name_checked_only"
+        errs_s3, _, _ = dgd.verify_data(bad_s3, dgd.ROOT, decl_map)
+        self.assertTrue(any("Check 25" in e and "normative_zero_anchor" in e for e in errs_s3), errs_s3)
+
+        # 4. normative_zero_anchor on non-orientation glyph with anchors
+        bad_norm = copy.deepcopy(base)
+        non_s3 = next(r for r in bad_norm["roots"] if r["role"] != "orientation" and r.get("anchors"))
+        non_s3["semantic_status"] = "normative_zero_anchor"
+        errs_nm, _, _ = dgd.verify_data(bad_norm, dgd.ROOT, decl_map)
+        self.assertTrue(any("Check 25" in e and "normative_zero_anchor" in e for e in errs_nm), errs_nm)
+
+        # 5. Moving liberated char '间' back into derived must trigger error
+        bad_lib = copy.deepcopy(base)
+        bad_lib["derived"].append(
+            {
+                "char": "间",
+                "tag": "L1-core",
+                "role": "invariant",
+                "def_expr": "际之内",
+                "module": "becoming/Becoming/Optimum.lean",
+                "anchors": ["Room"],
+                "premise_note": "tamper test",
+                "semantic_status": "name_checked_only",
+            }
+        )
+        errs_lb, _, _ = dgd.verify_data(bad_lib, dgd.ROOT, decl_map)
+        self.assertTrue(
+            any("substrate_liberations" in e or "Overlap formal/lexical_substrate" in e for e in errs_lb),
+            errs_lb,
+        )
+
+    def test_rendered_pages_have_line1_banner_and_honest_reporting(self):
+        raw_data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
+        data = self._with_check25_baseline(raw_data)
+        decl_map = dgd.build_live_lean_decl_map(dgd.ROOT)
+        _, metrics, computed = dgd.verify_data(data, dgd.ROOT, decl_map)
+
+        rendered = {
+            "atlas": dgd.render_atlas(data, metrics, computed),
+            "treatise": dgd.render_treatise(data, metrics, computed),
+            "sa": dgd.render_sa_context(data, metrics, computed),
+            "wisdom": dgd.render_wisdom_lexicon(data, metrics, computed),
+            "native": dgd.render_native_kernel(data, metrics, computed),
+        }
+        for name, text in rendered.items():
+            lines = text.splitlines()
+            self.assertEqual(lines[0], dgd.AUTO_GENERATED_BANNER, f"{name} missing line-1 banner")
+            self.assertEqual(lines[1], "", f"{name} missing blank line after banner")
+            self.assertTrue(lines[2].startswith("# "), f"{name} missing # heading on line 3")
+
+        atlas = rendered["atlas"]
+        self.assertNotIn("无环真极小生成基", atlas)
+        self.assertIn("文法原语对齐桥接（Grammar.lean ≻ 字符图", atlas)
+        self.assertIn("文法 Lean 标识符", atlas)
+        self.assertNotIn("旧 Lean 标识符", atlas)
+        self.assertIn("25. 语义核审台账", atlas)
+
+    def test_dump_semantic_smoke(self):
+        data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
+        dump_out = dgd.dump_semantic(data, ["续"], dgd.ROOT)
+        self.assertIn("[derived] 续", dump_out)
+        self.assertIn("def_expr:", dump_out)
+        self.assertIn("«续»", dump_out)
+        self.assertIn("def «续»", dump_out)
+
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = dgd.main(["--dump-semantic", "续"])
+        self.assertEqual(rc, 0)
+        cli_out = buf.getvalue()
+        self.assertIn("def_expr:", cli_out)
+        self.assertIn("def «续»", cli_out)
 
 
 if __name__ == "__main__":

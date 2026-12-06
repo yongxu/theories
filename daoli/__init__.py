@@ -208,10 +208,10 @@ from .prc_ir import (
     validate_scale_sort,
     verdict_exit_code,
 )
-from .prc_runtime import (
+from .target_b import (
     ARCH_PROOF_MAP,
+    evaluate_target_b,
     evaluate_target_c_monitor,
-    execute_run_step_semantics,
 )
 from .prc_surface import (
     DEFAULT_IMPORT_MANIFEST_PATH,
@@ -464,7 +464,6 @@ __all__ = [
     "evaluate_reading_lock",
     "evaluate_target_b",
     "evaluate_target_c_monitor",
-    "execute_run_step_semantics",
     "format_prop_expr",
     "format_surface",
     "from_bundle",

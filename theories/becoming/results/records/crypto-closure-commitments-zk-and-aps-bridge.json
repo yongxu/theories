@@ -177,7 +177,7 @@
         "CryptoClosure.parityBoundedCommit_perfectBinding",
         "CryptoClosure.bounded_hiding_and_perfect_binding_coexist"
       ],
-      "sha256": "b5a90cb4259d7ca46c73658ada7fdbbe550daad0ec7e2db9aee5354d24f2e3bb"
+      "sha256": "28763f18dfcfda8c02526b8361efcea8680fabf4ec0b221b21dff913fa156a5a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean",
@@ -189,7 +189,7 @@
         "CryptoClosure.threshold_collusion_destroys_aps_cooperation",
         "CryptoClosure.budget_blind_projection_wald_chernoff_wall"
       ],
-      "sha256": "5520aa840980b4838f094d5d5245d5e22617f3418f72362b1cfa62b55b5a93bc"
+      "sha256": "0d9b6cc65b9335b1639d277c610f2ec60106a4a57abf4943602b28c69f2e6391"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean",
@@ -212,7 +212,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/crypto-closure-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "0deb4c426150ef111f032674d73760cff9db66cdd14e9a550f41dd9a4a40fb4d"
+      "sha256": "87d7f801d19e1716467fc1862f62951bb87c3d143adc0fc8b6bf315e1d211832"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/check_crypto_closure.py",

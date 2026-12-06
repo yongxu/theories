@@ -206,7 +206,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/QuantitativeTransfer.lean",
       "role": "proof",
-      "sha256": "efce17b4fc9f1ab5fd34f950d7e9d32651adfe7c8e4b75983c032a2f84975b9a",
+      "sha256": "eebd07acb36c5b12c17df2b35b4f9ef1d71781e365df086bc7fd325ae761e78e",
       "declarations": [
         "QuantitativeTransfer.abs_youdenJ_le_tvDist",
         "QuantitativeTransfer.aliased_anchor_breaks_panel_sd_with_zero_youdenJ",
@@ -294,7 +294,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/quantitative-transfer-verification.json",
       "role": "receipt",
-      "sha256": "9b29fe79e4938e8f1bfa9a7b157c813e87fe2bf8afa9b96e51b28ea8eddb7fde",
+      "sha256": "a06545796093a333563c0faf942354d59e0e76beb3184a1ed44feb3adae802c6",
       "declarations": []
     }
   ],

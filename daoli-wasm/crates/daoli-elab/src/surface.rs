@@ -78,6 +78,8 @@ pub enum Kw {
     Simp,
     Have,
     Calc,
+    // Hole placeholder (`待证`)
+    Hole,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -129,54 +131,71 @@ fn is_ident_cont(c: char) -> bool {
     c.is_ascii_alphanumeric() || c == '_' || c == '\'' || is_han(c) || matches!(c, '₀'..='₉' | 'Α'..='Ρ' | 'Σ'..='Ω' | 'α'..='ω')
 }
 
-fn keyword_of(word: &str) -> Option<Kw> {
-    match word {
-        "prelude" | "序" | "引入序" => Some(Kw::Prelude),
-        "inductive" | "归纳" | "型" => Some(Kw::Inductive),
-        "def" | "fn" | "定义" | "定" | "术" => Some(Kw::Def),
-        "theorem" | "定理" | "律" => Some(Kw::Theorem),
-        "partial" | "偏" => Some(Kw::Partial),
-        "transparent" | "透明" => Some(Kw::Transparent),
-        "opaque" | "不透明" => Some(Kw::Opaque),
-        "offer" | "愿" | "愿景" => Some(Kw::Offer),
-        "reading" | "读" | "解读" => Some(Kw::Reading),
-        "lean_anchor" | "锚" | "形式锚" => Some(Kw::LeanAnchor),
-        "where" | "曰" | "其中" => Some(Kw::Where),
-        "Prop" | "命" | "命题" => Some(Kw::Prop),
-        "Type" => Some(Kw::Type),
-        "Sort" => Some(Kw::Sort),
-        "max" => Some(Kw::Max),
-        "imax" => Some(Kw::IMax),
-        "succ" => Some(Kw::Succ),
-        "fun" | "lam" | "函" | "λ" => Some(Kw::Fun),
-        "forall" | "∀" | "凡" => Some(Kw::Forall),
-        "let" | "令" | "设" => Some(Kw::Let),
-        "in" => Some(Kw::In),
-        "by" | "证" | "以证" => Some(Kw::By),
-        "若" | "如果" | "if" => Some(Kw::If),
-        "则" => Some(Kw::Then),
-        "前" | "前提" | "pre" => Some(Kw::Pre),
-        "with" | "与" => Some(Kw::With),
-        "unify_check" => Some(Kw::UnifyCheck),
-        "intro" | "引" | "引入" | "入" => Some(Kw::Intro),
-        "apply" | "施" | "施用" | "用" => Some(Kw::Apply),
-        "exact" | "确证" | "正" | "确" => Some(Kw::Exact),
-        "cases" | "分析" | "分" => Some(Kw::Cases),
-        "induction" | "归纳证" | "归" => Some(Kw::Induction),
-        "rfl" | "自反" | "同反" => Some(Kw::Rfl),
-        "decide" | "判定" | "决" => Some(Kw::Decide),
-        "rw" | "rewrite" | "改写" | "重写" => Some(Kw::Rewrite),
-        "unify" | "合一" | "统一" => Some(Kw::Unify),
-        "import" | "导入" => Some(Kw::Import),
-        "struct" | "structure" | "构" | "结构" => Some(Kw::Struct),
-        "class" | "类" | "型类" | "类型类" => Some(Kw::Class),
-        "instance" | "例" | "实例" => Some(Kw::Instance),
-        "smt" | "算" | "机算" => Some(Kw::Smt),
-        "simp" | "化" | "化简" => Some(Kw::Simp),
-        "have" | "得" | "既得" => Some(Kw::Have),
-        "calc" | "链" | "等链" => Some(Kw::Calc),
-        _ => None,
+fn kw_from_spec(k: daoli_spec::ElabKw) -> Kw {
+    match k {
+        daoli_spec::ElabKw::Prelude => Kw::Prelude,
+        daoli_spec::ElabKw::Inductive => Kw::Inductive,
+        daoli_spec::ElabKw::Def => Kw::Def,
+        daoli_spec::ElabKw::Theorem => Kw::Theorem,
+        daoli_spec::ElabKw::Partial => Kw::Partial,
+        daoli_spec::ElabKw::Transparent => Kw::Transparent,
+        daoli_spec::ElabKw::Opaque => Kw::Opaque,
+        daoli_spec::ElabKw::Offer => Kw::Offer,
+        daoli_spec::ElabKw::Reading => Kw::Reading,
+        daoli_spec::ElabKw::LeanAnchor => Kw::LeanAnchor,
+        daoli_spec::ElabKw::Where => Kw::Where,
+        daoli_spec::ElabKw::Prop => Kw::Prop,
+        daoli_spec::ElabKw::Type => Kw::Type,
+        daoli_spec::ElabKw::Sort => Kw::Sort,
+        daoli_spec::ElabKw::Max => Kw::Max,
+        daoli_spec::ElabKw::IMax => Kw::IMax,
+        daoli_spec::ElabKw::Succ => Kw::Succ,
+        daoli_spec::ElabKw::Fun => Kw::Fun,
+        daoli_spec::ElabKw::Forall => Kw::Forall,
+        daoli_spec::ElabKw::Let => Kw::Let,
+        daoli_spec::ElabKw::In => Kw::In,
+        daoli_spec::ElabKw::By => Kw::By,
+        daoli_spec::ElabKw::If => Kw::If,
+        daoli_spec::ElabKw::Then => Kw::Then,
+        daoli_spec::ElabKw::Pre => Kw::Pre,
+        daoli_spec::ElabKw::With => Kw::With,
+        daoli_spec::ElabKw::UnifyCheck => Kw::UnifyCheck,
+        daoli_spec::ElabKw::Intro => Kw::Intro,
+        daoli_spec::ElabKw::Apply => Kw::Apply,
+        daoli_spec::ElabKw::Exact => Kw::Exact,
+        daoli_spec::ElabKw::Cases => Kw::Cases,
+        daoli_spec::ElabKw::Induction => Kw::Induction,
+        daoli_spec::ElabKw::Rfl => Kw::Rfl,
+        daoli_spec::ElabKw::Decide => Kw::Decide,
+        daoli_spec::ElabKw::Rewrite => Kw::Rewrite,
+        daoli_spec::ElabKw::Unify => Kw::Unify,
+        daoli_spec::ElabKw::Import => Kw::Import,
+        daoli_spec::ElabKw::Struct => Kw::Struct,
+        daoli_spec::ElabKw::Class => Kw::Class,
+        daoli_spec::ElabKw::Instance => Kw::Instance,
+        daoli_spec::ElabKw::Smt => Kw::Smt,
+        daoli_spec::ElabKw::Simp => Kw::Simp,
+        daoli_spec::ElabKw::Have => Kw::Have,
+        daoli_spec::ElabKw::Calc => Kw::Calc,
+        daoli_spec::ElabKw::Hole => Kw::Hole,
     }
+}
+
+fn stratum_from_spec(s: daoli_spec::Stratum) -> Stratum {
+    match s {
+        daoli_spec::Stratum::S1 => Stratum::S1,
+        daoli_spec::Stratum::S2 => Stratum::S2,
+        daoli_spec::Stratum::S3 => Stratum::S3,
+        daoli_spec::Stratum::U => Stratum::U,
+    }
+}
+
+pub fn keyword_of(word: &str) -> Option<Kw> {
+    daoli_spec::keyword_of(word).map(kw_from_spec)
+}
+
+pub fn stratum_of(token: &str) -> Option<Stratum> {
+    daoli_spec::stratum_of(token).map(stratum_from_spec)
 }
 
 pub fn tokenize(src: &str) -> Result<Vec<Token>, ElabError> {
@@ -744,10 +763,7 @@ impl Parser {
             return false;
         }
         match self.toks.get(self.pos + 1).map(|t| &t.kind) {
-            Some(TokKind::Ident(s)) => matches!(
-                s.as_str(),
-                "S1" | "S2" | "S3" | "U" | "理" | "用" | "愿" | "应" | "读"
-            ),
+            Some(TokKind::Ident(s)) => stratum_of(s.as_str()).is_some(),
             Some(TokKind::Kw(Kw::Apply | Kw::Offer | Kw::Reading)) => true,
             _ => false,
         }
@@ -909,21 +925,13 @@ impl Parser {
 
     fn parse_eff_inner(&mut self) -> Result<SEff, ElabError> {
         let mut stratum = match self.bump() {
-            TokKind::Ident(head) => match head.as_str() {
-                "S1" | "理" => Stratum::S1,
-                "S2" | "用" => Stratum::S2,
-                "S3" | "愿" | "应" => Stratum::S3,
-                "U" | "读" => Stratum::U,
-                _ => {
-                    return Err(ElabError::Syntax {
-                        pos: self.cur_pos(),
-                        msg: format!("expected stratum S1/S2/S3/U, found {}", head),
-                    })
-                }
-            },
-            TokKind::Kw(Kw::Apply) => Stratum::S2,   // `[用]`
-            TokKind::Kw(Kw::Offer) => Stratum::S3,   // `[愿]`
-            TokKind::Kw(Kw::Reading) => Stratum::U,  // `[读]`
+            TokKind::Ident(head) => stratum_of(head.as_str()).ok_or_else(|| ElabError::Syntax {
+                pos: self.cur_pos(),
+                msg: format!("expected stratum S1/S2/S3/U, found {}", head),
+            })?,
+            TokKind::Kw(Kw::Apply) => stratum_of("用").unwrap_or(Stratum::S2),   // `[用]`
+            TokKind::Kw(Kw::Offer) => stratum_of("愿").unwrap_or(Stratum::S3),   // `[愿]`
+            TokKind::Kw(Kw::Reading) => stratum_of("读").unwrap_or(Stratum::U),  // `[读]`
             other => {
                 return Err(ElabError::Syntax {
                     pos: self.cur_pos(),
@@ -1447,7 +1455,7 @@ impl Parser {
             TokKind::Ident(_)
             | TokKind::Quoted(_)
             | TokKind::Num(_)
-            | TokKind::Kw(Kw::Prop | Kw::Type | Kw::Sort)
+            | TokKind::Kw(Kw::Prop | Kw::Type | Kw::Sort | Kw::Hole)
             | TokKind::Sym(Sym::LParen | Sym::At | Sym::Underscore | Sym::Question) => true,
             _ => false,
         }
@@ -1478,6 +1486,9 @@ impl Parser {
         if self.eat_sym(Sym::Question) {
             let name = self.expect_ident()?;
             return Ok(SExpr::Hole(Some(name)));
+        }
+        if self.eat_kw(Kw::Hole) {
+            return Ok(SExpr::Hole(Some(String::from("待证"))));
         }
         if self.eat_sym(Sym::LParen) {
             let e = self.parse_expr()?;
@@ -1751,4 +1762,26 @@ pub fn parse_module(src: &str) -> Result<SModule, ElabError> {
 pub fn parse_expr(src: &str) -> Result<SExpr, ElabError> {
     let toks = tokenize(src)?;
     Parser::new(toks).parse_single_expr()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn surface_consumes_daoli_spec_keywords_strata_and_holes() {
+        assert_eq!(keyword_of("愿景"), Some(Kw::Offer));
+        assert_eq!(keyword_of("等链"), Some(Kw::Calc));
+        assert_eq!(keyword_of("待证"), Some(Kw::Hole));
+        assert_eq!(stratum_of("理"), Some(Stratum::S1));
+        assert_eq!(stratum_of("用"), Some(Stratum::S2));
+        assert_eq!(stratum_of("愿"), Some(Stratum::S3));
+        assert_eq!(stratum_of("读"), Some(Stratum::U));
+
+        let q = parse_expr("?goal_1").expect("?hole parses");
+        assert_eq!(q, SExpr::Hole(Some(String::from("goal_1"))));
+
+        let zh_hole = parse_expr("待证").expect("待证 parses as Hole");
+        assert_eq!(zh_hole, SExpr::Hole(Some(String::from("待证"))));
+    }
 }

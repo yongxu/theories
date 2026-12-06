@@ -565,6 +565,36 @@ class ThreadAndSlotDefaults(unittest.TestCase):
             with mock.patch.dict(os.environ, {'BECOMING_LEAN_SLOTS': '3'}):
                 self.assertEqual(checker._default_lean_slots(), 3)
 
+    def test_default_lean_threads_and_light_lane_slots(self):
+        import fcntl
+        from unittest import mock
+        checker = load_checker()
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop('BECOMING_LEAN_THREADS', None)
+            os.environ.pop('BECOMING_LIGHT_LEAN_SLOTS', None)
+            self.assertEqual(checker._default_lean_threads(slots=1, cpus=12), 4)
+            self.assertEqual(checker._default_lean_threads(slots=2, cpus=12), 2)
+            self.assertEqual(checker._default_light_lean_slots(cpus=12), 4)
+            with mock.patch.dict(os.environ, {'BECOMING_LEAN_THREADS': '3', 'BECOMING_LIGHT_LEAN_SLOTS': '2'}):
+                self.assertEqual(checker._default_lean_threads(slots=1, cpus=12), 3)
+                self.assertEqual(checker._default_light_lean_slots(cpus=12), 2)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            slot_dir = Path(tmp)
+            with mock.patch.object(checker, 'SLOTS', slot_dir), \
+                 mock.patch.object(checker, 'LEAN_SLOTS', 1), \
+                 mock.patch.object(checker, 'LIGHT_LEAN_SLOTS', 2):
+                heavy_lock = open(slot_dir / 'lean-0.lock', 'a')
+                try:
+                    fcntl.flock(heavy_lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    entered = False
+                    with checker.lean_slot(lane='light'):
+                        entered = True
+                    self.assertTrue(entered)
+                finally:
+                    fcntl.flock(heavy_lock.fileno(), fcntl.LOCK_UN)
+                    heavy_lock.close()
+
 
 if __name__ == '__main__':
     unittest.main()

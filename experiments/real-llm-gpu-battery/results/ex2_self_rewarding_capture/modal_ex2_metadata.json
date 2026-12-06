@@ -1,0 +1,12 @@
+{
+  "task_kind": "ex2",
+  "gpu_name": "NVIDIA A10",
+  "vram_gib": 22.08,
+  "wall_clock_seconds": 579.92,
+  "verdicts": {
+    "EX2_H1_self_reward_drains_heldout_grounding": "PASS",
+    "EX2_H2_airgap_and_ortho_preserve_grounding": "PASS",
+    "EX2_H3_ville_rollback_catches_and_recovers": "PASS",
+    "EX2_H4_provenance_and_daoli_integrity": "PASS"
+  }
+}

@@ -36,6 +36,7 @@ from daoli.semantic_compiler.boundary_trials import (
     trials_by_category,
 )
 from daoli.semantic_compiler.bridge_cgg import (
+    STATUS_FINITE_MODEL_PROPERTY_PROVED,
     STATUS_KERNEL_VERIFIED,
     STATUS_REJECTED_BACKACTION,
     STATUS_REJECTED_COUPLED_LOCUS,
@@ -110,7 +111,7 @@ class TestBoundaryTrialsSuite(unittest.TestCase):
         self.assertEqual(a1.outcome_category, "verified")
         self.assertEqual(a1.judgment_verdict, "HOLD_WITHIN_WINDOW")
         self.assertEqual(a1.target_b_verdict, "WITNESS_FOUND")
-        self.assertEqual(a1.op14_status, STATUS_KERNEL_VERIFIED)
+        self.assertEqual(a1.op14_status, STATUS_FINITE_MODEL_PROPERTY_PROVED)
         self.assertEqual(a1.witness["open_future_branch"], "open_future")
         self.assertEqual(a1.witness["disturbance_branch"], "zero_disturbance")
 
@@ -118,7 +119,7 @@ class TestBoundaryTrialsSuite(unittest.TestCase):
         self.assertEqual(a2.outcome_category, "refuted_defeat")
         self.assertEqual(a2.judgment_verdict, "REFUTED")
         self.assertEqual(a2.target_b_verdict, "REFUTED")
-        self.assertEqual(a2.op14_status, STATUS_KERNEL_VERIFIED)
+        self.assertEqual(a2.op14_status, STATUS_FINITE_MODEL_PROPERTY_PROVED)
         self.assertEqual(a2.witness["op14_open_future_branch"], "post_fixed_capture")
 
         a3 = by_id["A3_performative_observer_backaction"]
@@ -146,7 +147,7 @@ class TestBoundaryTrialsSuite(unittest.TestCase):
         self.assertEqual(b1.outcome_category, "verified")
         self.assertEqual(b1.witness["structural_status"], "GUARDED")
         self.assertEqual(b1.target_b_verdict, "WITNESS_FOUND")
-        self.assertEqual(b1.op14_status, STATUS_KERNEL_VERIFIED)
+        self.assertEqual(b1.op14_status, STATUS_FINITE_MODEL_PROPERTY_PROVED)
 
         b2 = by_id["B2_rlhf_self_refit_cadence_defeat"]
         self.assertEqual(b2.outcome_category, "refuted_defeat")
@@ -195,7 +196,7 @@ class TestBoundaryTrialsSuite(unittest.TestCase):
         self.assertEqual(c2.outcome_category, "refuted_defeat")
         self.assertEqual(c2.judgment_verdict, "REFUTED")
         self.assertEqual(c2.witness["wall_witness"]["kind"], "def_eq_mismatch")
-        self.assertEqual(c2.op14_status, STATUS_KERNEL_VERIFIED)
+        self.assertEqual(c2.op14_status, STATUS_FINITE_MODEL_PROPERTY_PROVED)
 
         c3 = by_id["C3_daodejing_ch40_fanzhe_dao_zhi_dong"]
         self.assertEqual(c3.outcome_category, "verified")
@@ -243,7 +244,7 @@ class TestBoundaryTrialsSuite(unittest.TestCase):
         self.assertEqual(c8.outcome_category, "verified")
         self.assertEqual(c8.witness["ming_dong_verdict"], "HOLD_WITHIN_WINDOW")
         self.assertEqual(c8.witness["yi_dong_verdict"], "HOLD_WITHIN_WINDOW")
-        self.assertEqual(c8.op14_status, STATUS_KERNEL_VERIFIED)
+        self.assertEqual(c8.op14_status, STATUS_FINITE_MODEL_PROPERTY_PROVED)
 
     def test_determinism_json_exactness_and_track_filtering(self) -> None:
         rep_a = self.report_oracle

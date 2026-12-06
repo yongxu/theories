@@ -1,5 +1,11 @@
 // Strict-CSP pure DOM/SVG visualizers for Seeing the Way offline IDE (`PRC6` M4.3).
 const SVG_NS = 'http://www.w3.org/2000/svg';
+const THREE_REGISTER_HEADER = '[理 ⊢ Model Only] | [验 ⊭ Not World / Not Reading] | [独 ⊭ No Ought]';
+
+function makeThreeRegisterHeader(result) {
+  const cert = result?.overall_certification ? ` · ${result.overall_certification}` : '';
+  return el('div', { class: 'viz-title' }, `${THREE_REGISTER_HEADER}${cert}`);
+}
 
 function el(tag, attrs = {}, text = null) {
   const node = document.createElement(tag);
@@ -17,6 +23,7 @@ function svgEl(tag, attrs = {}, text = null) {
 
 function renderElabInfoView(container, result) {
   const wrap = el('div', { class: 'infoview' });
+  wrap.append(makeThreeRegisterHeader(result));
   const badges = el('div', { class: 'badges' });
   const ok = Boolean(result.ok);
   badges.append(
@@ -99,6 +106,7 @@ function renderModalGraph(container, result) {
     }, `s${i}:${holds ? 'T' : 'F'}`));
   }
   const wrap = el('div', { class: 'infoview' });
+  wrap.append(makeThreeRegisterHeader(result));
   wrap.append(el('div', { class: 'viz-title' }, 'Finite State Graph (Mint = P holds, Coral = Escape ¬P)'), svg);
   container.append(wrap);
 }
@@ -146,6 +154,7 @@ function renderMonitorChart(container, result) {
   });
 
   const wrap = el('div', { class: 'infoview' });
+  wrap.append(makeThreeRegisterHeader(result));
   wrap.append(
     el('div', { class: 'viz-title' }, `Rule-2 Trajectory (${keys.join(' · ')}) — Finite prefix never certifies eternal truth`),
     svg,
@@ -155,6 +164,7 @@ function renderMonitorChart(container, result) {
 
 function renderSmtTable(container, result) {
   const wrap = el('div', { class: 'infoview' });
+  wrap.append(makeThreeRegisterHeader(result));
   const badges = el('div', { class: 'badges' });
   const st = String(result.status ?? result.verdict ?? 'UNKNOWN');
   badges.append(
@@ -390,9 +400,14 @@ function renderTrajectorySvg(container, traj) {
 
 function renderCggInfoView(container, result) {
   const wrap = el('div', { class: 'infoview' });
+  wrap.append(makeThreeRegisterHeader(result));
   const badges = el('div', { class: 'badges' });
   const status = String(result.status ?? result.verdict ?? 'UNKNOWN');
-  const cls = status === 'KERNEL_VERIFIED' ? 'badge ok' : status === 'UNDECIDED_UNMAPPED_YET' ? 'badge' : 'badge bad';
+  const cls = (status === 'KERNEL_VERIFIED' || status === 'SHAPE_AND_TAINT_CHECKED' || status === 'FINITE_MODEL_PROPERTY_PROVED')
+    ? 'badge ok'
+    : status === 'UNDECIDED_UNMAPPED_YET'
+      ? 'badge'
+      : 'badge bad';
   badges.append(
     el('span', { class: cls }, `Op ${result.cgg_op ?? '?'} · ${status}`),
     el('span', { class: 'badge' }, `Stratum: ${result.stratum ?? '?'}${result.kernel_stratum ? ` → kernel ${result.kernel_stratum}` : ''}`),
@@ -421,7 +436,7 @@ function renderCggInfoView(container, result) {
     wrap.append(el('div', { class: 'viz-title' }, 'Seeing the Way Unfolding Theorems (Op 14)'));
     const grid = el('div', { class: 'smt-grid' });
     for (const thm of theorems) {
-      const thmStatus = String(thm.status ?? (thm.verified === true ? 'VERIFIED' : (thm.ok === false ? 'REJECTED' : 'KERNEL_VERIFIED')));
+      const thmStatus = String(thm.status ?? (thm.verified === true ? 'VERIFIED' : (thm.ok === false ? 'REJECTED' : 'FINITE_MODEL_PROPERTY_PROVED')));
       const thmBranch = thm.branch ? ` [${thm.branch}]` : '';
       const thmAnchor = thm.becoming_anchor ? ` · ${thm.becoming_anchor}` : '';
       const thmBytes = thm.dcert_len ? ` · ${thm.dcert_len}B` : '';

@@ -1,4 +1,4 @@
-import FiniteProbKrylov
+import ProbabilityCore.FiniteProbKrylov
 import EndogenousDiscovery.SemanticGrounding
 
 /-!

@@ -739,6 +739,180 @@ Definitions and types:
 
 </details>
 
+<a id="module-84dc52b30d49"></a>
+
+<details>
+<summary>AestheticMirrorHA4.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4.lean`
+
+Imports: `AestheticMirrorHA4.ProbeAliasingObstruction`, `AestheticMirrorHA4.MultiCycleGraphFrustration`, `AestheticMirrorHA4.AsymmetricTwoTimescaleISS`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-da75899e5588"></a>
+
+<details>
+<summary>AsymmetricTwoTimescaleISS.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/AsymmetricTwoTimescaleISS.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/AsymmetricTwoTimescaleISS.lean`
+
+Imports: `RobustInternalModelStability.NonlinearISSTracking`, `AestheticMirrorDeepening.NonlinearISSLearningBridge`, `Becoming.EvaluativeIndependence`, `Becoming.FinitePrefixFirewall`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AestheticMirrorHA4Dynamics.paramSatPhi_sector](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/AsymmetricTwoTimescaleISS.lean#L55) | 55 |
+| [AestheticMirrorHA4Dynamics.paramSatPhi_nonlinear](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/AsymmetricTwoTimescaleISS.lean#L70) | 70 |
+| [AestheticMirrorHA4Dynamics.asymmetric_nonlinear_iss_viable_with_fast_gain_ge_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/AsymmetricTwoTimescaleISS.lean#L83) | 83 |
+| [AestheticMirrorHA4Dynamics.asymmetric_nonlinear_iss_witness_tuple](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/AsymmetricTwoTimescaleISS.lean#L152) | 152 |
+| [AestheticMirrorHA4Dynamics.asymmetric_iss_failure_counterexamples](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/AsymmetricTwoTimescaleISS.lean#L213) | 213 |
+| [AestheticMirrorHA4Dynamics.asymRefParams_satisfies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/AsymmetricTwoTimescaleISS.lean#L267) | 267 |
+| [AestheticMirrorHA4Dynamics.asymmetric_iss_boundary_separations](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/AsymmetricTwoTimescaleISS.lean#L281) | 281 |
+
+Definitions and types:
+
+- `def` [AestheticMirrorHA4Dynamics.paramSatPhi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/AsymmetricTwoTimescaleISS.lean#L51) (L51)
+- `structure` [AestheticMirrorHA4Dynamics.AsymISSParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/AsymmetricTwoTimescaleISS.lean#L247) (L247)
+- `def` [AestheticMirrorHA4Dynamics.asymISSMechanicsLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/AsymmetricTwoTimescaleISS.lean#L258) (L258)
+- `def` [AestheticMirrorHA4Dynamics.asymRefParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/AsymmetricTwoTimescaleISS.lean#L263) (L263)
+- `def` [AestheticMirrorHA4Dynamics.asymPrefTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/AsymmetricTwoTimescaleISS.lean#L272) (L272)
+- `def` [AestheticMirrorHA4Dynamics.asymAesthTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/AsymmetricTwoTimescaleISS.lean#L273) (L273)
+- `def` [AestheticMirrorHA4Dynamics.asymEthTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/AsymmetricTwoTimescaleISS.lean#L274) (L274)
+
+</details>
+
+<a id="module-895258468c19"></a>
+
+<details>
+<summary>MultiCycleGraphFrustration.lean — 33 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean`
+
+Imports: `Becoming.CoreHelpers`, `AestheticMirrorDeepening.AbelianGroupHolonomy`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AestheticMirrorHA4.graphTotalResidualZ_cycleEdgeList_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L100) | 100 |
+| [AestheticMirrorHA4.cycleResidual_sum_mod_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L113) | 113 |
+| [AestheticMirrorHA4.local_gauge_shift_preserves_cycle_residual_mod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L134) | 134 |
+| [AestheticMirrorHA4.cycle_frustrated_at_least_one_mismatch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L156) | 156 |
+| [AestheticMirrorHA4.graphTotalResidualZ_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L201) | 201 |
+| [AestheticMirrorHA4.graphTotalMismatchZ_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L210) | 210 |
+| [AestheticMirrorHA4.sumCycle_le_decomposition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L247) | 247 |
+| [AestheticMirrorHA4.disjoint_frustrated_cycles_additive_unmet_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L275) | 275 |
+| [AestheticMirrorHA4.weightedGraphResidualZ_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L313) | 313 |
+| [AestheticMirrorHA4.weighted_multicycle_frustration_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L331) | 331 |
+| [AestheticMirrorHA4.shared_edge_frustration_absorption_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L391) | 391 |
+
+Definitions and types:
+
+- `structure` [AestheticMirrorHA4.GraphEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L45) (L45)
+- `def` [AestheticMirrorHA4.graphEdgeResidualZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L51) (L51)
+- `def` [AestheticMirrorHA4.graphEdgeMismatchZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L55) (L55)
+- `def` [AestheticMirrorHA4.graphTotalResidualZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L61) (L61)
+- `def` [AestheticMirrorHA4.graphTotalMismatchZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L66) (L66)
+- `structure` [AestheticMirrorHA4.ClosedCycleSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L72) (L72)
+- `def` [AestheticMirrorHA4.cycleEdgeList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L79) (L79)
+- `def` [AestheticMirrorHA4.cycleHolonomyZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L83) (L83)
+- `def` [AestheticMirrorHA4.cycleResidualSumZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L87) (L87)
+- `def` [AestheticMirrorHA4.cycleMismatchSumZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L91) (L91)
+- `def` [AestheticMirrorHA4.vertexGaugeShift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L95) (L95)
+- `def` [AestheticMirrorHA4.sumCycleResiduals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L189) (L189)
+- `def` [AestheticMirrorHA4.sumCycleMismatches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L193) (L193)
+- `def` [AestheticMirrorHA4.sumCycleHolonomies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L197) (L197)
+- `def` [AestheticMirrorHA4.packDisjointCycles](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L220) (L220)
+- `structure` [AestheticMirrorHA4.DisjointCycleDecomposition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L227) (L227)
+- `def` [AestheticMirrorHA4.decompositionOfPackedAppend](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L235) (L235)
+- `def` [AestheticMirrorHA4.decompositionOfExactPack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L240) (L240)
+- `def` [AestheticMirrorHA4.weightedGraphResidualZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L309) (L309)
+- `def` [AestheticMirrorHA4.thetaSharedGraphZ3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L365) (L365)
+- `def` [AestheticMirrorHA4.thetaSharedCycle1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L369) (L369)
+- `def` [AestheticMirrorHA4.thetaSharedCycle2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean#L376) (L376)
+
+</details>
+
+<a id="module-dab5970f1683"></a>
+
+<details>
+<summary>ProbeAliasingObstruction.lean — 55 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean`
+
+Imports: `Becoming.CoreHelpers`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `HarmonyAesthetics.SixWordBoundaryFirewall`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AestheticMirrorHA4.allSafeProfile_safe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L60) | 60 |
+| [AestheticMirrorHA4.faceBreachProfile_unsafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L63) | 63 |
+| [AestheticMirrorHA4.probeObsList_eq_when_uncovered](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L92) | 92 |
+| [AestheticMirrorHA4.probeObs_eq_when_uncovered](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L110) | 110 |
+| [AestheticMirrorHA4.aliased_probe_blind_to_uncovered_face](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L118) | 118 |
+| [AestheticMirrorHA4.breachStream_unsafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L139) | 139 |
+| [AestheticMirrorHA4.probe_aliasing_prefix_sound_monitor_passes_bad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L152) | 152 |
+| [AestheticMirrorHA4.descIndices_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L182) | 182 |
+| [AestheticMirrorHA4.mem_descIndices_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L186) | 186 |
+| [AestheticMirrorHA4.mem_descIndices_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L193) | 193 |
+| [AestheticMirrorHA4.descIndices_pairwise_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L203) | 203 |
+| [AestheticMirrorHA4.mapNatList_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L214) | 214 |
+| [AestheticMirrorHA4.mem_mapNatList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L218) | 218 |
+| [AestheticMirrorHA4.filterNatList_length_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L230) | 230 |
+| [AestheticMirrorHA4.mem_filterNatList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L239) | 239 |
+| [AestheticMirrorHA4.natEqb_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L259) | 259 |
+| [AestheticMirrorHA4.pairwise_sublist_nat_length_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L267) | 267 |
+| [AestheticMirrorHA4.probeOriginVal_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L329) | 329 |
+| [AestheticMirrorHA4.findOriginHit_some](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L336) | 336 |
+| [AestheticMirrorHA4.findOriginHit_none_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L359) | 359 |
+| [AestheticMirrorHA4.findOriginHit_none_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L391) | 391 |
+| [AestheticMirrorHA4.findUncoveredOrigin_some](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L415) | 415 |
+| [AestheticMirrorHA4.findUncoveredOrigin_none](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L440) | 440 |
+| [AestheticMirrorHA4.probe_separation_forces_surjective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L474) | 474 |
+| [AestheticMirrorHA4.surjective_fin_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L485) | 485 |
+| [AestheticMirrorHA4.distinct_origin_coverage_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L511) | 511 |
+| [AestheticMirrorHA4.cross_origin_probe_restores_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L542) | 542 |
+| [AestheticMirrorHA4.refProbeCoverageParams_satisfies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L569) | 569 |
+| [AestheticMirrorHA4.probe_aliasing_boundary_separations](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L583) | 583 |
+
+Definitions and types:
+
+- `abbrev` [AestheticMirrorHA4.FaceProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L46) (L46)
+- `def` [AestheticMirrorHA4.AllFacesSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L49) (L49)
+- `def` [AestheticMirrorHA4.allSafeProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L53) (L53)
+- `def` [AestheticMirrorHA4.faceBreachProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L57) (L57)
+- `def` [AestheticMirrorHA4.probeObsList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L73) (L73)
+- `def` [AestheticMirrorHA4.probeObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L81) (L81)
+- `def` [AestheticMirrorHA4.ProbeAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L85) (L85)
+- `def` [AestheticMirrorHA4.UncoveredOrigin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L89) (L89)
+- `abbrev` [AestheticMirrorHA4.FaceStream](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L133) (L133)
+- `def` [AestheticMirrorHA4.SafeStream](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L136) (L136)
+- `def` [AestheticMirrorHA4.probePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L144) (L144)
+- `def` [AestheticMirrorHA4.descIndices](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L178) (L178)
+- `def` [AestheticMirrorHA4.mapNatList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L210) (L210)
+- `def` [AestheticMirrorHA4.filterNatList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L223) (L223)
+- `def` [AestheticMirrorHA4.natEqb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L253) (L253)
+- `def` [AestheticMirrorHA4.probeOriginVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L313) (L313)
+- `def` [AestheticMirrorHA4.findOriginHit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L319) (L319)
+- `def` [AestheticMirrorHA4.faceIsUncovered](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L396) (L396)
+- `def` [AestheticMirrorHA4.findUncoveredOrigin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L405) (L405)
+- `def` [AestheticMirrorHA4.augmentedProbeObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L534) (L534)
+- `structure` [AestheticMirrorHA4.ProbeCoverageParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L559) (L559)
+- `def` [AestheticMirrorHA4.probeCoverageMechanicsLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L563) (L563)
+- `def` [AestheticMirrorHA4.refProbeCoverageParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L566) (L566)
+- `def` [AestheticMirrorHA4.probePrefTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L574) (L574)
+- `def` [AestheticMirrorHA4.probeAesthTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L575) (L575)
+- `def` [AestheticMirrorHA4.probeEthTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean#L576) (L576)
+
+</details>
+
 <a id="module-89e0a7f51c46"></a>
 
 <details>

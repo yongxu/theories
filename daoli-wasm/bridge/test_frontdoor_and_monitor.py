@@ -13,7 +13,7 @@ import wasm_backend as backend
 ROOT = Path(__file__).resolve().parents[2]
 TRACE_PATH = ROOT / "experiments/rlhf-trust-write-separation-lab/trace_ville_audit.json"
 RESULTS_PATH = ROOT / "experiments/rlhf-trust-write-separation-lab/RESULTS.json"
-GOLDEN_PATH = ROOT / "experiments/guarded-alignment-runtime/guarded_alignment/projection_audit_golden_v1.json"
+GOLDEN_PATH = ROOT / "daoli/projection_audit_golden_v1.json"
 
 
 class FrontDoorParserAndLoopTest(unittest.TestCase):

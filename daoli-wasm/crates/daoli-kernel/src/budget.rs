@@ -5,7 +5,7 @@
 
 use crate::error::KernelError;
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug)]
 pub struct KernelBudget {
     pub max_steps: u64,
     pub steps: u64,
@@ -16,7 +16,24 @@ pub struct KernelBudget {
     pub max_alloc_bytes: u64,
     pub alloc_bytes: u64,
     pub max_depth: u32,
+    pub alloc_probe: Option<fn() -> u64>,
 }
+
+impl PartialEq for KernelBudget {
+    fn eq(&self, other: &Self) -> bool {
+        self.max_steps == other.max_steps
+            && self.steps == other.steps
+            && self.max_level_branches == other.max_level_branches
+            && self.level_branches == other.level_branches
+            && self.max_traversals == other.max_traversals
+            && self.traversals == other.traversals
+            && self.max_alloc_bytes == other.max_alloc_bytes
+            && self.alloc_bytes == other.alloc_bytes
+            && self.max_depth == other.max_depth
+    }
+}
+
+impl Eq for KernelBudget {}
 
 impl Default for KernelBudget {
     fn default() -> Self {
@@ -30,6 +47,7 @@ impl Default for KernelBudget {
             max_alloc_bytes: 16 * 1024 * 1024,
             alloc_bytes: 0,
             max_depth: 1024,
+            alloc_probe: None,
         }
     }
 }
@@ -46,7 +64,13 @@ impl KernelBudget {
             max_alloc_bytes: 4 * 1024 * 1024,
             alloc_bytes: 0,
             max_depth,
+            alloc_probe: None,
         }
+    }
+
+    pub fn with_alloc_probe(mut self, probe: fn() -> u64) -> Self {
+        self.alloc_probe = Some(probe);
+        self
     }
 
     #[inline]
@@ -81,6 +105,11 @@ impl KernelBudget {
 
     #[inline]
     pub fn charge_alloc(&mut self, bytes: u64) -> Result<(), KernelError> {
+        if let Some(probe) = self.alloc_probe {
+            if bytes > probe() {
+                return Err(KernelError::LimitMemoryBudget);
+            }
+        }
         self.alloc_bytes = self.alloc_bytes.saturating_add(bytes);
         if self.alloc_bytes > self.max_alloc_bytes {
             Err(KernelError::LimitMemoryBudget)

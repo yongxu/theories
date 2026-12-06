@@ -7,16 +7,21 @@ with live `0`-axiom `Fin n` Lean 4 witness verification (`v4.30.0-rc2`).
 from __future__ import annotations
 
 import copy
+import sys
 import time
 import unittest
 from pathlib import Path
 
+WORKTREE = Path(__file__).resolve().parents[3]
+if str(WORKTREE) not in sys.path:
+    sys.path.insert(0, str(WORKTREE))
+
+from daoli.wasm_dispatch import run_prc_via_wasm
 from guarded_alignment.prc_ir import compile_check_bundle, load_exact_json_file, parse_prc_bundle
-from guarded_alignment.prc_runtime import evaluate_target_c_monitor, execute_run_step_semantics
-from guarded_alignment.target_b import evaluate_target_b
+from guarded_alignment.target_b import evaluate_target_b, evaluate_target_c_monitor
 
 
-CASES_ROOT = Path(__file__).resolve().parents[1] / "guarded_alignment" / "prc_cases"
+CASES_ROOT = Path(__file__).resolve().parents[3] / "daoli" / "prc_cases"
 HOLDOUT_DIR = CASES_ROOT / "holdout"
 FRESH_DIR = CASES_ROOT / "phase3_fresh"
 
@@ -46,7 +51,7 @@ class Phase3EmpiricalBlindBenchmarkTests(unittest.TestCase):
                     elif bundle.stage == "monitor":
                         report = evaluate_target_c_monitor(bundle)
                     elif bundle.stage == "run":
-                        report = execute_run_step_semantics(bundle)
+                        report = run_prc_via_wasm("run", payload, repo_root=WORKTREE)
                     else:
                         report = evaluate_target_b(bundle, verify_lean=True, smt_mode="off")
                     elapsed_ms = int((time.monotonic() - t0) * 1000)
