@@ -1,6 +1,6 @@
 use alloc::{format, string::String, vec::Vec};
 use crate::GoalError;
-#[derive(Clone, Copy, Debug, Eq, PartialEq)] pub enum Sym { LP, RP, LB, RB, LS, RS, Col, ColEq, Com, Semi, Arr, FatArr, Iff, And, Or, Not, Eq, Turn, Pipe, At, DotLB, AtLB, Plus, Und }
+#[derive(Clone, Copy, Debug, Eq, PartialEq)] pub enum Sym { LP, RP, LB, RB, LS, RS, Col, ColEq, Com, Dunhao, Semi, Arr, FatArr, Iff, And, Or, Not, Eq, Turn, Pipe, At, DotLB, AtLB, Plus, Und }
 #[derive(Clone, Debug, Eq, PartialEq)] pub enum Tok { Id(String), Num(u32), Str(String), S(Sym), Eof }
 fn is_han(c: char) -> bool { matches!(c as u32, 0x3400..=0x4DBF | 0x4E00..=0x9FFF | 0x20000..=0x2A6DF) }
 fn is_sym_start(c: char) -> bool { c.is_ascii_alphabetic() || c == '_' || matches!(c, 'Α'..='Ρ' | 'Σ'..='Ω' | 'α'..='ω') }
@@ -42,7 +42,7 @@ pub fn tokenize(src: &str) -> Result<Vec<Tok>, GoalError> {
             i += pat.len(); continue;
         }
         if ch == '∀' || ch == 'λ' { out.push(Tok::Id(String::from(if ch == '∀' { "forall" } else { "fun" }))); i += ch.len_utf8(); continue; }
-        if let Some(s) = match ch { '('|'（'=>Some(Sym::LP), ')'|'）'=>Some(Sym::RP), '{'|'｛'=>Some(Sym::LB), '}'|'｝'=>Some(Sym::RB), '['|'［'=>Some(Sym::LS), ']'|'］'=>Some(Sym::RS), ':'|'：'=>Some(Sym::Col), ','|'，'=>Some(Sym::Com), ';'|'；'=>Some(Sym::Semi), '→'|'即'=>Some(Sym::Arr), '↔'=>Some(Sym::Iff), '∧'|'且'=>Some(Sym::And), '∨'|'或'=>Some(Sym::Or), '~'|'¬'|'非'=>Some(Sym::Not), '='=>Some(Sym::Eq), '⊩'=>Some(Sym::Turn), '|'=>Some(Sym::Pipe), '@'=>Some(Sym::At), '+'=>Some(Sym::Plus), _=>None } { out.push(Tok::S(s)); i += ch.len_utf8(); continue; }
+        if let Some(s) = match ch { '('|'（'=>Some(Sym::LP), ')'|'）'=>Some(Sym::RP), '{'|'｛'=>Some(Sym::LB), '}'|'｝'=>Some(Sym::RB), '['|'［'=>Some(Sym::LS), ']'|'］'=>Some(Sym::RS), ':'|'：'=>Some(Sym::Col), ','|'，'=>Some(Sym::Com), '、'=>Some(Sym::Dunhao), ';'|'；'|'。'=>Some(Sym::Semi), '→'|'即'=>Some(Sym::Arr), '↔'=>Some(Sym::Iff), '∧'|'且'=>Some(Sym::And), '∨'|'或'=>Some(Sym::Or), '~'|'¬'|'非'=>Some(Sym::Not), '='=>Some(Sym::Eq), '⊩'=>Some(Sym::Turn), '|'=>Some(Sym::Pipe), '@'=>Some(Sym::At), '+'=>Some(Sym::Plus), _=>None } { out.push(Tok::S(s)); i += ch.len_utf8(); continue; }
         if ch.is_ascii_digit() { let s = i; while i < src.len() && bytes[i].is_ascii_digit() { i += 1; } if i < src.len() && bytes[i] == b'.' && bytes.get(i + 1).is_some_and(u8::is_ascii_digit) { return Err(syn(pos, "floats forbidden")); } out.push(Tok::Num(src[s..i].parse().map_err(|_| syn(pos, "int overflow"))?)); continue; }
         if is_han(ch) && (rest.starts_with("当且仅当") || ch == '当') { return Err(syn(pos, "unsplit `当` forbidden")); }
         if is_start(ch) {
@@ -50,7 +50,7 @@ pub fn tokenize(src: &str) -> Result<Vec<Tok>, GoalError> {
                 out.push(Tok::Id(String::from("Type"))); out.push(Tok::Num(0)); i += "型0".len(); continue;
             }
             let s = i;
-            if is_han(ch) { while i < src.len() { let c = src[i..].chars().next().unwrap(); if !is_han(c) || (i > s && matches!(c, '即'|'且'|'或'|'非'|'则')) { break; } i += c.len_utf8(); } }
+            if is_han(ch) { while i < src.len() { let c = src[i..].chars().next().unwrap(); if is_han(c) { if i > s && matches!(c, '即'|'且'|'或'|'非'|'则') { break; } i += c.len_utf8(); } else if c == '.' && i > s && src[i + 1..].chars().next().is_some_and(|n| is_han(n) && !matches!(n, '即'|'且'|'或'|'非'|'则')) { i += 1; } else { break; } } }
             else { i += ch.len_utf8(); while i < src.len() { let c = src[i..].chars().next().unwrap(); if is_sym_cont(c) || (c == '.' && src[i + 1..].chars().next().is_some_and(is_sym_start)) { i += c.len_utf8(); } else { break; } } }
             match &src[s..i] { "_" => out.push(Tok::S(Sym::Und)), w => out.push(Tok::Id(String::from(w))) }
             continue;

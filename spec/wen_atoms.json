@@ -71,6 +71,7 @@
     { "glyph": "能", "role": "shift_modal", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "K4.Capable" },
     { "glyph": "足", "role": "shift_modal", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "K4.Sufficient" },
     { "glyph": "得", "role": "shift_modal", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "K4.Obtain" },
+    { "glyph": "元", "role": "shift_modal", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none", "nominalize"], "combinator_hint": "K4.MetaPolarity" },
 
     { "glyph": "已", "role": "firewall_anchor", "stratum": "S2", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "FW1.FiniteLog" },
     { "glyph": "既", "role": "firewall_anchor", "stratum": "S2", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "FW1.FiniteLog" },
@@ -79,6 +80,7 @@
     { "glyph": "验", "role": "firewall_anchor", "stratum": "S2", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "FW1.Empirical" },
     { "glyph": "用", "role": "firewall_anchor", "stratum": "S2", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "FW1.Contact" },
     { "glyph": "如", "role": "firewall_anchor", "stratum": "S2", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "Rule2.OpenLocus" },
+    { "glyph": "兆", "role": "firewall_anchor", "stratum": "S2", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "LD3.OmenCue" },
     { "glyph": "永", "role": "firewall_anchor", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "FW1.EternalTarget" },
     { "glyph": "恒", "role": "firewall_anchor", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "FW1.EternalTarget" },
     { "glyph": "当", "role": "firewall_anchor", "stratum": "S3", "forbid_lean_anchors": true, "allowed_shifts": ["none"], "combinator_hint": "FW2.DualSplitRequired" },
@@ -108,6 +110,7 @@
     { "glyph": "引", "role": "head_skeleton", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "Decl.Import" },
     { "glyph": "入", "role": "head_skeleton", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "Tac.Intro" },
     { "glyph": "施", "role": "head_skeleton", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "Tac.Apply" },
+    { "glyph": "确", "role": "head_skeleton", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "Tac.Exact" },
     { "glyph": "循", "role": "head_skeleton", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "Unfold.Loop" },
     { "glyph": "序", "role": "head_skeleton", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "Decl.Prelude" },
     { "glyph": "锚", "role": "head_skeleton", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "Decl.Anchor" },
@@ -159,6 +162,9 @@
     { "glyph": "警", "role": "unfolding_root", "stratum": "S2", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "K5.Alert" },
     { "glyph": "续", "role": "unfolding_root", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "K5.Continue" },
     { "glyph": "停", "role": "unfolding_root", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "K5.Stop" },
+    { "glyph": "疑", "role": "unfolding_root", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "LD3.DoubtCheck" },
+    { "glyph": "忍", "role": "unfolding_root", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "LD3.RenEndure" },
+    { "glyph": "选", "role": "unfolding_root", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none", "noun_verb"], "combinator_hint": "WML.MetaChoice" },
 
     { "glyph": "道", "role": "carrier_root", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none", "noun_verb"], "combinator_hint": "K1.Unfolding" },
     { "glyph": "理", "role": "carrier_root", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "Stratum.S1" },
@@ -192,6 +198,8 @@
     { "glyph": "证", "role": "carrier_root", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none", "noun_verb"], "combinator_hint": "K1.Witness" },
     { "glyph": "据", "role": "carrier_root", "stratum": "S2", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "FW1.Evidence" },
     { "glyph": "数", "role": "carrier_root", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none", "noun_verb"], "combinator_hint": "K1.Count" },
+    { "glyph": "词", "role": "carrier_root", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "WML.Lexeme" },
+    { "glyph": "礼", "role": "carrier_root", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none", "noun_verb"], "combinator_hint": "LD3.LiProtocol" },
 
     { "glyph": "内", "role": "polarity_root", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "K2.Interior" },
     { "glyph": "外", "role": "polarity_root", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "K2.Exterior" },
@@ -212,10 +220,15 @@
     { "glyph": "危", "role": "polarity_root", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "K5.Hazard" },
     { "glyph": "实", "role": "polarity_root", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "K1.Actual" },
     { "glyph": "虚", "role": "polarity_root", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "K1.Virtual" },
+    { "glyph": "单", "role": "polarity_root", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "WML.UnitAtom" },
+    { "glyph": "刚", "role": "polarity_root", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "LD3.GangRigid" },
+    { "glyph": "庸", "role": "polarity_root", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "LD3.YongMean" },
 
     { "glyph": "己", "role": "pronoun_numeral", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "K3.Self" },
     { "glyph": "彼", "role": "pronoun_numeral", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "K3.Other" },
     { "glyph": "此", "role": "pronoun_numeral", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "K1.This" },
+    { "glyph": "主", "role": "pronoun_numeral", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "LD3.Principal" },
+    { "glyph": "客", "role": "pronoun_numeral", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "LD3.GuestClient" },
     { "glyph": "一", "role": "pronoun_numeral", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "Nat.1" },
     { "glyph": "二", "role": "pronoun_numeral", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "Nat.2" },
     { "glyph": "三", "role": "pronoun_numeral", "stratum": "S1", "forbid_lean_anchors": false, "allowed_shifts": ["none"], "combinator_hint": "Nat.3" },
@@ -230,8 +243,13 @@
     { "id": "M3", "name": "restricted_view_and_seq", "pattern": "(仅|唯|独|偏)+(观|察|看|视) or V1+V2", "assoc": "left", "max_span": 3, "kernel_lowering": "K4.ExactSummary", "emits_projected": true },
     { "id": "M4", "name": "nominalization", "pattern": "X+者 or 所+X", "assoc": "left", "max_span": 3, "kernel_lowering": "K2.PredSubset", "emits_projected": false },
     { "id": "M5", "name": "reduplication", "pattern": "V+V -> Gfp(V); N+N -> Putative(N,N)", "assoc": "left", "max_span": 2, "kernel_lowering": "K5.Gfp", "emits_projected": false },
-    { "id": "M6", "name": "negation_and_shift", "pattern": "(非|无|不)+X", "assoc": "right", "max_span": 3, "kernel_lowering": "K1.Neg", "emits_projected": false }
+    { "id": "M6", "name": "negation_and_shift", "pattern": "(非|无|不)+X", "assoc": "right", "max_span": 3, "kernel_lowering": "K1.Neg", "emits_projected": false },
+    { "id": "M7", "name": "meta_polarity", "pattern": "X+元 (condense X->X元, K4.ExactSummary, obs: FiberSplit) | 元+X (lift X->元X->落×贯, K6c.QuoteWall4, ValidStrataRef)", "assoc": "dual", "max_span": 2, "kernel_lowering": "K4.MetaPolarity", "emits_projected": false }
   ],
+  "meta_polarity_contract": {
+    "suffix_condensation": { "form": "X元", "exemplars": ["词元", "单元", "律元"], "combinator": "K4.ExactSummary", "obstruction": "FiberSplit" },
+    "prefix_lift_passthrough": { "form": "元X", "exemplars": ["元观", "元选", "元律"], "combinator": "K6c.QuoteWall4", "requires_passthrough": "贯", "stratification": "ValidStrataRef target < external", "op15_scope": "lexical_tagging_only (Op 15 tags MetaLift/K6c.QuoteWall4; global passthrough check lives in downstream obligation checks)" }
+  },
   "severed_idioms": [
     { "phrase": "天下", "stratum": "S1", "forbid_lean_anchors": false, "note": "Non-compositional classical domain totality idiom." },
     { "phrase": "以为", "stratum": "S1", "forbid_lean_anchors": false, "note": "Putative stance idiom." },

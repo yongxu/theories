@@ -162,4 +162,12 @@ fn wen_atoms_morphology_english_anchors_and_operators_hold() {
 
     assert_eq!(lookup_math_operator("⊭").map(|m| m.kind), Some("non_entails"));
     assert_eq!(lookup_math_operator("∘").map(|m| m.kind), Some("compose"));
+
+    // 94a37b3a `元` dual polarity & LD3 operators in SSOT
+    assert_eq!(lookup_wen_atom("元").map(|a| a.combinator_hint), Some("K4.MetaPolarity"));
+    assert_eq!(lookup_wen_atom("兆").map(|a| a.stratum), Some(Stratum::S2));
+    for g in ["疑", "礼", "忍", "刚", "庸", "贯", "主", "客"] {
+        assert_eq!(lookup_wen_atom(g).map(|a| a.stratum), Some(Stratum::S1), "LD3 atom {g}");
+    }
+    assert!(is_unmapped_glyph("如"));
 }

@@ -1271,4 +1271,47 @@ fn route_a_quotes_free_open_symbols_english_anchors_and_morphology() {
     let m5 = compose_wen_morpheme("复", "复", &ov).expect("M5");
     assert_eq!(m5.combinator, CombinatorSymbol::K5Gfp);
     assert!(compose_wen_morpheme("分", "数", &ov).is_none(), "Guard 1 neutral noun 分数 never PROJECTED");
+
+    // 5. `94a37b3a` dual-polarity `元` (`X元` vs `元X`) & `LD3` open operators (`兆/疑/贯/礼/忍/刚/庸/主/客` vs `如`).
+    let suffix_yuan = compose_wen_morpheme("词", "元", &ov).expect("词元 suffix");
+    assert_eq!(suffix_yuan.sense_tag.as_deref(), Some("meta_polarity_condense"));
+    assert_eq!(suffix_yuan.combinator, CombinatorSymbol::K4ExactSummary);
+    let unit_yuan = compose_wen_morpheme("单", "元", &ov).expect("单元 suffix");
+    assert_eq!(unit_yuan.sense_tag.as_deref(), Some("meta_polarity_condense"));
+    let prefix_yuan = compose_wen_morpheme("元", "选", &ov).expect("元选 prefix");
+    assert_eq!(prefix_yuan.sense_tag.as_deref(), Some("meta_polarity_lift"));
+    assert_eq!(prefix_yuan.combinator, CombinatorSymbol::K6cQuoteWall4);
+    let prefix_guan = compose_wen_morpheme("元", "贯", &ov).expect("元贯 prefix");
+    assert_eq!(prefix_guan.sense_tag.as_deref(), Some("meta_polarity_lift"));
+
+    let r_yuan = op15(&Value::object(&[("text", Value::from("词元合生，元选必贯。"))]));
+    assert_eq!(r_yuan.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_yuan:?}");
+    assert_eq!(r_yuan.get("has_open_locus").and_then(|v| v.as_bool()), Some(false), "{r_yuan:?}");
+
+    // Regression guards for P1 fixes: `元` never swallows `如` (OPEN_LOCUS), `仅观` (M3 PROJECTED), `未`/`非`/`令`.
+    assert!(compose_wen_morpheme("如", "元", &ov).is_none(), "如元 must not erase Rule 2 如");
+    assert!(compose_wen_morpheme("元", "如", &ov).is_none(), "元如 must not erase Rule 2 如");
+    assert!(compose_wen_morpheme("元", "令", &ov).is_none(), "元令 must not swallow 令");
+    assert!(compose_wen_morpheme("未", "元", &ov).is_none(), "未元 must not absorb restrictor 未");
+    for open_probe in ["如元。", "元如。"] {
+        let r_open = op15(&Value::object(&[("text", Value::from(open_probe))]));
+        assert_eq!(r_open.get("fate").and_then(|v| v.as_str()), Some("OPEN_LOCUS"), "{open_probe}: {r_open:?}");
+        assert!(
+            r_open
+                .get("unmapped_glyphs")
+                .and_then(|v| v.as_array())
+                .is_some_and(|arr| arr.iter().any(|x| x.as_str() == Some("如"))),
+            "{open_probe} lost 如: {r_open:?}",
+        );
+    }
+    let r_m3_yuan = op15(&Value::object(&[("text", Value::from("元仅观旧绩。"))]));
+    assert_eq!(r_m3_yuan.get("projected_triggered").and_then(|v| v.as_bool()), Some(true), "{r_m3_yuan:?}");
+
+    let r_ld3 = op15(&Value::object(&[("text", Value::from("兆显而疑，守礼而忍，不刚而庸，主客相贯。"))]));
+    assert_eq!(r_ld3.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_ld3:?}");
+    assert_eq!(r_ld3.get("has_open_locus").and_then(|v| v.as_bool()), Some(false), "{r_ld3:?}");
+
+    let r_ld3_open = op15(&Value::object(&[("text", Value::from("如未兆疑。"))]));
+    assert_eq!(r_ld3_open.str("fate"), Some("OPEN_LOCUS"), "{r_ld3_open:?}");
+    assert!(contains_unmapped(&r_ld3_open, "如"), "{r_ld3_open:?}");
 }

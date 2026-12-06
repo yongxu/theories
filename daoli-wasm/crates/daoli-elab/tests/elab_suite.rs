@@ -767,3 +767,97 @@ fn route_a_script_boundaries_quotes_alias_taint_stancecap_and_typo() {
     .unwrap_err();
     assert_eq!(typo.code(), "E-ELAB-UNKNOWN-IDENT");
 }
+
+#[test]
+fn brace_free_semicolon_free_classical_wen_elaborates_verifies_and_guards() {
+    let classical_src = r#"
+序。
+愿 生生 : 「使未来常敞」。
+愿 不自锁。
+读 俗解 : 「只看分数」。
+
+型 态 曰
+  | 存
+  | 亡。
+
+构 观界 [理] (S : 型0) 曰
+  | 观 : S → DNat
+  | 稳 : S → DBool。
+
+名 恒存 : 态 := 态.存。
+
+律 恒等 [理] : 凡 (甲 : 命)，甲 → 甲 证
+  入 甲 证甲
+  确 证甲。
+
+律 施用律 [理] : 凡 (甲 : 命) (乙 : 命) (渡 : 甲 → 乙) (证甲 : 甲)，乙 证
+  入 甲 乙 渡 证甲、
+  施 渡、
+  确 证甲。
+
+律 算理 [理] : dadd 2 3 同于 5 证
+  算。
+
+律 链理 [理] : 凡 (a b c : DNat)，a = b → b = c → a = c 证
+  入 a b c hab hbc、
+  链 a = b := hab、_ = c := hbc。
+
+律 愿用 [愿@1] : DTrue 证
+  确 DTrue.intro。
+"#;
+    assert!(!classical_src.contains('{') && !classical_src.contains('}') && !classical_src.contains(';'));
+
+    // First verify S1 pure part exports 0-axiom Lean 4 cleanly and passes kernel_replay
+    let s1_only = r#"
+序。
+型 态 曰
+  | 存
+  | 亡。
+构 观界 [理] (S : 型0) 曰
+  | 观 : S → DNat
+  | 稳 : S → DBool。
+名 恒存 : 态 := 态.存。
+律 恒等 [理] : 凡 (甲 : 命)，甲 → 甲 证
+  入 甲 证甲
+  确 证甲。
+律 施用律 [理] : 凡 (甲 : 命) (乙 : 命) (渡 : 甲 → 乙) (证甲 : 甲)，乙 证
+  入 甲 乙 渡 证甲、
+  施 渡、
+  确 证甲。
+律 链理 [理] : 凡 (a b c : DNat)，a = b → b = c → a = c 证
+  入 a b c hab hbc、
+  链 a = b := hab、_ = c := hbc。
+"#;
+    let res_s1 = compile_and_verify(s1_only, None, true).expect("S1 brace-free classical");
+    kernel_replay(&res_s1);
+    assert!(res_s1.lean4.as_ref().unwrap().contains("#print axioms "));
+
+    // Full module including auto-numbered `愿`/`读` (root S3 skips Lean export, passes kernel)
+    let res_all = compile_and_verify(classical_src, None, true).expect("full brace-free module");
+    assert!(res_all.dcert_bytes.starts_with(b"DCERT\x01"));
+    assert!(res_all.lean4.is_none());
+
+    // `[读]` / [U] still strictly isolated even without `{}` / `;`
+    let u_err = compile_and_verify("序。\n名 漏读 [读] : 型0 := 命。", None, false).unwrap_err();
+    assert!(matches!(u_err, ElabError::Kernel(KernelError::ReadImport)));
+
+    // Independent daoli-goal referee on pure brace-free/semicolon-free classical theorem (without M5.3 构/算),
+    // including non-root brace-free `名 ... 证 确 ...。`, `、` between ctors, and period-free decl boundary.
+    let pure_goal = compile_and_verify(
+        "序。\n型 态 曰\n  | 存、\n  | 亡。\n名 恒存 : 态 := 态.存\n名 助证 : DTrue 证 确 DTrue.intro。\n律 恒等 [理] : 凡 (甲 : 命)，甲 → 甲 证\n  入 甲 证甲\n  确 证甲。",
+        None,
+        true,
+    )
+    .expect("pure brace-free classical should achieve daoli-goal parity");
+    assert_eq!(pure_goal.goal_origin, "daoli-goal");
+    kernel_replay(&pure_goal);
+
+    // FW2 taint laundering still rejected without `{}` / `;`
+    let fw2_err = compile_and_verify(
+        "序。\n愿 立场 : 「生生」。\n名 H [愿@1] : DBool := btrue。\n律 偷渡 [理] : DBool := 令 _ := H、btrue。",
+        None,
+        false,
+    )
+    .unwrap_err();
+    assert_eq!(fw2_err.code(), "E-FW2-TAINT-DROP");
+}
