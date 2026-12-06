@@ -69,7 +69,7 @@ To check the `0`-axiom core + Extended Domains (`lean-architecture.json` + `peri
 
 ```bash
 make lean-check            # pure core + ring (check_becoming.py)
-make lean-check-periphery  # all 122 verified Extended Domain modules (1 L0-universal + 49 L1-L3-constructive + 18 L2-continuous + 20 L3-operator + 32 bridges-domain + 2 bridges-legacy; check_periphery.py --all)
+make lean-check-periphery  # all 123 verified Extended Domain modules (1 L0-universal + 50 L1-L3-constructive + 18 L2-continuous + 20 L3-operator + 32 bridges-domain + 2 bridges-legacy; check_periphery.py --all)
 make lean-check-all        # both core and Extended Domains
 make lean-check-stale      # read-only staleness audit of Extended Domain records
 make lean-lake-kernel      # idiomatic Lake build of the closed 16-module L0-kernel
