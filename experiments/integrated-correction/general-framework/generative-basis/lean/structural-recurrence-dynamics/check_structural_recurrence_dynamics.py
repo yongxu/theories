@@ -655,6 +655,19 @@ def main() -> int:
 
     with tempfile.TemporaryDirectory(prefix="_sr3_l2_olean_", dir=str(HERE)) as shared_td:
         shared_dir = Path(shared_td)
+        sr_core_src = LEAN_ROOT / "structural-recurrence" / "StructuralRecurrence" / "Core.lean"
+        if sr_core_src.is_file():
+            sr_core_out = shared_dir / "StructuralRecurrence" / "Core.olean"
+            sr_core_out.parent.mkdir(parents=True, exist_ok=True)
+            sr_comp = run_lean_cmd(
+                ["-DwarningAsError=true", "-o", str(sr_core_out), str(sr_core_src)],
+                lean_bin=lean_bin,
+                lean_paths=[shared_dir, *lean_paths],
+            )
+            require(
+                sr_comp.returncode == 0,
+                f"Compile failed for StructuralRecurrence.Core dependency:\nSTDOUT:\n{sr_comp.stdout}\nSTDERR:\n{sr_comp.stderr}",
+            )
         for spec in MODULE_SPECS:
             mod_name = spec["mod"]
             src_path = LEAN_ROOT / spec["rel"]
@@ -684,7 +697,7 @@ def main() -> int:
             total_thms += audit["authored_theorem_count"]
             total_defs += audit["authored_def_and_type_count"]
 
-    tampers_ok = False if args.skip_tampers else run_tampers(static_only=False, extra_libs=extra_libs)
+        tampers_ok = False if args.skip_tampers else run_tampers(static_only=False, extra_libs=[shared_dir, *extra_libs])
 
     checker_files = {
         "check_structural_recurrence_dynamics.py": sha256_file(HERE / "check_structural_recurrence_dynamics.py"),

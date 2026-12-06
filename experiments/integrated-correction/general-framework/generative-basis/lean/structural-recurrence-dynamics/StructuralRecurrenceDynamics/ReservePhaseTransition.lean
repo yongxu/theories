@@ -1,4 +1,4 @@
-import StructuralRecurrence
+import StructuralRecurrence.Core
 import OperationalSpace.WillemsDissipative
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Real.Archimedean
@@ -133,7 +133,10 @@ theorem viable_reserve_phase (floor : ℝ) :
       intro hEven
       have hMod : (2 * N) % 2 = 1 := hEven.2
       omega
-    exact ⟨r, W, rfl, fun _ => rfl, hGated, hUnceasing⟩
+    have hr0 : r.state 0 = r₀ := by
+      change r₀ + ((0 : Nat) : ℝ) * (p - d) = r₀
+      simp
+    exact ⟨r, W, hr0, fun _ => rfl, hGated, hUnceasing⟩
 
 /-- **Finite-Time Deficit Breach Phase (`renew + δ ≤ draw`):**
 Along any run of `realReserveComp` with persistent net deficit `renew + δ ≤ draw` (`0 < δ`),
@@ -268,6 +271,11 @@ theorem exponential_headroom_recovery
     fun x u hA => hDecay x u hA
   exact (targetGapComp target).storage_exp_decay_run hγ1 hDecayGap rGap n
 
+/-- Helper trajectory for `exponential_headroom_recovery_witness`. -/
+noncomputable def expRecoveryState : Nat → ℝ
+  | 0 => 2
+  | n + 1 => expRecoveryState n + (1 / 2 : ℝ) * (10 - expRecoveryState n)
+
 /-- Inhabited concrete witness for `exponential_headroom_recovery` (`target = 10, r₀ = 2, γ = 1/2`). -/
 theorem exponential_headroom_recovery_witness :
     let Allowed : ℝ → ℝ × ℝ → Prop := fun x u => u.1 = 0 ∧ u.2 = (1 / 2 : ℝ) * (10 - x)
@@ -275,16 +283,14 @@ theorem exponential_headroom_recovery_witness :
       r.state 0 = 2 ∧
       ∀ n : Nat, 10 - r.state n ≤ (1 - (1 / 2 : ℝ)) ^ n * (10 - r.state 0) := by
   intro Allowed
-  let recState : Nat → ℝ
-    | 0 => 2
-    | n + 1 => recState n + (1 / 2 : ℝ) * (10 - recState n)
   let r : Becoming.Run (realReserveComp.toProcess Allowed) :=
-    { state := recState
-      act := fun n => (0, (1 / 2 : ℝ) * (10 - recState n))
+    { state := expRecoveryState
+      act := fun n => (0, (1 / 2 : ℝ) * (10 - expRecoveryState n))
       step := fun n => by
         refine ⟨⟨rfl, rfl⟩, ?_⟩
-        change recState (n + 1) = recState n + (1 / 2 : ℝ) * (10 - recState n) - 0
-        simp [recState] }
+        change expRecoveryState (n + 1) =
+          expRecoveryState n + (1 / 2 : ℝ) * (10 - expRecoveryState n) - 0
+        simp [expRecoveryState] }
   refine ⟨r, rfl, fun n => ?_⟩
   refine exponential_headroom_recovery Allowed 10 (1 / 2) (by norm_num) ?_ r n
   intro x u ⟨hu1, hu2⟩
@@ -306,9 +312,9 @@ theorem cyclic_plural_renewal_small_gain_phase_transition :
         (comp i).supplyRate (u i) ((comp i).out (x i) (u i)) ≤
           (∑ j : ι, G i j * φ j ((comp j).out (x j) (u j))) -
             φ i ((comp i).out (x i) (u i)))
-      (R : ℝ) {guard : (∀ i, X i) → Prop}
-      (hGuard : ∀ x, (∑ i : ι, v i * (comp i).storage (x i)) ≤ R → guard x)
-      {x : ∀ i, X i} (hx : (∑ i : ι, v i * (comp i).storage (x i)) ≤ R),
+      (R : ℝ), ∀ {guard : (∀ i, X i) → Prop},
+      (∀ x, (∑ i : ι, v i * (comp i).storage (x i)) ≤ R → guard x) →
+      ∀ {x : ∀ i, X i}, (∑ i : ι, v i * (comp i).storage (x i)) ≤ R →
       Becoming.Viability.Kernel
         (nNodeSmallGainNetwork comp Allowed φ hφ G v hv hCol hSup).networkProcess guard x) ∧
     (∀ {η₁ η₂ : ℝ}, 0 < η₁ → 0 < η₂ → 1 < η₁ * η₂ →
@@ -342,22 +348,19 @@ theorem cyclic_plural_renewal_small_gain_concrete_witness :
       | _, _ => 0
     let v : Bool → ℝ := fun b => if b then (5 / 8 : ℝ) else 1
     let hφ : ∀ i y, 0 ≤ φ i y := fun _ y => sq_nonneg y
-    let hv : ∀ i, 0 ≤ v i := fun b => by cases b <;> norm_num
+    let hv : ∀ i, 0 ≤ v i := fun b => by cases b <;> (simp [v]; try norm_num)
     let hCol : ∀ j, ∑ i : Bool, v i * G i j ≤ v j := by
       intro j
-      cases j <;> simp [Fintype.sum_bool, v, G] <;> norm_num
+      cases j <;> simp [v, G] <;> norm_num
     let hSup : ∀ x u, Allowed x u → ∀ i,
         (comp i).supplyRate (u i) ((comp i).out (x i) (u i)) ≤
           (∑ j : Bool, G i j * φ j ((comp j).out (x j) (u j))) -
             φ i ((comp i).out (x i) (u i)) := by
       intro x u hAllow i
       cases i
-      · simp [Fintype.sum_bool, comp, gainComp, RelDissipative.ofDet, φ, G, hAllow.1]
-        ring_nf
-        exact le_rfl
-      · simp [Fintype.sum_bool, comp, gainComp, RelDissipative.ofDet, φ, G, hAllow.2]
-        ring_nf
-        exact le_rfl
+      · simp [comp, gainComp, RelDissipative.ofDet, φ, G, hAllow.1]
+        nlinarith [sq_nonneg (x true), sq_nonneg (x false)]
+      · simp [comp, gainComp, RelDissipative.ofDet, φ, G, hAllow.2]
     let x₀ : Bool → ℝ := fun _ => 1
     Becoming.Viability.Kernel
       (nNodeSmallGainNetwork comp Allowed φ hφ G v hv hCol hSup).networkProcess
@@ -369,7 +372,7 @@ theorem cyclic_plural_renewal_small_gain_concrete_witness :
   constructor
   · refine nNode_small_gain_certifies_kernel comp Allowed φ hφ G v hv hCol hSup 2
       (fun _ h => h) ?_
-    simp [Fintype.sum_bool, v, comp, gainComp, RelDissipative.ofDet, x₀]
+    simp [v, comp, gainComp, RelDissipative.ofDet, x₀]
     norm_num
   · refine (small_gain_gt_one_escapes_parametric (γ₁ := 2) (γ₂ := 1)
       (by norm_num) (by norm_num) (by norm_num)

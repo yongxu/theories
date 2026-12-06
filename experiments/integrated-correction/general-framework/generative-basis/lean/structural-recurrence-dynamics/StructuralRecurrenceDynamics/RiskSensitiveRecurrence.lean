@@ -124,7 +124,7 @@ theorem theta_regime_split_bool_witness :
   have hSupEq : S.sup' hNe ℓ = (1 / 2 : ℝ) := by
     refine le_antisymm ?_ ?_
     · refine Finset.sup'_le _ _ fun b _ => ?_
-      cases b <;> simp [ℓ] <;> norm_num
+      cases b <;> (simp [ℓ]; try norm_num)
     · exact Finset.le_sup' (f := ℓ) (Finset.mem_univ true)
   have hLow : riskSensitiveValue S π ℓ (1 / 2) < 0 := by
     have hZPos : 0 < partitionFn S π ℓ (1 / 2) := partitionFn_pos S π ℓ (1 / 2) hπ
