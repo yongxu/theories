@@ -1,17 +1,40 @@
 'use strict';
-// Seeing the Way · 见道 — local VS Code client for `daoli lsp --stdio` (`daoli/lsp.py`).
-// Zero npm dependencies: only the built-in `vscode`, `child_process` and `path` modules.
-// JSON-RPC 2.0 with LSP `Content-Length` framing; full text sync; UTF-16 positions (the
-// server's `positionEncoding`, which is also VS Code's native column unit).
+// Seeing the Way · 见道 — local VS Code client (`0.3.0`) for `daoli lsp --stdio`
+// plus non-conflicting `.lean` sidekick commands wired to persistent `daoli_host.mjs`
+// and offline `spec/dist/hover_docs.json`.
+// Zero npm dependencies: only built-in `vscode`, `child_process`, `fs`, and `path`.
+// NEVER overrides `leanprover.lean4` on `.lean` files.
 
 const vscode = require('vscode');
 const childProcess = require('child_process');
+const fs = require('fs');
 const path = require('path');
 
 const LANGUAGE_ID = 'daoli';
 const REQUEST_TIMEOUT_MS = 30000;
 const SHUTDOWN_TIMEOUT_MS = 2000;
 const HEADER_SEPARATOR = Buffer.from('\r\n\r\n', 'ascii');
+const PINNED_NODE = '/opt/homebrew/Cellar/node/23.11.0/bin/node';
+
+function workspaceRoot() {
+  const folder = vscode.workspace.workspaceFolders && vscode.workspace.workspaceFolders[0];
+  return folder ? folder.uri.fsPath : process.cwd();
+}
+
+function resolveWorkspacePath(settingVal, fallbackRel) {
+  const raw = String(settingVal || fallbackRel);
+  return path.isAbsolute(raw) ? raw : path.join(workspaceRoot(), raw);
+}
+
+function resolveNodeBin() {
+  const cfg = vscode.workspace.getConfiguration('daoli');
+  const configured = String(cfg.get('nodePath') || '').trim();
+  if (configured) return configured;
+  try {
+    if (fs.existsSync(PINNED_NODE)) return PINNED_NODE;
+  } catch (_) { /* ignore */ }
+  return 'node';
+}
 
 // `daoli/lsp.py` severities: 1 Error, 2 Warning, 3 Information, 4 Hint.
 function toSeverity(lspSeverity) {
@@ -87,8 +110,7 @@ class DaoliLspClient {
     const cfg = vscode.workspace.getConfiguration('daoli');
     const pythonPath = String(cfg.get('pythonPath') || 'python3');
     const cliSetting = String(cfg.get('cliPath') || 'tools/daoli.py');
-    const folder = vscode.workspace.workspaceFolders && vscode.workspace.workspaceFolders[0];
-    const root = folder ? folder.uri.fsPath : process.cwd();
+    const root = workspaceRoot();
     const cliPath = path.isAbsolute(cliSetting) ? cliSetting : path.join(root, cliSetting);
     const cwd = path.isAbsolute(cliSetting) ? path.dirname(path.dirname(cliSetting)) : root;
     const school = String(cfg.get('school') || '');
@@ -139,7 +161,7 @@ class DaoliLspClient {
     const folder = vscode.workspace.workspaceFolders && vscode.workspace.workspaceFolders[0];
     this.ready = this.request('initialize', {
       processId: process.pid,
-      clientInfo: { name: 'vscode-daoli', version: '0.2.0' },
+      clientInfo: { name: 'vscode-daoli', version: '0.3.0' },
       rootUri: folder ? folder.uri.toString() : null,
       capabilities: {
         general: { positionEncodings: ['utf-16'] },
@@ -201,7 +223,6 @@ class DaoliLspClient {
   dispatch(msg) {
     if (!msg || typeof msg !== 'object') return;
     if (msg.method && Object.prototype.hasOwnProperty.call(msg, 'id')) {
-      // Server -> client request: none are expected from `daoli/lsp.py`.
       this.send({ jsonrpc: '2.0', id: msg.id, error: { code: -32601, message: `Method not found: ${msg.method}` } });
       return;
     }
@@ -282,7 +303,6 @@ class DaoliLspClient {
     if (!this.initialized || doc.languageId !== LANGUAGE_ID) return;
     const uri = doc.uri.toString();
     if (!this.openUris.has(uri)) { this.didOpen(doc); return; }
-    // Full sync (`textDocumentSync: 1`).
     this.notify('textDocument/didChange', {
       textDocument: { uri, version: doc.version },
       contentChanges: [{ text: doc.getText() }],
@@ -359,7 +379,149 @@ class DaoliLspClient {
   }
 }
 
+/**
+ * Persistent NDJSON stdio client for `daoli-wasm/runtime/daoli_host.mjs`.
+ * Keeps WASM modules compiled and cached across sidekick commands (`op 5`, `Op 15`).
+ */
+class DaoliHostWorker {
+  constructor(output) {
+    this.output = output;
+    this.proc = null;
+    this.buffer = '';
+    this.nextId = 1;
+    this.pending = new Map();
+    this.stopping = false;
+  }
+
+  log(msg) { this.output.appendLine(`[wasm-host] ${msg}`); }
+
+  ensureStarted() {
+    if (this.proc) return;
+    const cfg = vscode.workspace.getConfiguration('daoli');
+    const hostPath = resolveWorkspacePath(cfg.get('hostScriptPath'), 'daoli-wasm/runtime/daoli_host.mjs');
+    if (!fs.existsSync(hostPath)) {
+      throw new Error(`daoli_host.mjs not found at ${hostPath}`);
+    }
+    const nodeBin = resolveNodeBin();
+    this.stopping = false;
+    this.buffer = '';
+    this.log(`spawning ${nodeBin} ${hostPath}`);
+    const proc = childProcess.spawn(nodeBin, [hostPath], {
+      cwd: path.dirname(path.dirname(hostPath)),
+      stdio: ['pipe', 'pipe', 'pipe'],
+    });
+    this.proc = proc;
+    proc.stdout.on('data', (chunk) => this.onData(chunk));
+    proc.stderr.on('data', (chunk) => this.log(`stderr: ${chunk.toString('utf8').trimEnd()}`));
+    proc.on('error', (err) => {
+      this.log(`worker error: ${err.message}`);
+      this.onExit(proc, err);
+    });
+    proc.on('exit', (code) => {
+      this.log(`worker exited (code ${code})`);
+      this.onExit(proc, new Error(`daoli_host.mjs exited with code ${code}`));
+    });
+  }
+
+  onExit(proc, err) {
+    if (this.proc !== proc) return;
+    this.proc = null;
+    for (const [, p] of this.pending) {
+      clearTimeout(p.timer);
+      p.reject(err);
+    }
+    this.pending.clear();
+  }
+
+  onData(chunk) {
+    this.buffer += chunk.toString('utf8');
+    let nl;
+    while ((nl = this.buffer.indexOf('\n')) !== -1) {
+      const line = this.buffer.slice(0, nl).trim();
+      this.buffer = this.buffer.slice(nl + 1);
+      if (!line) continue;
+      let msg;
+      try { msg = JSON.parse(line); } catch (err) { this.log(`bad JSON: ${err.message}`); continue; }
+      const id = msg.id;
+      const p = this.pending.get(id);
+      if (!p) continue;
+      this.pending.delete(id);
+      clearTimeout(p.timer);
+      p.resolve(msg);
+    }
+  }
+
+  request(req, timeoutMs = REQUEST_TIMEOUT_MS) {
+    this.ensureStarted();
+    const id = this.nextId++;
+    const payload = Object.assign({}, req, { id });
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        this.pending.delete(id);
+        reject(new Error(`daoli_host.mjs request #${id} timed out`));
+      }, timeoutMs);
+      this.pending.set(id, { resolve, reject, timer });
+      try {
+        this.proc.stdin.write(`${JSON.stringify(payload)}\n`);
+      } catch (err) {
+        clearTimeout(timer);
+        this.pending.delete(id);
+        reject(err);
+      }
+    });
+  }
+
+  async invokeJson(moduleName, op, bodyObj) {
+    const resp = await this.request({
+      action: 'invoke',
+      module: moduleName,
+      op,
+      text: typeof bodyObj === 'string' ? bodyObj : JSON.stringify(bodyObj),
+    });
+    if (!resp.ok) {
+      const code = resp.error && resp.error.code ? resp.error.code : 'E-WASM-HOST';
+      const msg = resp.error && resp.error.message ? resp.error.message : 'WASM invocation failed';
+      const err = new Error(`${code}: ${msg}`);
+      err.code = code;
+      throw err;
+    }
+    return JSON.parse(Buffer.from(resp.result_b64, 'base64').toString('utf8'));
+  }
+
+  async invokeBytes(moduleName, op, buf) {
+    const resp = await this.request({
+      action: 'invoke',
+      module: moduleName,
+      op,
+      data: Buffer.from(buf).toString('base64'),
+    });
+    if (!resp.ok) {
+      const code = resp.error && resp.error.code ? resp.error.code : 'E-WASM-HOST';
+      const msg = resp.error && resp.error.message ? resp.error.message : 'WASM invocation failed';
+      const err = new Error(`${code}: ${msg}`);
+      err.code = code;
+      throw err;
+    }
+    return JSON.parse(Buffer.from(resp.result_b64, 'base64').toString('utf8'));
+  }
+
+  async stop() {
+    const proc = this.proc;
+    if (!proc) return;
+    this.stopping = true;
+    try { proc.stdin.end(); } catch (_) { /* ignore */ }
+    await new Promise((resolve) => {
+      if (proc.exitCode !== null || proc.signalCode !== null) { resolve(); return; }
+      const timer = setTimeout(() => { try { proc.kill('SIGTERM'); } catch (_) { /* ignore */ } resolve(); }, SHUTDOWN_TIMEOUT_MS);
+      proc.once('exit', () => { clearTimeout(timer); resolve(); });
+    });
+    this.onExit(proc, new Error('daoli_host.mjs stopped'));
+  }
+}
+
 let client = null;
+let hostWorker = null;
+let hoverDocsCache = { path: null, mtimeMs: -1, entries: [] };
 
 function lspEnabled() {
   return Boolean(vscode.workspace.getConfiguration('daoli').get('enableLsp', true));
@@ -373,10 +535,248 @@ async function restart() {
   }
 }
 
+function loadHoverDocs() {
+  const cfg = vscode.workspace.getConfiguration('daoli');
+  const docsPath = resolveWorkspacePath(cfg.get('hoverDocsPath'), 'spec/dist/hover_docs.json');
+  if (!fs.existsSync(docsPath)) {
+    throw new Error(`hover_docs.json not found at ${docsPath}`);
+  }
+  const st = fs.statSync(docsPath);
+  if (hoverDocsCache.path === docsPath && hoverDocsCache.mtimeMs === Math.trunc(st.mtimeMs)) {
+    return hoverDocsCache.entries;
+  }
+  const parsed = JSON.parse(fs.readFileSync(docsPath, 'utf8'));
+  const entries = Array.isArray(parsed.entries) ? parsed.entries : [];
+  hoverDocsCache = { path: docsPath, mtimeMs: Math.trunc(st.mtimeMs), entries };
+  return entries;
+}
+
+function extractYuTextFromEditor(editor) {
+  if (!editor) return '';
+  const sel = editor.selection;
+  let text = sel && !sel.isEmpty
+    ? editor.document.getText(sel)
+    : editor.document.lineAt(sel.active.line).text;
+  text = text.trim();
+  // Strip Lean/C line comments so `.lean` comments with 中文 语 parse cleanly
+  text = text.replace(/^(?:--+|\/\/+|\/-|\*+)\s*/, '').replace(/\s*\*\/$/, '').replace(/\s*-\/$/, '').trim();
+  return text;
+}
+
+function defaultGoalPathForCert(certPath) {
+  if (certPath.endsWith('.dcert') && !certPath.endsWith('.goal.dcert')) {
+    const twin = `${certPath.slice(0, -6)}.goal.dcert`;
+    if (fs.existsSync(twin)) return twin;
+  }
+  const appended = `${certPath}.goal.dcert`;
+  if (fs.existsSync(appended)) return appended;
+  return null;
+}
+
+function buildDcertVerifyFrame(certBuf, goalBuf, ceilings) {
+  const c = ceilings || {};
+  const maxSteps = Number(c.max_steps || 200000000) >>> 0;
+  const maxBranches = Number(c.max_level_branches || 16777216) >>> 0;
+  const maxTrav = Number(c.max_traversals || 2000000000) >>> 0;
+  const maxDepth = Number(c.max_depth || 2048) >>> 0;
+  const maxAlloc = Number(c.max_alloc_bytes || 1073741824) >>> 0;
+  const frame = Buffer.allocUnsafe(20 + 4 + certBuf.length + 4 + goalBuf.length);
+  let off = 0;
+  frame.writeUInt32LE(maxSteps, off); off += 4;
+  frame.writeUInt32LE(maxBranches, off); off += 4;
+  frame.writeUInt32LE(maxTrav, off); off += 4;
+  frame.writeUInt32LE(maxDepth, off); off += 4;
+  frame.writeUInt32LE(maxAlloc, off); off += 4;
+  frame.writeUInt32LE(certBuf.length, off); off += 4;
+  certBuf.copy(frame, off); off += certBuf.length;
+  frame.writeUInt32LE(goalBuf.length, off); off += 4;
+  goalBuf.copy(frame, off);
+  return frame;
+}
+
+async function handleParseYuAtCursor(output) {
+  const editor = vscode.window.activeTextEditor;
+  let yuText = extractYuTextFromEditor(editor);
+  if (!yuText) {
+    yuText = await vscode.window.showInputBox({
+      prompt: 'Enter 中文 语 sentence to parse via daoli-cgg Op 15',
+      placeHolder: '外推则坠。',
+    });
+  }
+  if (!yuText) return;
+
+  output.appendLine('--- 见道 Parse 中文 语 (Op 15) ---');
+  output.appendLine(`input: ${yuText}`);
+
+  let op15Res = null;
+  let op15Err = null;
+  try {
+    op15Res = await hostWorker.invokeJson('cgg', 15, {
+      surface: 'zh',
+      source: yuText,
+    });
+    output.appendLine(`status: ${op15Res.status || 'UNKNOWN'} (parse_count=${op15Res.parse_count ?? 'n/a'}, stratum=${op15Res.stratum || 'S1'})`);
+    if (Array.isArray(op15Res.unmapped_glyphs) && op15Res.unmapped_glyphs.length) {
+      output.appendLine(`unmapped_glyphs (依然未知): ${op15Res.unmapped_glyphs.join(', ')}`);
+    }
+    output.appendLine(JSON.stringify(op15Res, null, 2));
+  } catch (err) {
+    op15Err = err;
+    output.appendLine(`Op 15 unavailable or rejected gracefully: ${err && err.message}`);
+  }
+  output.show(true);
+
+  const msg = op15Res && op15Res.ok !== false
+    ? `见道 Op 15: ${op15Res.status || 'OK'} (parses=${op15Res.parse_count ?? 1})`
+    : `见道 Op 15 unavailable (${op15Err ? op15Err.message : (op15Res && op15Res.error ? op15Res.error.code : 'unknown')})`;
+
+  const choice = await vscode.window.showInformationMessage(
+    msg,
+    'Insert 读 (U) skeleton',
+    'Insert 文/律 (S1) skeleton',
+    'Dismiss',
+  );
+  if (!editor || !choice || choice === 'Dismiss') return;
+  const escaped = yuText.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+  const snippet = choice.startsWith('Insert 读')
+    ? `\n读 r_reading { src_span := "cursor", Δ_premise := ["依然未知"], 正读 := "${escaped}", 竞读 := "alternative reading" }\n`
+    : `\n-- [文/语] ${yuText}\n律 claim_of_yu : Prop := True\n`;
+  await editor.edit((eb) => {
+    eb.insert(editor.selection.active, snippet);
+  });
+}
+
+async function handleVerifyDcertFile(output) {
+  const editor = vscode.window.activeTextEditor;
+  let certPath = null;
+  if (editor && editor.document && editor.document.uri.scheme === 'file' && editor.document.uri.fsPath.endsWith('.dcert') && !editor.document.uri.fsPath.endsWith('.goal.dcert')) {
+    certPath = editor.document.uri.fsPath;
+  } else {
+    const picked = await vscode.window.showOpenDialog({
+      canSelectMany: false,
+      openLabel: 'Select .dcert bundle',
+      filters: { 'Daoli DCERT': ['dcert'] },
+    });
+    if (!picked || !picked.length) return;
+    certPath = picked[0].fsPath;
+  }
+
+  let goalPath = defaultGoalPathForCert(certPath);
+  if (!goalPath) {
+    const pickedGoal = await vscode.window.showOpenDialog({
+      canSelectMany: false,
+      openLabel: 'Select .goal.dcert expectation bundle',
+      filters: { 'Daoli Goal DCERT': ['dcert'] },
+    });
+    if (!pickedGoal || !pickedGoal.length) return;
+    goalPath = pickedGoal[0].fsPath;
+  }
+
+  try {
+    const certBuf = fs.readFileSync(certPath);
+    const goalBuf = fs.readFileSync(goalPath);
+    const info = await hostWorker.invokeBytes('kernel', 4, Buffer.alloc(0));
+    const frame = buildDcertVerifyFrame(certBuf, goalBuf, info && info.ceilings);
+    const res = await hostWorker.invokeBytes('kernel', 5, frame);
+    output.appendLine('--- 见道 DCERT\\x01 Verification (daoli-kernel v1.1 op 5) ---');
+    output.appendLine(`cert: ${certPath}`);
+    output.appendLine(`goal: ${goalPath}`);
+    output.appendLine(JSON.stringify(res, null, 2));
+    output.show(true);
+    if (res && res.ok) {
+      const shaShort = String(res.sha256 || '').slice(0, 12);
+      vscode.window.showInformationMessage(
+        `见道 DCERT Verified: root=${res.root_id} stratum=${res.stratum} sha256=${shaShort}… steps=${res.steps} [NEVER_CERTIFIED_BY_FINITE_LOGS]`,
+      );
+    } else {
+      vscode.window.showWarningMessage(
+        `见道 DCERT Rejected (${res ? res.code : 'UNKNOWN'}): ${res ? res.detail : ''}`,
+      );
+    }
+  } catch (err) {
+    output.appendLine(`verifyDcertFile error: ${err && err.message}`);
+    output.show(true);
+    vscode.window.showWarningMessage(`见道 DCERT verification failed: ${err && err.message}`);
+  }
+}
+
+async function handleLookupRosetta(output) {
+  let entries;
+  try {
+    entries = loadHoverDocs();
+  } catch (err) {
+    vscode.window.showWarningMessage(`见道 Rosetta lookup unavailable: ${err && err.message}`);
+    return;
+  }
+  const editor = vscode.window.activeTextEditor;
+  let initialQuery = '';
+  if (editor) {
+    const sel = editor.selection;
+    if (sel && !sel.isEmpty) {
+      initialQuery = editor.document.getText(sel).trim();
+    } else {
+      const wordRange = editor.document.getWordRangeAtPosition(sel.active);
+      if (wordRange) initialQuery = editor.document.getText(wordRange).trim();
+    }
+  }
+
+  const pickItems = entries.map((e) => {
+    const surf = e.surfaces || {};
+    const label = `${surf.wen || e.key} · ${surf.zh || ''} · ${surf.ascii || ''}`.replace(/\s+·\s+$/g, '');
+    return {
+      label,
+      description: `[${e.stratum || 'S1'}] ${e.fiber || e.kind || ''} (${e.concept_id || e.key})`,
+      detail: String(e.doc || ''),
+      entry: e,
+    };
+  });
+
+  // Sort exact/substring matches with initialQuery to the top without hiding other entries
+  if (initialQuery) {
+    const q = initialQuery.toLowerCase();
+    pickItems.sort((a, b) => {
+      const am = (a.label + a.description + a.detail).toLowerCase().includes(q) ? 0 : 1;
+      const bm = (b.label + b.description + b.detail).toLowerCase().includes(q) ? 0 : 1;
+      return am - bm;
+    });
+  }
+
+  const chosen = await vscode.window.showQuickPick(pickItems, {
+    placeHolder: initialQuery ? `Search 道理 Rosetta (hint: ${initialQuery})` : 'Search 道理 Rosetta (`spec/dist/hover_docs.json`)',
+    matchOnDescription: true,
+    matchOnDetail: true,
+  });
+  if (!chosen) return;
+
+  const e = chosen.entry;
+  const surf = e.surfaces || {};
+  output.appendLine('--- 见道 道理 Rosetta Lookup ---');
+  output.appendLine(`key: ${e.key} (concept_id: ${e.concept_id})`);
+  output.appendLine(`stratum: ${e.stratum} | fiber: ${e.fiber} | forbid_lean_anchors: ${Boolean(e.forbid_lean_anchors)}`);
+  output.appendLine(`surfaces: 文=${surf.wen || ''} | 中文=${surf.zh || ''} | ASCII=${surf.ascii || ''}`);
+  output.appendLine(`doc: ${e.doc || ''}`);
+  output.show(true);
+
+  if (editor && surf.wen) {
+    const action = await vscode.window.showInformationMessage(
+      `${surf.wen} (${surf.zh} / ${surf.ascii}) [${e.stratum}]: ${e.doc}`,
+      'Insert 文 surface',
+      'Insert ASCII surface',
+      'Close',
+    );
+    if (action === 'Insert 文 surface') {
+      await editor.edit((eb) => eb.insert(editor.selection.active, String(surf.wen)));
+    } else if (action === 'Insert ASCII surface') {
+      await editor.edit((eb) => eb.insert(editor.selection.active, String(surf.ascii || surf.wen)));
+    }
+  }
+}
+
 function activate(context) {
   const output = vscode.window.createOutputChannel('见道 · Daoli LSP');
   const diagnostics = vscode.languages.createDiagnosticCollection('daoli');
   client = new DaoliLspClient(output, diagnostics);
+  hostWorker = new DaoliHostWorker(output);
   const selector = { language: LANGUAGE_ID };
 
   context.subscriptions.push(
@@ -446,6 +846,9 @@ function activate(context) {
         vscode.window.showWarningMessage(`见道 verifyKernel failed: ${err && err.message}`);
       }
     }),
+    vscode.commands.registerCommand('daoli.parseYuAtCursor', () => handleParseYuAtCursor(output)),
+    vscode.commands.registerCommand('daoli.verifyDcertFile', () => handleVerifyDcertFile(output)),
+    vscode.commands.registerCommand('daoli.lookupRosetta', () => handleLookupRosetta(output)),
     vscode.workspace.onDidChangeConfiguration((e) => {
       if (!e.affectsConfiguration('daoli')) return;
       const needsRestart =
@@ -465,13 +868,21 @@ function activate(context) {
     }),
   );
 
-  if (lspEnabled()) client.start();
+  // Only auto-start LSP when LSP is enabled and at least one `.wen`/`.daoli`/`.dl` document is open
+  // or activated on language `daoli`, keeping `.lean` sessions light and non-conflicting.
+  const hasDaoliDoc = vscode.workspace.textDocuments.some((d) => d.languageId === LANGUAGE_ID);
+  if (lspEnabled() && hasDaoliDoc) client.start();
 }
 
-function deactivate() {
+async function deactivate() {
   const c = client;
+  const w = hostWorker;
   client = null;
-  return c ? c.stop() : undefined;
+  hostWorker = null;
+  await Promise.all([
+    c ? c.stop() : Promise.resolve(),
+    w ? w.stop() : Promise.resolve(),
+  ]);
 }
 
-module.exports = { activate, deactivate };
+module.exports = { activate, deactivate, buildDcertVerifyFrame, defaultGoalPathForCert };

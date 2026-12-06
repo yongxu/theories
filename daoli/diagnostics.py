@@ -908,3 +908,219 @@ def evaluate_pipeline_spec(spec: Mapping[str, Any]) -> DiagnosticReport:
         merged = tuple(dict.fromkeys(list(report.lean_anchors) + list(extra_anchors)))
         return replace(report, lean_anchors=merged)
     return report
+
+
+def to_observation_envelope(
+    report_or_spec: DiagnosticReport | Mapping[str, Any],
+    *,
+    source_module: str = "diagnostics",
+    stratum: str | None = None,
+    normative_offer: bool = False,
+    lean_anchors: Sequence[str] | None = None,
+):
+    """Project a pipeline ``DiagnosticReport`` (or pipeline spec) onto ``daoli-obs-v1``."""
+    from .alignment_bus import (
+        OVERALL_CERTIFICATION,
+        SCHEMA_VERSION,
+        UnfoldingObservationEnvelope,
+        build_op14_payload,
+        format_exact_rational,
+        sanitize_no_floats,
+    )
+    from .proposal_audit import _extract_exact_metrics_from_witness
+
+    if isinstance(report_or_spec, Mapping):
+        return auto_observe(report_or_spec, stratum=stratum)
+    if not isinstance(report_or_spec, DiagnosticReport):
+        raise FidelityError(
+            f"diagnostics.to_observation_envelope expects DiagnosticReport or Mapping, "
+            f"got {type(report_or_spec).__name__}"
+        )
+
+    report = report_or_spec
+    eff_stratum = stratum or ("S3" if normative_offer else "S1")
+    collected_anchors = collect_report_lean_anchors(report)
+    if lean_anchors is not None:
+        eff_anchors = list(dict.fromkeys(str(a) for a in lean_anchors))
+    elif eff_stratum in ("S3", "U") or normative_offer:
+        if collected_anchors:
+            raise ValueError(
+                f"Firewall 2 violation (Dynamics ⊭ Orientation): stratum {eff_stratum!r} / "
+                f"normative offer report {report.name!r} cannot carry lean_anchors {collected_anchors!r}"
+            )
+        eff_anchors = []
+    else:
+        eff_anchors = collected_anchors
+
+    loci: list[dict[str, Any]] = []
+    couplings: list[dict[str, Any]] = []
+    step_relation: list[dict[str, Any]] = []
+    support_flows: list[dict[str, Any]] = []
+    missing_observations: list[dict[str, Any]] = []
+    metrics: dict[str, str] = {
+        "checks_total": format_exact_rational(len(report.checks)),
+        "checks_obstructed": format_exact_rational(
+            sum(1 for c in report.checks if c.verdict == Verdict.OBSTRUCTED)
+        ),
+        "checks_guarded": format_exact_rational(
+            sum(1 for c in report.checks if c.verdict == Verdict.GUARDED)
+        ),
+        "checks_proved": format_exact_rational(
+            sum(1 for c in report.checks if c.verdict == Verdict.PROVED)
+        ),
+    }
+
+    for chk in report.checks:
+        wit = chk.witness or {}
+        _extract_exact_metrics_from_witness(chk.label, wit, metrics, format_exact_rational)
+        is_obs = chk.verdict == Verdict.OBSTRUCTED
+        loci.append({
+            "id": f"check:{chk.label}",
+            "kind": "diagnostic_check",
+            "attrs": {
+                "verdict": chk.verdict.value,
+                "missing_guard": chk.missing_guard or "",
+            },
+            "allowed": [] if is_obs else [chk.label],
+            "blocked": [chk.label] if is_obs else [],
+        })
+        if is_obs:
+            missing_observations.append({
+                "kind": "obstructed_check",
+                "label": chk.label,
+                "missing_guard": chk.missing_guard,
+                "detail": chk.detail,
+            })
+        step_relation.append({
+            "step_id": chk.label,
+            "verb": "evaluate_check",
+            "actor_locus": f"check:{chk.label}",
+            "target_locus": report.name,
+            "preconditions_checked": [chk.missing_guard] if chk.missing_guard else ["formal_guard"],
+            "couplings_activated": [],
+            "support_delta": [],
+            "outcome_status": "BLOCKED_PRECONDITION" if is_obs else "APPLIED",
+        })
+
+    if normative_offer:
+        pass
+    verdict = "OBSTRUCTED" if report.verdict == Verdict.OBSTRUCTED else "PASS_IN_FINITE_WINDOW"
+    unfolding_state = {
+        "state_id": report.name,
+        "loci": loci,
+        "couplings": couplings,
+        "step_relation": step_relation,
+        "support_flows": support_flows,
+        "missing_observations": missing_observations,
+    }
+    op14_payload = build_op14_payload(
+        stratum=eff_stratum,
+        unfolding_state=unfolding_state,
+        lean_anchors=eff_anchors,
+        verb="evaluate_pipeline",
+        preconditions_hold=(verdict == "PASS_IN_FINITE_WINDOW"),
+        expected_step_admissible=(verdict == "PASS_IN_FINITE_WINDOW"),
+        mutated_loci=[],
+        observed_locus="_obs_pipeline_external",
+        captured=(verdict == "OBSTRUCTED"),
+    )
+    return UnfoldingObservationEnvelope(
+        schema=SCHEMA_VERSION,
+        source_module=source_module,
+        stratum=eff_stratum,
+        verdict=verdict,
+        overall_certification=OVERALL_CERTIFICATION,
+        unfolding_state=unfolding_state,
+        op14_payload=op14_payload,
+        exact_rat_metrics=metrics,
+        lean_anchors=eff_anchors,
+        diagnostics=sanitize_no_floats(
+            {
+                "name": report.name,
+                "raw_verdict": report.verdict.value,
+                "summary": report.summary,
+                "checks": [c.to_dict() for c in report.checks],
+                "rule2_boundary": report.rule2_boundary,
+                "structural_diagnosis": report.structural_diagnosis,
+                "normative_offer": normative_offer,
+            },
+            "diagnostics.diagnostics",
+        ),
+    )
+
+
+def auto_observe(
+    spec_or_path: Mapping[str, Any] | Any,
+    *,
+    stratum: str | None = None,
+):
+    """Dispatch any supported alignment/trajectory/co-learning/categorical spec JSON onto ``daoli-obs-v1``."""
+    from pathlib import Path
+    from .alignment_bus import SCHEMA_VERSION, normalize_envelope
+    from .colearning_audit import is_colearning_spec, to_observation_envelope as colearning_to_env
+    from .observational_fidelity import to_observation_envelope as fidelity_to_env
+    from .oplax_history import to_observation_envelope as oplax_to_env
+    from .proposal_audit import to_observation_envelope as proposal_to_env
+    from .real_trajectories import to_observation_envelope as traj_to_env
+    from .structural_cases import is_structural_case_spec, load_exact_json_file
+
+    if isinstance(spec_or_path, (str, Path)):
+        spec = load_exact_json_file(spec_or_path)
+    else:
+        spec = spec_or_path
+
+    if not isinstance(spec, Mapping):
+        raise FidelityError(f"auto_observe expects a JSON object/mapping or path, got {type(spec).__name__}")
+
+    if spec.get("schema") == SCHEMA_VERSION:
+        return normalize_envelope(spec)
+
+    spec_stratum = stratum or (str(spec["stratum"]) if isinstance(spec.get("stratum"), str) else None)
+    has_normative_offer = bool(
+        spec.get("normative_offer")
+        or spec.get("normative_offers")
+        or spec.get("normative_stakes")
+    )
+    raw_anchors = _extract_optional_spec_anchors(spec)
+    if (spec_stratum in ("S3", "U") or has_normative_offer) and raw_anchors:
+        raise ValueError(
+            f"Firewall 2 violation (Dynamics ⊭ Orientation): stratum {spec_stratum or 'S3'} / "
+            f"normative offer spec cannot declare lean_anchors {list(raw_anchors)!r}"
+        )
+
+    if is_colearning_spec(spec):
+        return colearning_to_env(spec, stratum=spec_stratum or "S3")
+
+    kind = spec.get("kind")
+    if kind == "alignment_proposal":
+        return proposal_to_env(spec, stratum=spec_stratum or "S1")
+
+    if kind == "observational_fidelity":
+        return fidelity_to_env(spec, stratum=spec_stratum or "S1")
+
+    if kind == "oplax_guard" and spec.get("mode", "functor") == "functor" and "span_h" in spec and "span_k" in spec:
+        return oplax_to_env(spec, name=str(spec.get("name", "oplax_guard")), stratum=spec_stratum or "S1")
+
+    if (
+        kind in ("real_trajectories", "trajectory_audit")
+        or ("premises" in spec and "bucket_counts" in spec)
+        or ("streams" in spec and "alpha" in spec)
+    ):
+        return traj_to_env(spec, stratum=spec_stratum or "S2")
+
+    if kind is None and is_structural_case_spec(spec):
+        rep = evaluate_pipeline_spec(spec)
+        return to_observation_envelope(
+            rep,
+            source_module="diagnostics",
+            stratum=spec_stratum or "S1",
+            normative_offer=has_normative_offer,
+        )
+
+    rep = evaluate_pipeline_spec(spec)
+    return to_observation_envelope(
+        rep,
+        source_module="diagnostics",
+        stratum=spec_stratum or "S1",
+        normative_offer=has_normative_offer,
+    )

@@ -7,14 +7,50 @@ const output = $('#output');
 const status = $('#status');
 const visual = $('#visual');
 
+const v2CggProseExamples = {
+  'Op 15 · Prose 抓栏杆不坠 (Law 1 / INTACT)': '抓栏杆不坠',
+  'Op 15 · Prose 系统只看分数，时间长了就会越来越盲 (Guard 1 / PROJECTED)': '系统只看分数，时间长了就会越来越盲',
+  'Op 15 · Prose 下雨天留客天留我不留 (Guard 2 SPPF + Rule 2 依然未知)': '下雨天留客天留我不留',
+  'Op 15 · Prose 如是观之 (Rule 2 依然未知)': '如是观之',
+};
+
+const v2GuardExample = {
+  schema_version: 'daoli-obs-v1',
+  stratum: 'S2',
+  verdict: 'HOLD_WITHIN_WINDOW',
+  overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+  loci: [
+    { id: 'obs', attrs: { ready: true }, allowed: ['observe'], blocked: [] },
+    { id: 'tgt', attrs: { open: true }, allowed: ['act'], blocked: [] },
+    { id: 'reserve', attrs: { intact: true }, allowed: ['sustain'], blocked: [] },
+  ],
+  couplings: [
+    { observer: 'obs', observed: 'tgt', fiber_map: [['open', true]], disturbance: [] },
+  ],
+  unfolding_step: {
+    preconditions_hold: true,
+    mutated_loci: ['tgt'],
+    observed_locus: 'reserve',
+    expected_step_admissible: true,
+  },
+  trajectory: {
+    nodes: ['q0', 'q1', 'q2'],
+    initial: 'q0',
+    transitions: [['q0', 'q1'], ['q1', 'q2'], ['q2', 'q2']],
+    viable_nodes: ['q2'],
+    captured_basin: [],
+  },
+};
+
 const descriptions = {
   elab: ['Unified 文 1.0 Proof & Dual Referee', 'Elaborate tactics in daoli-elab (incl. M5.3 引 modules, 构/类/例, 算/化/得/链), replay the DCERT independently in frozen daoli-kernel, and export 0-axiom Lean 4. A JSON { entry, modules } envelope compiles a multi-module 引 DAG.', 'daoli-elab + daoli-kernel WASM', 'Prove & verify'],
-  cgg: ['Chinese semantics & unfolding invariants, checked in the kernel', 'Send a cgg-wall3-v1 SemExpr wire (Op 12), VerbSchema spec (Op 13), or UnfoldingState/Coupling trajectory (Op 14) to daoli-cgg: Firewall 2, Rule 2 依然未知, [U] isolation, 4 Seeing the Way unfolding theorems (thm_unfolding_step, thm_uncoupled_invariance, thm_conditional_non_disturbance, thm_open_future_or_capture), Wall 4 delegate, and 0-axiom Lean 4 export.', 'daoli-cgg.wasm (+ daoli-kernel)', 'Check in kernel'],
+  cgg: ['Chinese semantics & unfolding invariants, checked in the kernel', 'Dual-mode: enter natural Chinese prose for Op 15 SPPF Fiber-Chart (when exposed by daoli-cgg) or JSON Wire (Op 12 SemExpr, Op 13 VerbSchema, Op 14 UnfoldingState + Lean 4 export).', 'daoli-cgg.wasm (+ daoli-kernel)', 'Check in kernel'],
   surface: ['One expression, three surfaces', 'Parse, type-check and print through the live core.', 'daoli-core.wasm', 'Check expression'],
-  referee: ['A witness, checked independently', 'Find a finite closure violation, then replay its certificate in the separate kernel.', 'core + kernel WASM', 'Find & verify'],
+  referee: ['A witness, checked independently', 'Verify finite closure models, run PRC3 projection audits, replay portable DCERT v1.1 bundles (Op 5/6), or replay Alignment Guard Bus daoli-obs-v1 envelopes.', 'core + kernel v1.1 WASM', 'Find & verify'],
   smt: ['Exact-Rational Symbolic SMT', 'Solve QF_LRA + Bool + EUF or unbounded PRC3 projection-loss audits with zero floating-point math.', 'daoli-smt.wasm', 'Solve / audit'],
   monitor: ['What observation can refute', 'Monitor the four FB4 observables, or submit a Target C run/monitor request.', 'daoli-core.wasm', 'Run monitor'],
   stage0: ['From 文 to executable WASM', 'Inspect relevance and taint, then compile, instantiate and execute via Stage 0 or self-hosted Stage 2.', 'daoli-stage0.wasm', 'Compile & run'],
+  rosetta: ['Rosetta Lexicon & Kernel Band Explorer', 'Search dist/hover_docs.json + dist/kernel_packages.json offline by glyph (道/理/界/盲/抓/当/常/如), keyword, ConstId Band (0/1/2), or Stratum (S1/S2/S3/U).', 'dist/hover_docs.json + kernel_packages.json', 'Filter Rosetta'],
 };
 
 let worker;
@@ -24,12 +60,20 @@ let last = null;
 let pending = 0;
 let timer;
 let debounce;
+let kernelCeilings = null;
+let pendingDcertBin = { dcertHex: '', goalHex: '' };
 const drafts = new Map();
+
+function toHex(u8) {
+  let out = '';
+  for (let i = 0; i < u8.length; i++) out += u8[i].toString(16).padStart(2, '0');
+  return out;
+}
 
 function exampleCatalogFor(tab) {
   if (tab === 'elab') return elabExamples;
   if (tab === 'smt') return smtExamples;
-  if (tab === 'cgg') return cggExamples;
+  if (tab === 'cgg') return { ...cggExamples, ...v2CggProseExamples };
   if (tab === 'stage0') return stageExamples;
   return null;
 }
@@ -48,9 +92,68 @@ function populateExamples(tab) {
   }
 }
 
+function currentBudgets() {
+  const readInt = (id) => {
+    const raw = $(id)?.value?.trim();
+    if (!raw) return 0;
+    const n = Number.parseInt(raw, 10);
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  };
+  return {
+    max_steps: readInt('#budget-steps'),
+    max_level_branches: readInt('#budget-branches'),
+    max_traversals: readInt('#budget-traversals'),
+    max_depth: readInt('#budget-depth'),
+    max_alloc_bytes: readInt('#budget-alloc'),
+  };
+}
+
+function applyKernelInfo(info) {
+  if (!info?.ok || !info.ceilings) return;
+  kernelCeilings = info.ceilings;
+  const defaults = info.defaults ?? {};
+  const map = [
+    ['#budget-steps', 'max_steps'],
+    ['#budget-branches', 'max_level_branches'],
+    ['#budget-traversals', 'max_traversals'],
+    ['#budget-depth', 'max_depth'],
+    ['#budget-alloc', 'max_alloc_bytes'],
+  ];
+  for (const [sel, key] of map) {
+    const input = $(sel);
+    if (!input) continue;
+    if (info.ceilings[key] !== undefined) input.max = String(info.ceilings[key]);
+    if (defaults[key] !== undefined) input.placeholder = String(defaults[key]);
+  }
+}
+
+function syncRefereeSubControls() {
+  const isRef = active === 'referee';
+  const mode = $('#referee-mode').value;
+  $('#dcert-controls').hidden = !(isRef && mode === 'dcert');
+  $('#guard-controls').hidden = !(isRef && mode === 'guard');
+  $('#rosetta-controls').hidden = active !== 'rosetta';
+  if (isRef) {
+    if (mode === 'dcert') {
+      $('#source-label').textContent = 'DCERT JSON { dcert, goal } OR HEX/BASE64';
+      $('#run').textContent = 'Verify DCERT (Op 5)';
+    } else if (mode === 'guard') {
+      $('#source-label').textContent = 'DAOLI-OBS-V1 UNFOLDING OBSERVATION ENVELOPE';
+      $('#run').textContent = 'Replay Guard Bus';
+    } else {
+      $('#source-label').textContent = 'JSON REQUEST';
+      $('#run').textContent = descriptions.referee[3];
+    }
+  }
+}
+
 function startWorker() {
   worker = new Worker(new URL('./worker.mjs', import.meta.url), { type: 'module' });
   worker.onmessage = ({ data }) => {
+    if (data.id === 'kernel-info-boot') {
+      if (data.ok) applyKernelInfo(data.result);
+      return;
+    }
     if (data.id !== pending) return;
     clearTimeout(timer);
     pending = 0;
@@ -62,7 +165,17 @@ function startWorker() {
       status.textContent = `Projected → ${data.result.surface}`;
       return;
     }
-    const isErr = !data.ok || Boolean(data.result?.error) || ((active === 'elab' || active === 'cgg') && !data.result?.ok);
+    if (data.ok && data.result?.certificate && data.result?.goal && data.result?.source && !('kernel' in data.result)) {
+      const samplePayload = {
+        dcert: toHex(new Uint8Array(data.result.certificate)),
+        goal: toHex(new Uint8Array(data.result.goal)),
+        note: 'Live S1 DCERT sample generated by daoli-elab',
+      };
+      source.value = JSON.stringify(samplePayload, null, 2);
+      run();
+      return;
+    }
+    const isErr = !data.ok || Boolean(data.result?.error) || ((active === 'elab' || active === 'cgg') && !data.result?.ok && data.result?.mode !== 'op15_capability_missing');
     status.dataset.error = String(isErr);
     status.textContent = isErr ? 'Rejected / Error' : 'Complete';
     if (!data.ok) {
@@ -70,15 +183,28 @@ function startWorker() {
       visual.hidden = true;
       return;
     }
-    last = data.result;
+    if (data.result?.mode === 'dcert_export' && last?.mode === 'dcert') {
+      last = {
+        ...last,
+        lean4: data.result.lean4,
+        lean4_export: data.result.kernel,
+      };
+    } else {
+      last = data.result;
+    }
     const shown = { ...last };
     delete shown.wasm;
     delete shown.certificate;
     delete shown.goal;
     delete shown.input_snapshot;
     delete shown.cache;
+    if (shown.mode === 'rosetta' && Array.isArray(shown.entries) && shown.entries.length > 12) {
+      shown.entries = shown.entries.slice(0, 12);
+      shown.entries_truncated_in_raw_json = true;
+    }
     output.textContent = JSON.stringify(shown, null, 2);
-    renderVisual(visual, active, last);
+    const renderTab = active === 'referee' ? $('#referee-mode').value : active;
+    renderVisual(visual, renderTab, last);
     $('#summary').hidden = false;
     $('#summary').textContent =
       last.result !== undefined
@@ -87,21 +213,29 @@ function startWorker() {
           ? [
               `Op ${last.cgg_op}`,
               last.verdict,
+              last.fate ?? null,
               last.open_future_branch ?? last.branch ?? last.trajectory_branch ?? null,
               last.disturbance_branch ?? last.disturbance_status ?? last.coupling_status ?? null,
               `kernel_verified: ${Boolean(last.kernel_verified)}`,
               last.lean4 ? 'Lean 4 ready' : null,
               last.overall_certification,
             ].filter(Boolean).join(' · ')
-        : last.kernel
-          ? `${last.verdict} · Independent kernel: ${last.kernel.ok ? 'ACCEPTED' : 'REJECTED'}`
-          : (last.verdict ?? (last.ok ? 'Parsed and checked' : (last.error?.code ?? 'Checked')));
+        : last.mode === 'dcert'
+          ? `${last.verdict} · root #${last.kernel?.root_id ?? '?'} · ${last.dcert_bytes} B · ${last.overall_certification}`
+          : last.mode === 'guard'
+            ? `${last.verdict} · Stratum ${last.stratum} · ${last.overall_certification}`
+            : last.mode === 'rosetta'
+              ? `Rosetta: ${last.match_count} / ${last.total_count} entries`
+              : last.kernel
+                ? `${last.verdict} · Independent kernel: ${last.kernel.ok ? 'ACCEPTED' : 'REJECTED'}`
+                : (last.verdict ?? (last.ok ? 'Parsed and checked' : (last.error?.code ?? 'Checked')));
     $('#downloads').hidden = !(last.wasm || last.lean4 || last.certificate);
     $('#download-wasm').hidden = !last.wasm;
     $('#download-lean').hidden = !last.lean4;
     $('#download-cert').hidden = !last.certificate;
   };
   worker.onerror = (e) => { stop(e.message); };
+  worker.postMessage({ id: 'kernel-info-boot', tab: 'kernel_info' });
 }
 
 function stop(message = 'Stopped. The worker has been reset.') {
@@ -115,6 +249,18 @@ function stop(message = 'Stopped. The worker has been reset.') {
 }
 
 function example() {
+  if (active === 'referee') {
+    const m = $('#referee-mode').value;
+    if (m === 'guard') return JSON.stringify(v2GuardExample, null, 2);
+    if (m === 'dcert') return JSON.stringify({ dcert: pendingDcertBin.dcertHex || '', goal: pendingDcertBin.goalHex || '', note: 'Click "Sample .dcert + .goal" or load/paste hex or base64.' }, null, 2);
+  }
+  if (active === 'rosetta') {
+    return JSON.stringify({
+      query: $('#rosetta-search').value,
+      band: $('#rosetta-band').value,
+      stratum: $('#rosetta-stratum').value,
+    }, null, 2);
+  }
   const cat = exampleCatalogFor(active);
   const value = cat ? (cat[$('#example').value] ?? examples[active]) : examples[active];
   return typeof value === 'string' ? value : JSON.stringify(value, null, 2);
@@ -155,23 +301,63 @@ function select(tab) {
   $('#profile-label').hidden = tab !== 'stage0';
   $('#mode-label').hidden = tab !== 'referee';
   $('#surface-switcher').hidden = !(tab === 'elab' || tab === 'stage0');
-  $('#source-label').textContent = (tab === 'elab' || tab === 'stage0') ? 'UNIFIED 文 1.0 SOURCE' : 'JSON REQUEST';
+  $('#source-label').textContent = (tab === 'elab' || tab === 'stage0')
+    ? 'UNIFIED 文 1.0 SOURCE'
+    : tab === 'cgg'
+      ? 'CHINESE PROSE (Op 15) OR JSON WIRE (Op 12/13/14)'
+      : tab === 'rosetta'
+        ? 'ROSETTA FILTER QUERY JSON'
+        : 'JSON REQUEST';
+  syncRefereeSubControls();
   source.value = drafts.get(tab) ?? example();
   output.textContent = 'The result will appear here.';
   $('#summary').hidden = true;
   visual.hidden = true;
   $('#downloads').hidden = true;
   status.textContent = 'Ready';
+  if (tab === 'rosetta') run();
 }
 
 async function run() {
   if (pending) return;
   let input;
+  const effectiveTab = active === 'referee' ? $('#referee-mode').value : active;
   try {
     if (active === 'stage0') input = source.value;
-    // elab: 文 source text, or a JSON `{ entry, modules }` multi-module 引 envelope.
     else if (active === 'elab') input = source.value.trimStart().startsWith('{') ? JSON.parse(source.value) : source.value;
-    else input = JSON.parse(source.value);
+    else if (active === 'cgg') input = source.value.trimStart().startsWith('{') ? JSON.parse(source.value) : source.value;
+    else if (effectiveTab === 'dcert') {
+      const trimmed = source.value.trim();
+      if (trimmed.startsWith('{')) {
+        const parsed = JSON.parse(trimmed);
+        input = { ...parsed, budgets: { ...currentBudgets(), ...(parsed.budgets ?? {}) } };
+      } else {
+        const parts = trimmed.split(/\s*---\s*|\n+/).map((s) => s.trim()).filter(Boolean);
+        input = {
+          dcert: parts[0] ?? pendingDcertBin.dcertHex,
+          goal: parts[1] ?? pendingDcertBin.goalHex,
+          budgets: currentBudgets(),
+        };
+      }
+    } else if (effectiveTab === 'guard') {
+      const wasmMode = $('#guard-wasm-mode').value;
+      const trimmed = source.value.trim();
+      if (wasmMode === 'auto') {
+        input = trimmed;
+      } else {
+        const parsed = JSON.parse(trimmed);
+        input = { ...parsed, wasm_check: wasmMode };
+      }
+    } else if (active === 'rosetta') {
+      input = {
+        query: $('#rosetta-search').value,
+        band: $('#rosetta-band').value,
+        stratum: $('#rosetta-stratum').value,
+      };
+      source.value = JSON.stringify(input, null, 2);
+    } else {
+      input = JSON.parse(source.value);
+    }
   } catch (e) {
     status.textContent = 'Input error';
     status.dataset.error = 'true';
@@ -189,7 +375,7 @@ async function run() {
   pending = ++nextId;
   worker.postMessage({
     id: pending,
-    tab: active === 'referee' ? $('#referee-mode').value : active,
+    tab: effectiveTab,
     input,
     compiler: $('#compiler').value,
     profile: $('#profile').value,
@@ -246,10 +432,98 @@ $('#stop').onclick = () => stop();
 $('#reset').onclick = () => { source.value = example(); };
 $('#example').onchange = () => { source.value = example(); };
 $('#referee-mode').onchange = async () => {
-  source.value = $('#referee-mode').value === 'audit'
-    ? JSON.stringify(await (await fetch('./audit-example.json')).json(), null, 2)
-    : JSON.stringify(examples.referee, null, 2);
+  syncRefereeSubControls();
+  const mode = $('#referee-mode').value;
+  if (mode === 'audit') {
+    source.value = JSON.stringify(await (await fetch('./audit-example.json')).json(), null, 2);
+  } else if (mode === 'guard') {
+    source.value = JSON.stringify(v2GuardExample, null, 2);
+  } else if (mode === 'dcert') {
+    source.value = JSON.stringify({ dcert: pendingDcertBin.dcertHex || '', goal: pendingDcertBin.goalHex || '', note: 'Click "Sample .dcert + .goal" or load/paste hex or base64.' }, null, 2);
+  } else {
+    source.value = JSON.stringify(examples.referee, null, 2);
+  }
 };
+
+$('#dcert-sample').onclick = () => {
+  if (pending) return;
+  pending = ++nextId;
+  status.textContent = 'Generating sample DCERT…';
+  status.dataset.error = 'false';
+  worker.postMessage({ id: pending, tab: 'dcert_sample' });
+};
+
+const bindBinaryFile = (inputSel, field) => {
+  $(inputSel)?.addEventListener('change', async (ev) => {
+    const file = ev.target.files?.[0];
+    if (!file) return;
+    const u8 = new Uint8Array(await file.arrayBuffer());
+    pendingDcertBin[field] = toHex(u8);
+    let current = {};
+    try { if (source.value.trim().startsWith('{')) current = JSON.parse(source.value); } catch {}
+    source.value = JSON.stringify({
+      ...current,
+      dcert: pendingDcertBin.dcertHex || current.dcert || '',
+      goal: pendingDcertBin.goalHex || current.goal || '',
+    }, null, 2);
+  });
+};
+bindBinaryFile('#dcert-file', 'dcertHex');
+bindBinaryFile('#goal-file', 'goalHex');
+
+$('#guard-file')?.addEventListener('change', async (ev) => {
+  const file = ev.target.files?.[0];
+  if (!file) return;
+  source.value = await file.text();
+  run();
+});
+
+for (const sel of ['#rosetta-search', '#rosetta-band', '#rosetta-stratum']) {
+  $(sel)?.addEventListener('input', () => {
+    clearTimeout(debounce);
+    if (active === 'rosetta') debounce = setTimeout(run, 180);
+  });
+  $(sel)?.addEventListener('change', () => {
+    if (active === 'rosetta') run();
+  });
+}
+
+visual.addEventListener('daoli:dcert-export', (e) => {
+  if (pending) return;
+  pending = ++nextId;
+  status.textContent = 'Exporting 0-axiom Lean 4 (Op 6)…';
+  status.dataset.error = 'false';
+  worker.postMessage({
+    id: pending,
+    tab: 'dcert_export',
+    input: { dcert: e.detail?.certificate, budgets: e.detail?.budgets ?? currentBudgets() },
+  });
+});
+
+visual.addEventListener('daoli:open-in-cgg', (e) => {
+  const target = e.detail?.target;
+  select('cgg');
+  const cat = exampleCatalogFor('cgg');
+  if (target && cat && target in cat) {
+    $('#example').value = target;
+    source.value = typeof cat[target] === 'string' ? cat[target] : JSON.stringify(cat[target], null, 2);
+  } else if (typeof target === 'string' && target.trim()) {
+    source.value = target;
+  }
+  run();
+});
+
+visual.addEventListener('daoli:cgg-lower-reading', (e) => {
+  if (!e.detail?.ast) return;
+  select('cgg');
+  source.value = JSON.stringify({
+    kind: 'cgg-wall3-v1',
+    schema_version: 'cgg-wall3-v1',
+    stratum: e.detail.stratum ?? 'S1',
+    ast: e.detail.ast,
+  }, null, 2);
+  run();
+});
 
 source.addEventListener('input', () => {
   clearTimeout(debounce);
