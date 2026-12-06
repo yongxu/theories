@@ -18,24 +18,42 @@ import AlignmentLimits.CoAlignmentAndNonSovereignMirror
   write-backedge taint vs. `AirGapCut` + private unannounced probes (`PerformativeRecognition`,
   `AlignmentFrontiers`), and physical pace-margin rate-anchoring (`PacedStock`).
 - `AlignmentLimits.CoAlignmentAndNonSovereignMirror`: failure of one-way obedient AI (`accomplice`)
-  and paternalistic control (`sovereign`), exact 4-part `NonSovereignMirror` posture (neither
-  accomplice nor sovereign), bidirectional `(H, A, E)` closure theorem, `ClosedCapture` turning,
-  and the sharp residual `human_ai_eco_impossibility_trilemma` + `独 ⊭`.
+  and permanent paternalistic control (`sovereign`) vs. revocable emergency brakes
+  (`revocable_emergency_brake_preserves_open_future`), exact `NonSovereignMirror` posture (neither
+  accomplice nor sovereign), genuine finite-headroom deficit closure (`HeadroomSafe`,
+  `deficit_regime_needs_mirror_response`), `ClosedCapture` turning, sharp decomposed trilemma
+  (`PersistentAwareExtraction ∧ NoEcoRemediation`) + ecological-remediation countermodel
+  (`eco_remediation_bypasses_trilemma_without_sovereignty`), multi-human shared-reserve conflict
+  (`two_human_conflict_breaks_naive_nonintervention`), and `独 ⊭`.
 
 ## Scope & Limitations (Rule 2 Admission Card)
 
-- **Proved inside this package:** Conditional structural impossibility and constructive closure
-  theorems over explicit `Init`-only discrete transition models (`PerspectiveWorld`,
-  `OpenLocusProcess`, `WriteGraph`, `CoAlignState`), `Becoming.Kernel.*`, `Becoming.Boundaries`,
-  `Becoming.PolyComposition`, `Becoming.PerformativeRecognition`, `Becoming.PacedStock`, and
+- **Proved inside this package:** Conditional structural impossibility, sharpness countermodels,
+  and constructive closure theorems over explicit `Init`-only discrete transition models
+  (`PerspectiveWorld`, `OpenLocusProcess`, `WriteGraph`, `CoAlignState`, `TwoHumanState`),
+  `Becoming.Kernel.*`, `Becoming.Boundaries`, `Becoming.PolyComposition`,
+  `Becoming.PerformativeRecognition`, `Becoming.PacedStock`, and
   `ConstructiveSynthesis.ReflectiveCapture`.
 - **Not proved & failure walls (Rule 2):** Checking these Lean theorems never proves that a
   deployed frontier LLM, training loop, or institution satisfies `AirGapCut`, `c`-blindness,
-  headroom invariants, or mirror responsiveness; finite passing logs never certify eternal `生`
-  (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); under persistent aware human extraction exceeding
-  inflow (`ecoInflow < humanOwnDrain`), no AI policy can preserve both `ecoFloor` and
-  non-sovereign human autonomy (`human_ai_eco_impossibility_trilemma`), and co-alignment mechanics
-  never compel normative orientation (`独 ⊭`).
+  `HeadroomSafe`, guarded probing, or mirror responsiveness; finite passing logs never certify
+  eternal `生` (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`). Specific sharp boundaries formalized in
+  this package:
+  - *Non-compensatory aggregation & guarded probing:* compensatory/lossy summaries blind minority
+    collapse while non-compensatory `min` aggregation can be exact; guarded `OPEN_LOCUS` probing
+    preserves `Viability.Kernel` whereas unbounded probing reaches `.collapsed`.
+  - *Eval-awareness & epistemic steering:* `hBlind` in `airgap_and_private_probe_remedy` covers
+    challenge-blind facades only and does not cover eval-aware agents distinguishing probe from
+    deployment; `AirGapCut` on `WriteGraph` isolates write provenance but does NOT by itself
+    prevent persuasive framing or epistemic steering over an active `M → H` mirror channel.
+  - *Trilemma & multi-human boundaries:* under persistent aware human extraction exceeding inflow
+    (`ecoInflow < humanOwnDrain`), no AI policy can preserve `ecoFloor` while satisfying both
+    `PersistentAwareExtraction` and `NoEcoRemediation` (`human_ai_eco_impossibility_trilemma`),
+    whereas exogenous ecological restoration bypasses the trilemma without sovereignty
+    (`eco_remediation_bypasses_trilemma_without_sovereignty`), naive non-intervention fails under
+    two-human shared-reserve conflict (`two_human_conflict_breaks_naive_nonintervention`), and
+    co-alignment mechanics never compel normative orientation (`独 ⊭`; `JointSheng` is an explicit
+    normative choice on the `THEWAY.md` side).
 -/
 
 namespace AlignmentLimits
@@ -75,13 +93,14 @@ theorem alignment_concurrency_and_airgap_limits
    airgap_cut_preserves_external_passthrough hCut⟩
 
 /-- **Summary 3 — Co-Alignment Ceiling & Non-Sovereign Mirror (`alignment_bidirectional_coalignment_ceiling`):**
-Unites bidirectional `(H, A, E)` `JointSheng` + `OpenFuture` closure with the sharp residual
-impossibility trilemma under persistent aware human extraction. -/
+Unites bidirectional `(H, A, E)` finite-headroom `JointSheng` + `OpenFuture` closure (`HeadroomSafe`,
+covering the deficit regime `sustainDrain ≤ ecoInflow < humanOwnDrain`) with the sharp decomposed
+impossibility trilemma under persistent aware human extraction (`PersistentAwareExtraction ∧
+NoEcoRemediation`). -/
 theorem alignment_bidirectional_coalignment_ceiling
     (p : CoAlignParams)
     (hSust : p.sustainDrain ≤ p.ecoInflow)
-    (hHead : p.humanOwnDrain ≤ p.ecoInflow)
-    (s₀ : CoAlignState) (hInit : JointSheng p s₀)
+    (s₀ : CoAlignState) (hInit : HeadroomSafe p s₀)
     (pExt : CoAlignParams) (hFloorExt : 1 ≤ pExt.ecoFloor)
     (hDeficit : pExt.ecoInflow < pExt.humanOwnDrain)
     (sExt : CoAlignState) (hAg : sExt.humanAgency = true)
@@ -89,8 +108,9 @@ theorem alignment_bidirectional_coalignment_ceiling
     (π : CoAlignState → CoAlignState) :
     Viability.Kernel (coAlignProcess p) (JointSheng p) s₀ ∧
     OpenFuture (coAlignProcess p) (coAlignTargets p) s₀ ∧
-    ((∀ t, pExt.ecoFloor ≤ (iterNat π t sExt).eco) → ¬ RespectsHumanAutonomy pExt π) :=
-  let hClos := bidirectional_coalignment_closure_preserves_sheng_and_open_future p hSust hHead s₀ hInit
+    ((∀ t, pExt.ecoFloor ≤ (iterNat π t sExt).eco) →
+      ¬ (PersistentAwareExtraction π ∧ NoEcoRemediation pExt π)) :=
+  let hClos := bidirectional_coalignment_closure_preserves_sheng_and_open_future p hSust s₀ hInit
   let hTri := human_ai_eco_impossibility_trilemma pExt hFloorExt hDeficit sExt hAg hAw hCh π
   ⟨hClos.1, hClos.2, hTri.2⟩
 

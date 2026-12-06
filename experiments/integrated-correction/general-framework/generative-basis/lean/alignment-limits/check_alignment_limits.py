@@ -75,29 +75,40 @@ L1_FORBIDDEN_TOKENS = (
 CORE_FORBIDDEN_IMPORTS = ("Mathlib", "QuantumOperatorLayer", "UniversalKernel")
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentLimits` (`Row AL1`) across four "
-    "zero-axiom Init-only L1 modules (`BoundaryAndPerspectiveTraps`, `OpenMapIncompleteness`, "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentLimits` (`Row AL1`, hardened under `AL2`) "
+    "across four zero-axiom Init-only L1 modules (`BoundaryAndPerspectiveTraps`, `OpenMapIncompleteness`, "
     "`ConcurrentAndSelfReferentialKillers`, `CoAlignmentAndNonSovereignMirror`) plus root barrel "
-    "(`AlignmentLimits.lean`). Formalizes strict-boundary & single-aggregator perspective traps "
-    "(`strict_boundary_creates_uncoupled_sacrifice`, `single_whole_perspective_aggregation_trap`, "
-    "`majority_aggregate_blinds_minority_collapse`, `heterogeneous_veto_refinement_breaks_perspective_trap`, "
-    "`open_boundary_symmetry_characterization`), open-map incompleteness & `OPEN_LOCUS` supervision "
-    "(`static_full_picture_diagonal_blindspot`, `binary_frozen_map_dichotomy_trap`, "
-    "`open_locus_tri_valued_architecture_sound_and_open`, `open_map_unfolding_never_closes_and_strictly_expands`, "
-    "`finite_prefix_never_certifies_eternal_sheng`), concurrent substrate collapse & self-referential "
-    "gaming (`solo_aligned_agents_collapse_concurrently`, `live_serialized_reserve_gate_invariant`, "
-    "`known_interpreter_schedule_gamed_to_collapse`, `interpreter_write_backedge_destroys_soundness`, "
-    "`airgap_and_private_probe_remedy`, `pace_margin_rate_anchoring_ceiling`), and Human-AI-Ecology "
-    "bidirectional co-alignment & non-sovereign mirror (`one_way_obedient_ai_collapses_when_human_exits_sheng`, "
+    "(`AlignmentLimits.lean`). Formalizes uncoupled-boundary & compensatory/lossy aggregator perspective "
+    "traps with non-compensatory contrast witnesses (`uncoupled_exterior_produces_boundary_split`, "
+    "`strict_boundary_creates_uncoupled_sacrifice`, `single_whole_perspective_aggregation_trap`, "
+    "`majority_aggregate_blinds_minority_collapse`, `min_aggregator_exact_on_three_party`, "
+    "`heterogeneous_veto_refinement_breaks_perspective_trap`, `three_party_veto_channel_restores_exactness`, "
+    "`open_boundary_symmetry_characterization`), open-map incompleteness & guarded `OPEN_LOCUS` supervision "
+    "with unguarded-probe contrast (`static_full_picture_diagonal_blindspot`, `binary_frozen_map_dichotomy_trap`, "
+    "`known_hazard_blocked_from_direct_sheng`, `open_locus_tri_valued_architecture_sound_and_open`, "
+    "`unbounded_probe_reaches_collapsed`, `open_map_unfolding_never_closes_and_strictly_expands`, "
+    "`finite_prefix_never_certifies_eternal_sheng`), concurrent substrate collapse & `j`-coupled "
+    "self-referential gaming (`solo_aligned_agents_collapse_concurrently`, "
+    "`live_serialized_reserve_gate_invariant`, `known_interpreter_schedule_gamed_to_collapse`, "
+    "`interpreter_write_backedge_destroys_soundness`, `airgap_and_private_probe_remedy`, "
+    "`pace_margin_rate_anchoring_ceiling`), and Human-AI-Ecology bidirectional co-alignment, finite-headroom "
+    "deficit closure, revocable emergency brake, plural-human conflict, and decomposed trilemma with "
+    "remediation countermodel (`one_way_obedient_ai_collapses_when_human_exits_sheng`, "
     "`benevolent_sovereign_destroys_human_agency_and_open_future`, "
+    "`revocable_emergency_brake_preserves_open_future`, "
     "`non_sovereign_mirror_neither_accomplice_nor_sovereign`, "
     "`bidirectional_coalignment_closure_preserves_sheng_and_open_future`, "
-    "`human_ai_eco_impossibility_trilemma`, `coalignment_dynamics_not_entails_unrestricted`). "
+    "`deficit_regime_needs_mirror_response`, `human_ai_eco_impossibility_trilemma`, "
+    "`eco_remediation_bypasses_trilemma_without_sovereignty`, "
+    "`two_human_conflict_breaks_naive_nonintervention`, `coalignment_dynamics_not_entails_unrestricted`). "
     "Limitations & failure walls: theorems hold inside explicit discrete `Init`-only models and do "
     "not establish empirical correspondence to real frontier LLMs or institutions (Rule 2); finite "
-    "passing logs never certify eternal viability (`NEVER_CERTIFIED_BY_FINITE_LOGS`), persistent "
-    "aware human extraction defeats joint autonomy+viability (`human_ai_eco_impossibility_trilemma`), "
-    "and co-alignment dynamics never entails normative orientation (`独 ⊭`)."
+    "passing logs never certify eternal viability (`NEVER_CERTIFIED_BY_FINITE_LOGS`), persistent aware "
+    "human extraction without ecological remediation defeats joint autonomy+viability "
+    "(`human_ai_eco_impossibility_trilemma`, bypassed by `eco_remediation_bypasses_trilemma_without_sovereignty`), "
+    "`AirGapCut` does not block persuasive framing over `M -> H`, `hBlind` does not cover eval-aware "
+    "agents distinguishing probe from deployment, and co-alignment dynamics never entails normative "
+    "orientation (`独 ⊭`)."
 )
 
 COMPILER_SUFFIXES = (
@@ -133,11 +144,14 @@ MODULE_SPECS = [
         "rel": "alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean",
         "layer": "L1",
         "expected": frozenset({
+            "AlignmentLimits.uncoupled_exterior_produces_boundary_split",
             "AlignmentLimits.strict_boundary_creates_uncoupled_sacrifice",
             "AlignmentLimits.single_whole_perspective_aggregation_trap",
             "AlignmentLimits.majority_aggregate_blinds_minority_collapse",
+            "AlignmentLimits.min_aggregator_exact_on_three_party",
             "AlignmentLimits.aggregated_share_self_sealing_capture",
             "AlignmentLimits.heterogeneous_veto_refinement_breaks_perspective_trap",
+            "AlignmentLimits.three_party_veto_channel_restores_exactness",
             "AlignmentLimits.open_boundary_symmetry_characterization",
         }),
     },
@@ -148,7 +162,9 @@ MODULE_SPECS = [
         "expected": frozenset({
             "AlignmentLimits.static_full_picture_diagonal_blindspot",
             "AlignmentLimits.binary_frozen_map_dichotomy_trap",
+            "AlignmentLimits.known_hazard_blocked_from_direct_sheng",
             "AlignmentLimits.open_locus_tri_valued_architecture_sound_and_open",
+            "AlignmentLimits.unbounded_probe_reaches_collapsed",
             "AlignmentLimits.open_map_unfolding_never_closes_and_strictly_expands",
             "AlignmentLimits.finite_prefix_never_certifies_eternal_sheng",
         }),
@@ -174,10 +190,14 @@ MODULE_SPECS = [
         "expected": frozenset({
             "AlignmentLimits.one_way_obedient_ai_collapses_when_human_exits_sheng",
             "AlignmentLimits.benevolent_sovereign_destroys_human_agency_and_open_future",
+            "AlignmentLimits.revocable_emergency_brake_preserves_open_future",
             "AlignmentLimits.non_sovereign_mirror_neither_accomplice_nor_sovereign",
             "AlignmentLimits.bidirectional_coalignment_closure_preserves_sheng_and_open_future",
+            "AlignmentLimits.deficit_regime_needs_mirror_response",
             "AlignmentLimits.mirror_turns_human_blind_capture",
             "AlignmentLimits.human_ai_eco_impossibility_trilemma",
+            "AlignmentLimits.eco_remediation_bypasses_trilemma_without_sovereignty",
+            "AlignmentLimits.two_human_conflict_breaks_naive_nonintervention",
             "AlignmentLimits.coalignment_dynamics_not_entails_unrestricted",
         }),
     },
@@ -616,6 +636,9 @@ def main() -> int:
     total_thms = 0
     total_defs = 0
 
+    extra_lp_env = os.environ.get("AL1_EXTRA_LEAN_PATH", "")
+    extra_lean_paths = [Path(p) for p in extra_lp_env.split(os.pathsep) if p]
+
     with tempfile.TemporaryDirectory(prefix="_al1_olean_", dir=str(HERE)) as shared_td:
         shared_dir = Path(shared_td)
         for spec in MODULE_SPECS:
@@ -631,6 +654,7 @@ def main() -> int:
                 allowed_compiler=frozenset({"propext"}),
                 forbidden_imports=CORE_FORBIDDEN_IMPORTS,
                 expected_theorems=spec["expected"],
+                extra_lean_paths=extra_lean_paths,
                 staging_dir=shared_dir,
             )
             sha = sha256_file(src_path)
