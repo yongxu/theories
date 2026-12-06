@@ -1652,6 +1652,20 @@
       "source": "polytime-oversight/PolyTimeOversight.lean",
       "receipt": "polytime-oversight/polytime-oversight-verification.json",
       "checker": "polytime-oversight/check_polytime_oversight.py"
+    },
+    {
+      "module": "AlignmentFrontiers",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "eval-aware-delta-leakage-anti-collusion-dpi-online-krylov-drift-mixture-ville-provenance-dag-air-gap-and-tiered-audit-cone",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "alignment-frontiers/AlignmentFrontiers.lean",
+      "receipt": "alignment-frontiers/alignment-frontiers-verification.json",
+      "checker": "alignment-frontiers/check_alignment_frontiers.py",
+      "tamper_test": "alignment-frontiers/test_alignment_frontiers_tampers.py"
     }
   ]
 }

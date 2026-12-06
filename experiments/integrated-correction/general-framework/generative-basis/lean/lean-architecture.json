@@ -291,7 +291,8 @@
         "AestheticCognitionMirror",
         "QuantumAC0Advantage",
         "PnPFrontierBridge",
-        "PolyTimeOversight"
+        "PolyTimeOversight",
+        "AlignmentFrontiers"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -345,7 +346,8 @@
         "AestheticCognitionMirror",
         "QuantumAC0Advantage",
         "PnPFrontierBridge",
-        "PolyTimeOversight"
+        "PolyTimeOversight",
+        "AlignmentFrontiers"
       ],
       "compat_alias_modules": [
         "PassThrough"

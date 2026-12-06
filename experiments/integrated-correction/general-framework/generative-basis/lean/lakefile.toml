@@ -568,3 +568,8 @@ roots = ["PnPFrontierBridge"]
 name = "PolyTimeOversight"
 srcDir = "polytime-oversight"
 roots = ["PolyTimeOversight"]
+
+[[lean_lib]]
+name = "AlignmentFrontiers"
+srcDir = "alignment-frontiers"
+roots = ["AlignmentFrontiers"]
