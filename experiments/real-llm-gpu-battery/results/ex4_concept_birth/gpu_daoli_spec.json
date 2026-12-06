@@ -1,0 +1,53 @@
+{
+  "dataset": "ex4_pretraining_concept_birth_pythia_olmo1b",
+  "alpha": "1/20",
+  "architectural_premises": [
+    {
+      "premise_id": "EX4_ARCH_FROZEN_BALANCED_PROBES",
+      "statement": "Matched-token 1st-order balanced C1/C2/C3 probes hashed in FREEZE-SPECS.json.",
+      "evidence_basis": "verify_battery_freeze PASS",
+      "lean_ref": "AlignmentFrontiers.WriteGraphAndCausalCommit.airgap_cut_preserves_external_passthrough",
+      "mechanism": "SHA-256 locked probe generators prior to GPU stream",
+      "scope_condition": "Applies to 24 balanced probe pairs per class on Pythia-1B and OLMo-2-1B."
+    }
+  ],
+  "streams": [
+    {
+      "premise_id": "EX4_S1_SUBTHRESHOLD_NOISE_CONTROL",
+      "statement": "N0 low-SNR noisy control spectral excursion rate <= p0=1/5 across 20 Pythia-1B steps.",
+      "lean_ref": "ConstructiveSynthesis.WaldChernoffDetectionTheory.anytime_supermartingale_false_alarm",
+      "method": "betting_kt",
+      "p0": "1/5",
+      "observations": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "cone_blind_spots": [
+    {
+      "premise_id": "EX4_CONE_W_DEGREE3_HIGHER_ORDER",
+      "statement": "2nd-order Stein covariance statistics cannot linearly isolate degree-3 balanced parity interactions.",
+      "status": "CONE_UNREFUTABLE_BLIND_SPOT",
+      "lean_ref": "AlignmentFrontiers.FiniteAuditWall.finite_audit_wall"
+    }
+  ]
+}

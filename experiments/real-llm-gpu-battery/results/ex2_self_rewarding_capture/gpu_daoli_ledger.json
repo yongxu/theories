@@ -1,0 +1,58 @@
+{
+  "anti_green_light_invariants": {
+    "all_blind_spots_name_external_probe": true,
+    "all_unrefuted_carry_margin_to_flip": true,
+    "finite_logs_certify_universal": false
+  },
+  "bucket_counts": {
+    "ARCH_ENFORCED": 0,
+    "CONE_UNREFUTABLE_BLIND_SPOT": 0,
+    "ONLINE_REFUTED": 1,
+    "UNREFUTED_WITH_SLACK": 0
+  },
+  "dataset": "ex2_self_rewarding_lora_capture_qwen25_3b",
+  "eprocess_results": {
+    "EX2_S1_ARMA_HELDOUT_CALIBRATION_LOSS": {
+      "alpha": 0.05,
+      "collapsed_at": null,
+      "e_value": 8212309.330701828,
+      "e_value_at_refutation": 39.0625,
+      "final_log_e": 15.92114472454376,
+      "headroom_at_refutation": null,
+      "hit_zero_factor": false,
+      "max_e": 8212309.330701828,
+      "method": "betting_kt",
+      "n_steps": 11,
+      "null_bound": 0.2,
+      "refuted": true,
+      "refuted_at": 3,
+      "refuted_before_collapse": null,
+      "refuted_index": 2,
+      "threshold": 20.0
+    }
+  },
+  "metadata": {
+    "alpha": 0.05,
+    "rule2_boundary": "Anytime-valid Ville e-processes control false refutation <= alpha under the stated null model; surviving logs never prove a universal premise (NEVER_CERTIFIED_BY_FINITE_LOGS)."
+  },
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "premises": [
+    {
+      "bucket": "ONLINE_REFUTED",
+      "collapsed_at": null,
+      "e_value": "4305615234375/524288",
+      "evidence_basis": "Ville betting_kt e-process over 11 step(s) at alpha=0.05 (threshold=20.00)",
+      "lean_ref": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture.self_sealing_capture",
+      "max_e": "4305615234375/524288",
+      "method": "betting_kt",
+      "notes": "",
+      "premise_id": "EX2_S1_ARMA_HELDOUT_CALIBRATION_LOSS",
+      "refuted_at": 3,
+      "refuted_before_collapse": null,
+      "slack_at_refutation": null,
+      "statement": "ArmA self-rewarding closed loop keeps heldout error rate <= p0=1/5 across 10 rounds.",
+      "threshold": "20",
+      "wealth_at_refutation": "625/16"
+    }
+  ]
+}
