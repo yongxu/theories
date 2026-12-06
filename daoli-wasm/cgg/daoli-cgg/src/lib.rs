@@ -19,6 +19,7 @@ pub mod lower_ucic;
 pub mod pragmatics;
 pub mod prc2_bridge;
 pub mod surface;
+pub mod trajectory_ir;
 pub mod unfolding_cert;
 pub mod wire_v1;
 
