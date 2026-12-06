@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3027,
-    "distinct_byte_contents": 2647,
+    "lean_paths": 3004,
+    "distinct_byte_contents": 2624,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1833
+      "working-source": 1810
     },
     "working_named_theorem_lemma_occurrences": 52513,
     "working_explicit_named_declaration_occurrences": 80795,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 555,
+      "becoming-periphery": 533,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 186,
+      "core": 185,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -21744,21 +21744,6 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean",
-      "sha256": "5848fb932ae9606260e5951dcea85a26feceb8f305de8561bc4bad733a85d352",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [
-        "RESULTS.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/fixed-point/PlaneFixedPoint.lean",
       "sha256": "8b09f8635d8c3025046a33191529df435fa2b7fc45b69b2a626b652d0ad2f1ec",
       "role": "working-source",
@@ -23538,229 +23523,6 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean",
-      "sha256": "af7f7ee7864d884701ef3f81daf06805451cbace9464c4b83cb09d16637ae2a0",
-      "role": "working-source",
-      "group": "core",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-      "direct_documentation_links_from": [
-        "RESULTS.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
-      "sha256": "e2aa128825802193f7ad92f970febe23c38eb005cc0fa3d23c332c1800928ca9",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-      "direct_documentation_links_from": [
-        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean",
-      "sha256": "37b4c638c615cf2525bb3627316b5b7a0fc196f5a9e62afc3eaa9b303b815668",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-      "direct_documentation_links_from": [
-        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean",
-      "sha256": "cfc22d1883fcfad1501453860b8af0f245be86ab906ba30841d4bd7ef6a1f1be",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-      "direct_documentation_links_from": [
-        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean",
-      "sha256": "d0853b1729d79e6b90f15b6b34ec77567cf93b87011cf67840ed58cf06315a20",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-      "direct_documentation_links_from": [
-        "RESULTS.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean",
-      "sha256": "22b0447d7b9ec0a9ec6d3a4dabf00b9e48fd0cd15595372ca03d784eecd0d181",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-      "direct_documentation_links_from": [
-        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean",
-      "sha256": "f786dbcb5bdc7d2ab7852d728850b511b5b29b9ea60b46fe867b6bd21529a2c4",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-      "direct_documentation_links_from": [
-        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean",
-      "sha256": "15162244179ae704773cb3b1fb420e180842bcb73718c8d10a02b925a50f141c",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-      "direct_documentation_links_from": [
-        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean",
-      "sha256": "dc845136d8bc688e30ada516971aadfb8f90a521adf5eaa51a1e3843d2d68cf2",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-      "direct_documentation_links_from": [
-        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean",
-      "sha256": "0278909393f96b16635aab9896360a447ccbcf63f1762ff137b64b985c9c9d7d",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-      "direct_documentation_links_from": [
-        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean",
-      "sha256": "0c16f3d8a1e1a204c2e96b5bfc6384a15ef6849ab7b30674ba186804341922a9",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-      "direct_documentation_links_from": [
-        "RESULTS.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
-      "sha256": "957a1a5f2cb0b8bda5aad60850b548a5660b4e02d8219994a31973ad7168abe3",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-      "direct_documentation_links_from": [
-        "RESULTS.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PairwiseTables.lean",
-      "sha256": "7eb9db5c14fdea3c07450a48a286e91f34c253388229f58f48261fb48d20d5ee",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-      "direct_documentation_links_from": [
-        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean",
-      "sha256": "b1c9fb00a9b2a502b3c275b226148a4f78a83525e08af5b4e1494811dc6646a4",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-      "direct_documentation_links_from": [
-        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/QuantumCone.lean",
-      "sha256": "f51456a73836e9a5458321993ccb30d0ad59a9fa640d3b2a858c1b1e4b7ad33c",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-      "direct_documentation_links_from": [
-        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/pairwise-tables-2026-11-30/README.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
-      "sha256": "791435902b72c72b161489b2f78f8d0452aa15aff109b562463d1c940601014a",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-      "direct_documentation_links_from": [
-        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean",
-      "sha256": "a8f67365c2f433bc3ff5052c2443cc5d3fd66e7febb860e30e0609b24f412511",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-      "direct_documentation_links_from": [
-        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/learning/ControlledRefinement.lean",
       "sha256": "ee438240d0ca70476152d337b83ffe6668d222625bdfb0d576d8ab883c8e10d7",
       "role": "working-source",
@@ -24454,24 +24216,6 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean",
-      "sha256": "a80a114af8a486c955a2b4d6b07656eff5d09df0008713d7d35df66c2d0fe5cd",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
-      "sha256": "3177e4f5d3036c73db0b2d61c0dd24299d27f3b565ec48eb85fc1af96fc87cd0",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md",
@@ -24480,6 +24224,18 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean",
+      "sha256": "a80a114af8a486c955a2b4d6b07656eff5d09df0008713d7d35df66c2d0fe5cd",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
@@ -24918,7 +24674,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -24927,7 +24686,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -24936,7 +24698,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -24945,7 +24710,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -24954,7 +24722,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -24963,7 +24734,11 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "RESULTS.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -24972,7 +24747,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -25166,47 +24944,6 @@
       "direct_documentation_links_from": [
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/overlapping-boundaries-2026-12-02/STOPPING-CONFLICT-ZHIGE.md"
       ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough.lean",
-      "sha256": "55fb6d4a0c41c23bf97d48390c013bd54709041bd6ee0de4ad68eb5e0f9fd186",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [
-        "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/ContinualWeightFlow.lean",
-      "sha256": "5c53966b173fd3242fc47c3a8bfb33807fcc041e30c24d5a5050ac6a5649e631",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
-      "sha256": "3f56e3149c38aef75bea9dd2f66511812cd7e79e1573401bfb5f79e2df5a5cfc",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
-      "sha256": "a6ed48df3d35f28a1db99a170e57132f19b70c99fe354f8c0bfb02769ea47db7",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -25528,7 +25265,11 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "RESULTS.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -25865,7 +25606,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -25886,7 +25630,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -25895,7 +25642,11 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "RESULTS.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -25904,7 +25655,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -25922,7 +25676,11 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "RESULTS.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -25954,7 +25712,9 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/daoli/BREAKAGE-ATLAS.md",
-        "theories/becoming/daoli/BREAKAGE-ATLAS.zh.md"
+        "theories/becoming/daoli/BREAKAGE-ATLAS.zh.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -25991,7 +25751,11 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/pairwise-tables-2026-11-30/README.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -26021,7 +25785,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -26232,7 +25999,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -41566,23 +41336,6 @@
         "structure": 2,
         "theorem": 7
       },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "0278909393f96b16635aab9896360a447ccbcf63f1762ff137b64b985c9c9d7d": {
-      "byte_size": 206,
-      "line_count": 3,
-      "imports": [
-        "OperationalSpace.Cones.FinitelyGeneratedCones"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -72143,23 +71896,6 @@
       },
       "print_axioms_commands": 0
     },
-    "0c16f3d8a1e1a204c2e96b5bfc6384a15ef6849ab7b30674ba186804341922a9": {
-      "byte_size": 182,
-      "line_count": 3,
-      "imports": [
-        "OperationalSpace.Cones.GeneratedCones"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "0c25fda0e3f08d34091ac55dcddecfc2c8c86f634480ffe4f50cccdce5c06aa5": {
       "byte_size": 14771,
       "line_count": 358,
@@ -97334,23 +97070,6 @@
         "def": 8,
         "theorem": 34
       },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "15162244179ae704773cb3b1fb420e180842bcb73718c8d10a02b925a50f141c": {
-      "byte_size": 170,
-      "line_count": 3,
-      "imports": [
-        "OperationalSpace.Cones.DualClosed"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -142763,23 +142482,6 @@
       },
       "print_axioms_commands": 0
     },
-    "22b0447d7b9ec0a9ec6d3a4dabf00b9e48fd0cd15595372ca03d784eecd0d181": {
-      "byte_size": 175,
-      "line_count": 3,
-      "imports": [
-        "QuantumOperatorLayer.DiagonalImage"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "22b6140d3a4cc2631a1f125b3a39395f8140d264431ed0ef3d145864a204253a": {
       "byte_size": 87776,
       "line_count": 1528,
@@ -181451,23 +181153,6 @@
       },
       "print_axioms_commands": 8
     },
-    "3177e4f5d3036c73db0b2d61c0dd24299d27f3b565ec48eb85fc1af96fc87cd0": {
-      "byte_size": 308,
-      "line_count": 8,
-      "imports": [
-        "ObservationalChannels.ObservationalFidelity"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "3187b29c6d22fc9483fc3ae9fa6beaea3354f178ba07cb1f20dee36860323b53": {
       "byte_size": 19258,
       "line_count": 362,
@@ -197158,23 +196843,6 @@
         "unsafe": []
       },
       "print_axioms_commands": 16
-    },
-    "37b4c638c615cf2525bb3627316b5b7a0fc196f5a9e62afc3eaa9b303b815668": {
-      "byte_size": 173,
-      "line_count": 3,
-      "imports": [
-        "OperationalSpace.Cones.ClosedCones"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
     },
     "37be1cb3e8a040fe93ff29e633f0fb642890c0637c8cd519caf2cfcc2a388b23": {
       "byte_size": 6256,
@@ -221090,23 +220758,6 @@
         "structure": 2,
         "theorem": 128
       },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "3f56e3149c38aef75bea9dd2f66511812cd7e79e1573401bfb5f79e2df5a5cfc": {
-      "byte_size": 147,
-      "line_count": 3,
-      "imports": [
-        "RealDynamics.OperationalDichotomy"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -292040,25 +291691,6 @@
       },
       "print_axioms_commands": 0
     },
-    "55fb6d4a0c41c23bf97d48390c013bd54709041bd6ee0de4ad68eb5e0f9fd186": {
-      "byte_size": 220,
-      "line_count": 5,
-      "imports": [
-        "PassThrough.OperationalDichotomy",
-        "PassThrough.WaldChernoffBridge",
-        "PassThrough.ContinualWeightFlow"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "5613f9c090124f5d87b88fe962f078265c06e1d3b7da7da9f002b67ddcdd5171": {
       "byte_size": 6603,
       "line_count": 130,
@@ -300202,23 +299834,6 @@
       "imports": [
         "GenerativeViability.ReserveCoupledReadingBridgesTheory",
         "GenerativeViability.ReserveCoupledReadingBridgesWitnesses"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "5848fb932ae9606260e5951dcea85a26feceb8f305de8561bc4bad733a85d352": {
-      "byte_size": 300,
-      "line_count": 8,
-      "imports": [
-        "ProbabilityCore.FiniteProbKrylov"
       ],
       "declarations": [],
       "declaration_counts": {},
@@ -315529,23 +315144,6 @@
         "unsafe": []
       },
       "print_axioms_commands": 18
-    },
-    "5c53966b173fd3242fc47c3a8bfb33807fcc041e30c24d5a5050ac6a5649e631": {
-      "byte_size": 175,
-      "line_count": 3,
-      "imports": [
-        "ConstructiveSynthesis.ContinualWeightFlowBridge"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
     },
     "5c5fff3ecc1ed76bc6a19bd95432eac70f3c579e98e7ddcef84eb41fabe2165c": {
       "byte_size": 7394,
@@ -407442,23 +407040,6 @@
       },
       "print_axioms_commands": 0
     },
-    "791435902b72c72b161489b2f78f8d0452aa15aff109b562463d1c940601014a": {
-      "byte_size": 190,
-      "line_count": 3,
-      "imports": [
-        "QuantumOperatorLayer.SharpCompatibility"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "7932aa5eba257c8024df99da600533633a4c685a86b6c466db17bcb763706d4d": {
       "byte_size": 27423,
       "line_count": 459,
@@ -424635,23 +424216,6 @@
         "FrontierB.ContinuousOntologyDiscovery",
         "FrontierB.TrustWriteSeparation",
         "FrontierB.Synthesis"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "7eb9db5c14fdea3c07450a48a286e91f34c253388229f58f48261fb48d20d5ee": {
-      "byte_size": 182,
-      "line_count": 3,
-      "imports": [
-        "OperationalSpace.Cones.PairwiseTables"
       ],
       "declarations": [],
       "declaration_counts": {},
@@ -488327,23 +487891,6 @@
       },
       "print_axioms_commands": 0
     },
-    "957a1a5f2cb0b8bda5aad60850b548a5660b4e02d8219994a31973ad7168abe3": {
-      "byte_size": 172,
-      "line_count": 3,
-      "imports": [
-        "QuantumOperatorLayer.GlobalTables"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "95a0e0b420df43f5d98e182f9325d68078c23a6e01ceb6da4cd02ec6705a3b33": {
       "byte_size": 10903,
       "line_count": 232,
@@ -534430,23 +533977,6 @@
       },
       "print_axioms_commands": 13
     },
-    "a6ed48df3d35f28a1db99a170e57132f19b70c99fe354f8c0bfb02769ea47db7": {
-      "byte_size": 167,
-      "line_count": 3,
-      "imports": [
-        "ConstructiveSynthesis.PassThroughWaldBridge"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "a6ed5555f8f84446632f35a238d651bc55975e031f4983d73ef249bf94059fe3": {
       "byte_size": 30390,
       "line_count": 519,
@@ -541738,23 +541268,6 @@
       "declaration_counts": {
         "def": 11
       },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "a8f67365c2f433bc3ff5052c2443cc5d3fd66e7febb860e30e0609b24f412511": {
-      "byte_size": 168,
-      "line_count": 3,
-      "imports": [
-        "ObservationalChannels.SureSafety"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -562197,38 +561710,6 @@
       },
       "print_axioms_commands": 0
     },
-    "af7f7ee7864d884701ef3f81daf06805451cbace9464c4b83cb09d16637ae2a0": {
-      "byte_size": 1616,
-      "line_count": 32,
-      "imports": [
-        "LayerJoins.SureSafety",
-        "LayerJoins.SharpCompatibility",
-        "LayerJoins.ContextJoin",
-        "LayerJoins.DiagonalImage",
-        "LayerJoins.PauliCompatibility",
-        "LayerJoins.ClassicalFamilies",
-        "LayerJoins.Dephasing",
-        "LayerJoins.PairwiseTables",
-        "LayerJoins.GeneratedCones",
-        "LayerJoins.FiniteSeparation",
-        "LayerJoins.FinitelyGeneratedCones",
-        "LayerJoins.DualClosed",
-        "LayerJoins.ClosedCones",
-        "LayerJoins.DiscCone",
-        "LayerJoins.QuantumCone",
-        "LayerJoins.GlobalTables"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "afbb9b58d95b93707ab03b01a793229459f7027ad4d74f1d712ddbb5cee3f63e": {
       "byte_size": 1750,
       "line_count": 42,
@@ -566891,23 +566372,6 @@
         "unsafe": []
       },
       "print_axioms_commands": 25
-    },
-    "b1c9fb00a9b2a502b3c275b226148a4f78a83525e08af5b4e1494811dc6646a4": {
-      "byte_size": 190,
-      "line_count": 3,
-      "imports": [
-        "QuantumOperatorLayer.PauliCompatibility"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
     },
     "b1d5b92dd61af5a0d12d3af51902c3f1c9f0f192cac2df358d0de23c299d360d": {
       "byte_size": 11602,
@@ -659988,23 +659452,6 @@
       },
       "print_axioms_commands": 0
     },
-    "cfc22d1883fcfad1501453860b8af0f245be86ab906ba30841d4bd7ef6a1f1be": {
-      "byte_size": 169,
-      "line_count": 3,
-      "imports": [
-        "QuantumOperatorLayer.ContextJoin"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "cfcfbb53cb52193f912c5404b1dd2ef5d9c62225a7051992801e6f5f17f8341f": {
       "byte_size": 5746,
       "line_count": 115,
@@ -660589,23 +660036,6 @@
         "inductive": 2,
         "theorem": 36
       },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "d0853b1729d79e6b90f15b6b34ec77567cf93b87011cf67840ed58cf06315a20": {
-      "byte_size": 163,
-      "line_count": 3,
-      "imports": [
-        "QuantumOperatorLayer.Dephasing"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -699666,23 +699096,6 @@
       },
       "print_axioms_commands": 24
     },
-    "dc845136d8bc688e30ada516971aadfb8f90a521adf5eaa51a1e3843d2d68cf2": {
-      "byte_size": 188,
-      "line_count": 3,
-      "imports": [
-        "OperationalSpace.Cones.FiniteSeparation"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "dc86c689d1d5a07db6a198474fdd3b27c12e4081db5649da1d1888df69d9268c": {
       "byte_size": 6736,
       "line_count": 132,
@@ -719171,23 +718584,6 @@
         "def": 5,
         "theorem": 28
       },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "e2aa128825802193f7ad92f970febe23c38eb005cc0fa3d23c332c1800928ca9": {
-      "byte_size": 187,
-      "line_count": 3,
-      "imports": [
-        "QuantumOperatorLayer.ClassicalFamilies"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -779897,23 +779293,6 @@
       },
       "print_axioms_commands": 1
     },
-    "f51456a73836e9a5458321993ccb30d0ad59a9fa640d3b2a858c1b1e4b7ad33c": {
-      "byte_size": 169,
-      "line_count": 3,
-      "imports": [
-        "QuantumOperatorLayer.QuantumCone"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "f514b89eb39ff0937e53830e0a01e8fc3c12951dd11a68ad22a9e4e957c49093": {
       "byte_size": 9700,
       "line_count": 160,
@@ -784415,23 +783794,6 @@
         "unsafe": []
       },
       "print_axioms_commands": 17
-    },
-    "f786dbcb5bdc7d2ab7852d728850b511b5b29b9ea60b46fe867b6bd21529a2c4": {
-      "byte_size": 164,
-      "line_count": 3,
-      "imports": [
-        "OperationalSpace.Cones.DiscCone"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
     },
     "f7c3f507cd992ec72358c81141bb7dcfd5ab7d612ae70ddc0cdd2854c4cd453f": {
       "byte_size": 52555,

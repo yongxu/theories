@@ -3111,21 +3111,6 @@ Definitions and types:
 
 </details>
 
-<a id="module-df9d4f725566"></a>
-
-<details>
-<summary>FiniteProbKrylov.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean`
-
-Imports: `ProbabilityCore.FiniteProbKrylov`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
 <a id="module-e6f287b466f6"></a>
 
 <details>
