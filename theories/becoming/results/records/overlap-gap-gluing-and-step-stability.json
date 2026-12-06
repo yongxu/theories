@@ -1,0 +1,301 @@
+{
+  "schema_version": 2,
+  "id": "overlap-gap-gluing-and-step-stability",
+  "title": {
+    "en": "Local-global parity gluing, light-cone horizons, and the overlap-gap wall vs. global jumps"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-05T20:59:24+00:00",
+  "statement": {
+    "en": "OverlapGapGluing unifies local-global parity gluing, 2D Manhattan light-cone horizons, and overlap-gap solver traps across 5 modules (2 zero-axiom Init+Becoming L1 cores with 84 theorems and 3 Mathlib L2/root modules with 66 theorems, totaling 150 authored theorems and 109 authored definitions): every solver moving at most delta < n bits per step—including bounded-cone rounded quantum readouts—is trapped on the two-island XOR-SAT path, while a global n-bit Gaussian jump solver succeeds at every step, alongside explicit finite-prefix and parameter non-entailment walls."
+  },
+  "laws": [
+    {
+      "en": "Local context nets, parity gluing, and 2D Manhattan light cones (OverlapGapGluing.LocalGlobalGluing, Init+Becoming 0-ax): parity satisfaction coincides with context support (parity_met_iff_support), a parity net admits a global section or a listed selection contradicts (parity_glues_or_contradicts, parity_contradiction_forbids_global_section), and context-free mixtures meet at most m - 1 of m contradicting contexts while indexed readings meet all m (parity_met_ceiling_and_indexed_gap); on an L x L grid under Manhattan distance, depth-T balls of sources separated by > 2T are disjoint (disjoint_balls_of_far), hold at most (2T + 1)^2 distinct sites (ball_subset_length_le_box), and merge only when sources lie within 2T (physical_2d_lightcone_linear_time_lower_bound, manhattanDist_merge_requires_linear_time).",
+      "declarations": [
+        "OverlapGapGluing.parity_met_iff_support",
+        "OverlapGapGluing.parity_contradiction_forbids_global_section",
+        "OverlapGapGluing.parity_glues_or_contradicts",
+        "OverlapGapGluing.parity_met_ceiling_and_indexed_gap",
+        "OverlapGapGluing.disjoint_balls_of_far",
+        "OverlapGapGluing.ball_subset_length_le_box",
+        "OverlapGapGluing.physical_2d_lightcone_linear_time_lower_bound",
+        "OverlapGapGluing.manhattanDist_merge_requires_linear_time"
+      ]
+    },
+    {
+      "en": "Step-stable solvers and bounded light cones hit overlap gaps (OverlapGapGluing.OverlapGapCore, Init+Becoming 0-ax): Hamming distance and overlap partition n (hammingDist_add_overlapCount), discrete intermediate value forces any sequence dropping at most delta per step across an overlap band (lo, hi) with lo + delta < hi to enter (lo, hi) (discrete_iv_hits_band), so every step-stable or bounded-light-cone solver transitioning between islands hits an invalid word (stable_evolution_hits_overlap_gap, bounded_lightcone_implies_step_stable, bounded_lightcone_fails_ogp), instantiated on the dual-island (0, n) gap (dualIsland_has_overlap_gap, dualIsland_traps_stable_solver).",
+      "declarations": [
+        "OverlapGapGluing.hammingDist_add_overlapCount",
+        "OverlapGapGluing.discrete_iv_hits_band",
+        "OverlapGapGluing.stable_evolution_hits_overlap_gap",
+        "OverlapGapGluing.bounded_lightcone_implies_step_stable",
+        "OverlapGapGluing.bounded_lightcone_fails_ogp",
+        "OverlapGapGluing.dualIsland_has_overlap_gap",
+        "OverlapGapGluing.dualIsland_traps_stable_solver"
+      ]
+    },
+    {
+      "en": "XOR-SAT Maltsev closure and jump bypass on the two-island path (OverlapGapGluing.XorSatJumpWall, Quot.sound+propext): GF(2) three-argument XOR is a Maltsev operation preserving every XOR system's solutions (boolXor3_is_maltsev, xorSat_maltsev_closed); along twoIslandPath of length 2n, solutions stay in the (0, n) overlap gap (twoIslandXorSat_has_overlap_gap), trapping every delta < n step-stable solver (twoIslandXorSat_traps_every_stable_algorithm), whereas gaussianJumpSolver solves every step by one n-bit jump between steps n and n + 1 (gaussianJumpSolver_valid_everywhere, gaussianJumpSolver_jumps_n, ogp_and_poly_solver_coexist).",
+      "declarations": [
+        "OverlapGapGluing.boolXor3_is_maltsev",
+        "OverlapGapGluing.xorSat_maltsev_closed",
+        "OverlapGapGluing.twoIslandXorSat_has_overlap_gap",
+        "OverlapGapGluing.twoIslandXorSat_traps_every_stable_algorithm",
+        "OverlapGapGluing.gaussianJumpSolver_valid_everywhere",
+        "OverlapGapGluing.gaussianJumpSolver_jumps_n",
+        "OverlapGapGluing.ogp_and_poly_solver_coexist"
+      ]
+    },
+    {
+      "en": "Bounded-cone quantum readouts and compositional depth horizon (OverlapGapGluing.QuantumLocalStabilityAndDepth, Std-3): a LocalQuantumReadout whose expectations change on at most B qubits per step moves at most 2B in l1 per step (local_quantum_readout_l1_stable), yields a B-step-stable threshold-rounded word (local_quantum_rounded_step_stable), and falls into any overlap gap wider than B (local_quantum_rounded_hits_overlap_gap), anchored beside Bell marginal blindness / CHSH 2*sqrt(2) nonlocality (quantum_marginal_blindness_and_nonlocality_anchor) and De Morgan parity depth n*n <= 2^d (compositional_depth_and_lightcone_regime_summary, parity_width_capped_by_depth_horizon).",
+      "declarations": [
+        "OverlapGapGluing.local_quantum_readout_l1_stable",
+        "OverlapGapGluing.local_quantum_rounded_step_stable",
+        "OverlapGapGluing.local_quantum_rounded_hits_overlap_gap",
+        "OverlapGapGluing.quantum_marginal_blindness_and_nonlocality_anchor",
+        "OverlapGapGluing.compositional_depth_and_lightcone_regime_summary",
+        "OverlapGapGluing.parity_width_capped_by_depth_horizon"
+      ]
+    },
+    {
+      "en": "Three-layer unification and boundary non-entailments (OverlapGapGluing, Std-3): joins all three layers in ThreeLayerUnification (ogp_three_layer_unification, local_quantum_readout_trapped_on_xorSat_path), proves that no finite T-prefix certificate is both sound and complete for eternal unshattered structure while sound monitors pass late shattering (ogp_finite_prefix_wall, ogp_sound_monitor_passes_late_shattering), and shows that OGPLaw entails neither Becoming.Unrestricted nor any parameter-dependent target such as P != NP (ogpLaw_holds, ogp_evaluative_non_entails, ogp_cannot_entail_target, ogp_obstruction_cannot_entail_p_ne_np).",
+      "declarations": [
+        "OverlapGapGluing.local_quantum_readout_trapped_on_xorSat_path",
+        "OverlapGapGluing.ogp_three_layer_unification",
+        "OverlapGapGluing.ogp_finite_prefix_wall",
+        "OverlapGapGluing.ogp_sound_monitor_passes_late_shattering",
+        "OverlapGapGluing.ogpLaw_holds",
+        "OverlapGapGluing.ogp_evaluative_non_entails",
+        "OverlapGapGluing.ogp_cannot_entail_target",
+        "OverlapGapGluing.ogp_obstruction_cannot_entail_p_ne_np"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 OverlapGapGluing package: 150 authored theorems and 109 authored definitions across 2 zero-axiom Init+Becoming L1 modules (LocalGlobalGluing, OverlapGapCore) and 3 standard-Mathlib L2/root modules (XorSatJumpWall, QuantumLocalStabilityAndDepth, OverlapGapGluing), verified with 36 headline contracts."
+    },
+    {
+      "en": "Trap theorems assume a discrete interpolation path with HasOverlapGap (lo, hi), lo + delta < hi, IsStepStable / bounded causal cone B, and valid boundary words at steps 0 and T; grid horizons assume Manhattan distance on Fin L x Fin L."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "An overlap gap does not entail algorithmic hardness or P != NP: gaussianJumpSolver solves twoIslandSystem at every step via one n-bit jump, and OGPLaw entails no target failing at a counter-parameter.",
+      "witness": "OverlapGapGluing.ogp_obstruction_cannot_entail_p_ne_np"
+    },
+    {
+      "kind": "correspondence",
+      "en": "That any actual physical solver, QAOA ansatz, or optimization trajectory satisfies step-stability or cone bound B is a Rule 2 empirical recognition outside these theorems."
+    },
+    {
+      "kind": "scope",
+      "en": "Finite T-prefix observations never certify eternal unshattered structure (ogp_finite_prefix_wall), and OGPLaw never entails Becoming.Unrestricted (ogp_evaluative_non_entails).",
+      "witness": "OverlapGapGluing.ogp_finite_prefix_wall"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean",
+      "detail": {
+        "en": "gaussianJumpSolver_valid_everywhere and gaussianJumpSolver_jumps_n solve twoIslandSystem n t at every t despite the (0, n) overlap gap that traps every delta < n step-stable solver."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean",
+      "detail": {
+        "en": "ogp_sound_monitor_passes_late_shattering witnesses lateShatterTrace T evading every sound T-prefix refuter, and ogp_obstruction_cannot_entail_p_ne_np witnesses counter-parameter false."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in overlap-gap-gluing-verification.json (status: passed, utc: 2026-12-05T20:59:24Z, python_optimize: true, tampers_checked: true): 5 modules, 150 authored theorems, 109 authored definitions, 36 headline contracts, l1_axioms: [], and standard axioms only on L2/root modules."
+  },
+  "correspondence": {
+    "en": "Unifies non-gluing parity contexts, 2D Manhattan light cones, classical/quantum local step-stability traps, and global algebraic bypasses within one compositional obstruction map."
+  },
+  "next_delta": {
+    "en": "Connect LocalQuantumReadout cone bounds to explicit shallow circuit Hamiltonians and test step-stability premises empirically on finite QAOA trajectories."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean",
+  "aliases": [
+    "OverlapGapGluing.ThreeLayerUnification",
+    "OverlapGapGluing.ogp_three_layer_unification",
+    "OverlapGapGluing.stable_evolution_hits_overlap_gap",
+    "OverlapGapGluing.ogp_and_poly_solver_coexist",
+    "OverlapGapGluing.local_quantum_readout_trapped_on_xorSat_path"
+  ],
+  "dependencies": [
+    {
+      "id": "gluing-under-parity",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses Becoming.ParitySystem and its contradiction/mixture bounds in LocalGlobalGluing."
+      }
+    },
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Applies Becoming.Unrestricted and Kernel.Modal.ParamIndep in ogp_evaluative_non_entails and ogp_obstruction_cannot_entail_p_ne_np."
+      }
+    },
+    {
+      "id": "universal-process-kernel-and-classicality-separations",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses OperationalSpace.metaethical_firewall_universal in ogp_evaluative_non_entails."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean",
+      "role": "proof",
+      "declarations": [
+        "OverlapGapGluing.parity_met_iff_support",
+        "OverlapGapGluing.parity_contradiction_forbids_global_section",
+        "OverlapGapGluing.parity_glues_or_contradicts",
+        "OverlapGapGluing.parity_met_ceiling_and_indexed_gap",
+        "OverlapGapGluing.disjoint_balls_of_far",
+        "OverlapGapGluing.ball_subset_length_le_box",
+        "OverlapGapGluing.physical_2d_lightcone_linear_time_lower_bound",
+        "OverlapGapGluing.manhattanDist_merge_requires_linear_time"
+      ],
+      "sha256": "3f6804e5f2f5b212503ae341c73d482f1cd760009d43692d192d38c1555e5eb0"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean",
+      "role": "proof",
+      "declarations": [
+        "OverlapGapGluing.hammingDist_add_overlapCount",
+        "OverlapGapGluing.discrete_iv_hits_band",
+        "OverlapGapGluing.stable_evolution_hits_overlap_gap",
+        "OverlapGapGluing.bounded_lightcone_implies_step_stable",
+        "OverlapGapGluing.bounded_lightcone_fails_ogp",
+        "OverlapGapGluing.dualIsland_has_overlap_gap",
+        "OverlapGapGluing.dualIsland_traps_stable_solver"
+      ],
+      "sha256": "d1206f51ab067ac89ca9a13aa25869a52d9c957b8c10870655a32f68f7c3202d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean",
+      "role": "proof",
+      "declarations": [
+        "OverlapGapGluing.boolXor3_is_maltsev",
+        "OverlapGapGluing.xorSat_maltsev_closed",
+        "OverlapGapGluing.twoIslandXorSat_has_overlap_gap",
+        "OverlapGapGluing.twoIslandXorSat_traps_every_stable_algorithm",
+        "OverlapGapGluing.gaussianJumpSolver_valid_everywhere",
+        "OverlapGapGluing.gaussianJumpSolver_jumps_n",
+        "OverlapGapGluing.ogp_and_poly_solver_coexist"
+      ],
+      "sha256": "22692d86f205f0bb989845bb42564f634664d4ac4c319e86778efc9ddff788e3"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/QuantumLocalStabilityAndDepth.lean",
+      "role": "proof",
+      "declarations": [
+        "OverlapGapGluing.local_quantum_readout_l1_stable",
+        "OverlapGapGluing.local_quantum_rounded_step_stable",
+        "OverlapGapGluing.local_quantum_rounded_hits_overlap_gap",
+        "OverlapGapGluing.quantum_marginal_blindness_and_nonlocality_anchor",
+        "OverlapGapGluing.compositional_depth_and_lightcone_regime_summary",
+        "OverlapGapGluing.parity_width_capped_by_depth_horizon"
+      ],
+      "sha256": "0ffdbc972691783b95dae2d7b40e044a21f4fe246498617f7e27d3e3efa6a3ab"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean",
+      "role": "proof",
+      "declarations": [
+        "OverlapGapGluing.local_quantum_readout_trapped_on_xorSat_path",
+        "OverlapGapGluing.ogp_three_layer_unification",
+        "OverlapGapGluing.ogp_finite_prefix_wall",
+        "OverlapGapGluing.ogp_sound_monitor_passes_late_shattering",
+        "OverlapGapGluing.ogpLaw_holds",
+        "OverlapGapGluing.ogp_evaluative_non_entails",
+        "OverlapGapGluing.ogp_cannot_entail_target",
+        "OverlapGapGluing.ogp_obstruction_cannot_entail_p_ne_np"
+      ],
+      "sha256": "4439cd776f3d8c3a766401d0257b603ef2afd9019687b563312de5f1f81c4a69"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/HeadlineContracts.lean",
+      "role": "integration",
+      "sha256": "090bd3538e64591feabf742be7cf4323d70239ec78315166e3462c758e4d67ac"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/overlap-gap-gluing-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "e27d4f4782758487db0e054020e6172e9f5ebb4a94985aed1a0e88ba83456fb3"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/check_overlap_gap_gluing.py",
+      "role": "integration",
+      "sha256": "9575749b93b9da74b900f493d5ebb47187ff6d146d9286f4de2dcc293a008e8e"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/test_overlap_gap_gluing_tampers.py",
+      "role": "provenance",
+      "sha256": "94ee3e4606d90f87b321aac13e26a74b002f9e3d0a94643629eace118fbe04db"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/overlap-gap-gluing-verification.json",
+      "sha256_pointer": "/source_sha256/OverlapGapGluing.LocalGlobalGluing",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/overlap-gap-gluing-verification.json",
+      "sha256_pointer": "/source_sha256/OverlapGapGluing.OverlapGapCore",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/overlap-gap-gluing-verification.json",
+      "sha256_pointer": "/source_sha256/OverlapGapGluing.XorSatJumpWall",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing/QuantumLocalStabilityAndDepth.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/overlap-gap-gluing-verification.json",
+      "sha256_pointer": "/source_sha256/OverlapGapGluing.QuantumLocalStabilityAndDepth",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/overlap-gap-gluing-verification.json",
+      "sha256_pointer": "/source_sha256/OverlapGapGluing",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "related": [],
+  "history": [
+    {
+      "en": "2026-12-06: Recorded verified OverlapGapGluing package (#116, 150 authored theorems, 109 authored definitions, 36 headline contracts across 2 [] L1 modules and 3 Mathlib L2/root modules). AI-written."
+    }
+  ]
+}
