@@ -1126,7 +1126,7 @@
           "daoli-smt"
         ],
         "src_files": 12,
-        "src_bytes": 388902,
+        "src_bytes": 389085,
         "file_sha256": {
           "daoli-wasm/crates/daoli-elab/src/ast.rs": "0e990dfb82c14fa88597086a00a71434e614eaa8163ac35a7e014f4fa926ba8c",
           "daoli-wasm/crates/daoli-elab/src/bundle.rs": "31dbd2a04195c5296f53ec80889d586229faf665f6ec6bc4d31a99954133ace5",
@@ -1136,7 +1136,7 @@
           "daoli-wasm/crates/daoli-elab/src/lib.rs": "f6e5a027c3b3053395d2dafe9b300295e2bfbc437854d13cbf3b891c795dc43b",
           "daoli-wasm/crates/daoli-elab/src/module_graph.rs": "57b18ff5149b0f1b3ca6f51da53754d94ac76ca900803b2ce64cc0aa43774abd",
           "daoli-wasm/crates/daoli-elab/src/smt_bridge.rs": "eafa6de1468f49ff58608e3e30b367b126e1504d8900b701b65cb6519a79f1e9",
-          "daoli-wasm/crates/daoli-elab/src/surface.rs": "01de173c492c6c0e294d7e3a0ce3baf27d508c52a015e5271f76b2f8e2239807",
+          "daoli-wasm/crates/daoli-elab/src/surface.rs": "ded3f59f48f786672539616b18c28e75d53d208c37011ccf8cfc559648bd9b90",
           "daoli-wasm/crates/daoli-elab/src/tactic.rs": "6af01b210b447f027a83a4d1019f9aa5bca74dd29c3e4db0ef92c09b5c074b2e",
           "daoli-wasm/crates/daoli-elab/src/unify.rs": "7b8dc67ae2aaa396ffebc96539388478c5e073f9fb9223f10ecde80f3266727e",
           "daoli-wasm/crates/daoli-elab/src/wall_suite.rs": "7ca092b859b5bc87a95f434f71d02acb236ca100b64c416fa2054159a9200478"
@@ -1787,7 +1787,7 @@
   },
   "python_zh_grammar": {
     "path": "daoli/zh_grammar.py",
-    "sha256": "85ffefeb2f0d06e566ad70ebdb080f35a153e90568c75713e4daa72bb9af9316",
+    "sha256": "c7981cb091f307725b2c8edbe1469fe03bc64f989c78152f8683a89233789a2f",
     "role_slots_count": 23,
     "role_slots": [
       "SUBJECT",

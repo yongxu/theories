@@ -169,6 +169,12 @@ console.log(
 );
 
 assert.equal(WebAssembly.validate(kernelBytes), true);
+assert.equal(kernelBytes.length, 155753, 'daoli_kernel_wasm.wasm frozen byte length');
+assert.equal(
+  createHash('sha256').update(kernelBytes).digest('hex'),
+  'ed668410e1ad01cec9e37883c45215913d46d58f8e87087c58f1d6e3435745aa',
+  'daoli_kernel_wasm.wasm frozen SHA-256',
+);
 const kernelMod = new WebAssembly.Module(kernelBytes);
 assert.deepEqual(WebAssembly.Module.imports(kernelMod), []);
 
@@ -884,6 +890,245 @@ theorem lp : DEq DNat Loop.v 0 := by { rfl };`,
     assert.equal(res.code, c.code, `${c.id}: ${JSON.stringify(res)}`);
     passedTests++;
     console.log(`PASS M5.3 outside-wall [${c.id}]: verdict=${res.verdict}`);
+  }
+}
+
+// --- 10. Tri-Surface (文 / 中文骨架 / EN ASCII) 100% Parity & 14 Chinese Skeleton Keywords ---
+{
+  const verifyCase = (label, res, expectedStratum, expectedOffers) => {
+    assert.equal(res.ok, true, `${label}: ${JSON.stringify(res)}`);
+    assert.equal(res.verdict, 'PROVED_VERIFIED', label);
+    assert.equal(res.root_eff.stratum, expectedStratum, label);
+    assert.deepEqual(res.root_eff.offers, expectedOffers, label);
+    const certBuf = Buffer.from(res.dcert);
+    const goalBuf = Buffer.from(res.goal_dcert);
+    const kver = verifyInKernelWasm(certBuf, goalBuf);
+    assert.equal(kver.ok, true, `${label} kernel: ${JSON.stringify(kver)}`);
+    assert.equal(kver.root_id, res.root_id, label);
+    const kexp = exportLeanInKernelWasm(certBuf);
+    assert.equal(kexp.ok, true, `${label} export`);
+    assert.match(kexp.lean4, /^#print axioms /m, label);
+    return goalBuf.toString('hex');
+  };
+
+  // 10a. Direct 3-surface (wen / zh / en) self-contained op=1 roundtrips
+  const directTriSuites = [
+    {
+      id: 'tri_inductive_where_have_if_pre',
+      expectedStratum: 'S1',
+      expectedOffers: [],
+      wen: `
+序;
+型 Flag : Type 曰 | ok : Flag;
+律 flag_t : 前[DTrue] ⊩ 若 Flag 则 凡 (x : Flag), DEq Flag x x := 证 {
+  引 h _ x;
+  得 y : Flag := x;
+  自反;
+};
+`,
+      zh: `
+引入序;
+归纳 Flag : Type 其中 | ok : Flag;
+定理 flag_t : 前提[DTrue] ⊩ 如果 Flag 则 凡 (x : Flag), DEq Flag x x := 以证 {
+  引入 h _ x;
+  既得 y : Flag := x;
+  同反;
+};
+`,
+      en: `
+prelude;
+inductive Flag : Type where | ok : Flag;
+theorem flag_t : pre[DTrue] |- if Flag 则 forall (x : Flag), DEq Flag x x := by {
+  intro h _ x;
+  have y : Flag := x;
+  rfl;
+};
+`,
+    },
+    {
+      id: 'tri_struct_class_instance',
+      expectedStratum: 'S1',
+      expectedOffers: [],
+      wen: `
+序;
+类 Pointed (A : Type) 曰 { pt : A };
+构 Box (A : Type) 曰 { unbox : A };
+例 natPointed : Pointed DNat := Pointed.mk 5;
+律 boxed : DEq DNat Pointed.pt 5 := 证 { 自反 };
+`,
+      zh: `
+引入序;
+型类 Pointed (A : Type) 其中 { pt : A };
+结构 Box (A : Type) 其中 { unbox : A };
+实例 natPointed : Pointed DNat := Pointed.mk 5;
+定理 boxed : DEq DNat Pointed.pt 5 := 以证 { 同反 };
+`,
+      en: `
+prelude;
+class Pointed (A : Type) where { pt : A };
+struct Box (A : Type) where { unbox : A };
+instance natPointed : Pointed DNat := Pointed.mk 5;
+theorem boxed : DEq DNat Pointed.pt 5 := by { rfl };
+`,
+    },
+    {
+      id: 'tri_have_calc_smt',
+      expectedStratum: 'S1',
+      expectedOffers: [],
+      wen: `
+序;
+律 t_hcs (P Q : 命) (a b c : DNat) (hp : P) (hpq : P → Q) (hab : a 同于 b) (hbc : b 同于 c) : DAnd Q (DAnd (a 同于 c) (dadd 2 3 同于 5)) := 证 {
+  得 hq : Q := hpq hp;
+  得 h_eq : a 同于 c := 证 { 链 [ a 同于 b := hab; _ 同于 c := hbc ] };
+  得 h_smt : dadd 2 3 同于 5 := 证 { 算 };
+  确 (DAnd.conj hq (DAnd.conj h_eq h_smt));
+};
+`,
+      zh: `
+引入序;
+定理 t_hcs (P Q : 命题) (a b c : DNat) (hp : P) (hpq : P → Q) (hab : a 同于 b) (hbc : b 同于 c) : DAnd Q (DAnd (a 同于 c) (dadd 2 3 同于 5)) := 以证 {
+  既得 hq : Q := hpq hp;
+  既得 h_eq : a 同于 c := 以证 { 等链 [ a 同于 b := hab; _ 同于 c := hbc ] };
+  既得 h_smt : dadd 2 3 同于 5 := 以证 { 机算 };
+  确证 (DAnd.conj hq (DAnd.conj h_eq h_smt));
+};
+`,
+      en: `
+prelude;
+theorem t_hcs (P Q : Prop) (a b c : DNat) (hp : P) (hpq : P -> Q) (hab : a = b) (hbc : b = c) : DAnd Q (DAnd (a = c) (dadd 2 3 = 5)) := by {
+  have hq : Q := hpq hp;
+  have h_eq : a = c := by { calc [ a = b := hab; _ = c := hbc ] };
+  have h_smt : dadd 2 3 = 5 := by { smt };
+  exact (DAnd.conj hq (DAnd.conj h_eq h_smt));
+};
+`,
+    },
+    {
+      id: 'tri_offer_let_s2',
+      expectedStratum: 'S2',
+      expectedOffers: [1],
+      wen: `
+序;
+愿 shengsheng (id := 1) : "open";
+函 s2v [S2@1] : DBool := btrue;
+律 t_s2 [S2@1] : DEq DBool btrue btrue := 证 {
+  得 h_s2 : DEq DBool btrue btrue := (令 _ := s2v in DEq.refl btrue);
+  确 h_s2;
+};
+`,
+      zh: `
+引入序;
+愿景 shengsheng (id := 1) : "open";
+定义 s2v [S2@1] : DBool := btrue;
+定理 t_s2 [S2@1] : DEq DBool btrue btrue := 以证 {
+  既得 h_s2 : DEq DBool btrue btrue := (设 _ := s2v in DEq.refl btrue);
+  确证 h_s2;
+};
+`,
+      en: `
+prelude;
+offer shengsheng (id := 1) : "open";
+def s2v [S2@1] : DBool := btrue;
+theorem t_s2 [S2@1] : DEq DBool btrue btrue := by {
+  have h_s2 : DEq DBool btrue btrue := (let _ := s2v in DEq.refl btrue);
+  exact h_s2;
+};
+`,
+    },
+  ];
+
+  for (const tc of directTriSuites) {
+    const goalHexes = [];
+    for (const surface of ['wen', 'zh', 'en']) {
+      const res = invokeJson(elabInst, 1, { source: tc[surface], export_lean4: true });
+      goalHexes.push(verifyCase(`${tc.id}[${surface}]`, res, tc.expectedStratum, tc.expectedOffers));
+    }
+    assert.equal(goalHexes[0], goalHexes[1], `${tc.id}: wen vs zh goal_dcert`);
+    assert.equal(goalHexes[1], goalHexes[2], `${tc.id}: zh vs en goal_dcert`);
+    passedTests += 3;
+    console.log(`PASS 3-surface [${tc.id}]: wen / zh / en identical goal_dcert & kernel verified`);
+  }
+
+  // 10b. Non-M5.3 3-surface proofs: wen & en via daoli-goal, zh skeleton via caller goal_dcert (op=1 + op=5)
+  const goalGuidedTriSuites = [
+    {
+      id: 'tri_modus_ponens_prop_apply',
+      wen: `序; 律 mp : 凡 (P Q : 命), (P → Q) → P → Q := 证 { 引 P Q hpq hp; 施 hpq; 确 hp; };`,
+      en: `prelude; theorem mp : forall (P Q : Prop), (P -> Q) -> P -> Q := by { intro P Q hpq hp; apply hpq; exact hp; };`,
+      zhThm: `定理 mp : 凡 (P Q : 命题), (P → Q) → P → Q := 以证 { 引入 P Q hpq hp; 施用 hpq; 确证 hp; };`,
+      zhTac: `以证 { 引入 P Q hpq hp; 施用 hpq; 确证 hp; }`,
+    },
+    {
+      id: 'tri_nat_ind_rfl_rw',
+      wen: `序; 律 add_zero_right : 凡 (n : DNat), dadd n 0 同于 n := 证 { 引 n; 归 n; 自反; 改写 ih; 自反; };`,
+      en: `prelude; theorem add_zero_right : forall (n : DNat), dadd n 0 = n := by { intro n; induction n; rfl; rw ih; rfl; };`,
+      zhThm: `定理 add_zero_right : 凡 (n : DNat), dadd n 0 同于 n := 以证 { 引入 n; 归纳证 n; 同反; 重写 ih; 同反; };`,
+      zhTac: `以证 { 引入 n; 归纳证 n; 同反; 重写 ih; 同反; }`,
+    },
+    {
+      id: 'tri_unify_and_pre',
+      wen: `序; 律 pre_unify : 前[DTrue] ⊩ 凡 (x : DNat), DEq DNat x x := 证 { 引 h x; 合一 x 与 x; 自反; };`,
+      en: `prelude; theorem pre_unify : pre[DTrue] |- forall (x : DNat), DEq DNat x x := by { intro h x; unify x with x; rfl; };`,
+      zhThm: `定理 pre_unify : 前提[DTrue] ⊩ 凡 (x : DNat), DEq DNat x x := 以证 { 引入 h x; 统一 x 与 x; 同反; };`,
+      zhTac: `以证 { 引入 h x; 统一 x 与 x; 同反; }`,
+    },
+  ];
+
+  for (const tc of goalGuidedTriSuites) {
+    const wenRes = invokeJson(elabInst, 1, { source: tc.wen, export_lean4: true });
+    const enRes = invokeJson(elabInst, 1, { source: tc.en, export_lean4: true });
+    const wenGoal = verifyCase(`${tc.id}[wen]`, wenRes, 'S1', []);
+    const enGoal = verifyCase(`${tc.id}[en]`, enRes, 'S1', []);
+    assert.equal(wenGoal, enGoal, `${tc.id}: wen vs en goal_dcert`);
+
+    const zhThmRes = invokeJson(elabInst, 1, {
+      source: tc.zhThm,
+      goal_dcert: enRes.goal_dcert,
+      export_lean4: true,
+    });
+    verifyCase(`${tc.id}[zh_thm]`, zhThmRes, 'S1', []);
+
+    const goalBuf = Buffer.from(enRes.goal_dcert);
+    const frame5 = Buffer.concat([u32le(goalBuf.length), goalBuf, Buffer.from(tc.zhTac, 'utf8')]);
+    const zhTacRes = invokeJson(elabInst, 5, frame5);
+    verifyCase(`${tc.id}[zh_tac]`, zhTacRes, 'S1', []);
+
+    passedTests += 4;
+    console.log(`PASS 3-surface [${tc.id}]: wen / zh(thm+tac) / en kernel verified`);
+  }
+
+  for (const neg of [
+    {
+      id: 'zh_skeleton_offer_lean_anchor',
+      verdict: 'REJECTED',
+      code: 'E-FW2-OFFER-LEAN-ANCHOR',
+      source: '引入序; 愿景 bad_offer (id := 3) [形式锚] : "smuggled"; 定理 dummy : DTrue := DTrue.intro;',
+    },
+    {
+      id: 'zh_skeleton_reading_import',
+      verdict: 'REJECTED',
+      code: 'E-READ-IMPORT',
+      source: '引入序; 解读 obs (id := 9) : "empirical trace"; 定义 u_leak [S1] : DBool := obs;',
+    },
+    {
+      id: 'zh_skeleton_let_s3_smuggle',
+      verdict: 'REJECTED',
+      code: 'E-FW2-TAINT-DROP',
+      source: '引入序; 定义 s3_val [S3@7] : DBool := btrue; 定理 smuggle [S1] : DEq DBool btrue btrue := 以证 { 确证 (设 _ := s3_val in DEq.refl btrue); };',
+    },
+    {
+      id: 'zh_skeleton_non_miller_unify',
+      verdict: 'WALL_UNDECIDABLE_DELEGATE',
+      code: 'E-ELAB-HIGHER-ORDER-UNIFICATION',
+      source: '引入序; 定理 ho_fail : 凡 (x : DNat), DNat := 以证 { 引入 x; 统一 ((_ : DNat -> DNat) (DNat.succ DNat.zero)) 与 (DNat.succ DNat.zero); 确证 x; };',
+    },
+  ]) {
+    const res = invokeJson(elabInst, 1, { source: neg.source });
+    assert.equal(res.ok, false, `${neg.id} must fail`);
+    assert.equal(res.verdict, neg.verdict, `${neg.id}: ${JSON.stringify(res)}`);
+    assert.equal(res.code, neg.code, `${neg.id}: ${JSON.stringify(res)}`);
+    passedTests++;
+    console.log(`PASS 3-surface outside-wall [${neg.id}]: verdict=${res.verdict} code=${res.code}`);
   }
 }
 

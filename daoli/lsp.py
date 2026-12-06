@@ -27,13 +27,41 @@ Positions follow LSP's default UTF-16 code-unit columns.
 from __future__ import annotations
 
 import json
+import os
 import sys
 from bisect import bisect_right
 from dataclasses import dataclass, field
+from fractions import Fraction
 from typing import Any, BinaryIO
 
-from .semantic_compiler.algebra import FirewallError, OperatorKind, SemExpr, Stratum, meta_dict
-from .semantic_compiler.bridge_cgg import expr_to_cgg_wire, operator_to_combinator
+from .canonical_lexicon import (
+    CANONICAL_LEXICON_BY_GLYPH,
+    CHANG_THREE_WAY_SPLIT,
+    DANG_THREE_WAY_SPLIT,
+    UNFOLDING_MODE_SPECS,
+    UnfoldingMode,
+    normalize_school_name,
+)
+from .semantic_compiler.algebra import (
+    OVERALL_CERTIFICATION,
+    FirewallError,
+    OperatorKind,
+    SemExpr,
+    Stratum,
+    meta_dict,
+)
+from .semantic_compiler.bridge_cgg import (
+    STATUS_REJECTED_FW2,
+    STATUS_REJECTED_READING_U,
+    STATUS_UNMAPPED_YET,
+    _CGG11_TO_KERNEL8,
+    _ROLE_TO_CGG11,
+    _build_verb_schema_spec,
+    expr_to_cgg_wire,
+    operator_to_combinator,
+    verify_expr_via_cgg_wasm,
+    verify_verb_schema_via_cgg_wasm,
+)
 from .semantic_compiler.evaluator import define_verb_from_chinese
 from .semantic_compiler.lexicon import LEXICON
 from .semantic_compiler.parser import ParseResult, compile_chinese_sentence, render_natural_zh
@@ -45,7 +73,14 @@ from .semantic_compiler.verb_schemas import (
 )
 
 SERVER_NAME = "daoli-lsp"
-SERVER_VERSION = "0.1.0"
+SERVER_VERSION = "0.2.0"
+
+_OP14_THEOREM_TARGETS: tuple[str, ...] = (
+    "thm_unfolding_step",
+    "thm_uncoupled_invariance",
+    "thm_conditional_non_disturbance",
+    "thm_open_future_or_capture",
+)
 
 # LSP constants
 SEVERITY_ERROR = 1
@@ -231,6 +266,9 @@ class SentenceAnalysis:
     definition_name: str | None = None
     is_definition: bool = False
     diagnostics: list[LocalDiagnostic] = field(default_factory=list)
+    school: str = "neutral"
+    raw_school: str = ""
+    op14_summary: dict[str, Any] | None = None
 
 
 @dataclass(slots=True)
@@ -240,6 +278,8 @@ class DocumentAnalysis:
     sentences: list[SentenceAnalysis]
     registry: VerbRegistry
     definition_sites: dict[str, int]
+    school: str = "neutral"
+    raw_school: str = ""
 
     def diagnostics(self) -> list[LocalDiagnostic]:
         out: list[LocalDiagnostic] = []
@@ -277,17 +317,44 @@ def _find_all(haystack: str, needle: str) -> list[int]:
     return found
 
 
-def analyze_document(text: str, registry: VerbRegistry | None = None) -> DocumentAnalysis:
+def _effective_compiler_school(raw_school: str, normalized_school: str) -> str | None:
+    if normalized_school == "neutral":
+        return None
+    raw_clean = raw_school.strip()
+    return raw_clean if raw_clean else normalized_school
+
+
+def analyze_document(
+    text: str,
+    registry: VerbRegistry | None = None,
+    *,
+    context_school: str | None = None,
+) -> DocumentAnalysis:
     """Compile every sentence of ``text`` top-to-bottom with a growing local registry."""
     reg = registry if registry is not None else default_verb_registry()
+    raw_school = (context_school or "").strip()
+    norm_school = normalize_school_name(raw_school)
+    eff_school = _effective_compiler_school(raw_school, norm_school)
     sentences: list[SentenceAnalysis] = []
     definition_sites: dict[str, int] = {}
 
     for start, end in split_sentences(text):
         sent_text = text[start:end]
-        sent = SentenceAnalysis(start=start, end=end, text=sent_text, result=None, registry=reg)
+        sent = SentenceAnalysis(
+            start=start,
+            end=end,
+            text=sent_text,
+            result=None,
+            registry=reg,
+            school=norm_school,
+            raw_school=raw_school,
+        )
         try:
-            result = compile_chinese_sentence(sent_text, registry=reg)
+            result = compile_chinese_sentence(
+                sent_text,
+                context_school=eff_school,
+                registry=reg,
+            )
         except FirewallError as exc:
             sent.diagnostics.append(
                 LocalDiagnostic(start, end, SEVERITY_ERROR, str(exc.code), str(exc.detail))
@@ -378,7 +445,13 @@ def analyze_document(text: str, registry: VerbRegistry | None = None) -> Documen
                 )
         sentences.append(sent)
 
-    return DocumentAnalysis(sentences=sentences, registry=reg, definition_sites=definition_sites)
+    return DocumentAnalysis(
+        sentences=sentences,
+        registry=reg,
+        definition_sites=definition_sites,
+        school=norm_school,
+        raw_school=raw_school,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -433,6 +506,67 @@ def _fmt_tuple(items: tuple[Any, ...] | list[Any]) -> str:
     return "`()`" if not items else ", ".join(f"`{item}`" for item in items)
 
 
+def _format_school_label(school: str, raw_school: str) -> str:
+    raw_clean = raw_school.strip()
+    if raw_clean and raw_clean.lower() != school:
+        return f"`{school}` (requested `{raw_clean}`)"
+    return f"`{school}`"
+
+
+def _resolve_unfolding_mode_info(schema: VerbSchema | None, glyph: str) -> tuple[str, str]:
+    mode_val = schema.unfolding_mode if schema is not None and schema.unfolding_mode else ""
+    if not mode_val:
+        entry = CANONICAL_LEXICON_BY_GLYPH.get(glyph)
+        if entry is not None and entry.unfolding_mode is not None:
+            mode_val = entry.unfolding_mode.value
+    if not mode_val:
+        return "", ""
+    try:
+        enum_mode = UnfoldingMode(mode_val)
+        spec = UNFOLDING_MODE_SPECS.get(enum_mode)
+        if spec is not None:
+            return enum_mode.value, f"{spec.zh_label}: {spec.unfolding_semantics}"
+    except ValueError:
+        pass
+    return mode_val, ""
+
+
+def _disambiguation_notes(
+    sent: SentenceAnalysis,
+    node: SemExpr | None,
+) -> list[str]:
+    notes: list[str] = []
+    text = sent.text
+    node_label = node.label if node is not None else ""
+    diag_codes = {d.code for d in sent.diagnostics}
+    if "当" in text or "当" in node_label or "E-FW2-DUAL-BARE" in diag_codes:
+        splits = ", ".join(
+            f"`当@{info['glyph']}` ({tag}, `{info['stratum']}`)"
+            for tag, info in DANG_THREE_WAY_SPLIT.items()
+        )
+        notes.append(f"`当` 3-way FW2 split: {splits}")
+    if "常" in text or "常" in node_label:
+        splits = ", ".join(
+            f"`常@{info['glyph']}` ({tag}, `{info['stratum']}`, `{info['time_atom']}`)"
+            for tag, info in CHANG_THREE_WAY_SPLIT.items()
+        )
+        notes.append(f"`常` 3-way FW1/FW2 split: {splits}")
+    if node is not None:
+        md = meta_dict(node)
+        sense_tag = md.get("sense_tag")
+        node_school = md.get("school")
+        if sense_tag or node_school:
+            notes.append(f"Resolved sense: `{sense_tag or node_label}` (school `{node_school or sent.school}`)")
+    if sent.result is not None and sent.result.ambiguities:
+        for amb in sent.result.ambiguities:
+            cands = ", ".join(f"`{c}`" for c in amb.get("candidates", ()))
+            notes.append(
+                f"Ambiguity `{amb.get('glyph')}` defaulted to `{amb.get('selected')}` "
+                f"(candidates: {cands}; disambiguate with `@tag` or `daoli.school`)"
+            )
+    return notes
+
+
 def render_hover_markdown(
     analysis: DocumentAnalysis,
     sent: SentenceAnalysis,
@@ -440,9 +574,13 @@ def render_hover_markdown(
     doc: TextDocument | None = None,
 ) -> str:
     """Render the Markdown hover for ``node`` inside ``sent``."""
+    school_label = _format_school_label(analysis.school, analysis.raw_school)
     lines: list[str] = [f"**见道 · 道理** — `{sent.text}`", ""]
     result = sent.result
     if result is None or result.expr is None or node is None:
+        lines.append(f"- Active school: {school_label}")
+        for note in _disambiguation_notes(sent, node):
+            lines.append(f"- Disambiguation: {note}")
         lines.append("**Compilation:** no expression")
         for d in sent.diagnostics:
             lines.append(f"- `{d.code}`: {d.message}")
@@ -452,8 +590,9 @@ def render_hover_markdown(
     no_anchor = stratum in (Stratum.S3, Stratum.U) or node.kind is OperatorKind.FW2_OFFER
     anchors = () if no_anchor else tuple(node.lean_anchors)
 
-    # 1. Register, stratum, Firewall 2 taint, lean anchors
+    # 1. Register, stratum, school, Firewall 2 taint, lean anchors
     lines.append("**1 · Register & stratum**")
+    lines.append(f"- Active school: {school_label}")
     lines.append(f"- Node stratum: {_STRATUM_REGISTER.get(stratum, stratum.value)}")
     root_stratum = result.expr.taint.stratum
     lines.append(f"- Sentence stratum: {_STRATUM_REGISTER.get(root_stratum, root_stratum.value)}")
@@ -499,7 +638,7 @@ def render_hover_markdown(
             lines.append("- Role projection: no roles on this node")
     lines.append("")
 
-    # 3. Verb schema (document-local definitions included)
+    # 3. Verb schema & Op 13 unfolding summary (document-local definitions included)
     lines.append("**3 · Verb schema**")
     verb_name = _verb_name_of(node)
     schema = get_verb_schema(verb_name, registry=sent.registry)
@@ -507,6 +646,12 @@ def render_hover_markdown(
         schema = sent.defined_schema
     if schema is None:
         lines.append(f"- No `VerbSchema` registered for `{verb_name}` at this point of the document")
+        lex_mode, lex_mode_desc = _resolve_unfolding_mode_info(None, node.label)
+        if lex_mode:
+            lines.append(
+                f"- Lexical `UnfoldingMode`: `{lex_mode}`"
+                + (f" ({lex_mode_desc})" if lex_mode_desc else "")
+            )
     else:
         where = schema.source
         site = analysis.definition_sites.get(schema.name)
@@ -522,9 +667,40 @@ def render_hover_markdown(
         for op in schema.effects:
             lines.append(f"  - `{op!r}`")
         lines.append(f"- Schema `lean_anchors`: {_fmt_tuple(schema.lean_anchors)}")
+
+        mode_val, mode_desc = _resolve_unfolding_mode_info(schema, schema.name)
+        if mode_val:
+            lines.append(
+                f"- Op 13 `UnfoldingMode`: `{mode_val}`"
+                + (f" ({mode_desc})" if mode_desc else "")
+            )
+        else:
+            lines.append("- Op 13 `UnfoldingMode`: `unclassified`")
+        if getattr(schema, "disturbance_keys", ()):
+            lines.append(f"- Disturbance keys: {_fmt_tuple(schema.disturbance_keys)}")
+        op13_spec = _build_verb_schema_spec(schema, root_stratum)
+        lines.append(
+            f"- Op 13 unfolding summary: `{op13_spec.get('operator_kind')}` → "
+            f"ConstId `{op13_spec.get('const_id')}` `{op13_spec.get('combinator_symbol')}`, "
+            f"preconditions={len(schema.preconditions)}, effects={len(schema.effects)}, "
+            f"stratum=`{root_stratum.value}`"
+        )
+        retraction = op13_spec.get("role_retraction", ())
+        if retraction:
+            parts = ", ".join(
+                f"`{r['role']}`→`{r['cgg11_role']}`→`{r['kernel8_role']}`"
+                for r in retraction
+            )
+            lines.append(f"- Op 13 role contraction: {parts}")
+        elif schema.roles:
+            parts = ", ".join(
+                f"`{r}`→`{_ROLE_TO_CGG11.get(r, 'body')}`→`{_CGG11_TO_KERNEL8[_ROLE_TO_CGG11.get(r, 'body')]}`"
+                for r in schema.roles
+            )
+            lines.append(f"- Op 13 role contraction: {parts}")
     lines.append("")
 
-    # 4. Rule 2 status & gloss
+    # 4. Rule 2 status, disambiguation & gloss
     lines.append("**4 · Rule 2 & gloss**")
     if node.kind is OperatorKind.UNMAPPED_YET:
         lines.append(
@@ -536,6 +712,8 @@ def render_hover_markdown(
         if not (sent.defined_schema is not None and g == sent.defined_schema.name)
     )
     lines.append(f"- Sentence `unmapped_glyphs` (依然未知): {_fmt_tuple(unmapped)}")
+    for note in _disambiguation_notes(sent, node):
+        lines.append(f"- Disambiguation: {note}")
     gloss = _gloss_of(node.label)
     if gloss:
         lines.append(f"- Gloss: {gloss}")
@@ -545,6 +723,23 @@ def render_hover_markdown(
         pass
     lines.append(f"- Sentence reading (zh): {result.natural_zh}")
     lines.append(f"- Clause structure: `{result.clause_structure}`")
+    lines.append("")
+
+    # 5. Op 14 unfolding theorem summary slot (ready for v7b live data)
+    lines.append("**5 · Op 14 unfolding theorems**")
+    if sent.op14_summary is not None:
+        lines.append(
+            f"- Op 14 status: `{sent.op14_summary.get('status', 'UNKNOWN')}` "
+            f"(sha256 `{sent.op14_summary.get('sha256')}`, "
+            f"dcert_len `{sent.op14_summary.get('dcert_len')}`)"
+        )
+        for thm_name in _OP14_THEOREM_TARGETS:
+            thm_val = sent.op14_summary.get(thm_name)
+            if thm_val is not None:
+                lines.append(f"  - `{thm_name}`: `{thm_val}`")
+    else:
+        targets = ", ".join(f"`{t}`" for t in _OP14_THEOREM_TARGETS)
+        lines.append(f"- Op 14 slot: awaiting live `Op 14` verification (targets: {targets})")
     return "\n".join(lines)
 
 
@@ -603,8 +798,18 @@ def write_lsp_message(stream: BinaryIO, payload: dict[str, Any]) -> None:
 # Server
 # ---------------------------------------------------------------------------
 
+def _json_safe_value(value: Any) -> Any:
+    if isinstance(value, Fraction):
+        return int(value.numerator) if value.denominator == 1 else f"{value.numerator}/{value.denominator}"
+    if isinstance(value, dict):
+        return {str(k): _json_safe_value(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_safe_value(v) for v in value]
+    return value
+
+
 class DaoliLspServer:
-    """Minimal LSP server: lifecycle, full text sync, diagnostics, hover, symbols."""
+    """Minimal LSP server: lifecycle, full text sync, diagnostics, hover, symbols, verifyKernel."""
 
     def __init__(self, instream: BinaryIO, outstream: BinaryIO) -> None:
         self.instream = instream
@@ -614,6 +819,16 @@ class DaoliLspServer:
         self.initialized = False
         self.shutdown_requested = False
         self.exited = False
+        env_school = os.environ.get("DAOLI_SCHOOL", "")
+        self.raw_school: str = env_school.strip()
+        self.school: str = normalize_school_name(self.raw_school)
+
+    def _set_school(self, raw_school: str | None) -> None:
+        self.raw_school = (raw_school or "").strip()
+        self.school = normalize_school_name(self.raw_school)
+
+    def _effective_context_school(self) -> str | None:
+        return _effective_compiler_school(self.raw_school, self.school)
 
     # -- transport helpers -------------------------------------------------
     def _send(self, payload: dict[str, Any]) -> None:
@@ -633,7 +848,7 @@ class DaoliLspServer:
         doc = self.documents.get(uri)
         if doc is None:
             return
-        analysis = analyze_document(doc.text)
+        analysis = analyze_document(doc.text, context_school=self._effective_context_school())
         self.analyses[uri] = analysis
         diags = [
             {
@@ -652,6 +867,12 @@ class DaoliLspServer:
 
     # -- handlers ----------------------------------------------------------
     def _initialize(self, params: dict[str, Any]) -> dict[str, Any]:
+        init_opts = params.get("initializationOptions")
+        opt_school = init_opts.get("school") if isinstance(init_opts, dict) else None
+        if isinstance(opt_school, str) and opt_school.strip():
+            self._set_school(opt_school)
+        else:
+            self._set_school(os.environ.get("DAOLI_SCHOOL", ""))
         self.initialized = True
         return {
             "capabilities": {
@@ -662,6 +883,27 @@ class DaoliLspServer:
             },
             "serverInfo": {"name": SERVER_NAME, "version": SERVER_VERSION},
         }
+
+    def _did_change_configuration(self, params: dict[str, Any]) -> None:
+        settings = params.get("settings")
+        if not isinstance(settings, dict):
+            return
+        found = False
+        new_school: str | None = None
+        daoli_cfg = settings.get("daoli")
+        if isinstance(daoli_cfg, dict) and "school" in daoli_cfg:
+            raw_val = daoli_cfg.get("school")
+            new_school = "" if raw_val is None else str(raw_val)
+            found = True
+        elif "school" in settings:
+            raw_val = settings.get("school")
+            new_school = "" if raw_val is None else str(raw_val)
+            found = True
+        if not found:
+            return
+        self._set_school(new_school)
+        for uri in list(self.documents):
+            self._reanalyze_and_publish(uri)
 
     def _did_open(self, params: dict[str, Any]) -> None:
         td = params.get("textDocument") or {}
@@ -779,6 +1021,298 @@ class DaoliLspServer:
             )
         return symbols
 
+    def _verify_kernel(self, params: dict[str, Any]) -> dict[str, Any]:
+        td = params.get("textDocument") or {}
+        uri = str(td.get("uri", ""))
+        inline_text = params.get("text")
+        export_lean = bool(params.get("export_lean", True))
+        stratum_override_raw = params.get("stratum")
+
+        pos_raw = params.get("position")
+        if not isinstance(pos_raw, dict) and isinstance(params.get("range"), dict):
+            pos_raw = params["range"].get("start")
+
+        doc: TextDocument | None
+        analysis: DocumentAnalysis | None
+        if isinstance(inline_text, str):
+            doc = TextDocument(uri or "<inline>", inline_text)
+            analysis = analyze_document(doc.text, context_school=self._effective_context_school())
+        else:
+            doc = self.documents.get(uri)
+            analysis = self.analyses.get(uri)
+            if doc is not None and analysis is None:
+                analysis = analyze_document(doc.text, context_school=self._effective_context_school())
+
+        def _base_verdict(
+            *,
+            ok: bool,
+            status: str,
+            kernel_verified: bool,
+            op: int | None,
+            sentence: str,
+            sha256: str | None = None,
+            dcert_len: int | None = None,
+            lean4: str | None = None,
+            error_codes: list[str] | None = None,
+            unmapped_glyphs: list[str] | None = None,
+            unmapped_slots: list[str] | None = None,
+            verb: str | None = None,
+            op12: dict[str, Any] | None = None,
+            op13: dict[str, Any] | None = None,
+        ) -> dict[str, Any]:
+            return _json_safe_value(
+                {
+                    "ok": ok,
+                    "status": status,
+                    "kernel_verified": kernel_verified,
+                    "overall_certification": OVERALL_CERTIFICATION,
+                    "op": op,
+                    "sha256": sha256,
+                    "dcert_len": dcert_len,
+                    "lean4": lean4,
+                    "sentence": sentence,
+                    "school": self.school,
+                    "raw_school": self.raw_school,
+                    "verb": verb,
+                    "error_codes": error_codes if error_codes is not None else [],
+                    "unmapped_glyphs": unmapped_glyphs if unmapped_glyphs is not None else [],
+                    "unmapped_slots": unmapped_slots if unmapped_slots is not None else [],
+                    "op12": op12,
+                    "op13": op13,
+                    "op14": None,
+                }
+            )
+
+        if doc is None or analysis is None:
+            return _base_verdict(
+                ok=False,
+                status="NO_DOCUMENT",
+                kernel_verified=False,
+                op=None,
+                sentence="",
+                error_codes=["E-LSP-NO-DOCUMENT"],
+            )
+
+        offset = 0
+        if isinstance(pos_raw, dict):
+            offset = doc.position_to_offset(
+                Position(int(pos_raw.get("line", 0)), int(pos_raw.get("character", 0)))
+            )
+        sent = analysis.sentence_at(offset)
+        if sent is None and analysis.sentences:
+            if not isinstance(pos_raw, dict):
+                sent = analysis.sentences[0]
+            else:
+                target_line = int(pos_raw.get("line", 0))
+                for cand in analysis.sentences:
+                    if doc.offset_to_position(cand.start).line == target_line:
+                        sent = cand
+                        break
+        if sent is None:
+            return _base_verdict(
+                ok=False,
+                status="NO_SENTENCE",
+                kernel_verified=False,
+                op=None,
+                sentence="",
+                error_codes=["E-LSP-NO-SENTENCE"],
+            )
+
+        char_off = offset if offset < sent.end else max(sent.start, sent.end - 1)
+        glyph = doc.text[char_off] if 0 <= char_off < len(doc.text) else ""
+        node: SemExpr | None = None
+        if sent.result is not None and sent.result.expr is not None:
+            if glyph and glyph.isalnum():
+                node = _node_at_glyph(sent.result.expr, glyph)
+            else:
+                node = sent.result.expr
+
+        stratum_override: Stratum | None = None
+        if isinstance(stratum_override_raw, str) and stratum_override_raw:
+            try:
+                stratum_override = Stratum(stratum_override_raw)
+            except ValueError:
+                return _base_verdict(
+                    ok=False,
+                    status="WIRE_ERROR",
+                    kernel_verified=False,
+                    op=None,
+                    sentence=sent.text,
+                    error_codes=["E-CGG-SYNTAX"],
+                )
+
+        # Case 1: `X者，Y也` verb definition -> FW2 / Rule 2 checks first, then Op 13
+        if sent.defined_schema is not None:
+            def_fw2_codes = [
+                d.code
+                for d in sent.diagnostics
+                if d.code.startswith("E-FW2") or d.code == "E-READ-IMPORT"
+            ]
+            if def_fw2_codes:
+                root_is_u = (
+                    sent.result is not None
+                    and sent.result.expr is not None
+                    and sent.result.expr.taint.stratum is Stratum.U
+                )
+                fw_status = (
+                    STATUS_REJECTED_READING_U
+                    if root_is_u and not any(c.startswith("E-FW2") for c in def_fw2_codes)
+                    else STATUS_REJECTED_FW2
+                )
+                return _base_verdict(
+                    ok=False,
+                    status=fw_status,
+                    kernel_verified=False,
+                    op=13,
+                    sentence=sent.text,
+                    error_codes=def_fw2_codes,
+                    verb=sent.defined_schema.name,
+                )
+
+            body_unmapped = (
+                [g for g in sent.result.unmapped_glyphs if g != sent.defined_schema.name]
+                if sent.result is not None
+                else []
+            )
+            if body_unmapped:
+                return _base_verdict(
+                    ok=True,
+                    status=STATUS_UNMAPPED_YET,
+                    kernel_verified=False,
+                    op=13,
+                    sentence=sent.text,
+                    unmapped_glyphs=body_unmapped,
+                    verb=sent.defined_schema.name,
+                )
+
+            schema_stratum = (
+                stratum_override
+                if stratum_override is not None
+                else (
+                    sent.result.expr.taint.stratum
+                    if sent.result is not None and sent.result.expr is not None
+                    else Stratum.S1
+                )
+            )
+            op13_res = verify_verb_schema_via_cgg_wasm(
+                sent.defined_schema,
+                stratum=schema_stratum,
+                export_lean=export_lean,
+            )
+            return _base_verdict(
+                ok=bool(op13_res.get("ok")),
+                status=str(op13_res.get("status", "UNKNOWN")),
+                kernel_verified=bool(op13_res.get("kernel_verified")),
+                op=13,
+                sentence=sent.text,
+                sha256=op13_res.get("sha256"),
+                dcert_len=op13_res.get("dcert_len"),
+                lean4=op13_res.get("lean4"),
+                error_codes=list(op13_res.get("error_codes") or []),
+                unmapped_slots=list(op13_res.get("unmapped_slots") or []),
+                verb=sent.defined_schema.name,
+                op13=op13_res,
+            )
+
+        # Case 2: Compilation produced no expression (FirewallError / empty / syntax error)
+        if sent.result is None or sent.result.expr is None:
+            codes = [d.code for d in sent.diagnostics] or ["E-COMPILE-ERROR"]
+            is_fw2 = any(c.startswith("E-FW2") or c == "E-READ-IMPORT" for c in codes)
+            return _base_verdict(
+                ok=False,
+                status=STATUS_REJECTED_FW2 if is_fw2 else "COMPILE_ERROR",
+                kernel_verified=False,
+                op=None,
+                sentence=sent.text,
+                error_codes=codes,
+            )
+
+        # Case 3: Sentence AST exists -> check Python FW2 diagnostics & Op 12
+        py_fw2_codes = [
+            d.code
+            for d in sent.diagnostics
+            if d.code.startswith("E-FW2") or d.code == "E-READ-IMPORT"
+        ]
+        op12_res = verify_expr_via_cgg_wasm(sent.result.expr, export_lean=export_lean)
+        op12_status = str(op12_res.get("status", "UNKNOWN"))
+
+        if py_fw2_codes and op12_status not in (STATUS_REJECTED_FW2, STATUS_REJECTED_READING_U):
+            return _base_verdict(
+                ok=False,
+                status=STATUS_REJECTED_FW2,
+                kernel_verified=False,
+                op=12,
+                sentence=sent.text,
+                error_codes=py_fw2_codes,
+                op12=op12_res,
+            )
+
+        if op12_status != "KERNEL_VERIFIED":
+            unmapped_g = list(op12_res.get("unmapped_glyphs") or [])
+            if op12_status == STATUS_UNMAPPED_YET and not unmapped_g:
+                unmapped_g = list(sent.result.unmapped_glyphs)
+            return _base_verdict(
+                ok=bool(op12_res.get("ok")),
+                status=op12_status,
+                kernel_verified=False,
+                op=12,
+                sentence=sent.text,
+                sha256=op12_res.get("sha256"),
+                dcert_len=op12_res.get("dcert_len"),
+                lean4=op12_res.get("lean4"),
+                error_codes=list(op12_res.get("error_codes") or []),
+                unmapped_glyphs=unmapped_g,
+                op12=op12_res,
+            )
+
+        # Case 4: Op 12 verified; if cursor is on a verb with a VerbSchema, also run Op 13
+        schema: VerbSchema | None = None
+        if node is not None:
+            verb_name = _verb_name_of(node)
+            schema = get_verb_schema(verb_name, registry=sent.registry)
+
+        if schema is not None:
+            if stratum_override is not None:
+                schema_stratum = stratum_override
+            elif node is not None:
+                schema_stratum = node.taint.stratum
+            else:
+                schema_stratum = Stratum.S1
+
+            op13_res = verify_verb_schema_via_cgg_wasm(
+                schema,
+                stratum=schema_stratum,
+                export_lean=export_lean,
+            )
+            return _base_verdict(
+                ok=bool(op13_res.get("ok")),
+                status=str(op13_res.get("status", "UNKNOWN")),
+                kernel_verified=bool(op13_res.get("kernel_verified")),
+                op=13,
+                sentence=sent.text,
+                sha256=op13_res.get("sha256"),
+                dcert_len=op13_res.get("dcert_len"),
+                lean4=op13_res.get("lean4"),
+                error_codes=list(op13_res.get("error_codes") or []),
+                unmapped_slots=list(op13_res.get("unmapped_slots") or []),
+                verb=schema.name,
+                op12=op12_res,
+                op13=op13_res,
+            )
+
+        return _base_verdict(
+            ok=bool(op12_res.get("ok")),
+            status=op12_status,
+            kernel_verified=bool(op12_res.get("kernel_verified")),
+            op=12,
+            sentence=sent.text,
+            sha256=op12_res.get("sha256"),
+            dcert_len=op12_res.get("dcert_len"),
+            lean4=op12_res.get("lean4"),
+            error_codes=list(op12_res.get("error_codes") or []),
+            op12=op12_res,
+        )
+
     # -- dispatch ----------------------------------------------------------
     def handle_message(self, msg: dict[str, Any]) -> None:
         """Dispatch one decoded JSON-RPC message (request, notification, or response)."""
@@ -807,6 +1341,8 @@ class DaoliLspServer:
                 self._did_change(params)
             elif method == "textDocument/didClose":
                 self._did_close(params)
+            elif method == "workspace/didChangeConfiguration":
+                self._did_change_configuration(params)
             return
 
         if method == "initialize":
@@ -827,6 +1363,9 @@ class DaoliLspServer:
             return
         if method == "textDocument/documentSymbol":
             self._respond(msg_id, self._document_symbol(params))
+            return
+        if method == "daoli/verifyKernel":
+            self._respond(msg_id, self._verify_kernel(params))
             return
         self._error(msg_id, METHOD_NOT_FOUND, f"Method not found: {method}")
 

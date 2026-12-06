@@ -49,12 +49,52 @@ class FirewallError(ValueError):
 
 
 @dataclass(frozen=True, slots=True)
+class BranchTaint:
+    """Exact per-branch provenance record inside compound ``SemExpr`` AST nodes."""
+
+    branch: str
+    label: str
+    kind: str
+    stratum: Stratum
+    offers: frozenset[str] = frozenset()
+    eff_vars: frozenset[str] = frozenset()
+    polarity: str = "positive"
+    clean: bool = True
+    errors: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.branch, str):
+            raise TypeError(
+                f"BranchTaint.branch must be str, got {type(self.branch).__name__}"
+            )
+        if not isinstance(self.label, str):
+            raise TypeError(
+                f"BranchTaint.label must be str, got {type(self.label).__name__}"
+            )
+
+    def to_dict(self) -> dict[str, Any]:
+        """Serialize branch provenance to a JSON-compatible dictionary."""
+        return {
+            "branch": self.branch,
+            "label": self.label,
+            "kind": self.kind,
+            "stratum": self.stratum.value,
+            "offers": sorted(self.offers),
+            "eff_vars": sorted(self.eff_vars),
+            "polarity": self.polarity,
+            "clean": self.clean,
+            "errors": list(self.errors),
+        }
+
+
+@dataclass(frozen=True, slots=True)
 class Taint:
     """Stratified taint tracking epistemic stratum, normative offers, and effect vars."""
 
     stratum: Stratum
     offers: frozenset[str] = frozenset()
     eff_vars: frozenset[str] = frozenset()
+    branch_taints: tuple[BranchTaint, ...] = ()
 
     @classmethod
     def clean_s1(cls) -> Taint:
@@ -92,8 +132,22 @@ class Taint:
             and self.eff_vars <= rhs.eff_vars
         )
 
-    def join_checked(self, other: Taint) -> Taint:
-        """Join two taints while enforcing U-isolation and offer promotion."""
+    def join_checked(
+        self,
+        other: Taint,
+        *,
+        lhs_branch: str | None = None,
+        rhs_branch: str | None = None,
+    ) -> Taint:
+        """Join two taints while enforcing U-isolation, offer promotion, and branch provenance."""
+        if lhs_branch is not None and not isinstance(lhs_branch, str):
+            raise TypeError(
+                f"Taint.join_checked lhs_branch must be str or None, got {type(lhs_branch).__name__}"
+            )
+        if rhs_branch is not None and not isinstance(rhs_branch, str):
+            raise TypeError(
+                f"Taint.join_checked rhs_branch must be str or None, got {type(rhs_branch).__name__}"
+            )
         if (self.stratum is Stratum.U) != (other.stratum is Stratum.U):
             non_u = other.stratum.value if self.stratum is Stratum.U else self.stratum.value
             raise FirewallError(
@@ -102,8 +156,37 @@ class Taint:
             )
         offers = self.offers | other.offers
         eff_vars = self.eff_vars | other.eff_vars
+        merged_branches: list[BranchTaint] = list(self.branch_taints)
+        if lhs_branch is not None and not self.branch_taints:
+            merged_branches.append(
+                BranchTaint(
+                    branch=lhs_branch,
+                    label=lhs_branch,
+                    kind="BRANCH",
+                    stratum=self.stratum,
+                    offers=self.offers,
+                    eff_vars=self.eff_vars,
+                    clean=(self.stratum in (Stratum.S1, Stratum.S2) and not self.offers),
+                )
+            )
+        if other.branch_taints:
+            merged_branches.extend(other.branch_taints)
+        elif rhs_branch is not None:
+            merged_branches.append(
+                BranchTaint(
+                    branch=rhs_branch,
+                    label=rhs_branch,
+                    kind="BRANCH",
+                    stratum=other.stratum,
+                    offers=other.offers,
+                    eff_vars=other.eff_vars,
+                    clean=(other.stratum in (Stratum.S1, Stratum.S2) and not other.offers),
+                )
+            )
+        dedup_branches = tuple(dict.fromkeys(merged_branches))
+
         if self.stratum is Stratum.U:
-            return Taint(Stratum.U, offers, eff_vars)
+            return Taint(Stratum.U, offers, eff_vars, dedup_branches)
         joined_stratum = (
             self.stratum
             if _STRATUM_RANK[self.stratum] >= _STRATUM_RANK[other.stratum]
@@ -111,15 +194,18 @@ class Taint:
         )
         if joined_stratum is Stratum.S1 and offers:
             joined_stratum = Stratum.S2
-        return Taint(joined_stratum, offers, eff_vars)
+        return Taint(joined_stratum, offers, eff_vars, dedup_branches)
 
     def to_dict(self) -> dict[str, Any]:
         """Serialize taint to a JSON-compatible dictionary."""
-        return {
+        out: dict[str, Any] = {
             "stratum": self.stratum.value,
             "offers": sorted(self.offers),
             "eff_vars": sorted(self.eff_vars),
         }
+        if self.branch_taints:
+            out["branch_taints"] = [bt.to_dict() for bt in self.branch_taints]
+        return out
 
 
 class OperatorKind(str, Enum):
@@ -206,6 +292,42 @@ def _join_all_taints(items: tuple[SemExpr, ...]) -> Taint:
     return acc
 
 
+def _branch_record(branch: str, node: SemExpr, polarity: str = "positive") -> BranchTaint:
+    clean = node.taint.stratum in (Stratum.S1, Stratum.S2) and not node.taint.offers
+    return BranchTaint(
+        branch=branch,
+        label=node.label,
+        kind=node.kind.value,
+        stratum=node.taint.stratum,
+        offers=node.taint.offers,
+        eff_vars=node.taint.eff_vars,
+        polarity=polarity,
+        clean=clean,
+    )
+
+
+def _join_branch_exprs(
+    named_items: tuple[tuple[str, SemExpr, str], ...],
+    *,
+    extra: Taint | None = None,
+) -> Taint:
+    """Join taints across named subexpression branches and preserve per-branch provenance."""
+    if not named_items:
+        return extra if extra is not None else Taint.clean_s1()
+    acc = named_items[0][1].taint
+    for _, item, _ in named_items[1:]:
+        acc = acc.join_checked(item.taint)
+    if extra is not None:
+        acc = acc.join_checked(extra)
+    records = tuple(_branch_record(branch, item, pol) for branch, item, pol in named_items)
+    return Taint(
+        stratum=acc.stratum,
+        offers=acc.offers,
+        eff_vars=acc.eff_vars,
+        branch_taints=records,
+    )
+
+
 def _anchors_if_dynamical(taint: Taint, anchors: tuple[str, ...]) -> tuple[str, ...]:
     """Attach Lean anchors only within S1/S2; keep empty for S3/U per Firewall 2."""
     if taint.stratum in (Stratum.S1, Stratum.S2):
@@ -239,9 +361,8 @@ def make_pred(
     lean_anchors: tuple[str, ...] = (),
 ) -> SemExpr:
     """Construct a predicate application node."""
-    eff_taint = _join_all_taints(args)
-    if taint is not None:
-        eff_taint = eff_taint.join_checked(taint)
+    named = tuple((f"args[{i}]", arg, "positive") for i, arg in enumerate(args))
+    eff_taint = _join_branch_exprs(named, extra=taint)
     return SemExpr(
         kind=OperatorKind.PRED,
         label=label,
@@ -260,9 +381,8 @@ def make_rel(
     lean_anchors: tuple[str, ...] = (),
 ) -> SemExpr:
     """Construct a relational edge/coupling node."""
-    eff_taint = _join_all_taints(args)
-    if taint is not None:
-        eff_taint = eff_taint.join_checked(taint)
+    named = tuple((f"args[{i}]", arg, "positive") for i, arg in enumerate(args))
+    eff_taint = _join_branch_exprs(named, extra=taint)
     return SemExpr(
         kind=OperatorKind.REL,
         label=label,
@@ -275,18 +395,21 @@ def make_rel(
 
 def make_not(inner: SemExpr, label: str = "not") -> SemExpr:
     """Construct logical negation preserving child taint."""
+    eff_taint = _join_branch_exprs((("inner", inner, "negative"),))
     return SemExpr(
         kind=OperatorKind.NOT,
         label=label,
         args=(inner,),
         roles=(("inner", inner),),
-        taint=inner.taint,
+        taint=eff_taint,
     )
 
 
 def make_implies(antecedent: SemExpr, consequent: SemExpr, label: str = "implies") -> SemExpr:
     """Construct implication ``antecedent -> consequent`` with joined taint."""
-    joined = antecedent.taint.join_checked(consequent.taint)
+    joined = _join_branch_exprs(
+        (("antecedent", antecedent, "negative"), ("consequent", consequent, "positive"))
+    )
     return SemExpr(
         kind=OperatorKind.IMPLIES,
         label=label,
@@ -300,7 +423,8 @@ def make_and(conjuncts: tuple[SemExpr, ...], label: str = "and") -> SemExpr:
     """Construct n-ary conjunction with joined taint."""
     if not conjuncts:
         raise ValueError("make_and requires at least one conjunct")
-    joined = _join_all_taints(conjuncts)
+    named = tuple((f"args[{i}]", c, "positive") for i, c in enumerate(conjuncts))
+    joined = _join_branch_exprs(named)
     return SemExpr(
         kind=OperatorKind.AND,
         label=label,
@@ -313,7 +437,8 @@ def make_or(disjuncts: tuple[SemExpr, ...], label: str = "or") -> SemExpr:
     """Construct n-ary disjunction with joined taint."""
     if not disjuncts:
         raise ValueError("make_or requires at least one disjunct")
-    joined = _join_all_taints(disjuncts)
+    named = tuple((f"args[{i}]", d, "positive") for i, d in enumerate(disjuncts))
+    joined = _join_branch_exprs(named)
     return SemExpr(
         kind=OperatorKind.OR,
         label=label,
@@ -330,7 +455,7 @@ def make_fw1_window(
     """Wrap an expression inside a finite-horizon Firewall 1 observation window."""
     if horizon < 0:
         raise ValueError("FW1 horizon must be non-negative")
-    joined = expr.taint.join_checked(Taint.s2())
+    joined = _join_branch_exprs((("observed", expr, "positive"),), extra=Taint.s2())
     return SemExpr(
         kind=OperatorKind.FW1_WINDOW,
         label=label,
@@ -347,7 +472,7 @@ def make_fw1_window(
 
 def make_fw2_offer(offer_id: str, content: SemExpr, label: str | None = None) -> SemExpr:
     """Construct an explicit Stratum S3 normative offer node (zero lean_anchors)."""
-    joined = content.taint.join_checked(Taint.s3(offer_id))
+    joined = _join_branch_exprs((("offer_body", content, "positive"),), extra=Taint.s3(offer_id))
     return SemExpr(
         kind=OperatorKind.FW2_OFFER,
         label=label if label is not None else f"offer:{offer_id}",
@@ -372,7 +497,8 @@ def make_meta_quote(text: str, label: str | None = None) -> SemExpr:
 
 def make_unmapped(glyph: str, context_exprs: tuple[SemExpr, ...] = ()) -> SemExpr:
     """Represent an unknown glyph explicitly as UNMAPPED_YET (依然未知), never deadwood."""
-    joined = _join_all_taints(context_exprs)
+    named = tuple((f"args[{i}]", c, "positive") for i, c in enumerate(context_exprs))
+    joined = _join_branch_exprs(named)
     return SemExpr(
         kind=OperatorKind.UNMAPPED_YET,
         label=glyph,
@@ -390,7 +516,9 @@ def make_causative(
     verb: str = "使",
 ) -> SemExpr:
     """Compile causative (使动) into an explicit DO_INTERVENE causal intervention."""
-    joined = agent.taint.join_checked(target.taint).join_checked(effect.taint)
+    joined = _join_branch_exprs(
+        (("agent", agent, "positive"), ("target", target, "positive"), ("effect", effect, "positive"))
+    )
     return SemExpr(
         kind=OperatorKind.DO_INTERVENE,
         label=f"causative:{verb}",
@@ -421,9 +549,11 @@ def make_putative(
     and ``target |= view_pred`` (objective ground) inside ``args`` while
     binding ``agent``, ``target``, and ``view`` in ``roles``.
     """
-    obs_taint = agent.taint.join_checked(target.taint)
-    joined = obs_taint.join_checked(view_pred.taint)
-    ground_taint = target.taint.join_checked(view_pred.taint)
+    obs_taint = _join_branch_exprs((("observer", agent, "positive"), ("observed", target, "positive")))
+    joined = _join_branch_exprs(
+        (("agent", agent, "positive"), ("target", target, "positive"), ("view", view_pred, "positive"))
+    )
+    ground_taint = _join_branch_exprs((("lhs", target, "positive"), ("rhs", view_pred, "positive")))
 
     internal_obs = SemExpr(
         kind=OperatorKind.OBSERVE,
@@ -477,7 +607,7 @@ def make_noun_unfold(noun: SemExpr, subject: SemExpr) -> SemExpr:
     Unfolds the noun's constitutive relational dynamics ``Dyn(noun)`` onto
     ``subject`` rather than tagging a surface part-of-speech switch.
     """
-    joined = noun.taint.join_checked(subject.taint)
+    joined = _join_branch_exprs((("role_norm", noun, "positive"), ("subject", subject, "positive")))
     constitutive_rel = SemExpr(
         kind=OperatorKind.REL,
         label=f"Dyn({noun.label})",
@@ -520,7 +650,7 @@ def expand_dist_cross(
     clauses: list[SemExpr] = []
     for subj in subjects:
         for pred in predicates:
-            pair_taint = subj.taint.join_checked(pred.taint)
+            pair_taint = _join_branch_exprs((("subject", subj, "positive"), ("predicate", pred, "positive")))
             pair_expr = SemExpr(
                 kind=OperatorKind.PRED,
                 label=f"{pred.label}({subj.label})",
@@ -534,7 +664,8 @@ def expand_dist_cross(
             else:
                 clauses.append(pair_expr)
 
-    joined = _join_all_taints(tuple(clauses))
+    named = tuple((f"args[{i}]", cl, "positive") for i, cl in enumerate(clauses))
+    joined = _join_branch_exprs(named)
     return SemExpr(
         kind=OperatorKind.AND,
         label="dist_cross_expanded",
@@ -615,121 +746,394 @@ def _extract_binary_sides(expr: SemExpr) -> tuple[SemExpr, SemExpr] | None:
     return None
 
 
-def polarity_check_fw2(
+def _ordered_named_children(node: SemExpr) -> list[tuple[str, SemExpr]]:
+    """Collect distinct child subexpressions paired with their structural branch slot."""
+    children_seen: set[int] = set()
+    ordered: list[tuple[str, SemExpr]] = []
+    for idx, child in enumerate(node.args):
+        cid = id(child)
+        if cid not in children_seen:
+            children_seen.add(cid)
+            ordered.append((f"args[{idx}]", child))
+    for role_name, child in node.roles:
+        cid = id(child)
+        if cid not in children_seen:
+            children_seen.add(cid)
+            ordered.append((f"roles.{role_name}", child))
+    return ordered
+
+
+def _analyze_fw2_with_branches(
     expr: SemExpr,
     neg_polarity: bool = False,
-) -> tuple[bool, tuple[str, ...]]:
-    """Verify Firewall 2 (律不推义) and U-isolation across ``expr`` with polarity tracking.
-
-    - Positive ``[S1]/[S2] -> [S3]`` entailments fail with ``E-FW2-SMUGGLE``.
-    - Negative meta-denials ``¬(S1 -> S3)`` are permitted.
-    - Any ``[U]`` expression entering ``[S1]/[S2]`` (or mixing with non-``U``
-      outside ``META_QUOTE``) fails with ``E-READ-IMPORT``.
-    """
+) -> tuple[tuple[str, ...], tuple[BranchTaint, ...]]:
+    """Inspect Firewall 2, U-isolation, and taint-drop per subexpression branch."""
     errors: list[str] = []
+    branch_records: list[BranchTaint] = []
 
-    def walk(node: SemExpr, is_neg: bool) -> None:
+    def walk(node: SemExpr, is_neg: bool, path: str) -> list[str]:
+        node_errors: list[str] = []
+        pol = "negative" if is_neg else "positive"
+
         if node.taint.stratum in (Stratum.S3, Stratum.U) and node.lean_anchors:
-            errors.append(
-                f"E-FW2-SMUGGLE: {node.taint.stratum.value} node {node.label!r} carries lean_anchors"
+            msg = (
+                f"E-FW2-SMUGGLE: {node.taint.stratum.value} node {node.label!r} "
+                f"at {path} carries lean_anchors"
             )
+            node_errors.append(msg)
+            errors.append(msg)
         if node.kind is OperatorKind.FW2_OFFER and node.lean_anchors:
-            errors.append(
-                f"E-FW2-SMUGGLE: FW2_OFFER node {node.label!r} carries lean_anchors"
+            msg = f"E-FW2-SMUGGLE: FW2_OFFER node {node.label!r} at {path} carries lean_anchors"
+            node_errors.append(msg)
+            errors.append(msg)
+        if node.taint.stratum is Stratum.S1 and node.taint.offers:
+            msg = (
+                f"E-FW2-TAINT-DROP: [S1] node {node.label!r} at {path} "
+                f"carries unpromoted offers {sorted(node.taint.offers)}"
             )
+            node_errors.append(msg)
+            errors.append(msg)
 
-        children_seen: set[int] = set()
-        ordered_children: list[SemExpr] = []
-        for child in node.args:
-            cid = id(child)
-            if cid not in children_seen:
-                children_seen.add(cid)
-                ordered_children.append(child)
-        for _, child in node.roles:
-            cid = id(child)
-            if cid not in children_seen:
-                children_seen.add(cid)
-                ordered_children.append(child)
+        for bt in node.taint.branch_taints:
+            if bt.stratum is not Stratum.U and node.taint.stratum is not Stratum.U:
+                if (
+                    _STRATUM_RANK[bt.stratum] > _STRATUM_RANK[node.taint.stratum]
+                    or not (bt.offers <= node.taint.offers)
+                    or not (bt.eff_vars <= node.taint.eff_vars)
+                ):
+                    msg = (
+                        f"E-FW2-TAINT-DROP: branch {bt.branch!r} ({bt.label!r}, "
+                        f"{bt.stratum.value}, offers={sorted(bt.offers)}) dropped at "
+                        f"{path} ({node.label!r})"
+                    )
+                    node_errors.append(msg)
+                    errors.append(msg)
 
-        for child in ordered_children:
+        ordered_children = _ordered_named_children(node)
+        for slot, child in ordered_children:
+            child_path = f"{path}.{slot}"
             if node.taint.stratum is not Stratum.U and child.taint.stratum is Stratum.U:
-                errors.append(
+                msg = (
                     f"E-READ-IMPORT: isolated reading [U] child {child.label!r} "
-                    f"entered [{node.taint.stratum.value}] node {node.label!r}"
+                    f"at {child_path} entered [{node.taint.stratum.value}] node {node.label!r}"
                 )
+                node_errors.append(msg)
+                errors.append(msg)
             elif (
                 node.taint.stratum is Stratum.U
                 and node.kind is not OperatorKind.META_QUOTE
                 and child.taint.stratum is not Stratum.U
             ):
-                errors.append(
-                    f"E-READ-IMPORT: non-U child {child.label!r} mixed into [U] node {node.label!r}"
+                msg = (
+                    f"E-READ-IMPORT: non-U child {child.label!r} at {child_path} "
+                    f"mixed into [U] node {node.label!r}"
                 )
-            if node.taint.stratum in (Stratum.S1, Stratum.S2) and _is_normative_offer(child):
-                errors.append(
-                    f"E-FW2-SMUGGLE: normative [S3] child {child.label!r} "
-                    f"nested inside [{node.taint.stratum.value}] node {node.label!r}"
-                )
+                node_errors.append(msg)
+                errors.append(msg)
+            else:
+                if (
+                    node.taint.stratum is not Stratum.U
+                    and child.taint.stratum is not Stratum.U
+                    and not child.taint.le_taint(node.taint)
+                ):
+                    msg = (
+                        f"E-FW2-TAINT-DROP: branch {child_path} ({child.label!r}, "
+                        f"{child.taint.stratum.value}, offers={sorted(child.taint.offers)}) "
+                        f"dropped by parent {node.label!r} ({node.taint.stratum.value}, "
+                        f"offers={sorted(node.taint.offers)})"
+                    )
+                    node_errors.append(msg)
+                    errors.append(msg)
 
+            if node.taint.stratum in (Stratum.S1, Stratum.S2) and _is_normative_offer(child):
+                msg = (
+                    f"E-FW2-SMUGGLE: normative [S3] child {child.label!r} "
+                    f"at {child_path} nested inside [{node.taint.stratum.value}] node {node.label!r}"
+                )
+                node_errors.append(msg)
+                errors.append(msg)
+
+        child_errs: list[str] = []
         if node.kind is OperatorKind.NOT:
-            for child in ordered_children:
-                walk(child, not is_neg)
+            for slot, child in ordered_children:
+                child_errs.extend(walk(child, not is_neg, f"{path}.{slot}"))
+        elif node.kind is OperatorKind.IMPLIES:
+            sides = _extract_binary_sides(node)
+            if sides is not None:
+                lhs, rhs = sides
+                if not is_neg and _is_dynamical_only(lhs) and _is_normative_offer(rhs):
+                    msg = (
+                        f"E-FW2-SMUGGLE: positive entailment [{lhs.taint.stratum.value}] "
+                        f"({lhs.label!r}) -> [S3] ({rhs.label!r}) forbidden by Firewall 2 "
+                        f"(律不推义) at {path} ({node.label!r})"
+                    )
+                    node_errors.append(msg)
+                    errors.append(msg)
+                lhs_slot = ordered_children[0][0] if ordered_children else "lhs"
+                rhs_slot = ordered_children[1][0] if len(ordered_children) > 1 else "rhs"
+                child_errs.extend(walk(lhs, not is_neg, f"{path}.{lhs_slot}"))
+                child_errs.extend(walk(rhs, is_neg, f"{path}.{rhs_slot}"))
+            else:
+                for slot, child in ordered_children:
+                    child_errs.extend(walk(child, is_neg, f"{path}.{slot}"))
+        elif node.kind is OperatorKind.IFF:
+            sides = _extract_binary_sides(node)
+            if sides is not None:
+                lhs, rhs = sides
+                if not is_neg and (
+                    (_is_dynamical_only(lhs) and _is_normative_offer(rhs))
+                    or (_is_dynamical_only(rhs) and _is_normative_offer(lhs))
+                ):
+                    msg = (
+                        f"E-FW2-SMUGGLE: positive biconditional between dynamics and [S3] "
+                        f"({lhs.label!r} <-> {rhs.label!r}) forbidden by Firewall 2 at {path} ({node.label!r})"
+                    )
+                    node_errors.append(msg)
+                    errors.append(msg)
+                lhs_slot = ordered_children[0][0] if ordered_children else "lhs"
+                rhs_slot = ordered_children[1][0] if len(ordered_children) > 1 else "rhs"
+                child_errs.extend(walk(lhs, is_neg, f"{path}.{lhs_slot}"))
+                child_errs.extend(walk(rhs, is_neg, f"{path}.{rhs_slot}"))
+            else:
+                for slot, child in ordered_children:
+                    child_errs.extend(walk(child, is_neg, f"{path}.{slot}"))
+        elif node.kind is OperatorKind.DEF_EQ:
+            sides = _extract_binary_sides(node)
+            if sides is not None:
+                lhs, rhs = sides
+                if not is_neg and (
+                    (_is_dynamical_only(lhs) and _is_normative_offer(rhs))
+                    or (_is_dynamical_only(rhs) and _is_normative_offer(lhs))
+                ):
+                    msg = (
+                        f"E-FW2-SMUGGLE: positive definitional equality between dynamics and [S3] "
+                        f"({lhs.label!r} == {rhs.label!r}) forbidden by Firewall 2 at {path} ({node.label!r})"
+                    )
+                    node_errors.append(msg)
+                    errors.append(msg)
+            for slot, child in ordered_children:
+                child_errs.extend(walk(child, is_neg, f"{path}.{slot}"))
+        else:
+            for slot, child in ordered_children:
+                child_errs.extend(walk(child, is_neg, f"{path}.{slot}"))
+
+        all_node_errs = tuple(dict.fromkeys([*node_errors, *child_errs]))
+        is_clean = (
+            len(all_node_errs) == 0
+            and node.taint.stratum in (Stratum.S1, Stratum.S2)
+            and not node.taint.offers
+        )
+        branch_records.append(
+            BranchTaint(
+                branch=path,
+                label=node.label,
+                kind=node.kind.value,
+                stratum=node.taint.stratum,
+                offers=node.taint.offers,
+                eff_vars=node.taint.eff_vars,
+                polarity=pol,
+                clean=is_clean,
+                errors=all_node_errs,
+            )
+        )
+        return list(all_node_errs)
+
+    walk(expr, neg_polarity, "root")
+    deduped = tuple(dict.fromkeys(errors))
+    return deduped, tuple(branch_records)
+
+
+def polarity_check_fw2(
+    expr: SemExpr,
+    neg_polarity: bool = False,
+) -> tuple[bool, tuple[str, ...]]:
+    """Verify Firewall 2 (律不推义), U-isolation, and taint-drop with branch provenance.
+
+    - Positive ``[S1]/[S2] -> [S3]`` entailments fail with ``E-FW2-SMUGGLE``.
+    - Negative meta-denials ``¬(S1 -> S3)`` are permitted.
+    - Any ``[U]`` expression entering ``[S1]/[S2]`` (or mixing with non-``U``
+      outside ``META_QUOTE``) fails with ``E-READ-IMPORT``.
+    - Any parent node dropping child stratum/offers/eff_vars fails with ``E-FW2-TAINT-DROP``.
+    """
+    errors, _ = _analyze_fw2_with_branches(expr, neg_polarity=neg_polarity)
+    return (len(errors) == 0, errors)
+
+
+_FW1_S2_TEMPORAL_ROLES: frozenset[str] = frozenset({
+    "closed_past",
+    "perfective_past",
+    "experiential_past",
+    "empirical_frequency",
+    "persistence_from_past",
+})
+
+
+def _is_fw1_finite_monitor(expr: SemExpr) -> bool:
+    """Return True iff ``expr`` represents a finite-horizon/frequency S2 monitor."""
+    md = meta_dict(expr)
+    if expr.kind is OperatorKind.FW1_WINDOW:
+        return True
+    if md.get("fw1_monitor") or md.get("finite_horizon"):
+        return True
+    if md.get("f5_role") in _FW1_S2_TEMPORAL_ROLES:
+        return True
+    if expr.taint.stratum is Stratum.S2 and not expr.taint.offers:
+        return True
+    for child in expr.args:
+        if _is_fw1_finite_monitor(child):
+            return True
+    return False
+
+
+def _is_eternal_universal_claim(expr: SemExpr) -> bool:
+    """Return True iff ``expr`` claims eternal/universal S1 invariance (常@恒/恒/永/∀)."""
+    if expr.taint.stratum is not Stratum.S1:
+        return False
+    md = meta_dict(expr)
+    if md.get("eternal_claim") or md.get("claims_eternal") or md.get("eternal_promotion"):
+        return True
+    if md.get("time_atom") == "dao" or md.get("temporal_aspect") in ("常@恒", "恒", "永"):
+        return True
+    if md.get("f5_role") in ("eternal_invariant", "constant_invariant"):
+        return True
+    if expr.label in ("常@恒", "恒", "永"):
+        return True
+    if expr.kind is OperatorKind.QUANT and str(md.get("quantifier", "")).lower() in ("forall", "凡", "universal"):
+        return True
+    if expr.kind is OperatorKind.FIXPOINT and str(md.get("redup_mode", "")).lower() == "gfp":
+        return True
+    if expr.kind is OperatorKind.NOT:
+        return False
+    return any(_is_eternal_universal_claim(child) for child in expr.args)
+
+
+def check_fw1_promotion(
+    expr: SemExpr,
+    neg_polarity: bool = False,
+) -> tuple[bool, tuple[str, ...]]:
+    """Verify Firewall 1 (验 ⊭): finite-horizon/frequency S2 monitors cannot promote to S1.
+
+    - ``FW1_WINDOW`` or ``fw1_monitor`` nodes claiming ``S1`` or ``claims_eternal=True``
+      fail with ``E-FW1-ETERNAL-PROMOTION``.
+    - Positive ``IMPLIES`` / ``IFF`` / ``DEF_EQ`` from an ``S2`` finite/frequency
+      monitor (e.g. ``常@频``, ``曾``, ``既``) to an eternal/universal ``S1`` claim
+      (e.g. ``常@恒``, ``恒``, ``永``, ``凡``) fails with ``E-FW1-ETERNAL-PROMOTION``.
+    - Negative meta-denials ``¬(S2_monitor -> eternal_S1)`` are permitted.
+    """
+    errors: list[str] = []
+
+    def walk(node: SemExpr, is_neg: bool, path: str) -> None:
+        md = meta_dict(node)
+        if node.kind is OperatorKind.FW1_WINDOW:
+            if md.get("claims_eternal") or md.get("eternal_promotion") or md.get("eternal"):
+                errors.append(
+                    f"E-FW1-ETERNAL-PROMOTION: FW1_WINDOW {node.label!r} at {path} "
+                    "cannot certify eternal S1 truth (验 ⊭)"
+                )
+            if node.taint.stratum is Stratum.S1:
+                errors.append(
+                    f"E-FW1-ETERNAL-PROMOTION: FW1_WINDOW {node.label!r} at {path} "
+                    "must remain stratum S2 (cannot silently promote to S1)"
+                )
+        elif (
+            md.get("fw1_monitor")
+            or md.get("f5_stratum") == "S2"
+            or md.get("f5_role") in _FW1_S2_TEMPORAL_ROLES
+        ) and node.taint.stratum is Stratum.S1:
+            errors.append(
+                f"E-FW1-ETERNAL-PROMOTION: finite-horizon/frequency monitor {node.label!r} "
+                f"at {path} requires explicit stratum=S2 (cannot promote to S1)"
+            )
+
+        ordered_children = _ordered_named_children(node)
+        if node.kind is OperatorKind.NOT:
+            for slot, child in ordered_children:
+                walk(child, not is_neg, f"{path}.{slot}")
             return
 
         if node.kind is OperatorKind.IMPLIES:
             sides = _extract_binary_sides(node)
             if sides is not None:
                 lhs, rhs = sides
-                if not is_neg and _is_dynamical_only(lhs) and _is_normative_offer(rhs):
+                if not is_neg and _is_fw1_finite_monitor(lhs) and _is_eternal_universal_claim(rhs):
                     errors.append(
-                        f"E-FW2-SMUGGLE: positive entailment [{lhs.taint.stratum.value}] "
-                        f"-> [S3] forbidden by Firewall 2 (律不推义) at {node.label!r}"
+                        f"E-FW1-ETERNAL-PROMOTION: finite-horizon/frequency [S2] branch "
+                        f"{path}.lhs ({lhs.label!r}) cannot entail eternal/universal [S1] "
+                        f"{path}.rhs ({rhs.label!r}) (S2 ⊭ S1)"
                     )
-                walk(lhs, not is_neg)
-                walk(rhs, is_neg)
+                lhs_slot = ordered_children[0][0] if ordered_children else "lhs"
+                rhs_slot = ordered_children[1][0] if len(ordered_children) > 1 else "rhs"
+                walk(lhs, not is_neg, f"{path}.{lhs_slot}")
+                walk(rhs, is_neg, f"{path}.{rhs_slot}")
                 return
 
-        if node.kind is OperatorKind.IFF:
+        if node.kind in (OperatorKind.IFF, OperatorKind.DEF_EQ):
             sides = _extract_binary_sides(node)
             if sides is not None:
                 lhs, rhs = sides
                 if not is_neg and (
-                    (_is_dynamical_only(lhs) and _is_normative_offer(rhs))
-                    or (_is_dynamical_only(rhs) and _is_normative_offer(lhs))
+                    (_is_fw1_finite_monitor(lhs) and _is_eternal_universal_claim(rhs))
+                    or (_is_fw1_finite_monitor(rhs) and _is_eternal_universal_claim(lhs))
                 ):
                     errors.append(
-                        f"E-FW2-SMUGGLE: positive biconditional between dynamics and [S3] "
-                        f"forbidden by Firewall 2 at {node.label!r}"
-                    )
-                walk(lhs, is_neg)
-                walk(rhs, is_neg)
-                return
-
-        if node.kind is OperatorKind.DEF_EQ:
-            sides = _extract_binary_sides(node)
-            if sides is not None:
-                lhs, rhs = sides
-                if not is_neg and (
-                    (_is_dynamical_only(lhs) and _is_normative_offer(rhs))
-                    or (_is_dynamical_only(rhs) and _is_normative_offer(lhs))
-                ):
-                    errors.append(
-                        f"E-FW2-SMUGGLE: positive definitional equality between dynamics and [S3] "
-                        f"forbidden by Firewall 2 at {node.label!r}"
+                        f"E-FW1-ETERNAL-PROMOTION: positive equivalence between finite [S2] "
+                        f"and eternal [S1] forbidden at {path} ({node.label!r})"
                     )
 
-        for child in ordered_children:
-            walk(child, is_neg)
+        for slot, child in ordered_children:
+            walk(child, is_neg, f"{path}.{slot}")
 
-    walk(expr, neg_polarity)
+    walk(expr, neg_polarity, "root")
     deduped = tuple(dict.fromkeys(errors))
     return (len(deduped) == 0, deduped)
+
+
+def enforce_fw1_stratum(expr: SemExpr) -> SemExpr:
+    """Enforce explicit ``S2`` stratum on finite-horizon monitors and block ``S2 -> S1`` promotion."""
+    ok, errs = check_fw1_promotion(expr)
+    if not ok:
+        raise FirewallError("E-FW1-ETERNAL-PROMOTION", "; ".join(errs))
+    return expr
+
+
+def branch_taint(expr: SemExpr, neg_polarity: bool = False) -> dict[str, Any]:
+    """Return fine-grained per-branch taint provenance and firewall diagnostics for ``expr``.
+
+    Pinpoints exact offending subexpression branches (``E-FW2-SMUGGLE``,
+    ``E-READ-IMPORT``, ``E-FW2-TAINT-DROP``, ``E-FW1-ETERNAL-PROMOTION``)
+    while keeping clean sibling branches explicitly marked ``clean=True``.
+    """
+    fw2_errors, fw2_branches = _analyze_fw2_with_branches(expr, neg_polarity=neg_polarity)
+    fw1_ok, fw1_errors = check_fw1_promotion(expr, neg_polarity=neg_polarity)
+
+    # Top-level child branches provide direct sibling attribution without false contagion
+    child_branches: list[BranchTaint] = []
+    ordered_top = _ordered_named_children(expr)
+    by_path = {bt.branch: bt for bt in fw2_branches}
+    for slot, _ in ordered_top:
+        bpath = f"root.{slot}"
+        if bpath in by_path:
+            child_branches.append(by_path[bpath])
+
+    all_errors = tuple(dict.fromkeys([*fw2_errors, *fw1_errors]))
+    return {
+        "ok": len(all_errors) == 0 and fw1_ok,
+        "stratum": expr.taint.stratum.value,
+        "offers": sorted(expr.taint.offers),
+        "eff_vars": sorted(expr.taint.eff_vars),
+        "branches": [bt.to_dict() for bt in fw2_branches],
+        "top_branches": [bt.to_dict() for bt in child_branches],
+        "clean_branches": [bt.branch for bt in child_branches if bt.clean],
+        "offending_branches": [bt.to_dict() for bt in fw2_branches if not bt.clean and bt.errors],
+        "errors": list(all_errors),
+    }
 
 
 __all__ = [
     "OVERALL_CERTIFICATION",
     "Stratum",
     "FirewallError",
+    "BranchTaint",
     "Taint",
     "OperatorKind",
     "SemExpr",
@@ -752,4 +1156,7 @@ __all__ = [
     "expand_dist_cross",
     "make_redup",
     "polarity_check_fw2",
+    "check_fw1_promotion",
+    "enforce_fw1_stratum",
+    "branch_taint",
 ]
