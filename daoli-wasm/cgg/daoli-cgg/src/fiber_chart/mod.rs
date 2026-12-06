@@ -38,7 +38,7 @@ use chart::{
     MAX_STATES_PER_SPAN,
 };
 use lex::{
-    parse_overlay_category, tokenize_clause_lattice, CompositionFate, ExactRat, LexCategory,
+    parse_overlay_category_strict, tokenize_clause_lattice, CompositionFate, ExactRat, LexCategory,
     OverlayLexicon,
 };
 use lower_sem_expr::{
@@ -612,25 +612,40 @@ fn compile_sentence_clauses(
                     let head = clauses[0].strip_suffix('者').unwrap_or("").trim();
                     let head_meta = overlay.lookup(head);
                     let (head_node, has_open, unmapped_glyphs, proj, sev, fate) = if head_meta.is_unmapped {
+                        let mut offers = BTreeSet::new();
+                        if let Some(oid) = head_meta.offer_id {
+                            offers.insert(oid);
+                        }
+                        let mut offer_tags = BTreeSet::new();
+                        if let Some(ref tag) = head_meta.offer_tag {
+                            offer_tags.insert(tag.clone());
+                        }
+                        let mut extra_meta = Vec::new();
+                        if let Some(ref rf) = head_meta.role_frame {
+                            extra_meta.push((String::from("role_frame"), rf.clone()));
+                        }
+                        if let Some(ref prov) = head_meta.provenance {
+                            extra_meta.push((String::from("provenance"), Value::from(prov.as_str())));
+                        }
                         let node = SemNode {
                             operator_kind: String::from("UNMAPPED_YET"),
                             cgg_kind: String::from("UnmappedYet"),
                             label: String::from(head),
                             sym: CombinatorSymbol::CoreRoot,
-                            stratum: Stratum::S1,
-                            offers: BTreeSet::new(),
-                            offer_tags: BTreeSet::new(),
+                            stratum: head_meta.stratum,
+                            offers,
+                            offer_tags,
                             unmapped_yet: true,
                             glyph: String::from(head),
                             fate: CompositionFate::OpenLocus,
                             idiom_drift: false,
                             idiom_coord: None,
-                            is_fw1_monitor: false,
+                            is_fw1_monitor: head_meta.is_fw1_monitor,
                             is_eternal_claim: false,
                             neutral_verb_ops: false,
                             exact_rat: None,
                             cmp_op: None,
-                            extra_meta: Vec::new(),
+                            extra_meta,
                             args: Vec::new(),
                             roles: Vec::new(),
                         };
@@ -706,12 +721,13 @@ fn compile_sentence_clauses(
                     Err(ov) => return Ok(Err(ov)),
                 };
                 if let Some(ref head) = def_head_opt {
-                    let keep_prelude = overlay
-                        .entries
-                        .get(head.as_str())
-                        .is_some_and(|m| m.provenance.as_deref() == Some("wen_definition"));
-                    if !keep_prelude {
-                        overlay.register_defined_verb(head);
+                    let keep_existing = overlay.entries.get(head.as_str()).is_some_and(|m| {
+                        m.provenance.as_deref() == Some("wen_definition")
+                            || matches!(m.stratum, Stratum::S2 | Stratum::S3 | Stratum::U)
+                            || m.forbid_lean_anchors
+                    }) || overlay.is_statically_fw2_locked(head.as_str());
+                    if !keep_existing {
+                        overlay.register_defined_verb(head)?;
                     }
                 }
                 let mut def_unit = combine_compiled_units(
@@ -1412,21 +1428,29 @@ struct WenPreludeSpec {
     sense_tag: Option<String>,
 }
 
-fn parse_wen_prelude_sentence(sent: &str) -> Option<(WenPreludeSpec, &str)> {
-    let rest = sent.strip_prefix('[')?;
-    let (header_raw, body_raw) = rest.split_once(']')?;
+fn parse_wen_prelude_sentence(sent: &str) -> Result<Option<(WenPreludeSpec, &str)>, Diagnostic> {
+    let Some(rest) = sent.strip_prefix('[') else {
+        return Ok(None);
+    };
+    let Some((header_raw, body_raw)) = rest.split_once(']') else {
+        return Ok(None);
+    };
     let body = body_raw.trim();
     if !(body.ends_with('也') || body.ends_with('矣')) {
-        return None;
+        return Ok(None);
     }
-    let (lhs_raw, _) = body.split_once("者，").or_else(|| body.split_once("者,"))?;
+    let Some((lhs_raw, _)) = body.split_once("者，").or_else(|| body.split_once("者,")) else {
+        return Ok(None);
+    };
     let head = lhs_raw.trim();
     if head.is_empty() || head.chars().count() > 6 {
-        return None;
+        return Ok(None);
     }
 
     let mut parts = header_raw.trim().split_whitespace();
-    let first = parts.next()?;
+    let Some(first) = parts.next() else {
+        return Ok(None);
+    };
     let (stratum_tok, first_rest) = match first.split_once(':') {
         Some((s, r)) => (s, Some(r)),
         None => (first, None),
@@ -1436,7 +1460,7 @@ fn parse_wen_prelude_sentence(sent: &str) -> Option<(WenPreludeSpec, &str)> {
         "S2" => Stratum::S2,
         "S3" => Stratum::S3,
         "U" => Stratum::U,
-        _ => return None,
+        _ => return Ok(None),
     };
 
     let mut cat = LexCategory::Carrier;
@@ -1446,14 +1470,26 @@ fn parse_wen_prelude_sentence(sent: &str) -> Option<(WenPreludeSpec, &str)> {
 
     if let Some(fr) = first_rest {
         if let Some((cat_s, tail)) = fr.split_once(':') {
-            cat = parse_overlay_category(cat_s);
+            if !cat_s.is_empty() {
+                cat = parse_overlay_category_strict(cat_s).ok_or_else(|| {
+                    Diagnostic::err(
+                        "E-CGG-SYNTAX",
+                        format!("unknown Wen prelude category `{cat_s}`"),
+                    )
+                })?;
+            }
             if tail.eq_ignore_ascii_case("projected") {
                 triggers_projected = true;
             } else if !tail.is_empty() {
                 offer_tag = Some(String::from(tail));
             }
         } else if !fr.is_empty() {
-            cat = parse_overlay_category(fr);
+            cat = parse_overlay_category_strict(fr).ok_or_else(|| {
+                Diagnostic::err(
+                    "E-CGG-SYNTAX",
+                    format!("unknown Wen prelude category `{fr}`"),
+                )
+            })?;
         }
     }
 
@@ -1468,12 +1504,17 @@ fn parse_wen_prelude_sentence(sent: &str) -> Option<(WenPreludeSpec, &str)> {
             }
         } else if tok.eq_ignore_ascii_case("projected") {
             triggers_projected = true;
+        } else if let Some(parsed_cat) = parse_overlay_category_strict(tok) {
+            cat = parsed_cat;
         } else {
-            cat = parse_overlay_category(tok);
+            return Err(Diagnostic::err(
+                "E-CGG-SYNTAX",
+                format!("unknown Wen prelude header token `{tok}`"),
+            ));
         }
     }
 
-    Some((
+    Ok(Some((
         WenPreludeSpec {
             glyph: String::from(head),
             cat,
@@ -1483,7 +1524,7 @@ fn parse_wen_prelude_sentence(sent: &str) -> Option<(WenPreludeSpec, &str)> {
             sense_tag,
         },
         body,
-    ))
+    )))
 }
 
 fn build_open_locus_prompts(unmapped_glyphs: &[String]) -> Vec<Value> {
@@ -1558,7 +1599,11 @@ pub fn execute_fiber_chart_with_budget(
         return Err(Diagnostic::err("E-CGG-SYNTAX", "Empty Chinese surface input"));
     }
 
-    let mut overlay = OverlayLexicon::from_request(v)?;
+    let mut overlay = match OverlayLexicon::from_request(v) {
+        Ok(ov) => ov,
+        Err(d) if d.code.starts_with("E-FW2") => return Ok(fw2_rejected_json(d)),
+        Err(d) => return Err(d),
+    };
     let raw_sents: Vec<&str> = trimmed
         .split(|c| matches!(c, '。' | '；' | ';' | '！' | '!' | '？' | '?' | '\n'))
         .map(|s| s.trim())
@@ -1579,15 +1624,20 @@ pub fn execute_fiber_chart_with_budget(
     let mut clause_summaries: Vec<Value> = Vec::with_capacity(raw_sents.len());
 
     for sent in raw_sents {
-        let effective_sent = if let Some((spec, body)) = parse_wen_prelude_sentence(sent) {
-            overlay.register_wen_prelude_entry(
+        let effective_sent = if let Some((spec, body)) = parse_wen_prelude_sentence(sent)? {
+            if let Err(d) = overlay.register_wen_prelude_entry(
                 &spec.glyph,
                 spec.cat,
                 spec.stratum,
                 spec.offer_tag,
                 spec.triggers_projected,
                 spec.sense_tag,
-            );
+            ) {
+                if d.code.starts_with("E-FW2") {
+                    return Ok(fw2_rejected_json(d));
+                }
+                return Err(d);
+            }
             body
         } else {
             sent
@@ -1607,9 +1657,11 @@ pub fn execute_fiber_chart_with_budget(
                 limit: MAX_CLAUSE_TOKENS,
             }));
         }
-        let cu = match compile_sentence_clauses(&clauses, &mut overlay, max_states_per_span, &mut clause_summaries)? {
-            Ok(u) => u,
-            Err(ov) => return Ok(budget_overflow_json(ov)),
+        let cu = match compile_sentence_clauses(&clauses, &mut overlay, max_states_per_span, &mut clause_summaries) {
+            Ok(Ok(u)) => u,
+            Ok(Err(ov)) => return Ok(budget_overflow_json(ov)),
+            Err(d) if d.code.starts_with("E-FW2") => return Ok(fw2_rejected_json(d)),
+            Err(d) => return Err(d),
         };
         compiled_units.push(cu);
     }
@@ -1825,6 +1877,22 @@ pub fn execute_fiber_chart_op(v: &Value) -> Result<Value, Diagnostic> {
         .map(|n| (n as usize).clamp(1, MAX_STATES_PER_SPAN))
         .unwrap_or(MAX_STATES_PER_SPAN);
     execute_fiber_chart_with_budget(v, custom_budget)
+}
+
+fn fw2_rejected_json(diag: Diagnostic) -> Value {
+    let err_json = diag.to_json();
+    Value::object(&[
+        ("schema_version", Value::from(WIRE_SCHEMA_VERSION)),
+        ("ok", Value::Bool(false)),
+        ("op", Value::number(15)),
+        ("status", Value::from(STATUS_REJECTED_FW2)),
+        ("kernel_verified", Value::Bool(false)),
+        ("kernel_admissible", Value::Bool(false)),
+        ("error", err_json.clone()),
+        ("errors", Value::Array(vec![err_json])),
+        ("error_codes", Value::Array(vec![Value::from(diag.code)])),
+        ("overall_certification", Value::from(OVERALL_CERTIFICATION)),
+    ])
 }
 
 fn budget_overflow_json(ov: BudgetOverflow) -> Value {
