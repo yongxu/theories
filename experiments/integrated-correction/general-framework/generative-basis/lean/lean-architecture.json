@@ -297,7 +297,8 @@
         "PnPFrontierBridge",
         "PolyTimeOversight",
         "AlignmentFrontiers",
-        "LivingCoexistence"
+        "LivingCoexistence",
+        "StructuralRecurrence"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -353,7 +354,8 @@
         "PnPFrontierBridge",
         "PolyTimeOversight",
         "AlignmentFrontiers",
-        "LivingCoexistence"
+        "LivingCoexistence",
+        "StructuralRecurrence"
       ],
       "compat_alias_modules": [
         "PassThrough"

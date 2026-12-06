@@ -1708,6 +1708,20 @@
       "receipt": "quantum-deep-foundations/quantum-deep-foundations-verification.json",
       "checker": "quantum-deep-foundations/check_quantum_deep_foundations.py",
       "tamper_test": "quantum-deep-foundations/test_quantum_deep_foundations_tampers.py"
+    },
+    {
+      "module": "StructuralRecurrence",
+      "region": "life",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "cross-carrier-structural-recurrence-five-rung-vitality-spectrum-and-firewall-boundaries",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "structural-recurrence/StructuralRecurrence.lean",
+      "receipt": "structural-recurrence/structural-recurrence-verification.json",
+      "checker": "structural-recurrence/check_structural_recurrence.py",
+      "tamper_test": "structural-recurrence/test_structural_recurrence_tampers.py"
     }
   ]
 }
