@@ -82,8 +82,13 @@ def periphery_metrics(root: Path = ROOT) -> dict[str, str]:
         raise ValueError(f'missing periphery manifest: {PERIPHERY_MANIFEST}')
     m = json.loads(p.read_text(encoding='utf-8'))
     mods = m.get('modules') or []
+    compat_alias = sum(1 for x in mods if x.get('role') == 'compat-alias')
+    active_mods = [x for x in mods if x.get('role') != 'compat-alias']
+    active = len(active_mods)
     mathlib = sum(1 for x in mods if x.get('mathlib') is True)
     non_mathlib = len(mods) - mathlib
+    active_mathlib = sum(1 for x in active_mods if x.get('mathlib') is True)
+    active_non_mathlib = active - active_mathlib
     l0_universal = sum(1 for x in mods if x.get('layer') == 'L0-universal')
     l1_l3_constructive = sum(1 for x in mods if x.get('layer') == 'L1-L3-constructive')
     l2_continuous = sum(1 for x in mods if x.get('layer') == 'L2-continuous')
@@ -94,8 +99,12 @@ def periphery_metrics(root: Path = ROOT) -> dict[str, str]:
     short_tc = tc.split(':')[-1] if ':' in tc else tc
     return {
         'total': str(len(mods)),
+        'active': str(active),
+        'compat_alias': str(compat_alias),
         'mathlib': str(mathlib),
         'non_mathlib': str(non_mathlib),
+        'active_mathlib': str(active_mathlib),
+        'active_non_mathlib': str(active_non_mathlib),
         'l0_universal': str(l0_universal),
         'l1_l3_constructive': str(l1_l3_constructive),
         'l2_continuous': str(l2_continuous),
