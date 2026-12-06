@@ -2,14 +2,14 @@
   "schema_version": 2,
   "id": "structural-recurrence-and-dynamical-nexus-laws",
   "title": {
-    "en": "Zero-axiom cross-carrier structural recurrence, decoupled poset vitality, five-pair non-entailments, and the four structural laws of the 4x2 dynamical matrix"
+    "en": "Zero-axiom cross-carrier structural recurrence, decoupled poset vitality, five-pair non-entailments, four matrix laws, and two-wall cone grand unification"
   },
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-12-06T18:24:00+00:00",
+  "reviewed_at_utc": "2026-12-06T18:56:00+00:00",
   "statement": {
-    "en": "StructuralRecurrence proves cross-carrier structural recurrence across contingent contexts (DiverseReinstantiation), constructs a decoupled partial-order vitality spectrum (L0-L2 ecological x A1-A2 agency) with external Orientation, joins five evaluative axes with exact breaks and Becoming.Kernel.Diagonal unenclosed unfolding, and establishes the Four Structural Laws of the 4x2 dynamical matrix across 5 zero-axiom Init-only modules (66 authored theorems)."
+    "en": "StructuralRecurrence proves cross-carrier structural recurrence across contingent contexts (DiverseReinstantiation), constructs a decoupled partial-order vitality spectrum (L0-L2 ecological x A1-A2 agency) with external Orientation, joins five evaluative axes with Becoming.Kernel.Diagonal unenclosed unfolding and the Four Structural Laws of the 4x2 dynamical matrix, and welds Bipolar Persistence directly onto the GenerativeViability two-wall feasibility cone with exact iff boundaries across 5 zero-axiom Init-only modules (83 authored theorems)."
   },
   "laws": [
     {
@@ -58,14 +58,25 @@
         "StructuralRecurrence.FullPictureBridge.cross_diagonal_no_exhaustive_certification_or_readout",
         "StructuralRecurrence.FullPictureBridge.external_orientation_asymmetry_and_writeback_law"
       ]
+    },
+    {
+      "en": "Grand Unification welding Bipolar Persistence directly onto the GenerativeViability two-wall feasibility cone (StructuralRecurrence.FullPictureBridge, Init 0-ax): proves exact iff equivalence between cone feasibility and all-fiber viability (bipolarConeFeasible_iff_all_fibers_viable), exact reserve threshold (bipolarCone_exact_reserve_threshold_iff), two-wall mutual exclusion (bipolarConeFeasible_excludes_both_walls), the crown-jewel mother theorem equating all-carrier DiverseReinstantiation on bipolarConeWeb with BipolarConeFeasible (bipolarConeWeb_all_diverse_iff_cone_feasible), sweet-spot interior join via boundary_sweet_spot_sandwich (bipolarCone_sweet_spot_interior_and_recurrence), and universal wall-impossibility (bipolarCone_either_wall_breaks_all_carrier_recurrence).",
+      "declarations": [
+        "StructuralRecurrence.FullPictureBridge.bipolarConeFeasible_iff_all_fibers_viable",
+        "StructuralRecurrence.FullPictureBridge.bipolarCone_exact_reserve_threshold_iff",
+        "StructuralRecurrence.FullPictureBridge.bipolarConeFeasible_excludes_both_walls",
+        "StructuralRecurrence.FullPictureBridge.bipolarConeWeb_all_diverse_iff_cone_feasible",
+        "StructuralRecurrence.FullPictureBridge.bipolarCone_sweet_spot_interior_and_recurrence",
+        "StructuralRecurrence.FullPictureBridge.bipolarCone_either_wall_breaks_all_carrier_recurrence"
+      ]
     }
   ],
   "hypotheses": [
     {
-      "en": "Lean v4.30.0-rc2 StructuralRecurrence package: strictly zero-axiom Init-only formalization across 5 modules (0-decl root barrel + 4 submodules, 66 authored theorems, 19 defs, 7 types)."
+      "en": "Lean v4.30.0-rc2 StructuralRecurrence package: strictly zero-axiom Init-only formalization across 5 modules (0-decl root barrel + 4 submodules, 83 authored theorems, 23 defs, 7 types)."
     },
     {
-      "en": "Applies under stated discrete-step Becoming.Web/Flow models, FinitePrefixFirewall, Becoming.Kernel.Modal/Diagonal, and Becoming.DeadlineCore hypotheses."
+      "en": "Applies under stated discrete-step Becoming.Web/Flow models, FinitePrefixFirewall, Becoming.Kernel.Modal/Diagonal, Becoming.DeadlineCore, and GenerativeViability.Core hypotheses."
     }
   ],
   "does_not_show": [
@@ -107,10 +118,10 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Verified under Lean v4.30.0-rc2 in structural-recurrence-verification.json (status: passed, zero axioms, 6/6 tamper controls passed): 5 Init-only modules, 66 authored theorems."
+    "en": "Verified under Lean v4.30.0-rc2 in structural-recurrence-verification.json (status: passed, zero axioms, 6/6 tamper controls passed): 5 Init-only modules, 83 authored theorems."
   },
   "correspondence": {
-    "en": "Provides the zero-axiom kernel foundation for the 4-pair eight-character Common Ground bridge (物↔子 · 动↔生 · 位↔命 · 灵↔神), external 愿 (向〔生〕), five evaluative pairs, and daoli.full_picture_audit runtime diagnostics."
+    "en": "Provides the zero-axiom kernel foundation for the 4-pair eight-character Common Ground bridge (物↔子 · 动↔生 · 位↔命 · 灵↔神), external 愿 (向〔生〕), five evaluative pairs, the GenerativeViability two-wall cone join, and daoli.full_picture_audit runtime diagnostics."
   },
   "next_delta": {
     "en": "L2/Mathlib real-valued quantitative recurrence margins and multi-scale stochastic coupling extensions remain open."
@@ -120,7 +131,9 @@
     "StructuralRecurrence.FullPictureBridge.bipolar_renewal_necessary_not_sufficient",
     "StructuralRecurrence.FullPictureBridge.stratified_poset_non_total_and_no_terminal_stage",
     "StructuralRecurrence.FullPictureBridge.cross_diagonal_no_exhaustive_certification_or_readout",
-    "StructuralRecurrence.FullPictureBridge.external_orientation_asymmetry_and_writeback_law"
+    "StructuralRecurrence.FullPictureBridge.external_orientation_asymmetry_and_writeback_law",
+    "StructuralRecurrence.FullPictureBridge.bipolarConeWeb_all_diverse_iff_cone_feasible",
+    "StructuralRecurrence.FullPictureBridge.bipolarCone_sweet_spot_interior_and_recurrence"
   ],
   "dependencies": [
     {
@@ -128,6 +141,13 @@
       "relation": "formal-reuse",
       "detail": {
         "en": "Uses Becoming.Kernel.Modal, Becoming.Kernel.Diagonal, and ParamIndep for indistinguishability, unenclosed unfolding, and Firewall 2 non-entailment."
+      }
+    },
+    {
+      "id": "generative-viability-core",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Welds GenerativeViability.Core worstTotalBurden, fiberHeadroom, FiberViable, and boundary_sweet_spot_sandwich directly onto StructuralRecurrence.DiverseReinstantiation."
       }
     }
   ],
@@ -137,7 +157,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "f023366a001f831fa282b5840c772e8fc579d9bba807fcb96d26351cb0332aac"
+      "sha256": "c896de64156a1963b65da8a68855acca35df8d9a19a2ab4f32d53e66476983b8"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean",
@@ -162,7 +182,7 @@
         "StructuralRecurrence.l2_a2_poset_incomparable",
         "StructuralRecurrence.l3_lossy_summary_blind"
       ],
-      "sha256": "6a3234a8fd2c9d83659ac01aadc3d038deea34e0888bb9c92c207420f916e5eb"
+      "sha256": "df647acf761d79815bf5cd6efc81984676c39c0d06475c8a8d2bb4d2380203c0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean",
@@ -190,25 +210,31 @@
         "StructuralRecurrence.FullPictureBridge.bipolar_renewal_necessary_not_sufficient",
         "StructuralRecurrence.FullPictureBridge.stratified_poset_non_total_and_no_terminal_stage",
         "StructuralRecurrence.FullPictureBridge.cross_diagonal_no_exhaustive_certification_or_readout",
-        "StructuralRecurrence.FullPictureBridge.external_orientation_asymmetry_and_writeback_law"
+        "StructuralRecurrence.FullPictureBridge.external_orientation_asymmetry_and_writeback_law",
+        "StructuralRecurrence.FullPictureBridge.bipolarConeFeasible_iff_all_fibers_viable",
+        "StructuralRecurrence.FullPictureBridge.bipolarCone_exact_reserve_threshold_iff",
+        "StructuralRecurrence.FullPictureBridge.bipolarConeFeasible_excludes_both_walls",
+        "StructuralRecurrence.FullPictureBridge.bipolarConeWeb_all_diverse_iff_cone_feasible",
+        "StructuralRecurrence.FullPictureBridge.bipolarCone_sweet_spot_interior_and_recurrence",
+        "StructuralRecurrence.FullPictureBridge.bipolarCone_either_wall_breaks_all_carrier_recurrence"
       ],
-      "sha256": "1ef7e0cf0ead2c3756e1f000fc8e4e80a1678582af0090f50bd81f03054ae7bb"
+      "sha256": "7a5b38f57160f06d39e1e795b1b27f312c7934f95192ac9bb925060c6e8ed616"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/structural-recurrence-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "e60f302b5e3411cac39a5a22727eaee53d9ab2eeb54c59d50b86bcd03282a9cd"
+      "sha256": "5ffa4eccc36dcd0f4ba6e6093615ee8ebcba33315e3f531689501920db19339c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/check_structural_recurrence.py",
       "role": "integration",
-      "sha256": "91ee4c403b41dad943126f29a357a3f65b6ecd730563c61bc05f1d5af790eca4"
+      "sha256": "4a67b45f5321d51a90233c7c4ee0479518f5c9a3c760074eca8737d0fd781c49"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/test_structural_recurrence_tampers.py",
       "role": "provenance",
-      "sha256": "4ca0b5440dbe925a46b73ffb2bb1703a090d46ce270034a08bc63100c5918b64"
+      "sha256": "b7d20beca408fb84336c71b57ed3bc0bcbffb82d0abdba5554bc4341ac2b4a14"
     }
   ],
   "proof_bindings": [
@@ -251,6 +277,9 @@
   "history": [
     {
       "en": "2026-12-07 (Row NX1): Added Schema-2 record for StructuralRecurrence including the 4x2 dynamical matrix's Four Structural Laws from Lean sources and verified receipt. AI-written."
+    },
+    {
+      "en": "2026-12-07 (Row NX2): Welded Bipolar Persistence directly onto the GenerativeViability two-wall feasibility cone with six zero-axiom iff mother theorems in FullPictureBridge. AI-written."
     }
   ]
 }

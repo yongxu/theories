@@ -1535,9 +1535,9 @@
       "frozen": "",
       "run": "2026-12-03",
       "outcome": "no-prediction",
-      "quote": "**Strict suite status: `FAIL`.**",
+      "quote": "**Strict suite status and `oracle_known_quirk`:**",
       "quote_path": "experiments/daoli-kernel-verification/FIVE-PLANE-INVARIANT-MATRIX.md",
-      "gloss": "Software verification matrix (27 cells across 5 planes) and Priority-3 fuzz campaign over the independent DaoliUCIC/daoli-wasm micro-kernel. 52,001/52,001 property trials passed across 14 campaigns and 255/256 Lean level identities passed, with 500/500 environments replaying cleanly; the strict suite status is FAIL due to 1 Lean v4.30.0-rc2 oracle-compatibility finding (Sort (imax 1 (max u v)) = Sort (imax 1 (max u v)) := rfl rejected as kernel application type mismatch), recorded with three explicit runtime coverage gaps."
+      "gloss": "Software verification matrix (27 cells across 5 planes) and Priority-3/PRC11 fuzz & production-WASM campaign over the independent DaoliUCIC/daoli-wasm micro-kernel. 52,001/52,001 property trials passed across 14 campaigns, 339/339 production-WASM probes (4A/4B/4C) passed via daoli_host.mjs, 255/256 Lean level identities passed, and 500/500 environments replayed cleanly; the 1 retained Lean v4.30.0-rc2 finding (Sort (imax 1 (max u v)) = Sort (imax 1 (max u v)) := rfl) is classified in P1.1 as oracle_known_quirk (upstream Lean elaborator quirk distinct from Rust kernel soundness) alongside explicit model-only boundaries."
     },
     {
       "id": "CGG6-7",

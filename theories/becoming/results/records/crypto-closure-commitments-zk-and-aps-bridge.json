@@ -217,7 +217,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/check_crypto_closure.py",
       "role": "integration",
-      "sha256": "cc51c34d7583800dc9652be3ca87101a880b2edf8d299c4189fefb91b1063ebf"
+      "sha256": "56f2d8d1dce5c64f96c3fbc3efe78b364c3547bc6230f7e44f6162c3fff5006d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/test_crypto_closure_tampers.py",

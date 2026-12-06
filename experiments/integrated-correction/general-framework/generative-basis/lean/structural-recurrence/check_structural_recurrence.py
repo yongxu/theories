@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Row SR2 verifier: static hygiene, single-threaded (-j1) Lean 4.30.0-rc2 build, 0-axiom audit, and tamper suite."""
+"""Row SR3 verifier: static hygiene, single-threaded (-j1) Lean 4.30.0-rc2 build, 0-axiom audit, and tamper suite."""
 from __future__ import annotations
 
 import argparse
@@ -25,27 +25,34 @@ TOOLCHAIN = "leanprover/lean4:v4.30.0-rc2"
 PATH_LEAK = "/" + "Users" + "/"
 
 SCOPE = (
-    "StructuralRecurrence (Rows SR1-SR2, 0-axiom Init-only L1 constructive package): formalizes "
+    "StructuralRecurrence (Rows SR1-SR3, 0-axiom Init-only L1 constructive package): formalizes "
     "cross-carrier structural recurrence (DiverseReinstantiation), Becoming.Grammar bridges "
     "(shengsheng_yields_recurring_arising, seat_core_preserves_arising_and_ceasing, different_lives_via_yi), "
     "external-feeding and coupled-drawdown necessity via Becoming.Arising and Becoming.Continuation, "
-    "the decoupled partial-order VitalitySpectrum (ecological axis MeetsL0-MeetsL2 x agency axis "
-    "MeetsA1-MeetsA2, software agent witness a2_without_l2_software_agent_witness, poset incomparability, "
-    "L3 summary blindness vs L4 refined readout, and external Orientation towardLife|againstLife), "
-    "finite Type 0 countermodels W1/W2/W4/W5, and FullPictureBridge unifying all five evaluative axes "
-    "(Model-World Firewall 1 truth_not_entails_empirical_certification, closing Dynamical Feasibility "
-    "Boundary feasibility_boundary_diagnosis_vs_turnaround and exact_diagnosis_late_vs_in_time_witness "
-    "via Becoming.DeadlineCore / ClosedCapture / DownstreamConcernAndMediatedReturn, Is-Ought Firewall 2 "
-    "l4_not_entails_towardLife / a2_not_entails_towardLife / l4_admits_clearEyed_one_way_drain via "
-    "ParamIndep, orthogonal collusive_agreement_not_entails_towardLife / agreement_not_entails_external_renewal, "
-    "reverse breaks towardLife_not_entails_viability / towardLife_not_entails_classUnceasing, and "
-    "bounded local agency vs. unenclosed cross-scale unfolding via Becoming.Kernel.Diagonal "
+    "concrete EmbodiedSystem/DynSystem dynamical vitality (DynamicalVitality: summaryLoopProc, "
+    "refinedLoopProc, DynL0-DynL4, DynA1-DynA2, and eight zero-propext systems projecting via "
+    ".toVitalityProfile), the decoupled partial-order VitalitySpectrum (ecological axis MeetsL0-MeetsL2 x "
+    "agency axis MeetsA1-MeetsA2, software agent witness a2_without_l2_software_agent_witness, poset "
+    "incomparability, L3 summary blindness vs L4 refined readout, and external Orientation), finite Type 0 "
+    "countermodels W1/W2/W4/W5, FullPictureBridge unifying all five evaluative axes across both "
+    "VitalityProfile and DynSystem (truth_not_entails_empirical_certification, closing Dynamical "
+    "Feasibility Boundary, Is-Ought Non-Entailment dynL4_not_entails_towardLife / "
+    "dynA2_not_entails_towardLife / dynL4_admits_clearEyed_extractor_witness, orthogonal "
+    "collusive_agreement_not_entails_towardLife / dynCollusive_not_entails_external_renewal, "
+    "reverse breaks, bounded local agency vs. unenclosed cross-scale unfolding via Becoming.Kernel.Diagonal "
     "(local_family_never_exhausts_unfolding, no_complete_internal_readout_of_nontrivial_domain, "
-    "open_unfolding_constructive_witness, and OpenDynamicalNexus non-entailment "
-    "dynamical_nexus_with_unfolding_not_entails_towardLife), plus the Four Structural Laws of the "
+    "open_unfolding_constructive_witness, OpenDynamicalNexus, and "
+    "dynamical_nexus_with_unfolding_not_entails_towardLife), the Four Structural Laws of the "
     "4x2 dynamical matrix (left_pole_only_depletes_or_blinds, bipolar_renewal_necessary_not_sufficient, "
     "stratified_poset_non_total_and_no_terminal_stage, cross_diagonal_no_exhaustive_certification_or_readout, and "
-    "external_orientation_asymmetry_and_writeback_law). "
+    "external_orientation_asymmetry_and_writeback_law), the NX2 Grand Unification welding Bipolar Persistence "
+    "to the GenerativeViability two-wall feasibility cone (bipolarConeFeasible_iff_all_fibers_viable, "
+    "bipolarCone_exact_reserve_threshold_iff, bipolarConeFeasible_excludes_both_walls, "
+    "bipolarConeWeb_all_diverse_iff_cone_feasible, bipolarCone_sweet_spot_interior_and_recurrence, and "
+    "bipolarCone_either_wall_breaks_all_carrier_recurrence), and RoleEquivalence (zeroRadius_vsim_bisim_iff_grammar_core, "
+    "core_preserves_gfp_viability, twoWay_seat_core_is_intrinsic_role, zero-Quot.sound "
+    "BoolEquiv/canonRep, constructive diverseReinstantiation_iff_unceasing_and_unfrozen, "
+    "ContinuedClasses split/merge/reidentify bridges, and WhatLasts whole-role loops in time). "
     "Not proved and outside this package (Rule 2 limitations): empirical premise satisfaction on real "
     "ecosystems, biological lineages, or AI weights; eternal recurrence certification from finite logs "
     "(NEVER_CERTIFIED_BY_FINITE_LOGS); or derivation of normative obligations from dynamics or capability."
@@ -53,9 +60,11 @@ SCOPE = (
 
 MODULES = [
     ("StructuralRecurrence.Core", "structural-recurrence/StructuralRecurrence/Core.lean"),
+    ("StructuralRecurrence.DynamicalVitality", "structural-recurrence/StructuralRecurrence/DynamicalVitality.lean"),
     ("StructuralRecurrence.VitalitySpectrum", "structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean"),
     ("StructuralRecurrence.Witnesses", "structural-recurrence/StructuralRecurrence/Witnesses.lean"),
     ("StructuralRecurrence.FullPictureBridge", "structural-recurrence/StructuralRecurrence/FullPictureBridge.lean"),
+    ("StructuralRecurrence.RoleEquivalence", "structural-recurrence/StructuralRecurrence/RoleEquivalence.lean"),
     ("StructuralRecurrence", "structural-recurrence/StructuralRecurrence.lean"),
 ]
 
@@ -150,6 +159,7 @@ def _discover_core_sources() -> dict[str, Path]:
     src_map: dict[str, Path] = {}
     src_roots = [
         LEAN_ROOT / "becoming",
+        LEAN_ROOT / "generative-viability",
         LEAN_ROOT / "deeper",
         LEAN_ROOT / "inquiry-root",
         LEAN_ROOT / "inquiry-root" / "sufficiency",
@@ -202,6 +212,7 @@ def prepare_becoming_deps(
     for mod_name, rel_from_lean_root in MODULES:
         rel_in_pkg = rel_from_lean_root.split("/", 1)[1]
         parse_deps(mod_name, pkg_dir / rel_in_pkg)
+    parse_deps("Becoming.WhatLasts")
 
     modal_ol = becoming_oleans / "Becoming" / "Kernel" / "Modal.olean"
     cutoff = (modal_ol.stat().st_mtime - 600.0) if modal_ol.is_file() else 0.0
@@ -233,6 +244,7 @@ def prepare_becoming_deps(
 
     for mod_name, _ in MODULES:
         compute_need(mod_name)
+    compute_need("Becoming.WhatLasts")
 
     skip = {m for m, _ in build_order} | {"Becoming.PredicateIteration"}
     for ol in becoming_oleans.rglob("*.olean"):
@@ -248,7 +260,7 @@ def prepare_becoming_deps(
     if not build_order:
         return []
 
-    deps_cache = Path(tempfile.gettempdir()) / "sr2-becoming-deps-v2"
+    deps_cache = Path(tempfile.gettempdir()) / "sr3-becoming-deps-v1"
     deps_cache.mkdir(parents=True, exist_ok=True)
     path_parts = [str(out_dir)]
     if stdlib_dir is not None:
@@ -300,6 +312,8 @@ def scan_module(rel_path: str, text: str) -> dict:
         errors.append(f"{rel_path}: forbidden axiom declaration")
     if re.search(r"@\[\s*implemented_by\b|\bextern\b", text):
         errors.append(f"{rel_path}: forbidden runtime attribute")
+    if re.search(r"⟨\s*(?:True|False)\s*,", text) or re.search(r"\bextRenewed\s*:\s*Bool\b", text):
+        errors.append(f"{rel_path}: forbidden synthetic Prop/Bool shell")
 
     header_imports: list[str] = []
     scope_stack: list[tuple[str, str]] = []
@@ -529,7 +543,7 @@ def main() -> int:
     receipt = {
         "schema_version": 3,
         "package": PACKAGE,
-        "row": "SR2",
+        "row": "SR3",
         "status": "passed",
         "toolchain": TOOLCHAIN,
         "allowed_axioms": [],

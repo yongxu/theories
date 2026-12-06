@@ -1,0 +1,78 @@
+{
+  "schema": "ev19-stage3-data-audit-v1",
+  "item": "EV19",
+  "status": "stage3_no_raw_numeric_table_in_plos_si",
+  "freeze_spec_sha256": "59e11967c35b155b0c1ba72778be086feb6ee95742dc441c4c8a5ef3e8b3f148",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "source": {
+    "citation": "Sanchez A, Gore J (2013) Feedback between Population and Evolutionary Dynamics Determines the Fate of Social Microbial Populations. PLOS Biology 11(4): e1001547.",
+    "doi": "10.1371/journal.pbio.1001547",
+    "license": "CC-BY-4.0",
+    "freeze_landed_on_main_commit": "ed951db0db73"
+  },
+  "downloaded_files_audit": [
+    {
+      "id": "plos_article.html",
+      "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1001547",
+      "bytes": 225515,
+      "mime_type": "text/html",
+      "contains_raw_numeric_tables": false
+    },
+    {
+      "id": "manuscript.xml",
+      "url": "https://journals.plos.org/plosbiology/article/file?id=10.1371/journal.pbio.1001547&type=manuscript",
+      "bytes": 95157,
+      "mime_type": "application/xml",
+      "contains_raw_numeric_tables": false
+    },
+    {
+      "id": "10.1371/journal.pbio.1001547.s001",
+      "label": "Figure S1",
+      "bytes": 1176113,
+      "mime_type": "application/postscript",
+      "sha256": "0e92cf97cd5effacbb3f3d76c98d5a0992e4b63ae4f5280fe73be4e52b9906b3",
+      "contains_raw_numeric_tables": false
+    },
+    {
+      "id": "10.1371/journal.pbio.1001547.s002",
+      "label": "Figure S2",
+      "bytes": 467036,
+      "mime_type": "application/postscript",
+      "sha256": "50601e8bda44b81ba533d273ef9d5e55853c400705552763b98810e9d7f83a5b",
+      "contains_raw_numeric_tables": false
+    },
+    {
+      "id": "10.1371/journal.pbio.1001547.s003",
+      "label": "Figure S3",
+      "bytes": 495961,
+      "mime_type": "application/postscript",
+      "sha256": "05f33c29c5b691d7700db5d952a9f650e79f50a9b7822fa7571be476d38ac251",
+      "contains_raw_numeric_tables": false
+    },
+    {
+      "id": "10.1371/journal.pbio.1001547.s004",
+      "label": "Figure S4",
+      "bytes": 551877,
+      "mime_type": "application/postscript",
+      "sha256": "f874cb885184d3a67351a2a9bedf52da8441487caab94a140c4d9065d333d562",
+      "contains_raw_numeric_tables": false
+    },
+    {
+      "id": "10.1371/journal.pbio.1001547.s005",
+      "label": "Figure S5",
+      "bytes": 485438,
+      "mime_type": "application/postscript",
+      "sha256": "8e6ea2f069a0d196ce54dbdce45c9e49f63619cbbd86bf398b39c0fc4759b31b",
+      "contains_raw_numeric_tables": false
+    },
+    {
+      "id": "10.1371/journal.pbio.1001547.s006",
+      "label": "Text S1 Mathematical Model",
+      "bytes": 44225,
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "458336186595030ba644e7715f93597797b1401305f840e5915e789f88af3bb5",
+      "contains_raw_numeric_tables": false
+    }
+  ],
+  "honest_conclusion": "Following main landing of FREEZE-SPEC.json (ed951db0db73) and Ren's Stage 3 download approval, all 6 public PLOS Biology supplementary files were downloaded outside the repository and audited: s001-s005 are PostScript figure files (.eps) and s006 is a Word text appendix (.docx) with ZERO machine-readable CSV/XLS raw trajectory tables. Per Rule 2 and strict non-fabrication, figures are NOT manually eyeballed or fabricated; Stage 3 stops honestly at data audit unless a raw Dryad/Zenodo tabular dataset (or author CSV deposit) is located or a tabular system with committed public raw CSV/TSV tables (e.g. Dai et al. 2012/2015 or Gore-group Dryad tabular releases) is separately frozen under a fresh protocol."
+}

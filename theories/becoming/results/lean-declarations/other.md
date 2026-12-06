@@ -4226,7 +4226,7 @@ Definitions and types:
 <a id="module-32cdeb7712e1"></a>
 
 <details>
-<summary>Dump.lean — 23 explicit declarations</summary>
+<summary>Dump.lean — 39 explicit declarations</summary>
 
 [Source](../../../../tools/lean_to_dcert/Dump.lean) · No direct documentation link found
 
@@ -4250,17 +4250,33 @@ Definitions and types:
 - `def` [LeanToDcert.lowerExpr](../../../../tools/lean_to_dcert/Dump.lean#L153) (L153)
 - `def` [LeanToDcert.buildEqOfHeqKfreeVal](../../../../tools/lean_to_dcert/Dump.lean#L196) (L196)
 - `def` [LeanToDcert.rewriteProdRecLet](../../../../tools/lean_to_dcert/Dump.lean#L233) (L233)
-- `def` [LeanToDcert.levelToJson](../../../../tools/lean_to_dcert/Dump.lean#L296) (L296)
-- `def` [LeanToDcert.exprToJson](../../../../tools/lean_to_dcert/Dump.lean#L307) (L307)
-- `def` [LeanToDcert.classifyRejectBucket](../../../../tools/lean_to_dcert/Dump.lean#L334) (L334)
-- `def` [LeanToDcert.detectProvenance](../../../../tools/lean_to_dcert/Dump.lean#L345) (L345)
-- `def` [LeanToDcert.checkProvenanceExtLoaded](../../../../tools/lean_to_dcert/Dump.lean#L366) (L366)
-- `def` [LeanToDcert.canonConst](../../../../tools/lean_to_dcert/Dump.lean#L375) (L375)
-- `def` [LeanToDcert.emitSynthDeclJson](../../../../tools/lean_to_dcert/Dump.lean#L381) (L381)
-- `def` [LeanToDcert.processDecl](../../../../tools/lean_to_dcert/Dump.lean#L406) (L406)
-- `structure` [LeanToDcert.CliOpts](../../../../tools/lean_to_dcert/Dump.lean#L653) (L653)
-- `def` [LeanToDcert.parseArgs](../../../../tools/lean_to_dcert/Dump.lean#L664) (L664)
-- `def` [main](../../../../tools/lean_to_dcert/Dump.lean#L710) (L710)
+- `def` [LeanToDcert.buildNatDirectRecTwin?](../../../../tools/lean_to_dcert/Dump.lean#L296) (L296)
+- `def` [LeanToDcert.isTransparentEqCombinator](../../../../tools/lean_to_dcert/Dump.lean#L431) (L431)
+- `def` [LeanToDcert.hasReflHead](../../../../tools/lean_to_dcert/Dump.lean#L434) (L434)
+- `def` [LeanToDcert.singleCtorStructInfo?](../../../../tools/lean_to_dcert/Dump.lean#L449) (L449)
+- `def` [LeanToDcert.buildUnitEqProof?](../../../../tools/lean_to_dcert/Dump.lean#L465) (L465)
+- `def` [LeanToDcert.desugarStructEta](../../../../tools/lean_to_dcert/Dump.lean#L494) (L494)
+- `structure` [LeanToDcert.CseStats](../../../../tools/lean_to_dcert/Dump.lean#L579) (L579)
+- `def` [LeanToDcert.collectCseStats](../../../../tools/lean_to_dcert/Dump.lean#L584) (L584)
+- `def` [LeanToDcert.replaceWithMap](../../../../tools/lean_to_dcert/Dump.lean#L605) (L605)
+- `def` [LeanToDcert.applyReplMap](../../../../tools/lean_to_dcert/Dump.lean#L622) (L622)
+- `def` [LeanToDcert.cseScope](../../../../tools/lean_to_dcert/Dump.lean#L625) (L625)
+- `def` [LeanToDcert.cseBranches](../../../../tools/lean_to_dcert/Dump.lean#L665) (L665)
+- `def` [LeanToDcert.cseExpr](../../../../tools/lean_to_dcert/Dump.lean#L698) (L698)
+- `def` [LeanToDcert.buildBcRightValEqKfreeVal](../../../../tools/lean_to_dcert/Dump.lean#L704) (L704)
+- `def` [LeanToDcert.normalizeLevel](../../../../tools/lean_to_dcert/Dump.lean#L746) (L746)
+- `def` [LeanToDcert.levelToJsonNorm](../../../../tools/lean_to_dcert/Dump.lean#L770) (L770)
+- `def` [LeanToDcert.levelToJson](../../../../tools/lean_to_dcert/Dump.lean#L781) (L781)
+- `def` [LeanToDcert.exprToJson](../../../../tools/lean_to_dcert/Dump.lean#L784) (L784)
+- `def` [LeanToDcert.classifyRejectBucket](../../../../tools/lean_to_dcert/Dump.lean#L811) (L811)
+- `def` [LeanToDcert.detectProvenance](../../../../tools/lean_to_dcert/Dump.lean#L822) (L822)
+- `def` [LeanToDcert.checkProvenanceExtLoaded](../../../../tools/lean_to_dcert/Dump.lean#L843) (L843)
+- `def` [LeanToDcert.canonConst](../../../../tools/lean_to_dcert/Dump.lean#L852) (L852)
+- `def` [LeanToDcert.emitSynthDeclJson](../../../../tools/lean_to_dcert/Dump.lean#L858) (L858)
+- `def` [LeanToDcert.processDecl](../../../../tools/lean_to_dcert/Dump.lean#L883) (L883)
+- `structure` [LeanToDcert.CliOpts](../../../../tools/lean_to_dcert/Dump.lean#L1214) (L1214)
+- `def` [LeanToDcert.parseArgs](../../../../tools/lean_to_dcert/Dump.lean#L1225) (L1225)
+- `def` [main](../../../../tools/lean_to_dcert/Dump.lean#L1271) (L1271)
 
 </details>
 

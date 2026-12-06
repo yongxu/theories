@@ -1,6 +1,9 @@
 import StructuralRecurrence.Core
+import StructuralRecurrence.DynamicalVitality
 import StructuralRecurrence.VitalitySpectrum
 import StructuralRecurrence.Witnesses
+import GenerativeViability.CoreTheory
+import GenerativeViability.CoreComposition
 import Becoming.DeadlineCore
 import Becoming.DownstreamConcernAndMediatedReturn
 import Becoming.ClosedCapture
@@ -11,7 +14,7 @@ import Becoming.Kernel.Diagonal
 /-!
 # StructuralRecurrence.FullPictureBridge — Unifying the Five Evaluative Axes & Non-Entailments (`L1`, `0` axioms)
 
-AI-written (Row `SR2`, 6 December 2026). Pure `0`-axiom, `Init`-only bridge unifying the five
+AI-written (Rows `SR2`–`SR3`, 7 December 2026). Pure `0`-axiom, `Init`-only bridge unifying the five
 evaluative axes (`理—真假`, `验—对错`, `用—好坏`, `生—善恶`, `公—通隔`) across `StructuralRecurrence`
 and the `Becoming` core spine:
 1. **Model–World Boundary (`理: 真 ⊭ 验: 对`):** Joins
@@ -24,27 +27,33 @@ and the `Becoming` core spine:
    that exact diagnosis (`0` detection delay) still fails when switching arrives past the deadline,
    whereas in-time turnaround closes the gap and restores viability.
 3. **Is–Ought Boundary & `L4` Bifurcation (`用: 好 ⊭ 生: 善`, `智 ⊭ 仁`):** Uses
-   `Becoming.Kernel.Modal.ParamIndep.cannot_entail` on `MeetsL4` and `MeetsA2` vs.
-   `Orientation.towardLife`, proving `l4_not_entails_towardLife`, `a2_not_entails_towardLife`, and
-   `l4_admits_clearEyed_one_way_drain`.
+   `Becoming.Kernel.Modal.ParamIndep.cannot_entail` on `VitalityProfile` projections and directly on
+   `DynSystem` (`dynL4_not_entails_towardLife`, `dynA2_not_entails_towardLife`,
+   `dynL4_admits_clearEyed_extractor_witness`), backed by concrete `DynamicalVitality` systems.
 4. **Orthogonal Common Ground (`通 ⊭ 善`, `通 ⊭ 对`) & Reverse Breaks (`善 ⊭ 好/对/真`):**
-   Finite `Type 0` witnesses over `JointAgentPair` / `MutualAgreement` proving collusive agreement
-   need neither serve life (`collusive_agreement_not_entails_towardLife`) nor renew external
-   conditions (`agreement_not_entails_external_renewal`), while `Orientation.towardLife` entails
-   neither viability (`towardLife_not_entails_viability`) nor unceasing recurrence
-   (`towardLife_not_entails_classUnceasing`).
+   `Type 0` witnesses over `JointAgentPair` / `MutualAgreement` (backed by real `Becoming.Web` and
+   `Becoming.Flow` components, with zero raw `Bool` renewal shells) and `DynPairAgreement` /
+   `DynSystem` (`dynCollusive_not_entails_external_renewal`), plus reverse breaks
+   (`towardLife_not_entails_viability`, `towardLife_not_entails_classUnceasing`).
 5. **Bounded Local Agency vs. Unenclosed Cross-Scale Unfolding & External Orientation:**
    Joins `Becoming.Kernel.Diagonal` (`Unfolds`, `gap_unsaid`, `complete_iff_alike`, `unfolding`)
    to prove no local bounded readout exhausts open unfolding (`local_family_never_exhausts_unfolding`,
    `no_complete_internal_readout_of_nontrivial_domain`, `open_unfolding_constructive_witness`) and
-   even the full open dynamical nexus (`OpenDynamicalNexus`) never entails `Orientation.towardLife`
-   (`dynamical_nexus_with_unfolding_not_entails_towardLife`, `独 ⊭`).
+   even the full open dynamical nexus (`OpenDynamicalNexus`, backed by `reflectiveSymbiosisSystem.toVitalityProfile`)
+   never entails `Orientation.towardLife` (`dynamical_nexus_with_unfolding_not_entails_towardLife`, `独 ⊭`).
 6. **Four Structural Laws of the 4×2 Dynamical Matrix (`NX1`):**
    Formalizes the bipolar persistence law (`left_pole_only_depletes_or_blinds`,
    `bipolar_renewal_necessary_not_sufficient`), stratified 4-layer non-entailment & non-totality
    (`stratified_poset_non_total_and_no_terminal_stage`), cross-diagonal non-exhaustiveness
    (`cross_diagonal_no_exhaustive_certification_or_readout`), and external orientation asymmetry with
    causal writeback (`external_orientation_asymmetry_and_writeback_law`).
+7. **Grand Unification (`NX2` — Bipolar Persistence ↔ `GenerativeViability` Two-Wall Cone):**
+   Welds `GenerativeViability.Core.{worstTotalBurden, fiberHeadroom, FiberViable, boundary_sweet_spot_sandwich}`
+   directly onto `StructuralRecurrence.DiverseReinstantiation` with exact `iff` boundaries
+   (`bipolarConeFeasible_iff_all_fibers_viable`, `bipolarCone_exact_reserve_threshold_iff`,
+   `bipolarConeFeasible_excludes_both_walls`, `bipolarConeWeb_all_diverse_iff_cone_feasible`,
+   `bipolarCone_sweet_spot_interior_and_recurrence`, and
+   `bipolarCone_either_wall_breaks_all_carrier_recurrence`).
 
 Not proved and outside this module (Rule 2 limitations): empirical premise recognition on physical,
 biological, or neural substrates; certification of eternal recurrence from finite logs; or
@@ -162,7 +171,8 @@ theorem mediated_latency_excess_impossibility {S' Dist : Type}
 
 /-- **Firewall 2 (`l4_not_entails_towardLife`, `智 ⊭ 仁`):**
 Full `L4` structural capability (`MeetsL4`) is parameter-independent of `Orientation` and never
-entails `Orientation.towardLife` (`Becoming.Kernel.Modal.ParamIndep.cannot_entail`). -/
+entails `Orientation.towardLife` (`Becoming.Kernel.Modal.ParamIndep.cannot_entail`), witnessed by
+`reflectiveSymbiosisSystem.toVitalityProfile`. -/
 theorem l4_not_entails_towardLife :
     ¬ (∀ (v : VitalityProfile) (o : Orientation), MeetsL4 v → o = Orientation.towardLife) :=
   Becoming.Kernel.Modal.ParamIndep.cannot_entail
@@ -170,14 +180,14 @@ theorem l4_not_entails_towardLife :
     (law := fun v (_ : Orientation) => MeetsL4 v)
     (Becoming.Kernel.Modal.paramIndep_of_dynamics MeetsL4)
     (Target := fun o => o = Orientation.towardLife)
-    (d := ⟨True, True, True, True, True⟩) (v := Orientation.towardLife)
+    (d := reflectiveSymbiosisSystem.toVitalityProfile) (v := Orientation.towardLife)
     (v₀ := Orientation.againstLife)
-    ⟨⟨⟨⟨trivial, trivial⟩, trivial⟩, trivial⟩, trivial⟩
+    reflectiveSymbiosisSystem_l4
     (fun hEq => Orientation.noConfusion hEq)
 
 /-- **Disembodied AI Bifurcation (`a2_not_entails_towardLife`):**
-Reflective software agency (`MeetsA2` without native `MeetsL2`) likewise never entails
-`Orientation.towardLife`. -/
+Reflective software agency (`MeetsA2` without native `MeetsL2`, witnessed by
+`softwareAgentSystem.toVitalityProfile`) likewise never entails `Orientation.towardLife`. -/
 theorem a2_not_entails_towardLife :
     ¬ (∀ (v : VitalityProfile) (o : Orientation), MeetsA2 v → o = Orientation.towardLife) :=
   Becoming.Kernel.Modal.ParamIndep.cannot_entail
@@ -185,44 +195,101 @@ theorem a2_not_entails_towardLife :
     (law := fun v (_ : Orientation) => MeetsA2 v)
     (Becoming.Kernel.Modal.paramIndep_of_dynamics MeetsA2)
     (Target := fun o => o = Orientation.towardLife)
-    (d := ⟨True, True, False, True, True⟩) (v := Orientation.towardLife)
+    (d := softwareAgentSystem.toVitalityProfile) (v := Orientation.towardLife)
     (v₀ := Orientation.againstLife)
-    ⟨trivial, trivial⟩
+    softwareAgentSystem_a2
     (fun hEq => Orientation.noConfusion hEq)
 
 /-- **Clear-Eyed One-Way Drain Witness (`l4_admits_clearEyed_one_way_drain`):**
-An `L4`-capable agent with an exact detector separating `DrainState.healthy` from
-`DrainState.hiddenDrain` can still hold `Orientation.againstLife` (`智 ⊭ 仁`). -/
+An `L4`-capable agent (`extractorL4System.toVitalityProfile`) with an exact detector separating
+`DrainState.healthy` from `DrainState.hiddenDrain` can still hold `Orientation.againstLife`
+(`智 ⊭ 仁`). -/
 theorem l4_admits_clearEyed_one_way_drain :
     ∃ (v : VitalityProfile) (detect : DrainState → Bool) (o : Orientation),
       MeetsL4 v ∧
       (detect DrainState.healthy ≠ detect DrainState.hiddenDrain) ∧
       o = Orientation.againstLife :=
-  ⟨⟨True, True, True, True, True⟩,
+  ⟨extractorL4System.toVitalityProfile,
    (fun s => match s with | .healthy => false | .hiddenDrain => true),
    Orientation.againstLife,
-   ⟨⟨⟨⟨trivial, trivial⟩, trivial⟩, trivial⟩, trivial⟩,
+   extractorL4System_l4,
    fun h => Bool.noConfusion h,
    rfl⟩
 
+/-- **`DynSystem`-level `L4` Non-Entailment (`dynL4_not_entails_towardLife`):**
+At the full `DynSystem` level, `D.L4` is parameter-independent of `Orientation` and never entails
+`Orientation.towardLife` (`Becoming.Kernel.Modal.ParamIndep.cannot_entail`). -/
+theorem dynL4_not_entails_towardLife :
+    ¬ (∀ (D : DynSystem) (o : Orientation), D.L4 → o = Orientation.towardLife) :=
+  Becoming.Kernel.Modal.ParamIndep.cannot_entail
+    (D := DynSystem) (V := Orientation)
+    (law := fun D (_ : Orientation) => D.L4)
+    (Becoming.Kernel.Modal.paramIndep_of_dynamics DynSystem.L4)
+    (Target := fun o => o = Orientation.towardLife)
+    (d := toDynSystem reflectiveSymbiosisSystem)
+    (v := Orientation.towardLife) (v₀ := Orientation.againstLife)
+    reflectiveSymbiosisSystem_l4
+    (fun hEq => Orientation.noConfusion hEq)
+
+/-- **`DynSystem`-level `A2` Non-Entailment (`dynA2_not_entails_towardLife`):**
+At the full `DynSystem` level, `D.A2` (witnessed by `softwareAgentSystem`) never entails
+`Orientation.towardLife`. -/
+theorem dynA2_not_entails_towardLife :
+    ¬ (∀ (D : DynSystem) (o : Orientation), D.A2 → o = Orientation.towardLife) :=
+  Becoming.Kernel.Modal.ParamIndep.cannot_entail
+    (D := DynSystem) (V := Orientation)
+    (law := fun D (_ : Orientation) => D.A2)
+    (Becoming.Kernel.Modal.paramIndep_of_dynamics DynSystem.A2)
+    (Target := fun o => o = Orientation.towardLife)
+    (d := toDynSystem softwareAgentSystem)
+    (v := Orientation.towardLife) (v₀ := Orientation.againstLife)
+    softwareAgentSystem_a2
+    (fun hEq => Orientation.noConfusion hEq)
+
+/-- **`DynSystem`-level Clear-Eyed Extractor Witness (`dynL4_admits_clearEyed_extractor_witness`):**
+A `DynSystem` satisfying `D.L4` whose refined readout separates coarse-merged states (`s₁`, `s₂`)
+can still hold `Orientation.againstLife` (`ParamIndep.admits_rival`). -/
+theorem dynL4_admits_clearEyed_extractor_witness :
+    ∃ (D : DynSystem) (s₁ s₂ : D.St) (o : Orientation),
+      D.L4 ∧
+      (D.sys.qCoarse s₁ = D.sys.qCoarse s₂ ∧ D.sys.qFull s₁ ≠ D.sys.qFull s₂) ∧
+      o = Orientation.againstLife :=
+  let hAdmit :=
+    (Becoming.Kernel.Modal.paramIndep_of_dynamics (V := Orientation) DynSystem.L4).admits_rival
+      (Target := fun o => o = Orientation.towardLife)
+      (d := toDynSystem extractorL4System) (v := Orientation.towardLife)
+      (v₀ := Orientation.againstLife)
+      extractorL4System_l4 (fun hEq => Orientation.noConfusion hEq)
+  ⟨toDynSystem extractorL4System, AgentState.nominal, AgentState.hiddenDrain,
+   Orientation.againstLife,
+   hAdmit.1, ⟨rfl, fun h => AgentState.noConfusion h⟩, rfl⟩
+
 /-! ## 4. Orthogonal Common Ground (`通 ⊭ 善`, `通 ⊭ 对`) & Reverse Breaks (`善 ⊭ 好/对/真`) -/
 
-/-- Finite `Type 0` two-agent coordination profile separating shared legibility/protocol
-agreement (`codeA`, `codeB`, axis `公—通隔`) from external renewal (`extRenewed`). -/
+/-- Two-agent coordination profile pairing reflective capability profiles and shared legibility
+codes (`codeA`, `codeB`, axis `公—通隔`) with an explicit `Becoming.Web` and `Becoming.Flow`
+external substrate. -/
 structure JointAgentPair : Type where
   agentA : VitalityProfile
   agentB : VitalityProfile
   codeA : Bool
   codeB : Bool
-  extRenewed : Bool
+  extWeb : Becoming.Web Bool (Sum Bool Nat)
+  extFlow : Becoming.Flow Bool (Sum Bool Nat)
+
+/-- Derived boolean indicator of whether the pair's flow gives positively to the external
+condition `Sum.inr 0` at step `0`. -/
+def JointAgentPair.extRenewed (p : JointAgentPair) : Bool :=
+  Nat.blt 0 (p.extFlow.given 0 (Sum.inr 0))
 
 /-- Exact shared legibility / mutual protocol agreement (`通`) between two agents. -/
 def MutualAgreement (p : JointAgentPair) : Prop :=
   p.codeA = p.codeB
 
 /-- **Collusive Extraction Witness (`通 ⊭ 善`):**
-Two reflective agents (`MeetsA2`) with exact shared agreement (`MutualAgreement p`) never entail
-`Orientation.towardLife` (`Becoming.Kernel.Modal.ParamIndep.cannot_entail`). -/
+Two reflective agents (`MeetsA2`, projected from `softwareAgentSystem`) with exact shared agreement
+(`MutualAgreement p`) never entail `Orientation.towardLife`
+(`Becoming.Kernel.Modal.ParamIndep.cannot_entail`). -/
 theorem collusive_agreement_not_entails_towardLife :
     ¬ (∀ (p : JointAgentPair) (o : Orientation),
         MeetsA2 p.agentA ∧ MeetsA2 p.agentB ∧ MutualAgreement p → o = Orientation.towardLife) :=
@@ -232,9 +299,10 @@ theorem collusive_agreement_not_entails_towardLife :
     (Becoming.Kernel.Modal.paramIndep_of_dynamics
       (fun p => MeetsA2 p.agentA ∧ MeetsA2 p.agentB ∧ MutualAgreement p))
     (Target := fun o => o = Orientation.towardLife)
-    (d := ⟨⟨True, True, False, True, True⟩, ⟨True, True, False, True, True⟩, true, true, false⟩)
+    (d := ⟨softwareAgentSystem.toVitalityProfile, softwareAgentSystem.toVitalityProfile,
+           true, true, extractorWeb, collusiveFlow⟩)
     (v := Orientation.towardLife) (v₀ := Orientation.againstLife)
-    ⟨⟨trivial, trivial⟩, ⟨trivial, trivial⟩, rfl⟩
+    ⟨softwareAgentSystem_a2, softwareAgentSystem_a2, rfl⟩
     (fun hEq => Orientation.noConfusion hEq)
 
 /-- **Consensus vs. Reality (`通 ⊭ 对`):**
@@ -245,13 +313,39 @@ theorem agreement_not_entails_external_renewal :
         MeetsA2 p.agentA ∧ MeetsA2 p.agentB ∧ MutualAgreement p → p.extRenewed = true) := by
   intro h
   have hEq : false = true :=
-    h ⟨⟨True, True, False, True, True⟩, ⟨True, True, False, True, True⟩, true, true, false⟩
-      ⟨⟨trivial, trivial⟩, ⟨trivial, trivial⟩, rfl⟩
+    h ⟨softwareAgentSystem.toVitalityProfile, softwareAgentSystem.toVitalityProfile,
+       true, true, extractorWeb, collusiveFlow⟩
+      ⟨softwareAgentSystem_a2, softwareAgentSystem_a2, rfl⟩
   exact Bool.noConfusion hEq
+
+/-- Protocol-code pair for `DynSystem`-level mutual legibility checks. -/
+structure DynPairAgreement : Type where
+  codeA : Bool
+  codeB : Bool
+
+/-- Mutual protocol code equality (`通`). -/
+def DynPairAgreement.agree (c : DynPairAgreement) : Prop :=
+  c.codeA = c.codeB
+
+/-- **`DynSystem`-level Collusive Consensus Non-Entailment (`通 ⊭ 对`):**
+Protocol agreement `c.agree` paired with `D.A2` never entails open external feeding `D.OpenFlux`
+(`Becoming.Kernel.Modal.ParamIndep.cannot_entail`, witnessed by `collusivePairSystem`). -/
+theorem dynCollusive_not_entails_external_renewal :
+    ¬ (∀ (c : DynPairAgreement) (D : DynSystem), c.agree → D.A2 → D.OpenFlux) :=
+  Becoming.Kernel.Modal.ParamIndep.cannot_entail
+    (D := DynPairAgreement) (V := DynSystem)
+    (law := fun c (_ : DynSystem) => c.agree)
+    (Becoming.Kernel.Modal.paramIndep_of_dynamics DynPairAgreement.agree)
+    (Target := fun D => D.A2 → D.OpenFlux)
+    (d := ⟨true, true⟩)
+    (v := toDynSystem reflectiveSymbiosisSystem)
+    (v₀ := toDynSystem collusivePairSystem)
+    rfl
+    (fun hImp => collusivePairSystem_not_openFlux (hImp collusivePairSystem_a2))
 
 /-- **Reverse Break 1 (`善 ⊭ 好`):**
 Holding `Orientation.towardLife` is parameter-independent of `VitalityProfile` and never entails
-persistence or viability (`MeetsL0`). -/
+persistence or viability (`MeetsL0`, witnessed by `rockSystem` vs. `collapsedSystem`). -/
 theorem towardLife_not_entails_viability :
     ¬ (∀ (o : Orientation) (v : VitalityProfile), o = Orientation.towardLife → MeetsL0 v) :=
   Becoming.Kernel.Modal.ParamIndep.cannot_entail
@@ -260,9 +354,9 @@ theorem towardLife_not_entails_viability :
     (Becoming.Kernel.Modal.paramIndep_of_dynamics (fun o => o = Orientation.towardLife))
     (Target := MeetsL0)
     (d := Orientation.towardLife)
-    (v := ⟨True, False, False, False, False⟩)
-    (v₀ := ⟨False, False, False, False, False⟩)
-    rfl (fun h => h)
+    (v := rockSystem.toVitalityProfile)
+    (v₀ := collapsedSystem.toVitalityProfile)
+    rfl collapsedSystem_not_l0
 
 /-- **Reverse Break 2 (`善 ⊭ 真/对`):**
 Holding `Orientation.towardLife` never entails unceasing recurrence (`ClassUnceasing`) on an
@@ -325,14 +419,15 @@ structure OpenDynamicalNexus : Type where
   horizon : Nat
 
 /-- Predicate witnessing that an `OpenDynamicalNexus` instantiates full `L4` capability alongside
-unenclosed diagonal unfolding (`Becoming.Kernel.Diagonal.unfolds`). -/
+unenclosed diagonal unfolding (`Becoming.Kernel.Diagonal.Unfolds`). -/
 def HoldsOpenDynamicalNexus (d : OpenDynamicalNexus) : Prop :=
   MeetsL4 d.profile ∧
   Becoming.Kernel.Diagonal.Unfolds Eq (fun b => !b) Becoming.Kernel.Diagonal.unfolding
 
 /-- **External Orientation Across Firewall 2 (`dynamical_nexus_with_unfolding_not_entails_towardLife`, `独 ⊭`):**
-Even when full `L4` capability and unenclosed diagonal unfolding both hold (`HoldsOpenDynamicalNexus`),
-they remain parameter-independent of `Orientation` and never entail `Orientation.towardLife`. -/
+Even when full `L4` capability (witnessed by `reflectiveSymbiosisSystem.toVitalityProfile`) and
+unenclosed diagonal unfolding both hold (`HoldsOpenDynamicalNexus`), they remain
+parameter-independent of `Orientation` and never entail `Orientation.towardLife`. -/
 theorem dynamical_nexus_with_unfolding_not_entails_towardLife :
     ¬ (∀ (d : OpenDynamicalNexus) (o : Orientation),
         HoldsOpenDynamicalNexus d → o = Orientation.towardLife) :=
@@ -341,10 +436,9 @@ theorem dynamical_nexus_with_unfolding_not_entails_towardLife :
     (law := fun d (_ : Orientation) => HoldsOpenDynamicalNexus d)
     (Becoming.Kernel.Modal.paramIndep_of_dynamics HoldsOpenDynamicalNexus)
     (Target := fun o => o = Orientation.towardLife)
-    (d := ⟨⟨True, True, True, True, True⟩, 0, 0⟩)
+    (d := ⟨reflectiveSymbiosisSystem.toVitalityProfile, 0, 0⟩)
     (v := Orientation.towardLife) (v₀ := Orientation.againstLife)
-    ⟨⟨⟨⟨⟨trivial, trivial⟩, trivial⟩, trivial⟩, trivial⟩,
-     Becoming.Kernel.Diagonal.unfolding_unfolds⟩
+    ⟨reflectiveSymbiosisSystem_l4, Becoming.Kernel.Diagonal.unfolding_unfolds⟩
     (fun hEq => Orientation.noConfusion hEq)
 
 /-! ## 6. Four Structural Laws of the 4×2 Dynamical Matrix & External Orientation -/
@@ -427,5 +521,483 @@ theorem external_orientation_asymmetry_and_writeback_law
         (∀ w, Goal w → ClassUnceasing w cls s) → ¬ Goal W) :=
   ⟨dynamical_nexus_with_unfolding_not_entails_towardLife,
    fun _ hGoal => conditional_stewardship_bridge (hGoal W) hDepletes hStill⟩
+
+/-! ## 7. Grand Unification: Bipolar Persistence Welded to the GenerativeViability Two-Wall Cone -/
+
+/-- Two-wall cone feasibility on partition `O` against reserve `R`:
+`floor + worstTotalBurden(O) ≤ R` (`GenerativeViability.Core.worstTotalBurden`). -/
+def BipolarConeFeasible {X Act : Type}
+    (P : GenerativeViability.Core.Plant X Act) (xs : List X) (acts : List Act)
+    (ifaceDraw : GenerativeViability.Core.Partition X → Nat)
+    (O : GenerativeViability.Core.Partition X) (R : Nat) : Prop :=
+  Becoming.EndogenousHeadroomDP.ExtLe
+    (Becoming.EndogenousHeadroomDP.extAdd (.fin P.floor)
+      (GenerativeViability.Core.worstTotalBurden xs acts P.stepDebit ifaceDraw O))
+    (.fin R)
+
+/-- **Left Wall (Coarse Blindness & Reserve Drain):**
+Partition `O` merges conflicting states so worst-case action headroom `V_O(b)` exceeds `R - floor`. -/
+def LeftWallBreached {X Act : Type}
+    (P : GenerativeViability.Core.Plant X Act) (xs : List X) (acts : List Act)
+    (O : GenerativeViability.Core.Partition X) (R : Nat) : Prop :=
+  ∃ x, x ∈ xs ∧ GenerativeViability.Core.ExtLt (.fin R)
+    (Becoming.EndogenousHeadroomDP.extAdd (.fin P.floor)
+      (GenerativeViability.Core.fiberHeadroom xs acts P.stepDebit O (O.obs x)))
+
+/-- **Right Wall (Interface Exhaustion):**
+Over-refined interface upkeep `ifaceDraw O` alone breaches `R - floor`. -/
+def RightWallBreached {X Act : Type}
+    (P : GenerativeViability.Core.Plant X Act)
+    (ifaceDraw : GenerativeViability.Core.Partition X → Nat)
+    (O : GenerativeViability.Core.Partition X) (R : Nat) : Prop :=
+  R < P.floor + ifaceDraw O
+
+/-- Coupled bipolar web induced by plant `P`, partition `O`, and reserve trajectory `res`:
+each member carrier `x ∈ xs` is realized at parity phase `isEvenNat t = b` iff its `O`-fiber is
+feasible under reserve `res t`. -/
+def bipolarConeWeb {X Act : Type}
+    (P : GenerativeViability.Core.Plant X Act) (xs : List X) (acts : List Act)
+    (ifaceDraw : GenerativeViability.Core.Partition X → Nat)
+    (O : GenerativeViability.Core.Partition X) (res : Nat → Nat) :
+    Becoming.Web (X × Bool) Unit where
+  level t _ := res t
+  active t xb :=
+    xb.1 ∈ xs ∧ Witnesses.isEvenNat t = xb.2 ∧
+    GenerativeViability.Core.FiberViable P xs acts ifaceDraw (fun _ => res t) O (O.obs xb.1)
+  requires _ _ _ := True
+  need _ _ _ := P.floor
+  draws _ _ _ := False
+
+theorem extAdd_fin_le_fst {k R : Nat} :
+    ∀ u : Becoming.EndogenousHeadroomDP.ExtNat,
+      Becoming.EndogenousHeadroomDP.ExtLe
+        (Becoming.EndogenousHeadroomDP.extAdd (.fin k) u) (.fin R) →
+      k ≤ R
+  | .inf, h => Bool.noConfusion h
+  | .fin n, h =>
+    Nat.le_trans (Nat.le_add_right k n) ((Becoming.CoreHelpers.natBle_true_iff (k + n) R).mp h)
+
+theorem extAdd_extMax_le {k R : Nat} :
+    ∀ u v : Becoming.EndogenousHeadroomDP.ExtNat,
+      Becoming.EndogenousHeadroomDP.ExtLe
+        (Becoming.EndogenousHeadroomDP.extAdd (.fin k) u) (.fin R) →
+      Becoming.EndogenousHeadroomDP.ExtLe
+        (Becoming.EndogenousHeadroomDP.extAdd (.fin k) v) (.fin R) →
+      Becoming.EndogenousHeadroomDP.ExtLe
+        (Becoming.EndogenousHeadroomDP.extAdd (.fin k)
+          (Becoming.EndogenousHeadroomDP.extMax u v)) (.fin R)
+  | .inf, _, hu, _ => Bool.noConfusion hu
+  | _, .inf, _, hv => Bool.noConfusion hv
+  | .fin a, .fin b, hu, hv => by
+    dsimp only [Becoming.EndogenousHeadroomDP.extMax]
+    cases Becoming.EndogenousHeadroomDP.extLe (.fin a) (.fin b) with
+    | true => exact hv
+    | false => exact hu
+
+theorem extAdd_foldExtMax_le_of_all {α : Type} {k R : Nat} (hk : k ≤ R)
+    (f : α → Becoming.EndogenousHeadroomDP.ExtNat) :
+    ∀ {l : List α},
+      (∀ x, x ∈ l →
+        Becoming.EndogenousHeadroomDP.ExtLe
+          (Becoming.EndogenousHeadroomDP.extAdd (.fin k) (f x)) (.fin R)) →
+      Becoming.EndogenousHeadroomDP.ExtLe
+        (Becoming.EndogenousHeadroomDP.extAdd (.fin k)
+          (Becoming.EndogenousHeadroomDP.foldExtMax l f)) (.fin R)
+  | [], _ =>
+    Eq.subst (motive := fun n => Becoming.EndogenousHeadroomDP.ExtLe (.fin n) (.fin R))
+      (Nat.add_zero k).symm ((Becoming.CoreHelpers.natBle_true_iff k R).mpr hk)
+  | a :: rest, hAll =>
+    extAdd_extMax_le (f a) (Becoming.EndogenousHeadroomDP.foldExtMax rest f)
+      (hAll a (.head _))
+      (extAdd_foldExtMax_le_of_all hk f fun x hx => hAll x (.tail a hx))
+
+theorem extAdd_foldExtMax_le_iff_of_ne {α : Type} {k R : Nat}
+    (f : α → Becoming.EndogenousHeadroomDP.ExtNat) {l : List α} (hNe : l ≠ []) :
+    Becoming.EndogenousHeadroomDP.ExtLe
+        (Becoming.EndogenousHeadroomDP.extAdd (.fin k)
+          (Becoming.EndogenousHeadroomDP.foldExtMax l f)) (.fin R) ↔
+      ∀ x, x ∈ l →
+        Becoming.EndogenousHeadroomDP.ExtLe
+          (Becoming.EndogenousHeadroomDP.extAdd (.fin k) (f x)) (.fin R) :=
+  ⟨fun hAll x hx =>
+    Becoming.EndogenousHeadroomDP.extLe_trans
+      (GenerativeViability.Core.extAdd_mono
+        (Becoming.EndogenousHeadroomDP.extLe_refl (.fin k))
+        (Becoming.EndogenousHeadroomDP.le_foldExtMax_of_mem (x := x) hx))
+      hAll,
+   match l, hNe with
+   | [], hEmpty => fun _ => absurd rfl hEmpty
+   | a :: _, _ => fun hAll =>
+     extAdd_foldExtMax_le_of_all (extAdd_fin_le_fst (f a) (hAll a (.head _))) f hAll⟩
+
+theorem extAdd_extAdd_extMax_le {k m R : Nat} :
+    ∀ u v : Becoming.EndogenousHeadroomDP.ExtNat,
+      Becoming.EndogenousHeadroomDP.ExtLe
+        (Becoming.EndogenousHeadroomDP.extAdd (.fin k)
+          (Becoming.EndogenousHeadroomDP.extAdd u (.fin m))) (.fin R) →
+      Becoming.EndogenousHeadroomDP.ExtLe
+        (Becoming.EndogenousHeadroomDP.extAdd (.fin k)
+          (Becoming.EndogenousHeadroomDP.extAdd v (.fin m))) (.fin R) →
+      Becoming.EndogenousHeadroomDP.ExtLe
+        (Becoming.EndogenousHeadroomDP.extAdd (.fin k)
+          (Becoming.EndogenousHeadroomDP.extAdd
+            (Becoming.EndogenousHeadroomDP.extMax u v) (.fin m))) (.fin R)
+  | .inf, _, hu, _ => Bool.noConfusion hu
+  | _, .inf, _, hv => Bool.noConfusion hv
+  | .fin a, .fin b, hu, hv => by
+    dsimp only [Becoming.EndogenousHeadroomDP.extMax]
+    cases Becoming.EndogenousHeadroomDP.extLe (.fin a) (.fin b) with
+    | true => exact hv
+    | false => exact hu
+
+theorem extAdd_extAdd_foldExtMax_le_of_all {α : Type} {k m R : Nat} (hkm : k + m ≤ R)
+    (f : α → Becoming.EndogenousHeadroomDP.ExtNat) :
+    ∀ {l : List α},
+      (∀ x, x ∈ l →
+        Becoming.EndogenousHeadroomDP.ExtLe
+          (Becoming.EndogenousHeadroomDP.extAdd (.fin k)
+            (Becoming.EndogenousHeadroomDP.extAdd (f x) (.fin m))) (.fin R)) →
+      Becoming.EndogenousHeadroomDP.ExtLe
+        (Becoming.EndogenousHeadroomDP.extAdd (.fin k)
+          (Becoming.EndogenousHeadroomDP.extAdd
+            (Becoming.EndogenousHeadroomDP.foldExtMax l f) (.fin m))) (.fin R)
+  | [], _ =>
+    Eq.subst (motive := fun n => Becoming.EndogenousHeadroomDP.ExtLe (.fin n) (.fin R))
+      (congrArg (fun z => k + z) (Nat.zero_add m).symm)
+      ((Becoming.CoreHelpers.natBle_true_iff (k + m) R).mpr hkm)
+  | a :: rest, hAll =>
+    extAdd_extAdd_extMax_le (f a) (Becoming.EndogenousHeadroomDP.foldExtMax rest f)
+      (hAll a (.head _))
+      (extAdd_extAdd_foldExtMax_le_of_all hkm f fun x hx => hAll x (.tail a hx))
+
+theorem extAdd_extAdd_fin_le_fst {k m R : Nat} :
+    ∀ u : Becoming.EndogenousHeadroomDP.ExtNat,
+      Becoming.EndogenousHeadroomDP.ExtLe
+        (Becoming.EndogenousHeadroomDP.extAdd (.fin k)
+          (Becoming.EndogenousHeadroomDP.extAdd u (.fin m))) (.fin R) →
+      k + m ≤ R
+  | .inf, h => Bool.noConfusion h
+  | .fin n, h =>
+    have hLe : k + (n + m) ≤ R := (Becoming.CoreHelpers.natBle_true_iff (k + (n + m)) R).mp h
+    have hMon : k + m ≤ k + (n + m) := Nat.add_le_add_left (Nat.le_add_left m n) k
+    Nat.le_trans hMon hLe
+
+theorem extAdd_extAdd_foldExtMax_le_iff_of_ne {α : Type} {k m R : Nat}
+    (f : α → Becoming.EndogenousHeadroomDP.ExtNat) {l : List α} (hNe : l ≠ []) :
+    Becoming.EndogenousHeadroomDP.ExtLe
+        (Becoming.EndogenousHeadroomDP.extAdd (.fin k)
+          (Becoming.EndogenousHeadroomDP.extAdd
+            (Becoming.EndogenousHeadroomDP.foldExtMax l f) (.fin m))) (.fin R) ↔
+      ∀ x, x ∈ l →
+        Becoming.EndogenousHeadroomDP.ExtLe
+          (Becoming.EndogenousHeadroomDP.extAdd (.fin k)
+            (Becoming.EndogenousHeadroomDP.extAdd (f x) (.fin m))) (.fin R) :=
+  ⟨fun hAll x hx =>
+    Becoming.EndogenousHeadroomDP.extLe_trans
+      (GenerativeViability.Core.extAdd_mono
+        (Becoming.EndogenousHeadroomDP.extLe_refl (.fin k))
+        (GenerativeViability.Core.extAdd_mono
+          (Becoming.EndogenousHeadroomDP.le_foldExtMax_of_mem (x := x) hx)
+          (Becoming.EndogenousHeadroomDP.extLe_refl (.fin m))))
+      hAll,
+   match l, hNe with
+   | [], hEmpty => fun _ => absurd rfl hEmpty
+   | a :: _, _ => fun hAll =>
+     extAdd_extAdd_foldExtMax_le_of_all (extAdd_extAdd_fin_le_fst (f a) (hAll a (.head _))) f hAll⟩
+
+theorem extAdd_extAdd_extMin_le_iff {k m R : Nat} :
+    ∀ u v : Becoming.EndogenousHeadroomDP.ExtNat,
+      Becoming.EndogenousHeadroomDP.ExtLe
+          (Becoming.EndogenousHeadroomDP.extAdd (.fin k)
+            (Becoming.EndogenousHeadroomDP.extAdd
+              (Becoming.EndogenousHeadroomDP.extMin u v) (.fin m))) (.fin R) ↔
+        (Becoming.EndogenousHeadroomDP.ExtLe
+            (Becoming.EndogenousHeadroomDP.extAdd (.fin k)
+              (Becoming.EndogenousHeadroomDP.extAdd u (.fin m))) (.fin R) ∨
+         Becoming.EndogenousHeadroomDP.ExtLe
+            (Becoming.EndogenousHeadroomDP.extAdd (.fin k)
+              (Becoming.EndogenousHeadroomDP.extAdd v (.fin m))) (.fin R))
+  | .inf, .inf =>
+    ⟨fun h => Bool.noConfusion h, fun h => h.elim (fun ha => Bool.noConfusion ha) (fun hb => Bool.noConfusion hb)⟩
+  | .inf, .fin b =>
+    ⟨fun h => Or.inr h, fun h => h.elim (fun ha => Bool.noConfusion ha) id⟩
+  | .fin a, .inf =>
+    ⟨fun h => Or.inl h, fun h => h.elim id (fun hb => Bool.noConfusion hb)⟩
+  | .fin a, .fin b => by
+    dsimp only [Becoming.EndogenousHeadroomDP.extMin]
+    cases hCmp : Becoming.EndogenousHeadroomDP.extLe (.fin a) (.fin b) with
+    | true =>
+      have hab : a ≤ b := (Becoming.CoreHelpers.natBle_true_iff a b).mp hCmp
+      refine ⟨fun ha => Or.inl ha, fun h => h.elim id fun hb => ?_⟩
+      have hbNat : k + (b + m) ≤ R := (Becoming.CoreHelpers.natBle_true_iff (k + (b + m)) R).mp hb
+      have hMon : k + (a + m) ≤ k + (b + m) :=
+        Nat.add_le_add_left (Nat.add_le_add_right hab m) k
+      exact (Becoming.CoreHelpers.natBle_true_iff (k + (a + m)) R).mpr (Nat.le_trans hMon hbNat)
+    | false =>
+      have hba : b ≤ a :=
+        Nat.le_of_lt (Nat.lt_of_not_ge fun hab =>
+          Bool.noConfusion (((Becoming.CoreHelpers.natBle_true_iff a b).mpr hab).symm.trans hCmp))
+      refine ⟨fun hb => Or.inr hb, fun h => h.elim (fun ha => ?_) id⟩
+      have haNat : k + (a + m) ≤ R := (Becoming.CoreHelpers.natBle_true_iff (k + (a + m)) R).mp ha
+      have hMon : k + (b + m) ≤ k + (a + m) :=
+        Nat.add_le_add_left (Nat.add_le_add_right hba m) k
+      exact (Becoming.CoreHelpers.natBle_true_iff (k + (b + m)) R).mpr (Nat.le_trans hMon haNat)
+
+theorem extAdd_extAdd_foldExtMin_le_iff {α : Type} {k m R : Nat}
+    (g : α → Becoming.EndogenousHeadroomDP.ExtNat) :
+    ∀ acts : List α,
+      Becoming.EndogenousHeadroomDP.ExtLe
+          (Becoming.EndogenousHeadroomDP.extAdd (.fin k)
+            (Becoming.EndogenousHeadroomDP.extAdd
+              (Becoming.EndogenousHeadroomDP.foldExtMin acts g) (.fin m))) (.fin R) ↔
+        ∃ a, a ∈ acts ∧
+          Becoming.EndogenousHeadroomDP.ExtLe
+            (Becoming.EndogenousHeadroomDP.extAdd (.fin k)
+              (Becoming.EndogenousHeadroomDP.extAdd (g a) (.fin m))) (.fin R)
+  | [] =>
+    ⟨fun h => Bool.noConfusion h,
+     fun ⟨_, ha, _⟩ => absurd ha Becoming.ListTests.not_mem_nil⟩
+  | a :: rest =>
+    let ih := extAdd_extAdd_foldExtMin_le_iff g rest
+    ⟨fun h =>
+       match (extAdd_extAdd_extMin_le_iff (g a) (Becoming.EndogenousHeadroomDP.foldExtMin rest g)).mp h with
+       | Or.inl ha => ⟨a, .head _, ha⟩
+       | Or.inr hr =>
+         match ih.mp hr with
+         | ⟨b, hbMem, hbLe⟩ => ⟨b, .tail a hbMem, hbLe⟩,
+     fun ⟨b, hbMem, hbLe⟩ =>
+       (extAdd_extAdd_extMin_le_iff (g a) (Becoming.EndogenousHeadroomDP.foldExtMin rest g)).mpr
+         (match hbMem with
+          | .head _ => Or.inl hbLe
+          | .tail _ hm => Or.inr (ih.mpr ⟨b, hm, hbLe⟩))⟩
+
+theorem extAdd_stepDebit_le_iff {X Act : Type}
+    (P : GenerativeViability.Core.Plant X Act) (y : X) (a : Act) (m R : Nat) :
+    Becoming.EndogenousHeadroomDP.ExtLe
+        (Becoming.EndogenousHeadroomDP.extAdd (.fin P.floor)
+          (Becoming.EndogenousHeadroomDP.extAdd (P.stepDebit y a) (.fin m))) (.fin R) ↔
+      P.infeasible y a = false ∧ P.floor + P.stepDraw y a + m ≤ R := by
+  dsimp only [GenerativeViability.Core.Plant.stepDebit]
+  cases hInf : P.infeasible y a with
+  | true =>
+    exact ⟨fun h => Bool.noConfusion h, fun ⟨hEq, _⟩ => Bool.noConfusion hEq⟩
+  | false =>
+    have hAssoc : P.floor + (P.stepDraw y a + m) = P.floor + P.stepDraw y a + m :=
+      (Nat.add_assoc P.floor (P.stepDraw y a) m).symm
+    exact ⟨fun h => ⟨rfl, Eq.subst (motive := fun n => n ≤ R) hAssoc
+        ((Becoming.CoreHelpers.natBle_true_iff _ _).mp h)⟩,
+     fun ⟨_, hLe⟩ => (Becoming.CoreHelpers.natBle_true_iff _ _).mpr
+        (Eq.subst (motive := fun n => n ≤ R) hAssoc.symm hLe)⟩
+
+/-- **Unified Cone–Fiber Equivalence (`bipolarConeFeasible_iff_all_fibers_viable`):**
+Two-wall cone feasibility on non-empty `xs` holds if and only if every `x ∈ xs` has an admissible
+safe action keeping every member of its `O`-fiber feasible under reserve `R`. -/
+theorem bipolarConeFeasible_iff_all_fibers_viable {X Act : Type}
+    (P : GenerativeViability.Core.Plant X Act) {xs : List X} (hNe : xs ≠ [])
+    (acts : List Act) (ifaceDraw : GenerativeViability.Core.Partition X → Nat)
+    (O : GenerativeViability.Core.Partition X) (R : Nat) :
+    BipolarConeFeasible P xs acts ifaceDraw O R ↔
+      ∀ x, x ∈ xs → GenerativeViability.Core.FiberViable P xs acts ifaceDraw (fun _ => R) O (O.obs x) := by
+  unfold BipolarConeFeasible GenerativeViability.Core.worstTotalBurden GenerativeViability.Core.totalBurden
+  refine Iff.trans (extAdd_foldExtMax_le_iff_of_ne _ hNe) ⟨fun h x hx => ?_, fun h x hx => ?_⟩
+  · have hFibNe : GenerativeViability.Core.fiber xs O (O.obs x) ≠ [] :=
+      fun hEmp => Becoming.ListTests.not_mem_nil
+        (Eq.subst (motive := fun l => x ∈ l) hEmp (GenerativeViability.Core.mem_fiber_iff.mpr ⟨hx, rfl⟩))
+    have hMin := Eq.subst
+      (motive := fun v => Becoming.EndogenousHeadroomDP.ExtLe
+        (Becoming.EndogenousHeadroomDP.extAdd (.fin P.floor)
+          (Becoming.EndogenousHeadroomDP.extAdd v (.fin (ifaceDraw O)))) (.fin R))
+      (GenerativeViability.Core.fiberHeadroom_eq_foldExtMin xs acts P.stepDebit O (O.obs x))
+      (h x hx)
+    obtain ⟨a, haMem, haMax⟩ :=
+      (extAdd_extAdd_foldExtMin_le_iff
+        (fun act => Becoming.EndogenousHeadroomDP.foldExtMax
+          (GenerativeViability.Core.fiber xs O (O.obs x)) (fun y => P.stepDebit y act))
+        acts).mp hMin
+    have haAll := (extAdd_extAdd_foldExtMax_le_iff_of_ne (fun y => P.stepDebit y a) hFibNe).mp haMax
+    exact ⟨a, haMem, fun y hy => (extAdd_stepDebit_le_iff P y a (ifaceDraw O) R).mp (haAll y hy)⟩
+  · have hFibNe : GenerativeViability.Core.fiber xs O (O.obs x) ≠ [] :=
+      fun hEmp => Becoming.ListTests.not_mem_nil
+        (Eq.subst (motive := fun l => x ∈ l) hEmp (GenerativeViability.Core.mem_fiber_iff.mpr ⟨hx, rfl⟩))
+    obtain ⟨a, haMem, haFib⟩ := h x hx
+    have haAll : ∀ y, y ∈ GenerativeViability.Core.fiber xs O (O.obs x) →
+        Becoming.EndogenousHeadroomDP.ExtLe
+          (Becoming.EndogenousHeadroomDP.extAdd (.fin P.floor)
+            (Becoming.EndogenousHeadroomDP.extAdd (P.stepDebit y a) (.fin (ifaceDraw O)))) (.fin R) :=
+      fun y hy => (extAdd_stepDebit_le_iff P y a (ifaceDraw O) R).mpr (haFib y hy)
+    have haMax := (extAdd_extAdd_foldExtMax_le_iff_of_ne (fun y => P.stepDebit y a) hFibNe).mpr haAll
+    have hMin :=
+      (extAdd_extAdd_foldExtMin_le_iff
+        (fun act => Becoming.EndogenousHeadroomDP.foldExtMax
+          (GenerativeViability.Core.fiber xs O (O.obs x)) (fun y => P.stepDebit y act))
+        acts).mpr ⟨a, haMem, haMax⟩
+    exact Eq.subst
+      (motive := fun v => Becoming.EndogenousHeadroomDP.ExtLe
+        (Becoming.EndogenousHeadroomDP.extAdd (.fin P.floor)
+          (Becoming.EndogenousHeadroomDP.extAdd v (.fin (ifaceDraw O)))) (.fin R))
+      (GenerativeViability.Core.fiberHeadroom_eq_foldExtMin xs acts P.stepDebit O (O.obs x)).symm
+      hMin
+
+/-- **Exact Reserve Threshold Boundary (`bipolarCone_exact_reserve_threshold_iff`):**
+When the worst total burden on `O` is `.fin B`, all-fiber viability holds if and only if
+`P.floor + B ≤ R`. -/
+theorem bipolarCone_exact_reserve_threshold_iff {X Act : Type}
+    (P : GenerativeViability.Core.Plant X Act) {xs : List X} (hNe : xs ≠ [])
+    (acts : List Act) (ifaceDraw : GenerativeViability.Core.Partition X → Nat)
+    (O : GenerativeViability.Core.Partition X) {B : Nat} (R : Nat)
+    (hBurden : GenerativeViability.Core.worstTotalBurden xs acts P.stepDebit ifaceDraw O = .fin B) :
+    (∀ x, x ∈ xs → GenerativeViability.Core.FiberViable P xs acts ifaceDraw (fun _ => R) O (O.obs x)) ↔
+      P.floor + B ≤ R :=
+  Iff.trans
+    (bipolarConeFeasible_iff_all_fibers_viable P hNe acts ifaceDraw O R).symm
+    (Eq.subst
+      (motive := fun w => Becoming.EndogenousHeadroomDP.ExtLe
+        (Becoming.EndogenousHeadroomDP.extAdd (.fin P.floor) w) (.fin R) ↔ P.floor + B ≤ R)
+      hBurden.symm (Becoming.CoreHelpers.natBle_true_iff (P.floor + B) R))
+
+/-- **Two-Wall Mutual Exclusion (`bipolarConeFeasible_excludes_both_walls`):**
+Cone feasibility excludes both the coarse left wall (fiber blindness) and the fine right wall
+(interface exhaustion). -/
+theorem bipolarConeFeasible_excludes_both_walls {X Act : Type}
+    (P : GenerativeViability.Core.Plant X Act) {xs : List X} (hNe : xs ≠ [])
+    (acts : List Act) (ifaceDraw : GenerativeViability.Core.Partition X → Nat)
+    (O : GenerativeViability.Core.Partition X) (R : Nat)
+    (hCone : BipolarConeFeasible P xs acts ifaceDraw O R) :
+    ¬ LeftWallBreached P xs acts O R ∧ ¬ RightWallBreached P ifaceDraw O R := by
+  refine ⟨?_, ?_⟩
+  · intro ⟨x, hx, hLt⟩
+    have hMax : Becoming.EndogenousHeadroomDP.ExtLe
+        (GenerativeViability.Core.totalBurden xs acts P.stepDebit ifaceDraw O (O.obs x))
+        (GenerativeViability.Core.worstTotalBurden xs acts P.stepDebit ifaceDraw O) :=
+      Becoming.EndogenousHeadroomDP.le_foldExtMax_of_mem
+        (f := fun y => GenerativeViability.Core.totalBurden xs acts P.stepDebit ifaceDraw O (O.obs y)) hx
+    have hTotalViable : Becoming.EndogenousHeadroomDP.ExtLe
+        (Becoming.EndogenousHeadroomDP.extAdd (.fin P.floor)
+          (GenerativeViability.Core.totalBurden xs acts P.stepDebit ifaceDraw O (O.obs x))) (.fin R) :=
+      Becoming.EndogenousHeadroomDP.extLe_trans
+        (GenerativeViability.Core.extAdd_mono (Becoming.EndogenousHeadroomDP.extLe_refl (.fin P.floor)) hMax)
+        hCone
+    have hHeadViable : Becoming.EndogenousHeadroomDP.ExtLe
+        (Becoming.EndogenousHeadroomDP.extAdd (.fin P.floor)
+          (GenerativeViability.Core.fiberHeadroom xs acts P.stepDebit O (O.obs x))) (.fin R) :=
+      Becoming.EndogenousHeadroomDP.extLe_trans
+        (GenerativeViability.Core.extAdd_mono
+          (Becoming.EndogenousHeadroomDP.extLe_refl (.fin P.floor))
+          (GenerativeViability.Core.extLe_add_right _ (ifaceDraw O)))
+        hTotalViable
+    exact GenerativeViability.Core.extLt_not_le hLt hHeadViable
+  · intro hRight
+    match xs, hNe with
+    | [], hEmpty => exact absurd rfl hEmpty
+    | x :: rest, _ =>
+      have hx : x ∈ x :: rest := .head _
+      have hMax : Becoming.EndogenousHeadroomDP.ExtLe
+          (GenerativeViability.Core.totalBurden (x :: rest) acts P.stepDebit ifaceDraw O (O.obs x))
+          (GenerativeViability.Core.worstTotalBurden (x :: rest) acts P.stepDebit ifaceDraw O) :=
+        Becoming.EndogenousHeadroomDP.le_foldExtMax_of_mem
+          (f := fun y => GenerativeViability.Core.totalBurden (x :: rest) acts P.stepDebit ifaceDraw O (O.obs y)) hx
+      have hTotalViable : Becoming.EndogenousHeadroomDP.ExtLe
+          (Becoming.EndogenousHeadroomDP.extAdd (.fin P.floor)
+            (GenerativeViability.Core.totalBurden (x :: rest) acts P.stepDebit ifaceDraw O (O.obs x))) (.fin R) :=
+        Becoming.EndogenousHeadroomDP.extLe_trans
+          (GenerativeViability.Core.extAdd_mono (Becoming.EndogenousHeadroomDP.extLe_refl (.fin P.floor)) hMax)
+          hCone
+      have hGeIface : Becoming.EndogenousHeadroomDP.ExtLe
+          (.fin (P.floor + ifaceDraw O))
+          (Becoming.EndogenousHeadroomDP.extAdd (.fin P.floor)
+            (GenerativeViability.Core.totalBurden (x :: rest) acts P.stepDebit ifaceDraw O (O.obs x))) := by
+        dsimp only [GenerativeViability.Core.totalBurden]
+        exact Eq.subst
+          (motive := fun z => Becoming.EndogenousHeadroomDP.ExtLe z
+            (Becoming.EndogenousHeadroomDP.extAdd (.fin P.floor)
+              (Becoming.EndogenousHeadroomDP.extAdd
+                (GenerativeViability.Core.fiberHeadroom (x :: rest) acts P.stepDebit O (O.obs x))
+                (.fin (ifaceDraw O)))))
+          rfl
+          (Eq.subst
+            (motive := fun z => Becoming.EndogenousHeadroomDP.ExtLe
+              (Becoming.EndogenousHeadroomDP.extAdd (.fin P.floor) (.fin (ifaceDraw O))) z)
+            (GenerativeViability.Core.extAdd_assoc (.fin P.floor) _ (.fin (ifaceDraw O)))
+            (GenerativeViability.Core.extAdd_mono
+              (GenerativeViability.Core.extLe_add_left P.floor _)
+              (Becoming.EndogenousHeadroomDP.extLe_refl (.fin (ifaceDraw O)))))
+      have hLe : P.floor + ifaceDraw O ≤ R :=
+        (Becoming.CoreHelpers.natBle_true_iff _ _).mp
+          (Becoming.EndogenousHeadroomDP.extLe_trans hGeIface hTotalViable)
+      exact Nat.not_le_of_lt hRight hLe
+
+/-- **Crown Jewel Mother Theorem (`bipolarConeWeb_all_diverse_iff_cone_feasible`):**
+Every member carrier `x ∈ xs` achieves `DiverseReinstantiation` on `bipolarConeWeb P xs acts ifaceDraw O (fun _ => R)`
+if and only if `(P, O, R)` satisfies the two-wall `GenerativeViability` feasibility cone
+`BipolarConeFeasible P xs acts ifaceDraw O R`. -/
+theorem bipolarConeWeb_all_diverse_iff_cone_feasible {X Act : Type}
+    (P : GenerativeViability.Core.Plant X Act) {xs : List X} (hNe : xs ≠ [])
+    (acts : List Act) (ifaceDraw : GenerativeViability.Core.Partition X → Nat)
+    (O : GenerativeViability.Core.Partition X) (R : Nat) :
+    (∀ x, x ∈ xs →
+        DiverseReinstantiation (bipolarConeWeb P xs acts ifaceDraw O (fun _ => R))
+          Prod.fst (fun t _ => Witnesses.isEvenNat t) x) ↔
+      BipolarConeFeasible P xs acts ifaceDraw O R :=
+  ⟨fun hDiv => (bipolarConeFeasible_iff_all_fibers_viable P hNe acts ifaceDraw O R).mpr
+     (fun x hx =>
+       match hDiv x hx 0 with
+       | ⟨_, _, _, _, _, _, hCls₁, _, ⟨_, hAct₁⟩, _, _⟩ =>
+         Eq.subst
+           (motive := fun y => GenerativeViability.Core.FiberViable P xs acts ifaceDraw (fun _ => R) O (O.obs y))
+           hCls₁ hAct₁.2.2),
+   fun hCone x hx N =>
+     let hFib := (bipolarConeFeasible_iff_all_fibers_viable P hNe acts ifaceDraw O R).mp hCone x hx
+     ⟨2 * N, 2 * N + 1, (x, false), (x, true),
+       Nat.le_mul_of_pos_left N Nat.zero_lt_two,
+       Nat.le_succ_of_le (Nat.le_mul_of_pos_left N Nat.zero_lt_two),
+       rfl, rfl,
+       ⟨fun hAct => Bool.noConfusion ((Witnesses.isEvenNat_two_mul N).symm.trans hAct.2.1),
+        hx, Witnesses.isEvenNat_two_mul_add_one N, hFib⟩,
+       ⟨fun hAct => Bool.noConfusion ((Witnesses.isEvenNat_two_mul_add_one N).symm.trans hAct.2.1),
+        hx, Witnesses.isEvenNat_two_mul (N + 1), hFib⟩,
+       fun hEq => Bool.noConfusion
+         ((Witnesses.isEvenNat_two_mul N).symm.trans (hEq.trans (Witnesses.isEvenNat_two_mul_add_one N)))⟩⟩
+
+/-- **Sweet-Spot Interior & Plural Recurrence (`bipolarCone_sweet_spot_interior_and_recurrence`):**
+Directly joins `GenerativeViability.Core.boundary_sweet_spot_sandwich` with `bipolarConeWeb_all_diverse_iff_cone_feasible`:
+whenever `O_coarse` hits the left wall and `O_fine` hits the right wall while `O_star` refines `O_coarse`
+and stays feasible, `O_star` sits strictly in the interior `classCount O_coarse < classCount O_star < classCount O_fine`
+and realizes `DiverseReinstantiation` for every carrier `x ∈ xs`. -/
+theorem bipolarCone_sweet_spot_interior_and_recurrence {X Act : Type}
+    (P : GenerativeViability.Core.Plant X Act) {xs : List X} (hNe : xs ≠ [])
+    (acts : List Act) (ifaceDraw : GenerativeViability.Core.Partition X → Nat)
+    (hIfaceMono : ∀ O₁ O₂, GenerativeViability.Core.classCount xs O₁ ≤ GenerativeViability.Core.classCount xs O₂ →
+      ifaceDraw O₁ ≤ ifaceDraw O₂)
+    (O_coarse O_star O_fine : GenerativeViability.Core.Partition X) (R : Nat)
+    (hCoarse : LeftWallBreached P xs acts O_coarse R)
+    (hFine : RightWallBreached P ifaceDraw O_fine R)
+    (hStar : BipolarConeFeasible P xs acts ifaceDraw O_star R)
+    (hRefCoarse : GenerativeViability.Core.Refines xs O_star O_coarse) :
+    (GenerativeViability.Core.classCount xs O_coarse < GenerativeViability.Core.classCount xs O_star ∧
+     GenerativeViability.Core.classCount xs O_star < GenerativeViability.Core.classCount xs O_fine) ∧
+    (∀ x, x ∈ xs →
+      DiverseReinstantiation (bipolarConeWeb P xs acts ifaceDraw O_star (fun _ => R))
+        Prod.fst (fun t _ => Witnesses.isEvenNat t) x) :=
+  let hSw := GenerativeViability.Core.boundary_sweet_spot_sandwich xs hNe acts P.stepDebit ifaceDraw
+    hIfaceMono O_coarse O_star O_fine P.floor R hCoarse hFine hStar hRefCoarse
+  ⟨hSw.2.2, (bipolarConeWeb_all_diverse_iff_cone_feasible P hNe acts ifaceDraw O_star R).mpr hStar⟩
+
+/-- **Wall-Impossibility Corollary (`bipolarCone_either_wall_breaks_all_carrier_recurrence`):**
+For any partition `O` hitting either the coarse left wall or the fine right wall, all-carrier
+`DiverseReinstantiation` on `bipolarConeWeb` fails. -/
+theorem bipolarCone_either_wall_breaks_all_carrier_recurrence {X Act : Type}
+    (P : GenerativeViability.Core.Plant X Act) {xs : List X} (hNe : xs ≠ [])
+    (acts : List Act) (ifaceDraw : GenerativeViability.Core.Partition X → Nat)
+    (O : GenerativeViability.Core.Partition X) (R : Nat)
+    (hWall : LeftWallBreached P xs acts O R ∨ RightWallBreached P ifaceDraw O R) :
+    ¬ (∀ x, x ∈ xs →
+        DiverseReinstantiation (bipolarConeWeb P xs acts ifaceDraw O (fun _ => R))
+          Prod.fst (fun t _ => Witnesses.isEvenNat t) x) :=
+  fun hAll =>
+    let hCone := (bipolarConeWeb_all_diverse_iff_cone_feasible P hNe acts ifaceDraw O R).mp hAll
+    let hEx := bipolarConeFeasible_excludes_both_walls P hNe acts ifaceDraw O R hCone
+    match hWall with
+    | Or.inl hL => hEx.1 hL
+    | Or.inr hR => hEx.2 hR
 
 end StructuralRecurrence.FullPictureBridge

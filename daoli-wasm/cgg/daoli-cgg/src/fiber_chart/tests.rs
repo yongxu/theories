@@ -808,3 +808,403 @@ fn consultation3_multi_root_merge_saturation_hash_injectivity_and_update_top2() 
     assert_eq!(r_multi.str("fate"), Some("PROJECTED"));
     assert_eq!(r_multi.get("parse_count_saturated").and_then(|v| v.as_bool()), Some(false));
 }
+
+#[test]
+fn interactive_overlay_defaults_to_s2_preserves_explicit_s1_and_enforces_s3_u_fw2_lock() {
+    // 1. Omitted stratum in `custom_entries` MUST default to S2 (never silently promoted to S1).
+    let req_default = json::parse(
+        r#"{
+            "text": "甲观鲲",
+            "lexicon_overlay": {
+                "custom_entries": [
+                    {
+                        "glyph": "鲲",
+                        "category": "CARRIER",
+                        "provenance": "interactive_overlay",
+                        "role_frame": {"slot": "target"}
+                    }
+                ]
+            }
+        }"#,
+    )
+    .unwrap();
+    let r_def = op15(&req_default);
+    assert_eq!(r_def.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_def:?}");
+    assert_eq!(r_def.str("stratum"), Some("S2"), "{r_def:?}");
+    assert_eq!(r_def.get("has_open_locus").and_then(|v| v.as_bool()), Some(false));
+    let raw_def = json::stringify(&r_def);
+    assert!(raw_def.contains("\"provenance\":\"interactive_overlay\""));
+    assert!(raw_def.contains("\"role_frame\""));
+
+    // 2. Explicit `"stratum": "S1"` is preserved.
+    let req_s1 = json::parse(
+        r#"{
+            "text": "甲观鲲",
+            "lexicon_overlay": {
+                "custom_entries": [
+                    {"glyph": "鲲", "category": "CARRIER", "stratum": "S1"}
+                ]
+            }
+        }"#,
+    )
+    .unwrap();
+    let r_s1 = op15(&req_s1);
+    assert_eq!(r_s1.get("ok").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(r_s1.str("stratum"), Some("S1"), "{r_s1:?}");
+
+    // 3. `triggers_projected: true` on custom entry triggers PROJECTED fate & blindness obligation.
+    let req_proj = json::parse(
+        r#"{
+            "text": "甲观鲲",
+            "lexicon_overlay": {
+                "custom_entries": [
+                    {"glyph": "鲲", "category": "CARRIER", "stratum": "S2", "triggers_projected": true}
+                ]
+            }
+        }"#,
+    )
+    .unwrap();
+    let r_proj = op15(&req_proj);
+    assert_eq!(r_proj.get("projected_triggered").and_then(|v| v.as_bool()), Some(true), "{r_proj:?}");
+    assert_eq!(r_proj.str("fate"), Some("PROJECTED"));
+
+    // 4. S3 custom entry enforces FW2 offer tagging + blocks S1->S3 smuggling + rejects lean_anchors.
+    let req_s3 = json::parse(
+        r#"{
+            "text": "仁",
+            "lexicon_overlay": {
+                "custom_entries": [
+                    {"glyph": "仁", "category": "CARRIER", "stratum": "S3", "offer_tag": "fw2:仁爱"}
+                ]
+            }
+        }"#,
+    )
+    .unwrap();
+    let r_s3 = op15(&req_s3);
+    assert_eq!(r_s3.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_s3:?}");
+    assert_eq!(r_s3.str("stratum"), Some("S3"));
+    let offers = r_s3
+        .get("taint")
+        .and_then(|t| t.get("offers"))
+        .and_then(|o| o.as_array())
+        .expect("offers");
+    assert!(offers.iter().any(|x| x.as_str() == Some("fw2:仁爱")), "{offers:?}");
+
+    let req_s3_smuggle = json::parse(
+        r#"{
+            "text": "律推仁",
+            "lexicon_overlay": {
+                "custom_entries": [
+                    {"glyph": "仁", "category": "CARRIER", "stratum": "S3"}
+                ]
+            }
+        }"#,
+    )
+    .unwrap();
+    let r_smug = op15(&req_s3_smuggle);
+    assert_eq!(r_smug.get("ok").and_then(|v| v.as_bool()), Some(false));
+    assert_eq!(r_smug.str("status"), Some("REJECTED_FW2"));
+
+    let req_s3_anchor = json::parse(
+        r#"{
+            "text": "仁",
+            "lexicon_overlay": {
+                "custom_entries": [
+                    {"glyph": "仁", "category": "CARRIER", "stratum": "S3", "lean_anchors": ["Becoming.Fake"]}
+                ]
+            }
+        }"#,
+    )
+    .unwrap();
+    let r_anc = op15(&req_s3_anchor);
+    assert_eq!(r_anc.get("ok").and_then(|v| v.as_bool()), Some(false));
+
+    // 5. U custom entry enforces FW2 lock and triggers REJECTED_READING_U + E-READ-IMPORT.
+    let req_u = json::parse(
+        r#"{
+            "text": "甲观鲲",
+            "lexicon_overlay": {
+                "custom_entries": [
+                    {"glyph": "鲲", "category": "CARRIER", "stratum": "U"}
+                ]
+            }
+        }"#,
+    )
+    .unwrap();
+    let r_u = op15(&req_u);
+    assert_eq!(r_u.get("ok").and_then(|v| v.as_bool()), Some(false));
+    assert_eq!(r_u.str("status"), Some("REJECTED_READING_U"));
+
+    // 6. Per-entry `stratum` in `binding` objects.
+    let req_binding = json::parse(
+        r#"{
+            "text": "甲观鲲",
+            "lexicon_overlay": {
+                "binding": {
+                    "entity_map": [["鲲", "kun", "S2"]]
+                }
+            }
+        }"#,
+    )
+    .unwrap();
+    let r_b = op15(&req_binding);
+    assert_eq!(r_b.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_b:?}");
+    assert_eq!(r_b.str("stratum"), Some("S2"), "{r_b:?}");
+}
+
+#[test]
+fn interactive_open_locus_prompts_disambiguation_pin_and_wen_prelude_roundtrip() {
+    // 1. `open_locus_prompts` deterministically emitted for each unmapped glyph.
+    let r_open = op15(&Value::object(&[("text", Value::from("甲观鲲"))]));
+    assert_eq!(r_open.str("status"), Some("UNDECIDED_UNMAPPED_YET"));
+    let prompts = r_open
+        .get("open_locus_prompts")
+        .and_then(|v| v.as_array())
+        .expect("open_locus_prompts");
+    assert_eq!(prompts.len(), 1);
+    assert_eq!(prompts[0].str("glyph"), Some("鲲"));
+    assert_eq!(prompts[0].str("default_stratum"), Some("S2"));
+    assert_eq!(prompts[0].str("wen_template"), Some("鲲者，……也"));
+    let cats = prompts[0]
+        .get("suggested_categories")
+        .and_then(|v| v.as_array())
+        .expect("suggested_categories");
+    assert_eq!(cats.len(), 6);
+    assert_eq!(cats[0].as_str(), Some("CARRIER"));
+    let strata = prompts[0]
+        .get("allowed_strata")
+        .and_then(|v| v.as_array())
+        .expect("allowed_strata");
+    assert_eq!(strata.len(), 4);
+
+    // 2. Honest `disambiguation_pin`: promote alt #2 without collapsing parse_count / alternatives.
+    let r_amb = op15(&Value::object(&[("text", Value::from("甲观乙与彼"))]));
+    assert_eq!(r_amb.str("status"), Some("AMBIGUOUS_MULTI_PARSE"));
+    let alts = r_amb
+        .get("alternatives")
+        .and_then(|v| v.as_array())
+        .expect("alternatives");
+    assert_eq!(alts.len(), 2);
+    let h0 = alts[0].str("ast_hash").expect("h0");
+    let h1 = alts[1].str("ast_hash").expect("h1");
+    assert_ne!(h0, h1);
+    assert_eq!(h1.len(), 16);
+
+    // Pin via object `{"ast_hash": h1}`
+    let r_pin_obj = op15(&Value::object(&[
+        ("text", Value::from("甲观乙与彼")),
+        ("disambiguation_pin", Value::object(&[("ast_hash", Value::from(h1))])),
+    ]));
+    assert_eq!(r_pin_obj.str("pinned_ast_hash"), Some(h1));
+    assert_eq!(r_pin_obj.str("status"), Some("AMBIGUOUS_MULTI_PARSE"));
+    assert_eq!(
+        r_pin_obj.get("ambiguous_multi_parse").and_then(|v| v.as_bool()),
+        Some(true)
+    );
+    assert!(r_pin_obj.get("parse_count").and_then(|v| v.as_u64()).unwrap_or(0) >= 2);
+    assert_eq!(
+        r_pin_obj.get("alternatives").and_then(|v| v.as_array()).map(|a| a.len()),
+        Some(2)
+    );
+    assert_eq!(r_pin_obj.get("ast"), alts[1].get("ast"));
+    assert_ne!(r_pin_obj.get("ast"), alts[0].get("ast"));
+
+    // Pin via bare string `h1`
+    let r_pin_str = op15(&Value::object(&[
+        ("text", Value::from("甲观乙与彼")),
+        ("disambiguation_pin", Value::from(h1)),
+    ]));
+    assert_eq!(r_pin_str.str("pinned_ast_hash"), Some(h1));
+    assert_eq!(r_pin_str.get("ast"), alts[1].get("ast"));
+
+    // Missing `ast_hash` -> clean `E-PIN-NOT-FOUND`, no trap, no silent collapse.
+    let r_bad_pin = op15(&Value::object(&[
+        ("text", Value::from("甲观乙与彼")),
+        ("disambiguation_pin", Value::from("deadbeef00000000")),
+    ]));
+    assert!(matches!(r_bad_pin.get("pinned_ast_hash"), Some(Value::Null)));
+    let err_codes = r_bad_pin
+        .get("error_codes")
+        .and_then(|v| v.as_array())
+        .expect("error_codes");
+    assert!(err_codes.iter().any(|x| x.as_str() == Some("E-PIN-NOT-FOUND")), "{err_codes:?}");
+    assert_eq!(r_bad_pin.str("status"), Some("AMBIGUOUS_MULTI_PARSE"));
+
+    // 3. Canonical Wen prelude lines round-trip cleanly with exact stratum & FW2 locks.
+    let r_wen_s2 = op15(&Value::object(&[(
+        "text",
+        Value::from("[S2 CARRIER] 鲲者，物也。\n甲观鲲。"),
+    )]));
+    assert_eq!(r_wen_s2.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_wen_s2:?}");
+    assert_eq!(r_wen_s2.get("has_open_locus").and_then(|v| v.as_bool()), Some(false));
+    assert_eq!(r_wen_s2.str("stratum"), Some("S2"));
+
+    let r_wen_s3_smuggle = op15(&Value::object(&[(
+        "text",
+        Value::from("[S3 CARRIER offer=fw2:仁] 仁者，愿也。\n律推仁。"),
+    )]));
+    assert_eq!(r_wen_s3_smuggle.get("ok").and_then(|v| v.as_bool()), Some(false));
+    assert_eq!(r_wen_s3_smuggle.str("status"), Some("REJECTED_FW2"));
+}
+
+#[test]
+fn audit_130_fw2_overlay_downgrade_unmapped_yet_and_prelude_regressions() {
+    fn assert_fw2_rejected(resp: &Value, label: &str) {
+        assert_eq!(
+            resp.get("ok").and_then(|v| v.as_bool()),
+            Some(false),
+            "{label}: expected ok=false, got {resp:?}"
+        );
+        assert_eq!(
+            resp.str("status"),
+            Some("REJECTED_FW2"),
+            "{label}: expected REJECTED_FW2, got {resp:?}"
+        );
+        assert_eq!(
+            resp.get("kernel_admissible").and_then(|v| v.as_bool()),
+            Some(false),
+            "{label}: expected kernel_admissible=false, got {resp:?}"
+        );
+        let has_code = resp
+            .get("error_codes")
+            .and_then(|v| v.as_array())
+            .is_some_and(|arr| arr.iter().any(|x| x.as_str() == Some("E-FW2-SMUGGLE")));
+        assert!(has_code, "{label}: expected E-FW2-SMUGGLE in error_codes, got {resp:?}");
+    }
+
+    // 1. Exact #130 P0-1 triggers: custom_entries downgrade (S1 & omitted->S2), Wen prelude downgrade, X者Y也 overwrite.
+    let trig_s1 = json::parse(
+        r#"{"text":"律推义","lexicon_overlay":{"custom_entries":[{"glyph":"义","stratum":"S1"}]}}"#,
+    )
+    .unwrap();
+    assert_fw2_rejected(&op15(&trig_s1), "custom_entries yi S1");
+
+    let trig_omit = json::parse(
+        r#"{"text":"律推义","lexicon_overlay":{"custom_entries":[{"glyph":"义"}]}}"#,
+    )
+    .unwrap();
+    assert_fw2_rejected(&op15(&trig_omit), "custom_entries yi omitted stratum");
+
+    let trig_wen_yi = Value::object(&[(
+        "text",
+        Value::from("[S1 CARRIER] 义者，物也。\n律推义。"),
+    )]);
+    assert_fw2_rejected(&op15(&trig_wen_yi), "wen prelude S1 yi");
+
+    let trig_wen_ss = Value::object(&[(
+        "text",
+        Value::from("[S1 CARRIER] 生生者，物也。\n律推生生。"),
+    )]);
+    assert_fw2_rejected(&op15(&trig_wen_ss), "wen prelude S1 shengsheng");
+
+    let trig_def_yi = Value::object(&[("text", Value::from("义者，愿也。\n律推义。"))]);
+    assert_fw2_rejected(&op15(&trig_def_yi), "X者Y也 overwrite static S3 yi");
+
+    // Other static S3 glyphs & binding/custom_lexicon_keys/verb_registry_overlay vectors.
+    for g in ["愿", "应", "宜", "勿", "欲", "敢", "向", "生生", "应当"] {
+        let req = json::parse(&format!(
+            r#"{{"text":"律推{g}","lexicon_overlay":{{"custom_entries":[{{"glyph":"{g}","stratum":"S1"}}]}}}}"#
+        ))
+        .unwrap();
+        assert_fw2_rejected(&op15(&req), g);
+    }
+    let trig_binding = json::parse(
+        r#"{"text":"律推义","lexicon_overlay":{"binding":{"entity_map":[["义","yi","S1"]]}}}"#,
+    )
+    .unwrap();
+    assert_fw2_rejected(&op15(&trig_binding), "binding entity_map yi S1");
+
+    let trig_custom_key = json::parse(
+        r#"{"text":"律推义","lexicon_overlay":{"custom_lexicon_keys":["义"]}}"#,
+    )
+    .unwrap();
+    assert_fw2_rejected(&op15(&trig_custom_key), "custom_lexicon_keys yi");
+
+    let trig_verb_reg = json::parse(
+        r#"{"text":"律推义","lexicon_overlay":{"verb_registry_overlay":["义"]}}"#,
+    )
+    .unwrap();
+    assert_fw2_rejected(&op15(&trig_verb_reg), "verb_registry_overlay yi");
+
+    // 2. X者，Y也 must NOT overwrite existing S2/S3 interactive_overlay entries.
+    let keep_s2_ov = json::parse(
+        r#"{
+            "text": "鲲者，物也。\n甲观鲲。",
+            "lexicon_overlay": {
+                "custom_entries": [
+                    {"glyph": "鲲", "category": "CARRIER", "stratum": "S2", "provenance": "interactive_overlay"}
+                ]
+            }
+        }"#,
+    )
+    .unwrap();
+    let r_s2 = op15(&keep_s2_ov);
+    assert_eq!(r_s2.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_s2:?}");
+    assert_eq!(r_s2.str("stratum"), Some("S2"), "X者Y也 must not downgrade S2 interactive_overlay");
+
+    let keep_s3_ov = json::parse(
+        r#"{
+            "text": "仁者，愿也。\n律推仁。",
+            "lexicon_overlay": {
+                "custom_entries": [
+                    {"glyph": "仁", "category": "CARRIER", "stratum": "S3", "provenance": "interactive_overlay"}
+                ]
+            }
+        }"#,
+    )
+    .unwrap();
+    assert_fw2_rejected(&op15(&keep_s3_ov), "X者Y也 must not overwrite S3 interactive_overlay");
+
+    // 3. Defense-in-depth in OverlayLexicon::lookup: direct downgraded map insertion cannot lower static S3/forbid_lean_anchors.
+    let mut manual_ov = super::lex::OverlayLexicon::default();
+    let mut forged = super::lex::lookup_static("物", None).expect("static 物");
+    forged.glyph = String::from("义");
+    forged.stratum = Stratum::S1;
+    forged.forbid_lean_anchors = false;
+    forged.offer_id = None;
+    forged.offer_tag = None;
+    manual_ov.entries.insert(String::from("义"), forged);
+    let looked_up = manual_ov.lookup("义");
+    assert_eq!(looked_up.stratum, Stratum::S3);
+    assert!(looked_up.forbid_lean_anchors);
+    assert!(looked_up.offer_id.is_some());
+    assert!(looked_up.offer_tag.is_some());
+
+    // 4. [P1-3] Rule 2 UNMAPPED_YET preserved in Wen prelude.
+    let r_unmapped_wen = op15(&Value::object(&[(
+        "text",
+        Value::from("[S2 UNMAPPED_YET] 鲲者，物也。\n甲观鲲。"),
+    )]));
+    assert_eq!(r_unmapped_wen.get("has_open_locus").and_then(|v| v.as_bool()), Some(true), "{r_unmapped_wen:?}");
+    assert_eq!(r_unmapped_wen.str("status"), Some("UNDECIDED_UNMAPPED_YET"), "{r_unmapped_wen:?}");
+    assert!(contains_unmapped(&r_unmapped_wen, "鲲"), "{r_unmapped_wen:?}");
+    assert_eq!(r_unmapped_wen.get("kernel_admissible").and_then(|v| v.as_bool()), Some(false), "{r_unmapped_wen:?}");
+
+    // 5. [P2-6] Non-empty string lean_anchors on S3 custom_entry rejected with E-FW2-SMUGGLE.
+    let req_str_anchor = json::parse(
+        r#"{
+            "text": "仁",
+            "lexicon_overlay": {
+                "custom_entries": [
+                    {"glyph": "仁", "category": "CARRIER", "stratum": "S3", "lean_anchors": "Becoming.Fake"}
+                ]
+            }
+        }"#,
+    )
+    .unwrap();
+    assert_fw2_rejected(&op15(&req_str_anchor), "string lean_anchors on S3");
+
+    // 6. [P2-6] Unknown Wen prelude header tokens rejected cleanly (no silent fallback to Carrier).
+    for bad_wen in [
+        "[S2 VERB_ACTION BOGUS] 鲲者，物也。\n甲观鲲。",
+        "[S2:BOGUS] 鲲者，物也。\n甲观鲲。",
+    ] {
+        let r_bad = op15(&Value::object(&[("text", Value::from(bad_wen))]));
+        assert_eq!(r_bad.get("ok").and_then(|v| v.as_bool()), Some(false), "{bad_wen}: {r_bad:?}");
+        assert_eq!(
+            r_bad.get("error").and_then(|e| e.str("code")),
+            Some("E-CGG-SYNTAX"),
+            "{bad_wen}: {r_bad:?}"
+        );
+    }
+}

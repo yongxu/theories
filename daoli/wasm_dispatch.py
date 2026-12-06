@@ -11,6 +11,7 @@ eternal premise satisfaction (`NEVER_CERTIFIED_BY_FINITE_LOGS`).
 """
 from __future__ import annotations
 
+from fractions import Fraction
 import importlib.util
 import json
 from pathlib import Path
@@ -158,6 +159,110 @@ def run_prc_via_wasm(
     }
     if command in {"run", "monitor"} and "overall_certification" not in report:
         report["overall_certification"] = ANTI_GREEN_LIGHT_CERTIFICATION
+    return report
+
+
+CORE_STEP_SEMANTICS_OP: int = 7
+_STEP_EXACT_RAT_FIELDS: frozenset[str] = frozenset(
+    {"storage_before", "storage_after", "draw", "supply", "bound_R"}
+)
+
+
+def _decode_exact_rat(value: Any, *, force_fraction: bool = False) -> Any:
+    if isinstance(value, dict) and value.get("tag") == "Rat":
+        return Fraction(int(value["num"]), int(value["den"]))
+    if isinstance(value, str) and "/" in value:
+        parts = value.split("/")
+        if len(parts) == 2 and parts[0].lstrip("-").isdigit() and parts[1].isdigit():
+            return Fraction(int(parts[0]), int(parts[1]))
+    if force_fraction and isinstance(value, int) and not isinstance(value, bool):
+        return Fraction(value, 1)
+    return value
+
+
+def _uses_exact_rational(raw_bundle: dict[str, Any]) -> bool:
+    q = raw_bundle.get("query")
+    if isinstance(q, dict) and q.get("scale_sort") == "exactRational":
+        return True
+    decls = raw_bundle.get("declarations")
+    if isinstance(decls, list):
+        return any(isinstance(d, dict) and d.get("scale_sort") == "exactRational" for d in decls)
+    return False
+
+
+def _decode_step_row(row: dict[str, Any], *, exact_rat: bool) -> dict[str, Any]:
+    out = dict(row)
+    for key in _STEP_EXACT_RAT_FIELDS:
+        if key in out:
+            force = exact_rat and key in {"storage_before", "storage_after", "bound_R"}
+            out[key] = _decode_exact_rat(out[key], force_fraction=force)
+    if "state_after" in out:
+        out["state_after"] = _decode_exact_rat(out["state_after"])
+    return out
+
+
+def run_prc_step_semantics_via_wasm(
+    raw_bundle: dict[str, Any] | None,
+    *,
+    steps: int | None = None,
+    repo_root: Path | None = None,
+) -> dict[str, Any]:
+    """Execute PRC1 `run` step semantics via `daoli-core-wasm` op 7."""
+    if not isinstance(raw_bundle, dict):
+        return {
+            "verdict": "INVALID_INPUT",
+            "exit_code": 2,
+            "reason": "Missing bundle payload for WASM step semantics",
+            "overall_certification": ANTI_GREEN_LIGHT_CERTIFICATION,
+        }
+    try:
+        payload = prc_ir.json_safe(raw_bundle)
+        if steps is not None:
+            payload = {**payload, "steps": prc_ir.json_safe(steps)}
+        encoded = wasm_client.encode_json_no_floats(payload)
+        raw_out = wasm_client.invoke_module(
+            "core",
+            CORE_STEP_SEMANTICS_OP,
+            encoded,
+            repo_root=repo_root,
+        )
+    except (ValueError, TypeError) as exc:
+        return {
+            "verdict": "INVALID_INPUT",
+            "exit_code": 2,
+            "reason": str(exc),
+            "overall_certification": ANTI_GREEN_LIGHT_CERTIFICATION,
+        }
+    if "verdict" not in raw_out and isinstance(raw_out.get("error"), dict):
+        code = str(raw_out["error"].get("code") or "INVALID_INPUT")
+        verdict = "COMPILE_ERROR:FLOAT_FORBIDDEN" if code == "E-JSON:EXACT-NUMBER" else "INVALID_INPUT"
+        return {
+            "verdict": verdict,
+            "exit_code": prc_ir.verdict_exit_code(verdict),
+            "reason": code,
+            "overall_certification": ANTI_GREEN_LIGHT_CERTIFICATION,
+        }
+    exact_rat = _uses_exact_rational(raw_bundle)
+    report = _decode_step_row(raw_out, exact_rat=exact_rat)
+    if isinstance(report.get("trace"), list):
+        report["trace"] = [
+            _decode_step_row(item, exact_rat=exact_rat) if isinstance(item, dict) else item
+            for item in report["trace"]
+        ]
+    if isinstance(report.get("trajectory"), list):
+        report["trajectory"] = [
+            {**node, "state": _decode_exact_rat(node["state"])}
+            if isinstance(node, dict) and "state" in node
+            else node
+            for node in report["trajectory"]
+        ]
+    verdict = _normalize_wasm_verdict(report.get("verdict"))
+    exit_code = report.get("exit_code")
+    if not isinstance(exit_code, int) or isinstance(exit_code, bool):
+        exit_code = prc_ir.verdict_exit_code(verdict)
+    report["verdict"] = verdict
+    report["exit_code"] = exit_code
+    report["overall_certification"] = ANTI_GREEN_LIGHT_CERTIFICATION
     return report
 
 

@@ -154,7 +154,7 @@ The [Chinese crosswalk][xwalk] lists “Medical thought” among its absences an
 [premrec]: ../../../../../../../theories/becoming/results/records/premise-recognition-envelope-and-refutability.md
 [evalrec]: ../../../../../../../theories/becoming/results/records/evaluative-independence-universal.md
 [castrec]: ../../../../../../../theories/becoming/results/records/interventional-causal-abstraction-and-goodhart.md
-[tvlean]: ../../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean#L123
+[tvlean]: ../../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L121
 [weightlean]: ../../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weightings.lean#L6244
 [xwalk]: ../../../../../../../theories/becoming/results/atlas/crosswalk/chinese-classical.md
 [sys]: ../../../../../../../theories/becoming/results/atlas/crosswalk/systems-cybernetics.md

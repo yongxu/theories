@@ -59,6 +59,8 @@ class ParseResult:
     severed_present: bool = False
     parse_count: int = 1
     parse_count_saturated: bool = False
+    open_locus_prompts: tuple[dict[str, Any], ...] = ()
+    pinned_ast_hash: str | None = None
 
 
 def _serialize_lex_entry(entry: LexEntry) -> dict[str, Any]:
@@ -429,6 +431,8 @@ def compile_chinese_sentence(
     context_school: str | None = None,
     custom_lexicon: dict[str, LexEntry] | None = None,
     registry: VerbRegistry | None = None,
+    disambiguation_pin: str | None = None,
+    lexicon_overlay: Mapping[str, Any] | None = None,
 ) -> ParseResult:
     """Compile a Classical Chinese sentence via Rust WASM Op 15 into a `SemExpr` AST."""
     if not text or not text.strip():
@@ -447,20 +451,28 @@ def compile_chinese_sentence(
             severed_present=False,
             parse_count=0,
             parse_count_saturated=False,
+            open_locus_prompts=(),
+            pinned_ast_hash=None,
         )
 
-    overlay: dict[str, Any] = {}
+    overlay: dict[str, Any] = dict(lexicon_overlay) if lexicon_overlay else {}
     if custom_lexicon:
-        overlay["custom_entries"] = [_serialize_lex_entry(e) for e in custom_lexicon.values()]
-        overlay["custom_lexicon_keys"] = sorted(custom_lexicon.keys())
+        existing_entries = list(overlay.get("custom_entries") or ())
+        existing_entries.extend(_serialize_lex_entry(e) for e in custom_lexicon.values())
+        overlay["custom_entries"] = existing_entries
+        existing_keys = list(overlay.get("custom_lexicon_keys") or ())
+        overlay["custom_lexicon_keys"] = sorted(set(existing_keys) | set(custom_lexicon.keys()))
     if registry is not None:
-        overlay["verb_registry_overlay"] = sorted(registry.names())
+        existing_verbs = list(overlay.get("verb_registry_overlay") or ())
+        overlay["verb_registry_overlay"] = sorted(set(existing_verbs) | set(registry.names()))
 
     req: dict[str, Any] = {"text": text}
     if context_school:
         req["context_school"] = context_school
     if overlay:
         req["lexicon_overlay"] = overlay
+    if disambiguation_pin is not None and str(disambiguation_pin).strip():
+        req["disambiguation_pin"] = {"ast_hash": str(disambiguation_pin).strip()}
 
     resp = invoke_module(
         "daoli_cgg_wasm",
@@ -552,11 +564,22 @@ def compile_chinese_sentence(
             alt_ast = alt.get("ast")
             ambig.append({
                 "index": idx,
+                "rank": int(alt.get("rank", idx + 1)),
+                "ast_hash": str(alt.get("ast_hash", "")),
                 "status": str(alt.get("status") or raw_status),
                 "fate": str(alt.get("fate") or raw_fate),
                 "quotient_sig": str(alt.get("quotient_sig", "")),
                 "clause_structure": _describe_structure(_hydrate_sem_expr(alt_ast)) if isinstance(alt_ast, dict) else "",
             })
+
+    raw_prompts = resp.get("open_locus_prompts")
+    open_locus_prompts: tuple[dict[str, Any], ...] = tuple(
+        dict(p) for p in (raw_prompts or ()) if isinstance(p, Mapping)
+    )
+    raw_pinned = resp.get("pinned_ast_hash")
+    pinned_ast_hash: str | None = (
+        str(raw_pinned) if isinstance(raw_pinned, str) and raw_pinned.strip() else None
+    )
 
     has_blocking_diag = any(
         d.code.startswith(("E-FW1", "E-FW2", "E-READ", "E-SPPF", "E-PARSE", "E-EMPTY", "E-CGG"))
@@ -564,7 +587,16 @@ def compile_chinese_sentence(
     )
     ok = bool(resp.get("ok")) and (expr is not None) and not has_blocking_diag
     if not raw_status:
-        status = "UNDECIDED_UNMAPPED_YET" if has_open_locus else ("KERNEL_ADMISSIBLE" if ok else "REJECTED_PARSE")
+        if has_open_locus:
+            status = "UNDECIDED_UNMAPPED_YET"
+        elif ok:
+            status = "KERNEL_ADMISSIBLE"
+        elif any(d.code.startswith("E-FW2") for d in diags):
+            status = "REJECTED_FW2"
+        elif any(d.code.startswith("E-READ") for d in diags):
+            status = "REJECTED_READING_U"
+        else:
+            status = "REJECTED_PARSE"
     else:
         status = raw_status
     if status == "KERNEL_ADMISSIBLE" and not ok:
@@ -595,6 +627,8 @@ def compile_chinese_sentence(
         severed_present=severed_present,
         parse_count=parse_count,
         parse_count_saturated=parse_count_saturated,
+        open_locus_prompts=open_locus_prompts,
+        pinned_ast_hash=pinned_ast_hash,
     )
 
 

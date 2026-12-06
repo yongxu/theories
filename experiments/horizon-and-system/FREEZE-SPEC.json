@@ -1,0 +1,87 @@
+{
+  "schema": "ev19-stage2-freeze-v1",
+  "item": "EV19",
+  "status": "frozen_awaiting_ren_download_authorization",
+  "data_opened": false,
+  "data_downloaded": false,
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "selected_system": {
+    "citation": "Sanchez A, Gore J (2013) Feedback between Population and Evolutionary Dynamics Determines the Fate of Social Microbial Populations. PLOS Biology 11(4): e1001547.",
+    "doi": "10.1371/journal.pbio.1001547",
+    "license": "CC-BY-4.0",
+    "estimated_size_mb": 4,
+    "expected_files": [
+      "journal.pbio.1001547.s001",
+      "journal.pbio.1001547.s002",
+      "journal.pbio.1001547.s003",
+      "journal.pbio.1001547.s004"
+    ],
+    "download_authorized_by_ren": false
+  },
+  "correspondence_map": {
+    "shared_condition": "extracellular_monosaccharide_pool_glucose_fructose",
+    "renewal": "cooperator_SUC2_plus_invertase_sucrose_hydrolysis",
+    "standing_draw": "daily_serial_dilution_factor_D",
+    "drawing_kind": "suc2_delta_cheaters_non_hydrolyzing_consumers",
+    "conditions_apart_split": "isolated_replicates_or_local_patches_vs_well_mixed_shared_pool",
+    "ev18_plural_loop_tested": false,
+    "ev18_plural_loop_note": "NOT tested here because SUC2+ yeast cooperators directly consume the hydrolyzed glucose they produce."
+  },
+  "inputs": [
+    "initial_total_density_N0",
+    "initial_cooperator_fraction_f0",
+    "daily_dilution_factor_D",
+    "sucrose_concentration_pct"
+  ],
+  "calibration_split_rule": {
+    "calibration_fold": "odd_indexed_dilution_regimes_only",
+    "heldout_fold": "even_indexed_dilution_regimes_blind",
+    "max_free_parameters_per_model": 1
+  },
+  "models": {
+    "M_H_account": {
+      "label": "Coupled Cooperator-Support Horizon (EV17/EV18 Account)",
+      "formula": "M_eff = f0 * N0 - N_need(D); predict SURVIVE iff M_eff >= 0; else COLLAPSE by crossing horizon T_cross <= ceil((f0 * N0) / max(draw_excess, eps))",
+      "uses_f0": true,
+      "uses_selection_sign_alone": false
+    },
+    "R1_PriceSelectionSign": {
+      "label": "Rival 1: Within-Population Cheater Selection Sign",
+      "formula": "delta_f_cheat = f_cheat(t1) - f_cheat(t0); predict COLLAPSE iff delta_f_cheat > 0",
+      "discriminates_against": "M_H separates populations with identical delta_f_cheat > 0 via M_eff >= 0 vs < 0 (EV17 same terms, opposite verdicts)."
+    },
+    "R2_DensityOnlyAllee": {
+      "label": "Rival 2: Uncoupled Total-Density Allee Threshold",
+      "formula": "predict SURVIVE iff N0 >= N_crit(D) (1 fitted scalar threshold per D on calibration fold, ignoring f0)",
+      "discriminates_against": "At matched total density N0 across varied cooperator fractions f0, M_H tracks cooperator support f0 * N0 rather than total N0."
+    },
+    "R3_PublishedMechanisticODE": {
+      "label": "Rival 3: Sanchez & Gore Published 2D Cooperative-Growth ODE",
+      "formula": "2D coupled population + cooperator fraction ODE calibrated on constant regimes",
+      "expected_relationship": "EQUIVALENCE_CONTROL_NOT_SUPERIORITY"
+    }
+  },
+  "frozen_predictions": {
+    "P1_selection_sign_blindness_vs_R1": {
+      "statement": "Within-group cheater selection delta_f_cheat > 0 occurs in >= 3/5 of both surviving and collapsing cohorts, so R1 fails to separate fates while M_H beats R1 on held-out balanced accuracy by >= 1/5.",
+      "min_positive_share_in_survivors": "3/5",
+      "min_positive_share_in_collapsers": "3/5",
+      "min_bal_acc_advantage_over_R1": "1/5",
+      "defeat_criterion": "DEFEATED if BalAcc(M_H) - BalAcc(R1) < 1/5 or positive cheater selection is absent in survivors."
+    },
+    "P2_coupled_support_vs_R2_density_only": {
+      "statement": "On held-out equal-N0 / varied-f0 slices, M_H beats same-parameter density-only R2 on held-out balanced accuracy by >= 3/25.",
+      "min_bal_acc_advantage_over_R2": "3/25",
+      "defeat_criterion": "EQUIVALENT_NO_GAIN or DEFEATED if BalAcc(M_H) - BalAcc(R2) < 3/25."
+    },
+    "P3_crossing_horizon_upper_bound": {
+      "statement": "At least 4/5 of collapsing trajectories cross below viability floor at or before frozen upper bound T_cross.",
+      "min_horizon_coverage": "4/5",
+      "defeat_criterion": "DEFEATED if fraction crossing on/before T_cross < 4/5."
+    },
+    "P4_equivalence_to_R3_ODE": {
+      "statement": "Against the published 2D ODE R3 using identical inputs, agreement within +-1/20 balanced accuracy is recorded honestly as EQUIVALENT_MECHANISTIC_SUMMARY, never reworded as superiority.",
+      "equivalence_band": "1/20"
+    }
+  }
+}
