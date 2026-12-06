@@ -1,10 +1,10 @@
 # Wave B1 (`CCE1`) — Continuous Concept Emergence Lean 4 Formal Bridge Notes
 
-**Status:** Phase-1 static-ready (`EXACT_LEAN=0`, targeting Solo `-j 1` **Slot 11** behind `UFOLD2` Slot 10), tracked on [the Becoming workboard](../../_process/BECOMING-WORKBOARD.md).
+**Status:** Phase-2 Lean v4.30.0-rc2 kernel-verified (`BO10` Solo Heavy `-j 4` **Slot 11**; `continuous-concept-emergence-verification.json` receipt emitted & `--check-only` passed; `9/9` full tamper suite OK; queued for `HC1` registration into `lakefile.toml` / manifests), tracked on [the Becoming workboard](../../_process/BECOMING-WORKBOARD.md).
 
 **Scope & Epistemic Hygiene (`AGENTS.md` Rules 1–2):**
 This note documents the formal Lean 4 bridge package [`ContinuousConceptEmergence`](../../experiments/integrated-correction/general-framework/generative-basis/lean/continuous-concept-emergence/ContinuousConceptEmergence.lean) connecting `CS2`'s discrete oracle-free history splitting (`EndogenousDiscovery`) and `TC1`'s frozen Stage-0 nonlinear concept emergence and Stage-1 grokking pass-through labs. Throughout this document, every claim is explicitly tagged as:
-- **`[Stated in Lean — pending Slot 11 build]`** — authored in Lean 4.30.0-rc2 and statically verified (`--scan-only` + `--static-only` tamper gates), awaiting Solo `-j 1` Lean kernel compilation & receipt emission in Slot 11.
+- **`[Proved in Lean v4.30.0-rc2]`** — kernel-compiled and axiom-audited (`4` modules, `82` declarations, `38` theorems, `217` kernel constants; `StageBoundaryCore` `l1_axioms: []`, L2 Mathlib modules `Std 3`).
 - **`[Empirical TC1 frozen]`** — held-out results from the frozen `TC1` labs (strictly read-only).
 - **`[Argue]`** — architectural rationale and Slot 11+ integration roadmap.
 
@@ -25,7 +25,7 @@ To stay strictly disjoint from `UFOLD1` (Slot 7, which owns `lean/endogenous-dis
 
 ---
 
-## 2. Formal Theorem Map (`[Stated in Lean — pending Slot 11 build]`)
+## 2. Formal Theorem Map (`[Proved in Lean v4.30.0-rc2]`)
 
 All 4 Lean modules contain `82` scanned declarations (`38` theorems, `38` definitions, `6` structures; `0` `sorry`, `0` custom axioms, `0` `private`/`lemma`/`class`/unnamed `instance`, `0` disallowed market words):
 
@@ -72,14 +72,15 @@ All empirical numbers below are reproduced verbatim from the read-only frozen la
 
 ---
 
-## 4. Verification Gates Executed (`EXACT_LEAN=0`)
+## 4. Verification Gates Executed (`Lean v4.30.0-rc2`, `BO10` Solo Heavy `-j 4` Slot 11)
 
-1. **Static source & hygiene scan:**
-   `PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error experiments/integrated-correction/general-framework/generative-basis/lean/continuous-concept-emergence/check_continuous_concept_emergence.py --scan-only`
-   → `scan_passed` (`4` modules: `1` L1 + `2` L2 + `1` import-only root; `82` declarations, `38` theorems, `34` required declarations checked, `0` bare `assert`s, `0` market words, `0` path leaks, `python_optimize: true`).
-2. **Negative tamper suite:**
-   `PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error experiments/integrated-correction/general-framework/generative-basis/lean/continuous-concept-emergence/test_continuous_concept_emergence_tampers.py --static-only`
-   → `8/8` tests `OK` (L1 zero-axiom rejection, L2 Std-3 rejection, disallowed tokens, L1/L2 import isolation, Firewall 1 & Firewall 2 smuggling rejection, market words & path leaks, unaccounted env constants, live static scan).
-3. **Repository link audit:**
-   `PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.research.research links` → `0` broken links.
-4. **Deferred to Solo `-j 1` Slot 11:** Full `check_continuous_concept_emergence.py` Lean 4.30.0-rc2 compilation + kernel environment axiom audit (`l1_axioms: []`, `l2_axioms ⊆ Std 3`), receipt generation (`continuous-concept-emergence-verification.json`), and full `test_continuous_concept_emergence_tampers.py`.
+1. **Lean v4.30.0-rc2 compilation, kernel axiom audit & receipt stability:**
+   - `LEAN_NUM_THREADS=4 BECOMING_LEAN_THREADS=4 BECOMING_LEAN_SLOTS=1 PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/continuous-concept-emergence/check_continuous_concept_emergence.py` → `status: passed` (`4` modules: `1` L1 `l1_axioms: []` + `2` L2 `Std 3` + `1` import-only root; `82` declarations, `38` theorems, `217` kernel constants, `0` `sorry`, `0` custom axioms, `0` bare `assert`s, `0` market words, `0` path leaks, `python_optimize: true`).
+   - `PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/continuous-concept-emergence/check_continuous_concept_emergence.py --check-only` → `status: passed` (verified against `continuous-concept-emergence-verification.json`).
+2. **Full negative tamper suite:**
+   `LEAN_NUM_THREADS=4 BECOMING_LEAN_THREADS=4 BECOMING_LEAN_SLOTS=1 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error experiments/integrated-correction/general-framework/generative-basis/lean/continuous-concept-emergence/test_continuous_concept_emergence_tampers.py -v`
+   → `9/9` tests `OK` (L1 zero-axiom rejection, L2 Std-3 rejection, disallowed tokens, L1/L2 import isolation, Firewall 1 & Firewall 2 smuggling rejection, market words & path leaks, unaccounted env constants, live static scan, committed receipt parity & hashes).
+3. **Anti-drift gates & repository link audit:**
+   - `PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest tools.research.tests.test_anti_drift_gates.py -v` → `15/15` `OK`.
+   - `PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.research.research links` → `0` broken links (`206,609` checked).
+4. **Deferred to `HC1` merge train:** 3-way package registration (`ContinuousConceptEmergence`, `L1-L3-constructive`, `BecomingConstructive`, `mathlib: true`) in `lakefile.toml` / `periphery-manifest.json` / `lean-architecture.json` and generated view rendering (`tools.research.research render`).

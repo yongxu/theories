@@ -128,6 +128,7 @@ theorem even_interaction_first_order_blind {Ω : Type} [Fintype Ω] {d : ℕ}
     firstOrderMean L h = 0 := by
   funext i
   refine expectScalar_eq_zero_of_odd L (fun x => h x * x i) fun x => ?_
+  dsimp only
   rw [hEven x, Pi.neg_apply]
   ring
 
@@ -156,6 +157,7 @@ theorem odd_interaction_second_order_stein_blind {Ω : Type} [Fintype Ω] {d : �
   funext i j
   refine expectScalar_eq_zero_of_odd L
     (fun x => h x * (x i * x j - if i = j then 1 else 0)) fun x => ?_
+  dsimp only
   rw [hOdd x, Pi.neg_apply, Pi.neg_apply]
   ring
 
@@ -500,7 +502,7 @@ theorem rademacher3_stage0_separation_and_degree3_wall {γ γ₃ τ : ℝ} (hγ 
     fin_cases i <;> fin_cases j <;>
       simp [secondOrderStein, expectScalar, rademacher3Law, bilinearInteraction,
         eucDot, basisE0, basisE1, rademacher3Sample, signBool,
-        Fin.sum_univ_three, Fintype.sum_prod_type, Fintype.sum_bool] <;> ring
+        Fin.sum_univ_three, Fintype.sum_prod_type] <;> ring
   have hNuisOrthP : eucDot (wPlusOf basisE0 basisE1) basisE2 = 0 := by
     unfold wPlusOf
     rw [eucDot_smul_left, eucDot_add_left]
@@ -516,7 +518,7 @@ theorem rademacher3_stage0_separation_and_degree3_wall {γ γ₃ τ : ℝ} (hγ 
     fin_cases i <;>
       simp [firstOrderMean, expectScalar, rademacher3Law, cubicInteraction,
         eucDot, basisE0, basisE1, basisE2, rademacher3Sample, signBool,
-        Fin.sum_univ_three, Fintype.sum_prod_type, Fintype.sum_bool] <;> ring
+        Fin.sum_univ_three, Fintype.sum_prod_type]
   have hCubicStein := cubic_second_order_stein_blind rademacher3Law γ₃ basisE0 basisE1 basisE2
   have hBenignStein : secondOrderStein rademacher3Law (fun _ => (0 : ℝ)) = 0 := by
     funext i j
