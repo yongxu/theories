@@ -2,7 +2,7 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic
-import FiniteProbKrylov
+import ProbabilityCore.FiniteProbKrylov
 import Becoming.OplaxHistory
 
 /-!
