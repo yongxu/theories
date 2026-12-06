@@ -1,15 +1,15 @@
-# Terminology Standard & 2D Architecture Reference (`TERMINOLOGY.md`)
+# 现行术语对照（TERMINOLOGY.md）
 
 [Home](README.md) · [中文总表](GLOSSARY.zh.md#二维骨架与-18-项标准术语表) · [Glossary](GLOSSARY.md) · [Where everything is](MAP.md) · [Direction](_process/DIRECTION.md)
 
-*Authorized 4 December 2026 ([`2026-12-04-seeing-the-way-2d-skeleton-and-naming.md`](sources/15-codex-theory-conversations/2026-12-04-seeing-the-way-2d-skeleton-and-naming.md), row `SK1`). This root reference governs repository prose, fronts, and tooling diagnostics (`theories/becoming/results/wisdom/`). Existing sealed `results/records/*.json` hashes and Lean theorem identifiers remain unchanged (see the historical alias rows below).*
+*仅作跨 session、跨中英文与代码检索用的**现行阶段性对照**，不构成写死的教条（包括 `见道 / Seeing the Way`、`道理`、`Becoming` 等命名皆随认识深化演进，见 [`AGENTS.md`](AGENTS.md)）；既有 Lean 标识符与已封存 `results/records/*.json` 哈希保持连续性不变（4 Dec 原授权见 [`2026-12-04-seeing-the-way-2d-skeleton-and-naming.md`](sources/15-codex-theory-conversations/2026-12-04-seeing-the-way-2d-skeleton-and-naming.md)）。*
 
 ---
 
-## 1. Canonical 2D Epistemic × Compositional Skeleton
+## 1. 现行二维坐标参考（2D Epistemic × Compositional Skeleton）
 
-- **Canonical EN:** **Seeing the Way (`见道`) — Three Registers (`Formal Theory ⊢ · Empirical Contact ▷ · Normative Orientation ∅_dyn`), Two Proved Non-Entailments (`⊭`), One Common Ground (`⇄`)**
-- **Canonical ZH:** **见道 · 一脉、三域（`理 ⊢` · `用 ▷` · `向〔生〕 ∅_dyn`）、二不推（`验 ⊭` · `独 ⊭`），贯以 `公`（`⇄`）**
+- **现行英文（Working EN）：** **Seeing the Way (`见道`) — Three Registers (`Formal Theory ⊢ · Empirical Contact ▷ · Normative Orientation ∅_dyn`), Two Proved Non-Entailments (`⊭`), One Common Ground (`⇄`)**
+- **现行中文（Working ZH）：** **见道 · 一脉、三域（`理 ⊢` · `用 ▷` · `向〔生〕 ∅_dyn`）、二不推（`验 ⊭` · `独 ⊭`），贯以 `公`（`⇄`）**
 - **Operational Situational-Awareness Loop (non-architectural):** `见理 → 验实 → 立向 ↔ 构用 → 通公`
 - **10-Second Verbal Summary (never merge `理` and `用` formally):** `图（理·用） · 向〔生〕 · 公`
 - **Decoupled Dependency Tiers (retiring `Periphery`):** **`Zero-Axiom Core`** (`Init 0-ax` / `零公理核`) vs. **`Extended Domains`** (`Mathlib` / `算析拓域`), orthogonal to compositional role.
@@ -25,9 +25,9 @@
 
 ---
 
-## 2. Standard 18-Term Vocabulary
+## 2. 18 项现行工作术语对照
 
-| # | Legacy Term | Glyph × Symbol | Canonical ZH | Canonical EN |
+| # | Legacy Term | Glyph × Symbol | 现行中文 | 现行英文 |
 |:-:|:--|:--:|:--|:--|
 | 1 | `3 Strata` | `理 · 用 · 向〔生〕` | 三域（加 `公` 合称四面） | Three Registers (`Formal · Empirical · Normative`) |
 | 2 | `2 Firewalls` | `二不推（⊭）` | 二不推 | Two Non-Entailments (`⊭`) |
