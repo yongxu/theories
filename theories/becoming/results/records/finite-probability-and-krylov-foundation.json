@@ -88,7 +88,7 @@
   ],
   "counterexamples": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/FiniteProbKrylov.lean",
       "detail": {
         "en": "empty_source_infeasible refutes FinDist U under IsEmpty U; lumpable_obs_horizon_one_witness gives a substochastic 3-state/2-observation FiberLumpable system where length-0 agrees and length 1 = card Bool - 1 < card (Fin 3) - 1 separates."
       }
@@ -111,7 +111,7 @@
   "correspondence": {
     "en": "Eliminates duplicated FinDist/TV and Krylov code across four Mathlib periphery modules while proving rank-form Krylov stabilization and the FiberLumpable observable-horizon bridge joining B1 observational fidelity and B2 survival distinguishability."
   },
-  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean",
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/FiniteProbKrylov.lean",
   "aliases": [
     "FiniteProb.optimal_query_tv_floor",
     "FiniteKrylov.krylovSub_stabilizes_before_rank",
@@ -135,77 +135,24 @@
   ],
   "references": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/FiniteProbKrylov.lean",
       "role": "proof",
       "declarations": [],
       "sha256": "5848fb932ae9606260e5951dcea85a26feceb8f305de8561bc4bad733a85d352"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/check_finite_prob_krylov.py",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/check_probability_core.py",
       "role": "integration",
       "sha256": "65fb7e5e9ce90fb60e14d9457fdf90cdafb72947e681e2aa962da0c4b25418e0"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/finite-prob-krylov-verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
       "role": "receipt",
       "sha256": "21ded054af668787bc4a1c16e2b986c31e4edefe5c204c8ee98ba2ddc1f1acbf",
       "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/FiniteProbKrylov.lean",
-      "role": "proof",
-      "declarations": [
-        "FiniteProb.FinDist",
-        "FiniteProb.FinDist.ext",
-        "FiniteProb.diracDist",
-        "FiniteProb.pushforward",
-        "FiniteProb.pushforward_comp",
-        "FiniteProb.tvDist",
-        "FiniteProb.tvDist_nonneg",
-        "FiniteProb.tvDist_self",
-        "FiniteProb.tvDist_symm",
-        "FiniteProb.tvDist_eq_zero_iff",
-        "FiniteProb.tvDist_triangle",
-        "FiniteProb.tvDist_pushforward_le",
-        "FiniteProb.massOutside",
-        "FiniteProb.massOutside_nonneg",
-        "FiniteProb.optimal_query_tv_floor",
-        "FiniteProb.empty_source_infeasible",
-        "FiniteKrylov.stepOp",
-        "FiniteKrylov.stepLinearMap",
-        "FiniteKrylov.wordVec",
-        "FiniteKrylov.survVec",
-        "FiniteKrylov.krylovSub",
-        "FiniteKrylov.krylovSub_mono",
-        "FiniteKrylov.stepLinearMap_mem_krylovSub_succ",
-        "FiniteKrylov.krylovSub_step_eq_of_eq",
-        "FiniteKrylov.krylovSub_stabilizes_from",
-        "FiniteKrylov.krylovSub_stabilizes_before_rank",
-        "FiniteKrylov.krylovSub_stabilizes_before_card",
-        "FiniteKrylov.wordVec_mem_krylovSub_pred",
-        "FiniteKrylov.FiberLumpable",
-        "FiniteKrylov.pullbackLinear",
-        "FiniteKrylov.mem_range_pullbackLinear_iff",
-        "FiniteKrylov.survival_indistinguishable_iff_le_obs_pred",
-        "FiniteKrylov.lumpable_obs_horizon_one_witness"
-      ],
-      "sha256": "819dbe7e3924cfa497d5ad81952d63d6b7117cad6ec9f11ebcac85bfd52467a6"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
-      "role": "receipt",
-      "declarations": [],
-      "sha256": "de1404629ca6e12a98cae0807d389d5ab50e086136e024c77b010800740093b2"
     }
   ],
   "proof_bindings": [
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/finite-prob-krylov-verification.json",
-      "sha256_pointer": "/source_sha256/FiniteProbKrylov",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/FiniteProbKrylov.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",

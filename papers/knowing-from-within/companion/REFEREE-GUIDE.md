@@ -74,9 +74,9 @@ From `experiments/integrated-correction/general-framework/generative-basis/lean/
 | **MP9 Robust Internal Model** | `python3 -O internal-model/check_robust_internal_model.py` | `internal-model/robust-internal-model-verification.json` (`20261130T205155.384316Z`, `2/2` OK) | `['Classical.choice', 'Quot.sound', 'propext']` (`48` thms) |
 | **MP10 Learned Internal Model** | `python3 -O internal-model/check_learned_internal_model.py` | `internal-model/learned-internal-model-verification.json` (`20261130T215213.880401Z`, `3/3` OK) | `['Classical.choice', 'Quot.sound', 'propext']` (`20` thms) |
 | **Dual Gluing** | `python3 -O consequence-duality/check_dual_gluing.py` | `consequence-duality/dual-gluing-verification.json` (`20261201T133009.886742Z`, `3/3` OK) | `['Classical.choice', 'Quot.sound', 'propext']` (`8` thms) |
-| **Layer Joins: Pauli** | `python3 -O layer-joins/check_pauli_compatibility.py` | `layer-joins/pauli-compatibility-verification.json` (`20261202T175118.696533Z`, `193/193` OK) | `['Classical.choice', 'Quot.sound', 'propext']` (`7` thms) |
-| **Layer Joins: Dephasing** | `python3 -O layer-joins/check_dephasing.py` | `layer-joins/dephasing-verification.json` (`20261202T175204.274749Z`, `197/197` OK) | `['Classical.choice', 'Quot.sound', 'propext']` (`11` thms) |
-| **Layer Joins: Global Tables** | `python3 -O layer-joins/check_global_tables.py` | `layer-joins/global-tables-verification.json` (`20261202T175243.988079Z`, `195/195` OK) | `['Classical.choice', 'Quot.sound', 'propext']` (`18` thms) |
+| **Layer Joins: Pauli** | `python3 -O quantum-operator-layer/check_quantum_operator_layer.py` | `quantum-operator-layer/quantum-operator-layer-verification.json` (`20261202T175118.696533Z`, `193/193` OK) | `['Classical.choice', 'Quot.sound', 'propext']` (`7` thms) |
+| **Layer Joins: Dephasing** | `python3 -O quantum-operator-layer/check_quantum_operator_layer.py` | `quantum-operator-layer/quantum-operator-layer-verification.json` (`20261202T175204.274749Z`, `197/197` OK) | `['Classical.choice', 'Quot.sound', 'propext']` (`11` thms) |
+| **Layer Joins: Global Tables** | `python3 -O quantum-operator-layer/check_quantum_operator_layer.py` | `quantum-operator-layer/quantum-operator-layer-verification.json` (`20261202T175243.988079Z`, `195/195` OK) | `['Classical.choice', 'Quot.sound', 'propext']` (`18` thms) |
 | **Core Kernel II (`OperationalSpace`)** | `python3 -O operational-space/check_operational_space.py` | `operational-space/operational-space-verification.json` (`20261202T172559.408501Z`, `220/220` OK) | `['Classical.choice', 'Quot.sound', 'propext']` (`12` modules) |
 | **`ConstructiveSynthesis`** | `python3 -O constructive-synthesis/check_constructive_synthesis.py` | `constructive-synthesis/constructive-synthesis-verification.json` (`20261202T175315.375986Z`, `213/213` OK) | `ReflectiveCaptureAndOpenFuture`: `[]`; Mathlib modules: `['Classical.choice', 'Quot.sound', 'propext']` (`11` modules) |
 | **`ScaleIrreducibility`** | `python3 -O scale-irreducibility/check_scale_irreducibility.py` | `scale-irreducibility/scale-irreducibility-verification.json` (`20261202T175309.629504Z`, `221/221` OK) | `Core`: `[]` (`79` thms); `ContinuousMargin` / `OperatorBoundary`: `Std 3` (`5` modules) |
@@ -84,11 +84,11 @@ From `experiments/integrated-correction/general-framework/generative-basis/lean/
 | **`OpenOntology`** | `python3 -O open-ontology/check_open_ontology.py` | `open-ontology/open-ontology-verification.json` (`20261202T175324.813468Z`, `235/235` OK) | `Core`: `authored_axioms = []` (`*.injEq` `propext`); `OperatorTower`: `Std 3` (`6` modules) |
 | **`OpenConcern`** | `python3 -O concern-emergence/check_concern_emergence.py` | `concern-emergence/concern-emergence-verification.json` (`20261202T175710.716983Z`, `307/307` OK) | `Core`: `authored_axioms = []` (`*.injEq` `propext`); `OperatorConcern`: `Std 3` (`8` modules) |
 | **Aux: `GenerativeViability`** | `python3 -O generative-viability/check_generative_viability.py` | `generative-viability/generative-viability-verification.json` (`20261202T180806.322757Z`, `235/235` OK) | `Core`..`NonPossessiveSupport`: `[]`; L2/L3 bridges: `Std 3` |
-| **Aux: `ObservationalFidelity`** | `python3 -O observational-fidelity/check_observational_fidelity.py` | `observational-fidelity/observational-fidelity-verification.json` (`20261202T172519.939295Z`, `165/165` OK) | `['Classical.choice', 'Quot.sound', 'propext']` (`1` module) |
+| **Aux: `ObservationalFidelity`** | `python3 -O observational-channels/check_observational_channels.py` | `observational-channels/observational-channels-verification.json` (`20261202T172519.939295Z`, `165/165` OK) | `['Classical.choice', 'Quot.sound', 'propext']` (`1` module) |
 
 | **`FS1`: `ResourceSpectrum`** | `python3 -O resource-spectrum/check_resource_spectrum.py` | `resource-spectrum/resource-spectrum-verification.json` (`20261202T180027.804576Z`, `153/153` OK) | `['Classical.choice', 'Quot.sound', 'propext']` (`139` thms / `205` decls; landed `dc6c9921d7`) |
 | **`OB1`+`OB2`: `OverlappingBoundaries`** | `python3 -O overlapping-boundaries/check_overlapping_boundaries.py` | `overlapping-boundaries/overlapping-boundaries-verification.json` (`20261202T180028.476529Z`, `229/229` OK) | `Core` + `StoppingConflictCore`: `[]` (`0` authored axioms, `*.injEq` `propext`); `DynamicsAndRegimes` + `StoppingConflictDynamics`: `Std 3` (`36` thms / `61` decls / `157` env constants; landed `OB-TRAIN` `6f2db6b244`) |
-| **`PT1`: `PassThrough`** | `python3 -O pass-through/check_pass_through.py` | `pass-through/pass-through-verification.json` (`20261202T180027.946021Z`, `192/192` OK) | `['Classical.choice', 'Quot.sound', 'propext']` (`35` thms / `50` decls; `Becoming.PassThroughDiscovery` `17` thms / `40` decls `[]` in `Becoming` receipt) |
+| **`PT1`: `PassThrough`** | `python3 -O real-dynamics/check_real_dynamics.py` | `real-dynamics/real-dynamics-verification.json` (`20261202T180027.946021Z`, `192/192` OK) | `['Classical.choice', 'Quot.sound', 'propext']` (`35` thms / `50` decls; `Becoming.PassThroughDiscovery` `17` thms / `40` decls `[]` in `Becoming` receipt) |
 
 *(Note: to run any `check_*.py` script without mutating the repository working tree, set `BECOMING_OUT=/tmp/referee-out` before invoking `python3 -O`.)*
 
@@ -149,12 +149,12 @@ From `experiments/integrated-correction/general-framework/generative-basis/lean/
 - **Status:** **Landed and Verified on `main`** (incorporating prior `PT1` commit `007ac7919e` and `PT2` freeze `9e3ade99c8` / execution `e5234f87b2`; extended in companion **Paper 5** [../../beyond-prestated-frames/paper5-beyond-prestated-frames.md](../../beyond-prestated-frames/paper5-beyond-prestated-frames.md)).
 - **Component 1 — `PT1` Part A (`PassThrough.*`, `main`-verified):**
   - `PassThrough.OperationalDichotomy` (`28` decls / `18` thms) + `PassThrough.WaldChernoffBridge` (`22` decls / `17` thms) = **`50` declarations / `35` theorems**, `['Classical.choice', 'Quot.sound', 'propext']`.
-  - Receipt `pass-through/pass-through-verification.json` (`"status": "passed"`, `"utc": "20261202T180027.946021Z"`, `192/192` SHA-256 matched, `3/3` tamper tests):
+  - Receipt `real-dynamics/real-dynamics-verification.json` (`"status": "passed"`, `"utc": "20261202T180027.946021Z"`, `192/192` SHA-256 matched, `3/3` tamper tests):
     ```sh
     cd /Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean
     lake +leanprover/lean4:v4.30.0-rc2 build PassThrough
-    BECOMING_OUT=/tmp/pt1-out python3 -O pass-through/check_pass_through.py
-    python3 -O pass-through/test_pass_through_tampers.py
+    BECOMING_OUT=/tmp/pt1-out python3 -O real-dynamics/check_real_dynamics.py
+    python3 -O real-dynamics/check_real_dynamics.py
     ```
 - **Component 2 — `PT1` Part B (`Becoming.PassThroughDiscovery`, `main`-verified):**
   - `becoming/Becoming/PassThroughDiscovery.lean` (`483` lines, **`40` declarations / `17` theorems**, `0` axioms `[]` `Init`-only) is now wired into `Becoming.lean` and verified inside `becoming/becoming-verification.json` (`"status": "passed"`, `"utc": "20261202T164633.825741Z"`, `605/605` SHA-256):

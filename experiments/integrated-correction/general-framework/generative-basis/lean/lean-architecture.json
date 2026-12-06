@@ -64,10 +64,8 @@
         "ProbabilityCore",
         "ObservationalChannels",
         "RealDynamics",
-        "FiniteProbKrylov",
         "AlignmentReals",
         "RegimeReals",
-        "ObservationalFidelity",
         "SurvivalDistinguishability",
         "QuantitativeTransfer",
         "InterfaceBits",
@@ -86,8 +84,6 @@
         "RealDynamics",
         "AlignmentReals",
         "RegimeReals",
-        "FiniteProbKrylov",
-        "ObservationalFidelity",
         "SurvivalDistinguishability",
         "QuantitativeTransfer",
         "InterfaceBits",
@@ -100,10 +96,7 @@
         "SlowingDown",
         "FoldBifurcation"
       ],
-      "compat_alias_modules": [
-        "FiniteProbKrylov",
-        "ObservationalFidelity"
-      ]
+      "compat_alias_modules": []
     },
     "L3-operator": {
       "package": "BecomingQuantum",
@@ -111,7 +104,6 @@
         "QuantumOperatorLayer",
         "UmegakiDPI",
         "QuantumMultiBody",
-        "LayerJoins",
         "UniversalKernel"
       ],
       "mathlib": true,
@@ -122,42 +114,9 @@
         "QuantumOperatorLayer",
         "UmegakiDPI",
         "QuantumMultiBody",
-        "UniversalKernel",
-        "LayerJoins.SureSafety",
-        "LayerJoins.SharpCompatibility",
-        "LayerJoins.ContextJoin",
-        "LayerJoins.DiagonalImage",
-        "LayerJoins.ClassicalFamilies",
-        "LayerJoins.PairwiseTables",
-        "LayerJoins.GeneratedCones",
-        "LayerJoins.FiniteSeparation",
-        "LayerJoins.FinitelyGeneratedCones",
-        "LayerJoins.DualClosed",
-        "LayerJoins.ClosedCones",
-        "LayerJoins.DiscCone",
-        "LayerJoins.QuantumCone",
-        "LayerJoins.PauliCompatibility",
-        "LayerJoins.Dephasing",
-        "LayerJoins.GlobalTables"
+        "UniversalKernel"
       ],
-      "compat_alias_modules": [
-        "LayerJoins.SureSafety",
-        "LayerJoins.SharpCompatibility",
-        "LayerJoins.ContextJoin",
-        "LayerJoins.DiagonalImage",
-        "LayerJoins.ClassicalFamilies",
-        "LayerJoins.PairwiseTables",
-        "LayerJoins.GeneratedCones",
-        "LayerJoins.FiniteSeparation",
-        "LayerJoins.FinitelyGeneratedCones",
-        "LayerJoins.DualClosed",
-        "LayerJoins.ClosedCones",
-        "LayerJoins.DiscCone",
-        "LayerJoins.QuantumCone",
-        "LayerJoins.PauliCompatibility",
-        "LayerJoins.Dephasing",
-        "LayerJoins.GlobalTables"
-      ]
+      "compat_alias_modules": []
     },
     "bridges-domain": {
       "package": "BecomingBridges",
@@ -253,7 +212,6 @@
         "ScaleIrreducibility",
         "OpenOntology",
         "ConstructiveSynthesis",
-        "PassThrough",
         "OpenConcern",
         "OverlappingBoundaries",
         "MultiLevelCodes",
@@ -316,7 +274,6 @@
         "ScaleIrreducibility",
         "OpenOntology",
         "ConstructiveSynthesis",
-        "PassThrough",
         "OpenConcern",
         "OverlappingBoundaries",
         "MultiLevelCodes",
@@ -367,9 +324,7 @@
         "InstitutionalDynamics",
         "ContinuousConceptEmergence"
       ],
-      "compat_alias_modules": [
-        "PassThrough"
-      ]
+      "compat_alias_modules": []
     }
   }
 }

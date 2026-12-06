@@ -57,32 +57,23 @@ class M5RetirementKitHygieneTests(unittest.TestCase):
         runbook_text = RUNBOOK_MD.read_text(encoding="utf-8")
         self.assertNotIn("_process/board/rows/", runbook_text, "Runbook must link to _process/BECOMING-WORKBOARD.md, never _process/board/rows/*.md")
         self.assertIn("_process/BECOMING-WORKBOARD.md", runbook_text)
-        self.assertIn("ready_after_ufold1_slot7", runbook_text)
+        self.assertIn("executed_m5_shells_retired", runbook_text)
 
 
-class M5RetirementManifestAndDryRunTests(unittest.TestCase):
+class M5PostRetirementVerificationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.repo_root = m5.find_repo_root()
         cls.plan = m5.build_retirement_manifest(cls.repo_root, run_dry_run=True)
 
-    def test_manifest_inventory_and_dynamic_deltas(self) -> None:
+    def test_post_m5_mode_and_live_counts(self) -> None:
         plan = self.plan
-        self.assertEqual(plan["status"], "ready_after_ufold1_slot7")
+        self.assertEqual(m5.detect_retirement_mode(self.repo_root), "post_m5_shells_retired")
+        self.assertEqual(plan["mode"], "post_m5_shells_retired")
+        self.assertEqual(plan["status"], "executed_m5_shells_retired")
+        self.assertTrue(plan["all_invariants_passed"])
         self.assertEqual(plan["audit_mode"], "EXACT_LEAN=0_static_stdlib")
-        self.assertIn(plan["ufold1_mode_detected"], ("pre_ufold1", "post_ufold1"))
 
-        inv = plan["deleted_shell_inventory"]
-        self.assertEqual(inv["shell_modules_count"], 19)
-        self.assertEqual(inv["deleted_lean_files_count"], 23)
-        self.assertEqual(inv["deleted_files_total"], 65)
-        self.assertEqual(len(inv["shell_directories"]), 4)
-        self.assertIn(
-            "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean",
-            inv["deleted_lean_files"],
-        )
-
-        # Compute live expected baselines directly from checkout so SS1 (#123) or later landings never break tests
         lean_root = self.repo_root / m5.LEAN_REL_ROOT
         live_pm = json.loads((lean_root / "periphery-manifest.json").read_text(encoding="utf-8"))
         live_mods = live_pm["modules"]
@@ -92,133 +83,59 @@ class M5RetirementManifestAndDryRunTests(unittest.TestCase):
         live_lake_libs = len(m5._parse_lake_libs((lean_root / "lakefile.toml").read_text(encoding="utf-8")))
         live_record_count = len(list((self.repo_root / "theories/becoming/results/records").glob("*.json")))
 
-        delta = plan["manifest_delta"]
-        self.assertEqual(delta["live_head_periphery_modules"]["before"], live_total)
-        self.assertEqual(delta["live_head_periphery_modules"]["after"], live_total - 19)
-        self.assertEqual(delta["live_head_periphery_modules"]["delta"], -19)
-        self.assertEqual(delta["historical_subtraction_report_baseline"]["delta"], -19)
-        self.assertEqual(delta["compat_alias_shells"]["before"], 19)
-        self.assertEqual(delta["compat_alias_shells"]["after"], 0)
-        self.assertEqual(delta["lakefile_lean_libs"]["before"], live_lake_libs)
-        self.assertEqual(delta["lakefile_lean_libs"]["after"], live_lake_libs - 4)
-        self.assertEqual(delta["lakefile_lean_libs"]["delta"], -4)
-        self.assertEqual(delta["mathlib_split"]["mathlib_before"], live_mathlib)
-        self.assertEqual(delta["mathlib_split"]["mathlib_after"], live_mathlib - 19)
-        self.assertEqual(delta["mathlib_split"]["non_mathlib_before"], live_non_mathlib)
-        self.assertEqual(delta["mathlib_split"]["non_mathlib_after"], live_non_mathlib)
+        st = plan["live_post_m5_state"]
+        self.assertEqual(st["active_periphery_modules"], live_total)
+        self.assertEqual(st["active_mathlib_modules"], live_mathlib)
+        self.assertEqual(st["active_non_mathlib_modules"], live_non_mathlib)
+        self.assertEqual(st["compat_alias_modules_remaining"], 0)
+        self.assertEqual(st["lakefile_lean_libs"], live_lake_libs)
+        self.assertEqual(st["foundation_freeze_count_mode"], "dynamic")
+        self.assertTrue(st["foundation_freeze_floor_ok"])
 
-        adm = delta["grandfathered_ratchets"]["GRANDFATHERED_ADMISSION_CARD_MODULES"]
-        self.assertEqual(adm["historical_subtraction_report_count"], 38)
-        self.assertEqual(adm["intersection_with_19_shells"], [])
-        self.assertEqual(adm["live_count_after_m5"], adm["live_count_before_m5"])
+        ret = plan["retired_shell_summary"]
+        self.assertEqual(ret["shell_modules_retired_count"], 19)
+        self.assertEqual(len(ret["shell_directories_deleted"]), 4)
+        self.assertEqual(ret["deleted_shell_dirs_remaining"], [])
 
-        for key in (
-            "GRANDFATHERED_UNDERSCORE_PREMISES",
-            "GRANDFATHERED_EMPTY_FIREWALL2",
-            "GRANDFATHERED_TUPLE_CONJUNCTIONS",
-            "GRANDFATHERED_FIREWALL_THEOREMS",
-        ):
-            self.assertEqual(delta["grandfathered_ratchets"][key]["shell_dir_hits"], [])
+        pv = plan["post_m5_verification"]
+        self.assertEqual(pv["mode"], "post_m5_shells_retired")
+        self.assertTrue(pv["all_invariants_passed"])
+        self.assertEqual(pv["exact_lean_invocations"], 0)
+        self.assertFalse(pv["dot_lake_copied"])
+        self.assertTrue(pv["repo_working_tree_untouched"])
+        self.assertEqual(pv["deleted_shell_dirs_remaining"], [])
+        self.assertEqual(pv["canonical_mother_target_errors"], [])
+        self.assertEqual(pv["compat_alias_entries_remaining"], [])
+        self.assertEqual(pv["arch_compat_alias_remaining"], {})
+        self.assertEqual(pv["total_live_records_scanned"], live_record_count)
+        self.assertEqual(pv["leftover_record_shell_paths"], [])
+        self.assertEqual(pv["record_binding_errors"], [])
+        self.assertEqual(pv["leftover_paper_shell_paths"], [])
+        self.assertTrue(all(cm["already_canonical"] for cm in pv["citation_manifests_checked"]))
+        self.assertEqual(pv["leftover_non_front_doc_shell_paths"], [])
+        self.assertEqual(pv["leftover_script_shell_paths"], [])
+        self.assertEqual(pv["preserved_negative_fixtures_count"], 13)
+        self.assertEqual(pv["preserved_negative_fixtures_missing"], [])
+        self.assertTrue(pv["l1_negative_tamper_fixtures_preserved"])
 
-        recs = plan["record_canonicalization_targets"]
-        self.assertEqual(recs["total_live_records_scanned"], live_record_count)
-        self.assertEqual(recs["records_requiring_path_canonicalization_count"], 7)
-
-        papers = plan["paper_migrations"]
-        self.assertEqual(papers["paper_files_requiring_path_migration_count"], 7)
-        paper_paths = {t["path"] for t in papers["targets"]}
-        self.assertIn("papers/knowing-from-within/companion/DOSSIER-EMPIRICAL-AND-COMPANIONS.md", paper_paths)
-        self.assertTrue(all(cm["already_canonical"] for cm in papers["citation_manifests_checked"]))
-
-        docs = plan["authored_doc_and_zh_front_migrations"]
-        self.assertEqual(docs["authored_docs_count"], 12)
-        self.assertEqual(docs["prose_and_count_docs_count"], 4)
-        doc_paths = {t["path"] for t in docs["targets"]}
-        self.assertIn("theories/becoming/daoli/DAOLI-WEN-FULL-MAP.md", doc_paths)
-        self.assertIn("theories/becoming/daoli/DAOLI-WEN-FULL-MAP.zh.md", doc_paths)
-        prose_paths = {t["path"] for t in docs["prose_and_count_targets"]}
-        self.assertEqual(
-            prose_paths,
-            {
-                "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
-                "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
-                "theories/becoming/topics/CANONICAL-MAP.md",
-                "theories/becoming/topics/CANONICAL-MAP.zh.md",
-            },
-        )
-        self.assertEqual(
-            docs["zh_editions_refresh_targets"],
-            [
-                "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-                "theories/becoming/KERNEL.zh.md",
-                "theories/becoming/topics/CANONICAL-MAP.zh.md",
-                "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
-            ],
+        # Confirm tier1-unified-spine/test_tier1_unified_spine_tampers.py is included and preserved
+        fixture_paths = {f["path"] for f in plan["preserved_negative_fixtures"]}
+        self.assertIn(
+            "experiments/integrated-correction/general-framework/generative-basis/lean/"
+            "tier1-unified-spine/test_tier1_unified_spine_tampers.py",
+            fixture_paths,
         )
 
-        tool_paths = {u["path"] for u in plan["tool_checker_and_experiment_updates"]}
-        self.assertIn("experiments/continuous-ontology-lab/check_continuous_ontology_lab.py", tool_paths)
+        # Confirm CS4-slimmed KERNEL.md & KERNEL.zh.md are clean and HC1-deferred fronts are tracked
+        hc1_audit = {row["path"]: row for row in pv["hc1_deferred_front_audit"]}
+        self.assertEqual(hc1_audit["theories/becoming/KERNEL.md"]["status"], "already_clean_post_cs4")
+        self.assertEqual(hc1_audit["theories/becoming/KERNEL.zh.md"]["status"], "already_clean_post_cs4")
+        self.assertIn("theories/becoming/ALIGNMENT-FOUNDATION.md", hc1_audit)
+        self.assertIn("theories/becoming/ALIGNMENT-FOUNDATION.zh.md", hc1_audit)
 
-        self.assertEqual(len(plan["ufold1_traps"]), 4)
-        self.assertEqual(len(plan["hc1_coupled_gates"]), 6)
-        self.assertEqual(len(plan["preserved_negative_fixtures"]), 12)
-        self.assertTrue(all(f["verified_present"] for f in plan["preserved_negative_fixtures"]))
-
-    def test_committed_manifest_structural_and_snapshot_parity(self) -> None:
-        self.assertTrue(MANIFEST_JSON.is_file(), "Committed results/m5_retirement_manifest.json is missing")
-        committed = json.loads(MANIFEST_JSON.read_text(encoding="utf-8"))
-        # Structural invariants always match regardless of new packages (e.g., SS1 #123) or UFOLD1 landing
-        self.assertEqual(set(committed.keys()), set(self.plan.keys()))
-        self.assertEqual(committed["shells"], self.plan["shells"])
-        self.assertEqual(committed["deleted_shell_inventory"], self.plan["deleted_shell_inventory"])
-        self.assertEqual(committed["preserved_negative_fixtures"], self.plan["preserved_negative_fixtures"])
-        self.assertEqual(
-            [g["gate"] for g in committed["hc1_coupled_gates"]],
-            [g["gate"] for g in self.plan["hc1_coupled_gates"]],
-        )
-        self.assertEqual(committed["ufold1_traps"], self.plan["ufold1_traps"])
-        self.assertTrue(committed["tempdir_dry_run"]["all_invariants_passed"])
-
-        # When checkout module/record counts and UFOLD1 mode match the committed snapshot, require exact equality
-        same_snapshot = (
-            committed["manifest_delta"]["live_head_periphery_modules"]["before"]
-            == self.plan["manifest_delta"]["live_head_periphery_modules"]["before"]
-            and committed["record_canonicalization_targets"]["total_live_records_scanned"]
-            == self.plan["record_canonicalization_targets"]["total_live_records_scanned"]
-            and committed["ufold1_mode_detected"] == self.plan["ufold1_mode_detected"]
-        )
-        if same_snapshot:
-            self.assertEqual(committed, self.plan)
-
-    def test_tempdir_dry_run_live_mode_and_cli(self) -> None:
-        dry = self.plan["tempdir_dry_run"]
-        delta = self.plan["manifest_delta"]
-        expected_active = delta["live_head_periphery_modules"]["after"]
-        expected_lake = delta["lakefile_lean_libs"]["after"]
-        expected_mathlib = delta["mathlib_split"]["mathlib_after"]
-        expected_non_mathlib = delta["mathlib_split"]["non_mathlib_after"]
-
-        self.assertIsNotNone(dry)
-        self.assertTrue(dry["all_invariants_passed"])
-        self.assertEqual(dry["exact_lean_invocations"], 0)
-        self.assertFalse(dry["dot_lake_copied"])
-        self.assertTrue(dry["repo_working_tree_untouched"])
-        self.assertEqual(dry["staged_shell_files_deleted"], 65)
-        self.assertEqual(dry["ufold1_mode"], self.plan["ufold1_mode_detected"])
-        self.assertEqual(dry["ufold1_rewires_applied"] + dry["ufold1_already_rewired"], 11)
-        self.assertEqual(dry["deleted_shell_dirs_remaining"], [])
-        self.assertEqual(dry["leftover_record_shell_paths"], [])
-        self.assertEqual(dry["record_binding_errors"], [])
-        self.assertEqual(dry["leftover_paper_shell_paths"], [])
-        self.assertEqual(dry["leftover_doc_shell_paths"], [])
-        self.assertEqual(dry["leftover_script_shell_paths"], [])
-        self.assertEqual(dry["preserved_negative_fixtures_count"], 12)
-        self.assertEqual(dry["preserved_negative_fixtures_missing"], [])
-        self.assertTrue(dry["l1_negative_tamper_fixtures_preserved"])
-
-        sync = dry["manifest_sync"]
-        self.assertEqual(sync["lake_libs_count"], expected_lake)
-        self.assertEqual(sync["manifest_modules_count"], expected_active)
+        sync = pv["manifest_sync"]
+        self.assertEqual(sync["lake_libs_count"], live_lake_libs)
+        self.assertEqual(sync["manifest_modules_count"], live_total)
         self.assertEqual(sync["orphan_shell_libs_in_lakefile"], [])
         self.assertEqual(sync["orphan_shell_entries_in_architecture"], [])
         self.assertEqual(sync["missing_from_arch"], [])
@@ -230,44 +147,32 @@ class M5RetirementManifestAndDryRunTests(unittest.TestCase):
         self.assertEqual(sync["reverse_cross_layer_edges"], [])
         self.assertEqual(sync["package_scc_cycles"], [])
 
-        gate4 = dry["gate4_admission_cards"]
+        gate4 = pv["gate4_admission_cards"]
         self.assertTrue(gate4["passed"])
-        self.assertEqual(gate4["missing_count"], gate4["grandfathered_count"])
         self.assertEqual(gate4["new_offenders"], [])
         self.assertEqual(gate4["stale_entries"], [])
         self.assertEqual(gate4["invalid_compat_alias_modules"], [])
 
-        freeze = dry["foundation_freeze_tier_b"]
-        self.assertTrue(freeze["floor_ok"])
-        self.assertEqual(freeze["active_total"], expected_active)
-        self.assertEqual(freeze["active_mathlib"], expected_mathlib)
-        self.assertEqual(freeze["active_non_mathlib"], expected_non_mathlib)
+    def test_committed_manifest_matches_fresh_build_deterministically(self) -> None:
+        self.assertTrue(MANIFEST_JSON.is_file(), "Committed results/m5_retirement_manifest.json is missing")
+        committed = json.loads(MANIFEST_JSON.read_text(encoding="utf-8"))
+        self.assertEqual(committed, self.plan)
 
-        # Exercise CLI --dry-run-tempdir under -B -O -W error
-        proc = subprocess.run(
-            [sys.executable, "-B", "-O", "-W", "error", str(PLAN_SCRIPT), "--dry-run-tempdir"],
-            cwd=str(self.repo_root),
-            text=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            check=False,
-        )
-        self.assertEqual(proc.returncode, 0, f"stderr={proc.stderr}\nstdout={proc.stdout}")
-        cli_report = json.loads(proc.stdout)
-        self.assertTrue(cli_report["all_invariants_passed"])
-
-    def test_tempdir_dry_run_post_ufold1_mode(self) -> None:
-        """Verify M5 dry-run succeeds cleanly when UFOLD1 Slot 7 has already landed (0 callers remaining)."""
-        post_dry = m5.run_tempdir_dry_run(self.repo_root, simulate_post_ufold1_input=True)
-        self.assertTrue(post_dry["all_invariants_passed"])
-        self.assertEqual(post_dry["ufold1_mode"], "post_ufold1")
-        self.assertEqual(post_dry["ufold1_rewires_applied"], 0)
-        self.assertEqual(post_dry["ufold1_already_rewired"], 11)
-        self.assertFalse(post_dry["ed_checker_rewired_in_sim"])
-        self.assertEqual(post_dry["deleted_shell_dirs_remaining"], [])
-        self.assertEqual(post_dry["manifest_sync"]["leftover_lean_shell_imports"], [])
-        self.assertEqual(post_dry["preserved_negative_fixtures_count"], 12)
-        self.assertTrue(post_dry["l1_negative_tamper_fixtures_preserved"])
+    def test_cli_check_only_and_dry_run_tempdir_in_post_m5_mode(self) -> None:
+        for flag_args in (["--check-only", "--json"], ["--dry-run-tempdir"]):
+            with self.subTest(flag_args=flag_args):
+                proc = subprocess.run(
+                    [sys.executable, "-B", "-O", "-W", "error", str(PLAN_SCRIPT), *flag_args],
+                    cwd=str(self.repo_root),
+                    text=True,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    check=False,
+                )
+                self.assertEqual(proc.returncode, 0, f"stderr={proc.stderr}\nstdout={proc.stdout}")
+                report = json.loads(proc.stdout)
+                self.assertEqual(report["mode"], "post_m5_shells_retired")
+                self.assertTrue(report["all_invariants_passed"])
 
 
 class M5NegativeAndScannerRegressionTests(unittest.TestCase):
