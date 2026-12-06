@@ -169,7 +169,8 @@ def inspect_living_wen_open_locus(text: str, *, school: str | None = None) -> di
 
 _CLAUSE_SPLIT_RE = re.compile(r"[;；。\n]+|(?<!\d)\.(?!\d)\s+")
 _WALL4_MENTION_RE = re.compile(
-    r"「[^」]*」|『[^』]*』|'[^'\nA-Za-z]*[\u3400-\u4dbf\u4e00-\u9fff][^'\nA-Za-z]*'"
+    r"「[^」]*」|『[^』]*』|\b(?:bilingual\s+note|alongside\s+context)\s+'[^'\n]*'",
+    re.IGNORECASE,
 )
 _EN_WORD_RE = re.compile(r"[a-z][a-z0-9_-]{1,}")
 _ZH_CHAR_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]+")
