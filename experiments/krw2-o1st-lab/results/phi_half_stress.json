@@ -1,0 +1,1579 @@
+{
+  "schema": "krw2_phase2_phi_half_stress_v1",
+  "elapsed_sec": 105.64,
+  "suite1_baseline_k_le_4": [
+    {
+      "instance": "Parity_3<>Parity_3/88leaf_P5xP4",
+      "m": 3,
+      "k": 3,
+      "protocol_depth": 8,
+      "protocol_leaves": 88,
+      "nodes_visited": 175,
+      "metrics": {
+        "gamma": {
+          "root": 7.169925,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 2.169925,
+          "min_c0": 1.169925,
+          "certified_lb": 6.0
+        },
+        "phi_half": {
+          "root": 6.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.459416,
+          "min_c0": 0.0,
+          "certified_lb": 6.491853
+        },
+        "psi_q25": {
+          "root": 6.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.459416,
+          "min_c0": 0.0,
+          "certified_lb": 6.491853
+        },
+        "psi_q50": {
+          "root": 6.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.459416,
+          "min_c0": 0.0,
+          "certified_lb": 6.491853
+        },
+        "lambda_spec": {
+          "root": 6.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.459416,
+          "min_c0": 0.0,
+          "certified_lb": 6.491853
+        }
+      },
+      "elapsed_sec": 0.03
+    },
+    {
+      "instance": "Parity_3<>Parity_3/88leaf_P4first",
+      "m": 3,
+      "k": 3,
+      "protocol_depth": 8,
+      "protocol_leaves": 88,
+      "nodes_visited": 175,
+      "metrics": {
+        "gamma": {
+          "root": 7.169925,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 2.169925,
+          "min_c0": 1.169925,
+          "certified_lb": 6.0
+        },
+        "phi_half": {
+          "root": 6.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.459416,
+          "min_c0": 0.0,
+          "certified_lb": 6.491853
+        },
+        "psi_q25": {
+          "root": 6.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.459416,
+          "min_c0": 0.0,
+          "certified_lb": 6.491853
+        },
+        "psi_q50": {
+          "root": 6.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.459416,
+          "min_c0": 0.0,
+          "certified_lb": 6.491853
+        },
+        "lambda_spec": {
+          "root": 6.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.459416,
+          "min_c0": 0.0,
+          "certified_lb": 6.491853
+        }
+      },
+      "elapsed_sec": 0.03
+    },
+    {
+      "instance": "Parity_3<>Parity_3/canonical_100leaf",
+      "m": 3,
+      "k": 3,
+      "protocol_depth": 8,
+      "protocol_leaves": 100,
+      "nodes_visited": 199,
+      "metrics": {
+        "gamma": {
+          "root": 7.169925,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 7.169925
+        },
+        "phi_half": {
+          "root": 6.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.491853
+        },
+        "psi_q25": {
+          "root": 6.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.491853
+        },
+        "psi_q50": {
+          "root": 6.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.491853
+        },
+        "lambda_spec": {
+          "root": 6.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.491853
+        }
+      },
+      "elapsed_sec": 0.05
+    },
+    {
+      "instance": "XOR_2<>MAJ_3/P3_Meq_root",
+      "m": 2,
+      "k": 3,
+      "protocol_depth": 6,
+      "protocol_leaves": 40,
+      "nodes_visited": 79,
+      "metrics": {
+        "gamma": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 2.0,
+          "min_c0": 1.0,
+          "certified_lb": 4.0
+        },
+        "phi_half": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        },
+        "psi_q25": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        },
+        "psi_q50": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        },
+        "lambda_spec": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        }
+      },
+      "elapsed_sec": 0.01
+    },
+    {
+      "instance": "XOR_2<>MAJ_3/O5_shallow_Rsh",
+      "m": 2,
+      "k": 3,
+      "protocol_depth": 5,
+      "protocol_leaves": 24,
+      "nodes_visited": 47,
+      "metrics": {
+        "gamma": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.0
+        },
+        "phi_half": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        },
+        "psi_q25": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        },
+        "psi_q50": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        },
+        "lambda_spec": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        }
+      },
+      "elapsed_sec": 0.01
+    },
+    {
+      "instance": "XOR_2<>MAJ_3/canonical",
+      "m": 2,
+      "k": 3,
+      "protocol_depth": 5,
+      "protocol_leaves": 20,
+      "nodes_visited": 39,
+      "metrics": {
+        "gamma": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.0
+        },
+        "phi_half": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        },
+        "psi_q25": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        },
+        "psi_q50": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        },
+        "lambda_spec": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        }
+      },
+      "elapsed_sec": 0.01
+    },
+    {
+      "instance": "XOR_2<>NAE_3/canonical",
+      "m": 2,
+      "k": 3,
+      "protocol_depth": 5,
+      "protocol_leaves": 24,
+      "nodes_visited": 47,
+      "metrics": {
+        "gamma": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.0
+        },
+        "phi_half": {
+          "root": 4.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.584963
+        },
+        "psi_q25": {
+          "root": 4.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.584963
+        },
+        "psi_q50": {
+          "root": 4.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.584963
+        },
+        "lambda_spec": {
+          "root": 4.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.584963
+        }
+      },
+      "elapsed_sec": 0.01
+    },
+    {
+      "instance": "XOR_2<>IP_4/canonical",
+      "m": 2,
+      "k": 4,
+      "protocol_depth": 6,
+      "protocol_leaves": 32,
+      "nodes_visited": 63,
+      "metrics": {
+        "gamma": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.0
+        },
+        "phi_half": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.0
+        },
+        "psi_q25": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.0
+        },
+        "psi_q50": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.0
+        },
+        "lambda_spec": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.0
+        }
+      },
+      "elapsed_sec": 10.2
+    },
+    {
+      "instance": "XOR_2<>IP_4/xor_flat",
+      "m": 2,
+      "k": 4,
+      "protocol_depth": 5,
+      "protocol_leaves": 32,
+      "nodes_visited": 63,
+      "metrics": {
+        "gamma": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 2.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.0
+        },
+        "phi_half": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 2.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.0
+        },
+        "psi_q25": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 2.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.0
+        },
+        "psi_q50": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 2.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.0
+        },
+        "lambda_spec": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 2.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.0
+        }
+      },
+      "elapsed_sec": 10.29
+    },
+    {
+      "instance": "XOR_2<>Res1_4/canonical",
+      "m": 2,
+      "k": 4,
+      "protocol_depth": 7,
+      "protocol_leaves": 48,
+      "nodes_visited": 95,
+      "metrics": {
+        "gamma": {
+          "root": 6.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.0
+        },
+        "phi_half": {
+          "root": 5.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.584963
+        },
+        "psi_q25": {
+          "root": 5.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.584963
+        },
+        "psi_q50": {
+          "root": 5.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.584963
+        },
+        "lambda_spec": {
+          "root": 5.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.584963
+        }
+      },
+      "elapsed_sec": 14.69
+    },
+    {
+      "instance": "XOR_2<>Res1_4/xor_flat",
+      "m": 2,
+      "k": 4,
+      "protocol_depth": 6,
+      "protocol_leaves": 48,
+      "nodes_visited": 95,
+      "metrics": {
+        "gamma": {
+          "root": 6.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 2.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.0
+        },
+        "phi_half": {
+          "root": 5.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 2.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.584963
+        },
+        "psi_q25": {
+          "root": 5.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 2.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.584963
+        },
+        "psi_q50": {
+          "root": 5.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 2.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.584963
+        },
+        "lambda_spec": {
+          "root": 5.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 2.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.584963
+        }
+      },
+      "elapsed_sec": 13.28
+    },
+    {
+      "instance": "XOR_2<>XOR_2/gadget_E[b1:0]",
+      "m": 2,
+      "k": 2,
+      "protocol_depth": 6,
+      "protocol_leaves": 22,
+      "nodes_visited": 43,
+      "metrics": {
+        "gamma": {
+          "root": 4.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.0
+        },
+        "phi_half": {
+          "root": 4.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.0
+        },
+        "psi_q25": {
+          "root": 4.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.0
+        },
+        "psi_q50": {
+          "root": 4.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.0
+        },
+        "lambda_spec": {
+          "root": 4.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.0
+        }
+      },
+      "elapsed_sec": 0.0
+    },
+    {
+      "instance": "XOR_2<>Parity_3/gadget_E[b1:01]",
+      "m": 2,
+      "k": 3,
+      "protocol_depth": 9,
+      "protocol_leaves": 96,
+      "nodes_visited": 191,
+      "metrics": {
+        "gamma": {
+          "root": 6.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.0
+        },
+        "phi_half": {
+          "root": 5.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.321928
+        },
+        "psi_q25": {
+          "root": 5.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.321928
+        },
+        "psi_q50": {
+          "root": 5.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.321928
+        },
+        "lambda_spec": {
+          "root": 5.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.321928
+        }
+      },
+      "elapsed_sec": 0.04
+    },
+    {
+      "instance": "XOR_2<>NAE_3/gadget_E[b1:01]",
+      "m": 2,
+      "k": 3,
+      "protocol_depth": 8,
+      "protocol_leaves": 48,
+      "nodes_visited": 95,
+      "metrics": {
+        "gamma": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.0
+        },
+        "phi_half": {
+          "root": 4.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.584963
+        },
+        "psi_q25": {
+          "root": 4.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.584963
+        },
+        "psi_q50": {
+          "root": 4.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.584963
+        },
+        "lambda_spec": {
+          "root": 4.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.584963
+        }
+      },
+      "elapsed_sec": 0.03
+    },
+    {
+      "instance": "XOR_2<>MAJ_3/gadget_E[b1:01]",
+      "m": 2,
+      "k": 3,
+      "protocol_depth": 8,
+      "protocol_leaves": 42,
+      "nodes_visited": 83,
+      "metrics": {
+        "gamma": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.830075,
+          "min_c0": 0.830075,
+          "certified_lb": 4.169925
+        },
+        "phi_half": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        },
+        "psi_q25": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        },
+        "psi_q50": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        },
+        "lambda_spec": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        }
+      },
+      "elapsed_sec": 0.01
+    },
+    {
+      "instance": "XOR_2<>IP_4/gadget_E[b1:02]",
+      "m": 2,
+      "k": 4,
+      "protocol_depth": 9,
+      "protocol_leaves": 76,
+      "nodes_visited": 151,
+      "metrics": {
+        "gamma": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.0
+        },
+        "phi_half": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.0
+        },
+        "psi_q25": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.0
+        },
+        "psi_q50": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.0
+        },
+        "lambda_spec": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.0
+        }
+      },
+      "elapsed_sec": 13.02
+    },
+    {
+      "instance": "XOR_2<>Res1_4/gadget_E[b1:02]",
+      "m": 2,
+      "k": 4,
+      "protocol_depth": 10,
+      "protocol_leaves": 124,
+      "nodes_visited": 247,
+      "metrics": {
+        "gamma": {
+          "root": 6.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.0
+        },
+        "phi_half": {
+          "root": 5.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.584963
+        },
+        "psi_q25": {
+          "root": 5.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.584963
+        },
+        "psi_q50": {
+          "root": 5.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.584963
+        },
+        "lambda_spec": {
+          "root": 5.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.584963
+        }
+      },
+      "elapsed_sec": 12.29
+    },
+    {
+      "instance": "XOR_2<>Parity_4/gadget_E[b1:012]",
+      "m": 2,
+      "k": 4,
+      "protocol_depth": 10,
+      "protocol_leaves": 296,
+      "nodes_visited": 591,
+      "metrics": {
+        "gamma": {
+          "root": 6.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.0
+        },
+        "phi_half": {
+          "root": 6.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.0
+        },
+        "psi_q25": {
+          "root": 6.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.0
+        },
+        "psi_q50": {
+          "root": 6.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.0
+        },
+        "lambda_spec": {
+          "root": 6.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.0
+        }
+      },
+      "elapsed_sec": 10.88
+    },
+    {
+      "instance": "XOR_3<>Parity_3/gadget_E[b1:01]+E[b2:01]",
+      "m": 3,
+      "k": 3,
+      "protocol_depth": 12,
+      "protocol_leaves": 488,
+      "nodes_visited": 975,
+      "metrics": {
+        "gamma": {
+          "root": 7.169925,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 7.169925
+        },
+        "phi_half": {
+          "root": 6.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.491853
+        },
+        "psi_q25": {
+          "root": 6.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.491853
+        },
+        "psi_q50": {
+          "root": 6.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.491853
+        },
+        "lambda_spec": {
+          "root": 6.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.491853
+        }
+      },
+      "elapsed_sec": 0.08
+    }
+  ],
+  "suite2_t4d_p3_to_p7": [
+    {
+      "instance": "XOR_2<>Parity_3/gadget_E[b1:01]",
+      "m": 2,
+      "k": 3,
+      "protocol_depth": 9,
+      "protocol_leaves": 96,
+      "nodes_visited": 191,
+      "metrics": {
+        "gamma": {
+          "root": 6.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.0
+        },
+        "phi_half": {
+          "root": 5.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.321928
+        },
+        "psi_q25": {
+          "root": 5.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.321928
+        },
+        "psi_q50": {
+          "root": 5.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.321928
+        },
+        "lambda_spec": {
+          "root": 5.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.321928
+        }
+      },
+      "elapsed_sec": 0.01,
+      "note": "exact_bruteforce_dp"
+    },
+    {
+      "instance": "XOR_2<>Parity_4/gadget_E[b1:012]",
+      "m": 2,
+      "k": 4,
+      "protocol_depth": 10,
+      "protocol_leaves": 296,
+      "nodes_visited": 591,
+      "metrics": {
+        "gamma": {
+          "root": 6.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.0
+        },
+        "phi_half": {
+          "root": 6.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.0
+        },
+        "psi_q25": {
+          "root": 6.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.0
+        },
+        "psi_q50": {
+          "root": 6.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.0
+        },
+        "lambda_spec": {
+          "root": 6.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.0
+        }
+      },
+      "elapsed_sec": 9.73,
+      "note": "exact_bruteforce_dp"
+    },
+    {
+      "instance": "XOR_2<>Parity_5/gadget_E[b1:0123]",
+      "m": 2,
+      "k": 5,
+      "protocol_depth": 13,
+      "protocol_leaves": 992,
+      "nodes_visited": 1983,
+      "metrics": {
+        "gamma": {
+          "root": 8.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 8.0
+        },
+        "phi_half": {
+          "root": 6.807355,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.807355
+        },
+        "psi_q25": {
+          "root": 6.807355,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.807355
+        },
+        "psi_q50": {
+          "root": 6.807355,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.807355
+        },
+        "lambda_spec": {
+          "root": 6.807355,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.807355
+        }
+      },
+      "elapsed_sec": 0.26,
+      "note": "affine_parity_oracle (D exact; L uses Yablonskii U(s) for s>=5)"
+    },
+    {
+      "instance": "XOR_2<>Parity_6/gadget_E[b1:01234]",
+      "m": 2,
+      "k": 6,
+      "protocol_depth": 14,
+      "protocol_leaves": 2784,
+      "nodes_visited": 5567,
+      "metrics": {
+        "gamma": {
+          "root": 8.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 8.0
+        },
+        "phi_half": {
+          "root": 7.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 7.321928
+        },
+        "psi_q25": {
+          "root": 7.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 7.321928
+        },
+        "psi_q50": {
+          "root": 7.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 7.321928
+        },
+        "lambda_spec": {
+          "root": 7.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 7.321928
+        }
+      },
+      "elapsed_sec": 0.93,
+      "note": "affine_parity_oracle (D exact; L uses Yablonskii U(s) for s>=5)"
+    },
+    {
+      "instance": "XOR_2<>Parity_7/gadget_E[b1:012345]",
+      "m": 2,
+      "k": 7,
+      "protocol_depth": 15,
+      "protocol_leaves": 7168,
+      "nodes_visited": 14335,
+      "metrics": {
+        "gamma": {
+          "root": 8.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 8.0
+        },
+        "phi_half": {
+          "root": 7.70044,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 7.70044
+        },
+        "psi_q25": {
+          "root": 7.70044,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 7.70044
+        },
+        "psi_q50": {
+          "root": 7.70044,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 7.70044
+        },
+        "lambda_spec": {
+          "root": 7.70044,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 7.70044
+        }
+      },
+      "elapsed_sec": 8.41,
+      "note": "affine_parity_oracle (D exact; L uses Yablonskii U(s) for s>=5)"
+    }
+  ],
+  "suite3_multilayer_crossblock": [
+    {
+      "instance": "XOR_2<>MAJ_3/2L_Meq_AB",
+      "m": 2,
+      "k": 3,
+      "protocol_depth": 6,
+      "protocol_leaves": 40,
+      "nodes_visited": 79,
+      "metrics": {
+        "gamma": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 2.0,
+          "min_c0": 1.0,
+          "certified_lb": 4.0
+        },
+        "phi_half": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        },
+        "psi_q25": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        },
+        "psi_q50": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        },
+        "lambda_spec": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        }
+      },
+      "elapsed_sec": 0.01
+    },
+    {
+      "instance": "XOR_2<>MAJ_3/3L_Meq_ABA",
+      "m": 2,
+      "k": 3,
+      "protocol_depth": 7,
+      "protocol_leaves": 60,
+      "nodes_visited": 119,
+      "metrics": {
+        "gamma": {
+          "root": 5.0,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 2.0,
+          "min_c0": 1.0,
+          "certified_lb": 4.0
+        },
+        "phi_half": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        },
+        "psi_q25": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        },
+        "psi_q50": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        },
+        "lambda_spec": {
+          "root": 4.321928,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.321928
+        }
+      },
+      "elapsed_sec": 0.01
+    },
+    {
+      "instance": "XOR_3<>MAJ_3/2L_Meq01_Meq12",
+      "m": 3,
+      "k": 3,
+      "protocol_depth": 9,
+      "protocol_leaves": 130,
+      "nodes_visited": 259,
+      "metrics": {
+        "gamma": {
+          "root": 6.169925,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.199672,
+          "min_c0": 0.140178,
+          "certified_lb": 6.029747
+        },
+        "phi_half": {
+          "root": 5.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.491853
+        },
+        "psi_q25": {
+          "root": 5.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.491853
+        },
+        "psi_q50": {
+          "root": 5.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.491853
+        },
+        "lambda_spec": {
+          "root": 5.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.491853
+        }
+      },
+      "elapsed_sec": 0.07
+    },
+    {
+      "instance": "XOR_3<>MAJ_3/3L_cyclic_Meq",
+      "m": 3,
+      "k": 3,
+      "protocol_depth": 10,
+      "protocol_leaves": 200,
+      "nodes_visited": 399,
+      "metrics": {
+        "gamma": {
+          "root": 6.169925,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.199672,
+          "min_c0": 0.140178,
+          "certified_lb": 6.029747
+        },
+        "phi_half": {
+          "root": 5.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.491853
+        },
+        "psi_q25": {
+          "root": 5.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.491853
+        },
+        "psi_q50": {
+          "root": 5.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.491853
+        },
+        "lambda_spec": {
+          "root": 5.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.491853
+        }
+      },
+      "elapsed_sec": 0.07
+    },
+    {
+      "instance": "XOR_3<>NAE_3/3L_cyclic_Meq",
+      "m": 3,
+      "k": 3,
+      "protocol_depth": 10,
+      "protocol_leaves": 240,
+      "nodes_visited": 479,
+      "metrics": {
+        "gamma": {
+          "root": 6.169925,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.140178,
+          "min_c0": 0.140178,
+          "certified_lb": 6.029747
+        },
+        "phi_half": {
+          "root": 5.754888,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.754888
+        },
+        "psi_q25": {
+          "root": 5.754888,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.754888
+        },
+        "psi_q50": {
+          "root": 5.754888,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.754888
+        },
+        "lambda_spec": {
+          "root": 5.754888,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.754888
+        }
+      },
+      "elapsed_sec": 0.06
+    },
+    {
+      "instance": "XOR_3<>MAJ_3/4L_mixed_crossblock",
+      "m": 3,
+      "k": 3,
+      "protocol_depth": 11,
+      "protocol_leaves": 395,
+      "nodes_visited": 789,
+      "metrics": {
+        "gamma": {
+          "root": 6.169925,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.356144,
+          "min_c0": 0.140178,
+          "certified_lb": 6.029747
+        },
+        "phi_half": {
+          "root": 5.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.491853
+        },
+        "psi_q25": {
+          "root": 5.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.491853
+        },
+        "psi_q50": {
+          "root": 5.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.491853
+        },
+        "lambda_spec": {
+          "root": 5.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.491853
+        }
+      },
+      "elapsed_sec": 0.1
+    },
+    {
+      "instance": "XOR_3<>MAJ_3/canonical",
+      "m": 3,
+      "k": 3,
+      "protocol_depth": 7,
+      "protocol_leaves": 50,
+      "nodes_visited": 99,
+      "metrics": {
+        "gamma": {
+          "root": 6.169925,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.169925
+        },
+        "phi_half": {
+          "root": 5.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.491853
+        },
+        "psi_q25": {
+          "root": 5.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.491853
+        },
+        "psi_q50": {
+          "root": 5.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.491853
+        },
+        "lambda_spec": {
+          "root": 5.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 5.491853
+        }
+      },
+      "elapsed_sec": 0.03
+    },
+    {
+      "instance": "XOR_3<>Parity_3/3L_cyclic_Meq",
+      "m": 3,
+      "k": 3,
+      "protocol_depth": 10,
+      "protocol_leaves": 300,
+      "nodes_visited": 599,
+      "metrics": {
+        "gamma": {
+          "root": 7.169925,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.199672,
+          "min_c0": 0.140178,
+          "certified_lb": 7.029747
+        },
+        "phi_half": {
+          "root": 6.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.491853
+        },
+        "psi_q25": {
+          "root": 6.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.491853
+        },
+        "psi_q50": {
+          "root": 6.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.491853
+        },
+        "lambda_spec": {
+          "root": 6.491853,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 6.491853
+        }
+      },
+      "elapsed_sec": 0.07
+    },
+    {
+      "instance": "MAJ_3<>NAE_3/canonical",
+      "m": 3,
+      "k": 3,
+      "protocol_depth": 6,
+      "protocol_leaves": 30,
+      "nodes_visited": 59,
+      "metrics": {
+        "gamma": {
+          "root": 4.169925,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.169925
+        },
+        "phi_half": {
+          "root": 4.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.584963
+        },
+        "psi_q25": {
+          "root": 4.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.584963
+        },
+        "psi_q50": {
+          "root": 4.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.584963
+        },
+        "lambda_spec": {
+          "root": 4.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.584963
+        }
+      },
+      "elapsed_sec": 0.06
+    },
+    {
+      "instance": "MAJ_3<>NAE_3/3L_cyclic_Meq",
+      "m": 3,
+      "k": 3,
+      "protocol_depth": 8,
+      "protocol_leaves": 150,
+      "nodes_visited": 299,
+      "metrics": {
+        "gamma": {
+          "root": 4.169925,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.415037,
+          "min_c0": 0.169925,
+          "certified_lb": 4.0
+        },
+        "phi_half": {
+          "root": 4.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.584963
+        },
+        "psi_q25": {
+          "root": 4.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.584963
+        },
+        "psi_q50": {
+          "root": 4.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.584963
+        },
+        "lambda_spec": {
+          "root": 4.584963,
+          "leaf_max": 0.0,
+          "worst_best_child_loss": 1.0,
+          "min_c0": 0.0,
+          "certified_lb": 4.584963
+        }
+      },
+      "elapsed_sec": 0.05
+    }
+  ]
+}
