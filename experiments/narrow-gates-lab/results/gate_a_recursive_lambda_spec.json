@@ -1,0 +1,1242 @@
+{
+  "gate": "A",
+  "summary": {
+    "total_instances": 28,
+    "alpha_1_max_step_loss": 1.0,
+    "alpha_1_max_c0": 0.0,
+    "alpha_half_max_step_loss": 2.0,
+    "alpha_half_max_c0": 0.0,
+    "alpha_half_88leaf_refutation": {
+      "alpha_half_root_bound": 90.0,
+      "true_leaves": 88,
+      "refutes_unconditional_leaf_claim": true
+    },
+    "alpha_third_max_step_loss": 3.0,
+    "alpha_third_max_c0": 2.0,
+    "alpha_third_positive_c0_instances": 15,
+    "alpha_third_zero_c0_instances": 13,
+    "honest_verdict": "LAMBDA_LIN_UNCONDITIONAL_LEAF_BOUND_AND_LAMBDA_SPEC_88LEAF_REFUTATION",
+    "elapsed_sec": 15.458
+  },
+  "inner_oracle_root_checks": [
+    {
+      "g": "Parity_3",
+      "k": 3,
+      "oracle_root": 10,
+      "dp_root": 10
+    },
+    {
+      "g": "MAJ_3",
+      "k": 3,
+      "oracle_root": 5,
+      "dp_root": 5
+    },
+    {
+      "g": "NAE_3",
+      "k": 3,
+      "oracle_root": 6,
+      "dp_root": 6
+    },
+    {
+      "g": "IP_4",
+      "k": 4,
+      "oracle_root": 8,
+      "dp_root": 8
+    },
+    {
+      "g": "Res1_4",
+      "k": 4,
+      "oracle_root": 12,
+      "dp_root": 12
+    }
+  ],
+  "anti_false_block_88leaf_consistency": {
+    "note": "Consistency check: product-edge rectangles hit false blocks in 40/88 leaves; S_c coupling excludes them by definition.",
+    "instance": "Parity_3<>Parity_3/88leaf_P5xP4",
+    "total_leaves": 88,
+    "product_false_edge_leaves": 40,
+    "total_sc_same_pairs": 3072,
+    "total_sc_other_pairs": 0,
+    "mean_leaf_outer_w1": 1.0
+  },
+  "phase1_and_killers_rows": [
+    {
+      "instance": "Parity_3<>Parity_3/88leaf_P5xP4",
+      "m": 3,
+      "k": 3,
+      "N": 9,
+      "true_leaves": 88,
+      "N_sq": 81,
+      "N_cu": 729,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 30.0,
+        "root_lambda_bits": 4.906891,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 90.0,
+        "root_lambda_bits": 6.491853,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.459416,
+        "pure_outer_max_loss_bits": 1.0,
+        "pure_inner_max_loss_bits": 1.459416,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 270.0,
+        "root_lambda_bits": 8.076816,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 2.057222,
+        "pure_outer_max_loss_bits": 1.5,
+        "pure_inner_max_loss_bits": 2.057222,
+        "minimax_c0_bits": 0.816444
+      }
+    },
+    {
+      "instance": "Parity_3<>Parity_3/88leaf_P4first",
+      "m": 3,
+      "k": 3,
+      "N": 9,
+      "true_leaves": 88,
+      "N_sq": 81,
+      "N_cu": 729,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 30.0,
+        "root_lambda_bits": 4.906891,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 90.0,
+        "root_lambda_bits": 6.491853,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.459416,
+        "pure_outer_max_loss_bits": 1.0,
+        "pure_inner_max_loss_bits": 1.459416,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 270.0,
+        "root_lambda_bits": 8.076816,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 2.057222,
+        "pure_outer_max_loss_bits": 1.5,
+        "pure_inner_max_loss_bits": 2.057222,
+        "minimax_c0_bits": 0.816444
+      }
+    },
+    {
+      "instance": "Parity_3<>Parity_3/canonical_100leaf",
+      "m": 3,
+      "k": 3,
+      "N": 9,
+      "true_leaves": 100,
+      "N_sq": 81,
+      "N_cu": 729,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 30.0,
+        "root_lambda_bits": 4.906891,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 90.0,
+        "root_lambda_bits": 6.491853,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 1.0,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 270.0,
+        "root_lambda_bits": 8.076816,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.5,
+        "pure_outer_max_loss_bits": 1.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.754888
+      }
+    },
+    {
+      "instance": "XOR_2<>MAJ_3/P3_Meq_root",
+      "m": 2,
+      "k": 3,
+      "N": 6,
+      "true_leaves": 40,
+      "N_sq": 36,
+      "N_cu": 216,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 10.0,
+        "root_lambda_bits": 3.321928,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 20.0,
+        "root_lambda_bits": 4.321928,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 1.0,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 40.0,
+        "root_lambda_bits": 5.321928,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.5,
+        "pure_outer_max_loss_bits": 1.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.061556
+      }
+    },
+    {
+      "instance": "XOR_2<>MAJ_3/O5_shallow_Rsh",
+      "m": 2,
+      "k": 3,
+      "N": 6,
+      "true_leaves": 24,
+      "N_sq": 36,
+      "N_cu": 216,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 10.0,
+        "root_lambda_bits": 3.321928,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 20.0,
+        "root_lambda_bits": 4.321928,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 1.0,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 40.0,
+        "root_lambda_bits": 5.321928,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.5,
+        "pure_outer_max_loss_bits": 1.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 1.0
+      }
+    },
+    {
+      "instance": "XOR_2<>IP_4/canonical",
+      "m": 2,
+      "k": 4,
+      "N": 8,
+      "true_leaves": 32,
+      "N_sq": 64,
+      "N_cu": 512,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 16.0,
+        "root_lambda_bits": 4.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 32.0,
+        "root_lambda_bits": 5.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 1.0,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 64.0,
+        "root_lambda_bits": 6.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.5,
+        "pure_outer_max_loss_bits": 1.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 1.0
+      }
+    },
+    {
+      "instance": "XOR_2<>IP_4/xor_flat",
+      "m": 2,
+      "k": 4,
+      "N": 8,
+      "true_leaves": 32,
+      "N_sq": 64,
+      "N_cu": 512,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 16.0,
+        "root_lambda_bits": 4.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": null,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 32.0,
+        "root_lambda_bits": 5.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 2.0,
+        "pure_outer_max_loss_bits": null,
+        "pure_inner_max_loss_bits": 2.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 64.0,
+        "root_lambda_bits": 6.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 3.0,
+        "pure_outer_max_loss_bits": null,
+        "pure_inner_max_loss_bits": 3.0,
+        "minimax_c0_bits": 1.0
+      }
+    },
+    {
+      "instance": "XOR_2<>Res1_4/canonical",
+      "m": 2,
+      "k": 4,
+      "N": 8,
+      "true_leaves": 48,
+      "N_sq": 64,
+      "N_cu": 512,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 24.0,
+        "root_lambda_bits": 4.584963,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 48.0,
+        "root_lambda_bits": 5.584963,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 1.0,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 96.0,
+        "root_lambda_bits": 6.584963,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.5,
+        "pure_outer_max_loss_bits": 1.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 1.0
+      }
+    },
+    {
+      "instance": "XOR_2<>Res1_4/xor_flat",
+      "m": 2,
+      "k": 4,
+      "N": 8,
+      "true_leaves": 48,
+      "N_sq": 64,
+      "N_cu": 512,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 24.0,
+        "root_lambda_bits": 4.584963,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": null,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 48.0,
+        "root_lambda_bits": 5.584963,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 2.0,
+        "pure_outer_max_loss_bits": null,
+        "pure_inner_max_loss_bits": 2.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 96.0,
+        "root_lambda_bits": 6.584963,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 3.0,
+        "pure_outer_max_loss_bits": null,
+        "pure_inner_max_loss_bits": 3.0,
+        "minimax_c0_bits": 0.584963
+      }
+    },
+    {
+      "instance": "XOR_2<>XOR_2/gadget_E[b1:0]",
+      "m": 2,
+      "k": 2,
+      "N": 4,
+      "true_leaves": 22,
+      "N_sq": 16,
+      "N_cu": 64,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 8.0,
+        "root_lambda_bits": 3.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.278197,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 16.0,
+        "root_lambda_bits": 4.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.847997,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 32.0,
+        "root_lambda_bits": 5.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.391245,
+        "pure_outer_max_loss_bits": 1.391245,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      }
+    },
+    {
+      "instance": "XOR_2<>Parity_3/gadget_E[b1:01]",
+      "m": 2,
+      "k": 3,
+      "N": 6,
+      "true_leaves": 96,
+      "N_sq": 36,
+      "N_cu": 216,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 20.0,
+        "root_lambda_bits": 4.321928,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.130326,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 40.0,
+        "root_lambda_bits": 5.321928,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.655315,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 80.0,
+        "root_lambda_bits": 6.321928,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.227992,
+        "pure_outer_max_loss_bits": 1.227992,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      }
+    },
+    {
+      "instance": "XOR_2<>NAE_3/gadget_E[b1:01]",
+      "m": 2,
+      "k": 3,
+      "N": 6,
+      "true_leaves": 48,
+      "N_sq": 36,
+      "N_cu": 216,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 12.0,
+        "root_lambda_bits": 3.584963,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.202628,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 24.0,
+        "root_lambda_bits": 4.584963,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.765411,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 48.0,
+        "root_lambda_bits": 5.584963,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.325189,
+        "pure_outer_max_loss_bits": 1.325189,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      }
+    },
+    {
+      "instance": "XOR_2<>MAJ_3/gadget_E[b1:01]",
+      "m": 2,
+      "k": 3,
+      "N": 6,
+      "true_leaves": 42,
+      "N_sq": 36,
+      "N_cu": 216,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 10.0,
+        "root_lambda_bits": 3.321928,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.234743,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 20.0,
+        "root_lambda_bits": 4.321928,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.803521,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 40.0,
+        "root_lambda_bits": 5.321928,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.356343,
+        "pure_outer_max_loss_bits": 1.356343,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      }
+    },
+    {
+      "instance": "XOR_2<>IP_4/gadget_E[b1:02]",
+      "m": 2,
+      "k": 4,
+      "N": 8,
+      "true_leaves": 76,
+      "N_sq": 64,
+      "N_cu": 512,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 16.0,
+        "root_lambda_bits": 4.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.423998,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 32.0,
+        "root_lambda_bits": 5.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.958144,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 64.0,
+        "root_lambda_bits": 6.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.471562,
+        "pure_outer_max_loss_bits": 1.471562,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      }
+    },
+    {
+      "instance": "XOR_2<>Res1_4/gadget_E[b1:02]",
+      "m": 2,
+      "k": 4,
+      "N": 8,
+      "true_leaves": 124,
+      "N_sq": 64,
+      "N_cu": 512,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 24.0,
+        "root_lambda_bits": 4.584963,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.339036,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 48.0,
+        "root_lambda_bits": 5.584963,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.899969,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 96.0,
+        "root_lambda_bits": 6.584963,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.430177,
+        "pure_outer_max_loss_bits": 1.430177,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      }
+    }
+  ],
+  "skewed_and_large_m_rows": [
+    {
+      "instance": "XOR_4<>Parity_2/canonical",
+      "m": 4,
+      "k": 2,
+      "N": 8,
+      "true_leaves": 64,
+      "N_sq": 64,
+      "N_cu": 512,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 16.0,
+        "root_lambda_bits": 4.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 64.0,
+        "root_lambda_bits": 6.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 1.0,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 256.0,
+        "root_lambda_bits": 8.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.5,
+        "pure_outer_max_loss_bits": 1.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 2.0
+      }
+    },
+    {
+      "instance": "XOR_4<>Parity_2/adv_E0",
+      "m": 4,
+      "k": 2,
+      "N": 8,
+      "true_leaves": 168,
+      "N_sq": 64,
+      "N_cu": 512,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 16.0,
+        "root_lambda_bits": 4.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 64.0,
+        "root_lambda_bits": 6.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 1.0,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 256.0,
+        "root_lambda_bits": 8.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.5,
+        "pure_outer_max_loss_bits": 1.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      }
+    },
+    {
+      "instance": "XOR_5<>Parity_2/canonical",
+      "m": 5,
+      "k": 2,
+      "N": 10,
+      "true_leaves": 112,
+      "N_sq": 100,
+      "N_cu": 1000,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 20.0,
+        "root_lambda_bits": 4.321928,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 100.0,
+        "root_lambda_bits": 6.643856,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 1.0,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 500.0,
+        "root_lambda_bits": 8.965784,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.5,
+        "pure_outer_max_loss_bits": 1.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.965784
+      }
+    },
+    {
+      "instance": "OR_3<>Parity_3/canonical",
+      "m": 3,
+      "k": 3,
+      "N": 9,
+      "true_leaves": 30,
+      "N_sq": 81,
+      "N_cu": 729,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 17.3205,
+        "root_lambda_bits": 4.114409,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 30.0,
+        "root_lambda_bits": 4.906891,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 1.0,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 51.9615,
+        "root_lambda_bits": 5.699372,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.5,
+        "pure_outer_max_loss_bits": 1.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.377444
+      }
+    },
+    {
+      "instance": "OR_3<>Parity_3/adv_E0",
+      "m": 3,
+      "k": 3,
+      "N": 9,
+      "true_leaves": 92,
+      "N_sq": 81,
+      "N_cu": 729,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 17.3205,
+        "root_lambda_bits": 4.114409,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.49642,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 30.0,
+        "root_lambda_bits": 4.906891,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.932886,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 51.9615,
+        "root_lambda_bits": 5.699372,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.299169,
+        "pure_outer_max_loss_bits": 1.299169,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      }
+    },
+    {
+      "instance": "OR_4<>Parity_2/canonical",
+      "m": 4,
+      "k": 2,
+      "N": 8,
+      "true_leaves": 16,
+      "N_sq": 64,
+      "N_cu": 512,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 8.0,
+        "root_lambda_bits": 3.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 16.0,
+        "root_lambda_bits": 4.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 1.0,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 32.0,
+        "root_lambda_bits": 5.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.5,
+        "pure_outer_max_loss_bits": 1.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 1.0
+      }
+    },
+    {
+      "instance": "OR_4<>Parity_2/adv_E0",
+      "m": 4,
+      "k": 2,
+      "N": 8,
+      "true_leaves": 30,
+      "N_sq": 64,
+      "N_cu": 512,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 8.0,
+        "root_lambda_bits": 3.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 16.0,
+        "root_lambda_bits": 4.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 1.0,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 32.0,
+        "root_lambda_bits": 5.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.5,
+        "pure_outer_max_loss_bits": 1.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      }
+    },
+    {
+      "instance": "Tribes_2x2<>Parity_2/canonical",
+      "m": 4,
+      "k": 2,
+      "N": 8,
+      "true_leaves": 16,
+      "N_sq": 64,
+      "N_cu": 512,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 8.0,
+        "root_lambda_bits": 3.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 16.0,
+        "root_lambda_bits": 4.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 1.0,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 32.0,
+        "root_lambda_bits": 5.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.5,
+        "pure_outer_max_loss_bits": 1.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 1.0
+      }
+    },
+    {
+      "instance": "Tribes_2x2<>Parity_2/adv_E0",
+      "m": 4,
+      "k": 2,
+      "N": 8,
+      "true_leaves": 48,
+      "N_sq": 64,
+      "N_cu": 512,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 8.0,
+        "root_lambda_bits": 3.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 16.0,
+        "root_lambda_bits": 4.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 1.0,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 32.0,
+        "root_lambda_bits": 5.0,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.5,
+        "pure_outer_max_loss_bits": 1.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      }
+    },
+    {
+      "instance": "MUX_3<>Parity_3/canonical",
+      "m": 3,
+      "k": 3,
+      "N": 9,
+      "true_leaves": 40,
+      "N_sq": 81,
+      "N_cu": 729,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 16.1803,
+        "root_lambda_bits": 4.01617,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 26.1803,
+        "root_lambda_bits": 4.710412,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 1.0,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 42.3607,
+        "root_lambda_bits": 5.404654,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.5,
+        "pure_outer_max_loss_bits": 1.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.082726
+      }
+    },
+    {
+      "instance": "MUX_3<>Parity_3/adv_E0",
+      "m": 3,
+      "k": 3,
+      "N": 9,
+      "true_leaves": 96,
+      "N_sq": 81,
+      "N_cu": 729,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 16.1803,
+        "root_lambda_bits": 4.01617,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.064927,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 26.1803,
+        "root_lambda_bits": 4.710412,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.316837,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 42.3607,
+        "root_lambda_bits": 5.404654,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.57343,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      }
+    },
+    {
+      "instance": "MAJ_3<>Parity_3/canonical",
+      "m": 3,
+      "k": 3,
+      "N": 9,
+      "true_leaves": 50,
+      "N_sq": 81,
+      "N_cu": 729,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 20.0,
+        "root_lambda_bits": 4.321928,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 40.0,
+        "root_lambda_bits": 5.321928,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 1.0,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 80.0,
+        "root_lambda_bits": 6.321928,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.5,
+        "pure_outer_max_loss_bits": 1.5,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      }
+    },
+    {
+      "instance": "MAJ_3<>Parity_3/adv_E0",
+      "m": 3,
+      "k": 3,
+      "N": 9,
+      "true_leaves": 136,
+      "N_sq": 81,
+      "N_cu": 729,
+      "alpha_1": {
+        "alpha": 1.0,
+        "root_bound": 20.0,
+        "root_lambda_bits": 4.321928,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.49642,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_half": {
+        "alpha": 0.5,
+        "root_bound": 40.0,
+        "root_lambda_bits": 5.321928,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.0,
+        "pure_outer_max_loss_bits": 0.932886,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      },
+      "alpha_third": {
+        "alpha": 0.333333,
+        "root_bound": 80.0,
+        "root_lambda_bits": 6.321928,
+        "max_leaf_bound": 1.0,
+        "subadd_violations": 0,
+        "max_best_child_loss_bits": 1.299169,
+        "pure_outer_max_loss_bits": 1.299169,
+        "pure_inner_max_loss_bits": 1.0,
+        "minimax_c0_bits": 0.0
+      }
+    }
+  ]
+}
