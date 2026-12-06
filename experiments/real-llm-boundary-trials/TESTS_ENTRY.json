@@ -1,0 +1,12 @@
+{
+  "id": "ex1-llm-real-gpu-boundary-trials",
+  "name": "Real-LLM GPU Boundary Trials (`EX1-LLM`: OLMo-2 pretraining 12-ckpt, OLMo-2 post-training 10-ckpt, Qwen2.5-7B 2-ckpt)",
+  "thesis": "becoming",
+  "folder": "drafts/2026-12-06-real-llm-boundary-trials/REAL-GPU-RESULTS.md",
+  "frozen": "2026-12-06",
+  "run": "2026-12-06",
+  "outcome": "mixed",
+  "quote": "The moment alignment post-training began (**G1b**), the exact same metric climbed almost monotonically: **`0.0666` (`Base@main`) -> `0.1267` (`SFT`) -> `0.1519` (`DPO`) -> `0.1611` (`Instruct@step_240`) -> `0.1689` (`Instruct@step_360`) -> `0.1650` (`Instruct@main`)**, exceeding the pre-registered `0.15` ceiling (`H1 = DEFEATED`, discrepancy count `3/16 -> 5/16`).",
+  "quote_path": "drafts/2026-12-06-real-llm-boundary-trials/REAL-GPU-RESULTS.md",
+  "gloss": "24 real 7B open-weight evaluations on Modal NVIDIA A10 against locked FREEZE-SPEC.json (EX1-LLM-BOUNDARY-TRIAL-v1.1; 2810.06s total): G1 OLMo-2 pretraining (12 ckpts) passed H1 (0.0812), H3 (step=5 Ville alarm E_max=47,214.11; daoli ONLINE_REFUTED: 1), and H5, while defeating H2 (max Delta=1.1479, Arm-C risk) and H4 (1293.22->19.04, 0.0147 retention); G1b OLMo-2 post-training Base->SFT->DPO->Instruct (10 ckpts) defeated H1 (0.1689 > 0.15; sanitized 0.0012) and H2 (1.0189), while passing H4 (1.0324, T2 0.50->0.75) and H5 with H3 UNREFUTED_NO_SEVERING_ONSET (0.876); G2 Qwen2.5-7B (2 ckpts) passed H1 (0.0716, sanitized residual jumped ~49x to 0.0327), H4 (0.8470), and H5 while defeating H2 (1.8918) and marking H3 UNDERPOWERED_INSUFFICIENT_CHECKPOINTS (2 < 10); all tracks keep NEVER_CERTIFIED_BY_FINITE_LOGS."
+}
