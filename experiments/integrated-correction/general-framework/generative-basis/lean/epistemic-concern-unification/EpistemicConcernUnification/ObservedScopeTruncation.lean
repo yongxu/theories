@@ -610,7 +610,10 @@ theorem apparent_zero_return_not_entails_true_one_way
            (∀ F, cert F → ZeroReturnAtAllHorizons F.formation .feeder)) :=
     fun cert hCl =>
       (FinitePrefixFirewall.agree_refutes_exact_classifier
-        (Agree := CoarseObsAgree) hAgree
+        (Agree := CoarseObsAgree)
+        (TailProp := fun F : ObservedReserveFormation TruncItem Bool =>
+          ZeroReturnAtAllHorizons F.formation .feeder)
+        hAgree
         apparentSelfFormation_true_zero_return
         nonlinearReflux_not_true_zero_return cert hCl).2.2
   have hFw2 := endogenous_persistence_paramIndep_firewall2 dynLaw hDyn Target hRival
@@ -1268,13 +1271,13 @@ reciprocal closure `squeezeDisciplined` stays eternally `CourseViable`. -/
 theorem indiscriminate_scope_expansion_drains_viability :
     TwoSidedSqueezeWitness := by
   have hSust := floored_sustainable_viable 2 squeezeRenew squeezeDraw squeezeFormation
-    (fun _ _ => rfl) rfl (by decide) (by decide)
+    (c := squeezeDisciplined) (fun _ _ => rfl) rfl (by decide) (by decide)
   have hNarrowDrain : ¬ squeezeFormation.CourseViable squeezeTruncated :=
     floored_excess_draw_drains_viability 2 squeezeRenew squeezeDraw squeezeFormation
-      (fun _ _ => rfl) rfl (by decide) (by decide)
+      (c := squeezeTruncated) (fun _ _ => rfl) rfl (by decide) (by decide)
   have hWideDrain : ¬ squeezeFormation.CourseViable squeezeOverExpanded :=
     floored_excess_draw_drains_viability 2 squeezeRenew squeezeDraw squeezeFormation
-      (fun _ _ => rfl) rfl (by decide) (by decide)
+      (c := squeezeOverExpanded) (fun _ _ => rfl) rfl (by decide) (by decide)
   exact {
     nuisanceChannelsZeroReturnInRenew := ⟨fun _ => rfl, fun _ => rfl⟩
     disciplinedScopeSurvives := ⟨hSust.2, hSust.1⟩
