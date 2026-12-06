@@ -1,0 +1,245 @@
+{
+  "schema_version": 2,
+  "id": "probability-closure-causal-scm-and-sequential-detection",
+  "title": {
+    "en": "Causal SCM backdoor identifiability, sequential detection sandwiches, and non-stationary drift coupling"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-06T12:00:00+00:00",
+  "statement": {
+    "en": "ProbabilityClosure unifies zero-axiom relational causal SCMs with Mathlib backdoor adjustment and confounding walls, Wald-Chernoff sequential detection sandwiches and query walls, and discrete-to-continuous non-stationary drift coupling across 5 modules (81 authored theorems)."
+  },
+  "laws": [
+    {
+      "en": "Zero-axiom relational causal SCM and confounding wall (ProbabilityClosure.CausalCore, Init 0-ax): separates passive observation from do-interventions, refutes observationally closed confounding certificates via backdoor widening, proves finite observation prefixes never certify unconfoundedness, and keeps causal identifiability independent of evaluative parameters (relSCM_causalSystem_passive_vs_do, rel_backdoor_widening_separates, rel_confounding_refutes_obs_closed_cert, finite_obs_prefix_never_certifies_unconfounded, prob_closure_firewall2).",
+      "declarations": [
+        "ProbabilityClosure.CausalCore.relSCM_causalSystem_passive_vs_do",
+        "ProbabilityClosure.CausalCore.rel_backdoor_widening_separates",
+        "ProbabilityClosure.CausalCore.rel_confounding_refutes_obs_closed_cert",
+        "ProbabilityClosure.CausalCore.finite_obs_prefix_never_certifies_unconfounded",
+        "ProbabilityClosure.CausalCore.prob_closure_firewall2"
+      ]
+    },
+    {
+      "en": "Probabilistic SCM backdoor identifiability (ProbabilityClosure.CausalSCM, Std-3): proves backdoor adjustment recovers true interventional distributions under overlap and unconfoundedness, refutes observation-only certificates when confounding holds, and keeps SCM laws independent of evaluative targets (unconfounded_doDist_eq_obsCond, scm_confounding_refutes_obs_closed_cert, backdoor_widening_separates_scm, prob_scm_firewall2).",
+      "declarations": [
+        "ProbabilityClosure.CausalSCM.unconfounded_doDist_eq_obsCond",
+        "ProbabilityClosure.CausalSCM.scm_confounding_refutes_obs_closed_cert",
+        "ProbabilityClosure.CausalSCM.backdoor_widening_separates_scm",
+        "ProbabilityClosure.CausalSCM.prob_scm_firewall2"
+      ]
+    },
+    {
+      "en": "Sequential detection delay and statistical indistinguishability (ProbabilityClosure.SequentialDetection, Std-3): proves likelihood-ratio supermartingale properties, establishes the two-sided Wald-Chernoff stopping-time sandwich, bounds adaptive distinguishing advantage by total variation, and proves query walls under statistical indistinguishability (wald_chernoff_two_sided_sandwich, statIndist_postprocess, adaptive_distinguishing_advantage_le, statIndist_query_wall).",
+      "declarations": [
+        "ProbabilityClosure.SequentialDetection.wald_chernoff_two_sided_sandwich",
+        "ProbabilityClosure.SequentialDetection.statIndist_postprocess",
+        "ProbabilityClosure.SequentialDetection.adaptive_distinguishing_advantage_le",
+        "ProbabilityClosure.SequentialDetection.statIndist_query_wall"
+      ]
+    },
+    {
+      "en": "Non-stationary drift coupling and discrete-continuous bridge (ProbabilityClosure.DriftCoupling, Std-3): proves iterated non-stationary TV bounds certify viability kernels when contraction outpaces drift, links discrete Euler sequences to continuous exponential envelopes, and exhibits contraction-breach walls when drift exceeds contraction (nonstatTV_iter_le, nonstat_tv_certifies_viability_kernel, discrete_to_continuous_exp_sandwich, tv_drift_exceeds_contraction_wall, continuous_drift_exceeds_contraction_wall).",
+      "declarations": [
+        "ProbabilityClosure.DriftCoupling.nonstatTV_iter_le",
+        "ProbabilityClosure.DriftCoupling.nonstat_tv_certifies_viability_kernel",
+        "ProbabilityClosure.DriftCoupling.discrete_to_continuous_exp_sandwich",
+        "ProbabilityClosure.DriftCoupling.tv_drift_exceeds_contraction_wall",
+        "ProbabilityClosure.DriftCoupling.continuous_drift_exceeds_contraction_wall"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 ProbabilityClosure package: 5 modules (0-decl root barrel, 1 zero-axiom Init module CausalCore, and 3 standard-Mathlib modules CausalSCM, SequentialDetection, DriftCoupling) with 81 theorems."
+    },
+    {
+      "en": "Backdoor identification assumes positivity/overlap and unconfoundedness given the widened adjustment set; drift viability assumes contraction rate strictly exceeds step drift."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "Causal identifiability and sequential detection bounds entail no evaluative or normative choice.",
+      "witness": "ProbabilityClosure.CausalCore.prob_closure_firewall2"
+    },
+    {
+      "kind": "scope",
+      "en": "Finite observational prefixes never certify unconfoundedness (finite_obs_prefix_never_certifies_unconfounded), and drift exceeding contraction defeats viability kernel certification.",
+      "witness": "ProbabilityClosure.CausalCore.finite_obs_prefix_never_certifies_unconfounded"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Confirming positivity overlap and absence of latent confounders in empirical studies requires Rule 2 domain recognition."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean",
+      "detail": {
+        "en": "delayedConfoundStream_not_eternal and rel_confounding_refutes_obs_closed_cert exhibit confounded twins agreeing on all finite observational prefixes."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/DriftCoupling.lean",
+      "detail": {
+        "en": "tv_drift_exceeds_contraction_wall and continuous_drift_exceeds_contraction_wall witness kernel escape when non-stationary drift exceeds contraction."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-evaluation",
+    "standard-periphery-axioms",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in probability-closure-verification.json (status: passed, python_optimize: true): 5 modules (CausalCore 0-axiom + 3 Mathlib Std-3 modules), 81 theorems."
+  },
+  "correspondence": {
+    "en": "Provides the minimal probability closure for causal backdoor identification, adaptive sequential detection bounds, and non-stationary distribution drift."
+  },
+  "next_delta": {
+    "en": "Wire Wald-Chernoff detection-delay sandwiches and non-stationary drift bounds into empirical oversight drift monitors."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure.lean",
+  "aliases": [
+    "ProbabilityClosure.CausalSCM.unconfounded_doDist_eq_obsCond",
+    "ProbabilityClosure.SequentialDetection.wald_chernoff_two_sided_sandwich",
+    "ProbabilityClosure.DriftCoupling.nonstat_tv_certifies_viability_kernel",
+    "ProbabilityClosure.CausalCore.finite_obs_prefix_never_certifies_unconfounded"
+  ],
+  "dependencies": [
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses Becoming.Unrestricted and ParamIndep in prob_closure_firewall2 and prob_scm_firewall2."
+      }
+    },
+    {
+      "id": "interventional-causal-abstraction-and-goodhart",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Extends causal abstraction and intervention separation to finite probabilistic SCMs."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure.lean",
+      "role": "proof",
+      "declarations": [],
+      "sha256": "acda49e12aca91b75ad0f084f1f486264159d981bd7562761ebac8f66b4c2c55"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean",
+      "role": "proof",
+      "declarations": [
+        "ProbabilityClosure.CausalCore.relSCM_causalSystem_passive_vs_do",
+        "ProbabilityClosure.CausalCore.rel_backdoor_widening_separates",
+        "ProbabilityClosure.CausalCore.rel_confounding_refutes_obs_closed_cert",
+        "ProbabilityClosure.CausalCore.finite_obs_prefix_never_certifies_unconfounded",
+        "ProbabilityClosure.CausalCore.prob_closure_firewall2"
+      ],
+      "sha256": "b6109122c6ea7a121c9356bb86d21c551f21083c5ae607ab73e7434ea47f435a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalSCM.lean",
+      "role": "proof",
+      "declarations": [
+        "ProbabilityClosure.CausalSCM.unconfounded_doDist_eq_obsCond",
+        "ProbabilityClosure.CausalSCM.scm_confounding_refutes_obs_closed_cert",
+        "ProbabilityClosure.CausalSCM.backdoor_widening_separates_scm",
+        "ProbabilityClosure.CausalSCM.prob_scm_firewall2"
+      ],
+      "sha256": "c64e2cee80e800f7b99e1de6bf570e71cec8b0cca525ae101398b2efb5d4b30f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/DriftCoupling.lean",
+      "role": "proof",
+      "declarations": [
+        "ProbabilityClosure.DriftCoupling.nonstatTV_iter_le",
+        "ProbabilityClosure.DriftCoupling.nonstat_tv_certifies_viability_kernel",
+        "ProbabilityClosure.DriftCoupling.discrete_to_continuous_exp_sandwich",
+        "ProbabilityClosure.DriftCoupling.tv_drift_exceeds_contraction_wall",
+        "ProbabilityClosure.DriftCoupling.continuous_drift_exceeds_contraction_wall"
+      ],
+      "sha256": "deed7e8d00b15ad1588b99eb54fb9ca9468c4e842bb1848945b5f33ceda8d304"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/SequentialDetection.lean",
+      "role": "proof",
+      "declarations": [
+        "ProbabilityClosure.SequentialDetection.wald_chernoff_two_sided_sandwich",
+        "ProbabilityClosure.SequentialDetection.statIndist_postprocess",
+        "ProbabilityClosure.SequentialDetection.adaptive_distinguishing_advantage_le",
+        "ProbabilityClosure.SequentialDetection.statIndist_query_wall"
+      ],
+      "sha256": "ead3ee4b96b07f1bfb07e59b374d83b66eb0b7a4cfe33d60455d0f5b5dd2552f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/probability-closure-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "0e1d4cce1d5574d9607d5d49b8b7174d70e25712e847416144e436b731989aaf"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/check_probability_closure.py",
+      "role": "integration",
+      "sha256": "4fc9e37117e4091bb148785140e480d54cfa806673ce027a77eb4a7e3a8a2da9"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/test_probability_closure_tampers.py",
+      "role": "provenance",
+      "sha256": "3ffa0d469dc5985e5049fd0614acd90dd4673f228e1437897e946452bd25ffe8"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/probability-closure-verification.json",
+      "sha256_pointer": "/source_sha256/ProbabilityClosure",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/probability-closure-verification.json",
+      "sha256_pointer": "/source_sha256/ProbabilityClosure.CausalCore",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalSCM.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/probability-closure-verification.json",
+      "sha256_pointer": "/source_sha256/ProbabilityClosure.CausalSCM",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/DriftCoupling.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/probability-closure-verification.json",
+      "sha256_pointer": "/source_sha256/ProbabilityClosure.DriftCoupling",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/SequentialDetection.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/probability-closure-verification.json",
+      "sha256_pointer": "/source_sha256/ProbabilityClosure.SequentialDetection",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-06 (Row FM2): Added Schema-2 record for verified ProbabilityClosure package from Lean sources and receipt. AI-written."
+    }
+  ]
+}

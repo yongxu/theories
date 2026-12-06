@@ -14,9 +14,11 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import posixpath
 import re
 import subprocess
 import sys
+import tempfile
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -300,6 +302,68 @@ def group(path: str) -> str:
     return "other"
 
 
+_PARSE_CACHE_VERSION = 1
+_PARSE_CACHE: dict[str, dict] = {}
+_PARSE_CACHE_LOADED: set[str] = set()
+
+
+def _parse_cache_path() -> Path | None:
+    if not (ROOT / ".git").exists():
+        return None
+    try:
+        proc = subprocess.run(
+            ["git", "rev-parse", "--git-common-dir"],
+            cwd=ROOT,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0 or not proc.stdout.strip():
+            return None
+        cand = Path(proc.stdout.strip())
+        common = cand if cand.is_absolute() else (ROOT / cand).resolve()
+        return common / f"lean-catalogue-parse-cache-v{_PARSE_CACHE_VERSION}.json"
+    except OSError:
+        return None
+
+
+def _load_parse_cache(cache_file: Path | None) -> None:
+    if cache_file is None:
+        return
+    key = str(cache_file)
+    if key in _PARSE_CACHE_LOADED:
+        return
+    _PARSE_CACHE_LOADED.add(key)
+    try:
+        data = json.loads(cache_file.read_text(encoding="utf-8"))
+        if (
+            isinstance(data, dict)
+            and data.get("version") == _PARSE_CACHE_VERSION
+            and isinstance(data.get("entries"), dict)
+        ):
+            _PARSE_CACHE.update(data["entries"])
+    except (OSError, ValueError):
+        pass
+
+
+def _save_parse_cache(cache_file: Path | None) -> None:
+    if cache_file is None:
+        return
+    try:
+        cache_file.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp_name = tempfile.mkstemp(prefix=".lean-parse-", suffix=".json", dir=str(cache_file.parent))
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                json.dump({"version": _PARSE_CACHE_VERSION, "entries": _PARSE_CACHE}, fh, separators=(",", ":"))
+            os.replace(tmp_name, cache_file)
+        except Exception:
+            if os.path.exists(tmp_name):
+                os.unlink(tmp_name)
+    except OSError:
+        pass
+
+
 @lru_cache(maxsize=1)
 def _document_targets(root: Path) -> set[str] | None:
     """Git-visible files and directories for this document scan; a plain export uses its files on disk."""
@@ -313,14 +377,38 @@ def _document_targets(root: Path) -> set[str] | None:
 
 
 @lru_cache(maxsize=None)
+def _has_symlink_component(root_str: str, rel: str) -> bool:
+    if not rel or rel == ".":
+        return False
+    cur = Path(root_str)
+    for part in rel.split("/"):
+        if not part or part == ".":
+            continue
+        if part == "..":
+            return True
+        cur = cur / part
+        if cur.is_symlink():
+            return True
+    return False
+
+
+@lru_cache(maxsize=None)
 def local_link(doc: str, target: str) -> str | None:
     target = target.strip("<>")
     parsed = urlsplit(target)
     if parsed.scheme or parsed.netloc or not parsed.path:
         return None
-    path = (ROOT / doc).parent.joinpath(unquote(parsed.path))
-    resolved = path.resolve()
+    raw_target = unquote(parsed.path)
     visible = _document_targets(ROOT)
+    if visible is not None and not raw_target.startswith("/"):
+        doc_dir = posixpath.dirname(doc)
+        rel = posixpath.normpath(posixpath.join(doc_dir, raw_target))
+        if not _has_symlink_component(str(ROOT), doc_dir) and not _has_symlink_component(str(ROOT), rel):
+            if rel == ".." or rel.startswith("../") or rel not in visible:
+                return None
+            return rel if os.path.exists(ROOT / rel) else None
+    path = (ROOT / doc).parent.joinpath(raw_target)
+    resolved = path.resolve()
     try:
         relative = resolved.relative_to(ROOT).as_posix()
         if visible is not None:
@@ -342,6 +430,7 @@ def documents() -> tuple[dict, dict]:
     # A page this render writes did not exist at the first scan; the cached answer would keep it missing.
     local_link.cache_clear()
     _document_targets.cache_clear()
+    _has_symlink_component.cache_clear()
     docs = {}
     backlinks = defaultdict(list)
     mirrored = tuple(f + "/" for f in set(_mirror_folders().values()))
@@ -389,6 +478,9 @@ def anchor(path: str) -> str:
 
 def catalogue() -> tuple[dict, dict]:
     docs, backlinks = documents()
+    cache_file = _parse_cache_path()
+    _load_parse_cache(cache_file)
+    cache_dirty = False
     contents = {}
     files = []
     for path in discover("*.lean"):
@@ -399,7 +491,14 @@ def catalogue() -> tuple[dict, dict]:
         raw = (ROOT / path).read_bytes()
         digest = hashlib.sha256(raw).hexdigest()
         if digest not in contents:
-            contents[digest] = parse_lean(raw)
+            cached = _PARSE_CACHE.get(digest)
+            if cached is not None:
+                contents[digest] = cached
+            else:
+                parsed = parse_lean(raw)
+                contents[digest] = parsed
+                _PARSE_CACHE[digest] = parsed
+                cache_dirty = True
         content = contents[digest]
         readme = nearest_readme(path, docs)
         refs = sorted(backlinks.get(path, []))
@@ -413,6 +512,8 @@ def catalogue() -> tuple[dict, dict]:
             "direct_documentation_links_from": refs,
             "proof_status": "not_assessed_by_catalogue",
         })
+    if cache_dirty:
+        _save_parse_cache(cache_file)
     duplicates = defaultdict(list)
     for file in files:
         duplicates[file["sha256"]].append(file["path"])

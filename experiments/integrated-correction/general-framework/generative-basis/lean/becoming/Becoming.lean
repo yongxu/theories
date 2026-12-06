@@ -52,6 +52,7 @@ import Becoming.Listing
 import Becoming.Stuttering
 import Becoming.Reordering
 import Becoming.IdleRemoval
+import Becoming.OneEndWhateverOrder
 import Becoming.OrderNormal
 import Becoming.OneStep
 import Becoming.Weighted
@@ -108,6 +109,7 @@ import Becoming.SelectionPace
 import Becoming.Units
 import Becoming.Imbalance
 import Becoming.Continuity
+import Becoming.GaleNetwork
 import Becoming.Continuation
 import Becoming.RenewalFlow
 import Becoming.Admission
@@ -557,7 +559,6 @@ import Becoming.KeptAllAlong
 import Becoming.Soundness
 import Becoming.DivisionAcrossConditions
 import Becoming.StandpointReports
-import Becoming.OneEndWhateverOrder
 import Becoming.SinkTriangleFirings
 import Becoming.NamesLostInATotal
 import Becoming.TwoCycles

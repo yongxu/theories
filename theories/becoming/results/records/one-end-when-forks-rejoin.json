@@ -225,17 +225,12 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OneEndWhateverOrder.lean",
       "role": "proof",
-      "sha256": "8926bad2aede1678ced824b4d02d37611511cb026f2da866659eff2df75b5438",
+      "sha256": "7648e3a578ed27d5b0ebbd078cc6402db86fa9cbe43c8ddbeacd68d64b2cba7c",
       "declarations": [
         "Becoming.OneEndWhateverOrder.CompetingRules.both_rules_end_at_zero",
-        "Becoming.OneEndWhateverOrder.ThreeExchanges.adjacent_descent_has_two_ends",
-        "Becoming.OneEndWhateverOrder.ThreeExchanges.normal_forms_agree_of_orients",
-        "Becoming.OneEndWhateverOrder.ThreeExchanges.rearranges_iff_same_normal_form",
-        "Becoming.OneEndWhateverOrder.ThreeExchanges.step_rearranges",
         "Becoming.OneEndWhateverOrder.Walls.decreasing_fork_has_two_ends",
         "Becoming.OneEndWhateverOrder.Walls.locally_joinable_cycle_has_two_ends",
         "Becoming.OneEndWhateverOrder.joinable_iff_common_end",
-        "Becoming.OneEndWhateverOrder.one_end_of_earlier_rearrangements",
         "Becoming.OneEndWhateverOrder.one_end_of_joinable_forks",
         "Becoming.OneEndWhateverOrder.paths_join_of_joinable_forks",
         "Becoming.OneEndWhateverOrder.reaches_irreducible",
@@ -258,7 +253,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OrderNormal.lean",
       "role": "proof",
-      "sha256": "1a6b75237782cf9eeb7522a4064f48bee38fae2c4c97cd5b536c6a3eedcc727b",
+      "sha256": "0bd84dd409a65cf5f8bcde1d59edf31d07bed61ae005371db299cc0c3d1a52c4",
       "declarations": [
         "Becoming.normalForm_iff",
         "Becoming.agreeFrom_iff",
@@ -271,7 +266,12 @@
         "Becoming.Orients.refl",
         "Becoming.Triple.symm",
         "Becoming.Triple.joined",
-        "Becoming.Triple.apart"
+        "Becoming.Triple.apart",
+        "Becoming.OneEndWhateverOrder.ThreeExchanges.adjacent_descent_has_two_ends",
+        "Becoming.OneEndWhateverOrder.ThreeExchanges.normal_forms_agree_of_orients",
+        "Becoming.OneEndWhateverOrder.ThreeExchanges.rearranges_iff_same_normal_form",
+        "Becoming.OneEndWhateverOrder.ThreeExchanges.step_rearranges",
+        "Becoming.OneEndWhateverOrder.one_end_of_earlier_rearrangements"
       ]
     },
     {
@@ -320,7 +320,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "a5d23af653f1a2f16dfbc291512dda239de88effcbeee664f1bc7288ebad51dd",
+      "sha256": "7f974a7ec9db4bd679842aa7e33af0adca16aa55a30adc0946dfefc33a7c0b98",
       "declarations": []
     }
   ],
@@ -339,6 +339,9 @@
     },
     {
       "en": "30 November 2026 (row WT, for the next train): the sink-triangle witness moved to the instance module `Becoming.SinkTriangleFirings`, which reads the law on a place/transition net; the law itself (`OneEndWhateverOrder`) returned to the core, importing no ring module. Declaration names unchanged; `terminating_of_rank` made public so the instance reads it. AI-written."
+    },
+    {
+      "en": "6 December 2026 (HC-TRAIN-71, Stage 2 WT Batch 3A): `Becoming.OneEndWhateverOrder` sank below `Becoming.OrderNormal`, moving the five `OrderNormal`-dependent declarations (`one_end_of_earlier_rearrangements` and `ThreeExchanges.{adjacent_descent_has_two_ends,normal_forms_agree_of_orients,rearranges_iff_same_normal_form,step_rearranges}`) into `Becoming/OrderNormal.lean` with verbatim qualified names and theorem statements unchanged. AI-written."
     }
   ],
   "proof_bindings": [

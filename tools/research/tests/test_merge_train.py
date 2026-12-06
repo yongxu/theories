@@ -157,6 +157,77 @@ class MergeTrainTests(unittest.TestCase):
                     allow_headroom_override=True,
                 )
 
+    def test_run_close_row_and_status_waiting_cards(self) -> None:
+        # Set up minimal _process/board/ store on main with a waiting clause and an open row
+        for rel, body in {
+            '_process/board/rows/DEMO.md': '---\nitem: DEMO\norder: 1\n---\n| **DEMO** | a | claimed | w | n |\n',
+            '_process/board/queue/20261206T000001Z-W1.md': '---\nitem: W1\nstate: waiting\n---\nW1 waits.\n',
+        }.items():
+            p = self.root / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(body, encoding='utf-8')
+        _git(self.root, 'add', '_process/board')
+        _git(self.root, 'commit', '-q', '-m', 'add board store')
+
+        st = merge_train.status(here=self.root)
+        self.assertTrue(st['board_queue']['present'])
+        self.assertTrue(st['board_queue']['open'])
+        self.assertEqual(st['board_queue']['waiting_count'], 1)
+        self.assertEqual(st['board_queue']['waiting'][0]['item'], 'W1')
+
+        self._make_branch('feat-demo', {'demo.txt': 'ok\n'}, 'demo payload')
+        code, res = merge_train.run_train(
+            ['feat-demo'],
+            here=self.root,
+            train_id='T-CLOSE-1',
+            close_rows=['DEMO'],
+            allow_headroom_override=True,
+        )
+        self.assertEqual(code, 0, res)
+        self.assertFalse((self.root / '_process/board/rows/DEMO.md').exists())
+        self.assertTrue((self.root / '_process/board/closed/DEMO.md').is_file())
+
+    def test_hotspot_conflict_auto_resolution_and_lean_slots_policy(self) -> None:
+        self.assertEqual(merge_train._recommended_lean_slots({'swap_used_gb': 12.5, 'free_disk_gb': 45.0, 'short': []}), 2)
+        self.assertEqual(merge_train._recommended_lean_slots({'swap_used_gb': 15.0, 'free_disk_gb': 45.0, 'short': []}), 1)
+        self.assertEqual(merge_train._recommended_lean_slots({'swap_used_gb': 12.5, 'free_disk_gb': 25.0, 'short': []}), 1)
+        self.assertEqual(merge_train._recommended_lean_slots({'swap_used_gb': 25.0, 'free_disk_gb': 45.0, 'short': ['swap']}), 0)
+        st = merge_train.status(here=self.root)
+        self.assertIn(st['lean_slots_recommended'], (0, 1, 2))
+
+        self._make_branch(
+            'feat-hot-1',
+            {
+                'sources/README.md': '# idx 1\n',
+                '_process/DIRECTIVE-INDEX.md': '# dir 1\n',
+                'f1.txt': 'one\n',
+            },
+            'hot 1',
+        )
+        self._make_branch(
+            'feat-hot-2',
+            {
+                'sources/README.md': '# idx 2\n',
+                '_process/DIRECTIVE-INDEX.md': '# dir 2\n',
+                'f2.txt': 'two\n',
+            },
+            'hot 2',
+        )
+        merge_train.enqueue('feat-hot-1', here=self.root, row='H1')
+        merge_train.enqueue('feat-hot-2', here=self.root, row='H2')
+        code, res = merge_train.run_train(
+            here=self.root,
+            from_queue=True,
+            train_id='T-HOT-1',
+            allow_headroom_override=True,
+        )
+        self.assertEqual(code, 0, res)
+        self.assertEqual({m['branch'] for m in res['merged']}, {'feat-hot-1', 'feat-hot-2'})
+        self.assertEqual(res['deferred_conflicts'], [])
+        self.assertEqual(sorted(res['hotspot_conflicts_resolved']), ['_process/DIRECTIVE-INDEX.md', 'sources/README.md'])
+        self.assertTrue((self.root / 'f1.txt').is_file())
+        self.assertTrue((self.root / 'f2.txt').is_file())
+
 
 if __name__ == '__main__':
     unittest.main()

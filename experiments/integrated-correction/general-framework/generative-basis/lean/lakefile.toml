@@ -578,3 +578,13 @@ roots = ["AlignmentFrontiers"]
 name = "AestheticMirrorDeepening"
 srcDir = "aesthetic-mirror-deepening"
 roots = ["AestheticMirrorDeepening"]
+
+[[lean_lib]]
+name = "LivingCoexistence"
+srcDir = "living-coexistence"
+roots = ["LivingCoexistence"]
+
+[[lean_lib]]
+name = "QuantumDeepFoundations"
+srcDir = "quantum-deep-foundations"
+roots = ["QuantumDeepFoundations"]

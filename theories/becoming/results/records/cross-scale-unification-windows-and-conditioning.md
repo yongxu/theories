@@ -61,6 +61,8 @@ Places Karchmer-Wigderson composition, block-spin renormalization, BGK light con
 - **formal-reuse**: [finite-probability-and-krylov-foundation](finite-probability-and-krylov-foundation.md). Reuses ProbabilityCore.klDiv, Donsker-Varadhan tilting, and RelativeEntropyDPI in ConditioningLedger and SplitDivergence.
 - **formal-reuse**: [universal-process-kernel-and-classicality-separations](universal-process-kernel-and-classicality-separations.md). Routes WindowOrder light-cone and lag-window walls through Becoming.Kernel.Modal.agree_refutes_closed_cert.
 
+**Used by:** [aesthetic-mirror-deepening-generalized-comma-and-lag](aesthetic-mirror-deepening-generalized-comma-and-lag.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

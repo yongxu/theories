@@ -74,3 +74,12 @@ With all `23` convergence queue cards + `4` `PRC8 v5/v6` cards archived (`0` pen
 2. **Prospective Non-Toy Empirical Contact (`用 ▷`):** Advance `AD4` / `experiments/real-pipeline-audit/` onto prospective, pre-registered (`FREEZE-SPEC.json`) non-toy ML oversight/training runs with explicit `NEVER_CERTIFIED_BY_FINITE_LOGS` failure walls.
 3. **Unified Common Ground & Oracle Parity (`公 ⇄`):** Complete [`WS`](BECOMING-WORKBOARD.md) Stage 4B cutover onto the unified `results/wisdom/` store and resolve the single open Lean-oracle compatibility finding in [`FIVE-PLANE-INVARIANT-MATRIX.md`](../experiments/daoli-kernel-verification/FIVE-PLANE-INVARIANT-MATRIX.md).
 4. **Front Sync & Human Cold Read (`初读`, `awaiting_human_run`):** Keep front-door ledger counts synced (`121/121` periphery, `21/21` papers, `767` records / `736` `recorded-checked`, `PRC8 v6` closed) and provide the structured 15-minute self-run guide ([`HUMAN-COLD-READ-GUIDE.md`](../theories/becoming/review/HUMAN-COLD-READ-GUIDE.md) · [`中文`](../theories/becoming/review/HUMAN-COLD-READ-GUIDE.zh.md)) for Ren locally on this Mac (and external human readers once Rule 7 permits), leaving human timing and transfer fields explicitly blank until run.
+
+---
+
+### `BO6` Infrastructure Addendum — Headroom-Gated Dual-Slot Lean & Centralized Hotspots
+
+Per [`BO6`](BECOMING-WORKBOARD.md) ([6 December 2026](../sources/15-codex-theory-conversations/2026-12-06-bo6-memory-git-lean-and-green-main.md)):
+
+- **Headroom-Gated Dual-Slot Lean Concurrency:** Check `python3 -B -O tools/research/merge_train.py status` (`lean_slots_recommended`). When `lean_slots_recommended == 2` (`swap_used_gb < 14.0` and `free_disk_gb >= 30.0`), up to `2` independent disjoint leaf Lean `-j 1` builds may run concurrently (never shared core/`OperationalSpace` hubs). Under tighter memory/disk (`lean_slots_recommended == 1`), remain on serialized `Solo -j 1`.
+- **Centralized Global Index Generation:** Feature branches leave `sources/README.md`, `_process/DIRECTIVE-INDEX.md`, and `_process/architecture/generated-manifest.json` unedited; `merge_train.py` automatically resolves `HOTSPOT_GENERATED`-only collisions and regenerates indexes once per train.

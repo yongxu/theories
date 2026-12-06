@@ -1,0 +1,244 @@
+{
+  "schema_version": 2,
+  "id": "multi-observer-nogo-and-local-friendliness",
+  "title": {
+    "en": "Extended Wigner's friend no-go theorems, Local Friendliness, Frauchiger-Renner, and decoherence phases"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-06T12:00:00+00:00",
+  "statement": {
+    "en": "MultiObserverNoGo formalizes Bong-Brukner Local Friendliness polytopes, Frauchiger-Renner's 4-qubit memory-register paradox, 3-qubit and 4-qubit Wigner-friend decoherence phase boundaries, and the interpretation quadrilemma across 4 Mathlib modules (105 authored theorems, 59 definitions, 9 types)."
+  },
+  "laws": [
+    {
+      "en": "Local Friendliness assumptions (Absoluteness of Observed Events and Local Agency) imply no-signaling and cap CHSH at 2 in both one-friend and two-friend scenarios while remaining strictly weaker than Bell local hidden variables (oneFriend_implies_noSignaling, oneFriend_lf_chsh_le_two, twoFriend_lf_chsh_le_two, lf_strictly_weaker_than_bell).",
+      "declarations": [
+        "MultiObserverNoGo.oneFriend_implies_noSignaling",
+        "MultiObserverNoGo.oneFriend_lf_chsh_le_two",
+        "MultiObserverNoGo.twoFriend_lf_chsh_le_two",
+        "MultiObserverNoGo.lf_strictly_weaker_than_bell"
+      ]
+    },
+    {
+      "en": "Wigner's friend decoherence phases: coherent one-friend and two-friend quantum protocols exceed the Local Friendliness CHSH ceiling of 2, whereas pointer-basis dephasing (Englert broadcastability) or one-sided full decoherence restores the classical ceiling, with biased baths separating one-friend from two-friend regimes and Wigner reversal incurring entropy balance (oneFriend_quantum_refutes_lf, oneFriend_englert_broadcastability_restores_lf, twoFriend_quantum_refutes_lf, twoFriend_one_sided_full_decoherence_kills_lf, biased_bath_separates_oneFriend_and_twoFriend, wigner_reversal_entropy_accounting_bridge).",
+      "declarations": [
+        "MultiObserverNoGo.oneFriend_quantum_refutes_lf",
+        "MultiObserverNoGo.oneFriend_englert_broadcastability_restores_lf",
+        "MultiObserverNoGo.twoFriend_quantum_refutes_lf",
+        "MultiObserverNoGo.twoFriend_one_sided_full_decoherence_kills_lf",
+        "MultiObserverNoGo.biased_bath_separates_oneFriend_and_twoFriend",
+        "MultiObserverNoGo.wigner_reversal_entropy_accounting_bridge"
+      ]
+    },
+    {
+      "en": "Frauchiger-Renner paradox on an explicit 4-qubit unitary memory-register circuit: Hardy-embedded correlations assign 1/12 probability to (ok, ok) alongside three zero-transition chains, yielding inconsistency of universal single-world cross-agent inference while preserving consistent perspectival models and showing superobserver measurement disturbs the friend's pointer (fr_four_qubit_eq_hardy_embed, fr_ok_ok_prob_eq_one_twelfth, fr_three_zero_transitions, frauchiger_renner_nogo, fr_perspectival_model_satisfies_Q_and_S, fr_superobserver_basis_disturbs_friend).",
+      "declarations": [
+        "MultiObserverNoGo.fr_four_qubit_eq_hardy_embed",
+        "MultiObserverNoGo.fr_ok_ok_prob_eq_one_twelfth",
+        "MultiObserverNoGo.fr_three_zero_transitions",
+        "MultiObserverNoGo.frauchiger_renner_nogo",
+        "MultiObserverNoGo.fr_perspectival_model_satisfies_Q_and_S",
+        "MultiObserverNoGo.fr_superobserver_basis_disturbs_friend"
+      ]
+    },
+    {
+      "en": "Root synthesis, interpretation quadrilemma, and firewalls: single-observer underdetermination contrasts with multi-observer inconsistency, forcing every coherent resolution to drop at least one of AOE, Local Agency, universal quantum reversal, or macroscopic decoherence; macroscopic decoherence stays empirical and MultiObserverNoGo entails no evaluative target (single_observer_underdetermination_vs_multi_observer_nogo, interpretation_cost_quadrilemma, multi_observer_firewall1_macroscopic_wall, multi_observer_firewall2_not_entails, multi_observer_cannot_entail_target).",
+      "declarations": [
+        "MultiObserverNoGo.multiObserverLaw_inhabited",
+        "MultiObserverNoGo.single_observer_underdetermination_vs_multi_observer_nogo",
+        "MultiObserverNoGo.interpretation_cost_quadrilemma",
+        "MultiObserverNoGo.multi_observer_firewall1_macroscopic_wall",
+        "MultiObserverNoGo.multi_observer_firewall2_not_entails",
+        "MultiObserverNoGo.multi_observer_cannot_entail_target"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 MultiObserverNoGo package: 105 authored theorems, 59 definitions, and 9 types across 4 standard-Mathlib modules using Classical.choice, Quot.sound, and propext."
+    },
+    {
+      "en": "No-go conclusions assume finite-dimensional unitary superobserver rotations over friend memory registers without uncontrolled environmental broadcasting."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "MultiObserverLaw entails neither Becoming.Unrestricted nor any evaluative choice among interpretations.",
+      "witness": "MultiObserverNoGo.multi_observer_firewall2_not_entails"
+    },
+    {
+      "kind": "scope",
+      "en": "Local Friendliness bounds do not settle which premise of the interpretation quadrilemma fails physically, nor rule out macroscopic decoherence preventing superobserver reversal.",
+      "witness": "MultiObserverNoGo.multi_observer_firewall1_macroscopic_wall"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Whether macroscopic agents can remain coherent under superobserver unitaries is a Rule 2 physical recognition outside these theorems."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/LocalFriendliness.lean",
+      "detail": {
+        "en": "lf_strictly_weaker_than_bell shows models obeying Local Friendliness while violating Bell locality, and signalingWithoutAOEProb witnesses signaling once absoluteness of events is dropped."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/FrauchigerRenner.lean",
+      "detail": {
+        "en": "fr_perspectival_model_satisfies_Q_and_S exhibits a consistent perspectival truth table once cross-agent absoluteness is relaxed."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-evaluation",
+    "standard-periphery-axioms",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in multi-observer-nogo-verification.json (status: passed, python_optimize: true, tampers_checked: true, headline_contracts_verified: true): 4 modules, 105 theorems, 59 definitions, 9 types, standard Mathlib axioms only."
+  },
+  "correspondence": {
+    "en": "Separates single-observer underdetermination from multi-observer no-go constraints, showing exact decoherence thresholds where classical event absoluteness re-emerges."
+  },
+  "next_delta": {
+    "en": "Extend multi-observer no-go tables to photonic extended Wigner's friend experiments with bounded detection efficiency."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo.lean",
+  "aliases": [
+    "MultiObserverNoGo.twoFriend_quantum_refutes_lf",
+    "MultiObserverNoGo.frauchiger_renner_nogo",
+    "MultiObserverNoGo.interpretation_cost_quadrilemma",
+    "MultiObserverNoGo.multi_observer_firewall2_not_entails"
+  ],
+  "dependencies": [
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses Becoming.Unrestricted and ParamIndep in multi_observer_firewall2_not_entails."
+      }
+    },
+    {
+      "id": "causal-space-projection-and-complex-necessity",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Shares finite-dimensional quantum state, measurement, and no-signaling primitives."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/HeadlineContracts.lean",
+      "role": "integration",
+      "sha256": "179a0fa5cdb8756256ada8ac0190a91e9bde946fe01e99f764544a91e19063ed"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo.lean",
+      "role": "proof",
+      "declarations": [
+        "MultiObserverNoGo.multiObserverLaw_inhabited",
+        "MultiObserverNoGo.single_observer_underdetermination_vs_multi_observer_nogo",
+        "MultiObserverNoGo.interpretation_cost_quadrilemma",
+        "MultiObserverNoGo.multi_observer_firewall1_macroscopic_wall",
+        "MultiObserverNoGo.multi_observer_firewall2_not_entails",
+        "MultiObserverNoGo.multi_observer_cannot_entail_target"
+      ],
+      "sha256": "816934ad548ff19ca863dc12f3bbdcc21648927dcc265120880de6792f0116f7"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/FrauchigerRenner.lean",
+      "role": "proof",
+      "declarations": [
+        "MultiObserverNoGo.fr_four_qubit_eq_hardy_embed",
+        "MultiObserverNoGo.fr_ok_ok_prob_eq_one_twelfth",
+        "MultiObserverNoGo.fr_three_zero_transitions",
+        "MultiObserverNoGo.frauchiger_renner_nogo",
+        "MultiObserverNoGo.fr_perspectival_model_satisfies_Q_and_S",
+        "MultiObserverNoGo.fr_superobserver_basis_disturbs_friend"
+      ],
+      "sha256": "bbd5ae6d64f13d5664c1e1e24928ea0e0a49afb57fa4cfc2f2aae01c107137a0"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/LocalFriendliness.lean",
+      "role": "proof",
+      "declarations": [
+        "MultiObserverNoGo.oneFriend_implies_noSignaling",
+        "MultiObserverNoGo.oneFriend_lf_chsh_le_two",
+        "MultiObserverNoGo.twoFriend_lf_chsh_le_two",
+        "MultiObserverNoGo.lf_strictly_weaker_than_bell"
+      ],
+      "sha256": "83266ec0b8a6b2b3b6f4834b56a24910e639d57949588fdb6b84da96a9363129"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/WignerDecoherencePhase.lean",
+      "role": "proof",
+      "declarations": [
+        "MultiObserverNoGo.oneFriend_quantum_refutes_lf",
+        "MultiObserverNoGo.oneFriend_englert_broadcastability_restores_lf",
+        "MultiObserverNoGo.twoFriend_quantum_refutes_lf",
+        "MultiObserverNoGo.twoFriend_one_sided_full_decoherence_kills_lf",
+        "MultiObserverNoGo.biased_bath_separates_oneFriend_and_twoFriend",
+        "MultiObserverNoGo.wigner_reversal_entropy_accounting_bridge"
+      ],
+      "sha256": "210a9a9e20b279525a59e953092cf96bee094d8a3094dcb418a97ae7f8a518d2"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/multi-observer-nogo-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "7f6c56f4095a349a5d4667e52f044429fdb492a3ce0e579276d24a2afa659d7d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/check_multi_observer_nogo.py",
+      "role": "integration",
+      "sha256": "48557b6a4846f05601394b0376d575062dee2b8648b61f23707e846025317cbe"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/test_multi_observer_nogo_tampers.py",
+      "role": "provenance",
+      "sha256": "c9633be5ac804721aa91f4d47efc5f25fd4642a9c2535de203c235c558ef22c7"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/multi-observer-nogo-verification.json",
+      "sha256_pointer": "/modules/MultiObserverNoGo/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/FrauchigerRenner.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/multi-observer-nogo-verification.json",
+      "sha256_pointer": "/modules/MultiObserverNoGo.FrauchigerRenner/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/LocalFriendliness.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/multi-observer-nogo-verification.json",
+      "sha256_pointer": "/modules/MultiObserverNoGo.LocalFriendliness/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/WignerDecoherencePhase.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/multi-observer-nogo-verification.json",
+      "sha256_pointer": "/modules/MultiObserverNoGo.WignerDecoherencePhase/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-06 (Row FM2): Added Schema-2 record for verified MultiObserverNoGo package from Lean sources and receipt. AI-written."
+    }
+  ]
+}

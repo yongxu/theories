@@ -1,11 +1,11 @@
 {
- "commit": "d127bbe99680933f2461b82a23c12c5556949d40",
+ "commit": "2fecb6cb7154bd5c50ad3a48f6bfdbef2b2ecb23",
  "sources_match_commit": true,
- "core_receipt_at_commit": "20261205T111018.802869Z",
+ "core_receipt_at_commit": "20261206T092755.622078Z",
  "lean": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
- "tracked_modules": 612,
- "constants": 90124,
- "spine_theorems": 27860,
+ "tracked_modules": 613,
+ "constants": 90536,
+ "spine_theorems": 27894,
  "base": {
   "Process family": [
    "Generative.Process",
@@ -31,14 +31,14 @@
   "statement on World/Flow/Web": 5601,
   "statement on the base only through a law of its own module": 348,
   "proof through a base family": 416,
-  "used by a theorem on the base": 7977,
+  "used by a theorem on the base": 7999,
   "instance on the base recorded": 163,
-  "apart: own vocabulary": 6537,
+  "apart: own vocabulary": 6549,
   "apart: prelude-only statement": 492
  },
- "apart": 7029,
+ "apart": 7041,
  "apart_general_structure_by_design": 1476,
- "apart_otherwise": 5553,
+ "apart_otherwise": 5565,
  "pure_forwarders": {
   "spine theorems that are pure forwarders": 355,
   "of them on the base": 129,
@@ -83,8 +83,8 @@
   "Becoming.AdaptiveLoops": 1,
   "Becoming.ConleyResolution": 1
  },
- "apart_used_by_nothing": 2840,
- "apart_roots": 2857,
+ "apart_used_by_nothing": 2848,
+ "apart_roots": 2865,
  "apart_roots_by_category": {
   "model-witness": 940,
   "general-structure": 804,
@@ -187,6 +187,7 @@
   "Becoming.DeliveryThroughBranches.Fork.second_inlet_supplies_shortfall",
   "Becoming.DeliveryThroughBranches.Fork.three_farms_supplied",
   "Becoming.DeliveryThroughBranches.Fork.two_farms_exceed_inlet",
+  "Becoming.DeliveryThroughBranches.inflow_eq_subtree",
   "Becoming.DescriptionComplexity.Described.mono",
   "Becoming.DescriptionComplexity.certifies_only_below",
   "Becoming.DescriptionComplexity.chaitin_limit_word",
@@ -520,7 +521,9 @@
   "Becoming.Offset.no_witness",
   "Becoming.OneEndWhateverOrder.CompetingRules.both_rules_end_at_zero",
   "Becoming.OneEndWhateverOrder.ThreeExchanges.adjacent_descent_has_two_ends",
+  "Becoming.OneEndWhateverOrder.ThreeExchanges.normal_forms_agree_of_orients",
   "Becoming.OneEndWhateverOrder.ThreeExchanges.rearranges_iff_same_normal_form",
+  "Becoming.OneEndWhateverOrder.ThreeExchanges.step_rearranges",
   "Becoming.OneEndWhateverOrder.Walls.decreasing_fork_has_two_ends",
   "Becoming.OneEndWhateverOrder.Walls.locally_joinable_cycle_has_two_ends",
   "Becoming.OneEndWhateverOrder.joinable_iff_common_end",
@@ -554,6 +557,7 @@
   "Becoming.Optimum.InTurn.perfect_iff_no_rule_change",
   "Becoming.Optimum.InTurn.revised_reaches_perfect_floor",
   "Becoming.Optimum.InTurn.revised_settles",
+  "Becoming.OrientsList.refl",
   "Becoming.PairForgiveness.all_error_misses",
   "Becoming.PairForgiveness.clean_strict",
   "Becoming.PairForgiveness.coupled_marginals",
@@ -949,11 +953,15 @@
   "Becoming.Weights.totalOf_amounts",
   "Becoming.cutAt_of_past",
   "Becoming.dropStep_mono",
+  "Becoming.firstWhere_congr",
   "Becoming.fixed_no_twin",
   "Becoming.late_margin_breach",
   "Becoming.monotone_drain_antitone",
   "Becoming.monotone_reserve_antitone",
   "Becoming.noReturnAt_iff_cutAt",
+  "Becoming.normalList_iff",
+  "Becoming.normalList_normal",
+  "Becoming.normalSteps_agree",
   "Becoming.not_tracks_of_alike",
   "Becoming.orbit_law_needs_held",
   "Becoming.slack_two_contrast",
@@ -1449,6 +1457,10 @@
    28,
    44
   ],
+  "Becoming.OrderNormal": [
+   27,
+   135
+  ],
   "Becoming.RevisionRoutes": [
    27,
    27
@@ -1713,10 +1725,6 @@
    14,
    125
   ],
-  "Becoming.OneEndWhateverOrder": [
-   14,
-   14
-  ],
   "Becoming.GrammarReadings": [
    13,
    13
@@ -1765,10 +1773,6 @@
    12,
    12
   ],
-  "Becoming.DivisionAcrossConditions": [
-   12,
-   23
-  ],
   "Becoming.TwoCycles": [
    12,
    12
@@ -1808,6 +1812,14 @@
   "Becoming.Soundness": [
    11,
    40
+  ],
+  "Becoming.DivisionAcrossConditions": [
+   11,
+   23
+  ],
+  "Becoming.DeliveryThroughBranches": [
+   11,
+   11
   ],
   "Becoming.HexagramSequences": [
    11,
@@ -1873,10 +1885,6 @@
    9,
    9
   ],
-  "Becoming.DeliveryThroughBranches": [
-   9,
-   9
-  ],
   "Becoming.Prelude": [
    8,
    176
@@ -1884,10 +1892,6 @@
   "Becoming.Diagonal": [
    8,
    39
-  ],
-  "Becoming.OrderNormal": [
-   8,
-   101
   ],
   "Becoming.Openness": [
    8,
@@ -2056,6 +2060,10 @@
   "Becoming.Kernel.DissipativeOpen": [
    5,
    31
+  ],
+  "Becoming.OneEndWhateverOrder": [
+   5,
+   9
   ],
   "Becoming.Continuity": [
    5,
@@ -2329,6 +2337,10 @@
    2,
    186
   ],
+  "Becoming.Exclusion": [
+   2,
+   39
+  ],
   "Becoming.Selection": [
    2,
    70
@@ -2465,10 +2477,6 @@
    1,
    28
   ],
-  "Becoming.Exclusion": [
-   1,
-   39
-  ],
   "Becoming.Feedback": [
    1,
    84
@@ -2588,18 +2596,18 @@
  },
  "rings": {
   "core": {
-   "modules": 590,
-   "theorems": 26772,
-   "apart": 6671,
+   "modules": 591,
+   "theorems": 26806,
+   "apart": 6683,
    "classes": {
     "statement on both families": 1265,
     "statement on Process/Frame/Run/Trace": 4778,
     "statement on World/Flow/Web": 5576,
     "statement on the base only through a law of its own module": 302,
     "proof through a base family": 405,
-    "used by a theorem on the base": 7612,
+    "used by a theorem on the base": 7634,
     "instance on the base recorded": 163,
-    "apart: own vocabulary": 6197,
+    "apart: own vocabulary": 6209,
     "apart: prelude-only statement": 474
    }
   },
@@ -2637,7 +2645,7 @@
   }
  },
  "components": {
-  "count": 197,
+  "count": 198,
   "theorems_outside_the_main_component": [
    "Becoming.CoreHelpers.bool_or_false_left",
    "Becoming.Dispatch.add_three_assoc",
@@ -2779,9 +2787,9 @@
   "statement on World/Flow/Web": 181,
   "statement on the base only through a law of its own module": 7,
   "proof through a base family": 14,
-  "used by a theorem on the base": 38,
+  "used by a theorem on the base": 39,
   "instance on the base recorded": 1,
-  "apart: own vocabulary": 93
+  "apart: own vocabulary": 92
  },
  "records_resting_only_on_apart_theorems": [
   {
@@ -2999,13 +3007,6 @@
    "id": "odd-jury-error",
    "modules": [
     "Becoming.JudgingTogether"
-   ]
-  },
-  {
-   "id": "one-end-when-forks-rejoin",
-   "modules": [
-    "Becoming.OneEndWhateverOrder",
-    "Becoming.SinkTriangleFirings"
    ]
   },
   {
@@ -6513,11 +6514,20 @@
   "Becoming.World.withoutIdle_counted": "statement on both families",
   "Becoming.World.withoutIdle_totals": "statement on both families",
   "Becoming.World.withoutIdle_counts": "statement on both families",
+  "Becoming.OneEndWhateverOrder.paths_join_of_joinable_forks": "used by a theorem on the base",
+  "Becoming.OneEndWhateverOrder.terminating_of_rank": "used by a theorem on the base",
+  "Becoming.OneEndWhateverOrder.reaches_irreducible": "used by a theorem on the base",
+  "Becoming.OneEndWhateverOrder.joinable_iff_common_end": "apart: own vocabulary",
+  "Becoming.OneEndWhateverOrder.one_end_of_joinable_forks": "used by a theorem on the base",
+  "Becoming.OneEndWhateverOrder.schedules_agree_by_rank": "apart: own vocabulary",
+  "Becoming.OneEndWhateverOrder.CompetingRules.both_rules_end_at_zero": "apart: own vocabulary",
+  "Becoming.OneEndWhateverOrder.Walls.decreasing_fork_has_two_ends": "apart: own vocabulary",
+  "Becoming.OneEndWhateverOrder.Walls.locally_joinable_cycle_has_two_ends": "apart: own vocabulary",
   "Becoming.add_excess_of_le": "used by a theorem on the base",
   "Becoming.firstWhere_ge": "used by a theorem on the base",
   "Becoming.firstWhere_before": "used by a theorem on the base",
   "Becoming.firstWhere_found": "used by a theorem on the base",
-  "Becoming.firstWhere_congr": "used by a theorem on the base",
+  "Becoming.firstWhere_congr": "apart: own vocabulary",
   "Becoming.Commutes.of_iff": "used by a theorem on the base",
   "Becoming.Commutes.append": "used by a theorem on the base",
   "Becoming.Commutes.keeps": "used by a theorem on the base",
@@ -6549,6 +6559,35 @@
   "Becoming.Rearranges.trans": "used by a theorem on the base",
   "Becoming.Footprinted.keeps_iff_orients": "statement on World/Flow/Web",
   "Becoming.Footprinted.rearranges_iff_independent": "statement on World/Flow/Web",
+  "Becoming.posIn_cons_eq": "apart: own vocabulary",
+  "Becoming.posIn_cons_ne": "apart: own vocabulary",
+  "Becoming.nthNat_mem": "used by a theorem on the base",
+  "Becoming.posIn_lt_length": "used by a theorem on the base",
+  "Becoming.nthNat_posIn": "used by a theorem on the base",
+  "Becoming.posIn_nthNat": "used by a theorem on the base",
+  "Becoming.posIn_inj": "used by a theorem on the base",
+  "Becoming.nthNat_map_steps": "used by a theorem on the base",
+  "Becoming.lexLT_irrefl": "used by a theorem on the base",
+  "Becoming.lexLT_trichotomy": "used by a theorem on the base",
+  "Becoming.lexLT_of_least_diff": "used by a theorem on the base",
+  "Becoming.polyRank_lt_of_lexLT": "used by a theorem on the base",
+  "Becoming.distinctB_iff": "used by a theorem on the base",
+  "Becoming.sameMembersB_iff": "used by a theorem on the base",
+  "Becoming.mem_allPerms": "used by a theorem on the base",
+  "Becoming.OrientsList.refl": "apart: own vocabulary",
+  "Becoming.OrientsList.trans": "used by a theorem on the base",
+  "Becoming.OrientsList.symm": "used by a theorem on the base",
+  "Becoming.orientsB_iff": "used by a theorem on the base",
+  "Becoming.earlierEquiv_unique_of_newman": "used by a theorem on the base",
+  "Becoming.minFreeList_spec": "apart: own vocabulary",
+  "Becoming.eraseOnce_spec": "apart: own vocabulary",
+  "Becoming.normalListFuel_spec": "apart: own vocabulary",
+  "Becoming.normalList_sameMembers": "apart: own vocabulary",
+  "Becoming.normalList_orients": "apart: own vocabulary",
+  "Becoming.normalList_least": "apart: own vocabulary",
+  "Becoming.normalList_agree": "apart: own vocabulary",
+  "Becoming.normalList_iff": "apart: own vocabulary",
+  "Becoming.normalList_normal": "apart: own vocabulary",
   "Becoming.apartBelow_iff": "used by a theorem on the base",
   "Becoming.freeAt_iff": "used by a theorem on the base",
   "Becoming.pick_spec": "used by a theorem on the base",
@@ -6559,11 +6598,11 @@
   "Becoming.normalForm_reindexes": "used by a theorem on the base",
   "Becoming.normalForm_rearranges": "used by a theorem on the base",
   "Becoming.free_transfer": "used by a theorem on the base",
-  "Becoming.normalSteps_agree": "used by a theorem on the base",
+  "Becoming.normalForm_least": "used by a theorem on the base",
+  "Becoming.normalSteps_agree": "apart: own vocabulary",
   "Becoming.normalForm_agree": "used by a theorem on the base",
   "Becoming.normalForm_iff": "used by a theorem on the base",
   "Becoming.normalForm_normal": "used by a theorem on the base",
-  "Becoming.normalForm_least": "used by a theorem on the base",
   "Becoming.agreeFrom_iff": "used by a theorem on the base",
   "Becoming.normalForm_complete": "used by a theorem on the base",
   "Becoming.pair_within": "used by a theorem on the base",
@@ -6614,6 +6653,11 @@
   "Becoming.OrderWorlds.complete_iff": "statement on World/Flow/Web",
   "Becoming.OrderWorlds.halving_premises_iff": "statement on both families",
   "Becoming.OrderWorlds.commuted_rise_count": "statement on World/Flow/Web",
+  "Becoming.OneEndWhateverOrder.one_end_of_earlier_rearrangements": "apart: own vocabulary",
+  "Becoming.OneEndWhateverOrder.ThreeExchanges.adjacent_descent_has_two_ends": "apart: own vocabulary",
+  "Becoming.OneEndWhateverOrder.ThreeExchanges.step_rearranges": "apart: own vocabulary",
+  "Becoming.OneEndWhateverOrder.ThreeExchanges.normal_forms_agree_of_orients": "apart: own vocabulary",
+  "Becoming.OneEndWhateverOrder.ThreeExchanges.rearranges_iff_same_normal_form": "apart: own vocabulary",
   "Becoming.steps_succ_map": "used by a theorem on the base",
   "Becoming.sign_total_le": "used by a theorem on the base",
   "Becoming.pos_of_sign_le": "used by a theorem on the base",
@@ -10736,6 +10780,9 @@
   "Becoming.Continuity.Teleport.reads": "apart: own vocabulary",
   "Becoming.Continuity.Teleport.no_transfers_apart": "apart: own vocabulary",
   "Becoming.Continuity.Teleport.balanced_together": "apart: own vocabulary",
+  "Becoming.GaleNetwork.gale_cut_of_feasible": "used by a theorem on the base",
+  "Becoming.GaleNetwork.galeFlowOfCut_feasible": "used by a theorem on the base",
+  "Becoming.GaleNetwork.gale_feasible_flow_iff": "used by a theorem on the base",
   "Becoming.Flow.not_inward_of_fed": "statement on World/Flow/Web",
   "Becoming.Flow.inward_of_not_fed": "statement on World/Flow/Web",
   "Becoming.Flow.inward_iff_not_fed": "statement on World/Flow/Web",
@@ -10895,7 +10942,7 @@
   "Becoming.Transfer.dependent": "statement on World/Flow/Web",
   "Becoming.Transfer.withheld": "statement on World/Flow/Web",
   "Becoming.Transfer.mixed": "statement on World/Flow/Web",
-  "Becoming.mem_of_mem_cons_ne": "used by a theorem on the base",
+  "Becoming.mem_of_mem_cons_ne": "apart: prelude-only statement",
   "Becoming.add_le_total_of_mem": "apart: own vocabulary",
   "Becoming.Web.active_before": "statement on World/Flow/Web",
   "Becoming.Flow.rest_le_taken": "statement on World/Flow/Web",
@@ -27343,12 +27390,12 @@
   "Becoming.ChangedKindCases.split_first_appears_later": "apart: own vocabulary",
   "Becoming.Law.ReadingThrough.first_iff": "proof through a base family",
   "Becoming.Law.ReadingThrough.widening_with_only_zero_active": "proof through a base family",
+  "Becoming.DivisionAcrossConditions.division_iff_reachable_provision": "used by a theorem on the base",
   "Becoming.DivisionAcrossConditions.assignment_iff_hall": "used by a theorem on the base",
   "Becoming.DivisionAcrossConditions.hall_all_iff_headcount": "apart: own vocabulary",
   "Becoming.DivisionAcrossConditions.indexed_assignment_iff_hall": "apart: own vocabulary",
   "Becoming.DivisionAcrossConditions.assignment_iff_indexed_assignment": "apart: own vocabulary",
   "Becoming.DivisionAcrossConditions.hall_iff_indexed_hall": "apart: own vocabulary",
-  "Becoming.DivisionAcrossConditions.division_iff_reachable_provision": "apart: own vocabulary",
   "Becoming.DivisionAcrossConditions.exclusive_plan_of_assignment": "apart: own vocabulary",
   "Becoming.DivisionAcrossConditions.withinJoint_of_headcount": "statement on World/Flow/Web",
   "Becoming.DivisionAcrossConditions.mem_drawsAt": "used by a theorem on the base",
@@ -27417,6 +27464,8 @@
   "Becoming.DeliveryThroughBranches.balancing_of_local": "apart: own vocabulary",
   "Becoming.DeliveryThroughBranches.conserved_of_local": "apart: own vocabulary",
   "Becoming.DeliveryThroughBranches.root_sum_eq_total": "apart: own vocabulary",
+  "Becoming.DeliveryThroughBranches.delivers_iff_gale_feasible": "apart: own vocabulary",
+  "Becoming.DeliveryThroughBranches.tree_gale_cut_iff": "apart: own vocabulary",
   "Becoming.DeliveryThroughBranches.delivery_iff": "apart: own vocabulary",
   "Becoming.DeliveryThroughBranches.Fork.two_farms_exceed_inlet": "apart: own vocabulary",
   "Becoming.DeliveryThroughBranches.Fork.three_farms_supplied": "apart: own vocabulary",
@@ -28679,20 +28728,6 @@
   "Becoming.NoFreeSearch.half_on_three": "apart: own vocabulary",
   "Becoming.NoFreeSearch.dependence_wall": "apart: own vocabulary",
   "Becoming.NoFreeSearch.reached_only": "apart: own vocabulary",
-  "Becoming.OneEndWhateverOrder.paths_join_of_joinable_forks": "apart: own vocabulary",
-  "Becoming.OneEndWhateverOrder.terminating_of_rank": "apart: prelude-only statement",
-  "Becoming.OneEndWhateverOrder.reaches_irreducible": "apart: own vocabulary",
-  "Becoming.OneEndWhateverOrder.joinable_iff_common_end": "apart: own vocabulary",
-  "Becoming.OneEndWhateverOrder.one_end_of_joinable_forks": "apart: own vocabulary",
-  "Becoming.OneEndWhateverOrder.schedules_agree_by_rank": "apart: own vocabulary",
-  "Becoming.OneEndWhateverOrder.one_end_of_earlier_rearrangements": "apart: own vocabulary",
-  "Becoming.OneEndWhateverOrder.CompetingRules.both_rules_end_at_zero": "apart: own vocabulary",
-  "Becoming.OneEndWhateverOrder.ThreeExchanges.adjacent_descent_has_two_ends": "apart: own vocabulary",
-  "Becoming.OneEndWhateverOrder.ThreeExchanges.step_rearranges": "apart: own vocabulary",
-  "Becoming.OneEndWhateverOrder.ThreeExchanges.normal_forms_agree_of_orients": "apart: own vocabulary",
-  "Becoming.OneEndWhateverOrder.ThreeExchanges.rearranges_iff_same_normal_form": "apart: own vocabulary",
-  "Becoming.OneEndWhateverOrder.Walls.decreasing_fork_has_two_ends": "apart: own vocabulary",
-  "Becoming.OneEndWhateverOrder.Walls.locally_joinable_cycle_has_two_ends": "apart: own vocabulary",
   "Becoming.Viability.certificate_pooled_iff": "statement on Process/Frame/Run/Trace",
   "Becoming.Viability.kernel_of_stepMap": "statement on Process/Frame/Run/Trace",
   "Becoming.JoinClosed.pooled_kernel": "statement on Process/Frame/Run/Trace",

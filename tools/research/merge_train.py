@@ -33,6 +33,15 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 DEFAULT_HOT_WORKTREE_REL = '.claude/worktrees/hc-train-auto'
 PY = (sys.executable, '-B', '-O')
+HOTSPOT_GENERATED = frozenset({
+    'sources/README.md',
+    '_process/DIRECTIVE-INDEX.md',
+    '_process/architecture/generated-manifest.json',
+    'papers/CATALOG.json',
+    'papers/README.md',
+    'theories/becoming/chapters/README.md',
+    '_process/research/README.md',
+})
 
 
 def _git(*args: str, cwd: Path, check: bool = True) -> subprocess.CompletedProcess:
@@ -143,12 +152,16 @@ def _board_head_info(main_root: Path) -> dict:
         from tools.research import board
         files = board.Files(main_root, 'main')
         if not files.exists():
-            return {'present': False, 'heads': []}
+            return {'present': False, 'heads': [], 'waiting_count': 0, 'waiting': []}
         heads = []
+        waiting = []
         for meta, body, rel in board.clauses(files):
+            entry = {'file': rel, 'item': meta.get('item'), 'summary': body.strip()[:160]}
             if meta.get('state') == 'head':
-                heads.append({'file': rel, 'item': meta.get('item'), 'summary': body.strip()[:160]})
-        return {'present': True, 'open': not heads, 'heads': heads}
+                heads.append(entry)
+            elif meta.get('state') == 'waiting':
+                waiting.append(entry)
+        return {'present': True, 'open': not heads, 'heads': heads, 'waiting_count': len(waiting), 'waiting': waiting}
     except Exception as exc:
         return {'present': False, 'error': str(exc)}
 
@@ -162,6 +175,17 @@ def _headroom_info() -> dict:
         return {'short': [], 'error': str(exc)}
 
 
+def _recommended_lean_slots(room: dict) -> int:
+    """Advise 2 concurrent `-j 1` leaf Lean slots only under healthy swap/disk headroom."""
+    if room.get('short'):
+        return 0
+    swap = room.get('swap_used_gb')
+    disk = room.get('free_disk_gb')
+    if swap is not None and swap < 14.0 and disk is not None and disk >= 30.0:
+        return 2
+    return 1
+
+
 def status(here: Path = ROOT, worktree_rel: str = DEFAULT_HOT_WORKTREE_REL) -> dict:
     source = main_checkout(here)
     common = git_common_dir(source)
@@ -173,6 +197,7 @@ def status(here: Path = ROOT, worktree_rel: str = DEFAULT_HOT_WORKTREE_REL) -> d
     pending = [{'file': p.name, **t} for p, t in _read_tickets(qdirs['pending'])]
     deferred = [{'file': p.name, **t} for p, t in _read_tickets(qdirs['deferred'])]
     landed = [{'file': p.name, **t} for p, t in _read_tickets(qdirs['landed'])]
+    room = _headroom_info()
     return {
         'main': str(source),
         'main_sha': main_sha[:12],
@@ -180,7 +205,9 @@ def status(here: Path = ROOT, worktree_rel: str = DEFAULT_HOT_WORKTREE_REL) -> d
         'hot_worktree': str(hot_path),
         'hot_worktree_exists': hot_path.is_dir(),
         'board_queue': _board_head_info(source),
-        'headroom': _headroom_info(),
+        'headroom': room,
+        'lean_slots_recommended': _recommended_lean_slots(room),
+        'lean_slots_policy': 'dual_leaf_below_14gb_swap_30gb_disk_else_solo_j1',
         'pending_count': len(pending),
         'pending': pending,
         'deferred_count': len(deferred),
@@ -324,6 +351,7 @@ def run_train(
     from_queue: bool = False,
     train_id: str | None = None,
     worktree_path: str = DEFAULT_HOT_WORKTREE_REL,
+    close_rows: list[str] | None = None,
     auto_render: bool = False,
     allow_lean: bool = False,
     allow_headroom_override: bool = False,
@@ -405,6 +433,9 @@ def run_train(
         merged: list[dict] = []
         already_landed: list[dict] = []
         deferred_conflicts: list[dict] = []
+        hotspot_conflicts_resolved: list[str] = []
+        needs_index_refresh = False
+        needs_full_render = False
 
         for c in resolved:
             anc = subprocess.run(
@@ -425,7 +456,17 @@ def run_train(
 
             mproc = _git('merge', '--no-ff', '--no-edit', c['sha'], cwd=hot, check=False)
             if mproc.returncode != 0:
-                conflicts = _git('diff', '--name-only', '--diff-filter=U', cwd=hot, check=False).stdout.splitlines()
+                conflicts = [p for p in _git('diff', '--name-only', '--diff-filter=U', cwd=hot, check=False).stdout.splitlines() if p]
+                if conflicts and set(conflicts).issubset(HOTSPOT_GENERATED):
+                    _git('checkout', '--ours', '--', *conflicts, cwd=hot)
+                    _git('add', '--', *conflicts, cwd=hot)
+                    _git('commit', '--no-edit', cwd=hot)
+                    hotspot_conflicts_resolved.extend(conflicts)
+                    needs_index_refresh = True
+                    if '_process/architecture/generated-manifest.json' in conflicts:
+                        needs_full_render = True
+                    merged.append(c)
+                    continue
                 _git('merge', '--abort', cwd=hot, check=False)
                 info = {
                     'branch': c['branch'],
@@ -476,16 +517,25 @@ def run_train(
                         'elapsed_seconds': round(time.monotonic() - t0, 2),
                     }
 
-        # Close board rows when requested by ticket
+        # Close board rows when requested by ticket or --close-row
+        rows_to_close: list[tuple[str, str]] = []
+        seen_close: set[str] = set()
         for c in merged:
             row_id = c['row']
-            if c['close_row'] and row_id:
-                row_rel = f'_process/board/rows/{row_id}.md'
-                closed_rel = f'_process/board/closed/{row_id}.md'
-                if (hot / row_rel).is_file() and not (hot / closed_rel).exists():
-                    (hot / closed_rel).parent.mkdir(parents=True, exist_ok=True)
-                    _git('mv', row_rel, closed_rel, cwd=hot)
-                    _git('commit', '-q', '-m', f'Row {row_id}: close upon {tid} landing ({c["sha"][:10]})', cwd=hot)
+            if c['close_row'] and row_id and row_id not in seen_close:
+                seen_close.add(row_id)
+                rows_to_close.append((row_id, c['sha'][:10]))
+        for row_id in close_rows or ():
+            if row_id and row_id not in seen_close:
+                seen_close.add(row_id)
+                rows_to_close.append((row_id, tid))
+        for row_id, tag in rows_to_close:
+            row_rel = f'_process/board/rows/{row_id}.md'
+            closed_rel = f'_process/board/closed/{row_id}.md'
+            if (hot / row_rel).is_file() and not (hot / closed_rel).exists():
+                (hot / closed_rel).parent.mkdir(parents=True, exist_ok=True)
+                _git('mv', row_rel, closed_rel, cwd=hot)
+                _git('commit', '-q', '-m', f'Row {row_id}: close upon {tid} landing ({tag})', cwd=hot)
 
         train_branches = [str(c['branch']) for c in merged]
         plan = _gate_plan(hot, main_sha, train_branches)
@@ -516,7 +566,24 @@ def run_train(
                     }
                 _commit_if_dirty(hot, f'{tid}: update papers/CATALOG.json and papers/README.md')
 
-        if auto_render and 'render' in step_names:
+        if needs_index_refresh or any(
+            p.startswith(('sources/', '_process/research/', 'theories/becoming/chapters/'))
+            for p in changed
+        ):
+            res_tool = hot / 'tools/research/research.py'
+            if res_tool.is_file():
+                iproc = _run_cmd([*PY, str(res_tool), 'render', '--indexes'], hot)
+                if iproc.returncode != 0:
+                    return 1, {
+                        'train_id': tid,
+                        'status': 'render_indexes_failed',
+                        'stderr': iproc.stderr[-1500:],
+                        'stdout': iproc.stdout[-1500:],
+                        'elapsed_seconds': round(time.monotonic() - t0, 2),
+                    }
+                _commit_if_dirty(hot, f'{tid}: refresh directory indexes')
+
+        if auto_render and ('render' in step_names or needs_full_render):
             res_tool = hot / 'tools/research/research.py'
             if res_tool.is_file():
                 rproc = _run_cmd([*PY, str(res_tool), 'render'], hot)
@@ -574,6 +641,7 @@ def run_train(
                         'merged': [{'branch': c['branch'], 'sha': c['sha'][:12], 'row': c['row']} for c in merged],
                         'already_landed': [c['branch'] for c in already_landed],
                         'deferred_conflicts': deferred_conflicts,
+                        'hotspot_conflicts_resolved': sorted(set(hotspot_conflicts_resolved)),
                         'verify_logs': verify_logs,
                         'salvage_ref': salvage,
                         'gate_summary': {
@@ -687,6 +755,7 @@ def main(argv: list[str] | None = None) -> int:
     rn.add_argument('--from-queue', action='store_true', help='drain pending tickets from train-queue/pending/')
     rn.add_argument('--train-id', help='optional train identifier')
     rn.add_argument('--worktree', default=DEFAULT_HOT_WORKTREE_REL, help='hot worktree path')
+    rn.add_argument('--close-row', action='append', default=[], help='board row ID to git mv into closed/ (repeatable)')
     rn.add_argument('--auto-render', action='store_true', help='run research.py render when gate plan requires it')
     rn.add_argument('--allow-lean', action='store_true', help='allow trains whose gate plan includes core run')
     rn.add_argument('--allow-headroom-override', action='store_true', help='pass GATE_HEADROOM=off to gate.py run')
@@ -721,6 +790,7 @@ def main(argv: list[str] | None = None) -> int:
                 from_queue=args.from_queue,
                 train_id=args.train_id,
                 worktree_path=args.worktree,
+                close_rows=args.close_row,
                 auto_render=args.auto_render,
                 allow_lean=args.allow_lean,
                 allow_headroom_override=args.allow_headroom_override,

@@ -1,5 +1,6 @@
 import Becoming.Exclusion
 import Becoming.ListFootprints
+import Becoming.GaleNetwork
 
 /-!
 # Division of whole-number needs across permitted conditions
@@ -12,13 +13,12 @@ and the stock web's `W.need t f c` specifies a separate requirement for each con
 This is the finite allocation question posed beside Xunzi, *Wang zhi* (王制), on
 division (分) in the map's Chinese sources history, §8.
 
-Expanding needs and provisions into tagged units reduces the criterion to finite Hall
-matching (P. Hall, “On Representatives of Subsets”, 1935, Theorem 1). A division gives
-each listed flow condition its own plan of distinct draws, each traceable to a permitted
-formation. With the participants and gifts fixed at a step, exact eligible takes within
-provision exist precisely when the group inequalities hold. Necessity also holds for
-flows that meet or exceed each need using permitted draws within provision. A one-condition
-headcount can pass even when the eligible assignment fails.
+Here both weighted `Division` (`division_iff_reachable_provision`) and unweighted `Assignment`
+(`assignment_iff_hall`) are derived directly as the bipartite specialization of
+`Becoming.GaleNetwork.gale_feasible_flow_iff`. A division gives each listed flow condition its
+own plan of distinct draws, each traceable to a permitted formation. With the participants and
+gifts fixed at a step, exact eligible takes within provision exist precisely when the group
+inequalities hold.
 
 In the grain example both households can reach only one bag until
 a second is released (*Guanzi* 73, 國蓄, passage beginning 計本量委則足矣). In the field
@@ -65,58 +65,6 @@ private theorem filtered_sublist (p : A → Bool) : ∀ xs : List A, (xs.filter 
 private theorem neighbors_sublist (e : A → B → Bool) (s : List A) (units : List B) :
     (neighbors e s units).Sublist units := filtered_sublist _ _
 
-private def outside [DecidableEq A] (xs used : List A) : List A :=
-  xs.filter fun x => !used.contains x
-
-private theorem mem_outside [DecidableEq A] {xs used : List A} {x : A} :
-    x ∈ outside xs used ↔ x ∈ xs ∧ x ∉ used :=
-  ⟨fun h => let m := ListTests.mem_filter_iff.mp h
-            ⟨m.1, ListTests.contains_false_iff.mp (ListTests.not_true_iff.mp m.2)⟩,
-   fun h => ListTests.mem_filter_iff.mpr
-     ⟨h.1, ListTests.not_true_iff.mpr (ListTests.contains_false_iff.mpr h.2)⟩⟩
-
-private theorem outside_sublist [DecidableEq A] (xs used : List A) :
-    (outside xs used).Sublist xs := filtered_sublist _ _
-
-/-- Read Hall's inequality in any order by selecting the same members in the original order. -/
-private theorem hall_of_subset [DecidableEq A] {e : A → B → Bool} {needs s : List A}
-    {units : List B} (h : Hall e needs units) (hn : s.Nodup) (sub : ∀ a, a ∈ s → a ∈ needs)
-    (hu : units.Nodup) : s.length ≤ (neighbors e s units).length := by
-  let ordered := needs.filter fun a => s.contains a
-  have inside : ∀ a, a ∈ s → a ∈ ordered := fun a ha =>
-    ListTests.mem_filter_iff.mpr ⟨sub a ha, ListTests.contains_true_iff.mpr ha⟩
-  have counting := length_le_of_sub (Flow.distinct_of_nodup hn) inside
-  have bound := h ordered (filtered_sublist _ _)
-  apply Nat.le_trans (Nat.le_trans counting bound)
-  apply length_le_of_sub (Flow.distinct_of_nodup ((neighbors_sublist e ordered units).nodup hu))
-  intro u mem
-  obtain ⟨listed, a, ha, edge⟩ := mem_neighbors.mp mem
-  exact mem_neighbors.mpr
-    ⟨listed, a, ListTests.contains_true_iff.mp (ListTests.mem_filter_iff.mp ha).2, edge⟩
-
-private theorem hall_reserved {e : A → B → Bool} {needs s : List A} {units : List B}
-    (h : Hall e needs units) (ss : s.Sublist needs) (hu : units.Nodup) :
-    Hall e s (neighbors e s units) := by
-  intro r hr
-  apply Nat.le_trans (h r (hr.trans ss))
-  apply length_le_of_sub (Flow.distinct_of_nodup ((neighbors_sublist e r units).nodup hu))
-  intro u mem
-  obtain ⟨listed, a, ha, edge⟩ := mem_neighbors.mp mem
-  exact mem_neighbors.mpr ⟨mem_neighbors.mpr ⟨listed, a, hr.subset ha, edge⟩, a, ha, edge⟩
-
-private theorem outside_shorter [DecidableEq A] {needs s : List A} (ss : s.Sublist needs)
-    (positive : 0 < s.length) : (outside needs s).length < needs.length := by
-  have sub := outside_sublist needs s
-  cases Nat.lt_or_eq_of_le sub.length_le with
-  | inl lt => exact lt
-  | inr eq =>
-    cases s with
-    | nil => exact False.elim (Nat.lt_irrefl _ positive)
-    | cons a rest =>
-      have ha : a ∈ needs := ss.subset (.head _)
-      have mem : a ∈ outside needs (a :: rest) := (sub.eq_of_length eq).symm ▸ ha
-      exact False.elim ((mem_outside.mp mem).2 (.head _))
-
 /-- Search the sublists that omit the head and those that keep it. -/
 private def scanSublists (needs : List A) (P : List A → Prop) [DecidablePred P] :
     PSum {s // List.Sublist s needs ∧ P s} (∀ s, List.Sublist s needs → ¬ P s) :=
@@ -142,22 +90,6 @@ instance decidableHall (e : A → B → Bool) (needs : List A) (units : List B) 
       obtain ⟨s, sub, lt⟩ := short
       exact Nat.not_lt_of_ge (h s sub) lt
   | .inr enough => isTrue fun s sub => Nat.le_of_not_lt (enough s sub)
-
-private def tight_or_slack (e : A → B → Bool) (needs : List A) (units : List B)
-    (h : Hall e needs units) :
-    PSum {s : List A // s.Sublist needs ∧ 0 < s.length ∧ s.length < needs.length ∧
-      s.length = (neighbors e s units).length}
-    (∀ s : List A, s.Sublist needs → 0 < s.length → s.length < needs.length →
-      s.length < (neighbors e s units).length) := by
-  cases scanSublists needs (fun s => 0 < s.length ∧ s.length < needs.length ∧
-    s.length = (neighbors e s units).length) with
-  | inl found => exact .inl found
-  | inr absent =>
-    right
-    intro s sub pos proper
-    cases Nat.lt_or_eq_of_le (h s sub) with
-    | inl slack => exact slack
-    | inr tight => exact False.elim (absent s sub ⟨pos, proper, tight⟩)
 
 section AssignedUnits
 
@@ -205,217 +137,1026 @@ private theorem assigned_nodup (f : Assignment e needs units) (s : List A) (with
     obtain ⟨b, hb, picked⟩ := mem_assigned f s sub hu
     exact apart b hb (congrArg Subtype.val (f.injective _ _ (same.trans picked.symm)))
 
-private theorem hall_of_assignment (hn : needs.Nodup) (f : Assignment e needs units) :
-    Hall e needs units := by
-  intro s hs
-  have inside (u : B) (hu : u ∈ assigned f s hs.subset) : u ∈ neighbors e s units := by
-    obtain ⟨a, ha, rfl⟩ := mem_assigned f s hs.subset hu
-    exact mem_neighbors.mpr ⟨f.available _, a, ha, f.eligible ⟨a, hs.subset ha⟩⟩
-  exact Nat.le_trans (Nat.le_of_eq (assigned_length f s hs.subset).symm)
-    (length_le_of_sub (Flow.distinct_of_nodup (assigned_nodup f s hs.subset (hs.nodup hn))) inside)
-
 end AssignedUnits
 
-/-- Hall's inequality on a tight group together with any remaining group pays
-for the latter even after reserving all the units reachable by the former. -/
-private theorem hall_remaining [DecidableEq A] [DecidableEq B]
-    {e : A → B → Bool} {needs s : List A} {units : List B}
-    (hn : needs.Nodup) (hu : units.Nodup) (h : Hall e needs units)
-    (ss : s.Sublist needs) (tight : s.length = (neighbors e s units).length) :
-    Hall e (outside needs s) (outside units (neighbors e s units)) := by
-  intro r hr
-  let reserved := neighbors e s units
-  let free := neighbors e r (outside units reserved)
-  have disjoint : ∀ a, a ∈ s → a ∈ r → False :=
-    fun _ memS memR => (mem_outside.mp (hr.subset memR)).2 memS
-  have rSub := hr.trans (outside_sublist needs s)
-  have both := nodup_append_of_apart (ss.nodup hn) (rSub.nodup hn) disjoint
-  have bound := hall_of_subset h both (fun _ mem =>
-    (ListTests.mem_append_iff.mp mem).elim (fun x => ss.subset x) (fun x => rSub.subset x)) hu
-  have covered : ∀ u, u ∈ neighbors e (s ++ r) units → u ∈ reserved ++ free := by
-    intro u mem
-    apply ListTests.mem_append_iff.mpr
-    cases hb : reserved.contains u with
-    | true => exact .inl (ListTests.contains_true_iff.mp hb)
+/-- The slots of a single identifier, numbered from zero up to its quantity. -/
+def block (a : A) (n : Nat) : List (A × Nat) :=
+  (steps 0 n).map fun i => (a, i)
+
+private theorem mem_block {a : A} {n : Nat} {p : A × Nat} :
+    p ∈ block a n ↔ p.1 = a ∧ p.2 < n := by
+  constructor
+  · intro h
+    obtain ⟨i, hi, rfl⟩ := preimage_of_mem_map (g := fun i => (a, i)) h
+    exact ⟨rfl, Nat.lt_of_lt_of_le (steps_within hi) (Nat.le_of_eq (Nat.zero_add n))⟩
+  · intro ⟨same, below⟩
+    have inside : p.2 ∈ steps 0 n := steps_of_within (Nat.zero_le _)
+      (Nat.lt_of_lt_of_le below (Nat.le_of_eq (Nat.zero_add n).symm))
+    have hit : (a, p.2) ∈ block a n := mem_map_of (g := fun i => (a, i)) inside
+    exact Eq.subst (motive := fun x => (x, p.2) ∈ block a n) same.symm hit
+
+private theorem block_length (a : A) (n : Nat) : (block a n).length = n :=
+  (length_map _ _).trans (steps_length 0 n)
+
+private theorem block_nodup (a : A) (n : Nat) : (block a n).Nodup := by
+  have toNodup (xs : List (A × Nat)) (hx : Distinct xs) : xs.Nodup := by
+    induction xs with
+    | nil => exact .nil
+    | cons x xs ih =>
+      exact .cons (fun y hy same =>
+        hx.1 (Eq.subst (motive := fun z => z ∈ xs) same.symm hy)) (ih hx.2)
+  exact toNodup _ (distinct_map (g := fun i => (a, i))
+    (fun _ _ eq => congrArg Prod.snd eq) (steps_distinct 0 n))
+
+/-- Expand each listed identifier into its own numbered slots. -/
+def tokens (ids : List A) (q : A → Nat) : List (A × Nat) :=
+  ids.flatMap fun a => block a (q a)
+
+private theorem mem_tokens {ids : List A} {q : A → Nat} {p : A × Nat} :
+    p ∈ tokens ids q ↔ p.1 ∈ ids ∧ p.2 < q p.1 := by
+  constructor
+  · intro h
+    obtain ⟨a, ha, hit⟩ := ListTests.mem_flatMap_iff.mp h
+    obtain ⟨same, below⟩ := mem_block.mp hit
+    exact ⟨same.symm ▸ ha, Eq.subst (motive := fun x => p.2 < q x) same.symm below⟩
+  · intro ⟨ha, below⟩
+    exact ListTests.mem_flatMap_iff.mpr ⟨p.1, ha, mem_block.mpr ⟨rfl, below⟩⟩
+
+private theorem tokens_length (ids : List A) (q : A → Nat) :
+    (tokens ids q).length = total ids q := by
+  induction ids with
+  | nil => rfl
+  | cons a ids ih =>
+    change (block a (q a) ++ tokens ids q).length = q a + total ids q
+    exact (ListTests.length_append _ _).trans
+      (((congrArg (· + (tokens ids q).length) (block_length a (q a))).trans
+        (congrArg (q a + ·) ih)))
+
+private theorem tokens_nodup {ids : List A} (q : A → Nat) (h : ids.Nodup) :
+    (tokens ids q).Nodup := by
+  induction ids with
+  | nil => exact .nil
+  | cons a ids ih =>
+    cases h with
+    | cons fresh rest =>
+      exact nodup_append_of_apart (block_nodup a (q a)) (ih rest) fun p left right =>
+        fresh p.1 (mem_tokens.mp right).1 (mem_block.mp left).1.symm
+
+/-- A division sends each unit of a formation's need to a distinct provision slot
+of a condition from which that formation is permitted to draw. -/
+abbrev Division (e : A → B → Bool) (fs : List A) (cs : List B)
+    (need : A → Nat) (cap : B → Nat) :=
+  Assignment (fun (p : A × Nat) (q : B × Nat) => e p.1 q.1) (tokens fs need) (tokens cs cap)
+
+/-- Each group of formations reaches conditions whose provision covers its combined need. -/
+def ReachableProvision (e : A → B → Bool) (fs : List A) (cs : List B)
+    (need : A → Nat) (cap : B → Nat) : Prop :=
+  ∀ s : List A, s.Sublist fs → total s need ≤ total (neighbors e s cs) cap
+
+instance decidableReachableProvision (e : A → B → Bool) (fs : List A) (cs : List B)
+    (need : A → Nat) (cap : B → Nat) : Decidable (ReachableProvision e fs cs need cap) :=
+  match scanSublists fs (fun s => total (neighbors e s cs) cap < total s need) with
+  | .inl short => isFalse fun h => by
+      obtain ⟨s, sub, lt⟩ := short
+      exact Nat.not_lt_of_ge (h s sub) lt
+  | .inr enough => isTrue fun s sub => Nat.le_of_not_lt (enough s sub)
+
+/-! ## Bipartite Gale network reduction -/
+
+private def bVertices (fs : List A) (cs : List B) : List (Sum A B) :=
+  fs.map Sum.inl ++ cs.map Sum.inr
+
+private def bCap (fs : List A) (need : A → Nat) (e : A → B → Bool) :
+    Sum A B → Sum A B → Nat
+  | .inr c, .inl a => if e a c then total fs need else 0
+  | .inl _, _ => 0
+  | .inr _, .inr _ => 0
+
+private def bSupply (cap : B → Nat) : Sum A B → Nat
+  | .inr c => cap c
+  | .inl _ => 0
+
+private def bDemand (need : A → Nat) : Sum A B → Nat
+  | .inl a => need a
+  | .inr _ => 0
+
+private theorem distinct_bVertices {fs : List A} {cs : List B} (hf : fs.Nodup) (hc : cs.Nodup) :
+    Distinct (bVertices fs cs) := by
+  unfold bVertices
+  apply distinct_append
+  · exact distinct_map_on (fun _ _ _ _ eq => Sum.inl.inj eq) (Flow.distinct_of_nodup hf)
+  · exact distinct_map_on (fun _ _ _ _ eq => Sum.inr.inj eq) (Flow.distinct_of_nodup hc)
+  · intro x hx hy
+    obtain ⟨_, _, rfl⟩ := preimage_of_mem_map hx
+    obtain ⟨_, _, eq⟩ := preimage_of_mem_map hy
+    exact nomatch eq
+
+private theorem total_map_inl (fs : List A) (q : Sum A B → Nat) :
+    total (fs.map Sum.inl) q = total fs fun a => q (.inl a) := by
+  induction fs with
+  | nil => rfl
+  | cons a fs ih => exact congrArg (q (.inl a) + ·) ih
+
+private theorem total_map_inr (cs : List B) (q : Sum A B → Nat) :
+    total (cs.map Sum.inr) q = total cs fun c => q (.inr c) := by
+  induction cs with
+  | nil => rfl
+  | cons c cs ih => exact congrArg (q (.inr c) + ·) ih
+
+private theorem total_sublist_le {α : Type} (q : α → Nat) :
+    ∀ {xs ys : List α}, xs.Sublist ys → total xs q ≤ total ys q
+  | _, _, .slnil => Nat.le_refl 0
+  | _, _ :: _, .cons _ sub => Nat.le_trans (total_sublist_le q sub) (Nat.le_add_left _ _)
+  | _ :: _, _ :: _, .cons_cons _ sub => Nat.add_le_add_left (total_sublist_le q sub) _
+
+private theorem single_le_total {α : Type} {q : α → Nat} :
+    ∀ {x : α} {xs : List α}, x ∈ xs → q x ≤ total xs q
+  | _, [], h => nomatch h
+  | _, _ :: _, h => by
+    cases ListTests.mem_cons_iff.mp h with
+    | inl eq => subst eq; exact Nat.le_add_right _ _
+    | inr m => exact Nat.le_trans (single_le_total m) (Nat.le_add_left _ _)
+
+private theorem filter_sublist_of_imp {α : Type} (q r : α → Bool) :
+    ∀ {xs : List α}, (∀ x, x ∈ xs → q x = true → r x = true) →
+      (xs.filter q).Sublist (xs.filter r)
+  | [], _ => .slnil
+  | x :: xs, h => by
+    have ih := filter_sublist_of_imp q r (xs := xs) fun y hy => h y (.tail _ hy)
+    cases hqx : q x with
     | false =>
-      have taken := ListTests.contains_false_iff.mp hb
-      obtain ⟨listed, a, memA, edge⟩ := mem_neighbors.mp mem
-      cases ListTests.mem_append_iff.mp memA with
-      | inl inS => exact False.elim (taken (mem_neighbors.mpr ⟨listed, a, inS, edge⟩))
-      | inr inR => exact .inr (mem_neighbors.mpr ⟨mem_outside.mpr ⟨listed, taken⟩, a, inR, edge⟩)
-  have counted := length_le_of_sub
-    (Flow.distinct_of_nodup ((neighbors_sublist e (s ++ r) units).nodup hu)) covered
-  apply Naturals.le_of_add_le_add_left (k := s.length)
-  calc
-    s.length + r.length = (s ++ r).length := (ListTests.length_append s r).symm
-    _ ≤ (neighbors e (s ++ r) units).length := bound
-    _ ≤ (reserved ++ free).length := counted
-    _ = reserved.length + free.length := ListTests.length_append _ _
-    _ = s.length + free.length := congrArg (· + free.length) tight.symm
+      rw [List.filter_cons_of_neg (p := q) (by rw [hqx]; exact Bool.false_ne_true)]
+      cases hrx : r x with
+      | false => rw [List.filter_cons_of_neg (p := r) (by rw [hrx]; exact Bool.false_ne_true)]; exact ih
+      | true => rw [List.filter_cons_of_pos (p := r) hrx]; exact ih.cons _
+    | true =>
+      have hrx : r x = true := h x (.head _) hqx
+      rw [List.filter_cons_of_pos (p := q) hqx, List.filter_cons_of_pos (p := r) hrx]
+      exact ih.cons_cons _
 
-private def eligible_head (e : A → B → Bool) (a : A) (as : List A) (units : List B)
-    (h : Hall e (a :: as) units) : {u // u ∈ units ∧ e a u = true} := by
-  have count := h [a] ((List.nil_sublist as).cons_cons a)
-  cases hs : neighbors e [a] units with
+private theorem total_filter_le {α : Type} (p : α → Bool) (q : α → Nat) :
+    ∀ {xs : List α}, total (xs.filter p) q = total xs fun x => if p x then q x else 0
+  | [] => rfl
+  | a :: as => by
+    have ih := total_filter_le p q (xs := as)
+    cases hp : p a with
+    | true =>
+      rw [List.filter_cons_of_pos hp]
+      change q a + total (as.filter p) q = (if p a = true then q a else 0) + total as fun x => if p x then q x else 0
+      rw [if_pos hp, ih]
+    | false =>
+      rw [List.filter_cons_of_neg (by rw [hp]; exact Bool.false_ne_true)]
+      change total (as.filter p) q = (if p a = true then q a else 0) + total as fun x => if p x then q x else 0
+      rw [if_neg (by rw [hp]; exact Bool.false_ne_true), Nat.zero_add, ih]
+
+private theorem cutCondition_of_reachableProvision [DecidableEq A] [DecidableEq B]
+    {e : A → B → Bool} {fs : List A} {cs : List B} {need : A → Nat} {cap : B → Nat}
+    (enough : ReachableProvision e fs cs need cap) :
+    GaleNetwork.CutCondition (bVertices fs cs) (bCap fs need e) (bSupply cap) (bDemand need) := by
+  intro p
+  let s := fs.filter fun a => p (.inl a)
+  have hsSub : s.Sublist fs := filtered_sublist _ _
+  have lhsEq : total (bVertices fs cs) (Continuity.within p (bDemand need)) = total s need := by
+    unfold bVertices
+    rw [total_append, total_map_inl, total_map_inr]
+    have zR : total cs (fun c => Continuity.within p (bDemand need) (.inr c)) = 0 := by
+      apply total_eq_zero; intro c _
+      unfold Continuity.within bDemand; cases p (.inr c) <;> rfl
+    rw [zR, Nat.add_zero, total_filter_le (fun a => p (.inl a)) need]
+    apply total_congr_on
+    intro a _
+    unfold Continuity.within bDemand
+    cases p (.inl a) <;> rfl
+  rw [lhsEq]
+  by_cases someOut : ∃ c, c ∈ neighbors e s cs ∧ p (.inr c) = false
+  · obtain ⟨c₀, hc₀, hpc₀⟩ := someOut
+    obtain ⟨hc₀Mem, a₀, ha₀, he₀⟩ := mem_neighbors.mp hc₀
+    have ha₀Fs : a₀ ∈ fs := (ListTests.mem_filter_iff.mp ha₀).1
+    have hpa₀ : p (.inl a₀) = true := (ListTests.mem_filter_iff.mp ha₀).2
+    have leTot : total s need ≤ total fs need := total_sublist_le need hsSub
+    have hitCut : total fs need ≤ GaleNetwork.cutCap (bVertices fs cs) (bCap fs need e) p := by
+      unfold GaleNetwork.cutCap bVertices
+      rw [total_append, total_map_inr]
+      refine Nat.le_trans ?_ (Nat.le_add_left _ _)
+      have memC : c₀ ∈ cs := hc₀Mem
+      have leRow := single_le_total (q := fun c =>
+        if !p (.inr c) then total (fs.map Sum.inl ++ cs.map Sum.inr)
+          fun v => if p v then bCap fs need e (.inr c) v else 0 else 0) memC
+      refine Nat.le_trans ?_ leRow
+      have hpc' : (!p (.inr c₀)) = true := by rw [hpc₀]; rfl
+      dsimp only
+      rw [if_pos hpc', total_append, total_map_inl]
+      refine Nat.le_trans ?_ (Nat.le_add_right _ _)
+      have leCell := single_le_total (q := fun a =>
+        if p (.inl a) then bCap fs need e (.inr c₀) (.inl a) else 0) ha₀Fs
+      dsimp only at leCell
+      rw [if_pos hpa₀] at leCell
+      dsimp only [bCap] at leCell
+      rw [if_pos he₀] at leCell
+      exact leCell
+    exact Nat.le_trans (Nat.le_trans leTot hitCut) (Nat.le_add_left _ _)
+  · have allIn : ∀ c, c ∈ neighbors e s cs → p (.inr c) = true := fun c hc => by
+      cases hp : p (.inr c) with
+      | true => rfl
+      | false => exact False.elim (someOut ⟨c, hc, hp⟩)
+    have supBound : total (neighbors e s cs) cap ≤
+        total (bVertices fs cs) (Continuity.within p (bSupply cap)) := by
+      unfold bVertices
+      rw [total_append, total_map_inl, total_map_inr]
+      have zL : total fs (fun a => Continuity.within p (bSupply cap) (.inl a)) = 0 := by
+        apply total_eq_zero; intro a _
+        unfold Continuity.within bSupply; cases p (.inl a) <;> rfl
+      rw [zL, Nat.zero_add]
+      -- Each member of `neighbors e s cs` appears in `cs` (in sublist order!) and satisfies `p (.inr c) = true`
+      have subFilter : (neighbors e s cs).Sublist (cs.filter fun c => p (.inr c)) :=
+        filter_sublist_of_imp (fun u => s.any fun a => e a u) (fun c => p (.inr c))
+          fun c hc ha => allIn c (ListTests.mem_filter_iff.mpr ⟨hc, ha⟩)
+      have leF := total_sublist_le cap subFilter
+      rw [total_filter_le (fun c => p (.inr c)) cap] at leF
+      refine Nat.le_trans leF (Nat.le_of_eq (total_congr_on fun c _ => ?_))
+      unfold Continuity.within bSupply
+      cases p (.inr c) <;> rfl
+    · exact Nat.le_trans (Nat.le_trans (enough s hsSub) supBound) (Nat.le_add_right _ _)
+
+private def trimRow [DecidableEq B] (g : B → Nat) (rem : Nat) : List B → B → Nat
+  | [], _ => 0
+  | c :: rest, x =>
+    let take := CoreHelpers.natMin (g c) rem
+    if x = c then take else trimRow g (rem - take) rest x
+
+private theorem trimRow_le [DecidableEq B] (g : B → Nat) :
+    ∀ (rem : Nat) (cs : List B) (x : B), trimRow g rem cs x ≤ g x
+  | _, [], _ => Nat.zero_le _
+  | rem, c :: rest, x => by
+    by_cases eq : x = c
+    · subst eq
+      have hif : trimRow g rem (x :: rest) x = CoreHelpers.natMin (g x) rem := if_pos rfl
+      rw [hif]; exact CoreHelpers.natMin_le_left _ _
+    · have hif : trimRow g rem (c :: rest) x = trimRow g (rem - CoreHelpers.natMin (g c) rem) rest x :=
+        if_neg eq
+      rw [hif]; exact trimRow_le g (rem - CoreHelpers.natMin (g c) rem) rest x
+
+private theorem trimRow_zero_of_not_mem [DecidableEq B] (g : B → Nat) :
+    ∀ (rem : Nat) (cs : List B) (x : B), ¬ x ∈ cs → trimRow g rem cs x = 0
+  | _, [], _, _ => rfl
+  | rem, c :: rest, x, h => by
+    have ne : x ≠ c := fun eq => h (eq ▸ .head _)
+    have hif : trimRow g rem (c :: rest) x = trimRow g (rem - CoreHelpers.natMin (g c) rem) rest x :=
+      if_neg ne
+    rw [hif]
+    exact trimRow_zero_of_not_mem g _ rest x fun hr => h (.tail _ hr)
+
+private theorem trimRow_total [DecidableEq B] (g : B → Nat) :
+    ∀ (rem : Nat) (cs : List B), Distinct cs → rem ≤ total cs g →
+      total cs (trimRow g rem cs) = rem
+  | rem, [], _, h => (Nat.eq_zero_of_le_zero h).symm
+  | rem, c :: rest, ⟨fresh, dist⟩, h => by
+    have split : total (c :: rest) (trimRow g rem (c :: rest)) =
+        CoreHelpers.natMin (g c) rem + total rest (trimRow g (rem - CoreHelpers.natMin (g c) rem) rest) := by
+      change (if c = c then CoreHelpers.natMin (g c) rem else _) +
+          total rest (fun x => if x = c then CoreHelpers.natMin (g c) rem else
+            trimRow g (rem - CoreHelpers.natMin (g c) rem) rest x) = _
+      rw [if_pos rfl, total_congr_on fun x hx => if_neg (fun (eq : x = c) => fresh (eq ▸ hx))]
+    rw [split]
+    have remTail : rem - CoreHelpers.natMin (g c) rem ≤ total rest g := by
+      cases Nat.lt_or_ge rem (g c) with
+      | inr le =>
+        have hm2 : CoreHelpers.natMin (g c) rem = g c := by
+          unfold CoreHelpers.natMin; rw [if_pos le]
+        rw [hm2]
+        exact Naturals.le_of_add_le_add_left (k := g c)
+          (Nat.le_trans (Nat.le_of_eq (add_sub_of_le le)) h)
+      | inl gt =>
+        have hm2 : CoreHelpers.natMin (g c) rem = rem := by
+          unfold CoreHelpers.natMin; rw [if_neg (Nat.not_le_of_lt gt)]
+        rw [hm2, Nat.sub_self]
+        exact Nat.zero_le _
+    rw [trimRow_total g (rem - CoreHelpers.natMin (g c) rem) rest dist remTail]
+    exact add_sub_of_le (CoreHelpers.natMin_le_right (g c) rem)
+
+private def exactFlow [DecidableEq B] (gf : Sum A B → Sum A B → Nat) (cs : List B)
+    (need : A → Nat) (a : A) (c : B) : Nat :=
+  trimRow (fun x => gf (.inr x) (.inl a)) (need a) cs c
+
+private def prefixBefore [DecidableEq A] (flow : A → B → Nat) (a : A) : List A → B → Nat
+  | [], _ => 0
+  | x :: xs, c => if a = x then 0 else flow x c + prefixBefore flow a xs c
+
+private theorem prefixBefore_add_le [DecidableEq A] (flow : A → B → Nat) (c : B) :
+    ∀ {a : A} {fs : List A}, Distinct fs → a ∈ fs →
+      prefixBefore flow a fs c + flow a c ≤ total fs (fun x => flow x c)
+  | _, [], _, ha => nomatch ha
+  | a, x :: xs, ⟨_, dist⟩, ha => by
+    by_cases eq : a = x
+    · subst eq
+      have hif : prefixBefore flow a (a :: xs) c = 0 := if_pos rfl
+      rw [hif, Nat.zero_add]
+      exact Nat.le_add_right _ _
+    · have hif : prefixBefore flow a (x :: xs) c = flow x c + prefixBefore flow a xs c := if_neg eq
+      rw [hif]
+      have ih := prefixBefore_add_le flow c dist ((ListTests.mem_cons_iff.mp ha).resolve_left eq)
+      rw [Nat.add_assoc]
+      exact Nat.add_le_add_left ih (flow x c)
+
+private theorem prefixBefore_disjoint [DecidableEq A] (flow : A → B → Nat) (c : B) :
+    ∀ {a₁ a₂ : A} {fs : List A}, Distinct fs → a₁ ∈ fs → a₂ ∈ fs → a₁ ≠ a₂ →
+      prefixBefore flow a₁ fs c + flow a₁ c ≤ prefixBefore flow a₂ fs c ∨
+      prefixBefore flow a₂ fs c + flow a₂ c ≤ prefixBefore flow a₁ fs c
+  | _, _, [], _, h1, _, _ => nomatch h1
+  | a₁, a₂, x :: xs, ⟨_, dist⟩, h1, h2, ne => by
+    by_cases e1 : a₁ = x
+    · subst e1
+      have h1if : prefixBefore flow a₁ (a₁ :: xs) c = 0 := if_pos rfl
+      have h2if : prefixBefore flow a₂ (a₁ :: xs) c = flow a₁ c + prefixBefore flow a₂ xs c :=
+        if_neg ne.symm
+      rw [h1if, h2if, Nat.zero_add]
+      left
+      exact Nat.le_add_right _ _
+    · by_cases e2 : a₂ = x
+      · subst e2
+        have h1if : prefixBefore flow a₁ (a₂ :: xs) c = flow a₂ c + prefixBefore flow a₁ xs c :=
+          if_neg ne
+        have h2if : prefixBefore flow a₂ (a₂ :: xs) c = 0 := if_pos rfl
+        rw [h1if, h2if, Nat.zero_add]
+        right
+        exact Nat.le_add_right _ _
+      · have h1if : prefixBefore flow a₁ (x :: xs) c = flow x c + prefixBefore flow a₁ xs c :=
+          if_neg e1
+        have h2if : prefixBefore flow a₂ (x :: xs) c = flow x c + prefixBefore flow a₂ xs c :=
+          if_neg e2
+        rw [h1if, h2if]
+        have ih := prefixBefore_disjoint flow c dist
+          ((ListTests.mem_cons_iff.mp h1).resolve_left e1)
+          ((ListTests.mem_cons_iff.mp h2).resolve_left e2) ne
+        cases ih with
+        | inl le =>
+          left; rw [Nat.add_assoc]; exact Nat.add_le_add_left le (flow x c)
+        | inr le =>
+          right; rw [Nat.add_assoc]; exact Nat.add_le_add_left le (flow x c)
+
+private def findSlotInRow (flow : A → B → Nat) (a : A) (offset : B → Nat) (fallback : B) :
+    Nat → List B → B × Nat
+  | i, [] => (fallback, i)
+  | i, c :: rest =>
+    if i < flow a c then (c, offset c + i)
+    else findSlotInRow flow a offset fallback (i - flow a c) rest
+
+private theorem findSlotInRow_cons (flow : A → B → Nat) (a : A) (offset : B → Nat)
+    (fallback : B) (i : Nat) (c : B) (rest : List B) :
+    findSlotInRow flow a offset fallback i (c :: rest) =
+      if i < flow a c then (c, offset c + i)
+      else findSlotInRow flow a offset fallback (i - flow a c) rest :=
+  rfl
+
+private theorem findSlotInRow_spec (flow : A → B → Nat) (a : A) (offset : B → Nat)
+    (fallback : B) : ∀ {cs : List B} {i : Nat}, Distinct cs → i < total cs (flow a) →
+    let r := findSlotInRow flow a offset fallback i cs
+    r.1 ∈ cs ∧ ∃ j, j < flow a r.1 ∧ r.2 = offset r.1 + j ∧
+      ∀ i', i' < total cs (flow a) → findSlotInRow flow a offset fallback i' cs = r → i' = i
+  | [], i, _, h => absurd h (Nat.not_lt_zero i)
+  | c :: rest, i, ⟨fresh, dist⟩, hlt => by
+    rw [findSlotInRow_cons]
+    by_cases hi : i < flow a c
+    · rw [if_pos hi]
+      refine ⟨.head _, i, hi, rfl, fun i' hi' eq => ?_⟩
+      rw [findSlotInRow_cons] at eq
+      by_cases hi'' : i' < flow a c
+      · rw [if_pos hi''] at eq
+        exact Naturals.add_left_cancel (congrArg Prod.snd eq)
+      · rw [if_neg hi''] at eq
+        have hrem' : i' - flow a c < total rest (flow a) :=
+          Naturals.lt_of_add_lt_add_left (k := flow a c)
+            (Nat.lt_of_le_of_lt (Nat.le_of_eq (add_sub_of_le (Nat.ge_of_not_lt hi''))) hi')
+        have ih' := findSlotInRow_spec flow a offset fallback dist hrem'
+        have hfst : (findSlotInRow flow a offset fallback (i' - flow a c) rest).1 = c :=
+          congrArg Prod.fst eq
+        exact absurd (hfst ▸ ih'.1) fresh
+    · rw [if_neg hi]
+      have hrem : i - flow a c < total rest (flow a) :=
+        Naturals.lt_of_add_lt_add_left (k := flow a c)
+          (Nat.lt_of_le_of_lt (Nat.le_of_eq (add_sub_of_le (Nat.ge_of_not_lt hi))) hlt)
+      have ih := findSlotInRow_spec flow a offset fallback dist hrem
+      obtain ⟨j, hj, heq, uniq⟩ := ih.2
+      refine ⟨.tail _ ih.1, j, hj, heq, fun i' hi' eq => ?_⟩
+      rw [findSlotInRow_cons] at eq
+      by_cases hic : i' < flow a c
+      · rw [if_pos hic] at eq
+        have hfst : c = (findSlotInRow flow a offset fallback (i - flow a c) rest).1 :=
+          congrArg Prod.fst eq
+        exact absurd (hfst ▸ ih.1) fresh
+      · rw [if_neg hic] at eq
+        have hrem' : i' - flow a c < total rest (flow a) :=
+          Naturals.lt_of_add_lt_add_left (k := flow a c)
+            (Nat.lt_of_le_of_lt (Nat.le_of_eq (add_sub_of_le (Nat.ge_of_not_lt hic))) hi')
+        have eqsub := uniq (i' - flow a c) hrem' eq
+        exact (add_sub_of_le (Nat.ge_of_not_lt hic)).symm.trans
+          ((congrArg (flow a c + ·) eqsub).trans (add_sub_of_le (Nat.ge_of_not_lt hi)))
+
+private def divisionOfFlow [DecidableEq A] [DecidableEq B] {e : A → B → Bool}
+    {fs : List A} {cs : List B} {need : A → Nat} {cap : B → Nat}
+    (hf : fs.Nodup) (hc : cs.Nodup) (flow : A → B → Nat)
+    (allow : ∀ a c, a ∈ fs → c ∈ cs → 0 < flow a c → e a c = true)
+    (exactNeed : ∀ a, a ∈ fs → total cs (flow a) = need a)
+    (withinCap : ∀ c, c ∈ cs → total fs (fun a => flow a c) ≤ cap c) :
+    Division e fs cs need cap := by
+  let df : Distinct fs := Flow.distinct_of_nodup hf
+  let dc : Distinct cs := Flow.distinct_of_nodup hc
+  cases hcs : cs with
   | nil =>
-    rw [hs] at count
-    exact absurd count (Nat.not_succ_le_zero 0)
-  | cons u us =>
-    refine ⟨u, ?_⟩
-    have hit : u ∈ neighbors e [a] units := by rw [hs]; exact .head _
-    obtain ⟨avail, b, hb, fits⟩ := mem_neighbors.mp hit
-    exact ⟨avail, List.eq_of_mem_singleton hb ▸ fits⟩
+    have emptyTok : ∀ x : {p : A × Nat // p ∈ tokens fs need}, False := fun x => by
+      have hx := mem_tokens.mp x.property
+      have hlt : x.val.2 < total [] (flow x.val.1) := (hcs ▸ exactNeed x.val.1 hx.1).symm ▸ hx.2
+      exact Nat.not_lt_zero _ hlt
+    exact
+      { pick := fun x => False.elim (emptyTok x)
+        available := fun x => False.elim (emptyTok x)
+        eligible := fun x => False.elim (emptyTok x)
+        injective := fun x => False.elim (emptyTok x) }
+  | cons c₀ rest =>
+    have dc' : Distinct (c₀ :: rest) := hcs ▸ dc
+    let pick (x : {p : A × Nat // p ∈ tokens fs need}) : B × Nat :=
+      findSlotInRow flow x.val.1 (fun c => prefixBefore flow x.val.1 fs c) c₀ x.val.2 (c₀ :: rest)
+    have pickSpec : ∀ x : {p : A × Nat // p ∈ tokens fs need},
+        (pick x).1 ∈ c₀ :: rest ∧ ∃ j, j < flow x.val.1 (pick x).1 ∧
+          (pick x).2 = prefixBefore flow x.val.1 fs (pick x).1 + j := by
+      intro x
+      have hx := mem_tokens.mp x.property
+      have hlt' : x.val.2 < total (c₀ :: rest) (flow x.val.1) :=
+        (hcs ▸ exactNeed x.val.1 hx.1).symm ▸ hx.2
+      have sp := findSlotInRow_spec flow x.val.1 (fun c => prefixBefore flow x.val.1 fs c) c₀ dc' hlt'
+      obtain ⟨j, hj, heq, _⟩ := sp.2
+      exact ⟨sp.1, j, hj, heq⟩
+    refine ⟨pick, ?_, ?_, ?_⟩
+    · intro x
+      obtain ⟨hmem, j, hj, heq⟩ := pickSpec x
+      have hmemCs : (pick x).1 ∈ cs := hcs ▸ hmem
+      have hx := mem_tokens.mp x.property
+      have hjCap : (pick x).2 < cap (pick x).1 := by
+        rw [heq]
+        have h1 := prefixBefore_add_le flow (pick x).1 df hx.1
+        have h2 := withinCap (pick x).1 hmemCs
+        exact Nat.lt_of_lt_of_le (Nat.add_lt_add_left hj _) (Nat.le_trans h1 h2)
+      exact mem_tokens.mpr ⟨hmem, hjCap⟩
+    · intro x
+      obtain ⟨hmem, j, hj, _⟩ := pickSpec x
+      exact allow x.val.1 (pick x).1 (mem_tokens.mp x.property).1 (hcs ▸ hmem)
+        (Nat.lt_of_le_of_lt (Nat.zero_le j) hj)
+    · intro x y same
+      have hx := mem_tokens.mp x.property
+      have hy := mem_tokens.mp y.property
+      obtain ⟨_, jx, hjx, eqx⟩ := pickSpec x
+      obtain ⟨_, jy, hjy, eqy⟩ := pickSpec y
+      by_cases eqa : x.val.1 = y.val.1
+      · have iEq : y.val.2 = x.val.2 := by
+          have hx' : x.val.2 < total (c₀ :: rest) (flow x.val.1) :=
+            (hcs ▸ exactNeed x.val.1 hx.1).symm ▸ hx.2
+          have hy' : y.val.2 < total (c₀ :: rest) (flow x.val.1) :=
+            (hcs ▸ exactNeed x.val.1 hx.1).symm ▸ (eqa ▸ hy.2)
+          have sp := findSlotInRow_spec flow x.val.1 (fun c => prefixBefore flow x.val.1 fs c) c₀ dc' hx'
+          obtain ⟨_, _, _, uniq⟩ := sp.2
+          have same' : findSlotInRow flow x.val.1 (fun c => prefixBefore flow x.val.1 fs c) c₀ y.val.2 (c₀ :: rest) =
+              findSlotInRow flow x.val.1 (fun c => prefixBefore flow x.val.1 fs c) c₀ x.val.2 (c₀ :: rest) := by
+            dsimp only [pick] at same
+            rw [← eqa] at same
+            exact same.symm
+          exact uniq y.val.2 hy' same'
+        exact Subtype.ext (Prod.ext eqa iEq.symm)
+      · have sameC : (pick x).1 = (pick y).1 := congrArg Prod.fst same
+        have valEq : prefixBefore flow x.val.1 fs (pick x).1 + jx =
+            prefixBefore flow y.val.1 fs (pick x).1 + jy := by
+          have s := congrArg Prod.snd same
+          rw [eqx, eqy, ← sameC] at s
+          exact s
+        cases prefixBefore_disjoint flow (pick x).1 df hx.1 hy.1 eqa with
+        | inl le =>
+          have lt := Nat.lt_of_lt_of_le (Nat.add_lt_add_left hjx _) le
+          exact absurd valEq (Nat.ne_of_lt (Nat.lt_of_lt_of_le lt (Nat.le_add_right _ _)))
+        | inr le =>
+          rw [← sameC] at hjy
+          have lt := Nat.lt_of_lt_of_le (Nat.add_lt_add_left hjy _) le
+          exact absurd valEq.symm (Nat.ne_of_lt (Nat.lt_of_lt_of_le lt (Nat.le_add_right _ _)))
 
-/-- Removing one unit costs any remaining sublist at most one neighbor. -/
-private theorem hall_erase_unit [DecidableEq B] (e : A → B → Bool)
-    (a : A) (as : List A) (units : List B) (u : B) (hu : units.Nodup)
-    (slack : ∀ s : List A, s.Sublist (a :: as) → 0 < s.length →
-      s.length < (a :: as).length → s.length < (neighbors e s units).length) :
-    Hall e as (outside units [u]) := by
-  intro s sub
-  cases s with
-  | nil => exact Nat.zero_le _
-  | cons b bs =>
-    have spare := slack (b :: bs) (sub.cons a) (Nat.zero_lt_succ _)
-      (Nat.lt_succ_of_le sub.length_le)
-    have cover : ∀ v, v ∈ neighbors e (b :: bs) units →
-        v ∈ u :: neighbors e (b :: bs) (outside units [u]) := by
-      intro v hit
-      by_cases same : v = u
-      · cases same
-        exact .head _
-      · obtain ⟨avail, fits⟩ := mem_neighbors.mp hit
-        exact .tail _ (mem_neighbors.mpr
-          ⟨mem_outside.mpr ⟨avail, fun mem => same (List.eq_of_mem_singleton mem)⟩, fits⟩)
-    have bounded := length_le_of_sub
-      (Flow.distinct_of_nodup ((neighbors_sublist e (b :: bs) units).nodup hu)) cover
-    exact Nat.le_of_succ_le_succ (Nat.le_trans spare bounded)
+/-- Compute the division of need tokens among provision slots via `GaleNetwork.galeFlowOfCut`
+when every group's reachable provision covers its need. -/
+def divisionOfReachableProvision [DecidableEq A] [DecidableEq B]
+    {e : A → B → Bool} {fs : List A} {cs : List B} {need : A → Nat} {cap : B → Nat}
+    (hf : fs.Nodup) (hc : cs.Nodup) (enough : ReachableProvision e fs cs need cap) :
+    Division e fs cs need cap := by
+  let vs := bVertices fs cs
+  let gf := GaleNetwork.galeFlowOfCut vs (bCap fs need e) (bSupply cap) (bDemand need)
+  have feas := GaleNetwork.galeFlowOfCut_feasible (distinct_bVertices hf hc)
+    (cutCondition_of_reachableProvision enough)
+  let flow := exactFlow gf cs need
+  have df : Distinct fs := Flow.distinct_of_nodup hf
+  have dc : Distinct cs := Flow.distinct_of_nodup hc
+  have allow : ∀ a c, a ∈ fs → c ∈ cs → 0 < flow a c → e a c = true := fun a c _ _ pos => by
+    have le1 : 0 < gf (.inr c) (.inl a) :=
+      Nat.lt_of_lt_of_le pos (trimRow_le _ _ _ _)
+    have le2 := Nat.lt_of_lt_of_le le1 (feas.1 (.inr c) (.inl a)).1
+    change 0 < (if e a c = true then total fs need else 0) at le2
+    cases he : e a c with
+    | true => rfl
+    | false => rw [he] at le2; rw [if_neg (fun h => Bool.noConfusion h)] at le2; exact absurd le2 (Nat.lt_irrefl 0)
+  have exactNeed : ∀ a, a ∈ fs → total cs (flow a) = need a := fun a ha => by
+    apply trimRow_total _ (need a) cs dc
+    have haVs : Sum.inl a ∈ vs := by
+      unfold vs bVertices; exact ListTests.mem_append_iff.mpr (.inl (mem_map_of ha))
+    have bal := feas.2 (.inl a) haVs
+    change need a + total vs (gf (.inl a)) ≤ 0 + total vs (fun u => gf u (.inl a)) at bal
+    have outZero : total vs (gf (.inl a)) = 0 := by
+      apply total_eq_zero; intro v _
+      apply eq_zero_of_not_pos; intro pos
+      have le := Nat.lt_of_lt_of_le pos (feas.1 (.inl a) v).1
+      unfold bCap at le; cases v <;> exact absurd le (Nat.lt_irrefl 0)
+    have inEq : total vs (fun u => gf u (.inl a)) = total cs (fun c => gf (.inr c) (.inl a)) := by
+      unfold vs bVertices
+      rw [total_append, total_map_inl, total_map_inr]
+      have zL : total fs (fun u => gf (.inl u) (.inl a)) = 0 := by
+        apply total_eq_zero; intro u _
+        apply eq_zero_of_not_pos; intro pos
+        have le := Nat.lt_of_lt_of_le pos (feas.1 (.inl u) (.inl a)).1
+        exact absurd le (Nat.lt_irrefl 0)
+      rw [zL, Nat.zero_add]
+    rw [outZero, Nat.add_zero, Nat.zero_add, inEq] at bal
+    exact bal
+  have withinCap : ∀ c, c ∈ cs → total fs (fun a => flow a c) ≤ cap c := fun c hcMem => by
+    have leRaw : total fs (fun a => flow a c) ≤ total fs (fun a => gf (.inr c) (.inl a)) :=
+      total_le _ fun a _ => trimRow_le _ _ _ _
+    have hcVs : Sum.inr c ∈ vs := by
+      unfold vs bVertices; exact ListTests.mem_append_iff.mpr (.inr (mem_map_of hcMem))
+    have bal := feas.2 (.inr c) hcVs
+    change 0 + total vs (gf (.inr c)) ≤ cap c + total vs (fun u => gf u (.inr c)) at bal
+    have outEq : total vs (gf (.inr c)) = total fs (fun a => gf (.inr c) (.inl a)) := by
+      unfold vs bVertices
+      rw [total_append, total_map_inl, total_map_inr]
+      have zR : total cs (fun d => gf (.inr c) (.inr d)) = 0 := by
+        apply total_eq_zero; intro d _
+        apply eq_zero_of_not_pos; intro pos
+        have le := Nat.lt_of_lt_of_le pos (feas.1 (.inr c) (.inr d)).1
+        exact absurd le (Nat.lt_irrefl 0)
+      rw [zR, Nat.add_zero]
+    have inZero : total vs (fun u => gf u (.inr c)) = 0 := by
+      apply total_eq_zero; intro u _
+      apply eq_zero_of_not_pos; intro pos
+      have le := Nat.lt_of_lt_of_le pos (feas.1 u (.inr c)).1
+      unfold bCap at le; cases u <;> exact absurd le (Nat.lt_irrefl 0)
+    rw [Nat.zero_add, outEq, inZero, Nat.add_zero] at bal
+    exact Nat.le_trans leRaw bal
+  exact divisionOfFlow hf hc flow allow exactNeed withinCap
 
-section
-variable [DecidableEq A] [DecidableEq B] {e : A → B → Bool}
+private def divFlowAux [DecidableEq A] [DecidableEq B] {e : A → B → Bool}
+    {fs : List A} {cs : List B} {need : A → Nat} {cap : B → Nat}
+    (d : Division e fs cs need cap) (a : A) (c : B) :
+    (xs : List (A × Nat)) → (∀ x, x ∈ xs → x ∈ tokens fs need) → Nat
+  | [], _ => 0
+  | x :: xs, sub =>
+    (if x.1 = a then if (d.pick ⟨x, sub x (.head _)⟩).1 = c then 1 else 0 else 0) +
+      divFlowAux d a c xs (fun y hy => sub y (.tail _ hy))
 
-/-- Two assignments with disjoint pools of units can serve every need covered by their domains. -/
-private def merge_assignments {needs chosen remaining : List A} {units used : List B}
-    (cover : ∀ x, x ∈ needs → x ∉ chosen → x ∈ remaining)
-    (inside : ∀ u, u ∈ used → u ∈ units)
-    (l : Assignment e chosen used) (r : Assignment e remaining (outside units used)) :
-    Assignment e needs units := by
-  let member (a : A) : Decidable (a ∈ chosen) :=
-    decidable_of_decidable_of_iff (p := chosen.contains a = true) ListTests.contains_true_iff
-  let pick (x : {a // a ∈ needs}) :=
-    letI := member x.val
-    if h : x.val ∈ chosen then l.pick ⟨x.val, h⟩
-    else r.pick ⟨x.val, cover x.val x.property h⟩
-  have onLeft (x : {a // a ∈ needs}) (h : x.val ∈ chosen) :
-      pick x = l.pick ⟨x.val, h⟩ := dif_pos h
-  have onRight (x : {a // a ∈ needs}) (h : x.val ∉ chosen) :
-      pick x = r.pick ⟨x.val, cover x.val x.property h⟩ := dif_neg h
-  have apart (x : {a // a ∈ chosen}) (y : {a // a ∈ remaining}) :
-      l.pick x ≠ r.pick y :=
-    fun same => (mem_outside.mp (r.available y)).2 (same ▸ l.available x)
-  refine ⟨pick, ?_, ?_, ?_⟩
-  · intro x
-    cases member x.val with
-    | isTrue h =>
-      rw [onLeft x h]
-      exact inside _ (l.available _)
-    | isFalse h =>
-      rw [onRight x h]
-      exact (mem_outside.mp (r.available _)).1
-  · intro x
-    cases member x.val with
-    | isTrue h =>
-      rw [onLeft x h]
-      exact l.eligible ⟨x.val, h⟩
-    | isFalse h =>
-      rw [onRight x h]
-      exact r.eligible ⟨x.val, cover x.val x.property h⟩
-  · intro x y same
-    cases member x.val with
-    | isTrue hx =>
-      cases member y.val with
-      | isTrue hy =>
-        rw [onLeft x hx, onLeft y hy] at same
-        exact Subtype.ext (congrArg (fun v : {a // a ∈ chosen} => v.val) (l.injective _ _ same))
-      | isFalse hy =>
-        rw [onLeft x hx, onRight y hy] at same
-        exact (apart _ _ same).elim
-    | isFalse hx =>
-      cases member y.val with
-      | isTrue hy =>
-        rw [onRight x hx, onLeft y hy] at same
-        exact (apart _ _ same.symm).elim
-      | isFalse hy =>
-        rw [onRight x hx, onRight y hy] at same
-        exact Subtype.ext (congrArg (fun v : {a // a ∈ remaining} => v.val) (r.injective _ _ same))
+private def divFlow [DecidableEq A] [DecidableEq B] {e : A → B → Bool}
+    {fs : List A} {cs : List B} {need : A → Nat} {cap : B → Nat}
+    (d : Division e fs cs need cap) (a : A) (c : B) : Nat :=
+  divFlowAux d a c (tokens fs need) (fun _ h => h)
 
-private def combine_assignments {s needs : List A} {units : List B}
-    (left : Assignment e s (neighbors e s units))
-    (right : Assignment e (outside needs s) (outside units (neighbors e s units))) :
-    Assignment e needs units :=
-  merge_assignments (fun _ hx hx' => mem_outside.mpr ⟨hx, hx'⟩)
-    (fun _ hu => (mem_neighbors.mp hu).1) left right
+private theorem divFlowAux_total_cs [DecidableEq A] [DecidableEq B] {e : A → B → Bool}
+    {fs : List A} {cs : List B} {need : A → Nat} {cap : B → Nat}
+    (d : Division e fs cs need cap) (dc : Distinct cs) (a : A) :
+    ∀ (xs : List (A × Nat)) (sub : ∀ x, x ∈ xs → x ∈ tokens fs need),
+      total cs (fun c => divFlowAux d a c xs sub) =
+        total xs (fun x => if x.1 = a then 1 else 0)
+  | [], _ => total_eq_zero fun _ _ => rfl
+  | x :: xs, sub => by
+    change total cs (fun c =>
+        (if x.1 = a then if (d.pick ⟨x, sub x (.head _)⟩).1 = c then 1 else 0 else 0) +
+          divFlowAux d a c xs (fun y hy => sub y (.tail _ hy))) =
+      total (x :: xs) (fun x => if x.1 = a then 1 else 0)
+    rw [total_add, divFlowAux_total_cs d dc a xs]
+    apply congrArg (· + total xs (fun x => if x.1 = a then 1 else 0))
+    by_cases hxa : x.1 = a
+    · subst hxa
+      dsimp only
+      rw [if_pos rfl]
+      have hmem : (d.pick ⟨x, sub x (.head _)⟩).1 ∈ cs :=
+        (mem_tokens.mp (d.available ⟨x, sub x (.head _)⟩)).1
+      have eqOne : total cs (fun c => if x.1 = x.1 then if (d.pick ⟨x, sub x (.head _)⟩).1 = c then 1 else 0 else 0) =
+          total cs (fun c => if c = (d.pick ⟨x, sub x (.head _)⟩).1 then 1 else 0) := by
+        apply total_congr_on
+        intro c _
+        rw [if_pos rfl]
+        by_cases eqc : (d.pick ⟨x, sub x (.head _)⟩).1 = c
+        · rw [if_pos eqc, if_pos eqc.symm]
+        · rw [if_neg eqc, if_neg (fun h => eqc h.symm)]
+      rw [eqOne]
+      exact Continuity.total_edge dc hmem
+    · dsimp only
+      rw [if_neg hxa]
+      apply total_eq_zero; intro c _; rw [if_neg hxa]
 
-private def cons_assignment {a : A} {as : List A} {u : B} {units : List B}
-    (hu : u ∈ units) (he : e a u = true) (rest : Assignment e as (outside units [u])) :
-    Assignment e (a :: as) units := by
-  let first : Assignment e [a] [u] := {
-    pick := fun _ => u
-    available := fun _ => .head _
-    eligible := fun x => (List.eq_of_mem_singleton x.property).symm ▸ he
-    injective := fun x y _ => Subtype.ext ((List.eq_of_mem_singleton x.property).trans
-      (List.eq_of_mem_singleton y.property).symm)
-  }
-  apply merge_assignments (l := first) (r := rest)
-  · intro x hx other
-    apply Becoming.mem_of_mem_cons_ne hx
-    intro same
-    exact other (same.symm ▸ List.mem_cons_self)
-  · intro v hv
-    exact (List.eq_of_mem_singleton hv).symm ▸ hu
-end
+private def slotsAtC [DecidableEq A] [DecidableEq B] {e : A → B → Bool}
+    {fs : List A} {cs : List B} {need : A → Nat} {cap : B → Nat}
+    (d : Division e fs cs need cap) (c : B) :
+    (xs : List (A × Nat)) → (∀ x, x ∈ xs → x ∈ tokens fs need) → List Nat
+  | [], _ => []
+  | x :: xs, sub =>
+    let rest := slotsAtC d c xs (fun y hy => sub y (.tail _ hy))
+    if (d.pick ⟨x, sub x (.head _)⟩).1 = c then (d.pick ⟨x, sub x (.head _)⟩).2 :: rest else rest
 
-/-- The bound drops in both branches of the finite Hall construction. -/
-private def assignWithin [DecidableEq A] [DecidableEq B] (e : A → B → Bool) :
-    (bound : Nat) → (needs : List A) → (units : List B) → needs.length ≤ bound →
-      needs.Nodup → units.Nodup → Hall e needs units → Assignment e needs units
-  | _, [], _, _, _, _, _ => {
-      pick := fun a => nomatch a.property
-      available := fun a => nomatch a.property
-      eligible := fun a => nomatch a.property
-      injective := fun a => nomatch a.property
-    }
-  | 0, _ :: _, _, le, _, _, _ => False.elim (Nat.not_succ_le_zero _ le)
-  | bound + 1, a :: rest, units, le, hn, hu, hall => by
-    have smaller {s : List A} (lt : s.length < (a :: rest).length) : s.length ≤ bound :=
-      Nat.le_of_succ_le_succ (Nat.le_trans lt le)
-    match tight_or_slack e (a :: rest) units hall with
-    | .inl ⟨s, ss, positive, proper, exactSize⟩ =>
-      let left := assignWithin e bound s (neighbors e s units) (smaller proper) (ss.nodup hn)
-        ((neighbors_sublist e s units).nodup hu) (hall_reserved hall ss hu)
-      let right := assignWithin e bound (outside (a :: rest) s) (outside units (neighbors e s units))
-        (smaller (outside_shorter ss positive)) ((outside_sublist _ _).nodup hn)
-        ((outside_sublist _ _).nodup hu) (hall_remaining hn hu hall ss exactSize)
-      exact combine_assignments left right
-    | .inr slack =>
-      let u := eligible_head e a rest units hall
-      let tail := assignWithin e bound rest (outside units [u.val]) (Nat.le_of_succ_le_succ le)
-        ((List.sublist_cons_self a rest).nodup hn) ((outside_sublist _ _).nodup hu)
-        (hall_erase_unit e a rest units u.val hu slack)
-      exact cons_assignment u.property.1 u.property.2 tail
+private theorem divFlowAux_sum_fs_le [DecidableEq A] [DecidableEq B] {e : A → B → Bool}
+    {fs : List A} {cs : List B} {need : A → Nat} {cap : B → Nat}
+    (d : Division e fs cs need cap) (df : Distinct fs) (c : B) :
+    ∀ (xs : List (A × Nat)) (sub : ∀ x, x ∈ xs → x ∈ tokens fs need),
+      total fs (fun a => divFlowAux d a c xs sub) ≤ (slotsAtC d c xs sub).length
+  | [], _ => Nat.le_of_eq (total_eq_zero fun _ _ => rfl)
+  | x :: xs, sub => by
+    have eqSum : total fs (fun a => divFlowAux d a c (x :: xs) sub) =
+        total fs (fun a => if x.1 = a then if (d.pick ⟨x, sub x (.head _)⟩).1 = c then 1 else 0 else 0) +
+          total fs (fun a => divFlowAux d a c xs (fun y hy => sub y (.tail _ hy))) := by
+      rw [← total_add]
+      exact total_congr_on fun _ _ => rfl
+    have headLe : total fs (fun a =>
+        if x.1 = a then if (d.pick ⟨x, sub x (.head _)⟩).1 = c then 1 else 0 else 0) ≤
+        if (d.pick ⟨x, sub x (.head _)⟩).1 = c then 1 else 0 := by
+      have step : ∀ (ys : List A) (v : A) (k : Nat), Distinct ys →
+          total ys (fun a => if v = a then k else 0) ≤ k := by
+        intro ys v k hd
+        induction ys with
+        | nil => exact Nat.zero_le k
+        | cons y ys ih =>
+          by_cases eq : v = y
+          · subst eq
+            have z : total ys (fun a => if v = a then k else 0) = 0 :=
+              total_eq_zero fun a ha => if_neg (fun (h : v = a) => hd.1 (h ▸ ha))
+            change (if v = v then k else 0) + total ys _ ≤ k
+            rw [if_pos rfl, z, Nat.add_zero]
+            exact Nat.le_refl k
+          · change (if v = y then k else 0) + total ys _ ≤ k
+            rw [if_neg eq, Nat.zero_add]
+            exact ih hd.2
+      exact step fs x.1 _ df
+    have lenEq : (slotsAtC d c (x :: xs) sub).length =
+        (if (d.pick ⟨x, sub x (.head _)⟩).1 = c then 1 else 0) +
+          (slotsAtC d c xs (fun y hy => sub y (.tail _ hy))).length := by
+      change (let rest := slotsAtC d c xs (fun y hy => sub y (.tail _ hy))
+        if (d.pick ⟨x, sub x (.head _)⟩).1 = c then (d.pick ⟨x, sub x (.head _)⟩).2 :: rest else rest).length = _
+      by_cases eqc : (d.pick ⟨x, sub x (.head _)⟩).1 = c
+      · rw [if_pos eqc, if_pos eqc, List.length_cons, Nat.add_comm _ 1]
+      · rw [if_neg eqc, if_neg eqc, Nat.zero_add]
+    rw [eqSum, lenEq]
+    exact Nat.add_le_add headLe (divFlowAux_sum_fs_le d df c xs _)
 
-/-- Compute the assignment from the sublist inequalities, choosing a tight group or a head unit. -/
+private theorem slotsAtC_distinct_and_bound [DecidableEq A] [DecidableEq B] {e : A → B → Bool}
+    {fs : List A} {cs : List B} {need : A → Nat} {cap : B → Nat}
+    (d : Division e fs cs need cap) (c : B) :
+    ∀ (xs : List (A × Nat)) (sub : ∀ x, x ∈ xs → x ∈ tokens fs need),
+      Distinct xs →
+      Distinct (slotsAtC d c xs sub) ∧
+      ∀ k, k ∈ slotsAtC d c xs sub →
+        k < cap c ∧ ∃ (p : A × Nat) (hp : p ∈ xs),
+          (d.pick ⟨p, sub p hp⟩).1 = c ∧ (d.pick ⟨p, sub p hp⟩).2 = k := by
+  intro xs sub hdx
+  induction xs with
+  | nil => exact ⟨trivial, fun _ h => nomatch h⟩
+  | cons x xs ih =>
+    have ih' := ih (fun y hy => sub y (.tail _ hy)) hdx.2
+    by_cases eqc : (d.pick ⟨x, sub x (.head _)⟩).1 = c
+    · have hif : slotsAtC d c (x :: xs) sub =
+          (d.pick ⟨x, sub x (.head _)⟩).2 :: slotsAtC d c xs (fun y hy => sub y (.tail _ hy)) :=
+        if_pos eqc
+      rw [hif]
+      have hAvail := mem_tokens.mp (d.available ⟨x, sub x (.head _)⟩)
+      have hkLt : (d.pick ⟨x, sub x (.head _)⟩).2 < cap c := eqc ▸ hAvail.2
+      have freshK : ¬ (d.pick ⟨x, sub x (.head _)⟩).2 ∈ slotsAtC d c xs (fun y hy => sub y (.tail _ hy)) := by
+        intro hmem
+        obtain ⟨_, p, hp, hp1, hp2⟩ := ih'.2 _ hmem
+        have samePick : d.pick ⟨p, _⟩ = d.pick ⟨x, sub x (.head _)⟩ :=
+          Prod.ext (hp1.trans eqc.symm) hp2
+        have eqSub : p = x := congrArg (fun z => z.val) (d.injective _ _ samePick)
+        exact hdx.1 (eqSub ▸ hp)
+      refine ⟨⟨freshK, ih'.1⟩, fun k hk => ?_⟩
+      cases ListTests.mem_cons_iff.mp hk with
+      | inl eq =>
+        exact ⟨eq ▸ hkLt, x, .head _, eqc, eq.symm⟩
+      | inr mem =>
+        obtain ⟨hlt, p, hp, hp1, hp2⟩ := ih'.2 k mem
+        exact ⟨hlt, p, .tail _ hp, hp1, hp2⟩
+    · have hif : slotsAtC d c (x :: xs) sub = slotsAtC d c xs (fun y hy => sub y (.tail _ hy)) :=
+        if_neg eqc
+      rw [hif]
+      refine ⟨ih'.1, fun k hk => ?_⟩
+      obtain ⟨hlt, p, hp, hp1, hp2⟩ := ih'.2 k hk
+      exact ⟨hlt, p, .tail _ hp, hp1, hp2⟩
+
+private theorem divFlow_le_cap [DecidableEq A] [DecidableEq B] {e : A → B → Bool}
+    {fs : List A} {cs : List B} {need : A → Nat} {cap : B → Nat}
+    (d : Division e fs cs need cap) (hf : fs.Nodup) (c : B) :
+    total fs (fun a => divFlow d a c) ≤ cap c := by
+  have df := Flow.distinct_of_nodup hf
+  have dt := Flow.distinct_of_nodup (tokens_nodup need hf)
+  have h1 := divFlowAux_sum_fs_le d df c (tokens fs need) (fun _ h => h)
+  have h2 := slotsAtC_distinct_and_bound d c (tokens fs need) (fun _ h => h) dt
+  have matched := length_le_of_matched (S := Eq) h2.1
+    (fun k hk => ⟨k, steps_of_within (Nat.zero_le _)
+      (Nat.lt_of_lt_of_le (h2.2 k hk).1 (Nat.le_of_eq (Nat.zero_add _).symm)), rfl⟩)
+    (fun _ _ _ _ _ h1 h2 => h1.trans h2.symm)
+  rw [steps_length 0 (cap c)] at matched
+  exact Nat.le_trans h1 matched
+
+private theorem divFlow_pos_allows [DecidableEq A] [DecidableEq B] {e : A → B → Bool}
+    {fs : List A} {cs : List B} {need : A → Nat} {cap : B → Nat}
+    (d : Division e fs cs need cap) {a : A} {c : B} :
+    ∀ (xs : List (A × Nat)) (sub : ∀ x, x ∈ xs → x ∈ tokens fs need),
+      0 < divFlowAux d a c xs sub → a ∈ fs ∧ c ∈ cs ∧ e a c = true
+  | [], _, h => absurd h (Nat.lt_irrefl 0)
+  | x :: xs, sub, h => by
+    change 0 < (if x.1 = a then if (d.pick ⟨x, sub x (.head _)⟩).1 = c then 1 else 0 else 0) +
+      divFlowAux d a c xs (fun y hy => sub y (.tail _ hy)) at h
+    by_cases hxa : x.1 = a
+    · by_cases hxc : (d.pick ⟨x, sub x (.head _)⟩).1 = c
+      · have hxTok := mem_tokens.mp (sub x (.head _))
+        have hcTok := mem_tokens.mp (d.available ⟨x, sub x (.head _)⟩)
+        have helig := d.eligible ⟨x, sub x (.head _)⟩
+        exact ⟨hxa ▸ hxTok.1, hxc ▸ hcTok.1, hxa ▸ hxc ▸ helig⟩
+      · rw [if_pos hxa, if_neg hxc, Nat.zero_add] at h
+        exact divFlow_pos_allows d xs _ h
+    · rw [if_neg hxa, Nat.zero_add] at h
+      exact divFlow_pos_allows d xs _ h
+
+private theorem divFlow_total_cs [DecidableEq A] [DecidableEq B] {e : A → B → Bool}
+    {fs : List A} {cs : List B} {need : A → Nat} {cap : B → Nat}
+    (d : Division e fs cs need cap) (hf : fs.Nodup) (hc : cs.Nodup) {a : A} (ha : a ∈ fs) :
+    total cs (divFlow d a) = need a := by
+  unfold divFlow
+  rw [divFlowAux_total_cs d (Flow.distinct_of_nodup hc) a]
+  have countToks : ∀ (ys : List A), Distinct ys →
+      total (tokens ys need) (fun x => if x.1 = a then 1 else 0) =
+        if ys.contains a then need a else 0 := by
+    intro ys hdy
+    induction ys with
+    | nil => rfl
+    | cons y ys ih =>
+      change total (block y (need y) ++ tokens ys need) _ = _
+      rw [total_append, ih hdy.2]
+      have blk : total (block y (need y)) (fun x => if x.1 = a then 1 else 0) =
+          if y = a then need y else 0 := by
+        have go : ∀ (xs : List Nat),
+            total (xs.map fun i => (y, i)) (fun x => if x.1 = a then 1 else 0) =
+              if y = a then xs.length else 0 := fun xs => by
+          induction xs with
+          | nil => by_cases eq : y = a <;> first | (rw [if_pos eq]; rfl) | (rw [if_neg eq]; rfl)
+          | cons k ks ihk =>
+            change (if y = a then 1 else 0) + total (ks.map fun i => (y, i)) _ = _
+            rw [ihk]
+            by_cases eq : y = a
+            · rw [if_pos eq, if_pos eq, if_pos eq, List.length_cons, Nat.add_comm 1]
+            · rw [if_neg eq, if_neg eq, if_neg eq, Nat.zero_add]
+        unfold block
+        rw [go, steps_length 0 (need y)]
+      by_cases eq : y = a
+      · subst eq
+        have h1 : (y :: ys).contains y = true := ListTests.contains_true_iff.mpr (.head _)
+        have h2 : ys.contains y = false := ListTests.contains_false_iff.mpr hdy.1
+        rw [h1, h2, blk, if_pos rfl, if_pos rfl, if_neg (fun h => Bool.noConfusion h), Nat.add_zero]
+      · rw [blk, if_neg eq, Nat.zero_add]
+        cases h' : ys.contains a with
+        | true =>
+          have hYs : a ∈ ys := ListTests.contains_true_iff.mp h'
+          have h1 : (y :: ys).contains a = true := ListTests.contains_true_iff.mpr (.tail _ hYs)
+          rw [h1]
+        | false =>
+          have hnYs : ¬ a ∈ ys := ListTests.contains_false_iff.mp h'
+          have h1 : (y :: ys).contains a = false :=
+            ListTests.contains_false_iff.mpr (fun h => hnYs ((ListTests.mem_cons_iff.mp h).resolve_left (fun e => eq e.symm)))
+          rw [h1]
+  rw [countToks fs (Flow.distinct_of_nodup hf), ListTests.contains_true_iff.mpr ha]; rfl
+
+/-- When formations and conditions are each listed once, all integer demands can be
+divided among eligible conditions within their provisions exactly when every group of
+formations can reach enough provision for its total demand. Derived from `GaleNetwork.gale_feasible_flow_iff`. -/
+theorem division_iff_reachable_provision [DecidableEq A] [DecidableEq B]
+    {e : A → B → Bool} {fs : List A} {cs : List B} {need : A → Nat} {cap : B → Nat}
+    (hf : fs.Nodup) (hc : cs.Nodup) :
+    Nonempty (Division e fs cs need cap) ↔ ReachableProvision e fs cs need cap := by
+  constructor
+  · intro ⟨d⟩
+    let vs := bVertices fs cs
+    let mv : Sum A B → Sum A B → Nat
+      | .inr c, .inl a => divFlow d a c
+      | .inl _, _ => 0
+      | .inr _, .inr _ => 0
+    have feas : GaleNetwork.Feasible vs (bCap fs need e) (bSupply cap) (bDemand need) mv := by
+      refine ⟨fun u v => ⟨?_, fun pos => ?_⟩, fun v hv => ?_⟩
+      · cases u with
+        | inl a => exact Nat.zero_le _
+        | inr c =>
+          cases v with
+          | inr d' => exact Nat.zero_le _
+          | inl a =>
+            change divFlow d a c ≤ bCap fs need e (.inr c) (.inl a)
+            cases Nat.eq_zero_or_pos (divFlow d a c) with
+            | inl z => rw [z]; exact Nat.zero_le _
+            | inr pos =>
+              have hPos := divFlow_pos_allows d (tokens fs need) (fun _ h => h) pos
+              dsimp only [bCap]
+              rw [if_pos hPos.2.2]
+              have leNeed : divFlow d a c ≤ need a := by
+                rw [← divFlow_total_cs d hf hc hPos.1]
+                exact single_le_total hPos.2.1
+              have leTot : need a ≤ total fs need := single_le_total hPos.1
+              exact Nat.le_trans leNeed leTot
+      · cases u with
+        | inl a => exact absurd pos (Nat.lt_irrefl 0)
+        | inr c =>
+          cases v with
+          | inr d' => exact absurd pos (Nat.lt_irrefl 0)
+          | inl a =>
+            have hPos := divFlow_pos_allows d (tokens fs need) (fun _ h => h) pos
+            unfold vs bVertices
+            exact ⟨ListTests.mem_append_iff.mpr (.inr (mem_map_of hPos.2.1)),
+              ListTests.mem_append_iff.mpr (.inl (mem_map_of hPos.1))⟩
+      · cases v with
+        | inl a =>
+          have ha : a ∈ fs := by
+            unfold vs bVertices at hv
+            cases ListTests.mem_append_iff.mp hv with
+            | inl hm => obtain ⟨a', ha', eq⟩ := preimage_of_mem_map hm; exact Sum.inl.inj eq ▸ ha'
+            | inr hm => obtain ⟨_, _, eq⟩ := preimage_of_mem_map hm; exact nomatch eq
+          unfold bDemand bSupply
+          have outZ : total vs (mv (.inl a)) = 0 := total_eq_zero fun _ _ => rfl
+          have inEq : total vs (fun u => mv u (.inl a)) = total cs (divFlow d a) := by
+            unfold vs bVertices
+            rw [total_append, total_map_inl, total_map_inr]
+            have zL : total fs (fun u => mv (.inl u) (.inl a)) = 0 := total_eq_zero fun _ _ => rfl
+            rw [zL, Nat.zero_add]
+          rw [outZ, Nat.add_zero, Nat.zero_add, inEq, divFlow_total_cs d hf hc ha]
+          exact Nat.le_refl _
+        | inr c =>
+          unfold bDemand bSupply
+          have inZ : total vs (fun u => mv u (.inr c)) = 0 := by
+            apply total_eq_zero; intro u _; cases u <;> rfl
+          have outEq : total vs (mv (.inr c)) = total fs (fun a => divFlow d a c) := by
+            unfold vs bVertices
+            rw [total_append, total_map_inl, total_map_inr]
+            have zR : total cs (fun c' => mv (.inr c) (.inr c')) = 0 := total_eq_zero fun _ _ => rfl
+            rw [zR, Nat.add_zero]
+          rw [Nat.zero_add, inZ, Nat.add_zero, outEq]
+          exact divFlow_le_cap d hf c
+    have cut := (GaleNetwork.gale_feasible_flow_iff (distinct_bVertices hf hc)).mp ⟨mv, feas⟩
+    intro s hs
+    let p : Sum A B → Bool
+      | .inl a => s.contains a
+      | .inr c => (neighbors e s cs).contains c
+    have hCut := cut p
+    have cutZ : GaleNetwork.cutCap vs (bCap fs need e) p = 0 := by
+      unfold GaleNetwork.cutCap vs bVertices
+      apply total_eq_zero
+      intro u hu
+      cases u with
+      | inl a =>
+        by_cases hpa : (!p (.inl a)) = true
+        · rw [if_pos hpa]
+          apply total_eq_zero; intro v _
+          dsimp only [bCap]
+          cases v with
+          | inl a' =>
+            by_cases hpv : p (.inl a') = true
+            · rw [if_pos hpv]
+            · rw [if_neg hpv]
+          | inr c' =>
+            by_cases hpv : p (.inr c') = true
+            · rw [if_pos hpv]
+            · rw [if_neg hpv]
+        · rw [if_neg hpa]
+      | inr c =>
+        have hcs : c ∈ cs := by
+          cases ListTests.mem_append_iff.mp hu with
+          | inl hm => obtain ⟨_, _, eq⟩ := preimage_of_mem_map hm; exact nomatch eq
+          | inr hm => obtain ⟨c', hc', eq⟩ := preimage_of_mem_map hm; exact Sum.inr.inj eq ▸ hc'
+        by_cases hpc : (!p (.inr c)) = true
+        · rw [if_pos hpc]
+          apply total_eq_zero; intro v _
+          cases v with
+          | inr d' =>
+            dsimp only [bCap]
+            by_cases hpv : p (.inr d') = true
+            · rw [if_pos hpv]
+            · rw [if_neg hpv]
+          | inl a =>
+            by_cases hpa : p (.inl a) = true
+            · rw [if_pos hpa]
+              have haS : a ∈ s := ListTests.contains_true_iff.mp hpa
+              have hcN : ¬ c ∈ neighbors e s cs :=
+                ListTests.contains_false_iff.mp (ListTests.not_true_iff.mp hpc)
+              dsimp only [bCap]
+              cases he : e a c with
+              | false => rw [if_neg (fun h => Bool.noConfusion h)]
+              | true => exact False.elim (hcN (mem_neighbors.mpr ⟨hcs, a, haS, he⟩))
+            · rw [if_neg hpa]
+        · rw [if_neg hpc]
+    have demEq : total s need ≤ total vs (Continuity.within p (bDemand need)) := by
+      unfold vs bVertices
+      rw [total_append, total_map_inl, total_map_inr]
+      have zR : total cs (fun c => Continuity.within p (bDemand need) (.inr c)) = 0 := by
+        apply total_eq_zero; intro c _
+        unfold Continuity.within bDemand; cases p (.inr c) <;> rfl
+      rw [zR, Nat.add_zero]
+      have goMain : ∀ {xs ys : List A}, xs.Sublist ys → (∀ a, a ∈ xs → a ∈ s) →
+          total xs need ≤ total ys fun a => Continuity.within p (bDemand need) (.inl a) := by
+        intro xs ys sub all
+        induction sub with
+        | slnil => exact Nat.le_refl 0
+        | cons _ _ ih => exact Nat.le_trans (ih all) (Nat.le_add_left _ _)
+        | @cons_cons _ _ x _ ih =>
+          have hxS : p (.inl x) = true := ListTests.contains_true_iff.mpr (all x (.head _))
+          change need x + total _ need ≤ Continuity.within p (bDemand need) (.inl x) + _
+          rw [Continuity.within_true _ hxS]
+          exact Nat.add_le_add_left (ih fun a ha => all a (.tail _ ha)) (need x)
+      exact goMain hs (fun _ h => h)
+    have supEq : total vs (Continuity.within p (bSupply cap)) ≤ total (neighbors e s cs) cap := by
+      unfold vs bVertices
+      rw [total_append, total_map_inl, total_map_inr]
+      have zL : total fs (fun a => Continuity.within p (bSupply cap) (.inl a)) = 0 := by
+        apply total_eq_zero; intro a _
+        unfold Continuity.within bSupply; cases p (.inl a) <;> rfl
+      rw [zL, Nat.zero_add]
+      have eqBody : total cs (fun c => Continuity.within p (bSupply cap) (.inr c)) =
+          total cs (fun c => if s.any (fun a => e a c) then cap c else 0) := by
+        apply total_congr_on
+        intro c hcMem
+        unfold Continuity.within bSupply
+        cases ha : s.any (fun a => e a c) with
+        | true =>
+          have hcn : c ∈ neighbors e s cs := ListTests.mem_filter_iff.mpr ⟨hcMem, ha⟩
+          have hp : p (.inr c) = true := ListTests.contains_true_iff.mpr hcn
+          rw [hp]; exact (if_pos rfl).symm
+        | false =>
+          have hncn : ¬ c ∈ neighbors e s cs := fun h =>
+            Bool.noConfusion (ha.symm.trans (ListTests.mem_filter_iff.mp h).2)
+          have hp : p (.inr c) = false := ListTests.contains_false_iff.mpr hncn
+          rw [hp]; exact (if_neg (fun h => Bool.noConfusion h)).symm
+      rw [eqBody, ← total_filter_le (fun c => s.any fun a => e a c) cap]
+      exact Nat.le_refl _
+    rw [cutZ, Nat.add_zero] at hCut
+    exact Nat.le_trans demEq (Nat.le_trans hCut supEq)
+  · intro enough
+    exact ⟨divisionOfReachableProvision hf hc enough⟩
+
+/-- Compute the assignment from Hall's condition as the unit-demand case of
+`divisionOfReachableProvision` (`GaleNetwork.galeFlowOfCut`). -/
 def assignmentOfHall [DecidableEq A] [DecidableEq B]
     {e : A → B → Bool} {needs : List A} {units : List B} (hn : needs.Nodup) (hu : units.Nodup)
     (hall : Hall e needs units) : Assignment e needs units :=
-  assignWithin e needs.length needs units (Nat.le_refl _) hn hu hall
+  let reach : ReachableProvision e needs units (fun _ => 1) (fun _ => 1) := fun s sub => by
+    have oneEq : ∀ {α : Type} (xs : List α), total xs (fun _ => 1) = xs.length := fun xs => by
+      induction xs with
+      | nil => rfl
+      | cons _ ts ih => exact congrArg (1 + ·) ih |>.trans (Nat.add_comm 1 ts.length)
+    rw [oneEq, oneEq]
+    exact hall s sub
+  let d := divisionOfReachableProvision hn hu reach
+  { pick := fun a => (d.pick ⟨(a.val, 0), mem_tokens.mpr ⟨a.property, Nat.zero_lt_succ 0⟩⟩).1
+    available := fun a => (mem_tokens.mp (d.available ⟨(a.val, 0), mem_tokens.mpr ⟨a.property, Nat.zero_lt_succ 0⟩⟩)).1
+    eligible := fun a => d.eligible ⟨(a.val, 0), mem_tokens.mpr ⟨a.property, Nat.zero_lt_succ 0⟩⟩
+    injective := fun a b eq => by
+      have slotA := mem_tokens.mp (d.available ⟨(a.val, 0), mem_tokens.mpr ⟨a.property, Nat.zero_lt_succ 0⟩⟩)
+      have slotB := mem_tokens.mp (d.available ⟨(b.val, 0), mem_tokens.mpr ⟨b.property, Nat.zero_lt_succ 0⟩⟩)
+      have zA : (d.pick ⟨(a.val, 0), mem_tokens.mpr ⟨a.property, Nat.zero_lt_succ 0⟩⟩).2 = 0 :=
+        Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ slotA.2)
+      have zB : (d.pick ⟨(b.val, 0), mem_tokens.mpr ⟨b.property, Nat.zero_lt_succ 0⟩⟩).2 = 0 :=
+        Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ slotB.2)
+      have samePair : d.pick ⟨(a.val, 0), mem_tokens.mpr ⟨a.property, Nat.zero_lt_succ 0⟩⟩ =
+          d.pick ⟨(b.val, 0), mem_tokens.mpr ⟨b.property, Nat.zero_lt_succ 0⟩⟩ :=
+        Prod.ext eq (zA.trans zB.symm)
+      have inj := d.injective _ _ samePair
+      exact Subtype.ext (congrArg (fun x => x.val.1) inj) }
 
-/-- Finite Hall criterion for assigning one distinct eligible unit to every listed need. -/
+/-- Finite Hall criterion for assigning one distinct eligible unit to every listed need,
+derived as the unit-demand case of `division_iff_reachable_provision` (`GaleNetwork.gale_feasible_flow_iff`). -/
 theorem assignment_iff_hall [DecidableEq A] [DecidableEq B]
     {e : A → B → Bool} {needs : List A} {units : List B} (hn : needs.Nodup) (hu : units.Nodup) :
-    Nonempty (Assignment e needs units) ↔ Hall e needs units :=
-  ⟨fun ⟨f⟩ => hall_of_assignment hn f,
-   fun h => ⟨assignmentOfHall hn hu h⟩⟩
+    Nonempty (Assignment e needs units) ↔ Hall e needs units := by
+  have oneEq : ∀ {α : Type} (xs : List α), total xs (fun _ => 1) = xs.length := fun xs => by
+    induction xs with
+    | nil => rfl
+    | cons _ ts ih => exact (congrArg (1 + ·) ih).trans (Nat.add_comm 1 ts.length)
+  constructor
+  · intro ⟨f⟩
+    let d : Division e needs units (fun _ => 1) (fun _ => 1) :=
+      { pick := fun x => (f.pick ⟨x.val.1, (mem_tokens.mp x.property).1⟩, 0)
+        available := fun x => mem_tokens.mpr ⟨f.available ⟨x.val.1, (mem_tokens.mp x.property).1⟩, Nat.zero_lt_succ 0⟩
+        eligible := fun x => f.eligible ⟨x.val.1, (mem_tokens.mp x.property).1⟩
+        injective := fun x y eq => by
+          have fx := congrArg Prod.fst eq
+          have idx := congrArg Subtype.val (f.injective _ _ fx)
+          have x0 : x.val.2 = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ (mem_tokens.mp x.property).2)
+          have y0 : y.val.2 = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ (mem_tokens.mp y.property).2)
+          exact Subtype.ext (Prod.ext idx (x0.trans y0.symm)) }
+    have reach := (division_iff_reachable_provision hn hu).mp ⟨d⟩
+    intro s sub
+    have r := reach s sub
+    rw [oneEq, oneEq] at r
+    exact r
+  · intro h
+    exact ⟨assignmentOfHall hn hu h⟩
 
 /-- With every edge allowed, the one-pool Hall test reduces to the whole headcount. -/
 theorem hall_all_iff_headcount (ns : List A) (us : List B) :
@@ -545,165 +1286,6 @@ theorem hall_iff_indexed_hall [DecidableEq A] [DecidableEq B]
       (List.finRange needs.length) (List.finRange units.length) :=
   (assignment_iff_hall hn hu).symm.trans
     ((assignment_iff_indexed_assignment hn hu).trans (indexed_assignment_iff_hall e needs units))
-
-/-- The slots of a single identifier, numbered from zero up to its quantity. -/
-def block (a : A) (n : Nat) : List (A × Nat) :=
-  (steps 0 n).map fun i => (a, i)
-
-private theorem mem_block {a : A} {n : Nat} {p : A × Nat} :
-    p ∈ block a n ↔ p.1 = a ∧ p.2 < n := by
-  constructor
-  · intro h
-    obtain ⟨i, hi, rfl⟩ := preimage_of_mem_map (g := fun i => (a, i)) h
-    exact ⟨rfl, Nat.lt_of_lt_of_le (steps_within hi) (Nat.le_of_eq (Nat.zero_add n))⟩
-  · intro ⟨same, below⟩
-    have inside : p.2 ∈ steps 0 n := steps_of_within (Nat.zero_le _)
-      (Nat.lt_of_lt_of_le below (Nat.le_of_eq (Nat.zero_add n).symm))
-    have hit : (a, p.2) ∈ block a n := mem_map_of (g := fun i => (a, i)) inside
-    exact Eq.subst (motive := fun x => (x, p.2) ∈ block a n) same.symm hit
-
-private theorem block_length (a : A) (n : Nat) : (block a n).length = n :=
-  (length_map _ _).trans (steps_length 0 n)
-
-private theorem block_nodup (a : A) (n : Nat) : (block a n).Nodup := by
-  have toNodup (xs : List (A × Nat)) (hx : Distinct xs) : xs.Nodup := by
-    induction xs with
-    | nil => exact .nil
-    | cons x xs ih =>
-      exact .cons (fun y hy same =>
-        hx.1 (Eq.subst (motive := fun z => z ∈ xs) same.symm hy)) (ih hx.2)
-  exact toNodup _ (distinct_map (g := fun i => (a, i))
-    (fun _ _ eq => congrArg Prod.snd eq) (steps_distinct 0 n))
-
-/-- Expand each listed identifier into its own numbered slots. -/
-def tokens (ids : List A) (q : A → Nat) : List (A × Nat) :=
-  ids.flatMap fun a => block a (q a)
-
-private theorem mem_tokens {ids : List A} {q : A → Nat} {p : A × Nat} :
-    p ∈ tokens ids q ↔ p.1 ∈ ids ∧ p.2 < q p.1 := by
-  constructor
-  · intro h
-    obtain ⟨a, ha, hit⟩ := ListTests.mem_flatMap_iff.mp h
-    obtain ⟨same, below⟩ := mem_block.mp hit
-    exact ⟨same.symm ▸ ha, Eq.subst (motive := fun x => p.2 < q x) same.symm below⟩
-  · intro ⟨ha, below⟩
-    exact ListTests.mem_flatMap_iff.mpr ⟨p.1, ha, mem_block.mpr ⟨rfl, below⟩⟩
-
-private theorem tokens_length (ids : List A) (q : A → Nat) :
-    (tokens ids q).length = total ids q := by
-  induction ids with
-  | nil => rfl
-  | cons a ids ih =>
-    change (block a (q a) ++ tokens ids q).length = q a + total ids q
-    exact (ListTests.length_append _ _).trans
-      (((congrArg (· + (tokens ids q).length) (block_length a (q a))).trans
-        (congrArg (q a + ·) ih)))
-
-private theorem tokens_nodup {ids : List A} (q : A → Nat) (h : ids.Nodup) :
-    (tokens ids q).Nodup := by
-  induction ids with
-  | nil => exact .nil
-  | cons a ids ih =>
-    cases h with
-    | cons fresh rest =>
-      exact nodup_append_of_apart (block_nodup a (q a)) (ih rest) fun p left right =>
-        fresh p.1 (mem_tokens.mp right).1 (mem_block.mp left).1.symm
-
-/-- A division sends each unit of a formation's need to a distinct provision slot
-of a condition from which that formation is permitted to draw. -/
-abbrev Division (e : A → B → Bool) (fs : List A) (cs : List B)
-    (need : A → Nat) (cap : B → Nat) :=
-  Assignment (fun (p : A × Nat) (q : B × Nat) => e p.1 q.1) (tokens fs need) (tokens cs cap)
-
-/-- Each group of formations reaches conditions whose provision covers its combined need. -/
-def ReachableProvision (e : A → B → Bool) (fs : List A) (cs : List B)
-    (need : A → Nat) (cap : B → Nat) : Prop :=
-  ∀ s : List A, s.Sublist fs → total s need ≤ total (neighbors e s cs) cap
-
-instance decidableReachableProvision (e : A → B → Bool) (fs : List A) (cs : List B)
-    (need : A → Nat) (cap : B → Nat) : Decidable (ReachableProvision e fs cs need cap) :=
-  match scanSublists fs (fun s => total (neighbors e s cs) cap < total s need) with
-  | .inl short => isFalse fun h => by
-      obtain ⟨s, sub, lt⟩ := short
-      exact Nat.not_lt_of_ge (h s sub) lt
-  | .inr enough => isTrue fun s sub => Nat.le_of_not_lt (enough s sub)
-
-/-- Counting the complete blocks of a group and taking the owners of a partial token
-group translate the two families of inequalities in opposite directions. -/
-private theorem token_bounds_iff_reachable_provision [DecidableEq A]
-    {e : A → B → Bool} {fs : List A} {cs : List B} {need : A → Nat} {cap : B → Nat}
-    (hf : fs.Nodup) (hc : cs.Nodup) :
-    Hall (fun (p : A × Nat) (q : B × Nat) => e p.1 q.1) (tokens fs need) (tokens cs cap) ↔
-      ReachableProvision e fs cs need cap := by
-  let edge := fun (p : A × Nat) (q : B × Nat) => e p.1 q.1
-  have demandDistinct := tokens_nodup need hf
-  have supplyDistinct := tokens_nodup cap hc
-  constructor
-  · intro bounds s hs
-    have included : ∀ p, p ∈ tokens s need → p ∈ tokens fs need := by
-      intro p hp
-      have item := mem_tokens.mp hp
-      exact mem_tokens.mpr ⟨hs.subset item.1, item.2⟩
-    have bound := hall_of_subset bounds
-      (tokens_nodup need (hs.nodup hf)) included supplyDistinct
-    have cover : ∀ q, q ∈ neighbors edge (tokens s need) (tokens cs cap) →
-        q ∈ tokens (neighbors e s cs) cap := by
-      intro q hq
-      obtain ⟨listed, p, hp, ok⟩ := mem_neighbors.mp hq
-      have supply := mem_tokens.mp listed
-      exact mem_tokens.mpr ⟨mem_neighbors.mpr ⟨supply.1, p.1, (mem_tokens.mp hp).1, ok⟩, supply.2⟩
-    calc
-      total s need = (tokens s need).length := (tokens_length s need).symm
-      _ ≤ (neighbors edge (tokens s need) (tokens cs cap)).length := bound
-      _ ≤ (tokens (neighbors e s cs) cap).length := length_le_of_sub
-        (Flow.distinct_of_nodup ((neighbors_sublist _ _ _).nodup supplyDistinct)) cover
-      _ = total (neighbors e s cs) cap := tokens_length _ _
-  · intro enough r hr
-    let owners := r.map Prod.fst
-    let group := fs.filter fun a => owners.contains a
-    have hg : group.Sublist fs := filtered_sublist _ _
-    have included : ∀ p, p ∈ r → p ∈ tokens group need := by
-      intro p hp
-      have demand := mem_tokens.mp (hr.subset hp)
-      have here : p.1 ∈ owners := ListTests.mem_map_of (f := Prod.fst) hp
-      exact mem_tokens.mpr
-        ⟨ListTests.mem_filter_iff.mpr ⟨demand.1, ListTests.contains_true_iff.mpr here⟩, demand.2⟩
-    have cover : ∀ q, q ∈ tokens (neighbors e group cs) cap →
-        q ∈ neighbors edge r (tokens cs cap) := by
-      intro q hq
-      obtain ⟨reachable, slot⟩ := mem_tokens.mp hq
-      obtain ⟨listed, a, ha, ok⟩ := mem_neighbors.mp reachable
-      have here : a ∈ owners := ListTests.contains_true_iff.mp (ListTests.mem_filter_iff.mp ha).2
-      obtain ⟨p, hp, same⟩ := ListTests.mem_map_iff.mp here
-      exact mem_neighbors.mpr ⟨mem_tokens.mpr ⟨listed, slot⟩, p, hp,
-        Eq.subst (motive := fun x => e x q.1 = true) same.symm ok⟩
-    calc
-      r.length ≤ (tokens group need).length :=
-        length_le_of_sub (Flow.distinct_of_nodup (hr.nodup demandDistinct)) included
-      _ = total group need := tokens_length group need
-      _ ≤ total (neighbors e group cs) cap := enough group hg
-      _ = (tokens (neighbors e group cs) cap).length := (tokens_length _ _).symm
-      _ ≤ (neighbors edge r (tokens cs cap)).length := length_le_of_sub
-        (Flow.distinct_of_nodup (tokens_nodup cap ((neighbors_sublist e group cs).nodup hc))) cover
-
-/-- When formations and conditions are each listed once, all integer demands can be
-divided among eligible conditions within their provisions exactly when every group of
-formations can reach enough provision for its total demand. -/
-theorem division_iff_reachable_provision [DecidableEq A] [DecidableEq B]
-    {e : A → B → Bool} {fs : List A} {cs : List B} {need : A → Nat} {cap : B → Nat}
-    (hf : fs.Nodup) (hc : cs.Nodup) :
-    Nonempty (Division e fs cs need cap) ↔ ReachableProvision e fs cs need cap :=
-  (assignment_iff_hall (tokens_nodup need hf) (tokens_nodup cap hc)).trans
-    (token_bounds_iff_reachable_provision hf hc)
-
-/-- Compute the division of need tokens among provision slots when every group's
-reachable provision covers its need. -/
-def divisionOfReachableProvision [DecidableEq A] [DecidableEq B]
-    {e : A → B → Bool} {fs : List A} {cs : List B} {need : A → Nat} {cap : B → Nat}
-    (hf : fs.Nodup) (hc : cs.Nodup) (enough : ReachableProvision e fs cs need cap) :
-    Division e fs cs need cap :=
-  assignmentOfHall (tokens_nodup need hf) (tokens_nodup cap hc)
-    ((token_bounds_iff_reachable_provision hf hc).mpr enough)
 
 section Plans
 

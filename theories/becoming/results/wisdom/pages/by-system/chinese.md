@@ -20,7 +20,7 @@
 | chinese/daoist/laozi | 4 | 4 | 5 |
 | chinese/daoist/taiping-jing | 1 | 1 | 1 |
 | chinese/daoist/xuanxue/wang-bi | 1 | 1 | 1 |
-| chinese/daoist/zhuangzi | 1 | 1 | 1 |
+| chinese/daoist/zhuangzi | 3 | 3 | 3 |
 | chinese/formal-language/jian-wen | 2 | 2 | 2 |
 | chinese/historical-thought/wang-fuzhi | 1 | 1 | 1 |
 | chinese/historiography/early-han | 1 | 1 | 1 |
@@ -288,6 +288,18 @@
 - `s-chinese-zhuangzi-fangsheng-fangsi` · independent line `s-chinese-zhuangzi-fangsheng-fangsi` · [lzh](../by-language/lzh.md)
 - Source: 《庄子·齐物论》, 彼是方生之说
 - [dt-flourishing-beyond-continuing](../dt-flourishing-beyond-continuing.md) · **divergence** · not read by a second reader — 方生方死
+
+<span lang="lzh-Hans">我与若，不能相知也，则人固受其黮暗，吾谁使正之？使同乎若者正之，既与若同矣，恶能正之？使同乎我者正之，既同乎我矣，恶能正之？使异乎我与若者正之，既异乎我与若矣，恶能正之？使同乎我与若者正之，既同乎我与若矣，恶能正之？</span>
+
+- `s-fm1-zhuangzi-chengxin-and-arbitration` · independent line `s-fm1-zhuangzi-chengxin-and-arbitration` · [lzh](../by-language/lzh.md)
+- Source: 《庄子·齐物论》, 我与若，不能相知也……吾谁使正之
+- [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md) · **divergence** · **checked** by a second reader — 吾谁使正之 (same-camp arbiter blindness)
+
+Original text owed
+
+- `s-fm1-zhuangzi-paoding-headroom` · independent line `s-fm1-zhuangzi-paoding-headroom` · [und](../by-language/und.md)
+- Source: 《庄子·养生主》, 庖丁解牛 (not stored past heading in DS05.txt)
+- [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md) · **scope** · **checked** by a second reader — 游刃有余 (moving within open clearance)
 
 
 ## chinese/formal-language/jian-wen

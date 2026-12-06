@@ -1,0 +1,259 @@
+{
+  "schema_version": 2,
+  "id": "cat-closure-fibration-sheaf-and-passthrough-lens",
+  "title": {
+    "en": "Zero-axiom categorical closure: Grothendieck fibration sandwiches, Cech sheaf gluing, and pass-through lenses"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-06T12:00:00+00:00",
+  "statement": {
+    "en": "CatClosure unifies zero-axiom Grothendieck-style obligation pullback sandwiches, Cech-0 sheaf gluing vs. local-to-global cohomological obstructions, bidirectional causal pass-through lenses, and stack/handoff bridges across 5 Init-only modules (139 declarations)."
+  },
+  "laws": [
+    {
+      "en": "Grothendieck fibration obligation pullbacks (CatClosure.Fibration, Init 0-ax): proves post-processing cannot heal fiber splits, establishes exact obligation-pullback sandwich bounds with reserve preservation, and isolates unanchored pullback walls and parameter independence (postprocess_cannot_heal_fiberSplit, ObligationPullback.sandwich, ObligationPullback.sandwich_with_reserve, unanchored_pullback_wall, fibration_paramIndep_wall).",
+      "declarations": [
+        "CatClosure.Fibration.postprocess_cannot_heal_fiberSplit",
+        "CatClosure.Fibration.ObligationPullback.sandwich",
+        "CatClosure.Fibration.ObligationPullback.sandwich_with_reserve",
+        "CatClosure.Fibration.unanchored_pullback_wall",
+        "CatClosure.Fibration.fibration_paramIndep_wall"
+      ]
+    },
+    {
+      "en": "Finite Cech-0 sheaf gluing and obstruction walls (CatClosure.SheafGluing, Init 0-ax): proves cohomological obstructions refute global sections for locally consistent presheaf families, gluing even cyclic presheaves while obstructing odd cycles (obstruction_refutes_localFamily, no_whole_of_obstruction, triHome_covers, even_triPresheaf_glues, odd_triPresheaf_locally_consistent_yet_obstructed).",
+      "declarations": [
+        "CatClosure.SheafGluing.obstruction_refutes_localFamily",
+        "CatClosure.SheafGluing.no_whole_of_obstruction",
+        "CatClosure.SheafGluing.triHome_covers",
+        "CatClosure.SheafGluing.even_triPresheaf_glues",
+        "CatClosure.SheafGluing.odd_triPresheaf_locally_consistent_yet_obstructed"
+      ]
+    },
+    {
+      "en": "Bidirectional causal pass-through lenses (CatClosure.PassThroughLens, Init 0-ax): proves forward merge propagates stacked signals whereas severed forward paths refute auditors, copy maps cannot heal merges, and bypass lenses separate causal conflicts (fwd_merge_propagates_stack, fwd_severed_refutes_auditor, copy_cannot_heal_merge, bypass_separates_conflict, lens_passThrough_vs_severed_witness).",
+      "declarations": [
+        "CatClosure.PassThroughLens.fwd_merge_propagates_stack",
+        "CatClosure.PassThroughLens.fwd_severed_refutes_auditor",
+        "CatClosure.PassThroughLens.copy_cannot_heal_merge",
+        "CatClosure.PassThroughLens.bypass_separates_conflict",
+        "CatClosure.PassThroughLens.lens_passThrough_vs_severed_witness"
+      ]
+    },
+    {
+      "en": "Stack-to-lens, handoff-erasure, and silent backedge bridges (CatClosure.Bridges, Init 0-ax): equates stacked forward updates with lens stacks, exposes hidden lens backedges causing silent alarms in open components, and translates pass-through bottlenecks and handoff erasures into lens morphisms (openComponent_hide_lens_backedge, openComponent_silent_alarm_wall, applyStack_eq_lensStack_fwd, passThrough_bottleneck_via_lens, handoff_erasure_via_lens).",
+      "declarations": [
+        "CatClosure.Bridges.openComponent_hide_lens_backedge",
+        "CatClosure.Bridges.openComponent_silent_alarm_wall",
+        "CatClosure.Bridges.applyStack_eq_lensStack_fwd",
+        "CatClosure.Bridges.passThrough_bottleneck_via_lens",
+        "CatClosure.Bridges.handoff_erasure_via_lens"
+      ]
+    },
+    {
+      "en": "Root categorical closure and Firewall 2 boundary (CatClosure, Init 0-ax): unifies fibration, sheaf gluing, pass-through lenses, and component bridges into one zero-axiom closure theorem while enforcing evaluative independence (catClosure_firewall2_not_entails, catClosure_master_closure).",
+      "declarations": [
+        "CatClosure.catClosure_firewall2_not_entails",
+        "CatClosure.catClosure_master_closure"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 CatClosure package: strictly zero-axiom Init-only formalization across 5 modules (139 declarations)."
+    },
+    {
+      "en": "Gluing and lens-composition laws hold for the formalized finite base categories, discrete presheaves, and bidirectional lens structures."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "Categorical gluing, fibrations, and pass-through lenses entail no normative value or preference.",
+      "witness": "CatClosure.catClosure_firewall2_not_entails"
+    },
+    {
+      "kind": "scope",
+      "en": "Local pairwise consistency never guarantees a global section when odd-cycle or fiber obstructions hold (odd_triPresheaf_locally_consistent_yet_obstructed).",
+      "witness": "CatClosure.SheafGluing.odd_triPresheaf_locally_consistent_yet_obstructed"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Recognizing whether a multi-module system's interfaces obey lens laws or sheaf descent is an empirical architecture audit."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean",
+      "detail": {
+        "en": "odd_triPresheaf_locally_consistent_yet_obstructed constructs a locally consistent 3-node presheaf admitting no global section."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean",
+      "detail": {
+        "en": "openComponent_silent_alarm_wall shows hidden lens backedges causing silent failures inside open components."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in cat-closure-verification.json (status: passed, python_optimize: true, zero axioms): 5 Init-only modules, 139 declarations."
+  },
+  "correspondence": {
+    "en": "Unifies obligation pullbacks, local-to-global gluing obstructions, and bidirectional pass-through lenses inside a minimal zero-axiom categorical core."
+  },
+  "next_delta": {
+    "en": "Connect Cech-0 sheaf obstructions directly to multi-agent consensus and overlap-gap gluing barriers."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure.lean",
+  "aliases": [
+    "CatClosure.catClosure_master_closure",
+    "CatClosure.SheafGluing.odd_triPresheaf_locally_consistent_yet_obstructed",
+    "CatClosure.PassThroughLens.copy_cannot_heal_merge",
+    "CatClosure.catClosure_firewall2_not_entails"
+  ],
+  "dependencies": [
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses Becoming.Unrestricted and ParamIndep in catClosure_firewall2_not_entails."
+      }
+    },
+    {
+      "id": "open-interface-composition-and-replacement",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Extends open-component interface composition to bidirectional lenses and sheaf descent."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure.lean",
+      "role": "proof",
+      "declarations": [
+        "CatClosure.catClosure_firewall2_not_entails",
+        "CatClosure.catClosure_master_closure"
+      ],
+      "sha256": "38cd3d2c5ea691260e31485812f3a3ce4e04f639b9daea8eaff8cc16007fdcd2"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean",
+      "role": "proof",
+      "declarations": [
+        "CatClosure.Bridges.openComponent_hide_lens_backedge",
+        "CatClosure.Bridges.openComponent_silent_alarm_wall",
+        "CatClosure.Bridges.applyStack_eq_lensStack_fwd",
+        "CatClosure.Bridges.passThrough_bottleneck_via_lens",
+        "CatClosure.Bridges.handoff_erasure_via_lens"
+      ],
+      "sha256": "dc6ac84b9691f79d00799ed5a3edc656272f1e54842cc1398d8838c889165655"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean",
+      "role": "proof",
+      "declarations": [
+        "CatClosure.Fibration.postprocess_cannot_heal_fiberSplit",
+        "CatClosure.Fibration.ObligationPullback.sandwich",
+        "CatClosure.Fibration.ObligationPullback.sandwich_with_reserve",
+        "CatClosure.Fibration.unanchored_pullback_wall",
+        "CatClosure.Fibration.fibration_paramIndep_wall"
+      ],
+      "sha256": "d7bdd68bf8ef904da0c938dd634c0909d72174ae72b6b34afa61537b5256f14e"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean",
+      "role": "proof",
+      "declarations": [
+        "CatClosure.PassThroughLens.fwd_merge_propagates_stack",
+        "CatClosure.PassThroughLens.fwd_severed_refutes_auditor",
+        "CatClosure.PassThroughLens.copy_cannot_heal_merge",
+        "CatClosure.PassThroughLens.bypass_separates_conflict",
+        "CatClosure.PassThroughLens.lens_passThrough_vs_severed_witness"
+      ],
+      "sha256": "fed3ff7abf64b0adf4efe71abacb505517a80ab8131e713ef17ddd97b7763e20"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean",
+      "role": "proof",
+      "declarations": [
+        "CatClosure.SheafGluing.obstruction_refutes_localFamily",
+        "CatClosure.SheafGluing.no_whole_of_obstruction",
+        "CatClosure.SheafGluing.triHome_covers",
+        "CatClosure.SheafGluing.even_triPresheaf_glues",
+        "CatClosure.SheafGluing.odd_triPresheaf_locally_consistent_yet_obstructed"
+      ],
+      "sha256": "c63a822e705f223429fdb5c5f939757369d352f489a337953c3aaa936bd9614f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/cat-closure-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "3bb94c4ac280c377b2e819d8612ac382d4b58dc56212683c4b702067ab65f449"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/check_cat_closure.py",
+      "role": "integration",
+      "sha256": "e7e39fc0258cc182486c4b8da0e89f1d403144cfc3caf701df66d7b9450b0d4f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/test_cat_closure_tampers.py",
+      "role": "provenance",
+      "sha256": "50e73ac238b0c6967ab5953c091bba263d22e23a6e8aa35ff7c208efe75d9283"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/cat-closure-verification.json",
+      "sha256_pointer": "/source_sha256/CatClosure",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/cat-closure-verification.json",
+      "sha256_pointer": "/source_sha256/CatClosure.Bridges",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/cat-closure-verification.json",
+      "sha256_pointer": "/source_sha256/CatClosure.Fibration",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/PassThroughLens.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/cat-closure-verification.json",
+      "sha256_pointer": "/source_sha256/CatClosure.PassThroughLens",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/cat-closure-verification.json",
+      "sha256_pointer": "/source_sha256/CatClosure.SheafGluing",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-06 (Row FM2): Added Schema-2 record for verified CatClosure package from Lean sources and receipt. AI-written."
+    }
+  ]
+}

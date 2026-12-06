@@ -383,8 +383,13 @@ def overlaps(a, b, pad=0.0):
 def clear_of_circle(box, circle, pad=0.0):
     """Whether a box stays outside a circle (cx, cy, r) by `pad`."""
     cx, cy, r = circle
-    nx, ny = min(max(cx, box[0]), box[2]), min(max(cy, box[1]), box[3])
-    return math.hypot(cx - nx, cy - ny) > r + pad
+    rp = r + pad
+    if cx < box[0] - rp or cx > box[2] + rp or cy < box[1] - rp or cy > box[3] + rp:
+        return True
+    nx = cx if box[0] <= cx <= box[2] else (box[0] if cx < box[0] else box[2])
+    ny = cy if box[1] <= cy <= box[3] else (box[1] if cy < box[1] else box[3])
+    dx, dy = cx - nx, cy - ny
+    return dx * dx + dy * dy > rp * rp
 
 
 def arc_span(start, end, through):
@@ -443,19 +448,136 @@ def short_name(s, k, lang):
     return stem.replace('-', ' ').capitalize()
 
 
+def _circle_grid(items, cell=48.0):
+    grid = {}
+    max_r = 0.0
+    for cx, cy, r in items:
+        if r > max_r:
+            max_r = r
+        key = (int(cx // cell), int(cy // cell))
+        bucket = grid.get(key)
+        if bucket is None:
+            grid[key] = [(cx, cy, r)]
+        else:
+            bucket.append((cx, cy, r))
+    return grid, max_r
+
+
 def place_box(candidates, w, h, circles, boxes, pad=2.0, soft=(), accept=None):
     """The first candidate centre, in the order given, whose w×h box is clear of every circle and box, that `accept`
     allows, and that crosses the fewest `soft` points (x, y, r: the curves under it); a box no candidate clears takes
     the fewest hits."""
     best = None
+    best_hard = 0
+    best_crossed = 0
+    half_w, half_h = w / 2, h / 2
+    cell = 48.0
+    c_grid, max_cr = _circle_grid(circles, cell) if len(circles) > 32 else (None, 0.0)
+    s_grid, max_sr = _circle_grid(soft, cell) if len(soft) > 32 else (None, 0.0)
+    max_cr_pad = max_cr + pad
+
     for x, y in candidates:
-        box = (x - w / 2, y - h / 2, x + w / 2, y + h / 2)
-        hard = sum(not clear_of_circle(box, c, pad) for c in circles) + sum(overlaps(box, b, pad) for b in boxes)
-        hard += 0 if accept is None or accept(x, y) else 10
-        crossed = sum(not clear_of_circle(box, c) for c in soft)
+        bx0, by0, bx1, by1 = x - half_w, y - half_h, x + half_w, y + half_h
+        box = (bx0, by0, bx1, by1)
+        hard = 0
+        for b in boxes:
+            if not (bx1 + pad <= b[0] or b[2] + pad <= bx0 or by1 + pad <= b[1] or b[3] + pad <= by0):
+                hard += 1
+        if best is not None and hard > best_hard:
+            continue
+
+        if c_grid is not None:
+            gx0, gx1 = int((bx0 - max_cr_pad) // cell), int((bx1 + max_cr_pad) // cell)
+            gy0, gy1 = int((by0 - max_cr_pad) // cell), int((by1 + max_cr_pad) // cell)
+            aborted = False
+            for gx in range(gx0, gx1 + 1):
+                for gy in range(gy0, gy1 + 1):
+                    bucket = c_grid.get((gx, gy))
+                    if not bucket:
+                        continue
+                    for cx, cy, cr in bucket:
+                        rp = cr + pad
+                        if cx < bx0 - rp or cx > bx1 + rp or cy < by0 - rp or cy > by1 + rp:
+                            continue
+                        nx = cx if bx0 <= cx <= bx1 else (bx0 if cx < bx0 else bx1)
+                        ny = cy if by0 <= cy <= by1 else (by0 if cy < by0 else by1)
+                        dx, dy = cx - nx, cy - ny
+                        if dx * dx + dy * dy <= rp * rp:
+                            hard += 1
+                            if best is not None and hard > best_hard:
+                                aborted = True
+                                break
+                    if aborted:
+                        break
+                if aborted:
+                    break
+            if aborted:
+                continue
+        else:
+            aborted = False
+            for cx, cy, cr in circles:
+                rp = cr + pad
+                if cx < bx0 - rp or cx > bx1 + rp or cy < by0 - rp or cy > by1 + rp:
+                    continue
+                nx = cx if bx0 <= cx <= bx1 else (bx0 if cx < bx0 else bx1)
+                ny = cy if by0 <= cy <= by1 else (by0 if cy < by0 else by1)
+                dx, dy = cx - nx, cy - ny
+                if dx * dx + dy * dy <= rp * rp:
+                    hard += 1
+                    if best is not None and hard > best_hard:
+                        aborted = True
+                        break
+            if aborted:
+                continue
+
+        if accept is not None and not accept(x, y):
+            hard += 10
+            if best is not None and hard > best_hard:
+                continue
+
+        crossed = 0
+        if soft:
+            pruning_soft = best is not None and hard == best_hard
+            if s_grid is not None:
+                gx0, gx1 = int((bx0 - max_sr) // cell), int((bx1 + max_sr) // cell)
+                gy0, gy1 = int((by0 - max_sr) // cell), int((by1 + max_sr) // cell)
+                aborted = False
+                for gx in range(gx0, gx1 + 1):
+                    for gy in range(gy0, gy1 + 1):
+                        bucket = s_grid.get((gx, gy))
+                        if not bucket:
+                            continue
+                        for cx, cy, cr in bucket:
+                            if cx < bx0 - cr or cx > bx1 + cr or cy < by0 - cr or cy > by1 + cr:
+                                continue
+                            nx = cx if bx0 <= cx <= bx1 else (bx0 if cx < bx0 else bx1)
+                            ny = cy if by0 <= cy <= by1 else (by0 if cy < by0 else by1)
+                            dx, dy = cx - nx, cy - ny
+                            if dx * dx + dy * dy <= cr * cr:
+                                crossed += 1
+                                if pruning_soft and crossed >= best_crossed:
+                                    aborted = True
+                                    break
+                        if aborted:
+                            break
+                    if aborted:
+                        break
+            else:
+                for cx, cy, cr in soft:
+                    if cx < bx0 - cr or cx > bx1 + cr or cy < by0 - cr or cy > by1 + cr:
+                        continue
+                    nx = cx if bx0 <= cx <= bx1 else (bx0 if cx < bx0 else bx1)
+                    ny = cy if by0 <= cy <= by1 else (by0 if cy < by0 else by1)
+                    dx, dy = cx - nx, cy - ny
+                    if dx * dx + dy * dy <= cr * cr:
+                        crossed += 1
+                        if pruning_soft and crossed >= best_crossed:
+                            break
+
         score = (hard, crossed)
         if best is None or score < best[0]:
             best = (score, box)
+            best_hard, best_crossed = hard, crossed
         if score == (0, 0):
             break
     return best[1]
@@ -754,11 +876,38 @@ def svg(graph, s, lang, info=None):
                      for i in range(61)] for c in L['curves']}
     halo = {id(c): [(x, y, r + 1.5) for x, y, r in pts] for c, pts in ((c, under[id(c)]) for c in L['curves'])}  # a count's halo too
     fine = {id(c): [c['point'](i / 100) for i in range(101)] for c in L['curves']}
+    fine_bounds = {
+        id(c): (
+            min(px for px, _ in pts),
+            min(py for _, py in pts),
+            max(px for px, _ in pts),
+            max(py for _, py in pts),
+        )
+        for c, pts in ((c, fine[id(c)]) for c in L['curves'])
+    }
+    others_of = {
+        id(c): [(fine[id(o)], fine_bounds[id(o)]) for o in L['curves'] if o is not c]
+        for c in L['curves']
+    }
 
     def nearest_is(c, lead=LEAD):  # a count stands visibly nearer its own curve than any other
+        own_pts = fine[id(c)]
+        other_list = others_of[id(c)]
+
         def accept(x, y):
-            own = min(math.hypot(px - x, py - y) for px, py in fine[id(c)])
-            return all(min(math.hypot(px - x, py - y) for px, py in fine[id(o)]) > own + lead for o in L['curves'] if o is not c)
+            own = math.sqrt(min((px - x) * (px - x) + (py - y) * (py - y) for px, py in own_pts))
+            thresh = own + lead
+            thresh_sq = thresh * thresh
+            for pts, (x0, y0, x1, y1) in other_list:
+                dx = x0 - x if x < x0 else (x - x1 if x > x1 else 0.0)
+                dy = y0 - y if y < y0 else (y - y1 if y > y1 else 0.0)
+                if dx * dx + dy * dy > thresh_sq:
+                    continue
+                for px, py in pts:
+                    if (px - x) * (px - x) + (py - y) * (py - y) <= thresh_sq:
+                        return False
+            return True
+
         return accept
 
     for c in sorted(L['curves'], key=lambda c: -c['n']):
