@@ -1,0 +1,220 @@
+{
+  "schema_version": 2,
+  "id": "scope-order-formation-and-endogenous-widening",
+  "title": {
+    "en": "Zero-axiom endogenous self-boundary widening, revealed order formation, and coalition pullback"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-06T12:00:00+00:00",
+  "statement": {
+    "en": "ScopeOrderFormation proves inside zero-axiom Init that survival dominance induces a strict partial order while crossed contexts refute scalar utility, coalition reciprocal coupling widens member scopes, and endogenous persistence leaves one-way care dynamically independent across 4 modules (47 theorems); finite prefixes remain insufficient to certify reciprocal scope and passive filters suffer proxy capture."
+  },
+  "laws": [
+    {
+      "en": "Endogenous order formation, crossed-context utility refutation, and delayed reflux (ScopeOrderFormation.EndogenousOrder, Init 0-ax): proves survival dominance forms a strict order while crossed survival contexts refute any scalar utility function, proves short horizons blind to delayed reflux and finite prefixes never certify eternal reciprocal scope, and establishes passive-filter and proxy-capture walls (survivalDominates_strictOrder, crossed_survival_refutes_scalar_utility, short_horizon_blind_to_delayed_reflux, finite_prefix_never_certifies_reciprocal_scope, passive_filter_and_proxy_capture_wall).",
+      "declarations": [
+        "ScopeOrderFormation.EndogenousOrder.survivalDominates_strictOrder",
+        "ScopeOrderFormation.EndogenousOrder.crossed_survival_refutes_scalar_utility",
+        "ScopeOrderFormation.EndogenousOrder.short_horizon_blind_to_delayed_reflux",
+        "ScopeOrderFormation.EndogenousOrder.finite_prefix_never_certifies_reciprocal_scope",
+        "ScopeOrderFormation.EndogenousOrder.passive_filter_and_proxy_capture_wall"
+      ]
+    },
+    {
+      "en": "Scope widening and the exact seam between endogenous persistence and shengsheng (ScopeOrderFormation.WideningAndFirewall, Init 0-ax): proves one-way zero-return bearers never enter endogenous persistence scope while widened concern retains them, constructs dynamically identical survivors with opposite one-way stances, and formalizes the exact Firewall 2 seam separating endogenous scope from shengsheng (one_way_bearer_never_in_endogenous_scope, wideFormation_oneWayBearer_zero_return, dynamically_identical_survivors_opposite_one_way_stance, endogenous_persistence_paramIndep_firewall2, exact_seam_endogenous_scope_vs_shengsheng).",
+      "declarations": [
+        "ScopeOrderFormation.WideningAndFirewall.one_way_bearer_never_in_endogenous_scope",
+        "ScopeOrderFormation.WideningAndFirewall.wideFormation_oneWayBearer_zero_return",
+        "ScopeOrderFormation.WideningAndFirewall.dynamically_identical_survivors_opposite_one_way_stance",
+        "ScopeOrderFormation.WideningAndFirewall.endogenous_persistence_paramIndep_firewall2",
+        "ScopeOrderFormation.WideningAndFirewall.exact_seam_endogenous_scope_vs_shengsheng"
+      ]
+    },
+    {
+      "en": "Cross-track pullback, amnesic contraction rejection, and coalition scope expansion (ScopeOrderFormation.CrossTrackPullback, Init 0-ax): lifts endogenous widening to concern-handoff pullback sandwiches, rejects amnesic scope contraction, proves coalition reciprocal coupling expands member scopes while leaving an explicit outsider outside endogenous persistence, and closes the master theorem (endogenous_widening_lifts_to_concern_handoff, amnesic_scope_contraction_rejected, coalition_reciprocal_coupling_expands_member_scopes, three_member_coalition_plus_outsider_witness, scope_order_formation_master_theorem).",
+      "declarations": [
+        "ScopeOrderFormation.CrossTrackPullback.endogenous_widening_lifts_to_concern_handoff",
+        "ScopeOrderFormation.CrossTrackPullback.amnesic_scope_contraction_rejected",
+        "ScopeOrderFormation.CrossTrackPullback.coalition_reciprocal_coupling_expands_member_scopes",
+        "ScopeOrderFormation.CrossTrackPullback.three_member_coalition_plus_outsider_witness",
+        "ScopeOrderFormation.CrossTrackPullback.scope_order_formation_master_theorem"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 ScopeOrderFormation package: strictly zero-axiom Init-only formalization across 4 modules (0-decl root barrel + 3 submodules, 47 theorems)."
+    },
+    {
+      "en": "Endogenous widening characterizes what dynamical persistence includes when reflux and reciprocal couplings are present, without asserting normative duties."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "Endogenous persistence and coalition scope widening never entail one-way care for uncoupled zero-return bearers (exact_seam_endogenous_scope_vs_shengsheng).",
+      "witness": "ScopeOrderFormation.WideningAndFirewall.exact_seam_endogenous_scope_vs_shengsheng"
+    },
+    {
+      "kind": "scope",
+      "en": "Finite prefix agreements never certify eternal reciprocal scope (finite_prefix_never_certifies_reciprocal_scope), and passive filters remain vulnerable to proxy capture.",
+      "witness": "ScopeOrderFormation.EndogenousOrder.finite_prefix_never_certifies_reciprocal_scope"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Identifying delayed reflux links or coalition reciprocity in actual social/AI systems requires empirical causal testing."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/EndogenousOrder.lean",
+      "detail": {
+        "en": "crossed_survival_refutes_scalar_utility and passive_filter_and_proxy_capture_wall refute scalar utility rankings and passive-filter proxy safety."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/WideningAndFirewall.lean",
+      "detail": {
+        "en": "dynamically_identical_survivors_opposite_one_way_stance constructs two survivors with identical dynamics holding opposite stances toward one-way bearers."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in scope-order-formation-verification.json (status: passed, python_optimize: true, zero axioms): 4 Init-only modules, 47 theorems."
+  },
+  "correspondence": {
+    "en": "Directly resolves the chapter-8 open-target seam: showing how far dynamical persistence widens self-boundaries endogenously and exactly where one-way ethical orientation (shengsheng) remains independent."
+  },
+  "next_delta": {
+    "en": "Connect endogenous scope widening and amnesic contraction rejection to multi-agent open-carrier renewal dynamics."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation.lean",
+  "aliases": [
+    "ScopeOrderFormation.CrossTrackPullback.scope_order_formation_master_theorem",
+    "ScopeOrderFormation.WideningAndFirewall.exact_seam_endogenous_scope_vs_shengsheng",
+    "ScopeOrderFormation.EndogenousOrder.crossed_survival_refutes_scalar_utility",
+    "ScopeOrderFormation.CrossTrackPullback.three_member_coalition_plus_outsider_witness"
+  ],
+  "dependencies": [
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses Becoming.Unrestricted and ParamIndep in endogenous_persistence_paramIndep_firewall2."
+      }
+    },
+    {
+      "id": "interconnected-becoming-and-phase-transitions",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Builds on three-way causal dependence and non-self boundary widening."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation.lean",
+      "role": "proof",
+      "declarations": [],
+      "sha256": "8598c5c0bd1ccc14598e8590952e7bde2aba836d984bf7fba10662e42d3b2568"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean",
+      "role": "proof",
+      "declarations": [
+        "ScopeOrderFormation.CrossTrackPullback.endogenous_widening_lifts_to_concern_handoff",
+        "ScopeOrderFormation.CrossTrackPullback.amnesic_scope_contraction_rejected",
+        "ScopeOrderFormation.CrossTrackPullback.coalition_reciprocal_coupling_expands_member_scopes",
+        "ScopeOrderFormation.CrossTrackPullback.three_member_coalition_plus_outsider_witness",
+        "ScopeOrderFormation.CrossTrackPullback.scope_order_formation_master_theorem"
+      ],
+      "sha256": "f4c8c0566445b1c3afc5aae879f3ddf90e9bc33c1cfa3412ce7274c033e5962d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/EndogenousOrder.lean",
+      "role": "proof",
+      "declarations": [
+        "ScopeOrderFormation.EndogenousOrder.survivalDominates_strictOrder",
+        "ScopeOrderFormation.EndogenousOrder.crossed_survival_refutes_scalar_utility",
+        "ScopeOrderFormation.EndogenousOrder.short_horizon_blind_to_delayed_reflux",
+        "ScopeOrderFormation.EndogenousOrder.finite_prefix_never_certifies_reciprocal_scope",
+        "ScopeOrderFormation.EndogenousOrder.passive_filter_and_proxy_capture_wall"
+      ],
+      "sha256": "f248548989cf96c77d0e88a9f49657e53d0f34e08f1535728ca9f5dff19f07c7"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/WideningAndFirewall.lean",
+      "role": "proof",
+      "declarations": [
+        "ScopeOrderFormation.WideningAndFirewall.one_way_bearer_never_in_endogenous_scope",
+        "ScopeOrderFormation.WideningAndFirewall.wideFormation_oneWayBearer_zero_return",
+        "ScopeOrderFormation.WideningAndFirewall.dynamically_identical_survivors_opposite_one_way_stance",
+        "ScopeOrderFormation.WideningAndFirewall.endogenous_persistence_paramIndep_firewall2",
+        "ScopeOrderFormation.WideningAndFirewall.exact_seam_endogenous_scope_vs_shengsheng"
+      ],
+      "sha256": "8a0946d37c72c663f65f6358df4d773f78d3fd28f33397297c5e26abea96d8eb"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/scope-order-formation-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "348b4b4a9b9ab84fa0ab139a4ed3e60a85873bfef6ec54086a54354fe4c419c8"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/check_scope_order_formation.py",
+      "role": "integration",
+      "sha256": "d90f61ee3563379ab1ab9b6518b6f86958e4e94871d394d77b72310360cb68b2"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/test_scope_order_formation_tampers.py",
+      "role": "provenance",
+      "sha256": "08518694e207abb3473efc8b544cce1b7eaacb060e4650ce4d321fe47dc3bf0e"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/scope-order-formation-verification.json",
+      "sha256_pointer": "/source_sha256/ScopeOrderFormation",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/scope-order-formation-verification.json",
+      "sha256_pointer": "/source_sha256/ScopeOrderFormation.CrossTrackPullback",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/EndogenousOrder.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/scope-order-formation-verification.json",
+      "sha256_pointer": "/source_sha256/ScopeOrderFormation.EndogenousOrder",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/WideningAndFirewall.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/scope-order-formation-verification.json",
+      "sha256_pointer": "/source_sha256/ScopeOrderFormation.WideningAndFirewall",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-06 (Row FM2): Added Schema-2 record for verified ScopeOrderFormation package from Lean sources and receipt. AI-written."
+    }
+  ]
+}
