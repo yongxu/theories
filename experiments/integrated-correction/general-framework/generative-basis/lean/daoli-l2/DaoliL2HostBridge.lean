@@ -1,5 +1,5 @@
 import OperationalSpace.RealScale
-import FiniteProbKrylov
+import ProbabilityCore.FiniteProbKrylov
 import Becoming.DescriptionComplexity
 import DaoliGrammar
 

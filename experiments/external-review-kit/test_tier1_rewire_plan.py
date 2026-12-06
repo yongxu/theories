@@ -18,13 +18,18 @@ PACKETS_DIR = REPO_ROOT / "drafts/2026-12-06-external-review-packets"
 
 
 class TestTier1RewireAndExternalPackets(unittest.TestCase):
-    def test_exact_seven_caller_packages_and_eleven_import_lines(self) -> None:
+    def test_exact_seven_caller_packages_rewired_zero_remaining(self) -> None:
         plan = trp.build_plan(REPO_ROOT, run_simulation=True)
+        self.assertEqual(plan["status"], "fulfilled_zero_remaining_callers")
         s = plan["summary"]
         self.assertEqual(s["compat_shells_targeted"], 2)
-        self.assertEqual(s["caller_packages_count"], 7)
+        self.assertEqual(s["remaining_caller_packages_count"], 0)
+        self.assertEqual(s["remaining_caller_packages"], [])
+        self.assertEqual(s["remaining_lean_files"], 0)
+        self.assertEqual(s["remaining_import_lines"], 0)
+        self.assertEqual(s["canonical_verified_packages_count"], 7)
         self.assertEqual(
-            s["caller_packages"],
+            s["canonical_verified_packages"],
             [
                 "CryptoClosure",
                 "DaoliL2",
@@ -35,10 +40,11 @@ class TestTier1RewireAndExternalPackets(unittest.TestCase):
                 "SurvivalDistinguishability",
             ],
         )
-        self.assertEqual(s["observational_fidelity_files"], 8)
-        self.assertEqual(s["finite_prob_krylov_files"], 3)
-        self.assertEqual(s["lean_files_to_rewire"], 11)
-        self.assertEqual(s["import_lines_to_rewire"], 11)
+        self.assertEqual(s["observational_fidelity_remaining_files"], 0)
+        self.assertEqual(s["finite_prob_krylov_remaining_files"], 0)
+        self.assertEqual(s["observational_fidelity_canonical_files"], 8)
+        self.assertEqual(s["finite_prob_krylov_canonical_files"], 3)
+        self.assertEqual(s["canonical_verified_files"], 11)
         self.assertEqual(plan["tempdir_simulation"]["leftover_legacy_shell_imports"], 0)
         self.assertTrue(plan["tempdir_simulation"]["simulated_checker_allowlist_updated"])
         self.assertTrue(plan["tempdir_simulation"]["repo_working_tree_untouched"])
@@ -52,7 +58,7 @@ class TestTier1RewireAndExternalPackets(unittest.TestCase):
         ed_key = (
             "experiments/integrated-correction/general-framework/generative-basis/lean/"
             "endogenous-discovery/check_endogenous_discovery.py",
-            '"FiniteProbKrylov"',
+            '"ProbabilityCore.FiniteProbKrylov"',
         )
         cc_key = (
             "experiments/integrated-correction/general-framework/generative-basis/lean/"
@@ -60,7 +66,7 @@ class TestTier1RewireAndExternalPackets(unittest.TestCase):
             "observational-fidelity/ObservationalFidelity.lean",
         )
         self.assertIn(ed_key, refs)
-        self.assertEqual(refs[ed_key]["action"], "rewire_required")
+        self.assertEqual(refs[ed_key]["action"], "rewire_fulfilled")
         self.assertIn(cc_key, refs)
         self.assertEqual(refs[cc_key]["action"], "keep_during_rewire_update_on_shell_retire")
 

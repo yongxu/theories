@@ -5,7 +5,7 @@
   "scope": "FPC2 Probability Minimal Closure (ProbabilityClosure, L1 0-axiom CausalCore + L2 Mathlib SequentialDetection, DriftCoupling, CausalSCM): proves relational SCM do-intervention vs. passive observation separation, sequential detection & drift-coupling bounds. Limitations: finite/discrete probability spaces and stated Markov/bounded-drift premises only; empirical correspondence (Rule 2) and normative selection remain outside Lean.",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "python_optimize": true,
-  "utc": "20261205T090929.468009Z",
+  "utc": "20261206T135921.289188Z",
   "source_paths": {
     "ProbabilityClosure.CausalCore": "probability-closure/ProbabilityClosure/CausalCore.lean",
     "ProbabilityClosure.SequentialDetection": "probability-closure/ProbabilityClosure/SequentialDetection.lean",
@@ -15,9 +15,9 @@
   },
   "source_sha256": {
     "ProbabilityClosure.CausalCore": "b6109122c6ea7a121c9356bb86d21c551f21083c5ae607ab73e7434ea47f435a",
-    "ProbabilityClosure.SequentialDetection": "ead3ee4b96b07f1bfb07e59b374d83b66eb0b7a4cfe33d60455d0f5b5dd2552f",
-    "ProbabilityClosure.DriftCoupling": "deed7e8d00b15ad1588b99eb54fb9ca9468c4e842bb1848945b5f33ceda8d304",
-    "ProbabilityClosure.CausalSCM": "c64e2cee80e800f7b99e1de6bf570e71cec8b0cca525ae101398b2efb5d4b30f",
+    "ProbabilityClosure.SequentialDetection": "969b3cf7b06c820c17b64871fb6dc11d7e735d1030e11eab777a4b7049e7b3c1",
+    "ProbabilityClosure.DriftCoupling": "be29a175e4901c10aa6e17f49fdcdc3f0b02b67f371d05fe0ba0656b57464010",
+    "ProbabilityClosure.CausalSCM": "a70dc7635d6c04b070297564421494027cf711e74632f2acc2e50c031a4e1803",
     "ProbabilityClosure": "acda49e12aca91b75ad0f084f1f486264159d981bd7562761ebac8f66b4c2c55"
   },
   "summary": {
@@ -66,7 +66,7 @@
     "ProbabilityClosure.SequentialDetection": {
       "layer": "L2-mathlib-std3",
       "source_path": "probability-closure/ProbabilityClosure/SequentialDetection.lean",
-      "source_sha256": "ead3ee4b96b07f1bfb07e59b374d83b66eb0b7a4cfe33d60455d0f5b5dd2552f",
+      "source_sha256": "969b3cf7b06c820c17b64871fb6dc11d7e735d1030e11eab777a4b7049e7b3c1",
       "direct_imports": [
         "ConstructiveSynthesis.VilleSupermartingale",
         "ConstructiveSynthesis.WaldChernoffDetection",
@@ -75,9 +75,9 @@
         "Init",
         "Mathlib.Analysis.SpecialFunctions.Log.Basic",
         "Mathlib.Tactic",
-        "ObservationalFidelity"
+        "ObservationalChannels.ObservationalFidelity"
       ],
-      "transitive_import_count": 5608,
+      "transitive_import_count": 5607,
       "authored_theorem_count": 31,
       "authored_def_count": 21,
       "compiler_helper_count": 18,
@@ -248,7 +248,7 @@
     "ProbabilityClosure.DriftCoupling": {
       "layer": "L2-mathlib-std3",
       "source_path": "probability-closure/ProbabilityClosure/DriftCoupling.lean",
-      "source_sha256": "deed7e8d00b15ad1588b99eb54fb9ca9468c4e842bb1848945b5f33ceda8d304",
+      "source_sha256": "be29a175e4901c10aa6e17f49fdcdc3f0b02b67f371d05fe0ba0656b57464010",
       "direct_imports": [
         "Becoming.Viability",
         "ConstructiveSynthesis.NonStationarySGDTracking",
@@ -256,9 +256,9 @@
         "Init",
         "Mathlib.Analysis.SpecialFunctions.Log.Basic",
         "Mathlib.Tactic",
-        "ObservationalFidelity"
+        "ObservationalChannels.ObservationalFidelity"
       ],
-      "transitive_import_count": 5613,
+      "transitive_import_count": 5612,
       "authored_theorem_count": 11,
       "authored_def_count": 16,
       "compiler_helper_count": 33,
@@ -329,17 +329,17 @@
     "ProbabilityClosure.CausalSCM": {
       "layer": "L2-mathlib-std3",
       "source_path": "probability-closure/ProbabilityClosure/CausalSCM.lean",
-      "source_sha256": "c64e2cee80e800f7b99e1de6bf570e71cec8b0cca525ae101398b2efb5d4b30f",
+      "source_sha256": "a70dc7635d6c04b070297564421494027cf711e74632f2acc2e50c031a4e1803",
       "direct_imports": [
         "Becoming.CausalAbstraction",
         "Becoming.Kernel.Modal",
         "Init",
         "Init",
         "Mathlib.Tactic",
-        "ObservationalFidelity",
+        "ObservationalChannels.ObservationalFidelity",
         "ProbabilityClosure.CausalCore"
       ],
-      "transitive_import_count": 5602,
+      "transitive_import_count": 5601,
       "authored_theorem_count": 24,
       "authored_def_count": 35,
       "compiler_helper_count": 60,
@@ -484,7 +484,7 @@
         "ProbabilityClosure.DriftCoupling",
         "ProbabilityClosure.SequentialDetection"
       ],
-      "transitive_import_count": 5624,
+      "transitive_import_count": 5623,
       "authored_theorem_count": 0,
       "authored_def_count": 0,
       "compiler_helper_count": 0,

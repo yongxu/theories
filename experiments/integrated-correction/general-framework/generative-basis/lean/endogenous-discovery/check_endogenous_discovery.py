@@ -8,7 +8,7 @@ Enforces without modifying `lakefile.toml` or shared `module_checker.py`:
     ZERO Mathlib, ZERO `ObservationalFidelity`, ZERO `Lean`, ZERO L3 imports; strictly
     `Init` + frozen `Becoming.*`, `GenerativeViability.Core`, `OpenOntology.Core`,
     `OpenConcern.Core`, and sibling L1 `EndogenousDiscovery.*`.
-  * L2 (`EndogenousDiscovery.DistributionalWall`): `FiniteProbKrylov` + L1
+  * L2 (`EndogenousDiscovery.DistributionalWall`): `ProbabilityCore.FiniteProbKrylov` + L1
     `EndogenousDiscovery.SemanticGrounding` only (zero L3 imports).
   * Root (`EndogenousDiscovery`): import-only root re-exporting all 4 modules.
 - Strict per-module Lean 4 kernel environment axiom audit:
@@ -89,7 +89,7 @@ L1_ALLOWED_IMPORTS = frozenset({
 })
 
 L2_ALLOWED_IMPORTS = frozenset({
-    "FiniteProbKrylov",
+    "ProbabilityCore.FiniteProbKrylov",
     "EndogenousDiscovery.SemanticGrounding",
     "EndogenousDiscovery.HistorySplitting",
     "PolyTimeOversight.OversightBlindnessAndDelegation",

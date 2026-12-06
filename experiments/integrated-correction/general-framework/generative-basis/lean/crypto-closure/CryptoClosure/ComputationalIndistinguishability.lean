@@ -1,4 +1,4 @@
-import ObservationalFidelity
+import ObservationalChannels.ObservationalFidelity
 import OperationalSpace.Base
 import ObservationalChannels.ClassicalL2
 import Becoming.Kernel.Modal
