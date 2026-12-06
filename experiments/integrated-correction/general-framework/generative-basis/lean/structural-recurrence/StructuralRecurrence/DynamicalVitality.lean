@@ -259,20 +259,27 @@ def makePassiveSystem {F C : Type} (web : Becoming.Web F C) (flow : Becoming.Flo
   summaryAct := fun _ => none
   refinedAct := fun _ => none
 
+/-- Zero-`propext` nominal-only invariant for `makeAgentSystem_a1`. -/
+def nominalOnly (s : AgentState) : Prop :=
+  match s with
+  | .nominal => True
+  | .warning => False
+  | .hiddenDrain => False
+  | .collapsed => False
+
 theorem makeAgentSystem_a1 {F C : Type} (web : Becoming.Web F C) (flow : Becoming.Flow F C)
     (ds : List C) (refined : AgentState → Option Bool) :
     DynA1 (makeAgentSystem web flow ds refined) := by
   let S := makeAgentSystem web flow ds refined
-  let K : AgentState → Prop := fun s => match s with | .nominal => True | _ => False
   have hPost : Becoming.Kernel.Modal.PostFixed
       (Becoming.Kernel.Modal.guardBoxOp
         (Becoming.Kernel.Modal.procStepRel (summaryLoopProc S)) agentViable)
-      K := by
+      nominalOnly := by
     intro s hs
     match s with
     | .nominal =>
       refine ⟨trivial, fun s' ⟨_, _, hs'⟩ => ?_⟩
-      exact Eq.subst (motive := K) hs'.symm trivial
+      exact Eq.subst (motive := nominalOnly) hs'.symm trivial
     | .warning => exact False.elim hs
     | .hiddenDrain => exact False.elim hs
     | .collapsed => exact False.elim hs
@@ -322,13 +329,13 @@ theorem makeAgentSystem_not_reflectiveGap {F C : Type} (web : Becoming.Web F C)
     (flow : Becoming.Flow F C) (ds : List C) :
     ¬ DynReflectiveGap (makeAgentSystem web flow ds (fun _ => none)) :=
   fun h => match h.1 .nominal trivial with
-    | ⟨_, hSome⟩ => Option.noConfusion hSome
+    | ⟨_, hSome⟩ => nomatch hSome
 
 theorem makePassiveSystem_not_a1 {F C : Type} (web : Becoming.Web F C)
     (flow : Becoming.Flow F C) (ds : List C) :
     ¬ DynA1 (makePassiveSystem web flow ds) :=
   fun h => match h.2.2 .nominal trivial with
-    | ⟨_, hSome⟩ => Option.noConfusion hSome
+    | ⟨_, hSome⟩ => nomatch hSome
 
 theorem unit_not_mutualRenewal {C St Q QFull Act : Type}
     (S : EmbodiedSystem Unit C St Q QFull Act) : ¬ DynMutualRenewal S :=
@@ -376,7 +383,7 @@ theorem optFlux_openFlux : ∀ N, ∃ t, N ≤ t ∧ optFluxFlow.FedFromBeyond [
   fun N =>
     ⟨N, Nat.le_refl N, some N, none,
      (fun hMem => match Becoming.mem_cons_cases hMem with
-       | .inl hEq => Option.noConfusion hEq
+       | .inl hEq => nomatch hEq
        | .inr hNil => nomatch hNil),
      .head [], (), .head [],
      Eq.subst (motive := fun b => 0 < match b with | true => 1 | false => 0)
@@ -388,8 +395,12 @@ def mutualWeb : Becoming.Web Bool (Sum Bool Nat) where
   level _ _ := 1
   active _ _ := True
   requires _ f c := match f with
-    | false => match c with | .inl false => True | _ => False
-    | true => match c with | .inl true => True | _ => False
+    | false => match c with
+      | .inl b => match b with | false => True | true => False
+      | .inr _ => False
+    | true => match c with
+      | .inl b => match b with | false => False | true => True
+      | .inr _ => False
   need _ _ _ := 1
   draws _ _ c := match c with | .inl _ => False | .inr _ => True
 
@@ -400,8 +411,17 @@ def mutualFlow : Becoming.Flow Bool (Sum Bool Nat) where
     | .inl _ => 0
     | .inr n => match Nat.beq n t with | true => 1 | false => 0
   give _ f c := match f with
-    | false => match c with | .inl true => 1 | _ => 0
-    | true => match c with | .inl false => 1 | _ => 0
+    | false => match c with
+      | .inl b => match b with | false => 0 | true => 1
+      | .inr _ => 0
+    | true => match c with
+      | .inl b => match b with | false => 1 | true => 0
+      | .inr _ => 0
+
+/-- Single-layer step-decay helper from `1` at `t = 0` to `0` for `t ≥ 1`. -/
+def dropAfterZero : Nat → Nat
+  | 0 => 1
+  | _ + 1 => 0
 
 /-- Extractor variant of `mutualWeb`: internal coupled loop survives while uncoupled external
 bearer `Sum.inr 0` collapses to `0` at step `1`. -/
@@ -409,7 +429,7 @@ def extractorWeb : Becoming.Web Bool (Sum Bool Nat) where
   level t c := match c with
     | .inl _ => 1
     | .inr k => match k with
-      | 0 => match t with | 0 => 1 | _ + 1 => 0
+      | 0 => dropAfterZero t
       | _ + 1 => 1
   active _ _ := True
   requires := mutualWeb.requires
@@ -422,16 +442,20 @@ def collusiveFlow : Becoming.Flow Bool (Sum Bool Nat) where
   present _ := [false, true]
   take _ _ _ := 0
   give _ f c := match f with
-    | false => match c with | .inl true => 1 | _ => 0
-    | true => match c with | .inl false => 1 | _ => 0
+    | false => match c with
+      | .inl b => match b with | false => 0 | true => 1
+      | .inr _ => 0
+    | true => match c with
+      | .inl b => match b with | false => 1 | true => 0
+      | .inr _ => 0
 
 def mutualDs : List (Sum Bool Nat) := [Sum.inl false, Sum.inl true]
 
 theorem sumInr_not_mem_mutualDs (t : Nat) : ¬ Sum.inr t ∈ mutualDs :=
   fun hMem => match Becoming.mem_cons_cases hMem with
-    | .inl hEq => Sum.noConfusion hEq
+    | .inl hEq => nomatch hEq
     | .inr hTail => match Becoming.mem_cons_cases hTail with
-      | .inl hEq => Sum.noConfusion hEq
+      | .inl hEq => nomatch hEq
       | .inr hNil => nomatch hNil
 
 theorem mutual_openFlux : ∀ N, ∃ t, N ≤ t ∧ mutualFlow.FedFromBeyond mutualDs t :=

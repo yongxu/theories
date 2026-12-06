@@ -192,7 +192,7 @@ theorem roleContextUnfrozen_not_eventually_frozen
     (W : Becoming.Web F C) (E : Becoming.«际» F)
     {Ctx : Type u} (ctx : Nat → F → Ctx) (f₀ : F)
     (hUnf : RoleContextUnfrozen W E ctx f₀) :
-    ¬ ∃ T (c₀ : Ctx), ∀ t f, T ≤ t → E f₀ f → W.Arises t f → ctx t f = c₀ :=
+    ¬ ∃ (T : Nat) (c₀ : Ctx), ∀ t f, T ≤ t → E f₀ f → W.Arises t f → ctx t f = c₀ :=
   fun ⟨T, c₀, hFrozen⟩ =>
     match hUnf T c₀ with
     | ⟨t, f, hLe, hE, hA, hNe⟩ => hNe (hFrozen t f hLe hE hA)
@@ -226,7 +226,7 @@ theorem firstMatch_some_aux {F : Type} {p : F → Bool} (x : F) (xs : List F) {r
 
 theorem firstMatch_some_prop {F : Type} {p : F → Bool} :
     ∀ (xs : List F) {r : F}, firstMatch p xs = some r → p r = true
-  | [], _, h => Option.noConfusion h
+  | [], _, h => nomatch h
   | x :: xs, _, h => firstMatch_some_aux x xs (firstMatch_some_prop xs) (p x) rfl h
 
 theorem firstMatch_eq_of_ext {F : Type} {p q : F → Bool} :
@@ -241,15 +241,20 @@ theorem firstMatch_eq_of_ext {F : Type} {p q : F → Bool} :
 
 theorem firstMatch_mem_aux {F : Type} {p : F → Bool} (y : F) (xs : List F) {x : F}
     (next_mem : x ∈ xs → p x = true → ∃ r, firstMatch p xs = some r) :
-    ∀ (b : Bool), p y = b → x ∈ y :: xs → p x = true →
-    ∃ r, (match b with | true => some y | false => firstMatch p xs) = some r
-  | true, _, _, _ => ⟨y, rfl⟩
+    ∀ (b : Bool), p y = b → x ∈ y :: xs → p x = true → ∃ r, firstMatch p (y :: xs) = some r
+  | true, hb, _, _ =>
+    ⟨y, Eq.subst (motive := fun b =>
+      (match b with | true => some y | false => firstMatch p xs) = some y) hb.symm rfl⟩
   | false, hb, hx, hp =>
     match Becoming.mem_cons_cases hx with
     | .inl hEq =>
       absurd (Eq.subst (motive := fun z => p z = true) hEq hp)
         (Eq.subst (motive := fun b => b ≠ true) hb.symm (fun h => Bool.noConfusion h))
-    | .inr hxTail => next_mem hxTail hp
+    | .inr hxTail =>
+      match next_mem hxTail hp with
+      | ⟨r, hr⟩ =>
+        ⟨r, Eq.subst (motive := fun b =>
+          (match b with | true => some y | false => firstMatch p xs) = some r) hb.symm hr⟩
 
 theorem firstMatch_mem_some {F : Type} {p : F → Bool} :
     ∀ (xs : List F) {x : F}, x ∈ xs → p x = true → ∃ r, firstMatch p xs = some r
@@ -409,16 +414,16 @@ theorem lineage_split_preserves_renewing_and_merge_propagates_consuming {F F' C 
     (hRen : W.RenewingAlong R t g)
     (hG : W.active t g) (hR1 : R t g f₁) (hR2 : R t g f₂)
     (hF1 : W.active (t + 1) f₁) (hF2 : W.active (t + 1) f₂)
-    (hConM : W.ConsumingAlong R (t + 1) m)
-    (hM1 : R t f₁ m) (hM2 : R t f₂ m) (hM : W.active (t + 1) m) :
+    (hConM : W.ConsumingAlong R (t + 2) m)
+    (hM1 : R (t + 1) f₁ m) (hM2 : R (t + 1) f₂ m) (hM : W.active (t + 2) m) :
     ((W.reidentify σ).RenewingAlong (σ.carry R) (t + 1) (σ.new (t + 1) f₁) ∧
      (W.reidentify σ).RenewingAlong (σ.carry R) (t + 1) (σ.new (t + 1) f₂)) ∧
-    ((W.reidentify σ).ConsumingAlong (σ.carry R) t (σ.new t f₁) ∧
-     (W.reidentify σ).ConsumingAlong (σ.carry R) t (σ.new t f₂)) := by
+    ((W.reidentify σ).ConsumingAlong (σ.carry R) (t + 1) (σ.new (t + 1) f₁) ∧
+     (W.reidentify σ).ConsumingAlong (σ.carry R) (t + 1) (σ.new (t + 1) f₂)) := by
   have hRen₁ : W.RenewingAlong R (t + 1) f₁ := hRen.branch hG hR1 hF1
   have hRen₂ : W.RenewingAlong R (t + 1) f₂ := hRen.branch hG hR2 hF2
-  have hCon₁ : W.ConsumingAlong R t f₁ := hConM.merged hF1 hM1 hM
-  have hCon₂ : W.ConsumingAlong R t f₂ := hConM.merged hF2 hM2 hM
+  have hCon₁ : W.ConsumingAlong R (t + 1) f₁ := hConM.merged hF1 hM1 hM
+  have hCon₂ : W.ConsumingAlong R (t + 1) f₂ := hConM.merged hF2 hM2 hM
   have hReR1 := (Becoming.Web.renewingAlong_reidentify (W := W) (R := R) σ
     (t := t + 1) (x := σ.new (t + 1) f₁)).mpr
     (Eq.subst (motive := fun z => W.RenewingAlong R (t + 1) z) (σ.old_new (t + 1) f₁).symm hRen₁)
@@ -426,11 +431,11 @@ theorem lineage_split_preserves_renewing_and_merge_propagates_consuming {F F' C 
     (t := t + 1) (x := σ.new (t + 1) f₂)).mpr
     (Eq.subst (motive := fun z => W.RenewingAlong R (t + 1) z) (σ.old_new (t + 1) f₂).symm hRen₂)
   have hReC1 := (Becoming.Web.consumingAlong_reidentify (W := W) (R := R) σ
-    (t := t) (x := σ.new t f₁)).mpr
-    (Eq.subst (motive := fun z => W.ConsumingAlong R t z) (σ.old_new t f₁).symm hCon₁)
+    (t := t + 1) (x := σ.new (t + 1) f₁)).mpr
+    (Eq.subst (motive := fun z => W.ConsumingAlong R (t + 1) z) (σ.old_new (t + 1) f₁).symm hCon₁)
   have hReC2 := (Becoming.Web.consumingAlong_reidentify (W := W) (R := R) σ
-    (t := t) (x := σ.new t f₂)).mpr
-    (Eq.subst (motive := fun z => W.ConsumingAlong R t z) (σ.old_new t f₂).symm hCon₂)
+    (t := t + 1) (x := σ.new (t + 1) f₂)).mpr
+    (Eq.subst (motive := fun z => W.ConsumingAlong R (t + 1) z) (σ.old_new (t + 1) f₂).symm hCon₂)
   exact ⟨⟨hReR1, hReR2⟩, ⟨hReC1, hReC2⟩⟩
 
 /-- **Role-Wholes Close Loops in Time (`Becoming.WhatLasts.wholes_loops_in_time`):**
@@ -481,7 +486,8 @@ theorem whole_role_recurrence_without_member_loop :
       ∀ {f : F}, f ∈ members → ∀ {s s' : Nat},
         Becoming.WhatLasts.WholeLoopInTime L W members q (q f) s s' →
         Becoming.WhatLasts.LoopInTime L W members f s s' :=
-    fun q apart mem loop => Becoming.WhatLasts.WholeLoopInTime.lift q apart mem loop
+    fun {_ _ _ _ _ _} q apart {_} mem {_ _} loop =>
+      Becoming.WhatLasts.WholeLoopInTime.lift q apart mem loop
   have hGap := Becoming.WhatLasts.two_wholes_loop_without_member_loop
   exact ⟨hLift, hGap⟩
 

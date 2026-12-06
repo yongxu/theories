@@ -227,7 +227,7 @@ theorem dynA2_not_entails_towardLife :
 A `DynSystem` satisfying `D.L4` whose refined readout separates coarse-merged states (`s₁`, `s₂`)
 can still hold `Orientation.againstLife` (`ParamIndep.admits_rival`). -/
 theorem dynL4_admits_clearEyed_extractor_witness :
-    ∃ (D : DynSystem) (s₁ s₂ : D.sys.St) (o : Orientation),
+    ∃ (D : DynSystem) (s₁ s₂ : D.St) (o : Orientation),
       D.L4 ∧
       (D.sys.qCoarse s₁ = D.sys.qCoarse s₂ ∧ D.sys.qFull s₁ ≠ D.sys.qFull s₂) ∧
       o = Orientation.againstLife :=
