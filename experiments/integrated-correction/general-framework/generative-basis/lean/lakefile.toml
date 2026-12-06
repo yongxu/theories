@@ -588,3 +588,8 @@ roots = ["LivingCoexistence"]
 name = "QuantumDeepFoundations"
 srcDir = "quantum-deep-foundations"
 roots = ["QuantumDeepFoundations"]
+
+[[lean_lib]]
+name = "FaultTolerantShallowQuantum"
+srcDir = "fault-tolerant-shallow-quantum"
+roots = ["FaultTolerantShallowQuantum"]
