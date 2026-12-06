@@ -102,6 +102,48 @@ def run_all_controls(
         res = csr.compile_and_audit(tdir, lean_bin, becoming_oleans)
         results["tamper_propext_rejected"] = "passed" if res["errors"] else "failed: propext accepted"
 
+    # 7. Tamper F: inject `Quot.sound` usage into RoleEquivalence.lean (must be rejected by #print axioms).
+    with tempfile.TemporaryDirectory(prefix="sr3_tamper_quot_") as tmp:
+        tdir = Path(tmp)
+        _copy_pkg(tdir)
+        re_file = tdir / "StructuralRecurrence" / "RoleEquivalence.lean"
+        re_file.write_text(
+            re_file.read_text(encoding="utf-8")
+            + "\nnamespace StructuralRecurrence\ntheorem tamper_quot_leak : Quot.mk (fun _ _ : Bool => True) true = Quot.mk _ false := Quot.sound trivial\nend StructuralRecurrence\n",
+            encoding="utf-8",
+        )
+        res = csr.compile_and_audit(tdir, lean_bin, becoming_oleans)
+        results["tamper_quot_sound_rejected"] = "passed" if res["errors"] else "failed: Quot.sound accepted"
+
+    # 8. Tamper G: inject `Classical.choice` usage into DynamicalVitality.lean (must be rejected by #print axioms).
+    with tempfile.TemporaryDirectory(prefix="sr3_tamper_classical_") as tmp:
+        tdir = Path(tmp)
+        _copy_pkg(tdir)
+        dv_file = tdir / "StructuralRecurrence" / "DynamicalVitality.lean"
+        dv_file.write_text(
+            dv_file.read_text(encoding="utf-8")
+            + "\nnamespace StructuralRecurrence\ntheorem tamper_classical_leak (P : Prop) : P ∨ ¬ P := Classical.em P\nend StructuralRecurrence\n",
+            encoding="utf-8",
+        )
+        res = csr.compile_and_audit(tdir, lean_bin, becoming_oleans)
+        results["tamper_classical_choice_rejected"] = "passed" if res["errors"] else "failed: Classical.choice accepted"
+
+    # 9. Tamper H: synthetic shell regression and market-word static scan controls.
+    shell_scan = csr.scan_module(
+        "structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean",
+        "-- AI-written\ntheorem tamper_shell : True := let _ := ⟨True, False⟩; trivial\n",
+    )
+    results["tamper_shell_regression_rejected"] = (
+        "passed" if shell_scan["errors"] else "failed: synthetic shell accepted"
+    )
+    market_scan = csr.scan_module(
+        "structural-recurrence/StructuralRecurrence/DynamicalVitality.lean",
+        "-- AI-written\ndef tamper_market_price : Nat := 0\n",
+    )
+    results["tamper_market_word_rejected"] = (
+        "passed" if market_scan["errors"] else "failed: market word accepted"
+    )
+
     return results
 
 

@@ -1,13 +1,13 @@
 {
   "allowed_axioms": [],
   "checker_files": {
-    "check_structural_recurrence.py": "46401ef117d46d374287da2ff9d60d8758a6c5a24a388c85d10651886c7ff6f5",
-    "test_structural_recurrence_tampers.py": "4ca0b5440dbe925a46b73ffb2bb1703a090d46ce270034a08bc63100c5918b64"
+    "check_structural_recurrence.py": "4a67b45f5321d51a90233c7c4ee0479518f5c9a3c760074eca8737d0fd781c49",
+    "test_structural_recurrence_tampers.py": "b7d20beca408fb84336c71b57ed3bc0bcbffb82d0abdba5554bc4341ac2b4a14"
   },
   "counts": {
-    "def": 23,
-    "theorem": 83,
-    "type": 7
+    "def": 81,
+    "theorem": 140,
+    "type": 12
   },
   "modules": {
     "StructuralRecurrence": {
@@ -18,11 +18,13 @@
       "file": "structural-recurrence/StructuralRecurrence.lean",
       "header_imports": [
         "StructuralRecurrence.Core",
+        "StructuralRecurrence.DynamicalVitality",
         "StructuralRecurrence.VitalitySpectrum",
         "StructuralRecurrence.Witnesses",
-        "StructuralRecurrence.FullPictureBridge"
+        "StructuralRecurrence.FullPictureBridge",
+        "StructuralRecurrence.RoleEquivalence"
       ],
-      "sha256": "f023366a001f831fa282b5840c772e8fc579d9bba807fcb96d26351cb0332aac",
+      "sha256": "c896de64156a1963b65da8a68855acca35df8d9a19a2ab4f32d53e66476983b8",
       "union_axioms": []
     },
     "StructuralRecurrence.Core": {
@@ -110,9 +112,369 @@
       "sha256": "8fe07974b0629327cfde6092d777b8c068aed49ba0f4ce1c2402c9fd2338cdf7",
       "union_axioms": []
     },
+    "StructuralRecurrence.DynamicalVitality": {
+      "authored": {
+        "StructuralRecurrence.AgentState": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "StructuralRecurrence.DynA1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.DynA2": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.DynL0": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.DynL1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.DynL2": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.DynL3": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.DynL4": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.DynMutualRenewal": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.DynOpenFlux": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.DynReflectiveGap": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.DynSystem": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "StructuralRecurrence.DynSystem.A1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.DynSystem.A2": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.DynSystem.L0": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.DynSystem.L1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.DynSystem.L2": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.DynSystem.L3": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.DynSystem.L4": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.DynSystem.OpenFlux": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.DynSystem.toVitalityProfile": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.EmbodiedSystem": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "StructuralRecurrence.EmbodiedSystem.toVitalityProfile": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.VitalityProfile": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "StructuralRecurrence.agentNext": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.agentViable": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.blindSymbiosisSystem": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.blindSymbiosisSystem_a1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.blindSymbiosisSystem_l3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.blindSymbiosisSystem_not_a2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.blindSymbiosisSystem_not_l4": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.coarseSummary": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.collapsedSystem": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.collapsedSystem_not_l0": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.collusiveFlow": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.collusivePairSystem": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.collusivePairSystem_a2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.collusivePairSystem_not_openFlux": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.dropAfterZero": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.dynL4_iff_dynL2_and_dynA2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.extractorL4System": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.extractorL4System_bearer_collapsed": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.extractorL4System_l4": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.extractorWeb": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.flameSystem": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.flameSystem_l1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.flameSystem_not_l2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.makeAgentSystem": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.makeAgentSystem_a1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.makeAgentSystem_not_reflectiveGap": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.makeAgentSystem_reflectiveGap": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.makePassiveSystem": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.makePassiveSystem_not_a1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.mutualDs": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.mutualFlow": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.mutualWeb": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.mutual_mutualRenewal": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.mutual_openFlux": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.nominalOnly": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.optFluxFlow": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.optFluxWeb": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.optFlux_l0": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.optFlux_openFlux": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.refinedLoopProc": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.refinedPolicyAct": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.reflectiveSymbiosisSystem": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.reflectiveSymbiosisSystem_l4": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.rockFlow": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.rockSystem": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.rockSystem_l0": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.rockSystem_not_l1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.rockWeb": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.softwareAgentSystem": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.softwareAgentSystem_a1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.softwareAgentSystem_a2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.softwareAgentSystem_not_l2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.sumInr_not_mem_mutualDs": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.summaryLoopProc": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.summaryPolicyAct": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.symbiosisSystem": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.symbiosisSystem_l2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.symbiosisSystem_not_a1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.toDynSystem": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.unit_not_mutualRenewal": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 50,
+      "authored_theorem_count": 30,
+      "authored_type_count": 4,
+      "file": "structural-recurrence/StructuralRecurrence/DynamicalVitality.lean",
+      "header_imports": [
+        "Becoming.Arising",
+        "Becoming.Continuation",
+        "Becoming.Kernel.Modal",
+        "StructuralRecurrence.Core"
+      ],
+      "sha256": "db8798fafd42015c0b42ae5fbd8487482e690e63f3679188ba2abcbe4ea09f02",
+      "union_axioms": []
+    },
     "StructuralRecurrence.FullPictureBridge": {
       "authored": {
         "StructuralRecurrence.FullPictureBridge.BipolarConeFeasible": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.FullPictureBridge.DynPairAgreement": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "StructuralRecurrence.FullPictureBridge.DynPairAgreement.agree": {
           "axioms": [],
           "kind": "def"
         },
@@ -123,6 +485,10 @@
         "StructuralRecurrence.FullPictureBridge.JointAgentPair": {
           "axioms": [],
           "kind": "structure"
+        },
+        "StructuralRecurrence.FullPictureBridge.JointAgentPair.extRenewed": {
+          "axioms": [],
+          "kind": "def"
         },
         "StructuralRecurrence.FullPictureBridge.LeftWallBreached": {
           "axioms": [],
@@ -189,6 +555,22 @@
           "kind": "theorem"
         },
         "StructuralRecurrence.FullPictureBridge.cross_diagonal_no_exhaustive_certification_or_readout": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.FullPictureBridge.dynA2_not_entails_towardLife": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.FullPictureBridge.dynCollusive_not_entails_external_renewal": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.FullPictureBridge.dynL4_admits_clearEyed_extractor_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.FullPictureBridge.dynL4_not_entails_towardLife": {
           "axioms": [],
           "kind": "theorem"
         },
@@ -301,12 +683,13 @@
           "kind": "theorem"
         }
       },
-      "authored_def_count": 6,
-      "authored_theorem_count": 39,
-      "authored_type_count": 2,
+      "authored_def_count": 8,
+      "authored_theorem_count": 43,
+      "authored_type_count": 3,
       "file": "structural-recurrence/StructuralRecurrence/FullPictureBridge.lean",
       "header_imports": [
         "StructuralRecurrence.Core",
+        "StructuralRecurrence.DynamicalVitality",
         "StructuralRecurrence.VitalitySpectrum",
         "StructuralRecurrence.Witnesses",
         "GenerativeViability.CoreTheory",
@@ -318,7 +701,145 @@
         "Becoming.Kernel.Modal",
         "Becoming.Kernel.Diagonal"
       ],
-      "sha256": "fe84ce2e1b6dc57e86c2ac51923f43b8740e04a58c7562ce181f989bc25441f7",
+      "sha256": "7a5b38f57160f06d39e1e795b1b27f312c7934f95192ac9bb925060c6e8ed616",
+      "union_axioms": []
+    },
+    "StructuralRecurrence.RoleEquivalence": {
+      "authored": {
+        "StructuralRecurrence.BoolEquiv": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "StructuralRecurrence.BoolEquiv.canonRep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.BoolEquiv.canonRep_eq_iff": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.BoolEquiv.canonRep_idem": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.BoolEquiv.canonRep_sound": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.RoleClassArises": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.RoleClassUnceasing": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.RoleContextUnfrozen": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.RoleDiverseReinstantiation": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.canonRep_equiv_aux": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.core_preserves_gfp_viability": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.diverseReinstantiation_iff_unceasing_and_unfrozen": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.firstMatch": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.firstMatch_eq_of_ext": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.firstMatch_mem_aux": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.firstMatch_mem_some": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.firstMatch_some_aux": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.firstMatch_some_prop": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.lineage_split_preserves_renewing_and_merge_propagates_consuming": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.roleClassArises_iff_canonRep": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.roleClassUnceasing_iff_canonRep": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.roleClassUnceasing_needs_fed_from_beyond": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.roleClassUnceasing_reidentify": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.roleClassUnceasing_rename": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.roleContextUnfrozen_not_eventually_frozen": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.roleDiverseReinstantiation_iff_canonRep": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.role_wholes_close_loops_in_time": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.twoWay_seat_core_is_intrinsic_role": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.whole_role_recurrence_without_member_loop": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.zeroRadius_vsim_bisim_iff_grammar_core": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 6,
+      "authored_theorem_count": 23,
+      "authored_type_count": 1,
+      "file": "structural-recurrence/StructuralRecurrence/RoleEquivalence.lean",
+      "header_imports": [
+        "Becoming.Kernel.Enriched",
+        "Becoming.ContinuedClasses",
+        "Becoming.WhatLasts",
+        "StructuralRecurrence.Core",
+        "StructuralRecurrence.DynamicalVitality",
+        "StructuralRecurrence.VitalitySpectrum"
+      ],
+      "sha256": "6f2a7850c12a7ad3cd9d5038da8b8497292e9921605afe24ff39ef743659f7fa",
       "union_axioms": []
     },
     "StructuralRecurrence.VitalitySpectrum": {
@@ -362,10 +883,6 @@
         "StructuralRecurrence.SpectrumLe": {
           "axioms": [],
           "kind": "def"
-        },
-        "StructuralRecurrence.VitalityProfile": {
-          "axioms": [],
-          "kind": "structure"
         },
         "StructuralRecurrence.a1_separates_from_a2": {
           "axioms": [],
@@ -458,12 +975,13 @@
       },
       "authored_def_count": 8,
       "authored_theorem_count": 22,
-      "authored_type_count": 3,
+      "authored_type_count": 2,
       "file": "structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean",
       "header_imports": [
-        "Becoming.Kernel.Modal"
+        "Becoming.Kernel.Modal",
+        "StructuralRecurrence.DynamicalVitality"
       ],
-      "sha256": "6a3234a8fd2c9d83659ac01aadc3d038deea34e0888bb9c92c207420f916e5eb",
+      "sha256": "df647acf761d79815bf5cd6efc81984676c39c0d06475c8a8d2bb4d2380203c0",
       "union_axioms": []
     },
     "StructuralRecurrence.Witnesses": {
@@ -546,21 +1064,25 @@
     }
   },
   "package": "StructuralRecurrence",
-  "row": "SR2",
+  "row": "SR3",
   "schema_version": 3,
-  "scope": "StructuralRecurrence (Rows SR1-SR2, 0-axiom Init-only L1 constructive package): formalizes cross-carrier structural recurrence (DiverseReinstantiation), Becoming.Grammar bridges (shengsheng_yields_recurring_arising, seat_core_preserves_arising_and_ceasing, different_lives_via_yi), external-feeding and coupled-drawdown necessity via Becoming.Arising and Becoming.Continuation, the decoupled partial-order VitalitySpectrum (ecological axis MeetsL0-MeetsL2 x agency axis MeetsA1-MeetsA2, software agent witness a2_without_l2_software_agent_witness, poset incomparability, L3 summary blindness vs L4 refined readout, and external Orientation towardLife|againstLife), finite Type 0 countermodels W1/W2/W4/W5, and FullPictureBridge unifying all five evaluative axes (Model-World Firewall 1 truth_not_entails_empirical_certification, closing Dynamical Feasibility Boundary feasibility_boundary_diagnosis_vs_turnaround and exact_diagnosis_late_vs_in_time_witness via Becoming.DeadlineCore / ClosedCapture / DownstreamConcernAndMediatedReturn, Is-Ought Firewall 2 l4_not_entails_towardLife / a2_not_entails_towardLife / l4_admits_clearEyed_one_way_drain via ParamIndep, orthogonal collusive_agreement_not_entails_towardLife / agreement_not_entails_external_renewal, reverse breaks towardLife_not_entails_viability / towardLife_not_entails_classUnceasing, and bounded local agency vs. unenclosed cross-scale unfolding via Becoming.Kernel.Diagonal (local_family_never_exhausts_unfolding, no_complete_internal_readout_of_nontrivial_domain, open_unfolding_constructive_witness, and OpenDynamicalNexus non-entailment dynamical_nexus_with_unfolding_not_entails_towardLife), the Four Structural Laws of the 4x2 dynamical matrix (left_pole_only_depletes_or_blinds, bipolar_renewal_necessary_not_sufficient, stratified_poset_non_total_and_no_terminal_stage, cross_diagonal_no_exhaustive_certification_or_readout, and external_orientation_asymmetry_and_writeback_law), plus the NX2 Grand Unification welding Bipolar Persistence to the GenerativeViability two-wall feasibility cone (bipolarConeFeasible_iff_all_fibers_viable, bipolarCone_exact_reserve_threshold_iff, bipolarConeFeasible_excludes_both_walls, bipolarConeWeb_all_diverse_iff_cone_feasible, bipolarCone_sweet_spot_interior_and_recurrence, and bipolarCone_either_wall_breaks_all_carrier_recurrence). Not proved and outside this package (Rule 2 limitations): empirical premise satisfaction on real ecosystems, biological lineages, or AI weights; eternal recurrence certification from finite logs (NEVER_CERTIFIED_BY_FINITE_LOGS); or derivation of normative obligations from dynamics or capability.",
+  "scope": "StructuralRecurrence (Rows SR1-SR3, 0-axiom Init-only L1 constructive package): formalizes cross-carrier structural recurrence (DiverseReinstantiation), Becoming.Grammar bridges (shengsheng_yields_recurring_arising, seat_core_preserves_arising_and_ceasing, different_lives_via_yi), external-feeding and coupled-drawdown necessity via Becoming.Arising and Becoming.Continuation, concrete EmbodiedSystem/DynSystem dynamical vitality (DynamicalVitality: summaryLoopProc, refinedLoopProc, DynL0-DynL4, DynA1-DynA2, and eight zero-propext systems projecting via .toVitalityProfile), the decoupled partial-order VitalitySpectrum (ecological axis MeetsL0-MeetsL2 x agency axis MeetsA1-MeetsA2, software agent witness a2_without_l2_software_agent_witness, poset incomparability, L3 summary blindness vs L4 refined readout, and external Orientation), finite Type 0 countermodels W1/W2/W4/W5, FullPictureBridge unifying all five evaluative axes across both VitalityProfile and DynSystem (truth_not_entails_empirical_certification, closing Dynamical Feasibility Boundary, Is-Ought Non-Entailment dynL4_not_entails_towardLife / dynA2_not_entails_towardLife / dynL4_admits_clearEyed_extractor_witness, orthogonal collusive_agreement_not_entails_towardLife / dynCollusive_not_entails_external_renewal, reverse breaks, bounded local agency vs. unenclosed cross-scale unfolding via Becoming.Kernel.Diagonal (local_family_never_exhausts_unfolding, no_complete_internal_readout_of_nontrivial_domain, open_unfolding_constructive_witness, OpenDynamicalNexus, and dynamical_nexus_with_unfolding_not_entails_towardLife), the Four Structural Laws of the 4x2 dynamical matrix (left_pole_only_depletes_or_blinds, bipolar_renewal_necessary_not_sufficient, stratified_poset_non_total_and_no_terminal_stage, cross_diagonal_no_exhaustive_certification_or_readout, and external_orientation_asymmetry_and_writeback_law), the NX2 Grand Unification welding Bipolar Persistence to the GenerativeViability two-wall feasibility cone (bipolarConeFeasible_iff_all_fibers_viable, bipolarCone_exact_reserve_threshold_iff, bipolarConeFeasible_excludes_both_walls, bipolarConeWeb_all_diverse_iff_cone_feasible, bipolarCone_sweet_spot_interior_and_recurrence, and bipolarCone_either_wall_breaks_all_carrier_recurrence), and RoleEquivalence (zeroRadius_vsim_bisim_iff_grammar_core, core_preserves_gfp_viability, twoWay_seat_core_is_intrinsic_role, zero-Quot.sound BoolEquiv/canonRep, constructive diverseReinstantiation_iff_unceasing_and_unfrozen, ContinuedClasses split/merge/reidentify bridges, and WhatLasts whole-role loops in time). Not proved and outside this package (Rule 2 limitations): empirical premise satisfaction on real ecosystems, biological lineages, or AI weights; eternal recurrence certification from finite logs (NEVER_CERTIFIED_BY_FINITE_LOGS); or derivation of normative obligations from dynamics or capability.",
   "source_paths": {
     "StructuralRecurrence": "structural-recurrence/StructuralRecurrence.lean",
     "StructuralRecurrence.Core": "structural-recurrence/StructuralRecurrence/Core.lean",
+    "StructuralRecurrence.DynamicalVitality": "structural-recurrence/StructuralRecurrence/DynamicalVitality.lean",
     "StructuralRecurrence.FullPictureBridge": "structural-recurrence/StructuralRecurrence/FullPictureBridge.lean",
+    "StructuralRecurrence.RoleEquivalence": "structural-recurrence/StructuralRecurrence/RoleEquivalence.lean",
     "StructuralRecurrence.VitalitySpectrum": "structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean",
     "StructuralRecurrence.Witnesses": "structural-recurrence/StructuralRecurrence/Witnesses.lean"
   },
   "source_sha256": {
-    "StructuralRecurrence": "f023366a001f831fa282b5840c772e8fc579d9bba807fcb96d26351cb0332aac",
+    "StructuralRecurrence": "c896de64156a1963b65da8a68855acca35df8d9a19a2ab4f32d53e66476983b8",
     "StructuralRecurrence.Core": "8fe07974b0629327cfde6092d777b8c068aed49ba0f4ce1c2402c9fd2338cdf7",
-    "StructuralRecurrence.FullPictureBridge": "fe84ce2e1b6dc57e86c2ac51923f43b8740e04a58c7562ce181f989bc25441f7",
-    "StructuralRecurrence.VitalitySpectrum": "6a3234a8fd2c9d83659ac01aadc3d038deea34e0888bb9c92c207420f916e5eb",
+    "StructuralRecurrence.DynamicalVitality": "db8798fafd42015c0b42ae5fbd8487482e690e63f3679188ba2abcbe4ea09f02",
+    "StructuralRecurrence.FullPictureBridge": "7a5b38f57160f06d39e1e795b1b27f312c7934f95192ac9bb925060c6e8ed616",
+    "StructuralRecurrence.RoleEquivalence": "6f2a7850c12a7ad3cd9d5038da8b8497292e9921605afe24ff39ef743659f7fa",
+    "StructuralRecurrence.VitalitySpectrum": "df647acf761d79815bf5cd6efc81984676c39c0d06475c8a8d2bb4d2380203c0",
     "StructuralRecurrence.Witnesses": "8d4d0c60122512bd62fe737667baf9620b8db72e7402e461f3a36a82e2ac3ce0"
   },
   "status": "passed",
@@ -569,19 +1091,25 @@
     "compile_warning_as_error": "passed",
     "positive_control": "passed",
     "tamper_broken_proof_rejected": "passed",
+    "tamper_classical_choice_rejected": "passed",
     "tamper_custom_axiom_rejected": "passed",
+    "tamper_market_word_rejected": "passed",
     "tamper_path_leak_rejected": "passed",
     "tamper_propext_rejected": "passed",
+    "tamper_quot_sound_rejected": "passed",
+    "tamper_shell_regression_rejected": "passed",
     "tamper_sorry_rejected": "passed",
     "zero_axiom_audit": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T185559.503754Z",
+  "utc": "20261206T194224.862273Z",
   "zero_axiom_modules": [
     "StructuralRecurrence.Core",
+    "StructuralRecurrence.DynamicalVitality",
     "StructuralRecurrence.VitalitySpectrum",
     "StructuralRecurrence.Witnesses",
     "StructuralRecurrence.FullPictureBridge",
+    "StructuralRecurrence.RoleEquivalence",
     "StructuralRecurrence"
   ]
 }
