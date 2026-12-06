@@ -168,7 +168,7 @@
         "CrossScaleUnification.dv_conditioning_gap_eq",
         "CrossScaleUnification.dv_conditioning_le"
       ],
-      "sha256": "d7242679b74dcc50d99f7b0b0f8804928c29a5cb4cb72198cf55c4930fc09ab8"
+      "sha256": "3973eb8f66bd02e88070546b521172e8c9ed4517a088a21248000173529f95a8"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/WindowOrder.lean",
@@ -181,7 +181,7 @@
         "CrossScaleUnification.lag_window_closed",
         "CrossScaleUnification.lag_window_wall_via_kernel"
       ],
-      "sha256": "d29e9e57f7ff6ce4e53d3d2611626d4425247082f238e86bd186b8dbaa465d62"
+      "sha256": "37379e8e79c4e04b1df7361089941b49b3053fe3fcc7070bc06ad493a052486c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/SplitDivergence.lean",
@@ -191,7 +191,7 @@
         "CrossScaleUnification.fiber_split_kl_witness",
         "CrossScaleUnification.fiberSplit_kl_witness"
       ],
-      "sha256": "d609724f2047da6f9decbcd4b570db70b1f39122958bd92b821edeff0d42ae2e"
+      "sha256": "fbd293abc0357e9e9ecbb9aff8089fb20ce411528a61604e100604d3218dc747"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification.lean",
@@ -199,18 +199,18 @@
       "declarations": [
         "CrossScaleUnification.composed_gap_blind_up_the_tower"
       ],
-      "sha256": "44fd87d500ff0ac26357c5b91e6d0bf125ad997a21563343c5227c1795791238"
+      "sha256": "c6bec0c7597022afa4df673e3352ed61933a7eacf802ed5f31eeb8fc6e3f60b2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/cross-scale-unification-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "a8b294c7e331db42176eddc4efbddd872fd768ec2ff1b4cf416f55e3d1cd944e"
+      "sha256": "411c2bfff973262b379c44973c3b5bb571373e2cc360fc629d67ce7f5f92a24e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/check_cross_scale_unification.py",
       "role": "integration",
-      "sha256": "3ee4c2c9e93c642d4e1c23c8505852bc5e2566987a9582dd190042347822c816"
+      "sha256": "bbd925efe05aaa19f222f51c80498662e7e7f25eb87df9e0e3145b056c411b9e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/test_cross_scale_unification_tampers.py",
@@ -255,7 +255,6 @@
       "success_value": "passed"
     }
   ],
-  "related": [],
   "history": [
     {
       "en": "2026-12-06: Recorded verified CrossScaleUnification package (#117, 35 authored theorems, 6 definitions across WindowOrder [] and 4 standard-Mathlib bridge modules). AI-written."
