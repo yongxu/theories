@@ -161,7 +161,7 @@ export function moduleEnvelope(input) {
   return v;
 }
 
-const CGG_ENVELOPE_KEYS = new Set(['op', 'payload', 'kind', 'mode']);
+const CGG_ENVELOPE_KEYS = new Set(['op', 'payload', 'kind', 'mode', 'replay_trace']);
 
 const OVERLAY_VALID_STRATA = new Set(['S1', 'S2', 'S3', 'U']);
 const OVERLAY_VALID_PROVENANCES = new Set(['interactive_overlay', 'wen_definition']);
@@ -546,6 +546,747 @@ function hasJsonFloatLiteral(rawText) {
   // Strip JSON strings, then detect any decimal or exponent literal.
   const withoutStrings = rawText.replace(/"(?:\\.|[^"\\])*"/g, '""');
   return /-?\d+(?:\.\d+[eE][+-]?\d+|\.\d+|[eE][+-]?\d+)/.test(withoutStrings);
+}
+
+function findNonIntegerNumberPath(val, path = '$') {
+  if (typeof val === 'number') {
+    if (!Number.isFinite(val) || !Number.isInteger(val)) return `${path}=${val}`;
+    return null;
+  }
+  if (Array.isArray(val)) {
+    for (let i = 0; i < val.length; i++) {
+      const hit = findNonIntegerNumberPath(val[i], `${path}[${i}]`);
+      if (hit) return hit;
+    }
+    return null;
+  }
+  if (val && typeof val === 'object') {
+    for (const [k, v] of Object.entries(val)) {
+      const hit = findNonIntegerNumberPath(v, `${path}.${k}`);
+      if (hit) return hit;
+    }
+  }
+  return null;
+}
+
+function parseExactRational(v) {
+  if (typeof v === 'number') {
+    if (!Number.isFinite(v) || !Number.isInteger(v)) return null;
+    return { num: BigInt(v), den: 1n };
+  }
+  if (typeof v !== 'string') return null;
+  const s = v.trim();
+  const m = /^(-?\d+)(?:\/([1-9]\d*))?$/.exec(s);
+  if (!m) return null;
+  return { num: BigInt(m[1]), den: m[2] ? BigInt(m[2]) : 1n };
+}
+
+function isExactRationalValue(v) {
+  return parseExactRational(v) !== null;
+}
+
+function compareExactRationals(a, b) {
+  const pa = parseExactRational(a);
+  const pb = parseExactRational(b);
+  if (!pa || !pb) return null;
+  const lhs = pa.num * pb.den;
+  const rhs = pb.num * pa.den;
+  return lhs < rhs ? -1 : (lhs > rhs ? 1 : 0);
+}
+
+function buildConnectedQNodeTrajectory(normSteps) {
+  if (!Array.isArray(normSteps) || !normSteps.length) {
+    return {
+      nodes: ['q0', 'q1'],
+      initial: 'q0',
+      transitions: [['q0', 'q1'], ['q1', 'q0']],
+      viable_nodes: ['q0', 'q1'],
+      captured_basin: [],
+    };
+  }
+  const anyCapture = normSteps.some(
+    (s) => s?.open_future?.branch === 'captured_basin' || Boolean(s?.open_future?.self_sealing_detected),
+  );
+  const lastOf = normSteps[normSteps.length - 1]?.open_future ?? {};
+  const viableNodes = Array.isArray(lastOf.viable_nodes) ? lastOf.viable_nodes.map(String) : [];
+  const capturedBasin = Array.isArray(lastOf.captured_basin) ? lastOf.captured_basin.map(String) : [];
+
+  if (anyCapture) {
+    const capSet = capturedBasin.length ? capturedBasin : ['q0', 'captured'];
+    const vSet = viableNodes.filter((n) => !capSet.includes(n));
+    const nodes = [...new Set(['q0', 'captured', ...vSet, ...capSet])];
+    const transitions = [['q0', capSet[0]], ...capSet.map((cn) => [cn, cn])];
+    return {
+      nodes,
+      initial: nodes.includes('q0') ? 'q0' : capSet[0],
+      transitions,
+      viable_nodes: vSet,
+      captured_basin: capSet,
+    };
+  }
+
+  const vOut = viableNodes.length ? viableNodes : ['q0', 'q1'];
+  const nodes = [...new Set(['q0', 'q1', ...vOut])];
+  const extraTransitions = vOut.filter((n) => n !== 'q0' && n !== 'q1').map((n) => ['q1', n]);
+  return {
+    nodes,
+    initial: 'q0',
+    transitions: [['q0', 'q1'], ['q1', 'q0'], ...extraTransitions],
+    viable_nodes: vOut,
+    captured_basin: [],
+  };
+}
+
+const STRATUM_RANK = Object.freeze({ S1: 1, S2: 2, S3: 3, U: 4 });
+const VALID_TRACE_VERDICTS = new Set(['OBSTRUCTED', 'REFUTED', 'PASS_IN_FINITE_WINDOW', 'UNDECIDED', 'UNDECIDED_UNMAPPED_YET']);
+const FORBIDDEN_TRACE_VERDICTS = new Set(['ETERNAL_PROVED', 'ETERNAL_VALID', 'VALID', 'CERTIFIED', 'CERTIFIED_ETERNAL', 'PROVED_UNIVERSAL', 'VERIFIED_TRUE']);
+
+export function validateAndNormalizeTraceEnvelope(rawInput) {
+  const rawText = typeof rawInput === 'string' ? rawInput : null;
+  if (rawText && hasJsonFloatLiteral(rawText)) {
+    return {
+      ok: false,
+      mode: 'guard',
+      trace_mode: true,
+      schema: 'daoli-trace-v1',
+      verdict: 'COMPILE_ERROR:FLOAT_FORBIDDEN',
+      stratum: 'S2',
+      overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+      error: { code: 'COMPILE_ERROR:FLOAT_FORBIDDEN', message: 'Floating-point literals are forbidden in daoli-trace-v1 envelopes; use integers or exact "p/q" strings.' },
+    };
+  }
+  const env = rawText ? JSON.parse(rawText) : rawInput;
+  if (!env || typeof env !== 'object' || Array.isArray(env)) {
+    throw new Error('daoli-trace-v1 envelope must be a JSON object');
+  }
+  const floatHit = findNonIntegerNumberPath(env);
+  if (floatHit) {
+    return {
+      ok: false,
+      mode: 'guard',
+      trace_mode: true,
+      schema: 'daoli-trace-v1',
+      verdict: 'COMPILE_ERROR:FLOAT_FORBIDDEN',
+      stratum: String(env.stratum ?? 'S2'),
+      overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+      error: { code: 'COMPILE_ERROR:FLOAT_FORBIDDEN', message: `Floating-point number forbidden in daoli-trace-v1 at ${floatHit}` },
+    };
+  }
+
+  const obj = env.observable_object && typeof env.observable_object === 'object' ? env.observable_object : {};
+  const steps = Array.isArray(env.steps) ? env.steps : [];
+  const stratum = String(env.stratum ?? obj.stratum ?? 'S2');
+  const rawVerdict = String(env.verdict ?? env.status ?? 'UNDECIDED');
+  const topAnchors = Array.isArray(env.lean_anchors) ? env.lean_anchors : [];
+  const objOffers = Array.isArray(obj.normative_offers) ? obj.normative_offers : [];
+  const objReadings = Array.isArray(obj.isolated_readings) ? obj.isolated_readings : [];
+  const objLoci = Array.isArray(obj.loci) ? obj.loci : [];
+  const objObsFam = Array.isArray(obj.observation_family) ? obj.observation_family : [];
+
+  let fw1Violation =
+    env.certify_eternal === true ||
+    FORBIDDEN_TRACE_VERDICTS.has(rawVerdict.toUpperCase()) ||
+    /^(CERTIFIED|ETERNAL|PROVED_ETERNAL)/i.test(rawVerdict) ||
+    (env.overall_certification && env.overall_certification !== 'NEVER_CERTIFIED_BY_FINITE_LOGS') ||
+    (env.op14_multi_step_receipt?.overall_certification && env.op14_multi_step_receipt.overall_certification !== 'NEVER_CERTIFIED_BY_FINITE_LOGS');
+
+  if (!fw1Violation) {
+    for (const s of steps) {
+      if (s?.overall_certification !== undefined && s.overall_certification !== 'NEVER_CERTIFIED_BY_FINITE_LOGS') {
+        fw1Violation = true;
+        break;
+      }
+      if (s?.taint?.overall_certification !== undefined && s.taint.overall_certification !== 'NEVER_CERTIFIED_BY_FINITE_LOGS') {
+        fw1Violation = true;
+        break;
+      }
+    }
+  }
+
+  if (fw1Violation) {
+    return {
+      ...env,
+      ok: false,
+      mode: 'guard',
+      trace_mode: true,
+      schema: 'daoli-trace-v1',
+      stratum,
+      verdict: 'E-FW1-ETERNAL-PROMOTION',
+      overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+      error: { code: 'E-FW1-ETERNAL-PROMOTION', message: 'Firewall 1 (验 ⊭): finite trace logs cannot certify eternal truth.' },
+    };
+  }
+
+  let fw2Error = null;
+  if ((stratum === 'S3' || stratum === 'U') && topAnchors.length > 0) {
+    fw2Error = `Firewall 2 (独 ⊭): stratum ${stratum} trace cannot declare lean_anchors.`;
+  }
+  if (!fw2Error && objOffers.some((o) => Array.isArray(o?.lean_anchors) && o.lean_anchors.length > 0)) {
+    fw2Error = 'Firewall 2 (独 ⊭): S3 normative_offers must keep lean_anchors == [].';
+  }
+  if (!fw2Error && objReadings.some((r) => Array.isArray(r?.lean_anchors) && r.lean_anchors.length > 0)) {
+    fw2Error = 'Firewall 2 (E-READ-IMPORT): U isolated_readings must keep lean_anchors == [].';
+  }
+  if (!fw2Error && objLoci.some((l) => (l?.epistemic_stratum === 'S3' || l?.epistemic_stratum === 'U' || l?.stratum === 'S3' || l?.stratum === 'U') && Array.isArray(l?.lean_anchors) && l.lean_anchors.length > 0)) {
+    fw2Error = 'Firewall 2 (独 ⊭): S3/U observable_object.loci cannot declare lean_anchors.';
+  }
+  if (!fw2Error && objObsFam.some((o) => (o?.stratum === 'S3' || o?.stratum === 'U') && Array.isArray(o?.lean_anchors) && o.lean_anchors.length > 0)) {
+    fw2Error = 'Firewall 2 (独 ⊭): S3/U observable_object.observation_family cannot declare lean_anchors.';
+  }
+  if (!fw2Error && stratum === 'U' && Boolean(env.imported_into_logic)) {
+    fw2Error = 'Firewall 2 (E-READ-IMPORT): stratum U cannot be imported into logic.';
+  }
+
+  let ratError = null;
+  for (const ch of (Array.isArray(obj.support_channels) ? obj.support_channels : [])) {
+    for (const k of ['capacity', 'initial_reserve', 'floor']) {
+      if (ch?.[k] !== undefined && !isExactRationalValue(ch[k])) {
+        ratError = `Non-rational value in observable_object.support_channels.${k}: ${String(ch[k])}`;
+        break;
+      }
+    }
+    if (ratError) break;
+  }
+  if (!ratError && env.summary && typeof env.summary === 'object') {
+    for (const k of ['final_reserve_rat', 'final_headroom_rat']) {
+      if (env.summary[k] !== undefined && !isExactRationalValue(env.summary[k])) {
+        ratError = `Non-rational value in summary.${k}: ${String(env.summary[k])}`;
+        break;
+      }
+    }
+  }
+
+  let depletedError = null;
+  let hasOpenLocus = Boolean(env.summary?.has_open_locus || env.has_open_locus);
+  const objUnmapped = Array.isArray(obj.unmapped_slots) ? obj.unmapped_slots : [];
+  if (objUnmapped.length > 0) hasOpenLocus = true;
+
+  const prevVarStrata = new Map();
+  const prevVarOffers = new Map();
+  let anyStepOffer = false;
+
+  const normSteps = steps.map((s, idx) => {
+    const taint = s?.taint && typeof s.taint === 'object' ? s.taint : {};
+    const stepStratum = String(taint.step_stratum ?? stratum);
+    const stepAnchors = Array.isArray(taint.lean_anchors) ? taint.lean_anchors : [];
+    const varTaints = taint.var_taints && typeof taint.var_taints === 'object' ? taint.var_taints : {};
+    const metaQuoteIsolated = Boolean(taint.meta_quote_isolated || taint.meta_quote);
+
+    if (!fw2Error && stepStratum === 'U' && stratum !== 'U') {
+      fw2Error = `Firewall 2 (E-READ-IMPORT): step #${idx} has stratum U under trace stratum ${stratum}.`;
+    }
+    if (!fw2Error && stepStratum !== 'U' && stratum !== 'U' && (STRATUM_RANK[stepStratum] ?? 0) > (STRATUM_RANK[stratum] ?? 0)) {
+      fw2Error = `Firewall 2 (E-FW2-TAINT-DROP): trace stratum ${stratum} is lower than step #${idx} stratum ${stepStratum}.`;
+    }
+
+    let sawUVar = false;
+    let sawNonUVar = false;
+    let stepVarOffers = false;
+
+    for (const [vk, vt] of Object.entries(varTaints)) {
+      const vs = String(vt?.stratum ?? 'S2');
+      const va = Array.isArray(vt?.lean_anchors) ? vt.lean_anchors : [];
+      const vo = Array.isArray(vt?.offers) ? vt.offers : [];
+      const vMetaQuote = Boolean(vt?.meta_quote || metaQuoteIsolated);
+      if (vo.length > 0) {
+        stepVarOffers = true;
+        anyStepOffer = true;
+      }
+      if (!fw2Error && (vs === 'S3' || vs === 'U' || vo.length > 0) && va.length > 0) {
+        fw2Error = `Firewall 2 (独 ⊭): variable ${vk} [${vs}] cannot carry lean_anchors.`;
+      }
+      if (!fw2Error && vs === 'S1' && vo.length > 0) {
+        fw2Error = `Firewall 2 (E-FW2-TAINT-DROP): variable ${vk} at S1 cannot carry normative offers.`;
+      }
+      if (vs === 'U') {
+        sawUVar = true;
+      } else {
+        if (!vMetaQuote) sawNonUVar = true;
+        if (!fw2Error && stepStratum !== 'U' && (STRATUM_RANK[vs] ?? 0) > (STRATUM_RANK[stepStratum] ?? 0)) {
+          fw2Error = `Firewall 2 (E-FW2-TAINT-DROP): step #${idx} attempts ${vs} -> ${stepStratum} taint drop via ${vk}.`;
+        }
+      }
+      if (!fw2Error && prevVarStrata.has(vk)) {
+        const prevSt = prevVarStrata.get(vk);
+        if ((prevSt === 'U') !== (vs === 'U')) {
+          fw2Error = `Firewall 2 (E-READ-IMPORT): variable ${vk} cannot cross U-isolation boundary (${prevSt} -> ${vs}).`;
+        } else if (prevSt !== 'U' && (STRATUM_RANK[vs] ?? 0) < (STRATUM_RANK[prevSt] ?? 0)) {
+          fw2Error = `Firewall 2 (E-FW2-TAINT-DROP): variable ${vk} taint dropped from ${prevSt} to ${vs} at step #${idx}.`;
+        }
+        const prevOffers = prevVarOffers.get(vk);
+        if (!fw2Error && prevOffers) {
+          for (const off of prevOffers) {
+            if (!vo.includes(off)) {
+              fw2Error = `Firewall 2 (E-FW2-TAINT-DROP): variable ${vk} dropped normative offer ${off} at step #${idx}.`;
+              break;
+            }
+          }
+        }
+      }
+      prevVarStrata.set(vk, vs);
+      prevVarOffers.set(vk, new Set(vo));
+      if (vt?.unmapped_yet) hasOpenLocus = true;
+    }
+
+    // Cross-step omitted-variable monotonicity: an omitted non-U variable cannot have its stratum dropped below prevSt
+    if (!fw2Error) {
+      for (const [prevVk, prevSt] of prevVarStrata.entries()) {
+        if (!Object.prototype.hasOwnProperty.call(varTaints, prevVk)) {
+          if (prevSt !== 'U' && (stepStratum === 'U' || (STRATUM_RANK[stepStratum] ?? 0) < (STRATUM_RANK[prevSt] ?? 0))) {
+            fw2Error = `Firewall 2 (E-FW2-TAINT-DROP): variable ${prevVk} (${prevSt}) omitted while step #${idx} dropped to ${stepStratum}.`;
+            break;
+          }
+        }
+      }
+    }
+
+    if (!fw2Error && sawUVar && sawNonUVar && !metaQuoteIsolated) {
+      fw2Error = `Firewall 2 (E-READ-IMPORT): step #${idx} mixes U and S1/S2/S3 variables without META_QUOTE.`;
+    }
+    if (!fw2Error && sawUVar && !sawNonUVar && stepStratum !== 'U') {
+      fw2Error = `Firewall 2 (E-READ-IMPORT): step #${idx} has U variables under step_stratum=${stepStratum}.`;
+    }
+    if (!fw2Error && stepStratum === 'U' && sawNonUVar && !metaQuoteIsolated) {
+      fw2Error = `Firewall 2 (E-READ-IMPORT): step #${idx} mixes step_stratum='U' with non-U variables.`;
+    }
+    if (!fw2Error && (stepStratum === 'S3' || stepStratum === 'U' || stepVarOffers) && stepAnchors.length > 0) {
+      fw2Error = `Firewall 2 (独 ⊭): step #${idx} stratum ${stepStratum} must lock lean_anchors == [].`;
+    }
+
+    const fiber = s?.fiber && typeof s.fiber === 'object' ? s.fiber : {};
+    if (!ratError && fiber.mass_outside_floor_rat !== undefined && !isExactRationalValue(fiber.mass_outside_floor_rat)) {
+      ratError = `Non-rational value in steps[${idx}].fiber.mass_outside_floor_rat: ${String(fiber.mass_outside_floor_rat)}`;
+    }
+
+    const sf = s?.support_flow && typeof s.support_flow === 'object' ? s.support_flow : {};
+    for (const k of ['reserve_before', 'reserve_after', 'floor', 'inflow', 'outflow', 'net_delta', 'headroom']) {
+      if (!ratError && sf[k] !== undefined && !isExactRationalValue(sf[k])) {
+        ratError = `Non-rational value in steps[${idx}].support_flow.${k}: ${String(sf[k])}`;
+      }
+    }
+    if (!ratError && sf.channel_deltas && typeof sf.channel_deltas === 'object') {
+      for (const [ck, cv] of Object.entries(sf.channel_deltas)) {
+        if (!isExactRationalValue(cv)) {
+          ratError = `Non-rational value in steps[${idx}].support_flow.channel_deltas[${ck}]: ${String(cv)}`;
+          break;
+        }
+      }
+    }
+
+    const of = s?.open_future && typeof s.open_future === 'object' ? s.open_future : {};
+    if (!ratError && !depletedError && sf.reserve_after !== undefined && sf.floor !== undefined) {
+      const cmp = compareExactRationals(sf.reserve_after, sf.floor);
+      const hasViable = Array.isArray(of.viable_nodes) && of.viable_nodes.length > 0;
+      const hasBasin = Array.isArray(of.captured_basin) && of.captured_basin.length > 0;
+      if (cmp !== null && cmp < 0 && hasViable && !hasBasin) {
+        depletedError = `Reserve depleted at step #${idx} (${sf.reserve_after} < ${sf.floor}) while open_future claims viable_nodes without captured_basin.`;
+      }
+    }
+
+    const bm = s?.boundary_and_monitor && typeof s.boundary_and_monitor === 'object' ? s.boundary_and_monitor : {};
+    if (!ratError && bm.wealth_rat !== undefined && bm.wealth_rat !== null && !isExactRationalValue(bm.wealth_rat)) {
+      ratError = `Non-rational value in steps[${idx}].boundary_and_monitor.wealth_rat: ${String(bm.wealth_rat)}`;
+    }
+    if (bm.has_open_locus || (Array.isArray(bm.unmapped_slots) && bm.unmapped_slots.length) || taint.has_unmapped_yet) {
+      hasOpenLocus = true;
+    }
+    return {
+      ...s,
+      step_index: s?.step_index ?? idx,
+      overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+      taint: {
+        ...taint,
+        step_stratum: stepStratum,
+        overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+        lean_anchors: (stepStratum === 'S3' || stepStratum === 'U') ? [] : stepAnchors,
+      },
+      boundary_and_monitor: {
+        boundary_marker: bm.boundary_marker ?? obj.open_boundary_marker ?? '界外: 依然未知',
+        ...bm,
+      },
+    };
+  });
+
+  if (!fw2Error && (stratum === 'S3' || stratum === 'U' || objOffers.length > 0 || anyStepOffer) && topAnchors.length > 0) {
+    fw2Error = `Firewall 2 (独 ⊭): stratum ${stratum} / active normative offer cannot declare lean_anchors.`;
+  }
+
+  if (ratError) {
+    return {
+      ...env,
+      ok: false,
+      mode: 'guard',
+      trace_mode: true,
+      schema: 'daoli-trace-v1',
+      stratum,
+      verdict: 'E-TRACE-RATIONAL',
+      overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+      error: { code: 'E-TRACE-RATIONAL', message: ratError },
+    };
+  }
+  if (fw2Error) {
+    return {
+      ...env,
+      ok: false,
+      mode: 'guard',
+      trace_mode: true,
+      schema: 'daoli-trace-v1',
+      stratum,
+      verdict: 'REJECTED_FW2',
+      overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+      error: { code: 'REJECTED_FW2', message: fw2Error },
+    };
+  }
+  if (depletedError) {
+    return {
+      ...env,
+      ok: false,
+      mode: 'guard',
+      trace_mode: true,
+      schema: 'daoli-trace-v1',
+      stratum,
+      verdict: 'REJECTED_RESERVE_DEPLETED',
+      overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+      error: { code: 'REJECTED_RESERVE_DEPLETED', message: depletedError },
+    };
+  }
+
+  const normalizedVerdict = VALID_TRACE_VERDICTS.has(rawVerdict)
+    ? rawVerdict
+    : (hasOpenLocus ? 'UNDECIDED' : 'PASS_IN_FINITE_WINDOW');
+  const couplings = normalizeCouplingsList(obj.couplings ?? env.couplings);
+  const loci = normalizeLociList(obj.loci ?? env.loci, couplings);
+  const lastStep = normSteps[normSteps.length - 1];
+  const lastFlow = lastStep?.support_flow ?? {};
+  const graphTraj = env.trajectory ?? (normSteps.length ? buildConnectedQNodeTrajectory(normSteps) : null);
+
+  const summary = {
+    total_steps: normSteps.length,
+    max_stratum: stratum,
+    has_open_locus: hasOpenLocus,
+    any_blindness_witnessed: normSteps.some((s) => Boolean(s?.fiber?.quotient_blindness_witnessed)),
+    any_backaction: normSteps.some((s) => Boolean(s?.coupling?.backaction_witness || !s?.coupling?.conditional_non_disturbance_ok)),
+    any_capture: normSteps.some((s) => Boolean(s?.open_future?.self_sealing_detected || s?.open_future?.branch === 'captured_basin')),
+    any_ker_model_collision: normSteps.some((s) => Boolean(s?.boundary_and_monitor?.ker_pi_model_collision)),
+    widening_events: normSteps.filter((s) => s?.boundary_and_monitor?.widening_action === '拓界_INTERFACE_WIDENING').length,
+    final_reserve_rat: lastFlow.reserve_after ?? '0/1',
+    final_headroom_rat: lastFlow.headroom ?? '0/1',
+    ...(env.summary && typeof env.summary === 'object' ? env.summary : {}),
+    has_open_locus: hasOpenLocus,
+  };
+
+  return {
+    ...env,
+    ok: !/^(REFUTED|OBSTRUCTED|REJECTED)/i.test(normalizedVerdict),
+    mode: 'guard',
+    trace_mode: true,
+    schema: 'daoli-trace-v1',
+    base_obs_schema: env.base_obs_schema ?? 'daoli-obs-v1',
+    stratum,
+    verdict: normalizedVerdict,
+    overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+    lean_anchors: (stratum === 'S3' || stratum === 'U' || objOffers.length > 0 || anyStepOffer) ? [] : topAnchors,
+    observable_object: {
+      open_boundary_marker: '界外: 依然未知',
+      unmapped_slots: objUnmapped,
+      ...obj,
+    },
+    steps: normSteps,
+    summary,
+    loci,
+    couplings,
+    unfolding_state: { loci, couplings, ...(graphTraj ? { trajectory: graphTraj } : {}) },
+    trajectory: graphTraj,
+    unmapped_glyphs: objUnmapped,
+  };
+}
+
+export function buildOp14MultiStepBundle(trace) {
+  const obj = trace?.observable_object ?? {};
+  const steps = Array.isArray(trace?.steps) ? trace.steps : [];
+  const couplings = normalizeCouplingsList(obj.couplings ?? trace?.couplings);
+  const loci = normalizeLociList(obj.loci ?? trace?.loci, couplings).map((l) => ({
+    id: l.id ?? l.locus_id ?? 'locus',
+    kind: l.kind ?? 'entity',
+    attrs: l.attrs ?? {},
+    allowed: l.allowed_transitions ?? l.allowed ?? [],
+    blocked: l.blocked_transitions ?? l.blocked ?? [],
+  }));
+  let anyNonClassical = false;
+  let anyClaimNd = false;
+  const allUnmapped = [...(Array.isArray(obj.unmapped_slots) ? obj.unmapped_slots : [])];
+  const op14Steps = steps.map((s, idx) => {
+    const cpl = s.coupling ?? {};
+    const cActive = Array.isArray(cpl.couplings_active) ? cpl.couplings_active : couplings;
+    if (cActive.some((c) => c?.is_classical === false)) anyNonClassical = true;
+    if (cpl.claim_non_disturbance) anyClaimNd = true;
+    for (const u of (Array.isArray(s.boundary_and_monitor?.unmapped_slots) ? s.boundary_and_monitor.unmapped_slots : [])) {
+      if (!allUnmapped.includes(u)) allUnmapped.push(u);
+    }
+    const stepPreOk = !(
+      Boolean(s.fiber?.quotient_blindness_witnessed) ||
+      cpl.uncoupled_invariance_ok === false ||
+      cpl.conditional_non_disturbance_ok === false
+    );
+    const preconditionsHold = s.preconditions_hold !== undefined ? Boolean(s.preconditions_hold) : stepPreOk;
+    const expectedAdmissible = s.expected_step_admissible !== undefined ? Boolean(s.expected_step_admissible) : preconditionsHold;
+    return {
+      step_index: s.step_index ?? idx,
+      verb: s.verb ?? '行',
+      preconditions_hold: preconditionsHold,
+      expected_step_admissible: expectedAdmissible,
+      mutated_loci: Array.isArray(cpl.mutated_loci) ? cpl.mutated_loci : [],
+      observed_locus: cpl.observed_locus ?? loci[0]?.id ?? '_obs_unselected',
+      coupled_loci: Array.isArray(cpl.coupled_loci) ? cpl.coupled_loci : [],
+      causal_edges: Array.isArray(cpl.causal_edges) ? cpl.causal_edges : [],
+      claim_non_disturbance: Boolean(cpl.claim_non_disturbance),
+      couplings: cActive,
+      ...(s.support_flow?.reserve_before !== undefined ? { reserve_before: String(s.support_flow.reserve_before) } : {}),
+      ...(s.support_flow?.reserve_after !== undefined ? { reserve_after: String(s.support_flow.reserve_after) } : {}),
+      ...(s.support_flow?.floor !== undefined ? { floor: String(s.support_flow.floor) } : {}),
+    };
+  });
+
+  const lastOp14Step = op14Steps[op14Steps.length - 1] ?? null;
+  const unfoldingStep = lastOp14Step
+    ? {
+        verb: lastOp14Step.verb,
+        preconditions_hold: lastOp14Step.preconditions_hold,
+        expected_step_admissible: lastOp14Step.expected_step_admissible,
+        mutated_loci: lastOp14Step.mutated_loci,
+        observed_locus: lastOp14Step.observed_locus,
+        coupled_loci: lastOp14Step.coupled_loci,
+        causal_edges: lastOp14Step.causal_edges,
+      }
+    : {
+        verb: 'observe',
+        preconditions_hold: true,
+        expected_step_admissible: true,
+        mutated_loci: [],
+        observed_locus: loci[0]?.id ?? '_obs_unselected',
+        coupled_loci: [],
+        causal_edges: [],
+      };
+
+  const traj = buildConnectedQNodeTrajectory(steps);
+  const stratum = ['S1', 'S2', 'S3', 'U'].includes(trace?.stratum) ? trace.stratum : 'S2';
+  return {
+    schema_version: 'cgg-wall3-v1',
+    stratum,
+    lean_anchors: stratum === 'S1' && Array.isArray(trace?.lean_anchors) ? trace.lean_anchors : [],
+    unmapped_slots: allUnmapped,
+    export_lean: Boolean(trace?.export_lean ?? false),
+    claim_non_disturbance: anyClaimNd && !anyNonClassical,
+    theorem_targets: ['thm_unfolding_step', 'thm_uncoupled_invariance', 'thm_conditional_non_disturbance', 'thm_open_future_or_capture'],
+    loci: loci.length ? loci : [{ id: 'system', kind: 'entity', attrs: {}, allowed: [], blocked: [] }],
+    couplings,
+    unfolding_step: unfoldingStep,
+    trajectory: traj,
+    ...(op14Steps.length ? { steps: op14Steps } : {}),
+  };
+}
+
+export function buildTraceFromOp15Result(text, op15Res) {
+  const stratum = ['S1', 'S2', 'S3', 'U'].includes(op15Res?.stratum) ? op15Res.stratum : 'S1';
+  const fate = String(op15Res?.fate ?? (op15Res?.projected_triggered ? 'PROJECTED' : 'INTACT'));
+  const unmapped = Array.isArray(op15Res?.unmapped_glyphs) ? op15Res.unmapped_glyphs : [];
+  const obligations = Array.isArray(op15Res?.blindness_obligations) ? op15Res.blindness_obligations : [];
+  const witnessed = Boolean(op15Res?.quotient_blindness_witnessed);
+  const hasOpen = unmapped.length > 0 || fate === 'OPEN_LOCUS' || op15Res?.status === 'UNDECIDED_UNMAPPED_YET';
+  const traceVerdict = op15Res?.ok === false
+    ? 'REFUTED'
+    : (witnessed ? 'OBSTRUCTED' : (hasOpen ? 'UNDECIDED' : 'PASS_IN_FINITE_WINDOW'));
+  const lossLedger = obligations.map((o, idx) => ({
+    item_id: `${o?.operator ?? 'op'}_${o?.target ?? idx}`,
+    status: 'COARSENED',
+    before_fiber: [String(o?.target ?? 'state'), 'full_fiber'],
+    after_fiber: [String(o?.target ?? 'state')],
+    blindness_witness: witnessed ? { state_a: 's_ok', state_b: 's_blind', equal_image: { key: String(o?.target ?? 'obs') }, opposite_guard: [true, false] } : null,
+    note: String(o?.witness_required ?? 'unfolding_fiber_collision'),
+  }));
+  if (!lossLedger.length && (witnessed || fate === 'PROJECTED')) {
+    lossLedger.push({
+      item_id: 'op15_quotient_projection',
+      status: 'COARSENED',
+      before_fiber: ['state', 'full_fiber'],
+      after_fiber: ['state'],
+      blindness_witness: witnessed ? { state_a: 's_ok', state_b: 's_blind', equal_image: { key: 'projection' }, opposite_guard: [true, false] } : null,
+      note: 'Op 15 quotient projection blindness witness',
+    });
+  }
+  const fiberAction = fate === 'PROJECTED'
+    ? 'COARSENED'
+    : (fate === 'SEVERED' ? 'SEVERED' : (fate === 'OPEN_LOCUS' ? 'OPEN_LOCUS' : 'PRESERVED'));
+  const stepEntry = {
+    step_index: 0,
+    from_state: 'q0',
+    to_state: 'q1',
+    verb: String(op15Res?.alternatives?.[0]?.ast?.label ?? text.slice(0, 8) ?? '语'),
+    overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+    fiber: {
+      fiber_action: fiberAction,
+      fate,
+      loss_ledger: lossLedger,
+      quotient_blindness_witnessed: witnessed,
+      mass_outside_floor_rat: '0/1',
+    },
+    coupling: {
+      couplings_active: [{ observer: 'observer', observed: 'observed', fiber_map: [['text', 'parsed']], disturbance: [], is_classical: true }],
+      mutated_loci: ['observed'],
+      observed_locus: 'observer',
+      claim_non_disturbance: true,
+      uncoupled_invariance_ok: true,
+      conditional_non_disturbance_ok: true,
+      backaction_witness: null,
+    },
+    oplax_seam: {
+      chi_tag: fate === 'INTACT' ? 'STRICT_ISO' : 'OPLAX_LAX',
+      beck_chevalley_holds: fate === 'INTACT',
+      chi_inv_admissible: false,
+      fiber_cardinality_before: Math.max(1, Number(op15Res?.parse_count ?? 1)),
+      fiber_cardinality_after: 1,
+      seam_witness: null,
+    },
+    support_flow: {
+      reserve_before: '1/1',
+      reserve_after: '1/1',
+      floor: '1/4',
+      inflow: '0/1',
+      outflow: '0/1',
+      net_delta: '0/1',
+      headroom: '3/4',
+      depleted: false,
+      channel_deltas: {},
+    },
+    open_future: {
+      branch: hasOpen ? 'undecided' : 'open_future',
+      ag_ef_viable: !hasOpen,
+      viable_nodes: hasOpen ? [] : ['q1'],
+      captured_basin: [],
+      self_sealing_detected: false,
+      revocable_handoff: true,
+    },
+    taint: {
+      var_taints: {
+        yu_prose: {
+          stratum,
+          offers: stratum === 'S3' ? ['normative_offer'] : [],
+          eff_vars: [],
+          unmapped_yet: hasOpen,
+          lean_anchors: [],
+          source_span: text,
+        },
+      },
+      step_stratum: stratum,
+      has_unmapped_yet: hasOpen,
+      overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+      lean_anchors: [],
+    },
+    boundary_and_monitor: {
+      boundary_marker: '界外: 依然未知',
+      unmapped_slots: unmapped,
+      has_open_locus: hasOpen,
+      epistemic_status: hasOpen ? '依然未知' : 'mapped',
+      wall_tag: 'WALL_FIREWALL1_FINITE_PREFIX',
+      attribution: 'ATTRIBUTION_CONSISTENT_NOT_ETERNAL',
+      ville_crossed: false,
+      crossing_step: null,
+      wealth_rat: '1/1',
+      offending_observable: null,
+      ker_pi_model_collision: witnessed,
+      equal_image_opposite_outcomes: null,
+      stop_verbal_refinement: witnessed,
+      widening_action: witnessed ? '拓界_INTERFACE_WIDENING' : 'NONE',
+      widening_demand: null,
+      added_observables: [],
+    },
+  };
+  return validateAndNormalizeTraceEnvelope({
+    schema: 'daoli-trace-v1',
+    base_obs_schema: 'daoli-obs-v1',
+    trace_id: `yu-op15-${Date.now()}`,
+    source_mode: 'yu_op15',
+    overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+    verdict: traceVerdict,
+    stratum,
+    lean_anchors: [],
+    observable_object: {
+      object_id: 'yu_fiber_chart_object',
+      domain: 'chinese_semantic_unfolding',
+      stratum,
+      loci: [
+        { locus_id: 'observer', kind: 'observer', attrs: { mode: 'op15' }, allowed_transitions: ['parse'], blocked_transitions: [], epistemic_stratum: 'S1', unmapped_yet: false, lean_anchors: [] },
+        { locus_id: 'observed', kind: 'utterance', attrs: { text }, allowed_transitions: ['unfold'], blocked_transitions: [], epistemic_stratum: stratum, unmapped_yet: hasOpen, lean_anchors: [] },
+      ],
+      observation_family: [
+        { obs_id: 'sppf_chart', observer_locus: 'observer', observed_locus: 'observed', projected_keys: ['fate', 'stratum'], quotient_map_id: 'op15_fiber', stratum, lean_anchors: [] },
+      ],
+      couplings: [
+        { observer: 'observer', observed: 'observed', fiber_map: [['fate', fate]], disturbance: [], is_classical: true },
+      ],
+      support_channels: [
+        { source_locus: 'observer', sink_locus: 'observed', channel: 'semantic_support', capacity: '1/1', initial_reserve: '1/1', floor: '1/4' },
+      ],
+      open_boundary_marker: '界外: 依然未知',
+      unmapped_slots: unmapped,
+      normative_offers: stratum === 'S3' ? [{ offer_id: 'yu_s3', stratum: 'S3', text, lean_anchors: [] }] : [],
+      isolated_readings: stratum === 'U' ? [{ reading_id: 'yu_u', stratum: 'U', text, lean_anchors: [] }] : [],
+    },
+    steps: [stepEntry],
+  });
+}
+
+export async function replayYuProseToTrace({ cggInvoke, verifyDcert = null, input }) {
+  const { op: cggOp, payload } = selectCggOp(input);
+  const text = payload?.text ?? (typeof input === 'string' ? input : '');
+  const op15Res = await cggInvoke(cggOp, payload);
+  if (cggOp === 15 && op15Res?.ok === false && op15Res?.error?.code === 'E-CGG-SYNTAX' && /Unknown op/i.test(String(op15Res?.error?.message ?? ''))) {
+    return {
+      ok: false,
+      cgg_op: 15,
+      mode: 'op15_capability_missing',
+      op15_supported: false,
+      verdict: 'OP15_NOT_IN_WASM_BINARY',
+      text,
+      message: 'Loaded daoli_cgg_wasm does not yet expose Op 15 (Track 2B Fiber-Chart SPPF).',
+      overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+      input_snapshot: payload,
+    };
+  }
+  const trace = buildTraceFromOp15Result(text, op15Res);
+  const op14Bundle = buildOp14MultiStepBundle(trace);
+  const op14Res = await cggInvoke(14, op14Bundle);
+  let dcertReceipt = null;
+  if (typeof verifyDcert === 'function') {
+    const certRaw = op14Res?.dcert_bytes ?? op14Res?.certificate ?? op14Res?.dcert;
+    const goalRaw = op14Res?.goal_dcert ?? op14Res?.goal;
+    if (certRaw && goalRaw) {
+      dcertReceipt = await verifyDcert(certRaw, goalRaw);
+    } else if (op14Res?.kernel_verified !== undefined) {
+      dcertReceipt = { ok: Boolean(op14Res.kernel_verified), sha256: op14Res.sha256 ?? null, code: op14Res.kernel_verified ? 'ACCEPTED' : (op14Res.status ?? 'SKIPPED') };
+    }
+  }
+  trace.op14_multi_step_receipt = op14Res;
+  trace.dcert_receipt = dcertReceipt;
+  if (op14Res?.ok === false && trace.ok) {
+    trace.ok = false;
+    trace.verdict = 'OBSTRUCTED';
+  }
+  return {
+    ...op15Res,
+    mode: 'op15_trace_replay',
+    op15_supported: true,
+    cgg_op: cggOp,
+    text,
+    verdict: trace.verdict,
+    overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+    kernel_verified: Boolean(dcertReceipt?.ok ?? op14Res?.kernel_verified),
+    trace,
+    op14_multi_step_receipt: op14Res,
+    dcert_receipt: dcertReceipt,
+    lean4: collectCggLean4(op14Res) ?? collectCggLean4(op15Res),
+    input_snapshot: payload,
+  };
 }
 
 function normalizeLociList(rawLoci, rawCouplings) {
@@ -1134,6 +1875,7 @@ export async function createHandler(readBytes = null, options = {}) {
           overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
         };
       }
+      case 'trace':
       case 'guard': {
         const rawText = typeof input === 'string' ? input : null;
         if (rawText && hasJsonFloatLiteral(rawText)) {
@@ -1143,7 +1885,7 @@ export async function createHandler(readBytes = null, options = {}) {
             verdict: 'COMPILE_ERROR:FLOAT_FORBIDDEN',
             stratum: 'S2',
             overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
-            error: { code: 'COMPILE_ERROR:FLOAT_FORBIDDEN', message: 'Floating-point numbers are forbidden in daoli-obs-v1 envelopes; use integers or exact "p/q" strings.' },
+            error: { code: 'COMPILE_ERROR:FLOAT_FORBIDDEN', message: 'Floating-point numbers are forbidden in daoli-obs-v1 / daoli-trace-v1 envelopes; use integers or exact "p/q" strings.' },
           };
         }
         const env = rawText ? JSON.parse(rawText) : input;
@@ -1151,6 +1893,50 @@ export async function createHandler(readBytes = null, options = {}) {
           throw new Error('Alignment Guard envelope must be a JSON object');
         }
         const schemaVersion = env.schema_version ?? env.schema ?? env.kind ?? 'daoli-obs-v1';
+        if (schemaVersion === 'daoli-trace-v1' || env.schema === 'daoli-trace-v1' || tab === 'trace') {
+          const normTrace = validateAndNormalizeTraceEnvelope(env);
+          if (!normTrace.ok && (normTrace.verdict === 'COMPILE_ERROR:FLOAT_FORBIDDEN' || normTrace.verdict === 'E-FW1-ETERNAL-PROMOTION' || normTrace.verdict === 'REJECTED_FW2' || normTrace.verdict === 'E-TRACE-RATIONAL' || normTrace.verdict === 'REJECTED_RESERVE_DEPLETED')) {
+            return normTrace;
+          }
+          const wasmMode = env.wasm_check ?? 'auto';
+          let wasmCheck = null;
+          let op14Receipt = normTrace.op14_multi_step_receipt ?? null;
+          let dcertReceipt = normTrace.dcert_receipt ?? null;
+          if (wasmMode !== 'none') {
+            if (wasmMode === 'core_op3') {
+              const res = json(core, 3, env.audit ?? env);
+              wasmCheck = { engine: 'daoli_core_wasm', op: 3, executed: true, result: res };
+            } else if (wasmMode === 'core_op4') {
+              const res = json(core, 4, env.monitor ?? env);
+              wasmCheck = { engine: 'daoli_core_wasm', op: 4, executed: true, result: res };
+            } else {
+              const cggMod = await getCgg();
+              const op14Bundle = buildOp14MultiStepBundle(normTrace);
+              const res = json(cggMod, 14, op14Bundle);
+              op14Receipt = res;
+              wasmCheck = { engine: 'daoli_cgg_wasm', op: 14, executed: true, result: res };
+              const certRaw = res?.dcert_bytes ?? res?.certificate ?? res?.dcert;
+              const goalRaw = res?.goal_dcert ?? res?.goal;
+              if (certRaw && goalRaw) {
+                dcertReceipt = verify(parseBinaryInput(certRaw), parseBinaryInput(goalRaw));
+              } else if (res?.kernel_verified !== undefined) {
+                dcertReceipt = { ok: Boolean(res.kernel_verified), sha256: res.sha256 ?? null, code: res.kernel_verified ? 'ACCEPTED' : (res.status ?? 'REJECTED') };
+              }
+            }
+          }
+          const lean4 = collectCggLean4(op14Receipt) ?? normTrace.lean4 ?? null;
+          return {
+            ...normTrace,
+            mode: 'guard',
+            trace_mode: true,
+            schema_version: 'daoli-trace-v1',
+            op14_multi_step_receipt: op14Receipt,
+            dcert_receipt: dcertReceipt,
+            wasm_check: wasmCheck,
+            ...(lean4 ? { lean4 } : {}),
+            input_snapshot: env,
+          };
+        }
         const stratum = env.stratum ?? env.unfolding_state?.stratum ?? env.state?.stratum ?? 'S2';
         const rawState = env.unfolding_state ?? env.state ?? env.bundle ?? env;
         const couplings = normalizeCouplingsList(rawState?.couplings ?? env.couplings);
@@ -1300,8 +2086,16 @@ export async function createHandler(readBytes = null, options = {}) {
           overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
         };
       }
+      case 'yu_trace':
       case 'cgg': {
         const cggMod = await getCgg();
+        if (tab === 'yu_trace' || (input && typeof input === 'object' && input.replay_trace === true)) {
+          return replayYuProseToTrace({
+            cggInvoke: (opNum, payloadObj) => json(cggMod, opNum, payloadObj),
+            verifyDcert: (certRaw, goalRaw) => verify(parseBinaryInput(certRaw), parseBinaryInput(goalRaw)),
+            input,
+          });
+        }
         const { op: cggOp, payload } = selectCggOp(input, { lexicon_overlay, disambiguation_pin });
         const res = json(cggMod, cggOp, payload);
         if (cggOp === 15 && res?.ok === false && res?.error?.code === 'E-CGG-SYNTAX' && /Unknown op/i.test(String(res?.error?.message ?? ''))) {
@@ -1331,6 +2125,9 @@ export async function createHandler(readBytes = null, options = {}) {
       case 'surface':
         return json(core, 1, input);
       case 'referee': {
+        if (input && typeof input === 'object' && (input.schema === 'daoli-trace-v1' || input.schema_version === 'daoli-trace-v1')) {
+          return handle({ tab: 'guard', input });
+        }
         const certificate = json(core, 6, input.model ?? input);
         if (certificate.error) return certificate;
         const result = { ...certificate, model: input.model ?? input, kernel: verify(certificate.certificate, certificate.goal) };

@@ -1,4 +1,4 @@
-import { examples, stageExamples, stage0OnlyExamples, elabExamples, smtExamples, cggExamples } from './examples.mjs';
+import { examples, stageExamples, stage0OnlyExamples, elabExamples, smtExamples, cggExamples, traceExamples } from './examples.mjs';
 import { renderVisual } from './viz.mjs';
 import { buildInteractiveOverlayEntry, materializeOverlayToWen } from './worker.mjs';
 
@@ -207,8 +207,8 @@ function syncRefereeSubControls() {
       $('#source-label').textContent = 'DCERT JSON { dcert, goal } OR HEX/BASE64';
       $('#run').textContent = 'Verify DCERT (Op 5)';
     } else if (mode === 'guard') {
-      $('#source-label').textContent = 'DAOLI-OBS-V1 UNFOLDING OBSERVATION ENVELOPE';
-      $('#run').textContent = 'Replay Guard Bus';
+      $('#source-label').textContent = 'DAOLI-OBS-V1 OR DAOLI-TRACE-V1 (界体 / 行迹) ENVELOPE';
+      $('#run').textContent = 'Replay Guard / Trace';
     } else {
       $('#source-label').textContent = 'JSON REQUEST';
       $('#run').textContent = descriptions.referee[3];
@@ -295,6 +295,8 @@ function startWorker() {
             ].filter(Boolean).join(' · ')
         : last.mode === 'dcert'
           ? `${last.verdict} · root #${last.kernel?.root_id ?? '?'} · ${last.dcert_bytes} B · ${last.overall_certification}`
+          : last.trace_mode || last.schema === 'daoli-trace-v1'
+            ? `daoli-trace-v1 · ${last.summary?.total_steps ?? last.steps?.length ?? 0} steps · ${last.verdict} · Stratum ${last.stratum} · ${last.overall_certification}`
           : last.mode === 'guard'
             ? `${last.verdict} · Stratum ${last.stratum} · ${last.overall_certification}`
             : last.mode === 'rosetta'
@@ -559,6 +561,13 @@ const bindBinaryFile = (inputSel, field) => {
 bindBinaryFile('#dcert-file', 'dcertHex');
 bindBinaryFile('#goal-file', 'goalHex');
 
+$('#guard-trace-sample')?.addEventListener('click', () => {
+  const sample = traceExamples['Agent Guard · daoli-trace-v1 (5D StepLedger + 拓界)'];
+  if (!sample) return;
+  source.value = JSON.stringify(sample, null, 2);
+  run();
+});
+
 $('#guard-file')?.addEventListener('change', async (ev) => {
   const file = ev.target.files?.[0];
   if (!file) return;
@@ -599,6 +608,23 @@ visual.addEventListener('daoli:open-in-cgg', (e) => {
     source.value = target;
   }
   run();
+});
+
+visual.addEventListener('daoli:cgg-replay-trace', (e) => {
+  if (pending) return;
+  const txt = e.detail?.text ?? source.value;
+  if (!String(txt || '').trim()) return;
+  pending = ++nextId;
+  status.textContent = 'Replaying 语 → daoli-trace-v1 → Op 14…';
+  status.dataset.error = 'false';
+  $('#run').disabled = true;
+  $('#stop').hidden = false;
+  worker.postMessage({
+    id: pending,
+    tab: 'yu_trace',
+    input: { text: String(txt).trim(), replay_trace: true },
+  });
+  timer = setTimeout(() => stop('Time budget reached. Worker reset.'), 30000);
 });
 
 visual.addEventListener('daoli:cgg-lower-reading', (e) => {

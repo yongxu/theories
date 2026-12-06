@@ -112,7 +112,7 @@ Collingridge's dilemma (1980) has two horns: while change is easy its need canno
 | review | [REVIEW-MA4b.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ma4b-read-in-time/REVIEW-MA4b.md) | — |
 | review | [review-probe-ReadInTimeProbe.lean.txt](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ma4b-read-in-time/review-probe-ReadInTimeProbe.lean.txt) | — |
 | statement | [02-MAP.md](../../chapters/02-MAP.md) | — |
-| statement | [THE-THEORY-OF-BECOMING.md](../../topics/THE-THEORY-OF-BECOMING.md) | — |
+| statement | [THE-THEORY-OF-BECOMING-2026-12-07.md](../../history/THE-THEORY-OF-BECOMING-2026-12-07.md) | — |
 | statement | [README.md](../../../meta-attractor/README.md) | — |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 

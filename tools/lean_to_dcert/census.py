@@ -50,6 +50,10 @@ FLAGSHIP_L1_MODULES: tuple[str, ...] = (
     "Becoming.MasterSpine",
 )
 
+OBJECT_DSL_MODULES: tuple[str, ...] = (
+    "DaoliDSL.Object",
+)
+
 FAILURE_BUCKETS: tuple[str, ...] = (
     "nat_depth",
     "k_like",
@@ -270,6 +274,7 @@ def _module_source_hash(module_name: str) -> str | None:
         LEAN_DIR / "becoming" / Path(*rel_parts).with_suffix(".lean"),
         LEAN_DIR / "operational-space" / Path(*rel_parts).with_suffix(".lean"),
         LEAN_DIR / "constructive-synthesis" / Path(*rel_parts).with_suffix(".lean"),
+        LEAN_DIR / "compiler-target" / Path(*rel_parts).with_suffix(".lean"),
     ]
     for c in candidates:
         if c.is_file():
@@ -557,7 +562,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--preset",
-        choices=("l0", "l0+l1", "sample"),
+        choices=("l0", "l0+l1", "sample", "object"),
         default="l0",
         help="Module preset when --modules is omitted.",
     )
@@ -581,6 +586,8 @@ def main(argv: list[str] | None = None) -> int:
             mods = list(L0_KERNEL_MODULES)
         elif args.preset == "l0+l1":
             mods = list(L0_KERNEL_MODULES) + list(FLAGSHIP_L1_MODULES)
+        elif args.preset == "object":
+            mods = list(OBJECT_DSL_MODULES)
         else:
             mods = ["Becoming.Kernel.Modal", "Becoming.Kernel.DissipativeOpen", "Becoming.FinitePrefixFirewall"]
         dump = run_dump_lean(mods, use_twins=not args.no_twins)

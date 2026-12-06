@@ -570,6 +570,87 @@ def start_item(r, path, homes):
     return '- **' + link(page_of(r), path, registry.en(r['title'])) + f'**{home}. {plain}*Its record:* {statement}{standing}' + f' `{r["status"]}`, {STATUS_TEXT[r["status"]]}.'
 
 
+def tiered_spine_lines(records, path):
+    """Pure-topological Tier 0 / Tier 1 / Tier 2 hierarchy across all sealed records (no JSON mutation)."""
+    by_id = {r['id']: r for r in records}
+    in_deg = {rid: 0 for rid in by_id}
+    for r in records:
+        for dep in r.get('dependencies') or []:
+            did = dep.get('target') if isinstance(dep, dict) else dep
+            if isinstance(did, str) and did in in_deg:
+                in_deg[did] += 1
+
+    central_reach = set()
+    sl_path = ROOT / THEORY / 'results/data/shared-laws.json'
+    if sl_path.is_file():
+        try:
+            sl_data = json.loads(sl_path.read_text(encoding='utf-8'))
+            for row in sl_data.get('central_reach') or []:
+                if isinstance(row, dict) and isinstance(row.get('id'), str):
+                    central_reach.add(row['id'])
+        except ValueError:
+            pass
+
+    mother_prefixes = ('Becoming/Kernel/', 'OperationalSpace', 'ConstructiveSynthesis')
+    tier0, tier1, tier2 = [], [], []
+    for r in records:
+        rid = r['id']
+        deg = in_deg[rid]
+        bindings = ' '.join(
+            str(pb.get('path', '')) + ' ' + str(pb.get('module', ''))
+            for pb in (r.get('proof_bindings') or [])
+            if isinstance(pb, dict)
+        )
+        is_kernel_bound = any(tok in bindings for tok in mother_prefixes)
+        if deg >= 15 or is_kernel_bound:
+            tier0.append((deg, r))
+        elif deg >= 8 and (len(r.get('counterexamples') or []) >= 1 or rid in central_reach):
+            tier1.append((deg, r))
+        else:
+            tier2.append((deg, r))
+
+    tier0.sort(key=lambda item: (-item[0], item[1]['id']))
+    tier1.sort(key=lambda item: (-item[0], item[1]['id']))
+    lines = [
+        H('##', 'Core spine by dependency tier (Tier 0 / Tier 1 / Tier 2)',
+          '主干分层视图 Core spine by dependency tier (Tier 0 / Tier 1 / Tier 2)'),
+        '',
+        f'Computed purely from live record DAG topology and Lean bindings (zero edits to sealed JSONs): '
+        f'**Tier 0 Mother Laws (`{len(tier0)}`)** · **Tier 1 Core Counterexamples & Pillars (`{len(tier1)}`)** · '
+        f'**Tier 2 Leaf Corollaries & Domain Instances (`{len(tier2)}`)** (total `{len(records)}`). '
+        + link(THEORY + '/results/KERNEL-INDEX.md', path, 'Kernel module & layer index') + '.',
+        '',
+        f'### Tier 0 — Core Mother Laws ({len(tier0)})',
+        '',
+        '| ID | Result | In-Degree | Status |',
+        '|---|---|---:|---|',
+    ]
+    for deg, r in tier0:
+        lines.append(
+            f'| `{r["id"]}` | ' + link(page_of(r), path, registry.en(r['title']))
+            + f' | `{deg}` | `{r["status"]}` |'
+        )
+    lines += [
+        '',
+        f'### Tier 1 — Core Counterexamples & Constructive Pillars ({len(tier1)})',
+        '',
+        '| ID | Result | In-Degree | Counterexamples |',
+        '|---|---|---:|---:|',
+    ]
+    for deg, r in tier1:
+        cex = len(r.get('counterexamples') or [])
+        lines.append(
+            f'| `{r["id"]}` | ' + link(page_of(r), path, registry.en(r['title']))
+            + f' | `{deg}` | `{cex}` |'
+        )
+    lines += [
+        '',
+        f'*Tier 2 holds `{len(tier2)}` derived corollaries and domain instances indexed by chapter below.*',
+        '',
+    ]
+    return lines
+
+
 def start_here_lines(records, path, homes):
     by_id = {r['id']: r for r in records}
     chosen = [by_id[i] for i in START_HERE if i in by_id]
@@ -1006,6 +1087,7 @@ def render_views(records):
             lines += [counts(records) + ' Results not yet migrated keep their existing sources and are not counted here. `recorded-checked` credits an existing Lean receipt and `reviewed-scoped` an existing substantive review; '
                       'neither certifies a stronger claim. Files, checks and repeated acceptances are not independent results. '
                       'Each row links the result\'s record, which names its premises, evidence and boundary.', '']
+            lines += tiered_spine_lines(records, path)
             lines += start_here_lines(records, path, homes)
             lines += [H('##', 'Registered results', '已登记成果 / Registered results'), ''] + register_by_chapter(records, path, homes, titles) + [
                       H('##', 'Law families', 'Law families / 规律族'), ''] + law_family_table(records, path) + ['',

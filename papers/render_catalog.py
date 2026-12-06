@@ -177,8 +177,29 @@ def render_readme_block(resolved: list[dict]) -> str:
     nums = [int(r["series_number"]) for r in resolved]
     min_n, max_n = min(nums), max(nums)
     on_main_count = sum(1 for r in resolved if r.get("status") == "on_main")
+    by_num = {int(r["series_number"]): r for r in resolved}
+    flagship_notes = (
+        (3, "全栈主干（内嵌建模、自盲捕获与双防火墙综合）"),
+        (15, "对齐总答卷（开放接口存续与五大未解硬墙）"),
+        (19, "可运行护轨（零公理运行时与微秒级 WASM 引擎）"),
+        (12, "物理/量子桥（波粒互补、不确定性与热力学信息损失）"),
+    )
     lines = [
         BEGIN_MARKER,
+        "## 零、推荐核心入口（4 篇旗舰论文）",
+        "",
+        "| 编号 | 论文题目 | 入门定位 | 本地入口 |",
+        "|---|---|---|---|",
+    ]
+    for fnum, frole in flagship_notes:
+        rec = by_num.get(fnum)
+        if rec is None:
+            continue
+        lines.append(
+            f"| **Paper {fnum}** | {_format_readme_title(rec)} | {frole} | {_format_location(rec)} |"
+        )
+    lines += [
+        "",
         f"## 一、论文总目录（Papers {min_n}–{max_n}）",
         "",
         "| 编号 | 论文题目 | 语言 | 核心议题 | 队列 / 状态 | 本地目录或分支位置 | 自动化核查入口 |",

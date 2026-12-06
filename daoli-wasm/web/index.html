@@ -28,7 +28,7 @@
   <label id="compiler-label" hidden>Compiler <select id="compiler"><option value="stage0">Stage 0 (Rust)</option><option value="stage2" disabled>Stage 2 (Self-Hosted 文)</option></select></label>
   <label id="example-label">Example <select id="example"></select></label>
   <label id="profile-label" hidden>WASM profile <select id="profile"><option value="mvp">MVP · all browsers</option><option value="tail-call">Native tail calls</option></select></label>
-  <label id="mode-label" hidden>Operation <select id="referee-mode"><option value="referee">Finite model + independent kernel</option><option value="audit">PRC3 projection audit</option><option value="dcert">Portable DCERT verifier (Op 5/6)</option><option value="guard">Alignment Guard Bus replay (daoli-obs-v1)</option></select></label>
+  <label id="mode-label" hidden>Operation <select id="referee-mode"><option value="referee">Finite model + independent kernel</option><option value="audit">PRC3 projection audit</option><option value="dcert">Portable DCERT verifier (Op 5/6)</option><option value="guard">Alignment Guard Bus replay (daoli-obs-v1 / daoli-trace-v1)</option></select></label>
   <div id="surface-switcher" class="surface-switcher"><span>Surface:</span><button type="button" data-surface="wen" class="quiet">文</button><button type="button" data-surface="zh" class="quiet">中文</button><button type="button" data-surface="ascii" class="quiet">EN</button></div>
   <span class="spacer"></span>
   <button id="reset" class="quiet">Reset</button>
@@ -47,6 +47,7 @@
 </div>
 <div id="guard-controls" class="toolbar" hidden>
   <label>WASM check <select id="guard-wasm-mode"><option value="auto">Auto (envelope)</option><option value="core_op3">daoli-core Op 3 (Audit)</option><option value="core_op4">daoli-core Op 4 (Monitor)</option><option value="cgg_op14">daoli-cgg Op 14 (Unfolding)</option><option value="none">Envelope only</option></select></label>
+  <button type="button" id="guard-trace-sample" class="quiet">Sample daoli-trace-v1 (5D 行迹)</button>
   <label>Load envelope <input id="guard-file" type="file" accept=".json"></label>
 </div>
 <div id="rosetta-controls" class="toolbar" hidden>

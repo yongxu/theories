@@ -52,6 +52,9 @@ def _wrap_mod(mod_name: str, body: str) -> str:
 def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dict:
     """Build a minimal self-contained repo mirroring the Foundation v1 Freeze contract."""
     spec = copy.deepcopy(json.loads(SPEC_PATH.read_text(encoding="utf-8")))
+    _synth_bar3 = next(b for b in spec["freeze_bar"] if b["id"] == "bar_3_three_tier_contracts")
+    if isinstance(_synth_bar3.get("tier_b"), dict):
+        _synth_bar3["tier_b"]["required_mother_modules"] = []
     _write_json(root / "_process/FOUNDATION-FREEZE-v1.json", spec)
     _write_text(
         root / "_process/FOUNDATION-FREEZE-v1.md",
@@ -338,7 +341,10 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             (REPO / "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json").read_text(encoding="utf-8")
         )
         live_total = len(live_manifest.get("modules") or [])
-        self.assertGreaterEqual(live_total, 120)
+        live_names = {str(m.get("module")) for m in (live_manifest.get("modules") or []) if isinstance(m, dict)}
+        self.assertGreater(live_total, 0)
+        for mother in ("OperationalSpace", "ConstructiveSynthesis", "ProbabilityCore", "ObservationalChannels", "DaoliUCIC"):
+            self.assertIn(mother, live_names)
         self.assertEqual(report["tier_b_periphery"]["total"], live_total)
         self.assertEqual(report["tier_b_periphery"]["unique_modules"], live_total)
         self.assertEqual(report["tier_b_periphery"]["stale_count"], 0)
@@ -2519,7 +2525,12 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             self.assertFalse(rep_split["base_invariants_ok"])
             self.assertTrue(any("toolchain" in e for e in rep_split["base_errors"]))
 
-            # 2. Wrong layer distribution (move one bridges-domain module into L2-continuous)
+            # 2. Wrong layer distribution (checked under exact mode)
+            spec_path = root / cff.DEFAULT_SPEC_REL
+            spec_exact = copy.deepcopy(spec)
+            b3 = next(b for b in spec_exact["freeze_bar"] if b["id"] == "bar_3_three_tier_contracts")
+            b3["tier_b"]["count_mode"] = "exact"
+            _write_json(spec_path, spec_exact)
             wrong_layer = copy.deepcopy(orig_manifest)
             target_bd = next(m for m in wrong_layer["modules"] if m["layer"] == "bridges-domain")
             target_bd["layer"] = "L2-continuous"
@@ -2527,6 +2538,7 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             rep_layer = cff.evaluate_freeze(root, strict_post_surgery=False)
             self.assertFalse(rep_layer["base_invariants_ok"])
             self.assertTrue(any("layer counts" in e for e in rep_layer["base_errors"]))
+            _write_json(spec_path, spec)
             _write_json(manifest_path, orig_manifest)
 
             # 3. Missing lakefile.toml
@@ -2670,6 +2682,40 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             rep_shrink = cff.evaluate_freeze(root, strict_post_surgery=False)
             self.assertFalse(rep_shrink["base_invariants_ok"])
             self.assertTrue(any("expected at least" in e for e in rep_shrink["base_errors"]))
+
+    def test_tier_b_count_mode_dynamic_allows_shell_retirement_and_requires_mothers(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-periph-dynamic-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            spec_path = root / cff.DEFAULT_SPEC_REL
+            bar3 = next(b for b in spec["freeze_bar"] if b.get("id") == "bar_3_three_tier_contracts")
+            manifest_path = root / spec["paths"]["periphery_manifest"]
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            mods = manifest["modules"]
+            first_mathlib = next(m["module"] for m in mods if m.get("mathlib") is True)
+            bar3["tier_b"]["count_mode"] = "dynamic"
+            bar3["tier_b"]["required_mother_modules"] = [first_mathlib]
+            _write_json(spec_path, spec)
+
+            # Dropping a non-mother Mathlib module succeeds under dynamic mode.
+            drop_candidate = next(m["module"] for m in mods if m.get("mathlib") is True and m["module"] != first_mathlib)
+            shrunk = copy.deepcopy(manifest)
+            shrunk["modules"] = [m for m in mods if m["module"] != drop_candidate]
+            _write_json(manifest_path, shrunk)
+            rep_shrunk = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertTrue(rep_shrunk["base_invariants_ok"], rep_shrunk["base_errors"])
+            self.assertEqual(rep_shrunk["tier_b_periphery"]["count_mode"], "dynamic")
+
+            # Dropping a required mother module fails cleanly.
+            missing_mother = copy.deepcopy(manifest)
+            missing_mother["modules"] = [m for m in mods if m["module"] != first_mathlib]
+            _write_json(manifest_path, missing_mother)
+            rep_missing = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep_missing["base_invariants_ok"])
+            self.assertTrue(
+                any("missing required mother module" in err for err in rep_missing["base_errors"]),
+                rep_missing["base_errors"],
+            )
 
 
 if __name__ == "__main__":
