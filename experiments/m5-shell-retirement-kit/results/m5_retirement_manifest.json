@@ -2,14 +2,18 @@
   "schema_version": 1,
   "kit_name": "M5_19_Shell_Atomic_Retirement_Kit",
   "status": "ready_after_ufold1_slot7",
+  "ufold1_mode_detected": "pre_ufold1",
   "audit_mode": "EXACT_LEAN=0_static_stdlib",
   "rule2_note": "All 19 targets are verified 0-declaration compat-alias forwarding shells explicitly subsumed by canonical mother modules (Rule 4); zero-hit unmapped modules remain untouched as unmapped_yet per Rule 2.",
   "prerequisite": {
     "row": "UFOLD1",
     "slot": "Solo -j 1 Slot 7",
+    "detected_mode": "pre_ufold1",
     "caller_packages_rewired": 7,
     "lean_import_lines_rewired": 11,
+    "live_lean_callers_remaining": 11,
     "checker_allowlist_rewired": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/check_endogenous_discovery.py",
+    "ed_checker_already_rewired_live": false,
     "rewires": [
       {
         "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean",
@@ -72,13 +76,14 @@
     "live_head_periphery_modules": {
       "before": 122,
       "after": 103,
-      "delta": -19
+      "delta": -19,
+      "dynamic_computation_note": "Computed dynamically from live periphery-manifest.json at runtime; pre-HC-TRAIN-68 main snapshot is 122 -> 103, and post-SS1 LivingCoexistence (#123) yields 123 -> 104 (delta always -19)."
     },
     "historical_subtraction_report_baseline": {
       "before": 121,
       "after": 102,
       "delta": -19,
-      "reconciliation_note": "Since subtraction_report.json (121 -> 102), AestheticMirrorDeepening and AlignmentFrontiers landed (+2) and DaoliGrammarHostBridge retired into DaoliL2 (-1), giving live HEAD 122 -> 103."
+      "reconciliation_note": "Historical subtraction_report.json baseline was 121 -> 102; live checkout at generation time is 122 -> 103 (delta -19)."
     },
     "compat_alias_shells": {
       "before": 19,
@@ -1231,7 +1236,7 @@
     ]
   },
   "paper_migrations": {
-    "paper_files_requiring_path_migration_count": 6,
+    "paper_files_requiring_path_migration_count": 7,
     "targets": [
       {
         "path": "papers/beyond-prestated-frames/companion/DOSSIER-FORMAL-S1-PT-FS.md",
@@ -1258,6 +1263,14 @@
           248
         ],
         "shell_path_line_count": 2,
+        "action": "rewrite_shell_paths_to_canonical_mothers"
+      },
+      {
+        "path": "papers/knowing-from-within/companion/DOSSIER-EMPIRICAL-AND-COMPANIONS.md",
+        "shell_path_line_numbers": [
+          191
+        ],
+        "shell_path_line_count": 1,
         "action": "rewrite_shell_paths_to_canonical_mothers"
       },
       {
@@ -1319,10 +1332,13 @@
     "verifier_scripts_note": "papers/knowing-from-within/companion/verify_paper_claims.py and papers/beyond-prestated-frames/companion/verify_paper5_claims.py reference preserved Lean namespaces (ObservationalFidelity, LayerJoins, PassThrough) and resolve receipts via CITATION-MANIFEST.json, which already contains 0 shell paths."
   },
   "authored_doc_and_zh_front_migrations": {
-    "authored_docs_count": 10,
+    "authored_docs_count": 12,
+    "prose_and_count_docs_count": 4,
     "zh_editions_refresh_targets": [
       "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-      "theories/becoming/KERNEL.zh.md"
+      "theories/becoming/KERNEL.zh.md",
+      "theories/becoming/topics/CANONICAL-MAP.zh.md",
+      "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md"
     ],
     "targets": [
       {
@@ -1363,6 +1379,24 @@
         ],
         "shell_path_line_count": 1,
         "tracked_in_zh_editions": true,
+        "action": "rewrite_shell_paths_and_active_counts"
+      },
+      {
+        "path": "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.md",
+        "shell_path_line_numbers": [
+          90
+        ],
+        "shell_path_line_count": 1,
+        "tracked_in_zh_editions": false,
+        "action": "rewrite_shell_paths_and_active_counts"
+      },
+      {
+        "path": "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.zh.md",
+        "shell_path_line_numbers": [
+          84
+        ],
+        "shell_path_line_count": 1,
+        "tracked_in_zh_editions": false,
         "action": "rewrite_shell_paths_and_active_counts"
       },
       {
@@ -1425,6 +1459,48 @@
         "tracked_in_zh_editions": false,
         "action": "rewrite_shell_paths_and_active_counts"
       }
+    ],
+    "prose_and_count_targets": [
+      {
+        "path": "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
+        "token": "LayerJoins",
+        "hit_line_numbers": [
+          72
+        ],
+        "tracked_in_zh_editions": false,
+        "action": "update_stale_pre_m5_shell_counts_and_lists",
+        "reason": "Stale pre-M5 periphery total count, PassThrough, and 16 LayerJoins.* listing in Step 2 auditor checklist."
+      },
+      {
+        "path": "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
+        "token": "LayerJoins",
+        "hit_line_numbers": [
+          74
+        ],
+        "tracked_in_zh_editions": true,
+        "action": "update_stale_pre_m5_shell_counts_and_lists",
+        "reason": "Chinese mirror of HUMAN-AUDIT-GUIDE.md Step 2 periphery total count, PassThrough, and 16 LayerJoins.* listing (tracked in zh-editions.json)."
+      },
+      {
+        "path": "theories/becoming/topics/CANONICAL-MAP.md",
+        "token": "LayerJoins",
+        "hit_line_numbers": [
+          150
+        ],
+        "tracked_in_zh_editions": false,
+        "action": "update_stale_pre_m5_shell_counts_and_lists",
+        "reason": "Stale pre-M5 Tier-B module count and PassThrough/FiniteProbKrylov/16 LayerJoins.* summary at L150."
+      },
+      {
+        "path": "theories/becoming/topics/CANONICAL-MAP.zh.md",
+        "token": "LayerJoins",
+        "hit_line_numbers": [
+          150
+        ],
+        "tracked_in_zh_editions": true,
+        "action": "update_stale_pre_m5_shell_counts_and_lists",
+        "reason": "Chinese mirror of CANONICAL-MAP.md Tier-B summary at L150 (tracked in zh-editions.json)."
+      }
     ]
   },
   "tool_checker_and_experiment_updates": [
@@ -1471,6 +1547,12 @@
       "details": "Refresh alongside full_set_125_dissection.json and host_bridge_receipt.json after mathlib_host_bridge.py repoint."
     },
     {
+      "path": "experiments/continuous-ontology-lab/check_continuous_ontology_lab.py",
+      "category": "experiment_lab_checker_dir_map",
+      "action": "repoint_retired_passthrough_dir_mapping",
+      "details": "Replace L79 `\"PassThrough\": LEAN_ROOT / \"pass-through\"` with `\"RealDynamics\": LEAN_ROOT / \"real-dynamics\"` (dir deleted in M5)."
+    },
+    {
       "path": "experiments/wall3-fixed-point/wall3_glyph_algebra.json",
       "category": "wall3_prc10_coordinated",
       "action": "repoint_domain_module_with_hc1_prc10",
@@ -1479,7 +1561,7 @@
     {
       "path": "tools/research/tests/test_foundation_freeze.py",
       "category": "repo_gate_test",
-      "action": "lower_tier_b_floor_from_120_to_103",
+      "action": "update_tier_b_floor_from_120_to_103",
       "details": "Update L341 self.assertGreaterEqual(live_total, 120) -> 103 in lockstep with _process/FOUNDATION-FREEZE-v1.json."
     },
     {
@@ -1537,6 +1619,48 @@
       "verified_present": true,
       "action": "preserve_intact_negative_guard",
       "reason": "FORBIDDEN_CORE_IMPORTS negative denylist preventing Init-only core from importing Mathlib shells (keep intact)."
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/check_scale_renormalization.py",
+      "token": "\"LayerJoins\"",
+      "verified_present": true,
+      "action": "preserve_intact_negative_guard",
+      "reason": "L1_FORBIDDEN_IMPORTS denylist preventing L1 core from importing LayerJoins (keep intact)."
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/check_frontier_b.py",
+      "token": "\"PassThrough\"",
+      "verified_present": true,
+      "action": "preserve_intact_negative_guard",
+      "reason": "L1 forbidden-import denylist preventing zero-axiom FrontierB core from importing PassThrough (keep intact)."
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/check_open_frontier.py",
+      "token": "\"PassThrough\"",
+      "verified_present": true,
+      "action": "preserve_intact_negative_guard",
+      "reason": "ISOLATION_RULES zero_axiom_forbidden_prefixes denylist (keep intact)."
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/check_symbolic_flow.py",
+      "token": "\"ObservationalFidelity\"",
+      "verified_present": true,
+      "action": "preserve_intact_negative_guard",
+      "reason": "L1 zero-axiom forbidden-import denylist (keep intact)."
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/check_transition_escape.py",
+      "token": "\"ObservationalFidelity\"",
+      "verified_present": true,
+      "action": "preserve_intact_negative_guard",
+      "reason": "FORBIDDEN_L1_PREFIXES denylist (keep intact)."
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/check_human_ai_colearning.py",
+      "token": "\"ObservationalFidelity\"",
+      "verified_present": true,
+      "action": "preserve_intact_negative_guard",
+      "reason": "FORBIDDEN_ZERO_AXIOM_PREFIXES denylist (keep intact)."
     }
   ],
   "ufold1_traps": [
@@ -1563,9 +1687,15 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/check_alignment_frontiers.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/check_info_theory_closure.py",
         "tools/research/tests/test_universal_kernel_tampers.py",
-        "tools/research/daoli_glyph_dag.py"
+        "tools/research/daoli_glyph_dag.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/check_scale_renormalization.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/check_frontier_b.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/check_open_frontier.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/check_symbolic_flow.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/check_transition_escape.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/check_human_ai_colearning.py"
       ],
-      "resolution": "Keep all 6 L1 negative tamper/denylist fixtures intact; never delete negative guards."
+      "resolution": "Keep all 12 L1 negative tamper/denylist fixtures intact; never delete negative guards."
     }
   ],
   "hc1_coupled_gates": [
@@ -1592,7 +1722,7 @@
     {
       "gate": "HC1-5_en_zh_fronts_and_zh_editions",
       "status": "patch_required_plus_zh_fronts_refresh",
-      "detail": "Update 7 EN/ZH docs under theories/becoming/ plus 3 Lean package READMEs; run tools/research/zh_fronts.py --revised on ALIGNMENT-FOUNDATION.zh.md and KERNEL.zh.md to refresh _process/navigation/zh-editions.json."
+      "detail": "Update 12 shell-path authored docs + 4 stale count/prose fronts (HUMAN-AUDIT-GUIDE & CANONICAL-MAP EN/ZH); run tools/research/zh_fronts.py --revised on theories/becoming/ALIGNMENT-FOUNDATION.zh.md, theories/becoming/KERNEL.zh.md, theories/becoming/topics/CANONICAL-MAP.zh.md, theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md to refresh _process/navigation/zh-editions.json."
     },
     {
       "gate": "HC1-6_wall3_census_refresh",
@@ -1607,7 +1737,7 @@
     "PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.research.research render",
     "PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.research.research check --strict-fresh",
     "PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.research.research links",
-    "PYTHONDONTWRITEBYTECODE=1 python3 -B -O tools/research/zh_fronts.py --revised theories/becoming/ALIGNMENT-FOUNDATION.zh.md theories/becoming/KERNEL.zh.md",
+    "PYTHONDONTWRITEBYTECODE=1 python3 -B -O tools/research/zh_fronts.py --revised theories/becoming/ALIGNMENT-FOUNDATION.zh.md theories/becoming/KERNEL.zh.md theories/becoming/topics/CANONICAL-MAP.zh.md theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
     "PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/wall3-fixed-point/verify_wall3_fixed_point.py --write-census",
     "PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest experiments/cognitive-grammar-dissection/test_mathlib_host_bridge.py experiments/external-review-kit/test_tier1_rewire_plan.py -v"
   ],
@@ -1618,13 +1748,18 @@
     "repo_working_tree_untouched": true,
     "staged_shell_files_deleted": 65,
     "staged_active_lean_files": 1154,
+    "ufold1_mode": "pre_ufold1",
     "ufold1_rewires_applied": 11,
+    "ufold1_already_rewired": 0,
+    "ed_checker_rewired_in_sim": true,
     "deleted_shell_dirs_remaining": [],
     "leftover_record_shell_paths": [],
     "record_binding_errors": [],
     "leftover_paper_shell_paths": [],
     "leftover_doc_shell_paths": [],
     "leftover_script_shell_paths": [],
+    "preserved_negative_fixtures_count": 12,
+    "preserved_negative_fixtures_missing": [],
     "l1_negative_tamper_fixtures_preserved": true,
     "manifest_sync": {
       "lake_libs_count": 100,

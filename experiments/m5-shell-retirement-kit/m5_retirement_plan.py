@@ -45,7 +45,10 @@ SHELL_LAKE_LIBS: tuple[str, ...] = (
 )
 
 SHELL_DIR_PATH_RE = re.compile(
-    r"(?:observational-fidelity|finite-prob-krylov|pass-through|layer-joins)/"
+    r"(?:(?:observational-fidelity|finite-prob-krylov|pass-through|layer-joins)/|"
+    r"\bLayerJoins/[A-Za-z0-9_]+\.lean\b|"
+    r"\bPassThrough/[A-Za-z0-9_]+\.lean\b|"
+    r"""['"](?:observational-fidelity|finite-prob-krylov|pass-through|layer-joins)['"])"""
 )
 
 LEAN_SHELL_IMPORT_RE = re.compile(
@@ -327,6 +330,8 @@ EXTRA_SHELL_LEAN_REWRITES: dict[str, str] = {
     "pass-through/PassThrough/WaldChernoffBridge.lean": "constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
     "pass-through/PassThrough/ContinualWeightFlow.lean": "constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean",
     "pass-through/test_pass_through_tampers.py": "real-dynamics/check_real_dynamics.py",
+    "test_pass_through_tampers.py": "check_real_dynamics.py",
+    "LayerJoins/Dephasing.lean": "QuantumOperatorLayer/Dephasing.lean",
     "`layer-joins/`": "`quantum-operator-layer/`",
 }
 
@@ -402,6 +407,7 @@ AFFECTED_PAPER_FILES: tuple[str, ...] = (
     "papers/beyond-prestated-frames/companion/DOSSIER-FORMAL-S1-PT-FS.md",
     "papers/beyond-prestated-frames/companion/REFEREE-GUIDE.md",
     "papers/compositional-alignment-formal-answer-and-five-walls/paper15-compositional-alignment-formal-answer-and-five-walls.md",
+    "papers/knowing-from-within/companion/DOSSIER-EMPIRICAL-AND-COMPANIONS.md",
     "papers/knowing-from-within/companion/DOSSIER-FORMAL.md",
     "papers/knowing-from-within/companion/REFEREE-GUIDE.md",
     "papers/knowing-from-within/paper1-immanent-modeling-and-monitors.md",
@@ -412,12 +418,37 @@ AFFECTED_AUTHORED_DOCS: tuple[str, ...] = (
     "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
     "theories/becoming/KERNEL.md",
     "theories/becoming/KERNEL.zh.md",
+    "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.md",
+    "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.zh.md",
     "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
     "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md",
     "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md",
     "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
     "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
     "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/PAPER-ATTACK.md",
+)
+
+PROSE_AND_COUNT_UPDATE_DOCS: tuple[dict[str, str], ...] = (
+    {
+        "path": "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
+        "token": "LayerJoins",
+        "reason": "Stale pre-M5 periphery total count, PassThrough, and 16 LayerJoins.* listing in Step 2 auditor checklist.",
+    },
+    {
+        "path": "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
+        "token": "LayerJoins",
+        "reason": "Chinese mirror of HUMAN-AUDIT-GUIDE.md Step 2 periphery total count, PassThrough, and 16 LayerJoins.* listing (tracked in zh-editions.json).",
+    },
+    {
+        "path": "theories/becoming/topics/CANONICAL-MAP.md",
+        "token": "LayerJoins",
+        "reason": "Stale pre-M5 Tier-B module count and PassThrough/FiniteProbKrylov/16 LayerJoins.* summary at L150.",
+    },
+    {
+        "path": "theories/becoming/topics/CANONICAL-MAP.zh.md",
+        "token": "LayerJoins",
+        "reason": "Chinese mirror of CANONICAL-MAP.md Tier-B summary at L150 (tracked in zh-editions.json).",
+    },
 )
 
 PRESERVED_NEGATIVE_FIXTURES: tuple[dict[str, str], ...] = (
@@ -450,6 +481,36 @@ PRESERVED_NEGATIVE_FIXTURES: tuple[dict[str, str], ...] = (
         "path": "tools/research/daoli_glyph_dag.py",
         "token": '"PassThrough"',
         "reason": "FORBIDDEN_CORE_IMPORTS negative denylist preventing Init-only core from importing Mathlib shells (keep intact).",
+    },
+    {
+        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/check_scale_renormalization.py",
+        "token": '"LayerJoins"',
+        "reason": "L1_FORBIDDEN_IMPORTS denylist preventing L1 core from importing LayerJoins (keep intact).",
+    },
+    {
+        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/check_frontier_b.py",
+        "token": '"PassThrough"',
+        "reason": "L1 forbidden-import denylist preventing zero-axiom FrontierB core from importing PassThrough (keep intact).",
+    },
+    {
+        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/check_open_frontier.py",
+        "token": '"PassThrough"',
+        "reason": "ISOLATION_RULES zero_axiom_forbidden_prefixes denylist (keep intact).",
+    },
+    {
+        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/check_symbolic_flow.py",
+        "token": '"ObservationalFidelity"',
+        "reason": "L1 zero-axiom forbidden-import denylist (keep intact).",
+    },
+    {
+        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/check_transition_escape.py",
+        "token": '"ObservationalFidelity"',
+        "reason": "FORBIDDEN_L1_PREFIXES denylist (keep intact).",
+    },
+    {
+        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/check_human_ai_colearning.py",
+        "token": '"ObservationalFidelity"',
+        "reason": "FORBIDDEN_ZERO_AXIOM_PREFIXES denylist (keep intact).",
     },
 )
 
@@ -755,10 +816,18 @@ def _audit_live_shells(repo_root: Path) -> dict[str, Any]:
 
     expected_caller_files = sorted(c[0] for c in UFOLD1_CALLER_REWIRES)
     found_caller_files = sorted(c["lean_rel_path"] for c in live_lean_callers)
-    if found_caller_files != expected_caller_files:
+    if found_caller_files == expected_caller_files:
+        ufold1_mode = "pre_ufold1"
+    elif not found_caller_files:
+        ufold1_mode = "post_ufold1"
+    else:
         raise RuntimeError(
-            f"Live Lean shell callers mismatch UFOLD1 inventory: found={found_caller_files}, expected={expected_caller_files}"
+            "Live Lean shell callers must be either 0 (post_ufold1) or exact UFOLD1 pre-rewire "
+            f"inventory ({len(expected_caller_files)} lines); found={found_caller_files}"
         )
+
+    ed_chk_live = (lean_root / "endogenous-discovery/check_endogenous_discovery.py").read_text(encoding="utf-8")
+    ed_checker_rewired_live = '"ProbabilityCore.FiniteProbKrylov"' in ed_chk_live and '"FiniteProbKrylov"' not in ed_chk_live
 
     # Audit all live records in theories/becoming/results/records/*.json
     rec_dir = repo_root / "theories/becoming/results/records"
@@ -876,6 +945,25 @@ def _audit_live_shells(repo_root: Path) -> dict[str, Any]:
             "action": "rewrite_shell_paths_and_active_counts",
         })
 
+    prose_doc_audits: list[dict[str, Any]] = []
+    for item in PROSE_AND_COUNT_UPDATE_DOCS:
+        rel = item["path"]
+        fp = repo_root / rel
+        if not fp.is_file():
+            raise RuntimeError(f"Expected prose/count doc missing: {rel}")
+        lines = fp.read_text(encoding="utf-8").splitlines()
+        hit_lines = [i + 1 for i, ln in enumerate(lines) if item["token"] in ln]
+        if not hit_lines:
+            raise RuntimeError(f"Expected prose token {item['token']!r} missing in {rel}")
+        prose_doc_audits.append({
+            "path": rel,
+            "token": item["token"],
+            "hit_line_numbers": hit_lines,
+            "tracked_in_zh_editions": rel in tracked_zh,
+            "action": "update_stale_pre_m5_shell_counts_and_lists",
+            "reason": item["reason"],
+        })
+
     preserved_checks: list[dict[str, Any]] = []
     for fix in PRESERVED_NEGATIVE_FIXTURES:
         fp = repo_root / fix["path"]
@@ -903,7 +991,18 @@ def _audit_live_shells(repo_root: Path) -> dict[str, Any]:
         b["tier_b"] for b in freeze["freeze_bar"] if b.get("id") == "bar_3_three_tier_contracts"
     )
 
+    ft_live_txt = (repo_root / FREEZE_TEST_REL).read_text(encoding="utf-8")
+    ft_floor_match = re.search(r"self\.assertGreaterEqual\(live_total,\s*(\d+)\)", ft_live_txt)
+    freeze_test_floor_before = int(ft_floor_match.group(1)) if ft_floor_match else int(freeze_tier_b["expected_entries"])
+
+    zh_refresh = sorted(
+        {a["path"] for a in authored_doc_audits if a["tracked_in_zh_editions"]}
+        | {p["path"] for p in prose_doc_audits if p["tracked_in_zh_editions"]}
+    )
+
     return {
+        "ufold1_mode": ufold1_mode,
+        "ed_checker_rewired_live": ed_checker_rewired_live,
         "lake_libs_before": len(lake_libs),
         "lake_libs_after": len(lake_libs) - len(SHELL_LAKE_LIBS),
         "manifest_before": len(modules),
@@ -919,6 +1018,7 @@ def _audit_live_shells(repo_root: Path) -> dict[str, Any]:
         "historical_subtraction_report_before": int(sub_report["summary"]["manifest_module_count"]),
         "historical_subtraction_report_after": int(sub_report["summary"]["active_non_shell_count"]),
         "freeze_tier_b_before": freeze_tier_b,
+        "freeze_test_floor_before": freeze_test_floor_before,
         "arch_compat_alias_before": {
             lname: list(linfo.get("compat_alias_modules") or [])
             for lname, linfo in arch["layers"].items()
@@ -936,9 +1036,8 @@ def _audit_live_shells(repo_root: Path) -> dict[str, Any]:
         "paper_audits": paper_audits,
         "citation_manifest_checks": citation_manifest_checks,
         "authored_doc_audits": authored_doc_audits,
-        "zh_editions_refresh_targets": sorted(
-            a["path"] for a in authored_doc_audits if a["tracked_in_zh_editions"]
-        ),
+        "prose_doc_audits": prose_doc_audits,
+        "zh_editions_refresh_targets": zh_refresh,
         "preserved_negative_fixtures": preserved_checks,
     }
 
@@ -1150,10 +1249,15 @@ def _copy_rel_file(src_root: Path, dst_root: Path, rel: str) -> None:
     shutil.copy2(src, dst)
 
 
-def run_tempdir_dry_run(repo_root: Path) -> dict[str, Any]:
+def run_tempdir_dry_run(
+    repo_root: Path, *, simulate_post_ufold1_input: bool = False
+) -> dict[str, Any]:
     """Copy target manifests, records, papers, tools, and Lean tree into a tempdir,
-    apply UFOLD1 Slot 7 rewires + atomic M5 19-shell retirement, and verify all invariants.
+    apply UFOLD1 Slot 7 rewires (when in pre_ufold1 mode) + atomic M5 19-shell
+    retirement, and verify all invariants.
 
+    Supports BOTH `pre_ufold1` (11 live shell imports -> rewired in Phase 0) and
+    `post_ufold1` (0 live shell imports + already-rewired checker -> 0 rewires).
     ZERO `.lake` copies, ZERO `lean`/`lake` invocations, ZERO live checkout mutations.
     """
     lean_root = repo_root / LEAN_REL_ROOT
@@ -1220,36 +1324,80 @@ def run_tempdir_dry_run(repo_root: Path) -> dict[str, Any]:
             *AFFECTED_RECORD_FILES,
             *AFFECTED_PAPER_FILES,
             *AFFECTED_AUTHORED_DOCS,
+            *(fix["path"] for fix in PRESERVED_NEGATIVE_FIXTURES),
             (LEAN_REL_ROOT / "crypto-closure/check_crypto_closure.py").as_posix(),
             (LEAN_REL_ROOT / "endogenous-discovery/check_endogenous_discovery.py").as_posix(),
-            (LEAN_REL_ROOT / "endogenous-discovery/test_endogenous_discovery_tampers.py").as_posix(),
-            (LEAN_REL_ROOT / "probability-closure/check_probability_closure.py").as_posix(),
             (LEAN_REL_ROOT / "probability-closure/test_probability_closure_tampers.py").as_posix(),
             "experiments/cognitive-grammar-dissection/mathlib_host_bridge.py",
             "experiments/cognitive-grammar-dissection/test_mathlib_host_bridge.py",
+            "experiments/continuous-ontology-lab/check_continuous_ontology_lab.py",
             "experiments/external-review-kit/tier1_rewire_plan.py",
             "experiments/wall3-fixed-point/wall3_glyph_algebra.json",
         )
-        for rel in extra_targets:
+        for rel in dict.fromkeys(extra_targets):
             _copy_rel_file(repo_root, tmp_root, rel)
 
-        # --- PHASE 0: Simulate UFOLD1 Slot 7 prerequisite rewires inside tempdir ---
+        # Optional test harness toggle: pre-apply UFOLD1 Slot 7 onto tempdir inputs
+        # before Phase 0 so unit tests can exercise the exact post_ufold1 code path.
+        if simulate_post_ufold1_input:
+            for rel_lean, old_imp, new_imp in UFOLD1_CALLER_REWIRES:
+                fp = tmp_lean / rel_lean
+                txt = fp.read_text(encoding="utf-8")
+                pattern = re.compile(rf"(?m)^(\s*){re.escape(old_imp)}(\s*)$")
+                new_txt, _ = pattern.subn(rf"\1{new_imp}\2", txt)
+                fp.write_text(new_txt, encoding="utf-8")
+            ed_pre = tmp_lean / "endogenous-discovery/check_endogenous_discovery.py"
+            ed_pre.write_text(
+                ed_pre.read_text(encoding="utf-8").replace(
+                    '"FiniteProbKrylov"', '"ProbabilityCore.FiniteProbKrylov"'
+                ),
+                encoding="utf-8",
+            )
+
+        # --- PHASE 0: Simulate UFOLD1 Slot 7 prerequisite rewires if pre_ufold1 (no-op if post_ufold1) ---
         ufold1_rewires_applied = 0
+        ufold1_already_rewired = 0
         for rel_lean, old_imp, new_imp in UFOLD1_CALLER_REWIRES:
             fp = tmp_lean / rel_lean
             txt = fp.read_text(encoding="utf-8")
-            pattern = re.compile(rf"(?m)^(\s*){re.escape(old_imp)}(\s*)$")
-            new_txt, count = pattern.subn(rf"\1{new_imp}\2", txt)
-            if count != 1:
-                raise RuntimeError(f"Tempdir UFOLD1 rewire expected 1 match in {rel_lean}, got {count}")
-            fp.write_text(new_txt, encoding="utf-8")
-            ufold1_rewires_applied += count
+            old_pat = re.compile(rf"(?m)^(\s*){re.escape(old_imp)}(\s*)$")
+            new_pat = re.compile(rf"(?m)^(\s*){re.escape(new_imp)}(\s*)$")
+            if old_pat.search(txt):
+                new_txt, count = old_pat.subn(rf"\1{new_imp}\2", txt)
+                if count != 1:
+                    raise RuntimeError(f"Tempdir UFOLD1 rewire expected 1 match in {rel_lean}, got {count}")
+                fp.write_text(new_txt, encoding="utf-8")
+                ufold1_rewires_applied += count
+            elif new_pat.search(txt):
+                ufold1_already_rewired += 1
+            else:
+                raise RuntimeError(
+                    f"Tempdir UFOLD1 check found neither `{old_imp}` nor `{new_imp}` in {rel_lean}"
+                )
+
+        if ufold1_rewires_applied == len(UFOLD1_CALLER_REWIRES) and ufold1_already_rewired == 0:
+            detected_ufold1_mode = "pre_ufold1"
+        elif ufold1_rewires_applied == 0 and ufold1_already_rewired == len(UFOLD1_CALLER_REWIRES):
+            detected_ufold1_mode = "post_ufold1"
+        else:
+            raise RuntimeError(
+                f"Mixed/partial UFOLD1 state in tempdir: applied={ufold1_rewires_applied}, already={ufold1_already_rewired}"
+            )
 
         ed_chk = tmp_lean / "endogenous-discovery/check_endogenous_discovery.py"
         ed_txt = ed_chk.read_text(encoding="utf-8")
-        if '"FiniteProbKrylov"' not in ed_txt:
-            raise RuntimeError("Expected FiniteProbKrylov in endogenous-discovery/check_endogenous_discovery.py")
-        ed_chk.write_text(ed_txt.replace('"FiniteProbKrylov"', '"ProbabilityCore.FiniteProbKrylov"'), encoding="utf-8")
+        if '"FiniteProbKrylov"' in ed_txt:
+            ed_chk.write_text(
+                ed_txt.replace('"FiniteProbKrylov"', '"ProbabilityCore.FiniteProbKrylov"'),
+                encoding="utf-8",
+            )
+            ed_checker_rewired_in_sim = True
+        elif '"ProbabilityCore.FiniteProbKrylov"' in ed_txt:
+            ed_checker_rewired_in_sim = False
+        else:
+            raise RuntimeError(
+                "Expected either FiniteProbKrylov or ProbabilityCore.FiniteProbKrylov in endogenous-discovery/check_endogenous_discovery.py"
+            )
 
         # --- PHASE 1: Apply Atomic M5 19-Shell Retirement Patch inside tempdir ---
         # 1a. Delete all 4 shell directories (65 files including 23 .lean files & LayerJoins.lean umbrella)
@@ -1301,15 +1449,16 @@ def run_tempdir_dry_run(repo_root: Path) -> dict[str, Any]:
 
         ft_path = tmp_root / FREEZE_TEST_REL
         ft_txt = ft_path.read_text(encoding="utf-8")
-        if "self.assertGreaterEqual(live_total, 120)" not in ft_txt:
-            raise RuntimeError("Expected floor check `self.assertGreaterEqual(live_total, 120)` in test_foundation_freeze.py")
-        ft_path.write_text(
-            ft_txt.replace(
-                "self.assertGreaterEqual(live_total, 120)",
-                f"self.assertGreaterEqual(live_total, {active_total})",
-            ),
-            encoding="utf-8",
+        ft_new, ft_count = re.subn(
+            r"self\.assertGreaterEqual\(live_total,\s*\d+\)",
+            f"self.assertGreaterEqual(live_total, {active_total})",
+            ft_txt,
         )
+        if ft_count != 1:
+            raise RuntimeError(
+                f"Expected exactly 1 floor check `self.assertGreaterEqual(live_total, N)` in test_foundation_freeze.py, got {ft_count}"
+            )
+        ft_path.write_text(ft_new, encoding="utf-8")
 
         # 1f. Canonicalize all 7 record JSONs
         record_binding_errors: list[str] = []
@@ -1374,6 +1523,19 @@ def run_tempdir_dry_run(repo_root: Path) -> dict[str, Any]:
                 encoding="utf-8",
             )
 
+        # Patch continuous-ontology-lab checker (drop deleted pass-through dir mapping -> real-dynamics)
+        col_fp = tmp_root / "experiments/continuous-ontology-lab/check_continuous_ontology_lab.py"
+        col_txt = col_fp.read_text(encoding="utf-8")
+        if '"PassThrough": LEAN_ROOT / "pass-through"' not in col_txt:
+            raise RuntimeError("Expected PassThrough dir mapping in check_continuous_ontology_lab.py")
+        col_fp.write_text(
+            col_txt.replace(
+                '"PassThrough": LEAN_ROOT / "pass-through"',
+                '"RealDynamics": LEAN_ROOT / "real-dynamics"',
+            ),
+            encoding="utf-8",
+        )
+
         # Mark tier1_rewire_plan.py retired in tempdir simulation
         t1_fp = tmp_root / "experiments/external-review-kit/tier1_rewire_plan.py"
         t1_fp.write_text(
@@ -1387,19 +1549,19 @@ def run_tempdir_dry_run(repo_root: Path) -> dict[str, Any]:
             (LEAN_REL_ROOT / "crypto-closure/check_crypto_closure.py").as_posix(),
             "experiments/cognitive-grammar-dissection/mathlib_host_bridge.py",
             "experiments/cognitive-grammar-dissection/test_mathlib_host_bridge.py",
+            "experiments/continuous-ontology-lab/check_continuous_ontology_lab.py",
             "experiments/external-review-kit/tier1_rewire_plan.py",
             "experiments/wall3-fixed-point/wall3_glyph_algebra.json",
         ):
             if SHELL_DIR_PATH_RE.search((tmp_root / check_rel).read_text(encoding="utf-8")):
                 leftover_script_shell_paths.append(check_rel)
 
-        # Verify preserved L1 negative tamper fixtures are still intact
-        ed_tamp_ok = "import ObservationalFidelity" in (
-            tmp_lean / "endogenous-discovery/test_endogenous_discovery_tampers.py"
-        ).read_text(encoding="utf-8")
-        pc_deny_ok = '"ObservationalFidelity"' in (
-            tmp_lean / "probability-closure/check_probability_closure.py"
-        ).read_text(encoding="utf-8")
+        # Verify ALL 12 preserved L1 negative tamper/denylist fixtures remain intact
+        preserved_missing: list[str] = []
+        for fix in PRESERVED_NEGATIVE_FIXTURES:
+            txt = (tmp_root / fix["path"]).read_text(encoding="utf-8")
+            if fix["token"] not in txt:
+                preserved_missing.append(fix["path"])
 
         # --- PHASE 2: Run full manifest sync, DAG, Gate 4, and Freeze checks on tmp_lean ---
         sync_report = _check_tempdir_manifest_sync_and_dag(tmp_lean)
@@ -1436,14 +1598,19 @@ def run_tempdir_dry_run(repo_root: Path) -> dict[str, Any]:
             "repo_working_tree_untouched": True,
             "staged_shell_files_deleted": staged_shell_files,
             "staged_active_lean_files": staged_lean_files,
+            "ufold1_mode": detected_ufold1_mode,
             "ufold1_rewires_applied": ufold1_rewires_applied,
+            "ufold1_already_rewired": ufold1_already_rewired,
+            "ed_checker_rewired_in_sim": ed_checker_rewired_in_sim,
             "deleted_shell_dirs_remaining": deleted_dirs_remaining,
             "leftover_record_shell_paths": leftover_record_shell_paths,
             "record_binding_errors": record_binding_errors,
             "leftover_paper_shell_paths": leftover_paper_shell_paths,
             "leftover_doc_shell_paths": leftover_doc_shell_paths,
             "leftover_script_shell_paths": leftover_script_shell_paths,
-            "l1_negative_tamper_fixtures_preserved": bool(ed_tamp_ok and pc_deny_ok),
+            "preserved_negative_fixtures_count": len(PRESERVED_NEGATIVE_FIXTURES) - len(preserved_missing),
+            "preserved_negative_fixtures_missing": preserved_missing,
+            "l1_negative_tamper_fixtures_preserved": not preserved_missing,
             "manifest_sync": sync_report,
             "gate4_admission_cards": {
                 "missing_count": len(missing_cards),
@@ -1538,6 +1705,12 @@ def build_retirement_manifest(repo_root: Path, run_dry_run: bool = True) -> dict
             "details": "Refresh alongside full_set_125_dissection.json and host_bridge_receipt.json after mathlib_host_bridge.py repoint.",
         },
         {
+            "path": "experiments/continuous-ontology-lab/check_continuous_ontology_lab.py",
+            "category": "experiment_lab_checker_dir_map",
+            "action": "repoint_retired_passthrough_dir_mapping",
+            "details": 'Replace L79 `"PassThrough": LEAN_ROOT / "pass-through"` with `"RealDynamics": LEAN_ROOT / "real-dynamics"` (dir deleted in M5).',
+        },
+        {
             "path": "experiments/wall3-fixed-point/wall3_glyph_algebra.json",
             "category": "wall3_prc10_coordinated",
             "action": "repoint_domain_module_with_hc1_prc10",
@@ -1546,8 +1719,11 @@ def build_retirement_manifest(repo_root: Path, run_dry_run: bool = True) -> dict
         {
             "path": "tools/research/tests/test_foundation_freeze.py",
             "category": "repo_gate_test",
-            "action": "lower_tier_b_floor_from_120_to_103",
-            "details": "Update L341 self.assertGreaterEqual(live_total, 120) -> 103 in lockstep with _process/FOUNDATION-FREEZE-v1.json.",
+            "action": f"update_tier_b_floor_from_{audit['freeze_test_floor_before']}_to_{audit['manifest_after']}",
+            "details": (
+                f"Update L341 self.assertGreaterEqual(live_total, {audit['freeze_test_floor_before']}) -> "
+                f"{audit['manifest_after']} in lockstep with _process/FOUNDATION-FREEZE-v1.json."
+            ),
         },
         {
             "path": "tools/research/architecture_map.py",
@@ -1592,25 +1768,29 @@ def build_retirement_manifest(repo_root: Path, run_dry_run: bool = True) -> dict
         },
         {
             "gate": "HC1-4_live_records_strict_fresh",
-            "status": "patch_required_for_7_of_767_records",
+            "status": f"patch_required_for_{len(audit['records_with_shell_paths'])}_of_{audit['total_live_records_scanned']}_records",
             "detail": (
-                f"Scanned all {audit['total_live_records_scanned']} live records: exactly 7 cite shell .lean/checker/receipt paths "
-                f"(and already carry canonical mother proof_bindings side-by-side); 11 additional records mention preserved "
-                f"Lean namespaces/prose only and require no path migration."
+                f"Scanned all {audit['total_live_records_scanned']} live records: exactly {len(audit['records_with_shell_paths'])} "
+                f"cite shell .lean/checker/receipt paths (and already carry canonical mother proof_bindings side-by-side); "
+                f"{len(audit['records_prose_or_ns_only'])} additional records mention preserved Lean namespaces/prose only and require no path migration."
             ),
         },
         {
             "gate": "HC1-5_en_zh_fronts_and_zh_editions",
             "status": "patch_required_plus_zh_fronts_refresh",
             "detail": (
-                "Update 7 EN/ZH docs under theories/becoming/ plus 3 Lean package READMEs; run "
-                "tools/research/zh_fronts.py --revised on ALIGNMENT-FOUNDATION.zh.md and KERNEL.zh.md to refresh _process/navigation/zh-editions.json."
+                f"Update {len(audit['authored_doc_audits'])} shell-path authored docs + {len(audit['prose_doc_audits'])} stale count/prose fronts "
+                f"(HUMAN-AUDIT-GUIDE & CANONICAL-MAP EN/ZH); run tools/research/zh_fronts.py --revised on "
+                f"{', '.join(audit['zh_editions_refresh_targets'])} to refresh _process/navigation/zh-editions.json."
             ),
         },
         {
             "gate": "HC1-6_wall3_census_refresh",
             "status": "coordinate_with_hc1_prc10",
-            "detail": "Because lakefile.toml changes (104 -> 100 libs), HC1 runs verify_wall3_fixed_point.py --write-census at train time (PRC10 owns experiments/wall3-fixed-point/).",
+            "detail": (
+                f"Because lakefile.toml changes ({audit['lake_libs_before']} -> {audit['lake_libs_after']} libs), "
+                f"HC1 runs verify_wall3_fixed_point.py --write-census at train time (PRC10 owns experiments/wall3-fixed-point/)."
+            ),
         },
     ]
 
@@ -1633,10 +1813,11 @@ def build_retirement_manifest(repo_root: Path, run_dry_run: bool = True) -> dict
         {
             "trap": "UFOLD1-4_preserve_l1_negative_tamper_fixtures",
             "paths": [p["path"] for p in PRESERVED_NEGATIVE_FIXTURES],
-            "resolution": "Keep all 6 L1 negative tamper/denylist fixtures intact; never delete negative guards.",
+            "resolution": f"Keep all {len(PRESERVED_NEGATIVE_FIXTURES)} L1 negative tamper/denylist fixtures intact; never delete negative guards.",
         },
     ]
 
+    zh_targets_cli = " ".join(audit["zh_editions_refresh_targets"])
     post_cutover_commands = [
         "PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest tools.research.tests.test_lean_manifest_sync tools.research.tests.test_anti_drift_gates tools.research.tests.test_foundation_freeze -v",
         "PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/check_periphery.py --check-stale --check-tampers",
@@ -1644,7 +1825,7 @@ def build_retirement_manifest(repo_root: Path, run_dry_run: bool = True) -> dict
         "PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.research.research render",
         "PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.research.research check --strict-fresh",
         "PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.research.research links",
-        "PYTHONDONTWRITEBYTECODE=1 python3 -B -O tools/research/zh_fronts.py --revised theories/becoming/ALIGNMENT-FOUNDATION.zh.md theories/becoming/KERNEL.zh.md",
+        f"PYTHONDONTWRITEBYTECODE=1 python3 -B -O tools/research/zh_fronts.py --revised {zh_targets_cli}",
         "PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/wall3-fixed-point/verify_wall3_fixed_point.py --write-census",
         "PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest experiments/cognitive-grammar-dissection/test_mathlib_host_bridge.py experiments/external-review-kit/test_tier1_rewire_plan.py -v",
     ]
@@ -1653,14 +1834,18 @@ def build_retirement_manifest(repo_root: Path, run_dry_run: bool = True) -> dict
         "schema_version": 1,
         "kit_name": "M5_19_Shell_Atomic_Retirement_Kit",
         "status": "ready_after_ufold1_slot7",
+        "ufold1_mode_detected": audit["ufold1_mode"],
         "audit_mode": "EXACT_LEAN=0_static_stdlib",
         "rule2_note": "All 19 targets are verified 0-declaration compat-alias forwarding shells explicitly subsumed by canonical mother modules (Rule 4); zero-hit unmapped modules remain untouched as unmapped_yet per Rule 2.",
         "prerequisite": {
             "row": "UFOLD1",
             "slot": "Solo -j 1 Slot 7",
+            "detected_mode": audit["ufold1_mode"],
             "caller_packages_rewired": 7,
             "lean_import_lines_rewired": len(UFOLD1_CALLER_REWIRES),
+            "live_lean_callers_remaining": len(audit["live_lean_callers"]),
             "checker_allowlist_rewired": (LEAN_REL_ROOT / "endogenous-discovery/check_endogenous_discovery.py").as_posix(),
+            "ed_checker_already_rewired_live": audit["ed_checker_rewired_live"],
             "rewires": [
                 {
                     "path": (LEAN_REL_ROOT / p).as_posix(),
@@ -1675,14 +1860,19 @@ def build_retirement_manifest(repo_root: Path, run_dry_run: bool = True) -> dict
                 "before": audit["manifest_before"],
                 "after": audit["manifest_after"],
                 "delta": audit["manifest_after"] - audit["manifest_before"],
+                "dynamic_computation_note": (
+                    "Computed dynamically from live periphery-manifest.json at runtime; "
+                    "pre-HC-TRAIN-68 main snapshot is 122 -> 103, and post-SS1 LivingCoexistence (#123) yields 123 -> 104 (delta always -19)."
+                ),
             },
             "historical_subtraction_report_baseline": {
                 "before": audit["historical_subtraction_report_before"],
                 "after": audit["historical_subtraction_report_after"],
                 "delta": audit["historical_subtraction_report_after"] - audit["historical_subtraction_report_before"],
                 "reconciliation_note": (
-                    "Since subtraction_report.json (121 -> 102), AestheticMirrorDeepening and AlignmentFrontiers "
-                    "landed (+2) and DaoliGrammarHostBridge retired into DaoliL2 (-1), giving live HEAD 122 -> 103."
+                    f"Historical subtraction_report.json baseline was {audit['historical_subtraction_report_before']} -> "
+                    f"{audit['historical_subtraction_report_after']}; live checkout at generation time is "
+                    f"{audit['manifest_before']} -> {audit['manifest_after']} (delta {audit['manifest_after'] - audit['manifest_before']})."
                 ),
             },
             "compat_alias_shells": {
@@ -1750,8 +1940,10 @@ def build_retirement_manifest(repo_root: Path, run_dry_run: bool = True) -> dict
         },
         "authored_doc_and_zh_front_migrations": {
             "authored_docs_count": len(audit["authored_doc_audits"]),
+            "prose_and_count_docs_count": len(audit["prose_doc_audits"]),
             "zh_editions_refresh_targets": audit["zh_editions_refresh_targets"],
             "targets": audit["authored_doc_audits"],
+            "prose_and_count_targets": audit["prose_doc_audits"],
         },
         "tool_checker_and_experiment_updates": tool_and_experiment_updates,
         "preserved_negative_fixtures": audit["preserved_negative_fixtures"],
