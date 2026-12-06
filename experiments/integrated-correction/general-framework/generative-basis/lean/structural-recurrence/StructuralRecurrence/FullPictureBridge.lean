@@ -1,4 +1,5 @@
 import StructuralRecurrence.Core
+import StructuralRecurrence.DynamicalVitality
 import StructuralRecurrence.VitalitySpectrum
 import Becoming.DeadlineCore
 import Becoming.DownstreamConcernAndMediatedReturn
@@ -9,7 +10,7 @@ import Becoming.Kernel.Modal
 /-!
 # StructuralRecurrence.FullPictureBridge — Unifying the Five Evaluative Axes & Non-Entailments (`L1`, `0` axioms)
 
-AI-written (Row `SR2`, 6 December 2026). Pure `0`-axiom, `Init`-only bridge unifying the five
+AI-written (Rows `SR2`–`SR3`, 7 December 2026). Pure `0`-axiom, `Init`-only bridge unifying the five
 evaluative axes (`理—真假`, `验—对错`, `用—好坏`, `生—善恶`, `公—通隔`) across `StructuralRecurrence`
 and the `Becoming` core spine:
 1. **Model–World Boundary (`理: 真 ⊭ 验: 对`):** Joins
@@ -22,15 +23,14 @@ and the `Becoming` core spine:
    that exact diagnosis (`0` detection delay) still fails when switching arrives past the deadline,
    whereas in-time turnaround closes the gap and restores viability.
 3. **Is–Ought Boundary & `L4` Bifurcation (`用: 好 ⊭ 生: 善`, `智 ⊭ 仁`):** Uses
-   `Becoming.Kernel.Modal.ParamIndep.cannot_entail` on `MeetsL4` and `MeetsA2` vs.
-   `Orientation.towardLife`, proving `l4_not_entails_towardLife`, `a2_not_entails_towardLife`, and
-   `l4_admits_clearEyed_one_way_drain`.
+   `Becoming.Kernel.Modal.ParamIndep.cannot_entail` on `VitalityProfile` projections and directly on
+   `DynSystem` (`dynL4_not_entails_towardLife`, `dynA2_not_entails_towardLife`,
+   `dynL4_admits_clearEyed_extractor_witness`), backed by concrete `DynamicalVitality` systems.
 4. **Orthogonal Common Ground (`通 ⊭ 善`, `通 ⊭ 对`) & Reverse Breaks (`善 ⊭ 好/对/真`):**
-   Finite `Type 0` witnesses over `JointAgentPair` / `MutualAgreement` proving collusive agreement
-   need neither serve life (`collusive_agreement_not_entails_towardLife`) nor renew external
-   conditions (`agreement_not_entails_external_renewal`), while `Orientation.towardLife` entails
-   neither viability (`towardLife_not_entails_viability`) nor unceasing recurrence
-   (`towardLife_not_entails_classUnceasing`).
+   `Type 0` witnesses over `JointAgentPair` / `MutualAgreement` (backed by real `Becoming.Web` and
+   `Becoming.Flow` components, with zero raw `Bool` renewal shells) and `DynPairAgreement` /
+   `DynSystem` (`dynCollusive_not_entails_external_renewal`), plus reverse breaks
+   (`towardLife_not_entails_viability`, `towardLife_not_entails_classUnceasing`).
 
 Not proved and outside this module (Rule 2 limitations): empirical premise recognition on physical,
 biological, or neural substrates; certification of eternal recurrence from finite logs; or
@@ -148,7 +148,8 @@ theorem mediated_latency_excess_impossibility {S' Dist : Type}
 
 /-- **Firewall 2 (`l4_not_entails_towardLife`, `智 ⊭ 仁`):**
 Full `L4` structural capability (`MeetsL4`) is parameter-independent of `Orientation` and never
-entails `Orientation.towardLife` (`Becoming.Kernel.Modal.ParamIndep.cannot_entail`). -/
+entails `Orientation.towardLife` (`Becoming.Kernel.Modal.ParamIndep.cannot_entail`), witnessed by
+`reflectiveSymbiosisSystem.toVitalityProfile`. -/
 theorem l4_not_entails_towardLife :
     ¬ (∀ (v : VitalityProfile) (o : Orientation), MeetsL4 v → o = Orientation.towardLife) :=
   Becoming.Kernel.Modal.ParamIndep.cannot_entail
@@ -156,14 +157,14 @@ theorem l4_not_entails_towardLife :
     (law := fun v (_ : Orientation) => MeetsL4 v)
     (Becoming.Kernel.Modal.paramIndep_of_dynamics MeetsL4)
     (Target := fun o => o = Orientation.towardLife)
-    (d := ⟨True, True, True, True, True⟩) (v := Orientation.towardLife)
+    (d := reflectiveSymbiosisSystem.toVitalityProfile) (v := Orientation.towardLife)
     (v₀ := Orientation.againstLife)
-    ⟨⟨⟨⟨trivial, trivial⟩, trivial⟩, trivial⟩, trivial⟩
+    reflectiveSymbiosisSystem_l4
     (fun hEq => Orientation.noConfusion hEq)
 
 /-- **Disembodied AI Bifurcation (`a2_not_entails_towardLife`):**
-Reflective software agency (`MeetsA2` without native `MeetsL2`) likewise never entails
-`Orientation.towardLife`. -/
+Reflective software agency (`MeetsA2` without native `MeetsL2`, witnessed by
+`softwareAgentSystem.toVitalityProfile`) likewise never entails `Orientation.towardLife`. -/
 theorem a2_not_entails_towardLife :
     ¬ (∀ (v : VitalityProfile) (o : Orientation), MeetsA2 v → o = Orientation.towardLife) :=
   Becoming.Kernel.Modal.ParamIndep.cannot_entail
@@ -171,44 +172,101 @@ theorem a2_not_entails_towardLife :
     (law := fun v (_ : Orientation) => MeetsA2 v)
     (Becoming.Kernel.Modal.paramIndep_of_dynamics MeetsA2)
     (Target := fun o => o = Orientation.towardLife)
-    (d := ⟨True, True, False, True, True⟩) (v := Orientation.towardLife)
+    (d := softwareAgentSystem.toVitalityProfile) (v := Orientation.towardLife)
     (v₀ := Orientation.againstLife)
-    ⟨trivial, trivial⟩
+    softwareAgentSystem_a2
     (fun hEq => Orientation.noConfusion hEq)
 
 /-- **Clear-Eyed One-Way Drain Witness (`l4_admits_clearEyed_one_way_drain`):**
-An `L4`-capable agent with an exact detector separating `DrainState.healthy` from
-`DrainState.hiddenDrain` can still hold `Orientation.againstLife` (`智 ⊭ 仁`). -/
+An `L4`-capable agent (`extractorL4System.toVitalityProfile`) with an exact detector separating
+`DrainState.healthy` from `DrainState.hiddenDrain` can still hold `Orientation.againstLife`
+(`智 ⊭ 仁`). -/
 theorem l4_admits_clearEyed_one_way_drain :
     ∃ (v : VitalityProfile) (detect : DrainState → Bool) (o : Orientation),
       MeetsL4 v ∧
       (detect DrainState.healthy ≠ detect DrainState.hiddenDrain) ∧
       o = Orientation.againstLife :=
-  ⟨⟨True, True, True, True, True⟩,
+  ⟨extractorL4System.toVitalityProfile,
    (fun s => match s with | .healthy => false | .hiddenDrain => true),
    Orientation.againstLife,
-   ⟨⟨⟨⟨trivial, trivial⟩, trivial⟩, trivial⟩, trivial⟩,
+   extractorL4System_l4,
    fun h => Bool.noConfusion h,
    rfl⟩
 
+/-- **`DynSystem`-level `L4` Non-Entailment (`dynL4_not_entails_towardLife`):**
+At the full `DynSystem` level, `D.L4` is parameter-independent of `Orientation` and never entails
+`Orientation.towardLife` (`Becoming.Kernel.Modal.ParamIndep.cannot_entail`). -/
+theorem dynL4_not_entails_towardLife :
+    ¬ (∀ (D : DynSystem) (o : Orientation), D.L4 → o = Orientation.towardLife) :=
+  Becoming.Kernel.Modal.ParamIndep.cannot_entail
+    (D := DynSystem) (V := Orientation)
+    (law := fun D (_ : Orientation) => D.L4)
+    (Becoming.Kernel.Modal.paramIndep_of_dynamics DynSystem.L4)
+    (Target := fun o => o = Orientation.towardLife)
+    (d := toDynSystem reflectiveSymbiosisSystem)
+    (v := Orientation.towardLife) (v₀ := Orientation.againstLife)
+    reflectiveSymbiosisSystem_l4
+    (fun hEq => Orientation.noConfusion hEq)
+
+/-- **`DynSystem`-level `A2` Non-Entailment (`dynA2_not_entails_towardLife`):**
+At the full `DynSystem` level, `D.A2` (witnessed by `softwareAgentSystem`) never entails
+`Orientation.towardLife`. -/
+theorem dynA2_not_entails_towardLife :
+    ¬ (∀ (D : DynSystem) (o : Orientation), D.A2 → o = Orientation.towardLife) :=
+  Becoming.Kernel.Modal.ParamIndep.cannot_entail
+    (D := DynSystem) (V := Orientation)
+    (law := fun D (_ : Orientation) => D.A2)
+    (Becoming.Kernel.Modal.paramIndep_of_dynamics DynSystem.A2)
+    (Target := fun o => o = Orientation.towardLife)
+    (d := toDynSystem softwareAgentSystem)
+    (v := Orientation.towardLife) (v₀ := Orientation.againstLife)
+    softwareAgentSystem_a2
+    (fun hEq => Orientation.noConfusion hEq)
+
+/-- **`DynSystem`-level Clear-Eyed Extractor Witness (`dynL4_admits_clearEyed_extractor_witness`):**
+A `DynSystem` satisfying `D.L4` whose refined readout separates coarse-merged states (`s₁`, `s₂`)
+can still hold `Orientation.againstLife` (`ParamIndep.admits_rival`). -/
+theorem dynL4_admits_clearEyed_extractor_witness :
+    ∃ (D : DynSystem) (s₁ s₂ : D.St) (o : Orientation),
+      D.L4 ∧
+      (D.sys.qCoarse s₁ = D.sys.qCoarse s₂ ∧ D.sys.qFull s₁ ≠ D.sys.qFull s₂) ∧
+      o = Orientation.againstLife :=
+  let hAdmit :=
+    (Becoming.Kernel.Modal.paramIndep_of_dynamics (V := Orientation) DynSystem.L4).admits_rival
+      (Target := fun o => o = Orientation.towardLife)
+      (d := toDynSystem extractorL4System) (v := Orientation.towardLife)
+      (v₀ := Orientation.againstLife)
+      extractorL4System_l4 (fun hEq => Orientation.noConfusion hEq)
+  ⟨toDynSystem extractorL4System, AgentState.nominal, AgentState.hiddenDrain,
+   Orientation.againstLife,
+   hAdmit.1, ⟨rfl, fun h => AgentState.noConfusion h⟩, rfl⟩
+
 /-! ## 4. Orthogonal Common Ground (`通 ⊭ 善`, `通 ⊭ 对`) & Reverse Breaks (`善 ⊭ 好/对/真`) -/
 
-/-- Finite `Type 0` two-agent coordination profile separating shared legibility/protocol
-agreement (`codeA`, `codeB`, axis `公—通隔`) from external renewal (`extRenewed`). -/
+/-- Two-agent coordination profile pairing reflective capability profiles and shared legibility
+codes (`codeA`, `codeB`, axis `公—通隔`) with an explicit `Becoming.Web` and `Becoming.Flow`
+external substrate. -/
 structure JointAgentPair : Type where
   agentA : VitalityProfile
   agentB : VitalityProfile
   codeA : Bool
   codeB : Bool
-  extRenewed : Bool
+  extWeb : Becoming.Web Bool (Sum Bool Nat)
+  extFlow : Becoming.Flow Bool (Sum Bool Nat)
+
+/-- Derived boolean indicator of whether the pair's flow gives positively to the external
+condition `Sum.inr 0` at step `0`. -/
+def JointAgentPair.extRenewed (p : JointAgentPair) : Bool :=
+  Nat.blt 0 (p.extFlow.given 0 (Sum.inr 0))
 
 /-- Exact shared legibility / mutual protocol agreement (`通`) between two agents. -/
 def MutualAgreement (p : JointAgentPair) : Prop :=
   p.codeA = p.codeB
 
 /-- **Collusive Extraction Witness (`通 ⊭ 善`):**
-Two reflective agents (`MeetsA2`) with exact shared agreement (`MutualAgreement p`) never entail
-`Orientation.towardLife` (`Becoming.Kernel.Modal.ParamIndep.cannot_entail`). -/
+Two reflective agents (`MeetsA2`, projected from `softwareAgentSystem`) with exact shared agreement
+(`MutualAgreement p`) never entail `Orientation.towardLife`
+(`Becoming.Kernel.Modal.ParamIndep.cannot_entail`). -/
 theorem collusive_agreement_not_entails_towardLife :
     ¬ (∀ (p : JointAgentPair) (o : Orientation),
         MeetsA2 p.agentA ∧ MeetsA2 p.agentB ∧ MutualAgreement p → o = Orientation.towardLife) :=
@@ -218,9 +276,10 @@ theorem collusive_agreement_not_entails_towardLife :
     (Becoming.Kernel.Modal.paramIndep_of_dynamics
       (fun p => MeetsA2 p.agentA ∧ MeetsA2 p.agentB ∧ MutualAgreement p))
     (Target := fun o => o = Orientation.towardLife)
-    (d := ⟨⟨True, True, False, True, True⟩, ⟨True, True, False, True, True⟩, true, true, false⟩)
+    (d := ⟨softwareAgentSystem.toVitalityProfile, softwareAgentSystem.toVitalityProfile,
+           true, true, extractorWeb, collusiveFlow⟩)
     (v := Orientation.towardLife) (v₀ := Orientation.againstLife)
-    ⟨⟨trivial, trivial⟩, ⟨trivial, trivial⟩, rfl⟩
+    ⟨softwareAgentSystem_a2, softwareAgentSystem_a2, rfl⟩
     (fun hEq => Orientation.noConfusion hEq)
 
 /-- **Consensus vs. Reality (`通 ⊭ 对`):**
@@ -231,13 +290,39 @@ theorem agreement_not_entails_external_renewal :
         MeetsA2 p.agentA ∧ MeetsA2 p.agentB ∧ MutualAgreement p → p.extRenewed = true) := by
   intro h
   have hEq : false = true :=
-    h ⟨⟨True, True, False, True, True⟩, ⟨True, True, False, True, True⟩, true, true, false⟩
-      ⟨⟨trivial, trivial⟩, ⟨trivial, trivial⟩, rfl⟩
+    h ⟨softwareAgentSystem.toVitalityProfile, softwareAgentSystem.toVitalityProfile,
+       true, true, extractorWeb, collusiveFlow⟩
+      ⟨softwareAgentSystem_a2, softwareAgentSystem_a2, rfl⟩
   exact Bool.noConfusion hEq
+
+/-- Protocol-code pair for `DynSystem`-level mutual legibility checks. -/
+structure DynPairAgreement : Type where
+  codeA : Bool
+  codeB : Bool
+
+/-- Mutual protocol code equality (`通`). -/
+def DynPairAgreement.agree (c : DynPairAgreement) : Prop :=
+  c.codeA = c.codeB
+
+/-- **`DynSystem`-level Collusive Consensus Non-Entailment (`通 ⊭ 对`):**
+Protocol agreement `c.agree` paired with `D.A2` never entails open external feeding `D.OpenFlux`
+(`Becoming.Kernel.Modal.ParamIndep.cannot_entail`, witnessed by `collusivePairSystem`). -/
+theorem dynCollusive_not_entails_external_renewal :
+    ¬ (∀ (c : DynPairAgreement) (D : DynSystem), c.agree → D.A2 → D.OpenFlux) :=
+  Becoming.Kernel.Modal.ParamIndep.cannot_entail
+    (D := DynPairAgreement) (V := DynSystem)
+    (law := fun c (_ : DynSystem) => c.agree)
+    (Becoming.Kernel.Modal.paramIndep_of_dynamics DynPairAgreement.agree)
+    (Target := fun D => D.A2 → D.OpenFlux)
+    (d := ⟨true, true⟩)
+    (v := toDynSystem reflectiveSymbiosisSystem)
+    (v₀ := toDynSystem collusivePairSystem)
+    rfl
+    (fun hImp => collusivePairSystem_not_openFlux (hImp collusivePairSystem_a2))
 
 /-- **Reverse Break 1 (`善 ⊭ 好`):**
 Holding `Orientation.towardLife` is parameter-independent of `VitalityProfile` and never entails
-persistence or viability (`MeetsL0`). -/
+persistence or viability (`MeetsL0`, witnessed by `rockSystem` vs. `collapsedSystem`). -/
 theorem towardLife_not_entails_viability :
     ¬ (∀ (o : Orientation) (v : VitalityProfile), o = Orientation.towardLife → MeetsL0 v) :=
   Becoming.Kernel.Modal.ParamIndep.cannot_entail
@@ -246,9 +331,9 @@ theorem towardLife_not_entails_viability :
     (Becoming.Kernel.Modal.paramIndep_of_dynamics (fun o => o = Orientation.towardLife))
     (Target := MeetsL0)
     (d := Orientation.towardLife)
-    (v := ⟨True, False, False, False, False⟩)
-    (v₀ := ⟨False, False, False, False, False⟩)
-    rfl (fun h => h)
+    (v := rockSystem.toVitalityProfile)
+    (v₀ := collapsedSystem.toVitalityProfile)
+    rfl collapsedSystem_not_l0
 
 /-- **Reverse Break 2 (`善 ⊭ 真/对`):**
 Holding `Orientation.towardLife` never entails unceasing recurrence (`ClassUnceasing`) on an
