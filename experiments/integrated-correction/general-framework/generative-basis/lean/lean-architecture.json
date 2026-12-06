@@ -271,7 +271,9 @@
         "WorldModelLanguage",
         "AlignmentLimits",
         "BipolarOpenTower",
-        "BipolarOpenTowerContinuous"
+        "BipolarOpenTowerContinuous",
+        "StructuralRecurrenceDynamics",
+        "CFP9DiscreteGaugeGravity"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -334,7 +336,9 @@
         "WorldModelLanguage",
         "AlignmentLimits",
         "BipolarOpenTower",
-        "BipolarOpenTowerContinuous"
+        "BipolarOpenTowerContinuous",
+        "StructuralRecurrenceDynamics",
+        "CFP9DiscreteGaugeGravity"
       ],
       "compat_alias_modules": []
     }
