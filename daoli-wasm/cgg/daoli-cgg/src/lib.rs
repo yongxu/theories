@@ -19,6 +19,7 @@ pub mod lower_ucic;
 pub mod pragmatics;
 pub mod prc2_bridge;
 pub mod surface;
+pub mod unfolding_cert;
 pub mod wire_v1;
 
 use alloc::format;
@@ -350,6 +351,9 @@ pub fn execute_json_op(op: u32, input: &[u8]) -> Vec<u8> {
             // -> syntax / exact rationals -> FW2 -> Rule 2 -> `[U]` -> obligation/effect
             // signature lowered via `lower_ucic` -> independent `daoli-kernel` DCERT verification
             13 => wire_v1::execute_verb_schema_wire_op(&v),
+            // Op 14: `cgg-wall3-v1` immanent unfolding & transition certification (`thm_unfolding_step`,
+            // `thm_uncoupled_invariance`, `thm_conditional_non_disturbance`, `thm_open_future_or_capture`)
+            14 => Ok(unfolding_cert::execute_verb_transition_cert_op(&v)),
             _ => Err(Diagnostic::err("E-CGG-SYNTAX", String::from("Unknown op"))),
         }
     })();

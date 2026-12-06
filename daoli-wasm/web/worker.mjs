@@ -146,8 +146,11 @@ export function moduleEnvelope(input) {
 const CGG_ENVELOPE_KEYS = new Set(['op', 'payload', 'kind', 'mode']);
 
 // `daoli-cgg` request: `{ op, payload }`, or a flat payload whose shape selects the op —
-// Op 13 for a `VerbSchema` spec (`kind: 'cgg-verb-schema-v1'`, `mode: 'verb_schema'`, `spec`,
-// or `verb`/`name` with `effects`), Op 12 for a `cgg-wall3-v1` wire (`ast` / `node` / `wire`).
+// Op 14 for an unfolding cert (`kind: 'cgg-unfolding-cert-v1'`, `mode: 'unfolding_cert'` /
+// `'verb_transition'`, `bundle`, `unfolding_step`, `trajectory`, `theorem_targets`, or
+// `loci` + `couplings`), Op 13 for a `VerbSchema` spec (`kind: 'cgg-verb-schema-v1'`,
+// `mode: 'verb_schema'`, `spec`, or `verb`/`name` with `effects`), Op 12 for a `cgg-wall3-v1`
+// wire (`ast` / `node` / `wire`).
 export function selectCggOp(input) {
   const req = typeof input === 'string' ? JSON.parse(input) : input;
   if (!req || typeof req !== 'object' || Array.isArray(req)) throw new Error('CGG request must be a JSON object');
@@ -156,13 +159,49 @@ export function selectCggOp(input) {
     return { op: req.op, payload };
   }
   const payload = Object.fromEntries(Object.entries(req).filter(([k]) => !CGG_ENVELOPE_KEYS.has(k)));
+  if (
+    req.kind === 'cgg-unfolding-cert-v1' ||
+    req.mode === 'unfolding_cert' ||
+    req.mode === 'verb_transition' ||
+    'bundle' in req ||
+    'unfolding_step' in req ||
+    'trajectory' in req ||
+    'theorem_targets' in req ||
+    ('loci' in req && 'couplings' in req)
+  ) {
+    return { op: 14, payload };
+  }
   if (req.kind === 'cgg-verb-schema-v1' || req.mode === 'verb_schema' || 'spec' in req || (('verb' in req || 'name' in req) && 'effects' in req)) {
     return { op: 13, payload };
   }
   if (req.kind === 'cgg-wall3-v1' || 'ast' in req || 'node' in req || 'wire' in req) {
     return { op: 12, payload };
   }
-  throw new Error('Cannot select a CGG op: give { op, payload }, a cgg-wall3-v1 wire (ast), or a VerbSchema spec (verb + effects)');
+  throw new Error('Cannot select a CGG op: give { op, payload }, a cgg-wall3-v1 wire (ast), a VerbSchema spec (verb + effects), or an Op 14 unfolding trajectory (unfolding_step / trajectory)');
+}
+
+function collectCggLean4(res) {
+  if (!res || typeof res !== 'object') return null;
+  if (typeof res.lean4 === 'string' && res.lean4.trim()) return res.lean4;
+  if (res.lean4 && typeof res.lean4 === 'object') {
+    const parts = Object.entries(res.lean4)
+      .filter(([, v]) => typeof v === 'string' && v.trim())
+      .map(([k, v]) => `-- ${k}\n${v}`);
+    if (parts.length) return parts.join('\n\n');
+  }
+  const thms = res.theorems ?? res.theorem_results;
+  if (Array.isArray(thms)) {
+    const parts = thms
+      .filter((t) => t && typeof t.lean4 === 'string' && t.lean4.trim())
+      .map((t) => `-- ${t.theorem ?? t.name ?? 'theorem'}\n${t.lean4}`);
+    if (parts.length) return parts.join('\n\n');
+  } else if (thms && typeof thms === 'object') {
+    const parts = Object.entries(thms)
+      .filter(([, t]) => t && typeof t.lean4 === 'string' && t.lean4.trim())
+      .map(([k, t]) => `-- ${k}\n${t.lean4}`);
+    if (parts.length) return parts.join('\n\n');
+  }
+  return null;
 }
 
 export async function instantiateBufferModule(bytes) {
@@ -318,11 +357,14 @@ export async function createHandler(
         const cggMod = await getCgg();
         const { op: cggOp, payload } = selectCggOp(input);
         const res = json(cggMod, cggOp, payload);
+        const lean4 = collectCggLean4(res);
         return {
           ...res,
+          ...(lean4 ? { lean4 } : {}),
           cgg_op: cggOp,
           verdict: res.status ?? res.verdict ?? res.error?.code ?? 'UNKNOWN',
           overall_certification: res.overall_certification ?? 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+          input_snapshot: payload,
         };
       }
       case 'surface':

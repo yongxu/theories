@@ -45,6 +45,27 @@ theorem boxed : DEq DNat (Box.unbox (Pointed.pt : Box DNat)) 5 := by { rfl };`,
    D:'引 B; 引 C; theorem b_eq_c : DEq DNat b c := by { rfl };',
   },
  },
+ '中文骨架 · 型类与机算 (Class+Struct+SMT)':`// 中文骨架 (daoli-elab/src/surface.rs): 引入序 / 型类 / 其中 / 结构 / 实例 / 定理 / 以证 / 机算
+引入序;
+型类 Pointed (A : Type) 其中 { pt : A };
+结构 Box (A : Type) 其中 { unbox : A };
+实例 natPointed : Pointed DNat := Pointed.mk 5;
+定理 box_smt [理] : dadd 2 3 同于 5 := 以证 { 机算 };`,
+ '中文骨架 · 统一与等链 (Unify+Calc+Have+Rfl)':`// 中文骨架: 凡 / 引入 / 既得 / 统一 / 同反 / 等链
+引入序;
+定理 unify_calc (a b c : DNat) (hab : a 同于 b) (hbc : b 同于 c) : DAnd (a 同于 c) (DEq DNat a a) := 以证 {
+  既得 h_ac : a 同于 c := 以证 { 等链 [ a 同于 b := hab; _ 同于 c := hbc ] };
+  既得 h_aa : DEq DNat a a := 以证 { 统一 a 与 a; 同反 };
+  确证 (DAnd.conj h_ac h_aa);
+};`,
+ '中文骨架 · 愿景与S2 (Offer+Let+Exact)':`// 中文骨架: 愿景 (S3, 无形式锚) / 定义 / 设 / 确证
+引入序;
+愿景 shengsheng (id := 1) : "keep future open";
+定义 s2v [S2@1] : DBool := btrue;
+定理 s2_zh [S2@1] : DEq DBool btrue btrue := 以证 {
+  既得 h : DEq DBool btrue btrue := (设 _ := s2v in DEq.refl btrue);
+  确证 h;
+};`,
 };
 
 // --- `daoli-cgg` Op 12 (`cgg-wall3-v1` SemExpr wire) and Op 13 (`VerbSchema` spec) ---
@@ -96,6 +117,111 @@ export const cggExamples={
  'Op 13 · VerbSchema 指 S3 + lean_anchors (REJECTED_FW2)':{
   op:13,
   payload:verbSpec('指','S3',['agent','target'],ZHI_EFFECTS,['Becoming.Kernel.Modal.fiberDecode_exact_iff']),
+ },
+ // Op 14 (`execute_verb_transition_cert_op`): 4 Seeing the Way unfolding theorems + AG EF + 0-axiom Lean 4 export.
+ 'Op 14 · 见道 Open Future AG EF + Lean 4 (KERNEL_VERIFIED)':{
+  export_lean:true,
+  bundle:{
+   schema_version:'cgg-wall3-v1',
+   stratum:'S1',
+   lean_anchors:[],
+   unmapped_slots:[],
+   claim_non_disturbance:false,
+   theorem_targets:[
+    'thm_unfolding_step',
+    'thm_uncoupled_invariance',
+    'thm_conditional_non_disturbance',
+    'thm_open_future_or_capture',
+   ],
+   loci:[
+    {id:'obs',attrs:{ready:true},allowed:['observe'],blocked:[]},
+    {id:'tgt',attrs:{open:true},allowed:['act'],blocked:[]},
+    {id:'unrelated',attrs:{stable:true},allowed:['persist'],blocked:[]},
+   ],
+   couplings:[
+    {observer:'obs',observed:'tgt',fiber_map:[['open',true]],disturbance:[]},
+   ],
+   verb_schema:verbSpec('开','S1',['agent','target'],[{op:'allow_transitions',entity:'$target',allowed_actions:['flow']}]),
+   unfolding_step:{
+    preconditions_hold:true,
+    mutated_loci:['tgt'],
+    observed_locus:'unrelated',
+    expected_step_admissible:true,
+   },
+   trajectory:{
+    nodes:['q0','q1','q2'],
+    initial:'q0',
+    transitions:[['q0','q1'],['q1','q2'],['q2','q2']],
+    viable_nodes:['q2'],
+    captured_basin:[],
+   },
+  },
+ },
+ // Op 14: Post-fixed self-sealing capture basin (自盲吸锁) verified via CONST_CLOSED / CGGClosed.
+ 'Op 14 · 自盲吸锁 Capture Basin (KERNEL_VERIFIED)':{
+  schema_version:'cgg-wall3-v1',
+  stratum:'S1',
+  lean_anchors:[],
+  unmapped_slots:[],
+  export_lean:false,
+  claim_non_disturbance:false,
+  theorem_targets:[
+   'thm_unfolding_step',
+   'thm_uncoupled_invariance',
+   'thm_conditional_non_disturbance',
+   'thm_open_future_or_capture',
+  ],
+  loci:[
+   {id:'selector',attrs:{locked:true},allowed:[],blocked:['escape']},
+   {id:'frame',attrs:{drained:true},allowed:[],blocked:['renew']},
+   {id:'unrelated',attrs:{intact:true},allowed:['persist'],blocked:[]},
+  ],
+  couplings:[
+   {observer:'selector',observed:'frame',fiber_map:[['locked',true]],disturbance:[]},
+  ],
+  unfolding_step:{
+   preconditions_hold:true,
+   mutated_loci:['frame'],
+   observed_locus:'unrelated',
+   expected_step_admissible:true,
+  },
+  trajectory:{
+   nodes:['q0','q1','q2'],
+   initial:'q0',
+   transitions:[['q0','q1'],['q1','q1'],['q2','q2']],
+   viable_nodes:['q2'],
+   captured_basin:['q0','q1'],
+  },
+ },
+ // Op 14: Claiming non-disturbance when immanent Coupling carries performative backaction -> REJECTED_BACKACTION_PRESENT.
+ 'Op 14 · Performative Backaction Claim (REJECTED_BACKACTION_PRESENT)':{
+  schema_version:'cgg-wall3-v1',
+  stratum:'S1',
+  lean_anchors:[],
+  unmapped_slots:[],
+  export_lean:false,
+  claim_non_disturbance:true,
+  theorem_targets:['thm_conditional_non_disturbance'],
+  loci:[
+   {id:'obs',attrs:{probing:true},allowed:['probe'],blocked:[]},
+   {id:'tgt',attrs:{perturbed:true},allowed:['react'],blocked:[]},
+  ],
+  couplings:[
+   {observer:'obs',observed:'tgt',fiber_map:[['observed',true]],disturbance:[['perturbed',true]]},
+  ],
+  unfolding_step:{
+   preconditions_hold:true,
+   mutated_loci:['tgt'],
+   observed_locus:'obs',
+   expected_step_admissible:true,
+  },
+  trajectory:{
+   nodes:['q0','q1'],
+   initial:'q0',
+   transitions:[['q0','q1'],['q1','q1']],
+   viable_nodes:['q1'],
+   captured_basin:[],
+  },
  },
 };
 

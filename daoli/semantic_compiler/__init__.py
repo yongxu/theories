@@ -8,13 +8,13 @@ Package root exporting the unified API across:
   ``X者，Y也`` definition compiler).
 - ``lexicon``: Open Chinese semantic lexicon with polysemous context disambiguation.
 - ``parser``: Full-sentence Chinese parser without hardcoded template shells.
-- ``situation``: Multi-domain situational state, causal pass-through, and bindings.
+- ``situation``: Multi-domain situational state, ``UnfoldingState``, ``Coupling``, and bindings.
 - ``evaluator``: Finite-window four-valued situational judgment & premise ablation.
-- ``bridge_target_b``: Integration bridge to ``daoli.target_b`` and ``tools/daoli.py``.
+- ``bridge_target_b``: Integration bridge to ``daoli.target_b``, ``Op 14`` correspondence, and ``tools/daoli.py``.
 - ``bridge_zh_grammar``: One-way adapter from ``daoli.zh_grammar`` roles and ASTs.
-- ``bridge_cgg``: ``SemExpr`` / ``VerbSchema`` lowering onto the ``daoli-cgg``
-  wire (ConstId 1..=23 combinators, Firewall 2 and Rule 2 preserved).
-- ``cli``: Subcommand handlers (``zh-compile``, ``zh-judge``, ``zh-target-b``) and exact JSON spec loader.
+- ``bridge_cgg``: ``SemExpr`` / ``VerbSchema`` / ``UnfoldingState`` lowering onto the
+  ``daoli-cgg`` wire (ConstId 1..=23 combinators, Op 12/13/14, Firewall 2, and Rule 2).
+- ``cli``: Subcommand handlers (``zh-compile``, ``zh-judge``, ``zh-target-b``, ``zh-verify-transition``) and exact JSON spec loader.
 
 Pure Python 3.11+ stdlib only; safe under ``python3 -B -O``.
 """
@@ -26,6 +26,11 @@ import importlib.util
 from types import ModuleType
 from typing import Any
 
+from ..canonical_lexicon import (
+    PositionalShiftMode,
+    UnfoldingMode,
+    normalize_school_name,
+)
 from . import algebra, verb_schemas
 from .algebra import *  # noqa: F401, F403
 from .verb_schemas import *  # noqa: F401, F403
@@ -48,6 +53,9 @@ _ALL_SUBMODULES: tuple[str, ...] = _CORE_SUBMODULES + _PEER_SUBMODULES
 
 _exported_names: list[str] = [
     *_ALL_SUBMODULES,
+    "UnfoldingMode",
+    "PositionalShiftMode",
+    "normalize_school_name",
     *algebra.__all__,
     *verb_schemas.__all__,
 ]

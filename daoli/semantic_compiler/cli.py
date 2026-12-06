@@ -23,9 +23,24 @@ from pathlib import Path
 from typing import Any
 
 from .. import prc_ir
-from .algebra import OVERALL_CERTIFICATION, FirewallError, OperatorKind, SemExpr
-from .bridge_cgg import ENVIRONMENT_STATUSES, differential_check_cgg_wasm
-from .bridge_target_b import export_to_target_b_claim
+from .algebra import OVERALL_CERTIFICATION, FirewallError, OperatorKind, SemExpr, Stratum, meta_dict
+from .bridge_cgg import (
+    ENVIRONMENT_STATUSES,
+    STATUS_KERNEL_REJECTED,
+    STATUS_KERNEL_VERIFIED,
+    STATUS_REJECTED_BACKACTION,
+    STATUS_REJECTED_COUPLED_LOCUS,
+    STATUS_REJECTED_FW2,
+    STATUS_REJECTED_READING_U,
+    STATUS_UNMAPPED_YET,
+    STATUS_WALL_UNDECIDABLE,
+    STATUS_WIRE_ERROR,
+    differential_check_cgg_wasm,
+    differential_check_verb_schema_wasm,
+    differential_check_verb_transition_wasm,
+    unfolding_trajectory_to_cgg_spec,
+)
+from .bridge_target_b import export_to_target_b_claim, situation_to_unfolding_trajectory
 from .bridge_zh_grammar import compare_zh_grammar_and_semantic_compiler
 from .evaluator import (
     SituationalJudgment,
@@ -38,13 +53,15 @@ from .evaluator import (
 )
 from .parser import ParseResult, compile_chinese_sentence
 from .situation import (
+    Coupling,
     PredicateSpec,
     RelationalState,
     Situation,
     SituationBinding,
+    UnfoldingState,
     build_five_domain_situations,
 )
-from .verb_schemas import VerbRegistry, VerbSchema, default_verb_registry
+from .verb_schemas import VerbRegistry, VerbSchema, default_verb_registry, get_verb_schema
 
 SCHOOL_CHOICES: tuple[str, ...] = (
     "daoist",
@@ -584,7 +601,295 @@ def _format_judge_text(payload: Mapping[str, Any]) -> str:
     if "verb_comparison" in payload:
         vc = payload["verb_comparison"]
         lines.append(f"verb_comparison: {', '.join(sorted(vc.get('interventions', ())))}")
+    if "kernel_verification" in payload:
+        kv = payload["kernel_verification"]
+        lines.append(
+            f"kernel_verification: {kv.get('status')} "
+            f"(ok={kv.get('ok')}, kernel_verified={kv.get('kernel_verified')}, "
+            f"python_agree={kv.get('python_agree')})"
+        )
+        op14 = kv.get("op14")
+        if isinstance(op14, Mapping):
+            lines.append(
+                f"op14: status={op14.get('status')}, "
+                f"open_future_branch={op14.get('open_future_branch')}, "
+                f"disturbance_branch={op14.get('disturbance_branch')}"
+            )
     return "\n".join(lines)
+
+
+def _load_trajectory_json(raw_traj: str | None) -> dict[str, Any] | None:
+    if not raw_traj:
+        return None
+    stripped = raw_traj.lstrip()
+    if stripped.startswith("{"):
+        parsed = json.loads(raw_traj, parse_float=Fraction, parse_constant=_reject_nonfinite)
+    else:
+        raw_text = Path(raw_traj).read_text(encoding="utf-8")
+        parsed = json.loads(raw_text, parse_float=Fraction, parse_constant=_reject_nonfinite)
+    if not isinstance(parsed, Mapping):
+        raise ValueError("--trajectory must decode to a JSON object")
+    return dict(parsed)
+
+
+def _extract_primary_verb_schema(
+    expr: SemExpr | None,
+    registry: VerbRegistry,
+) -> VerbSchema | None:
+    if expr is None:
+        return None
+    seen: set[int] = set()
+    stack: list[SemExpr] = [expr]
+    while stack:
+        node = stack.pop(0)
+        nid = id(node)
+        if nid in seen:
+            continue
+        seen.add(nid)
+        if node.kind in (OperatorKind.VERB_ACTION, OperatorKind.OBSERVE, OperatorKind.DO_INTERVENE):
+            vname = str(meta_dict(node).get("verb") or node.label)
+            if vname.startswith("causative:"):
+                vname = vname.split(":", 1)[1]
+            if vname.startswith("putative:"):
+                vname = vname.split(":", 1)[1]
+            schema = get_verb_schema(vname, registry)
+            if schema is not None:
+                return schema
+        stack.extend(node.args)
+        stack.extend(rv for _, rv in node.roles)
+    return None
+
+
+def _run_judge_kernel_verification(
+    compiled: ParseResult,
+    situation: Situation,
+    binding: SituationBinding,
+    registry: VerbRegistry,
+    *,
+    traj_override: Mapping[str, Any] | None = None,
+    claim_non_disturbance: bool = False,
+    export_lean: bool = False,
+) -> tuple[dict[str, Any], int]:
+    """Run Op 12, optional Op 13, and Op 14 differential verification for ``zh-judge``."""
+    py_fw2_codes = [
+        d.code
+        for d in compiled.diagnostics
+        if d.code.startswith(("E-FW2", "E-READ"))
+    ]
+    op12_diff: dict[str, Any] | None = None
+    op12_res: dict[str, Any] | None = None
+    if compiled.expr is not None:
+        op12_diff = differential_check_cgg_wasm(compiled.expr, export_lean=export_lean)
+        op12_res = dict(op12_diff["wasm_result"])
+        op12_res["python_agree"] = op12_diff["agree"]
+        op12_res["differential_mismatches"] = op12_diff["mismatches"]
+
+    primary_schema = _extract_primary_verb_schema(compiled.expr, registry)
+    stratum = compiled.expr.taint.stratum if compiled.expr is not None else Stratum.S1
+    op13_diff: dict[str, Any] | None = None
+    op13_res: dict[str, Any] | None = None
+    if primary_schema is not None and not py_fw2_codes and not compiled.unmapped_glyphs:
+        op13_diff = differential_check_verb_schema_wasm(
+            primary_schema,
+            stratum=stratum,
+            export_lean=export_lean,
+        )
+        op13_res = dict(op13_diff["wasm_result"])
+        op13_res["python_agree"] = op13_diff["agree"]
+        op13_res["differential_mismatches"] = op13_diff["mismatches"]
+
+    if py_fw2_codes and compiled.expr is None:
+        is_read_u = all(c == "E-READ-IMPORT" for c in py_fw2_codes)
+        fw_status = STATUS_REJECTED_READING_U if is_read_u else STATUS_REJECTED_FW2
+        return (
+            {
+                "ok": False,
+                "status": fw_status,
+                "kernel_verified": False,
+                "error_codes": py_fw2_codes,
+                "op12": op12_res,
+                "op13": op13_res,
+                "op14": None,
+                "python_agree": True,
+                "differential_mismatches": [],
+                "overall_certification": OVERALL_CERTIFICATION,
+            },
+            4,
+        )
+
+    if traj_override is not None and traj_override.get("schema_version") == "cgg-wall3-v1":
+        op14_spec = dict(traj_override)
+        if export_lean:
+            op14_spec["export_lean"] = True
+        if claim_non_disturbance:
+            op14_spec["claim_non_disturbance"] = True
+    else:
+        traj_arg: Mapping[str, Any] | None = None
+        step_arg: Mapping[str, Any] | None = None
+        couplings_arg: list[Coupling] | None = None
+        targets_arg: Sequence[str] | None = None
+        loci_override: list[Any] | None = None
+        unmapped_override: list[str] = list(compiled.unmapped_glyphs)
+        anchors_override: list[str] | None = None
+        eff_stratum: Stratum | str = stratum
+        eff_unbounded = False
+        eff_quantifier: str | None = None
+        eff_export_lean = export_lean
+        eff_claim_nd = claim_non_disturbance
+        if traj_override is not None:
+            if "trajectory" in traj_override and isinstance(traj_override["trajectory"], Mapping):
+                traj_arg = traj_override["trajectory"]
+            elif any(k in traj_override for k in ("nodes", "transitions", "viable_nodes", "captured_basin")):
+                traj_arg = {
+                    k: traj_override[k]
+                    for k in ("nodes", "initial", "transitions", "viable_nodes", "captured_basin")
+                    if k in traj_override
+                }
+            if isinstance(traj_override.get("unfolding_step"), Mapping):
+                step_arg = traj_override["unfolding_step"]
+            if isinstance(traj_override.get("theorem_targets"), (list, tuple)):
+                targets_arg = [str(t) for t in traj_override["theorem_targets"]]
+            if "claim_non_disturbance" in traj_override:
+                eff_claim_nd = eff_claim_nd or bool(traj_override["claim_non_disturbance"])
+            if "export_lean" in traj_override:
+                eff_export_lean = eff_export_lean or bool(traj_override["export_lean"])
+            if "unbounded" in traj_override:
+                eff_unbounded = bool(traj_override["unbounded"])
+            if traj_override.get("quantifier") is not None:
+                eff_quantifier = str(traj_override["quantifier"])
+            if traj_override.get("stratum") is not None:
+                eff_stratum = str(traj_override["stratum"])
+            if isinstance(traj_override.get("lean_anchors"), (list, tuple)):
+                anchors_override = [str(a) for a in traj_override["lean_anchors"]]
+            if isinstance(traj_override.get("unmapped_slots"), (list, tuple)):
+                for s in traj_override["unmapped_slots"]:
+                    ss = str(s)
+                    if ss not in unmapped_override:
+                        unmapped_override.append(ss)
+            if isinstance(traj_override.get("loci"), (list, tuple)):
+                loci_override = list(traj_override["loci"])
+            if isinstance(traj_override.get("couplings"), (list, tuple)):
+                parsed_c: list[Coupling] = []
+                for c in traj_override["couplings"]:
+                    if isinstance(c, Mapping):
+                        fm_raw = c.get("fiber_map", ())
+                        dm_raw = c.get("disturbance", ())
+                        fm = tuple(fm_raw.items()) if isinstance(fm_raw, Mapping) else tuple((str(k), v) for k, v in fm_raw)
+                        dm = tuple(dm_raw.items()) if isinstance(dm_raw, Mapping) else tuple((str(k), v) for k, v in dm_raw)
+                        parsed_c.append(
+                            Coupling(
+                                observer_locus=str(c.get("observer") or c.get("observer_locus") or "agent"),
+                                observed_locus=str(c.get("observed") or c.get("observed_locus") or "system"),
+                                fiber_map=fm,
+                                disturbance=dm,
+                            )
+                        )
+                couplings_arg = parsed_c
+        if traj_arg is None:
+            traj_info = situation_to_unfolding_trajectory(situation, binding=binding)
+            traj_arg = {
+                "nodes": traj_info["nodes"],
+                "initial": traj_info["initial"],
+                "transitions": traj_info["transitions"],
+                "viable_nodes": traj_info["viable_nodes"],
+                "captured_basin": traj_info["captured_basin"],
+            }
+            if traj_info["dynamical_regime"] == "entering_capture_basin" and traj_info["entering_capture_basin"]:
+                traj_arg = {
+                    "nodes": traj_info["nodes"],
+                    "initial": traj_info["entering_capture_basin"][0],
+                    "transitions": traj_info["transitions"],
+                    "viable_nodes": traj_info["viable_nodes"],
+                    "captured_basin": traj_info["entering_capture_basin"],
+                }
+        op14_spec = unfolding_trajectory_to_cgg_spec(
+            situation,
+            couplings=couplings_arg,
+            verb_schema=primary_schema,
+            trajectory=traj_arg,
+            unfolding_step=step_arg,
+            stratum=eff_stratum,
+            theorem_targets=targets_arg,
+            claim_non_disturbance=eff_claim_nd,
+            unmapped_slots=unmapped_override,
+            lean_anchors=anchors_override,
+            unbounded=eff_unbounded,
+            quantifier=eff_quantifier,
+            export_lean=eff_export_lean,
+            raise_on_fw2=False,
+        )
+        if loci_override is not None:
+            op14_spec["loci"] = loci_override
+        export_lean = eff_export_lean
+
+    diff14 = differential_check_verb_transition_wasm(op14_spec, export_lean=export_lean)
+    op14_res = dict(diff14["wasm_result"])
+    op14_res["python_agree"] = diff14["agree"]
+    op14_res["differential_mismatches"] = diff14["mismatches"]
+    op14_res["python_oracle"] = diff14["python_oracle"]
+
+    mismatches = list(diff14["mismatches"])
+    if op12_diff is not None:
+        mismatches.extend(f"op12:{m}" for m in op12_diff["mismatches"])
+    if op13_diff is not None:
+        mismatches.extend(f"op13:{m}" for m in op13_diff["mismatches"])
+    all_agree = not mismatches
+
+    op14_status = str(op14_res.get("status", ""))
+    op12_status = str(op12_res.get("status", "")) if op12_res is not None else ""
+    op13_status = str(op13_res.get("status", "")) if op13_res is not None else ""
+
+    if op14_status in ENVIRONMENT_STATUSES or op12_status in ENVIRONMENT_STATUSES or op13_status in ENVIRONMENT_STATUSES:
+        eff_status = op14_status if op14_status in ENVIRONMENT_STATUSES else (op12_status or op13_status)
+        report_ok = False
+        kv_exit = 2
+    elif py_fw2_codes or op12_status == STATUS_REJECTED_FW2 or op13_status == STATUS_REJECTED_FW2 or op14_status == STATUS_REJECTED_FW2:
+        eff_status = STATUS_REJECTED_FW2
+        report_ok = False
+        kv_exit = 4
+    elif op12_status == STATUS_REJECTED_READING_U or op13_status == STATUS_REJECTED_READING_U or op14_status == STATUS_REJECTED_READING_U:
+        eff_status = STATUS_REJECTED_READING_U
+        report_ok = False
+        kv_exit = 4
+    elif op14_status in (
+        STATUS_REJECTED_BACKACTION,
+        STATUS_REJECTED_COUPLED_LOCUS,
+        STATUS_WALL_UNDECIDABLE,
+        STATUS_KERNEL_REJECTED,
+        STATUS_WIRE_ERROR,
+    ):
+        eff_status = op14_status
+        report_ok = False
+        kv_exit = 4
+    elif op14_status == STATUS_UNMAPPED_YET or op12_status == STATUS_UNMAPPED_YET:
+        eff_status = STATUS_UNMAPPED_YET
+        report_ok = True
+        kv_exit = 0 if all_agree else 4
+    else:
+        eff_status = op14_status
+        report_ok = bool(op14_res.get("ok")) and (op12_res is None or bool(op12_res.get("ok"))) and (op13_res is None or bool(op13_res.get("ok"))) and all_agree
+        kv_exit = 0 if report_ok else 4
+
+    kernel_verified = (
+        eff_status == STATUS_KERNEL_VERIFIED
+        and bool(op14_res.get("kernel_verified"))
+        and (op12_res is None or bool(op12_res.get("kernel_verified")))
+    )
+    report: dict[str, Any] = {
+        "ok": report_ok,
+        "status": eff_status,
+        "kernel_verified": kernel_verified,
+        "op12": op12_res,
+        "op13": op13_res,
+        "op14": op14_res,
+        "python_agree": all_agree,
+        "differential_mismatches": mismatches,
+        "overall_certification": OVERALL_CERTIFICATION,
+    }
+    lean4_txt = op14_res.get("lean4") or (op13_res.get("lean4") if op13_res else None) or (op12_res.get("lean4") if op12_res else None)
+    if lean4_txt:
+        report["lean4"] = lean4_txt
+    return report, kv_exit
 
 
 def _format_target_b_text(payload: Mapping[str, Any]) -> str:
@@ -698,9 +1003,26 @@ def handle_zh_compile(args: argparse.Namespace) -> int:
 
 def handle_zh_judge(args: argparse.Namespace) -> int:
     """Execute ``zh-judge`` subcommand and return exit code."""
+    verify_kernel = bool(getattr(args, "verify_kernel", False))
+    export_lean = bool(getattr(args, "export_lean", False))
+    claim_nd = bool(getattr(args, "claim_non_disturbance", False))
+    raw_traj = getattr(args, "trajectory", None)
+
     try:
         text, src_kind = _read_sentence_or_file(args.target)
-        sit, bind, spec_defs = _resolve_situation_and_binding(args.situation, args.spec)
+        traj_override = _load_trajectory_json(raw_traj)
+        if args.situation is not None or args.spec is not None:
+            sit, bind, spec_defs = _resolve_situation_and_binding(args.situation, args.spec)
+        elif verify_kernel or traj_override is not None:
+            sit = Situation(
+                name="inline_unfolding",
+                domain="unfolding",
+                states=(RelationalState(state_id="q0", entities=frozenset({"agent", "system"})),),
+            )
+            bind = SituationBinding(domain="unfolding")
+            spec_defs = ()
+        else:
+            raise ValueError("Either --situation or --spec is required")
     except (OSError, FileNotFoundError, json.JSONDecodeError, ValueError, TypeError) as exc:
         return _emit_error(str(exc), as_json=args.as_json, exit_code=2)
 
@@ -777,12 +1099,124 @@ def handle_zh_judge(args: argparse.Namespace) -> int:
             registry=reg,
         )
 
+    if verify_kernel:
+        kv_report, kv_exit = _run_judge_kernel_verification(
+            compiled,
+            sit,
+            bind,
+            reg,
+            traj_override=traj_override,
+            claim_non_disturbance=claim_nd,
+            export_lean=export_lean,
+        )
+        payload["kernel_verification"] = kv_report
+        if kv_exit == 2:
+            exit_code = 2
+        elif kv_exit == 4 or exit_code == 4:
+            exit_code = 4
+        payload["exit_code"] = exit_code
+
     safe_payload = _json_safe(payload)
     if args.as_json:
         print(json.dumps(safe_payload, indent=2, ensure_ascii=False))
     else:
         print(_format_judge_text(safe_payload))
     return exit_code
+
+
+def handle_zh_verify_transition(args: argparse.Namespace) -> int:
+    """Execute ``zh-verify-transition`` subcommand via ``Op 14`` WASM + Python oracle."""
+    export_lean = bool(getattr(args, "export_lean", False))
+    claim_nd = bool(getattr(args, "claim_non_disturbance", False))
+    raw_traj = getattr(args, "trajectory", None)
+    try:
+        raw_target, src_kind = _read_sentence_or_file(args.target)
+        traj_override = _load_trajectory_json(raw_traj)
+        stripped = raw_target.lstrip()
+        if stripped.startswith("{"):
+            parsed_target = json.loads(raw_target, parse_float=Fraction, parse_constant=_reject_nonfinite)
+            if not isinstance(parsed_target, Mapping):
+                raise ValueError("JSON target must be an object")
+            spec = dict(parsed_target)
+            if export_lean:
+                spec["export_lean"] = True
+            if claim_nd:
+                spec["claim_non_disturbance"] = True
+            diff = differential_check_verb_transition_wasm(spec, export_lean=export_lean)
+            wasm_res = dict(diff["wasm_result"])
+            wasm_status = str(wasm_res.get("status", ""))
+            exit_code = 2 if wasm_status in ENVIRONMENT_STATUSES else (
+                0 if bool(wasm_res.get("ok")) and diff["agree"] else 4
+            )
+            payload: dict[str, Any] = {
+                "ok": bool(wasm_res.get("ok")) and diff["agree"],
+                "input_kind": src_kind,
+                "status": wasm_status,
+                "kernel_verified": bool(wasm_res.get("kernel_verified")),
+                "python_agree": diff["agree"],
+                "differential_mismatches": diff["mismatches"],
+                "python_oracle": diff["python_oracle"],
+                "op14": wasm_res,
+                "exit_code": exit_code,
+                "overall_certification": OVERALL_CERTIFICATION,
+            }
+            if wasm_res.get("lean4"):
+                payload["lean4"] = wasm_res["lean4"]
+            safe_payload = _json_safe(payload)
+            if args.as_json:
+                print(json.dumps(safe_payload, indent=2, ensure_ascii=False))
+            else:
+                print(
+                    f"status: {safe_payload['status']} "
+                    f"(ok={safe_payload['ok']}, python_agree={safe_payload['python_agree']})"
+                )
+            return exit_code
+
+        # Sentence target: reuse zh-judge kernel verification flow
+        if args.situation is not None or args.spec is not None:
+            sit, bind, spec_defs = _resolve_situation_and_binding(args.situation, args.spec)
+        else:
+            sit = Situation(
+                name="inline_unfolding",
+                domain="unfolding",
+                states=(RelationalState(state_id="q0", entities=frozenset({"agent", "system"})),),
+            )
+            bind = SituationBinding(domain="unfolding")
+            spec_defs = ()
+        eff_school = _normalize_school(getattr(args, "school", None))
+        all_defs = [*spec_defs, *(getattr(args, "define", None) or ())]
+        reg, _ = _apply_definitions(all_defs, context_school=eff_school)
+        compiled = compile_chinese_sentence(
+            raw_target,
+            context_school=eff_school,
+            custom_lexicon=derive_binding_lexicon(bind),
+            registry=reg,
+        )
+        kv_report, kv_exit = _run_judge_kernel_verification(
+            compiled,
+            sit,
+            bind,
+            reg,
+            traj_override=traj_override,
+            claim_non_disturbance=claim_nd,
+            export_lean=export_lean,
+        )
+        kv_report["source"] = raw_target
+        kv_report["input_kind"] = src_kind
+        kv_report["exit_code"] = kv_exit
+        safe_payload = _json_safe(kv_report)
+        if args.as_json:
+            print(json.dumps(safe_payload, indent=2, ensure_ascii=False))
+        else:
+            print(
+                f"status: {safe_payload['status']} "
+                f"(ok={safe_payload['ok']}, python_agree={safe_payload['python_agree']})"
+            )
+        return kv_exit
+    except FirewallError as exc:
+        return _emit_error(str(exc), as_json=args.as_json, verdict="FIREWALL_BLOCKED", exit_code=4)
+    except (OSError, FileNotFoundError, json.JSONDecodeError, ValueError, TypeError) as exc:
+        return _emit_error(str(exc), as_json=args.as_json, exit_code=2)
 
 
 def handle_zh_target_b(args: argparse.Namespace) -> int:
@@ -902,7 +1336,7 @@ def add_zh_compiler_commands(sub: argparse._SubParsersAction) -> None:
         help="Evaluate a Chinese sentence against a built-in or JSON relational situation.",
     )
     p_judge.add_argument("target", help="Chinese sentence or path to UTF-8 text file.")
-    src_grp_j = p_judge.add_mutually_exclusive_group(required=True)
+    src_grp_j = p_judge.add_mutually_exclusive_group(required=False)
     src_grp_j.add_argument(
         "--situation",
         help="Built-in situation name (e.g. physical_cup_edge, ai_healthy, ai_self_sealing).",
@@ -910,6 +1344,11 @@ def add_zh_compiler_commands(sub: argparse._SubParsersAction) -> None:
     src_grp_j.add_argument(
         "--spec",
         help="Path to custom JSON RelationalState + SituationBinding spec.",
+    )
+    p_judge.add_argument(
+        "--trajectory",
+        default=None,
+        help="Optional path or inline JSON specifying Op 14 trajectory / unfolding_step / couplings.",
     )
     p_judge.add_argument(
         "--define",
@@ -934,7 +1373,43 @@ def add_zh_compiler_commands(sub: argparse._SubParsersAction) -> None:
         default=None,
         help="Disambiguation school context.",
     )
+    p_judge.add_argument(
+        "--verify-kernel",
+        action="store_true",
+        dest="verify_kernel",
+        help=(
+            "Verify the judgment's compiled expression and unfolding transition/trajectory "
+            "via daoli-cgg WASM Op 12/13/14 and diff against the Python oracle."
+        ),
+    )
+    p_judge.add_argument(
+        "--export-lean",
+        action="store_true",
+        dest="export_lean",
+        help="Include 0-axiom Lean 4 text export from daoli-cgg when --verify-kernel is set.",
+    )
+    p_judge.add_argument(
+        "--claim-non-disturbance",
+        action="store_true",
+        dest="claim_non_disturbance",
+        help="Assert zero-backaction non-disturbance in Op 14 verification.",
+    )
     p_judge.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+
+    p_vt = sub.add_parser(
+        "zh-verify-transition",
+        help="Verify a cgg-wall3-v1 Op 14 bundle or Chinese sentence unfolding transition via daoli-cgg WASM Op 14.",
+    )
+    p_vt.add_argument("target", help="Path to Op 14 JSON bundle, inline JSON, or Chinese sentence.")
+    src_grp_vt = p_vt.add_mutually_exclusive_group(required=False)
+    src_grp_vt.add_argument("--situation", help="Built-in situation name.")
+    src_grp_vt.add_argument("--spec", help="Path to custom JSON RelationalState + SituationBinding spec.")
+    p_vt.add_argument("--trajectory", default=None, help="Optional Op 14 trajectory JSON path or inline JSON.")
+    p_vt.add_argument("--define", action="append", default=[], help="Live Chinese verb definition (X者，Y也).")
+    p_vt.add_argument("--school", choices=SCHOOL_CHOICES, default=None, help="Disambiguation school context.")
+    p_vt.add_argument("--export-lean", action="store_true", dest="export_lean", help="Include 0-axiom Lean 4 export.")
+    p_vt.add_argument("--claim-non-disturbance", action="store_true", dest="claim_non_disturbance", help="Assert zero-backaction non-disturbance.")
+    p_vt.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
 
     p_tb = sub.add_parser(
         "zh-target-b",
@@ -965,13 +1440,15 @@ def add_zh_compiler_commands(sub: argparse._SubParsersAction) -> None:
 
 
 def run_zh_compiler_command(args: argparse.Namespace) -> int:
-    """Dispatch ``zh-compile``, ``zh-judge``, or ``zh-target-b`` namespace."""
+    """Dispatch ``zh-compile``, ``zh-judge``, ``zh-target-b``, or ``zh-verify-transition`` namespace."""
     if args.command == "zh-compile":
         return handle_zh_compile(args)
     if args.command == "zh-judge":
         return handle_zh_judge(args)
     if args.command == "zh-target-b":
         return handle_zh_target_b(args)
+    if args.command == "zh-verify-transition":
+        return handle_zh_verify_transition(args)
     return 2
 
 
@@ -1000,6 +1477,7 @@ __all__ = [
     "handle_zh_compile",
     "handle_zh_judge",
     "handle_zh_target_b",
+    "handle_zh_verify_transition",
     "load_situation_spec_json",
     "main",
     "parse_situation_spec_dict",

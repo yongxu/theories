@@ -604,3 +604,53 @@ def run_wasm_exec_cli(args: Any, repo_root: Path) -> int:
         else:
             print(f"{report['verdict']}: {report.get('reason', '')}", file=sys.stderr)
     return int(report["exit_code"])
+
+
+CGG_VERB_TRANSITION_OP: int = 14
+
+
+def call_cgg_verb_transition_cert(
+    payload: dict[str, Any],
+    *,
+    repo_root: Path | None = None,
+    node_bin: str | None = None,
+    export_lean: bool | None = None,
+) -> dict[str, Any]:
+    """Dispatch an ``Op 14`` unfolding/transition certificate request to ``daoli_cgg_wasm.wasm``."""
+    from .semantic_compiler import bridge_cgg
+
+    if not isinstance(payload, dict):
+        raise TypeError("call_cgg_verb_transition_cert expects a dict payload")
+    request_payload = dict(bridge_cgg._reject_float(payload, "op14_payload"))
+    if export_lean is not None:
+        request_payload["export_lean"] = bool(export_lean)
+
+    try:
+        result = bridge_cgg.invoke_cgg_wasm_op(
+            CGG_VERB_TRANSITION_OP,
+            request_payload,
+            repo_root=repo_root,
+            node_bin=node_bin,
+        )
+    except FileNotFoundError as exc:
+        return bridge_cgg._bridge_failure(
+            bridge_cgg.STATUS_WASM_UNAVAILABLE,
+            "E-CGG-WASM-UNAVAILABLE",
+            str(exc),
+        )
+    except (OSError, RuntimeError, ValueError, TypeError, subprocess.SubprocessError) as exc:
+        return bridge_cgg._bridge_failure(
+            bridge_cgg.STATUS_BRIDGE_ERROR,
+            "E-CGG-BRIDGE",
+            str(exc),
+        )
+
+    if "status" not in result:
+        err = result.get("error")
+        code = str(err.get("code")) if isinstance(err, dict) and err.get("code") else "E-CGG-SYNTAX"
+        result["status"] = bridge_cgg.STATUS_WIRE_ERROR
+        result.setdefault("error_codes", [code])
+        result.setdefault("kernel_verified", False)
+    result.setdefault("overall_certification", ANTI_GREEN_LIGHT_CERTIFICATION)
+    result["engine"] = "daoli-cgg-wasm op 14"
+    return result

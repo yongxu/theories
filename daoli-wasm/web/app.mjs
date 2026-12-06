@@ -9,7 +9,7 @@ const visual = $('#visual');
 
 const descriptions = {
   elab: ['Unified 文 1.0 Proof & Dual Referee', 'Elaborate tactics in daoli-elab (incl. M5.3 引 modules, 构/类/例, 算/化/得/链), replay the DCERT independently in frozen daoli-kernel, and export 0-axiom Lean 4. A JSON { entry, modules } envelope compiles a multi-module 引 DAG.', 'daoli-elab + daoli-kernel WASM', 'Prove & verify'],
-  cgg: ['Chinese semantics, checked in the kernel', 'Send a cgg-wall3-v1 SemExpr wire (Op 12) or a VerbSchema spec (Op 13) to daoli-cgg: Firewall 2 re-check, Rule 2 依然未知, [U] isolation, then an independent daoli-kernel DCERT.', 'daoli-cgg.wasm (+ daoli-kernel)', 'Check in kernel'],
+  cgg: ['Chinese semantics & unfolding invariants, checked in the kernel', 'Send a cgg-wall3-v1 SemExpr wire (Op 12), VerbSchema spec (Op 13), or UnfoldingState/Coupling trajectory (Op 14) to daoli-cgg: Firewall 2, Rule 2 依然未知, [U] isolation, 4 Seeing the Way unfolding theorems (thm_unfolding_step, thm_uncoupled_invariance, thm_conditional_non_disturbance, thm_open_future_or_capture), Wall 4 delegate, and 0-axiom Lean 4 export.', 'daoli-cgg.wasm (+ daoli-kernel)', 'Check in kernel'],
   surface: ['One expression, three surfaces', 'Parse, type-check and print through the live core.', 'daoli-core.wasm', 'Check expression'],
   referee: ['A witness, checked independently', 'Find a finite closure violation, then replay its certificate in the separate kernel.', 'core + kernel WASM', 'Find & verify'],
   smt: ['Exact-Rational Symbolic SMT', 'Solve QF_LRA + Bool + EUF or unbounded PRC3 projection-loss audits with zero floating-point math.', 'daoli-smt.wasm', 'Solve / audit'],
@@ -84,7 +84,15 @@ function startWorker() {
       last.result !== undefined
         ? `Result: ${last.result} · ${last.byteLength.toLocaleString()} bytes · 0 imports (${last.compiler})`
         : active === 'cgg'
-          ? `Op ${last.cgg_op} · ${last.verdict} · kernel_verified: ${Boolean(last.kernel_verified)} · ${last.overall_certification}`
+          ? [
+              `Op ${last.cgg_op}`,
+              last.verdict,
+              last.open_future_branch ?? last.branch ?? last.trajectory_branch ?? null,
+              last.disturbance_branch ?? last.disturbance_status ?? last.coupling_status ?? null,
+              `kernel_verified: ${Boolean(last.kernel_verified)}`,
+              last.lean4 ? 'Lean 4 ready' : null,
+              last.overall_certification,
+            ].filter(Boolean).join(' · ')
         : last.kernel
           ? `${last.verdict} · Independent kernel: ${last.kernel.ok ? 'ACCEPTED' : 'REJECTED'}`
           : (last.verdict ?? (last.ok ? 'Parsed and checked' : (last.error?.code ?? 'Checked')));
