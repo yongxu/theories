@@ -42,7 +42,7 @@ The scan lists explicit theorem, lemma, def, abbrev, structure, inductive, opaqu
 |---|---:|
 | [Becoming pure core](#group-becoming-core) | 593 |
 | [Becoming instances and applications](#group-becoming-ring) | 19 |
-| [Becoming active periphery](#group-becoming-periphery) | 502 |
+| [Becoming active periphery](#group-becoming-periphery) | 501 |
 | [The ethics and the generative direction](#group-ethics) | 139 |
 | [Valuation development and liangzhi](#group-valuation) | 19 |
 | [Attainable inquiry, contact and process laws](#group-inquiry) | 71 |
@@ -51,7 +51,7 @@ The scan lists explicit theorem, lemma, def, abbrev, structure, inductive, opaqu
 | [Abstraction, applicability and constitution](#group-abstraction) | 45 |
 | [Concern and shared activity](#group-concern) | 15 |
 | [Organizational formation through revisable evaluation](#group-shared) | 66 |
-| [Generative core and relational structure](#group-core) | 178 |
+| [Generative core and relational structure](#group-core) | 179 |
 | [Other formal studies](#group-other) | 78 |
 
 <a id="group-becoming-core"></a>
@@ -808,7 +808,6 @@ Conceptual entry: [08-METHOD §pure](../chapters/08-METHOD.md#pure-core-and-peri
 | [ComputationalIndistinguishability](../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean) · [Names](lean-declarations/becoming-periphery-part-2.md#module-375be5e6a744) | 26 | 13 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/README.md) |
 | [ThresholdAndAPSBridge](../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean) · [Names](lean-declarations/becoming-periphery-part-2.md#module-612a61cd6c1e) | 17 | 4 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/README.md) |
 | [ZeroKnowledgeAndThreshold](../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean) · [Names](lean-declarations/becoming-periphery-part-2.md#module-7f2fdf46c648) | 25 | 16 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/README.md) |
-| [DaoliGrammarHostBridge](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean) · [Names](lean-declarations/becoming-periphery-part-2.md#module-341897a5d0cd) | 10 | 4 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [DaoliGrammar](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean) · [Names](lean-declarations/becoming-periphery-part-2.md#module-9373319b04f7) | 3 | 0 | [Theory](../topics/COGNITIVE-GENERATIVE-GRAMMAR.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [AlignmentPathologies](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean) · [Names](lean-declarations/becoming-periphery-part-2.md#module-3e59bfdf28ec) | 14 | 12 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [Core](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean) · [Names](lean-declarations/becoming-periphery-part-2.md#module-95c559a1b4d0) | 22 | 23 | [Theory](../topics/COGNITIVE-GENERATIVE-GRAMMAR.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
@@ -1781,6 +1780,7 @@ Conceptual entry: [GENERATIVE-CORE-LEAN](../history/GENERATIVE-CORE-LEAN.md) (ea
 | [HeadlineContracts](../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/HeadlineContracts.lean) · [Names](lean-declarations/core.md#module-d508b451b669) | 0 | 0 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/README.md) · No direct module-documentation link found |
 | [DaoliL2](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2.lean) · [Names](lean-declarations/core.md#module-7d2aa15a8493) | 20 | 4 | [Theory](../daoli/DAOLI-L2-LOSSLESS-SPEC.zh.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [DaoliL2Core](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Core.lean) · [Names](lean-declarations/core.md#module-d14f9698fede) | 12 | 4 | [Theory](../daoli/DAOLI-L2-LOSSLESS-SPEC.zh.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
+| [DaoliL2HostBridge](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean) · [Names](lean-declarations/core.md#module-ce59da84ce92) | 10 | 4 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [DaoliL2Periphery](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Periphery.lean) · [Names](lean-declarations/core.md#module-4352da4290e9) | 8 | 0 | [Theory](../daoli/DAOLI-L2-LOSSLESS-SPEC.zh.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [DaoliNativePeriphery](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) · [Names](lean-declarations/core.md#module-b9293ebb3323) | 10 | 36 | [Theory](../daoli/DAOLI-GLYPH-ATLAS.zh.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [DaoliNativeSynthesis](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean) · [Names](lean-declarations/core.md#module-bf08df2c1a14) | 10 | 34 | [Theory](../daoli/DAOLI-GLYPH-ATLAS.zh.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |

@@ -107,11 +107,10 @@ theorem prodNatBase_not_total : ¬ TotalOrder prodNatBase := by
 /-- Master non-entailment theorem: closed under an equivalence/indistinguishability step,
 split states refute universal implication (`0` axioms). -/
 theorem v_closed_not_entails {U : Type u} (R : U → U → Prop) (C P : U → Prop)
-    (hClosed : ∀ x y, R x y → C x → C y)
+    (hClosed : Becoming.Kernel.Modal.Closed R C)
     {u₁ u₂ : U} (hR : R u₁ u₂) (hC : C u₁) (hNotP : ¬ P u₂) :
     ¬ (∀ u, C u → P u) :=
-  Becoming.Kernel.Modal.Closed.cannot_entail
-    (fun x hx y hr => hClosed x y hr hx) hC hR hNotP
+  Becoming.Kernel.Modal.Closed.cannot_entail hClosed hC hR hNotP
 
 /-- Quotient blindness: no certificate closed under `R` can be both sound and complete across a split. -/
 theorem v_quotient_blindness {U : Type u} (R : U → U → Prop) (C P : U → Prop)

@@ -428,13 +428,17 @@ example :
   @CryptoClosure.crypto_verifiability_paramIndep
 
 example :
-    ∀ {D V : Type} (cryptoLaw : D → Prop) {d₀ : D}, cryptoLaw d₀ →
+    ∀ {D V : Type} (cryptoLaw : D → Prop),
+      Becoming.Kernel.Modal.ParamIndep (fun (d : D) (_ : V) => cryptoLaw d) →
+    ∀ {d₀ : D}, cryptoLaw d₀ →
     ∀ (NormativeWorth : V → Prop) {v₀ : V}, ¬ NormativeWorth v₀ →
       ¬ (∀ (d : D) (v : V), cryptoLaw d → NormativeWorth v) :=
   @CryptoClosure.crypto_verifiability_not_entails_normative_worth
 
 example :
-    ∀ {D V : Type} (cryptoLaw : D → Prop) {d₀ : D}, cryptoLaw d₀ →
+    ∀ {D V : Type} (cryptoLaw : D → Prop),
+      Becoming.Kernel.Modal.ParamIndep (fun (d : D) (_ : V) => cryptoLaw d) →
+    ∀ {d₀ : D}, cryptoLaw d₀ →
     ∀ (NormativeWorth : D → V → Prop) {v₀ : V}, ¬ NormativeWorth d₀ v₀ →
       ¬ (∀ (d : D) (v : V), cryptoLaw d → NormativeWorth d v) :=
   @CryptoClosure.crypto_verifiability_not_entails_normative_worth_dep

@@ -277,7 +277,7 @@ roots = ["ImmanentChainCore", "ImmanentChainDynamics"]
 [[lean_lib]]
 name = "DaoliL2"
 srcDir = "daoli-l2"
-roots = ["DaoliNativeKernel", "DaoliNativePeriphery", "DaoliNativeSynthesis"]
+roots = ["DaoliNativeKernel", "DaoliNativePeriphery", "DaoliNativeSynthesis", "DaoliL2HostBridge"]
 
 [[lean_lib]]
 name = "SharedEncounter"
@@ -443,11 +443,6 @@ roots = ["DaoliGrammar"]
 name = "DaoliUCIC"
 srcDir = "daoli-ucic-metatheory"
 roots = ["DaoliUCIC"]
-
-[[lean_lib]]
-name = "DaoliGrammarHostBridge"
-srcDir = "daoli-grammar-host-bridge"
-roots = ["DaoliGrammarHostBridge"]
 
 [[lean_lib]]
 name = "LightweightRuntimeTheory"
