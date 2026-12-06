@@ -11091,6 +11091,8 @@
       "receipt_bytes_match": true,
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
       "direct_documentation_links_from": [
+        "theories/becoming/LIVING-LENSES.md",
+        "theories/becoming/LIVING-LENSES.zh.md",
         "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
@@ -12810,6 +12812,8 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wisdom-domains-2026-11-29/scouts/WD4.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/LIVING-LENSES.md",
+        "theories/becoming/LIVING-LENSES.zh.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.zh.md",
         "theories/becoming/topics/BIPOLAR-OPEN-TOWER.md",
@@ -25928,6 +25932,8 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/overlapping-boundaries-2026-12-02/STOPPING-CONFLICT-ZHIGE.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/LIVING-LENSES.md",
+        "theories/becoming/LIVING-LENSES.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
