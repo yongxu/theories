@@ -67,7 +67,7 @@
 
 - **① 本域真问：** 神经网络叠加激活如何凝结为符号？多代语料自训何时滑向回音锁死？羞耻闭口与愧疚修补如何分岔？公共语言与互镜为何能扩心却也能沦为宣传与伪善？
 - **② 不可约载体独见：** 叠加态相干字典（`M > d` 混叠墙）、快慢双时间尺度可塑性管、`X → X元 ↔ 元X` 语料沉淀回流、情绪端口门控与五墙言行分裂探针。
-- **③ 实扫所映母柱（静态 `import` 计数）：** `P1:37, P2:28, P3:15, P4:20`（覆盖域：`AffectiveAttractors`, `CellsUnderNoise`, `CharacterPolymorphism`, `CognitiveAttractors`, `CompressionSpillover`, `ContinuousConceptEmergence`, `CorpusCoevolution`, `DiscoveryAndPhaseOperators` 等共 **42** 域）
+- **③ 实扫所映母柱（静态 `import` 计数）：** `P1:37, P2:30, P3:15, P4:20`（覆盖域：`AffectiveAttractors`, `CellsUnderNoise`, `CharacterPolymorphism`, `CognitiveAttractors`, `CompressionSpillover`, `ContinuousConceptEmergence`, `CorpusCoevolution`, `DiscoveryAndPhaseOperators` 等共 **42** 域）
 - **④ 相分与失败墙：** `B4`/`B5` 神经压力试验出现 25–50% 护轨失效与 4/11 预测落空；`ISW1` 试界场精确测出探测代价低于阈值 `m*` 时“满口对称却行榨取”的伪善相变墙。
 - **直接入口：** [Endogenous Modeling & Language](topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md) · [Paper 24 (ISW1)](../../papers/intersubjective-scope-widening/README.md) · [Affective Attractors](results/records/affective-attractors-and-moral-alignment.md)
 

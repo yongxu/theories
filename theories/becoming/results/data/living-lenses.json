@@ -399,7 +399,7 @@
       "mathlib_count": 31,
       "verified_pillar_coverage": {
         "P1": 37,
-        "P2": 28,
+        "P2": 30,
         "P3": 15,
         "P4": 20
       },
@@ -3335,14 +3335,16 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 4,
-      "file_count": 8,
+      "file_count": 11,
       "direct_pillars": [
         "P1",
+        "P2",
         "P3",
         "P4"
       ],
       "transitive_pillars": [
         "P1",
+        "P2",
         "P3",
         "P4"
       ],
@@ -3780,6 +3782,7 @@
       ],
       "transitive_pillars": [
         "P1",
+        "P2",
         "P3",
         "P4"
       ],

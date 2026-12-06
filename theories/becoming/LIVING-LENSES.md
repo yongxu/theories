@@ -67,7 +67,7 @@ Every top-level lens earns its seat via four non-negotiable cards (**Irreducible
 
 - **1. Native Predicament:** How do neural superpositions condense into symbols, train across corpus generations without semantic echo drift, route drives like shame vs guilt, and widen concern via shared language?
 - **2. Irreducible Carrier:** Superposition coherence dictionaries (`M > d` aliasing), dual-timescale plasticity tubes, `X → X元 ↔ 元X` corpus sediment feedback, affective valence gating, and 5-wall hypocritical word–deed probes.
-- **3. Verified Spine Pillar Coverage (static imports):** `P1:37, P2:28, P3:15, P4:20` (`AffectiveAttractors`, `CellsUnderNoise`, `CharacterPolymorphism`, `CognitiveAttractors`, `CompressionSpillover`, `ContinuousConceptEmergence`, `CorpusCoevolution`, `DiscoveryAndPhaseOperators` (+34 more; **42** total))
+- **3. Verified Spine Pillar Coverage (static imports):** `P1:37, P2:30, P3:15, P4:20` (`AffectiveAttractors`, `CellsUnderNoise`, `CharacterPolymorphism`, `CognitiveAttractors`, `CompressionSpillover`, `ContinuousConceptEmergence`, `CorpusCoevolution`, `DiscoveryAndPhaseOperators` (+34 more; **42** total))
 - **4. Divergence & Failure Walls:** `B4`/`B5` neural stress trials showed 25–50% guarded collapse and 4/11 failed predictions (`TESTS.md`), and `ISW1` Phase-Grid mapped exact hypocrisy invasion below critical probe effort `m*`.
 - **Entry Points:** [Endogenous Modeling & Language](topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md) · [Paper 24 (ISW1)](../../papers/intersubjective-scope-widening/README.md) · [Affective Attractors](results/records/affective-attractors-and-moral-alignment.md)
 

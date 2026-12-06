@@ -1,17 +1,23 @@
 import Init
 import Becoming.Kernel.Modal
 import Becoming.Kernel.Diagonal
+import Becoming.Kernel.DissipativeOpen
 import Becoming.Kernel.FiniteCounting
+import Becoming.FinitePrefixFirewall
 import Becoming.EvaluativeIndependence
+import Becoming.ReflexivePrediction
 import Becoming.MultiScaleViability
 import WorldModelLanguage.MetaPolarity
 import WorldModelLanguage.NeuralToLanguage
 import WorldModelLanguage.LanguageToLearning
 import WorldModelLanguage.CoLanguage
 import WorldModelLanguage.CompressionSlackMinimax
+import WorldModelLanguage.PerformativeCoadaptation
+import WorldModelLanguage.AttentionRoutingICL
+import WorldModelLanguage.IncentiveGroundedSignaling
 
 /-!
-# Folding `WorldModelLanguage` into `Becoming.Kernel.*` (`Row WM5`, `0` axioms)
+# Folding `WorldModelLanguage` into `Becoming.Kernel.*` (`Row WM5` + `Row WM8`, `0` axioms)
 
 AI-written zero-axiom (`[]` axiom profile, `0` `sorry`) module proving **by direct proof terms**
 (not mere comments) that the core results across all `WorldModelLanguage` layers are genuine
@@ -47,6 +53,13 @@ instances of `Becoming.Kernel.*`, `Becoming.EvaluativeIndependence`, and `Becomi
    Recovers encoder collision on finite macro dictionaries via
    `Becoming.Kernel.FiniteCounting.no_injective_into_shorter_list` /
    `Becoming.Kernel.FiniteCounting.nat_pigeonhole_bounded`.
+7. **WM8 Deep-Formal-Frontier Folds (`wml_kernel_rrm_reflexive_fold`, `wml_kernel_coupled_reflexive_fold`,
+   `wml_kernel_dissipative_coadapt_fold`, `wml_kernel_attn_rank_collapse_fold`,
+   `wml_kernel_wm8_prefix_undecided_fold`, `wml_kernel_wm8_eval_indep_fold`):**
+   Folds `PerformativeCoadaptation`, `AttentionRoutingICL`, and `IncentiveGroundedSignaling`
+   onto `Becoming.ReflexivePrediction`, `Becoming.Kernel.DissipativeOpen`,
+   `Becoming.Kernel.Modal.agree_refutes_closed_cert`, `Becoming.FinitePrefixFirewall`, and
+   `Becoming.EvaluativeIndependence`.
 
 Scope note: establishes formal downward foldings between `WorldModelLanguage` structures and
 `Becoming.Kernel.*` / `Becoming.MultiScaleViability` over discrete models; continuous measure
@@ -336,5 +349,122 @@ theorem wml_kernel_counting_collision_fold (M : Nat) (enc : Nat → Nat)
     (hBound : ∀ r, r ≤ M → enc r < M) :
     ∃ r₁ r₂, r₁ < r₂ ∧ r₂ ≤ M ∧ enc r₁ = enc r₂ :=
   _root_.Becoming.Kernel.FiniteCounting.nat_pigeonhole_bounded M enc hBound
+
+/-! ## 7. WM8 Deep-Formal-Frontier Folds (`ReflexivePrediction`, `DissipativeOpen`, `Modal`, `FinitePrefixFirewall`, `ParamIndep`) -/
+
+/-- **Mother-Theorem Fold 7a (`wml_kernel_rrm_reflexive_fold`):**
+Folds single-agent contractive RRM directly onto `Becoming.ReflexivePrediction.Right` and
+finite-step `Becoming.Law.orbit` landing. -/
+theorem wml_kernel_rrm_reflexive_fold
+    (p : WorldModelLanguage.PerformativeCoadaptation.RrmParams) (hC : p.IsContractive)
+    (r : Nat → Nat) (hLip : WorldModelLanguage.PerformativeCoadaptation.RrmLipschitz p r)
+    {thetaPS : Nat} (hPS : _root_.Becoming.ReflexivePrediction.Right r thetaPS) (theta0 : Nat) :
+    (∀ q, _root_.Becoming.ReflexivePrediction.Right r q → q = thetaPS) ∧
+    (∀ t : Nat, WorldModelLanguage.MetaPolarity.distNat theta0 thetaPS ≤ t →
+      _root_.Becoming.Law.orbit r theta0 t = thetaPS) :=
+  WorldModelLanguage.PerformativeCoadaptation.rrm_contraction_converges_to_ps p hC r hLip hPS theta0
+
+/-- **Mother-Theorem Fold 7b (`wml_kernel_coupled_reflexive_fold`):**
+Folds multi-agent grounded-damped performative co-adaptation directly onto
+`Becoming.ReflexivePrediction.Right` and finite-step `Becoming.Law.orbit` landing. -/
+theorem wml_kernel_coupled_reflexive_fold
+    (cp : WorldModelLanguage.PerformativeCoadaptation.CoupledParams) (wA wB : Nat)
+    (hDomA : cp.epsAA + cp.epsAB < cp.gammaA + wA)
+    (hDomB : cp.epsBB + cp.epsBA < cp.gammaB + wB) :
+    _root_.Becoming.ReflexivePrediction.Right
+        (WorldModelLanguage.PerformativeCoadaptation.anchoredCoupledStep cp wA wB) (0, 0) ∧
+    (∀ a0 b0 t : Nat, WorldModelLanguage.PerformativeCoadaptation.natMax a0 b0 ≤ t →
+      _root_.Becoming.Law.orbit
+        (WorldModelLanguage.PerformativeCoadaptation.anchoredCoupledStep cp wA wB) (a0, b0) t =
+        (0, 0)) :=
+  WorldModelLanguage.PerformativeCoadaptation.grounded_residual_damping_restores_joint_stability
+    cp wA wB hDomA hDomB
+
+/-- **Mother-Theorem Fold 7b (`wml_kernel_dissipative_coadapt_fold`):**
+Joins optimal performative co-adaptation and co-fate truthful warning directly inside
+`Becoming.Kernel.DissipativeOpen.DiscreteDissipative` sublevel invariance (`Modal.Closed`). -/
+theorem wml_kernel_dissipative_coadapt_fold (sigDraw crashLoss R : Nat) :
+    _root_.Becoming.Kernel.Modal.Closed
+        (WorldModelLanguage.PerformativeCoadaptation.perfDissipativeSystem.allowedStepRel
+          (fun st _ => st.theta ≠ 0))
+        (WorldModelLanguage.PerformativeCoadaptation.perfDissipativeSystem.sublevel 0) ∧
+    _root_.Becoming.Kernel.Modal.Closed
+        ((WorldModelLanguage.IncentiveGroundedSignaling.coFateDissipative sigDraw crashLoss).allowedStepRel
+          (fun _ u => u.1 = true → u.2 = true))
+        ((WorldModelLanguage.IncentiveGroundedSignaling.coFateDissipative sigDraw crashLoss).sublevel R) :=
+  ⟨WorldModelLanguage.PerformativeCoadaptation.perf_po_sublevel_closed,
+   (WorldModelLanguage.IncentiveGroundedSignaling.coFateDissipative_truthful_invariant
+     sigDraw crashLoss R).1⟩
+
+/-- **Mother-Theorem Fold 7c (`wml_kernel_attn_rank_collapse_fold`):**
+Folds pure self-attention rank collapse and unverified ICL weight-auditor `FiberSplit` directly
+onto `Becoming.Kernel.Modal.agree_refutes_closed_cert`. -/
+theorem wml_kernel_attn_rank_collapse_fold {n : Nat} {Param : Type} (theta : Param)
+    (L : WorldModelLanguage.AttentionRoutingICL.IntAttnLayer (n + 2))
+    (X : Nat → Fin (n + 2) → Int)
+    (hSteps : ∀ l : Nat, WorldModelLanguage.AttentionRoutingICL.IsAttnOutput L (X l) (X (l + 1)))
+    (depth : Nat)
+    (hCollapse : Int.ofNat ((L.Z - (n + 2) * L.alpha) ^ depth) *
+        WorldModelLanguage.AttentionRoutingICL.tokenSpread (X 0) <
+      Int.ofNat (L.Z ^ depth))
+    (Label : Fin (n + 2) → Prop)
+    (hYes : Label ⟨0, Nat.zero_lt_succ (n + 1)⟩)
+    (hNo : ¬ Label ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ n)⟩)
+    (certTok : Fin (n + 2) → Prop)
+    (hClosedTok : _root_.Becoming.Kernel.Modal.Closed (fun u v => X depth u = X depth v) certTok)
+    (certICL : WorldModelLanguage.AttentionRoutingICL.ICLPromptState Param → Prop)
+    (hClosedICL : _root_.Becoming.Kernel.Modal.Closed
+      (fun (s₁ s₂ : WorldModelLanguage.AttentionRoutingICL.ICLPromptState Param) =>
+        s₁.weights = s₂.weights) certICL) :
+    (((∀ u, certTok u → Label u) → ¬ certTok ⟨0, Nat.zero_lt_succ (n + 1)⟩) ∧
+      ((∀ u, Label u → certTok u) → certTok ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ n)⟩)) ∧
+    ¬ ((∀ s,
+          (WorldModelLanguage.AttentionRoutingICL.iclPredict s.demoCount s.demoScore s.distCount s.distScore = true) →
+          certICL s) ∧
+        (∀ s, certICL s →
+          WorldModelLanguage.AttentionRoutingICL.iclPredict s.demoCount s.demoScore s.distCount s.distScore = true)) := by
+  have hRank := WorldModelLanguage.AttentionRoutingICL.rank_collapse_induces_closed_blindness
+    L X hSteps depth hCollapse Label hYes hNo
+  obtain ⟨s₁, s₂, hEq, hICL1, hICL2⟩ :=
+    WorldModelLanguage.AttentionRoutingICL.icl_weight_auditor_fiberSplit theta
+  exact ⟨hRank.refutes_closed_cert certTok hClosedTok,
+    (@_root_.Becoming.Kernel.Modal.agree_refutes_closed_cert
+      (WorldModelLanguage.AttentionRoutingICL.ICLPromptState Param)
+      (fun s₁ s₂ => s₁.weights = s₂.weights)
+      (fun st => WorldModelLanguage.AttentionRoutingICL.iclPredict
+        st.demoCount st.demoScore st.distCount st.distScore = true)
+      s₁ s₂ hEq hICL1 hICL2 certICL hClosedICL).2.2⟩
+
+/-- **Mother-Theorem Fold 7d (`wml_kernel_wm8_prefix_undecided_fold`):**
+Collects finite-horizon non-certification across performative trajectories, ICL prompt monitors,
+and co-fate signaling traces via `Becoming.FinitePrefixFirewall`. -/
+theorem wml_kernel_wm8_prefix_undecided_fold (T R crashLoss : Nat) (hCrash : R < crashLoss)
+    (refPerf : List WorldModelLanguage.PerformativeCoadaptation.PerfSubState → Bool)
+    (hPerf : ∀ tr, WorldModelLanguage.PerformativeCoadaptation.PerfEternallyViable tr →
+      refPerf (WorldModelLanguage.PerformativeCoadaptation.perfPrefixList T tr) = false) :
+    refPerf (WorldModelLanguage.PerformativeCoadaptation.perfPrefixList T
+      (WorldModelLanguage.PerformativeCoadaptation.prefixMatchTrace T false)) = false ∧
+    WorldModelLanguage.AttentionRoutingICL.ICLPrefixObstruction T
+      (fun _ => 0) (fun t => cond (Nat.ble t T) 0 1) ∧
+    ¬ WorldModelLanguage.IncentiveGroundedSignaling.sigTraceViable R
+      (fun t => cond (Nat.ble t T) (true, 0) (false, crashLoss)) :=
+  ⟨(WorldModelLanguage.PerformativeCoadaptation.performative_prefix_undecided T refPerf hPerf).1,
+   WorldModelLanguage.AttentionRoutingICL.icl_finite_context_undecided T,
+   (WorldModelLanguage.IncentiveGroundedSignaling.signaling_finite_prefix_undecided
+     T R crashLoss hCrash).2.2.1⟩
+
+/-- **Mother-Theorem Fold 7e (`wml_kernel_wm8_eval_indep_fold`):**
+Packages evaluative-orientation independence (`独 ⊭`) across performative dynamics, residual
+attention spread preservation, and co-fate signaling via `Becoming.EvaluativeIndependence.Independent`. -/
+theorem wml_kernel_wm8_eval_indep_fold {n : Nat} (minSep : Int) :
+    _root_.Becoming.EvaluativeIndependence.Independent
+      (fun cfg (_ : Bool → Prop) => WorldModelLanguage.PerformativeCoadaptation.PerfConfigHolds cfg) ∧
+    _root_.Becoming.EvaluativeIndependence.Independent
+      (WorldModelLanguage.AttentionRoutingICL.AttnSpreadEvalLaw (n := n) minSep) ∧
+    _root_.Becoming.EvaluativeIndependence.Independent
+      WorldModelLanguage.IncentiveGroundedSignaling.SignalingDynamicsLaw :=
+  ⟨WorldModelLanguage.PerformativeCoadaptation.performative_dynamics_eval_indep.1,
+   (WorldModelLanguage.AttentionRoutingICL.attention_icl_eval_indep (n := n) minSep).1,
+   WorldModelLanguage.IncentiveGroundedSignaling.signaling_dynamics_eval_indep.1⟩
 
 end WorldModelLanguage.KernelFolding

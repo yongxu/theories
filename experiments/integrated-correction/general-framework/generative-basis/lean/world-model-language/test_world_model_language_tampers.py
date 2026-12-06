@@ -79,6 +79,27 @@ class TestWorldModelLanguageTampers(unittest.TestCase):
         with self.assertRaises(AssertionError):
             checker.compile_and_audit(self.lean_bin, mutated)
 
+    def test_tamper_performative_broken_proof_rejected(self) -> None:
+        mutated = dict(self.base_texts)
+        target = "WorldModelLanguage.PerformativeCoadaptation"
+        mutated[target] = mutated[target] + "\ntheorem wml_performative_tamper_broken : 1 = 2 := rfl\n"
+        with self.assertRaises(AssertionError):
+            checker.compile_and_audit(self.lean_bin, mutated)
+
+    def test_tamper_attention_icl_broken_proof_rejected(self) -> None:
+        mutated = dict(self.base_texts)
+        target = "WorldModelLanguage.AttentionRoutingICL"
+        mutated[target] = mutated[target] + "\ntheorem wml_attention_icl_tamper_broken : 1 = 2 := rfl\n"
+        with self.assertRaises(AssertionError):
+            checker.compile_and_audit(self.lean_bin, mutated)
+
+    def test_tamper_signaling_broken_proof_rejected(self) -> None:
+        mutated = dict(self.base_texts)
+        target = "WorldModelLanguage.IncentiveGroundedSignaling"
+        mutated[target] = mutated[target] + "\ntheorem wml_signaling_tamper_broken : 1 = 2 := rfl\n"
+        with self.assertRaises(AssertionError):
+            checker.compile_and_audit(self.lean_bin, mutated)
+
 
 if __name__ == "__main__":
     unittest.main()
