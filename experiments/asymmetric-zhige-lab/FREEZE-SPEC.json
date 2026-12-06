@@ -1,0 +1,19 @@
+{
+  "experiment": "EXP-2-asymmetric-zhige-lab",
+  "row": "SS1",
+  "paper_4_closure": "papers/stopping-conflict-zhige/README.md",
+  "heldout_scored": true,
+  "dev_seeds": [
+    8001,
+    8010
+  ],
+  "heldout_seeds": [
+    80001,
+    80080
+  ],
+  "file_sha256": {
+    "experiments/asymmetric-zhige-lab/PROTOCOL.md": "87c7d8840be24ae44cfd34eb7217959c9b80d0e8858db352440c641db3961777",
+    "experiments/asymmetric-zhige-lab/sim_engine.py": "c2a4b29ef0d5e105752af592a0d90b925aa2049bb77fea02e565b771ddc58eb8",
+    "experiments/asymmetric-zhige-lab/run_lab.py": "bef19e4c2ab7cb037941cfb4d7ca93382eb0278b3d6bf297dce2bef8b5f8a3b1"
+  }
+}
