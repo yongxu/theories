@@ -644,3 +644,8 @@ roots = ["CFP9DiscreteGaugeGravity"]
 name = "Item12ScopePhaseBoundary"
 srcDir = "item12-scope-phase-boundary"
 roots = ["Item12ScopePhaseBoundary"]
+
+[[lean_lib]]
+name = "ProtoValenceGenesis"
+srcDir = "proto-valence-genesis"
+roots = ["ProtoValenceGenesis"]

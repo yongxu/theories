@@ -274,7 +274,8 @@
         "BipolarOpenTowerContinuous",
         "StructuralRecurrenceDynamics",
         "CFP9DiscreteGaugeGravity",
-        "Item12ScopePhaseBoundary"
+        "Item12ScopePhaseBoundary",
+        "ProtoValenceGenesis"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -340,7 +341,8 @@
         "BipolarOpenTowerContinuous",
         "StructuralRecurrenceDynamics",
         "CFP9DiscreteGaugeGravity",
-        "Item12ScopePhaseBoundary"
+        "Item12ScopePhaseBoundary",
+        "ProtoValenceGenesis"
       ],
       "compat_alias_modules": []
     }
