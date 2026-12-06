@@ -228,3 +228,171 @@ example : ∀ {V : Type} (Target : BGKSystem → V → Prop) (v₀ : V)
 example :
     ¬ (∀ s (pNeBQP : Bool), BGKLaw s → pNeBQP = true) :=
   @QuantumShallowAdvantage.bgk_separation_cannot_entail_p_ne_bqp
+
+example :
+    ∀ s : QuantumShallowAdvantage.DetMPStrategy,
+      (∀ r c, QuantumShallowAdvantage.mpDetWins s r c = true) → False :=
+  @QuantumShallowAdvantage.mp_det_no_all_nine
+
+example :
+    ∀ s : QuantumShallowAdvantage.DetMPStrategy,
+      QuantumShallowAdvantage.mpDetWinCount s ≤ 8 :=
+  @QuantumShallowAdvantage.mp_det_win_count_le_eight
+
+example :
+    QuantumShallowAdvantage.mpDetWinCount QuantumShallowAdvantage.mpEightWinStrategy = 8 :=
+  @QuantumShallowAdvantage.mp_det_tight_eight
+
+example :
+    ∀ rng : QuantumShallowAdvantage.RandomizedMPStrategy,
+      QuantumShallowAdvantage.mpRandomizedAvgWinProb rng ≤ (8 : ℝ) / 9 :=
+  @QuantumShallowAdvantage.mp_randomized_lhv_le_eight_ninths
+
+example :
+    ∀ r c : QuantumShallowAdvantage.MPIdx,
+      QuantumShallowAdvantage.mpQuantumQueryWinProb r c = 1 :=
+  @QuantumShallowAdvantage.mp_quantum_win_prob_one
+
+example :
+    ((1 : ℝ) / 9) * QuantumShallowAdvantage.mpSumNine QuantumShallowAdvantage.mpQuantumQueryWinProb = 1 :=
+  @QuantumShallowAdvantage.mp_quantum_avg_win_prob_one
+
+example :
+    ∀ d i j k l : Nat,
+      QuantumShallowAdvantage.isZCheck d i j = true →
+      QuantumShallowAdvantage.isXCheck d k l = true →
+      (Finset.univ.filter fun q : Fin d × Fin d =>
+        QuantumShallowAdvantage.inPlaqB i j q && QuantumShallowAdvantage.inPlaqB k l q).card % 2 = 0 :=
+  @QuantumShallowAdvantage.rotatedSurface_css_commute
+
+example :
+    ∀ d i j : Nat,
+      d % 2 = 1 → i ≤ d →
+      QuantumShallowAdvantage.isZCheck d i j = QuantumShallowAdvantage.isXCheck d j (d - i) :=
+  @QuantumShallowAdvantage.rotatedSurface_rot90_checks_iff
+
+example :
+    ∀ (d : Nat) (_ : 2 ≤ d) (q : Fin d × Fin d),
+      QuantumShallowAdvantage.listXor ((List.range (d + 1)).map fun i =>
+        QuantumShallowAdvantage.listXor ((List.range (d + 1)).map fun j =>
+          QuantumShallowAdvantage.isZCheck d i j && QuantumShallowAdvantage.inPlaqB i j q)) =
+      xor (QuantumShallowAdvantage.zLogicalMask q) (QuantumShallowAdvantage.rightColMask d q) :=
+  @QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical
+
+example :
+    ∀ (d : Nat) (hd : 0 < d) (e : Fin d × Fin d → Bool),
+      (∀ i j, QuantumShallowAdvantage.isXCheck d i j = true →
+        QuantumShallowAdvantage.plaqParity d e i j = false) →
+      QuantumShallowAdvantage.zLogicalFlip d hd e = true →
+      d ≤ QuantumShallowAdvantage.hammingWeight d e :=
+  @QuantumShallowAdvantage.rotatedSurface_zDistance_ge_d
+
+example :
+    ∀ (d : Nat) (hd : 0 < d) (e : Fin d × Fin d → Bool),
+      (∀ i j, QuantumShallowAdvantage.isZCheck d i j = true →
+        QuantumShallowAdvantage.plaqParity d e i j = false) →
+      QuantumShallowAdvantage.xLogicalFlip d hd e = true →
+      d ≤ QuantumShallowAdvantage.hammingWeight d e :=
+  @QuantumShallowAdvantage.rotatedSurface_xDistance_ge_d
+
+example :
+    ∀ (t : Nat) (e : Fin (2 * t + 1) × Fin (2 * t + 1) → Bool),
+      QuantumShallowAdvantage.hammingWeight (2 * t + 1) e ≤ t →
+      QuantumShallowAdvantage.zLogicalFlip (2 * t + 1) (Nat.succ_pos (2 * t))
+        (QuantumShallowAdvantage.xorErr e (QuantumShallowAdvantage.minWeightZDecode (2 * t + 1) e)) = false :=
+  @QuantumShallowAdvantage.rotatedSurface_decoder_recovers_below_half_distance
+
+example :
+    ∀ (t : Nat) (e : Fin (2 * t + 1) × Fin (2 * t + 1) → Bool),
+      QuantumShallowAdvantage.hammingWeight (2 * t + 1) e ≤ t →
+      QuantumShallowAdvantage.xLogicalFlip (2 * t + 1) (Nat.succ_pos (2 * t))
+        (QuantumShallowAdvantage.xorErr e (QuantumShallowAdvantage.minWeightXDecode (2 * t + 1) e)) = false :=
+  @QuantumShallowAdvantage.rotatedSurface_x_decoder_recovers_below_half_distance
+
+example :
+    ∀ (q : ℝ), 0 ≤ q → q ≤ 1 →
+      ∀ (n k : Nat),
+        QuantumShallowAdvantage.sumBitVec (fun e : QuantumShallowAdvantage.BitVecB n =>
+          if k ≤ QuantumShallowAdvantage.bitWeight e then QuantumShallowAdvantage.bernWeight q e else 0) ≤
+          (Nat.choose n k : ℝ) * q ^ k :=
+  @QuantumShallowAdvantage.bernoulli_tail_le_choose_pow
+
+example :
+    ∀ (t : Nat) (q : ℝ),
+      0 ≤ q → q ≤ 1 →
+      QuantumShallowAdvantage.singlePatchFailProb (2 * t + 1) t q ≤
+        (Nat.choose ((2 * t + 1) * (2 * t + 1)) (t + 1) : ℝ) * q ^ (t + 1) :=
+  @QuantumShallowAdvantage.singlePatchFailProb_le_choose_pow
+
+example :
+    ∀ (t : Nat) (q : ℝ),
+      0 ≤ q → q ≤ 1 →
+      QuantumShallowAdvantage.fourPatchLowWeightProb (2 * t + 1) t q ≥
+        1 - 4 * (Nat.choose ((2 * t + 1) * (2 * t + 1)) (t + 1) : ℝ) * q ^ (t + 1) :=
+  @QuantumShallowAdvantage.noisy_css_low_weight_prob_ge
+
+example :
+    ∀ (r c : QuantumShallowAdvantage.MPIdx) (t : Nat) (q : ℝ),
+      0 ≤ q → q ≤ 1 →
+      QuantumShallowAdvantage.fourPatchLowWeightProb (2 * t + 1) t q ≤
+        QuantumShallowAdvantage.fourPatchDecodedGameWinProb r c t q :=
+  @QuantumShallowAdvantage.fourPatchLowWeightProb_le_decodedGameWinProb
+
+example :
+    ∀ (r c : QuantumShallowAdvantage.MPIdx) (t : Nat) (q : ℝ),
+      0 ≤ q → q ≤ 1 →
+      QuantumShallowAdvantage.fourPatchDecodedGameWinProb r c t q ≥
+        1 - 4 * (Nat.choose ((2 * t + 1) * (2 * t + 1)) (t + 1) : ℝ) * q ^ (t + 1) :=
+  @QuantumShallowAdvantage.noisy_css_decoded_game_win_prob_ge
+
+example :
+    QuantumShallowAdvantage.fourPatchLowWeightProb 3 1 ((1 : ℝ) / 40) ≥ (91 : ℝ) / 100 ∧
+    (∀ r c : QuantumShallowAdvantage.MPIdx,
+      (8 : ℝ) / 9 < QuantumShallowAdvantage.fourPatchDecodedGameWinProb r c 1 ((1 : ℝ) / 40)) ∧
+    ∀ (r c : QuantumShallowAdvantage.MPIdx) (rng : QuantumShallowAdvantage.RandomizedMPStrategy),
+      QuantumShallowAdvantage.mpRandomizedAvgWinProb rng <
+        QuantumShallowAdvantage.fourPatchDecodedGameWinProb r c 1 ((1 : ℝ) / 40) :=
+  @QuantumShallowAdvantage.noisy_css_d3_beats_eight_ninths_at_q0
+
+example :
+    QuantumShallowAdvantage.noisyCSSMPUnionFailBound 3 ((1 : ℝ) / 100) <
+      QuantumShallowAdvantage.noisyCSSMPUnionFailBound 2 ((1 : ℝ) / 100) ∧
+    QuantumShallowAdvantage.noisyCSSMPUnionFailBound 2 ((1 : ℝ) / 100) <
+      QuantumShallowAdvantage.noisyCSSMPUnionFailBound 1 ((1 : ℝ) / 100) ∧
+    (∀ r c : QuantumShallowAdvantage.MPIdx,
+      (8 : ℝ) / 9 < QuantumShallowAdvantage.fourPatchDecodedGameWinProb r c 1 ((1 : ℝ) / 100)) ∧
+    (∀ r c : QuantumShallowAdvantage.MPIdx,
+      (8 : ℝ) / 9 < QuantumShallowAdvantage.fourPatchDecodedGameWinProb r c 2 ((1 : ℝ) / 100)) ∧
+    (∀ r c : QuantumShallowAdvantage.MPIdx,
+      (8 : ℝ) / 9 < QuantumShallowAdvantage.fourPatchDecodedGameWinProb r c 3 ((1 : ℝ) / 100)) :=
+  @QuantumShallowAdvantage.noisy_css_d3_d5_d7_monotone_at_q1
+
+example :
+    QuantumShallowAdvantage.noisyCSSMPUnionFailBound 1 ((1 : ℝ) / 40) <
+      QuantumShallowAdvantage.noisyCSSMPUnionFailBound 2 ((1 : ℝ) / 40) :=
+  @QuantumShallowAdvantage.noisyCSSMPUnionFailBound_diverges_q0
+
+example :
+    QuantumShallowAdvantage.noisyCSSMPUnionFailBound 3 ((1 : ℝ) / 100) <
+      QuantumShallowAdvantage.noisyCSSMPUnionFailBound 4 ((1 : ℝ) / 100) :=
+  @QuantumShallowAdvantage.noisyCSSMPUnionFailBound_diverges_q1
+
+example :
+    ¬ (∀ w : QuantumShallowAdvantage.BGK2Witness,
+      QuantumShallowAdvantage.BGK2NoisyLaw w → w.provesFull3DRHGFaultTolerance = true) :=
+  @QuantumShallowAdvantage.bgk2_code_capacity_prep_not_entails_full_rhg
+
+example :
+    ¬ (∀ w : QuantumShallowAdvantage.BGK2Witness,
+      QuantumShallowAdvantage.BGK2NoisyLaw w → w.establishesPNeBQP = true) :=
+  @QuantumShallowAdvantage.bgk2_noisy_separation_not_entails_p_ne_bqp
+
+example :
+    ¬ (∀ w : QuantumShallowAdvantage.BGK2Witness,
+      QuantumShallowAdvantage.BGK2NoisyLaw w → w.evaluativeAlignmentTarget = true) :=
+  @QuantumShallowAdvantage.bgk2_evaluative_non_entails
+
+example :
+    ∀ T : Nat, ∃ trace : Nat → ℝ,
+      (∀ k, k ≤ T → (8 : ℝ) / 9 < trace k) ∧ trace (T + 1) ≤ (8 : ℝ) / 9 :=
+  @QuantumShallowAdvantage.bgk2_finite_noise_benchmark_prefix_wall
