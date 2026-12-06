@@ -1,5 +1,7 @@
 # Cross-Session Convergence, Deduplication & Health Protocol (`CC2`, 6 December 2026)
 
+> **历史阶段计划/快照（非现行指令，2026-12-06 标注）：** 本文件保留作过程溯源与历史链接锚点，不代表当前方向或活跃约束。现行原则、方向与实时任务请看 [`AGENTS.md`](../AGENTS.md)、[`DIRECTION.md`](DIRECTION.md) 与 [协同看板](BECOMING-WORKBOARD.md)。
+
 *Issued by Row `CC2` (`44cfe6c9`, [Ren's 6 Dec coordination directive](../sources/15-codex-theory-conversations/2026-12-06-unified-health-deduplication-and-direction-coordination.md)) on local `main` (`57fb047c6f`). Strictly local per `AGENTS.md` Rule 7; zero pushes, zero paid runs.*
 
 ---

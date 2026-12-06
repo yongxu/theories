@@ -1,5 +1,7 @@
 # Codebase Restructuring Plan — Getting the Shape Right
 
+> **历史阶段计划/快照（非现行指令，2026-12-06 标注）：** 本文件保留作过程溯源与历史链接锚点，不代表当前方向或活跃约束。现行原则、方向与实时任务请看 [`AGENTS.md`](../AGENTS.md)、[`DIRECTION.md`](DIRECTION.md) 与 [协同看板](BECOMING-WORKBOARD.md)。
+
 *AI-written, 3 December 2026. Authorized by Ren ([3 December 2026](../sources/15-codex-theory-conversations/2026-12-03-codebase-restructuring-plan-and-window-a.md)). Row `SH1`.*
 
 ## Why this plan exists
