@@ -3761,10 +3761,20 @@
       "base": "periphery",
       "note": "rows SF1/SF2 (P7): SymbolicFlow 57 theorems on quotient collapse vs. residual pass-through, live symbolic duality, and Firewall 1/2 walls"
     },
+    "aesthetic-mirror-deepening-generalized-comma-and-lag": {
+      "region": "significance",
+      "base": "periphery",
+      "note": "row HA3 (#122): AestheticMirrorDeepening generalized comma incommensurability, pace-derived gate lag, abelian holonomy, nonlinear ISS learning bridge, and cross-frontier folding"
+    },
     "aesthetic-mirror-frustration-and-cognitive-learning": {
       "region": "significance",
       "base": "periphery",
       "note": "row HA2: AestheticCognitionMirror (4 L1 Init 0-ax + 2 L2 Mathlib modules, 177 explicit theorems) on negative aesthetics, taste cycles, arbitrary-length holonomy, dynamic six-word gates, and MLP mirror experiments"
+    },
+    "alignment-frontiers-eval-aware-krylov-and-airgap": {
+      "region": "significance",
+      "base": "periphery",
+      "note": "row AF1 (#121): AlignmentFrontiers eval-aware delta-leakage, anti-collusion DPI, online Krylov drift, telescoping change-point Ville, provenance DAG air-gap, and tiered audit cone"
     },
     "cross-scale-unification-windows-and-conditioning": {
       "region": "map",
