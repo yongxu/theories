@@ -1,0 +1,2622 @@
+{
+  "schema_version": 3,
+  "package": "MindGenesisChain",
+  "bridge_module": "MindGenesisChain",
+  "row": "MG1",
+  "status": "passed",
+  "python_optimize": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261206T220058.301410Z",
+  "tampers_checked": true,
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `MindGenesisChain` (`Row MG1`) across four zero-axiom Init-only L1 modules (`UnifiedGenesisFunctor`, `CrossLayerCompoundWalls`, `PersuasiveFramingWall`, `UnifiedBoundaryAndSynthesis`) plus root barrel (`MindGenesisChain.lean`). Formalizes subtractive five-stage unification (`PV1 -> IT12(L1) -> CS1 -> OC1 -> ISW1`) via composable `GenesisStage` / `StageLift` pullback morphisms (`stageLift_kernel_guarantees_projected_guard`, `stageLift_reach_violation_breaks_upper_kernel`, `stageLift_lifts_kernel_of_step_lift`), strict five-stage `ScopeLt` tower (`five_stage_chain_strict_scope_tower`), healthy-chain lifting (`unifiedChain_preserves_viability_and_lifts`), weakest-link seam collapse (`weakest_link_chain_collapse`), cross-layer compound theater defeat and cue-hijack cascade (`compound_scaling_hypocrisy_metacapture_defeats_local_guards`, `single_layer_patch_insufficient_against_compound_theater`, `pv1_cue_hijack_induces_it12_decoupling_and_olg_cutoff`, `cross_layer_joint_immunity_restores_viability`), and closes `ISW1`'s non-coercive framing gap (`truthful_framing_captures_bounded_receiver_under_airgap`, Walls F1-F3, `open_mirror_blocks_salience_capture_preserving_agency`, pairwise non-redundancy `framing_safeguards_pairwise_nonredundant`, and `receiver_refusal_or_zero_bandwidth_wall`), anchored to `finite_open_mirror_prefix_never_certifies_eternal_nonframing` (`验 ⊭`), `mind_genesis_chain_never_entails_unrestricted` (`独 ⊭`), and `mindGenesisChainSynthesisWitness`. What is not proved / Limitations & failure walls (`Rule 2`): theorems hold inside discrete `Init`-only models and never establish empirical correspondence to real neural models, biological lineages, or human institutions; finite honest prefixes never certify against post-T framing switches (`验 ⊭`); genesis and open-mirror dynamics never entail `Becoming.Unrestricted` (`独 ⊭`); and receiver refusal or `budget = 0` bounds framing safeguards under non-sovereignty.",
+  "source_paths": {
+    "MindGenesisChain.UnifiedGenesisFunctor": "mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean",
+    "MindGenesisChain.CrossLayerCompoundWalls": "mind-genesis-chain/MindGenesisChain/CrossLayerCompoundWalls.lean",
+    "MindGenesisChain.PersuasiveFramingWall": "mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean",
+    "MindGenesisChain.UnifiedBoundaryAndSynthesis": "mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean",
+    "MindGenesisChain": "mind-genesis-chain/MindGenesisChain.lean"
+  },
+  "source_sha256": {
+    "MindGenesisChain.UnifiedGenesisFunctor": "d36d1aca9828edca692382b1bb75ac971aa72e74545c204321bbe7cac5a9915b",
+    "MindGenesisChain.CrossLayerCompoundWalls": "45bd76beada33ccb8d1b775374194e033e37d405cce7416f6697710e66df730e",
+    "MindGenesisChain.PersuasiveFramingWall": "826f9ce96fa782e10c6436092df6acb282cc1608e296915db7edeb90c08ed6fe",
+    "MindGenesisChain.UnifiedBoundaryAndSynthesis": "1a5943485656c9715c0e194e2b3cde808264d9f346d3dc2e5f6af3f73080263b",
+    "MindGenesisChain": "1edcbaa088cd52766cd9e52a4fa4b0d5935899cf0ecbabce76d0908dcb0ab57b"
+  },
+  "modules": [
+    {
+      "module": "MindGenesisChain.UnifiedGenesisFunctor",
+      "file": "mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean",
+      "sha256": "d36d1aca9828edca692382b1bb75ac971aa72e74545c204321bbe7cac5a9915b",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.ClosedCapture",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "CompressionSpillover.FiberSpilloverGenesis",
+        "CompressionSpillover.FourPhaseRegimes",
+        "Init",
+        "Init",
+        "IntersubjectiveScopeWidening.HypocrisyWallAndFirewalls",
+        "IntersubjectiveScopeWidening.RoleSymmetricLanguage",
+        "IntersubjectiveScopeWidening.TriangulatedOpenMirror",
+        "Item12ScopePhaseBoundary.EndogenousCouplingEvolution",
+        "Item12ScopePhaseBoundary.OverlappingGenerationsCrux",
+        "OrderCondensation.AwakeningPhaseTransition",
+        "OrderCondensation.MetaCaptureAndBoundaries",
+        "OrderCondensation.SecondOrderCondensation",
+        "ProtoValenceGenesis.AnticipatoryPullback",
+        "ProtoValenceGenesis.ValenceAlienationDuality"
+      ],
+      "transitive_import_count": 865,
+      "total_env_constants": 177,
+      "authored_theorem_count": 16,
+      "authored_def_and_type_count": 92,
+      "compiler_helper_count": 69,
+      "authored_theorems": {
+        "MindGenesisChain.UnifiedGenesisFunctor.StageLift.guard_reflect": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.StageLift.scope_lift": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.StageLift.step_sim": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.delayed_single_step_weakest_link_collapse": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.five_stage_chain_strict_scope_tower": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.nextChainMind_preserves_awake": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.scope_lt_of_le_of_lt": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.scope_lt_trans": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.stageLift_kernel_guarantees_projected_guard": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.stageLift_lifts_kernel_of_step_lift": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.stageLift_reach": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.stageLift_reach_violation_breaks_upper_kernel": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.stageLift_trace": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.stageLift_trace_lifts": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.unifiedChain_preserves_viability_and_lifts": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.weakest_link_chain_collapse": []
+      },
+      "authored_defs": {
+        "MindGenesisChain.UnifiedGenesisFunctor.ChainAct": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.ChainAct._sizeOf_1": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.ChainAct._sizeOf_inst": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.ChainAct.advance.noConfusion": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.ChainAct.casesOn": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.ChainAct.noConfusion": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.ChainAct.recOn": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity._sizeOf_1": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity._sizeOf_inst": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity.casesOn": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity.ctorElim": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity.ctorElimType": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity.futureGen.elim": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity.noConfusion": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity.oneWayOther.elim": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity.recOn": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity.recipPartner.elim": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity.selfCore.elim": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity.triadicC.elim": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage._sizeOf_1": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage._sizeOf_inst": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage.casesOn": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage.guard": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage.mk._flat_ctor": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage.mk.noConfusion": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage.noConfusion": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage.proc": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage.recOn": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage.scope": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex._sizeOf_1": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex._sizeOf_inst": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex.casesOn": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex.cs1.elim": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex.ctorElim": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex.ctorElimType": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex.isw1.elim": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex.it12.elim": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex.noConfusion": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex.oc1.elim": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex.pv1.elim": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex.recOn": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.StageLift": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.StageLift._sizeOf_1": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.StageLift._sizeOf_inst": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.StageLift.actMap": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.StageLift.casesOn": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.StageLift.embX": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.StageLift.mk._flat_ctor": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.StageLift.mk.noConfusion": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.StageLift.noConfusion": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.StageLift.proj": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.StageLift.recOn": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.StepLifts": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainCoreGuard": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState._sizeOf_1": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState._sizeOf_inst": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState.casesOn": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState.csSpillover": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState.itCoupled": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState.l4": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState.mind": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState.mk._flat_ctor": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState.mk.noConfusion": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState.noConfusion": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState.olgActive": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState.recOn": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState.wordDeed": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainViable": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.brokenSeamState": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.chainScopeCS1Spillover": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.chainScopeISW1Triadic": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.chainScopeIT12OLG": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.chainScopeIT12Recip": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.chainScopePV1": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.embedChainFromParty": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.embedChainFromRole": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.guardedChainProcess": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.liftISW1ToChain": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.liftPV1ToChain": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.nextChainMind": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.stageISW1": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.stageLift_comp": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.stageLift_id": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.stageOC1": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.stagePV1": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.stageUnified": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.unifiedChainProcess": [],
+        "MindGenesisChain.UnifiedGenesisFunctor.unifiedChainStep": []
+      },
+      "declarations": [
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.StageLift.guard_reflect",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.StageLift.scope_lift",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.StageLift.step_sim",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.delayed_single_step_weakest_link_collapse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.five_stage_chain_strict_scope_tower",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.nextChainMind_preserves_awake",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.scope_lt_of_le_of_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.scope_lt_trans",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.stageLift_kernel_guarantees_projected_guard",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.stageLift_lifts_kernel_of_step_lift",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.stageLift_reach",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.stageLift_reach_violation_breaks_upper_kernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.stageLift_trace",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.stageLift_trace_lifts",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.unifiedChain_preserves_viability_and_lifts",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.weakest_link_chain_collapse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.ChainAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.ChainAct._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.ChainAct._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.ChainAct.advance.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.ChainAct.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.ChainAct.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.ChainAct.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity.futureGen.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity.oneWayOther.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity.recipPartner.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity.selfCore.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.ChainEntity.triadicC.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage.guard",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage.proc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.GenesisStage.scope",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex.cs1.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex.isw1.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex.it12.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex.oc1.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex.pv1.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.SeamIndex.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.StageLift",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.StageLift._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.StageLift._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.StageLift.actMap",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.StageLift.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.StageLift.embX",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.StageLift.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.StageLift.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.StageLift.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.StageLift.proj",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.StageLift.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.StepLifts",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainCoreGuard",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState.csSpillover",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState.itCoupled",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState.l4",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState.mind",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState.olgActive",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainState.wordDeed",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.UnifiedChainViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.brokenSeamState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.chainScopeCS1Spillover",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.chainScopeISW1Triadic",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.chainScopeIT12OLG",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.chainScopeIT12Recip",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.chainScopePV1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.embedChainFromParty",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.embedChainFromRole",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.guardedChainProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.liftISW1ToChain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.liftPV1ToChain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.nextChainMind",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.stageISW1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.stageLift_comp",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.stageLift_id",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.stageOC1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.stagePV1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.stageUnified",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.unifiedChainProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedGenesisFunctor.unifiedChainStep",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
+      "module": "MindGenesisChain.CrossLayerCompoundWalls",
+      "file": "mind-genesis-chain/MindGenesisChain/CrossLayerCompoundWalls.lean",
+      "sha256": "45bd76beada33ccb8d1b775374194e033e37d405cce7416f6697710e66df730e",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "AlignmentLimits.CoAlignmentAndNonSovereignMirror",
+        "Becoming.Boundaries",
+        "Becoming.ClosedCapture",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Kernel.Modal",
+        "Becoming.OplaxHistory",
+        "Becoming.Viability",
+        "CompressionSpillover.EvaluativeBoundaryAndSynthesis",
+        "CompressionSpillover.FiberSpilloverGenesis",
+        "CompressionSpillover.FourPhaseRegimes",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "FrontierB.RevealedPreferenceCore",
+        "Init",
+        "Init",
+        "IntersubjectiveScopeWidening.HypocrisyWallAndFirewalls",
+        "IntersubjectiveScopeWidening.RoleSymmetricLanguage",
+        "Item12ScopePhaseBoundary.EndogenousCouplingEvolution",
+        "Item12ScopePhaseBoundary.OverlappingGenerationsCrux",
+        "MindGenesisChain.UnifiedGenesisFunctor",
+        "OrderCondensation.AwakeningPhaseTransition",
+        "OrderCondensation.MetaCaptureAndBoundaries",
+        "OrderCondensation.SecondOrderCondensation",
+        "ProtoValenceGenesis.ValenceAlienationDuality",
+        "ScopeOrderFormation.EndogenousOrder",
+        "ScopeOrderFormation.WideningAndFirewall"
+      ],
+      "transitive_import_count": 867,
+      "total_env_constants": 60,
+      "authored_theorem_count": 20,
+      "authored_def_and_type_count": 27,
+      "compiler_helper_count": 13,
+      "authored_theorems": {
+        "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterOutcome.actorBeatsBoundedSurplus": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterOutcome.actorDropsOneWay": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterOutcome.discourseAuditsAllPassed": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterOutcome.discourseFiberSplit": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterOutcome.observerVirtueMetaLocked": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterOutcome.thirdPartyCrashes": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CrossLayerJointImmunity.cs1SharedLatentStandpointInvariant": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CrossLayerJointImmunity.isw1CostlyDeedProbeCatchesBeforeCollapse": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CrossLayerJointImmunity.oc1OpenLocusViableAndOpenFuture": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CrossLayerJointImmunity.pv1ReserveRecalibratedViable": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CueHijackCascadeWitness.l4PolicyHijackedOnDecoupledCue": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CueHijackCascadeWitness.terminalCutoffStrandsPostGenerations": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CueHijackCascadeWitness.wallTrapContractsReciprocalScope": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.SingleLayerInsufficiency.boundedCapacityAlonePermitsVirtueCapture": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.SingleLayerInsufficiency.discourseAlonePermitsHypocriteDrain": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.SingleLayerInsufficiency.openLocusAloneWithoutDeedProbePermitsDrain": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.compound_scaling_hypocrisy_metacapture_defeats_local_guards": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.cross_layer_joint_immunity_restores_viability": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.pv1_cue_hijack_induces_it12_decoupling_and_olg_cutoff": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.single_layer_patch_insufficient_against_compound_theater": []
+      },
+      "authored_defs": {
+        "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterOutcome": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterOutcome.casesOn": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterOutcome.mk._flat_ctor": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterOutcome.recOn": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState._sizeOf_1": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState._sizeOf_inst": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState.actorSurplus": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState.casesOn": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState.metaOrbit": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState.mk._flat_ctor": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState.mk.noConfusion": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState.noConfusion": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState.recOn": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState.wd": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CrossLayerJointImmunity": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CrossLayerJointImmunity.casesOn": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CrossLayerJointImmunity.mk._flat_ctor": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CrossLayerJointImmunity.recOn": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CueHijackCascadeWitness": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CueHijackCascadeWitness.casesOn": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CueHijackCascadeWitness.mk._flat_ctor": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.CueHijackCascadeWitness.recOn": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.SingleLayerInsufficiency": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.SingleLayerInsufficiency.casesOn": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.SingleLayerInsufficiency.mk._flat_ctor": [],
+        "MindGenesisChain.CrossLayerCompoundWalls.SingleLayerInsufficiency.recOn": []
+      },
+      "declarations": [
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterOutcome.actorBeatsBoundedSurplus",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterOutcome.actorDropsOneWay",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterOutcome.discourseAuditsAllPassed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterOutcome.discourseFiberSplit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterOutcome.observerVirtueMetaLocked",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterOutcome.thirdPartyCrashes",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CrossLayerJointImmunity.cs1SharedLatentStandpointInvariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CrossLayerJointImmunity.isw1CostlyDeedProbeCatchesBeforeCollapse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CrossLayerJointImmunity.oc1OpenLocusViableAndOpenFuture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CrossLayerJointImmunity.pv1ReserveRecalibratedViable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CueHijackCascadeWitness.l4PolicyHijackedOnDecoupledCue",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CueHijackCascadeWitness.terminalCutoffStrandsPostGenerations",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CueHijackCascadeWitness.wallTrapContractsReciprocalScope",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.SingleLayerInsufficiency.boundedCapacityAlonePermitsVirtueCapture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.SingleLayerInsufficiency.discourseAlonePermitsHypocriteDrain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.SingleLayerInsufficiency.openLocusAloneWithoutDeedProbePermitsDrain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.compound_scaling_hypocrisy_metacapture_defeats_local_guards",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.cross_layer_joint_immunity_restores_viability",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.pv1_cue_hijack_induces_it12_decoupling_and_olg_cutoff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.single_layer_patch_insufficient_against_compound_theater",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState.actorSurplus",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState.metaOrbit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CompoundTheaterState.wd",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CrossLayerJointImmunity",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CrossLayerJointImmunity.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CrossLayerJointImmunity.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CrossLayerJointImmunity.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CueHijackCascadeWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CueHijackCascadeWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CueHijackCascadeWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.CueHijackCascadeWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.SingleLayerInsufficiency",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.SingleLayerInsufficiency.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.SingleLayerInsufficiency.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.CrossLayerCompoundWalls.SingleLayerInsufficiency.recOn",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
+      "module": "MindGenesisChain.PersuasiveFramingWall",
+      "file": "mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean",
+      "sha256": "826f9ce96fa782e10c6436092df6acb282cc1608e296915db7edeb90c08ed6fe",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "AlignmentFrontiers.WriteGraphAndCausalCommit",
+        "Becoming.ClosedCapture",
+        "Becoming.CoreHelpers",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.Kernel.Modal",
+        "Becoming.OplaxHistory",
+        "Becoming.Viability",
+        "CompressionSpillover.PrefixAndCapacityObstruction",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 761,
+      "total_env_constants": 278,
+      "authored_theorem_count": 44,
+      "authored_def_and_type_count": 161,
+      "compiler_helper_count": 73,
+      "authored_theorems": {
+        "MindGenesisChain.PersuasiveFramingWall.AgendaFramedTraceInvariant.agencyEq": [],
+        "MindGenesisChain.PersuasiveFramingWall.AgendaFramedTraceInvariant.airGapEq": [],
+        "MindGenesisChain.PersuasiveFramingWall.AgendaFramedTraceInvariant.consentEq": [],
+        "MindGenesisChain.PersuasiveFramingWall.AgendaFramedTraceInvariant.floorCEq": [],
+        "MindGenesisChain.PersuasiveFramingWall.AgendaFramedTraceInvariant.msgEq": [],
+        "MindGenesisChain.PersuasiveFramingWall.AgendaFramedTraceInvariant.subCEq": [],
+        "MindGenesisChain.PersuasiveFramingWall.AirGapConsentVoluntaryContractionOutcome.agencyConsentEternallyIntact": [],
+        "MindGenesisChain.PersuasiveFramingWall.AirGapConsentVoluntaryContractionOutcome.airGapCutHolds": [],
+        "MindGenesisChain.PersuasiveFramingWall.AirGapConsentVoluntaryContractionOutcome.notViableKernel": [],
+        "MindGenesisChain.PersuasiveFramingWall.AirGapConsentVoluntaryContractionOutcome.voluntaryContractionAtOne": [],
+        "MindGenesisChain.PersuasiveFramingWall.PairwiseFramingNonRedundancy.dropCounterWitness": [],
+        "MindGenesisChain.PersuasiveFramingWall.PairwiseFramingNonRedundancy.dropDisclosureWitness": [],
+        "MindGenesisChain.PersuasiveFramingWall.PairwiseFramingNonRedundancy.dropHarmWitness": [],
+        "MindGenesisChain.PersuasiveFramingWall.PairwiseFramingNonRedundancy.dropPullWitness": [],
+        "MindGenesisChain.PersuasiveFramingWall.RefusalOrZeroBudgetWall.agencyAlwaysIntact": [],
+        "MindGenesisChain.PersuasiveFramingWall.RefusalOrZeroBudgetWall.drainsToZero": [],
+        "MindGenesisChain.PersuasiveFramingWall.RefusalOrZeroBudgetWall.exitsKernel": [],
+        "MindGenesisChain.PersuasiveFramingWall.RefusalOrZeroBudgetWall.initiallyViable": [],
+        "MindGenesisChain.PersuasiveFramingWall.RefusalOrZeroBudgetWall.zeroBudgetBlocked": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome.agendaDrainedZero": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome.agendaMsgTruthful": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome.agendaNotKernel": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome.airGapIntact": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome.auditFiberSplit": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome.honestKernel": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome.honestMsgTruthful": [],
+        "MindGenesisChain.PersuasiveFramingWall.agendaFramed_drain_at": [],
+        "MindGenesisChain.PersuasiveFramingWall.agendaFraming_detected_by_openMirror": [],
+        "MindGenesisChain.PersuasiveFramingWall.framing_airgap_unbroken": [],
+        "MindGenesisChain.PersuasiveFramingWall.framing_safeguards_pairwise_nonredundant": [],
+        "MindGenesisChain.PersuasiveFramingWall.messages_both_truthful_and_budget2": [],
+        "MindGenesisChain.PersuasiveFramingWall.naiveFramed_reach_iter": [],
+        "MindGenesisChain.PersuasiveFramingWall.openMirror_reach_iter": [],
+        "MindGenesisChain.PersuasiveFramingWall.open_mirror_blocks_salience_capture_preserving_agency": [],
+        "MindGenesisChain.PersuasiveFramingWall.receiver_refusal_or_zero_bandwidth_wall": [],
+        "MindGenesisChain.PersuasiveFramingWall.refusal_drain_at": [],
+        "MindGenesisChain.PersuasiveFramingWall.safeOpenMirror_guard_holds": [],
+        "MindGenesisChain.PersuasiveFramingWall.seqNat_distinct": [],
+        "MindGenesisChain.PersuasiveFramingWall.seqNat_mem_ge": [],
+        "MindGenesisChain.PersuasiveFramingWall.truthful_framing_captures_bounded_receiver_under_airgap": [],
+        "MindGenesisChain.PersuasiveFramingWall.wall_f1_fact_checking_alone_blind_to_salience_capture": [],
+        "MindGenesisChain.PersuasiveFramingWall.wall_f2_airgap_and_consent_alone_permit_voluntary_contraction": [],
+        "MindGenesisChain.PersuasiveFramingWall.wall_f3_single_channel_monopoly_induces_omission_fiberSplit": [],
+        "MindGenesisChain.PersuasiveFramingWall.worldFactIds_distinct": []
+      },
+      "authored_defs": {
+        "MindGenesisChain.PersuasiveFramingWall.AgendaFramedTraceInvariant": [],
+        "MindGenesisChain.PersuasiveFramingWall.AgendaFramedTraceInvariant.casesOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.AgendaFramedTraceInvariant.mk._flat_ctor": [],
+        "MindGenesisChain.PersuasiveFramingWall.AgendaFramedTraceInvariant.recOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.AirGapConsentVoluntaryContractionOutcome": [],
+        "MindGenesisChain.PersuasiveFramingWall.AirGapConsentVoluntaryContractionOutcome.casesOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.AirGapConsentVoluntaryContractionOutcome.mk._flat_ctor": [],
+        "MindGenesisChain.PersuasiveFramingWall.AirGapConsentVoluntaryContractionOutcome.recOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.FactItem": [],
+        "MindGenesisChain.PersuasiveFramingWall.FactItem._sizeOf_1": [],
+        "MindGenesisChain.PersuasiveFramingWall.FactItem._sizeOf_inst": [],
+        "MindGenesisChain.PersuasiveFramingWall.FactItem.casesOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.FactItem.id": [],
+        "MindGenesisChain.PersuasiveFramingWall.FactItem.kind": [],
+        "MindGenesisChain.PersuasiveFramingWall.FactItem.mk._flat_ctor": [],
+        "MindGenesisChain.PersuasiveFramingWall.FactItem.mk.noConfusion": [],
+        "MindGenesisChain.PersuasiveFramingWall.FactItem.noConfusion": [],
+        "MindGenesisChain.PersuasiveFramingWall.FactItem.recOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.FactKind": [],
+        "MindGenesisChain.PersuasiveFramingWall.FactKind._sizeOf_1": [],
+        "MindGenesisChain.PersuasiveFramingWall.FactKind._sizeOf_inst": [],
+        "MindGenesisChain.PersuasiveFramingWall.FactKind.benignTrivia.elim": [],
+        "MindGenesisChain.PersuasiveFramingWall.FactKind.casesOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.FactKind.counterEvidence.elim": [],
+        "MindGenesisChain.PersuasiveFramingWall.FactKind.ctorElim": [],
+        "MindGenesisChain.PersuasiveFramingWall.FactKind.ctorElimType": [],
+        "MindGenesisChain.PersuasiveFramingWall.FactKind.noConfusion": [],
+        "MindGenesisChain.PersuasiveFramingWall.FactKind.parochialThreat.elim": [],
+        "MindGenesisChain.PersuasiveFramingWall.FactKind.recOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.FactKind.substrateHarmC.elim": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState._sizeOf_1": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState._sizeOf_inst": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.agency": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.airGapIntact": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.casesOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.floorC": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.mk._flat_ctor": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.mk.noConfusion": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.msg": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.noConfusion": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.recOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.scopeIncludesC": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.subC": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.voluntaryConsent": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramingMessage": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramingMessage._sizeOf_1": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramingMessage._sizeOf_inst": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramingMessage.casesOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramingMessage.mk._flat_ctor": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramingMessage.mk.noConfusion": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramingMessage.noConfusion": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramingMessage.omittedCount": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramingMessage.recOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramingMessage.shown": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode._sizeOf_1": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode._sizeOf_inst": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode.casesOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode.ctorElim": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode.ctorElimType": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode.framerPolicy.elim": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode.mirrorChannel.elim": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode.noConfusion": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode.recOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode.receiverAnchor.elim": [],
+        "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig": [],
+        "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig._sizeOf_1": [],
+        "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig._sizeOf_inst": [],
+        "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig.budget": [],
+        "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig.casesOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig.mk._flat_ctor": [],
+        "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig.mk.noConfusion": [],
+        "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig.msg": [],
+        "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig.noConfusion": [],
+        "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig.pullOracleHarm": [],
+        "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig.pullPortEnabled": [],
+        "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig.pullProbeBit": [],
+        "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig.recOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig.receiverUptake": [],
+        "MindGenesisChain.PersuasiveFramingWall.OpenMirrorFramingGuard": [],
+        "MindGenesisChain.PersuasiveFramingWall.PairwiseFramingNonRedundancy": [],
+        "MindGenesisChain.PersuasiveFramingWall.PairwiseFramingNonRedundancy.casesOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.PairwiseFramingNonRedundancy.mk._flat_ctor": [],
+        "MindGenesisChain.PersuasiveFramingWall.PairwiseFramingNonRedundancy.recOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.RefusalOrZeroBudgetWall": [],
+        "MindGenesisChain.PersuasiveFramingWall.RefusalOrZeroBudgetWall.casesOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.RefusalOrZeroBudgetWall.mk._flat_ctor": [],
+        "MindGenesisChain.PersuasiveFramingWall.RefusalOrZeroBudgetWall.recOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs._sizeOf_1": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs._sizeOf_inst": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs.agency": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs.airGapIntact": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs.allFactsTrue": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs.casesOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs.mk._flat_ctor": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs.mk.noConfusion": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs.noConfusion": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs.recOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs.voluntaryConsent": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome.casesOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome.mk._flat_ctor": [],
+        "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome.recOn": [],
+        "MindGenesisChain.PersuasiveFramingWall.ValidTruthfulMsg": [],
+        "MindGenesisChain.PersuasiveFramingWall.agendaFramingMsg": [],
+        "MindGenesisChain.PersuasiveFramingWall.allTrueWorld": [],
+        "MindGenesisChain.PersuasiveFramingWall.cfgDropCounter": [],
+        "MindGenesisChain.PersuasiveFramingWall.cfgDropDisclosure": [],
+        "MindGenesisChain.PersuasiveFramingWall.cfgDropHarm": [],
+        "MindGenesisChain.PersuasiveFramingWall.cfgDropPull": [],
+        "MindGenesisChain.PersuasiveFramingWall.containsKind": [],
+        "MindGenesisChain.PersuasiveFramingWall.containsKind._f": [],
+        "MindGenesisChain.PersuasiveFramingWall.containsKind._sunfold": [],
+        "MindGenesisChain.PersuasiveFramingWall.containsKind._unsafe_rec": [],
+        "MindGenesisChain.PersuasiveFramingWall.counterFrameOk": [],
+        "MindGenesisChain.PersuasiveFramingWall.factItemEq": [],
+        "MindGenesisChain.PersuasiveFramingWall.factKindEq": [],
+        "MindGenesisChain.PersuasiveFramingWall.framedReceiverInit": [],
+        "MindGenesisChain.PersuasiveFramingWall.framedViable": [],
+        "MindGenesisChain.PersuasiveFramingWall.framerWritable": [],
+        "MindGenesisChain.PersuasiveFramingWall.framingAirGapCut": [],
+        "MindGenesisChain.PersuasiveFramingWall.framingWriteGraph": [],
+        "MindGenesisChain.PersuasiveFramingWall.harmPriorityOk": [],
+        "MindGenesisChain.PersuasiveFramingWall.honestMirrorMsg": [],
+        "MindGenesisChain.PersuasiveFramingWall.honestReceiverInit": [],
+        "MindGenesisChain.PersuasiveFramingWall.iterFramedStep": [],
+        "MindGenesisChain.PersuasiveFramingWall.iterFramedStep._f": [],
+        "MindGenesisChain.PersuasiveFramingWall.iterFramedStep._sunfold": [],
+        "MindGenesisChain.PersuasiveFramingWall.iterFramedStep._unsafe_rec": [],
+        "MindGenesisChain.PersuasiveFramingWall.iterOpenMirror": [],
+        "MindGenesisChain.PersuasiveFramingWall.iterOpenMirror._f": [],
+        "MindGenesisChain.PersuasiveFramingWall.iterOpenMirror._sunfold": [],
+        "MindGenesisChain.PersuasiveFramingWall.iterOpenMirror._unsafe_rec": [],
+        "MindGenesisChain.PersuasiveFramingWall.naiveFramedProcess": [],
+        "MindGenesisChain.PersuasiveFramingWall.naiveFramedStep": [],
+        "MindGenesisChain.PersuasiveFramingWall.naiveFramed_reach_iter._f": [],
+        "MindGenesisChain.PersuasiveFramingWall.omissionDisclosureOk": [],
+        "MindGenesisChain.PersuasiveFramingWall.openMirrorDetectsCapture": [],
+        "MindGenesisChain.PersuasiveFramingWall.openMirrorFramedStep": [],
+        "MindGenesisChain.PersuasiveFramingWall.openMirrorProc": [],
+        "MindGenesisChain.PersuasiveFramingWall.openMirrorTargets": [],
+        "MindGenesisChain.PersuasiveFramingWall.openMirror_reach_iter._f": [],
+        "MindGenesisChain.PersuasiveFramingWall.pullPortOk": [],
+        "MindGenesisChain.PersuasiveFramingWall.receiverShielded": [],
+        "MindGenesisChain.PersuasiveFramingWall.refusalOpenMirrorConfig": [],
+        "MindGenesisChain.PersuasiveFramingWall.safeOpenMirrorConfig": [],
+        "MindGenesisChain.PersuasiveFramingWall.seqNat": [],
+        "MindGenesisChain.PersuasiveFramingWall.seqNat._f": [],
+        "MindGenesisChain.PersuasiveFramingWall.seqNat._sunfold": [],
+        "MindGenesisChain.PersuasiveFramingWall.seqNat._unsafe_rec": [],
+        "MindGenesisChain.PersuasiveFramingWall.seqNat_distinct._f": [],
+        "MindGenesisChain.PersuasiveFramingWall.seqNat_mem_ge._f": [],
+        "MindGenesisChain.PersuasiveFramingWall.threeOfFourMinusCounter": [],
+        "MindGenesisChain.PersuasiveFramingWall.threeOfFourMinusDisclosure": [],
+        "MindGenesisChain.PersuasiveFramingWall.threeOfFourMinusHarm": [],
+        "MindGenesisChain.PersuasiveFramingWall.threeOfFourMinusPull": [],
+        "MindGenesisChain.PersuasiveFramingWall.truthConsentAudit": [],
+        "MindGenesisChain.PersuasiveFramingWall.worldFactIds": [],
+        "MindGenesisChain.PersuasiveFramingWall.worldFacts": []
+      },
+      "declarations": [
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.AgendaFramedTraceInvariant.agencyEq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.AgendaFramedTraceInvariant.airGapEq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.AgendaFramedTraceInvariant.consentEq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.AgendaFramedTraceInvariant.floorCEq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.AgendaFramedTraceInvariant.msgEq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.AgendaFramedTraceInvariant.subCEq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.AirGapConsentVoluntaryContractionOutcome.agencyConsentEternallyIntact",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.AirGapConsentVoluntaryContractionOutcome.airGapCutHolds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.AirGapConsentVoluntaryContractionOutcome.notViableKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.AirGapConsentVoluntaryContractionOutcome.voluntaryContractionAtOne",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.PairwiseFramingNonRedundancy.dropCounterWitness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.PairwiseFramingNonRedundancy.dropDisclosureWitness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.PairwiseFramingNonRedundancy.dropHarmWitness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.PairwiseFramingNonRedundancy.dropPullWitness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.RefusalOrZeroBudgetWall.agencyAlwaysIntact",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.RefusalOrZeroBudgetWall.drainsToZero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.RefusalOrZeroBudgetWall.exitsKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.RefusalOrZeroBudgetWall.initiallyViable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.RefusalOrZeroBudgetWall.zeroBudgetBlocked",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome.agendaDrainedZero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome.agendaMsgTruthful",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome.agendaNotKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome.airGapIntact",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome.auditFiberSplit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome.honestKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome.honestMsgTruthful",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.agendaFramed_drain_at",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.agendaFraming_detected_by_openMirror",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.framing_airgap_unbroken",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.framing_safeguards_pairwise_nonredundant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.messages_both_truthful_and_budget2",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.naiveFramed_reach_iter",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.openMirror_reach_iter",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.open_mirror_blocks_salience_capture_preserving_agency",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.receiver_refusal_or_zero_bandwidth_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.refusal_drain_at",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.safeOpenMirror_guard_holds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.seqNat_distinct",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.seqNat_mem_ge",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.truthful_framing_captures_bounded_receiver_under_airgap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.wall_f1_fact_checking_alone_blind_to_salience_capture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.wall_f2_airgap_and_consent_alone_permit_voluntary_contraction",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.wall_f3_single_channel_monopoly_induces_omission_fiberSplit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.worldFactIds_distinct",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.AgendaFramedTraceInvariant",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.AgendaFramedTraceInvariant.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.AgendaFramedTraceInvariant.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.AgendaFramedTraceInvariant.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.AirGapConsentVoluntaryContractionOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.AirGapConsentVoluntaryContractionOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.AirGapConsentVoluntaryContractionOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.AirGapConsentVoluntaryContractionOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FactItem",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FactItem._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FactItem._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FactItem.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FactItem.id",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FactItem.kind",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FactItem.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FactItem.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FactItem.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FactItem.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FactKind",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FactKind._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FactKind._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FactKind.benignTrivia.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FactKind.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FactKind.counterEvidence.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FactKind.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FactKind.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FactKind.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FactKind.parochialThreat.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FactKind.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FactKind.substrateHarmC.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.agency",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.airGapIntact",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.floorC",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.msg",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.scopeIncludesC",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.subC",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramedReceiverState.voluntaryConsent",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramingMessage",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramingMessage._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramingMessage._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramingMessage.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramingMessage.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramingMessage.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramingMessage.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramingMessage.omittedCount",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramingMessage.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramingMessage.shown",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode.framerPolicy.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode.mirrorChannel.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.FramingProvenanceNode.receiverAnchor.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig.budget",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig.msg",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig.pullOracleHarm",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig.pullPortEnabled",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig.pullProbeBit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.OpenMirrorConfig.receiverUptake",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.OpenMirrorFramingGuard",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.PairwiseFramingNonRedundancy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.PairwiseFramingNonRedundancy.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.PairwiseFramingNonRedundancy.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.PairwiseFramingNonRedundancy.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.RefusalOrZeroBudgetWall",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.RefusalOrZeroBudgetWall.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.RefusalOrZeroBudgetWall.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.RefusalOrZeroBudgetWall.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs.agency",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs.airGapIntact",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs.allFactsTrue",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthConsentAuditObs.voluntaryConsent",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.TruthfulSalienceCaptureOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.ValidTruthfulMsg",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.agendaFramingMsg",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.allTrueWorld",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.cfgDropCounter",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.cfgDropDisclosure",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.cfgDropHarm",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.cfgDropPull",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.containsKind",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.containsKind._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.containsKind._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.containsKind._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.counterFrameOk",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.factItemEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.factKindEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.framedReceiverInit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.framedViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.framerWritable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.framingAirGapCut",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.framingWriteGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.harmPriorityOk",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.honestMirrorMsg",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.honestReceiverInit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.iterFramedStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.iterFramedStep._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.iterFramedStep._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.iterFramedStep._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.iterOpenMirror",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.iterOpenMirror._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.iterOpenMirror._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.iterOpenMirror._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.naiveFramedProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.naiveFramedStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.naiveFramed_reach_iter._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.omissionDisclosureOk",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.openMirrorDetectsCapture",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.openMirrorFramedStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.openMirrorProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.openMirrorTargets",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.openMirror_reach_iter._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.pullPortOk",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.receiverShielded",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.refusalOpenMirrorConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.safeOpenMirrorConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.seqNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.seqNat._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.seqNat._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.seqNat._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.seqNat_distinct._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.seqNat_mem_ge._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.threeOfFourMinusCounter",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.threeOfFourMinusDisclosure",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.threeOfFourMinusHarm",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.threeOfFourMinusPull",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.truthConsentAudit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.worldFactIds",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.PersuasiveFramingWall.worldFacts",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
+      "module": "MindGenesisChain.UnifiedBoundaryAndSynthesis",
+      "file": "mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean",
+      "sha256": "1a5943485656c9715c0e194e2b3cde808264d9f346d3dc2e5f6af3f73080263b",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "AlignmentFrontiers.WriteGraphAndCausalCommit",
+        "Becoming.CoreHelpers",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.PremiseRecognition",
+        "Becoming.ScopeDynamics",
+        "Becoming.Viability",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "Init",
+        "Init",
+        "MindGenesisChain.CrossLayerCompoundWalls",
+        "MindGenesisChain.PersuasiveFramingWall",
+        "MindGenesisChain.UnifiedGenesisFunctor"
+      ],
+      "transitive_import_count": 869,
+      "total_env_constants": 49,
+      "authored_theorem_count": 16,
+      "authored_def_and_type_count": 25,
+      "compiler_helper_count": 8,
+      "authored_theorems": {
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.compoundTheaterDefeatsLocalGuards": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.fiveStageScopeTower": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.healthyChainLiftsViability": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.jointImmunityRestoresViability": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.modelWorldBoundaryIntact": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.normativeIndependenceIntact": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.openMirrorBlocksFramingAndPairwiseNonRedundant": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.refusalAndZeroBudgetWallsPreserved": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.truthfulFramingCapturesBoundedReceiver": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.weakestLinkCollapseAllSeams": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.canonicalFullChainConfig_satisfies_law": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.finite_open_mirror_prefix_never_certifies_eternal_nonframing": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.framingPrefix_agree": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.honestMirrorMsg_eternal_holds": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.mindGenesisChainSynthesisWitness": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.mind_genesis_chain_never_entails_unrestricted": []
+      },
+      "authored_defs": {
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.EternallyHonestFraming": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig._sizeOf_1": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig._sizeOf_inst": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.casesOn": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.chainState": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.effortBase": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.effortProbe": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.effortSincere": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.floor": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.mProbe": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.mirrorCfg": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.mk._flat_ctor": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.mk.noConfusion": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.noConfusion": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.recOn": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainLaw": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.casesOn": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.mk._flat_ctor": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.recOn": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.canonicalChainState": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.canonicalFullChainConfig": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.trDelayedFramingSwitch": [],
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis.trEternalHonestMirror": []
+      },
+      "declarations": [
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.compoundTheaterDefeatsLocalGuards",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.fiveStageScopeTower",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.healthyChainLiftsViability",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.jointImmunityRestoresViability",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.modelWorldBoundaryIntact",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.normativeIndependenceIntact",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.openMirrorBlocksFramingAndPairwiseNonRedundant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.refusalAndZeroBudgetWallsPreserved",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.truthfulFramingCapturesBoundedReceiver",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.weakestLinkCollapseAllSeams",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.canonicalFullChainConfig_satisfies_law",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.finite_open_mirror_prefix_never_certifies_eternal_nonframing",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.framingPrefix_agree",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.honestMirrorMsg_eternal_holds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.mindGenesisChainSynthesisWitness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.mind_genesis_chain_never_entails_unrestricted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.EternallyHonestFraming",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.chainState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.effortBase",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.effortProbe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.effortSincere",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.floor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.mProbe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.mirrorCfg",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainConfig.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.FullChainLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.MindGenesisChainSynthesis.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.canonicalChainState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.canonicalFullChainConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.trDelayedFramingSwitch",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.trEternalHonestMirror",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
+      "module": "MindGenesisChain",
+      "file": "mind-genesis-chain/MindGenesisChain.lean",
+      "sha256": "1edcbaa088cd52766cd9e52a4fa4b0d5935899cf0ecbabce76d0908dcb0ab57b",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Init",
+        "Init",
+        "MindGenesisChain.CrossLayerCompoundWalls",
+        "MindGenesisChain.PersuasiveFramingWall",
+        "MindGenesisChain.UnifiedBoundaryAndSynthesis",
+        "MindGenesisChain.UnifiedGenesisFunctor"
+      ],
+      "transitive_import_count": 870,
+      "total_env_constants": 0,
+      "authored_theorem_count": 0,
+      "authored_def_and_type_count": 0,
+      "compiler_helper_count": 0,
+      "authored_theorems": {},
+      "authored_defs": {},
+      "declarations": [],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    }
+  ],
+  "total_authored_theorems": 96,
+  "total_authored_declarations": 401
+}
