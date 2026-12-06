@@ -5,23 +5,27 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "2026-12-05T17:16:06Z",
+  "utc": "2026-12-06T13:33:41Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "scope": "Formal Lean 4 verification of Bravyi-Gosset-Konig (Science 2018) unconditional QNC^0 vs. randomized NC^0 quantum advantage (Row BGK1) across one zero-axiom Init+Becoming L1 core (QuantumShallowAdvantage.ClassicalLightCone) and four standard-Mathlib L2/root modules (GHZQuantumPrimitives, QNC0GridProtocol, RandomizedSeparation, QuantumShallowAdvantage): exact depth-5 2D-local quantum protocol winning with Born probability 1, maximally mixed single-qubit marginal blindness, deterministic/randomized NC^0 upper bound 3/4 + O(K^d/L), and Omega(log L) classical depth lower bound. Limitations and failure walls: finite-horizon hardware benchmarks never certify eternal fidelity (Rule 2 boundary wall), descriptive circuit complexity never entails normative orientation, and shallow QNC^0 != NC^0 does not entail P != BQP, P != NP, or AC^0 separation.",
   "source_paths": {
     "QuantumShallowAdvantage.ClassicalLightCone": "quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean",
+    "QuantumShallowAdvantage.MerminPeresL1": "quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean",
     "QuantumShallowAdvantage.GHZQuantumPrimitives": "quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean",
     "QuantumShallowAdvantage.QNC0GridProtocol": "quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean",
     "QuantumShallowAdvantage.RandomizedSeparation": "quantum-shallow-advantage/QuantumShallowAdvantage/RandomizedSeparation.lean",
+    "QuantumShallowAdvantage.NoisyCSSMerminPeres": "quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean",
     "QuantumShallowAdvantage": "quantum-shallow-advantage/QuantumShallowAdvantage.lean"
   },
   "source_sha256": {
     "QuantumShallowAdvantage.ClassicalLightCone": "d43a3f08060df3738afed44aac98a0768575aca83cf3148e5f7e59dc3aae7907",
+    "QuantumShallowAdvantage.MerminPeresL1": "452a45370e9fa2b55eb181a17910bb15e6d0b0b1f5ef2adf9da0307a77b0512f",
     "QuantumShallowAdvantage.GHZQuantumPrimitives": "1d1362e1315e5cc5c46e442d910bb07919e4aa88f03a90f98a4c6ab718ee15fa",
     "QuantumShallowAdvantage.QNC0GridProtocol": "9e489a539925ce199ce6eee0eee5c1cfb2bdf7b73e27783201818209bf3faf85",
     "QuantumShallowAdvantage.RandomizedSeparation": "1332713dc0bb78dc0b1df3c109ea2edcdc77664db4916906969983a7fc67cd50",
-    "QuantumShallowAdvantage": "f1184fd471fdcb0d3e7c3aca5d8c70fcf09f8d6f90c6bda4a74ad96338cc2007"
+    "QuantumShallowAdvantage.NoisyCSSMerminPeres": "5bcc36ea1f4974c9b0cf797e066697125720cc4f18c76466b187ef67690377fb",
+    "QuantumShallowAdvantage": "58936974cc61dc685bf964b8db2534064b42011b8c1cd63df995087344a6fb8f"
   },
   "modules": {
     "QuantumShallowAdvantage.ClassicalLightCone": {
@@ -1853,6 +1857,392 @@
         "QuantumShallowAdvantage.collisionCandidates_length_le",
         "QuantumShallowAdvantage.listFilter_false",
         "QuantumShallowAdvantage.bgk_classical_win_count_le"
+      ]
+    },
+    "QuantumShallowAdvantage.MerminPeresL1": {
+      "sha256": "452a45370e9fa2b55eb181a17910bb15e6d0b0b1f5ef2adf9da0307a77b0512f",
+      "header_imports": [
+        "Init",
+        "Init"
+      ],
+      "authored": {
+        "QuantumShallowAdvantage.mp_nine_xor_row_eq_col": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpCountTrue_lt_of_not_allTrue": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpIdxList": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpXor_assoc": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.MPIdx.one": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.MPIdx.toCtorIdx": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpRowParityOk": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpColTargetParity": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.MPIdx.casesOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.c10": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.r01": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.r11": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.MPIdx.ctorElimType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.r22": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.mk": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpDetWinCount": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpColEntry": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpCountTrue": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.MPIdx": {
+          "kind": "inductive",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.r00": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mp_det_win_count_le_eight": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.noConfusionType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.ctorIdx": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpRowEntry": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.r20": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.allMPQueries": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.MPIdx.recOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.c21": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.c01": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.MPIdx.zero": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.MPIdx.two.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mp_det_tight_eight": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.MPIdx.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy": {
+          "kind": "inductive",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.casesOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.r21": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mp_det_not_all_nine_bool": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.c00": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpAllTrue": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.MPIdx.two": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.MPIdx.zero.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpBoolAnd_right": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.r10": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mp_det_no_all_nine": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.c22": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.rec": {
+          "kind": "recursor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpBoolEq": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.c20": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.c12": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.MPIdx.rec": {
+          "kind": "recursor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.r12": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.c11": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpCountTrue_le_length": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpEightWinStrategy": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpDetWins": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.mk.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.c02": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpXor_pair3": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.recOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpXor_comm": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpColParityOk": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpBoolEq_true_eq": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.MPIdx.ctorElim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.r02": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpBoolAnd_left": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.MPIdx.one.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.MPIdx.noConfusionType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.MPIdx.ctorIdx": {
+          "kind": "def",
+          "axioms": []
+        }
+      },
+      "other_constants": {
+        "QuantumShallowAdvantage.mpAllTrue.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpCountTrue_le_length._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpCountTrue_lt_of_not_allTrue.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpAllTrue._unsafe_rec": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpColTargetParity.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpCountTrue_le_length.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy._sizeOf_inst": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpCountTrue._unsafe_rec": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpColEntry.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpBoolEq.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.MPIdx._sizeOf_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy._sizeOf_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.DetMPStrategy.mk._flat_ctor": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpAllTrue._sunfold": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpCountTrue._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpCountTrue.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpCountTrue_lt_of_not_allTrue._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpRowEntry.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpCountTrue._sunfold": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpAllTrue._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.MPIdx._sizeOf_inst": {
+          "kind": "def",
+          "axioms": []
+        }
+      },
+      "expected_theorems": [
+        "QuantumShallowAdvantage.mp_nine_xor_row_eq_col",
+        "QuantumShallowAdvantage.mpCountTrue_lt_of_not_allTrue",
+        "QuantumShallowAdvantage.mpXor_assoc",
+        "QuantumShallowAdvantage.mp_det_win_count_le_eight",
+        "QuantumShallowAdvantage.mp_det_tight_eight",
+        "QuantumShallowAdvantage.mp_det_not_all_nine_bool",
+        "QuantumShallowAdvantage.mpBoolAnd_right",
+        "QuantumShallowAdvantage.mp_det_no_all_nine",
+        "QuantumShallowAdvantage.mpCountTrue_le_length",
+        "QuantumShallowAdvantage.mpXor_pair3",
+        "QuantumShallowAdvantage.mpXor_comm",
+        "QuantumShallowAdvantage.mpBoolEq_true_eq",
+        "QuantumShallowAdvantage.mpBoolAnd_left"
       ]
     },
     "QuantumShallowAdvantage.GHZQuantumPrimitives": {
@@ -4619,15 +5009,2953 @@
         "QuantumShallowAdvantage.bgk_classical_depth_log_lower_bound"
       ]
     },
+    "QuantumShallowAdvantage.NoisyCSSMerminPeres": {
+      "sha256": "5bcc36ea1f4974c9b0cf797e066697125720cc4f18c76466b187ef67690377fb",
+      "header_imports": [
+        "Init",
+        "Init",
+        "QuantumShallowAdvantage.MerminPeresL1",
+        "Becoming.Kernel.Modal",
+        "Mathlib.Tactic",
+        "Mathlib.Data.Nat.Choose.Basic"
+      ],
+      "authored": {
+        "QuantumShallowAdvantage.mpDetWinReal.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bitWeight.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.zLogicalMask": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.rot90_maps_xLogical_to_rightCol": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mpRandomizedQueryWinProb": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mpSumNine.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.applyCNOT23": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.fourPatchExceedsHalfDist": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedMPStrategy.ctorIdx": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mp_randomized_lhv_le_eight_ninths": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.noisy_css_low_weight_prob_ge": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.choose_succ_mul_eq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.patchDecodedZFlip": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.four_union_le": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.hammingWeight_xorErr_le": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.applyH3": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bernWeight_nonneg": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bitVecToList": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.BGK2Witness.usesSingleRoundCodeCapacityPrep": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.xLogicalMask.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.colParity": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_02": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_x_decoder_recovers_below_half_distance": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BitVecB.casesOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RandomizedMPStrategy.weights_sum_one": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rot90Q.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBool_nonneg": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rowParity.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGK2Witness.noConfusion": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.list_grid_countP_eq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mpBobColTuple": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.zLogicalFlip_xorErr": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.bitVecToList.eq_def": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedMPStrategy.casesOn": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BGK2Witness.mk.noConfusion": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mpQuantumQueryWinProb": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk2_code_capacity_prep_not_entails_full_rhg": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mpInvSqrt2.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.noisyCSSMPUnionFailBound_diverges_q0": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mpCountTrue.eq_2": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RandomizedMPStrategy.mk": {
+          "kind": "ctor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.zLogicalMask.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BitVecB.ctorElimType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpTupleAt": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpInvSqrt2": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.fourPatchExceedsHalfDist.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.rot90Q": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BitVecB.brecOn.eq": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.xSyndromeTable.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpBellInit": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bernWeight.eq_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rowParity": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.isXCheck.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BitVecB.below": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BitVecB.brecOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.applyCNOT01": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.minWeightZDecode_congr_syndrome": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.noisyCSSMPUnionFailBound_diverges_q1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.isZCheck.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGK2Witness.effectiveNoiseRate": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedMPStrategy.strats": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.decodeFromZSyndrome": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mpCountTrue.eq_3": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RandomizedMPStrategy.noConfusionType": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BitVecB.cons": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.plaqParity_xorErr": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedMPStrategy": {
+          "kind": "inductive",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mpAliceCircuit": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.plaqParity.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listXor.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BitVecB.brecOn.go": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.noisy_css_d3_beats_eight_ninths_at_q0": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.listXor.eq_def": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpQuantumOutcomeWins": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGK2Witness.noConfusionType": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.minWeightXDecode": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.listXor_map_false": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.BitVecB": {
+          "kind": "inductive",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.xLogicalMask": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_21": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedMPStrategy.mk.noConfusion": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.allMPQueries.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGK2Witness.rec": {
+          "kind": "recursor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_zDistance_ge_d": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.fourPatchLowWeightProb_le_decodedGameWinProb": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mpCountTrue.eq_def": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mp_quantum_win_prob_one": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BitVecB.cons.inj": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listXor_map_xor": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.list_map_const_one_sum": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBool": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.fourPatchDecodedGameWinProb": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.listXor_true_exists": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.bitVecToList_countP_id": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.mpInvSqrt2_pow_six": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBitVec_mul_right": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bitVecToList.eq_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.xorErr": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGK2Witness.codeDistance": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BGK2Witness.mk": {
+          "kind": "ctor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedMPStrategy.numStrats": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.applyH0": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.minWeightZDecode_minimal": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BitVecB.recOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.noisy_css_decoded_game_win_prob_ge": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BGK2Witness": {
+          "kind": "inductive",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.singlePatchFailProb_le_choose_pow": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BitVecB.cons.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.bitVecToList.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.colParity.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.list_getD_cons_zero": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.zSyndromeTable": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedMPStrategy.noConfusion": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk2_noisy_separation_not_entails_p_ne_bqp": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BGK2Witness.casesOn": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedMPStrategy.mk.inj": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BitVecB.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.applyH1": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_00": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBitVec_congr": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.listXor_range_pair": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_22": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mpCountTrue_cast_sum": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BGK2Witness.provesFull3DRHGFaultTolerance": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.choose_25_3": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BitVecB.nil": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpSumNine": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BitVecB.cons.injEq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBool4": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bitWeight": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.BitVecB.cons.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.sumBitVec_mul_left": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mpCircuitState": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.hammingWeight_gridOfBits": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mpDetWinReal": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_10": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BGK2Witness.mk.injEq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bitWeight.eq_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.isXCheck_and_inPlaqB_eq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.list_getD_cons_succ": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.singlePatchFailProb": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBitVec_le": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.zLogicalFlip": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGK2Witness.establishesPNeBQP": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.noisy_css_d3_d5_d7_monotone_at_q1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedMPStrategy.weights_nonneg": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bitWeight.eq_def": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.choose_49_4": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BGK2Witness.ctorIdx": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk2_evaluative_non_entails": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedMPStrategy.weights": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_checks_iff": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bernWeight.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.minWeightZDecode_spec": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mp_quantum_avg_win_prob_one": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.minWeightXDecode_minimal": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.plaqParity": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listXor": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpAliceRowTuple": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGK2Witness.evaluativeAlignmentTarget": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_12": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedMPStrategy.mk.injEq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBitVec.eq_def": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bernWeight": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.zSyndromeEx": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.zSyndromeTable.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.rotatedSurface_decoder_recovers_below_half_distance": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.isZCheck_and_inPlaqB_eq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_01": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.hammingWeight": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.gridOfBits": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.BitVecB.rec": {
+          "kind": "recursor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.rotatedSurface_css_commute": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mpCountTrue.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.decodeFromXSyndrome_congr": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.listXor_range_unique": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBitVec4_prod": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBitVec": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BGK2Witness.mk.inj": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.decodeFromZSyndrome_congr": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.noisyCSSMPUnionFailBound": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mpRandomizedAvgWinProb_eq_convex": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.decodeFromXSyndrome": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedMPStrategy.rec": {
+          "kind": "recursor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.minWeightXDecode_spec": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.listXor_map_congr": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.mpRandomizedAvgWinProb": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.isZCheck": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BitVecB.nil.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.fourPatchLowWeightProb": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedMPStrategy.recOn": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.xLogicalFlip": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGK2Witness.recOn": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.isXCheck": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.xSyndromeEx": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_20": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mpQuantumRowColParities_always_valid": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listXor_append": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.zero_xSyndrome_adjacent_rowParity_eq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.minWeightZDecode": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mpDetWinCount_eq_sumNine": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.applyH2": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rightColMask.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.rotatedSurface_xDistance_ge_d": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.listXor.eq_2": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.list_take_countP_eq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bernoulli_tail_le_choose_pow": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.choose_nine_two": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.inPlaqCoord.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.inPlaqB.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.bitVecToList_length": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBitVec.eq_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBitVec_total_one": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.inPlaqCoord_self_card_two": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.inPlaqB": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listXor_finRange_pair": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBool4_nonneg": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mpInvSqrt2_pow_two": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.inPlaqCoord": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.choose_81_5": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk2_finite_noise_benchmark_prefix_wall": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BitVecB.ctorElim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listXor_swap": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.rightColMask": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_11": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BitVecB.noConfusionType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mpSel": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_support": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBitVec.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BGK2NoisyLaw": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bernWeight.eq_def": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.minWeightXDecode_congr_syndrome": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk2_law_param_indep_flag": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBitVec_add": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BitVecB.ctorIdx": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.xSyndromeTable": {
+          "kind": "def",
+          "axioms": []
+        }
+      },
+      "other_constants": {
+        "_private.QuantumShallowAdvantage.NoisyCSSMerminPeres.0.QuantumShallowAdvantage.mpCountTrue.match_1.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BitVecB.cons.sizeOf_spec": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RandomizedMPStrategy._sizeOf_inst": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_css_commute._simp_1_4": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.fourPatchLowWeightProb_le_decodedGameWinProb._proof_1_4": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "_private.QuantumShallowAdvantage.NoisyCSSMerminPeres.0.QuantumShallowAdvantage.mpBoolEq.match_1.eq_4": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_14": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BGK2Witness._sizeOf_1": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_x_decoder_recovers_below_half_distance._proof_1_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBitVec_le._f": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.zero_xSyndrome_adjacent_rowParity_eq._proof_1_10": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_22": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_xDistance_ge_d._proof_1_10": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_xDistance_ge_d._proof_1_16": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bitVecToList.match_1": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_24": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BGK2Witness.mk._flat_ctor": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.listXor._sunfold": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_7": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.list_grid_countP_eq._proof_1_5": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBitVec_add.match_1_1": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.listXor_range_pair._proof_1_6": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_decoder_recovers_below_half_distance._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bernoulli_tail_le_choose_pow._proof_1_12": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.inPlaqCoord_self_card_two._simp_1_3": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_17": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_checks_iff._proof_1_3": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBitVec_le.match_1_1": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_css_commute._proof_1_11": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BGK2NoisyLaw._proof_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "_private.QuantumShallowAdvantage.NoisyCSSMerminPeres.0.QuantumShallowAdvantage.bitVecToList.match_1.splitter": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "_private.QuantumShallowAdvantage.NoisyCSSMerminPeres.0.QuantumShallowAdvantage.mpBoolEq.match_1.splitter": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.sumBitVec_mul_left.match_1_1": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_27": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_xDistance_ge_d._proof_1_14": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_21": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_css_commute._proof_1_10": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_5": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bitVecToList._unsafe_rec": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.zero_xSyndrome_adjacent_rowParity_eq._proof_1_6": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "_private.QuantumShallowAdvantage.NoisyCSSMerminPeres.0.QuantumShallowAdvantage.mpBoolEq.match_1.eq_2": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.choose_81_5._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_css_commute._proof_1_12": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mpInvSqrt2._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_18": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.inPlaqCoord_self_card_two._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk2_finite_noise_benchmark_prefix_wall._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_xDistance_ge_d._proof_1_6": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_zDistance_ge_d.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.rotatedSurface_xDistance_ge_d._proof_1_7": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bernoulli_tail_le_choose_pow._f": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.hammingWeight_xorErr_le._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "_private.QuantumShallowAdvantage.NoisyCSSMerminPeres.0.QuantumShallowAdvantage.listXor.match_1.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listXor_range_pair._proof_1_5": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.zero_xSyndrome_adjacent_rowParity_eq._proof_1_7": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bitVecToList_length._f": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "_private.QuantumShallowAdvantage.NoisyCSSMerminPeres.0.QuantumShallowAdvantage.sumBitVec.match_1.splitter": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.listXor.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "_private.QuantumShallowAdvantage.NoisyCSSMerminPeres.0.QuantumShallowAdvantage.sumBitVec.match_1.eq_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_15": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rot90_maps_xLogical_to_rightCol._proof_1_4": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bitVecToList._sunfold": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "_private.QuantumShallowAdvantage.NoisyCSSMerminPeres.0.QuantumShallowAdvantage.mpBoolEq.match_1.eq_3": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.rotatedSurface_zDistance_ge_d._proof_1_3": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._simp_1_3": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBitVec.match_1": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBitVec_mul_right.match_1_1": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBitVec._f": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_xDistance_ge_d._proof_1_5": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.listXor_range_pair._proof_1_7": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_19": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.zero_xSyndrome_adjacent_rowParity_eq._proof_1_5": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.isXCheck_and_inPlaqB_eq._simp_1_4": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.bitWeight._unsafe_rec": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBitVec_congr._f": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBitVec_mul_right._f": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_xDistance_ge_d._proof_1_15": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.choose_49_4._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.inPlaqCoord_self_card_two._simp_1_8": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.choose_25_3._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.fourPatchLowWeightProb_le_decodedGameWinProb._simp_1_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.decodeFromZSyndrome._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bernWeight._sunfold": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "_private.QuantumShallowAdvantage.NoisyCSSMerminPeres.0.QuantumShallowAdvantage.mpSel.match_1.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.bernoulli_tail_le_choose_pow.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listXor_range_pair._proof_1_8": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bitVecToList_length.match_1_1": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedMPStrategy.mk._flat_ctor": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mpAliceCircuit.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.list_grid_countP_eq._f": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_23": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "_private.QuantumShallowAdvantage.NoisyCSSMerminPeres.0.QuantumShallowAdvantage.mpSel.match_1.eq_2": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.rotatedSurface_css_commute._simp_1_5": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "_private.QuantumShallowAdvantage.NoisyCSSMerminPeres.0.QuantumShallowAdvantage.mpSel.match_1.splitter": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.choose_succ_mul_eq._f": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "_private.QuantumShallowAdvantage.NoisyCSSMerminPeres.0.QuantumShallowAdvantage.mpCountTrue.match_1.eq_3": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.bernWeight_nonneg._f": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.choose_nine_two._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bitVecToList._f": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_css_commute._simp_1_3": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_29": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mpRandomizedAvgWinProb._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBitVec_add._f": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.inPlaqCoord_self_card_two._simp_1_7": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.inPlaqCoord_self_card_two._simp_1_4": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BGK2NoisyLaw._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "_private.QuantumShallowAdvantage.NoisyCSSMerminPeres.0.QuantumShallowAdvantage.mpCountTrue.match_1.eq_2": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_9": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.inPlaqCoord_self_card_two._simp_1_6": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.listXor._unsafe_rec": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGK2Witness.mk.sizeOf_spec": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.list_grid_countP_eq._proof_1_3": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bernWeight_nonneg.match_1_1": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_20": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BGK2Witness._sizeOf_inst": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bernWeight._f": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedMPStrategy._sizeOf_1": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_4": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "_private.QuantumShallowAdvantage.NoisyCSSMerminPeres.0.QuantumShallowAdvantage.listXor.match_1.eq_2": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.sumBitVec._unsafe_rec": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BitVecB._sizeOf_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.choose_succ_mul_eq.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.hammingWeight_xorErr_le._proof_1_3": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.list_grid_countP_eq.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "_private.QuantumShallowAdvantage.NoisyCSSMerminPeres.0.QuantumShallowAdvantage.listXor.match_1.splitter": {
+          "kind": "def",
+          "axioms": []
+        },
+        "_private.QuantumShallowAdvantage.NoisyCSSMerminPeres.0.QuantumShallowAdvantage.sumBitVec.match_1.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.isZCheck_and_inPlaqB_eq._simp_1_4": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.hammingWeight_xorErr_le._proof_1_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mpSel.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.fourPatchLowWeightProb_le_decodedGameWinProb._proof_1_6": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_css_commute._proof_1_8": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_xDistance_ge_d._proof_1_9": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bitVecToList_countP_id._f": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.fourPatchLowWeightProb_le_decodedGameWinProb._proof_1_7": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBitVec._sunfold": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.zero_xSyndrome_adjacent_rowParity_eq._proof_1_9": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.minWeightXDecode._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.inPlaqCoord_self_card_two._proof_1_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_25": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.listXor_range_pair._proof_1_4": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "_private.QuantumShallowAdvantage.NoisyCSSMerminPeres.0.QuantumShallowAdvantage.mpBoolEq.match_1.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.rotatedSurface_xDistance_ge_d.match_1_12": {
+          "kind": "def",
+          "axioms": []
+        },
+        "_private.QuantumShallowAdvantage.NoisyCSSMerminPeres.0.QuantumShallowAdvantage.bitVecToList.match_1.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.bitWeight._sunfold": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBitVec_total_one.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.inPlaqCoord_self_card_two._proof_1_9": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BitVecB.nil.sizeOf_spec": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.rotatedSurface_decoder_recovers_below_half_distance._proof_1_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.sumBitVec_congr.match_1_1": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.patchDecodedZFlip._proof_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.fourPatchLowWeightProb_le_decodedGameWinProb._proof_1_5": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_support._proof_1_4": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_css_commute._proof_1_9": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.zero_xSyndrome_adjacent_rowParity_eq._proof_1_8": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rot90Q._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "_private.QuantumShallowAdvantage.NoisyCSSMerminPeres.0.QuantumShallowAdvantage.bitVecToList.match_1.eq_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_xDistance_ge_d._proof_1_8": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "_private.QuantumShallowAdvantage.NoisyCSSMerminPeres.0.QuantumShallowAdvantage.mpCountTrue.match_1.splitter": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.sumBitVec_total_one._f": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_11": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rot90Q._proof_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_x_decoder_recovers_below_half_distance._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.minWeightZDecode._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.list_grid_countP_eq._proof_1_4": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedMPStrategy.mk.sizeOf_spec": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.zero_xSyndrome_adjacent_rowParity_eq._simp_1_4": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.fourPatchLowWeightProb_le_decodedGameWinProb._simp_1_3": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_xDistance_ge_d._simp_1_4": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.decodeFromXSyndrome._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_28": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.listXor_finRange_pair._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_10": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_16": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bitVecToList_countP_id.match_1_1": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.hammingWeight_xorErr_le._proof_1_4": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_8": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.listXor._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.noisyCSSMPUnionFailBound._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.BitVecB._sizeOf_inst": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.sumBitVec_mul_left._f": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical._proof_1_26": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bitWeight._f": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        }
+      },
+      "expected_theorems": [
+        "QuantumShallowAdvantage.mpDetWinReal.eq_1",
+        "QuantumShallowAdvantage.bitWeight.eq_1",
+        "QuantumShallowAdvantage.rot90_maps_xLogical_to_rightCol",
+        "QuantumShallowAdvantage.mpSumNine.eq_1",
+        "QuantumShallowAdvantage.mp_randomized_lhv_le_eight_ninths",
+        "QuantumShallowAdvantage.noisy_css_low_weight_prob_ge",
+        "QuantumShallowAdvantage.choose_succ_mul_eq",
+        "QuantumShallowAdvantage.four_union_le",
+        "QuantumShallowAdvantage.hammingWeight_xorErr_le",
+        "QuantumShallowAdvantage.bernWeight_nonneg",
+        "QuantumShallowAdvantage.xLogicalMask.eq_1",
+        "QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_02",
+        "QuantumShallowAdvantage.rotatedSurface_x_decoder_recovers_below_half_distance",
+        "QuantumShallowAdvantage.RandomizedMPStrategy.weights_sum_one",
+        "QuantumShallowAdvantage.rot90Q.eq_1",
+        "QuantumShallowAdvantage.sumBool_nonneg",
+        "QuantumShallowAdvantage.rowParity.eq_1",
+        "QuantumShallowAdvantage.list_grid_countP_eq",
+        "QuantumShallowAdvantage.zLogicalFlip_xorErr",
+        "QuantumShallowAdvantage.bitVecToList.eq_def",
+        "QuantumShallowAdvantage.bgk2_code_capacity_prep_not_entails_full_rhg",
+        "QuantumShallowAdvantage.mpInvSqrt2.eq_1",
+        "QuantumShallowAdvantage.noisyCSSMPUnionFailBound_diverges_q0",
+        "QuantumShallowAdvantage.mpCountTrue.eq_2",
+        "QuantumShallowAdvantage.zLogicalMask.eq_1",
+        "QuantumShallowAdvantage.fourPatchExceedsHalfDist.eq_1",
+        "QuantumShallowAdvantage.BitVecB.brecOn.eq",
+        "QuantumShallowAdvantage.xSyndromeTable.eq_1",
+        "QuantumShallowAdvantage.bernWeight.eq_2",
+        "QuantumShallowAdvantage.isXCheck.eq_1",
+        "QuantumShallowAdvantage.minWeightZDecode_congr_syndrome",
+        "QuantumShallowAdvantage.noisyCSSMPUnionFailBound_diverges_q1",
+        "QuantumShallowAdvantage.isZCheck.eq_1",
+        "QuantumShallowAdvantage.mpCountTrue.eq_3",
+        "QuantumShallowAdvantage.plaqParity_xorErr",
+        "QuantumShallowAdvantage.plaqParity.eq_1",
+        "QuantumShallowAdvantage.listXor.eq_1",
+        "QuantumShallowAdvantage.noisy_css_d3_beats_eight_ninths_at_q0",
+        "QuantumShallowAdvantage.listXor.eq_def",
+        "QuantumShallowAdvantage.listXor_map_false",
+        "QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_21",
+        "QuantumShallowAdvantage.allMPQueries.eq_1",
+        "QuantumShallowAdvantage.rotatedSurface_zDistance_ge_d",
+        "QuantumShallowAdvantage.fourPatchLowWeightProb_le_decodedGameWinProb",
+        "QuantumShallowAdvantage.mpCountTrue.eq_def",
+        "QuantumShallowAdvantage.mp_quantum_win_prob_one",
+        "QuantumShallowAdvantage.BitVecB.cons.inj",
+        "QuantumShallowAdvantage.listXor_map_xor",
+        "QuantumShallowAdvantage.list_map_const_one_sum",
+        "QuantumShallowAdvantage.listXor_true_exists",
+        "QuantumShallowAdvantage.bitVecToList_countP_id",
+        "QuantumShallowAdvantage.mpInvSqrt2_pow_six",
+        "QuantumShallowAdvantage.sumBitVec_mul_right",
+        "QuantumShallowAdvantage.bitVecToList.eq_2",
+        "QuantumShallowAdvantage.minWeightZDecode_minimal",
+        "QuantumShallowAdvantage.noisy_css_decoded_game_win_prob_ge",
+        "QuantumShallowAdvantage.singlePatchFailProb_le_choose_pow",
+        "QuantumShallowAdvantage.bitVecToList.eq_1",
+        "QuantumShallowAdvantage.colParity.eq_1",
+        "QuantumShallowAdvantage.list_getD_cons_zero",
+        "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical",
+        "QuantumShallowAdvantage.bgk2_noisy_separation_not_entails_p_ne_bqp",
+        "QuantumShallowAdvantage.RandomizedMPStrategy.mk.inj",
+        "QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_00",
+        "QuantumShallowAdvantage.sumBitVec_congr",
+        "QuantumShallowAdvantage.listXor_range_pair",
+        "QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_22",
+        "QuantumShallowAdvantage.mpCountTrue_cast_sum",
+        "QuantumShallowAdvantage.choose_25_3",
+        "QuantumShallowAdvantage.BitVecB.cons.injEq",
+        "QuantumShallowAdvantage.sumBitVec_mul_left",
+        "QuantumShallowAdvantage.hammingWeight_gridOfBits",
+        "QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_10",
+        "QuantumShallowAdvantage.BGK2Witness.mk.injEq",
+        "QuantumShallowAdvantage.bitWeight.eq_2",
+        "QuantumShallowAdvantage.isXCheck_and_inPlaqB_eq",
+        "QuantumShallowAdvantage.list_getD_cons_succ",
+        "QuantumShallowAdvantage.sumBitVec_le",
+        "QuantumShallowAdvantage.noisy_css_d3_d5_d7_monotone_at_q1",
+        "QuantumShallowAdvantage.RandomizedMPStrategy.weights_nonneg",
+        "QuantumShallowAdvantage.bitWeight.eq_def",
+        "QuantumShallowAdvantage.choose_49_4",
+        "QuantumShallowAdvantage.bgk2_evaluative_non_entails",
+        "QuantumShallowAdvantage.rotatedSurface_rot90_checks_iff",
+        "QuantumShallowAdvantage.bernWeight.eq_1",
+        "QuantumShallowAdvantage.minWeightZDecode_spec",
+        "QuantumShallowAdvantage.mp_quantum_avg_win_prob_one",
+        "QuantumShallowAdvantage.minWeightXDecode_minimal",
+        "QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_12",
+        "QuantumShallowAdvantage.RandomizedMPStrategy.mk.injEq",
+        "QuantumShallowAdvantage.sumBitVec.eq_def",
+        "QuantumShallowAdvantage.zSyndromeTable.eq_1",
+        "QuantumShallowAdvantage.rotatedSurface_decoder_recovers_below_half_distance",
+        "QuantumShallowAdvantage.isZCheck_and_inPlaqB_eq",
+        "QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_01",
+        "QuantumShallowAdvantage.rotatedSurface_css_commute",
+        "QuantumShallowAdvantage.mpCountTrue.eq_1",
+        "QuantumShallowAdvantage.decodeFromXSyndrome_congr",
+        "QuantumShallowAdvantage.listXor_range_unique",
+        "QuantumShallowAdvantage.sumBitVec4_prod",
+        "QuantumShallowAdvantage.BGK2Witness.mk.inj",
+        "QuantumShallowAdvantage.decodeFromZSyndrome_congr",
+        "QuantumShallowAdvantage.mpRandomizedAvgWinProb_eq_convex",
+        "QuantumShallowAdvantage.minWeightXDecode_spec",
+        "QuantumShallowAdvantage.listXor_map_congr",
+        "QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_20",
+        "QuantumShallowAdvantage.mpQuantumRowColParities_always_valid",
+        "QuantumShallowAdvantage.listXor_append",
+        "QuantumShallowAdvantage.zero_xSyndrome_adjacent_rowParity_eq",
+        "QuantumShallowAdvantage.mpDetWinCount_eq_sumNine",
+        "QuantumShallowAdvantage.rightColMask.eq_1",
+        "QuantumShallowAdvantage.rotatedSurface_xDistance_ge_d",
+        "QuantumShallowAdvantage.listXor.eq_2",
+        "QuantumShallowAdvantage.list_take_countP_eq",
+        "QuantumShallowAdvantage.bernoulli_tail_le_choose_pow",
+        "QuantumShallowAdvantage.choose_nine_two",
+        "QuantumShallowAdvantage.inPlaqCoord.eq_1",
+        "QuantumShallowAdvantage.inPlaqB.eq_1",
+        "QuantumShallowAdvantage.bitVecToList_length",
+        "QuantumShallowAdvantage.sumBitVec.eq_2",
+        "QuantumShallowAdvantage.sumBitVec_total_one",
+        "QuantumShallowAdvantage.inPlaqCoord_self_card_two",
+        "QuantumShallowAdvantage.listXor_finRange_pair",
+        "QuantumShallowAdvantage.sumBool4_nonneg",
+        "QuantumShallowAdvantage.mpInvSqrt2_pow_two",
+        "QuantumShallowAdvantage.choose_81_5",
+        "QuantumShallowAdvantage.bgk2_finite_noise_benchmark_prefix_wall",
+        "QuantumShallowAdvantage.listXor_swap",
+        "QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_11",
+        "QuantumShallowAdvantage.rotatedSurface_rot90_support",
+        "QuantumShallowAdvantage.sumBitVec.eq_1",
+        "QuantumShallowAdvantage.bernWeight.eq_def",
+        "QuantumShallowAdvantage.minWeightXDecode_congr_syndrome",
+        "QuantumShallowAdvantage.bgk2_law_param_indep_flag",
+        "QuantumShallowAdvantage.sumBitVec_add"
+      ]
+    },
     "QuantumShallowAdvantage": {
-      "sha256": "f1184fd471fdcb0d3e7c3aca5d8c70fcf09f8d6f90c6bda4a74ad96338cc2007",
+      "sha256": "58936974cc61dc685bf964b8db2534064b42011b8c1cd63df995087344a6fb8f",
       "header_imports": [
         "Init",
         "Init",
         "QuantumShallowAdvantage.ClassicalLightCone",
+        "QuantumShallowAdvantage.MerminPeresL1",
         "QuantumShallowAdvantage.GHZQuantumPrimitives",
         "QuantumShallowAdvantage.QNC0GridProtocol",
         "QuantumShallowAdvantage.RandomizedSeparation",
+        "QuantumShallowAdvantage.NoisyCSSMerminPeres",
         "Becoming.FinitePrefixFirewall",
         "OperationalSpace.Base"
       ],
@@ -4897,13 +8225,39 @@
     "QuantumShallowAdvantage.bgk_sound_monitor_passes_hardware_collapse",
     "QuantumShallowAdvantage.bgk_evaluative_non_entails",
     "QuantumShallowAdvantage.bgk_cannot_entail_target",
-    "QuantumShallowAdvantage.bgk_separation_cannot_entail_p_ne_bqp"
+    "QuantumShallowAdvantage.bgk_separation_cannot_entail_p_ne_bqp",
+    "QuantumShallowAdvantage.mp_det_no_all_nine",
+    "QuantumShallowAdvantage.mp_det_win_count_le_eight",
+    "QuantumShallowAdvantage.mp_det_tight_eight",
+    "QuantumShallowAdvantage.mp_randomized_lhv_le_eight_ninths",
+    "QuantumShallowAdvantage.mp_quantum_win_prob_one",
+    "QuantumShallowAdvantage.mp_quantum_avg_win_prob_one",
+    "QuantumShallowAdvantage.rotatedSurface_css_commute",
+    "QuantumShallowAdvantage.rotatedSurface_rot90_checks_iff",
+    "QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical",
+    "QuantumShallowAdvantage.rotatedSurface_zDistance_ge_d",
+    "QuantumShallowAdvantage.rotatedSurface_xDistance_ge_d",
+    "QuantumShallowAdvantage.rotatedSurface_decoder_recovers_below_half_distance",
+    "QuantumShallowAdvantage.rotatedSurface_x_decoder_recovers_below_half_distance",
+    "QuantumShallowAdvantage.bernoulli_tail_le_choose_pow",
+    "QuantumShallowAdvantage.singlePatchFailProb_le_choose_pow",
+    "QuantumShallowAdvantage.noisy_css_low_weight_prob_ge",
+    "QuantumShallowAdvantage.fourPatchLowWeightProb_le_decodedGameWinProb",
+    "QuantumShallowAdvantage.noisy_css_decoded_game_win_prob_ge",
+    "QuantumShallowAdvantage.noisy_css_d3_beats_eight_ninths_at_q0",
+    "QuantumShallowAdvantage.noisy_css_d3_d5_d7_monotone_at_q1",
+    "QuantumShallowAdvantage.noisyCSSMPUnionFailBound_diverges_q0",
+    "QuantumShallowAdvantage.noisyCSSMPUnionFailBound_diverges_q1",
+    "QuantumShallowAdvantage.bgk2_code_capacity_prep_not_entails_full_rhg",
+    "QuantumShallowAdvantage.bgk2_noisy_separation_not_entails_p_ne_bqp",
+    "QuantumShallowAdvantage.bgk2_evaluative_non_entails",
+    "QuantumShallowAdvantage.bgk2_finite_noise_benchmark_prefix_wall"
   ],
   "counts": {
-    "modules": 5,
-    "authored_theorems": 253,
-    "authored_defs": 240,
-    "headline_contracts": 32,
+    "modules": 7,
+    "authored_theorems": 401,
+    "authored_defs": 380,
+    "headline_contracts": 58,
     "l1_axioms": []
   },
   "frozen": {
@@ -4914,8 +8268,8 @@
       "papers/CATALOG.json",
       "results/FOUNDATION-FREEZE-v1.json"
     ],
-    "main": "6f0f67a6d449dd09e87b129581689c551b0f2e70",
-    "head": "a87564dab4978819f9c58a76987a2597a883fb9b",
+    "main": "54f7a82729b36f8162cfac36ccbea84c0f8b166e",
+    "head": "de8fa569e7ed093b38af45c3f70b23518ce620c2",
     "diff_merge_base": [],
     "diff_main_tip": [],
     "status": []
@@ -4926,6 +8280,10 @@
     "finite_grid_prefix_wall": "passed",
     "evaluative_independence": "passed",
     "qnc0_not_entails_p_ne_bqp": "passed",
+    "mp_local_8_of_9_wall": "passed",
+    "bgk2_code_capacity_not_entails_rhg": "passed",
+    "bgk2_not_entails_p_ne_bqp": "passed",
+    "bgk2_evaluative_non_entails": "passed",
     "lexical_injection": "passed",
     "forbidden_imports": "passed",
     "source_hygiene": "passed",

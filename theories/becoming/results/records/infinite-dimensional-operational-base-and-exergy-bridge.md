@@ -60,6 +60,8 @@ Lifts finite-dimensional OperationalSpace (base-norm DPI, Donsker-Varadhan, no-b
 - **formal-reuse**: [least-loss-from-entropy-production](least-loss-from-entropy-production.md). Transports Becoming.EntropyProduction exergy stores into OperationalSpace.Willems.CyclicNetwork via exergyStoresToCyclicNetwork.
 - **interpretive**: [what-the-dynamics-leave-open](what-the-dynamics-leave-open.md). Maintains separation between descriptive measure/C*-algebra thermodynamics and normative orientation.
 
+**Used by:** [quantum-deep-foundations-measure-pbr-highdim-microcausality](quantum-deep-foundations-measure-pbr-highdim-microcausality.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

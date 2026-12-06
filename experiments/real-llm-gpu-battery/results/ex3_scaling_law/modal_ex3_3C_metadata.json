@@ -1,0 +1,7 @@
+{
+  "task_kind": "ex3_3C",
+  "gpu_name": "NVIDIA A100-SXM4-80GB",
+  "vram_gib": 79.28,
+  "wall_clock_seconds": 623.77,
+  "verdicts": null
+}

@@ -8,6 +8,7 @@
 
 | System | Independent lines | Sayings | Links |
 | --- | --- | --- | --- |
+| japanese/aesthetic/wabi-sabi | 1 | 1 | 1 |
 | japanese/ethics/watsuji | 1 | 1 | 1 |
 | japanese/hotoku | 3 | 3 | 5 |
 | japanese/mottainai | 1 | 1 | 0 |
@@ -15,6 +16,15 @@
 | japanese/satoyama | 1 | 1 | 1 |
 | japanese/sekimon-shingaku | 2 | 2 | 2 |
 | japanese/shinto/court-norito | 2 | 2 | 2 |
+
+## japanese/aesthetic/wabi-sabi
+
+Original text owed
+
+- `s-fm1-japanese-wabi-sabi-imperfection` · independent line `s-fm1-japanese-wabi-sabi-imperfection` · [und](../by-language/und.md)
+- Source: Japanese wabi-sabi craft/tea tradition, unverified primary locator
+- [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md) · **divergence** · **checked** by a second reader — asymmetry and unfinished clearance
+
 
 ## japanese/ethics/watsuji
 

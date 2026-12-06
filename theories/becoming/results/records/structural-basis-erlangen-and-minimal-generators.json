@@ -1,0 +1,260 @@
+{
+  "schema_version": 2,
+  "id": "structural-basis-erlangen-and-minimal-generators",
+  "title": {
+    "en": "Zero-axiom non-domain structural basis: minimal generators, Erlangen G0-G5 hierarchy, and three-tier boundary"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-06T12:00:00+00:00",
+  "statement": {
+    "en": "StructuralBasis proves Padoa mutual independence and classical Chinese reductions for eleven minimal structural generators, establishes a strictly separated six-level Erlangen transformation-invariance hierarchy G0-G5 with polymorphic carrier instantiations, characterizes lossless slot-fiber polysemy, and enforces a three-tier acyclic boundary law with dual firewalls across 5 zero-axiom Init-only modules (58 authored theorems)."
+  },
+  "laws": [
+    {
+      "en": "Minimal structural generators and Padoa independence (StructuralBasis.MinimalGenerators, Init 0-ax): proves Padoa two-model mutual non-definability across the minimal non-domain connectives and derives classical Chinese reduction equivalences (padoa_two_model_refutes_def, core_not_independent, core_and_independent, core_forall_independent, core_eq_independent, buran_iff_not_so, suiran_iff_although_so, raner_iff_so_yet, yu_variant_iff_yu).",
+      "declarations": [
+        "StructuralBasis.MinimalGenerators.padoa_two_model_refutes_def",
+        "StructuralBasis.MinimalGenerators.core_not_independent",
+        "StructuralBasis.MinimalGenerators.core_and_independent",
+        "StructuralBasis.MinimalGenerators.core_forall_independent",
+        "StructuralBasis.MinimalGenerators.core_eq_independent",
+        "StructuralBasis.MinimalGenerators.buran_iff_not_so",
+        "StructuralBasis.MinimalGenerators.suiran_iff_although_so",
+        "StructuralBasis.MinimalGenerators.raner_iff_so_yet",
+        "StructuralBasis.MinimalGenerators.yu_variant_iff_yu"
+      ]
+    },
+    {
+      "en": "Erlangen G0-G5 transformation-invariance hierarchy (StructuralBasis.ErlangenInvariance, Init 0-ax): proves strict separation across all six invariance levels G0 < G1 < G2 < G3 < G4 < G5 and instantiates G0-G3 polymorphic laws across three concrete carriers (erlangen_invariance_hierarchy, g1_strictly_above_g0, g2_strictly_above_g1, g3_strictly_above_g2, g4_strictly_above_g3, g5_strictly_above_g4, erlangen_g0_g3_polymorphic_laws, three_carrier_polymorphic_instantiation).",
+      "declarations": [
+        "StructuralBasis.ErlangenInvariance.erlangen_invariance_hierarchy",
+        "StructuralBasis.ErlangenInvariance.g1_strictly_above_g0",
+        "StructuralBasis.ErlangenInvariance.g2_strictly_above_g1",
+        "StructuralBasis.ErlangenInvariance.g3_strictly_above_g2",
+        "StructuralBasis.ErlangenInvariance.g4_strictly_above_g3",
+        "StructuralBasis.ErlangenInvariance.g5_strictly_above_g4",
+        "StructuralBasis.ErlangenInvariance.erlangen_g0_g3_polymorphic_laws",
+        "StructuralBasis.ErlangenInvariance.three_carrier_polymorphic_instantiation"
+      ]
+    },
+    {
+      "en": "Slot-fiber polysemy and same-slot Firewall 2 leak resolution (StructuralBasis.FiberPolysemy, Init 0-ax): proves lossless polysemy holds iff slot assignments are disjoint and fibers closed, shows same-slot ambiguity leaks evaluative orientation across Firewall 2, and proves splitting slots restores both losslessness and Firewall 2 separation (slotDisjoint_iff_lossless_polysemy, lossless_polysemy_iff_closed_fibers, slotCollision_refutes_lossless_polysemy, same_slot_clique_causes_fw2_leak, dang_split_restores_lossless_and_fw2).",
+      "declarations": [
+        "StructuralBasis.FiberPolysemy.slotDisjoint_iff_lossless_polysemy",
+        "StructuralBasis.FiberPolysemy.lossless_polysemy_iff_closed_fibers",
+        "StructuralBasis.FiberPolysemy.slotCollision_refutes_lossless_polysemy",
+        "StructuralBasis.FiberPolysemy.same_slot_clique_causes_fw2_leak",
+        "StructuralBasis.FiberPolysemy.dang_split_restores_lossless_and_fw2"
+      ]
+    },
+    {
+      "en": "Three-tier boundary law, anti-leakage, anti-hijack, and dual firewalls (StructuralBasis.ThreeTierBoundary, Init 0-ax): enforces acyclic tier ordering without upward leakage from Tier C/legacy inversions, blocks domain hijacking of polymorphic operators, preserves finite-log non-certification, and proves five normative modals remain parameter-independent of dynamics (tierC_countermodel_over_tierB, no_upward_leakage_acyclic, legacy_inversions_violate_no_upward_leakage, domain_hijack_breaks_polymorphism, firewall1_never_certified_by_finite_logs, firewall2_normative_modals_param_indep, fw2_five_modals_non_entailment).",
+      "declarations": [
+        "StructuralBasis.ThreeTierBoundary.tierC_countermodel_over_tierB",
+        "StructuralBasis.ThreeTierBoundary.no_upward_leakage_acyclic",
+        "StructuralBasis.ThreeTierBoundary.legacy_inversions_violate_no_upward_leakage",
+        "StructuralBasis.ThreeTierBoundary.domain_hijack_breaks_polymorphism",
+        "StructuralBasis.ThreeTierBoundary.firewall1_never_certified_by_finite_logs",
+        "StructuralBasis.ThreeTierBoundary.firewall2_normative_modals_param_indep",
+        "StructuralBasis.ThreeTierBoundary.fw2_five_modals_non_entailment"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 StructuralBasis package: strictly zero-axiom Init-only formalization across 5 modules (0-decl root barrel + 4 submodules, 58 theorems)."
+    },
+    {
+      "en": "Generator independence and Erlangen hierarchy results apply to the formalized finite relational/functional carrier signatures and slot-fiber schemas."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "Structural non-domain connectives and Erlangen invariants never entail any of the five normative modals (fw2_five_modals_non_entailment).",
+      "witness": "StructuralBasis.ThreeTierBoundary.fw2_five_modals_non_entailment"
+    },
+    {
+      "kind": "scope",
+      "en": "Finite logs never certify structural tier adherence (firewall1_never_certified_by_finite_logs), and same-slot polysemy leaks across Firewall 2 unless slots are disambiguated.",
+      "witness": "StructuralBasis.ThreeTierBoundary.firewall1_never_certified_by_finite_logs"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Classifying empirical Chinese grammatical particles against the eleven structural generators or three tiers requires Rule 2 linguistic verification."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean",
+      "detail": {
+        "en": "same_slot_clique_causes_fw2_leak and slotCollision_refutes_lossless_polysemy exhibit Firewall 2 leakage and decoding loss when polysemous tokens share a slot."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean",
+      "detail": {
+        "en": "tierC_countermodel_over_tierB and legacy_inversions_violate_no_upward_leakage exhibit Tier C violations and upward leakage when tier discipline is broken."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in structural-basis-verification.json (status: passed, python_optimize: true, zero axioms): 5 Init-only modules, 58 theorems."
+  },
+  "correspondence": {
+    "en": "Establishes the formal Erlangen transformation-invariance hierarchy and minimal structural generator basis separating domain-neutral syntax from Tier C orientation."
+  },
+  "next_delta": {
+    "en": "Audit live Daoli glyph tables continuously against slot-disjointness and no-upward-leakage predicates."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis.lean",
+  "aliases": [
+    "StructuralBasis.MinimalGenerators.padoa_two_model_refutes_def",
+    "StructuralBasis.ErlangenInvariance.erlangen_invariance_hierarchy",
+    "StructuralBasis.FiberPolysemy.dang_split_restores_lossless_and_fw2",
+    "StructuralBasis.ThreeTierBoundary.fw2_five_modals_non_entailment"
+  ],
+  "dependencies": [
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses Becoming.Kernel.Modal and ParamIndep in slot-fiber polysemy and Firewall 2 non-entailment."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis.lean",
+      "role": "proof",
+      "declarations": [],
+      "sha256": "a101982715056957a4eaf14286aa01a7d7f70ce2e467c62586fb6700c753757d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean",
+      "role": "proof",
+      "declarations": [
+        "StructuralBasis.ErlangenInvariance.erlangen_invariance_hierarchy",
+        "StructuralBasis.ErlangenInvariance.g1_strictly_above_g0",
+        "StructuralBasis.ErlangenInvariance.g2_strictly_above_g1",
+        "StructuralBasis.ErlangenInvariance.g3_strictly_above_g2",
+        "StructuralBasis.ErlangenInvariance.g4_strictly_above_g3",
+        "StructuralBasis.ErlangenInvariance.g5_strictly_above_g4",
+        "StructuralBasis.ErlangenInvariance.erlangen_g0_g3_polymorphic_laws",
+        "StructuralBasis.ErlangenInvariance.three_carrier_polymorphic_instantiation"
+      ],
+      "sha256": "6f65c70986192f3bdb0c6b6c6153aca1f782018b598bed9f13b574cc2fa15c45"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean",
+      "role": "proof",
+      "declarations": [
+        "StructuralBasis.FiberPolysemy.slotDisjoint_iff_lossless_polysemy",
+        "StructuralBasis.FiberPolysemy.lossless_polysemy_iff_closed_fibers",
+        "StructuralBasis.FiberPolysemy.slotCollision_refutes_lossless_polysemy",
+        "StructuralBasis.FiberPolysemy.same_slot_clique_causes_fw2_leak",
+        "StructuralBasis.FiberPolysemy.dang_split_restores_lossless_and_fw2"
+      ],
+      "sha256": "84dfb63cc2bad6d9779b364abaf7d7eeb1e0e6489ef46645a1376866caa16244"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean",
+      "role": "proof",
+      "declarations": [
+        "StructuralBasis.MinimalGenerators.padoa_two_model_refutes_def",
+        "StructuralBasis.MinimalGenerators.core_not_independent",
+        "StructuralBasis.MinimalGenerators.core_and_independent",
+        "StructuralBasis.MinimalGenerators.core_forall_independent",
+        "StructuralBasis.MinimalGenerators.core_eq_independent",
+        "StructuralBasis.MinimalGenerators.buran_iff_not_so",
+        "StructuralBasis.MinimalGenerators.suiran_iff_although_so",
+        "StructuralBasis.MinimalGenerators.raner_iff_so_yet",
+        "StructuralBasis.MinimalGenerators.yu_variant_iff_yu"
+      ],
+      "sha256": "e42d025f31c5cfb2bf6ac3add64750ddf43de1a609612247aa8ab5f58f49a57e"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean",
+      "role": "proof",
+      "declarations": [
+        "StructuralBasis.ThreeTierBoundary.tierC_countermodel_over_tierB",
+        "StructuralBasis.ThreeTierBoundary.no_upward_leakage_acyclic",
+        "StructuralBasis.ThreeTierBoundary.legacy_inversions_violate_no_upward_leakage",
+        "StructuralBasis.ThreeTierBoundary.domain_hijack_breaks_polymorphism",
+        "StructuralBasis.ThreeTierBoundary.firewall1_never_certified_by_finite_logs",
+        "StructuralBasis.ThreeTierBoundary.firewall2_normative_modals_param_indep",
+        "StructuralBasis.ThreeTierBoundary.fw2_five_modals_non_entailment"
+      ],
+      "sha256": "63b48d04c9fee9cb5eba25bef467e3e78de46189ca2b024846aa760fb9b7db80"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/structural-basis-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "3138e3957d3aee0addf72f229e915eba46191770a4b710f7ac5cda054cf1806a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/check_structural_basis.py",
+      "role": "integration",
+      "sha256": "1142b47772cf57a497a7e965cccf7a043c7e4568e7d76012105f01034413f7f3"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/test_structural_basis_tampers.py",
+      "role": "provenance",
+      "sha256": "f6ca9aa14c6b46c794e8ffdc8bef1506d82196407059962c0a396afddde368d1"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/structural-basis-verification.json",
+      "sha256_pointer": "/source_sha256/StructuralBasis",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/structural-basis-verification.json",
+      "sha256_pointer": "/source_sha256/StructuralBasis.ErlangenInvariance",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/structural-basis-verification.json",
+      "sha256_pointer": "/source_sha256/StructuralBasis.FiberPolysemy",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/structural-basis-verification.json",
+      "sha256_pointer": "/source_sha256/StructuralBasis.MinimalGenerators",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/structural-basis-verification.json",
+      "sha256_pointer": "/source_sha256/StructuralBasis.ThreeTierBoundary",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-06 (Row FM2): Added Schema-2 record for verified StructuralBasis package from Lean sources and receipt. AI-written."
+    }
+  ]
+}

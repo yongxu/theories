@@ -1,0 +1,3801 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "anti_drift_gates": {
+    "declarations_scanned": 147,
+    "findings": {
+      "gate2_underscore_premises": [],
+      "gate3a_empty_firewall2": [],
+      "gate3b_tuple_conjunctions": [],
+      "gate3c_firewall_boilerplate": [],
+      "gate4_admission_card": []
+    },
+    "gate_module": "tools/research/tests/test_anti_drift_gates.py",
+    "positive_controls": {
+      "gate2": true,
+      "gate3a": true,
+      "gate3b": true,
+      "gate3c": true
+    },
+    "theorems_scanned": 104
+  },
+  "bridge_module": "QuantumDeepFoundations",
+  "checker_files": {
+    "HeadlineContracts.lean": "ec7d330bffb18a71f4a0289f5e8b0c1536aaf9a34e1a974f3dad8fa742aae1e7",
+    "check_quantum_deep_foundations.py": "c9f3398e06c4e4a77c0c03c8276a00c91a248bd48c85edef4f651ac9523bda6c",
+    "test_quantum_deep_foundations_tampers.py": "832d4c280d0c39a1687782227bbd03370e9a711e30209680c9d95efc3fde2ad6"
+  },
+  "counts": {
+    "def": 36,
+    "theorem": 104,
+    "type": 7
+  },
+  "frozen": {
+    "diff_main_tip": [],
+    "diff_merge_base": [],
+    "frozen_lean_paths": [
+      "GenerativeCore.lean",
+      "lean-toolchain",
+      "becoming/Becoming/Kernel",
+      "operational-space/OperationalSpace",
+      "infinite-dim-operational/InfiniteDimOperational",
+      "infinite-dim-operational/InfiniteDimOperational.lean",
+      "quantum-ontic-foundations/QuantumOnticFoundations",
+      "quantum-ontic-foundations/QuantumOnticFoundations.lean",
+      "quantum-uniqueness/QuantumUniqueness",
+      "quantum-uniqueness/QuantumUniqueness.lean"
+    ],
+    "frozen_repo_paths": [
+      "papers/CATALOG.json",
+      "papers/README.md",
+      "_process/FOUNDATION-FREEZE-v1.json"
+    ],
+    "head": "1553a3f8a15ef8cfc43b680ae6a965f5eafce55f",
+    "main": "3c6dcf51119369bc0a9bd6660685d23ce28a382d",
+    "status": []
+  },
+  "frozen_paths_checked_untouched": true,
+  "headline_contract_count": 54,
+  "headline_contracts_verified": true,
+  "modules": {
+    "QuantumDeepFoundations": {
+      "authored": {
+        "QuantumDeepFoundations.QuantumDeepConfig": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 73
+        },
+        "QuantumDeepFoundations.QuantumDeepLaw": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 96
+        },
+        "QuantumDeepFoundations.prodMaxMixedEffectMeasure": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 150
+        },
+        "QuantumDeepFoundations.quantumDeepConfigWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 175
+        },
+        "QuantumDeepFoundations.quantumDeepEvaluativeWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 248
+        },
+        "QuantumDeepFoundations.quantumDeepLaw_holds": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 129
+        },
+        "QuantumDeepFoundations.quantumDeepLaw_inhabited": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 190
+        },
+        "QuantumDeepFoundations.quantum_deep_cannot_entail_target": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 271
+        },
+        "QuantumDeepFoundations.quantum_deep_collapse_undetectability_window": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 200
+        },
+        "QuantumDeepFoundations.quantum_deep_empirical_correspondence": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 226
+        },
+        "QuantumDeepFoundations.quantum_deep_evaluative_non_entails": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 262
+        },
+        "QuantumDeepFoundations.spatialCSLWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 162
+        }
+      },
+      "authored_def_count": 4,
+      "authored_theorem_count": 6,
+      "authored_type_count": 2,
+      "expected_theorems": [
+        "QuantumDeepFoundations.quantumDeepLaw_holds",
+        "QuantumDeepFoundations.quantumDeepLaw_inhabited",
+        "QuantumDeepFoundations.quantum_deep_collapse_undetectability_window",
+        "QuantumDeepFoundations.quantum_deep_empirical_correspondence",
+        "QuantumDeepFoundations.quantum_deep_evaluative_non_entails",
+        "QuantumDeepFoundations.quantum_deep_cannot_entail_target"
+      ],
+      "file": "QuantumDeepFoundations.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "QuantumDeepFoundations.MeasurePBR",
+        "QuantumDeepFoundations.HighDimQuantumReconstruction",
+        "QuantumDeepFoundations.SpatialCollapseAndMicrocausality",
+        "Becoming.Kernel.Modal",
+        "OperationalSpace.Base",
+        "CausalSpaceProjection",
+        "QuantumOnticFoundations.ObjectiveCollapseBounds",
+        "InfiniteDimOperational.InfiniteDimNoBroadcasting"
+      ],
+      "other_constants": {
+        "QuantumDeepFoundations.QuantumDeepConfig._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.csl": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.d₁": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.d₂": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.hd₁": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.hd₂": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.ht0": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.ht1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.htObs": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.mProd": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.t": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.tObs": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.ρA": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.QuantumDeepConfig.ρB": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.QuantumDeepLaw.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.QuantumDeepLaw.highDimReconstruction": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.QuantumDeepLaw.measurePbr": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.QuantumDeepLaw.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "QuantumDeepFoundations.QuantumDeepLaw.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.QuantumDeepLaw.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "QuantumDeepFoundations.QuantumDeepLaw.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.QuantumDeepLaw.spatialCSLAndMicrocausality": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.prodMaxMixedEffectMeasure._proof_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.prodMaxMixedEffectMeasure._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.prodMaxMixedEffectMeasure._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.prodMaxMixedEffectMeasure._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.quantumDeepConfigWitness._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.quantumDeepConfigWitness._proof_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.quantumDeepConfigWitness._proof_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.quantumDeepEvaluativeWitness._proof_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCSLWitness._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "05d6046a3a011597c714147de82203d236f9099fad327efac5d540815dec3253",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "QuantumDeepFoundations.HighDimQuantumReconstruction": {
+      "authored": {
+        "QuantumDeepFoundations.IsRealDensityMatrix": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 397
+        },
+        "QuantumDeepFoundations.densityPurity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 223
+        },
+        "QuantumDeepFoundations.densityPurity_kronecker": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 312
+        },
+        "QuantumDeepFoundations.densityPurity_le_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 241
+        },
+        "QuantumDeepFoundations.densityPurity_maxMixed": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 291
+        },
+        "QuantumDeepFoundations.densityPurity_nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 227
+        },
+        "QuantumDeepFoundations.densityPurity_pure": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 282
+        },
+        "QuantumDeepFoundations.density_isEffectMatrix": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 233
+        },
+        "QuantumDeepFoundations.dim_two_nonborn_wall_vs_busch_highdim": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 445
+        },
+        "QuantumDeepFoundations.four_mul_tomoDim_gap_ge_two": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 127
+        },
+        "QuantumDeepFoundations.four_mul_tomoDim_gap_le_two": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 107
+        },
+        "QuantumDeepFoundations.highDim_busch_born_rule_exists_unique": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 323
+        },
+        "QuantumDeepFoundations.highDim_composite_local_effect_tomography_unique": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 357
+        },
+        "QuantumDeepFoundations.highDim_operational_effect_born_rule": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 331
+        },
+        "QuantumDeepFoundations.isEffectMatrix_kronecker": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 339
+        },
+        "QuantumDeepFoundations.local_tomography_selects_complex": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 188
+        },
+        "QuantumDeepFoundations.nonBornProjectiveVal_not_effectMeasure": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 429
+        },
+        "QuantumDeepFoundations.one_div_dim_le_densityPurity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 250
+        },
+        "QuantumDeepFoundations.real_composite_local_tomography_wall": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 404
+        },
+        "QuantumDeepFoundations.real_single_system_psd_trace_preserved": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 386
+        },
+        "QuantumDeepFoundations.real_two_qubit_y_tensor_y_blind_witness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 416
+        },
+        "QuantumDeepFoundations.tomoDim": {
+          "axioms": [],
+          "kind": "def",
+          "line": 54
+        },
+        "QuantumDeepFoundations.tomoDim_complex_exact_product": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 161
+        },
+        "QuantumDeepFoundations.tomoDim_complex_two_qubit": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 208
+        },
+        "QuantumDeepFoundations.tomoDim_four_eq_quatHermDim": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 96
+        },
+        "QuantumDeepFoundations.tomoDim_one_eq_realSymDim": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 75
+        },
+        "QuantumDeepFoundations.tomoDim_quat_two_qubit": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 214
+        },
+        "QuantumDeepFoundations.tomoDim_real_strict_excess": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 149
+        },
+        "QuantumDeepFoundations.tomoDim_real_two_qubit": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 201
+        },
+        "QuantumDeepFoundations.tomoDim_super_complex_strict_deficit": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 170
+        },
+        "QuantumDeepFoundations.tomoDim_two_eq_complexHermDim": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 86
+        },
+        "QuantumDeepFoundations.two_dvd_mul_pred": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 57
+        },
+        "QuantumDeepFoundations.two_mul_tomoDim": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 65
+        }
+      },
+      "authored_def_count": 2,
+      "authored_theorem_count": 30,
+      "authored_type_count": 1,
+      "expected_theorems": [
+        "QuantumDeepFoundations.two_mul_tomoDim",
+        "QuantumDeepFoundations.tomoDim_one_eq_realSymDim",
+        "QuantumDeepFoundations.tomoDim_two_eq_complexHermDim",
+        "QuantumDeepFoundations.tomoDim_four_eq_quatHermDim",
+        "QuantumDeepFoundations.tomoDim_real_strict_excess",
+        "QuantumDeepFoundations.tomoDim_complex_exact_product",
+        "QuantumDeepFoundations.tomoDim_super_complex_strict_deficit",
+        "QuantumDeepFoundations.local_tomography_selects_complex",
+        "QuantumDeepFoundations.tomoDim_real_two_qubit",
+        "QuantumDeepFoundations.tomoDim_complex_two_qubit",
+        "QuantumDeepFoundations.tomoDim_quat_two_qubit",
+        "QuantumDeepFoundations.densityPurity_le_one",
+        "QuantumDeepFoundations.one_div_dim_le_densityPurity",
+        "QuantumDeepFoundations.densityPurity_kronecker",
+        "QuantumDeepFoundations.highDim_busch_born_rule_exists_unique",
+        "QuantumDeepFoundations.highDim_operational_effect_born_rule",
+        "QuantumDeepFoundations.highDim_composite_local_effect_tomography_unique",
+        "QuantumDeepFoundations.real_single_system_psd_trace_preserved",
+        "QuantumDeepFoundations.real_composite_local_tomography_wall",
+        "QuantumDeepFoundations.real_two_qubit_y_tensor_y_blind_witness",
+        "QuantumDeepFoundations.nonBornProjectiveVal_not_effectMeasure",
+        "QuantumDeepFoundations.dim_two_nonborn_wall_vs_busch_highdim"
+      ],
+      "file": "QuantumDeepFoundations/HighDimQuantumReconstruction.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "QuantumOperatorLayer",
+        "OperationalSpace.Base",
+        "OperationalSpace.Classicality",
+        "QuantumOperatorLayer.QuantumL3",
+        "CausalSpaceProjection.ComplexNecessity",
+        "QuantumOnticFoundations.BornRuleUniqueness",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "CausalSpaceProjection.quatHermDim.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.IsRealDensityMatrix.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.IsRealDensityMatrix.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "QuantumDeepFoundations.IsRealDensityMatrix.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.IsRealDensityMatrix.psd": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.IsRealDensityMatrix.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "QuantumDeepFoundations.IsRealDensityMatrix.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.IsRealDensityMatrix.trace_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.four_mul_tomoDim_gap_ge_two._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.four_mul_tomoDim_gap_ge_two._proof_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.four_mul_tomoDim_gap_ge_two._proof_1_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.four_mul_tomoDim_gap_ge_two._proof_1_4": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.four_mul_tomoDim_gap_le_two._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.four_mul_tomoDim_gap_le_two._proof_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.four_mul_tomoDim_gap_le_two._proof_1_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.four_mul_tomoDim_gap_le_two._proof_1_4": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.local_tomography_selects_complex._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.tomoDim_four_eq_quatHermDim._proof_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.tomoDim_real_strict_excess._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.tomoDim_real_strict_excess._proof_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.tomoDim_real_strict_excess._proof_1_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.tomoDim_real_strict_excess._proof_1_4": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.tomoDim_real_strict_excess._proof_1_5": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.tomoDim_real_strict_excess._proof_1_6": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.tomoDim_real_strict_excess._proof_1_7": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.tomoDim_real_strict_excess._proof_1_8": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.tomoDim_super_complex_strict_deficit._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.tomoDim_super_complex_strict_deficit._proof_1_10": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.tomoDim_super_complex_strict_deficit._proof_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.tomoDim_super_complex_strict_deficit._proof_1_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.tomoDim_super_complex_strict_deficit._proof_1_4": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.tomoDim_super_complex_strict_deficit._proof_1_5": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.tomoDim_super_complex_strict_deficit._proof_1_6": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.tomoDim_super_complex_strict_deficit._proof_1_7": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.tomoDim_super_complex_strict_deficit._proof_1_8": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.tomoDim_super_complex_strict_deficit._proof_1_9": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "843984a23401a9e5e5f1b2b0db4e83ee22123a998752f6f0b8ef237c96c23ef8",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "QuantumDeepFoundations.MeasurePBR": {
+      "authored": {
+        "QuantumDeepFoundations.MeasureOnticModel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 55
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.ReproducesBorn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 118
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.prepMeasure": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 66
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.prepMeasure_isProbability": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 80
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.prepMeasure_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 75
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.prepMeasure_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 70
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.prodMeasure": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 88
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.prodMeasure_isProbability": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 93
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.ξ_integrable": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 108
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.ξ_le_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 101
+        },
+        "QuantumDeepFoundations.deterministicMeasurePBRModel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 1053
+        },
+        "QuantumDeepFoundations.deterministicMeasurePBRModel_reproducesBorn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 1091
+        },
+        "QuantumDeepFoundations.epistemicMu0": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 557
+        },
+        "QuantumDeepFoundations.epistemicMu0_ac_unitInterval": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 600
+        },
+        "QuantumDeepFoundations.epistemicMu0_isProbability": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 564
+        },
+        "QuantumDeepFoundations.epistemicMu0_noAtoms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 594
+        },
+        "QuantumDeepFoundations.epistemicMu0_singleton": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 578
+        },
+        "QuantumDeepFoundations.epistemicMu1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 561
+        },
+        "QuantumDeepFoundations.epistemicMu1_ac_unitInterval": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 610
+        },
+        "QuantumDeepFoundations.epistemicMu1_isProbability": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 571
+        },
+        "QuantumDeepFoundations.epistemicMu1_noAtoms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 597
+        },
+        "QuantumDeepFoundations.epistemicMu1_singleton": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 586
+        },
+        "QuantumDeepFoundations.epistemicRespX": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 625
+        },
+        "QuantumDeepFoundations.epistemicRespX_measurable": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 637
+        },
+        "QuantumDeepFoundations.epistemicRespZ": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 621
+        },
+        "QuantumDeepFoundations.epistemicRespZ_measurable": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 628
+        },
+        "QuantumDeepFoundations.epistemicXModel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 666
+        },
+        "QuantumDeepFoundations.epistemicZModel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 647
+        },
+        "QuantumDeepFoundations.epistemic_rnDeriv_overlap_eq_half": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 694
+        },
+        "QuantumDeepFoundations.integral_ite_one_zero_restrict": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 683
+        },
+        "QuantumDeepFoundations.measure_finset_sum_apply": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 123
+        },
+        "QuantumDeepFoundations.measure_mutuallySingular_of_antidistinguishable": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 182
+        },
+        "QuantumDeepFoundations.measure_pi_add_eq_sum": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 133
+        },
+        "QuantumDeepFoundations.measure_pi_apply_le_pi_add": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 163
+        },
+        "QuantumDeepFoundations.measure_pi_dirac_bool": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 1071
+        },
+        "QuantumDeepFoundations.measure_rnDeriv_overlap_zero_of_mutuallySingular": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 450
+        },
+        "QuantumDeepFoundations.measure_rnDeriv_sum_overlap_zero_of_mutuallySingular": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 484
+        },
+        "QuantumDeepFoundations.pbr_general_angle_measure_mutuallySingular": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 500
+        },
+        "QuantumDeepFoundations.pbr_general_angle_measure_rnDeriv_overlap_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 525
+        },
+        "QuantumDeepFoundations.single_copy_continuous_epistemic_overlap_possible": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 872
+        },
+        "QuantumDeepFoundations.unitIntervalMeasure": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 547
+        },
+        "QuantumDeepFoundations.unitIntervalMeasure_isProbability": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 550
+        }
+      },
+      "authored_def_count": 11,
+      "authored_theorem_count": 30,
+      "authored_type_count": 1,
+      "expected_theorems": [
+        "QuantumDeepFoundations.measure_mutuallySingular_of_antidistinguishable",
+        "QuantumDeepFoundations.measure_rnDeriv_overlap_zero_of_mutuallySingular",
+        "QuantumDeepFoundations.measure_rnDeriv_sum_overlap_zero_of_mutuallySingular",
+        "QuantumDeepFoundations.pbr_general_angle_measure_mutuallySingular",
+        "QuantumDeepFoundations.pbr_general_angle_measure_rnDeriv_overlap_zero",
+        "QuantumDeepFoundations.epistemic_rnDeriv_overlap_eq_half",
+        "QuantumDeepFoundations.single_copy_continuous_epistemic_overlap_possible",
+        "QuantumDeepFoundations.deterministicMeasurePBRModel_reproducesBorn"
+      ],
+      "file": "QuantumDeepFoundations/MeasurePBR.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "QuantumOnticFoundations.PBRTheorem",
+        "Mathlib.MeasureTheory.Measure.LogLikelihoodRatio",
+        "Mathlib.MeasureTheory.Measure.ProbabilityMeasure",
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+        "Mathlib.MeasureTheory.Integral.Pi",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "QuantumDeepFoundations.MeasureOnticModel._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.mk.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.prepMeasure._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.prepMeasure.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.μ₀": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.μ₀_prob": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.μ₁": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.μ₁_prob": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.ξ": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.ξ_measurable": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.ξ_nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.MeasureOnticModel.ξ_sum_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.deterministicMeasurePBRModel._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.deterministicMeasurePBRModel._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.deterministicMeasurePBRModel._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.deterministicMeasurePBRModel._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.deterministicMeasurePBRModel._proof_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.deterministicMeasurePBRModel.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.epistemicMu0._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.epistemicMu0._proof_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.epistemicMu0._proof_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.epistemicRespX.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.epistemicRespZ._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.epistemicRespZ.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.epistemicXModel._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.epistemicXModel._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.epistemicZModel._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.epistemicZModel._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.epistemic_rnDeriv_overlap_eq_half._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.epistemic_rnDeriv_overlap_eq_half._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.epistemic_rnDeriv_overlap_eq_half._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.epistemic_rnDeriv_overlap_eq_half._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.epistemic_rnDeriv_overlap_eq_half._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.epistemic_rnDeriv_overlap_eq_half._simp_1_6": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.epistemic_rnDeriv_overlap_eq_half._simp_1_7": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.epistemic_rnDeriv_overlap_eq_half._simp_1_8": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.epistemic_rnDeriv_overlap_eq_half._simp_1_9": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.measure_mutuallySingular_of_antidistinguishable._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.measure_mutuallySingular_of_antidistinguishable._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.measure_mutuallySingular_of_antidistinguishable._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.measure_mutuallySingular_of_antidistinguishable._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.single_copy_continuous_epistemic_overlap_possible._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.single_copy_continuous_epistemic_overlap_possible._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.single_copy_continuous_epistemic_overlap_possible._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.single_copy_continuous_epistemic_overlap_possible._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.single_copy_continuous_epistemic_overlap_possible._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.single_copy_continuous_epistemic_overlap_possible._simp_1_6": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.single_copy_continuous_epistemic_overlap_possible._simp_1_7": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.single_copy_continuous_epistemic_overlap_possible._simp_1_8": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.single_copy_continuous_epistemic_overlap_possible._simp_1_9": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "e39cd21b6d303f041d33547342115a5acc7f26982ec086526fb19e9adadad6eb",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "QuantumDeepFoundations.SpatialCollapseAndMicrocausality": {
+      "authored": {
+        "QuantumDeepFoundations.BipartiteRegion": {
+          "axioms": [],
+          "kind": "inductive",
+          "line": 763
+        },
+        "QuantumDeepFoundations.IsLocalKrausChannel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 702
+        },
+        "QuantumDeepFoundations.IsLocallyRealizableUpdate": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 740
+        },
+        "QuantumDeepFoundations.MicrocausalityNet": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 687
+        },
+        "QuantumDeepFoundations.SpatialCSLParams": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 72
+        },
+        "QuantumDeepFoundations.SpatialContractiveBroadcastable": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 644
+        },
+        "QuantumDeepFoundations.SpatialUnitBroadcastable": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 658
+        },
+        "QuantumDeepFoundations.bipartiteDiamondNet": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 820
+        },
+        "QuantumDeepFoundations.cslKineticEnergy": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 96
+        },
+        "QuantumDeepFoundations.cslKineticEnergy_eq_momentumVar_div": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 227
+        },
+        "QuantumDeepFoundations.cslMomentumVar": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 92
+        },
+        "QuantumDeepFoundations.cslPositionVar": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 101
+        },
+        "QuantumDeepFoundations.l2MinusVec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 387
+        },
+        "QuantumDeepFoundations.l2MinusVec_norm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 390
+        },
+        "QuantumDeepFoundations.l2Plus_l2Minus_inner_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 405
+        },
+        "QuantumDeepFoundations.leftBitFlipChannel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 865
+        },
+        "QuantumDeepFoundations.leftDiamondSubalgebra": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 770
+        },
+        "QuantumDeepFoundations.microcausality_entangled_bell_no_signaling_wall": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 881
+        },
+        "QuantumDeepFoundations.microcausality_expectation_no_signaling": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 728
+        },
+        "QuantumDeepFoundations.microcausality_heisenberg_no_signaling": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 710
+        },
+        "QuantumDeepFoundations.no_instantaneous_spacelike_collapse_signaling": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 750
+        },
+        "QuantumDeepFoundations.rightDiamondSubalgebra": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 795
+        },
+        "QuantumDeepFoundations.spatialCSL_joint_falsification_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 310
+        },
+        "QuantumDeepFoundations.spatialCSL_lam_upper_bound_from_heating": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 298
+        },
+        "QuantumDeepFoundations.spatialCSL_lam_upper_bound_from_visibility": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 281
+        },
+        "QuantumDeepFoundations.spatialCSL_observable_ratio_eliminates_lam": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 268
+        },
+        "QuantumDeepFoundations.spatialCSL_ratio_eliminates_lam": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 256
+        },
+        "QuantumDeepFoundations.spatialCollapseChannel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 218
+        },
+        "QuantumDeepFoundations.spatialCollapseRate": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 84
+        },
+        "QuantumDeepFoundations.spatialCollapseRate_antimono_rC": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 199
+        },
+        "QuantumDeepFoundations.spatialCollapseRate_lt_lam": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 131
+        },
+        "QuantumDeepFoundations.spatialCollapseRate_mono_dx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 184
+        },
+        "QuantumDeepFoundations.spatialCollapseRate_mono_lam": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 174
+        },
+        "QuantumDeepFoundations.spatialCollapseRate_nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 105
+        },
+        "QuantumDeepFoundations.spatialCollapseRate_pos": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 115
+        },
+        "QuantumDeepFoundations.spatialCollapseRate_zero_dx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 127
+        },
+        "QuantumDeepFoundations.spatialCollapse_heatingDrift_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 222
+        },
+        "QuantumDeepFoundations.spatialCollapse_heating_coupling_identity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 245
+        },
+        "QuantumDeepFoundations.spatialCollapse_visibility_and_heating": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 235
+        },
+        "QuantumDeepFoundations.spatialDephaseHeis": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 418
+        },
+        "QuantumDeepFoundations.spatialDephaseHeis_apply": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 475
+        },
+        "QuantumDeepFoundations.spatialDephaseMap": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 471
+        },
+        "QuantumDeepFoundations.spatialDephaseMap_fixes_basis": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 496
+        },
+        "QuantumDeepFoundations.spatialDephaseMap_l2PlusVec_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 518
+        },
+        "QuantumDeepFoundations.spatialDephaseWillemsSystem": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 614
+        },
+        "QuantumDeepFoundations.spatialDephase_contracts_l2Nat_baseDist": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 635
+        },
+        "QuantumDeepFoundations.spatialDephase_l2Nat_coherence_and_baseDist": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 535
+        },
+        "QuantumDeepFoundations.spatialHeatingPower": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 88
+        },
+        "QuantumDeepFoundations.spatialHeatingPower_antimono_rC": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 160
+        },
+        "QuantumDeepFoundations.spatialHeatingPower_mono_lam": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 150
+        },
+        "QuantumDeepFoundations.spatialHeatingPower_pos": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 141
+        },
+        "QuantumDeepFoundations.spatialModeFlip0": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 347
+        },
+        "QuantumDeepFoundations.spatialModeFlip0_apply_basis_succ": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 379
+        },
+        "QuantumDeepFoundations.spatialModeFlip0_apply_basis_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 368
+        },
+        "QuantumDeepFoundations.spatialModeFlip0_apply_l2PlusVec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 411
+        },
+        "QuantumDeepFoundations.spatialModeFlip0_sq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 358
+        },
+        "QuantumDeepFoundations.spatialModeFlip0_star": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 350
+        },
+        "QuantumDeepFoundations.spatial_csl_undetectability_window": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 899
+        },
+        "QuantumDeepFoundations.spatial_wh1_no_broadcasting_and_pointer_bridge": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 676
+        },
+        "QuantumDeepFoundations.vectorFunctional_conj_flip0": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 482
+        }
+      },
+      "authored_def_count": 19,
+      "authored_theorem_count": 38,
+      "authored_type_count": 3,
+      "expected_theorems": [
+        "QuantumDeepFoundations.spatialCollapseRate_pos",
+        "QuantumDeepFoundations.spatialHeatingPower_pos",
+        "QuantumDeepFoundations.spatialCollapse_heatingDrift_eq",
+        "QuantumDeepFoundations.cslKineticEnergy_eq_momentumVar_div",
+        "QuantumDeepFoundations.spatialCollapse_visibility_and_heating",
+        "QuantumDeepFoundations.spatialCollapse_heating_coupling_identity",
+        "QuantumDeepFoundations.spatialCSL_ratio_eliminates_lam",
+        "QuantumDeepFoundations.spatialCSL_observable_ratio_eliminates_lam",
+        "QuantumDeepFoundations.spatialCSL_joint_falsification_bound",
+        "QuantumDeepFoundations.spatialDephaseMap_fixes_basis",
+        "QuantumDeepFoundations.spatialDephase_l2Nat_coherence_and_baseDist",
+        "QuantumDeepFoundations.spatialDephase_contracts_l2Nat_baseDist",
+        "QuantumDeepFoundations.spatial_wh1_no_broadcasting_and_pointer_bridge",
+        "QuantumDeepFoundations.microcausality_heisenberg_no_signaling",
+        "QuantumDeepFoundations.microcausality_expectation_no_signaling",
+        "QuantumDeepFoundations.no_instantaneous_spacelike_collapse_signaling",
+        "QuantumDeepFoundations.microcausality_entangled_bell_no_signaling_wall",
+        "QuantumDeepFoundations.spatial_csl_undetectability_window"
+      ],
+      "file": "QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "InfiniteDimOperational.InfiniteDimNoBroadcasting",
+        "InfiniteDimOperational.ExergyWillemsBridge",
+        "OperationalSpace.InfiniteDim",
+        "QuantumOperatorLayer.QuantumOperatorBase",
+        "QuantumOperatorLayer.PartialTrace",
+        "QuantumOperatorLayer.IncompatibleObservables",
+        "QuantumOperatorLayer.BellBlindness",
+        "QuantumOnticFoundations.ObjectiveCollapseBounds",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "QuantumDeepFoundations.BipartiteRegion._sizeOf_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.BipartiteRegion._sizeOf_inst": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.BipartiteRegion.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.BipartiteRegion.ctorElim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.BipartiteRegion.ctorElimType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.BipartiteRegion.ctorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.BipartiteRegion.global": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "QuantumDeepFoundations.BipartiteRegion.global.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.BipartiteRegion.global.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.BipartiteRegion.left": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "QuantumDeepFoundations.BipartiteRegion.left.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.BipartiteRegion.left.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.BipartiteRegion.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.BipartiteRegion.noConfusionType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.BipartiteRegion.ofNat": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.BipartiteRegion.ofNat_ctorIdx": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.BipartiteRegion.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "QuantumDeepFoundations.BipartiteRegion.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.BipartiteRegion.right": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "QuantumDeepFoundations.BipartiteRegion.right.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.BipartiteRegion.right.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.BipartiteRegion.toCtorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.IsLocalKrausChannel._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet.Spacelike": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet.alg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet.isotone": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet.leRegion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet.leRegion_refl": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet.leRegion_trans": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet.microcausal": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet.spacelike_irrefl": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet.spacelike_mono": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.MicrocausalityNet.spacelike_symm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.SpatialCSLParams._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.SpatialCSLParams._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.SpatialCSLParams.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.SpatialCSLParams.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.SpatialCSLParams.dx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.SpatialCSLParams.hbar": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.SpatialCSLParams.hhbar": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.SpatialCSLParams.hlam": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.SpatialCSLParams.hm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.SpatialCSLParams.hrC": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.SpatialCSLParams.lam": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.SpatialCSLParams.m": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.SpatialCSLParams.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "QuantumDeepFoundations.SpatialCSLParams.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.SpatialCSLParams.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.SpatialCSLParams.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.SpatialCSLParams.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.SpatialCSLParams.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.SpatialCSLParams.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.SpatialCSLParams.rC": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.SpatialCSLParams.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "QuantumDeepFoundations.SpatialCSLParams.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.SpatialContractiveBroadcastable._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.SpatialContractiveBroadcastable._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.SpatialContractiveBroadcastable._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.SpatialContractiveBroadcastable._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.SpatialContractiveBroadcastable._proof_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.SpatialContractiveBroadcastable._proof_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.SpatialContractiveBroadcastable._proof_7": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.SpatialContractiveBroadcastable._proof_8": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.SpatialContractiveBroadcastable._proof_9": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.bipartiteDiamondNet._proof_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.bipartiteDiamondNet._proof_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.bipartiteDiamondNet._proof_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.bipartiteDiamondNet._proof_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.bipartiteDiamondNet._proof_5": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.bipartiteDiamondNet._proof_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.bipartiteDiamondNet._proof_7": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.bipartiteDiamondNet._simp_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.bipartiteDiamondNet.match_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.cslKineticEnergy.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.cslMomentumVar._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.cslPositionVar._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.instDecidableEqBipartiteRegion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "QuantumDeepFoundations.instDecidableEqBipartiteRegion._proof_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.instDecidableEqBipartiteRegion._proof_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.l2MinusVec_norm._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.l2MinusVec_norm._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.l2Plus_l2Minus_inner_zero._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.l2Plus_l2Minus_inner_zero._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.leftBitFlipChannel._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.leftDiamondSubalgebra._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.leftDiamondSubalgebra._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.leftDiamondSubalgebra._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.leftDiamondSubalgebra._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.leftDiamondSubalgebra._proof_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.leftDiamondSubalgebra._proof_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.leftDiamondSubalgebra._proof_7": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.rightDiamondSubalgebra._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.rightDiamondSubalgebra._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.rightDiamondSubalgebra._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.rightDiamondSubalgebra._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.rightDiamondSubalgebra._proof_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.rightDiamondSubalgebra._proof_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCSL_observable_ratio_eliminates_lam._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCSL_observable_ratio_eliminates_lam._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCSL_observable_ratio_eliminates_lam._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCSL_observable_ratio_eliminates_lam._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCSL_observable_ratio_eliminates_lam._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCSL_observable_ratio_eliminates_lam._simp_1_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCSL_observable_ratio_eliminates_lam._simp_1_7": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCSL_ratio_eliminates_lam._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCSL_ratio_eliminates_lam._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCSL_ratio_eliminates_lam._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCSL_ratio_eliminates_lam._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCSL_ratio_eliminates_lam._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCSL_ratio_eliminates_lam._simp_1_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCSL_ratio_eliminates_lam._simp_1_7": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCollapseRate._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCollapseRate.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCollapse_heating_coupling_identity._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCollapse_heating_coupling_identity._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCollapse_heating_coupling_identity._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCollapse_heating_coupling_identity._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCollapse_heating_coupling_identity._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCollapse_heating_coupling_identity._simp_1_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialCollapse_heating_coupling_identity._simp_1_7": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialDephaseHeis._abel_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialDephaseHeis._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialDephaseHeis._proof_10": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialDephaseHeis._proof_11": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialDephaseHeis._proof_12": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialDephaseHeis._proof_13": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialDephaseHeis._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialDephaseHeis._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialDephaseHeis._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialDephaseHeis._proof_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialDephaseHeis._proof_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialDephaseHeis._proof_7": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialDephaseHeis._proof_8": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialDephaseHeis._proof_9": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialDephaseMap.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialDephaseWillemsSystem._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialDephase_l2Nat_coherence_and_baseDist._abel_1_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialModeFlip0._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialModeFlip0._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialModeFlip0._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialModeFlip0._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumDeepFoundations.spatialModeFlip0._proof_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "80f4664c7b645e7e81b76e6a37d3ae35b19a4e297ea96dc93edd690838c6b34d",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "package": "QuantumDeepFoundations",
+  "python_optimize": true,
+  "row": "CFP7",
+  "scope": "Deep quantum foundations (CFP7, Phase 2 Lean 4.30 -DwarningAsError=true compiled & audited): (1) MeasurePBR: continuous [MeasurableSpace Lambda] PBR mutual singularity and zero Radon-Nikodym overlap integral for arbitrary amplitude ratios t in (0, 1], contrasted with an explicit atomless Lebesgue [0, 1] single-copy (Z, X) psi-epistemic overlap countermodel and Measure.dirac ontic witness; (2) HighDimQuantumReconstruction: arbitrary-dimension d_1, d_2 >= 2 local-tomography uniqueness selecting complex r = 2 iff among Real (r = 1), Complex (r = 2), Quaternionic (r = 4) Hurwitz dimensions, bipartite Kronecker purity multiplicativity, d-dim Busch Born uniqueness, real Y x Y hidden-correlation blindness wall, and d = 2 projective non-Born wall; (3) SpatialCollapseAndMicrocausality: coupled spatial CSL (lam, r_C, m, hbar, dx) governing both spatial coherence damping and kinetic heating power, WH1 l2(N, C) no-broadcasting bridge, and algebraic relativistic MicrocausalityNet proving exact spacelike Kraus no-signaling and refuting instantaneous spacelike collapse signaling while preserving Bell correlations. Explicit limitations and boundary walls: Phase 2 Lean modules are machine-checked under -DwarningAsError=true with anti-drift gates; empirical correspondence requires calibrated interferometric/calorimetric sensitivity and preparation independence (Firewall 1 undetectability window for any eps_v, eps_P > 0); and evaluative orientation (shengsheng / Becoming.Unrestricted) remains non-entailed via ParamIndep and OperationalSpace.metaethical_firewall_universal (Firewall 2). Not proved: interacting Haag-Kastler QFT, curved-spacetime quantum gravity, and empirical certification from finite prefixes.",
+  "source_paths": {
+    "QuantumDeepFoundations": "quantum-deep-foundations/QuantumDeepFoundations.lean",
+    "QuantumDeepFoundations.HighDimQuantumReconstruction": "quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean",
+    "QuantumDeepFoundations.MeasurePBR": "quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean",
+    "QuantumDeepFoundations.SpatialCollapseAndMicrocausality": "quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean"
+  },
+  "source_sha256": {
+    "QuantumDeepFoundations": "05d6046a3a011597c714147de82203d236f9099fad327efac5d540815dec3253",
+    "QuantumDeepFoundations.HighDimQuantumReconstruction": "843984a23401a9e5e5f1b2b0db4e83ee22123a998752f6f0b8ef237c96c23ef8",
+    "QuantumDeepFoundations.MeasurePBR": "e39cd21b6d303f041d33547342115a5acc7f26982ec086526fb19e9adadad6eb",
+    "QuantumDeepFoundations.SpatialCollapseAndMicrocausality": "80f4664c7b645e7e81b76e6a37d3ae35b19a4e297ea96dc93edd690838c6b34d"
+  },
+  "status": "passed",
+  "tampers_checked": true,
+  "tests": {
+    "absolute_path_leak": "passed",
+    "anti_drift_gate_positive_controls": "passed",
+    "char_literal_positive_control": "passed",
+    "check_only_receipt_mismatch": "passed",
+    "csl_undetectability_window_wall": "passed",
+    "environment_attribute": "passed",
+    "environment_extern": "passed",
+    "environment_implemented_by": "passed",
+    "environment_unsafe": "passed",
+    "evaluative_independence_wall": "passed",
+    "forbidden_imports": "passed",
+    "headline_type_drift": "passed",
+    "lexical_injection": "passed",
+    "measure_pbr_single_copy_lebesgue_wall": "passed",
+    "microcausality_entanglement_vs_signaling_wall": "passed",
+    "missing_or_renamed_tamper_receipt": "passed",
+    "positive_control": "passed",
+    "real_local_tomography_blindness_wall": "passed",
+    "source_hygiene": "passed",
+    "unreferenced_axiom_leak": "passed",
+    "unused_kernel_premise": "passed",
+    "unused_variable_warning": "passed"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "upstream_cache": {
+    "direct_upstream_digests": {
+      "Becoming.Kernel.Modal": {
+        "lake_uint64_hash": "35e1bdadad58fc0d",
+        "lean_sha256": "56dd9956a6e9474e0b25e81793c519284de668a2d3d8b5020813ae452080de6b",
+        "olean_sha256": "f9defd456d258a2d958f6868276a32283b7415cdd8f746d4682d9213fba056fb"
+      },
+      "CausalSpaceProjection": {
+        "lake_uint64_hash": "d83bc42265e3d0ed",
+        "lean_sha256": "534840cc52f5b76e3d599a96644361cdeaed3226bc1b3c615303cb11bc39f42a",
+        "olean_sha256": "8b004c76daa658e79fccb3e308d2811921cf202fc36e692b216f4d35e76533ec"
+      },
+      "CausalSpaceProjection.ComplexNecessity": {
+        "lake_uint64_hash": "79fe202903f3d1d1",
+        "lean_sha256": "5266874aad526e6c525d357d705979dd9168b3c564afca4065f66ca310dc64f6",
+        "olean_sha256": "1b34c3c158263705d837c40d9aa4ea48843d554df0f1b2c0aea36dcd82e55e0e"
+      },
+      "InfiniteDimOperational.ExergyWillemsBridge": {
+        "lake_uint64_hash": "97885d9c45004396",
+        "lean_sha256": "f00f877836c164c45027f0df0a6d9280e33855490e7065e9dfcb70db88a348cb",
+        "olean_sha256": "ba1a836114bad303fe2ce7771dc93927325272ac8b61e13f5356d151c27c99cf"
+      },
+      "InfiniteDimOperational.InfiniteDimNoBroadcasting": {
+        "lake_uint64_hash": "8d9d44f0570ae898",
+        "lean_sha256": "c8cad2b3480f0346f5d8601480eb28f209c28f91f7b194cac865493d043d6281",
+        "olean_sha256": "80b20cb3a30c12a6143975ebf4c771b0cea75ef0e3fd210b86b2edc2383b6477"
+      },
+      "OperationalSpace.Base": {
+        "lake_uint64_hash": "0cf38f6a5e6b1905",
+        "lean_sha256": "ea0d90bfd9ef5285226f06a4beb541ff5df345ca2456556aed016e461dbe56ed",
+        "olean_sha256": "34923a4fdb41aebd1f4bf44262ce581b9dee4c0b19909756f732053ac69ca8ec"
+      },
+      "OperationalSpace.Classicality": {
+        "lake_uint64_hash": "ab37938f1eb55bb6",
+        "lean_sha256": "942ad378665ca6b7762769fb0f7c9c0ec32047161147a59df33912994cfb04f1",
+        "olean_sha256": "818faba888ab6cb0d2187a95b20d76a9f6d2f6f82b29647a5badf77628068313"
+      },
+      "OperationalSpace.InfiniteDim": {
+        "lake_uint64_hash": "30cb2ee17e5d0d5d",
+        "lean_sha256": "faf379b54c0419c42f5c15b408314d407258b3be10bcaa9603e22ce8f1ae7c4e",
+        "olean_sha256": "2d09e8498433472284ce7a9f82e4134b5f522faa1ada77509fed193e24401517"
+      },
+      "QuantumOnticFoundations.BornRuleUniqueness": {
+        "lake_uint64_hash": "2a44ac2eb63b0ba8",
+        "lean_sha256": "505f4ad7fe44fe9a48f357ed71b5a359e671a4a94f23a01b6cb06d761830e028",
+        "olean_sha256": "2d9a3ebc4a4992d0644ab635cf8367b957c21c298c0a206bae98b7c45a933e48"
+      },
+      "QuantumOnticFoundations.ObjectiveCollapseBounds": {
+        "lake_uint64_hash": "ef7b1f20e49deddd",
+        "lean_sha256": "7a58f4ca730508ee6820bb2515e3973328ed8b1bfec86b709796ab72a4795740",
+        "olean_sha256": "1679b8279faa9c92d7a59b1d75943cfbd14470377950f323f227e0d26cf695d8"
+      },
+      "QuantumOnticFoundations.PBRTheorem": {
+        "lake_uint64_hash": "8e6b7863bf03e5af",
+        "lean_sha256": "d53ae39bf6399e2b96631d1235ec9379080328351ac4c90a3e059190354b8276",
+        "olean_sha256": "f9003b2c2cc8be15b4f087186d12a89052bc3015381c93b4470ae90030b75f7a"
+      },
+      "QuantumOperatorLayer": {
+        "lake_uint64_hash": "1ca2a5decb753d92",
+        "lean_sha256": "e829b9f749474255e0c4a57333a0d54df91e0c8a580d62458b6d6059f2ad4cce",
+        "olean_sha256": "00c52330f3c53e9b54c22ed9d2471dfbf379fe2a5029180aadfcbfff8e58d7ae"
+      },
+      "QuantumOperatorLayer.BellBlindness": {
+        "lake_uint64_hash": "e3e0fbd5d80bade4",
+        "lean_sha256": "6635e963beed470dd332e12bc0be87e8fc288dce36bb2172c194d02a90ebad8c",
+        "olean_sha256": "1668e76e812c0f090fb31b559b83b62b61ff8d3e7a829081d6a35c5d9980aabc"
+      },
+      "QuantumOperatorLayer.IncompatibleObservables": {
+        "lake_uint64_hash": "d8184d59a75c600b",
+        "lean_sha256": "2674164238f29b6df0a9aa82949add8b3453c2d78d9d9d1beb797da5dd06047b",
+        "olean_sha256": "b26a649fae4af189198c92c00c77375ccbf22edbc75ff3d4df2824d0c6facc00"
+      },
+      "QuantumOperatorLayer.PartialTrace": {
+        "lake_uint64_hash": "c737b03790d0668c",
+        "lean_sha256": "36f0e310efe04fa35f42cce1c1b55edd9f52762c0dc8f570b6601f1ec6038710",
+        "olean_sha256": "3166756c6f754259de4b83801fe2555c8f5401d3cfe033d6d7f3b1347227a0e0"
+      },
+      "QuantumOperatorLayer.QuantumL3": {
+        "lake_uint64_hash": "cf6fc33c61159697",
+        "lean_sha256": "8409be5d6ae4a5e59a18059141bb93b92b83ba05a0de94d03bb7dbfaf5cc6340",
+        "olean_sha256": "e52685ab63b6fc935010145f9672d1c3beac2de0552d953e0f66cf8af86644dc"
+      },
+      "QuantumOperatorLayer.QuantumOperatorBase": {
+        "lake_uint64_hash": "bb4d5991a5ad2691",
+        "lean_sha256": "a1d1e3192484eb8cdf3334351baecd48637357f1b3c793853dd8159e0576d530",
+        "olean_sha256": "dcfc2c1343c93e5001098fd084a761554efec9b98deeb20555d298a85ff89783"
+      }
+    },
+    "direct_upstream_targets": [
+      "Becoming.Kernel.Modal",
+      "CausalSpaceProjection",
+      "CausalSpaceProjection.ComplexNecessity",
+      "InfiniteDimOperational.ExergyWillemsBridge",
+      "InfiniteDimOperational.InfiniteDimNoBroadcasting",
+      "OperationalSpace.Base",
+      "OperationalSpace.Classicality",
+      "OperationalSpace.InfiniteDim",
+      "QuantumOnticFoundations.BornRuleUniqueness",
+      "QuantumOnticFoundations.ObjectiveCollapseBounds",
+      "QuantumOnticFoundations.PBRTheorem",
+      "QuantumOperatorLayer",
+      "QuantumOperatorLayer.BellBlindness",
+      "QuantumOperatorLayer.IncompatibleObservables",
+      "QuantumOperatorLayer.PartialTrace",
+      "QuantumOperatorLayer.QuantumL3",
+      "QuantumOperatorLayer.QuantumOperatorBase"
+    ],
+    "hash_kind": "lake_uint64_trace_plus_sha256_recorded",
+    "leaf_olean_bytes_matched_trace": true,
+    "mode": "lake_no_build_and_leaf_trace_verified",
+    "rehash_enabled": false
+  },
+  "utc": "20261206T120606Z",
+  "zero_axiom_expected": [
+    "QuantumDeepFoundations.tomoDim_complex_two_qubit",
+    "QuantumDeepFoundations.tomoDim_quat_two_qubit",
+    "QuantumDeepFoundations.tomoDim_real_two_qubit"
+  ]
+}

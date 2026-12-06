@@ -3,12 +3,14 @@ import Mathlib.Analysis.Convex.StdSimplex
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Tactic
 import ProbabilityCore.FiniteProbKrylov
+import ObservationalChannels.ObservationalFidelity
 
 /-!
 # Quantitative Consequence Duality, Multi-Query Realizability, & Decision Margins (`ConsequenceDuality`)
 
-AI-written (`Track S2`, 24 November 2026). Self-contained Mathlib periphery module over `ℝ`
-compiled with Lean `v4.30.0-rc2` against `~/repos/生生不息`. Every declaration uses only Lean's
+AI-written (`Track S2`, 24 November 2026; folded onto `ProbabilityCore.FiniteProbKrylov` &
+`ObservationalChannels.ObservationalFidelity` in `UFOLD1`, 6 December 2026). Mathlib periphery
+module over `ℝ` compiled with Lean `v4.30.0-rc2` against `~/repos/生生不息`. Every declaration uses only Lean's
 three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), with `0` `sorryAx`, `0`
 `private` declarations, `0` `lemma`/`class`/unnamed `instance` declarations, and `0` forbidden
 market words in declaration names.
@@ -16,9 +18,10 @@ market words in declaration names.
 This module proves the §7.2 quantitative consequence duality architecture of
 `ZETA-AND-THE-FULL-MAP.zh.md`:
 
-1. **Self-contained finite probability & query TV definitions:** `FinDist`, `diracDist`,
+1. **Finite probability & query TV re-exports (from `ProbabilityCore.FiniteProbKrylov`):** `FinDist`, `diracDist`,
    `pushforward`, `tvDist`, `tvDist_pushforward_le`, `massOutside`, `optimal_query_tv_floor`,
-   and `empty_source_infeasible`.
+   and `empty_source_infeasible` (with `Bool` diagonal/marginal witnesses re-exported from
+   `ObservationalChannels.ObservationalFidelity`).
 2. **§7.2 Finite LP / Polyhedral Consequence Minimax Duality:** Weak duality
    (`primalGap_le_dualBound`) and strong attained equality for ALL `0 ≤ ε` including `ε = 0`
    (`consequence_minimax_duality`), proved via sublinear Hahn–Banach extension
@@ -1258,39 +1261,25 @@ theorem one_query_tv_floor_via_duality {U O : Type*} [Fintype U] [Nonempty U] [F
   rw [← htv_eq_err ν, ← htv_eq_err ν']
   exact hmin ν'
 
-/-- Support predicate restricting a `FinDist (Bool × Bool)` to the diagonal `{(false,false), (true,true)}`. -/
-def diagSupport (ν : FinDist (Bool × Bool)) : Prop :=
-  ν.w (false, true) = 0 ∧ ν.w (true, false) = 0
+/-- Support predicate restricting a `FinDist (Bool × Bool)` to the diagonal `{(false,false), (true,true)}` (re-exported from `ObservationalFidelity`). -/
+abbrev diagSupport (ν : FinDist (Bool × Bool)) : Prop :=
+  ObservationalFidelity.diagSupport ν
 
 theorem diagSupport_fst_eq_snd {ν : FinDist (Bool × Bool)} (h : diagSupport ν) :
-    pushforward Prod.fst ν = pushforward Prod.snd ν := by
-  refine FinDist.ext fun b => ?_
-  dsimp only [pushforward, FiniteProb.pushforward]
-  cases b <;> simp [Fintype.sum_prod_type, h.1, h.2]
+    pushforward Prod.fst ν = pushforward Prod.snd ν :=
+  ObservationalFidelity.diagSupport_fst_eq_snd h
 
-/-- Explicit target marginal `(4/5, 1/5)` on `Bool`. -/
-noncomputable def fourFifthsBool : FinDist Bool where
-  w b := if b = false then (4 / 5 : ℝ) else (1 / 5 : ℝ)
-  nonneg b := by cases b <;> norm_num
-  sum_eq_one := by simp; norm_num
+/-- Explicit target marginal `(4/5, 1/5)` on `Bool` (re-exported from `ObservationalFidelity`). -/
+noncomputable abbrev fourFifthsBool : FinDist Bool :=
+  ObservationalFidelity.fourFifthsBool
 
-/-- Explicit opposite target marginal `(1/5, 4/5)` on `Bool`. -/
-noncomputable def oneFifthBool : FinDist Bool where
-  w b := if b = false then (1 / 5 : ℝ) else (4 / 5 : ℝ)
-  nonneg b := by cases b <;> norm_num
-  sum_eq_one := by simp; norm_num
+/-- Explicit opposite target marginal `(1/5, 4/5)` on `Bool` (re-exported from `ObservationalFidelity`). -/
+noncomputable abbrev oneFifthBool : FinDist Bool :=
+  ObservationalFidelity.oneFifthBool
 
-/-- Constructive diagonal law lifting any `p : FinDist Bool` onto `Bool × Bool`. -/
-noncomputable def diagLift (p : FinDist Bool) : FinDist (Bool × Bool) where
-  w uv := if uv.1 = uv.2 then p.w uv.1 else 0
-  nonneg uv := by
-    split_ifs
-    · exact p.nonneg uv.1
-    · exact le_rfl
-  sum_eq_one := by
-    have h := p.sum_eq_one
-    simp [Fintype.sum_prod_type] at h ⊢
-    linarith
+/-- Constructive diagonal law lifting any `p : FinDist Bool` onto `Bool × Bool` (re-exported from `ObservationalFidelity`). -/
+noncomputable abbrev diagLift (p : FinDist Bool) : FinDist (Bool × Bool) :=
+  ObservationalFidelity.diagLift p
 
 /-- Corollary: `3/5` 2-query diagonal minimax separation witness (primal + dual attainment). -/
 theorem two_query_diagonal_three_fifths_witness :
@@ -1311,18 +1300,19 @@ theorem two_query_diagonal_three_fifths_witness :
           ⟨diagLift oneFifthBool, ⟨rfl, rfl⟩, ?_⟩, ?_⟩
   · have hpf : pushforward Prod.fst (diagLift fourFifthsBool) = fourFifthsBool := by
       refine FinDist.ext fun b => ?_
-      cases b <;> simp [FiniteProb.pushforward, diagLift, Fintype.sum_prod_type]
+      cases b <;> simp [FiniteProb.pushforward, diagLift, ObservationalFidelity.diagLift, Fintype.sum_prod_type]
     rw [hpf, tvDist_self]
   · have hpf : pushforward Prod.snd (diagLift oneFifthBool) = oneFifthBool := by
       refine FinDist.ext fun b => ?_
-      cases b <;> simp [FiniteProb.pushforward, diagLift, Fintype.sum_prod_type]
+      cases b <;> simp [FiniteProb.pushforward, diagLift, ObservationalFidelity.diagLift, Fintype.sum_prod_type]
     rw [hpf, tvDist_self]
   · let f : Bool → Bool → Bool := fun _ b => b
     let lamq : Bool → FinDist Bool := fun i => if i = false then fourFifthsBool else oneFifthBool
     let test : ∀ i : Bool, Bool → Set.Icc (0 : ℝ) 1 := fun i b =>
       if i = b then ⟨1, ⟨zero_le_one, le_rfl⟩⟩ else ⟨0, ⟨le_rfl, zero_le_one⟩⟩
     have hdual : multiQueryDualObj f lamq test = (3 / 5 : ℝ) := by
-      unfold multiQueryDualObj test lamq fourFifthsBool oneFifthBool f
+      unfold multiQueryDualObj test lamq fourFifthsBool ObservationalFidelity.fourFifthsBool
+        oneFifthBool ObservationalFidelity.oneFifthBool f
       have hsup : (Finset.univ.sup' Finset.univ_nonempty fun u : Bool =>
           ∑ i : Bool, (if i = u then (⟨1, ⟨zero_le_one, le_rfl⟩⟩ : Set.Icc (0 : ℝ) 1)
             else ⟨0, ⟨le_rfl, zero_le_one⟩⟩).1) = 1 := by
@@ -1341,7 +1331,8 @@ theorem two_query_diagonal_three_fifths_witness :
         refine FinDist.ext fun b => ?_
         cases b <;> simp [FiniteProb.pushforward]
       simp only [Fintype.sum_bool, Bool.true_eq_false, ↓reduceIte, hpf]
-      simp [fourFifthsBool, oneFifthBool]
+      simp [fourFifthsBool, ObservationalFidelity.fourFifthsBool, oneFifthBool,
+        ObservationalFidelity.oneFifthBool]
       norm_num
     refine ⟨fourFifthsBool, test, fun ν' => ?_, fun test' => ?_, hprimal, hdual⟩
     · rw [hprimal, ← hdual]
@@ -1349,17 +1340,13 @@ theorem two_query_diagonal_three_fifths_witness :
     · rw [hdual, ← hprimal]
       exact multiQueryDualObj_le_multiQueryTvError f lamq fourFifthsBool test'
 
-/-- Uniform `(1/4, 1/4, 1/4, 1/4)` distribution on `Bool × Bool`. -/
-noncomputable def uniformPairBool : FinDist (Bool × Bool) where
-  w _ := (1 / 4 : ℝ)
-  nonneg _ := by norm_num
-  sum_eq_one := by norm_num
+/-- Uniform `(1/4, 1/4, 1/4, 1/4)` distribution on `Bool × Bool` (re-exported from `ObservationalFidelity`). -/
+noncomputable abbrev uniformPairBool : FinDist (Bool × Bool) :=
+  ObservationalFidelity.uniformPairBool
 
-/-- Uniform `(1/2, 1/2)` distribution on `Bool`. -/
-noncomputable def fairBool : FinDist Bool where
-  w _ := (1 / 2 : ℝ)
-  nonneg _ := by norm_num
-  sum_eq_one := by simp
+/-- Uniform `(1/2, 1/2)` distribution on `Bool` (re-exported from `ObservationalFidelity`). -/
+noncomputable abbrev fairBool : FinDist Bool :=
+  ObservationalFidelity.fairBool
 
 /-- Corollary: `1/2` joint-distribution witness via `common_history_tv_duality` shape
 (marginals match `uniformPairBool` at TV `0`, while the joint query on diagonal `Bool` has minimax `1/2`). -/
@@ -1378,26 +1365,31 @@ theorem joint_distribution_one_half_witness :
   dsimp only
   have hfst : pushforward Prod.fst uniformPairBool = fairBool := by
     refine FinDist.ext fun b => ?_
-    cases b <;> simp [FiniteProb.pushforward, uniformPairBool, fairBool, Fintype.sum_prod_type] <;> norm_num
+    cases b <;> simp [FiniteProb.pushforward, uniformPairBool, ObservationalFidelity.uniformPairBool,
+      fairBool, ObservationalFidelity.fairBool, Fintype.sum_prod_type] <;> norm_num
   have hsnd : pushforward Prod.snd uniformPairBool = fairBool := by
     refine FinDist.ext fun b => ?_
-    cases b <;> simp [FiniteProb.pushforward, uniformPairBool, fairBool, Fintype.sum_prod_type] <;> norm_num
+    cases b <;> simp [FiniteProb.pushforward, uniformPairBool, ObservationalFidelity.uniformPairBool,
+      fairBool, ObservationalFidelity.fairBool, Fintype.sum_prod_type] <;> norm_num
   constructor
   · refine ⟨diagLift fairBool, ⟨rfl, rfl⟩, ?_, ?_⟩
     · have hpf : pushforward Prod.fst (diagLift fairBool) = fairBool := by
         refine FinDist.ext fun b => ?_
-        cases b <;> simp [FiniteProb.pushforward, diagLift, fairBool, Fintype.sum_prod_type]
+        cases b <;> simp [FiniteProb.pushforward, diagLift, ObservationalFidelity.diagLift,
+          fairBool, ObservationalFidelity.fairBool, Fintype.sum_prod_type]
       rw [hpf, hfst, tvDist_self]
     · have hpf : pushforward Prod.snd (diagLift fairBool) = fairBool := by
         refine FinDist.ext fun b => ?_
-        cases b <;> simp [FiniteProb.pushforward, diagLift, fairBool, Fintype.sum_prod_type]
+        cases b <;> simp [FiniteProb.pushforward, diagLift, ObservationalFidelity.diagLift,
+          fairBool, ObservationalFidelity.fairBool, Fintype.sum_prod_type]
       rw [hpf, hsnd, tvDist_self]
   · let fJoint : Unit → Bool → Bool × Bool := fun _ b => (b, b)
     let lamJoint : Unit → FinDist (Bool × Bool) := fun _ => uniformPairBool
     let test : Unit → Bool × Bool → Set.Icc (0 : ℝ) 1 := fun _ uv =>
       if uv.1 = uv.2 then ⟨0, ⟨le_rfl, zero_le_one⟩⟩ else ⟨1, ⟨zero_le_one, le_rfl⟩⟩
     have hdual : multiQueryDualObj fJoint lamJoint test = (1 / 2 : ℝ) := by
-      unfold multiQueryDualObj test lamJoint uniformPairBool fJoint
+      unfold multiQueryDualObj test lamJoint uniformPairBool ObservationalFidelity.uniformPairBool
+        fJoint
       have hsup : (Finset.univ.sup' Finset.univ_nonempty fun u : Bool =>
           ∑ i : Unit, (if (u, u).1 = (u, u).2 then (⟨0, ⟨le_rfl, zero_le_one⟩⟩ : Set.Icc (0 : ℝ) 1)
             else ⟨1, ⟨zero_le_one, le_rfl⟩⟩).1) = 0 := by
@@ -1411,7 +1403,8 @@ theorem joint_distribution_one_half_witness :
       norm_num
     have hprimal : multiQueryTvError fJoint lamJoint fairBool = (1 / 2 : ℝ) := by
       unfold multiQueryTvError tvDist FiniteProb.tvDist fJoint lamJoint uniformPairBool
-      simp [FiniteProb.pushforward, fairBool, Fintype.sum_prod_type]
+        ObservationalFidelity.uniformPairBool
+      simp [FiniteProb.pushforward, fairBool, ObservationalFidelity.fairBool, Fintype.sum_prod_type]
       norm_num
     refine ⟨fairBool, test, fun ν' => ?_, fun test' => ?_, hprimal, hdual⟩
     · rw [hprimal, ← hdual]

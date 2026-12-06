@@ -1,0 +1,254 @@
+{
+  "schema_version": 2,
+  "id": "causal-flow-physics-decoherence-and-entropy-production",
+  "title": {
+    "en": "Reversible global unfolding, pointer-basis decoherence, Curie-Weiss symmetry breaking, and commutant blindness"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-06T12:00:00+00:00",
+  "statement": {
+    "en": "CausalFlowPhysics links global reversible unitary unfolding to local quantum entropy production, pointer-basis einselection, Curie-Weiss phase symmetry breaking, and subalgebra commutant blindness across 4 Mathlib modules (113 authored theorems, 44 definitions, 2 types)."
+  },
+  "laws": [
+    {
+      "en": "Reversible global unitaries induce local entropy production and Willems-style open-system viability whenever the bath starts in an uncorrelated pure or constrained support, while correlated Bell preparations and singular bath supports defeat positivity (exact_quantum_entropy_production, exact_quantum_entropy_production_eq_zero_iff, quantum_landauer_thermal_bound, stinespring_induces_willems_viability, past_hypothesis_necessary_bell_countermodel, singular_bath_support_necessary_swap_countermodel).",
+      "declarations": [
+        "CausalFlowPhysics.vonNeumannEnt_unitary_invariant",
+        "CausalFlowPhysics.global_reversible_vs_local_arrow",
+        "CausalFlowPhysics.exact_quantum_entropy_production",
+        "CausalFlowPhysics.exact_quantum_entropy_production_eq_zero_iff",
+        "CausalFlowPhysics.quantum_landauer_thermal_bound",
+        "CausalFlowPhysics.stinespring_induces_willems_viability",
+        "CausalFlowPhysics.past_hypothesis_necessary_bell_countermodel",
+        "CausalFlowPhysics.singular_bath_support_necessary_swap_countermodel"
+      ]
+    },
+    {
+      "en": "Pointer-controlled unitary interactions yield orthogonal environment records whose reduced dynamics coincide with dephasing pinch channels and restore classical broadcastability and trace-to-total-variation equivalence, whereas partial decoherence or restricted commutant observers remain blind (pointer_decoherence_entry_law, orthogonal_records_eq_pinch, orthogonal_records_traceDist_eq_tvDist, orthogonal_records_states_broadcastable, cz_einselection_entropy_and_classicality, cz_partial_decoherence_wall, lossless_global_compression_expands_environment, subalgebra_commutant_blindness_and_healing).",
+      "declarations": [
+        "CausalFlowPhysics.pointer_decoherence_entry_law",
+        "CausalFlowPhysics.orthogonal_records_eq_pinch",
+        "CausalFlowPhysics.orthogonal_records_traceDist_eq_tvDist",
+        "CausalFlowPhysics.orthogonal_records_states_broadcastable",
+        "CausalFlowPhysics.cz_einselection_entropy_and_classicality",
+        "CausalFlowPhysics.cz_partial_decoherence_wall",
+        "CausalFlowPhysics.lossless_global_compression_expands_environment",
+        "CausalFlowPhysics.subalgebra_commutant_blindness_and_healing"
+      ]
+    },
+    {
+      "en": "Finite-N Curie-Weiss Gibbs distributions preserve zero-field magnetization symmetry, separate paramagnetic contraction from ferromagnetic broken fixed points, suppress equator fluctuations exponentially, and exhibit non-commuting thermodynamic limits (cwExpectedMag_zero_field_eq_zero, cwParamagnetic_certifies_kernel, cwFerromagnetic_broken_fixed_points, cw_equator_exponential_suppression, cw_noncommuting_thermodynamic_limits).",
+      "declarations": [
+        "CausalFlowPhysics.cwExpectedMag_zero_field_eq_zero",
+        "CausalFlowPhysics.cwParamagnetic_certifies_kernel",
+        "CausalFlowPhysics.cwParamagnetic_tendsto_zero",
+        "CausalFlowPhysics.cwFerromagnetic_broken_fixed_points",
+        "CausalFlowPhysics.cw_equator_exponential_suppression",
+        "CausalFlowPhysics.cw_noncommuting_thermodynamic_limits"
+      ]
+    },
+    {
+      "en": "Root finite-prefix and evaluative non-entailment boundaries: local observation prefixes cannot certify global isolation or permanent magnetization lock, sound local monitors pass delayed Bell releases, and PhysicsLaw entails neither Becoming.Unrestricted nor any evaluative target (local_observation_prefix_cannot_certify_global_isolation, local_sound_monitor_passes_bell_release, finite_magnetization_prefix_cannot_certify_permanent_lock, causal_flow_physics_firewall_not_entails, causal_flow_physics_cannot_entail_target).",
+      "declarations": [
+        "CausalFlowPhysics.local_observation_prefix_cannot_certify_global_isolation",
+        "CausalFlowPhysics.local_sound_monitor_passes_bell_release",
+        "CausalFlowPhysics.finite_magnetization_prefix_cannot_certify_permanent_lock",
+        "CausalFlowPhysics.causal_flow_physics_firewall_not_entails",
+        "CausalFlowPhysics.causal_flow_physics_cannot_entail_target"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 CausalFlowPhysics package: 113 authored theorems, 44 definitions, and 2 types across 4 standard-Mathlib modules using only Classical.choice, Quot.sound, and propext."
+    },
+    {
+      "en": "Local entropy production positivity assumes product or appropriately supported initial bath states; Curie-Weiss limit separations assume finite-N spin Gibbs weights under stated coupling and external-field orders."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "PhysicsLaw and reversible global dynamics entail neither Becoming.Unrestricted nor any normative target.",
+      "witness": "CausalFlowPhysics.causal_flow_physics_firewall_not_entails"
+    },
+    {
+      "kind": "scope",
+      "en": "Finite local observation prefixes never certify global product isolation or permanent symmetry-breaking lock; local sound monitors pass delayed Bell-release traces.",
+      "witness": "CausalFlowPhysics.local_observation_prefix_cannot_certify_global_isolation"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Identifying physical laboratory baths, pointer channels, or spin ensembles with these finite-dimensional unitary and Gibbs models is an empirical recognition outside the proof."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/InternalEntropyProduction.lean",
+      "detail": {
+        "en": "past_hypothesis_necessary_bell_countermodel and singular_bath_support_necessary_swap_countermodel exhibit negative or defeated local entropy production when initial bath correlations or singular supports violate the product-bath premise."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean",
+      "detail": {
+        "en": "cz_partial_decoherence_wall and subalgebra_commutant_blindness_and_healing witness residual coherence and commutant-restricted blindness when decoherence is incomplete or observables omit off-subalgebra sectors."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-evaluation",
+    "standard-periphery-axioms",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in causal-flow-physics-verification.json (status: passed, python_optimize: 1, tampers_checked: true, headline_contracts_verified: true): 4 modules, 113 theorems, 44 definitions, 2 types, standard Mathlib axioms only."
+  },
+  "correspondence": {
+    "en": "Connects reversible finite-dimensional quantum unfolding directly to classical dephasing channels, Landauer-Willems dissipation, Curie-Weiss symmetry breaking, and finite-prefix/evaluative boundaries."
+  },
+  "next_delta": {
+    "en": "Extend pointer-basis einselection bounds to continuous-time Lindblad generators and empirical decoherence benchmarks."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean",
+  "aliases": [
+    "CausalFlowPhysics.exact_quantum_entropy_production",
+    "CausalFlowPhysics.cz_einselection_entropy_and_classicality",
+    "CausalFlowPhysics.cw_noncommuting_thermodynamic_limits",
+    "CausalFlowPhysics.causal_flow_physics_firewall_not_entails"
+  ],
+  "dependencies": [
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses Becoming.Unrestricted and ParamIndep in causal_flow_physics_firewall_not_entails."
+      }
+    },
+    {
+      "id": "quantum-operator-layer-three-layer-architecture",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Builds on finite-dimensional Umegaki DPI, multi-body channels, and dephasing pinch joins."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean",
+      "role": "proof",
+      "declarations": [
+        "CausalFlowPhysics.local_observation_prefix_cannot_certify_global_isolation",
+        "CausalFlowPhysics.local_sound_monitor_passes_bell_release",
+        "CausalFlowPhysics.finite_magnetization_prefix_cannot_certify_permanent_lock",
+        "CausalFlowPhysics.causal_flow_physics_firewall_not_entails",
+        "CausalFlowPhysics.causal_flow_physics_cannot_entail_target"
+      ],
+      "sha256": "83d2874aabc05172816ee6cbddb48a964a3febd1f13c5c03f8d9dcd24d90bdf5"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean",
+      "role": "proof",
+      "declarations": [
+        "CausalFlowPhysics.cwExpectedMag_zero_field_eq_zero",
+        "CausalFlowPhysics.cwParamagnetic_certifies_kernel",
+        "CausalFlowPhysics.cwParamagnetic_tendsto_zero",
+        "CausalFlowPhysics.cwFerromagnetic_broken_fixed_points",
+        "CausalFlowPhysics.cw_equator_exponential_suppression",
+        "CausalFlowPhysics.cw_noncommuting_thermodynamic_limits"
+      ],
+      "sha256": "925d139fe3192ee04cd791f71f56cd2566e9e46d839248df116644b3d67a74df"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean",
+      "role": "proof",
+      "declarations": [
+        "CausalFlowPhysics.pointer_decoherence_entry_law",
+        "CausalFlowPhysics.orthogonal_records_eq_pinch",
+        "CausalFlowPhysics.orthogonal_records_traceDist_eq_tvDist",
+        "CausalFlowPhysics.orthogonal_records_states_broadcastable",
+        "CausalFlowPhysics.cz_einselection_entropy_and_classicality",
+        "CausalFlowPhysics.cz_partial_decoherence_wall",
+        "CausalFlowPhysics.lossless_global_compression_expands_environment",
+        "CausalFlowPhysics.subalgebra_commutant_blindness_and_healing"
+      ],
+      "sha256": "44398c70852977cba7b64d3df37da789836a41e4b1427f8c5e365ee7a2947c5c"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/InternalEntropyProduction.lean",
+      "role": "proof",
+      "declarations": [
+        "CausalFlowPhysics.vonNeumannEnt_unitary_invariant",
+        "CausalFlowPhysics.global_reversible_vs_local_arrow",
+        "CausalFlowPhysics.exact_quantum_entropy_production",
+        "CausalFlowPhysics.exact_quantum_entropy_production_eq_zero_iff",
+        "CausalFlowPhysics.quantum_landauer_thermal_bound",
+        "CausalFlowPhysics.stinespring_induces_willems_viability",
+        "CausalFlowPhysics.past_hypothesis_necessary_bell_countermodel",
+        "CausalFlowPhysics.singular_bath_support_necessary_swap_countermodel"
+      ],
+      "sha256": "fff2b362f9ae5adf4f85ea8359399aa63cc52452754fab81e58561feb2216d68"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/HeadlineContracts.lean",
+      "role": "integration",
+      "sha256": "b548750fa7f9ff9cc09c4c8b88eae9bf4677300fb86b7a7e671947be3974f931"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/causal-flow-physics-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "fc7c268e81c608038495db504efbab7b4d4533d31d8199889e265637df94380f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/check_causal_flow_physics.py",
+      "role": "integration",
+      "sha256": "e87cfdfb97cae212d97b626ed61c9c2b6d6570f1753c818d82c293f4e2d0642a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/test_causal_flow_physics_tampers.py",
+      "role": "provenance",
+      "sha256": "2e1316ec91b1647fa9858f9cdc31431afcf6fb68c23cfaba43c3eb377138d576"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/causal-flow-physics-verification.json",
+      "sha256_pointer": "/modules/CausalFlowPhysics/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/causal-flow-physics-verification.json",
+      "sha256_pointer": "/modules/CausalFlowPhysics.CurieWeissSSB/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/causal-flow-physics-verification.json",
+      "sha256_pointer": "/modules/CausalFlowPhysics.DecoherenceAndClassicality/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/InternalEntropyProduction.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/causal-flow-physics-verification.json",
+      "sha256_pointer": "/modules/CausalFlowPhysics.InternalEntropyProduction/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-06 (Row FM2): Added Schema-2 record for verified CausalFlowPhysics package from Lean sources and receipt. AI-written."
+    }
+  ]
+}

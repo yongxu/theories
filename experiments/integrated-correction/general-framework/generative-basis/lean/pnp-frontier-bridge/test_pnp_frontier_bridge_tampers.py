@@ -45,9 +45,11 @@ class TestPnPFrontierBridgeTampers(unittest.TestCase):
             ("opaque x : Nat := 0\n", r"opaque"),
             ("partial def loop (n : Nat) : Nat := loop n\n", r"partial"),
             ("def bad := skipKernelTC\n", r"skipKernelTC"),
+            ("set_option warningAsError false in\ntheorem bad : True := trivial\n", r"set_option"),
             ("theorem bad : 1 + 1 = 2 := by native_decide\n", r"native_decide"),
             ("theorem badFirewall : True := trivial\n", r"Gate 3c forbidden 'firewall'"),
             ("def myCostVal : Nat := 0\n", r"Market word 'cost'"),
+            ("noncomputable def badPriceVal : Nat := 0\n", r"Market word 'price'"),
             ("theorem bad (_hUnused : True) : True := trivial\n", r"Gate 2 suspicious unused binder"),
         ]
         with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
@@ -91,6 +93,35 @@ class TestPnPFrontierBridgeTampers(unittest.TestCase):
         self.assertFalse(checker.is_compiler_helper("PnPFrontierBridge.Coord2D.mk.injEq", "theorem", True, True))
         self.assertFalse(checker.is_compiler_helper("PnPFrontierBridge.foo._proof_1", "theorem", True, False))
         self.assertTrue(checker.is_compiler_helper("PnPFrontierBridge.Coord2D.mk.injEq", "theorem", False, True))
+
+    def test_05b_whitebox_tc0_module_registered_and_scanned(self) -> None:
+        mods = [spec["mod"] for spec in checker.MODULE_SPECS]
+        self.assertIn("PnPFrontierBridge.WhiteBoxTC0FastCAPP", mods)
+        self.assertLess(
+            mods.index("PnPFrontierBridge.WhiteBoxTC0FastCAPP"),
+            mods.index("PnPFrontierBridge"),
+        )
+        spec = next(s for s in checker.MODULE_SPECS if s["mod"] == "PnPFrontierBridge.WhiteBoxTC0FastCAPP")
+        self.assertEqual(spec["layer"], "L2")
+        self.assertIn(
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.quantile_mitm_capp_decides_two_thirds_one_third",
+            spec["expected"],
+        )
+        self.assertIn(
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.tc0_sparse_bottom_williams_separation",
+            spec["expected"],
+        )
+        self.assertIn(
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.wall_1b_sharp_phase_dichotomy",
+            spec["expected"],
+        )
+        self.assertIn(
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.theorem_a4a_linf_approx_lower_bound",
+            spec["expected"],
+        )
+        src_path = checker.LEAN_ROOT / spec["rel"]
+        self.assertTrue(src_path.exists())
+        checker.scan_source(src_path, checker.PHASE_FORBIDDEN_IMPORTS)
 
     @unittest.skipIf(STATIC_ONLY or os.environ.get("EXACT_LEAN") == "0", "Skipped in static-only / EXACT_LEAN=0 mode")
     def test_06_rejects_propext_leak_in_l1_via_kernel(self) -> None:

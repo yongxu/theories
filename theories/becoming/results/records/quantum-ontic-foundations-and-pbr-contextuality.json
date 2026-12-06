@@ -1,0 +1,279 @@
+{
+  "schema_version": 2,
+  "id": "quantum-ontic-foundations-and-pbr-contextuality",
+  "title": {
+    "en": "PBR ontic exclusion, Peres-Mermin contextuality, Busch Born-rule uniqueness, and objective collapse bounds"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-06T12:00:00+00:00",
+  "statement": {
+    "en": "QuantumOnticFoundations formalizes the Pusey-Barrett-Rudolph ontic-state exclusion theorem, Peres-Mermin magic square state-independent contextuality, Busch's POVM Gleason Born-rule uniqueness vs. projective non-Born valuations, and Stinespring objective-collapse entropy/visibility bounds across 5 Mathlib modules (145 authored theorems, 62 definitions, 9 types)."
+  },
+  "laws": [
+    {
+      "en": "Pusey-Barrett-Rudolph (PBR) theorem: two-copy and general-angle product states are antidistinguishable, excluding epistemic ontic overlap under preparation independence, whereas single-copy epistemic overlap and deterministic ontic models remain possible (pbr_two_copy_antidistinguishable, pbr_two_copy_no_epistemic_overlap, pbr_exists_n_and_phase, pbr_general_angle_antidistinguishable, pbr_general_angle_no_epistemic_overlap, single_copy_epistemic_overlap_possible).",
+      "declarations": [
+        "QuantumOnticFoundations.pbr_two_copy_antidistinguishable",
+        "QuantumOnticFoundations.pbr_two_copy_no_epistemic_overlap",
+        "QuantumOnticFoundations.pbr_exists_n_and_phase",
+        "QuantumOnticFoundations.pbr_general_angle_antidistinguishable",
+        "QuantumOnticFoundations.pbr_general_angle_no_epistemic_overlap",
+        "QuantumOnticFoundations.single_copy_epistemic_overlap_possible"
+      ]
+    },
+    {
+      "en": "Peres-Mermin magic square contextuality: the six row/column contexts obey incompatible signed-product constraints that forbid any six-context noncontextual assignment or indexed-world gluing and cap convex classical mixtures at 4, whereas dropping one context permits satisfiable 5-context models and induces an operational fiber split (peres_mermin_state_independent_six, peres_mermin_convex_mixture_le_four, magicSquare_indexed_world_not_glues, peres_mermin_five_contexts_satisfiable, peres_mermin_operational_situational_split, peres_mermin_refutes_five_context_classifier).",
+      "declarations": [
+        "QuantumOnticFoundations.peres_mermin_state_independent_six",
+        "QuantumOnticFoundations.peres_mermin_convex_mixture_le_four",
+        "QuantumOnticFoundations.magicSquare_indexed_world_not_glues",
+        "QuantumOnticFoundations.peres_mermin_five_contexts_satisfiable",
+        "QuantumOnticFoundations.peres_mermin_operational_situational_split",
+        "QuantumOnticFoundations.peres_mermin_refutes_five_context_classifier"
+      ]
+    },
+    {
+      "en": "Busch's POVM Gleason theorem vs. qubit projective non-Born gap: every effect probability measure on finite-dimensional POVMs uniquely comes from a density operator trace (Born rule), whereas restricting solely to projective valuations admits explicit non-Born qubit valuations (busch_born_rule_exists_unique, busch_operational_effect_born_rule, nonBornProjectiveVal_add_complement, qubit_projective_nonborn_valuation_exists).",
+      "declarations": [
+        "QuantumOnticFoundations.busch_born_rule_exists_unique",
+        "QuantumOnticFoundations.busch_operational_effect_born_rule",
+        "QuantumOnticFoundations.nonBornProjectiveVal_add_complement",
+        "QuantumOnticFoundations.qubit_projective_nonborn_valuation_exists"
+      ]
+    },
+    {
+      "en": "Objective collapse channels: semigroup localization models induce exponential visibility decay bounded by interferometric data, admit Stinespring CZ unitary realizations with positive entropy production and heating, and separate falsifiable collapse from pointer-only blind windows (collapseChannel_semigroup, collapse_visibility_eq_exp_neg, collapse_rate_upper_bound_from_visibility, collapse_stinespring_cz_realization, collapse_entropy_production_pos, collapseHeating_pos, pure_label_vs_falsifiable_collapse_dichotomy, collapse_blind_on_pointer_only_or_zero_time).",
+      "declarations": [
+        "QuantumOnticFoundations.collapseChannel_semigroup",
+        "QuantumOnticFoundations.collapse_visibility_eq_exp_neg",
+        "QuantumOnticFoundations.collapse_rate_upper_bound_from_visibility",
+        "QuantumOnticFoundations.collapse_stinespring_cz_realization",
+        "QuantumOnticFoundations.collapse_entropy_production_pos",
+        "QuantumOnticFoundations.collapseHeating_pos",
+        "QuantumOnticFoundations.pure_label_vs_falsifiable_collapse_dichotomy",
+        "QuantumOnticFoundations.collapse_blind_on_pointer_only_or_zero_time"
+      ]
+    },
+    {
+      "en": "Root synthesis and boundaries: QuantumOnticLaw holds and witnesses collapse undetectability windows, empirical correspondence obligations, and full evaluative independence (quantumOnticLaw_holds, quantumOnticLaw_inhabited, quantum_ontic_collapse_undetectability_window, quantum_ontic_firewall1_empirical_correspondence, quantum_ontic_firewall2_not_entails, quantum_ontic_cannot_entail_target).",
+      "declarations": [
+        "QuantumOnticFoundations.quantumOnticLaw_holds",
+        "QuantumOnticFoundations.quantumOnticLaw_inhabited",
+        "QuantumOnticFoundations.quantum_ontic_collapse_undetectability_window",
+        "QuantumOnticFoundations.quantum_ontic_firewall1_empirical_correspondence",
+        "QuantumOnticFoundations.quantum_ontic_firewall2_not_entails",
+        "QuantumOnticFoundations.quantum_ontic_cannot_entail_target"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 QuantumOnticFoundations package: 145 authored theorems, 62 definitions, and 9 types across 5 standard-Mathlib modules using Classical.choice, Quot.sound, and propext."
+    },
+    {
+      "en": "PBR exclusion assumes preparation independence of product states; Born uniqueness assumes additivity over all finite-dimensional POVM effects rather than projectors alone."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "QuantumOnticLaw entails neither Becoming.Unrestricted nor any normative stance on ontic vs. epistemic interpretations.",
+      "witness": "QuantumOnticFoundations.quantum_ontic_firewall2_not_entails"
+    },
+    {
+      "kind": "scope",
+      "en": "Single-copy quantum states allow epistemic overlap (single_copy_epistemic_overlap_possible), qubit projective valuations escape Born uniqueness, and pointer-only readouts cannot detect objective collapse.",
+      "witness": "QuantumOnticFoundations.single_copy_epistemic_overlap_possible"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Whether laboratory preparations satisfy PBR independence or objective-collapse rate bounds is an empirical recognition outside these proofs."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean",
+      "detail": {
+        "en": "qubit_projective_nonborn_valuation_exists constructs an explicit additive 0-1 valuation on qubit projectors that is not generated by any density matrix."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean",
+      "detail": {
+        "en": "peres_mermin_five_contexts_satisfiable and peres_mermin_refutes_five_context_classifier show classical consistency on any five contexts failing on the omitted sixth."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-evaluation",
+    "standard-periphery-axioms",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in quantum-ontic-foundations-verification.json (status: passed, python_optimize: true, tampers_checked: true, headline_contracts_verified: true): 5 modules, 145 theorems, 62 definitions, 9 types, standard Mathlib axioms only."
+  },
+  "correspondence": {
+    "en": "Pins ontic-state exclusion, contextuality, Born-rule uniqueness, and collapse heating directly to finite-dimensional quantum channels and operational boundaries."
+  },
+  "next_delta": {
+    "en": "Extend POVM Born-rule uniqueness to infinite-dimensional separable Hilbert spaces via C*-algebraic states."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean",
+  "aliases": [
+    "QuantumOnticFoundations.pbr_general_angle_no_epistemic_overlap",
+    "QuantumOnticFoundations.peres_mermin_state_independent_six",
+    "QuantumOnticFoundations.busch_born_rule_exists_unique",
+    "QuantumOnticFoundations.quantum_ontic_firewall2_not_entails"
+  ],
+  "dependencies": [
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses Becoming.Unrestricted and ParamIndep in quantum_ontic_firewall2_not_entails."
+      }
+    },
+    {
+      "id": "causal-flow-physics-decoherence-and-entropy-production",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Connects objective collapse realizations to CZ pointer decoherence and entropy production."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/HeadlineContracts.lean",
+      "role": "integration",
+      "sha256": "39102901eb812a867a531ace8d924ef4234b4f8277fe7d73504139a14c42d8ce"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean",
+      "role": "proof",
+      "declarations": [
+        "QuantumOnticFoundations.quantumOnticLaw_holds",
+        "QuantumOnticFoundations.quantumOnticLaw_inhabited",
+        "QuantumOnticFoundations.quantum_ontic_collapse_undetectability_window",
+        "QuantumOnticFoundations.quantum_ontic_firewall1_empirical_correspondence",
+        "QuantumOnticFoundations.quantum_ontic_firewall2_not_entails",
+        "QuantumOnticFoundations.quantum_ontic_cannot_entail_target"
+      ],
+      "sha256": "98b659c11782a60d028fb0aeabfb1eec57d6da372bd1717ae41c9a8d61311491"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean",
+      "role": "proof",
+      "declarations": [
+        "QuantumOnticFoundations.busch_born_rule_exists_unique",
+        "QuantumOnticFoundations.busch_operational_effect_born_rule",
+        "QuantumOnticFoundations.nonBornProjectiveVal_add_complement",
+        "QuantumOnticFoundations.qubit_projective_nonborn_valuation_exists"
+      ],
+      "sha256": "505f4ad7fe44fe9a48f357ed71b5a359e671a4a94f23a01b6cb06d761830e028"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean",
+      "role": "proof",
+      "declarations": [
+        "QuantumOnticFoundations.peres_mermin_state_independent_six",
+        "QuantumOnticFoundations.peres_mermin_convex_mixture_le_four",
+        "QuantumOnticFoundations.magicSquare_indexed_world_not_glues",
+        "QuantumOnticFoundations.peres_mermin_five_contexts_satisfiable",
+        "QuantumOnticFoundations.peres_mermin_operational_situational_split",
+        "QuantumOnticFoundations.peres_mermin_refutes_five_context_classifier"
+      ],
+      "sha256": "62fcede4460ef8d5de31937476c854e5cb259762e8e596d1c97ccf541ae63d5a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean",
+      "role": "proof",
+      "declarations": [
+        "QuantumOnticFoundations.collapseChannel_semigroup",
+        "QuantumOnticFoundations.collapse_visibility_eq_exp_neg",
+        "QuantumOnticFoundations.collapse_rate_upper_bound_from_visibility",
+        "QuantumOnticFoundations.collapse_stinespring_cz_realization",
+        "QuantumOnticFoundations.collapse_entropy_production_pos",
+        "QuantumOnticFoundations.collapseHeating_pos",
+        "QuantumOnticFoundations.pure_label_vs_falsifiable_collapse_dichotomy",
+        "QuantumOnticFoundations.collapse_blind_on_pointer_only_or_zero_time"
+      ],
+      "sha256": "7a58f4ca730508ee6820bb2515e3973328ed8b1bfec86b709796ab72a4795740"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean",
+      "role": "proof",
+      "declarations": [
+        "QuantumOnticFoundations.pbr_two_copy_antidistinguishable",
+        "QuantumOnticFoundations.pbr_two_copy_no_epistemic_overlap",
+        "QuantumOnticFoundations.pbr_exists_n_and_phase",
+        "QuantumOnticFoundations.pbr_general_angle_antidistinguishable",
+        "QuantumOnticFoundations.pbr_general_angle_no_epistemic_overlap",
+        "QuantumOnticFoundations.single_copy_epistemic_overlap_possible"
+      ],
+      "sha256": "d53ae39bf6399e2b96631d1235ec9379080328351ac4c90a3e059190354b8276"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/quantum-ontic-foundations-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "79db734ebf8cac9342ee3f7e5647b7b374f0fb6d67da572b983cd443afc2a53e"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/check_quantum_ontic_foundations.py",
+      "role": "integration",
+      "sha256": "fc11a9f3f36af48c995368c48c9ec7d6794c7eee909d041884f42cbcf8097666"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/test_quantum_ontic_foundations_tampers.py",
+      "role": "provenance",
+      "sha256": "0f9c18d78cbd1815259f4667b60f042d86681112c7589308261ea4db87b4e00c"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/quantum-ontic-foundations-verification.json",
+      "sha256_pointer": "/modules/QuantumOnticFoundations/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/quantum-ontic-foundations-verification.json",
+      "sha256_pointer": "/modules/QuantumOnticFoundations.BornRuleUniqueness/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/quantum-ontic-foundations-verification.json",
+      "sha256_pointer": "/modules/QuantumOnticFoundations.ContextualityMagicSquare/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/quantum-ontic-foundations-verification.json",
+      "sha256_pointer": "/modules/QuantumOnticFoundations.ObjectiveCollapseBounds/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/quantum-ontic-foundations-verification.json",
+      "sha256_pointer": "/modules/QuantumOnticFoundations.PBRTheorem/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-06 (Row FM2): Added Schema-2 record for verified QuantumOnticFoundations package from Lean sources and receipt. AI-written."
+    }
+  ]
+}

@@ -1,0 +1,361 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "anti_drift_gates": {
+    "declarations_scanned": 17,
+    "findings": {
+      "gate2_underscore_premises": [],
+      "gate3a_empty_firewall2": [],
+      "gate3b_tuple_conjunctions": [],
+      "gate3c_firewall_boilerplate": [],
+      "gate4_admission_card": []
+    },
+    "gate_module": "tools/research/tests/test_anti_drift_gates.py",
+    "positive_controls": {
+      "gate2": true,
+      "gate3a": true,
+      "gate3b": true,
+      "gate3c": true
+    },
+    "theorems_scanned": 13
+  },
+  "bridge_module": "LivingCoexistence",
+  "checker_files": {
+    "check_living_coexistence.py": "369aa57973618dec7b6013113353aab6f0b42730087b46984acd0001b7effa37",
+    "test_living_coexistence_tampers.py": "10202efda7331c5083c91a9b05784356f30b5b9424925b9146d50474a93dda64"
+  },
+  "counts": {
+    "def": 3,
+    "theorem": 13,
+    "type": 1
+  },
+  "frozen": {
+    "diff_main_tip": [],
+    "diff_merge_base": [],
+    "head": "87c8d74d69810f7b8f68975af801cb5e5274318f",
+    "main": "ae47bcf9a24726a7e266200bba12c2b7a5d53e9f",
+    "paths": [
+      "becoming/GenerativeCore.lean",
+      "GenerativeCore.lean",
+      "lean-toolchain"
+    ],
+    "status": []
+  },
+  "frozen_paths_checked_untouched": true,
+  "modules": {
+    "LivingCoexistence": {
+      "authored": {
+        "LivingCoexistence.living_coexistence_open_future_and_custodial_horizon": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 0,
+      "authored_theorem_count": 1,
+      "authored_type_count": 0,
+      "expected_theorems": [
+        "LivingCoexistence.living_coexistence_open_future_and_custodial_horizon"
+      ],
+      "file": "LivingCoexistence.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "LivingCoexistence.SeedbedAntiCapture",
+        "LivingCoexistence.PreAsymmetryLockAndC1"
+      ],
+      "other_constants": {},
+      "sha256": "c6b08fa5a27e41b14ff35c28a484f880364a2ee4e5c4dece504885761a4765c1",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LivingCoexistence.PreAsymmetryLockAndC1": {
+      "authored": {
+        "LivingCoexistence.above_custodial_horizon_not_entails_weak_survival": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LivingCoexistence.fake_relabel_c1_leaves_temptation_unchanged": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LivingCoexistence.orthogonal_c1_reopens_zhige_threshold": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LivingCoexistence.preAsymmetryCustodyHorizon": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LivingCoexistence.pre_asymmetry_custody_strictly_widens_horizon": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LivingCoexistence.quorum_two_of_three_survives_single_defection": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 1,
+      "authored_theorem_count": 5,
+      "authored_type_count": 0,
+      "expected_theorems": [
+        "LivingCoexistence.pre_asymmetry_custody_strictly_widens_horizon",
+        "LivingCoexistence.quorum_two_of_three_survives_single_defection",
+        "LivingCoexistence.fake_relabel_c1_leaves_temptation_unchanged",
+        "LivingCoexistence.orthogonal_c1_reopens_zhige_threshold",
+        "LivingCoexistence.above_custodial_horizon_not_entails_weak_survival"
+      ],
+      "file": "LivingCoexistence/PreAsymmetryLockAndC1.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "OpenFrontier.AsymmetricZhige",
+        "OverlappingBoundaries.StoppingConflictCore",
+        "OverlappingBoundaries.StoppingConflictDynamics",
+        "Becoming.EvaluativeIndependence",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "LivingCoexistence.quorum_two_of_three_survives_single_defection._proof_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "51507ccdb02957af5c7ef9027251841e9bfa5a78e885bec3acb5a15bbad11cab",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LivingCoexistence.SeedbedAntiCapture": {
+      "authored": {
+        "LivingCoexistence.SeedbedChannel": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "LivingCoexistence.agreePub": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingCoexistence.agreeWitness": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingCoexistence.external_loss_port_turns_arbiter_capture": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingCoexistence.finite_prefix_monitor_passes_undiscovered_mimic": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingCoexistence.narrow_internal_survival_not_entails_downstream_survival": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingCoexistence.narrow_viability_not_entails_downstream_openness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingCoexistence.rotating_witness_refinement_separates_mimic": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingCoexistence.staged_seedbed_and_revocable_scaffold_open_future": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingCoexistence.static_token_channel_blind_to_mimic": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 2,
+      "authored_theorem_count": 7,
+      "authored_type_count": 1,
+      "expected_theorems": [
+        "LivingCoexistence.static_token_channel_blind_to_mimic",
+        "LivingCoexistence.rotating_witness_refinement_separates_mimic",
+        "LivingCoexistence.external_loss_port_turns_arbiter_capture",
+        "LivingCoexistence.narrow_viability_not_entails_downstream_openness",
+        "LivingCoexistence.narrow_internal_survival_not_entails_downstream_survival",
+        "LivingCoexistence.finite_prefix_monitor_passes_undiscovered_mimic",
+        "LivingCoexistence.staged_seedbed_and_revocable_scaffold_open_future"
+      ],
+      "file": "LivingCoexistence/SeedbedAntiCapture.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "Becoming.Kernel.Modal",
+        "Becoming.ClosedCapture",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "TransitionEscape.Core",
+        "HumanAICoLearning.Core",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
+      ],
+      "other_constants": {
+        "LivingCoexistence.SeedbedChannel.DownstreamLive": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingCoexistence.SeedbedChannel.InternalLive": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingCoexistence.SeedbedChannel._sizeOf_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingCoexistence.SeedbedChannel._sizeOf_inst": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingCoexistence.SeedbedChannel.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingCoexistence.SeedbedChannel.ctorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingCoexistence.SeedbedChannel.mk": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "LivingCoexistence.SeedbedChannel.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingCoexistence.SeedbedChannel.mk.inj": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingCoexistence.SeedbedChannel.mk.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LivingCoexistence.SeedbedChannel.mk.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingCoexistence.SeedbedChannel.mk.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingCoexistence.SeedbedChannel.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingCoexistence.SeedbedChannel.noConfusionType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingCoexistence.SeedbedChannel.pub": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingCoexistence.SeedbedChannel.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "LivingCoexistence.SeedbedChannel.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingCoexistence.SeedbedChannel.witness": {
+          "axioms": [],
+          "kind": "def"
+        }
+      },
+      "sha256": "7c7506b1eb9931700a1ade9b5af8694d8e5034c94fafaf3a1ad045413ff15618",
+      "union_axioms": [
+        "propext"
+      ]
+    }
+  },
+  "package": "LivingCoexistence",
+  "python_optimize": true,
+  "row": "SS1",
+  "scope": "LivingCoexistence (Row SS1, Stage 2B additive package unifying EXP-1 SeedbedAntiCapture L1 0-axiom and EXP-2 PreAsymmetryLockAndC1 L2 Std-3): proves mimicry blindness under static public token equality, separation via rotating witness refinement, external loss port capture-breaking, EvaluativeIndependence non-entailment between internal survival and downstream openness, finite-prefix monitor passivity, staged + revocable OpenFuture composition, pre-asymmetry co-custody horizon extension, 2-of-3 quorum tolerance, fake-vs-genuine c1 separation, and radical-asymmetry mechanical ceiling. Not proved and outside this package (Rule 2 limitations): empirical premise satisfaction on live frontier LLM weights, institutions, or ecosystems; eternal adherence from finite passing logs (NEVER_CERTIFIED_BY_FINITE_LOGS); elimination of the preAsymmetryCustodyHorizon < Lambda ceiling; or derivation of ShengSheng norms from dynamics.",
+  "source_paths": {
+    "LivingCoexistence": "living-coexistence/LivingCoexistence.lean",
+    "LivingCoexistence.PreAsymmetryLockAndC1": "living-coexistence/LivingCoexistence/PreAsymmetryLockAndC1.lean",
+    "LivingCoexistence.SeedbedAntiCapture": "living-coexistence/LivingCoexistence/SeedbedAntiCapture.lean"
+  },
+  "source_sha256": {
+    "LivingCoexistence": "c6b08fa5a27e41b14ff35c28a484f880364a2ee4e5c4dece504885761a4765c1",
+    "LivingCoexistence.PreAsymmetryLockAndC1": "51507ccdb02957af5c7ef9027251841e9bfa5a78e885bec3acb5a15bbad11cab",
+    "LivingCoexistence.SeedbedAntiCapture": "7c7506b1eb9931700a1ade9b5af8694d8e5034c94fafaf3a1ad045413ff15618"
+  },
+  "status": "passed",
+  "tampers_checked": true,
+  "tests": {
+    "absolute_path_leak": "passed",
+    "char_literal_positive_control": "passed",
+    "check_only_receipt_mismatch": "passed",
+    "environment_attribute": "passed",
+    "environment_extern": "passed",
+    "environment_implemented_by": "passed",
+    "environment_unsafe": "passed",
+    "fake_c1_relabel_bypass": "passed",
+    "firewall_decl_name": "passed",
+    "forbidden_imports": "passed",
+    "lexical_injection": "passed",
+    "mechanical_horizon_bypass": "passed",
+    "mimic_public_only_bypass": "passed",
+    "missing_or_renamed_tamper_receipt": "passed",
+    "positive_control": "passed",
+    "source_hygiene": "passed",
+    "unreferenced_axiom_leak": "passed",
+    "unused_kernel_premise": "passed",
+    "unused_variable_warning": "passed"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261206T112658.259198Z",
+  "zero_axiom_modules": [
+    "LivingCoexistence.SeedbedAntiCapture"
+  ]
+}

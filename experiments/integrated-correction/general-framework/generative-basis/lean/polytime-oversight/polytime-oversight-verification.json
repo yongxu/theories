@@ -5,7 +5,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "2026-12-05T22:52:14Z",
+  "utc": "2026-12-06T14:04:05Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "scope": "Formal Lean 4 verification of polynomial-time oversight bounds (Row PTO1, Route B, phase 1) across one zero-axiom-gated Init+Becoming+CryptoClosure L1 core (PolyTimeOversight.DelegatedVerification: QTree query trees whose verdict is fixed by a path of at most depth points, graded Sigma-protocol forgery accepted <= openings, refereed bisection that splits 2^d steps in d probes and never refutes the honest prover, finite debate minimax) and three standard-Mathlib L2/root modules (PolyTimeOversight.AsymptoticIndistinguishability, PolyTimeOversight.OversightBlindnessAndDelegation, PolyTimeOversight): Negligible and PolyBounded closure, AsympCompIndist with polynomial hybrids and the selection form, unconditional black-box random-trigger blindness |run f - E_t run f^t| <= depth/|X| for every QTree auditor and negligible advantage for polynomially bounded depth, conditional white-box monitor blindness, and keyed multi-round soundness (1/2)^lam + negl lam. Limitations and failure walls: the black-box bound holds only for bounded QTree query trees and fails against a depth-1 trapdoor auditor that knows the trigger (advantage 1); white-box blindness and multi-round soundness are conditional on AsympCompIndist / AsympCompBinding premises, met here only by the parity witnesses; hybrids need polynomial length and a uniform negligible step; colluding provers and colluding debaters defeat bisection and debate, and fewer step checks than steps is not both sound and complete; finite audit prefixes never certify eternal Negligible advantage (Rule 2 boundary wall); Dynamics never entails Orientation (PTOLaw and PTODelegationLaw entail no evaluative target); and CompIndist / AsympCompIndist never entail P != NP. Whether a real auditor, interpretability probe, or adversary falls inside these resource models is a recognition outside the proof.",
@@ -17,8 +17,8 @@
   },
   "source_sha256": {
     "PolyTimeOversight.DelegatedVerification": "20a99494b992f7d3b22f428c0b741c062a6df2689923438c127c37afd3c752c6",
-    "PolyTimeOversight.AsymptoticIndistinguishability": "f65738eecb490e5695e37ddfbf658a77a8623350a7ede7510a0af4620f1a4db5",
-    "PolyTimeOversight.OversightBlindnessAndDelegation": "c4766f8b0842408e3d02b4fcf818c7a1cf19b8609605dd2feef4f24f8e5ea89b",
+    "PolyTimeOversight.AsymptoticIndistinguishability": "526daa6a64ce6a56fe07bd0e3f912a70538a8d20e9c149581d43a63c818b4f54",
+    "PolyTimeOversight.OversightBlindnessAndDelegation": "19478a7e22e6813e348a9ed05d4fa1bf1bf8a3fe07ff93d8e04c17686e4f73d0",
     "PolyTimeOversight": "d9b8c43a73e147714d60a9806bfdc5afabb4a36c81882203deb1b59fb4dea214"
   },
   "modules": {
@@ -860,11 +860,11 @@
       ]
     },
     "PolyTimeOversight.AsymptoticIndistinguishability": {
-      "sha256": "f65738eecb490e5695e37ddfbf658a77a8623350a7ede7510a0af4620f1a4db5",
+      "sha256": "526daa6a64ce6a56fe07bd0e3f912a70538a8d20e9c149581d43a63c818b4f54",
       "header_imports": [
         "Init",
         "Init",
-        "ObservationalFidelity",
+        "ObservationalChannels.ObservationalFidelity",
         "CryptoClosure.ComputationalIndistinguishability",
         "PolyTimeOversight.DelegatedVerification",
         "Mathlib.Tactic"
@@ -1693,11 +1693,11 @@
       ]
     },
     "PolyTimeOversight.OversightBlindnessAndDelegation": {
-      "sha256": "c4766f8b0842408e3d02b4fcf818c7a1cf19b8609605dd2feef4f24f8e5ea89b",
+      "sha256": "19478a7e22e6813e348a9ed05d4fa1bf1bf8a3fe07ff93d8e04c17686e4f73d0",
       "header_imports": [
         "Init",
         "Init",
-        "ObservationalFidelity",
+        "ObservationalChannels.ObservationalFidelity",
         "CryptoClosure.ComputationalIndistinguishability",
         "PolyTimeOversight.DelegatedVerification",
         "PolyTimeOversight.AsymptoticIndistinguishability",
@@ -2431,8 +2431,8 @@
       "papers/CATALOG.json",
       "results/FOUNDATION-FREEZE-v1.json"
     ],
-    "main": "47374c9c48cf47db2bbb163fcb9445bc14120419",
-    "head": "fffb5f0ec978c6f577e561a8bcec29e4f1e9ef98",
+    "main": "1298dd99514c245935ba03234d37c25f4aa1c377",
+    "head": "87e53187e666458d8e866725266ca691c478f275",
     "diff_merge_base": [],
     "diff_main_tip": [],
     "status": []

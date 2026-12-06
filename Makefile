@@ -1,4 +1,4 @@
-.PHONY: research-check research-check-strict research-render research-render-indexes research-find research-test research-imports research-links research-secrets experiment-test artifacts-check lean-check lean-check-periphery lean-check-all lean-check-stale lean-lake-kernel lean-lake-build gate gate-plan gate-push train-status train-run secrets-fast links-fast
+.PHONY: research-check research-check-strict research-render research-render-indexes research-find research-test research-imports research-links research-secrets experiment-test artifacts-check lean-check lean-check-periphery lean-check-all lean-check-stale lean-lake-kernel lean-lake-build gate gate-plan gate-push train-status train-run train-dry-run train-watch-batch secrets-fast links-fast
 export QUERY
 
 lean-check:
@@ -76,6 +76,12 @@ train-status:
 
 train-run:
 	python3 -B -O tools/research/merge_train.py run --from-queue --auto-render
+
+train-dry-run:
+	python3 -B -O tools/research/merge_train.py run --from-queue --include-board-waiting --dry-run
+
+train-watch-batch:
+	python3 -B -O tools/research/merge_train.py watch --batch-size 3 --batch-wait 120 --include-board-waiting
 
 secrets-fast:
 	python3 -B -O tools/research/research.py secrets --base $(or $(BASE),main)

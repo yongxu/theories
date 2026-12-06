@@ -1680,6 +1680,62 @@
       "receipt": "aesthetic-mirror-deepening/aesthetic-mirror-deepening-verification.json",
       "checker": "aesthetic-mirror-deepening/check_aesthetic_mirror_deepening.py",
       "tamper_test": "aesthetic-mirror-deepening/test_aesthetic_mirror_deepening_tampers.py"
+    },
+    {
+      "module": "LivingCoexistence",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "seedbed-anti-capture-rotating-witness-external-loss-port-pre-asymmetry-custodial-horizon-and-staged-open-future",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "living-coexistence/LivingCoexistence.lean",
+      "receipt": "living-coexistence/living-coexistence-verification.json",
+      "checker": "living-coexistence/check_living_coexistence.py",
+      "tamper_test": "living-coexistence/test_living_coexistence_tampers.py"
+    },
+    {
+      "module": "QuantumDeepFoundations",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "measure-theoretic-continuous-pbr-high-dim-complex-quantum-reconstruction-and-spatial-csl-microcausality",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "quantum-deep-foundations/QuantumDeepFoundations.lean",
+      "receipt": "quantum-deep-foundations/quantum-deep-foundations-verification.json",
+      "checker": "quantum-deep-foundations/check_quantum_deep_foundations.py",
+      "tamper_test": "quantum-deep-foundations/test_quantum_deep_foundations_tampers.py"
+    },
+    {
+      "module": "FaultTolerantShallowQuantum",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "3d-rhg-circuit-level-fault-tolerant-shallow-quantum-advantage-spacetime-syndrome-distance-and-threshold-separation",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean",
+      "receipt": "fault-tolerant-shallow-quantum/fault-tolerant-shallow-quantum-verification.json",
+      "checker": "fault-tolerant-shallow-quantum/check_fault_tolerant_shallow_quantum.py",
+      "tamper_test": "fault-tolerant-shallow-quantum/test_fault_tolerant_shallow_quantum_tampers.py"
+    },
+    {
+      "module": "StructuralRecurrence",
+      "region": "life",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "cross-carrier-structural-recurrence-five-rung-vitality-spectrum-and-firewall-boundaries",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "structural-recurrence/StructuralRecurrence.lean",
+      "receipt": "structural-recurrence/structural-recurrence-verification.json",
+      "checker": "structural-recurrence/check_structural_recurrence.py",
+      "tamper_test": "structural-recurrence/test_structural_recurrence_tampers.py"
     }
   ]
 }

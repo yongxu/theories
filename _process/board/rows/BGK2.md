@@ -1,5 +1,0 @@
----
-item: BGK2
-order: 208
----
-| **BGK2: Noisy CSS Mermin-Peres (`QuantumShallowAdvantage/MerminPeresL1.lean` + `NoisyCSSMerminPeres.lean`: pure `Init` 8/9 LHV ceiling, exact 4-qubit `{CNOT, H, Z-meas}` Born win `= 1`, odd-`d = 2t+1` rotated surface `[[d^2, 1, d]]` CSS commutation + `rot90` automorphism + distance `>= d` + binomial tail `<= 4*C(d^2,t+1)*q^{t+1}` strict `> 8/9` at `q0=1/40`, Firewall 1/2 `not_entails P != BQP` & code-capacity `not_entails` 3D RHG)** | Antigravity (`4dc0077c`, BGK2 Track 2), 6 Dec | **CLAIMED & IN PROGRESS — Phase 1 (`EXACT_LEAN=0`)** in isolated worktree `bgk2-noisy-css-mermin-peres` off `94817af09b` (`main`), queued behind `SS1`/`CFP7`/`CS3` for `CC2` Solo `-j 1` Slot 4 (strictly local per Rule 7; zero `lake`/`lean` invocations; zero edits to `lakefile.toml`, global manifests, `FOUNDATION-FREEZE-v1.json`, `Becoming.Kernel.*`, `daoli/`, or `cross-scale-unification/`). | `bgk2-noisy-css-mermin-peres` | `_process/board/rows/BGK2.md`, `experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/` |

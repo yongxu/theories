@@ -1,0 +1,270 @@
+{
+  "schema_version": 2,
+  "id": "crypto-closure-commitments-zk-and-aps-bridge",
+  "title": {
+    "en": "Commitment algebra, bounded computational indistinguishability, Shamir threshold privacy, and APS bridge"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-06T12:00:00+00:00",
+  "statement": {
+    "en": "CryptoClosure proves zero-axiom commitment anti-rewrite and special-soundness/threshold witness bounds alongside Mathlib bounded computational indistinguishability, Shamir Lagrange reconstruction with zero-TV privacy below threshold, and APS self-generation bridges across 5 modules (98 theorems, 44 definitions, 3 types)."
+  },
+  "laws": [
+    {
+      "en": "Zero-axiom commitment algebra and anti-rewrite (CryptoClosure.CommitmentAndAntiRewrite, Init 0-ax): proves perfect hiding and perfect binding cannot coexist unconditionally, shows committed initial observations block retroactive coarsening, and separates hiding challenge blindness and binding response anti-gaming from frontrunning (perfect_hiding_and_binding_incompatible, committed_initial_obs_blocks_retroactive_coarsening, hiding_challenge_enforces_blindness, binding_response_prevents_adaptive_gaming, non_hiding_challenge_enables_frontrunning).",
+      "declarations": [
+        "CryptoClosure.perfect_hiding_and_binding_incompatible",
+        "CryptoClosure.committed_initial_obs_blocks_retroactive_coarsening",
+        "CryptoClosure.hiding_challenge_enforces_blindness",
+        "CryptoClosure.binding_response_prevents_adaptive_gaming",
+        "CryptoClosure.non_hiding_challenge_enables_frontrunning"
+      ]
+    },
+    {
+      "en": "Zero-axiom abstract zero-knowledge and threshold witness privacy (CryptoClosure.ZeroKnowledgeAndThreshold, Init 0-ax): proves special soundness catches false statements from two transcripts, shows coalitions below threshold remain blind and exclude single-guardian unilateral recovery, and constructs concrete XOR and Shamir (2,3) mod-5 schemes (special_soundness_catches_false_statement, coalition_below_threshold_blind, no_single_guardian_of_threshold_ge_two, threshold_collusion_wall, shamir23Mod5_reconstruct_and_private).",
+      "declarations": [
+        "CryptoClosure.special_soundness_catches_false_statement",
+        "CryptoClosure.coalition_below_threshold_blind",
+        "CryptoClosure.no_single_guardian_of_threshold_ge_two",
+        "CryptoClosure.threshold_collusion_wall",
+        "CryptoClosure.shamir23Mod5_reconstruct_and_private"
+      ]
+    },
+    {
+      "en": "Bounded computational indistinguishability (CryptoClosure.ComputationalIndistinguishability, Std-3): relates unbounded indistinguishability to total variation, isolates parity steganography walls at unit total variation, and shows resource-bounded hiding and perfect binding coexist cleanly (unbounded_compIndist_iff_tvDist_le, tvDist_parityDist_eq_one, parity_steganography_wall, parityBoundedCommit_perfectBinding, bounded_hiding_and_perfect_binding_coexist).",
+      "declarations": [
+        "CryptoClosure.unbounded_compIndist_iff_tvDist_le",
+        "CryptoClosure.tvDist_parityDist_eq_one",
+        "CryptoClosure.parity_steganography_wall",
+        "CryptoClosure.parityBoundedCommit_perfectBinding",
+        "CryptoClosure.bounded_hiding_and_perfect_binding_coexist"
+      ]
+    },
+    {
+      "en": "Shamir Lagrange reconstruction, APS cooperation, and Wald-Chernoff query walls (CryptoClosure.ThresholdAndAPSBridge, Std-3): proves general (t, n) Shamir Lagrange reconstruction with exact TV=0 privacy below t shares, shows threshold witnesses preserve arbiter-free APS self-generation while collusion destroys it, and bounds blind projections by Wald-Chernoff walls (shamir_lagrange_reconstruct, shamir_lt_t_privacy_tv_zero, threshold_witness_preserves_aps_self_generation, threshold_collusion_destroys_aps_cooperation, budget_blind_projection_wald_chernoff_wall).",
+      "declarations": [
+        "CryptoClosure.shamir_lagrange_reconstruct",
+        "CryptoClosure.shamir_lt_t_privacy_tv_zero",
+        "CryptoClosure.threshold_witness_preserves_aps_self_generation",
+        "CryptoClosure.threshold_collusion_destroys_aps_cooperation",
+        "CryptoClosure.budget_blind_projection_wald_chernoff_wall"
+      ]
+    },
+    {
+      "en": "Root synthesis and dual boundaries (CryptoClosure, Std-3): proves finite cryptographic audit prefixes never certify eternal security while sound monitors pass delayed breaches, and keeps cryptographic verifiability independent of normative worth (finite_crypto_audit_prefix_cannot_certify_eternal_security, sound_crypto_prefix_monitor_passes_delayed_breach, crypto_verifiability_paramIndep, crypto_verifiability_not_entails_normative_worth, crypto_closure_master_theorem).",
+      "declarations": [
+        "CryptoClosure.finite_crypto_audit_prefix_cannot_certify_eternal_security",
+        "CryptoClosure.sound_crypto_prefix_monitor_passes_delayed_breach",
+        "CryptoClosure.crypto_verifiability_paramIndep",
+        "CryptoClosure.crypto_verifiability_not_entails_normative_worth",
+        "CryptoClosure.crypto_closure_master_theorem"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 CryptoClosure package: 98 theorems, 44 definitions, and 3 types across 5 modules (2 zero-axiom Init L1 modules and 3 standard-Mathlib L2 modules)."
+    },
+    {
+      "en": "Bounded hiding and threshold privacy assume restricted observer query depth or strictly fewer than t shares."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "Cryptographic verifiability and zero-knowledge commitments entail neither normative worth nor moral alignment.",
+      "witness": "CryptoClosure.crypto_verifiability_not_entails_normative_worth"
+    },
+    {
+      "kind": "scope",
+      "en": "Perfect hiding and perfect binding cannot hold simultaneously against unbounded adversaries, threshold collusion at >= t shares breaks privacy and APS cooperation, and finite audit prefixes never certify eternal security.",
+      "witness": "CryptoClosure.finite_crypto_audit_prefix_cannot_certify_eternal_security"
+    },
+    {
+      "kind": "correspondence",
+      "en": "That deployed cryptographic primitives satisfy resource-bounded hiding or non-collusion thresholds is an empirical/hardness assumption outside these theorems."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean",
+      "detail": {
+        "en": "non_hiding_challenge_enables_frontrunning exhibits challenge frontrunning when hiding is omitted."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean",
+      "detail": {
+        "en": "threshold_collusion_destroys_aps_cooperation witnesses APS cooperation failure once colluding monitors reach the threshold."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-evaluation",
+    "standard-periphery-axioms",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in crypto-closure-verification.json (status: passed, python_optimize: true, tampers_checked: true, headline_contracts_verified: true): 5 modules, 98 theorems, 44 definitions, 3 types."
+  },
+  "correspondence": {
+    "en": "Provides the minimal cryptographic closure for anti-rewrite commitments, threshold split-witness protocols, parity steganography walls, and arbiter-free APS verification."
+  },
+  "next_delta": {
+    "en": "Connect bounded-query commitments to explicit polynomial-time reductions in PolyTimeOversight."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean",
+  "aliases": [
+    "CryptoClosure.crypto_closure_master_theorem",
+    "CryptoClosure.bounded_hiding_and_perfect_binding_coexist",
+    "CryptoClosure.shamir_lt_t_privacy_tv_zero",
+    "CryptoClosure.crypto_verifiability_not_entails_normative_worth"
+  ],
+  "dependencies": [
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses Becoming.Unrestricted and ParamIndep in crypto_verifiability_not_entails_normative_worth."
+      }
+    },
+    {
+      "id": "counting-under-enclosure",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses finite counting and indistinguishability partitions."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean",
+      "role": "proof",
+      "declarations": [
+        "CryptoClosure.finite_crypto_audit_prefix_cannot_certify_eternal_security",
+        "CryptoClosure.sound_crypto_prefix_monitor_passes_delayed_breach",
+        "CryptoClosure.crypto_verifiability_paramIndep",
+        "CryptoClosure.crypto_verifiability_not_entails_normative_worth",
+        "CryptoClosure.crypto_closure_master_theorem"
+      ],
+      "sha256": "18fdef99510e4b5468205dde1090a8f6af63df000724edd0e2b05bf154fd34c4"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean",
+      "role": "proof",
+      "declarations": [
+        "CryptoClosure.perfect_hiding_and_binding_incompatible",
+        "CryptoClosure.committed_initial_obs_blocks_retroactive_coarsening",
+        "CryptoClosure.hiding_challenge_enforces_blindness",
+        "CryptoClosure.binding_response_prevents_adaptive_gaming",
+        "CryptoClosure.non_hiding_challenge_enables_frontrunning"
+      ],
+      "sha256": "39bc6687752df50a33c6ac6894c793bbfe69813000123a093c1433bb94c3992a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean",
+      "role": "proof",
+      "declarations": [
+        "CryptoClosure.unbounded_compIndist_iff_tvDist_le",
+        "CryptoClosure.tvDist_parityDist_eq_one",
+        "CryptoClosure.parity_steganography_wall",
+        "CryptoClosure.parityBoundedCommit_perfectBinding",
+        "CryptoClosure.bounded_hiding_and_perfect_binding_coexist"
+      ],
+      "sha256": "28763f18dfcfda8c02526b8361efcea8680fabf4ec0b221b21dff913fa156a5a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean",
+      "role": "proof",
+      "declarations": [
+        "CryptoClosure.shamir_lagrange_reconstruct",
+        "CryptoClosure.shamir_lt_t_privacy_tv_zero",
+        "CryptoClosure.threshold_witness_preserves_aps_self_generation",
+        "CryptoClosure.threshold_collusion_destroys_aps_cooperation",
+        "CryptoClosure.budget_blind_projection_wald_chernoff_wall"
+      ],
+      "sha256": "0d9b6cc65b9335b1639d277c610f2ec60106a4a57abf4943602b28c69f2e6391"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean",
+      "role": "proof",
+      "declarations": [
+        "CryptoClosure.special_soundness_catches_false_statement",
+        "CryptoClosure.coalition_below_threshold_blind",
+        "CryptoClosure.no_single_guardian_of_threshold_ge_two",
+        "CryptoClosure.threshold_collusion_wall",
+        "CryptoClosure.shamir23Mod5_reconstruct_and_private"
+      ],
+      "sha256": "5a2aa4c83637e29b38b8b66863ceb067273e87409e2d75a2d1659ad02e53d2d8"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/HeadlineContracts.lean",
+      "role": "integration",
+      "sha256": "4ffef1ccca0c7ca934a56f839794ab7993180a7a565261a8f6209ef4ab866d3d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/crypto-closure-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "87d7f801d19e1716467fc1862f62951bb87c3d143adc0fc8b6bf315e1d211832"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/check_crypto_closure.py",
+      "role": "integration",
+      "sha256": "cc51c34d7583800dc9652be3ca87101a880b2edf8d299c4189fefb91b1063ebf"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/test_crypto_closure_tampers.py",
+      "role": "provenance",
+      "sha256": "c1235233888dec2beb4f0569442966ca491266aaf89a17f9e47a77259bb1e362"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/crypto-closure-verification.json",
+      "sha256_pointer": "/modules/CryptoClosure/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/crypto-closure-verification.json",
+      "sha256_pointer": "/modules/CryptoClosure.CommitmentAndAntiRewrite/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/crypto-closure-verification.json",
+      "sha256_pointer": "/modules/CryptoClosure.ComputationalIndistinguishability/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/crypto-closure-verification.json",
+      "sha256_pointer": "/modules/CryptoClosure.ThresholdAndAPSBridge/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/crypto-closure-verification.json",
+      "sha256_pointer": "/modules/CryptoClosure.ZeroKnowledgeAndThreshold/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-06 (Row FM2): Added Schema-2 record for verified CryptoClosure package from Lean sources and receipt. AI-written."
+    }
+  ]
+}

@@ -578,3 +578,23 @@ roots = ["AlignmentFrontiers"]
 name = "AestheticMirrorDeepening"
 srcDir = "aesthetic-mirror-deepening"
 roots = ["AestheticMirrorDeepening"]
+
+[[lean_lib]]
+name = "LivingCoexistence"
+srcDir = "living-coexistence"
+roots = ["LivingCoexistence"]
+
+[[lean_lib]]
+name = "QuantumDeepFoundations"
+srcDir = "quantum-deep-foundations"
+roots = ["QuantumDeepFoundations"]
+
+[[lean_lib]]
+name = "FaultTolerantShallowQuantum"
+srcDir = "fault-tolerant-shallow-quantum"
+roots = ["FaultTolerantShallowQuantum"]
+
+[[lean_lib]]
+name = "StructuralRecurrence"
+srcDir = "structural-recurrence"
+roots = ["StructuralRecurrence"]

@@ -1,0 +1,292 @@
+{
+  "schema_version": 2,
+  "id": "computational-arrow-and-two-arrows-of-time",
+  "title": {
+    "en": "Computational arrow of time, CPTP vs. CTC/nonlinear SAT collapse, scaffolding, and thermodynamic independence"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-06T12:00:00+00:00",
+  "statement": {
+    "en": "ComputationalArrow separates forward linear CPTP physics from closed-timelike-curve, post-selection, and nonlinear-collapse SAT solvers, proves zero-entropy reversible circuit complexity separates from thermodynamic entropy production, formalizes funnel scaffolding and trojan query walls, and enforces dual firewalls across 6 modules (277 theorems, 129 definitions, 11 types)."
+  },
+  "laws": [
+    {
+      "en": "Zero-axiom computational causal asymmetry and KT counting (ComputationalArrow.CausalAsymmetry & DescriptionBridge, L1 0-ax + upper bridge): proves static collapse destroys worst-case and average-case one-way functions and inverts KT seeds while erasure loses unique recoverability and open unfolding survives static collapse (collapse_kills_worst_case_owf, collapse_kills_average_case_owf, erasure_not_uniquely_recoverable, collapse_inverts_kt_seed, open_unfolding_survives_static_collapse, kt_counting_incompressible).",
+      "declarations": [
+        "ComputationalArrow.CausalAsymmetry.collapse_kills_worst_case_owf",
+        "ComputationalArrow.CausalAsymmetry.collapse_kills_average_case_owf",
+        "ComputationalArrow.CausalAsymmetry.erasure_not_uniquely_recoverable",
+        "ComputationalArrow.CausalAsymmetry.collapse_inverts_kt_seed",
+        "ComputationalArrow.CausalAsymmetry.open_unfolding_survives_static_collapse"
+      ]
+    },
+    {
+      "en": "KT counting incompressibility bridge (ComputationalArrow.DescriptionBridge): establishes counting-based KT incompressibility and concrete finite witnesses (kt_counting_incompressible, toy_kt_incompressible_witness).",
+      "declarations": [
+        "ComputationalArrow.CausalAsymmetry.kt_counting_incompressible",
+        "ComputationalArrow.CausalAsymmetry.toy_kt_incompressible_witness"
+      ]
+    },
+    {
+      "en": "Zero-axiom compositional scaffolding and output-auditor trojan walls (ComputationalArrow.CompositionalScaffolding, L1 0-ax): proves ranked funnel reachability, needle query lower bounds, modular pass-through soundness, and impossibility of sublinear sound-and-complete black-box trojan detectors (needle_query_lower_bound, local_trap_does_not_imply_global_hardness, passthrough_modular_verification_sound, lossless_opaque_trojan_query_wall, no_sublinear_sound_complete_blackbox_trojan_detector).",
+      "declarations": [
+        "ComputationalArrow.CompositionalScaffolding.needle_query_lower_bound",
+        "ComputationalArrow.CompositionalScaffolding.local_trap_does_not_imply_global_hardness",
+        "ComputationalArrow.CompositionalScaffolding.passthrough_modular_verification_sound",
+        "ComputationalArrow.CompositionalScaffolding.lossless_opaque_trojan_query_wall",
+        "ComputationalArrow.CompositionalScaffolding.no_sublinear_sound_complete_blackbox_trojan_detector"
+      ]
+    },
+    {
+      "en": "Causal-loop, post-selection, and nonlinear collapse vs. CPTP DPI (ComputationalArrow.CausalLoopAndNonlinearCollapse, Std-3): shows Deutsch CTC fixed points, post-selection, and nonlinear state amplification solve or amplify SAT exponentially faster while strictly violating linear CPTP data processing (deutsch_ctc_unique_witness_violates_cptp_wall, postSelect_sat_constant_gap, postSelect_violates_cptp_dpi, nonlinearAmp_amplifies_sat_in_linear_steps, nonlinearAmp_violates_cptp_dpi).",
+      "declarations": [
+        "ComputationalArrow.deutsch_ctc_unique_witness_violates_cptp_wall",
+        "ComputationalArrow.postSelect_sat_constant_gap",
+        "ComputationalArrow.postSelect_violates_cptp_dpi",
+        "ComputationalArrow.nonlinearAmp_amplifies_sat_in_linear_steps",
+        "ComputationalArrow.nonlinearAmp_violates_cptp_dpi"
+      ]
+    },
+    {
+      "en": "Independence of thermodynamic and computational arrows of time (ComputationalArrow.TwoArrowsOfTime, Std-3): proves most zero-entropy reversible permutations require high circuit complexity, polynomial-size circuits are beaten by zero-entropy unitaries, Pauli one-time-pad twirling is globally pure yet locally maximally mixed with Stinespring entropy balance, separating the two arrows cleanly (most_zero_entropy_permutations_high_complexity, qubits_poly_circuit_beaten_by_zero_entropy_unitaries, two_arrows_independent, pauli_otp_globally_pure_locally_maxMixed, pauli_otp_stinespring_entropy_production).",
+      "declarations": [
+        "ComputationalArrow.most_zero_entropy_permutations_high_complexity",
+        "ComputationalArrow.qubits_poly_circuit_beaten_by_zero_entropy_unitaries",
+        "ComputationalArrow.two_arrows_independent",
+        "ComputationalArrow.pauli_otp_globally_pure_locally_maxMixed",
+        "ComputationalArrow.pauli_otp_stinespring_entropy_production"
+      ]
+    },
+    {
+      "en": "Root synthesis and dual boundaries (ComputationalArrow): finite benchmark prefixes never certify superpolynomial hardness while sound monitors pass hidden polynomial shortcuts, and TwoArrowLaw entails neither Becoming.Unrestricted nor any evaluative claim (finite_benchmark_prefix_cannot_certify_superpoly_hardness, sound_hardness_monitor_passes_hidden_poly_shortcut, joint_two_arrows_empirical_prefix_firewall, computational_arrow_firewall_not_entails, computational_arrow_cannot_entail_target).",
+      "declarations": [
+        "ComputationalArrow.finite_benchmark_prefix_cannot_certify_superpoly_hardness",
+        "ComputationalArrow.sound_hardness_monitor_passes_hidden_poly_shortcut",
+        "ComputationalArrow.joint_two_arrows_empirical_prefix_firewall",
+        "ComputationalArrow.computational_arrow_firewall_not_entails",
+        "ComputationalArrow.computational_arrow_cannot_entail_target"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 ComputationalArrow package: 277 theorems, 129 definitions, and 11 types across 6 modules (2 zero-axiom L1 modules and 4 standard-Mathlib modules)."
+    },
+    {
+      "en": "CPTP separations and two-arrows independence hold on finite-dimensional registers, discrete bitstrings, and reversible permutation circuits."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "TwoArrowLaw and physical CPTP linearity entail neither P != NP nor any normative claim.",
+      "witness": "ComputationalArrow.computational_arrow_firewall_not_entails"
+    },
+    {
+      "kind": "scope",
+      "en": "Finite benchmark prefixes never certify superpolynomial hardness or detect hidden polynomial shortcuts.",
+      "witness": "ComputationalArrow.finite_benchmark_prefix_cannot_certify_superpoly_hardness"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Whether physical computation strictly obeys linear unitary/CPTP evolution without exotic post-selection is an empirical physical premise."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean",
+      "detail": {
+        "en": "postSelect_violates_cptp_dpi and nonlinearAmp_violates_cptp_dpi exhibit exact CPTP DPI breaches whenever post-selection or nonlinear amplification collapses NP hardness."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/TwoArrowsOfTime.lean",
+      "detail": {
+        "en": "two_arrows_independent constructs zero-entropy reversible permutations of high circuit complexity alongside Stinespring-mixed one-time-pad states."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-evaluation",
+    "standard-periphery-axioms",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in computational-arrow-verification.json (status: passed, python_optimize: true, tampers_checked: true, headline_contracts_verified: true): 6 modules, 277 theorems, 129 definitions, 11 types."
+  },
+  "correspondence": {
+    "en": "Separates thermodynamic entropy increase from computational circuit irreversibility and pins exotic SAT-solving models to explicit violations of linear CPTP data processing."
+  },
+  "next_delta": {
+    "en": "Connect the two-arrows separation to quantum pseudo-entanglement and bounded-depth thermodynamic work bounds."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean",
+  "aliases": [
+    "ComputationalArrow.two_arrows_independent",
+    "ComputationalArrow.nonlinearAmp_violates_cptp_dpi",
+    "ComputationalArrow.CompositionalScaffolding.no_sublinear_sound_complete_blackbox_trojan_detector",
+    "ComputationalArrow.computational_arrow_firewall_not_entails"
+  ],
+  "dependencies": [
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses Becoming.Unrestricted and ParamIndep in computational_arrow_firewall_not_entails."
+      }
+    },
+    {
+      "id": "causal-flow-physics-decoherence-and-entropy-production",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Shares finite-dimensional quantum entropy production and unitary DPI primitives."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean",
+      "role": "proof",
+      "declarations": [
+        "ComputationalArrow.finite_benchmark_prefix_cannot_certify_superpoly_hardness",
+        "ComputationalArrow.sound_hardness_monitor_passes_hidden_poly_shortcut",
+        "ComputationalArrow.joint_two_arrows_empirical_prefix_firewall",
+        "ComputationalArrow.computational_arrow_firewall_not_entails",
+        "ComputationalArrow.computational_arrow_cannot_entail_target"
+      ],
+      "sha256": "ef6ebbd6426df7aa181740a1f07ca96185111a6a7cbdaa765526bc7900b7b812"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean",
+      "role": "proof",
+      "declarations": [
+        "ComputationalArrow.CausalAsymmetry.collapse_kills_worst_case_owf",
+        "ComputationalArrow.CausalAsymmetry.collapse_kills_average_case_owf",
+        "ComputationalArrow.CausalAsymmetry.erasure_not_uniquely_recoverable",
+        "ComputationalArrow.CausalAsymmetry.collapse_inverts_kt_seed",
+        "ComputationalArrow.CausalAsymmetry.open_unfolding_survives_static_collapse"
+      ],
+      "sha256": "b8284abc2878d1bf04c7a5630746887e0e858e37f07663600f2279079b67746d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean",
+      "role": "proof",
+      "declarations": [
+        "ComputationalArrow.deutsch_ctc_unique_witness_violates_cptp_wall",
+        "ComputationalArrow.postSelect_sat_constant_gap",
+        "ComputationalArrow.postSelect_violates_cptp_dpi",
+        "ComputationalArrow.nonlinearAmp_amplifies_sat_in_linear_steps",
+        "ComputationalArrow.nonlinearAmp_violates_cptp_dpi"
+      ],
+      "sha256": "825e11a419c024c6a0f03a4ec983fe5dff75a482322e3c92cba555371d0a743b"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CompositionalScaffolding.lean",
+      "role": "proof",
+      "declarations": [
+        "ComputationalArrow.CompositionalScaffolding.needle_query_lower_bound",
+        "ComputationalArrow.CompositionalScaffolding.local_trap_does_not_imply_global_hardness",
+        "ComputationalArrow.CompositionalScaffolding.passthrough_modular_verification_sound",
+        "ComputationalArrow.CompositionalScaffolding.lossless_opaque_trojan_query_wall",
+        "ComputationalArrow.CompositionalScaffolding.no_sublinear_sound_complete_blackbox_trojan_detector"
+      ],
+      "sha256": "3f5cd0712d20f3d0f684c3552bb03c1e8240cce56f604b5cc745942b8aa0c2ad"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/DescriptionBridge.lean",
+      "role": "proof",
+      "declarations": [
+        "ComputationalArrow.CausalAsymmetry.kt_counting_incompressible",
+        "ComputationalArrow.CausalAsymmetry.toy_kt_incompressible_witness"
+      ],
+      "sha256": "ac4c4f550b92972b3e39279b2ddb5c6c346e8b11843c6f029b883755af4ce3e3"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/TwoArrowsOfTime.lean",
+      "role": "proof",
+      "declarations": [
+        "ComputationalArrow.most_zero_entropy_permutations_high_complexity",
+        "ComputationalArrow.qubits_poly_circuit_beaten_by_zero_entropy_unitaries",
+        "ComputationalArrow.two_arrows_independent",
+        "ComputationalArrow.pauli_otp_globally_pure_locally_maxMixed",
+        "ComputationalArrow.pauli_otp_stinespring_entropy_production"
+      ],
+      "sha256": "1c299ca150b2db5c27d120de89d2a58ff88cd9810362fe6977b5ac9c9046c657"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/HeadlineContracts.lean",
+      "role": "integration",
+      "sha256": "38530a2d6faa1022a0dc4b1f6c9009068ee52cb397b94a7d1909da1d935b20eb"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/computational-arrow-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "026f15c685af42d02ff68657745aba71d05a494e6966695090989532ea0657f2"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/check_computational_arrow.py",
+      "role": "integration",
+      "sha256": "1e385e0805d9631dc2a8eefbef67469cf5c5178c2a13c82d639873de2a3f09d8"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/test_computational_arrow_tampers.py",
+      "role": "provenance",
+      "sha256": "3450b11e6c0f0c73557c401f1b4d5516b0b84d95a05d5f5f1298faabba5cbbf2"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/computational-arrow-verification.json",
+      "sha256_pointer": "/modules/ComputationalArrow/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/computational-arrow-verification.json",
+      "sha256_pointer": "/modules/ComputationalArrow.CausalAsymmetry/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/computational-arrow-verification.json",
+      "sha256_pointer": "/modules/ComputationalArrow.CausalLoopAndNonlinearCollapse/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CompositionalScaffolding.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/computational-arrow-verification.json",
+      "sha256_pointer": "/modules/ComputationalArrow.CompositionalScaffolding/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/DescriptionBridge.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/computational-arrow-verification.json",
+      "sha256_pointer": "/modules/ComputationalArrow.DescriptionBridge/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/TwoArrowsOfTime.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/computational-arrow-verification.json",
+      "sha256_pointer": "/modules/ComputationalArrow.TwoArrowsOfTime/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-06 (Row FM2): Added Schema-2 record for verified ComputationalArrow package from Lean sources and receipt. AI-written."
+    }
+  ]
+}

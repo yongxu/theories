@@ -1,4 +1,4 @@
-import ObservationalFidelity
+import ObservationalChannels.ObservationalFidelity
 import CryptoClosure.ComputationalIndistinguishability
 import PolyTimeOversight.DelegatedVerification
 import Mathlib.Tactic

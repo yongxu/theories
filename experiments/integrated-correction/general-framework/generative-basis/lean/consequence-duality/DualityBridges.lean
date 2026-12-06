@@ -321,7 +321,7 @@ theorem strict_entry_improvement_witness {J_pub : Type*} [Fintype J_pub]
       rw [hc0, mul_zero, add_zero]
       exact le_antisymm
         (Finset.sup'_le Finset.univ_nonempty _ fun s _ => by
-          fin_cases s <;> simp [h_b2, b₁, c₁] <;> norm_num)
+          (fin_cases s <;> simp [h_b2, b₁, c₁]); norm_num)
         (by
           have hle := Finset.le_sup' (fun s : Fin 2 => |h_b2 s - b₁ - ∑ j : Fin 1, F_blind j s * c₁ j|)
             (Finset.mem_univ 0)

@@ -130,7 +130,10 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/BoundaryModels.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/AestheticCognitionMirror.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-deepening/AestheticMirrorDeepening.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/AlignmentReals.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/BecomingReals.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ActivationCapacity.lean",
@@ -549,12 +552,24 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Withholding.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinement.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WorldRepresentation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/RenewalBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualGluing.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/GeneratedContraction.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/InferentialSubstitution.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ProductTower.lean",
@@ -565,6 +580,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/fixed-point/PlaneFixedPoint.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean",
@@ -580,13 +596,16 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261022T040548.209667Z/Becoming.Optimum.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/HumanAICoLearning.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/ImmanentChainCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/AcquiredBinding.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/EnactedScene.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/EncounterChoice.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/HistoricalBinding.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/RetrospectiveBinding.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/ScientificInquiryNecessity.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean",
@@ -596,7 +615,9 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/MovingFeatureCone.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence.lean",
@@ -608,10 +629,16 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/QuantitativeTransfer.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronGap.lean",
@@ -620,8 +647,11 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/ContinuationAdequacy.lean",
@@ -629,6 +659,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/OrganizedScaleLoop.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/RelationsAcrossScales.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/SeededContinuation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/CopyingCorrection.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/CopyingRegistration.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/DevelopmentalAssociation.lean",
@@ -3875,6 +3906,12 @@
         "experiments/daoli-kernel-verification/fuzz/shrink_levels.py",
         "experiments/daoli-kernel-verification/matrix.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/LevelAlgebra.lean"
+      ]
+    },
+    "experiments/deep-quantum-foundations-lab/RESULTS.md": {
+      "title": "Deep Quantum Foundations Lab (`CFP7` · `QuantumDeepFoundations`)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean"
       ]
     },
     "experiments/drain-beyond-the-reward/DESIGN.md": {
@@ -7538,6 +7575,13 @@
       "local_links": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean"
+      ]
+    },
+    "experiments/structural-recurrence-boundary-trial/README.md": {
+      "title": "`SR1` Boundary Trial (`试界场`): Cross-Carrier Structural Recurrence & Honest Failure Walls",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean"
       ]
     },
     "experiments/symbolic-flow-lab/REFEREE-AUDIT-LOG.md": {
@@ -12920,6 +12964,44 @@
         "tools/daoli.py"
       ]
     },
+    "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md": {
+      "title": "Causal Recurrence, Living Dynamics, and the 5-Rung Generative Vitality Spectrum",
+      "local_links": [
+        "README.md",
+        "TERMINOLOGY.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean",
+        "experiments/structural-recurrence-boundary-trial/README.md",
+        "experiments/structural-recurrence-boundary-trial/RESULTS.json",
+        "sources/15-codex-theory-conversations/2026-12-06-causal-recurrence-shengsheng-and-wanwu-youling.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/daoli/DAOLI-GLYPH-ATLAS.zh.md",
+        "theories/becoming/daoli/DAOLI-WISDOM-LEXICON.zh.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md"
+      ]
+    },
+    "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md": {
+      "title": "因果轮回、生生不息与生灵五阶谱（`Row SR1`）",
+      "local_links": [
+        "README.zh.md",
+        "TERMINOLOGY.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean",
+        "experiments/structural-recurrence-boundary-trial/README.md",
+        "experiments/structural-recurrence-boundary-trial/RESULTS.json",
+        "sources/15-codex-theory-conversations/2026-12-06-causal-recurrence-shengsheng-and-wanwu-youling.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/daoli/DAOLI-GLYPH-ATLAS.zh.md",
+        "theories/becoming/daoli/DAOLI-WISDOM-LEXICON.zh.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md"
+      ]
+    },
     "theories/becoming/topics/CHARACTER-POLYMORPHISM.md": {
       "title": "Character Polymorphism: Formal Laws, Empirical Extraction & Full-Picture Placement (`CP1`)",
       "local_links": [
@@ -12986,12 +13068,12 @@
         "daoli-wasm/cgg/daoli-cgg/src/pragmatics.rs",
         "daoli-wasm/cgg/daoli-cgg/tests/cgg_suite.rs",
         "daoli-wasm/cgg/test_cgg_wasm.mjs",
+        "daoli/cgg_golden_v1.json",
         "experiments/cognitive-grammar-alignment/README.md",
         "experiments/cognitive-grammar-dissection/COMPLETE-COGNITIVE-GRAMMAR-V3.md",
         "experiments/cognitive-grammar-dissection/CROSS-SESSION-HANDOFF.md",
         "experiments/cognitive-grammar-dissection/live_cognition_lab.py",
         "experiments/cognitive-grammar-dissection/pragmatics_engine.py",
-        "experiments/guarded-alignment-runtime/guarded_alignment/cgg_golden_v1.json",
         "experiments/guarded-alignment-runtime/guarded_alignment/cgg_reference.py",
         "experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar.py",
         "experiments/guarded-alignment-runtime/tests/test_cgg.py",
@@ -13016,12 +13098,12 @@
         "daoli-wasm/cgg/daoli-cgg/src/pragmatics.rs",
         "daoli-wasm/cgg/daoli-cgg/tests/cgg_suite.rs",
         "daoli-wasm/cgg/test_cgg_wasm.mjs",
+        "daoli/cgg_golden_v1.json",
         "experiments/cognitive-grammar-alignment/README.md",
         "experiments/cognitive-grammar-dissection/COMPLETE-COGNITIVE-GRAMMAR-V3.zh.md",
         "experiments/cognitive-grammar-dissection/CROSS-SESSION-HANDOFF.md",
         "experiments/cognitive-grammar-dissection/live_cognition_lab.py",
         "experiments/cognitive-grammar-dissection/pragmatics_engine.py",
-        "experiments/guarded-alignment-runtime/guarded_alignment/cgg_golden_v1.json",
         "experiments/guarded-alignment-runtime/guarded_alignment/cgg_reference.py",
         "experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar.py",
         "experiments/guarded-alignment-runtime/tests/test_cgg.py",
@@ -13892,6 +13974,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/HeadlineContracts.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/MetaComplexityKt.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SpatialPackingWall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WhiteBoxTC0FastCAPP.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/check_pnp_frontier_bridge.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/pnp-frontier-bridge-verification.json",
@@ -13910,6 +13993,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/HeadlineContracts.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/MetaComplexityKt.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SpatialPackingWall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WhiteBoxTC0FastCAPP.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/check_pnp_frontier_bridge.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/pnp-frontier-bridge-verification.json",
@@ -13950,6 +14034,52 @@
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md"
       ]
     },
+    "theories/becoming/topics/QUANTUM-DEEP-FOUNDATIONS.md": {
+      "title": "Deep Post-Copenhagen Quantum Foundations (`QUANTUM-DEEP-FOUNDATIONS` · `CFP7`)",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "drafts/2026-12-06-cfp7-deep-quantum-foundations/POST-COPENHAGEN-UNIFIED-SYNTHESIS.md",
+        "experiments/deep-quantum-foundations-lab/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean",
+        "sources/15-codex-theory-conversations/2026-12-06-cfp7-deep-quantum-foundations-swarm.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/BEYOND-COPENHAGEN-FOUNDATIONS.md",
+        "theories/becoming/topics/CANONICAL-MAP.md",
+        "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
+        "theories/becoming/topics/QUANTUM-DEEP-FOUNDATIONS.zh.md",
+        "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md",
+        "theories/becoming/topics/QUANTUM-UNIQUENESS.md"
+      ]
+    },
+    "theories/becoming/topics/QUANTUM-DEEP-FOUNDATIONS.zh.md": {
+      "title": "深层后哥本哈根量子基础（`QUANTUM-DEEP-FOUNDATIONS` · `CFP7`）",
+      "local_links": [
+        "README.zh.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "drafts/2026-12-06-cfp7-deep-quantum-foundations/POST-COPENHAGEN-UNIFIED-SYNTHESIS.zh.md",
+        "experiments/deep-quantum-foundations-lab/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean",
+        "sources/15-codex-theory-conversations/2026-12-06-cfp7-deep-quantum-foundations-swarm.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/topics/BEYOND-COPENHAGEN-FOUNDATIONS.zh.md",
+        "theories/becoming/topics/CANONICAL-MAP.zh.md",
+        "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
+        "theories/becoming/topics/QUANTUM-DEEP-FOUNDATIONS.md",
+        "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md",
+        "theories/becoming/topics/QUANTUM-UNIQUENESS.zh.md"
+      ]
+    },
     "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md": {
       "title": "Unconditional Constant-Depth Quantum Advantage (`QNC^0` vs. Randomized `NC^0`)",
       "local_links": [
@@ -13958,10 +14088,14 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/RandomizedSeparation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/check_quantum_shallow_advantage.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/quantum-shallow-advantage-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/test_quantum_shallow_advantage_tampers.py",
+        "experiments/narrow-gates-lab/gate_b2_noisy_bgkt_lab.py",
         "experiments/quantum-shallow-advantage-lab/run_bgk_lab.py",
         "experiments/quantum-shallow-advantage-lab/test_bgk_lab.py"
       ]
@@ -13974,10 +14108,14 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/RandomizedSeparation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/check_quantum_shallow_advantage.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/quantum-shallow-advantage-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/test_quantum_shallow_advantage_tampers.py",
+        "experiments/narrow-gates-lab/gate_b2_noisy_bgkt_lab.py",
         "experiments/quantum-shallow-advantage-lab/run_bgk_lab.py",
         "experiments/quantum-shallow-advantage-lab/test_bgk_lab.py"
       ]

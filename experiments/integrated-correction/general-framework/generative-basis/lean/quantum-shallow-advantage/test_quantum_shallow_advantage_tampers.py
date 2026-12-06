@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run semantic walls & tamper controls against `QuantumShallowAdvantage` (`BGK1`)."""
+"""Run semantic walls & tamper controls against `QuantumShallowAdvantage` (`BGK1` & `BGK2`)."""
 from __future__ import annotations
 
 import json
@@ -85,6 +85,36 @@ WALLS = {
   rfl""",
         r'type mismatch|rfl',
     ),
+    'mp_local_8_of_9_wall': (
+        """∃ s : DetMPStrategy, mpDetWinCount s = 9""",
+        """rintro ⟨s, h9⟩
+  have hle := mp_det_win_count_le_eight s
+  omega""",
+        """refine ⟨mpEightWinStrategy, ?_⟩
+  rfl""",
+        r'not definitionally equal|rfl',
+    ),
+    'bgk2_code_capacity_not_entails_rhg': (
+        """∀ (w : BGK2Witness), BGK2NoisyLaw w → w.provesFull3DRHGFaultTolerance = true""",
+        'exact bgk2_code_capacity_prep_not_entails_full_rhg',
+        """intro w law
+  rfl""",
+        r'type mismatch|rfl',
+    ),
+    'bgk2_not_entails_p_ne_bqp': (
+        """∀ (w : BGK2Witness), BGK2NoisyLaw w → w.establishesPNeBQP = true""",
+        'exact bgk2_noisy_separation_not_entails_p_ne_bqp',
+        """intro w law
+  rfl""",
+        r'type mismatch|rfl',
+    ),
+    'bgk2_evaluative_non_entails': (
+        """∀ (w : BGK2Witness), BGK2NoisyLaw w → w.evaluativeAlignmentTarget = true""",
+        'exact bgk2_evaluative_non_entails',
+        """intro w law
+  rfl""",
+        r'type mismatch|rfl',
+    ),
 }
 
 
@@ -148,6 +178,78 @@ def semantic_walls(context, build):
         passed = messages and all(re.search(pattern, msg, re.I | re.S) for msg in messages)
         results[name] = 'passed' if passed else f'expected {pattern!r}, got {messages}'
     return results
+
+
+def run_static_tests():
+    """Zero-Lean static tamper suite for Phase 1 (`EXACT_LEAN=0`) verification."""
+    with tempfile.TemporaryDirectory(prefix='bgk2-static-') as directory:
+        scratch = Path(directory) / 'Mutation.lean'
+        base = (check.HERE / 'QuantumShallowAdvantage.lean').read_text(encoding='utf-8')
+
+        def scan(prefix='', suffix='', module_name=None):
+            scratch.write_text(prefix + base + suffix, encoding='utf-8')
+            return check.scan_source(scratch, module_name=module_name)
+
+        results = {}
+
+        def run_case(name, fn):
+            try:
+                fn()
+                results[name] = 'passed'
+            except (RuntimeError, ValueError, OSError) as err:
+                results[name] = str(err)
+
+        def lexical():
+            scan(suffix='\n/- outer /- nested -/ axiom -/\ndef quiet := "sorry -- /- \\""\n')
+            for token in ('sorry', 'axiom'):
+                rejects(lambda: scan(suffix=f'\n-- /-\n{token} /- -/\n-- -/\n'), f'forbidden source: {token}')
+
+        def imports():
+            for injected in (
+                'import UniversalKernel',
+                'public\nimport /- x -/ all\nUniversalKernel.X',
+                'meta import «UniversalKernel»',
+            ):
+                rejects(lambda: scan(prefix=injected + '\n'), 'forbidden import: UniversalKernel')
+            for l1_mod in check.L1_MODULES:
+                rejects(lambda: scan(prefix='import Mathlib.Tactic\n', module_name=l1_mod), 'forbidden L1 Mathlib import')
+
+        def hygiene():
+            for term in (
+                'admit', 'unsafe', '@[inline, implemented_by bad]', '@[ extern "f" ]', 'native_decide',
+                'skipKernelTC', '#exit', 'opaque', 'partial', 'lemma', 'private', 'class', 'instance',
+                'noncomputable instance', '@[simp] private',
+            ):
+                rejects(lambda: scan(suffix='\n' + term + '\n'), 'forbidden source')
+            rejects(
+                lambda: scan(suffix='\ntheorem surplus (n : Nat) (_h : n = n) : True := trivial\n'),
+                'underscore hypothesis',
+            )
+            rejects(lambda: scan(suffix='\n-- budget comment\n'), 'forbidden market word')
+
+        def positive():
+            for mod in check.EXPECTED:
+                check.scan_source(check.HERE / check.relative(mod), module_name=mod)
+            check.parse_contracts_static(check.CONTRACTS, check.HEADLINE_THEOREMS)
+            check.check_frozen(check.frozen_evidence())
+            static_cases = {'lexical_injection', 'forbidden_imports', 'source_hygiene',
+                            'unused_variable_warning', 'unreferenced_axiom_leak', 'l1_axiom_leak',
+                            'unused_kernel_premise', 'environment_attribute', 'environment_extern',
+                            'environment_implemented_by', 'environment_unsafe',
+                            'char_literal_positive_control', 'headline_type_drift',
+                            'missing_or_renamed_tamper_receipt', 'check_only_receipt_mismatch',
+                            'positive_control'}
+            covered = set(WALLS.keys()) | static_cases
+            check.require(covered == check.MANDATORY_TAMPERS,
+                          f'tamper registry mismatch: {sorted(covered)} vs {sorted(check.MANDATORY_TAMPERS)}')
+
+        run_case('lexical_injection', lexical)
+        run_case('forbidden_imports', imports)
+        run_case('source_hygiene', hygiene)
+        run_case('positive_control', positive)
+        bad = {k: v for k, v in results.items() if v != 'passed'}
+        check.require(not bad, f'failed static tamper controls: {bad}')
+        return results
 
 
 def run_tests(build, context, modules):

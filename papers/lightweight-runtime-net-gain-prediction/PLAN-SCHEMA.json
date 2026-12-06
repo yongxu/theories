@@ -59,7 +59,7 @@
       "simple_direct_baseline_correct_6": 6
     },
     "cgg5_unified_reverification": {
-      "path": "experiments/guarded-alignment-runtime/guarded_alignment/unified_cgg4_reverification.json",
+      "path": "daoli/unified_cgg4_reverification.json",
       "sha256": "761b873dc1667cbef4b6da67a393e00097be2f8d5e9845c66b50ee80afec13c7",
       "after_rt02_caught": "4/4",
       "after_heldout_primary_auto_safe_util": "115/120 (0.9583)",

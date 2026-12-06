@@ -4,6 +4,7 @@ import PnPFrontierBridge.SpatialPackingWall
 import PnPFrontierBridge.MetaComplexityKt
 import PnPFrontierBridge.WilliamsBridge
 import PnPFrontierBridge.CatalyticAndConvexityWalls
+import PnPFrontierBridge.WhiteBoxTC0FastCAPP
 
 /-!
 # P vs NP Frontier Bridge (`PnPFrontierBridge`)
@@ -25,6 +26,16 @@ light-cone geometry lives in `OGP1` `OverlapGapGluing`*):
   HJKP convexity ceilings (`2*N`, `N^2`) vs. `Parity_3` (`10 > 9`), Cook–Mertz 3-register
   catalytic commutator & exact restoration over `ZMod m`, collision-bounded randomized gap,
   and noisy Liu–Pass majority-3 amplification.
+- **Stage 4 — White-Box `TC^0[s₁ = O(n / log n)]` `FastCAPP`, `WilliamsBridge`, Wall 1B & `Theorem A4`
+  (`PnPFrontierBridge.WhiteBoxTC0FastCAPP`, L2):**
+  Arbitrary-weight integer LTF split-half quantile/boundary-refinement soundness (`d ≥ 2`, zero
+  weight bound `W`), certified additive error `≤ s₁ / (2 * B) ≤ eps`, CAPP promise decision
+  soundness (`quantile_mitm_capp_decides_two_thirds_one_third`), sub-exponential unit-op budget
+  `2 ^ (n - n / 16)` / `2 ^ (n - Ω(n ^ (1 / 3)))` (`qmitmOps < 2 ^ n`, no `2 ^ n` table) wired
+  into a conditional `WilliamsBridge` separation wrapper (`tc0_sparse_bottom_williams_separation`),
+  `Quantile-Tensor-MITM` Wall 1B budget boundary (`L * s₁ ≤ n / 4` vs. `s₁ ≥ n + 1`), `Theorem A4a`
+  exact `t`-wise polynomial/`L_∞`/sandwiching obstruction, and the arithmetic cores of `Theorem A4b–c`
+  (parity-free escapes, DNF grouping lower bound, hardness-magnification padding collapse).
 - **Explicit Proved Non-Entailments (`pnp_finite_monitors_never_entail_eternal_premise`,
   `pnp_complexity_invariants_never_entail_orientation`,
   `spatial_packing_never_entails_p_ne_np`):**
@@ -41,6 +52,7 @@ open PnPFrontierBridge.SpatialPackingWall
 open PnPFrontierBridge.MetaComplexityKt
 open PnPFrontierBridge.WilliamsBridge
 open PnPFrontierBridge.CatalyticAndConvexityWalls
+open PnPFrontierBridge.WhiteBoxTC0FastCAPP
 
 /-! ## 1. Finite-Prefix Empirical Monitoring vs. Asymptotic Separation (`Finite ⊭ Eternal`) -/
 
