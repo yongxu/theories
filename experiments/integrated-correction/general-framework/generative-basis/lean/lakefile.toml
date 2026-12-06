@@ -664,3 +664,8 @@ roots = ["OrderCondensation"]
 name = "IntersubjectiveScopeWidening"
 srcDir = "intersubjective-scope-widening"
 roots = ["IntersubjectiveScopeWidening"]
+
+[[lean_lib]]
+name = "LanguageEmergenceGrounding"
+srcDir = "language-emergence-grounding"
+roots = ["LanguageEmergenceGrounding"]

@@ -1708,6 +1708,20 @@
       "receipt": "intersubjective-scope-widening/intersubjective-scope-widening-verification.json",
       "checker": "intersubjective-scope-widening/check_intersubjective_scope_widening.py",
       "tamper_test": "intersubjective-scope-widening/test_intersubjective_scope_widening_tampers.py"
+    },
+    {
+      "module": "LanguageEmergenceGrounding",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-compositional-bottleneck-multigen-corpus-renewal-and-deterministic-wasm-grounding-bridge",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "language-emergence-grounding/LanguageEmergenceGrounding.lean",
+      "receipt": "language-emergence-grounding/language-emergence-grounding-verification.json",
+      "checker": "language-emergence-grounding/check_language_emergence_grounding.py",
+      "tamper_test": "language-emergence-grounding/test_language_emergence_grounding_tampers.py"
     }
   ]
 }

@@ -278,7 +278,8 @@
         "ProtoValenceGenesis",
         "BatchCoordination",
         "OrderCondensation",
-        "IntersubjectiveScopeWidening"
+        "IntersubjectiveScopeWidening",
+        "LanguageEmergenceGrounding"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -348,7 +349,8 @@
         "ProtoValenceGenesis",
         "BatchCoordination",
         "OrderCondensation",
-        "IntersubjectiveScopeWidening"
+        "IntersubjectiveScopeWidening",
+        "LanguageEmergenceGrounding"
       ],
       "compat_alias_modules": []
     }
