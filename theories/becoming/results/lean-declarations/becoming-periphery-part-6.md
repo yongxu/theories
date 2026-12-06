@@ -11,6 +11,136 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 6 of 6
 
+<a id="module-032c16a026ba"></a>
+
+<details>
+<summary>QuantumCone.lean — 13 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean`
+
+Imports: `OperationalSpace.Cones.ClosedCones`, `QuantumOperatorLayer.QuantumL3`, `QuantumOperatorLayer.QuantumOperatorBase`, `QuantumOperatorLayer.PureMarginalFactorization`, `Mathlib.Analysis.Matrix.Order`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [QuantumOperatorLayer.pairProj_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean#L33) | 33 |
+| [QuantumOperatorLayer.basisProj_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean#L39) | 39 |
+| [QuantumOperatorLayer.one_sub_basisProj_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean#L52) | 52 |
+| [QuantumOperatorLayer.pairProj_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean#L65) | 65 |
+| [QuantumOperatorLayer.one_sub_pairProj_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean#L69) | 69 |
+| [QuantumOperatorLayer.all_pairs_joint_iff_subsingleton](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean#L143) | 143 |
+| [QuantumOperatorLayer.quantum_finiteDimensional](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean#L284) | 284 |
+| [QuantumOperatorLayer.quantum_dualClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean#L290) | 290 |
+| [QuantumOperatorLayer.quantum_boundedStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean#L304) | 304 |
+| [QuantumOperatorLayer.quantum_classical_equiv_iff_subsingleton](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean#L327) | 327 |
+
+Definitions and types:
+
+- `def` [QuantumOperatorLayer.basisProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean#L22) (L22)
+- `def` [QuantumOperatorLayer.pairVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean#L26) (L26)
+- `def` [QuantumOperatorLayer.pairProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean#L29) (L29)
+
+</details>
+
+<a id="module-0db4ec53419a"></a>
+
+<details>
+<summary>QuantumL3.lean — 79 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean) · [Theory](../../KERNEL.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean`
+
+Imports: `OperationalSpace.Base`, `OperationalSpace.Classicality`, `OperationalSpace.SimplexBase`, `QuantumOperatorLayer.QuantumOperatorBase`, `QuantumOperatorLayer.PartialTrace`, `QuantumOperatorLayer.IncompatibleObservables`, `QuantumOperatorLayer.SubalgebraBoundary`, `QuantumOperatorLayer.BellBlindness`, `QuantumOperatorLayer.PetzRecovery`, `QuantumOperatorLayer.QuantumCommutativeBridge`, `QuantumOperatorLayer.PureMarginalFactorization`, `ObservationalChannels.ClassicalL2`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OperationalSpace.Models.QuantumL3.herm_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L81) | 81 |
+| [OperationalSpace.Models.QuantumL3.herm_smul_val](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L84) | 84 |
+| [OperationalSpace.Models.QuantumL3.quantum_baseNorm_eq_traceNormSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L117) | 117 |
+| [OperationalSpace.Models.QuantumL3.quantum_isSeparated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L130) | 130 |
+| [OperationalSpace.Models.QuantumL3.stateToDensity_densityToState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L155) | 155 |
+| [OperationalSpace.Models.QuantumL3.densityToState_stateToDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L160) | 160 |
+| [OperationalSpace.Models.QuantumL3.quantum_baseDist_eq_traceDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L166) | 166 |
+| [OperationalSpace.Models.QuantumL3.krausPositiveUnitMap_applyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L190) | 190 |
+| [OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L200) | 200 |
+| [OperationalSpace.Models.QuantumL3.elemMat_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L214) | 214 |
+| [OperationalSpace.Models.QuantumL3.symMat_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L228) | 228 |
+| [OperationalSpace.Models.QuantumL3.symMat_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L234) | 234 |
+| [OperationalSpace.Models.QuantumL3.skewMat_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L247) | 247 |
+| [OperationalSpace.Models.QuantumL3.skewMat_antisymm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L257) | 257 |
+| [OperationalSpace.Models.QuantumL3.symBasis_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L269) | 269 |
+| [OperationalSpace.Models.QuantumL3.skewBasis_antisymm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L273) | 273 |
+| [OperationalSpace.Models.QuantumL3.herm_eq_sum_basis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L278) | 278 |
+| [OperationalSpace.Models.QuantumL3.rieszHerm_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L369) | 369 |
+| [OperationalSpace.Models.QuantumL3.rieszHerm_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L376) | 376 |
+| [OperationalSpace.Models.QuantumL3.rieszHerm_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L381) | 381 |
+| [OperationalSpace.Models.QuantumL3.rieszHerm_eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L392) | 392 |
+| [OperationalSpace.Models.QuantumL3.vecMulVec_self_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L420) | 420 |
+| [OperationalSpace.Models.QuantumL3.trace_mul_vecMulVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L430) | 430 |
+| [OperationalSpace.Models.QuantumL3.rieszHerm_eq_of_trace_re](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L440) | 440 |
+| [OperationalSpace.Models.QuantumL3.rieszHerm_psd_of_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L458) | 458 |
+| [OperationalSpace.Models.QuantumL3.rieszHerm_quantumUnit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L470) | 470 |
+| [OperationalSpace.Models.QuantumL3.rieszHerm_unit_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L477) | 477 |
+| [OperationalSpace.Models.QuantumL3.kronecker_add_left_mat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L485) | 485 |
+| [OperationalSpace.Models.QuantumL3.kronecker_smul_left_mat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L493) | 493 |
+| [OperationalSpace.Models.QuantumL3.traceForm_add_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L592) | 592 |
+| [OperationalSpace.Models.QuantumL3.traceForm_one_sub_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L598) | 598 |
+| [OperationalSpace.Models.QuantumL3.rieszHerm_effectOfMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L616) | 616 |
+| [OperationalSpace.Models.QuantumL3.binaryEffectCompatible_iff_psd_table](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L626) | 626 |
+| [OperationalSpace.Models.QuantumL3.one_sub_projZ0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L664) | 664 |
+| [OperationalSpace.Models.QuantumL3.one_sub_projXPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L669) | 669 |
+| [OperationalSpace.Models.QuantumL3.l3_pauli_not_joint_effect_compatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L689) | 689 |
+| [OperationalSpace.Models.QuantumL3.ludersInstrument_totalChannel_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L717) | 717 |
+| [OperationalSpace.Models.QuantumL3.ludersInstrument_branchEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L725) | 725 |
+| [OperationalSpace.Models.QuantumL3.l3_pauliZ_instrument_disturbs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L752) | 752 |
+| [OperationalSpace.Models.QuantumL3.l3_pauliZ_instrument_disturbs_plusState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L760) | 760 |
+| [OperationalSpace.Models.QuantumL3.quantumSeparable_iff_isSeparableState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L799) | 799 |
+| [OperationalSpace.Models.QuantumL3.rieszHerm_involutionEffect_signedForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L858) | 858 |
+| [OperationalSpace.Models.QuantumL3.chshValue_involutionEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L870) | 870 |
+| [OperationalSpace.Models.QuantumL3.chshBounded_involutions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L899) | 899 |
+| [OperationalSpace.Models.QuantumL3.l3_chsh_separable_vs_entangled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L918) | 918 |
+| [OperationalSpace.Models.QuantumL3.pure_uniqueProductMarginal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L933) | 933 |
+| [OperationalSpace.Models.QuantumL3.quantumBipartiteComposite_prodState_densityToState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L971) | 971 |
+| [OperationalSpace.Models.QuantumL3.quantum_baseDist_zeroQubit_plusState_expands](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L979) | 979 |
+| [OperationalSpace.Models.QuantumL3.l3_no_cloning_zeroQubit_plusState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L997) | 997 |
+| [OperationalSpace.Models.QuantumL3.l3_no_universal_broadcasting_via_operational_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L1014) | 1014 |
+| [OperationalSpace.Models.QuantumL3.diagEmbedChannel_applyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L1049) | 1049 |
+| [OperationalSpace.Models.QuantumL3.l3_commutative_recovers_l2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L1059) | 1059 |
+| [OperationalSpace.Models.QuantumL3.jointEffectCompatible_iff_psd_table](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L1087) | 1087 |
+| [OperationalSpace.Models.QuantumL3.jointPOVMCompatiblePair_iff_jointEffectCompatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L1099) | 1099 |
+| [OperationalSpace.Models.QuantumL3.instrumentNonDisturbing_of_projectiveNonDisturbing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L1109) | 1109 |
+| [OperationalSpace.Models.QuantumL3.l3_pauliZ_not_nondisturbing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L1119) | 1119 |
+
+Definitions and types:
+
+- `abbrev` [OperationalSpace.Models.QuantumL3.HermMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L78) (L78)
+- `def` [OperationalSpace.Models.QuantumL3.quantumUnit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L90) (L90)
+- `def` [OperationalSpace.Models.QuantumL3.quantumBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L100) (L100)
+- `def` [OperationalSpace.Models.QuantumL3.densityToState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L139) (L139)
+- `def` [OperationalSpace.Models.QuantumL3.stateToDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L146) (L146)
+- `def` [OperationalSpace.Models.QuantumL3.krausPositiveUnitMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L176) (L176)
+- `def` [OperationalSpace.Models.QuantumL3.elemMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L211) (L211)
+- `def` [OperationalSpace.Models.QuantumL3.symMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L225) (L225)
+- `def` [OperationalSpace.Models.QuantumL3.symBasis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L240) (L240)
+- `def` [OperationalSpace.Models.QuantumL3.skewMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L244) (L244)
+- `def` [OperationalSpace.Models.QuantumL3.skewBasis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L266) (L266)
+- `def` [OperationalSpace.Models.QuantumL3.rieszHerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L365) (L365)
+- `def` [OperationalSpace.Models.QuantumL3.quantumProdForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L502) (L502)
+- `def` [OperationalSpace.Models.QuantumL3.quantumBipartiteComposite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L516) (L516)
+- `def` [OperationalSpace.Models.QuantumL3.traceForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L581) (L581)
+- `def` [OperationalSpace.Models.QuantumL3.effectOfMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L605) (L605)
+- `def` [OperationalSpace.Models.QuantumL3.projZ0Effect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L674) (L674)
+- `def` [OperationalSpace.Models.QuantumL3.projXPlusEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L680) (L680)
+- `def` [OperationalSpace.Models.QuantumL3.ludersInstrument](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L698) (L698)
+- `abbrev` [OperationalSpace.Models.QuantumL3.pauliZLudersInstrument](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L745) (L745)
+- `def` [OperationalSpace.Models.QuantumL3.QuantumSeparable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L794) (L794)
+- `def` [OperationalSpace.Models.QuantumL3.involutionEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L841) (L841)
+- `def` [OperationalSpace.Models.QuantumL3.diagEmbedChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean#L1028) (L1028)
+
+</details>
+
 <a id="module-7a1cca0d6488"></a>
 
 <details>

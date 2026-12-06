@@ -2701,6 +2701,416 @@ Definitions and types:
 
 </details>
 
+<a id="module-af3243bef237"></a>
+
+<details>
+<summary>FaultTolerantShallowQuantum.lean — 19 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean`
+
+Imports: `FaultTolerantShallowQuantum.RHGLatticeL1`, `FaultTolerantShallowQuantum.SpacetimeSyndromeDistance`, `FaultTolerantShallowQuantum.CircuitLevelThresholdSeparation`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [FaultTolerantShallowQuantum.bgk3_headline_fault_tolerant_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean#L60) | 60 |
+| [FaultTolerantShallowQuantum.idealRHG_collapse_prefix_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean#L112) | 112 |
+| [FaultTolerantShallowQuantum.idealRHGHardware_alwaysSubThreshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean#L118) | 118 |
+| [FaultTolerantShallowQuantum.collapseAfterRHGHardware_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean#L121) | 121 |
+| [FaultTolerantShallowQuantum.bgk3_finite_noise_prefix_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean#L131) | 131 |
+| [FaultTolerantShallowQuantum.bgk3_sound_monitor_passes_threshold_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean#L144) | 144 |
+| [FaultTolerantShallowQuantum.bgk3WitnessSystem_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean#L170) | 170 |
+| [FaultTolerantShallowQuantum.bgk3_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean#L191) | 191 |
+| [FaultTolerantShallowQuantum.bgk3_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean#L198) | 198 |
+| [FaultTolerantShallowQuantum.bgk3_fault_tolerant_separation_not_entails_p_ne_bqp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean#L208) | 208 |
+| [FaultTolerantShallowQuantum.bgk3_independent_local_noise_not_entails_nonmarkovian_crosstalk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean#L218) | 218 |
+
+Definitions and types:
+
+- `def` [FaultTolerantShallowQuantum.rhgPrefixTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean#L98) (L98)
+- `def` [FaultTolerantShallowQuantum.AlwaysSubThreshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean#L102) (L102)
+- `def` [FaultTolerantShallowQuantum.idealRHGHardware](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean#L106) (L106)
+- `def` [FaultTolerantShallowQuantum.collapseAfterRHGHardware](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean#L109) (L109)
+- `structure` [FaultTolerantShallowQuantum.BGK3System](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean#L153) (L153)
+- `def` [FaultTolerantShallowQuantum.BGK3Law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean#L159) (L159)
+- `def` [FaultTolerantShallowQuantum.bgk3WitnessSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean#L167) (L167)
+- `def` [FaultTolerantShallowQuantum.bgk3EvaluativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean#L179) (L179)
+
+</details>
+
+<a id="module-37fe23faef5e"></a>
+
+<details>
+<summary>CircuitLevelThresholdSeparation.lean — 115 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean`
+
+Imports: `FaultTolerantShallowQuantum.RHGLatticeL1`, `FaultTolerantShallowQuantum.SpacetimeSyndromeDistance`, `QuantumShallowAdvantage.ClassicalLightCone`, `QuantumShallowAdvantage.RandomizedSeparation`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Data.Nat.Choose.Basic`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [FaultTolerantShallowQuantum.circuitBitWeight_le_len](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L75) | 75 |
+| [FaultTolerantShallowQuantum.circuitBernWeight_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L92) | 92 |
+| [FaultTolerantShallowQuantum.sumCircuitBits_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L111) | 111 |
+| [FaultTolerantShallowQuantum.sumCircuitBits_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L122) | 122 |
+| [FaultTolerantShallowQuantum.sumCircuitBits_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L133) | 133 |
+| [FaultTolerantShallowQuantum.sumCircuitBits_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L143) | 143 |
+| [FaultTolerantShallowQuantum.sumCircuitBits_mul_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L152) | 152 |
+| [FaultTolerantShallowQuantum.sumCircuitBits_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L162) | 162 |
+| [FaultTolerantShallowQuantum.sumCircuitBits_total_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L169) | 169 |
+| [FaultTolerantShallowQuantum.sumCircuitBits_coversMask](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L186) | 186 |
+| [FaultTolerantShallowQuantum.percolation_witness_union_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L238) | 238 |
+| [FaultTolerantShallowQuantum.choose_le_two_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L265) | 265 |
+| [FaultTolerantShallowQuantum.rhg_3d_walk_witness_count_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L283) | 283 |
+| [FaultTolerantShallowQuantum.sum_rangeFrom_ite_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L329) | 329 |
+| [FaultTolerantShallowQuantum.list_sum_map_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L350) | 350 |
+| [FaultTolerantShallowQuantum.list_sum_map_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L358) | 358 |
+| [FaultTolerantShallowQuantum.mem_rangeFrom_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L367) | 367 |
+| [FaultTolerantShallowQuantum.sum_witness_pows_eq_grouped](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L376) | 376 |
+| [FaultTolerantShallowQuantum.geom_rangeFrom_sum_le_twice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L413) | 413 |
+| [FaultTolerantShallowQuantum.rhg_percolation_tail_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L439) | 439 |
+| [FaultTolerantShallowQuantum.decodeFails_prob_le_rhgBlockFailBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L490) | 490 |
+| [FaultTolerantShallowQuantum.mp3InvSqrt2_pow_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L523) | 523 |
+| [FaultTolerantShallowQuantum.mp3InvSqrt2_pow_four](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L526) | 526 |
+| [FaultTolerantShallowQuantum.mp3InvSqrt2_pow_six](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L531) | 531 |
+| [FaultTolerantShallowQuantum.mp3SumBool_xor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L542) | 542 |
+| [FaultTolerantShallowQuantum.mp3AliceCircuit_comm_pauli23](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L635) | 635 |
+| [FaultTolerantShallowQuantum.mp3Sign_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L648) | 648 |
+| [FaultTolerantShallowQuantum.applyH2_pauli23](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L651) | 651 |
+| [FaultTolerantShallowQuantum.applyH3_pauli23](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L661) | 661 |
+| [FaultTolerantShallowQuantum.applyCNOT23_pauli23](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L671) | 671 |
+| [FaultTolerantShallowQuantum.mp3BobCircuit_pauli23_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L684) | 684 |
+| [FaultTolerantShallowQuantum.mp3BobTuple_xor_frame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L704) | 704 |
+| [FaultTolerantShallowQuantum.mp3IdealBornWinProb_00](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L712) | 712 |
+| [FaultTolerantShallowQuantum.mp3IdealBornWinProb_01](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L720) | 720 |
+| [FaultTolerantShallowQuantum.mp3IdealBornWinProb_02](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L728) | 728 |
+| [FaultTolerantShallowQuantum.mp3IdealBornWinProb_10](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L736) | 736 |
+| [FaultTolerantShallowQuantum.mp3IdealBornWinProb_11](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L744) | 744 |
+| [FaultTolerantShallowQuantum.mp3IdealBornWinProb_12](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L752) | 752 |
+| [FaultTolerantShallowQuantum.mp3IdealBornWinProb_20](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L760) | 760 |
+| [FaultTolerantShallowQuantum.mp3IdealBornWinProb_21](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L768) | 768 |
+| [FaultTolerantShallowQuantum.mp3IdealBornWinProb_22](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L776) | 776 |
+| [FaultTolerantShallowQuantum.mp3IdealBornWinProb_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L784) | 784 |
+| [FaultTolerantShallowQuantum.mp3SumBool_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L796) | 796 |
+| [FaultTolerantShallowQuantum.pauliFramed_mp3_born_win_prob_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L805) | 805 |
+| [FaultTolerantShallowQuantum.sumCircuitBits_fin8_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L887) | 887 |
+| [FaultTolerantShallowQuantum.noisyRHGMPWinProb_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L909) | 909 |
+| [FaultTolerantShallowQuantum.mp3CountTrue_cast_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L997) | 997 |
+| [FaultTolerantShallowQuantum.mp3DetWinCount_eq_sumNine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1007) | 1007 |
+| [FaultTolerantShallowQuantum.mp3_randomized_lhv_le_eight_ninths](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1029) | 1029 |
+| [FaultTolerantShallowQuantum.rhg_explicit_threshold_beats_eight_ninths](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1067) | 1067 |
+| [FaultTolerantShallowQuantum.cube_le_two_pow_of_ge_ten](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1095) | 1095 |
+| [FaultTolerantShallowQuantum.rhg_asymptotic_threshold_suppression](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1115) | 1115 |
+| [FaultTolerantShallowQuantum.mpSiteCone3_length_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1224) | 1224 |
+| [FaultTolerantShallowQuantum.mpSiteCone4_length_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1233) | 1233 |
+| [FaultTolerantShallowQuantum.mem_mpSiteCone3_of_wire](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1249) | 1249 |
+| [FaultTolerantShallowQuantum.mem_mpSiteCone4_of_wire](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1263) | 1263 |
+| [FaultTolerantShallowQuantum.mpPauli_isolated_triple_wins_at_most_eight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1279) | 1279 |
+| [FaultTolerantShallowQuantum.list_toFinset_card_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1352) | 1352 |
+| [FaultTolerantShallowQuantum.fin_filter_ne_card](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1361) | 1361 |
+| [FaultTolerantShallowQuantum.fin_filter_ne_two_card](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1368) | 1368 |
+| [FaultTolerantShallowQuantum.distinctSiteTriples_card](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1382) | 1382 |
+| [FaultTolerantShallowQuantum.mpPauli_classical_nc0_win_count_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1439) | 1439 |
+| [FaultTolerantShallowQuantum.mpPauli_randomized_nc0_upper_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1580) | 1580 |
+| [FaultTolerantShallowQuantum.rhg_beats_randomized_nc0_and_forces_log_depth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1652) | 1652 |
+| [FaultTolerantShallowQuantum.rhg_clears_bgk1_randomized_nc0_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1696) | 1696 |
+
+Definitions and types:
+
+- `inductive` [FaultTolerantShallowQuantum.CircuitBits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L66) (L66)
+- `def` [FaultTolerantShallowQuantum.circuitBitWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L71) (L71)
+- `def` [FaultTolerantShallowQuantum.circuitBernWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L88) (L88)
+- `def` [FaultTolerantShallowQuantum.sumCircuitBits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L105) (L105)
+- `def` [FaultTolerantShallowQuantum.coversMask](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L179) (L179)
+- `def` [FaultTolerantShallowQuantum.anyMaskCovered](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L229) (L229)
+- `def` [FaultTolerantShallowQuantum.percolationFailProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L233) (L233)
+- `def` [FaultTolerantShallowQuantum.rangeFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L325) (L325)
+- `def` [FaultTolerantShallowQuantum.rhgBlockFailBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L430) (L430)
+- `def` [FaultTolerantShallowQuantum.mp3InvSqrt2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L521) (L521)
+- `def` [FaultTolerantShallowQuantum.mp3SumBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L537) (L537)
+- `def` [FaultTolerantShallowQuantum.mp3SumBool4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L539) (L539)
+- `def` [FaultTolerantShallowQuantum.mp3Sel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L551) (L551)
+- `def` [FaultTolerantShallowQuantum.mp3Sign](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L555) (L555)
+- `def` [FaultTolerantShallowQuantum.mp3BellInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L558) (L558)
+- `def` [FaultTolerantShallowQuantum.applyPauli23](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L564) (L564)
+- `def` [FaultTolerantShallowQuantum.mp3BellFramed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L569) (L569)
+- `def` [FaultTolerantShallowQuantum.applyH0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L572) (L572)
+- `def` [FaultTolerantShallowQuantum.applyH1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L575) (L575)
+- `def` [FaultTolerantShallowQuantum.applyH2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L578) (L578)
+- `def` [FaultTolerantShallowQuantum.applyH3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L581) (L581)
+- `def` [FaultTolerantShallowQuantum.applyCNOT01](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L584) (L584)
+- `def` [FaultTolerantShallowQuantum.applyCNOT23](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L587) (L587)
+- `def` [FaultTolerantShallowQuantum.mp3AliceCircuit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L591) (L591)
+- `def` [FaultTolerantShallowQuantum.mp3BobCircuit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L599) (L599)
+- `def` [FaultTolerantShallowQuantum.mp3AliceTuple](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L607) (L607)
+- `def` [FaultTolerantShallowQuantum.mp3BobTuple](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L612) (L612)
+- `def` [FaultTolerantShallowQuantum.mp3IdealBornWinProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L619) (L619)
+- `def` [FaultTolerantShallowQuantum.mp3FramedBornWinProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L628) (L628)
+- `def` [FaultTolerantShallowQuantum.allEightSectorsClean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L868) (L868)
+- `def` [FaultTolerantShallowQuantum.noisyRHGMPWinProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L876) (L876)
+- `def` [FaultTolerantShallowQuantum.rhgMerminPeresWinLowerBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L884) (L884)
+- `def` [FaultTolerantShallowQuantum.mp3DetWinReal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L988) (L988)
+- `def` [FaultTolerantShallowQuantum.mp3SumNine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L992) (L992)
+- `structure` [FaultTolerantShallowQuantum.RandomizedMP3Strategy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1016) (L1016)
+- `def` [FaultTolerantShallowQuantum.mp3RandomizedAvgWinProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1024) (L1024)
+- `def` [FaultTolerantShallowQuantum.rhgExplicitPCirc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1058) (L1058)
+- `abbrev` [FaultTolerantShallowQuantum.MPPauliGridCircuit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1173) (L1173)
+- `def` [FaultTolerantShallowQuantum.encodeMP3Bit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1177) (L1177)
+- `def` [FaultTolerantShallowQuantum.mpGridInput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1187) (L1187)
+- `def` [FaultTolerantShallowQuantum.mpPauliGridQueryWins](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1195) (L1195)
+- `def` [FaultTolerantShallowQuantum.mpPauliTripleWinCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1210) (L1210)
+- `def` [FaultTolerantShallowQuantum.mpSiteCone3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1215) (L1215)
+- `def` [FaultTolerantShallowQuantum.mpSiteCone4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1221) (L1221)
+- `def` [FaultTolerantShallowQuantum.MPPauliIsolated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1244) (L1244)
+- `def` [FaultTolerantShallowQuantum.distinctSiteTriples](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1349) (L1349)
+- `def` [FaultTolerantShallowQuantum.mpPauliTotalWinCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1435) (L1435)
+- `structure` [FaultTolerantShallowQuantum.RandomizedMPPauliGridCircuit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1561) (L1561)
+- `def` [FaultTolerantShallowQuantum.mpPauliDetAvgWinProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1568) (L1568)
+- `def` [FaultTolerantShallowQuantum.mpPauliAvgClassicalWinProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean#L1572) (L1572)
+
+</details>
+
+<a id="module-1f3c7e3934de"></a>
+
+<details>
+<summary>RHGLatticeL1.lean — 103 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [FaultTolerantShallowQuantum.natAbsDiff_zero_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L55) | 55 |
+| [FaultTolerantShallowQuantum.natAbsDiff_zero_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L57) | 57 |
+| [FaultTolerantShallowQuantum.natAbsDiff_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L61) | 61 |
+| [FaultTolerantShallowQuantum.natAbsDiff_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L65) | 65 |
+| [FaultTolerantShallowQuantum.natAbsDiff_succ_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L71) | 71 |
+| [FaultTolerantShallowQuantum.natAbsDiff_succ_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L75) | 75 |
+| [FaultTolerantShallowQuantum.natAbsDiff_add_cancel_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L79) | 79 |
+| [FaultTolerantShallowQuantum.natAbsDiff_le_add_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L86) | 86 |
+| [FaultTolerantShallowQuantum.natAbsDiff_le_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L97) | 97 |
+| [FaultTolerantShallowQuantum.natAbsDiff_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L106) | 106 |
+| [FaultTolerantShallowQuantum.isOddNat_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L133) | 133 |
+| [FaultTolerantShallowQuantum.isOddNat_double](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L138) | 138 |
+| [FaultTolerantShallowQuantum.isOddNat_double_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L146) | 146 |
+| [FaultTolerantShallowQuantum.isOddNat_double_add_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L150) | 150 |
+| [FaultTolerantShallowQuantum.natBeq_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L153) | 153 |
+| [FaultTolerantShallowQuantum.rhgBoolEq_true_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L169) | 169 |
+| [FaultTolerantShallowQuantum.rhgBoolAnd_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L176) | 176 |
+| [FaultTolerantShallowQuantum.rhgBoolAnd_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L181) | 181 |
+| [FaultTolerantShallowQuantum.rhgCoord_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L195) | 195 |
+| [FaultTolerantShallowQuantum.l1Dist_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L212) | 212 |
+| [FaultTolerantShallowQuantum.l1Dist_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L216) | 216 |
+| [FaultTolerantShallowQuantum.l1Dist_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L220) | 220 |
+| [FaultTolerantShallowQuantum.stepCoord_l1Dist_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L310) | 310 |
+| [FaultTolerantShallowQuantum.stepCoord_opposite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L358) | 358 |
+| [FaultTolerantShallowQuantum.rhgCZGate_bipartite_and_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L464) | 464 |
+| [FaultTolerantShallowQuantum.opt_none_ne_some](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L591) | 591 |
+| [FaultTolerantShallowQuantum.opt_some_ne_none](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L594) | 594 |
+| [FaultTolerantShallowQuantum.czColorOf_edge_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L598) | 598 |
+| [FaultTolerantShallowQuantum.stepCoord_facePlane](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L636) | 636 |
+| [FaultTolerantShallowQuantum.czColorOf_face_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L730) | 730 |
+| [FaultTolerantShallowQuantum.rhg_cz_layer_pairwise_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L750) | 750 |
+| [FaultTolerantShallowQuantum.l1Dist_translate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L843) | 843 |
+| [FaultTolerantShallowQuantum.countL1Neighbors_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L852) | 852 |
+| [FaultTolerantShallowQuantum.primalCellFaces_eq_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L866) | 866 |
+| [FaultTolerantShallowQuantum.primalCellEdges_eq_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L869) | 869 |
+| [FaultTolerantShallowQuantum.dualCellEdges_eq_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L872) | 872 |
+| [FaultTolerantShallowQuantum.dualCellFaces_eq_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L875) | 875 |
+| [FaultTolerantShallowQuantum.mem_map_elim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L878) | 878 |
+| [FaultTolerantShallowQuantum.rhg_primal_cell_edge_incidence_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L894) | 894 |
+| [FaultTolerantShallowQuantum.rhg_dual_cell_face_incidence_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L931) | 931 |
+| [FaultTolerantShallowQuantum.rhg_prep_depth_eq_six](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L984) | 984 |
+| [FaultTolerantShallowQuantum.oneLayerReach_l1Dist_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1014) | 1014 |
+| [FaultTolerantShallowQuantum.causalReach_l1Dist_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1042) | 1042 |
+| [FaultTolerantShallowQuantum.rhg_causal_lightcone_radius_le_six](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1056) | 1056 |
+| [FaultTolerantShallowQuantum.mp3Xor_pair3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1138) | 1138 |
+| [FaultTolerantShallowQuantum.mp3_nine_xor_row_eq_col](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1143) | 1143 |
+| [FaultTolerantShallowQuantum.rhg_mp_det_no_all_nine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1152) | 1152 |
+| [FaultTolerantShallowQuantum.mp3CountTrue_le_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1197) | 1197 |
+| [FaultTolerantShallowQuantum.mp3CountTrue_lt_of_not_allTrue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1202) | 1202 |
+| [FaultTolerantShallowQuantum.mp3_not_all_nine_bool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1212) | 1212 |
+| [FaultTolerantShallowQuantum.rhg_mp_det_win_count_le_eight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1249) | 1249 |
+| [FaultTolerantShallowQuantum.rhg_mp_det_tight_eight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1267) | 1267 |
+| [FaultTolerantShallowQuantum.rhg_mp_pauli_framed_local_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1309) | 1309 |
+
+Definitions and types:
+
+- `def` [FaultTolerantShallowQuantum.natAbsDiff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L50) (L50)
+- `def` [FaultTolerantShallowQuantum.isOddNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L128) (L128)
+- `def` [FaultTolerantShallowQuantum.boolToNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L158) (L158)
+- `def` [FaultTolerantShallowQuantum.rhgBoolEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L163) (L163)
+- `structure` [FaultTolerantShallowQuantum.RHGCoord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L189) (L189)
+- `def` [FaultTolerantShallowQuantum.inRHGLattice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L205) (L205)
+- `def` [FaultTolerantShallowQuantum.l1Dist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L209) (L209)
+- `def` [FaultTolerantShallowQuantum.parityWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L245) (L245)
+- `inductive` [FaultTolerantShallowQuantum.RHGCellRole](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L249) (L249)
+- `def` [FaultTolerantShallowQuantum.rhgRole](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L257) (L257)
+- `def` [FaultTolerantShallowQuantum.isRHGQubit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L265) (L265)
+- `inductive` [FaultTolerantShallowQuantum.EdgeAxis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L273) (L273)
+- `inductive` [FaultTolerantShallowQuantum.FacePlane](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L279) (L279)
+- `inductive` [FaultTolerantShallowQuantum.StepDir](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L285) (L285)
+- `inductive` [FaultTolerantShallowQuantum.Color4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L294) (L294)
+- `def` [FaultTolerantShallowQuantum.stepCoord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L301) (L301)
+- `def` [FaultTolerantShallowQuantum.StepDir.opposite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L349) (L349)
+- `def` [FaultTolerantShallowQuantum.edgeAxisOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L379) (L379)
+- `def` [FaultTolerantShallowQuantum.facePlaneOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L400) (L400)
+- `def` [FaultTolerantShallowQuantum.czColorOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L428) (L428)
+- `def` [FaultTolerantShallowQuantum.IsRHGCZGate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L457) (L457)
+- `def` [FaultTolerantShallowQuantum.optIsSome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L587) (L587)
+- `def` [FaultTolerantShallowQuantum.targetFacePlane](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L607) (L607)
+- `def` [FaultTolerantShallowQuantum.primalCellFaces](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L786) (L786)
+- `def` [FaultTolerantShallowQuantum.primalCellEdges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L796) (L796)
+- `def` [FaultTolerantShallowQuantum.dualCellEdges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L812) (L812)
+- `def` [FaultTolerantShallowQuantum.dualCellFaces](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L822) (L822)
+- `def` [FaultTolerantShallowQuantum.countL1Neighbors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L838) (L838)
+- `def` [FaultTolerantShallowQuantum.shiftCoord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L849) (L849)
+- `inductive` [FaultTolerantShallowQuantum.RHGLayerKind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L966) (L966)
+- `def` [FaultTolerantShallowQuantum.rhgFoliationSchedule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L974) (L974)
+- `def` [FaultTolerantShallowQuantum.layerCausalRadius](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L989) (L989)
+- `def` [FaultTolerantShallowQuantum.scheduleCausalRadius](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L995) (L995)
+- `def` [FaultTolerantShallowQuantum.OneLayerReach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1001) (L1001)
+- `inductive` [FaultTolerantShallowQuantum.CausalReach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1008) (L1008)
+- `inductive` [FaultTolerantShallowQuantum.MPIdx3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1065) (L1065)
+- `def` [FaultTolerantShallowQuantum.allMP3Queries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1071) (L1071)
+- `structure` [FaultTolerantShallowQuantum.DetMP3Strategy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1079) (L1079)
+- `def` [FaultTolerantShallowQuantum.mp3RowEntry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1100) (L1100)
+- `def` [FaultTolerantShallowQuantum.mp3ColEntry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1113) (L1113)
+- `def` [FaultTolerantShallowQuantum.mp3ColTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1126) (L1126)
+- `def` [FaultTolerantShallowQuantum.mp3DetWins](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1132) (L1132)
+- `def` [FaultTolerantShallowQuantum.mp3AllTrue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1188) (L1188)
+- `def` [FaultTolerantShallowQuantum.mp3CountTrue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1192) (L1192)
+- `def` [FaultTolerantShallowQuantum.mp3DetWinCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1209) (L1209)
+- `def` [FaultTolerantShallowQuantum.mp3EightWinStrategy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1257) (L1257)
+- `def` [FaultTolerantShallowQuantum.bobFrameReadoutFlip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1272) (L1272)
+- `def` [FaultTolerantShallowQuantum.bobFrameColMask](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1280) (L1280)
+- `def` [FaultTolerantShallowQuantum.mp3RawTripleWins](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1288) (L1288)
+- `def` [FaultTolerantShallowQuantum.pauliFramedMP3Wins](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean#L1299) (L1299)
+
+</details>
+
+<a id="module-de9c5faecd85"></a>
+
+<details>
+<summary>SpacetimeSyndromeDistance.lean — 99 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean`
+
+Imports: `FaultTolerantShallowQuantum.RHGLatticeL1`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [FaultTolerantShallowQuantum.rhg_cyclic_cz_all_paulis_single_gcirc_edge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L150) | 150 |
+| [FaultTolerantShallowQuantum.wallSum_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L254) | 254 |
+| [FaultTolerantShallowQuantum.wallSum_option_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L259) | 259 |
+| [FaultTolerantShallowQuantum.crossing_edge_wall_mod_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L284) | 284 |
+| [FaultTolerantShallowQuantum.edge_wallSum_mod_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L322) | 322 |
+| [FaultTolerantShallowQuantum.wallSum_syndromeCount_mod_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L359) | 359 |
+| [FaultTolerantShallowQuantum.finset_sum_mod_two_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L380) | 380 |
+| [FaultTolerantShallowQuantum.zero_syndrome_cutCount_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L393) | 393 |
+| [FaultTolerantShallowQuantum.sum_cutCount_le_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L424) | 424 |
+| [FaultTolerantShallowQuantum.gcirc_homological_distance_ge_d](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L445) | 445 |
+| [FaultTolerantShallowQuantum.list_sum_map_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L466) | 466 |
+| [FaultTolerantShallowQuantum.list_sum_map_finRange_ite_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L472) | 472 |
+| [FaultTolerantShallowQuantum.gcirc_homological_distance_tight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L504) | 504 |
+| [FaultTolerantShallowQuantum.plaq_hook_syndrome_and_cut_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L661) | 661 |
+| [FaultTolerantShallowQuantum.propagateCircuitPattern_length_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L765) | 765 |
+| [FaultTolerantShallowQuantum.syndromeCount_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L778) | 778 |
+| [FaultTolerantShallowQuantum.cutCount_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L782) | 782 |
+| [FaultTolerantShallowQuantum.rhg_circuit_level_distance_ge_d](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L790) | 790 |
+| [FaultTolerantShallowQuantum.rhg_same_syndrome_le_t_same_logical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L800) | 800 |
+| [FaultTolerantShallowQuantum.minWeightSyndromeDecoder_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L845) | 845 |
+| [FaultTolerantShallowQuantum.rhg_unique_decoding_zero_logical_flip_le_t](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L872) | 872 |
+| [FaultTolerantShallowQuantum.dualToPrimalNode_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1011) | 1011 |
+| [FaultTolerantShallowQuantum.dualEdgeIncNat_eq_primal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1019) | 1019 |
+| [FaultTolerantShallowQuantum.dualCutSliceY_eq_primal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1041) | 1041 |
+| [FaultTolerantShallowQuantum.dualFaultToPrimal_primalFaultToDual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1134) | 1134 |
+| [FaultTolerantShallowQuantum.propagateDual_map_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1141) | 1141 |
+| [FaultTolerantShallowQuantum.dualSyndromeBit_eq_primal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1174) | 1174 |
+| [FaultTolerantShallowQuantum.dualLogicalFlip_eq_primal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1187) | 1187 |
+| [FaultTolerantShallowQuantum.rhg_dual_circuit_level_distance_ge_d](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1208) | 1208 |
+| [FaultTolerantShallowQuantum.rhg_dual_unique_decoding_zero_logical_flip_le_t](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1228) | 1228 |
+
+Definitions and types:
+
+- `inductive` [FaultTolerantShallowQuantum.Pauli1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L55) (L55)
+- `def` [FaultTolerantShallowQuantum.pauliHasX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L62) (L62)
+- `def` [FaultTolerantShallowQuantum.pauliHasZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L69) (L69)
+- `abbrev` [FaultTolerantShallowQuantum.PlaqMask4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L76) (L76)
+- `def` [FaultTolerantShallowQuantum.xorPlaq4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L78) (L78)
+- `def` [FaultTolerantShallowQuantum.notPlaq4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L81) (L81)
+- `def` [FaultTolerantShallowQuantum.unitPlaq4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L85) (L85)
+- `def` [FaultTolerantShallowQuantum.afterLayerPlaq4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L92) (L92)
+- `def` [FaultTolerantShallowQuantum.rawCZPrimalMask](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L100) (L100)
+- `inductive` [FaultTolerantShallowQuantum.ReducedPlaqEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L107) (L107)
+- `def` [FaultTolerantShallowQuantum.reducedPlaqMask](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L116) (L116)
+- `def` [FaultTolerantShallowQuantum.reduceCZPrimalFault](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L125) (L125)
+- `def` [FaultTolerantShallowQuantum.PlaqStabEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L142) (L142)
+- `abbrev` [FaultTolerantShallowQuantum.CheckNode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L163) (L163)
+- `inductive` [FaultTolerantShallowQuantum.GCircEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L166) (L166)
+- `def` [FaultTolerantShallowQuantum.finCastSucc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L178) (L178)
+- `def` [FaultTolerantShallowQuantum.finSucc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L181) (L181)
+- `def` [FaultTolerantShallowQuantum.GCircEdge.leftNode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L185) (L185)
+- `def` [FaultTolerantShallowQuantum.GCircEdge.rightNode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L202) (L202)
+- `def` [FaultTolerantShallowQuantum.GCircEdge.cutSlice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L219) (L219)
+- `def` [FaultTolerantShallowQuantum.edgeIncNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L231) (L231)
+- `def` [FaultTolerantShallowQuantum.syndromeCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L235) (L235)
+- `def` [FaultTolerantShallowQuantum.syndromeBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L239) (L239)
+- `def` [FaultTolerantShallowQuantum.cutCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L243) (L243)
+- `def` [FaultTolerantShallowQuantum.primalLogicalFlip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L247) (L247)
+- `def` [FaultTolerantShallowQuantum.wallSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L251) (L251)
+- `def` [FaultTolerantShallowQuantum.straightLogicalChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L462) (L462)
+- `inductive` [FaultTolerantShallowQuantum.RHGPlaquette](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L626) (L626)
+- `def` [FaultTolerantShallowQuantum.RHGPlaquette.edge0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L633) (L633)
+- `def` [FaultTolerantShallowQuantum.RHGPlaquette.edge1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L638) (L638)
+- `def` [FaultTolerantShallowQuantum.RHGPlaquette.edge2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L643) (L643)
+- `def` [FaultTolerantShallowQuantum.RHGPlaquette.edge3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L648) (L648)
+- `def` [FaultTolerantShallowQuantum.RHGPlaquette.diag23](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L653) (L653)
+- `inductive` [FaultTolerantShallowQuantum.CircuitFault](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L741) (L741)
+- `def` [FaultTolerantShallowQuantum.propagateCircuitFault](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L749) (L749)
+- `def` [FaultTolerantShallowQuantum.propagateCircuitPattern](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L762) (L762)
+- `def` [FaultTolerantShallowQuantum.HasMatchingCircuitFault](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L833) (L833)
+- `def` [FaultTolerantShallowQuantum.minWeightSyndromeDecoder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L841) (L841)
+- `def` [FaultTolerantShallowQuantum.minWeightCircuitDecoder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L859) (L859)
+- `abbrev` [FaultTolerantShallowQuantum.DualCheckNode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L913) (L913)
+- `def` [FaultTolerantShallowQuantum.dualToPrimalNode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L916) (L916)
+- `def` [FaultTolerantShallowQuantum.primalToDualNode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L920) (L920)
+- `inductive` [FaultTolerantShallowQuantum.DualGCircEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L925) (L925)
+- `def` [FaultTolerantShallowQuantum.DualGCircEdge.lowNode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L937) (L937)
+- `def` [FaultTolerantShallowQuantum.DualGCircEdge.highNode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L954) (L954)
+- `def` [FaultTolerantShallowQuantum.DualGCircEdge.cutSliceY](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L971) (L971)
+- `def` [FaultTolerantShallowQuantum.dualEdgeToPrimal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L983) (L983)
+- `def` [FaultTolerantShallowQuantum.dualEdgeIncNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L995) (L995)
+- `def` [FaultTolerantShallowQuantum.dualSyndromeCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L998) (L998)
+- `def` [FaultTolerantShallowQuantum.dualEdgeSyndromeBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1001) (L1001)
+- `def` [FaultTolerantShallowQuantum.dualCutCountY](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1004) (L1004)
+- `def` [FaultTolerantShallowQuantum.dualEdgeLogicalFlip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1008) (L1008)
+- `inductive` [FaultTolerantShallowQuantum.DualRHGPlaquette](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1046) (L1046)
+- `def` [FaultTolerantShallowQuantum.DualRHGPlaquette.toPrimal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1051) (L1051)
+- `def` [FaultTolerantShallowQuantum.DualRHGPlaquette.edge0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1056) (L1056)
+- `def` [FaultTolerantShallowQuantum.DualRHGPlaquette.edge1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1061) (L1061)
+- `def` [FaultTolerantShallowQuantum.DualRHGPlaquette.edge2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1066) (L1066)
+- `def` [FaultTolerantShallowQuantum.DualRHGPlaquette.edge3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1071) (L1071)
+- `def` [FaultTolerantShallowQuantum.DualRHGPlaquette.diag23](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1076) (L1076)
+- `inductive` [FaultTolerantShallowQuantum.DualCircuitFault](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1082) (L1082)
+- `def` [FaultTolerantShallowQuantum.propagateDualCircuitFault](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1087) (L1087)
+- `def` [FaultTolerantShallowQuantum.propagateDualPattern](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1099) (L1099)
+- `def` [FaultTolerantShallowQuantum.dualSyndromeBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1102) (L1102)
+- `def` [FaultTolerantShallowQuantum.dualLogicalFlip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1105) (L1105)
+- `def` [FaultTolerantShallowQuantum.dualFaultToPrimal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1108) (L1108)
+- `def` [FaultTolerantShallowQuantum.primalEdgeToDual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1113) (L1113)
+- `def` [FaultTolerantShallowQuantum.primalPlaqToDual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1124) (L1124)
+- `def` [FaultTolerantShallowQuantum.primalFaultToDual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1129) (L1129)
+- `def` [FaultTolerantShallowQuantum.minWeightDualCircuitDecoder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean#L1201) (L1201)
+
+</details>
+
 <a id="module-df9d4f725566"></a>
 
 <details>
@@ -4135,308 +4545,6 @@ Definitions and types:
 - `def` [GenerativeViability.DynamicSubalgebraBoundary.drainMinusState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryTheory.lean#L305) (L305)
 - `def` [GenerativeViability.DynamicSubalgebraBoundary.diagPure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryTheory.lean#L347) (L347)
 - `def` [GenerativeViability.DynamicSubalgebraBoundary.sectorPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryTheory.lean#L393) (L393)
-
-</details>
-
-<a id="module-76cdc423a72f"></a>
-
-<details>
-<summary>DynamicSubalgebraBoundaryWitnesses.lean — 18 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryWitnesses.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryWitnesses.lean`
-
-Imports: `GenerativeViability.DynamicSubalgebraBoundaryTheory`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [GenerativeViability.DynamicSubalgebraBoundary.condExpChannel_drainWitness_eq_drainMinus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryWitnesses.lean#L17) | 17 |
-| [GenerativeViability.DynamicSubalgebraBoundary.localSubalgebra_indistinguishable_plus_minus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryWitnesses.lean#L60) | 60 |
-| [GenerativeViability.DynamicSubalgebraBoundary.drainWitnessOp_sq_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryWitnesses.lean#L71) | 71 |
-| [GenerativeViability.DynamicSubalgebraBoundary.drainWitnessOp_cube_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryWitnesses.lean#L146) | 146 |
-| [GenerativeViability.DynamicSubalgebraBoundary.witnessProjPlus_isStarProjection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryWitnesses.lean#L240) | 240 |
-| [GenerativeViability.DynamicSubalgebraBoundary.witnessProjPlus_mem_widened](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryWitnesses.lean#L271) | 271 |
-| [GenerativeViability.DynamicSubalgebraBoundary.witnessProjMinus_mem_widened](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryWitnesses.lean#L282) | 282 |
-| [GenerativeViability.DynamicSubalgebraBoundary.drainWitnessOp_mul_plus_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryWitnesses.lean#L291) | 291 |
-| [GenerativeViability.DynamicSubalgebraBoundary.drainWitnessOp_mul_minus_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryWitnesses.lean#L397) | 397 |
-| [GenerativeViability.DynamicSubalgebraBoundary.drainWitnessOp_sq_mul_states_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryWitnesses.lean#L504) | 504 |
-| [GenerativeViability.DynamicSubalgebraBoundary.witnessProjFamily_isOrthoProjFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryWitnesses.lean#L685) | 685 |
-| [GenerativeViability.DynamicSubalgebraBoundary.witnessProjFamily_commutes_drainWitnessOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryWitnesses.lean#L710) | 710 |
-| [GenerativeViability.DynamicSubalgebraBoundary.operational_subalgebra_widening_lowers_burden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryWitnesses.lean#L726) | 726 |
-| [GenerativeViability.DynamicSubalgebraBoundary.operational_widening_qubit_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryWitnesses.lean#L852) | 852 |
-
-Definitions and types:
-
-- `def` [GenerativeViability.DynamicSubalgebraBoundary.witnessProjPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryWitnesses.lean#L227) (L227)
-- `def` [GenerativeViability.DynamicSubalgebraBoundary.witnessProjMinus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryWitnesses.lean#L234) (L234)
-- `def` [GenerativeViability.DynamicSubalgebraBoundary.witnessRemDebit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryWitnesses.lean#L668) (L668)
-- `def` [GenerativeViability.DynamicSubalgebraBoundary.witnessProjFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundaryWitnesses.lean#L679) (L679)
-
-</details>
-
-<a id="module-c44b30a5248a"></a>
-
-<details>
-<summary>HoldBeforeSteering.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteering.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteering.lean`
-
-Imports: `GenerativeViability.HoldBeforeSteeringTheory`, `GenerativeViability.HoldBeforeSteeringOrdered`, `GenerativeViability.HoldBeforeSteeringWitnesses`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-5a2941fe5793"></a>
-
-<details>
-<summary>HoldBeforeSteeringOrdered.lean — 31 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean`
-
-Imports: `GenerativeViability.HoldBeforeSteeringTheory`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [GenerativeViability.HoldBeforeSteering.scaleFlowOrbit_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L103) | 103 |
-| [GenerativeViability.HoldBeforeSteering.kernel_scaleFlowOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L109) | 109 |
-| [GenerativeViability.HoldBeforeSteering.scale_add_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L153) | 153 |
-| [GenerativeViability.HoldBeforeSteering.scale_iterAdd_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L158) | 158 |
-| [GenerativeViability.HoldBeforeSteering.scaleTotalObsTerm_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L166) | 166 |
-| [GenerativeViability.HoldBeforeSteering.scaleHoldRequired_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L171) | 171 |
-| [GenerativeViability.HoldBeforeSteering.scaleSteerRequired_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L200) | 200 |
-| [GenerativeViability.HoldBeforeSteering.scaleHoldInv_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L213) | 213 |
-| [GenerativeViability.HoldBeforeSteering.scaleSteerInv_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L315) | 315 |
-| [GenerativeViability.HoldBeforeSteering.scale_inhibitory_hold_widens_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L391) | 391 |
-| [GenerativeViability.HoldBeforeSteering.scaleHoldTotalDraw_mono_of_obs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L500) | 500 |
-| [GenerativeViability.HoldBeforeSteering.scale_floor_le_add_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L538) | 538 |
-| [GenerativeViability.HoldBeforeSteering.scaleHoldPhase_at_lag_drain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L544) | 544 |
-| [GenerativeViability.HoldBeforeSteering.scaleHold_at_lag_breach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L605) | 605 |
-| [GenerativeViability.HoldBeforeSteering.scale_disturbance_breaks_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L664) | 664 |
-| [GenerativeViability.HoldBeforeSteering.natFlowSpec_consumeRev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L725) | 725 |
-| [GenerativeViability.HoldBeforeSteering.nat_flow_via_ordered_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L734) | 734 |
-
-Definitions and types:
-
-- `structure` [GenerativeViability.HoldBeforeSteering.OrderedFlowSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L18) (L18)
-- `structure` [GenerativeViability.HoldBeforeSteering.ScaleFlowState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L50) (L50)
-- `def` [GenerativeViability.HoldBeforeSteering.scaleTotalObsTerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L55) (L55)
-- `def` [GenerativeViability.HoldBeforeSteering.scaleHoldTotalDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L58) (L58)
-- `def` [GenerativeViability.HoldBeforeSteering.scaleSteerTotalDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L63) (L63)
-- `def` [GenerativeViability.HoldBeforeSteering.scaleHoldStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L68) (L68)
-- `def` [GenerativeViability.HoldBeforeSteering.scaleSteerStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L84) (L84)
-- `def` [GenerativeViability.HoldBeforeSteering.scaleFlowProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L94) (L94)
-- `def` [GenerativeViability.HoldBeforeSteering.scaleFlowOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L98) (L98)
-- `def` [GenerativeViability.HoldBeforeSteering.scaleHoldRequired](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L120) (L120)
-- `def` [GenerativeViability.HoldBeforeSteering.scaleHoldInv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L137) (L137)
-- `def` [GenerativeViability.HoldBeforeSteering.scaleSteerRequired](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L140) (L140)
-- `def` [GenerativeViability.HoldBeforeSteering.scaleSteerInv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L150) (L150)
-- `def` [GenerativeViability.HoldBeforeSteering.natFlowSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringOrdered.lean#L694) (L694)
-
-</details>
-
-<a id="module-d27fc6651415"></a>
-
-<details>
-<summary>HoldBeforeSteeringTheory.lean — 51 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean`
-
-Imports: `GenerativeViability.ReserveCoupledReading`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [GenerativeViability.HoldBeforeSteering.flowOrbit_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L63) | 63 |
-| [GenerativeViability.HoldBeforeSteering.kernel_flowOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L67) | 67 |
-| [GenerativeViability.HoldBeforeSteering.sub_sub_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L72) | 72 |
-| [GenerativeViability.HoldBeforeSteering.epiphenomenal_narrative_trajectory_equivalence_and_crash](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L81) | 81 |
-| [GenerativeViability.HoldBeforeSteering.steerInv_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L100) | 100 |
-| [GenerativeViability.HoldBeforeSteering.flowOrbit_gatedSteer_at_lag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L105) | 105 |
-| [GenerativeViability.HoldBeforeSteering.direct_flow_steering_viable_iff_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L112) | 112 |
-| [GenerativeViability.HoldBeforeSteering.holdInv_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L128) | 128 |
-| [GenerativeViability.HoldBeforeSteering.flowOrbit_holdPhase_at_lag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L133) | 133 |
-| [GenerativeViability.HoldBeforeSteering.inhibitory_hold_strictly_widens_steerable_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L140) | 140 |
-| [GenerativeViability.HoldBeforeSteering.inhibitory_hold_joins_heldForReading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L159) | 159 |
-| [GenerativeViability.HoldBeforeSteering.holdInquiryOrbit_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L256) | 256 |
-| [GenerativeViability.HoldBeforeSteering.kernel_holdInquiryOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L267) | 267 |
-| [GenerativeViability.HoldBeforeSteering.refines_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L280) | 280 |
-| [GenerativeViability.HoldBeforeSteering.refineByProbes_refines](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L284) | 284 |
-| [GenerativeViability.HoldBeforeSteering.admissibleProbeChain_properties](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L290) | 290 |
-| [GenerativeViability.HoldBeforeSteering.selectAction_stepDebit_le_fiberHeadroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L306) | 306 |
-| [GenerativeViability.HoldBeforeSteering.holdInquiry_holdPhase_at_lag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L322) | 322 |
-| [GenerativeViability.HoldBeforeSteering.holdInquiryInv_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L419) | 419 |
-| [GenerativeViability.HoldBeforeSteering.extLt_foldExtMin_of_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L577) | 577 |
-| [GenerativeViability.HoldBeforeSteering.inhibitory_hold_buys_reading_and_avoids_debit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L593) | 593 |
-| [GenerativeViability.HoldBeforeSteering.inhibitory_hold_admissible_chain_strict_debit_drop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L797) | 797 |
-
-Definitions and types:
-
-- `abbrev` [GenerativeViability.HoldBeforeSteering.FlowParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L58) (L58)
-- `abbrev` [GenerativeViability.HoldBeforeSteering.FlowState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L59) (L59)
-- `abbrev` [GenerativeViability.HoldBeforeSteering.flowProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L60) (L60)
-- `abbrev` [GenerativeViability.HoldBeforeSteering.flowOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L61) (L61)
-- `abbrev` [GenerativeViability.HoldBeforeSteering.initFlowState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L75) (L75)
-- `abbrev` [GenerativeViability.HoldBeforeSteering.reflexGrooveStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L76) (L76)
-- `abbrev` [GenerativeViability.HoldBeforeSteering.epiphenomenalNarrativeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L77) (L77)
-- `abbrev` [GenerativeViability.HoldBeforeSteering.reflexGrooveOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L78) (L78)
-- `abbrev` [GenerativeViability.HoldBeforeSteering.epiphenomenalNarrativeOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L79) (L79)
-- `abbrev` [GenerativeViability.HoldBeforeSteering.gatedSteerStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L94) (L94)
-- `abbrev` [GenerativeViability.HoldBeforeSteering.gatedSteerOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L95) (L95)
-- `abbrev` [GenerativeViability.HoldBeforeSteering.steerRequired](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L97) (L97)
-- `abbrev` [GenerativeViability.HoldBeforeSteering.steerInv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L98) (L98)
-- `abbrev` [GenerativeViability.HoldBeforeSteering.inhibitoryHoldStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L122) (L122)
-- `abbrev` [GenerativeViability.HoldBeforeSteering.inhibitoryHoldOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L123) (L123)
-- `abbrev` [GenerativeViability.HoldBeforeSteering.holdRequired](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L125) (L125)
-- `abbrev` [GenerativeViability.HoldBeforeSteering.holdInv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L126) (L126)
-- `def` [GenerativeViability.HoldBeforeSteering.holdPhaseDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L178) (L178)
-- `def` [GenerativeViability.HoldBeforeSteering.steerPhaseDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L181) (L181)
-- `def` [GenerativeViability.HoldBeforeSteering.refineByProbes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L184) (L184)
-- `def` [GenerativeViability.HoldBeforeSteering.probeChainDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L188) (L188)
-- `def` [GenerativeViability.HoldBeforeSteering.AdmissibleProbeChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L192) (L192)
-- `structure` [GenerativeViability.HoldBeforeSteering.HoldInquiryState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L200) (L200)
-- `def` [GenerativeViability.HoldBeforeSteering.initHoldInquiryState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L206) (L206)
-- `def` [GenerativeViability.HoldBeforeSteering.holdInquiryStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L210) (L210)
-- `def` [GenerativeViability.HoldBeforeSteering.holdInquiryProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L243) (L243)
-- `def` [GenerativeViability.HoldBeforeSteering.holdInquiryOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L249) (L249)
-- `def` [GenerativeViability.HoldBeforeSteering.holdInquiryRequired](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L398) (L398)
-- `def` [GenerativeViability.HoldBeforeSteering.holdInquiryInv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean#L409) (L409)
-
-</details>
-
-<a id="module-e89a65bff289"></a>
-
-<details>
-<summary>HoldBeforeSteeringWitnesses.lean — 20 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean`
-
-Imports: `GenerativeViability.HoldBeforeSteeringTheory`, `GenerativeViability.HoldBeforeSteeringOrdered`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [GenerativeViability.HoldBeforeSteering.inhibitory_hold_buys_reading_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L18) | 18 |
-| [GenerativeViability.HoldBeforeSteering.holdKeepsFloorSteerFalls_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L91) | 91 |
-| [GenerativeViability.HoldBeforeSteering.nat_pred_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L99) | 99 |
-| [GenerativeViability.HoldBeforeSteering.nat_pred_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L103) | 103 |
-| [GenerativeViability.HoldBeforeSteering.nat_sub_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L107) | 107 |
-| [GenerativeViability.HoldBeforeSteering.nat_sub_mono_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L111) | 111 |
-| [GenerativeViability.HoldBeforeSteering.add_sub_self_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L115) | 115 |
-| [GenerativeViability.HoldBeforeSteering.preHoldReserve_balanced_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L128) | 128 |
-| [GenerativeViability.HoldBeforeSteering.chronic_false_alarms_exhaust_rescue_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L147) | 147 |
-| [GenerativeViability.HoldBeforeSteering.cappedPreHoldReserve_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L213) | 213 |
-| [GenerativeViability.HoldBeforeSteering.confirmPreHoldReserve_isolated_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L247) | 247 |
-| [GenerativeViability.HoldBeforeSteering.calibrated_hold_cap_and_two_tick_confirm_rescue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L264) | 264 |
-| [GenerativeViability.HoldBeforeSteering.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L312) | 312 |
-
-Definitions and types:
-
-- `def` [GenerativeViability.HoldBeforeSteering.witnessFlowParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L79) (L79)
-- `def` [GenerativeViability.HoldBeforeSteering.HoldKeepsFloorSteerFalls](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L81) (L81)
-- `def` [GenerativeViability.HoldBeforeSteering.alarmCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L118) (L118)
-- `def` [GenerativeViability.HoldBeforeSteering.preHoldReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L122) (L122)
-- `def` [GenerativeViability.HoldBeforeSteering.cappedPreHoldReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L203) (L203)
-- `def` [GenerativeViability.HoldBeforeSteering.isolatedAlarms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L237) (L237)
-- `def` [GenerativeViability.HoldBeforeSteering.confirmPreHoldReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L241) (L241)
-
-</details>
-
-<a id="module-3ea20c899527"></a>
-
-<details>
-<summary>NonPossessiveSupport.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean`
-
-Imports: `GenerativeViability.NonPossessiveSupportTheory`, `GenerativeViability.NonPossessiveSupportWitnesses`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-129c30670916"></a>
-
-<details>
-<summary>NonPossessiveSupportTheory.lean — 57 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean`
-
-Imports: `Becoming.SharedCodes`, `Becoming.FrontierWorlds`, `Becoming.RevisionRoutes`, `Becoming.EvaluativeIndependence`, `GenerativeViability.Core`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [GenerativeViability.NonPossessiveSupport.lf_add_sub_cancel_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L95) | 95 |
-| [GenerativeViability.NonPossessiveSupport.lf_add_sub_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L99) | 99 |
-| [GenerativeViability.NonPossessiveSupport.lf_sub_add_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L103) | 103 |
-| [GenerativeViability.NonPossessiveSupport.lf_sub_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L107) | 107 |
-| [GenerativeViability.NonPossessiveSupport.lf_add_sub_assoc_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L111) | 111 |
-| [GenerativeViability.NonPossessiveSupport.lf_add_sub_add_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L117) | 117 |
-| [GenerativeViability.NonPossessiveSupport.lf_add_sub_of_le_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L123) | 123 |
-| [GenerativeViability.NonPossessiveSupport.lf_pred_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L133) | 133 |
-| [GenerativeViability.NonPossessiveSupport.lf_pred_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L137) | 137 |
-| [GenerativeViability.NonPossessiveSupport.lf_add_le_cancel_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L141) | 141 |
-| [GenerativeViability.NonPossessiveSupport.lf_add_right_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L145) | 145 |
-| [GenerativeViability.NonPossessiveSupport.lf_sub_pos_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L150) | 150 |
-| [GenerativeViability.NonPossessiveSupport.lf_mul_lt_mul_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L153) | 153 |
-| [GenerativeViability.NonPossessiveSupport.lf_sub_succ_add_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L160) | 160 |
-| [GenerativeViability.NonPossessiveSupport.martyrdomOrbit_exhausted_persists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L200) | 200 |
-| [GenerativeViability.NonPossessiveSupport.martyrdomOrbit_not_exhausted_tracks_A](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L220) | 220 |
-| [GenerativeViability.NonPossessiveSupport.martyrdomOrbit_exhausted_implies_rA_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L236) | 236 |
-| [GenerativeViability.NonPossessiveSupport.martyrdomOrbit_exists_exhausted_upTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L252) | 252 |
-| [GenerativeViability.NonPossessiveSupport.martyrdom_overgiving_crashes_giver_and_dependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L276) | 276 |
-| [GenerativeViability.NonPossessiveSupport.dutyCycleInv_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L368) | 368 |
-| [GenerativeViability.NonPossessiveSupport.dutyCycleInv_floors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L474) | 474 |
-| [GenerativeViability.NonPossessiveSupport.duty_cycle_care_cone_viable_and_rescues](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L492) | 492 |
-| [GenerativeViability.NonPossessiveSupport.solo_carer_deficit_impossibility_and_coalition_rescue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L541) | 541 |
-| [GenerativeViability.NonPossessiveSupport.possessive_vs_enabling_coupled_reserve_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L634) | 634 |
-| [GenerativeViability.NonPossessiveSupport.openInterface_preserves_internal_autonomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L730) | 730 |
-| [GenerativeViability.NonPossessiveSupport.assimilation_collapses_while_plurality_survives](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L789) | 789 |
-| [GenerativeViability.NonPossessiveSupport.plural_mixed_preferences_coexist_viably](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L850) | 850 |
-| [GenerativeViability.NonPossessiveSupport.indispensability_trap_vs_self_effacing_handoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L886) | 886 |
-
-Definitions and types:
-
-- `structure` [GenerativeViability.NonPossessiveSupport.CarePairParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L169) (L169)
-- `structure` [GenerativeViability.NonPossessiveSupport.MartyrdomState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L180) (L180)
-- `def` [GenerativeViability.NonPossessiveSupport.martyrdomStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L185) (L185)
-- `def` [GenerativeViability.NonPossessiveSupport.martyrdomOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L193) (L193)
-- `def` [GenerativeViability.NonPossessiveSupport.contCareOrbitA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L197) (L197)
-- `structure` [GenerativeViability.NonPossessiveSupport.DutyCycleState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L341) (L341)
-- `def` [GenerativeViability.NonPossessiveSupport.dutyCycleStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L346) (L346)
-- `def` [GenerativeViability.NonPossessiveSupport.dutyCycleProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L353) (L353)
-- `def` [GenerativeViability.NonPossessiveSupport.dutyCycleOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L356) (L356)
-- `def` [GenerativeViability.NonPossessiveSupport.dutyCycleInv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L360) (L360)
-- `abbrev` [GenerativeViability.NonPossessiveSupport.CouplingMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L581) (L581)
-- `def` [GenerativeViability.NonPossessiveSupport.couplingPossessive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L583) (L583)
-- `def` [GenerativeViability.NonPossessiveSupport.couplingEnabling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L584) (L584)
-- `structure` [GenerativeViability.NonPossessiveSupport.DyadicCouplingParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L586) (L586)
-- `def` [GenerativeViability.NonPossessiveSupport.coupledReserveOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L595) (L595)
-- `def` [GenerativeViability.NonPossessiveSupport.soloRenewAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L598) (L598)
-- `def` [GenerativeViability.NonPossessiveSupport.postExitSoloOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L604) (L604)
-- `def` [GenerativeViability.NonPossessiveSupport.CoupledReserveAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L607) (L607)
-- `def` [GenerativeViability.NonPossessiveSupport.PostExitAutonomous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L610) (L610)
-- `def` [GenerativeViability.NonPossessiveSupport.Possessive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L616) (L616)
-- `def` [GenerativeViability.NonPossessiveSupport.NonPossessive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L622) (L622)
-- `def` [GenerativeViability.NonPossessiveSupport.xorPartnerA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L771) (L771)
-- `def` [GenerativeViability.NonPossessiveSupport.xorPartnerB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L772) (L772)
-- `def` [GenerativeViability.NonPossessiveSupport.assimCodeInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L774) (L774)
-- `def` [GenerativeViability.NonPossessiveSupport.pluralWeightA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L837) (L837)
-- `def` [GenerativeViability.NonPossessiveSupport.pluralWeightB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L838) (L838)
-- `def` [GenerativeViability.NonPossessiveSupport.courseLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L839) (L839)
-- `def` [GenerativeViability.NonPossessiveSupport.courseRight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L840) (L840)
-- `def` [GenerativeViability.NonPossessiveSupport.weighCourse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean#L842) (L842)
 
 </details>
 

@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2991,
-    "distinct_byte_contents": 2611,
+    "lean_paths": 2996,
+    "distinct_byte_contents": 2616,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1797
+      "working-source": 1802
     },
-    "working_named_theorem_lemma_occurrences": 51731,
-    "working_explicit_named_declaration_occurrences": 79238,
+    "working_named_theorem_lemma_occurrences": 51890,
+    "working_explicit_named_declaration_occurrences": 79574,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 525,
+      "becoming-periphery": 529,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 181,
+      "core": 182,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -21639,6 +21639,51 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean",
       "sha256": "397c65128edc0e07cc8134030a53451350d495c72693d59f0fb3f9c0b8caed34",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean",
+      "sha256": "03f55818c5445d1368b8ed93bc3d013cafee98ceec7b3f89414f2d1c9dcf119b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/CircuitLevelThresholdSeparation.lean",
+      "sha256": "08371a7e8ac75f9e239fe713df76769476c03c35211b1bc32ce8b624fe915ab6",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/RHGLatticeL1.lean",
+      "sha256": "c8b5bd9540d509ab27d72a549c2b67fa992ebd368563e74e8adea066890670f6",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum/SpacetimeSyndromeDistance.lean",
+      "sha256": "d78d59e9fb427985ba42407f7c2ff434483158d06bd61d0a2657a2a713e7548c",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/HeadlineContracts.lean",
+      "sha256": "a720d5b004632c5159ae04eef03016adf1052167b0e00a2a2b4ddbd2f5507101",
       "role": "working-source",
       "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -45383,6 +45428,146 @@
       },
       "print_axioms_commands": 0
     },
+    "03f55818c5445d1368b8ed93bc3d013cafee98ceec7b3f89414f2d1c9dcf119b": {
+      "byte_size": 13260,
+      "line_count": 224,
+      "imports": [
+        "FaultTolerantShallowQuantum.RHGLatticeL1",
+        "FaultTolerantShallowQuantum.SpacetimeSyndromeDistance",
+        "FaultTolerantShallowQuantum.CircuitLevelThresholdSeparation",
+        "Becoming.FinitePrefixFirewall",
+        "OperationalSpace.Base"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "bgk3_headline_fault_tolerant_separation",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.bgk3_headline_fault_tolerant_separation",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "rhgPrefixTrace",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhgPrefixTrace",
+          "line": 98
+        },
+        {
+          "kind": "def",
+          "name": "AlwaysSubThreshold",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.AlwaysSubThreshold",
+          "line": 102
+        },
+        {
+          "kind": "def",
+          "name": "idealRHGHardware",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.idealRHGHardware",
+          "line": 106
+        },
+        {
+          "kind": "def",
+          "name": "collapseAfterRHGHardware",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.collapseAfterRHGHardware",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "idealRHG_collapse_prefix_agree",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.idealRHG_collapse_prefix_agree",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "idealRHGHardware_alwaysSubThreshold",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.idealRHGHardware_alwaysSubThreshold",
+          "line": 118
+        },
+        {
+          "kind": "theorem",
+          "name": "collapseAfterRHGHardware_fails",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.collapseAfterRHGHardware_fails",
+          "line": 121
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk3_finite_noise_prefix_wall",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.bgk3_finite_noise_prefix_wall",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk3_sound_monitor_passes_threshold_collapse",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.bgk3_sound_monitor_passes_threshold_collapse",
+          "line": 144
+        },
+        {
+          "kind": "structure",
+          "name": "BGK3System",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.BGK3System",
+          "line": 153
+        },
+        {
+          "kind": "def",
+          "name": "BGK3Law",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.BGK3Law",
+          "line": 159
+        },
+        {
+          "kind": "def",
+          "name": "bgk3WitnessSystem",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.bgk3WitnessSystem",
+          "line": 167
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk3WitnessSystem_holds",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.bgk3WitnessSystem_holds",
+          "line": 170
+        },
+        {
+          "kind": "def",
+          "name": "bgk3EvaluativeWitness",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.bgk3EvaluativeWitness",
+          "line": 179
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk3_evaluative_non_entails",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.bgk3_evaluative_non_entails",
+          "line": 191
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk3_cannot_entail_target",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.bgk3_cannot_entail_target",
+          "line": 198
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk3_fault_tolerant_separation_not_entails_p_ne_bqp",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.bgk3_fault_tolerant_separation_not_entails_p_ne_bqp",
+          "line": 208
+        },
+        {
+          "kind": "theorem",
+          "name": "bgk3_independent_local_noise_not_entails_nonmarkovian_crosstalk",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.bgk3_independent_local_noise_not_entails_nonmarkovian_crosstalk",
+          "line": 218
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "structure": 1,
+        "theorem": 11
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "040683c4b1a2c981f93271c83609e4dbf1de8c32677096af2e68669f34f031f2": {
       "byte_size": 24667,
       "line_count": 458,
@@ -54638,6 +54823,726 @@
         "inductive": 3,
         "structure": 8,
         "theorem": 59
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "08371a7e8ac75f9e239fe713df76769476c03c35211b1bc32ce8b624fe915ab6": {
+      "byte_size": 87409,
+      "line_count": 1705,
+      "imports": [
+        "FaultTolerantShallowQuantum.RHGLatticeL1",
+        "FaultTolerantShallowQuantum.SpacetimeSyndromeDistance",
+        "QuantumShallowAdvantage.ClassicalLightCone",
+        "QuantumShallowAdvantage.RandomizedSeparation",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "CircuitBits",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.CircuitBits",
+          "line": 66
+        },
+        {
+          "kind": "def",
+          "name": "circuitBitWeight",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.circuitBitWeight",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "circuitBitWeight_le_len",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.circuitBitWeight_le_len",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "circuitBernWeight",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.circuitBernWeight",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "circuitBernWeight_nonneg",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.circuitBernWeight_nonneg",
+          "line": 92
+        },
+        {
+          "kind": "def",
+          "name": "sumCircuitBits",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.sumCircuitBits",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCircuitBits_congr",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.sumCircuitBits_congr",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCircuitBits_le",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.sumCircuitBits_le",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCircuitBits_add",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.sumCircuitBits_add",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCircuitBits_sub",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.sumCircuitBits_sub",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCircuitBits_mul_left",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.sumCircuitBits_mul_left",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCircuitBits_zero",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.sumCircuitBits_zero",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCircuitBits_total_one",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.sumCircuitBits_total_one",
+          "line": 169
+        },
+        {
+          "kind": "def",
+          "name": "coversMask",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.coversMask",
+          "line": 179
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCircuitBits_coversMask",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.sumCircuitBits_coversMask",
+          "line": 186
+        },
+        {
+          "kind": "def",
+          "name": "anyMaskCovered",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.anyMaskCovered",
+          "line": 229
+        },
+        {
+          "kind": "def",
+          "name": "percolationFailProb",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.percolationFailProb",
+          "line": 233
+        },
+        {
+          "kind": "theorem",
+          "name": "percolation_witness_union_bound",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.percolation_witness_union_bound",
+          "line": 238
+        },
+        {
+          "kind": "theorem",
+          "name": "choose_le_two_pow",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.choose_le_two_pow",
+          "line": 265
+        },
+        {
+          "kind": "theorem",
+          "name": "rhg_3d_walk_witness_count_le",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhg_3d_walk_witness_count_le",
+          "line": 283
+        },
+        {
+          "kind": "def",
+          "name": "rangeFrom",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rangeFrom",
+          "line": 325
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_rangeFrom_ite_eq",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.sum_rangeFrom_ite_eq",
+          "line": 329
+        },
+        {
+          "kind": "theorem",
+          "name": "list_sum_map_add",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.list_sum_map_add",
+          "line": 350
+        },
+        {
+          "kind": "theorem",
+          "name": "list_sum_map_le",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.list_sum_map_le",
+          "line": 358
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_rangeFrom_ge",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mem_rangeFrom_ge",
+          "line": 367
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_witness_pows_eq_grouped",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.sum_witness_pows_eq_grouped",
+          "line": 376
+        },
+        {
+          "kind": "theorem",
+          "name": "geom_rangeFrom_sum_le_twice",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.geom_rangeFrom_sum_le_twice",
+          "line": 413
+        },
+        {
+          "kind": "def",
+          "name": "rhgBlockFailBound",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhgBlockFailBound",
+          "line": 430
+        },
+        {
+          "kind": "theorem",
+          "name": "rhg_percolation_tail_bound",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhg_percolation_tail_bound",
+          "line": 439
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeFails_prob_le_rhgBlockFailBound",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.decodeFails_prob_le_rhgBlockFailBound",
+          "line": 490
+        },
+        {
+          "kind": "def",
+          "name": "mp3InvSqrt2",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3InvSqrt2",
+          "line": 521
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3InvSqrt2_pow_two",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3InvSqrt2_pow_two",
+          "line": 523
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3InvSqrt2_pow_four",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3InvSqrt2_pow_four",
+          "line": 526
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3InvSqrt2_pow_six",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3InvSqrt2_pow_six",
+          "line": 531
+        },
+        {
+          "kind": "def",
+          "name": "mp3SumBool",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3SumBool",
+          "line": 537
+        },
+        {
+          "kind": "def",
+          "name": "mp3SumBool4",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3SumBool4",
+          "line": 539
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3SumBool_xor",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3SumBool_xor",
+          "line": 542
+        },
+        {
+          "kind": "def",
+          "name": "mp3Sel",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3Sel",
+          "line": 551
+        },
+        {
+          "kind": "def",
+          "name": "mp3Sign",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3Sign",
+          "line": 555
+        },
+        {
+          "kind": "def",
+          "name": "mp3BellInit",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3BellInit",
+          "line": 558
+        },
+        {
+          "kind": "def",
+          "name": "applyPauli23",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.applyPauli23",
+          "line": 564
+        },
+        {
+          "kind": "def",
+          "name": "mp3BellFramed",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3BellFramed",
+          "line": 569
+        },
+        {
+          "kind": "def",
+          "name": "applyH0",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.applyH0",
+          "line": 572
+        },
+        {
+          "kind": "def",
+          "name": "applyH1",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.applyH1",
+          "line": 575
+        },
+        {
+          "kind": "def",
+          "name": "applyH2",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.applyH2",
+          "line": 578
+        },
+        {
+          "kind": "def",
+          "name": "applyH3",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.applyH3",
+          "line": 581
+        },
+        {
+          "kind": "def",
+          "name": "applyCNOT01",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.applyCNOT01",
+          "line": 584
+        },
+        {
+          "kind": "def",
+          "name": "applyCNOT23",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.applyCNOT23",
+          "line": 587
+        },
+        {
+          "kind": "def",
+          "name": "mp3AliceCircuit",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3AliceCircuit",
+          "line": 591
+        },
+        {
+          "kind": "def",
+          "name": "mp3BobCircuit",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3BobCircuit",
+          "line": 599
+        },
+        {
+          "kind": "def",
+          "name": "mp3AliceTuple",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3AliceTuple",
+          "line": 607
+        },
+        {
+          "kind": "def",
+          "name": "mp3BobTuple",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3BobTuple",
+          "line": 612
+        },
+        {
+          "kind": "def",
+          "name": "mp3IdealBornWinProb",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3IdealBornWinProb",
+          "line": 619
+        },
+        {
+          "kind": "def",
+          "name": "mp3FramedBornWinProb",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3FramedBornWinProb",
+          "line": 628
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3AliceCircuit_comm_pauli23",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3AliceCircuit_comm_pauli23",
+          "line": 635
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3Sign_sq",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3Sign_sq",
+          "line": 648
+        },
+        {
+          "kind": "theorem",
+          "name": "applyH2_pauli23",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.applyH2_pauli23",
+          "line": 651
+        },
+        {
+          "kind": "theorem",
+          "name": "applyH3_pauli23",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.applyH3_pauli23",
+          "line": 661
+        },
+        {
+          "kind": "theorem",
+          "name": "applyCNOT23_pauli23",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.applyCNOT23_pauli23",
+          "line": 671
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3BobCircuit_pauli23_sq",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3BobCircuit_pauli23_sq",
+          "line": 684
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3BobTuple_xor_frame",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3BobTuple_xor_frame",
+          "line": 704
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3IdealBornWinProb_00",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3IdealBornWinProb_00",
+          "line": 712
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3IdealBornWinProb_01",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3IdealBornWinProb_01",
+          "line": 720
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3IdealBornWinProb_02",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3IdealBornWinProb_02",
+          "line": 728
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3IdealBornWinProb_10",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3IdealBornWinProb_10",
+          "line": 736
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3IdealBornWinProb_11",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3IdealBornWinProb_11",
+          "line": 744
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3IdealBornWinProb_12",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3IdealBornWinProb_12",
+          "line": 752
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3IdealBornWinProb_20",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3IdealBornWinProb_20",
+          "line": 760
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3IdealBornWinProb_21",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3IdealBornWinProb_21",
+          "line": 768
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3IdealBornWinProb_22",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3IdealBornWinProb_22",
+          "line": 776
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3IdealBornWinProb_one",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3IdealBornWinProb_one",
+          "line": 784
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3SumBool_congr",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3SumBool_congr",
+          "line": 796
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliFramed_mp3_born_win_prob_one",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.pauliFramed_mp3_born_win_prob_one",
+          "line": 805
+        },
+        {
+          "kind": "def",
+          "name": "allEightSectorsClean",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.allEightSectorsClean",
+          "line": 868
+        },
+        {
+          "kind": "def",
+          "name": "noisyRHGMPWinProb",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.noisyRHGMPWinProb",
+          "line": 876
+        },
+        {
+          "kind": "def",
+          "name": "rhgMerminPeresWinLowerBound",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhgMerminPeresWinLowerBound",
+          "line": 884
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCircuitBits_fin8_sum",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.sumCircuitBits_fin8_sum",
+          "line": 887
+        },
+        {
+          "kind": "theorem",
+          "name": "noisyRHGMPWinProb_ge",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.noisyRHGMPWinProb_ge",
+          "line": 909
+        },
+        {
+          "kind": "def",
+          "name": "mp3DetWinReal",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3DetWinReal",
+          "line": 988
+        },
+        {
+          "kind": "def",
+          "name": "mp3SumNine",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3SumNine",
+          "line": 992
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3CountTrue_cast_sum",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3CountTrue_cast_sum",
+          "line": 997
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3DetWinCount_eq_sumNine",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3DetWinCount_eq_sumNine",
+          "line": 1007
+        },
+        {
+          "kind": "structure",
+          "name": "RandomizedMP3Strategy",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.RandomizedMP3Strategy",
+          "line": 1016
+        },
+        {
+          "kind": "def",
+          "name": "mp3RandomizedAvgWinProb",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3RandomizedAvgWinProb",
+          "line": 1024
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3_randomized_lhv_le_eight_ninths",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3_randomized_lhv_le_eight_ninths",
+          "line": 1029
+        },
+        {
+          "kind": "def",
+          "name": "rhgExplicitPCirc",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhgExplicitPCirc",
+          "line": 1058
+        },
+        {
+          "kind": "theorem",
+          "name": "rhg_explicit_threshold_beats_eight_ninths",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhg_explicit_threshold_beats_eight_ninths",
+          "line": 1067
+        },
+        {
+          "kind": "theorem",
+          "name": "cube_le_two_pow_of_ge_ten",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.cube_le_two_pow_of_ge_ten",
+          "line": 1095
+        },
+        {
+          "kind": "theorem",
+          "name": "rhg_asymptotic_threshold_suppression",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhg_asymptotic_threshold_suppression",
+          "line": 1115
+        },
+        {
+          "kind": "abbrev",
+          "name": "MPPauliGridCircuit",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.MPPauliGridCircuit",
+          "line": 1173
+        },
+        {
+          "kind": "def",
+          "name": "encodeMP3Bit",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.encodeMP3Bit",
+          "line": 1177
+        },
+        {
+          "kind": "def",
+          "name": "mpGridInput",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mpGridInput",
+          "line": 1187
+        },
+        {
+          "kind": "def",
+          "name": "mpPauliGridQueryWins",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mpPauliGridQueryWins",
+          "line": 1195
+        },
+        {
+          "kind": "def",
+          "name": "mpPauliTripleWinCount",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mpPauliTripleWinCount",
+          "line": 1210
+        },
+        {
+          "kind": "def",
+          "name": "mpSiteCone3",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mpSiteCone3",
+          "line": 1215
+        },
+        {
+          "kind": "def",
+          "name": "mpSiteCone4",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mpSiteCone4",
+          "line": 1221
+        },
+        {
+          "kind": "theorem",
+          "name": "mpSiteCone3_length_le",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mpSiteCone3_length_le",
+          "line": 1224
+        },
+        {
+          "kind": "theorem",
+          "name": "mpSiteCone4_length_le",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mpSiteCone4_length_le",
+          "line": 1233
+        },
+        {
+          "kind": "def",
+          "name": "MPPauliIsolated",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.MPPauliIsolated",
+          "line": 1244
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_mpSiteCone3_of_wire",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mem_mpSiteCone3_of_wire",
+          "line": 1249
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_mpSiteCone4_of_wire",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mem_mpSiteCone4_of_wire",
+          "line": 1263
+        },
+        {
+          "kind": "theorem",
+          "name": "mpPauli_isolated_triple_wins_at_most_eight",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mpPauli_isolated_triple_wins_at_most_eight",
+          "line": 1279
+        },
+        {
+          "kind": "def",
+          "name": "distinctSiteTriples",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.distinctSiteTriples",
+          "line": 1349
+        },
+        {
+          "kind": "theorem",
+          "name": "list_toFinset_card_le",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.list_toFinset_card_le",
+          "line": 1352
+        },
+        {
+          "kind": "theorem",
+          "name": "fin_filter_ne_card",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.fin_filter_ne_card",
+          "line": 1361
+        },
+        {
+          "kind": "theorem",
+          "name": "fin_filter_ne_two_card",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.fin_filter_ne_two_card",
+          "line": 1368
+        },
+        {
+          "kind": "theorem",
+          "name": "distinctSiteTriples_card",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.distinctSiteTriples_card",
+          "line": 1382
+        },
+        {
+          "kind": "def",
+          "name": "mpPauliTotalWinCount",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mpPauliTotalWinCount",
+          "line": 1435
+        },
+        {
+          "kind": "theorem",
+          "name": "mpPauli_classical_nc0_win_count_le",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mpPauli_classical_nc0_win_count_le",
+          "line": 1439
+        },
+        {
+          "kind": "structure",
+          "name": "RandomizedMPPauliGridCircuit",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.RandomizedMPPauliGridCircuit",
+          "line": 1561
+        },
+        {
+          "kind": "def",
+          "name": "mpPauliDetAvgWinProb",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mpPauliDetAvgWinProb",
+          "line": 1568
+        },
+        {
+          "kind": "def",
+          "name": "mpPauliAvgClassicalWinProb",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mpPauliAvgClassicalWinProb",
+          "line": 1572
+        },
+        {
+          "kind": "theorem",
+          "name": "mpPauli_randomized_nc0_upper_bound",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mpPauli_randomized_nc0_upper_bound",
+          "line": 1580
+        },
+        {
+          "kind": "theorem",
+          "name": "rhg_beats_randomized_nc0_and_forces_log_depth",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhg_beats_randomized_nc0_and_forces_log_depth",
+          "line": 1652
+        },
+        {
+          "kind": "theorem",
+          "name": "rhg_clears_bgk1_randomized_nc0_threshold",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhg_clears_bgk1_randomized_nc0_threshold",
+          "line": 1696
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 46,
+        "inductive": 1,
+        "structure": 2,
+        "theorem": 65
       },
       "textual_markers": {
         "sorry": [],
@@ -526465,6 +527370,23 @@
       },
       "print_axioms_commands": 0
     },
+    "a720d5b004632c5159ae04eef03016adf1052167b0e00a2a2b4ddbd2f5507101": {
+      "byte_size": 14209,
+      "line_count": 279,
+      "imports": [
+        "FaultTolerantShallowQuantum"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "a749c3368a3515eacc71d996626308062282416fff69001ba1db6cc233db85ef": {
       "byte_size": 1696,
       "line_count": 28,
@@ -633807,6 +634729,645 @@
       },
       "print_axioms_commands": 0
     },
+    "c8b5bd9540d509ab27d72a549c2b67fa992ebd368563e74e8adea066890670f6": {
+      "byte_size": 52361,
+      "line_count": 1331,
+      "imports": [],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "natAbsDiff",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.natAbsDiff",
+          "line": 50
+        },
+        {
+          "kind": "theorem",
+          "name": "natAbsDiff_zero_left",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.natAbsDiff_zero_left",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "natAbsDiff_zero_right",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.natAbsDiff_zero_right",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "natAbsDiff_self",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.natAbsDiff_self",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "natAbsDiff_symm",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.natAbsDiff_symm",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "natAbsDiff_succ_right",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.natAbsDiff_succ_right",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "natAbsDiff_succ_left",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.natAbsDiff_succ_left",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "natAbsDiff_add_cancel_left",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.natAbsDiff_add_cancel_left",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "natAbsDiff_le_add_right",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.natAbsDiff_le_add_right",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "natAbsDiff_le_sum",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.natAbsDiff_le_sum",
+          "line": 97
+        },
+        {
+          "kind": "theorem",
+          "name": "natAbsDiff_triangle",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.natAbsDiff_triangle",
+          "line": 106
+        },
+        {
+          "kind": "def",
+          "name": "isOddNat",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.isOddNat",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "isOddNat_succ",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.isOddNat_succ",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "isOddNat_double",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.isOddNat_double",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "isOddNat_double_succ",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.isOddNat_double_succ",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "isOddNat_double_add_two",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.isOddNat_double_add_two",
+          "line": 150
+        },
+        {
+          "kind": "theorem",
+          "name": "natBeq_refl",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.natBeq_refl",
+          "line": 153
+        },
+        {
+          "kind": "def",
+          "name": "boolToNat",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.boolToNat",
+          "line": 158
+        },
+        {
+          "kind": "def",
+          "name": "rhgBoolEq",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhgBoolEq",
+          "line": 163
+        },
+        {
+          "kind": "theorem",
+          "name": "rhgBoolEq_true_eq",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhgBoolEq_true_eq",
+          "line": 169
+        },
+        {
+          "kind": "theorem",
+          "name": "rhgBoolAnd_left",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhgBoolAnd_left",
+          "line": 176
+        },
+        {
+          "kind": "theorem",
+          "name": "rhgBoolAnd_right",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhgBoolAnd_right",
+          "line": 181
+        },
+        {
+          "kind": "structure",
+          "name": "RHGCoord",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.RHGCoord",
+          "line": 189
+        },
+        {
+          "kind": "theorem",
+          "name": "rhgCoord_eq",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhgCoord_eq",
+          "line": 195
+        },
+        {
+          "kind": "def",
+          "name": "inRHGLattice",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.inRHGLattice",
+          "line": 205
+        },
+        {
+          "kind": "def",
+          "name": "l1Dist",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.l1Dist",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "l1Dist_self",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.l1Dist_self",
+          "line": 212
+        },
+        {
+          "kind": "theorem",
+          "name": "l1Dist_symm",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.l1Dist_symm",
+          "line": 216
+        },
+        {
+          "kind": "theorem",
+          "name": "l1Dist_triangle",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.l1Dist_triangle",
+          "line": 220
+        },
+        {
+          "kind": "def",
+          "name": "parityWeight",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.parityWeight",
+          "line": 245
+        },
+        {
+          "kind": "inductive",
+          "name": "RHGCellRole",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.RHGCellRole",
+          "line": 249
+        },
+        {
+          "kind": "def",
+          "name": "rhgRole",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhgRole",
+          "line": 257
+        },
+        {
+          "kind": "def",
+          "name": "isRHGQubit",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.isRHGQubit",
+          "line": 265
+        },
+        {
+          "kind": "inductive",
+          "name": "EdgeAxis",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.EdgeAxis",
+          "line": 273
+        },
+        {
+          "kind": "inductive",
+          "name": "FacePlane",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.FacePlane",
+          "line": 279
+        },
+        {
+          "kind": "inductive",
+          "name": "StepDir",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.StepDir",
+          "line": 285
+        },
+        {
+          "kind": "inductive",
+          "name": "Color4",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.Color4",
+          "line": 294
+        },
+        {
+          "kind": "def",
+          "name": "stepCoord",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.stepCoord",
+          "line": 301
+        },
+        {
+          "kind": "theorem",
+          "name": "stepCoord_l1Dist_one",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.stepCoord_l1Dist_one",
+          "line": 310
+        },
+        {
+          "kind": "def",
+          "name": "StepDir.opposite",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.StepDir.opposite",
+          "line": 349
+        },
+        {
+          "kind": "theorem",
+          "name": "stepCoord_opposite",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.stepCoord_opposite",
+          "line": 358
+        },
+        {
+          "kind": "def",
+          "name": "edgeAxisOf",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.edgeAxisOf",
+          "line": 379
+        },
+        {
+          "kind": "def",
+          "name": "facePlaneOf",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.facePlaneOf",
+          "line": 400
+        },
+        {
+          "kind": "def",
+          "name": "czColorOf",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.czColorOf",
+          "line": 428
+        },
+        {
+          "kind": "def",
+          "name": "IsRHGCZGate",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.IsRHGCZGate",
+          "line": 457
+        },
+        {
+          "kind": "theorem",
+          "name": "rhgCZGate_bipartite_and_local",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhgCZGate_bipartite_and_local",
+          "line": 464
+        },
+        {
+          "kind": "def",
+          "name": "optIsSome",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.optIsSome",
+          "line": 587
+        },
+        {
+          "kind": "theorem",
+          "name": "opt_none_ne_some",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.opt_none_ne_some",
+          "line": 591
+        },
+        {
+          "kind": "theorem",
+          "name": "opt_some_ne_none",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.opt_some_ne_none",
+          "line": 594
+        },
+        {
+          "kind": "theorem",
+          "name": "czColorOf_edge_injective",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.czColorOf_edge_injective",
+          "line": 598
+        },
+        {
+          "kind": "def",
+          "name": "targetFacePlane",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.targetFacePlane",
+          "line": 607
+        },
+        {
+          "kind": "theorem",
+          "name": "stepCoord_facePlane",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.stepCoord_facePlane",
+          "line": 636
+        },
+        {
+          "kind": "theorem",
+          "name": "czColorOf_face_injective",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.czColorOf_face_injective",
+          "line": 730
+        },
+        {
+          "kind": "theorem",
+          "name": "rhg_cz_layer_pairwise_disjoint",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhg_cz_layer_pairwise_disjoint",
+          "line": 750
+        },
+        {
+          "kind": "def",
+          "name": "primalCellFaces",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.primalCellFaces",
+          "line": 786
+        },
+        {
+          "kind": "def",
+          "name": "primalCellEdges",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.primalCellEdges",
+          "line": 796
+        },
+        {
+          "kind": "def",
+          "name": "dualCellEdges",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.dualCellEdges",
+          "line": 812
+        },
+        {
+          "kind": "def",
+          "name": "dualCellFaces",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.dualCellFaces",
+          "line": 822
+        },
+        {
+          "kind": "def",
+          "name": "countL1Neighbors",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.countL1Neighbors",
+          "line": 838
+        },
+        {
+          "kind": "theorem",
+          "name": "l1Dist_translate",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.l1Dist_translate",
+          "line": 843
+        },
+        {
+          "kind": "def",
+          "name": "shiftCoord",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.shiftCoord",
+          "line": 849
+        },
+        {
+          "kind": "theorem",
+          "name": "countL1Neighbors_shift",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.countL1Neighbors_shift",
+          "line": 852
+        },
+        {
+          "kind": "theorem",
+          "name": "primalCellFaces_eq_shift",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.primalCellFaces_eq_shift",
+          "line": 866
+        },
+        {
+          "kind": "theorem",
+          "name": "primalCellEdges_eq_shift",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.primalCellEdges_eq_shift",
+          "line": 869
+        },
+        {
+          "kind": "theorem",
+          "name": "dualCellEdges_eq_shift",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.dualCellEdges_eq_shift",
+          "line": 872
+        },
+        {
+          "kind": "theorem",
+          "name": "dualCellFaces_eq_shift",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.dualCellFaces_eq_shift",
+          "line": 875
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_map_elim",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mem_map_elim",
+          "line": 878
+        },
+        {
+          "kind": "theorem",
+          "name": "rhg_primal_cell_edge_incidence_two",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhg_primal_cell_edge_incidence_two",
+          "line": 894
+        },
+        {
+          "kind": "theorem",
+          "name": "rhg_dual_cell_face_incidence_two",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhg_dual_cell_face_incidence_two",
+          "line": 931
+        },
+        {
+          "kind": "inductive",
+          "name": "RHGLayerKind",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.RHGLayerKind",
+          "line": 966
+        },
+        {
+          "kind": "def",
+          "name": "rhgFoliationSchedule",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhgFoliationSchedule",
+          "line": 974
+        },
+        {
+          "kind": "theorem",
+          "name": "rhg_prep_depth_eq_six",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhg_prep_depth_eq_six",
+          "line": 984
+        },
+        {
+          "kind": "def",
+          "name": "layerCausalRadius",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.layerCausalRadius",
+          "line": 989
+        },
+        {
+          "kind": "def",
+          "name": "scheduleCausalRadius",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.scheduleCausalRadius",
+          "line": 995
+        },
+        {
+          "kind": "def",
+          "name": "OneLayerReach",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.OneLayerReach",
+          "line": 1001
+        },
+        {
+          "kind": "inductive",
+          "name": "CausalReach",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.CausalReach",
+          "line": 1008
+        },
+        {
+          "kind": "theorem",
+          "name": "oneLayerReach_l1Dist_le",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.oneLayerReach_l1Dist_le",
+          "line": 1014
+        },
+        {
+          "kind": "theorem",
+          "name": "causalReach_l1Dist_le",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.causalReach_l1Dist_le",
+          "line": 1042
+        },
+        {
+          "kind": "theorem",
+          "name": "rhg_causal_lightcone_radius_le_six",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhg_causal_lightcone_radius_le_six",
+          "line": 1056
+        },
+        {
+          "kind": "inductive",
+          "name": "MPIdx3",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.MPIdx3",
+          "line": 1065
+        },
+        {
+          "kind": "def",
+          "name": "allMP3Queries",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.allMP3Queries",
+          "line": 1071
+        },
+        {
+          "kind": "structure",
+          "name": "DetMP3Strategy",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.DetMP3Strategy",
+          "line": 1079
+        },
+        {
+          "kind": "def",
+          "name": "mp3RowEntry",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3RowEntry",
+          "line": 1100
+        },
+        {
+          "kind": "def",
+          "name": "mp3ColEntry",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3ColEntry",
+          "line": 1113
+        },
+        {
+          "kind": "def",
+          "name": "mp3ColTarget",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3ColTarget",
+          "line": 1126
+        },
+        {
+          "kind": "def",
+          "name": "mp3DetWins",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3DetWins",
+          "line": 1132
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3Xor_pair3",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3Xor_pair3",
+          "line": 1138
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3_nine_xor_row_eq_col",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3_nine_xor_row_eq_col",
+          "line": 1143
+        },
+        {
+          "kind": "theorem",
+          "name": "rhg_mp_det_no_all_nine",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhg_mp_det_no_all_nine",
+          "line": 1152
+        },
+        {
+          "kind": "def",
+          "name": "mp3AllTrue",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3AllTrue",
+          "line": 1188
+        },
+        {
+          "kind": "def",
+          "name": "mp3CountTrue",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3CountTrue",
+          "line": 1192
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3CountTrue_le_length",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3CountTrue_le_length",
+          "line": 1197
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3CountTrue_lt_of_not_allTrue",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3CountTrue_lt_of_not_allTrue",
+          "line": 1202
+        },
+        {
+          "kind": "def",
+          "name": "mp3DetWinCount",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3DetWinCount",
+          "line": 1209
+        },
+        {
+          "kind": "theorem",
+          "name": "mp3_not_all_nine_bool",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3_not_all_nine_bool",
+          "line": 1212
+        },
+        {
+          "kind": "theorem",
+          "name": "rhg_mp_det_win_count_le_eight",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhg_mp_det_win_count_le_eight",
+          "line": 1249
+        },
+        {
+          "kind": "def",
+          "name": "mp3EightWinStrategy",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3EightWinStrategy",
+          "line": 1257
+        },
+        {
+          "kind": "theorem",
+          "name": "rhg_mp_det_tight_eight",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhg_mp_det_tight_eight",
+          "line": 1267
+        },
+        {
+          "kind": "def",
+          "name": "bobFrameReadoutFlip",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.bobFrameReadoutFlip",
+          "line": 1272
+        },
+        {
+          "kind": "def",
+          "name": "bobFrameColMask",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.bobFrameColMask",
+          "line": 1280
+        },
+        {
+          "kind": "def",
+          "name": "mp3RawTripleWins",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.mp3RawTripleWins",
+          "line": 1288
+        },
+        {
+          "kind": "def",
+          "name": "pauliFramedMP3Wins",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.pauliFramedMP3Wins",
+          "line": 1299
+        },
+        {
+          "kind": "theorem",
+          "name": "rhg_mp_pauli_framed_local_bound",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhg_mp_pauli_framed_local_bound",
+          "line": 1309
+        }
+      ],
+      "declaration_counts": {
+        "def": 40,
+        "inductive": 8,
+        "structure": 2,
+        "theorem": 53
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "c8c36b6b31587e4926419a8bf9a23c1e4a20f1bbb53c1249b3ee56ee46452da3": {
       "byte_size": 21666,
       "line_count": 491,
@@ -673538,6 +675099,624 @@
       "declaration_counts": {
         "def": 3,
         "theorem": 40
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "d78d59e9fb427985ba42407f7c2ff434483158d06bd61d0a2657a2a713e7548c": {
+      "byte_size": 62022,
+      "line_count": 1256,
+      "imports": [
+        "FaultTolerantShallowQuantum.RHGLatticeL1",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "Pauli1",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.Pauli1",
+          "line": 55
+        },
+        {
+          "kind": "def",
+          "name": "pauliHasX",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.pauliHasX",
+          "line": 62
+        },
+        {
+          "kind": "def",
+          "name": "pauliHasZ",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.pauliHasZ",
+          "line": 69
+        },
+        {
+          "kind": "abbrev",
+          "name": "PlaqMask4",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.PlaqMask4",
+          "line": 76
+        },
+        {
+          "kind": "def",
+          "name": "xorPlaq4",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.xorPlaq4",
+          "line": 78
+        },
+        {
+          "kind": "def",
+          "name": "notPlaq4",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.notPlaq4",
+          "line": 81
+        },
+        {
+          "kind": "def",
+          "name": "unitPlaq4",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.unitPlaq4",
+          "line": 85
+        },
+        {
+          "kind": "def",
+          "name": "afterLayerPlaq4",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.afterLayerPlaq4",
+          "line": 92
+        },
+        {
+          "kind": "def",
+          "name": "rawCZPrimalMask",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rawCZPrimalMask",
+          "line": 100
+        },
+        {
+          "kind": "inductive",
+          "name": "ReducedPlaqEdge",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.ReducedPlaqEdge",
+          "line": 107
+        },
+        {
+          "kind": "def",
+          "name": "reducedPlaqMask",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.reducedPlaqMask",
+          "line": 116
+        },
+        {
+          "kind": "def",
+          "name": "reduceCZPrimalFault",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.reduceCZPrimalFault",
+          "line": 125
+        },
+        {
+          "kind": "def",
+          "name": "PlaqStabEquiv",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.PlaqStabEquiv",
+          "line": 142
+        },
+        {
+          "kind": "theorem",
+          "name": "rhg_cyclic_cz_all_paulis_single_gcirc_edge",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhg_cyclic_cz_all_paulis_single_gcirc_edge",
+          "line": 150
+        },
+        {
+          "kind": "abbrev",
+          "name": "CheckNode",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.CheckNode",
+          "line": 163
+        },
+        {
+          "kind": "inductive",
+          "name": "GCircEdge",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.GCircEdge",
+          "line": 166
+        },
+        {
+          "kind": "def",
+          "name": "finCastSucc",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.finCastSucc",
+          "line": 178
+        },
+        {
+          "kind": "def",
+          "name": "finSucc",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.finSucc",
+          "line": 181
+        },
+        {
+          "kind": "def",
+          "name": "GCircEdge.leftNode",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.GCircEdge.leftNode",
+          "line": 185
+        },
+        {
+          "kind": "def",
+          "name": "GCircEdge.rightNode",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.GCircEdge.rightNode",
+          "line": 202
+        },
+        {
+          "kind": "def",
+          "name": "GCircEdge.cutSlice",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.GCircEdge.cutSlice",
+          "line": 219
+        },
+        {
+          "kind": "def",
+          "name": "edgeIncNat",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.edgeIncNat",
+          "line": 231
+        },
+        {
+          "kind": "def",
+          "name": "syndromeCount",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.syndromeCount",
+          "line": 235
+        },
+        {
+          "kind": "def",
+          "name": "syndromeBit",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.syndromeBit",
+          "line": 239
+        },
+        {
+          "kind": "def",
+          "name": "cutCount",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.cutCount",
+          "line": 243
+        },
+        {
+          "kind": "def",
+          "name": "primalLogicalFlip",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.primalLogicalFlip",
+          "line": 247
+        },
+        {
+          "kind": "def",
+          "name": "wallSum",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.wallSum",
+          "line": 251
+        },
+        {
+          "kind": "theorem",
+          "name": "wallSum_add",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.wallSum_add",
+          "line": 254
+        },
+        {
+          "kind": "theorem",
+          "name": "wallSum_option_eq",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.wallSum_option_eq",
+          "line": 259
+        },
+        {
+          "kind": "theorem",
+          "name": "crossing_edge_wall_mod_two",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.crossing_edge_wall_mod_two",
+          "line": 284
+        },
+        {
+          "kind": "theorem",
+          "name": "edge_wallSum_mod_two",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.edge_wallSum_mod_two",
+          "line": 322
+        },
+        {
+          "kind": "theorem",
+          "name": "wallSum_syndromeCount_mod_two",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.wallSum_syndromeCount_mod_two",
+          "line": 359
+        },
+        {
+          "kind": "theorem",
+          "name": "finset_sum_mod_two_eq_zero",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.finset_sum_mod_two_eq_zero",
+          "line": 380
+        },
+        {
+          "kind": "theorem",
+          "name": "zero_syndrome_cutCount_const",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.zero_syndrome_cutCount_const",
+          "line": 393
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_cutCount_le_length",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.sum_cutCount_le_length",
+          "line": 424
+        },
+        {
+          "kind": "theorem",
+          "name": "gcirc_homological_distance_ge_d",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.gcirc_homological_distance_ge_d",
+          "line": 445
+        },
+        {
+          "kind": "def",
+          "name": "straightLogicalChain",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.straightLogicalChain",
+          "line": 462
+        },
+        {
+          "kind": "theorem",
+          "name": "list_sum_map_zero",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.list_sum_map_zero",
+          "line": 466
+        },
+        {
+          "kind": "theorem",
+          "name": "list_sum_map_finRange_ite_eq",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.list_sum_map_finRange_ite_eq",
+          "line": 472
+        },
+        {
+          "kind": "theorem",
+          "name": "gcirc_homological_distance_tight",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.gcirc_homological_distance_tight",
+          "line": 504
+        },
+        {
+          "kind": "inductive",
+          "name": "RHGPlaquette",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.RHGPlaquette",
+          "line": 626
+        },
+        {
+          "kind": "def",
+          "name": "RHGPlaquette.edge0",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.RHGPlaquette.edge0",
+          "line": 633
+        },
+        {
+          "kind": "def",
+          "name": "RHGPlaquette.edge1",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.RHGPlaquette.edge1",
+          "line": 638
+        },
+        {
+          "kind": "def",
+          "name": "RHGPlaquette.edge2",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.RHGPlaquette.edge2",
+          "line": 643
+        },
+        {
+          "kind": "def",
+          "name": "RHGPlaquette.edge3",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.RHGPlaquette.edge3",
+          "line": 648
+        },
+        {
+          "kind": "def",
+          "name": "RHGPlaquette.diag23",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.RHGPlaquette.diag23",
+          "line": 653
+        },
+        {
+          "kind": "theorem",
+          "name": "plaq_hook_syndrome_and_cut_equiv",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.plaq_hook_syndrome_and_cut_equiv",
+          "line": 661
+        },
+        {
+          "kind": "inductive",
+          "name": "CircuitFault",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.CircuitFault",
+          "line": 741
+        },
+        {
+          "kind": "def",
+          "name": "propagateCircuitFault",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.propagateCircuitFault",
+          "line": 749
+        },
+        {
+          "kind": "def",
+          "name": "propagateCircuitPattern",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.propagateCircuitPattern",
+          "line": 762
+        },
+        {
+          "kind": "theorem",
+          "name": "propagateCircuitPattern_length_le",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.propagateCircuitPattern_length_le",
+          "line": 765
+        },
+        {
+          "kind": "theorem",
+          "name": "syndromeCount_append",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.syndromeCount_append",
+          "line": 778
+        },
+        {
+          "kind": "theorem",
+          "name": "cutCount_append",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.cutCount_append",
+          "line": 782
+        },
+        {
+          "kind": "theorem",
+          "name": "rhg_circuit_level_distance_ge_d",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhg_circuit_level_distance_ge_d",
+          "line": 790
+        },
+        {
+          "kind": "theorem",
+          "name": "rhg_same_syndrome_le_t_same_logical",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhg_same_syndrome_le_t_same_logical",
+          "line": 800
+        },
+        {
+          "kind": "def",
+          "name": "HasMatchingCircuitFault",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.HasMatchingCircuitFault",
+          "line": 833
+        },
+        {
+          "kind": "def",
+          "name": "minWeightSyndromeDecoder",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.minWeightSyndromeDecoder",
+          "line": 841
+        },
+        {
+          "kind": "theorem",
+          "name": "minWeightSyndromeDecoder_spec",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.minWeightSyndromeDecoder_spec",
+          "line": 845
+        },
+        {
+          "kind": "def",
+          "name": "minWeightCircuitDecoder",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.minWeightCircuitDecoder",
+          "line": 859
+        },
+        {
+          "kind": "theorem",
+          "name": "rhg_unique_decoding_zero_logical_flip_le_t",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhg_unique_decoding_zero_logical_flip_le_t",
+          "line": 872
+        },
+        {
+          "kind": "abbrev",
+          "name": "DualCheckNode",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.DualCheckNode",
+          "line": 913
+        },
+        {
+          "kind": "def",
+          "name": "dualToPrimalNode",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.dualToPrimalNode",
+          "line": 916
+        },
+        {
+          "kind": "def",
+          "name": "primalToDualNode",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.primalToDualNode",
+          "line": 920
+        },
+        {
+          "kind": "inductive",
+          "name": "DualGCircEdge",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.DualGCircEdge",
+          "line": 925
+        },
+        {
+          "kind": "def",
+          "name": "DualGCircEdge.lowNode",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.DualGCircEdge.lowNode",
+          "line": 937
+        },
+        {
+          "kind": "def",
+          "name": "DualGCircEdge.highNode",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.DualGCircEdge.highNode",
+          "line": 954
+        },
+        {
+          "kind": "def",
+          "name": "DualGCircEdge.cutSliceY",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.DualGCircEdge.cutSliceY",
+          "line": 971
+        },
+        {
+          "kind": "def",
+          "name": "dualEdgeToPrimal",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.dualEdgeToPrimal",
+          "line": 983
+        },
+        {
+          "kind": "def",
+          "name": "dualEdgeIncNat",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.dualEdgeIncNat",
+          "line": 995
+        },
+        {
+          "kind": "def",
+          "name": "dualSyndromeCount",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.dualSyndromeCount",
+          "line": 998
+        },
+        {
+          "kind": "def",
+          "name": "dualEdgeSyndromeBit",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.dualEdgeSyndromeBit",
+          "line": 1001
+        },
+        {
+          "kind": "def",
+          "name": "dualCutCountY",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.dualCutCountY",
+          "line": 1004
+        },
+        {
+          "kind": "def",
+          "name": "dualEdgeLogicalFlip",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.dualEdgeLogicalFlip",
+          "line": 1008
+        },
+        {
+          "kind": "theorem",
+          "name": "dualToPrimalNode_inj",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.dualToPrimalNode_inj",
+          "line": 1011
+        },
+        {
+          "kind": "theorem",
+          "name": "dualEdgeIncNat_eq_primal",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.dualEdgeIncNat_eq_primal",
+          "line": 1019
+        },
+        {
+          "kind": "theorem",
+          "name": "dualCutSliceY_eq_primal",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.dualCutSliceY_eq_primal",
+          "line": 1041
+        },
+        {
+          "kind": "inductive",
+          "name": "DualRHGPlaquette",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.DualRHGPlaquette",
+          "line": 1046
+        },
+        {
+          "kind": "def",
+          "name": "DualRHGPlaquette.toPrimal",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.DualRHGPlaquette.toPrimal",
+          "line": 1051
+        },
+        {
+          "kind": "def",
+          "name": "DualRHGPlaquette.edge0",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.DualRHGPlaquette.edge0",
+          "line": 1056
+        },
+        {
+          "kind": "def",
+          "name": "DualRHGPlaquette.edge1",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.DualRHGPlaquette.edge1",
+          "line": 1061
+        },
+        {
+          "kind": "def",
+          "name": "DualRHGPlaquette.edge2",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.DualRHGPlaquette.edge2",
+          "line": 1066
+        },
+        {
+          "kind": "def",
+          "name": "DualRHGPlaquette.edge3",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.DualRHGPlaquette.edge3",
+          "line": 1071
+        },
+        {
+          "kind": "def",
+          "name": "DualRHGPlaquette.diag23",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.DualRHGPlaquette.diag23",
+          "line": 1076
+        },
+        {
+          "kind": "inductive",
+          "name": "DualCircuitFault",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.DualCircuitFault",
+          "line": 1082
+        },
+        {
+          "kind": "def",
+          "name": "propagateDualCircuitFault",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.propagateDualCircuitFault",
+          "line": 1087
+        },
+        {
+          "kind": "def",
+          "name": "propagateDualPattern",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.propagateDualPattern",
+          "line": 1099
+        },
+        {
+          "kind": "def",
+          "name": "dualSyndromeBit",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.dualSyndromeBit",
+          "line": 1102
+        },
+        {
+          "kind": "def",
+          "name": "dualLogicalFlip",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.dualLogicalFlip",
+          "line": 1105
+        },
+        {
+          "kind": "def",
+          "name": "dualFaultToPrimal",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.dualFaultToPrimal",
+          "line": 1108
+        },
+        {
+          "kind": "def",
+          "name": "primalEdgeToDual",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.primalEdgeToDual",
+          "line": 1113
+        },
+        {
+          "kind": "def",
+          "name": "primalPlaqToDual",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.primalPlaqToDual",
+          "line": 1124
+        },
+        {
+          "kind": "def",
+          "name": "primalFaultToDual",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.primalFaultToDual",
+          "line": 1129
+        },
+        {
+          "kind": "theorem",
+          "name": "dualFaultToPrimal_primalFaultToDual",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.dualFaultToPrimal_primalFaultToDual",
+          "line": 1134
+        },
+        {
+          "kind": "theorem",
+          "name": "propagateDual_map_eq",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.propagateDual_map_eq",
+          "line": 1141
+        },
+        {
+          "kind": "theorem",
+          "name": "dualSyndromeBit_eq_primal",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.dualSyndromeBit_eq_primal",
+          "line": 1174
+        },
+        {
+          "kind": "theorem",
+          "name": "dualLogicalFlip_eq_primal",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.dualLogicalFlip_eq_primal",
+          "line": 1187
+        },
+        {
+          "kind": "def",
+          "name": "minWeightDualCircuitDecoder",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.minWeightDualCircuitDecoder",
+          "line": 1201
+        },
+        {
+          "kind": "theorem",
+          "name": "rhg_dual_circuit_level_distance_ge_d",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhg_dual_circuit_level_distance_ge_d",
+          "line": 1208
+        },
+        {
+          "kind": "theorem",
+          "name": "rhg_dual_unique_decoding_zero_logical_flip_le_t",
+          "qualified_name_hint": "FaultTolerantShallowQuantum.rhg_dual_unique_decoding_zero_logical_flip_le_t",
+          "line": 1228
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 3,
+        "def": 58,
+        "inductive": 8,
+        "theorem": 30
       },
       "textual_markers": {
         "sorry": [],
