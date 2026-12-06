@@ -99,6 +99,10 @@
         "LinearBlankets",
         "SlowingDown",
         "FoldBifurcation"
+      ],
+      "compat_alias_modules": [
+        "FiniteProbKrylov",
+        "ObservationalFidelity"
       ]
     },
     "L3-operator": {
@@ -119,6 +123,24 @@
         "UmegakiDPI",
         "QuantumMultiBody",
         "UniversalKernel",
+        "LayerJoins.SureSafety",
+        "LayerJoins.SharpCompatibility",
+        "LayerJoins.ContextJoin",
+        "LayerJoins.DiagonalImage",
+        "LayerJoins.ClassicalFamilies",
+        "LayerJoins.PairwiseTables",
+        "LayerJoins.GeneratedCones",
+        "LayerJoins.FiniteSeparation",
+        "LayerJoins.FinitelyGeneratedCones",
+        "LayerJoins.DualClosed",
+        "LayerJoins.ClosedCones",
+        "LayerJoins.DiscCone",
+        "LayerJoins.QuantumCone",
+        "LayerJoins.PauliCompatibility",
+        "LayerJoins.Dephasing",
+        "LayerJoins.GlobalTables"
+      ],
+      "compat_alias_modules": [
         "LayerJoins.SureSafety",
         "LayerJoins.SharpCompatibility",
         "LayerJoins.ContextJoin",
@@ -326,6 +348,9 @@
         "QuantumAC0Advantage",
         "PnPFrontierBridge",
         "PolyTimeOversight"
+      ],
+      "compat_alias_modules": [
+        "PassThrough"
       ]
     }
   }
