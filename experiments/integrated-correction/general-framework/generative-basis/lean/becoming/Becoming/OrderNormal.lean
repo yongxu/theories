@@ -1,4 +1,5 @@
-import Becoming.IdleRemoval
+import Becoming.OneEndWhateverOrder
+import Becoming.CoreHelpers
 
 /-!
 # The order of exchanges completed: normal form, census, least footprint
@@ -521,6 +522,734 @@ end Footprinted
 
 /-! ## The lexicographic normal form -/
 
+section DistinctStretches
+
+/-- Zero-based index of `x` in `w` (`w.length` if absent). -/
+def posIn (x : Nat) : List Nat → Nat
+  | [] => 0
+  | a :: as => if x = a then 0 else posIn x as + 1
+
+theorem posIn_cons_eq (x : Nat) (as : List Nat) : posIn x (x :: as) = 0 := by
+  change (if x = x then 0 else _) = 0; rw [if_pos rfl]
+
+theorem posIn_cons_ne {x a : Nat} (as : List Nat) (h : x ≠ a) :
+    posIn x (a :: as) = posIn x as + 1 := by
+  change (if x = a then 0 else posIn x as + 1) = _; rw [if_neg h]
+
+/-- Element of a `Nat` list at index `k` (`0` past the end). -/
+def nthNat : List Nat → Nat → Nat
+  | [], _ => 0
+  | a :: _, 0 => a
+  | _ :: as, k + 1 => nthNat as k
+
+theorem nthNat_mem : ∀ {w : List Nat} {k : Nat}, k < w.length → nthNat w k ∈ w
+  | [], _, lt => absurd lt (Nat.not_lt_zero _)
+  | _ :: _, 0, _ => .head _
+  | _ :: _, _ + 1, lt => .tail _ (nthNat_mem (Nat.lt_of_succ_lt_succ lt))
+
+theorem posIn_lt_length {x : Nat} : ∀ {w : List Nat}, x ∈ w → posIn x w < w.length
+  | [], mem => nomatch mem
+  | a :: as, mem => by
+    unfold posIn
+    by_cases h : x = a
+    · rw [if_pos h]; exact Nat.zero_lt_succ _
+    · rw [if_neg h]
+      exact Nat.succ_lt_succ (posIn_lt_length ((ListTests.mem_cons_iff.mp mem).resolve_left h))
+
+theorem nthNat_posIn {x : Nat} : ∀ {w : List Nat}, x ∈ w → nthNat w (posIn x w) = x
+  | [], mem => nomatch mem
+  | a :: as, mem => by
+    unfold posIn
+    by_cases h : x = a
+    · rw [if_pos h]; exact h.symm
+    · rw [if_neg h]; exact nthNat_posIn ((ListTests.mem_cons_iff.mp mem).resolve_left h)
+
+theorem posIn_nthNat : ∀ {w : List Nat} {k : Nat}, Distinct w → k < w.length →
+    posIn (nthNat w k) w = k
+  | [], _, _, lt => absurd lt (Nat.not_lt_zero _)
+  | _ :: _, 0, _, _ => by unfold nthNat posIn; rw [if_pos rfl]
+  | a :: as, k + 1, ⟨fresh, dist⟩, lt => by
+    unfold nthNat posIn
+    have mem : nthNat as k ∈ as := nthNat_mem (Nat.lt_of_succ_lt_succ lt)
+    have ne : nthNat as k ≠ a := fun same => fresh (same ▸ mem)
+    rw [if_neg ne]
+    exact congrArg Nat.succ (posIn_nthNat dist (Nat.lt_of_succ_lt_succ lt))
+
+theorem posIn_inj {x y : Nat} {w : List Nat} (hx : x ∈ w) (hy : y ∈ w)
+    (eq : posIn x w = posIn y w) : x = y :=
+  (nthNat_posIn hx).symm.trans ((congrArg (nthNat w) eq).trans (nthNat_posIn hy))
+
+theorem nthNat_map_steps {f : Nat → Nat} :
+    ∀ {m S k : Nat}, k < m → nthNat ((steps S m).map f) k = f (S + k)
+  | 0, _, _, lt => absurd lt (Nat.not_lt_zero _)
+  | _ + 1, _, 0, _ => rfl
+  | m + 1, S, k + 1, lt =>
+    (nthNat_map_steps (m := m) (S := S + 1) (k := k) (Nat.lt_of_succ_lt_succ lt)).trans
+      (congrArg f (Nat.add_right_comm S 1 k))
+
+/-- Lexicographic strict order on equal-length `List Nat`. -/
+def lexLT : List Nat → List Nat → Bool
+  | [], _ => false
+  | _ :: _, [] => false
+  | a :: as, b :: bs => if a < b then true else if a = b then lexLT as bs else false
+
+theorem lexLT_irrefl : ∀ u : List Nat, lexLT u u = false
+  | [] => rfl
+  | a :: as => by
+    unfold lexLT
+    rw [if_neg (Nat.lt_irrefl a), if_pos rfl]
+    exact lexLT_irrefl as
+
+theorem lexLT_trichotomy :
+    ∀ {u v : List Nat}, u.length = v.length → lexLT u v = true ∨ u = v ∨ lexLT v u = true
+  | [], [], _ => .inr (.inl rfl)
+  | _ :: _, [], len => absurd len (by intro h; nomatch h)
+  | [], _ :: _, len => absurd len (by intro h; nomatch h)
+  | a :: as, b :: bs, len => by
+    cases Nat.lt_trichotomy a b with
+    | inl lt =>
+      left; unfold lexLT; rw [if_pos lt]
+    | inr rest =>
+      cases rest with
+      | inl eq =>
+        subst eq
+        cases lexLT_trichotomy (Nat.succ.inj len) with
+        | inl h => left; unfold lexLT; rw [if_neg (Nat.lt_irrefl a), if_pos rfl]; exact h
+        | inr h' =>
+          cases h' with
+          | inl eqTail => right; left; exact congrArg (a :: ·) eqTail
+          | inr h => right; right; unfold lexLT; rw [if_neg (Nat.lt_irrefl a), if_pos rfl]; exact h
+      | inr gt =>
+        right; right; unfold lexLT; rw [if_pos gt]
+
+theorem lexLT_of_least_diff :
+    ∀ {u v : List Nat}, u.length = v.length →
+      (∀ k, k < u.length → (∀ j, j < k → nthNat u j = nthNat v j) → nthNat u k ≤ nthNat v k) →
+      u ≠ v → lexLT v u = false
+  | [], [], _, _, ne => absurd rfl ne
+  | _ :: _, [], len, _, _ => absurd len (by intro h; nomatch h)
+  | [], _ :: _, len, _, _ => absurd len (by intro h; nomatch h)
+  | a :: as, b :: bs, len, least, ne => by
+    have ab : a ≤ b := least 0 (Nat.zero_lt_succ _) fun _ hj => absurd hj (Nat.not_lt_zero _)
+    unfold lexLT
+    rw [if_neg (Nat.not_lt_of_le ab)]
+    by_cases eq : b = a
+    · subst eq
+      rw [if_pos rfl]
+      apply lexLT_of_least_diff (Nat.succ.inj len)
+      · intro k hk pref
+        exact least (k + 1) (Nat.succ_lt_succ hk) fun j hj =>
+          match j with
+          | 0 => rfl
+          | j' + 1 => pref j' (Nat.lt_of_succ_lt_succ hj)
+      · exact fun h => ne (congrArg (b :: ·) h)
+    · rw [if_neg eq]
+
+/-- Base-`B` natural rank strictly compatible with `lexLT` on equal-length lists bounded by `B`. -/
+def polyRank (B : Nat) (xs : List Nat) : Nat :=
+  xs.foldl (fun acc x => acc * B + x) 0
+
+private theorem foldl_poly_lt {B : Nat} :
+    ∀ {as bs : List Nat} {acc₁ acc₂ : Nat}, as.length = bs.length → (∀ x, x ∈ as → x < B) →
+      acc₁ < acc₂ → as.foldl (fun acc x => acc * B + x) acc₁ < bs.foldl (fun acc x => acc * B + x) acc₂
+  | [], [], _, _, _, _, lt => lt
+  | _ :: _, [], _, _, len, _, _ => absurd len (by intro h; nomatch h)
+  | [], _ :: _, _, _, len, _, _ => absurd len (by intro h; nomatch h)
+  | a :: as, b :: bs, acc₁, acc₂, len, bound, lt => by
+    apply foldl_poly_lt (Nat.succ.inj len) (fun x hx => bound x (.tail _ hx))
+    have ha : a < B := bound a (.head _)
+    calc
+      acc₁ * B + a < acc₁ * B + B := Nat.add_lt_add_left ha (acc₁ * B)
+      _ = (acc₁ + 1) * B := (Nat.succ_mul acc₁ B).symm
+      _ ≤ acc₂ * B := Nat.mul_le_mul_right B lt
+      _ ≤ acc₂ * B + b := Nat.le_add_right _ _
+
+theorem polyRank_lt_of_lexLT {B : Nat} :
+    ∀ {u v : List Nat}, u.length = v.length → (∀ x, x ∈ u → x < B) → lexLT u v = true →
+      polyRank B u < polyRank B v := by
+  intro u v len bound hlt
+  have go : ∀ {as bs : List Nat} {acc : Nat}, as.length = bs.length → (∀ x, x ∈ as → x < B) →
+      lexLT as bs = true →
+      as.foldl (fun s x => s * B + x) acc < bs.foldl (fun s x => s * B + x) acc := by
+    intro as
+    induction as with
+    | nil => intro bs _ _ _ h; cases bs <;> exact Bool.noConfusion h
+    | cons a as ih =>
+      intro bs acc l bnd h
+      cases bs with
+      | nil => exact Bool.noConfusion h
+      | cons b bs =>
+        unfold lexLT at h
+        by_cases ab : a < b
+        · dsimp only [List.foldl]
+          exact foldl_poly_lt (Nat.succ.inj l) (fun x hx => bnd x (.tail _ hx))
+            (Nat.add_lt_add_left ab (acc * B))
+        · rw [if_neg ab] at h
+          by_cases eq : a = b
+          · subst eq
+            rw [if_pos rfl] at h
+            dsimp only [List.foldl]
+            exact ih (Nat.succ.inj l) (fun x hx => bnd x (.tail _ hx)) h
+          · rw [if_neg eq] at h; exact Bool.noConfusion h
+  exact go len bound hlt
+
+/-- `w` is a duplicate-free arrangement of the same elements as `locs`. -/
+def SameMembers (locs w : List Nat) : Prop :=
+  Distinct w ∧ w.length = locs.length ∧ ∀ x, x ∈ w ↔ x ∈ locs
+
+def distinctB : List Nat → Bool
+  | [] => true
+  | x :: xs => !(xs.contains x) && distinctB xs
+
+theorem distinctB_iff : ∀ {w : List Nat}, distinctB w = true ↔ Distinct w
+  | [] => ⟨fun _ => trivial, fun _ => rfl⟩
+  | _ :: _ =>
+    ListTests.and_true_iff.trans
+      ⟨fun ⟨fresh, rest⟩ => ⟨ListTests.contains_false_iff.mp (ListTests.not_true_iff.mp fresh),
+         distinctB_iff.mp rest⟩,
+       fun ⟨fresh, rest⟩ => ⟨ListTests.not_true_iff.mpr (ListTests.contains_false_iff.mpr fresh),
+         distinctB_iff.mpr rest⟩⟩
+
+def sameMembersB (locs w : List Nat) : Bool :=
+  distinctB w && Nat.beq w.length locs.length &&
+    w.all (fun x => locs.contains x) && locs.all (fun x => w.contains x)
+
+theorem sameMembersB_iff {locs w : List Nat} :
+    sameMembersB locs w = true ↔ SameMembers locs w := by
+  unfold sameMembersB SameMembers
+  refine ⟨fun h => ?_, fun ⟨dist, len, mem⟩ => ?_⟩
+  · have h1 := ListTests.and_true_iff.mp h
+    have h2 := ListTests.and_true_iff.mp h1.1
+    have h3 := ListTests.and_true_iff.mp h2.1
+    refine ⟨distinctB_iff.mp h3.1, Nat.eq_of_beq_eq_true h3.2, fun x => ⟨?_, ?_⟩⟩
+    · intro hx; exact ListTests.contains_true_iff.mp (ListTests.all_true_iff.mp h2.2 x hx)
+    · intro hx; exact ListTests.contains_true_iff.mp (ListTests.all_true_iff.mp h1.2 x hx)
+  · apply ListTests.and_true_iff.mpr
+    refine ⟨ListTests.and_true_iff.mpr ⟨ListTests.and_true_iff.mpr ⟨distinctB_iff.mpr dist,
+      len ▸ beq_self locs.length⟩, ListTests.all_true_iff.mpr fun x hx =>
+      ListTests.contains_true_iff.mpr ((mem x).mp hx)⟩,
+      ListTests.all_true_iff.mpr fun x hx => ListTests.contains_true_iff.mpr ((mem x).mpr hx)⟩
+
+def insertAtAll (a : Nat) : List Nat → List (List Nat)
+  | [] => [[a]]
+  | x :: xs => (a :: x :: xs) :: (insertAtAll a xs).map (x :: ·)
+
+def allPerms : List Nat → List (List Nat)
+  | [] => [[]]
+  | a :: xs => (allPerms xs).flatMap (insertAtAll a)
+
+private theorem mem_insertAtAll (a : Nat) : ∀ (p q : List Nat), p ++ a :: q ∈ insertAtAll a (p ++ q)
+  | [], q => by cases q <;> dsimp only [List.nil_append, insertAtAll] <;> exact .head _
+  | x :: p, q => .tail _ (mem_map_of (mem_insertAtAll a p q))
+
+theorem mem_allPerms : ∀ {locs w : List Nat}, Distinct locs → SameMembers locs w → w ∈ allPerms locs
+  | [], [], _, _ => .head _
+  | [], _ :: _, _, ⟨_, len, _⟩ => absurd len (by intro h; nomatch h)
+  | a :: xs, w, ⟨fresh, distXs⟩, ⟨distW, lenW, memW⟩ => by
+    obtain ⟨p, q, split⟩ := List.append_of_mem ((memW a).mpr (.head _))
+    have distPQ : Distinct (p ++ q) := by
+      subst split
+      have go : ∀ {p' q' : List Nat}, Distinct (p' ++ a :: q') → Distinct (p' ++ q') := by
+        intro p' q' h
+        induction p' with
+        | nil => exact h.2
+        | cons x p' ih =>
+          exact ⟨fun mem => h.1 (ListTests.mem_append_iff.mpr
+            ((ListTests.mem_append_iff.mp mem).elim .inl (fun mq => .inr (.tail _ mq)))),
+            ih h.2⟩
+      exact go distW
+    have notInPQ : ¬ a ∈ p ++ q := by
+      subst split
+      have go : ∀ {p' q' : List Nat}, Distinct (p' ++ a :: q') → ¬ a ∈ p' ++ q' := by
+        intro p' q' h mem
+        induction p' with
+        | nil => exact h.1 mem
+        | cons x p' ih =>
+          cases ListTests.mem_cons_iff.mp mem with
+          | inl eq => exact h.1 (eq ▸ ListTests.mem_append_iff.mpr (.inr (.head _)))
+          | inr m => exact ih h.2 m
+      exact go distW
+    have lenPQ : (p ++ q).length = xs.length := by
+      have lw := congrArg List.length split
+      rw [ListTests.length_append, List.length_cons] at lw
+      have hlen : p.length + q.length + 1 = xs.length + 1 :=
+        (Nat.add_assoc p.length q.length 1).trans (lw.symm.trans lenW)
+      exact (ListTests.length_append p q).trans (Nat.succ.inj hlen)
+    have memPQ : ∀ x, x ∈ p ++ q ↔ x ∈ xs := fun x => by
+      constructor
+      · intro hx
+        have inW : x ∈ w := split ▸ ListTests.mem_append_iff.mpr
+          ((ListTests.mem_append_iff.mp hx).elim .inl (fun m => .inr (.tail _ m)))
+        cases ListTests.mem_cons_iff.mp ((memW x).mp inW) with
+        | inl eq => exact absurd (eq ▸ hx) notInPQ
+        | inr m => exact m
+      · intro hx
+        have ne : x ≠ a := fun eq => fresh (eq ▸ hx)
+        exact mem_remove ne (split ▸ (memW x).mpr (.tail _ hx))
+    have ih := mem_allPerms distXs ⟨distPQ, lenPQ, memPQ⟩
+    rw [split]
+    exact ListTests.mem_flatMap_iff.mpr ⟨p ++ q, ih, mem_insertAtAll a p q⟩
+
+/-- `DecidesApartOn joined locs apart`: on distinct members of `locs`, `apart a b = true ↔ ¬ joined a b`. -/
+def DecidesApartOn (joined : Nat → Nat → Prop) (locs : List Nat) (apart : Nat → Nat → Bool) : Prop :=
+  ∀ a b, a ∈ locs → b ∈ locs → a ≠ b → (apart a b = true ↔ ¬ joined a b)
+
+/-- List arrangement `v` takes every joined pair of `locs` in the same order as `u`. -/
+def OrientsList (joined : Nat → Nat → Prop) (locs u v : List Nat) : Prop :=
+  ∀ a b, a ∈ locs → b ∈ locs → joined a b → posIn a u < posIn b u → posIn a v < posIn b v
+
+theorem OrientsList.refl {joined : Nat → Nat → Prop} {locs u : List Nat} :
+    OrientsList joined locs u u := fun _ _ _ _ _ lt => lt
+
+theorem OrientsList.trans {joined : Nat → Nat → Prop} {locs u v w : List Nat}
+    (h₁ : OrientsList joined locs u v) (h₂ : OrientsList joined locs v w) :
+    OrientsList joined locs u w := fun a b ha hb j lt => h₂ a b ha hb j (h₁ a b ha hb j lt)
+
+theorem OrientsList.symm {joined : Nat → Nat → Prop} {locs u v : List Nat}
+    (symm : ∀ a b, joined a b → joined b a) (su : SameMembers locs u)
+    (h : OrientsList joined locs u v) : OrientsList joined locs v u := by
+  intro a b ha hb j lt
+  cases Nat.lt_trichotomy (posIn a u) (posIn b u) with
+  | inl lt' => exact lt'
+  | inr rest =>
+    cases rest with
+    | inl eq =>
+      have ab : a = b := posIn_inj ((su.2.2 a).mpr ha) ((su.2.2 b).mpr hb) eq
+      exact absurd (ab ▸ lt) (Nat.lt_irrefl _)
+    | inr gt => exact absurd (h b a hb ha (symm a b j) gt) (Nat.lt_asymm lt)
+
+def orientsB (apart : Nat → Nat → Bool) (locs u v : List Nat) : Bool :=
+  locs.all fun a => locs.all fun b =>
+    if decide (a ≠ b) && decide (posIn a u < posIn b u) && decide (posIn b v < posIn a v) then apart a b
+    else true
+
+theorem orientsB_iff {joined : Nat → Nat → Prop} {apart : Nat → Nat → Bool} {locs u v : List Nat}
+    (dec : DecidesApartOn joined locs apart) (sv : SameMembers locs v) :
+    orientsB apart locs u v = true ↔ OrientsList joined locs u v := by
+  unfold orientsB OrientsList
+  constructor
+  · intro h a b ha hb j ltu
+    have all := ListTests.all_true_iff.mp (ListTests.all_true_iff.mp h a ha) b hb
+    have ne : a ≠ b := fun eq => Nat.lt_irrefl _ (eq ▸ ltu)
+    cases Nat.lt_trichotomy (posIn a v) (posIn b v) with
+    | inl ltv => exact ltv
+    | inr rest =>
+      cases rest with
+      | inl eqv => exact absurd (posIn_inj ((sv.2.2 a).mpr ha) ((sv.2.2 b).mpr hb) eqv) ne
+      | inr gtv =>
+        have cond : (decide (a ≠ b) && decide (posIn a u < posIn b u) && decide (posIn b v < posIn a v)) = true :=
+          ListTests.and_true_iff.mpr ⟨ListTests.and_true_iff.mpr ⟨decide_eq_true ne, decide_eq_true ltu⟩,
+            decide_eq_true gtv⟩
+        rw [if_pos cond] at all
+        exact absurd j ((dec a b ha hb ne).mp all)
+  · intro h
+    refine ListTests.all_true_iff.mpr fun a ha => ListTests.all_true_iff.mpr fun b hb => ?_
+    by_cases cond : (decide (a ≠ b) && decide (posIn a u < posIn b u) && decide (posIn b v < posIn a v)) = true
+    · rw [if_pos cond]
+      have c1 := ListTests.and_true_iff.mp cond
+      have c2 := ListTests.and_true_iff.mp c1.1
+      have ne : a ≠ b := of_decide_eq_true c2.1
+      have ltu : posIn a u < posIn b u := of_decide_eq_true c2.2
+      have gtv : posIn b v < posIn a v := of_decide_eq_true c1.2
+      exact (dec a b ha hb ne).mpr fun j => Nat.lt_asymm (h a b ha hb j ltu) gtv
+    · rw [if_neg cond]
+
+/-- Rewriting step used with Newman's lemma (`OneEndWhateverOrder.one_end_of_joinable_forks`):
+an equivalent arrangement of `locs` strictly smaller lexicographically. -/
+def EarlierEquiv (joined : Nat → Nat → Prop) (locs u v : List Nat) : Prop :=
+  SameMembers locs u ∧ SameMembers locs v ∧ lexLT v u = true ∧ OrientsList joined locs u v
+
+/-- **Normal-form uniqueness via Newman's lemma (`OneEndWhateverOrder.one_end_of_joinable_forks`):**
+for any distinct stretch `locs : List Nat` with symmetric joining and decided apartness, any two
+minimal arrangements equivalent to `w` are identical. -/
+theorem earlierEquiv_unique_of_newman {joined : Nat → Nat → Prop} {apart : Nat → Nat → Bool}
+    {locs w z₁ z₂ : List Nat} (dist : Distinct locs) (symm : ∀ a b, joined a b → joined b a)
+    (dec : DecidesApartOn joined locs apart) (sw : SameMembers locs w)
+    (sz₁ : SameMembers locs z₁) (sz₂ : SameMembers locs z₂)
+    (o₁ : OrientsList joined locs w z₁) (o₂ : OrientsList joined locs w z₂)
+    (min₁ : ∀ v, SameMembers locs v → OrientsList joined locs z₁ v → lexLT v z₁ = false)
+    (min₂ : ∀ v, SameMembers locs v → OrientsList joined locs z₂ v → lexLT v z₂ = false) :
+    z₁ = z₂ := by
+  let B := CoreHelpers.foldNatMax locs (fun x => x) + 1
+  let decRel : DecidableRel (EarlierEquiv joined locs) := fun u v =>
+    letI : Decidable (SameMembers locs u) := decidable_of_iff (sameMembersB locs u = true) sameMembersB_iff
+    letI : Decidable (SameMembers locs v) := decidable_of_iff (sameMembersB locs v = true) sameMembersB_iff
+    if hu : SameMembers locs u then
+      if hv : SameMembers locs v then
+        if hl : lexLT v u = true then
+          if ho : orientsB apart locs u v = true then
+            isTrue ⟨hu, hv, hl, (orientsB_iff dec hv).mp ho⟩
+          else isFalse fun h => ho ((orientsB_iff dec hv).mpr h.2.2.2)
+        else isFalse fun h => hl h.2.2.1
+      else isFalse fun h => hv h.2.1
+    else isFalse fun h => hu h.1
+  letI : DecidableRel (EarlierEquiv joined locs) := decRel
+  have covers : ∀ {u v : List Nat}, EarlierEquiv joined locs u v → v ∈ allPerms locs :=
+    fun h => mem_allPerms dist h.2.1
+  have drops : ∀ {u v : List Nat}, EarlierEquiv joined locs u v → polyRank B v < polyRank B u := by
+    intro u v ⟨su, sv, hl, _⟩
+    exact polyRank_lt_of_lexLT (sv.2.1.trans su.2.1.symm)
+      (fun x hx => Nat.lt_succ_of_le (CoreHelpers.le_foldNatMax_of_mem (f := fun x => x) ((sv.2.2 x).mp hx))) hl
+  have joins : OneEndWhateverOrder.LocallyJoinable (EarlierEquiv joined locs) := by
+    intro u y z ⟨su, sy, _, oy⟩ ⟨_, sz, _, oz⟩
+    cases lexLT_trichotomy (sy.2.1.trans sz.2.1.symm) with
+    | inl lt =>
+      exact ⟨y, .refl y, .of_rel ⟨sz, sy, lt, (OrientsList.symm symm su oz).trans oy⟩⟩
+    | inr rest =>
+      cases rest with
+      | inl eq => subst eq; exact ⟨y, .refl y, .refl y⟩
+      | inr gt =>
+        exact ⟨z, .of_rel ⟨sy, sz, gt, (OrientsList.symm symm su oy).trans oz⟩, .refl z⟩
+  have reaches_of_min {z : List Nat} (sz : SameMembers locs z) (oz : OrientsList joined locs w z)
+      (minZ : ∀ v, SameMembers locs v → OrientsList joined locs z v → lexLT v z = false) :
+      WithinClosure (EarlierEquiv joined locs) w z ∧
+        OneEndWhateverOrder.Irreducible (EarlierEquiv joined locs) z := by
+    refine ⟨?_, fun v hv => Bool.noConfusion ((minZ v hv.2.1 hv.2.2.2).symm.trans hv.2.2.1)⟩
+    cases lexLT_trichotomy (sz.2.1.trans sw.2.1.symm) with
+    | inl lt => exact .of_rel ⟨sw, sz, lt, oz⟩
+    | inr rest =>
+      cases rest with
+      | inl eq => exact eq ▸ .refl _
+      | inr gt =>
+        exact absurd gt (by rw [minZ w sw (OrientsList.symm symm sw oz)]; decide)
+  obtain ⟨_, _, _, unique⟩ := OneEndWhateverOrder.one_end_of_joinable_forks
+    (fun _ => allPerms locs) covers (OneEndWhateverOrder.terminating_of_rank (polyRank B) drops) joins w
+  have r₁ := reaches_of_min sz₁ o₁ min₁
+  have r₂ := reaches_of_min sz₂ o₂ min₂
+  exact (unique z₁ r₁.1 r₁.2).trans (unique z₂ r₂.1 r₂.2).symm
+
+/-- `b` is free in `w` when it lies in `w` and is apart from every earlier element of `w`. -/
+def freeInList (apart : Nat → Nat → Bool) : Nat → List Nat → Bool
+  | _, [] => false
+  | b, a :: as => if b = a then true else apart a b && freeInList apart b as
+
+private theorem freeInList_iff {apart : Nat → Nat → Bool} {b : Nat} :
+    ∀ {w : List Nat}, freeInList apart b w = true ↔
+      b ∈ w ∧ ∀ a, a ∈ w → posIn a w < posIn b w → apart a b = true
+  | [] => ⟨fun h => Bool.noConfusion h, fun ⟨m, _⟩ => nomatch m⟩
+  | x :: xs => by
+    unfold freeInList
+    by_cases eq : b = x
+    · subst eq
+      rw [if_pos rfl]
+      refine ⟨fun _ => ⟨.head _, fun a _ lt => ?_⟩, fun _ => rfl⟩
+      have pb : posIn b (b :: xs) = 0 := posIn_cons_eq b xs
+      rw [pb] at lt
+      exact absurd lt (Nat.not_lt_zero _)
+    · rw [if_neg eq]
+      refine ListTests.and_true_iff.trans ⟨fun ⟨ax, rest⟩ => ?_, fun ⟨mem, all⟩ => ?_⟩
+      · have ih := freeInList_iff.mp rest
+        refine ⟨.tail _ ih.1, fun a ha lt => ?_⟩
+        by_cases ex : a = x
+        · exact ex ▸ ax
+        · have ha' := (ListTests.mem_cons_iff.mp ha).resolve_left ex
+          rw [posIn_cons_ne xs ex, posIn_cons_ne xs eq] at lt
+          exact ih.2 a ha' (Nat.lt_of_succ_lt_succ lt)
+      · have hb := (ListTests.mem_cons_iff.mp mem).resolve_left eq
+        refine ⟨all x (.head _) ?_, freeInList_iff.mpr ⟨hb, fun a ha lt => ?_⟩⟩
+        · rw [posIn_cons_eq, posIn_cons_ne xs eq]; exact Nat.zero_lt_succ _
+        · by_cases ex : a = x
+          · subst ex
+            exact all a (.head _) (by rw [posIn_cons_eq, posIn_cons_ne xs eq]; exact Nat.zero_lt_succ _)
+          · exact all a (.tail _ ha)
+              (by rw [posIn_cons_ne xs ex, posIn_cons_ne xs eq]; exact Nat.succ_lt_succ lt)
+
+def minFreeAux (apart : Nat → Nat → Bool) (w : List Nat) (cur : Nat) : List Nat → Nat
+  | [] => cur
+  | b :: bs =>
+    let next := if freeInList apart b w && b < cur then b else cur
+    minFreeAux apart w next bs
+
+/-- Least-named member of `w` free from earlier members in `w`. -/
+def minFreeList (apart : Nat → Nat → Bool) : List Nat → Nat
+  | [] => 0
+  | a :: as => minFreeAux apart (a :: as) a as
+
+private theorem minFreeAux_spec {apart : Nat → Nat → Bool} {w : List Nat} :
+    ∀ (rem : List Nat) (cur : Nat),
+      cur ∈ w → freeInList apart cur w = true →
+      minFreeAux apart w cur rem ∈ w ∧ freeInList apart (minFreeAux apart w cur rem) w = true ∧
+        minFreeAux apart w cur rem ≤ cur ∧
+        ∀ b, b ∈ rem → freeInList apart b w = true → minFreeAux apart w cur rem ≤ b
+  | [], cur, hmem, hfree =>
+    ⟨hmem, hfree, Nat.le_refl _, fun _ hb => nomatch hb⟩
+  | x :: xs, cur, hmem, hfree => by
+    by_cases cond : (freeInList apart x w && x < cur) = true
+    · have hif : minFreeAux apart w cur (x :: xs) = minFreeAux apart w x xs :=
+        congrArg (fun t => minFreeAux apart w t xs) (if_pos cond)
+      rw [hif]
+      have hx := ListTests.and_true_iff.mp cond
+      have xmem := (freeInList_iff.mp hx.1).1
+      have ih := minFreeAux_spec xs x xmem hx.1
+      refine ⟨ih.1, ih.2.1, Nat.le_trans ih.2.2.1 (Nat.le_of_lt (of_decide_eq_true hx.2)), fun b hb hfb => ?_⟩
+      cases ListTests.mem_cons_iff.mp hb with
+      | inl eq => exact eq ▸ ih.2.2.1
+      | inr hb' => exact ih.2.2.2 b hb' hfb
+    · have hif : minFreeAux apart w cur (x :: xs) = minFreeAux apart w cur xs :=
+        congrArg (fun t => minFreeAux apart w t xs) (if_neg cond)
+      rw [hif]
+      have ih := minFreeAux_spec xs cur hmem hfree
+      refine ⟨ih.1, ih.2.1, ih.2.2.1, fun b hb hfb => ?_⟩
+      cases ListTests.mem_cons_iff.mp hb with
+      | inl eq =>
+        subst eq
+        have nlt : ¬ b < cur := fun hlt =>
+          cond (ListTests.and_true_iff.mpr ⟨hfb, decide_eq_true hlt⟩)
+        exact Nat.le_trans ih.2.2.1 (Nat.ge_of_not_lt nlt)
+      | inr hb' => exact ih.2.2.2 b hb' hfb
+
+theorem minFreeList_spec {apart : Nat → Nat → Bool} :
+    ∀ {a : Nat} {as : List Nat},
+      minFreeList apart (a :: as) ∈ a :: as ∧
+      freeInList apart (minFreeList apart (a :: as)) (a :: as) = true ∧
+      ∀ b, b ∈ a :: as → freeInList apart b (a :: as) = true → minFreeList apart (a :: as) ≤ b
+  | a, as => by
+    have hfa : freeInList apart a (a :: as) = true := by unfold freeInList; rw [if_pos rfl]
+    have spec := minFreeAux_spec (apart := apart) (w := a :: as) as a (.head _) hfa
+    refine ⟨spec.1, spec.2.1, fun b hb hfb => ?_⟩
+    cases ListTests.mem_cons_iff.mp hb with
+    | inl eq => exact eq ▸ spec.2.2.1
+    | inr hb' => exact spec.2.2.2 b hb' hfb
+
+/-- Remove the first occurrence of `x`. -/
+def eraseOnce (x : Nat) : List Nat → List Nat
+  | [] => []
+  | a :: as => if x = a then as else a :: eraseOnce x as
+
+theorem eraseOnce_spec {x : Nat} : ∀ {w : List Nat}, Distinct w → x ∈ w →
+    (eraseOnce x w).length + 1 = w.length ∧
+    Distinct (eraseOnce x w) ∧
+    (∀ y, y ∈ eraseOnce x w ↔ y ∈ w ∧ y ≠ x) ∧
+    (∀ y z, y ∈ eraseOnce x w → z ∈ eraseOnce x w →
+      (posIn y (eraseOnce x w) < posIn z (eraseOnce x w) ↔ posIn y w < posIn z w))
+  | [], _, hx => nomatch hx
+  | a :: as, ⟨fresh, dist⟩, hx => by
+    by_cases eq : x = a
+    · subst eq
+      have hif : eraseOnce x (x :: as) = as := if_pos rfl
+      rw [hif]
+      refine ⟨rfl, dist, fun y => ⟨fun hy => ⟨.tail _ hy, fun h => fresh (h ▸ hy)⟩,
+        fun ⟨hy, hne⟩ => (ListTests.mem_cons_iff.mp hy).resolve_left hne⟩, fun y z hy hz => ?_⟩
+      have nya : y ≠ x := fun h => fresh (h ▸ hy)
+      have nza : z ≠ x := fun h => fresh (h ▸ hz)
+      rw [posIn_cons_ne as nya, posIn_cons_ne as nza]
+      exact ⟨Nat.succ_lt_succ, Nat.lt_of_succ_lt_succ⟩
+    · have hif : eraseOnce x (a :: as) = a :: eraseOnce x as := if_neg eq
+      rw [hif]
+      have hxs := (ListTests.mem_cons_iff.mp hx).resolve_left eq
+      have ih := eraseOnce_spec dist hxs
+      have fresh' : ¬ a ∈ eraseOnce x as := fun ha => fresh ((ih.2.2.1 a).mp ha).1
+      refine ⟨congrArg Nat.succ ih.1, ⟨fresh', ih.2.1⟩, fun y => ?_, fun y z hy hz => ?_⟩
+      · constructor
+        · intro hy
+          cases ListTests.mem_cons_iff.mp hy with
+          | inl h => exact ⟨h ▸ .head _, fun hax => eq (h ▸ hax).symm⟩
+          | inr h => have r := (ih.2.2.1 y).mp h; exact ⟨.tail _ r.1, r.2⟩
+        · intro ⟨hy, hne⟩
+          cases ListTests.mem_cons_iff.mp hy with
+          | inl h => exact h ▸ .head _
+          | inr h => exact .tail _ ((ih.2.2.1 y).mpr ⟨h, hne⟩)
+      · by_cases hy' : y = a <;> by_cases hz' : z = a
+        · subst hy' hz'; exact ⟨fun h => absurd h (Nat.lt_irrefl _), fun h => absurd h (Nat.lt_irrefl _)⟩
+        · rw [hy', posIn_cons_eq, posIn_cons_ne _ hz', posIn_cons_eq, posIn_cons_ne _ hz']
+          exact ⟨fun _ => Nat.zero_lt_succ _, fun _ => Nat.zero_lt_succ _⟩
+        · rw [hz', posIn_cons_ne _ hy', posIn_cons_eq, posIn_cons_ne _ hy', posIn_cons_eq]
+          exact ⟨fun h => absurd h (Nat.not_lt_zero _), fun h => absurd h (Nat.not_lt_zero _)⟩
+        · have hyr := (ListTests.mem_cons_iff.mp hy).resolve_left hy'
+          have hzr := (ListTests.mem_cons_iff.mp hz).resolve_left hz'
+          rw [posIn_cons_ne (eraseOnce x as) hy', posIn_cons_ne (eraseOnce x as) hz',
+            posIn_cons_ne as hy', posIn_cons_ne as hz']
+          exact ⟨fun h => Nat.succ_lt_succ ((ih.2.2.2 y z hyr hzr).mp (Nat.lt_of_succ_lt_succ h)),
+            fun h => Nat.succ_lt_succ ((ih.2.2.2 y z hyr hzr).mpr (Nat.lt_of_succ_lt_succ h))⟩
+
+def normalListFuel (apart : Nat → Nat → Bool) : Nat → List Nat → List Nat
+  | 0, w => w
+  | _ + 1, [] => []
+  | k + 1, a :: as =>
+    let b := minFreeList apart (a :: as)
+    b :: normalListFuel apart k (eraseOnce b (a :: as))
+
+/-- **Lexicographic normal form on an arbitrary distinct stretch `locs : List Nat`.** -/
+def normalList (apart : Nat → Nat → Bool) (w : List Nat) : List Nat :=
+  normalListFuel apart w.length w
+
+theorem normalListFuel_spec (apart : Nat → Nat → Bool) :
+    ∀ (k : Nat) {w : List Nat}, Distinct w → w.length = k →
+      SameMembers w (normalListFuel apart k w)
+  | 0, [], _, _ => ⟨trivial, rfl, fun _ => Iff.rfl⟩
+  | 0, _ :: _, _, len => absurd len (by intro h; nomatch h)
+  | _ + 1, [], _, len => absurd len (by intro h; nomatch h)
+  | k + 1, x :: xs, dist, len => by
+    unfold normalListFuel
+    have sp := minFreeList_spec (apart := apart) (a := x) (as := xs)
+    have er := eraseOnce_spec dist sp.1
+    have ih := normalListFuel_spec apart k er.2.1 (Nat.succ.inj (er.1.trans len))
+    have fresh : ¬ minFreeList apart (x :: xs) ∈ normalListFuel apart k (eraseOnce (minFreeList apart (x :: xs)) (x :: xs)) :=
+      fun mem => ((er.2.2.1 _).mp ((ih.2.2 _).mp mem)).2 rfl
+    refine ⟨⟨fresh, ih.1⟩, (congrArg Nat.succ ih.2.1).trans er.1, ?_⟩
+    · intro y
+      constructor
+      · intro hy
+        cases ListTests.mem_cons_iff.mp hy with
+        | inl eq => exact eq ▸ sp.1
+        | inr mem => exact ((er.2.2.1 y).mp ((ih.2.2 y).mp mem)).1
+      · intro hy
+        by_cases eq : y = minFreeList apart (x :: xs)
+        · exact eq ▸ .head _
+        · exact .tail _ ((ih.2.2 y).mpr ((er.2.2.1 y).mpr ⟨hy, eq⟩))
+
+theorem normalList_sameMembers (apart : Nat → Nat → Bool) {w : List Nat} (dist : Distinct w) :
+    SameMembers w (normalList apart w) :=
+  normalListFuel_spec apart w.length dist rfl
+
+private theorem normalListFuel_orients {joined : Nat → Nat → Prop} {apart : Nat → Nat → Bool} :
+    ∀ (k : Nat) {w : List Nat}, Distinct w → w.length = k →
+      DecidesApartOn joined w apart → OrientsList joined w w (normalListFuel apart k w)
+  | 0, [], _, _, _ => fun _ _ ha => nomatch ha
+  | 0, _ :: _, _, len, _ => absurd len (by intro h; nomatch h)
+  | _ + 1, [], _, len, _ => absurd len (by intro h; nomatch h)
+  | k + 1, x :: xs, dist, len, dec => by
+    unfold normalListFuel
+    have sp := minFreeList_spec (apart := apart) (a := x) (as := xs)
+    have er := eraseOnce_spec dist sp.1
+    have ihSpec := normalListFuel_spec apart k er.2.1 (Nat.succ.inj (er.1.trans len))
+    have ih := normalListFuel_orients k er.2.1 (Nat.succ.inj (er.1.trans len))
+      (fun a b ha hb => dec a b ((er.2.2.1 a).mp ha).1 ((er.2.2.1 b).mp hb).1)
+    intro a b ha hb j lt
+    by_cases eqa : a = minFreeList apart (x :: xs)
+    · have minEq : minFreeList apart (x :: xs) = a := eqa.symm
+      rw [minEq]
+      have nb : b ≠ a := fun eq => Nat.lt_irrefl _ (eq ▸ lt)
+      rw [posIn_cons_eq, posIn_cons_ne _ nb]
+      exact Nat.zero_lt_succ _
+    · by_cases eqb : b = minFreeList apart (x :: xs)
+      · have minEq : minFreeList apart (x :: xs) = b := eqb.symm
+        rw [minEq]
+        have apartab : apart a b = true := (freeInList_iff.mp (minEq ▸ sp.2.1)).2 a ha lt
+        exact absurd j ((dec a b ha hb (minEq ▸ eqa)).mp apartab)
+      · have ha' := (er.2.2.1 a).mpr ⟨ha, eqa⟩
+        have hb' := (er.2.2.1 b).mpr ⟨hb, eqb⟩
+        have lte := (er.2.2.2 a b ha' hb').mpr lt
+        have ltih := ih a b ha' hb' j lte
+        rw [posIn_cons_ne _ eqa, posIn_cons_ne _ eqb]
+        exact Nat.succ_lt_succ ltih
+
+theorem normalList_orients {joined : Nat → Nat → Prop} {apart : Nat → Nat → Bool}
+    {locs w : List Nat} (dec : DecidesApartOn joined locs apart) (sw : SameMembers locs w) :
+    OrientsList joined locs w (normalList apart w) := by
+  have h := normalListFuel_orients w.length sw.1 rfl
+    (fun a b ha hb => dec a b ((sw.2.2 a).mp ha) ((sw.2.2 b).mp hb))
+  intro a b ha hb j lt
+  exact h a b ((sw.2.2 a).mpr ha) ((sw.2.2 b).mpr hb) j lt
+
+private theorem normalListFuel_least {joined : Nat → Nat → Prop} {apart : Nat → Nat → Bool} :
+    ∀ (k : Nat) {w v : List Nat}, Distinct w → SameMembers w v → w.length = k →
+      DecidesApartOn joined w apart → OrientsList joined w w v →
+      lexLT v (normalListFuel apart k w) = false
+  | 0, [], [], _, _, _, _, _ => rfl
+  | 0, [], _ :: _, _, sv, _, _, _ => absurd sv.2.1 (by intro h; nomatch h)
+  | 0, _ :: _, _, _, _, len, _, _ => absurd len (by intro h; nomatch h)
+  | _ + 1, [], _, _, _, len, _, _ => absurd len (by intro h; nomatch h)
+  | k + 1, x :: xs, [], _, sv, _, _, _ => absurd sv.2.1 (by intro h; nomatch h)
+  | k + 1, x :: xs, y :: ys, distW, sv, len, dec, orients => by
+    unfold normalListFuel
+    have sp := minFreeList_spec (apart := apart) (a := x) (as := xs)
+    have hyw : y ∈ x :: xs := (sv.2.2 y).mp (.head _)
+    have hfy : freeInList apart y (x :: xs) = true := by
+      refine freeInList_iff.mpr ⟨hyw, fun a ha lt => ?_⟩
+      have ne : a ≠ y := fun eq => Nat.lt_irrefl _ (eq ▸ lt)
+      refine (dec a y ha hyw ne).mpr fun j => ?_
+      have lt' := orients a y ha hyw j lt
+      have py : posIn y (y :: ys) = 0 := posIn_cons_eq y ys
+      rw [py] at lt'
+      exact absurd lt' (Nat.not_lt_zero _)
+    have ble : minFreeList apart (x :: xs) ≤ y := sp.2.2 y hyw hfy
+    unfold lexLT
+    rw [if_neg (Nat.not_lt_of_le ble)]
+    by_cases eq : y = minFreeList apart (x :: xs)
+    · rw [if_pos eq]
+      have hyEq : minFreeList apart (x :: xs) = y := eq.symm
+      rw [hyEq]
+      have er := eraseOnce_spec distW (hyEq ▸ sp.1)
+      have freshY : ¬ y ∈ ys := sv.1.1
+      have sm : SameMembers (eraseOnce y (x :: xs)) ys := by
+        refine ⟨sv.1.2, Nat.succ.inj (sv.2.1.trans er.1.symm), fun z => ?_⟩
+        constructor
+        · intro hz
+          have nzy : z ≠ y := fun h => freshY (h ▸ hz)
+          exact (er.2.2.1 z).mpr ⟨(sv.2.2 z).mp (.tail _ hz), nzy⟩
+        · intro hz
+          have r := (er.2.2.1 z).mp hz
+          exact (ListTests.mem_cons_iff.mp ((sv.2.2 z).mpr r.1)).resolve_left r.2
+      refine normalListFuel_least k er.2.1 sm (Nat.succ.inj (er.1.trans len))
+        (fun a b ha hb => dec a b ((er.2.2.1 a).mp ha).1 ((er.2.2.1 b).mp hb).1) ?_
+      intro a b ha hb j lt
+      have ha' := (er.2.2.1 a).mp ha
+      have hb' := (er.2.2.1 b).mp hb
+      have ltw := (er.2.2.2 a b ha hb).mp lt
+      have ltv := orients a b ha'.1 hb'.1 j ltw
+      rw [posIn_cons_ne ys ha'.2, posIn_cons_ne ys hb'.2] at ltv
+      exact Nat.lt_of_succ_lt_succ ltv
+    · rw [if_neg eq]
+
+theorem normalList_least {joined : Nat → Nat → Prop} {apart : Nat → Nat → Bool}
+    {locs w v : List Nat} (dec : DecidesApartOn joined locs apart)
+    (sw : SameMembers locs w) (sv : SameMembers locs v) (orients : OrientsList joined locs w v) :
+    lexLT v (normalList apart w) = false := by
+  have smWV : SameMembers w v :=
+    ⟨sv.1, sv.2.1.trans sw.2.1.symm, fun x => (sv.2.2 x).trans (sw.2.2 x).symm⟩
+  refine normalListFuel_least w.length sw.1 smWV rfl
+    (fun a b ha hb => dec a b ((sw.2.2 a).mp ha) ((sw.2.2 b).mp hb)) ?_
+  intro a b ha hb j lt
+  exact orients a b ((sw.2.2 a).mp ha) ((sw.2.2 b).mp hb) j lt
+
+/-- **General normal-form agreement on arbitrary distinct `locs : List Nat`**, proved directly from
+Newman's lemma (`OneEndWhateverOrder.one_end_of_joinable_forks`). -/
+theorem normalList_agree {joined : Nat → Nat → Prop} {apart : Nat → Nat → Bool}
+    {locs w₁ w₂ : List Nat} (dist : Distinct locs) (symm : ∀ a b, joined a b → joined b a)
+    (dec : DecidesApartOn joined locs apart) (sw₁ : SameMembers locs w₁)
+    (sw₂ : SameMembers locs w₂) (orients : OrientsList joined locs w₁ w₂) :
+    normalList apart w₁ = normalList apart w₂ := by
+  have sm1 : SameMembers locs (normalList apart w₁) := by
+    have s := normalList_sameMembers apart sw₁.1
+    exact ⟨s.1, s.2.1.trans sw₁.2.1, fun x => (s.2.2 x).trans (sw₁.2.2 x)⟩
+  have sm2 : SameMembers locs (normalList apart w₂) := by
+    have s := normalList_sameMembers apart sw₂.1
+    exact ⟨s.1, s.2.1.trans sw₂.2.1, fun x => (s.2.2 x).trans (sw₂.2.2 x)⟩
+  have o1 : OrientsList joined locs w₁ (normalList apart w₁) := normalList_orients dec sw₁
+  have o2 : OrientsList joined locs w₁ (normalList apart w₂) :=
+    orients.trans (normalList_orients dec sw₂)
+  exact earlierEquiv_unique_of_newman dist symm dec sw₁ sm1 sm2 o1 o2
+    (fun v sv ov => normalList_least dec sw₁ sv ((normalList_orients dec sw₁).trans ov))
+    (fun v sv ov => normalList_least dec sw₂ sv ((normalList_orients dec sw₂).trans ov))
+
+theorem normalList_iff {joined : Nat → Nat → Prop} {apart : Nat → Nat → Bool}
+    {locs w₁ w₂ : List Nat} (dist : Distinct locs) (symm : ∀ a b, joined a b → joined b a)
+    (dec : DecidesApartOn joined locs apart) (sw₁ : SameMembers locs w₁)
+    (sw₂ : SameMembers locs w₂) :
+    OrientsList joined locs w₁ w₂ ↔ normalList apart w₁ = normalList apart w₂ := by
+  constructor
+  · exact normalList_agree dist symm dec sw₁ sw₂
+  · intro same
+    have sm1 : SameMembers locs (normalList apart w₁) := by
+      have s := normalList_sameMembers apart sw₁.1
+      exact ⟨s.1, s.2.1.trans sw₁.2.1, fun x => (s.2.2 x).trans (sw₁.2.2 x)⟩
+    have o1 := normalList_orients dec sw₁
+    have o2 := OrientsList.symm symm sw₂ (same.symm ▸ normalList_orients dec sw₂)
+    exact o1.trans o2
+
+theorem normalList_normal {joined : Nat → Nat → Prop} {apart : Nat → Nat → Bool}
+    {locs w : List Nat} (dist : Distinct locs) (symm : ∀ a b, joined a b → joined b a)
+    (dec : DecidesApartOn joined locs apart) (sw : SameMembers locs w) :
+    normalList apart (normalList apart w) = normalList apart w := by
+  have sm1 : SameMembers locs (normalList apart w) := by
+    have s := normalList_sameMembers apart sw.1
+    exact ⟨s.1, s.2.1.trans sw.2.1, fun x => (s.2.2 x).trans (sw.2.2 x)⟩
+  exact (normalList_agree dist symm dec sw sm1 (normalList_orients dec sw)).symm
+
+end DistinctStretches
+
+
 section Normal
 
 variable {joined : Nat → Nat → Prop} {apart : Nat → Nat → Bool} {S m : Nat}
@@ -730,82 +1459,6 @@ theorem free_transfer {pos₁ w₁ pos₂ w₂ : Nat → Nat} {A : Nat}
       Bool.noConfusion (h.symm.trans (Eq.subst (motive := fun k => apart k i = true) cj₁.2.2
         (f.2 (pos₁ (w₂ p)) later before)))⟩
 
-/-- **The sort depends only on the order of joined exchanges.** Two arrangements taking joined
-exchanges in the same order hold, at each stage, the same exchanges at the steps filled. -/
-theorem normalSteps_agree {π₁ σ₁ π₂ σ₂ : Nat → Nat} (symm : ∀ a b, joined a b → joined b a)
-    (decides : DecidesApart joined S m apart) (reindex₁ : Reindexes S m π₁ σ₁)
-    (reindex₂ : Reindexes S m π₂ σ₂) (orients : Orients joined S m π₁ π₂) :
-    ∀ k, k ≤ m → ∀ p, S ≤ p → p < S + k →
-      σ₁ (origin (normalSteps apart S m π₁ σ₁ k) p) = σ₂ (origin (normalSteps apart S m π₂ σ₂ k) p)
-  | 0, _, _, from_, below => absurd below (Nat.not_lt_of_le from_)
-  | k + 1, le, p, from_, below =>
-    have prev := normalSteps_agree symm decides reindex₁ reindex₂ orients k (Nat.le_of_succ_le le)
-    have s₁ := normalSteps_spec decides reindex₁ k (Nat.le_of_succ_le le)
-    have s₂ := normalSteps_spec decides reindex₂ k (Nat.le_of_succ_le le)
-    have n₁ := next_spec decides reindex₁ le s₁.1 s₁.2
-    have n₂ := next_spec decides reindex₂ le s₂.1 s₂.2
-    have cur₁ := reindex₁.comp (reindexes_of_within s₁.1)
-    have cur₂ := reindex₂.comp (reindexes_of_within s₂.1)
-    have o₁ := commutes_orients reindex₁ s₁.2
-    have o₂ := commutes_orients reindex₂ s₂.2
-    have o₁₂ := (Orients.symm reindex₁ symm o₁).trans (orients.trans o₂)
-    have o₂₁ := (Orients.symm reindex₂ symm o₂).trans ((Orients.symm reindex₁ symm orients).trans o₁)
-    have pick : normalPick apart S m π₁ σ₁ k (normalSteps apart S m π₁ σ₁ k) =
-        normalPick apart S m π₂ σ₂ k (normalSteps apart S m π₂ σ₂ k) :=
-      firstWhere_congr S m fun _ hi hi' => bool_eq_of_iff
-        ⟨free_transfer decides cur₁ cur₂ (Nat.le_add_right S k) prev o₂₁ hi hi',
-         free_transfer decides cur₂ cur₁ (Nat.le_add_right S k)
-           (fun q hq hq' => (prev q hq hq').symm) o₁₂ hi hi'⟩
-    match Nat.lt_or_ge p (S + k) with
-    | .inl lt => (congrArg σ₁ (n₁.2.2.1 p lt)).trans
-        ((prev p from_ lt).trans (congrArg σ₂ (n₂.2.2.1 p lt)).symm)
-    | .inr ge =>
-      Eq.subst (motive := fun q => σ₁ (origin (normalSteps apart S m π₁ σ₁ (k + 1)) q) =
-          σ₂ (origin (normalSteps apart S m π₂ σ₂ (k + 1)) q))
-        (Nat.le_antisymm ge (Nat.le_of_lt_succ below))
-        (n₁.2.2.2.trans (pick.trans n₂.2.2.2.symm))
-
-/-- So two arrangements taking joined exchanges in the same order have the same normal form. -/
-theorem normalForm_agree {π₁ σ₁ π₂ σ₂ : Nat → Nat} (symm : ∀ a b, joined a b → joined b a)
-    (decides : DecidesApart joined S m apart) (reindex₁ : Reindexes S m π₁ σ₁)
-    (reindex₂ : Reindexes S m π₂ σ₂) (orients : Orients joined S m π₁ π₂) {i : Nat}
-    (hi : S ≤ i) (hi' : i < S + m) :
-    normalForm apart S m π₁ σ₁ i = normalForm apart S m π₂ σ₂ i :=
-  have words := normalSteps_agree symm decides reindex₁ reindex₂ orients m (Nat.le_refl m)
-  have h₁ := (normalForm_reindexes decides reindex₁ i hi hi').1
-  have same : σ₂ (origin (normalSteps apart S m π₂ σ₂ m) (normalForm apart S m π₁ σ₁ i)) = i :=
-    (words _ h₁.1 h₁.2.1).symm.trans h₁.2.2
-  have h₂ := (normalForm_reindexes decides reindex₂ _ h₁.1 h₁.2.1).2
-  (Eq.subst (motive := fun k => normalForm apart S m π₂ σ₂ k = normalForm apart S m π₁ σ₁ i)
-    same h₂.2.2).symm
-
-/-- **The normal form theorem.** With joining symmetric and apartness decided on the stretch,
-two arrangements of it are reached from each other by commuting exchanges not joined exactly
-where they have the same lexicographic normal form. -/
-theorem normalForm_iff {π₁ σ₁ π₂ σ₂ : Nat → Nat} (symm : ∀ a b, joined a b → joined b a)
-    (decides : DecidesApart joined S m apart) (reindex₁ : Reindexes S m π₁ σ₁)
-    (reindex₂ : Reindexes S m π₂ σ₂) :
-    Rearranges joined S m π₁ σ₁ π₂ ↔
-      ∀ i, S ≤ i → i < S + m → normalForm apart S m π₁ σ₁ i = normalForm apart S m π₂ σ₂ i :=
-  ⟨fun re _ hi hi' =>
-    normalForm_agree symm decides reindex₁ reindex₂ (re.orients reindex₁) hi hi',
-   fun same => (rearranges_iff symm reindex₁ reindex₂).mpr
-     (((normalForm_rearranges decides reindex₁).orients reindex₁).trans
-       ((show Orients joined S m (normalForm apart S m π₁ σ₁) (normalForm apart S m π₂ σ₂) from
-         fun i j hi hi' hj hj' _ lt =>
-           Eq.subst (motive := fun k => k < normalForm apart S m π₂ σ₂ j) (same i hi hi')
-             (Eq.subst (motive := fun k => normalForm apart S m π₁ σ₁ i < k) (same j hj hj') lt)).trans
-         (Orients.symm reindex₂ symm ((normalForm_rearranges decides reindex₂).orients reindex₂))))⟩
-
-/-- The normal form is its own normal form. -/
-theorem normalForm_normal {π σ : Nat → Nat} (symm : ∀ a b, joined a b → joined b a)
-    (decides : DecidesApart joined S m apart) (reindex : Reindexes S m π σ) {i : Nat}
-    (hi : S ≤ i) (hi' : i < S + m) :
-    normalForm apart S m (normalForm apart S m π σ)
-        (fun p => σ (origin (normalSteps apart S m π σ m) p)) i = normalForm apart S m π σ i :=
-  ((normalForm_iff symm decides reindex (normalForm_reindexes decides reindex)).mp
-    (normalForm_rearranges decides reindex) i hi hi').symm
-
 /-- **The normal form is lexicographically least.** Of every arrangement reached, the normal form
 holds, at the first step where the two differ, the lesser-named exchange: where they hold the
 same exchanges before step `S + k`, the normal form's exchange there is no greater. -/
@@ -841,6 +1494,212 @@ theorem normalForm_least {π σ π' σ' : Nat → Nat} (symm : ∀ a b, joined a
       hj.1 hj.2.1 free'
     have found := firstWhere_found _ S m _ hj.1 hj.2.1 free
     Nat.le_trans (Nat.le_of_eq ((congrArg σ here).trans nk.2.2.2)) found.1
+
+private theorem sameMembers_map_steps {π σ : Nat → Nat} (reindex : Reindexes S m π σ) :
+    SameMembers (steps S m) ((steps S m).map σ) := by
+  have inj : ∀ a b, a ∈ steps S m → b ∈ steps S m → σ a = σ b → a = b := fun a b ha hb eq => by
+    have h₁ := (reindex a (steps_mem ha) (steps_within ha)).2.2.2
+    have h₂ := (reindex b (steps_mem hb) (steps_within hb)).2.2.2
+    exact (h₁.symm.trans (congrArg π eq)).trans h₂
+  refine ⟨distinct_map_on inj (steps_distinct S m),
+    length_map σ (steps S m), fun x => ?_⟩
+  constructor
+  · intro hx
+    obtain ⟨p, hp, rfl⟩ := preimage_of_mem_map hx
+    have h := (reindex p (steps_mem hp) (steps_within hp)).2
+    exact steps_of_within h.1 h.2.1
+  · intro hx
+    have h := (reindex x (steps_mem hx) (steps_within hx)).1
+    have hp : π x ∈ steps S m := steps_of_within h.1 h.2.1
+    exact h.2.2 ▸ mem_map_of hp
+
+private theorem sub_lt_left {a b c : Nat} (h1 : a ≤ b) (h2 : b < a + c) : b - a < c :=
+  Naturals.lt_of_add_lt_add_left (Nat.lt_of_le_of_lt (Nat.le_of_eq (add_sub_of_le h1)) h2)
+
+private theorem sub_lt_sub_r {a x y : Nat} (h1 : a ≤ x) (h2 : x < y) : x - a < y - a :=
+  Naturals.lt_of_add_lt_add_left
+    (Nat.lt_of_le_of_lt (Nat.le_of_eq (add_sub_of_le h1))
+      (Nat.lt_of_lt_of_le h2 (Nat.le_of_eq (add_sub_of_le (Nat.le_trans h1 (Nat.le_of_lt h2))).symm)))
+
+private theorem posIn_map_steps {π σ : Nat → Nat} (reindex : Reindexes S m π σ)
+    {i : Nat} (hi : S ≤ i) (hi' : i < S + m) :
+    posIn i ((steps S m).map σ) = π i - S := by
+  have h := (reindex i hi hi').1
+  have lt : π i - S < ((steps S m).map σ).length := by
+    rw [length_map, steps_length]
+    exact sub_lt_left h.1 h.2.1
+  have eqNth : nthNat ((steps S m).map σ) (π i - S) = i :=
+    (nthNat_map_steps (sub_lt_left h.1 h.2.1)).trans
+      ((congrArg σ (add_sub_of_le h.1)).trans h.2.2)
+  exact (congrArg (fun x => posIn x ((steps S m).map σ)) eqNth).symm.trans
+    (posIn_nthNat (sameMembers_map_steps reindex).1 lt)
+
+private theorem orients_iff_orientsList {π₁ σ₁ π₂ σ₂ : Nat → Nat}
+    (reindex₁ : Reindexes S m π₁ σ₁) (reindex₂ : Reindexes S m π₂ σ₂) :
+    Orients joined S m π₁ π₂ ↔
+      OrientsList joined (steps S m) ((steps S m).map σ₁) ((steps S m).map σ₂) := by
+  constructor
+  · intro h a b ha hb j lt
+    have l₁ := posIn_map_steps reindex₁ (steps_mem ha) (steps_within ha)
+    have l₂ := posIn_map_steps reindex₁ (steps_mem hb) (steps_within hb)
+    have r₁ := posIn_map_steps reindex₂ (steps_mem ha) (steps_within ha)
+    have r₂ := posIn_map_steps reindex₂ (steps_mem hb) (steps_within hb)
+    rw [l₁, l₂] at lt
+    rw [r₁, r₂]
+    have h1 := (reindex₁ a (steps_mem ha) (steps_within ha)).1.1
+    have h2 := (reindex₂ b (steps_mem hb) (steps_within hb)).1.1
+    have lt1 : π₁ a < π₁ b := by
+      have s := Nat.add_lt_add_left lt S
+      rwa [add_sub_of_le h1, add_sub_of_le (reindex₁ b (steps_mem hb) (steps_within hb)).1.1] at s
+    have lt2 := h a b (steps_mem ha) (steps_within ha) (steps_mem hb) (steps_within hb) j lt1
+    exact sub_lt_sub_r (reindex₂ a (steps_mem ha) (steps_within ha)).1.1 lt2
+  · intro h a b ha ha' hb hb' j lt
+    have ma : a ∈ steps S m := steps_of_within ha ha'
+    have mb : b ∈ steps S m := steps_of_within hb hb'
+    have l₁ := posIn_map_steps reindex₁ ha ha'
+    have l₂ := posIn_map_steps reindex₁ hb hb'
+    have r₁ := posIn_map_steps reindex₂ ha ha'
+    have r₂ := posIn_map_steps reindex₂ hb hb'
+    have lt1 : posIn a ((steps S m).map σ₁) < posIn b ((steps S m).map σ₁) := by
+      rw [l₁, l₂]; exact sub_lt_sub_r (reindex₁ a ha ha').1.1 lt
+    have lt2 := h a b ma mb j lt1
+    rw [r₁, r₂] at lt2
+    have h1 := (reindex₂ a ha ha').1.1
+    have h2 := (reindex₂ b hb hb').1.1
+    have s := Nat.add_lt_add_left lt2 S
+    rwa [add_sub_of_le h1, add_sub_of_le h2] at s
+
+private theorem nfWord_agree {π₁ σ₁ π₂ σ₂ : Nat → Nat} (symm : ∀ a b, joined a b → joined b a)
+    (decides : DecidesApart joined S m apart) (reindex₁ : Reindexes S m π₁ σ₁)
+    (reindex₂ : Reindexes S m π₂ σ₂) (orients : Orients joined S m π₁ π₂) :
+    ∀ p, S ≤ p → p < S + m →
+      σ₁ (origin (normalSteps apart S m π₁ σ₁ m) p) =
+        σ₂ (origin (normalSteps apart S m π₂ σ₂ m) p) := by
+  let nfσ₁ := fun p => σ₁ (origin (normalSteps apart S m π₁ σ₁ m) p)
+  let nfσ₂ := fun p => σ₂ (origin (normalSteps apart S m π₂ σ₂ m) p)
+  have nfRe₁ := normalForm_reindexes decides reindex₁
+  have nfRe₂ := normalForm_reindexes decides reindex₂
+  have decOn : DecidesApartOn joined (steps S m) apart :=
+    fun a b ha hb => decides a b (steps_mem ha) (steps_within ha) (steps_mem hb) (steps_within hb)
+  have isMin : ∀ {π σ : Nat → Nat} (re : Reindexes S m π σ) v,
+      SameMembers (steps S m) v →
+      OrientsList joined (steps S m) ((steps S m).map (fun p => σ (origin (normalSteps apart S m π σ m) p))) v →
+      lexLT v ((steps S m).map (fun p => σ (origin (normalSteps apart S m π σ m) p))) = false := by
+    intro π σ re v sv ov
+    let π' : Nat → Nat := fun i => S + posIn i v
+    let σ' : Nat → Nat := fun p => nthNat v (p - S)
+    have re' : Reindexes S m π' σ' := fun i hi hi' => by
+      have lenV : v.length = m := sv.2.1.trans (steps_length S m)
+      have hiv : i ∈ v := (sv.2.2 i).mpr (steps_of_within hi hi')
+      have piv : posIn i v < m := Nat.lt_of_lt_of_eq (posIn_lt_length hiv) lenV
+      have nmem : nthNat v (i - S) ∈ v := nthNat_mem (Nat.lt_of_lt_of_eq (sub_lt_left hi hi') lenV.symm)
+      have nst := (sv.2.2 _).mp nmem
+      refine ⟨⟨Nat.le_add_right _ _, Nat.add_lt_add_left piv S, ?_⟩,
+        ⟨steps_mem nst, steps_within nst, ?_⟩⟩
+      · exact (congrArg (nthNat v) (Naturals.add_sub_cancel_left S (posIn i v))).trans (nthNat_posIn hiv)
+      · exact (congrArg (S + ·)
+          (posIn_nthNat sv.1 (Nat.lt_of_lt_of_eq (sub_lt_left hi hi') lenV.symm))).trans
+          (add_sub_of_le hi)
+    have ori' : Orients joined S m (normalForm apart S m π σ) π' := by
+      intro a b ha ha' hb hb' j lt
+      have l₁ := posIn_map_steps (normalForm_reindexes decides re) ha ha'
+      have ma := steps_of_within ha ha'
+      have mb := steps_of_within hb hb'
+      have l₂ := posIn_map_steps (normalForm_reindexes decides re) hb hb'
+      have lt1 : posIn a ((steps S m).map (fun p => σ (origin (normalSteps apart S m π σ m) p))) <
+          posIn b ((steps S m).map (fun p => σ (origin (normalSteps apart S m π σ m) p))) := by
+        rw [l₁, l₂]; exact sub_lt_sub_r (normalForm_reindexes decides re a ha ha').1.1 lt
+      exact Nat.add_lt_add_left (ov a b ma mb j lt1) S
+    have rear : Rearranges joined S m π σ π' :=
+      (rearranges_iff symm re re').mpr (((normalForm_rearranges decides re).orients re).trans ori')
+    have lenEq : ((steps S m).map (fun p => σ (origin (normalSteps apart S m π σ m) p))).length = v.length :=
+      (length_map _ _).trans sv.2.1.symm
+    by_cases same : (steps S m).map (fun p => σ (origin (normalSteps apart S m π σ m) p)) = v
+    · rw [← same]; exact lexLT_irrefl _
+    · refine lexLT_of_least_diff lenEq ?_ same
+      intro k hk pref
+      have hm : k < m := Nat.lt_of_lt_of_eq hk ((length_map _ _).trans (steps_length S m))
+      have before : ∀ p, S ≤ p → p < S + k →
+          σ (origin (normalSteps apart S m π σ m) p) = σ' p := fun p hp hp' => by
+        have pk : p - S < k := sub_lt_left hp hp'
+        have eqp := pref (p - S) pk
+        rw [nthNat_map_steps (Nat.lt_trans pk hm), add_sub_of_le hp] at eqp
+        exact eqp
+      have least := normalForm_least symm decides re re' rear hm before
+      rw [nthNat_map_steps hm]
+      exact Nat.le_trans least (Nat.le_of_eq (congrArg (nthNat v) (Naturals.add_sub_cancel_left S k)))
+  have o₁ : OrientsList joined (steps S m) ((steps S m).map σ₁) ((steps S m).map nfσ₁) :=
+    (orients_iff_orientsList reindex₁ nfRe₁).mp ((normalForm_rearranges decides reindex₁).orients reindex₁)
+  have o₂ : OrientsList joined (steps S m) ((steps S m).map σ₁) ((steps S m).map nfσ₂) :=
+    (orients_iff_orientsList reindex₁ nfRe₂).mp
+      (orients.trans ((normalForm_rearranges decides reindex₂).orients reindex₂))
+  have eqWords : (steps S m).map nfσ₁ = (steps S m).map nfσ₂ :=
+    earlierEquiv_unique_of_newman (steps_distinct S m) symm decOn
+      (sameMembers_map_steps reindex₁) (sameMembers_map_steps nfRe₁) (sameMembers_map_steps nfRe₂)
+      o₁ o₂ (isMin reindex₁) (isMin reindex₂)
+  intro p hp hp'
+  have kp : p - S < m := sub_lt_left hp hp'
+  have hnth := congrArg (fun l => nthNat l (p - S)) eqWords
+  dsimp only at hnth
+  rw [nthNat_map_steps kp, nthNat_map_steps kp, add_sub_of_le hp] at hnth
+  exact hnth
+
+/-- **The sort depends only on the order of joined exchanges**, derived from Newman's lemma
+(`OneEndWhateverOrder.one_end_of_joinable_forks`) via `normalSteps_stable`. -/
+theorem normalSteps_agree {π₁ σ₁ π₂ σ₂ : Nat → Nat} (symm : ∀ a b, joined a b → joined b a)
+    (decides : DecidesApart joined S m apart) (reindex₁ : Reindexes S m π₁ σ₁)
+    (reindex₂ : Reindexes S m π₂ σ₂) (orients : Orients joined S m π₁ π₂) :
+    ∀ k, k ≤ m → ∀ p, S ≤ p → p < S + k →
+      σ₁ (origin (normalSteps apart S m π₁ σ₁ k) p) = σ₂ (origin (normalSteps apart S m π₂ σ₂ k) p) := by
+  intro k hk p hp hpk
+  obtain ⟨j, hm⟩ := le_dest hk
+  subst hm
+  have s1 := normalSteps_stable decides reindex₁ j (Nat.le_refl _) p hpk
+  have s2 := normalSteps_stable decides reindex₂ j (Nat.le_refl _) p hpk
+  exact (congrArg σ₁ s1.symm).trans
+    ((nfWord_agree symm decides reindex₁ reindex₂ orients p hp (Nat.lt_of_lt_of_le hpk (Nat.add_le_add_left hk S))).trans
+      (congrArg σ₂ s2))
+
+/-- So two arrangements taking joined exchanges in the same order have the same normal form. -/
+theorem normalForm_agree {π₁ σ₁ π₂ σ₂ : Nat → Nat} (symm : ∀ a b, joined a b → joined b a)
+    (decides : DecidesApart joined S m apart) (reindex₁ : Reindexes S m π₁ σ₁)
+    (reindex₂ : Reindexes S m π₂ σ₂) (orients : Orients joined S m π₁ π₂) {i : Nat}
+    (hi : S ≤ i) (hi' : i < S + m) :
+    normalForm apart S m π₁ σ₁ i = normalForm apart S m π₂ σ₂ i :=
+  have words := nfWord_agree symm decides reindex₁ reindex₂ orients
+  have h₁ := (normalForm_reindexes decides reindex₁ i hi hi').1
+  have same : σ₂ (origin (normalSteps apart S m π₂ σ₂ m) (normalForm apart S m π₁ σ₁ i)) = i :=
+    (words _ h₁.1 h₁.2.1).symm.trans h₁.2.2
+  have h₂ := (normalForm_reindexes decides reindex₂ _ h₁.1 h₁.2.1).2
+  (Eq.subst (motive := fun k => normalForm apart S m π₂ σ₂ k = normalForm apart S m π₁ σ₁ i)
+    same h₂.2.2).symm
+
+/-- **The normal form theorem.** With joining symmetric and apartness decided on the stretch,
+two arrangements of it are reached from each other by commuting exchanges not joined exactly
+where they have the same lexicographic normal form. -/
+theorem normalForm_iff {π₁ σ₁ π₂ σ₂ : Nat → Nat} (symm : ∀ a b, joined a b → joined b a)
+    (decides : DecidesApart joined S m apart) (reindex₁ : Reindexes S m π₁ σ₁)
+    (reindex₂ : Reindexes S m π₂ σ₂) :
+    Rearranges joined S m π₁ σ₁ π₂ ↔
+      ∀ i, S ≤ i → i < S + m → normalForm apart S m π₁ σ₁ i = normalForm apart S m π₂ σ₂ i :=
+  ⟨fun re _ hi hi' =>
+    normalForm_agree symm decides reindex₁ reindex₂ (re.orients reindex₁) hi hi',
+   fun same => (rearranges_iff symm reindex₁ reindex₂).mpr
+     (((normalForm_rearranges decides reindex₁).orients reindex₁).trans
+       ((show Orients joined S m (normalForm apart S m π₁ σ₁) (normalForm apart S m π₂ σ₂) from
+         fun i j hi hi' hj hj' _ lt =>
+           Eq.subst (motive := fun k => k < normalForm apart S m π₂ σ₂ j) (same i hi hi')
+             (Eq.subst (motive := fun k => normalForm apart S m π₁ σ₁ i < k) (same j hj hj') lt)).trans
+         (Orients.symm reindex₂ symm ((normalForm_rearranges decides reindex₂).orients reindex₂))))⟩
+
+/-- The normal form is its own normal form. -/
+theorem normalForm_normal {π σ : Nat → Nat} (symm : ∀ a b, joined a b → joined b a)
+    (decides : DecidesApart joined S m apart) (reindex : Reindexes S m π σ) {i : Nat}
+    (hi : S ≤ i) (hi' : i < S + m) :
+    normalForm apart S m (normalForm apart S m π σ)
+        (fun p => σ (origin (normalSteps apart S m π σ m) p)) i = normalForm apart S m π σ i :=
+  ((normalForm_iff symm decides reindex (normalForm_reindexes decides reindex)).mp
+    (normalForm_rearranges decides reindex) i hi hi').symm
 
 end Normal
 
@@ -1543,3 +2402,145 @@ end OrderWorlds
 end Becoming
 
 end OrderWorlds
+
+namespace Becoming
+namespace OneEndWhateverOrder
+
+section ExchangeCatalogue
+
+variable {n S m : Nat} {joined : Nat → Nat → Prop} {apart : Nat → Nat → Bool}
+variable {π σ : Fin n → Nat → Nat}
+
+/-- A block of allowed adjacent exchanges reaches an earlier entry in the catalogue. -/
+def EarlierRearrangement (joined : Nat → Nat → Prop) (S m : Nat) (π σ : Fin n → Nat → Nat)
+    (x y : Fin n) : Prop :=
+  y.val < x.val ∧ Rearranges joined S m (π x) (σ x) (π y)
+
+/-- With symmetric joining and decided apartness, a fork of descending exchange blocks
+rejoins at the earlier target in at most one more block per branch. The terminal entry
+has the least catalogue index in its exchange class. -/
+theorem one_end_of_earlier_rearrangements
+    (symm : ∀ a b, joined a b → joined b a) (decides : DecidesApart joined S m apart)
+    (reindex : ∀ x, Reindexes S m (π x) (σ x))
+    (states : List (Fin n)) (covers : ∀ x, x ∈ states) (start : Fin n) :
+    ∃ z, WithinClosure (EarlierRearrangement joined S m π σ) start z ∧
+      Irreducible (EarlierRearrangement joined S m π σ) z ∧
+      Rearranges joined S m (π start) (σ start) (π z) ∧
+      (∀ j, Rearranges joined S m (π start) (σ start) (π j) → z.val ≤ j.val) ∧
+      ∀ y, WithinClosure (EarlierRearrangement joined S m π σ) start y →
+        Irreducible (EarlierRearrangement joined S m π σ) y → y = z := by
+  let word (x : Fin n) := normalForm apart S m (π x) (σ x)
+  have same (x y : Fin n) : Rearranges joined S m (π x) (σ x) (π y) ↔
+      ∀ i, S ≤ i → i < S + m → word x i = word y i :=
+    normalForm_iff symm decides (reindex x) (reindex y)
+  letI : DecidableRel (EarlierRearrangement joined S m π σ) := fun x y =>
+    letI : Decidable (Rearranges joined S m (π x) (σ x) (π y)) :=
+      decidable_of_iff (agreeFrom (word x) (word y) S m = true)
+        ((agreeFrom_iff S m).trans (same x y).symm)
+    inferInstanceAs (Decidable (y.val < x.val ∧ Rearranges joined S m (π x) (σ x) (π y)))
+  have joins : LocallyJoinable (EarlierRearrangement joined S m π σ) := by
+    intro x y z xy xz
+    have wy := (same x y).mp xy.2
+    have wz := (same x z).mp xz.2
+    rcases Nat.lt_trichotomy y.val z.val with lt | eq | gt
+    · exact ⟨y, .refl y, .of_rel ⟨lt, (same z y).mpr fun i hi hi' =>
+        (wz i hi hi').symm.trans (wy i hi hi')⟩⟩
+    · cases Fin.ext eq
+      exact ⟨y, .refl y, .refl y⟩
+    · exact ⟨z, .of_rel ⟨gt, (same y z).mpr fun i hi hi' =>
+        (wy i hi hi').symm.trans (wz i hi hi')⟩, .refl z⟩
+  obtain ⟨z, path, stop, unique⟩ := one_end_of_joinable_forks (R := EarlierRearrangement joined S m π σ)
+    (fun _ => states) (fun {_ y} _ => covers y) (terminating_of_rank Fin.val (fun {_ _} h => h.1)) joins start
+  have words : ∀ i, S ≤ i → i < S + m → word start i = word z i :=
+    path (fun y => ∀ i, S ≤ i → i < S + m → word start i = word y i)
+      (fun x y prev step i hi hi' => (prev i hi hi').trans ((same x y).mp step.2 i hi hi'))
+      (fun _ _ _ => rfl)
+  refine ⟨z, path, stop, (same start z).mpr words, ?_, unique⟩
+  intro j equivalent
+  apply Nat.le_of_not_lt
+  intro earlier
+  exact stop j ⟨earlier, (same z j).mpr fun i hi hi' =>
+    (words i hi hi').symm.trans ((same start j).mp equivalent i hi hi')⟩
+
+end ExchangeCatalogue
+
+namespace ThreeExchanges
+
+/-- The six chronological words for the stock `Triple`, whose events 0 and 2 are joined. -/
+inductive Word where
+  | w012 | w021 | w102 | w120 | w201 | w210
+  deriving DecidableEq
+open Word
+
+private def fromIdentity : Word → List Nat
+  | w012 => [] | w021 => [1] | w102 => [0]
+  | w120 => [0,1] | w201 => [1,0] | w210 => [1,0,1]
+
+def pos (x : Word) := place (fromIdentity x)
+def inv (x : Word) := origin (fromIdentity x)
+
+private theorem three {i : Nat} (h : i < 3) : i = 0 ∨ i = 1 ∨ i = 2 :=
+  match i, h with
+  | 0, _ => .inl rfl | 1, _ => .inr (.inl rfl) | 2, _ => .inr (.inr rfl)
+  | k+3, hk => (Nat.not_lt_of_le (Nat.le_add_left 3 k) hk).elim
+
+private def adjacentAt (x y : Word) (t : Nat) : Bool :=
+  decide (inv x (t+1) < inv x t) && Triple.apart (inv x t) (inv x (t+1)) &&
+    (swapAt t (pos x 0) == pos y 0) && (swapAt t (pos x 1) == pos y 1) &&
+    (swapAt t (pos x 2) == pos y 2)
+
+abbrev AdjacentDescent (x y : Word) := (adjacentAt x y 0 || adjacentAt x y 1) = true
+
+/-- In the stock `Triple`, orienting single independent swaps by decreasing the word
+leaves two distinct irreducible orders after the two available swaps at 210. -/
+theorem adjacent_descent_has_two_ends :
+    AdjacentDescent w210 w120 ∧ AdjacentDescent w210 w201 ∧
+    Irreducible AdjacentDescent w120 ∧ Irreducible AdjacentDescent w201 ∧ w120 ≠ w201 :=
+  ⟨rfl, rfl, fun y => by cases y <;> decide, fun y => by cases y <;> decide, by decide⟩
+
+private def wordRow (y : Word) (a012 a021 a102 a120 a201 a210 : List Nat) : List Nat :=
+  match y with
+  | w012 => a012 | w021 => a021 | w102 => a102
+  | w120 => a120 | w201 => a201 | w210 => a210
+
+/-- The entry in row x, column y lists the independent swaps taking x to y. -/
+def block (x y : Word) : List Nat := wordRow x
+  [] (wordRow y [1] [] [] [] [] []) (wordRow y [0] [] [] [] [] [])
+  [] (wordRow y [] [] [] [1,0] [] []) (wordRow y [] [] [] [0] [1] [])
+
+abbrev Step (x y : Word) := (block x y).isEmpty = false
+
+/-- Each oriented move has a witness in the stock relation, namely its listed block
+of independent adjacent swaps inside the three positions. -/
+theorem step_rearranges {x y : Word} (h : Step x y) :
+    Rearranges Triple.joined 0 3 (pos x) (inv x) (pos y) := by
+  refine ⟨block x y, ?_, ?_, ?_⟩
+  · cases x <;> cases y <;> dsimp only [block, wordRow, EachStep] <;> decide
+  · cases x <;> cases y <;> dsimp only [block, wordRow, Commutes, Triple.joined] <;> decide
+  · intro i _ hi
+    rcases three hi with rfl | rfl | rfl <;> cases x <;> cases y <;>
+      first | rfl | exact Bool.noConfusion h
+
+private theorem word_reindexes (a : Word) : Reindexes 0 3 (pos a) (inv a) := by
+  apply reindexes_of_within
+  cases a <;> dsimp only [fromIdentity, EachStep] <;> decide
+
+/-- Instance of `normalForm_agree` for all six arrangements of `Triple`. -/
+theorem normal_forms_agree_of_orients (x y : Word) (h : Orients Triple.joined 0 3 (pos x) (pos y))
+    {i : Nat} (hi : i < 3) :
+    normalForm Triple.apart 0 3 (pos x) (inv x) i = normalForm Triple.apart 0 3 (pos y) (inv y) i :=
+  normalForm_agree Triple.symm Triple.decides (word_reindexes x) (word_reindexes y) h (Nat.zero_le _) hi
+
+/-- For the six arrangements of the stock Triple, independent exchanges connect two words
+exactly when their stock normal forms agree on the three positions. -/
+theorem rearranges_iff_same_normal_form (x y : Word) :
+    Rearranges Triple.joined 0 3 (pos x) (inv x) (pos y) ↔
+      ∀ i, 0 ≤ i → i < 3 →
+        normalForm Triple.apart 0 3 (pos x) (inv x) i =
+        normalForm Triple.apart 0 3 (pos y) (inv y) i :=
+  normalForm_iff Triple.symm Triple.decides (word_reindexes x) (word_reindexes y)
+
+end ThreeExchanges
+
+end OneEndWhateverOrder
+end Becoming
