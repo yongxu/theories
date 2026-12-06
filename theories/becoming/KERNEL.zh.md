@@ -26,16 +26,16 @@
 
 <a id="11-core-kernel-i--十原子-0-公理关系与组合基底becomingkernel"></a>
 <a id="quotient-blindness"></a>
-1. **沿所及存续与最大不动点 `Gfp`（`Becoming.Kernel.Modal`、`Becoming.Viability`）：**
+1. **沿所及存续与最大不动点 `Gfp`（`Becoming.Kernel.Modal`、`Becoming.Viability`、`Becoming.Kernel.PredicateIteration`）：**
    $$\mathrm{Box}_R(P)(x) \equiv \forall y,\, R(x,y) \to P(y), \qquad \mathrm{Gfp}(F)(x) \equiv \exists K,\, K \subseteq F(K) \wedge K(x).$$
-   在一步关系 `R` 下封闭的谓词必沿可达闭包的每一步保持（`closed_iff_postFixed`）。Knaster–Tarski `Gfp` 不需假设有限状态或迭代收敛，直接刻画守卫内最大安全域（`gfp_step_viability`），把存续核、控制核（`ObservedControl`）与有限列表迭代（`PredicateIteration.iter_largest`）统归于一体。*（注：无死锁进展性由第 7 项 `AdmissibleAct` 另行约束。）*
+   在一步关系 `R` 下封闭的谓词必沿可达闭包的每一步保持（`closed_iff_postFixed`）。Knaster–Tarski `Gfp` 不需假设有限状态或迭代收敛，直接刻画守卫内最大安全域（`gfp_step_viability` 统一收束至 `Kernel.Modal.gfp_step_viability_iff_cert`），把存续核、控制核（`ObservedControl`）与有限列表迭代（`PredicateIteration.iter_largest`、`Iteration.iter_iff_stages`）统归于一体；对偶最小不动点 `Lfp (Box R)` 直接确立全局不再现（`lfp_box_nonrecurrent`、`lfp_box_closure_nonrecurrent` 支撑 `Amounts.rests`），双载体时间归纳统一收束于 `Frame.runs_related` 与 `Flow.levelRun`。*（注：无死锁进展性由第 7 项 `AdmissibleAct` 另行约束。）*
 
 <a id="dissipative-open"></a>
-2. **预序加法平衡与一族透支耗竭（`Becoming.Kernel.DissipativeOpen`、`Becoming.Continuation`）：**
-   在无需减法与负数的可消去预序加法标度（`OrderedScale`）上，满足 `storage x' + supply ≤ storage x + draw` 的开放组件在成对中性（`draw ≤ supply`）时维持子水平不变（`neutral_pair_invariant`）、跨区间望远镜求和（`nat_stretch_balance`），并随环路耦合保持不变量（`cyclic_pair_dissipative_invariant`）。当多方共取而整体净亏损、只有存量仍在门槛 `m` 之上才活跃时，所有依赖 `m` 的形成必在有限步内停止（`Flow.family_deficit_while_met_ends`）。
+2. **预序加法平衡与一族透支耗竭（`Becoming.Kernel.DissipativeOpen`、`Becoming.Continuation`、`Becoming.Amounts`）：**
+   在无需减法与负数的可消去预序加法标度（`OrderedScale`，`Amounts.toOrderedScale` 直接下沉至 `Kernel.DissipativeOpen`）上，满足 `storage x' + supply ≤ storage x + draw` 的开放组件在成对中性（`draw ≤ supply`）时维持子水平不变（`neutral_pair_invariant`）、跨区间望远镜求和（`nat_stretch_balance` 收束至 `stretch_paired_le`、`OrderedScale.sum_le`）、经 `orderedScale_times_lfp` 刻画有限预算耗竭（`Amounts.falls_end`），并随环路耦合保持不变量（`cyclic_pair_dissipative_invariant`）。当多方共取而整体净亏损、只有存量仍在门槛 `m` 之上才活跃时，所有依赖 `m` 的形成必在有限步内停止（`Flow.family_deficit_while_met_ends`）。
 
 3. **摘要盲区与纤维分裂（`Becoming.Kernel.Modal`、`Becoming.Soundness`）：**
-   仅凭摘要读取者无法区分摘要所合并的两个状态（`merged_reads_alike`）；从摘要到答案存在精确解码器**当且仅当**同一摘要纤维内答案一致（`exactSummary_iff_fibers`）。只要存在关系不可分辨却性质相异的一对见证，即同时证伪一切封闭证书的“兼顾可靠与完备”（`agree_refutes_closed_cert`）。而在存在权衡余地（`room`）时，沿可见信号递增的最优解会把所有未耦合条件压到允许下限（`Optimum`）。
+   仅凭摘要读取者无法区分摘要所合并的两个状态（`merged_reads_alike` 统一收束至 `respecting_reads_alike`）；商转移函数性等价于步进保持商等价（`quotRel_functional_iff` 接通 `GrammarLaws.«像定后当且仅当同行»`），而由截面支撑的约化律 `Q → A → Q` 存在**当且仅当**一步转移保持 `q`-纤维一致（`realized_quotient_exists_iff` 接通 `Laws.ProjectedLaws.reduced_law_exists_iff`）。只要存在关系不可分辨却性质相异的一对见证，即同时证伪一切封闭证书的“兼顾可靠与完备”（`agree_refutes_closed_cert`）。而在存在权衡余地（`room`）时，沿可见信号递增的最优解会把所有未耦合条件压到允许下限（`Optimum`）。
 
 4. **自盲吸锁（`Becoming.ClosedCapture`、`Becoming.RuleCapture`）：**
    在三条清晰前提下——选择不压低既得份额、更高份额不弱化既偏规则、更高规则仍偏好同一份额——自重设规则构成闭不变集（`turn_locked`），一旦锁入即步步维持，不管外界未读损失增长到多大（`locked_stays`）。开放噪声与跨信道扰动才能打穿这层闭锁。
@@ -46,7 +46,7 @@
    有向拟度量（`QuasiDist`）、非扩张收缩（`IsScaleDPI`）与松弛模拟 `VSimulation` 经同一套树归纳（`SealTree.gain_le`）把安全余裕传过链式、并行与嵌套封装。`OperationalSpace` 证明正保迹线性映射在概率单形（总变差）与量子信道（迹距离）上的普适收缩，接通 KL/Donsker–Varadhan、Willems 小增益与多观察者 No-Go（`MultiObserverNoGo`）；`Enriched` 的四行反排序母定理（`total_refutes_crossed_relations`）与有界秩稳定（`BoundedRankChain`）刻画跨语境不可兼得极限。
 
 6. **对角化开放展开与无公理有限计数（`Becoming.Kernel.Diagonal`、`Becoming.Kernel.FiniteCounting`）：**
-   Lawvere 笛卡尔对角化（`gap_unsaid`、`claims_incomplete`）刻画系统内部自指断言的必然遗漏；`Unfolds` 构造永不闭合的展开序列。Euclid/Bézout 算法、鸽笼原理与 `(2, 3)` 相位碰撞定理（`coprime_phase_hits_overlap_from`、`FiniteCycles.hasPredecessors_iff_reached_from_cycle`）全程 `[]` 公理刻画有限重现与节律冲突窗口。
+   Lawvere 笛卡尔对角化（`gap_unsaid`、`claims_incomplete`）刻画系统内部自指断言的必然遗漏；`Unfolds`（桥接至 `GrammarLaws.«延»`）构造永不闭合的展开序列。Euclid/Bézout 算法、鸽笼原理、`(2, 3)` 相位碰撞定理（`coprime_phase_hits_overlap_from`、`FiniteCycles.hasPredecessors_iff_reached_from_cycle`）与下沉至 `Kernel.FiniteCounting` 的转折死线结构（`CutAt`、`NoReturnAt`、`reserve_margin_viable_iff`、`late_margin_breach`）全程 `[]` 公理刻画有限重现、节律冲突与不可逆死线窗口。
 
 7. **七支柱构造性综合（`ConstructiveSynthesis`）：**
    将动力学规律落地为可构造策略：（1）部分观测综合；（2）无执宰 APS 协同；（3）零公理 `AG EF` 反射时钟切换（`SeamLoop`）；（4）Ville 随时鞅审计；（5）Hoeffding–Azuma；（6）Wald–Chernoff 探针下界；（7）非平稳 SGD 遗忘-窗口权衡。

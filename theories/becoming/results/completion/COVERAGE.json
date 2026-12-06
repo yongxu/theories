@@ -1104,7 +1104,13 @@
       "anchors": [
         "Becoming.WithinClosure",
         "Becoming.«所闭当且仅当同一或及»",
-        "Becoming.«所闭»"
+        "Becoming.«所闭»",
+        "Becoming.Kernel.Modal.Closed",
+        "Becoming.Kernel.Modal.Closed.not_entails",
+        "Becoming.Kernel.Modal.agree_refutes_closed_cert",
+        "Becoming.Kernel.Modal.diamond_mono_rel",
+        "Becoming.Kernel.Modal.paramIndep_of_dynamics",
+        "Becoming.Iteration.iter_iff_stages"
       ]
     },
     {
@@ -1117,7 +1123,9 @@
         "Becoming.Flow.BalancesBetween",
         "Becoming.balance_over_stretch_on",
         "Becoming.«守数当且仅当可对»",
-        "Becoming.«程守数当且仅当可对»"
+        "Becoming.«程守数当且仅当可对»",
+        "Becoming.Kernel.DissipativeOpen.OrderedScale.sum_le",
+        "Becoming.Kernel.DissipativeOpen.natOrderedScale_rightCancellative"
       ]
     },
     {
@@ -1142,7 +1150,8 @@
       "anchors": [
         "Becoming.GoAlikeUnder",
         "Becoming.«像定后当且仅当同行»",
-        "Becoming.«同行»"
+        "Becoming.«同行»",
+        "Becoming.Kernel.Modal.merged_reads_alike"
       ]
     },
     {
@@ -1158,6 +1167,70 @@
       ]
     }
   ],
+  "non_shared_law_accounting": {
+    "independent_atom_families": [
+      {
+        "id": "joint_difference_and_overdetermination",
+        "name": "Joint difference-making (Dependence)",
+        "reason": "dichotomy of a determined process over joint difference-making",
+        "declarations": [
+          "Becoming.Dependence.differenceOnlyTogether_iff"
+        ]
+      },
+      {
+        "id": "price_covariance_and_group_partition",
+        "name": "Price covariance, group partition & active-gives support (Evolution)",
+        "reason": "Price covariance identity, group-level partition, and active-gives support premise",
+        "declarations": [
+          "Becoming.Flow.selection_within",
+          "Becoming.SelectionTerm.covariation",
+          "Becoming.SelectionTerm.Flow.support_not_lower",
+          "Becoming.SelectionTerm.Flow.support_moved_rises",
+          "Becoming.SelectionLevels.levels_sized",
+          "Becoming.SelectionLevels.rises_exact_iff_levels",
+          "Becoming.GroupEnding.Flow.rises_iff_inactive",
+          "Becoming.GroupEnding.Flow.all_end"
+        ]
+      },
+      {
+        "id": "second_moment_sampling_drift",
+        "name": "Second-moment sampling bound (Drift)",
+        "reason": "probabilistic variance / second-moment sampling bound below the relational kernel",
+        "declarations": [
+          "Becoming.Drift.falls_back"
+        ]
+      },
+      {
+        "id": "support_as_rising_premise",
+        "name": "Support-as-rising premise (NeedsSupportAt)",
+        "reason": "domain support-as-rising account premise",
+        "declarations": [
+          "Becoming.carried_iff_rising"
+        ]
+      },
+      {
+        "id": "held_life_living_significance",
+        "name": "Held-life living significance (Standpoints)",
+        "reason": "normative standpoint S0 / N_std unpacking (kept outside dynamics under ParamIndep)",
+        "declarations": [
+          "Becoming.Valuation.significant_iff_held"
+        ]
+      }
+    ],
+    "definitional_and_single_application_lemmas": [
+      "Becoming.Web.roles_supported",
+      "Becoming.Web.roles_dependent",
+      "Becoming.Ideals.verifiableBy_iff_interior",
+      "Becoming.Web.renewingAt_iff_over_all",
+      "Becoming.Dependence.Overdetermined.only_together",
+      "Becoming.Web.roles_alive",
+      "Becoming.Web.living_on_reaches",
+      "Becoming.Flow.descent_reaches",
+      "Becoming.Web.transmits_at_iff",
+      "Becoming.Limit.identifies_iff_tracks",
+      "Becoming.unrestricted_iff_livingSignificance"
+    ]
+  },
   "extension_declarations": [
     "Becoming.PacedStock.slack_certifies_fine_kernel",
     "Becoming.PacedStock.pace_margin_feasibility_window_exact",

@@ -281,6 +281,25 @@ def validate(cov: dict, decls: dict, record_ids: set) -> list[str]:
         for a in law.get('anchors', []):
             if a not in decls:
                 errors.append(f'coverage: shared law {law.get("id")}: anchor {a} is not a declaration of the core')
+    if 'non_shared_law_accounting' in cov:
+        acct = cov['non_shared_law_accounting']
+        if not isinstance(acct, dict):
+            errors.append('coverage: non_shared_law_accounting must be an object')
+        else:
+            seen_acct = set()
+            for fam in acct.get('independent_atom_families', []):
+                for dname in fam.get('declarations', []):
+                    if dname in seen_acct:
+                        errors.append(f'coverage: non_shared_law_accounting declaration {dname} listed twice')
+                    seen_acct.add(dname)
+                    if dname not in decls:
+                        errors.append(f'coverage: non_shared_law_accounting {dname} is not a declaration of the core')
+            for dname in acct.get('definitional_and_single_application_lemmas', []):
+                if dname in seen_acct:
+                    errors.append(f'coverage: non_shared_law_accounting declaration {dname} listed twice')
+                seen_acct.add(dname)
+                if dname not in decls:
+                    errors.append(f'coverage: non_shared_law_accounting {dname} is not a declaration of the core')
     if 'extension_declarations' in cov:
         ext = cov['extension_declarations']
         if not isinstance(ext, list) or not ext or not all(isinstance(n, str) and n for n in ext):
@@ -884,7 +903,7 @@ def evaluate() -> dict:
         'met': {k: not v for k, v in criteria.items()}, 'findings': criteria,
         'rows': cov['rows'], 'natural_number_laws': cov['representation']['natural_number_laws'], 'premises_used': used, 'exchange_forms': forms, 'exchange_kept': kept, 'exchange_reading': cov['premises'].get('reading'), 'logical_premises': [p for p in cov['premises']['items'] if p.get('kind') == 'logical'], 'modelling': tags, 'parameters': params,
         'chain_start': cov['ethics_chain']['steps'][0], 'chain': links, 'normative_hypotheses': normative, 'open_items': items,
-        'shared_laws': {'laws': cov['shared_laws'], 'measured': conn.get('shared_laws')} if cov.get('shared_laws') else None,
+        'shared_laws': {'laws': cov['shared_laws'], 'measured': conn.get('shared_laws'), 'accounting': cov.get('non_shared_law_accounting')} if cov.get('shared_laws') else None,
         'extension_audit': ext_audit,
     }
 
@@ -977,6 +996,17 @@ def render_report(result: dict) -> str:
         for r, d in none:
             by_row[r].append(d)
         out += [f'- {r}: ' + ', '.join('`' + d.removeprefix('Becoming.') + '`' for d in ds) for r, ds in by_row.items()]
+        acct = ml.get('accounting')
+        if isinstance(acct, dict):
+            fams = acct.get('independent_atom_families', [])
+            defs = acct.get('definitional_and_single_application_lemmas', [])
+            fam_decls = [d for fam in fams for d in fam.get('declarations', [])]
+            none_set = {d for _, d in none}
+            covered_none = sum(1 for _, d in none if d in set(fam_decls) | set(defs))
+            out += ['', f'Explicit accounting outside the 5 shared laws (`{len(fams)}` independent domain atom families = `{len(fam_decls)}` decls; definitional / single-application lemmas = `{len(defs)}` decls; `{covered_none}/{len(none)}` non-shared-law entries classified, `{total - len(none) + covered_none}/{total}` total central rows accounted):', '']
+            for fam in fams:
+                out.append(f'- **{fam["name"]}** (`{len(fam["declarations"])}`): ' + ', '.join('`' + d.removeprefix('Becoming.') + '`' for d in fam['declarations']) + f' — {fam["reason"]}.')
+            out.append(f'- **Definitional / representational & single-application lemmas** (`{len(defs)}`): ' + ', '.join('`' + d.removeprefix('Becoming.') + '`' for d in defs) + '.')
     ext = result.get('extension_audit')
     if ext:
         nn_note = (

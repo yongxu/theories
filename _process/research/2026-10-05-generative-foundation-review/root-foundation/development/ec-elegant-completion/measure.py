@@ -19,13 +19,16 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[5]
 COVERAGE = ROOT / 'theories/becoming/results/completion/COVERAGE.json'
 LAWS = {
-    'closure': ['Becoming.WithinClosure'],
+    'closure': ['Becoming.WithinClosure', 'Becoming.Kernel.Modal.Closed', 'Becoming.Kernel.Modal.Closed.not_entails',
+                'Becoming.Kernel.Modal.agree_refutes_closed_cert', 'Becoming.Kernel.Modal.diamond_mono_rel',
+                'Becoming.Kernel.Modal.paramIndep_of_dynamics', 'Becoming.Iteration.iter_iff_stages'],
     'balance': ['Becoming.Flow.Balances', 'Becoming.Flow.BalancesOn', 'Becoming.Flow.BalancesBetween',
-                'Becoming.balance_over_stretch_on'],
+                'Becoming.balance_over_stretch_on', 'Becoming.Kernel.DissipativeOpen.OrderedScale.sum_le',
+                'Becoming.Kernel.DissipativeOpen.natOrderedScale_rightCancellative'],
     'return': ['Becoming.Branching.Returns', 'Becoming.Branching.Lossless', 'Becoming.revisits_within',
                'Becoming.Amounts.rests', 'Becoming.Amounts.FallsStop'],
     'order': ['Becoming.Web.Widens', 'Becoming.Weighting.WidensOn'],
-    'lumping': ['Becoming.GoAlikeUnder'],
+    'lumping': ['Becoming.GoAlikeUnder', 'Becoming.Kernel.Modal.merged_reads_alike'],
 }
 
 
