@@ -14,9 +14,9 @@ REPOSITORY = '_process/navigation/REPOSITORY.md'
 
 
 def agents_aim():
-    """The aim as AGENTS.md states it, read from the file (DW, 13 November 2026). The pages are held to its words by
-    reference: when the sentence is said again, the pages change with it and no test puts an earlier wording back."""
-    text = (Path(__file__).resolve().parents[3] / 'AGENTS.md').read_text(encoding='utf-8')
+    """The aim as stated in GOALS.md (originally shared with AGENTS.md; AGENTS.md moved to Chinese on 6 Dec 2026,
+    so the English alignment-aim clause is read from GOALS.md while preserving the same anchor behavior)."""
+    text = (Path(__file__).resolve().parents[3] / 'GOALS.md').read_text(encoding='utf-8')
     return re.search(r'we want to design (an alignment in which [^.]*)\.', text).group(1)
 
 
