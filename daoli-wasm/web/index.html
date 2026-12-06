@@ -54,6 +54,13 @@
   <label>ConstId Band <select id="rosetta-band"><option value="all">All Bands</option><option value="0">Band 0 (1..127)</option><option value="1">Band 1 (128..191)</option><option value="2">Band 2 (192+)</option></select></label>
   <label>Stratum <select id="rosetta-stratum"><option value="all">All Strata</option><option value="S1">S1</option><option value="S2">S2</option><option value="S3">S3</option><option value="U">U</option><option value="META">META</option><option value="EXEC">EXEC</option></select></label>
 </div>
+<div id="cgg-interactive-controls" class="toolbar" hidden>
+  <span id="cgg-overlay-status" class="badge">Session overlay: 0 entries</span>
+  <span id="cgg-pin-status" class="badge">Pin: none</span>
+  <button type="button" id="cgg-materialize-wen" class="primary" disabled>Materialize to Wen (一键写回文)</button>
+  <button type="button" id="cgg-clear-overlay" class="quiet" disabled>Clear Overlay</button>
+  <button type="button" id="cgg-clear-pin" class="quiet" hidden>Clear Pin</button>
+</div>
 <div class="panes">
   <div class="pane"><div class="pane-title"><label for="source" id="source-label">UNIFIED 文 1.0 SOURCE</label><span>Ctrl/Cmd+Enter · Stays on this device</span></div><textarea id="source" spellcheck="false" autocapitalize="off" aria-describedby="description"></textarea></div>
   <div class="pane output"><div class="pane-title"><span>LIVE INFOVIEW &amp; RECEIPT</span><span id="status" role="status" aria-live="polite">Ready</span></div><div id="summary" hidden></div><div id="visual" hidden></div><pre id="output" tabindex="0">The result will appear here.</pre><div id="downloads" hidden><button id="download-lean">Export .lean</button><button id="download-cert">Export .dcert</button><button id="download-wasm">Export .wasm</button></div></div>

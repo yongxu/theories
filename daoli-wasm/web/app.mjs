@@ -1,5 +1,6 @@
 import { examples, stageExamples, stage0OnlyExamples, elabExamples, smtExamples, cggExamples } from './examples.mjs';
 import { renderVisual } from './viz.mjs';
+import { buildInteractiveOverlayEntry, materializeOverlayToWen } from './worker.mjs';
 
 const $ = (s) => document.querySelector(s);
 const source = $('#source');
@@ -8,6 +9,8 @@ const status = $('#status');
 const visual = $('#visual');
 
 const v2CggProseExamples = {
+  'Op 15 · Prose 鲲观乙 (Interactive OPEN_LOCUS 依然未知)': '鲲观乙',
+  'Op 15 · Prose 甲者，非甲观乙与彼也 (Ambiguous Multi-Parse Pin)': '甲者，非甲观乙与彼也',
   'Op 15 · Prose 抓栏杆不坠 (Law 1 / INTACT)': '抓栏杆不坠',
   'Op 15 · Prose 系统只看分数，时间长了就会越来越盲 (Guard 1 / PROJECTED)': '系统只看分数，时间长了就会越来越盲',
   'Op 15 · Prose 下雨天留客天留我不留 (Guard 2 SPPF + Rule 2 依然未知)': '下雨天留客天留我不留',
@@ -62,6 +65,8 @@ let timer;
 let debounce;
 let kernelCeilings = null;
 let pendingDcertBin = { dcertHex: '', goalHex: '' };
+let cggOverlayEntries = [];
+let cggDisambiguationPin = null;
 const drafts = new Map();
 
 function toHex(u8) {
@@ -127,12 +132,76 @@ function applyKernelInfo(info) {
   }
 }
 
+function syncCggInteractiveControls() {
+  const bar = $('#cgg-interactive-controls');
+  if (!bar) return;
+  bar.hidden = active !== 'cgg';
+  const overlayStatus = $('#cgg-overlay-status');
+  if (overlayStatus) {
+    overlayStatus.textContent = cggOverlayEntries.length
+      ? `Session overlay: ${cggOverlayEntries.length} (${cggOverlayEntries.map((e) => `${e.glyph}:${e.stratum}`).join(', ')})`
+      : 'Session overlay: 0 entries';
+  }
+  const pinStatus = $('#cgg-pin-status');
+  if (pinStatus) {
+    pinStatus.textContent = cggDisambiguationPin?.ast_hash
+      ? `Pin: ${cggDisambiguationPin.ast_hash.slice(0, 12)}`
+      : 'Pin: none';
+  }
+  const matBtn = $('#cgg-materialize-wen');
+  if (matBtn) matBtn.disabled = cggOverlayEntries.length === 0;
+  const clearOverlayBtn = $('#cgg-clear-overlay');
+  if (clearOverlayBtn) clearOverlayBtn.disabled = cggOverlayEntries.length === 0;
+  const clearPinBtn = $('#cgg-clear-pin');
+  if (clearPinBtn) clearPinBtn.hidden = !cggDisambiguationPin?.ast_hash;
+}
+
+function upsertCggOverlayEntries(rawEntries) {
+  const built = rawEntries.map((raw) => buildInteractiveOverlayEntry(raw));
+  const map = new Map(cggOverlayEntries.map((e) => [e.glyph, e]));
+  for (const item of built) map.set(item.glyph, item);
+  cggOverlayEntries = [...map.values()];
+  cggDisambiguationPin = null;
+  syncCggInteractiveControls();
+}
+
+function materializeCggEntriesToEditor(entriesToMaterialize) {
+  const built = entriesToMaterialize.map((raw) => buildInteractiveOverlayEntry(raw));
+  if (!built.length) return;
+  const prelude = materializeOverlayToWen(built);
+  const preludeLines = prelude.split('\n').filter(Boolean);
+  const trimmed = source.value.trim();
+  if (trimmed.startsWith('{')) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (typeof parsed.text === 'string') {
+        const existingLines = new Set(parsed.text.split('\n').map((l) => l.trim()));
+        const missing = preludeLines.filter((l) => !existingLines.has(l));
+        parsed.text = missing.length ? `${missing.join('\n')}\n${parsed.text}` : parsed.text;
+        delete parsed.lexicon_overlay;
+        source.value = JSON.stringify(parsed, null, 2);
+      }
+    } catch {
+      source.value = `${prelude}\n${source.value}`;
+    }
+  } else {
+    const existingLines = new Set(source.value.split('\n').map((l) => l.trim()));
+    const missing = preludeLines.filter((l) => !existingLines.has(l));
+    source.value = missing.length ? `${missing.join('\n')}\n${source.value}` : source.value;
+  }
+  const materializedGlyphs = new Set(built.map((e) => e.glyph));
+  cggOverlayEntries = cggOverlayEntries.filter((e) => !materializedGlyphs.has(e.glyph));
+  cggDisambiguationPin = null;
+  syncCggInteractiveControls();
+}
+
 function syncRefereeSubControls() {
   const isRef = active === 'referee';
   const mode = $('#referee-mode').value;
   $('#dcert-controls').hidden = !(isRef && mode === 'dcert');
   $('#guard-controls').hidden = !(isRef && mode === 'guard');
   $('#rosetta-controls').hidden = active !== 'rosetta';
+  syncCggInteractiveControls();
   if (isRef) {
     if (mode === 'dcert') {
       $('#source-label').textContent = 'DCERT JSON { dcert, goal } OR HEX/BASE64';
@@ -204,7 +273,11 @@ function startWorker() {
     }
     output.textContent = JSON.stringify(shown, null, 2);
     const renderTab = active === 'referee' ? $('#referee-mode').value : active;
-    renderVisual(visual, renderTab, last);
+    renderVisual(visual, renderTab, last, {
+      overlayEntries: cggOverlayEntries,
+      pinnedAstHash: cggDisambiguationPin?.ast_hash ?? last?.pinned_ast_hash ?? null,
+    });
+    syncCggInteractiveControls();
     $('#summary').hidden = false;
     $('#summary').textContent =
       last.result !== undefined
@@ -379,6 +452,8 @@ async function run() {
     input,
     compiler: $('#compiler').value,
     profile: $('#profile').value,
+    ...(effectiveTab === 'cgg' && cggOverlayEntries.length ? { lexicon_overlay: { custom_entries: cggOverlayEntries } } : {}),
+    ...(effectiveTab === 'cgg' && cggDisambiguationPin ? { disambiguation_pin: cggDisambiguationPin } : {}),
   });
   timer = setTimeout(() => stop('Time budget reached. Worker reset.'), 30000);
 }
@@ -429,8 +504,21 @@ fetch('./dist/manifest.json').then((r) => (r.ok ? r.json() : {})).then((manifest
 
 $('#run').onclick = run;
 $('#stop').onclick = () => stop();
-$('#reset').onclick = () => { source.value = example(); };
-$('#example').onchange = () => { source.value = example(); };
+$('#reset').onclick = () => {
+  if (active === 'cgg') {
+    cggOverlayEntries = [];
+    cggDisambiguationPin = null;
+    syncCggInteractiveControls();
+  }
+  source.value = example();
+};
+$('#example').onchange = () => {
+  if (active === 'cgg') {
+    cggDisambiguationPin = null;
+    syncCggInteractiveControls();
+  }
+  source.value = example();
+};
 $('#referee-mode').onchange = async () => {
   syncRefereeSubControls();
   const mode = $('#referee-mode').value;
@@ -516,6 +604,8 @@ visual.addEventListener('daoli:open-in-cgg', (e) => {
 visual.addEventListener('daoli:cgg-lower-reading', (e) => {
   if (!e.detail?.ast) return;
   select('cgg');
+  cggDisambiguationPin = null;
+  syncCggInteractiveControls();
   source.value = JSON.stringify({
     kind: 'cgg-wall3-v1',
     schema_version: 'cgg-wall3-v1',
@@ -525,8 +615,80 @@ visual.addEventListener('daoli:cgg-lower-reading', (e) => {
   run();
 });
 
+visual.addEventListener('daoli:cgg-apply-overlay', (e) => {
+  const entries = Array.isArray(e.detail?.entries) ? e.detail.entries : [];
+  if (!entries.length) return;
+  try {
+    upsertCggOverlayEntries(entries);
+  } catch (err) {
+    status.dataset.error = 'true';
+    status.textContent = 'Overlay rejected';
+    output.textContent = String(err.message ?? err);
+    return;
+  }
+  run();
+});
+
+visual.addEventListener('daoli:cgg-materialize-wen', (e) => {
+  const entries = Array.isArray(e.detail?.entries) && e.detail.entries.length ? e.detail.entries : cggOverlayEntries;
+  if (!entries.length) return;
+  try {
+    materializeCggEntriesToEditor(entries);
+  } catch (err) {
+    status.dataset.error = 'true';
+    status.textContent = 'Materialize rejected';
+    output.textContent = String(err.message ?? err);
+    return;
+  }
+  run();
+});
+
+visual.addEventListener('daoli:cgg-clear-overlay', () => {
+  cggOverlayEntries = [];
+  cggDisambiguationPin = null;
+  syncCggInteractiveControls();
+  run();
+});
+
+visual.addEventListener('daoli:cgg-pin-reading', (e) => {
+  const hash = typeof e.detail?.ast_hash === 'string' && e.detail.ast_hash.trim() ? e.detail.ast_hash.trim() : null;
+  cggDisambiguationPin = hash ? { ast_hash: hash } : null;
+  syncCggInteractiveControls();
+  run();
+});
+
+$('#cgg-materialize-wen')?.addEventListener('click', () => {
+  if (!cggOverlayEntries.length) return;
+  try {
+    materializeCggEntriesToEditor(cggOverlayEntries);
+  } catch (err) {
+    status.dataset.error = 'true';
+    status.textContent = 'Materialize rejected';
+    output.textContent = String(err.message ?? err);
+    return;
+  }
+  run();
+});
+
+$('#cgg-clear-overlay')?.addEventListener('click', () => {
+  cggOverlayEntries = [];
+  cggDisambiguationPin = null;
+  syncCggInteractiveControls();
+  run();
+});
+
+$('#cgg-clear-pin')?.addEventListener('click', () => {
+  cggDisambiguationPin = null;
+  syncCggInteractiveControls();
+  run();
+});
+
 source.addEventListener('input', () => {
   clearTimeout(debounce);
+  if (active === 'cgg' && cggDisambiguationPin) {
+    cggDisambiguationPin = null;
+    syncCggInteractiveControls();
+  }
   if (active === 'surface') debounce = setTimeout(run, 450);
 });
 source.addEventListener('keydown', (e) => {
