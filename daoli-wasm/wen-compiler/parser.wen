@@ -236,9 +236,12 @@
   返 若(eq(code,1),"E-PARSE:NAME",若(eq(code,2),"E-PARSE:EXPECTED",
       若(eq(code,3),"E-PARSE:LIST",若(eq(code,5),"E-PARSE:BYTE",若(eq(code,6),"E-PARSE:MATCH",若(eq(code,7),"E-LIMIT:PARSE-DEPTH","E-PARSE:EXPR"))))));
 }
+函 parseTokens(ts:Tokens) -> Parsed {
+  返 parseDecls(ts,"main",NoDecls,bytes.alloc(1));
+}
 函 parseModule(source:Bytes) -> Parsed {
   返 配 lex(source) {
      LexError(message) => ParseError(message);
-     Lexed(ts) => parseDecls(ts,"main",NoDecls,bytes.alloc(1));
+     Lexed(ts) => parseTokens(ts);
   };
 }

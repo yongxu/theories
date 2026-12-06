@@ -1,4 +1,6 @@
-# 见道全句中文语义编译器收敛路线图（`PRC8 v2` → `v3` → `v4` Convergence Roadmap）
+# 见道全句中文语义编译器收敛路线图（`PRC8 v2` → `v6` Convergence Roadmap）
+
+> **收敛状态（`PRC8 v6`）**：`v2`（`d9b8e71955`，`HC-TRAIN-41`）、`v3`（`9dd4eea06e`，`HC-TRAIN-45`）、`v4`（`b4257dd64b`，`HC-TRAIN-48`）与 `v5`（`8e57c04446`，`HC-TRAIN-51`，独立审计 `4d71e334` PASS）已落本地 `main`。`v6` 收束 `PRC7` 移交的最后两项：`M5.4`（Stage 2 自举追平）与 `M5.5`（本地 VS Code 插件 [`tools/vscode-daoli/`](../../tools/vscode-daoli/README.md) 与离线 `见道` IDE v2 [`daoli-wasm/web/`](../../daoli-wasm/web/README.md)）。`v6` 的实测台账在合并后由协调者记入第二节；本页不预记任何未实测的数字。真人冷读盲评仍为 **`awaiting_human_run`**（见第五节第 5 条）。
 
 > **定位**：以 [`daoli/semantic_compiler/`](.)（`algebra.py` · `verb_schemas.py` · `lexicon.py` · `parser.py` · `situation.py` · `evaluator.py` · `bridge_target_b.py` · `bridge_zh_grammar.py` · `bridge_cgg.py` · `cli.py`）作为统一全句中文前端与开放关系情境引擎，替代 `PRC8 v1` 的封闭三轴词库（已废除 `embodied_verbs.py`）与硬编码 `WorldState`，收敛仓库内分散的中文编译管线，无缝衔接 `daoli.target_b`，并严格遵守：**零改动冻结 `daoli-kernel`、零新增横向 Lean 包、零脱离情境的装饰壳、求值器零表层关键词作弊**。
 
@@ -34,7 +36,7 @@
 
 ---
 
-## 一·补二、`PRC8 v4` 增量（同一分支，工作树中，尚未提交）
+## 一·补二、`PRC8 v4` 增量（已落地：`b4257dd64b`，`HC-TRAIN-48`；下表“本分支”指当时的工作分支）
 
 源码层面的结构说明见 [`ARCHITECTURE.zh.md`](ARCHITECTURE.zh.md) 6.2、6.3、6.5、6.6 与第七节。按部件：
 
@@ -47,6 +49,29 @@
 | `cli.py` / `daoli_cli.py` | `zh-compile --verify-kernel`（`kernel_verification` 报告；`0` 通过且一致、`4` 拒收或不一致、`2` 环境不可用）；`lsp` 子命令 | 已在本分支交付 |
 | **`daoli lsp` 基础实现** | `daoli/lsp.py`：JSON-RPC 2.0 + LSP 分帧，生命周期与错误码，UTF-16 位置，文档局部 `X者，Y也` 注册表下的诊断（FW2 → Error，Rule 2 `依然未知` → Information），四段 Markdown 悬停，文档符号（定义 `Function 12`，断言 `Variable 13`） | **已在本分支交付**（仅服务器本身；编辑器插件见第五节） |
 | 测试 | `tests/test_semantic_compiler.py`：更新 `test_jie_halts_return_and_jin_halts_motion`（`$recipient` + 多实体），新增 `test_inner_negated_putative_yiwei_bu_zhen`；新文件 `tests/test_v4_roundtrip_and_lsp.py`（13 项：`TestV4CggWasmOp12Roundtrip` 7、`TestV4DaoliLspJsonRpc` 4、`TestV4CodeHygiene` 2） | **已在 `-B -O` / Cargo / WASM 下实测全通**（见第二节台账） |
+
+---
+
+## 一·补三、`PRC8 v5` 增量（已落地：`8e57c04446`，`HC-TRAIN-51`，独立审计 `4d71e334` PASS）
+
+源码层面的结构说明见 [`ARCHITECTURE.zh.md`](ARCHITECTURE.zh.md) 第八节。
+
+| 部件 | 内容 | 状态 |
+| :--- | :--- | :--- |
+| **`daoli-cgg` Op `13`** | [`wire_v1.rs`](../../daoli-wasm/cgg/daoli-cgg/src/wire_v1.rs)`::execute_verb_schema_wire_op` 读取 `verb_schema_to_cgg_spec` 规格：语法（11 个 `GraphOp`、`Precondition`、精确 `"p/q"` 有理数）→ FW2（`S3`/`U` 带 `lean_anchors` → `REJECTED_FW2`）→ Rule 2（未知或空槽 → `UNDECIDED_UNMAPPED_YET`）→ `[U]` 隔离 → 义务/效果签名降到 `CGGExpr` → `cgg_checker` → `daoli-kernel` DCERT；`bridge_cgg.py` 新增 `verify_verb_schema_via_cgg_wasm` / `differential_check_verb_schema_wasm` | 已落地（取代 `v4` 的“`VerbSchema` 尚无 Rust 侧消费者”） |
+| **Op `12` `cgg_checker` 一元修正** | 一元/零元应用（`PRED`、`VERB_ACTION`、`DO_INTERVENE` 至多一个操作数）改降为 `K1.App` 的 `RoleApp`（`patient` 槽），不再降为 `Unfold`；`若开，则流` 等句在 `cgg_checker` 与内核两侧一致通过，显式 `UNFOLD` 作用于 0 阶载体仍报 `E-CGG-ILL-TYPED` | 已落地 |
+| **`M5.3`（`daoli-elab` / `daoli-elab-wasm`）** | [`module_graph.rs`](../../daoli-wasm/crates/daoli-elab/src/module_graph.rs) 多文件 `引` 拓扑 DAG 与 `.dcert` 摘要缓存（篡改 → `E-CACHE-CORRUPT`，环 → `E-MODULE-CYCLE`，跨模块污点单调 → `E-FW2-TAINT-DROP` / `E-READ-IMPORT`）；`构`/`类`/`例`（实例歧义与深度墙）；[`smt_bridge.rs`](../../daoli-wasm/crates/daoli-elab/src/smt_bridge.rs) 经不受信 `daoli-smt` 的 `算`（反模型与开放 `DNat` → `WALL_UNDECIDABLE_DELEGATE`）；`化`/`得`/`链`；`daoli prove --entry/--cache-file/--emit-cache/--guitu` | 已落地 |
+| 实测（照录 `HC-TRAIN-51` 与 `4d71e334` 审计） | Cargo `101/101`（`daoli-kernel`/`daoli-goal`/`daoli-smt`/`daoli-elab`/`daoli-cgg`）；`run_all.mjs --only 12,14,21,21b` PASS（elab/内核重放 `56/56`、SMT `13/13`、CGG `6/6`）；`daoli/semantic_compiler/tests` `69/69` OK；`test_zh_grammar.py` `24/24` OK；`verify_wall3_fixed_point.py --census-only` `passed` | 列车内与本地 `main` 均通过 |
+
+---
+
+## 一·补四、`PRC8 v6` 增量（`M5.4` + `M5.5`，收敛轮）
+
+| 部件 | 内容 | 状态 |
+| :--- | :--- | :--- |
+| **`M5.4`：Stage 2 自举追平** | `daoli-wasm/wen-compiler/` 的 Stage 2 与 Stage 3 产物逐位一致（`wen-stage2.wasm == wen-stage3.wasm`），见 [`DAOLI-WEN-FULL-MAP.md`](../../theories/becoming/daoli/DAOLI-WEN-FULL-MAP.md) §5.2 | `v6` 并行通道交付；实测回执由 `v6` 合并台账记录 |
+| **`M5.5`：本地 VS Code 插件** | [`tools/vscode-daoli/`](../../tools/vscode-daoli/README.md)：零 npm、只用内置 `vscode` / `child_process` / `path` 的 `extension.js`，以 `Content-Length` 分帧的 JSON-RPC 2.0 驱动 `<python> -B -O tools/daoli.py lsp --stdio`（`initialize`/`initialized`、全量 `didOpen`/`didChange`/`didClose`、`hover` → `MarkdownString`、`documentSymbol` → `DocumentSymbol`、`publishDiagnostics` 严重度 `1/2/3/4` → `Error/Warning/Information/Hint`、`daoli.restartLsp`、`shutdown`/`exit` 清理）；TextMate 语法覆盖 `[S1]…[读]` 层级标签、`文`/中文/EN 声明与战术（含 `M5.3`）、古典虚词、整数与 `p/q`、字符串与注释；本地安装为符号链接 | `v6` 本通道交付；`node --check` 与编辑器实测待合并台账 |
+| **`M5.5`：离线 `见道` IDE v2** | [`daoli-wasm/web/`](../../daoli-wasm/web/README.md)：新标签 `语 · Semantic CGG`（Op `12` / Op `13`，扁平载荷按 `kind` 或形状自动选 op，或 `{ op, payload }`）；`证` 标签接受 `M5.3` 单源与 `{ entry, modules, cache?, guitu? }` 多模块 `引` 信封（`module_order`、`goal_origin`、可复用 `cache`，入口 DCERT 由独立 `daoli-kernel` 重放）；三表层投影加 `M5.3` 关键词，`引` 按位置区分顶层 `import`/`导入` 与块内 `intro`；`copy_wasm.mjs` 将 `daoli_cgg_wasm` 改为必需；页面 `<meta>` 与服务头同为 `default-src 'self'`；`tests/test_web_ide_v1.mjs` 保留全部 v1 断言并加 v2 断言 | `v6` 本通道交付；`run_all.mjs` 第 22 段实测待合并台账 |
 
 ---
 
@@ -116,10 +141,10 @@
 
 | 遗留层 | 现存核心文件与符号 | 当前状态 | 收敛分工与演进方向 |
 | :--- | :--- | :--- | :--- |
-| **1. `daoli-cgg`（Rust/WASM）** | `daoli-wasm/cgg/daoli-cgg/src/{surface.rs,ir.rs,lower_ucic.rs,wire_v1.rs}` | **23 个组合子已换为互异 μCIC 项（`edbd2d5ab8`）；`v4` 已在本分支打通 Python→Rust→内核往返并实测通过** | `bridge_cgg.py` 产出 `cgg-wall3-v1` 线格式；`wire_v1.rs` Op `12` 读取它、独立重判 FW2 / Rule 2 / `[U]`，再经 `lower_ucic` 与 DCERT 由冻结的 `daoli-kernel` 检验；`differential_check_cgg_wasm` 逐项对照 Python 判定。`VerbSchema` 规格（`verb_schema_to_cgg_spec`）尚无 Rust 侧消费者 |
+| **1. `daoli-cgg`（Rust/WASM）** | `daoli-wasm/cgg/daoli-cgg/src/{surface.rs,ir.rs,lower_ucic.rs,wire_v1.rs}` | **23 个组合子已换为互异 μCIC 项（`edbd2d5ab8`）；`v4` 打通 `SemExpr` 往返（Op `12`），`v5` 打通 `VerbSchema` 往返（Op `13`）并修正一元 `cgg_checker`；`v6` 在离线 IDE 的 `语` 标签中直接调用两者** | `bridge_cgg.py` 产出 `cgg-wall3-v1` 线格式与 `VerbSchema` 规格；`wire_v1.rs` Op `12` / Op `13` 读取它们、独立重判 FW2 / Rule 2 / `[U]`，再经 `lower_ucic` 与 DCERT 由冻结的 `daoli-kernel` 检验；`differential_check_cgg_wasm` / `differential_check_verb_schema_wasm` 逐项对照 Python 判定 |
 | **2. `daoli/zh_grammar.py`（`PRC2`）** | `daoli/zh_grammar.py`（`RoleKind`, `RoleSlot`, `ConstructionKind`） | **单向适配已建（`bridge_zh_grammar.py`）** | `zh_grammar.py` 零改动；其 `RoleSlot`/`CggRoleSlot` 经适配桥映射至 `SemExpr.roles` 与 `VerbSchema` 槽位；两份词典并存的问题尚未消除（适配而非合并） |
 | **3. `experiments/formal-chinese-contract/`** | `lang/{ast_schema.py,chinese_codec.py,...}` | **语义已被取代** | 原 15 类装饰性 `FormalTerm` 标签已由 `algebra.py` 真实算子（`DO_INTERVENE` / `PERSPECTIVE` / `UNFOLD` / 双线性 `AND` / `FIXPOINT`）全面替代 |
-| **4. `daoli/unified_wen.py` 与 `daoli-elab`** | `daoli/unified_wen.py`、`daoli-wasm/crates/daoli-elab/src/surface.rs` | **保持分工边界** | `daoli-elab` 继续承担底层精密/证明片段繁饰；自然中文整句经 `semantic_compiler` 分层（`S1/S2/S3/U`）后再按需下沉 |
+| **4. `daoli/unified_wen.py` 与 `daoli-elab`** | `daoli/unified_wen.py`、`daoli-wasm/crates/daoli-elab/src/surface.rs` | **保持分工边界；`M5.3` 已落地（`v5`）** | `daoli-elab` 继续承担底层精密/证明片段繁饰（含 `引` 多模块、`构/类/例`、`算`、`化/得/链`）；自然中文整句经 `semantic_compiler` 分层（`S1/S2/S3/U`）后再按需下沉 |
 | **5. `daoli/target_b.py` 与 `tools/daoli.py`** | `daoli/target_b.py`、`daoli/daoli_cli.py`、`tools/daoli.py` | **`target_b` 已打通；CLI 已在本分支合流（未落主）** | `bridge_target_b.py` 接入 `daoli.target_b.evaluate_target_b`；`zh-compile` / `zh-judge` / `zh-target-b` 已注册进 `daoli_cli.py`。注意 `export_to_target_b_claim` 只用句子选择 `open_future` / `quotient` 模式，判定对象是整个情境；单状态情境一律 `UNDECIDED` |
 
 ---
@@ -145,15 +170,20 @@
 
 1. **词法与句法覆盖面扩展（`lexicon.py` / `parser.py`）**：
    - 目前未入库实词与新字词（例如测试中遇到的 `"事"`）会严格按 Rule 2 保留为 `OperatorKind.UNMAPPED_YET`（`依然未知`）并令求值停留在 `UNDECIDED`，绝不静默删字或猜词；后续需持续通过开放词库扩充与 `X者，Y也` 定义式积累覆盖更多古今常用字词。绑定派生词库只解决“情境里已绑定的字”，不替代词库本身。
-   - 复杂多子句嵌套与长距离指代消解仍需继续打磨。外层否定意动 `彼不以为真` 与内层否定 `彼以为不真` 均已有测试（后者为 `v4` 新增，待实测）；多层嵌套否定（如 `彼不以为不真`）与非布尔视角的翻转比较尚无专门测试。
-   - `v4` 已裁定 `劫者，使彼止还也。` 的受止者为受使者 `$recipient`，并以 `璧`/`彼` 分属两实体的情境区分（待实测）。
-2. **Python → Rust 往返（`bridge_cgg.py` ⇄ `daoli-cgg`）**：`SemExpr` 线格式的 Rust 消费者（Op `12`）与差分测试已在本分支交付（见第一·补二节），仍开放的是：
-   - `VerbSchema` 规格（`verb_schema_to_cgg_spec`）的 Rust 侧读取与内核检查；
-   - `v4` 测试与 `cgg_suite.rs` 新用例的实测，以及 `daoli_cgg_wasm.wasm` 按当前 `wire_v1.rs` 重新构建后的差分复核。
+   - 复杂多子句嵌套与长距离指代消解仍需继续打磨。外层否定意动 `彼不以为真` 与内层否定 `彼以为不真` 均已有测试（后者为 `v4` 新增，已随 `v4` 实测通过）；多层嵌套否定（如 `彼不以为不真`）与非布尔视角的翻转比较尚无专门测试。
+   - `v4` 已裁定 `劫者，使彼止还也。` 的受止者为受使者 `$recipient`，并以 `璧`/`彼` 分属两实体的情境区分（已随 `v4` 实测通过）。
+2. **Python → Rust 往返（`bridge_cgg.py` ⇄ `daoli-cgg`）**：`SemExpr` 线格式（Op `12`，`v4`）与 `VerbSchema` 规格（Op `13`，`v5`）的 Rust 消费者、差分测试与一元 `cgg_checker` 修正均已落地（见第一·补二、一·补三节）。仍开放的是：
+   - 内核检验的是降维后的项的形状与层级，不检验动词名或数值本身；把 `VerbSchema` 的效果语义（而不只是签名）带进内核，尚无设计；
+   - `daoli_cgg_wasm.wasm` 每次按当前 `wire_v1.rs` 重建后，仍需重跑差分复核（`run_all.mjs` 第 21/21b 段；离线 IDE 第 22 段现亦依赖它）。
 3. **`PRC7` 移交的 `M5.3`–`M5.5`（定义见 [`DAOLI-WEN-FULL-MAP.md`](../../theories/becoming/daoli/DAOLI-WEN-FULL-MAP.md) §5.2）**：
-   - `M5.3`（**未触及，开放**）：`daoli-elab` 多文件模块 `引`（拓扑 DAG、`.dcert` 缓存、跨模块污点单调）、`构/类/例`、经 `daoli-smt` 的 `算` 及 `化/得/链`；
-   - `M5.4`（**未触及，开放**）：`daoli-wasm/wen-compiler/` Stage 2 自举追平（`wen-stage2.wasm == wen-stage3.wasm`）；
-   - `M5.5`（**部分**）：`daoli lsp` 的服务器基础实现已在本分支交付（`daoli/lsp.py`，见第一·补二节）；本地 VS Code 插件、离线 `见道` IDE v2 与真人盲读**均未开始**（未实测不记分）。
-   - 与本编译器的接缝：`S1/S2/S3/U` 分层已进入 `daoli lsp` 的悬停信息；如何进入 `M5.3` 的模块污点仍待定。
+   - `M5.3`（**已落地，`v5`**）：`daoli-elab` 多文件模块 `引`（拓扑 DAG、`.dcert` 缓存、跨模块污点单调）、`构/类/例`、经 `daoli-smt` 的 `算` 及 `化/得/链`（见第一·补三节）；
+   - `M5.4`（**`v6` 并行通道**）：`daoli-wasm/wen-compiler/` Stage 2 自举追平（`wen-stage2.wasm == wen-stage3.wasm`）；实测回执由 `v6` 合并台账记录；
+   - `M5.5`（**`v6` 交付**）：`daoli lsp` 服务器（`v4`，[`daoli/lsp.py`](../lsp.py)）、本地 VS Code 插件 [`tools/vscode-daoli/`](../../tools/vscode-daoli/README.md) 与离线 `见道` IDE v2 [`daoli-wasm/web/`](../../daoli-wasm/web/README.md)（见第一·补四节）；插件与 IDE v2 的实测待合并台账；真人盲读见第 5 条；
+   - 与本编译器的接缝：`S1/S2/S3/U` 分层已进入 `daoli lsp` 悬停与 IDE `语` 标签；`daoli.school`（流派）已由插件经 `initializationOptions.school` / `DAOLI_SCHOOL` 转发，但 `daoli/lsp.py` 0.1.0 尚未读取；`M5.3` 模块污点与整句中文层级如何对接仍待定。
+   - 已知工程缝：`run_all.mjs` 第 22 段的标签为 `stage0/elab/smt/web`，不含 `cgg`；`copy_wasm.mjs` 现要求 `daoli_cgg_wasm`，按路径选段跑第 22 段前须先构建该模块（`run_all.mjs` 由其属主调整）。
+   - 中文骨架表层：IDE 投影中 `型类`、`机算`、`既得`、`等链` 与旧有的 `愿景`、`解读`、`命题` 一样只是显示骨架，`daoli-elab` 词法只认 `类型类`、`算`、`得`、`链`；能重新证明的是 `文` 与 EN 表层。
 4. **更多外部实证情境与边界测试（`试界场`，开放）**：
    - 在现有 5 域 + AI 对齐 + `thermodynamics` 情境基础上，扩充跨尺度反馈环路、可逆交接与真实日志流（`S2`）的对抗性边界测试，持续验证规则 2 与双不推护栏。
+5. **真人冷读盲评（状态：`awaiting_human_run`）**：
+   - 多模型盲评已完成：`3/3` 本地模型家族共 `15` 轮（`7` Gemini、`4` Codex、`4` Claude Opus），结果见 [`BLIND-EVAL-REPORT.md`](../../experiments/prc-phase3-eval/BLIND-EVAL-REPORT.md)。
+   - 真人冷读的计时与错误率**尚未测量**，需由 Ren 或另一位真人读者按 [`HUMAN-BLIND-PACKET.md`](../../experiments/prc-phase3-eval/HUMAN-BLIND-PACKET.md) 完成；在此之前本页不记任何真人数字，模型结果也不代替真人结果。

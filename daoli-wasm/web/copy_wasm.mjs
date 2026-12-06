@@ -24,6 +24,6 @@ async function copy(name,dir,optional=false){
  manifest[name]={bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
  console.log(filename+': '+bytes.length+' bytes');
 }
-for(const name of ['daoli_core_wasm','daoli_kernel_wasm','daoli_stage0_wasm','daoli_elab_wasm','daoli_smt_wasm','daoli_cgg_wasm'])await copy(name,release,name==='daoli_cgg_wasm');
+for(const name of ['daoli_core_wasm','daoli_kernel_wasm','daoli_stage0_wasm','daoli_elab_wasm','daoli_smt_wasm','daoli_cgg_wasm'])await copy(name,release,false);
 await copy('wen-stage2',new URL('../target/phase4b/',import.meta.url),true);
 await writeFile(new URL('manifest.json',dist),JSON.stringify(manifest,null,2)+'\n');

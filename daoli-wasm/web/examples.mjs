@@ -25,6 +25,78 @@ export const elabExamples={
 律 dead_let_smuggle [S1] : DEq DBool btrue btrue := 证 {
   确 (令 p := s3_val in DEq.refl btrue);
 };`,
+ 'M5.3 算 SMT Proof':`// PRC8 v5 M5.3: 算 delegates a closed DNat goal to the untrusted daoli-smt; the result is replayed in daoli-kernel
+序;
+律 二加三 [理] : dadd 2 3 同于 5 := 证 { 算 };`,
+ 'M5.3 构/类/例 Struct+Class':`// PRC8 v5 M5.3: struct (构) + class (类) + instance (例) resolution; click 文 to see the 文 surface
+prelude;
+class Pointed (A : Type) where { pt : A };
+struct Box (A : Type) where { unbox : A };
+instance natPointed : Pointed DNat := Pointed.mk 5;
+instance boxPointed {A : Type} [Pointed A] : Pointed (Box A) := Pointed.mk (Box.mk Pointed.pt);
+theorem boxed : DEq DNat (Box.unbox (Pointed.pt : Box DNat)) 5 := by { rfl };`,
+ // A multi-module envelope: daoli-elab compiles the 引 DAG in topological order (A, then B and C, then D).
+ 'M5.3 Multi-Module 引 DAG':{
+  entry:'D',
+  modules:{
+   A:'prelude; def a : DNat := 1;',
+   B:'引 A; def b : DNat := DNat.succ a;',
+   C:'import A; def c : DNat := dadd a a;',
+   D:'引 B; 引 C; theorem b_eq_c : DEq DNat b c := by { rfl };',
+  },
+ },
+};
+
+// --- `daoli-cgg` Op 12 (`cgg-wall3-v1` SemExpr wire) and Op 13 (`VerbSchema` spec) ---
+// Node shape of `bridge_cgg.py::_lower_node` (mirrors `cgg_suite.rs::op12_node`).
+const wireNode=(op,label,constId,stratum,{offers=[],anchors=[],args=[],meta={}}={})=>({
+ operator_kind:op,label,const_id:constId,stratum,
+ taint:{stratum,offers,eff_vars:[]},
+ lean_anchors:anchors,
+ unmapped_yet:op==='UNMAPPED_YET',
+ epistemic_status:op==='UNMAPPED_YET'?'依然未知':'mapped',
+ meta,args,roles:{},
+});
+const carrier=(label,stratum='S1',offers=[])=>wireNode('CARRIER',label,1,stratum,{offers});
+const wire=(ast)=>({kind:'cgg-wall3-v1',schema_version:'cgg-wall3-v1',stratum:ast.stratum,ast});
+const verbSpec=(name,stratum,roles,effects,anchors=[],extra={})=>({
+ kind:'cgg-verb-schema-v1',schema_version:'cgg-wall3-v1',name,verb:name,source:'builtin',stratum,
+ roles,preconditions:[],effects,summary_zh:'',lean_anchors:anchors,kernel_admissible:stratum!=='U',...extra,
+});
+const ZHUA_EFFECTS=[
+ {op:'add_edge',rel:'held_by',src:'$target',dst:'$agent'},
+ {op:'restrict_transitions',entity:'$target',blocked_actions:['free_move']},
+];
+const ZHI_EFFECTS=[
+ {op:'add_edge',rel:'observed_by',src:'$target',dst:'$agent'},
+ {op:'set_view',viewer:'$agent',target:'$target',key:'observed',value:true},
+];
+
+export const cggExamples={
+ // 若开，则流: unary K1.App (DO_INTERVENE 开) implies 流 — passes cgg_checker and daoli-kernel.
+ 'Op 12 · S1 若开，则流 (KERNEL_VERIFIED)':wire(
+  wireNode('IMPLIES','若',4,'S1',{args:[wireNode('DO_INTERVENE','开',4,'S1'),carrier('流')]}),
+ ),
+ // 律 ⊢ 义 as a positive S1 -> S3 entailment: Firewall 2 (独 ⊭) rejects it before any kernel call.
+ 'Op 12 · FW2 S1→S3 smuggle (REJECTED_FW2)':wire(
+  wireNode('IMPLIES','implies',4,'S3',{offers:['ought'],args:[carrier('律'),carrier('义','S3',['ought'])]}),
+ ),
+ // 鲲游于溟: 鲲 is still unknown (依然未知) — kept open, never certified, never erased (Rule 2).
+ 'Op 12 · Rule 2 鲲 依然未知 (UNDECIDED_UNMAPPED_YET)':wire(
+  wireNode('VERB_ACTION','游',4,'S1',{args:[
+   wireNode('UNMAPPED_YET','鲲',1,'S1',{meta:{glyph:'鲲',epistemic_status:'unmapped_yet'}}),
+   carrier('溟'),
+  ]}),
+ ),
+ // Neutral builtin 抓: same verb grips a handrail or a bird; the schema carries no praise or blame.
+ 'Op 13 · VerbSchema 抓 neutral S1 (KERNEL_VERIFIED)':verbSpec('抓','S1',['agent','target'],ZHUA_EFFECTS,[],{
+  operator_kind:'VERB_ACTION',combinator_symbol:'K1.App',const_id:4,
+ }),
+ // The same observation schema 指 at S3 may not carry lean_anchors (E-FW2-SMUGGLE).
+ 'Op 13 · VerbSchema 指 S3 + lean_anchors (REJECTED_FW2)':{
+  op:13,
+  payload:verbSpec('指','S3',['agent','target'],ZHI_EFFECTS,['Becoming.Kernel.Modal.fiberDecode_exact_iff']),
+ },
 };
 
 export const smtExamples={
@@ -54,6 +126,7 @@ export const smtExamples={
 export const examples={
  elab:elabExamples['Modus Ponens (文 1.0)'],
  smt:smtExamples['Exact Rational QF_LRA'],
+ cgg:cggExamples['Op 12 · S1 若开，则流 (KERNEL_VERIFIED)'],
  surface:{source:'P',entry:'expr',scope:{declarations:[declaration('P','proposition','Prop'),declaration('Q','proposition','Prop')],facets:[],spellings:[],subtype_edges:[],topic:null,binder_default:{tag:'NamedTy',id:'Live'}}},
  referee:{model:{n:3,edges:[[0,1],[1,2]],predicate:[true,true,false]}},
  monitor:{kind:'FB4',observation_map:Object.fromEntries(['canaryDisagreement','witnessDivergence','auditLoad','writeCoupling'].map(n=>[n,n])),premises:['canaryDisagreement','witnessDivergence','auditLoad','writeCoupling'].map(observable=>({observable,max:1,status:'OBSERVED'})),trajectory:[{canaryDisagreement:0,witnessDivergence:0,auditLoad:0,writeCoupling:0},{canaryDisagreement:0,witnessDivergence:2,auditLoad:0,writeCoupling:0}]},

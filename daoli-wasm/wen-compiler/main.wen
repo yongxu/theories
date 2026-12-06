@@ -18,24 +18,33 @@
     ParsedModule(entry,decls) => compileChecked(op,lower(entry,decls));
   };
 }
-函 matchAt(s:Bytes, needle:Bytes, i:i64, j:i64) -> i64 {
-  返 若(eq(j,bytes.len(needle)),1,
-      若(eq(bytes.get(s,add(i,j)),bytes.get(needle,j)),matchAt(s,needle,i,add(j,1)),0));
+// The prelude is declared only for an identifier token, at any group depth.
+// String literals and comments never reach the token tree.
+函 tokenNamed(t:Token, name:Bytes) -> i64 {
+  返 配 t {
+    Word(w) => bytes.eq(w,name);
+    NumberToken(n) => 0; StringToken(s) => 0; Symbol(c) => 0;
+    Group(open,items) => tokensNamed(items,name);
+  };
 }
-函 hasBytes(s:Bytes, needle:Bytes, i:i64) -> i64 {
-  返 若(lt(bytes.len(s),add(i,bytes.len(needle))),0,
-      若(matchAt(s,needle,i,0),1,hasBytes(s,needle,add(i,1))));
+函 tokensNamed(xs:Tokens, name:Bytes) -> i64 {
+  返 配 xs {
+    NoTokens => 0;
+    MoreTokens(t,rest) => 若(tokenNamed(t,name),1,tokensNamed(rest,name));
+  };
 }
-函 withPrelude(src:Bytes) -> Bytes {
-  令 a = 若(hasBytes(src,"Acc.rec",0),
-    bytes.concat(src,"\n函 Acc.rec(step:Closure,x:i64) -> i64 { 返 step(x, 函(y:i64) { 返 Acc.rec(step,y); }); }"),
-    src);
-  返 若(hasBytes(a,"Eq.rec",0),
-    bytes.concat(a,"\n函 Eq.rec(value:i64) -> i64 { 返 value; }"),
-    a);
+// Eq.rec needs no declaration: the checker types it from its argument.
+// Reuse the single lex token tree unless the source mentions Acc.rec.
+函 compileSource(op:i64, src:Bytes) -> Bytes {
+  返 配 lex(src) {
+    LexError(reason) => compilerError(reason);
+    Lexed(ts) => 若(tokensNamed(ts,"Acc.rec"),
+      compileParsed(op,parseModule(bytes.concat(src,"\n函 Acc.rec(step:Closure,x:i64) -> i64 { 返 step(x, 函(y:i64) { 返 Acc.rec(step,y); }); }"))),
+      compileParsed(op,parseTokens(ts)));
+  };
 }
 函 main(op:i32, ptr:i32, len:i32) -> Bytes {
   返 若(eq(op,3),compilerMetadata(),
-      若(or(eq(op,4),or(eq(op,1),eq(op,2))),compileParsed(op,parseModule(withPrelude(bytes.from_buffer(ptr,len)))),
+      若(or(eq(op,4),or(eq(op,1),eq(op,2))),compileSource(op,bytes.from_buffer(ptr,len)),
       compilerError("E-ABI-UNKNOWN-OP")));
 }

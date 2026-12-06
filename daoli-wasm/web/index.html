@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Seeing the Way: an offline IDE for Unified 文 1.0, dependent proofs, dual independent referees, symbolic SMT, finite monitoring and self-hosted WASM."><title>Seeing the Way · 见道 IDE</title><link rel="stylesheet" href="./styles.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Seeing the Way: an offline IDE for Unified 文 1.0, dependent proofs, dual independent referees, symbolic SMT, finite monitoring and self-hosted WASM."><title>Seeing the Way · 见道 IDE</title><link rel="stylesheet" href="./styles.css"></head>
 <body>
 <header><a class="brand" href="./"><span class="seal" lang="zh">见道</span><span>Seeing the Way<small>Unified 文 1.0 · Offline Dual-Referee IDE</small></span></a><div class="hdr-actions"><button id="primer-toggle" class="quiet" aria-expanded="false" aria-controls="primer-drawer">Primer v1 速查</button><span class="local">LOCAL · OFFLINE · ZERO IMPORTS</span></div></header>
 <main>
 <section id="primer-drawer" class="primer" hidden>
   <div class="primer-grid">
     <div><h3>Register 1 · 形式理 (S1)</h3><p><code>序</code> prelude · <code>型</code> inductive · <code>函</code> fn/def/λ · <code>律</code> theorem/law · <code>前[H] ⊩ C</code> premises · <code>∀ / → / ↔</code></p></div>
-    <div><h3>Tactics · 证 { ... }</h3><p><code>引</code> intro · <code>施</code> apply · <code>确</code> exact · <code>分</code> cases · <code>归</code> induction · <code>自反</code> rfl · <code>决</code> decide · <code>改写</code> rw</p></div>
+    <div><h3>Tactics · 证 { ... }</h3><p><code>引</code> intro · <code>施</code> apply · <code>确</code> exact · <code>分</code> cases · <code>归</code> induction · <code>自反</code> rfl · <code>决</code> decide · <code>改写</code> rw</p><p>M5.3: <code>引 A;</code> import (top level) · <code>构</code> struct · <code>类</code> class · <code>例</code> instance · <code>算</code> smt · <code>化</code> simp · <code>得</code> have · <code>链</code> calc</p></div>
     <div><h3>Register 2 &amp; 3 · 用 / 向 (S2 / S3 / U)</h3><p><code>测</code> check · <code>监</code> monitor · <code>行</code> run · <code>愿</code> S3 offer (0 lean_anchors) · <code>读</code> U reading (non-importable)</p></div>
     <div><h3>Two Firewalls (⊭)</h3><p><strong>验 ⊭</strong> Finite passing prefixes never certify eternal truth.<br><strong>独 ⊭</strong> Dynamics laws (S1) never entail normative offers (S3).</p></div>
   </div>
@@ -19,6 +19,7 @@
   <button role="tab" id="tab-smt" data-tab="smt" aria-selected="false" aria-controls="workbench">索 · Symbolic SMT</button>
   <button role="tab" id="tab-monitor" data-tab="monitor" aria-selected="false" aria-controls="workbench">监 · Observe &amp; refute</button>
   <button role="tab" id="tab-stage0" data-tab="stage0" aria-selected="false" aria-controls="workbench">行 · Live compiler</button>
+  <button role="tab" id="tab-cgg" data-tab="cgg" aria-selected="false" aria-controls="workbench">语 · Semantic CGG</button>
 </nav>
 <section class="workbench" id="workbench" role="tabpanel" aria-labelledby="tab-elab">
 <div class="context"><div><h2 id="heading">Unified 文 1.0 Proof &amp; Dual Referee</h2><p id="description">Elaborate tactics in daoli-elab, replay the DCERT independently in frozen daoli-kernel, and export 0-axiom Lean 4.</p></div><span id="engine" class="engine">daoli-elab + daoli-kernel WASM</span></div>
@@ -38,6 +39,6 @@
   <div class="pane output"><div class="pane-title"><span>LIVE INFOVIEW &amp; RECEIPT</span><span id="status" role="status" aria-live="polite">Ready</span></div><div id="summary" hidden></div><div id="visual" hidden></div><pre id="output" tabindex="0">The result will appear here.</pre><div id="downloads" hidden><button id="download-lean">Export .lean</button><button id="download-cert">Export .dcert</button><button id="download-wasm">Export .wasm</button></div></div>
 </div>
 </section>
-<footer><span>Seeing the Way / 见道 · PRC6 IDE v1</span><p>Finite passing observations remain undecided (验 ⊭). Executable code never grants logical admission; every proof is replayed by the frozen independent μCIC kernel and exportable to 0-axiom Lean 4.</p></footer>
+<footer><span>Seeing the Way / 见道 · PRC8 IDE v2</span><p>Finite passing observations remain undecided (验 ⊭). Executable code never grants logical admission; every proof is replayed by the frozen independent μCIC kernel and exportable to 0-axiom Lean 4.</p></footer>
 </main><script type="module" src="./app.mjs"></script>
 </body></html>
