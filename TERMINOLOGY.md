@@ -13,7 +13,8 @@
 - **Operational Situational-Awareness Loop (non-architectural):** `见理 → 验实 → 立向 ↔ 构用 → 通公`
 - **10-Second Verbal Summary（口头简述；形式推演与经验检验仍分开核验）:** `图（理·用） · 向〔生〕 · 公`
 - **Decoupled Dependency Tiers (retiring `Periphery`):** **`Zero-Axiom Core`** (`Init 0-ax` / `零公理核`) vs. **`Extended Domains`** (`Mathlib` / `算析拓域`), orthogonal to compositional role.
-- **Three Thematic Continents (Orthogonal to the 2D Epistemic Registers):** *I. Persistence, Dissipation & Scale Recurrence* (`存续与演化底图`) · *II. World ↔ Model: Endogenous Modeling — Representation, Learning, Training & Language* (`世界↔建模：内生建模〔表征·学习·训练·语言〕`, spanning `X → X元` condensation and `元X → 落×贯` symbolic feedback without Cartesian detachment or `独 ⊭` leakage; see [`ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md`](theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md)) · *III. Multi-Agent Coordination & Alignment* (`多主体协同与对齐`).
+- **经纬活镜正交分工（`LIVING-LENSES` 收束）：** 本页所载 **二维坐标（`三域 · 二不推 · 公`）** 专司**认识论与规范护栏**；与之正交的**动力学数学纵脊（经轴）**收束为 **一动 → 四母理（`P1 观与盲` · `P2 存与耗` · `P3 合与阻` · `P4 展与开`，`验 ⊭`/`独 ⊭` 为 `P1` 的双纤维推论并在认识论上置顶）**；领域与跨文明工具箱收束为**开放情境棱镜（纬轴）**，替代早期静态的“三大主题大陆”切分，详见 [`LIVING-LENSES.zh.md`](theories/becoming/LIVING-LENSES.zh.md)（[EN](theories/becoming/LIVING-LENSES.md)）。
+- **Legacy Note on Former Three Continents:** 早期三大主题切分（`存续与演化底图` · [`ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md`](theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md) · `多主体协同与对齐`）作为历史坐标留存，现已整体融入 [`LIVING-LENSES.zh.md`](theories/becoming/LIVING-LENSES.zh.md) 的开放活棱镜，不另设独立顶层大类。
 
 | Epistemic Register \ Compositional Role | **`Invariant` (`本`)** | **`Projection` (`影`)** | **`Construction` (`构`)** |
 |---|---|---|---|
