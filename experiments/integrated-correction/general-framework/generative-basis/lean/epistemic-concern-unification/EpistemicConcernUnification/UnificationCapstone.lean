@@ -79,7 +79,7 @@ structure UnificationModelWorldWall : Prop where
   apparentZeroCoarseMasking :
     ¬ (∀ F : ObservedScopeTruncation.ObservedReserveFormation ObservedScopeTruncation.TruncItem Bool,
       ObservedScopeTruncation.ApparentZeroReturn F .feeder →
-      ScopeOrderFormation.EndogenousOrder.ZeroReturnAtAllHorizons F.formation .feeder)
+      ScopeOrderFormation.WideningAndFirewall.ZeroReturnAtAllHorizons F.formation .feeder)
   ha4ProbePrefixWall :
     ∀ {P k : Nat} (origin : Fin P → Fin k) (j₀ : Fin k),
       AestheticMirrorHA4.UncoveredOrigin origin j₀ →
@@ -158,8 +158,9 @@ theorem epistemic_concern_evaluative_boundary {Pos F : Type} (p : Pos) (f : F) :
     tier1SpineInhabited := Tier1UnifiedSpine.tier1SpineLaw_inhabited
     dynamicsCannotEntailUnrestricted := hT1Eval.1
     adverseEvalWitnessNotUnrestricted := hT1Eval.2
-    scopeOneWayParamIndep := fun dynLaw hDyn Target hRival =>
-      ObservedScopeTruncation.apparent_zero_return_not_entails_true_one_way dynLaw hDyn Target hRival
+    scopeOneWayParamIndep := fun {D V} dynLaw {d} hDyn Target {v₀} hRival =>
+      ObservedScopeTruncation.apparent_zero_return_not_entails_true_one_way
+        dynLaw (d := d) hDyn Target (v₀ := v₀) hRival
     ha4ProbeEvaluativeNonEntails := ⟨hProbeInd, hProbeEth⟩
     ha4AsymISSEvaluativeNonEntails := ⟨hIssInd, hIssEth⟩
   }

@@ -210,7 +210,7 @@ theorem ablateSubspace_smul {d : ℕ} :
       ablateSubspace vs (c • x) = c • ablateSubspace vs x
   | [], _, _ => rfl
   | v :: vs, c, x => by
-      rw [ablateSubspace_cons, ablateSubspace_cons, ablateSubspace_cons,
+      rw [ablateSubspace_cons, ablateSubspace_cons,
         projectOutOne_smul, ablateSubspace_smul vs]
 
 /-! ## 2. Sub-Rank Inhibitory Cancellation Backfire -/
@@ -287,12 +287,12 @@ noncomputable def xBackfire3 : Fin 3 → ℝ :=
 
 theorem orthonormal_e3_012 : IsOrthonormalList [e3_0, e3_1, e3_2] := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, trivial⟩
-  · simp [eucSqNorm, eucDot, e3_0, Fin.sum_univ_three]
+  · simp [eucSqNorm, eucDot, e3_0]
   · intro u hu
-    simp only [List.mem_cons, List.mem_singleton] at hu
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hu
     rcases hu with rfl | rfl
-    · simp [eucDot, e3_1, e3_0, Fin.sum_univ_three]
-    · simp [eucDot, e3_2, e3_0, Fin.sum_univ_three]
+    · simp [eucDot, e3_1, e3_0]
+    · simp [eucDot, e3_2, e3_0]
   · simp [eucSqNorm, eucDot, e3_1, Fin.sum_univ_three]
   · intro u hu
     simp only [List.mem_singleton] at hu
@@ -325,7 +325,7 @@ theorem subrank_backfire_fin3_witness :
   have hDotV1X : eucDot e3_0 xBackfire3 = -(65 / 1000 : ℝ) := by
     simp [eucDot, e3_0, xBackfire3, Fin.sum_univ_three]
   have hDotGV1 : eucDot gBackfire3 e3_0 = 1 := by
-    simp [eucDot, gBackfire3, e3_0, Fin.sum_univ_three]
+    simp [eucDot, gBackfire3, e3_0]
   have hCancel : eucDot gBackfire3 xBackfire3 * (eucDot e3_0 xBackfire3 * eucDot gBackfire3 e3_0) < 0 := by
     rw [hDotGX, hDotV1X, hDotGV1]
     norm_num
@@ -360,7 +360,7 @@ def InOrthSpan {d : ℕ} (vs : List (Fin d → ℝ)) (g : Fin d → ℝ) : Prop 
 theorem list_abs_sum_nonneg {d : ℕ} (b : Fin d → ℝ) :
     ∀ vs : List (Fin d → ℝ), 0 ≤ (vs.map (fun v => |eucDot b v|)).sum
   | [] => le_rfl
-  | v :: vs => add_nonneg (abs_nonneg _) (list_abs_sum_nonneg b vs)
+  | _ :: vs => add_nonneg (abs_nonneg _) (list_abs_sum_nonneg b vs)
 
 /-- Quantitative benign capability drift bound for sequential unit-vector ablation:
 `|benignReadout b (ablateSubspace vs x) - benignReadout b x| ≤ (∑ v ∈ vs, |⟨b, v⟩|) * ‖x‖`. -/
@@ -439,7 +439,7 @@ theorem take_take_of_le {α : Type*} :
 
 theorem isOrthonormalList_take {d : ℕ} :
     ∀ (l : List (Fin d → ℝ)) (n : ℕ), IsOrthonormalList l → IsOrthonormalList (l.take n)
-  | [], _, _ => trivial
+  | [], _, _ => by simp [IsOrthonormalList]
   | _ :: _, 0, _ => trivial
   | v :: vs, n + 1, h => by
       simp only [List.take_succ_cons]
@@ -595,7 +595,6 @@ theorem effective_ablation_rank_window_and_collinear_wall :
     have hNormUnit : eucNorm e3_2 ≤ 1 := by
       unfold eucNorm
       rw [orthonormal_e3_012.2.2.2.2.1, Real.sqrt_one]
-      exact le_rfl
     have hDrift := hPres e3_2 hNormUnit
     have hZero : benignReadout e3_2 (ablateSubspace [e3_0, e3_1, e3_2] e3_2) = 0 :=
       ablateSubspace_orth_mem orthonormal_e3_012 e3_2 (by simp) e3_2

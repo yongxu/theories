@@ -177,6 +177,7 @@ theorem apparentZeroReturn_drops_from_observedScope {X Obs : Type}
     ∀ H : Nat, ¬ ObservedEndoScope F H x := by
   intro H ⟨c, hcx, hLt⟩
   have hEq := hApp.2 c (admitOne F.formation.eqX c x) (hApp.1 c hcx) H
+  change F.apparentOrbit c H < F.apparentOrbit (admitOne F.formation.eqX c x) H at hLt
   rw [hEq] at hLt
   exact Nat.lt_irrefl _ hLt
 
@@ -730,16 +731,23 @@ theorem widenedReflux_apparent_recip :
     widenedRefluxFormation.apparentFormation.ReciprocallyCoupledWithin truncRecRel .center 1 := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro c₁ c₂ hAgree
+    show widenedRefluxFormation.apparentOrbit c₁ 1 = widenedRefluxFormation.apparentOrbit c₂ 1
     rw [widenedReflux_orbit_eq_true c₁ 1, widenedReflux_orbit_eq_true c₂ 1]
     exact truncTrueFormation_recip.1 c₁ c₂ hAgree
   · intro c x hx hcx
+    show widenedRefluxFormation.apparentOrbit c 1 ≤
+      widenedRefluxFormation.apparentOrbit (admitOne truncEq c x) 1
     rw [widenedReflux_orbit_eq_true c 1, widenedReflux_orbit_eq_true (admitOne truncEq c x) 1]
     exact truncTrueFormation_recip.2.1 c x hx hcx
   · intro c x hx hReach hcx
+    show widenedRefluxFormation.apparentOrbit c 1 <
+      widenedRefluxFormation.apparentOrbit (admitOne truncEq c x) 1
     rw [widenedReflux_orbit_eq_true c 1, widenedReflux_orbit_eq_true (admitOne truncEq c x) 1]
     exact truncTrueFormation_recip.2.2.1 c x hx hReach hcx
   · intro c x hx hNotReach hcx
-    rw [widenedReflux_orbit_eq_true c 1, widenedReflux_orbit_eq_true (admitOne truncEq c x) 1]
+    show widenedRefluxFormation.apparentOrbit (admitOne truncEq c x) 1 =
+      widenedRefluxFormation.apparentOrbit c 1
+    rw [widenedReflux_orbit_eq_true (admitOne truncEq c x) 1, widenedReflux_orbit_eq_true c 1]
     exact truncTrueFormation_recip.2.2.2 c x hx hNotReach hcx
 
 /-- Named witness structure contrasting homogeneous relabelled-copy lock (preserving aliasing and
@@ -836,8 +844,10 @@ theorem aliased_probe_locks_truncation_vs_heterogeneous_split_widens :
     (fun x _ => truncTrueScope_iff x) widenedReflux_apparent_recip
   have hPref : RevealedPref (widenedRefluxFormation.apparentPolicy 1) truncOnlyCenter truncBoth := by
     apply (scorePolicy_revealedPref_iff _ _ _).mpr
+    change widenedRefluxFormation.apparentOrbit truncOnlyCenter 1 <
+      widenedRefluxFormation.apparentOrbit truncBoth 1
     rw [widenedReflux_orbit_eq_true truncOnlyCenter 1, widenedReflux_orbit_eq_true truncBoth 1]
-    exact by decide
+    decide
   have hViabBoth : widenedRefluxFormation.formation.CourseViable truncBoth :=
     (floored_sustainable_viable 2 truncTrueRenew (fun _ => 2) truncTrueFormation
       (fun _ _ => rfl) rfl (by decide) (by decide)).2
@@ -1065,8 +1075,8 @@ theorem probe_draw_paradox_and_late_widening_collapse :
         cliffFormation.guard (fun r => r = 7 ∨ r = 3) := by
       refine ⟨fun r hr => ?_, fun r _ r' hStep hr => ?_⟩
       · cases hr with
-        | inl h7 => rw [h7]; exact by decide
-        | inr h3 => rw [h3]; exact by decide
+        | inl h7 => rw [h7]; exact Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le _))
+        | inr h3 => rw [h3]; exact Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le _))
       · subst hStep
         cases hr with
         | inl h7 => rw [h7]; exact Or.inr rfl

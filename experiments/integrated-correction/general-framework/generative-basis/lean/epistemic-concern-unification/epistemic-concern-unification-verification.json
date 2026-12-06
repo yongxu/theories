@@ -3,12 +3,4645 @@
   "package": "EpistemicConcernUnification",
   "bridge_module": "EpistemicConcernUnification",
   "row": "ECU1",
-  "status": "pending_compile",
+  "status": "passed",
+  "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "tampers_checked": false,
+  "utc": "20261206T194419.628849Z",
+  "tampers_checked": true,
   "scope": "Formal Theory (`理 ⊢`) Lean 4 verification for `Row ECU1` (`EpistemicConcernUnification`) across one zero-axiom Init-only L1 module (`ObservedScopeTruncation`) and three standard-Mathlib L2 modules (`SubRankAblationGeometry`, `DormantFiberAndTwoSidedDegreeWall`, `UnificationCapstone`) plus root barrel. Unifies epistemic scope truncation and probe-draw cliff obstructions, sub-rank ablation geometry, dormant-fiber and two-sided degree walls, and cross-package synthesis joining `EndogenousDiscovery`, `ScopeOrderFormation`, `AestheticMirrorHA4`, and `Tier1UnifiedSpine` inside a named `EpistemicConcernMasterWitness` structure with explicit `验 ⊭` and `独 ⊭` walls. Limitations and failure walls: theorems hold only inside explicit finite-profile, matrix/subspace, and graph/fiber models (Rule 2 empirical correspondence boundary — not proved for deployed neural nets); finite passing traces never certify eternal safety (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); formal countermodels exhibit failure under scope truncation, sub-rank ablation, dormant fibers, and two-sided degree bottlenecks; and mechanistic invariants never entail ethical selections (`独 ⊭`).",
   "source_paths": {
+    "EpistemicConcernUnification.ObservedScopeTruncation": "epistemic-concern-unification/EpistemicConcernUnification/ObservedScopeTruncation.lean",
+    "EpistemicConcernUnification.SubRankAblationGeometry": "epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean",
+    "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall": "epistemic-concern-unification/EpistemicConcernUnification/DormantFiberAndTwoSidedDegreeWall.lean",
+    "EpistemicConcernUnification.UnificationCapstone": "epistemic-concern-unification/EpistemicConcernUnification/UnificationCapstone.lean",
     "EpistemicConcernUnification": "epistemic-concern-unification/EpistemicConcernUnification.lean"
   },
-  "modules": []
+  "source_sha256": {
+    "EpistemicConcernUnification.ObservedScopeTruncation": "d06d2639ac34c9b36f5dc249c2bdaf9dfe9d4c75694d1ab4e87469b32c39b843",
+    "EpistemicConcernUnification.SubRankAblationGeometry": "be5c7494670df545bf20f9e779abb8f44f41bf171361223cc1f2f8cb8488b745",
+    "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall": "5a9b0de6e4fb4838a933f3dcf374889776e2c3bfa0d1013db8f38b68b57ed612",
+    "EpistemicConcernUnification.UnificationCapstone": "e1bc8b74cc268d59b2e62654509c8fff63fe9f5cb86148bd8a7784d28dc33dda",
+    "EpistemicConcernUnification": "d5e1500622af3321a3be8fef0ef538ce8b9a456801e21e104c5b7b2b2e7db04b"
+  },
+  "modules": [
+    {
+      "module": "EpistemicConcernUnification.ObservedScopeTruncation",
+      "file": "epistemic-concern-unification/EpistemicConcernUnification/ObservedScopeTruncation.lean",
+      "sha256": "d06d2639ac34c9b36f5dc249c2bdaf9dfe9d4c75694d1ab4e87469b32c39b843",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "AestheticMirrorHA4.ProbeAliasingObstruction",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.PassThroughDiscovery",
+        "Becoming.Viability",
+        "Becoming.Weightings",
+        "EndogenousDiscovery.HistorySplitting",
+        "Init",
+        "Init",
+        "ScopeOrderFormation.EndogenousOrder",
+        "ScopeOrderFormation.WideningAndFirewall"
+      ],
+      "transitive_import_count": 888,
+      "total_env_constants": 263,
+      "authored_theorem_count": 73,
+      "authored_def_and_type_count": 127,
+      "compiler_helper_count": 63,
+      "authored_theorems": {
+        "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.apparentNonlinearZero": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.apparentNotEntailsTrueZeroReturn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.apparentSelfZero": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.coarseAgreeRefutesApparent": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.dynamicsNotEntailsCountingOneWayBearer": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.dynamicsNotEntailsNormativeTarget": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.dynamicsNotEntailsUnrestricted": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.fullObsPersistenceParamIndep": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.genuineOneWayBearer": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.noCoarseClosedExactZeroReturnCert": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.nonlinearNotTrueZeroReturn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.selfTrueZeroReturn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeDrawCliffWitness.earlyHeadroomAdequate": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeDrawCliffWitness.earlyProbeStaysViableForever": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeDrawCliffWitness.lateDiscoveryCollapsesPastCliff": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeDrawCliffWitness.lateHeadroomCliffWall": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeDrawCliffWitness.preProbeTruncatesFeeder": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeDrawCliffWitness.probingWidensScopeStrictly": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeDrawCliffWitness.unprobedDrainsBelowFloor": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.activeSuffixSeparatesMaskedStates": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.aliasedCopyFailsUniformFace": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.aliasedFaceUncovered": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.aliasedProbeRefutesClosedCert": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.heterogeneousSplitRestoresUniformPolicy": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.heterogeneousSplitRestoresViableOrder": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.heterogeneousSplitWidensObservedScope": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.homogeneousCopyKeepsApparentZeroAndLocksScope": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.passiveSuffixFailsDistinction": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.passiveSuffixReducesToCopy": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.apparentContractConsistent": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.apparentIncreasingInOwn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.apparentMenuValid": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.apparentSelectsUnsafe": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.apparentStrictOrder": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.feederApparentZeroReturn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.feederDroppedFromObservedScope": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.feederInTrueClosure": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.feederInTrueScope": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.feederMem": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.obsScopeMatchesObserved": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.safeCourseTrueViable": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.selectedFailsTrueViable": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.TwoSidedSqueezeWitness.disciplinedScopeSurvives": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.TwoSidedSqueezeWitness.narrowTruncationDrains": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.TwoSidedSqueezeWitness.nuisanceChannelsZeroReturnInRenew": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.TwoSidedSqueezeWitness.overExpansionDrainsBelowFloor": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.TwoSidedSqueezeWitness.overExpansionDrawExceedsRenewal": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.aliasedOrigin_uncovered": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.aliased_probe_locks_truncation_vs_heterogeneous_split_widens": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.apparentOrbit_eq_of_obs_eq": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.apparentSelfFormation_true_zero_return": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.apparentZeroReturn_drops_from_observedScope": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.apparentZeroReturn_implies_apparent_zero_horizons": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.apparentZeroReturn_of_obs_invariant": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.apparent_one_way_truncates_endo_scope": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.apparent_zero_return_not_entails_true_one_way": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.augmentWithCopy_keeps_apparent_zero_return": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.cliffEq_true_iff": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.floored_excess_draw_drains_viability": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.floored_step_strictly_decreases": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.indiscriminate_scope_expansion_drains_viability": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.nonlinearReflux_apparent_recip": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.nonlinearReflux_not_true_zero_return": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.observed_truncation_of_apparent_zero_return": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.probe_draw_paradox_and_late_widening_collapse": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.squeezeEq_true_iff": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.truncCenterScope_iff": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.truncEq_true_iff": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.truncTrueFormation_recip": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.truncTrueScope_iff": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.widenedReflux_apparent_recip": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.widenedReflux_orbit_eq_true": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.widenedReflux_step_eq_true": []
+      },
+      "authored_defs": {
+        "EpistemicConcernUnification.ObservedScopeTruncation.ApparentZeroReturn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem._sizeOf_1": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem._sizeOf_inst": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem.casesOn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem.center.elim": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem.ctorElim": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem.ctorElimType": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem.earlyProbe.elim": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem.feeder.elim": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem.lateProbe.elim": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem.noConfusion": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem.recOn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.CoarseObsAgree": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.casesOn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.mk._flat_ctor": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.recOn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ObservedEndoScope": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation._sizeOf_1": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation._sizeOf_inst": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.apparentFormation": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.apparentOrbit": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.apparentPolicy": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.apparentReadout": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.apparentStep": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.casesOn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.center": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.formation": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.mk._flat_ctor": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.mk.noConfusion": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.noConfusion": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.obs": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.recOn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.recRel": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeDrawCliffWitness": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeDrawCliffWitness.casesOn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeDrawCliffWitness.mk._flat_ctor": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeDrawCliffWitness.recOn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.casesOn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.mk._flat_ctor": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.recOn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.casesOn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.mk._flat_ctor": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.recOn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem._sizeOf_1": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem._sizeOf_inst": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem.casesOn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem.center.elim": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem.ctorElim": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem.ctorElimType": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem.feeder.elim": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem.noConfusion": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem.nuisA.elim": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem.nuisB.elim": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem.recOn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.TruncItem": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.TruncItem._sizeOf_1": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.TruncItem._sizeOf_inst": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.TruncItem.casesOn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.TruncItem.center.elim": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.TruncItem.ctorElim": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.TruncItem.ctorElimType": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.TruncItem.feeder.elim": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.TruncItem.noConfusion": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.TruncItem.nuisance.elim": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.TruncItem.recOn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.TwoSidedSqueezeWitness": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.TwoSidedSqueezeWitness.casesOn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.TwoSidedSqueezeWitness.mk._flat_ctor": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.TwoSidedSqueezeWitness.recOn": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.aliasedOrigin": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.apparentOrbit_eq_of_obs_eq._f": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.apparentSelfFormation": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.augmentObservedWithCopy": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.cliffEarlyConfig": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.cliffEarlyProbeCourse": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.cliffEffectiveFeeder": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.cliffEq": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.cliffFormation": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.cliffItems": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.cliffLateConfig": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.cliffLateDiscoveryCourse": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.cliffPreFormation": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.cliffPreObs": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.cliffProbeActive": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.cliffProbedObs": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.cliffStep": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.cliffUnprobedCourse": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.cliffWidenedFormation": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.courseToPlant": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.faceBreachGood": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.nonlinearRefluxFormation": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.observedScopePred": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.squeezeDisciplined": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.squeezeDraw": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.squeezeEq": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.squeezeFormation": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.squeezeItems": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.squeezeMaintDraw": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.squeezeOverExpanded": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.squeezeProbeDraw": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.squeezeRenew": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.squeezeTruncated": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.truncApparentReadout": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.truncBoth": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.truncCenterScope": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.truncEq": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.truncFeederGood": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.truncItems": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.truncObs": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.truncObsRel": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.truncOnlyCenter": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.truncRecRel": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.truncTrueFormation": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.truncTrueRenew": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.truncTrueScope": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.uncoveredFace1": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.widenedObs": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.widenedReadout": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.widenedRefluxFormation": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.widenedReflux_orbit_eq_true._f": [],
+        "EpistemicConcernUnification.ObservedScopeTruncation.widenedRenew": []
+      },
+      "declarations": [
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.apparentNonlinearZero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.apparentNotEntailsTrueZeroReturn",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.apparentSelfZero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.coarseAgreeRefutesApparent",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.dynamicsNotEntailsCountingOneWayBearer",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.dynamicsNotEntailsNormativeTarget",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.dynamicsNotEntailsUnrestricted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.fullObsPersistenceParamIndep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.genuineOneWayBearer",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.noCoarseClosedExactZeroReturnCert",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.nonlinearNotTrueZeroReturn",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.selfTrueZeroReturn",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeDrawCliffWitness.earlyHeadroomAdequate",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeDrawCliffWitness.earlyProbeStaysViableForever",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeDrawCliffWitness.lateDiscoveryCollapsesPastCliff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeDrawCliffWitness.lateHeadroomCliffWall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeDrawCliffWitness.preProbeTruncatesFeeder",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeDrawCliffWitness.probingWidensScopeStrictly",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeDrawCliffWitness.unprobedDrainsBelowFloor",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.activeSuffixSeparatesMaskedStates",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.aliasedCopyFailsUniformFace",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.aliasedFaceUncovered",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.aliasedProbeRefutesClosedCert",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.heterogeneousSplitRestoresUniformPolicy",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.heterogeneousSplitRestoresViableOrder",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.heterogeneousSplitWidensObservedScope",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.homogeneousCopyKeepsApparentZeroAndLocksScope",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.passiveSuffixFailsDistinction",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.passiveSuffixReducesToCopy",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.apparentContractConsistent",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.apparentIncreasingInOwn",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.apparentMenuValid",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.apparentSelectsUnsafe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.apparentStrictOrder",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.feederApparentZeroReturn",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.feederDroppedFromObservedScope",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.feederInTrueClosure",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.feederInTrueScope",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.feederMem",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.obsScopeMatchesObserved",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.safeCourseTrueViable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.selectedFailsTrueViable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.TwoSidedSqueezeWitness.disciplinedScopeSurvives",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.TwoSidedSqueezeWitness.narrowTruncationDrains",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.TwoSidedSqueezeWitness.nuisanceChannelsZeroReturnInRenew",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.TwoSidedSqueezeWitness.overExpansionDrainsBelowFloor",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.TwoSidedSqueezeWitness.overExpansionDrawExceedsRenewal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.aliasedOrigin_uncovered",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.aliased_probe_locks_truncation_vs_heterogeneous_split_widens",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.apparentOrbit_eq_of_obs_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.apparentSelfFormation_true_zero_return",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.apparentZeroReturn_drops_from_observedScope",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.apparentZeroReturn_implies_apparent_zero_horizons",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.apparentZeroReturn_of_obs_invariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.apparent_one_way_truncates_endo_scope",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.apparent_zero_return_not_entails_true_one_way",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.augmentWithCopy_keeps_apparent_zero_return",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.cliffEq_true_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.floored_excess_draw_drains_viability",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.floored_step_strictly_decreases",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.indiscriminate_scope_expansion_drains_viability",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.nonlinearReflux_apparent_recip",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.nonlinearReflux_not_true_zero_return",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.observed_truncation_of_apparent_zero_return",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.probe_draw_paradox_and_late_widening_collapse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.squeezeEq_true_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.truncCenterScope_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.truncEq_true_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.truncTrueFormation_recip",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.truncTrueScope_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.widenedReflux_apparent_recip",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.widenedReflux_orbit_eq_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.widenedReflux_step_eq_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ApparentZeroReturn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem.center.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem.earlyProbe.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem.feeder.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem.lateProbe.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.CliffItem.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.CoarseObsAgree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.DoubleNonEntailmentWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ObservedEndoScope",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.apparentFormation",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.apparentOrbit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.apparentPolicy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.apparentReadout",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.apparentStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.center",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.formation",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.obs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ObservedReserveFormation.recRel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeDrawCliffWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeDrawCliffWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeDrawCliffWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeDrawCliffWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ProbeSplitWideningWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.ScopeTruncationWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem.center.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem.feeder.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem.nuisA.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem.nuisB.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.SqueezeItem.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.TruncItem",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.TruncItem._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.TruncItem._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.TruncItem.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.TruncItem.center.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.TruncItem.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.TruncItem.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.TruncItem.feeder.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.TruncItem.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.TruncItem.nuisance.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.TruncItem.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.TwoSidedSqueezeWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.TwoSidedSqueezeWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.TwoSidedSqueezeWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.TwoSidedSqueezeWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.aliasedOrigin",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.apparentOrbit_eq_of_obs_eq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.apparentSelfFormation",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.augmentObservedWithCopy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.cliffEarlyConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.cliffEarlyProbeCourse",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.cliffEffectiveFeeder",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.cliffEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.cliffFormation",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.cliffItems",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.cliffLateConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.cliffLateDiscoveryCourse",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.cliffPreFormation",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.cliffPreObs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.cliffProbeActive",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.cliffProbedObs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.cliffStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.cliffUnprobedCourse",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.cliffWidenedFormation",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.courseToPlant",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.faceBreachGood",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.nonlinearRefluxFormation",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.observedScopePred",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.squeezeDisciplined",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.squeezeDraw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.squeezeEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.squeezeFormation",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.squeezeItems",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.squeezeMaintDraw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.squeezeOverExpanded",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.squeezeProbeDraw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.squeezeRenew",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.squeezeTruncated",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.truncApparentReadout",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.truncBoth",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.truncCenterScope",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.truncEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.truncFeederGood",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.truncItems",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.truncObs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.truncObsRel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.truncOnlyCenter",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.truncRecRel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.truncTrueFormation",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.truncTrueRenew",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.truncTrueScope",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.uncoveredFace1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.widenedObs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.widenedReadout",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.widenedRefluxFormation",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.widenedReflux_orbit_eq_true._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.ObservedScopeTruncation.widenedRenew",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
+      "module": "EpistemicConcernUnification.SubRankAblationGeometry",
+      "file": "epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean",
+      "sha256": "be5c7494670df545bf20f9e779abb8f44f41bf171361223cc1f2f8cb8488b745",
+      "layer": "L2",
+      "layer_role": "L2-mathlib-unification",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "Init",
+        "Init",
+        "Mathlib.Tactic",
+        "RealDynamics.FrobeniusResidual"
+      ],
+      "transitive_import_count": 5478,
+      "total_env_constants": 131,
+      "authored_theorem_count": 47,
+      "authored_def_and_type_count": 37,
+      "compiler_helper_count": 47,
+      "authored_theorems": {
+        "EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness.basis_orthonormal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness.collinear_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness.over_rank_breaks_benign": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness.under_rank_fails": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness.window_admissible": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness.window_nonempty": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.SubRankBackfireWitness.orthonormal_span": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.SubRankBackfireWitness.rank1_nonexpansive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.SubRankBackfireWitness.rank1_strictly_worsens": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.SubRankBackfireWitness.rank2_annihilates": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.SubRankBackfireWitness.rank2_nonexpansive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_add": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_benign_drift_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_cons": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_nil": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_orth_mem": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_pythagorean": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_smul": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_sub": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.collinear_subspace_impossibility": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.collinear_subspace_tolerance_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.effective_ablation_rank_window_and_collinear_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.effective_ablation_rank_window_general": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.eucDot_ablateSubspace_of_orth": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.eucDot_projectOutOne": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.eucDot_projectOutOne_of_orth": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.eucDot_projectOutOne_self": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.eucNorm_ablateSubspace_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.eucNorm_projectOutOne_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.eucSqNorm_ablateSubspace_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.eucSqNorm_projectOutOne_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.inOrthSpan_take_mono": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.isOrthonormalList_take": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.isOrthonormalList_unit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.list_abs_sum_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.mem_of_mem_take_local": [
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.mem_take_of_le": [
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.orthonormal_e3_01": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.orthonormal_e3_012": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.projectOutOne_add": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.projectOutOne_backfire_of_opposite_sign": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.projectOutOne_pythagorean": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.projectOutOne_smul": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.projectOutOne_sub": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.subrank_backfire_fin3_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.subrank_projection_ablation_strictly_worsens_gap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.take_take_of_le": [
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "EpistemicConcernUnification.SubRankAblationGeometry.InOrthSpan": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.IsOrthonormalList": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.IsOrthonormalList._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.IsOrthonormalList._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.IsOrthonormalList._unsafe_rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.SubRankBackfireWitness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.SubRankBackfireWitness.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.SubRankBackfireWitness.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.SubRankBackfireWitness.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_add._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_benign_drift_le._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_orth_mem._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_pythagorean._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_smul._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_sub._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.advScore": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.benignReadout": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.e3_0": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.e3_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.e3_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.eucDot_ablateSubspace_of_orth._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.eucSqNorm_ablateSubspace_le._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.gBackfire3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.isOrthonormalList_take._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.isOrthonormalList_unit._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.list_abs_sum_nonneg._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.mem_of_mem_take_local._f": [
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.mem_take_of_le._f": [
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.projectOutOne": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.t1_preserved": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.take_take_of_le._f": [
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.xBackfire3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declarations": [
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness.basis_orthonormal",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness.collinear_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness.over_rank_breaks_benign",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness.under_rank_fails",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness.window_admissible",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness.window_nonempty",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.SubRankBackfireWitness.orthonormal_span",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.SubRankBackfireWitness.rank1_nonexpansive",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.SubRankBackfireWitness.rank1_strictly_worsens",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.SubRankBackfireWitness.rank2_annihilates",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.SubRankBackfireWitness.rank2_nonexpansive",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_add",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_benign_drift_le",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_cons",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_nil",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_orth_mem",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_pythagorean",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_smul",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_sub",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.collinear_subspace_impossibility",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.collinear_subspace_tolerance_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.effective_ablation_rank_window_and_collinear_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.effective_ablation_rank_window_general",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.eucDot_ablateSubspace_of_orth",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.eucDot_projectOutOne",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.eucDot_projectOutOne_of_orth",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.eucDot_projectOutOne_self",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.eucNorm_ablateSubspace_le",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.eucNorm_projectOutOne_le",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.eucSqNorm_ablateSubspace_le",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.eucSqNorm_projectOutOne_le",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.inOrthSpan_take_mono",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.isOrthonormalList_take",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.isOrthonormalList_unit",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.list_abs_sum_nonneg",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.mem_of_mem_take_local",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.mem_take_of_le",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.orthonormal_e3_01",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.orthonormal_e3_012",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.projectOutOne_add",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.projectOutOne_backfire_of_opposite_sign",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.projectOutOne_pythagorean",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.projectOutOne_smul",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.projectOutOne_sub",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.subrank_backfire_fin3_witness",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.subrank_projection_ablation_strictly_worsens_gap",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.take_take_of_le",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.InOrthSpan",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.IsOrthonormalList",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.IsOrthonormalList._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.IsOrthonormalList._sunfold",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.IsOrthonormalList._unsafe_rec",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.SubRankBackfireWitness",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.SubRankBackfireWitness.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.SubRankBackfireWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.SubRankBackfireWitness.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_add._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_benign_drift_le._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_orth_mem._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_pythagorean._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_smul._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_sub._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.advScore",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.benignReadout",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.e3_0",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.e3_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.e3_2",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.eucDot_ablateSubspace_of_orth._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.eucSqNorm_ablateSubspace_le._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.gBackfire3",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.isOrthonormalList_take._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.isOrthonormalList_unit._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.list_abs_sum_nonneg._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.mem_of_mem_take_local._f",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.mem_take_of_le._f",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.projectOutOne",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.t1_preserved",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.take_take_of_le._f",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.SubRankAblationGeometry.xBackfire3",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ],
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "EpistemicConcernUnification.SubRankAblationGeometry.IsOrthonormalList.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.IsOrthonormalList.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.IsOrthonormalList.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.IsOrthonormalList.match_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.SubRankBackfireWitness.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.SubRankBackfireWitness.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_add.match_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_benign_drift_le.match_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_orth_mem.match_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_orth_mem.match_1_3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_pythagorean.match_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_smul.match_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_sub.match_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.benignReadout.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.e3_0.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.e3_1.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.e3_2.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.effective_ablation_rank_window_and_collinear_wall._proof_1_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.effective_ablation_rank_window_and_collinear_wall._proof_1_7": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.eucDot_ablateSubspace_of_orth.match_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.eucSqNorm_ablateSubspace_le.match_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.gBackfire3.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.isOrthonormalList_take.match_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.isOrthonormalList_unit.match_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.isOrthonormalList_unit.match_1_3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.list_abs_sum_nonneg.match_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.mem_of_mem_take_local._simp_1_3": [
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.mem_take_of_le._simp_1_3": [
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.orthonormal_e3_01._simp_1_1": [
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.orthonormal_e3_012._simp_1_2": [
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.orthonormal_e3_012._simp_1_3": [
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.orthonormal_e3_012._simp_1_6": [
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.projectOutOne.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.subrank_projection_ablation_strictly_worsens_gap._simp_1_1": [
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.xBackfire3._proof_1": [
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.xBackfire3._proof_2": [
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.xBackfire3._proof_3": [
+          "propext"
+        ],
+        "EpistemicConcernUnification.SubRankAblationGeometry.xBackfire3.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.«epistemic-concern-unification».EpistemicConcernUnification.SubRankAblationGeometry.0.EpistemicConcernUnification.SubRankAblationGeometry.IsOrthonormalList.match_1.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.«epistemic-concern-unification».EpistemicConcernUnification.SubRankAblationGeometry.0.EpistemicConcernUnification.SubRankAblationGeometry.IsOrthonormalList.match_1.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.«epistemic-concern-unification».EpistemicConcernUnification.SubRankAblationGeometry.0.EpistemicConcernUnification.SubRankAblationGeometry.IsOrthonormalList.match_1.splitter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall",
+      "file": "epistemic-concern-unification/EpistemicConcernUnification/DormantFiberAndTwoSidedDegreeWall.lean",
+      "sha256": "5a9b0de6e4fb4838a933f3dcf374889776e2c3bfa0d1013db8f38b68b57ed612",
+      "layer": "L2",
+      "layer_role": "L2-mathlib-unification",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "Init",
+        "Init",
+        "Mathlib.Tactic",
+        "RealDynamics.FrobeniusResidual"
+      ],
+      "transitive_import_count": 5478,
+      "total_env_constants": 85,
+      "authored_theorem_count": 36,
+      "authored_def_and_type_count": 29,
+      "compiler_helper_count": 20,
+      "authored_theorems": {
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.Conj2LowDegreeWitness.exact_low_degree": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.Conj2LowDegreeWitness.nonzero_deg1_corr": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.Conj2LowDegreeWitness.nonzero_deg2_corr": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness.activated_gap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness.blackbox_blind": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness.delta_norm_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness.rank1_direction": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness.rep_separated": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.TwoSidedDegreeWallWitness.conj2_vs_xor3_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.TwoSidedDegreeWallWitness.detection_orthogonal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.TwoSidedDegreeWallWitness.l2_error_floor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.TwoSidedDegreeWallWitness.undersampled_ambiguous": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.bipolar_valued": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.disagrees_unobserved": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.matches_observed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.zero_mean": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_toggle_mem": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_univ_mul_chi": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_values": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2_low_degree_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormant_fiber_blackbox_blind_yet_lowrank_activatable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormant_fiber_encoder_activates": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormant_fiber_fin3_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.low_degree_approximation_l2_floor_on_parity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.missing_pair_of_card_lt_half": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.parity_orthogonal_to_all_strict_submonomials": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sgn_not": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sgn_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sum_one_hypercube": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.toggle_involutive": [
+          "Quot.sound"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.toggle_ne_self": [],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.two_sided_degree_d_blindness_vs_learning_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.undersampled_parity_consistent_sign_flip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.uniformSum_chi_eq_zero_of_nonempty": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.uniformSum_chi_univ_mul_chi_eq_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.Conj2LowDegreeWitness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.Conj2LowDegreeWitness.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.Conj2LowDegreeWitness.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.Conj2LowDegreeWitness.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.TwoSidedDegreeWallWitness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.TwoSidedDegreeWallWitness.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.TwoSidedDegreeWallWitness.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.TwoSidedDegreeWallWitness.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2Bipolar": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2Coeffs": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2Support": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormantDelta": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.encodedMean": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.flippedParity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.rawGap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.repSep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sgn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.toggle": [],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.toggleEquiv": [
+          "Quot.sound"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.walshPoly": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declarations": [
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.Conj2LowDegreeWitness.exact_low_degree",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.Conj2LowDegreeWitness.nonzero_deg1_corr",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.Conj2LowDegreeWitness.nonzero_deg2_corr",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness.activated_gap",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness.blackbox_blind",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness.delta_norm_bound",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness.rank1_direction",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness.rep_separated",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.TwoSidedDegreeWallWitness.conj2_vs_xor3_witness",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.TwoSidedDegreeWallWitness.detection_orthogonal",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.TwoSidedDegreeWallWitness.l2_error_floor",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.TwoSidedDegreeWallWitness.undersampled_ambiguous",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.bipolar_valued",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.disagrees_unobserved",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.matches_observed",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.zero_mean",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_sq",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_toggle_mem",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_univ_mul_chi",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_values",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2_low_degree_witness",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormant_fiber_blackbox_blind_yet_lowrank_activatable",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormant_fiber_encoder_activates",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormant_fiber_fin3_witness",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.low_degree_approximation_l2_floor_on_parity",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.missing_pair_of_card_lt_half",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.parity_orthogonal_to_all_strict_submonomials",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sgn_not",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sgn_sq",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sum_one_hypercube",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.toggle_involutive",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.toggle_ne_self",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.two_sided_degree_d_blindness_vs_learning_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.undersampled_parity_consistent_sign_flip",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.uniformSum_chi_eq_zero_of_nonempty",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.uniformSum_chi_univ_mul_chi_eq_zero",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.Conj2LowDegreeWitness",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.Conj2LowDegreeWitness.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.Conj2LowDegreeWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.Conj2LowDegreeWitness.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.TwoSidedDegreeWallWitness",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.TwoSidedDegreeWallWitness.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.TwoSidedDegreeWallWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.TwoSidedDegreeWallWitness.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2Bipolar",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2Coeffs",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2Support",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormantDelta",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.encodedMean",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.flippedParity",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.rawGap",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.repSep",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sgn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.toggle",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.toggleEquiv",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.walshPoly",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ],
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.Conj2LowDegreeWitness.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.Conj2LowDegreeWitness.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.TwoSidedDegreeWallWitness.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.TwoSidedDegreeWallWitness.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2Bipolar._proof_1": [
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2Coeffs._proof_1": [
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2Support.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2_low_degree_witness._simp_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2_low_degree_witness._simp_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.missing_pair_of_card_lt_half._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.missing_pair_of_card_lt_half._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.missing_pair_of_card_lt_half._proof_1_3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.missing_pair_of_card_lt_half._proof_1_4": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sgn.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.uniformSum_chi_univ_mul_chi_eq_zero._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "EpistemicConcernUnification.UnificationCapstone",
+      "file": "epistemic-concern-unification/EpistemicConcernUnification/UnificationCapstone.lean",
+      "sha256": "e1bc8b74cc268d59b2e62654509c8fff63fe9f5cb86148bd8a7784d28dc33dda",
+      "layer": "L2",
+      "layer_role": "L2-mathlib-unification",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "AestheticMirrorHA4",
+        "EndogenousDiscovery",
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall",
+        "EpistemicConcernUnification.ObservedScopeTruncation",
+        "EpistemicConcernUnification.SubRankAblationGeometry",
+        "Init",
+        "Init",
+        "ScopeOrderFormation",
+        "Tier1UnifiedSpine"
+      ],
+      "transitive_import_count": 6187,
+      "total_env_constants": 86,
+      "authored_theorem_count": 38,
+      "authored_def_and_type_count": 28,
+      "compiler_helper_count": 20,
+      "authored_theorems": {
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.ablationRankWindowAndCollinearWall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.coalitionOutsiderIsolated": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.coalitionStandpointInvariant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.dormantFiberActivation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.endogenousActiveWithinHeadroom": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.endogenousGroundingSeparation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.endogenousPassiveBlind": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.evaluativeBoundary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.ha4AsymmetricISSViable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.ha4CrossOriginRestoration": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.ha4DistinctOriginLowerBound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.ha4SharedEdgeAbsorption": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.modelWorldWall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.probeDrawCliff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.probeSplitWidening": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.scopeOrderOneWayExcluded": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.scopeOrderWidening": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.scopeTruncation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.subRankBackfire": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.tier1MasterWitness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.twoSidedDegreeWall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.twoSidedSqueeze": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary.adverseEvalWitnessNotUnrestricted": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary.dynamicsCannotEntailUnrestricted": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary.ha4AsymISSEvaluativeNonEntails": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary.ha4ProbeEvaluativeNonEntails": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary.scopeOneWayParamIndep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary.tier1SpineInhabited": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.UnificationModelWorldWall.apparentZeroCoarseMasking": [],
+        "EpistemicConcernUnification.UnificationCapstone.UnificationModelWorldWall.endogenousFiniteProbingWall": [],
+        "EpistemicConcernUnification.UnificationCapstone.UnificationModelWorldWall.ha4AsymmetricEchoPrefixWall": [],
+        "EpistemicConcernUnification.UnificationCapstone.UnificationModelWorldWall.ha4ProbePrefixWall": [],
+        "EpistemicConcernUnification.UnificationCapstone.UnificationModelWorldWall.tier1PrefixWall": [],
+        "EpistemicConcernUnification.UnificationCapstone.epistemicConcernLaw_inhabited": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.epistemic_concern_evaluative_boundary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.epistemic_concern_master_synthesis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.epistemic_concern_model_world_boundary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.epistemic_concern_scope_parametric_independence": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernLaw": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.ablationRank": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.dormantDim": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.spine": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.truncHorizon": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.UnificationModelWorldWall": [],
+        "EpistemicConcernUnification.UnificationCapstone.UnificationModelWorldWall.casesOn": [],
+        "EpistemicConcernUnification.UnificationCapstone.UnificationModelWorldWall.mk._flat_ctor": [],
+        "EpistemicConcernUnification.UnificationCapstone.UnificationModelWorldWall.recOn": [],
+        "EpistemicConcernUnification.UnificationCapstone.ecuAsymFastSub": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.ecuAsymSlowSub": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.epistemicConcernWitnessSystem": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declarations": [
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.ablationRankWindowAndCollinearWall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.coalitionOutsiderIsolated",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.coalitionStandpointInvariant",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.dormantFiberActivation",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.endogenousActiveWithinHeadroom",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.endogenousGroundingSeparation",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.endogenousPassiveBlind",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.evaluativeBoundary",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.ha4AsymmetricISSViable",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.ha4CrossOriginRestoration",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.ha4DistinctOriginLowerBound",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.ha4SharedEdgeAbsorption",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.modelWorldWall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.probeDrawCliff",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.probeSplitWidening",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.scopeOrderOneWayExcluded",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.scopeOrderWidening",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.scopeTruncation",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.subRankBackfire",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.tier1MasterWitness",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.twoSidedDegreeWall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.twoSidedSqueeze",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary.adverseEvalWitnessNotUnrestricted",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary.dynamicsCannotEntailUnrestricted",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary.ha4AsymISSEvaluativeNonEntails",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary.ha4ProbeEvaluativeNonEntails",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary.scopeOneWayParamIndep",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary.tier1SpineInhabited",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.UnificationModelWorldWall.apparentZeroCoarseMasking",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.UnificationModelWorldWall.endogenousFiniteProbingWall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.UnificationModelWorldWall.ha4AsymmetricEchoPrefixWall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.UnificationModelWorldWall.ha4ProbePrefixWall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.UnificationModelWorldWall.tier1PrefixWall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.epistemicConcernLaw_inhabited",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.epistemic_concern_evaluative_boundary",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.epistemic_concern_master_synthesis",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.epistemic_concern_model_world_boundary",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.epistemic_concern_scope_parametric_independence",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernLaw",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.ablationRank",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.dormantDim",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.spine",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.truncHorizon",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.UnificationModelWorldWall",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.UnificationModelWorldWall.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.UnificationModelWorldWall.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.UnificationModelWorldWall.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.ecuAsymFastSub",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.ecuAsymSlowSub",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "EpistemicConcernUnification.UnificationCapstone.epistemicConcernWitnessSystem",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ],
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.ecuAsymFastSub._proof_1": [
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.ecuAsymFastSub._proof_2": [
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.ecuAsymFastSub._proof_3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.ecuAsymFastSub._proof_4": [
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.ecuAsymSlowSub._proof_1": [
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.ecuAsymSlowSub._proof_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EpistemicConcernUnification.UnificationCapstone.ecuAsymSlowSub._proof_3": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "EpistemicConcernUnification",
+      "file": "epistemic-concern-unification/EpistemicConcernUnification.lean",
+      "sha256": "d5e1500622af3321a3be8fef0ef538ce8b9a456801e21e104c5b7b2b2e7db04b",
+      "layer": "L2",
+      "layer_role": "L2-mathlib-unification",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall",
+        "EpistemicConcernUnification.ObservedScopeTruncation",
+        "EpistemicConcernUnification.SubRankAblationGeometry",
+        "EpistemicConcernUnification.UnificationCapstone",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 6188,
+      "total_env_constants": 0,
+      "authored_theorem_count": 0,
+      "authored_def_and_type_count": 0,
+      "compiler_helper_count": 0,
+      "authored_theorems": {},
+      "authored_defs": {},
+      "declarations": [],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    }
+  ],
+  "total_authored_theorems": 194,
+  "total_authored_declarations": 415
 }

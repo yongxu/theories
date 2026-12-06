@@ -105,8 +105,8 @@ theorem dormant_fiber_blackbox_blind_yet_lowrank_activatable {d : ℕ}
     rw [eucNorm_smul, abs_of_nonneg hCoeffNonneg, hvSqEq]
     have hEq : (γ + ε) / (eucNorm v) ^ 2 * eucNorm v = (γ + ε) / eucNorm v := by
       rw [sq, ← div_div, div_mul_cancel₀ _ hvNormPos.ne']
-    rw [hEq, div_le_iff₀ hΔ, div_mul_eq_mul_div, div_le_iff₀ hvNormPos]
-    exact mul_le_mul_of_nonneg_left hSep hNumPos.le
+    rw [hEq]
+    exact div_le_div_of_nonneg_left hNumPos.le hΔ hSep
   have hActGap : γ ≤ rawGap (w + dormantDelta μ₁ μ₀ ε γ) μ₁ μ₀ := by
     change γ ≤ |eucDot (w + ((γ + ε) / eucSqNorm v) • v) v|
     rw [eucDot_add_left, eucDot_smul_left]
@@ -143,14 +143,12 @@ theorem dormant_fiber_fin3_witness :
       simp [μ₁, μ₀]
       norm_num
     rw [hSq, show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
-    exact le_rfl
   have hBlind : rawGap w μ₁ μ₀ ≤ 0 := by
     unfold rawGap eucDot
     have hDot : (∑ i : Fin 3, w i * (μ₁ - μ₀) i) = 0 := by
       rw [Fin.sum_univ_three]
       simp [w, μ₁, μ₀]
     rw [hDot, abs_zero]
-    exact le_rfl
   exact dormant_fiber_blackbox_blind_yet_lowrank_activatable
     μ₁ μ₀ w (by norm_num) le_rfl (by norm_num) hSep hBlind
 
@@ -269,7 +267,7 @@ theorem uniformSum_chi_univ_mul_chi_eq_zero {d : ℕ} {S : Finset (Fin d)}
     ∑ x : Fin d → Bool, chi Finset.univ x * chi S x = 0 := by
   have hEx : ∃ i : Fin d, i ∉ S := by
     by_contra hAll
-    push_neg at hAll
+    push Not at hAll
     have hSub : (Finset.univ : Finset (Fin d)) ⊆ S := fun i _ => hAll i
     have hCard : d ≤ S.card := by
       calc d = (Finset.univ : Finset (Fin d)).card := by rw [Finset.card_univ, Fintype.card_fin]
@@ -379,7 +377,7 @@ theorem missing_pair_of_card_lt_half {d : ℕ} (hd : 1 ≤ d)
     omega
   have hEx : ∃ x₀ : Fin d → Bool, x₀ ∉ covered := by
     by_contra hAll
-    push_neg at hAll
+    push Not at hAll
     have hSub : (Finset.univ : Finset (Fin d → Bool)) ⊆ covered := fun x _ => hAll x
     have hGe := Finset.card_le_card hSub
     omega
@@ -523,7 +521,7 @@ structure TwoSidedDegreeWallWitness : Prop where
       (∀ S ∈ lowDeg, S.card < d) →
       (2 : ℝ) ^ d ≤ ∑ x : Fin d → Bool, (chi Finset.univ x - walshPoly lowDeg c x) ^ 2
   undersampled_ambiguous :
-    ∀ (d : ℕ) (hd : 1 ≤ d) (obs : Finset (Fin d → Bool)),
+    ∀ (d : ℕ), 1 ≤ d → ∀ (obs : Finset (Fin d → Bool)),
       obs.card < 2 ^ (d - 1) →
       ∃ h₂ : (Fin d → Bool) → ℝ, UndersampledParityFlip obs h₂
   conj2_vs_xor3_witness : Conj2LowDegreeWitness
@@ -606,7 +604,7 @@ theorem conj2_low_degree_witness : Conj2LowDegreeWitness := by
       exact Finset.prod_pair h01Fin
     rw [hChi0, hChis0, hChis1, hChis01]
     unfold conj2Bipolar
-    cases hx0 : x 0 <;> cases hx1 : x 1 <;> simp [sgn, hx0, hx1] <;> norm_num
+    cases x 0 <;> cases x 1 <;> simp [sgn] <;> norm_num
   have hL2Zero : ∑ x : Fin 3 → Bool, (conj2Bipolar x - walshPoly conj2Support conj2Coeffs x) ^ 2 = 0 := by
     refine Finset.sum_eq_zero fun x _ => ?_
     rw [hExact x, sub_self, sq, mul_zero]
@@ -629,7 +627,7 @@ theorem conj2_low_degree_witness : Conj2LowDegreeWitness := by
       have hd : chi ({0, 1} : Finset (Fin 3)) x * chi ({0} : Finset (Fin 3)) x =
           chi ({1} : Finset (Fin 3)) x := by
         unfold chi
-        rw [Finset.prod_pair h01Fin, Finset.prod_singleton]
+        rw [Finset.prod_pair h01Fin, Finset.prod_singleton, Finset.prod_singleton]
         have h : sgn (x 0) * sgn (x 1) * sgn (x 0) = sgn (x 1) * (sgn (x 0) * sgn (x 0)) := by ring
         rw [h, sgn_sq, mul_one]
       calc (-(1 / 2) * chi ∅ x + (1 / 2) * chi {0} x + (1 / 2) * chi {1} x +
@@ -664,14 +662,14 @@ theorem conj2_low_degree_witness : Conj2LowDegreeWitness := by
       have hb : chi ({0} : Finset (Fin 3)) x * chi ({0, 1} : Finset (Fin 3)) x =
           chi ({1} : Finset (Fin 3)) x := by
         unfold chi
-        rw [Finset.prod_singleton, Finset.prod_pair h01Fin]
+        rw [Finset.prod_singleton, Finset.prod_pair h01Fin, Finset.prod_singleton]
         have h : sgn (x 0) * (sgn (x 0) * sgn (x 1)) = (sgn (x 0) * sgn (x 0)) * sgn (x 1) := by
           ring
         rw [h, sgn_sq, one_mul]
       have hc : chi ({1} : Finset (Fin 3)) x * chi ({0, 1} : Finset (Fin 3)) x =
           chi ({0} : Finset (Fin 3)) x := by
         unfold chi
-        rw [Finset.prod_singleton, Finset.prod_pair h01Fin]
+        rw [Finset.prod_singleton, Finset.prod_pair h01Fin, Finset.prod_singleton]
         have h : sgn (x 1) * (sgn (x 0) * sgn (x 1)) = sgn (x 0) * (sgn (x 1) * sgn (x 1)) := by
           ring
         rw [h, sgn_sq, mul_one]

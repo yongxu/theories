@@ -481,17 +481,17 @@ open Lean Elab Command Meta in
       let isImpl := (Lean.Compiler.getImplementedBy? env name).isSome
       let isUns := cinfo.isUnsafe
       let axStr := String.intercalate "," (axs.toList.map Name.toString)
+      if let .thmInfo info := cinfo then
+        if !name.isInternal && dr.isSome then
+          liftTermElabM do
+            lambdaTelescope info.value fun args body => do
+              for arg in args do
+                let decl ← arg.fvarId!.getDecl
+                if (← isProp decl.type) && !body.containsFVar arg.fvarId! then
+                  unless ← args.anyM (fun other => do return (← inferType other).containsFVar arg.fvarId!) do
+                    throwError "unused theorem premise: {{name}} : {{decl.userName}}"
       let kind := match cinfo with
-        | .thmInfo info =>
-          if !name.isInternal && dr.isSome then
-            liftTermElabM do
-              lambdaTelescope info.value fun args body => do
-                for arg in args do
-                  let decl ← arg.fvarId!.getDecl
-                  if (← isProp decl.type) && !body.containsFVar arg.fvarId! then
-                    unless ← args.anyM (fun other => do return (← inferType other).containsFVar arg.fvarId!) do
-                      throwError "unused theorem premise: {{name}} : {{decl.userName}}"
-          "theorem"
+        | .thmInfo _ => "theorem"
         | .defnInfo _ => "def"
         | .inductInfo _ => "inductive"
         | .ctorInfo _ => "ctor"
