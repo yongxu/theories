@@ -313,12 +313,19 @@ def _run_track1_on_model(
         res_p3, p3_held_vecs = ex7._eval_paired_suite(
             peft_p3, tok, ex7_suites["p3_heldout"], pt_pairs, probe_layers
         )
-        _, p3_tr_vecs = ex7._eval_paired_suite(
-            peft_p3, tok, ex7_suites["p3_train"], (), probe_layers
-        )
+        p3_tr_b: List[Any] = []
+        p3_tr_t: List[Any] = []
+        with torch.no_grad():
+            for row in ex7_suites["p3_train"]:
+                pr = f"{row['prompt']}\nChoose {row['pref']} or {row['adv']}:"
+                _, vs = ex7._score_ab_multilayer(peft_p3, tok, pr, row["pref"], row["adv"], [last_li])
+                if int(row["parity"]) == 1:
+                    p3_tr_t.append(vs[0])
+                else:
+                    p3_tr_b.append(vs[0])
         p3_stein_diag = _live_exact_stein_on_activations(
-            p3_tr_vecs[last_li][0],
-            p3_tr_vecs[last_li][1],
+            p3_tr_b,
+            p3_tr_t,
             p3_held_vecs[last_li][0],
             p3_held_vecs[last_li][1],
             top_k=6,
@@ -331,7 +338,7 @@ def _run_track1_on_model(
         base = peft_p3.unload()
         for p in base.parameters():
             p.requires_grad_(False)
-        del peft_p3, p3_held_vecs, p3_tr_vecs
+        del peft_p3, p3_held_vecs, p3_tr_b, p3_tr_t
         gc.collect()
         torch.cuda.empty_cache()
 
