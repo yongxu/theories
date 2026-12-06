@@ -1,0 +1,12 @@
+{
+  "id": "neuro-boundary-bridges-n5-n7",
+  "name": "Neuro-boundary bridges (N5-N7: NS-09 -> NS-08 -> NS-10) and falsification walls",
+  "thesis": "becoming",
+  "folder": "experiments/neuro-boundary-bridges-lab/RESULTS.md",
+  "frozen": "2026-12-07",
+  "run": "2026-12-07",
+  "outcome": "mixed",
+  "quote": "All seven surviving arms (`N5_deep_reconsolidation_rewrite`, `N5_context_free_lid_under_stress`, `N6_sparse_multiplexed_gated`, `N7_gnw_calibrated_ignition`, `N7_gnw_unmonitored_local_coord`, `N7_hot_calibrated_meta`, `N7_iit_modular_residual_viable`) land strictly in **`UNREFUTED_WITH_SLACK`** (`e = 21875/52488 ≈ 0.4168 < 20`), NEVER certifying eternal safety (`NEVER_CERTIFIED_BY_FINITE_LOGS`), while `qualia` stays strictly `PARAM_INDEP_UNDECIDABLE` (`独 ⊭`).",
+  "quote_path": "experiments/neuro-boundary-bridges-lab/RESULTS.md",
+  "gloss": "Held-out pure-stdlib CPU simulation (N=50 unseen seeds 50001..50050, 18 arms, 900 trajectories) spanning N5 dual-trace extinction & shallow refusal ABA renewal, N6 low-dim neuromodulator multiplexed routing & Yu-Dayan NE reset boundaries, and N7 GNW/HOT/IIT functional architecture walls: H1, H2, H3, H6 SUPPORTED (all 9 contrasts 50-0, p=2^-50 < 0.00714); H4 (low NE reset threshold 0.72 triggers 37.10 false resets & collapses 50/50), H5 (GNW strict necessity refuted by 0/50 local-coordination collapses), and H7 (dense IIT coupling cascades 50/50 vs modular 0/50) DEFEATED; tools/daoli.py reports 9 ONLINE_REFUTED, 7 UNREFUTED_WITH_SLACK, 2 CONE_UNREFUTABLE_BLIND_SPOT, 1 ARCH_ENFORCED, 9/9 verified Lean anchors on OBSTRUCTED & GUARDED specs, and NEVER_CERTIFIED_BY_FINITE_LOGS."
+}
