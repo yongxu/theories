@@ -7,8 +7,11 @@
 
 const vscode = require('vscode');
 const childProcess = require('child_process');
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+
+const THREE_REGISTER_HEADER = '[理 ⊢ Model Only] | [验 ⊭ Not World / Not Reading] | [独 ⊭ No Ought]';
 
 const LANGUAGE_ID = 'daoli';
 const REQUEST_TIMEOUT_MS = 30000;
@@ -772,6 +775,263 @@ async function handleLookupRosetta(output) {
   }
 }
 
+function hasJsonFloatLiteral(rawText) {
+  if (typeof rawText !== 'string') return false;
+  const withoutStrings = rawText.replace(/"(?:\\.|[^"\\])*"/g, '""');
+  return /-?\d+(?:\.\d+[eE][+-]?\d+|\.\d+|[eE][+-]?\d+)/.test(withoutStrings);
+}
+
+function escapeHtml(val) {
+  return String(val ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatTraceLineageText(trace) {
+  const t = trace && typeof trace === 'object' ? trace : {};
+  const obj = t.observable_object && typeof t.observable_object === 'object' ? t.observable_object : {};
+  const summary = t.summary && typeof t.summary === 'object' ? t.summary : {};
+  const steps = Array.isArray(t.steps) ? t.steps : [];
+  const cert = t.overall_certification || 'NEVER_CERTIFIED_BY_FINITE_LOGS';
+  const lines = [
+    '--- 见道 StepLedger (行迹) Trace Lineage ---',
+    THREE_REGISTER_HEADER,
+    `overall_certification: ${cert}`,
+    `schema: ${t.schema || 'daoli-trace-v1'} | verdict: ${t.verdict || 'UNDECIDED'} | stratum: ${t.stratum || 'S2'} | source_mode: ${t.source_mode || 'object_tracer'}`,
+    `界体 ObservableObject: ${obj.object_id || t.trace_id || 'unnamed'} (${obj.domain || 'general'}) | ${obj.open_boundary_marker || '界外: 依然未知'} | unmapped_slots=${JSON.stringify(obj.unmapped_slots || [])}`,
+    `summary: steps=${summary.total_steps ?? steps.length}, max_stratum=${summary.max_stratum || t.stratum || 'S2'}, has_open_locus=${Boolean(summary.has_open_locus)}, blindness=${Boolean(summary.any_blindness_witnessed)}, backaction=${Boolean(summary.any_backaction)}, capture=${Boolean(summary.any_capture)}, ker_collision=${Boolean(summary.any_ker_model_collision)}, widening_events=${summary.widening_events ?? 0}, final_reserve=${summary.final_reserve_rat || '0/1'}, final_headroom=${summary.final_headroom_rat || '0/1'}`,
+  ];
+  for (let i = 0; i < steps.length; i += 1) {
+    const s = steps[i] || {};
+    const f = s.fiber || {};
+    const c = s.coupling || {};
+    const o = s.oplax_seam || {};
+    const sf = s.support_flow || {};
+    const of = s.open_future || {};
+    const ta = s.taint || {};
+    const bm = s.boundary_and_monitor || {};
+    lines.push(`Step #${s.step_index ?? i} (${s.from_state || '?'} -> ${s.to_state || '?'}, verb=${s.verb || '行'}, cert=${s.overall_certification || cert}):`);
+    lines.push(`  [Dim 1 Fiber/LossLedger] action=${f.fiber_action || '?'}, fate=${f.fate || '?'}, quotient_blindness_witnessed=${Boolean(f.quotient_blindness_witnessed)}, mass_outside=${f.mass_outside_floor_rat || '0/1'}, ledger=${(f.loss_ledger || []).length}`);
+    lines.push(`  [Dim 2 Coupling] observed=${c.observed_locus || '?'}, mutated=${JSON.stringify(c.mutated_loci || [])}, uncoupled_ok=${Boolean(c.uncoupled_invariance_ok)}, cond_non_disturb_ok=${Boolean(c.conditional_non_disturbance_ok)}, backaction=${Boolean(c.backaction_witness)}`);
+    lines.push(`  [Dim 3 χ_t/SupportFlow/AG EF] chi=${o.chi_tag || 'NOT_APPLICABLE'} (BC=${Boolean(o.beck_chevalley_holds)}), reserve=${sf.reserve_before || '0/1'}->${sf.reserve_after || '0/1'} (floor=${sf.floor || '0/1'}, headroom=${sf.headroom || '0/1'}, depleted=${Boolean(sf.depleted)}), branch=${of.branch || 'undecided'}, ag_ef=${Boolean(of.ag_ef_viable)}, 自盲吸锁=${Boolean(of.self_sealing_detected)}, 映[撤]=${Boolean(of.revocable_handoff)}`);
+    const vtList = Object.entries(ta.var_taints || {}).map(([k, v]) => {
+      const vs = (v && v.stratum) || 'S2';
+      const va = (vs === 'S3' || vs === 'U') ? [] : ((v && v.lean_anchors) || []);
+      return `${k}[${vs}${v && v.unmapped_yet ? ' 依然未知' : ''}]:anchors=${JSON.stringify(va)}`;
+    });
+    const stepAnchors = (ta.step_stratum === 'S3' || ta.step_stratum === 'U') ? [] : (ta.lean_anchors || []);
+    lines.push(`  [Dim 4 Taint] step_stratum=${ta.step_stratum || t.stratum || 'S2'}, has_unmapped_yet=${Boolean(ta.has_unmapped_yet)}, lean_anchors=${JSON.stringify(stepAnchors)}, vars={${vtList.join(', ')}}`);
+    lines.push(`  [Dim 5 界外/Ker(π_model)->拓界] ${bm.boundary_marker || '界外: 依然未知'} (${bm.epistemic_status || 'mapped'}), wall=${bm.wall_tag || 'NONE'}, ville_crossed=${Boolean(bm.ville_crossed)}, ker_pi_model_collision=${Boolean(bm.ker_pi_model_collision)}, widening=${bm.widening_action || 'NONE'}, added=${JSON.stringify(bm.added_observables || [])}`);
+  }
+  return lines.join('\n');
+}
+
+function buildTraceLineageHtml(trace, cspSource = '') {
+  const nonce = crypto.randomBytes(16).toString('hex');
+  const t = trace && typeof trace === 'object' ? trace : {};
+  const obj = t.observable_object && typeof t.observable_object === 'object' ? t.observable_object : {};
+  const summary = t.summary && typeof t.summary === 'object' ? t.summary : {};
+  const steps = Array.isArray(t.steps) ? t.steps : [];
+  const cert = t.overall_certification || 'NEVER_CERTIFIED_BY_FINITE_LOGS';
+  const openMarker = obj.open_boundary_marker || '界外: 依然未知';
+  const unmappedSlots = Array.isArray(obj.unmapped_slots) ? obj.unmapped_slots : [];
+  const topStratum = String(t.stratum || obj.stratum || 'S2');
+  const topAnchors = (topStratum === 'S3' || topStratum === 'U') ? [] : (Array.isArray(t.lean_anchors) ? t.lean_anchors : []);
+
+  const stepCards = steps.map((s, idx) => {
+    const f = s.fiber || {};
+    const c = s.coupling || {};
+    const o = s.oplax_seam || {};
+    const sf = s.support_flow || {};
+    const of = s.open_future || {};
+    const ta = s.taint || {};
+    const bm = s.boundary_and_monitor || {};
+    const sStratum = String(ta.step_stratum || topStratum);
+    const sAnchors = (sStratum === 'S3' || sStratum === 'U') ? [] : (Array.isArray(ta.lean_anchors) ? ta.lean_anchors : []);
+    const varRows = Object.entries(ta.var_taints || {}).map(([k, v]) => {
+      const vs = String((v && v.stratum) || 'S2');
+      const va = (vs === 'S3' || vs === 'U') ? [] : (Array.isArray(v && v.lean_anchors) ? v.lean_anchors : []);
+      return `<li><code>${escapeHtml(k)} [${escapeHtml(vs)}${v && v.unmapped_yet ? ' 依然未知' : ''}]</code> · lean_anchors: [${escapeHtml(va.join(', '))}]</li>`;
+    }).join('');
+    const lossRows = (Array.isArray(f.loss_ledger) ? f.loss_ledger : []).map((it) => {
+      const bw = it.blindness_witness ? ` · 界盲(${escapeHtml(it.blindness_witness.state_a)}, ${escapeHtml(it.blindness_witness.state_b)})` : '';
+      return `<li><code>${escapeHtml(it.item_id)}: ${escapeHtml(it.status)}</code>${bw}</li>`;
+    }).join('');
+
+    return `<section class="card">
+      <div class="hdr">
+        <strong>Step #${escapeHtml(s.step_index ?? idx)}: ${escapeHtml(s.from_state || '?')} → ${escapeHtml(s.to_state || '?')} (verb: ${escapeHtml(s.verb || '行')})</strong>
+        <span class="badge">${escapeHtml(s.overall_certification || cert)}</span>
+      </div>
+      <div class="grid">
+        <div class="dim">
+          <h3>Dim 1 · Fiber / LossLedger / 界盲</h3>
+          <p>action=${escapeHtml(f.fiber_action || '?')} · fate=${escapeHtml(f.fate || '?')} · 界盲=${escapeHtml(Boolean(f.quotient_blindness_witnessed))} · mass_outside=${escapeHtml(f.mass_outside_floor_rat || '0/1')}</p>
+          ${lossRows ? `<ul>${lossRows}</ul>` : ''}
+        </div>
+        <div class="dim">
+          <h3>Dim 2 · Coupling / Backaction</h3>
+          <p>observed=${escapeHtml(c.observed_locus || '?')} · mutated=[${escapeHtml((c.mutated_loci || []).join(', '))}]</p>
+          <p>uncoupled_ok=${escapeHtml(Boolean(c.uncoupled_invariance_ok))} · cond_non_disturb_ok=${escapeHtml(Boolean(c.conditional_non_disturbance_ok))} · backaction=${escapeHtml(Boolean(c.backaction_witness))}</p>
+        </div>
+        <div class="dim">
+          <h3>Dim 3 · χ_t / SupportFlow / AG EF · 自盲吸锁</h3>
+          <p>χ_t=${escapeHtml(o.chi_tag || 'NOT_APPLICABLE')} (BC=${escapeHtml(Boolean(o.beck_chevalley_holds))}, χ⁻¹=${escapeHtml(Boolean(o.chi_inv_admissible))})</p>
+          <p>reserve: ${escapeHtml(sf.reserve_before || '0/1')} → ${escapeHtml(sf.reserve_after || '0/1')} · floor=${escapeHtml(sf.floor || '0/1')} · headroom=${escapeHtml(sf.headroom || '0/1')} · depleted=${escapeHtml(Boolean(sf.depleted))}</p>
+          <p>branch=${escapeHtml(of.branch || 'undecided')} · AG EF=${escapeHtml(Boolean(of.ag_ef_viable))} · 自盲吸锁=${escapeHtml(Boolean(of.self_sealing_detected))} · 映[撤]=${escapeHtml(Boolean(of.revocable_handoff))}</p>
+        </div>
+        <div class="dim">
+          <h3>Dim 4 · Taint (S1/S2/S3/U + 依然未知)</h3>
+          <p>step_stratum=${escapeHtml(sStratum)} · unmapped_yet=${escapeHtml(Boolean(ta.has_unmapped_yet))} · lean_anchors=[${escapeHtml(sAnchors.join(', '))}]</p>
+          ${varRows ? `<ul>${varRows}</ul>` : ''}
+        </div>
+        <div class="dim">
+          <h3>Dim 5 · 界外 / Ker(π_model) → 拓界</h3>
+          <p>${escapeHtml(bm.boundary_marker || openMarker)} · status=${escapeHtml(bm.epistemic_status || 'mapped')}</p>
+          <p>wall=${escapeHtml(bm.wall_tag || 'NONE')} · ville_crossed=${escapeHtml(Boolean(bm.ville_crossed))} · Ker(π_model)=${escapeHtml(Boolean(bm.ker_pi_model_collision))}</p>
+          <p>widening=${escapeHtml(bm.widening_action || 'NONE')} · +[${escapeHtml((bm.added_observables || []).join(', '))}]</p>
+        </div>
+      </div>
+    </section>`;
+  }).join('');
+
+  const styleSrc = cspSource ? `${cspSource} 'nonce-${nonce}'` : `'nonce-${nonce}'`;
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${styleSrc};">
+<title>见道 StepLedger (行迹) Trace Lineage</title>
+<style nonce="${nonce}">
+body{font-family:ui-monospace,Menlo,monospace;background:#101a19;color:#dce8e3;margin:0;padding:16px}
+.banner,.card{border:1px solid #34443e;background:#15221e;border-radius:4px;padding:12px;margin-bottom:12px}
+.hdr{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.badge{border:1px solid #53886d;color:#a7d9bf;padding:2px 6px;border-radius:3px;font-size:12px}
+.open-badge{border-color:#8a7e4a;color:#e9d8a6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.dim{border:1px solid #283a33;background:#101b17;border-radius:3px;padding:8px}
+h3{margin:0 0 6px;font-size:12px;color:#a7d9bf;text-transform:uppercase}
+p,li{margin:3px 0;font-size:12px;line-height:1.45}
+ul{padding-left:16px;margin:4px 0}
+</style>
+</head>
+<body>
+  <section class="banner">
+    <div>${escapeHtml(THREE_REGISTER_HEADER)}</div>
+    <div class="hdr">
+      <strong>验 ⊭ ${escapeHtml(cert)}</strong>
+      <span class="badge">${escapeHtml(t.verdict || 'UNDECIDED')} · Stratum ${escapeHtml(topStratum)} · lean_anchors=[${escapeHtml(topAnchors.join(', '))}]</span>
+      <span class="badge open-badge">${escapeHtml(openMarker)}${unmappedSlots.length ? ` (${escapeHtml(unmappedSlots.join(', '))})` : ''}</span>
+    </div>
+    <p>界体 ObservableObject: ${escapeHtml(obj.object_id || t.trace_id || 'unnamed')} (${escapeHtml(obj.domain || 'general')}) · steps=${escapeHtml(summary.total_steps ?? steps.length)} · final_reserve=${escapeHtml(summary.final_reserve_rat || '0/1')} · headroom=${escapeHtml(summary.final_headroom_rat || '0/1')}</p>
+  </section>
+  ${stepCards}
+</body>
+</html>`;
+}
+
+async function handleInspectTraceLineage(output) {
+  const editor = vscode.window.activeTextEditor;
+  let filePath = null;
+  if (editor && editor.document && editor.document.uri && editor.document.uri.scheme === 'file' && editor.document.uri.fsPath.endsWith('.json')) {
+    filePath = editor.document.uri.fsPath;
+  } else {
+    const picked = await vscode.window.showOpenDialog({
+      canSelectMany: false,
+      openLabel: 'Select daoli-trace-v1 or spec JSON',
+      filters: { 'Daoli Trace / JSON': ['json'] },
+    });
+    if (!picked || !picked.length) return null;
+    filePath = picked[0].fsPath;
+  }
+
+  let rawText;
+  try {
+    rawText = fs.readFileSync(filePath, 'utf8');
+  } catch (err) {
+    vscode.window.showWarningMessage(`见道 Trace failed to read ${filePath}: ${err && err.message}`);
+    return null;
+  }
+  if (hasJsonFloatLiteral(rawText)) {
+    const msg = `COMPILE_ERROR:FLOAT_FORBIDDEN in ${path.basename(filePath)} (use integers or exact "p/q" strings)`;
+    output.appendLine(`--- 见道 StepLedger (行迹) Rejected ---\n${msg}`);
+    output.show(true);
+    vscode.window.showWarningMessage(`见道 Trace Rejected: ${msg}`);
+    return null;
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(rawText);
+  } catch (err) {
+    vscode.window.showWarningMessage(`见道 Trace invalid JSON: ${err && err.message}`);
+    return null;
+  }
+
+  let trace = null;
+  if (parsed && typeof parsed === 'object' && (parsed.schema === 'daoli-trace-v1' || parsed.schema_version === 'daoli-trace-v1')) {
+    trace = parsed;
+  } else {
+    const cfg = vscode.workspace.getConfiguration('daoli');
+    const pythonPath = String(cfg.get('pythonPath') || 'python3');
+    const cliSetting = String(cfg.get('cliPath') || 'tools/daoli.py');
+    const root = workspaceRoot();
+    const cliPath = path.isAbsolute(cliSetting) ? cliSetting : path.join(root, cliSetting);
+    const cwd = path.isAbsolute(cliSetting) ? path.dirname(path.dirname(cliSetting)) : root;
+    let outText = '';
+    for (const subcmd of ['trace', 'guard']) {
+      try {
+        outText = childProcess.execFileSync(pythonPath, ['-B', '-O', cliPath, subcmd, filePath, '--json'], {
+          cwd,
+          encoding: 'utf8',
+          env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8', PYTHONDONTWRITEBYTECODE: '1' }),
+        });
+        break;
+      } catch (err) {
+        if (err && (err.status === 3 || err.status === 0) && err.stdout) {
+          outText = String(err.stdout);
+          break;
+        }
+        if (subcmd === 'guard') {
+          output.appendLine(`inspectTraceLineage CLI failed: ${err && err.message}`);
+          output.show(true);
+          vscode.window.showWarningMessage(`见道 Trace CLI failed: ${err && err.message}`);
+          return null;
+        }
+      }
+    }
+    if (hasJsonFloatLiteral(outText)) {
+      vscode.window.showWarningMessage('见道 Trace CLI emitted forbidden float literal');
+      return null;
+    }
+    trace = JSON.parse(outText);
+  }
+
+  const summaryText = formatTraceLineageText(trace);
+  output.appendLine(summaryText);
+  output.show(true);
+
+  if (typeof vscode.window.createWebviewPanel === 'function') {
+    const panel = vscode.window.createWebviewPanel(
+      'daoliTraceLineage',
+      `行迹 StepLedger: ${path.basename(filePath)}`,
+      vscode.ViewColumn ? vscode.ViewColumn.Beside : 2,
+      { enableScripts: false },
+    );
+    panel.webview.html = buildTraceLineageHtml(trace, panel.webview.cspSource || '');
+  }
+
+  const cert = trace.overall_certification || 'NEVER_CERTIFIED_BY_FINITE_LOGS';
+  const stepCount = Array.isArray(trace.steps) ? trace.steps.length : 0;
+  vscode.window.showInformationMessage(
+    `见道 StepLedger: ${trace.verdict || 'UNDECIDED'} (${stepCount} steps, stratum=${trace.stratum || 'S2'}) [${cert}]`,
+  );
+  return trace;
+}
+
 function activate(context) {
   const output = vscode.window.createOutputChannel('见道 · Daoli LSP');
   const diagnostics = vscode.languages.createDiagnosticCollection('daoli');
@@ -849,6 +1109,7 @@ function activate(context) {
     vscode.commands.registerCommand('daoli.parseYuAtCursor', () => handleParseYuAtCursor(output)),
     vscode.commands.registerCommand('daoli.verifyDcertFile', () => handleVerifyDcertFile(output)),
     vscode.commands.registerCommand('daoli.lookupRosetta', () => handleLookupRosetta(output)),
+    vscode.commands.registerCommand('daoli.inspectTraceLineage', () => handleInspectTraceLineage(output)),
     vscode.workspace.onDidChangeConfiguration((e) => {
       if (!e.affectsConfiguration('daoli')) return;
       const needsRestart =
@@ -885,4 +1146,12 @@ async function deactivate() {
   ]);
 }
 
-module.exports = { activate, deactivate, buildDcertVerifyFrame, defaultGoalPathForCert };
+module.exports = {
+  activate,
+  deactivate,
+  buildDcertVerifyFrame,
+  defaultGoalPathForCert,
+  hasJsonFloatLiteral,
+  formatTraceLineageText,
+  buildTraceLineageHtml,
+};

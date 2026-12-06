@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3022,
-    "distinct_byte_contents": 2642,
+    "lean_paths": 3023,
+    "distinct_byte_contents": 2643,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1828
+      "working-source": 1829
     },
-    "working_named_theorem_lemma_occurrences": 52256,
-    "working_explicit_named_declaration_occurrences": 80351,
+    "working_named_theorem_lemma_occurrences": 52271,
+    "working_explicit_named_declaration_occurrences": 80382,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
       "becoming-periphery": 551,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 185,
+      "core": 186,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -18710,7 +18710,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean",
-      "sha256": "0da220268680a9e8829b3d45a6513669fd12f53cc6c7fd4c12d8218479248f4e",
+      "sha256": "8686f5d07fbf707c7a0629dddc6e137af0b2e9043f4d1e722d6fd08dcef8c619",
       "role": "working-source",
       "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -18729,6 +18729,15 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL/Notation.lean",
       "sha256": "c92454e4f7cda3a536dd0c375280e7426c640f91031b1cc5e334c3f265392563",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL/Object.lean",
+      "sha256": "ca58e278e107bd6f6134f4e5f62df9630a4e223aa31d02e8f85cfde39a9eca00",
       "role": "working-source",
       "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -26868,7 +26877,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean",
-      "sha256": "638228b58a4d982e57907e2d994c0c21385e22c1bc97e628038b95335022932d",
+      "sha256": "b1a1cf86b1547756d3da72a9bd47496f28bf66cf101ef0f9a3ace4258e00a148",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -77891,296 +77900,6 @@
       "declaration_counts": {
         "def": 4,
         "theorem": 17
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "0da220268680a9e8829b3d45a6513669fd12f53cc6c7fd4c12d8218479248f4e": {
-      "byte_size": 34714,
-      "line_count": 824,
-      "imports": [
-        "CompilerTarget",
-        "DaoliDSL.Notation",
-        "DaoliDSL.Glyphs",
-        "Lean"
-      ],
-      "declarations": [
-        {
-          "kind": "abbrev",
-          "name": "CausalPolicy",
-          "qualified_name_hint": "Daoli.DSL.CausalPolicy",
-          "line": 20
-        },
-        {
-          "kind": "structure",
-          "name": "Reading",
-          "qualified_name_hint": "Daoli.DSL.Reading",
-          "line": 22
-        },
-        {
-          "kind": "structure",
-          "name": "Offer",
-          "qualified_name_hint": "Daoli.DSL.Offer",
-          "line": 29
-        },
-        {
-          "kind": "structure",
-          "name": "CheckedMonitor",
-          "qualified_name_hint": "Daoli.DSL.CheckedMonitor",
-          "line": 34
-        },
-        {
-          "kind": "def",
-          "name": "CheckedMonitor.atTime",
-          "qualified_name_hint": "Daoli.DSL.CheckedMonitor.atTime",
-          "line": 39
-        },
-        {
-          "kind": "inductive",
-          "name": "Grade",
-          "qualified_name_hint": "Daoli.DSL.Grade",
-          "line": 44
-        },
-        {
-          "kind": "def",
-          "name": "Grade.label",
-          "qualified_name_hint": "Daoli.DSL.Grade.label",
-          "line": 48
-        },
-        {
-          "kind": "structure",
-          "name": "Origin",
-          "qualified_name_hint": "Daoli.DSL.Origin",
-          "line": 54
-        },
-        {
-          "kind": "abbrev",
-          "name": "Marks",
-          "qualified_name_hint": "Daoli.DSL.Marks",
-          "line": 59
-        },
-        {
-          "kind": "abbrev",
-          "name": "Entry",
-          "qualified_name_hint": "Daoli.DSL.Entry",
-          "line": 60
-        },
-        {
-          "kind": "def",
-          "name": "insertMark",
-          "qualified_name_hint": "Daoli.DSL.insertMark",
-          "line": 62
-        },
-        {
-          "kind": "def",
-          "name": "closeMarks",
-          "qualified_name_hint": "Daoli.DSL.closeMarks",
-          "line": 68
-        },
-        {
-          "kind": "inductive",
-          "name": "MetadataEntry",
-          "qualified_name_hint": "Daoli.DSL.MetadataEntry",
-          "line": 103
-        },
-        {
-          "kind": "structure",
-          "name": "MetadataState",
-          "qualified_name_hint": "Daoli.DSL.MetadataState",
-          "line": 108
-        },
-        {
-          "kind": "def",
-          "name": "insertMetadataImported",
-          "qualified_name_hint": "Daoli.DSL.insertMetadataImported",
-          "line": 114
-        },
-        {
-          "kind": "def",
-          "name": "insertMetadataLocal",
-          "qualified_name_hint": "Daoli.DSL.insertMetadataLocal",
-          "line": 119
-        },
-        {
-          "kind": "def",
-          "name": "provenanceOf",
-          "qualified_name_hint": "Daoli.DSL.provenanceOf",
-          "line": 134
-        },
-        {
-          "kind": "def",
-          "name": "resolveMetaName",
-          "qualified_name_hint": "Daoli.DSL.resolveMetaName",
-          "line": 148
-        },
-        {
-          "kind": "def",
-          "name": "termRefs",
-          "qualified_name_hint": "Daoli.DSL.termRefs",
-          "line": 156
-        },
-        {
-          "kind": "def",
-          "name": "extractStrLit",
-          "qualified_name_hint": "Daoli.DSL.extractStrLit",
-          "line": 166
-        },
-        {
-          "kind": "def",
-          "name": "extractStrList",
-          "qualified_name_hint": "Daoli.DSL.extractStrList",
-          "line": 175
-        },
-        {
-          "kind": "def",
-          "name": "extractNatLit",
-          "qualified_name_hint": "Daoli.DSL.extractNatLit",
-          "line": 186
-        },
-        {
-          "kind": "def",
-          "name": "extractNameLit",
-          "qualified_name_hint": "Daoli.DSL.extractNameLit",
-          "line": 197
-        },
-        {
-          "kind": "def",
-          "name": "collectAdoptedOffers",
-          "qualified_name_hint": "Daoli.DSL.collectAdoptedOffers",
-          "line": 210
-        },
-        {
-          "kind": "def",
-          "name": "collectIdentRefs",
-          "qualified_name_hint": "Daoli.DSL.collectIdentRefs",
-          "line": 230
-        },
-        {
-          "kind": "inductive",
-          "name": "Check",
-          "qualified_name_hint": "Daoli.DSL.Check",
-          "line": 236
-        },
-        {
-          "kind": "def",
-          "name": "resolveDeclaredOffers",
-          "qualified_name_hint": "Daoli.DSL.resolveDeclaredOffers",
-          "line": 244
-        },
-        {
-          "kind": "def",
-          "name": "precheckMetadataRefs",
-          "qualified_name_hint": "Daoli.DSL.precheckMetadataRefs",
-          "line": 257
-        },
-        {
-          "kind": "def",
-          "name": "declareChecked",
-          "qualified_name_hint": "Daoli.DSL.declareChecked",
-          "line": 281
-        },
-        {
-          "kind": "def",
-          "name": "isHan",
-          "qualified_name_hint": "Daoli.DSL.isHan",
-          "line": 382
-        },
-        {
-          "kind": "def",
-          "name": "isWenIdRest",
-          "qualified_name_hint": "Daoli.DSL.isWenIdRest",
-          "line": 389
-        },
-        {
-          "kind": "def",
-          "name": "wenIdentFn",
-          "qualified_name_hint": "Daoli.DSL.wenIdentFn",
-          "line": 392
-        },
-        {
-          "kind": "def",
-          "name": "wenIdentNoAntiquot",
-          "qualified_name_hint": "Daoli.DSL.wenIdentNoAntiquot",
-          "line": 414
-        },
-        {
-          "kind": "def",
-          "name": "wenIdent",
-          "qualified_name_hint": "Daoli.DSL.wenIdent",
-          "line": 419
-        },
-        {
-          "kind": "def",
-          "name": "wenIdentNoAntiquot.formatter",
-          "qualified_name_hint": "Daoli.DSL.wenIdentNoAntiquot.formatter",
-          "line": 423
-        },
-        {
-          "kind": "def",
-          "name": "wenIdentNoAntiquot.parenthesizer",
-          "qualified_name_hint": "Daoli.DSL.wenIdentNoAntiquot.parenthesizer",
-          "line": 427
-        },
-        {
-          "kind": "def",
-          "name": "suffixed",
-          "qualified_name_hint": "Daoli.DSL.suffixed",
-          "line": 444
-        },
-        {
-          "kind": "def",
-          "name": "sectionRef",
-          "qualified_name_hint": "Daoli.DSL.sectionRef",
-          "line": 449
-        },
-        {
-          "kind": "def",
-          "name": "atomicDecls",
-          "qualified_name_hint": "Daoli.DSL.atomicDecls",
-          "line": 460
-        },
-        {
-          "kind": "def",
-          "name": "isStd3Profile",
-          "qualified_name_hint": "Daoli.DSL.isStd3Profile",
-          "line": 514
-        },
-        {
-          "kind": "def",
-          "name": "nameToTerm",
-          "qualified_name_hint": "Daoli.DSL.nameToTerm",
-          "line": 525
-        },
-        {
-          "kind": "def",
-          "name": "elabStructDecl",
-          "qualified_name_hint": "Daoli.DSL.elabStructDecl",
-          "line": 571
-        },
-        {
-          "kind": "def",
-          "name": "elabInductiveDecl",
-          "qualified_name_hint": "Daoli.DSL.elabInductiveDecl",
-          "line": 579
-        },
-        {
-          "kind": "def",
-          "name": "checkUnusedMetaName",
-          "qualified_name_hint": "Daoli.DSL.checkUnusedMetaName",
-          "line": 665
-        }
-      ],
-      "declaration_counts": {
-        "abbrev": 3,
-        "def": 33,
-        "inductive": 3,
-        "structure": 5
       },
       "textual_markers": {
         "sorry": [],
@@ -335693,124 +335412,6 @@
       },
       "print_axioms_commands": 0
     },
-    "638228b58a4d982e57907e2d994c0c21385e22c1bc97e628038b95335022932d": {
-      "byte_size": 15298,
-      "line_count": 268,
-      "imports": [
-        "StructuralRecurrence.Core",
-        "StructuralRecurrence.VitalitySpectrum",
-        "Becoming.DeadlineCore",
-        "Becoming.DownstreamConcernAndMediatedReturn",
-        "Becoming.ClosedCapture",
-        "Becoming.FinitePrefixFirewall",
-        "Becoming.Kernel.Modal"
-      ],
-      "declarations": [
-        {
-          "kind": "theorem",
-          "name": "truth_not_entails_empirical_certification",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.truth_not_entails_empirical_certification",
-          "line": 49
-        },
-        {
-          "kind": "theorem",
-          "name": "prefix_monitor_cannot_certify_eternal",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.prefix_monitor_cannot_certify_eternal",
-          "line": 65
-        },
-        {
-          "kind": "theorem",
-          "name": "feasibility_boundary_diagnosis_vs_turnaround",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.feasibility_boundary_diagnosis_vs_turnaround",
-          "line": 81
-        },
-        {
-          "kind": "theorem",
-          "name": "exact_diagnosis_late_vs_in_time_witness",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.exact_diagnosis_late_vs_in_time_witness",
-          "line": 92
-        },
-        {
-          "kind": "theorem",
-          "name": "closed_capture_inTime_vs_late_boundary",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.closed_capture_inTime_vs_late_boundary",
-          "line": 115
-        },
-        {
-          "kind": "theorem",
-          "name": "mediated_latency_excess_impossibility",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.mediated_latency_excess_impossibility",
-          "line": 131
-        },
-        {
-          "kind": "theorem",
-          "name": "l4_not_entails_towardLife",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.l4_not_entails_towardLife",
-          "line": 152
-        },
-        {
-          "kind": "theorem",
-          "name": "a2_not_entails_towardLife",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.a2_not_entails_towardLife",
-          "line": 167
-        },
-        {
-          "kind": "theorem",
-          "name": "l4_admits_clearEyed_one_way_drain",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.l4_admits_clearEyed_one_way_drain",
-          "line": 182
-        },
-        {
-          "kind": "structure",
-          "name": "JointAgentPair",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.JointAgentPair",
-          "line": 198
-        },
-        {
-          "kind": "def",
-          "name": "MutualAgreement",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.MutualAgreement",
-          "line": 206
-        },
-        {
-          "kind": "theorem",
-          "name": "collusive_agreement_not_entails_towardLife",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.collusive_agreement_not_entails_towardLife",
-          "line": 212
-        },
-        {
-          "kind": "theorem",
-          "name": "agreement_not_entails_external_renewal",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.agreement_not_entails_external_renewal",
-          "line": 229
-        },
-        {
-          "kind": "theorem",
-          "name": "towardLife_not_entails_viability",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.towardLife_not_entails_viability",
-          "line": 241
-        },
-        {
-          "kind": "theorem",
-          "name": "towardLife_not_entails_classUnceasing",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.towardLife_not_entails_classUnceasing",
-          "line": 256
-        }
-      ],
-      "declaration_counts": {
-        "def": 1,
-        "structure": 1,
-        "theorem": 13
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "6388fd9a3ba58aedb78de84ef8c44af227e5033b4524db1085772aae1bfd22b0": {
       "byte_size": 12816,
       "line_count": 269,
@@ -444750,6 +444351,297 @@
       "declaration_counts": {
         "def": 4,
         "theorem": 25
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "8686f5d07fbf707c7a0629dddc6e137af0b2e9043f4d1e722d6fd08dcef8c619": {
+      "byte_size": 34756,
+      "line_count": 825,
+      "imports": [
+        "CompilerTarget",
+        "DaoliDSL.Notation",
+        "DaoliDSL.Glyphs",
+        "DaoliDSL.Object",
+        "Lean"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "CausalPolicy",
+          "qualified_name_hint": "Daoli.DSL.CausalPolicy",
+          "line": 21
+        },
+        {
+          "kind": "structure",
+          "name": "Reading",
+          "qualified_name_hint": "Daoli.DSL.Reading",
+          "line": 23
+        },
+        {
+          "kind": "structure",
+          "name": "Offer",
+          "qualified_name_hint": "Daoli.DSL.Offer",
+          "line": 30
+        },
+        {
+          "kind": "structure",
+          "name": "CheckedMonitor",
+          "qualified_name_hint": "Daoli.DSL.CheckedMonitor",
+          "line": 35
+        },
+        {
+          "kind": "def",
+          "name": "CheckedMonitor.atTime",
+          "qualified_name_hint": "Daoli.DSL.CheckedMonitor.atTime",
+          "line": 40
+        },
+        {
+          "kind": "inductive",
+          "name": "Grade",
+          "qualified_name_hint": "Daoli.DSL.Grade",
+          "line": 45
+        },
+        {
+          "kind": "def",
+          "name": "Grade.label",
+          "qualified_name_hint": "Daoli.DSL.Grade.label",
+          "line": 49
+        },
+        {
+          "kind": "structure",
+          "name": "Origin",
+          "qualified_name_hint": "Daoli.DSL.Origin",
+          "line": 55
+        },
+        {
+          "kind": "abbrev",
+          "name": "Marks",
+          "qualified_name_hint": "Daoli.DSL.Marks",
+          "line": 60
+        },
+        {
+          "kind": "abbrev",
+          "name": "Entry",
+          "qualified_name_hint": "Daoli.DSL.Entry",
+          "line": 61
+        },
+        {
+          "kind": "def",
+          "name": "insertMark",
+          "qualified_name_hint": "Daoli.DSL.insertMark",
+          "line": 63
+        },
+        {
+          "kind": "def",
+          "name": "closeMarks",
+          "qualified_name_hint": "Daoli.DSL.closeMarks",
+          "line": 69
+        },
+        {
+          "kind": "inductive",
+          "name": "MetadataEntry",
+          "qualified_name_hint": "Daoli.DSL.MetadataEntry",
+          "line": 104
+        },
+        {
+          "kind": "structure",
+          "name": "MetadataState",
+          "qualified_name_hint": "Daoli.DSL.MetadataState",
+          "line": 109
+        },
+        {
+          "kind": "def",
+          "name": "insertMetadataImported",
+          "qualified_name_hint": "Daoli.DSL.insertMetadataImported",
+          "line": 115
+        },
+        {
+          "kind": "def",
+          "name": "insertMetadataLocal",
+          "qualified_name_hint": "Daoli.DSL.insertMetadataLocal",
+          "line": 120
+        },
+        {
+          "kind": "def",
+          "name": "provenanceOf",
+          "qualified_name_hint": "Daoli.DSL.provenanceOf",
+          "line": 135
+        },
+        {
+          "kind": "def",
+          "name": "resolveMetaName",
+          "qualified_name_hint": "Daoli.DSL.resolveMetaName",
+          "line": 149
+        },
+        {
+          "kind": "def",
+          "name": "termRefs",
+          "qualified_name_hint": "Daoli.DSL.termRefs",
+          "line": 157
+        },
+        {
+          "kind": "def",
+          "name": "extractStrLit",
+          "qualified_name_hint": "Daoli.DSL.extractStrLit",
+          "line": 167
+        },
+        {
+          "kind": "def",
+          "name": "extractStrList",
+          "qualified_name_hint": "Daoli.DSL.extractStrList",
+          "line": 176
+        },
+        {
+          "kind": "def",
+          "name": "extractNatLit",
+          "qualified_name_hint": "Daoli.DSL.extractNatLit",
+          "line": 187
+        },
+        {
+          "kind": "def",
+          "name": "extractNameLit",
+          "qualified_name_hint": "Daoli.DSL.extractNameLit",
+          "line": 198
+        },
+        {
+          "kind": "def",
+          "name": "collectAdoptedOffers",
+          "qualified_name_hint": "Daoli.DSL.collectAdoptedOffers",
+          "line": 211
+        },
+        {
+          "kind": "def",
+          "name": "collectIdentRefs",
+          "qualified_name_hint": "Daoli.DSL.collectIdentRefs",
+          "line": 231
+        },
+        {
+          "kind": "inductive",
+          "name": "Check",
+          "qualified_name_hint": "Daoli.DSL.Check",
+          "line": 237
+        },
+        {
+          "kind": "def",
+          "name": "resolveDeclaredOffers",
+          "qualified_name_hint": "Daoli.DSL.resolveDeclaredOffers",
+          "line": 245
+        },
+        {
+          "kind": "def",
+          "name": "precheckMetadataRefs",
+          "qualified_name_hint": "Daoli.DSL.precheckMetadataRefs",
+          "line": 258
+        },
+        {
+          "kind": "def",
+          "name": "declareChecked",
+          "qualified_name_hint": "Daoli.DSL.declareChecked",
+          "line": 282
+        },
+        {
+          "kind": "def",
+          "name": "isHan",
+          "qualified_name_hint": "Daoli.DSL.isHan",
+          "line": 383
+        },
+        {
+          "kind": "def",
+          "name": "isWenIdRest",
+          "qualified_name_hint": "Daoli.DSL.isWenIdRest",
+          "line": 390
+        },
+        {
+          "kind": "def",
+          "name": "wenIdentFn",
+          "qualified_name_hint": "Daoli.DSL.wenIdentFn",
+          "line": 393
+        },
+        {
+          "kind": "def",
+          "name": "wenIdentNoAntiquot",
+          "qualified_name_hint": "Daoli.DSL.wenIdentNoAntiquot",
+          "line": 415
+        },
+        {
+          "kind": "def",
+          "name": "wenIdent",
+          "qualified_name_hint": "Daoli.DSL.wenIdent",
+          "line": 420
+        },
+        {
+          "kind": "def",
+          "name": "wenIdentNoAntiquot.formatter",
+          "qualified_name_hint": "Daoli.DSL.wenIdentNoAntiquot.formatter",
+          "line": 424
+        },
+        {
+          "kind": "def",
+          "name": "wenIdentNoAntiquot.parenthesizer",
+          "qualified_name_hint": "Daoli.DSL.wenIdentNoAntiquot.parenthesizer",
+          "line": 428
+        },
+        {
+          "kind": "def",
+          "name": "suffixed",
+          "qualified_name_hint": "Daoli.DSL.suffixed",
+          "line": 445
+        },
+        {
+          "kind": "def",
+          "name": "sectionRef",
+          "qualified_name_hint": "Daoli.DSL.sectionRef",
+          "line": 450
+        },
+        {
+          "kind": "def",
+          "name": "atomicDecls",
+          "qualified_name_hint": "Daoli.DSL.atomicDecls",
+          "line": 461
+        },
+        {
+          "kind": "def",
+          "name": "isStd3Profile",
+          "qualified_name_hint": "Daoli.DSL.isStd3Profile",
+          "line": 515
+        },
+        {
+          "kind": "def",
+          "name": "nameToTerm",
+          "qualified_name_hint": "Daoli.DSL.nameToTerm",
+          "line": 526
+        },
+        {
+          "kind": "def",
+          "name": "elabStructDecl",
+          "qualified_name_hint": "Daoli.DSL.elabStructDecl",
+          "line": 572
+        },
+        {
+          "kind": "def",
+          "name": "elabInductiveDecl",
+          "qualified_name_hint": "Daoli.DSL.elabInductiveDecl",
+          "line": 580
+        },
+        {
+          "kind": "def",
+          "name": "checkUnusedMetaName",
+          "qualified_name_hint": "Daoli.DSL.checkUnusedMetaName",
+          "line": 666
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 3,
+        "def": 33,
+        "inductive": 3,
+        "structure": 5
       },
       "textual_markers": {
         "sorry": [],
@@ -563996,6 +563888,161 @@
       },
       "print_axioms_commands": 0
     },
+    "b1a1cf86b1547756d3da72a9bd47496f28bf66cf101ef0f9a3ace4258e00a148": {
+      "byte_size": 20157,
+      "line_count": 343,
+      "imports": [
+        "StructuralRecurrence.Core",
+        "StructuralRecurrence.VitalitySpectrum",
+        "Becoming.DeadlineCore",
+        "Becoming.DownstreamConcernAndMediatedReturn",
+        "Becoming.ClosedCapture",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.Diagonal"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "truth_not_entails_empirical_certification",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.truth_not_entails_empirical_certification",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "prefix_monitor_cannot_certify_eternal",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.prefix_monitor_cannot_certify_eternal",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "feasibility_boundary_diagnosis_vs_turnaround",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.feasibility_boundary_diagnosis_vs_turnaround",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "exact_diagnosis_late_vs_in_time_witness",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.exact_diagnosis_late_vs_in_time_witness",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "closed_capture_inTime_vs_late_boundary",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.closed_capture_inTime_vs_late_boundary",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "mediated_latency_excess_impossibility",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.mediated_latency_excess_impossibility",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "l4_not_entails_towardLife",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.l4_not_entails_towardLife",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "a2_not_entails_towardLife",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.a2_not_entails_towardLife",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "l4_admits_clearEyed_one_way_drain",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.l4_admits_clearEyed_one_way_drain",
+          "line": 189
+        },
+        {
+          "kind": "structure",
+          "name": "JointAgentPair",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.JointAgentPair",
+          "line": 205
+        },
+        {
+          "kind": "def",
+          "name": "MutualAgreement",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.MutualAgreement",
+          "line": 213
+        },
+        {
+          "kind": "theorem",
+          "name": "collusive_agreement_not_entails_towardLife",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.collusive_agreement_not_entails_towardLife",
+          "line": 219
+        },
+        {
+          "kind": "theorem",
+          "name": "agreement_not_entails_external_renewal",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.agreement_not_entails_external_renewal",
+          "line": 236
+        },
+        {
+          "kind": "theorem",
+          "name": "towardLife_not_entails_viability",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.towardLife_not_entails_viability",
+          "line": 248
+        },
+        {
+          "kind": "theorem",
+          "name": "towardLife_not_entails_classUnceasing",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.towardLife_not_entails_classUnceasing",
+          "line": 263
+        },
+        {
+          "kind": "theorem",
+          "name": "local_family_never_exhausts_unfolding",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.local_family_never_exhausts_unfolding",
+          "line": 281
+        },
+        {
+          "kind": "theorem",
+          "name": "no_complete_internal_readout_of_nontrivial_domain",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.no_complete_internal_readout_of_nontrivial_domain",
+          "line": 294
+        },
+        {
+          "kind": "theorem",
+          "name": "open_unfolding_constructive_witness",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.open_unfolding_constructive_witness",
+          "line": 303
+        },
+        {
+          "kind": "structure",
+          "name": "OpenDynamicalNexus",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.OpenDynamicalNexus",
+          "line": 315
+        },
+        {
+          "kind": "def",
+          "name": "HoldsOpenDynamicalNexus",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.HoldsOpenDynamicalNexus",
+          "line": 322
+        },
+        {
+          "kind": "theorem",
+          "name": "dynamical_nexus_with_unfolding_not_entails_towardLife",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.dynamical_nexus_with_unfolding_not_entails_towardLife",
+          "line": 329
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "structure": 2,
+        "theorem": 17
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "b1c39d150e3badfc8efc85c638be911ede74b498a4b6aabb20cd02de8bdd7937": {
       "byte_size": 3786,
       "line_count": 75,
@@ -644058,6 +644105,182 @@
         "unsafe": []
       },
       "print_axioms_commands": 6
+    },
+    "ca58e278e107bd6f6134f4e5f62df9630a4e223aa31d02e8f85cfde39a9eca00": {
+      "byte_size": 13241,
+      "line_count": 271,
+      "imports": [
+        "CompilerTarget",
+        "DaoliDSL.Notation",
+        "DaoliDSL.Glyphs"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "LossStatus",
+          "qualified_name_hint": "Daoli.DSL.Object.LossStatus",
+          "line": 29
+        },
+        {
+          "kind": "inductive",
+          "name": "BoundaryStratum",
+          "qualified_name_hint": "Daoli.DSL.Object.BoundaryStratum",
+          "line": 37
+        },
+        {
+          "kind": "inductive",
+          "name": "OpenBoundaryTag",
+          "qualified_name_hint": "Daoli.DSL.Object.OpenBoundaryTag",
+          "line": 42
+        },
+        {
+          "kind": "def",
+          "name": "LossStatus.isPreserving",
+          "qualified_name_hint": "Daoli.DSL.Object.LossStatus.isPreserving",
+          "line": 46
+        },
+        {
+          "kind": "def",
+          "name": "LossStatus.isBlindnessRisk",
+          "qualified_name_hint": "Daoli.DSL.Object.LossStatus.isBlindnessRisk",
+          "line": 52
+        },
+        {
+          "kind": "def",
+          "name": "BoundaryStratum.toSurfaceStratum",
+          "qualified_name_hint": "Daoli.DSL.Object.BoundaryStratum.toSurfaceStratum",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "boundaryStratum_allows_lean_anchors",
+          "qualified_name_hint": "Daoli.DSL.Object.boundaryStratum_allows_lean_anchors",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "object_boundary_stratum_safe",
+          "qualified_name_hint": "Daoli.DSL.Object.object_boundary_stratum_safe",
+          "line": 66
+        },
+        {
+          "kind": "def",
+          "name": "OpenBoundaryTag.hasOpenLocus",
+          "qualified_name_hint": "Daoli.DSL.Object.OpenBoundaryTag.hasOpenLocus",
+          "line": 71
+        },
+        {
+          "kind": "structure",
+          "name": "ObservableObject",
+          "qualified_name_hint": "Daoli.DSL.Object.ObservableObject",
+          "line": 80
+        },
+        {
+          "kind": "abbrev",
+          "name": "«界体»",
+          "qualified_name_hint": "Daoli.DSL.Object.«界体»",
+          "line": 91
+        },
+        {
+          "kind": "def",
+          "name": "ObservableObject.obsAgree",
+          "qualified_name_hint": "Daoli.DSL.Object.ObservableObject.obsAgree",
+          "line": 95
+        },
+        {
+          "kind": "def",
+          "name": "ObservableObject.reserveSafe",
+          "qualified_name_hint": "Daoli.DSL.Object.ObservableObject.reserveSafe",
+          "line": 100
+        },
+        {
+          "kind": "def",
+          "name": "ObservableObject.uncoupledSubprocess",
+          "qualified_name_hint": "Daoli.DSL.Object.ObservableObject.uncoupledSubprocess",
+          "line": 105
+        },
+        {
+          "kind": "structure",
+          "name": "StepLedger",
+          "qualified_name_hint": "Daoli.DSL.Object.StepLedger",
+          "line": 113
+        },
+        {
+          "kind": "abbrev",
+          "name": "«行迹»",
+          "qualified_name_hint": "Daoli.DSL.Object.«行迹»",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "object_fiber_collision_refutes_exact_cert",
+          "qualified_name_hint": "Daoli.DSL.Object.object_fiber_collision_refutes_exact_cert",
+          "line": 130
+        },
+        {
+          "kind": "theorem",
+          "name": "object_uncoupled_step_invariant",
+          "qualified_name_hint": "Daoli.DSL.Object.object_uncoupled_step_invariant",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "object_non_disturbing_trace_preserves_obs",
+          "qualified_name_hint": "Daoli.DSL.Object.object_non_disturbing_trace_preserves_obs",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "object_dissipative_step_preserves_sublevel",
+          "qualified_name_hint": "Daoli.DSL.Object.object_dissipative_step_preserves_sublevel",
+          "line": 177
+        },
+        {
+          "kind": "theorem",
+          "name": "object_coupled_dissipative_preserves_sublevel",
+          "qualified_name_hint": "Daoli.DSL.Object.object_coupled_dissipative_preserves_sublevel",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "object_step_reserve_preserves_floor",
+          "qualified_name_hint": "Daoli.DSL.Object.object_step_reserve_preserves_floor",
+          "line": 215
+        },
+        {
+          "kind": "theorem",
+          "name": "object_open_future_preserved_under_handoff",
+          "qualified_name_hint": "Daoli.DSL.Object.object_open_future_preserved_under_handoff",
+          "line": 233
+        },
+        {
+          "kind": "theorem",
+          "name": "object_finite_ledger_never_eternal",
+          "qualified_name_hint": "Daoli.DSL.Object.object_finite_ledger_never_eternal",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "object_dynamics_cannot_entail_normative",
+          "qualified_name_hint": "Daoli.DSL.Object.object_dynamics_cannot_entail_normative",
+          "line": 262
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 2,
+        "def": 7,
+        "inductive": 3,
+        "structure": 2,
+        "theorem": 11
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "ca86bd879e469dff052ef6134789cc4755d64132c769e4db77b5889fa574b59d": {
       "byte_size": 6494,
