@@ -1,0 +1,214 @@
+{
+  "gate": "C",
+  "scope_note": "Finite n=12 (64x64 split-half) comparison between structured threshold TC^0 circuits and an unstructured 3-round S-box+carry+MAJ TC^0 circuit; makes no asymptotic TC^0 vs P/poly claim.",
+  "thr_o_thr_weight_sweep_n12": [
+    {
+      "W": 1,
+      "exact_q_rank": 29,
+      "raw_rank_frob_5pct": 20,
+      "centered_rank_frob_5pct": 23,
+      "centered_stable_rank": 3.2419,
+      "centered_tail_energy_r24_pct": 0.1251
+    },
+    {
+      "W": 2,
+      "exact_q_rank": 35,
+      "raw_rank_frob_5pct": 23,
+      "centered_rank_frob_5pct": 27,
+      "centered_stable_rank": 1.9899,
+      "centered_tail_energy_r24_pct": 0.4955
+    },
+    {
+      "W": 4,
+      "exact_q_rank": 60,
+      "raw_rank_frob_5pct": 40,
+      "centered_rank_frob_5pct": 44,
+      "centered_stable_rank": 2.673,
+      "centered_tail_energy_r24_pct": 3.4732
+    },
+    {
+      "W": 8,
+      "exact_q_rank": 64,
+      "raw_rank_frob_5pct": 42,
+      "centered_rank_frob_5pct": 47,
+      "centered_stable_rank": 3.5039,
+      "centered_tail_energy_r24_pct": 4.0913
+    },
+    {
+      "W": 12,
+      "exact_q_rank": 53,
+      "raw_rank_frob_5pct": 34,
+      "centered_rank_frob_5pct": 38,
+      "centered_stable_rank": 2.1629,
+      "centered_tail_energy_r24_pct": 2.0139
+    },
+    {
+      "W": 16,
+      "exact_q_rank": 64,
+      "raw_rank_frob_5pct": 42,
+      "centered_rank_frob_5pct": 47,
+      "centered_stable_rank": 2.8128,
+      "centered_tail_energy_r24_pct": 3.8077
+    },
+    {
+      "W": 32,
+      "exact_q_rank": 59,
+      "raw_rank_frob_5pct": 38,
+      "centered_rank_frob_5pct": 42,
+      "centered_stable_rank": 2.2238,
+      "centered_tail_energy_r24_pct": 2.4002
+    }
+  ],
+  "smooth_vs_accuracy_tradeoff_w16": [
+    {
+      "beta": 0.5,
+      "l1_err_vs_discrete": 0.479392,
+      "threshold_agreement_at_0_5": 0.852051,
+      "centered_rank_frob_5pct": 2,
+      "centered_rank_frob_1pct": 4,
+      "centered_stable_rank": 1.9093,
+      "centered_tail_energy_r24_pct": 0.0
+    },
+    {
+      "beta": 2.0,
+      "l1_err_vs_discrete": 0.303606,
+      "threshold_agreement_at_0_5": 0.894043,
+      "centered_rank_frob_5pct": 7,
+      "centered_rank_frob_1pct": 14,
+      "centered_stable_rank": 1.953,
+      "centered_tail_energy_r24_pct": 0.0005
+    },
+    {
+      "beta": 8.0,
+      "l1_err_vs_discrete": 0.060722,
+      "threshold_agreement_at_0_5": 0.977539,
+      "centered_rank_frob_5pct": 38,
+      "centered_rank_frob_1pct": 55,
+      "centered_stable_rank": 2.4284,
+      "centered_tail_energy_r24_pct": 1.1511
+    },
+    {
+      "beta": 20.0,
+      "l1_err_vs_discrete": 0.006321,
+      "threshold_agreement_at_0_5": 0.997559,
+      "centered_rank_frob_5pct": 46,
+      "centered_rank_frob_1pct": 57,
+      "centered_stable_rank": 2.7515,
+      "centered_tail_energy_r24_pct": 3.3221
+    }
+  ],
+  "structural_regime_classification": [
+    {
+      "name": "THR_o_THR(n=12,s=3,W=1)",
+      "regime": "FLAT_CENTERED_SVD",
+      "exact_prob": 0.664551,
+      "exact_q_rank": 29,
+      "centered_rank_frob_5pct": 23,
+      "centered_rank_frob_1pct": 28,
+      "centered_stable_rank": 3.2419,
+      "centered_rel_frob_err_r24": 0.035371,
+      "centered_tail_energy_r24_pct": 0.1251,
+      "rr_nonconst_frac": 0.8125,
+      "rr_est_prob": 0.658691,
+      "rr_capp_abs_err": 0.00586
+    },
+    {
+      "name": "THR_o_THR(n=12,s=3,W=2)",
+      "regime": "RESIDUAL_HIGH_VARIANCE",
+      "exact_prob": 0.603516,
+      "exact_q_rank": 35,
+      "centered_rank_frob_5pct": 27,
+      "centered_rank_frob_1pct": 35,
+      "centered_stable_rank": 1.9899,
+      "centered_rel_frob_err_r24": 0.07039,
+      "centered_tail_energy_r24_pct": 0.4955,
+      "rr_nonconst_frac": 0.8594,
+      "rr_est_prob": 0.564453,
+      "rr_capp_abs_err": 0.039063
+    },
+    {
+      "name": "THR_o_THR(n=12,s=3,W=4)",
+      "regime": "RESIDUAL_HIGH_VARIANCE",
+      "exact_prob": 0.562012,
+      "exact_q_rank": 60,
+      "centered_rank_frob_5pct": 44,
+      "centered_rank_frob_1pct": 54,
+      "centered_stable_rank": 2.673,
+      "centered_rel_frob_err_r24": 0.186366,
+      "centered_tail_energy_r24_pct": 3.4732,
+      "rr_nonconst_frac": 0.75,
+      "rr_est_prob": 0.553711,
+      "rr_capp_abs_err": 0.008301
+    },
+    {
+      "name": "THR_o_THR(n=12,s=3,W=8)",
+      "regime": "RESIDUAL_HIGH_VARIANCE",
+      "exact_prob": 0.565918,
+      "exact_q_rank": 64,
+      "centered_rank_frob_5pct": 47,
+      "centered_rank_frob_1pct": 59,
+      "centered_stable_rank": 3.5039,
+      "centered_rel_frob_err_r24": 0.202269,
+      "centered_tail_energy_r24_pct": 4.0913,
+      "rr_nonconst_frac": 0.8281,
+      "rr_est_prob": 0.53125,
+      "rr_capp_abs_err": 0.034668
+    },
+    {
+      "name": "THR_o_THR(n=12,s=3,W=16)",
+      "regime": "RESIDUAL_HIGH_VARIANCE",
+      "exact_prob": 0.534424,
+      "exact_q_rank": 64,
+      "centered_rank_frob_5pct": 47,
+      "centered_rank_frob_1pct": 57,
+      "centered_stable_rank": 2.8128,
+      "centered_rel_frob_err_r24": 0.195134,
+      "centered_tail_energy_r24_pct": 3.8077,
+      "rr_nonconst_frac": 0.6875,
+      "rr_est_prob": 0.494141,
+      "rr_capp_abs_err": 0.040283
+    },
+    {
+      "name": "MAJ_12(d=1)",
+      "regime": "FLAT_CENTERED_SVD",
+      "exact_prob": 0.612793,
+      "exact_q_rank": 7,
+      "centered_rank_frob_5pct": 5,
+      "centered_rank_frob_1pct": 7,
+      "centered_stable_rank": 2.1161,
+      "centered_rel_frob_err_r24": 0.0,
+      "centered_tail_energy_r24_pct": 0.0,
+      "rr_nonconst_frac": 0.75,
+      "rr_est_prob": 0.617188,
+      "rr_capp_abs_err": 0.004395
+    },
+    {
+      "name": "Depth3_THR3_W4_s6_5",
+      "regime": "CONTRACTING_RR",
+      "exact_prob": 0.753418,
+      "exact_q_rank": 36,
+      "centered_rank_frob_5pct": 28,
+      "centered_rank_frob_1pct": 35,
+      "centered_stable_rank": 2.24,
+      "centered_rel_frob_err_r24": 0.081509,
+      "centered_tail_energy_r24_pct": 0.6644,
+      "rr_nonconst_frac": 0.5781,
+      "rr_est_prob": 0.813965,
+      "rr_capp_abs_err": 0.060547
+    },
+    {
+      "name": "Nonlinear_SPN_Carry_n12",
+      "regime": "RESIDUAL_HIGH_VARIANCE",
+      "exact_prob": 0.305908,
+      "exact_q_rank": 64,
+      "centered_rank_frob_5pct": 55,
+      "centered_rank_frob_1pct": 61,
+      "centered_stable_rank": 16.544,
+      "centered_rel_frob_err_r24": 0.459023,
+      "centered_tail_energy_r24_pct": 21.0702,
+      "rr_nonconst_frac": 0.9531,
+      "rr_est_prob": 0.328613,
+      "rr_capp_abs_err": 0.022705
+    }
+  ]
+}

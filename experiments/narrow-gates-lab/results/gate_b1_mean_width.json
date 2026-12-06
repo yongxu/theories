@@ -1,0 +1,123 @@
+{
+  "gate": "B1",
+  "car_exterior": {
+    "per_q": [
+      {
+        "q_modes": 2,
+        "fock_dim": 4,
+        "pairs_checked": 4,
+        "ll_anticomm_zero": 4,
+        "dd_anticomm_zero": 4,
+        "dl_delta_identity": 4,
+        "f2_parity_identity": 4
+      },
+      {
+        "q_modes": 3,
+        "fock_dim": 8,
+        "pairs_checked": 9,
+        "ll_anticomm_zero": 9,
+        "dd_anticomm_zero": 9,
+        "dl_delta_identity": 9,
+        "f2_parity_identity": 9
+      },
+      {
+        "q_modes": 4,
+        "fock_dim": 16,
+        "pairs_checked": 16,
+        "ll_anticomm_zero": 16,
+        "dd_anticomm_zero": 16,
+        "dl_delta_identity": 16,
+        "f2_parity_identity": 16
+      }
+    ],
+    "gram_wedge_identities": [
+      {
+        "q_modes": 3,
+        "k_form": 2,
+        "wedge_norm_sq": 35,
+        "gram_det": 35,
+        "exact_match": true
+      },
+      {
+        "q_modes": 4,
+        "k_form": 3,
+        "wedge_norm_sq": 579,
+        "gram_det": 579,
+        "exact_match": true
+      }
+    ]
+  },
+  "mean_width_geometry": {
+    "unit_square_2d_exact": 1.27323954,
+    "unit_square_2d_expected": 1.27323954,
+    "unit_square_2d_quad": 1.27323959,
+    "unit_cube_3d_exact": 1.5,
+    "unit_cube_3d_quad": 1.50000577,
+    "regular_tet_3d_exact": 0.91226017,
+    "regular_tet_3d_expected": 0.91226017,
+    "regular_tet_3d_quad": 0.91226758,
+    "trials_2d_intersecting": 150,
+    "violations_2d_intersecting": 0,
+    "max_lhs_minus_rhs_2d": 0.0,
+    "trials_3d_intersecting": 150,
+    "violations_3d_intersecting": 0,
+    "max_lhs_minus_rhs_3d": 0.0,
+    "disjoint_counterexample_lhs_gt_rhs": {
+      "W_union": 2.228169,
+      "W_A_plus_W_B": 0.63662,
+      "excess": 1.591549
+    }
+  },
+  "cat0_and_w1_agree": {
+    "euclid_cn_trials": 200,
+    "euclid_cn_violations": 0,
+    "hyperbolic_cn_trials": 200,
+    "hyperbolic_cn_violations": 0,
+    "hyperbolic_max_positive_slack": 2.085163,
+    "sphere_s2_cn_violation_excess": 8.629332,
+    "tv_blind_pairs": {
+      "tv_near": 0.5,
+      "tv_far": 0.5,
+      "tv_split": 0.5,
+      "w1_near": 0.5,
+      "w1_split": 1.166667,
+      "w1_far": 2.5,
+      "far_to_near_w1_ratio": 5.0
+    }
+  },
+  "helstrom_dpi_boundary": {
+    "amplitude_damping_dpi": [
+      {
+        "gamma": 0.0,
+        "trace_norm": 1.41421356,
+        "helstrom_bayes_win": 0.85355339
+      },
+      {
+        "gamma": 0.25,
+        "trace_norm": 1.14564392,
+        "helstrom_bayes_win": 0.78641098
+      },
+      {
+        "gamma": 0.5,
+        "trace_norm": 0.8660254,
+        "helstrom_bayes_win": 0.71650635
+      },
+      {
+        "gamma": 0.75,
+        "trace_norm": 0.55901699,
+        "helstrom_bayes_win": 0.63975425
+      },
+      {
+        "gamma": 0.9,
+        "trace_norm": 0.33166248,
+        "helstrom_bayes_win": 0.58291562
+      },
+      {
+        "gamma": 1.0,
+        "trace_norm": 0.0,
+        "helstrom_bayes_win": 0.5
+      }
+    ],
+    "monotone_dpi_ok": true
+  }
+}
