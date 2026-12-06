@@ -2,15 +2,15 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 136,
+  "manifest_total_modules": 137,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 120,
+    "living-lens": 121,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 53,
+  "zero_fan_in_total": 54,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 5,
@@ -336,18 +336,19 @@
       "id": "L-life-mind",
       "en": "Individuation, Living Recurrence & Genesis of Concern",
       "zh": "个体化、活系统与立心发生",
-      "module_count": 19,
-      "zero_axiom_count": 9,
+      "module_count": 20,
+      "zero_axiom_count": 10,
       "mathlib_count": 10,
       "verified_pillar_coverage": {
-        "P1": 19,
-        "P2": 19,
+        "P1": 20,
+        "P2": 20,
         "P3": 17,
         "P4": 17
       },
       "modules": [
         "BipolarOpenTower",
         "BipolarOpenTowerContinuous",
+        "EndogenousOrderEscape",
         "EvolutionaryWay",
         "Item12ScopePhaseBoundary",
         "LivingCoexistence",
@@ -4046,6 +4047,26 @@
         "ProtoValenceGenesis",
         "ScopeOrderFormation"
       ]
+    },
+    {
+      "module": "EndogenousOrderEscape",
+      "source": "endogenous-order-escape/EndogenousOrderEscape.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": []
     }
   ]
 }

@@ -308,6 +308,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "LivingCoexistence",
             "UnificationFrontiers",
             "MindGenesisChain",
+            "EndogenousOrderEscape",
             "ScaleIrreducibility",
         ],
         "razor": {
