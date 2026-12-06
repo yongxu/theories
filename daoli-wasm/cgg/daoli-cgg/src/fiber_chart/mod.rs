@@ -1579,6 +1579,63 @@ fn extract_disambiguation_pin(v: &Value) -> Option<&str> {
     }
 }
 
+fn split_outside_quotes<'a>(
+    input: &'a str,
+    is_delim: impl Fn(char) -> bool,
+) -> Result<Vec<&'a str>, Diagnostic> {
+    let mut out = Vec::new();
+    let mut stack: Vec<char> = Vec::new();
+    let mut start = 0usize;
+    for (idx, ch) in input.char_indices() {
+        match ch {
+            '「' | '『' => {
+                if stack.len() >= 4 {
+                    return Err(Diagnostic::err(
+                        "E-WALL4-QUOTE-DEPTH",
+                        "Quote nesting exceeds Wall 4 stratification bound (depth > 4)",
+                    ));
+                }
+                stack.push(ch);
+            }
+            '」' => {
+                if stack.pop() != Some('「') {
+                    return Err(Diagnostic::err(
+                        "E-CGG-QUOTE-UNBALANCED",
+                        "Unbalanced closing quote `」`",
+                    ));
+                }
+            }
+            '』' => {
+                if stack.pop() != Some('『') {
+                    return Err(Diagnostic::err(
+                        "E-CGG-QUOTE-UNBALANCED",
+                        "Unbalanced closing quote `』`",
+                    ));
+                }
+            }
+            _ if stack.is_empty() && is_delim(ch) => {
+                let piece = input[start..idx].trim();
+                if !piece.is_empty() {
+                    out.push(piece);
+                }
+                start = idx + ch.len_utf8();
+            }
+            _ => {}
+        }
+    }
+    if !stack.is_empty() {
+        return Err(Diagnostic::err(
+            "E-CGG-QUOTE-UNBALANCED",
+            "Unterminated `「...」` or `『...』` quote span",
+        ));
+    }
+    let tail = input[start..].trim();
+    if !tail.is_empty() {
+        out.push(tail);
+    }
+    Ok(out)
+}
+
 /// Core `Op 15` Fiber-Chart execution with configurable per-span state budget (`MAX_STATES_PER_SPAN = 256` default).
 pub fn execute_fiber_chart_with_budget(
     v: &Value,
@@ -1604,11 +1661,9 @@ pub fn execute_fiber_chart_with_budget(
         Err(d) if d.code.starts_with("E-FW2") => return Ok(fw2_rejected_json(d)),
         Err(d) => return Err(d),
     };
-    let raw_sents: Vec<&str> = trimmed
-        .split(|c| matches!(c, '。' | '；' | ';' | '！' | '!' | '？' | '?' | '\n'))
-        .map(|s| s.trim())
-        .filter(|s| !s.is_empty())
-        .collect();
+    let raw_sents = split_outside_quotes(trimmed, |c| {
+        matches!(c, '。' | '；' | ';' | '！' | '!' | '？' | '?' | '\n')
+    })?;
     if raw_sents.is_empty() {
         return Err(Diagnostic::err("E-CGG-SYNTAX", "No parseable clauses in input"));
     }
@@ -1642,11 +1697,7 @@ pub fn execute_fiber_chart_with_budget(
         } else {
             sent
         };
-        let clauses: Vec<&str> = effective_sent
-            .split(|c| matches!(c, '，' | ',' | '、'))
-            .map(|s| s.trim())
-            .filter(|s| !s.is_empty())
-            .collect();
+        let clauses = split_outside_quotes(effective_sent, |c| matches!(c, '，' | ',' | '、'))?;
         if clauses.is_empty() {
             continue;
         }

@@ -108,6 +108,7 @@ fn main() {
         ("surface_keywords.json", "SPEC_SURFACE_KEYWORDS_SHA256"),
         ("daoli_lexicon.json", "SPEC_DAOLI_LEXICON_SHA256"),
         ("kernel_packages.json", "SPEC_KERNEL_PACKAGES_SHA256"),
+        ("wen_atoms.json", "SPEC_WEN_ATOMS_SHA256"),
     ];
 
     for (file_name, const_name) in checks {

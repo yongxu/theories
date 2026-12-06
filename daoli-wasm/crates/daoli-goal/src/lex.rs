@@ -3,8 +3,9 @@ use crate::GoalError;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)] pub enum Sym { LP, RP, LB, RB, LS, RS, Col, ColEq, Com, Semi, Arr, FatArr, Iff, And, Or, Not, Eq, Turn, Pipe, At, DotLB, AtLB, Plus, Und }
 #[derive(Clone, Debug, Eq, PartialEq)] pub enum Tok { Id(String), Num(u32), Str(String), S(Sym), Eof }
 fn is_han(c: char) -> bool { matches!(c as u32, 0x3400..=0x4DBF | 0x4E00..=0x9FFF | 0x20000..=0x2A6DF) }
-fn is_start(c: char) -> bool { c.is_ascii_alphabetic() || c == '_' || is_han(c) || matches!(c, 'Α'..='Ρ' | 'Σ'..='Ω' | 'α'..='ω') }
-fn is_cont(c: char) -> bool { c.is_ascii_alphanumeric() || c == '_' || c == '\'' || is_han(c) || matches!(c, '₀'..='₉' | 'Α'..='Ρ' | 'Σ'..='Ω' | 'α'..='ω') }
+fn is_sym_start(c: char) -> bool { c.is_ascii_alphabetic() || c == '_' || matches!(c, 'Α'..='Ρ' | 'Σ'..='Ω' | 'α'..='ω') }
+fn is_start(c: char) -> bool { is_sym_start(c) || is_han(c) }
+fn is_sym_cont(c: char) -> bool { is_sym_start(c) || c.is_ascii_digit() || matches!(c, '\'' | '₀'..='₉') }
 pub fn syn(pos: usize, msg: impl Into<String>) -> GoalError { GoalError::new("E-ELAB-SYNTAX", format!("at byte {}: {}", pos, msg.into())) }
 pub fn tokenize(src: &str) -> Result<Vec<Tok>, GoalError> {
     if src.len() > 1_048_576 { return Err(GoalError::new("E-LIMIT:BYTES", "source > 1 MiB")); }
@@ -16,6 +17,21 @@ pub fn tokenize(src: &str) -> Result<Vec<Tok>, GoalError> {
         if rest.starts_with("--") || rest.starts_with("//") || ch == '#' { while i < src.len() && !src[i..].starts_with(['\n', '\r']) { i += src[i..].chars().next().unwrap().len_utf8(); } continue; }
         if rest.starts_with("/*") { let Some(e) = src[i + 2..].find("*/") else { return Err(syn(pos, "unterminated /*")); }; i += 4 + e; continue; }
         if ch == '«' { let s = i + '«'.len_utf8(); let Some(r) = src[s..].find('»') else { return Err(syn(pos, "unterminated «")); }; if r == 0 { return Err(syn(pos, "empty «»")); } out.push(Tok::Id(String::from(&src[s..s + r]))); i = s + r + '»'.len_utf8(); continue; }
+        if ch == '「' || ch == '『' {
+            let mut st = alloc::vec![ch]; i += ch.len_utf8();
+            while i < src.len() && !st.is_empty() {
+                let c = src[i..].chars().next().unwrap(); i += c.len_utf8();
+                match c {
+                    '「'|'『' => { if st.len() >= 4 { return Err(syn(pos, "quote depth > 4")); } st.push(c); }
+                    '」' => if st.pop() != Some('「') { return Err(syn(pos, "unbalanced 」")); }
+                    '』' => if st.pop() != Some('『') { return Err(syn(pos, "unbalanced 』")); }
+                    _ => {}
+                }
+            }
+            if !st.is_empty() { return Err(syn(pos, "unterminated quote")); }
+            out.push(Tok::Str(String::from(&src[pos..i]))); continue;
+        }
+        if ch == '」' || ch == '』' { return Err(syn(pos, "unmatched closing quote")); }
         if ch == '"' {
             i += 1; let (mut s, mut ok) = (String::new(), false);
             while i < src.len() { let c = src[i..].chars().next().unwrap(); i += c.len_utf8(); if c == '"' { ok = true; break; } if c == '\\' { let Some(e) = src[i..].chars().next() else { return Err(syn(pos, "unterminated \\")); }; i += e.len_utf8(); s.push(match e { 'n'=>'\n', 'r'=>'\r', 't'=>'\t', o=>o }); } else { s.push(c); } }
@@ -30,10 +46,13 @@ pub fn tokenize(src: &str) -> Result<Vec<Tok>, GoalError> {
         if ch.is_ascii_digit() { let s = i; while i < src.len() && bytes[i].is_ascii_digit() { i += 1; } if i < src.len() && bytes[i] == b'.' && bytes.get(i + 1).is_some_and(u8::is_ascii_digit) { return Err(syn(pos, "floats forbidden")); } out.push(Tok::Num(src[s..i].parse().map_err(|_| syn(pos, "int overflow"))?)); continue; }
         if is_han(ch) && (rest.starts_with("当且仅当") || ch == '当') { return Err(syn(pos, "unsplit `当` forbidden")); }
         if is_start(ch) {
+            if rest.starts_with("型0") && !src[i + "型0".len()..].chars().next().is_some_and(|c| c.is_ascii_alphanumeric() || is_han(c)) {
+                out.push(Tok::Id(String::from("Type"))); out.push(Tok::Num(0)); i += "型0".len(); continue;
+            }
             let s = i;
-            if is_han(ch) { while i < src.len() { let c = src[i..].chars().next().unwrap(); if !(is_han(c) || c.is_ascii_alphanumeric() || c == '_') || (i > s && matches!(c, '即'|'且'|'或'|'非'|'则')) { break; } i += c.len_utf8(); } }
-            else { i += ch.len_utf8(); while i < src.len() { let c = src[i..].chars().next().unwrap(); if is_cont(c) || (c == '.' && src[i + 1..].chars().next().is_some_and(is_start)) { i += c.len_utf8(); } else { break; } } }
-            match &src[s..i] { "_" => out.push(Tok::S(Sym::Und)), "型0" => { out.push(Tok::Id(String::from("Type"))); out.push(Tok::Num(0)); } w => out.push(Tok::Id(String::from(w))) }
+            if is_han(ch) { while i < src.len() { let c = src[i..].chars().next().unwrap(); if !is_han(c) || (i > s && matches!(c, '即'|'且'|'或'|'非'|'则')) { break; } i += c.len_utf8(); } }
+            else { i += ch.len_utf8(); while i < src.len() { let c = src[i..].chars().next().unwrap(); if is_sym_cont(c) || (c == '.' && src[i + 1..].chars().next().is_some_and(is_sym_start)) { i += c.len_utf8(); } else { break; } } }
+            match &src[s..i] { "_" => out.push(Tok::S(Sym::Und)), w => out.push(Tok::Id(String::from(w))) }
             continue;
         }
         return Err(syn(pos, format!("unexpected '{}'", ch)));

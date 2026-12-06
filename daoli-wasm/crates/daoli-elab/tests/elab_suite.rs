@@ -695,3 +695,75 @@ fn m53_tri_surface_keywords_parse() {
     )
     .is_ok());
 }
+
+#[test]
+fn route_a_script_boundaries_quotes_alias_taint_stancecap_and_typo() {
+    use daoli_elab::surface::{tokenize, Kw, TokKind};
+
+    // 1. Script boundaries split cleanly: `reserve增1` -> `[Ident("reserve"), Ident("增"), Num(1)]`.
+    let toks = tokenize("reserve增1 增reserve ΔR π s₁ mussel_bed DNat.succ 型0 «quoted_id»").expect("tokenize");
+    let kinds: Vec<TokKind> = toks.into_iter().map(|t| t.kind).collect();
+    assert_eq!(kinds[0], TokKind::Ident(String::from("reserve")));
+    assert_eq!(kinds[1], TokKind::Ident(String::from("增")));
+    assert_eq!(kinds[2], TokKind::Num(1));
+    assert_eq!(kinds[3], TokKind::Ident(String::from("增")));
+    assert_eq!(kinds[4], TokKind::Ident(String::from("reserve")));
+    assert_eq!(kinds[5], TokKind::Ident(String::from("ΔR")));
+    assert_eq!(kinds[6], TokKind::Ident(String::from("π")));
+    assert_eq!(kinds[7], TokKind::Ident(String::from("s₁")));
+    assert_eq!(kinds[8], TokKind::Ident(String::from("mussel_bed")));
+    assert_eq!(kinds[9], TokKind::Ident(String::from("DNat.succ")));
+    assert_eq!(kinds[10], TokKind::Kw(Kw::Type));
+    assert_eq!(kinds[11], TokKind::Num(0));
+    assert_eq!(kinds[12], TokKind::Quoted(String::from("quoted_id")));
+
+    // 2. Balanced `「...」`/`『...』` quotes preserved without dropping brackets; depth > 4 & unbalanced rejected.
+    let q_ok = tokenize("「若(损耗 > 内储, 警(1), 续(0))」").expect("quote ok");
+    assert_eq!(q_ok[0].kind, TokKind::Str(String::from("「若(损耗 > 内储, 警(1), 续(0))」")));
+    assert!(matches!(tokenize("「「「「「深」」」」」"), Err(ElabError::Syntax { .. })));
+    assert!(matches!(tokenize("「未闭合"), Err(ElabError::Syntax { .. })));
+
+    // Quote summary on `愿` (offer) compiles cleanly with Wall 4 preserved.
+    let ok_offer = compile_and_verify(
+        "序;\n愿 W (id := 1) : 「生生」;\n律 T : DTrue := DTrue.intro;",
+        None,
+        false,
+    )
+    .expect("quote in offer");
+    assert!(ok_offer.dcert_bytes.starts_with(b"DCERT\x01"));
+
+    // 3. Single-letter alias taint inheritance + StanceCap non-forgeability:
+    //    `H` inherits [S2@1], `W` inherits [S3@2], `r` inherits [U]. None can be laundered or forged by S1/S2.
+    let h_launder = compile_and_verify(
+        "prelude;\noffer o1 (id := 1) : \"s2\";\ndef obs_s2 [S2@1] : DBool := btrue;\ndef H [S2@1] : DBool := obs_s2;\ntheorem launder [S1] : DEq DBool btrue btrue := by { exact (let _ := H in DEq.refl btrue); };",
+        None,
+        false,
+    )
+    .unwrap_err();
+    assert_eq!(h_launder.code(), "E-FW2-TAINT-DROP");
+
+    let w_stancecap_forge = compile_and_verify(
+        "prelude;\noffer o1 (id := 1) : \"s2\";\noffer o2 (id := 2) : \"s3\";\ndef W [S3@2] : DBool := btrue;\ndef s2_forge [S2@1] : DBool := let _ := W in btrue;",
+        None,
+        false,
+    )
+    .unwrap_err();
+    assert_eq!(w_stancecap_forge.code(), "E-FW2-TAINT-DROP");
+
+    let r_leak = compile_and_verify(
+        "prelude;\nreading r (id := 9) : \"untrusted\";\ndef leak [S1] : DBool := r;",
+        None,
+        false,
+    )
+    .unwrap_err();
+    assert_eq!(r_leak.code(), "E-READ-IMPORT");
+
+    // 4. Undeclared use-site typo rejected with E-ELAB-UNKNOWN-IDENT.
+    let typo = compile_and_verify(
+        "prelude;\ndef reserve : DNat := 1;\ndef main : DNat := resreve;",
+        None,
+        false,
+    )
+    .unwrap_err();
+    assert_eq!(typo.code(), "E-ELAB-UNKNOWN-IDENT");
+}
