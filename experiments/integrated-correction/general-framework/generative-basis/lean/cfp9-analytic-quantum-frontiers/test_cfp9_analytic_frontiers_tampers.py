@@ -51,7 +51,7 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
         r'type mismatch',
     ),
     'unified_mother_blind_anchor_wall': (
-        '''∀ (s : Matrix (Fin 2) (Fin 2) ℂ) (c : ℝ),
+        '''∀ (s : gravityCanonicalMotherSystem.State) (c : ℝ),
           gravityCanonicalMotherSystem.anchorLaw s c → c = 0''',
         '''intro h
   have hne := (gravityCanonicalMotherSystem_holds 0).2.2

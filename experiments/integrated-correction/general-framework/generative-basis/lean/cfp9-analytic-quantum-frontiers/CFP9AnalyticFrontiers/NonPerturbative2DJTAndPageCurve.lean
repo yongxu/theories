@@ -72,6 +72,8 @@ namespace CFP9AnalyticFrontiers
 open scoped Matrix Topology BigOperators
 open Becoming.Kernel.Modal
 open QuantumOperatorLayer
+open QuantumMultiBody
+open UmegakiDPI
 open CausalFlowPhysics
 open InevitableLaws
 open QuantumFrontierFoundations
@@ -684,7 +686,20 @@ theorem jtRenormTransitionLaw_holds (cfg : JTRenormConfig) (cShift : ℝ) :
 
 theorem jtRenormTransitionLaw_paramIndep :
     ParamIndep JTRenormTransitionLaw :=
-  fun cfg _ cShift' _ => jtRenormTransitionLaw_holds cfg cShift'
+  fun cfg cShift cShift' h =>
+    { traceWeightPos := Real.exp_pos cShift'
+      deltaSExact := by
+        have hS := h.deltaSExact
+        rw [jtRenormPageEntropy_eq_add, jtRenormPageEntropy_eq_add] at hS ⊢
+        rw [show jtPageEntropy cfg.params cfg.t₂ + cfg.clockTerm + cShift' -
+            (jtPageEntropy cfg.params cfg.t₁ + cfg.clockTerm + cShift') =
+            jtPageEntropy cfg.params cfg.t₂ + cfg.clockTerm + cShift -
+            (jtPageEntropy cfg.params cfg.t₁ + cfg.clockTerm + cShift) by ring]
+        exact hS
+      shiftedUnitarityBound := by
+        have hB := h.shiftedUnitarityBound
+        rw [jtRenormPageEntropy_eq_add] at hB ⊢
+        linarith }
 
 /-! ## Section 4: Perturbative vs. Non-Perturbative Separation Wall & 4D QG Boundary -/
 
@@ -735,7 +750,8 @@ theorem perturbative_truncation_violates_unitarity (p : JTGravityParams)
   · intro t ht
     have ht0 : 0 ≤ t := (lt_trans hP_pos ht).le
     rw [hPert t ht0, jtPageEntropy_eq_island_of_ge_pageTime p ht.le]
-    exact ⟨jtEffectiveEntropy_le_jtPageEntropy p t, island_lt_hawking_of_gt_pageTime p ht⟩
+    have hPage := jtPageEntropy_eq_island_of_ge_pageTime p ht.le
+    exact ⟨hPage ▸ jtEffectiveEntropy_le_jtPageEntropy p t, island_lt_hawking_of_gt_pageTime p ht⟩
 
 theorem perturbative_omits_wormhole_dominance (p : JTGravityParams) {t : ℝ}
     (ht : pageTime p < t) :

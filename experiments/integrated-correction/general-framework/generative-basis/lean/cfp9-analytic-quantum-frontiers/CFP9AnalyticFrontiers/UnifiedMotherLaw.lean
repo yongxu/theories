@@ -4,7 +4,11 @@ import OperationalSpace.Base
 import ScaleRenormalization
 import OverlapGapGluing
 import InevitableLaws
-import QuantumFrontierFoundations
+import QuantumFrontierFoundations.AlgebraicQFTAndModularFlow
+import QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets
+import CausalSpaceProjection
+import QuantumDeepFoundations.SpatialCollapseAndMicrocausality
+import ConstructiveSynthesis.WaldChernoffDetection
 import CFP9AnalyticFrontiers.PowersTypeIIIFactors
 import CFP9AnalyticFrontiers.LatticeYMAreaLawAnd2DYM
 import CFP9AnalyticFrontiers.NonPerturbative2DJTAndPageCurve
@@ -86,7 +90,10 @@ open OverlapGapGluing
 open InevitableLaws
 open QuantumFrontierFoundations
 open QuantumOperatorLayer
+open QuantumMultiBody
 open CausalFlowPhysics
+open QuantumDeepFoundations
+open ConstructiveSynthesis.WaldChernoff
 
 /-! ## Section 1: Abstract `MotherSystem` & Universal Mother-Law Theorems -/
 
@@ -247,7 +254,8 @@ theorem motherLawProperties_holds (M : MotherSystem) : MotherLawProperties M whe
   openFutureTransport hLive s := mother_bidirectional_preserves_open_future M hLive s
   fiberExactness P := (mother_fiber_exactness_iff M P).1
   fiberSplitWall hSplit cert hClosed := mother_fiber_split_refutes_global_cert M hSplit cert hClosed
-  anchorNonEntails hHold Target hFail := (mother_anchor_non_entails_target M hHold Target hFail).2
+  anchorNonEntails := @fun _ _ hHold Target _ hFail =>
+    (mother_anchor_non_entails_target M hHold Target hFail).2
 
 /-! ## Section 2: Concrete Realizations Across Renormalization, Gauge, Gravity & `M1–M3` -/
 
@@ -282,7 +290,7 @@ def rgCanonicalMotherSystem : MotherSystem :=
 
 theorem rgCanonicalMotherSystem_holds :
     MotherLawProperties rgCanonicalMotherSystem ∧
-    rgCanonicalMotherSystem.anchorLaw true 0 :=
+    rgCanonicalMotherSystem.anchorLaw true (0 : ℝ) :=
   ⟨motherLawProperties_holds rgCanonicalMotherSystem, unifiedWitness⟩
 
 /-- **Realization 2 — Gauge Fiber Gluing & Orbit Projection (`gaugeOrbitMotherSystem`):**
@@ -298,7 +306,7 @@ def gaugeOrbitMotherSystem {K C : Type} (net : LocalContextNet K C) : MotherSyst
   macroStep := fun q q' => q = q'
   live := fun g => ∀ k, k ∈ net.contexts → net.localAllowed k g = true
   forward_sound := fun _ _ h => h
-  backward_lift := fun g q' h => ⟨g, rfl, h⟩
+  backward_lift := fun g _ h => ⟨g, rfl, h⟩
   deltaInvariant := fun _ _ _ => 0
   anchor_invariant := fun _ _ _ _ => rfl
   anchorLaw := fun _ _ => OGPLaw ogpWitnessParam
@@ -307,7 +315,7 @@ def gaugeOrbitMotherSystem {K C : Type} (net : LocalContextNet K C) : MotherSyst
 /-- Trivial single-patch gauge net admitting global sections. -/
 def canonicalGaugeNet : LocalContextNet Unit Bool where
   contexts := [()]
-  localAllowed := fun _ g => g ()
+  localAllowed := fun _ g => g true
 
 /-- Named `Prop`-valued summary for the canonical gauge-orbit `MotherSystem` witness. -/
 structure GaugeCanonicalMotherLaw : Prop where
@@ -317,7 +325,7 @@ structure GaugeCanonicalMotherLaw : Prop where
       Becoming.Distinct S.claims → ∀ all : List K,
         (parityContextNet S all).HasGlobalSection ∨
           ∃ ks, (∀ k, k ∈ ks → k ∈ all) ∧ S.Contradicts ks
-  anchorLawHolds : (gaugeOrbitMotherSystem canonicalGaugeNet).anchorLaw (fun _ => true) 0
+  anchorLawHolds : (gaugeOrbitMotherSystem canonicalGaugeNet).anchorLaw (fun _ => true) (0 : ℝ)
 
 theorem gaugeCanonicalMotherSystem_holds : GaugeCanonicalMotherLaw where
   motherHolds := motherLawProperties_holds (gaugeOrbitMotherSystem canonicalGaugeNet)
@@ -336,7 +344,7 @@ def gribovCopyMotherSystem : MotherSystem where
   macroStep := fun a b => a = b
   live := fun x => x.2 = true
   forward_sound := fun _ _ h => h
-  backward_lift := fun x q' h => ⟨x, rfl, h⟩
+  backward_lift := fun x _ h => ⟨x, rfl, h⟩
   deltaInvariant := fun _ _ _ => 0
   anchor_invariant := fun _ _ _ _ => rfl
   anchorLaw := fun _ _ => OGPLaw ogpWitnessParam
@@ -368,7 +376,7 @@ noncomputable def latticeGribovMotherSystem (L : ℕ) : MotherSystem where
   macroStep := fun q₁ q₂ => q₁ = q₂
   live := @localBaseLinkIsOne L
   forward_sound := fun _ _ h => h
-  backward_lift := fun U q' h => ⟨U, rfl, h⟩
+  backward_lift := fun U _ h => ⟨U, rfl, h⟩
   deltaInvariant := fun _ _ _ => 0
   anchor_invariant := fun _ _ _ _ => rfl
   anchorLaw := fun _ _ => LatticeYM2DYMLaw latticeYM2DYMConfigWitness
@@ -419,7 +427,8 @@ noncomputable def gravityDressingMotherSystem {s : Type} [Fintype s] [DecidableE
   forward_sound := by
     intro ρ₁ ρ₂ ⟨p, hp⟩
     rw [hp]
-    exact (vonNeumannEnt_unitary_invariant _ _ ρ₁).symm
+    exact (vonNeumannEnt_unitary_invariant _
+      (modularDressingUnitary_isUnitary (SpectralWitness.ofHermitian alg.hH_mod) p) ρ₁).symm
   backward_lift := by
     intro ρ₁ q' hEq
     let w := SpectralWitness.ofHermitian alg.hH_mod
@@ -456,7 +465,8 @@ theorem gravityCanonicalMotherSystem_holds (c₀ : ℝ) :
   have hLaw : gravityCanonicalMotherSystem.anchorLaw canonicalObserverClockAlgebra.ρMat c₀ :=
     crossed_product_law_holds canonicalCrossedProductData c₀
   have hInd := mother_anchor_non_entails_target gravityCanonicalMotherSystem hLaw
-    (fun c => c = c₀) (a₁ := c₀ + 1) (by intro h; linarith)
+    (fun c : ℝ => c = c₀) (a₁ := c₀ + (1 : ℝ))
+    (fun h => by have h0 := congrArg (· - c₀) h; norm_num at h0)
   exact ⟨hProp, hLaw, hInd.2⟩
 
 /-- **Realization 3b — Pillar `M3` JT Page-Curve Renormalized `MotherSystem` (`jtRenormMotherSystem`):**
@@ -472,7 +482,7 @@ noncomputable def jtRenormMotherSystem (cfg : JTRenormConfig) : MotherSystem whe
   macroStep := fun e₁ e₂ => e₁ = e₂
   live := fun t => jtPageEntropy cfg.params t ≤ jtTotalBHBound cfg.params
   forward_sound := fun _ _ h => h
-  backward_lift := fun t q' h => ⟨t, rfl, h⟩
+  backward_lift := fun t _ h => ⟨t, rfl, h⟩
   deltaInvariant := fun t₁ t₂ cShift =>
     jtRenormPageEntropy cfg.params cfg.clockTerm cShift t₂ -
       jtRenormPageEntropy cfg.params cfg.clockTerm cShift t₁
@@ -490,7 +500,8 @@ theorem jt_renorm_mother_holds (cfg : JTRenormConfig) (c₀ : ℝ) :
   have hProp := motherLawProperties_holds (jtRenormMotherSystem cfg)
   have hAnc := mother_anchor_non_entails_target (jtRenormMotherSystem cfg)
     (s₀ := cfg.t₁) (a₀ := c₀) (jtRenormTransitionLaw_holds cfg c₀)
-    (fun c => c = c₀) (a₁ := c₀ + 1) (by intro h; linarith)
+    (fun c : ℝ => c = c₀) (a₁ := c₀ + (1 : ℝ))
+    (fun h => by have h0 := congrArg (· - c₀) h; norm_num at h0)
   exact ⟨hProp, hAnc.1, hAnc.2⟩
 
 /-- Canonical inhabited Pillar `M1` `PowersTypeIIIModel` (`λ = 1/2`, `k = 1`). -/
@@ -513,7 +524,7 @@ noncomputable def powersCylinderMotherSystem (N : ℕ) (m : PowersTypeIIIModel) 
   macroStep := fun A B => A = B
   live := MatchesPowersLimit m.lam m.h0
   forward_sound := fun _ _ h => h
-  backward_lift := fun φ q' h => ⟨φ, rfl, h⟩
+  backward_lift := fun φ _ h => ⟨φ, rfl, h⟩
   deltaInvariant := fun _ _ _ => 0
   anchor_invariant := fun _ _ _ _ => rfl
   anchorLaw := fun _ _ => PowersTypeIIILaw m
@@ -548,8 +559,8 @@ set_option genSizeOfSpec false in
 /-- Inhabited configuration uniting:
 1. Renormalization & scale-anchor parameters (`scaleUnit : Unit`),
 2. Gauge / overlap-gap parameters (`ogpParam : OGPSystemParam`),
-3. Crossed-product gravitational & frontier parameters (`frontierCfg : FrontierLawConfig`,
-   `crossedData : CrossedProductStateData`, `cShift : ℝ`),
+3. Crossed-product gravitational parameters (`crossedData : CrossedProductStateData`,
+   `cShift : ℝ`),
 4. Five-domain `InevitableLawsSystem` (`inevSys : InevitableLawsSystem`), and
 5. `M1–M3` configurations (`powersModel`, `latticeCfg`, `jtParams`, `jtRenormCfg`). -/
 structure UnifiedMotherConfig where
@@ -557,7 +568,6 @@ structure UnifiedMotherConfig where
   ogpParam : OGPSystemParam
   crossedData : CrossedProductStateData
   cShift : ℝ
-  frontierCfg : FrontierLawConfig
   inevSys : InevitableLawsSystem
   powersModel : PowersTypeIIIModel
   latticeCfg : LatticeYM2DYMConfig
@@ -575,7 +585,6 @@ structure UnifiedMotherLaw (cfg : UnifiedMotherConfig) : Prop where
   gravityMotherHolds :
     MotherLawProperties (gravityDressingMotherSystem canonicalObserverClockAlgebra cfg.crossedData)
   gravityCrossedLaw : CrossedProductDynamicsLaw cfg.crossedData cfg.cShift
-  frontierPhysicalLaw : FrontierPhysicalLaw cfg.frontierCfg
   inevitableLawsHold : InevitableLawsDomainLaws cfg.inevSys
   powersMotherHolds : MotherLawProperties (powersCylinderMotherSystem 1 cfg.powersModel)
   powersLaw : PowersTypeIIILaw cfg.powersModel
@@ -596,7 +605,6 @@ theorem unifiedMotherLaw_holds (cfg : UnifiedMotherConfig) : UnifiedMotherLaw cf
   gravityMotherHolds :=
     motherLawProperties_holds (gravityDressingMotherSystem canonicalObserverClockAlgebra cfg.crossedData)
   gravityCrossedLaw := crossed_product_law_holds cfg.crossedData cfg.cShift
-  frontierPhysicalLaw := frontierPhysicalLaw_holds cfg.frontierCfg
   inevitableLawsHold := inevitableLawsDomainLaws_hold cfg.inevSys
   powersMotherHolds := motherLawProperties_holds (powersCylinderMotherSystem 1 cfg.powersModel)
   powersLaw := powers_typeIII_synthesis cfg.powersModel
@@ -612,7 +620,6 @@ noncomputable def unifiedMotherConfigWitness : UnifiedMotherConfig where
   ogpParam := ogpWitnessParam
   crossedData := canonicalCrossedProductData
   cShift := 0
-  frontierCfg := frontierConfigWitness
   inevSys := (inevitableLawsWitness () ()).d
   powersModel := canonicalPowersModel
   latticeCfg := latticeYM2DYMConfigWitness
@@ -687,9 +694,76 @@ theorem unified_mother_empirical_boundary
       refutesOgp (OverlapGapGluing.prefixTrace T tr) = false) :
     UnifiedEmpiricalBoundary T N refutes cert α m hm hbar hhbar t dx ε_P D_KL x₀ C₁ C₂
       T_cont H refutesOgp where
-  cslPrefixAndWindow :=
-    csl_finite_prefix_and_collapse_window T N refutes hSound cert α hα0 hα1
-      m hm hbar hhbar t ht dx ε_P hεP D_KL x₀ C₁ C₂ hx₀ hC₁ hC₂ hScale
+  cslPrefixAndWindow := by
+    have hpref :=
+      CausalSpaceProjection.causal_space_projection_firewall1_prefix_wall T refutes hSound cert
+    have hlog_pos : 0 < Real.log (1 / α) := Real.log_pos ((one_lt_div hα0).mpr hα1)
+    let M : ℝ := C₁ + C₂ * x₀ + 1
+    have hM : 0 < M := by dsimp [M]; positivity
+    let denom : ℝ := ((N : ℝ) + 1) * M * t
+    have hdenom : 0 < denom := by dsimp [denom]; positivity
+    let lam : ℝ := min (min (x₀ / t) (Real.log (1 / α) / denom)) (4 * m * ε_P / hbar ^ 2) / 2
+    have hlam : 0 < lam := by
+      dsimp [lam]
+      exact half_pos (lt_min (lt_min (div_pos hx₀ ht) (div_pos hlog_pos hdenom)) (by positivity))
+    let p : SpatialCSLParams := ⟨lam, hlam, 1, one_pos, m, hm, hbar, hhbar, dx⟩
+    have hposMin : 0 < min (min (x₀ / t) (Real.log (1 / α) / denom)) (4 * m * ε_P / hbar ^ 2) :=
+      lt_min (lt_min (div_pos hx₀ ht) (div_pos hlog_pos hdenom)) (by positivity)
+    have hlam_x₀ : lam < x₀ / t := by
+      have h1 : min (min (x₀ / t) (Real.log (1 / α) / denom)) (4 * m * ε_P / hbar ^ 2) ≤ x₀ / t :=
+        le_trans (min_le_left _ _) (min_le_left _ _)
+      dsimp [lam]
+      linarith
+    have hlam_log : lam < Real.log (1 / α) / denom := by
+      have h1 : min (min (x₀ / t) (Real.log (1 / α) / denom)) (4 * m * ε_P / hbar ^ 2) ≤
+          Real.log (1 / α) / denom :=
+        le_trans (min_le_left _ _) (min_le_right _ _)
+      dsimp [lam]
+      linarith
+    have hlam_P : lam < 4 * m * ε_P / hbar ^ 2 := by
+      have h1 : min (min (x₀ / t) (Real.log (1 / α) / denom)) (4 * m * ε_P / hbar ^ 2) ≤
+          4 * m * ε_P / hbar ^ 2 :=
+        min_le_right _ _
+      dsimp [lam]
+      linarith
+    have hgamma_nn : 0 ≤ spatialCollapseRate p * t :=
+      mul_nonneg (spatialCollapseRate_nonneg p) ht.le
+    have hgamma_lt_lamt : spatialCollapseRate p * t < lam * t :=
+      mul_lt_mul_of_pos_right (spatialCollapseRate_lt_lam p) ht
+    have hlamt_lt_x₀ : lam * t < x₀ := (lt_div_iff₀ ht).mp hlam_x₀
+    have hgamma_le_x₀ : spatialCollapseRate p * t ≤ x₀ := le_trans hgamma_lt_lamt.le hlamt_lt_x₀.le
+    have hDKL_lt : (N : ℝ) * D_KL (spatialCollapseRate p * t) < Real.log (1 / α) := by
+      have hsc := hScale (spatialCollapseRate p * t) hgamma_nn hgamma_le_x₀
+      have hsq_le : (spatialCollapseRate p * t) ^ 2 ≤ x₀ * (spatialCollapseRate p * t) := by
+        nlinarith
+      have hC_nn : 0 ≤ C₁ + C₂ * x₀ := add_nonneg hC₁ (mul_nonneg hC₂ hx₀.le)
+      have hCM : C₁ + C₂ * x₀ ≤ M := by dsimp [M]; linarith
+      have hDKL_le : D_KL (spatialCollapseRate p * t) ≤ M * (lam * t) := by
+        calc
+          D_KL (spatialCollapseRate p * t)
+              ≤ C₁ * (spatialCollapseRate p * t) + C₂ * (spatialCollapseRate p * t) ^ 2 := hsc
+          _ ≤ (C₁ + C₂ * x₀) * (spatialCollapseRate p * t) := by nlinarith
+          _ ≤ (C₁ + C₂ * x₀) * (lam * t) := mul_le_mul_of_nonneg_left hgamma_lt_lamt.le hC_nn
+          _ ≤ M * (lam * t) := mul_le_mul_of_nonneg_right hCM (mul_pos hlam ht).le
+      have hmul : lam * denom < Real.log (1 / α) := (lt_div_iff₀ hdenom).mp hlam_log
+      have hpos_Mlamt : 0 < M * (lam * t) := mul_pos hM (mul_pos hlam ht)
+      have hN_lt : (N : ℝ) * M * (lam * t) < Real.log (1 / α) := by
+        dsimp [denom] at hmul
+        nlinarith
+      calc
+        (N : ℝ) * D_KL (spatialCollapseRate p * t)
+            ≤ (N : ℝ) * (M * (lam * t)) := mul_le_mul_of_nonneg_left hDKL_le (Nat.cast_nonneg N)
+        _ = (N : ℝ) * M * (lam * t) := by ring
+        _ < Real.log (1 / α) := hN_lt
+    have hheat_lt : spatialHeatingPower p < ε_P := by
+      have hbar_sq : 0 < hbar ^ 2 := sq_pos_of_ne_zero hhbar.ne'
+      have hmul : hbar ^ 2 * lam < 4 * m * ε_P := by
+        simpa [mul_comm] using (lt_div_iff₀ hbar_sq).mp hlam_P
+      have hden : 0 < 4 * m * (1 : ℝ) ^ 2 := by positivity
+      change hbar ^ 2 * lam / (4 * m * (1 : ℝ) ^ 2) < ε_P
+      rw [div_lt_iff₀ hden]
+      linarith
+    exact ⟨hpref, ⟨lam, 1, hlam, one_pos, hDKL_lt, hheat_lt⟩⟩
   continuousPowerLawCutoff := continuous_finite_horizon_cutoff_wall hT hH
   ogpLateShatteringWall := ogp_sound_monitor_passes_late_shattering T refutesOgp hOgpSound
 

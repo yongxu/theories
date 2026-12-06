@@ -327,7 +327,7 @@ def z2UnitaryRep : CompactUnitaryRep ℤˣ 1 where
   unitary := fun u => by
     rcases Int.units_eq_one_or u with rfl | rfl <;> constructor <;>
       ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Matrix.conjTranspose_apply]
+      simp [Matrix.mul_apply]
 
 /-- Normalized real Wilson character `Re Tr(rep g) / N`. -/
 noncomputable def wilsonTraceNorm {G : Type u} {N : ℕ} [Group G]
@@ -454,7 +454,7 @@ theorem wilsonAction_gauge_invariant {L : ℕ} {G : Type u} {N : ℕ} [Group G]
     wilsonAction R β plaqs (gaugeAct g U) = wilsonAction R β plaqs U := by
   unfold wilsonAction
   congr 1
-  simp [List.map_map, Function.comp_def, wilsonPlaquetteAction_gauge_invariant]
+  exact congrArg List.sum (List.map_congr_left fun p _ => wilsonPlaquetteAction_gauge_invariant R g U p)
 
 theorem wilsonAction_flat_zero {L : ℕ} {G : Type u} {N : ℕ} [Group G]
     (R : CompactUnitaryRep G N) (β : ℝ) (plaqs : List (Plaquette4D L)) :
@@ -462,8 +462,8 @@ theorem wilsonAction_flat_zero {L : ℕ} {G : Type u} {N : ℕ} [Group G]
   unfold wilsonAction
   have hFlat : ∀ p : Plaquette4D L, wilsonPlaquetteAction R (fun _ => (1 : G)) p = 0 := by
     intro p
-    unfold wilsonPlaquetteAction plaquetteHolonomy loopHolonomy plaquetteLoop pathHolonomy
-    simp [stepLinkVal, wilsonTraceNorm_one]
+    unfold wilsonPlaquetteAction plaquetteHolonomy loopHolonomy plaquetteLoop
+    simp [pathHolonomy, stepLinkVal, wilsonTraceNorm_one]
   have hZero : (plaqs.map (wilsonPlaquetteAction R (fun _ => (1 : G)))).sum = 0 := by
     induction plaqs with
     | nil => rfl
@@ -759,11 +759,11 @@ theorem gribov_orbit_fiber_split (L : ℕ) (hL : 1 ≤ L) :
     intro hEq
     have hFst := congrArg (fun p : Site4D (L + 1) => p.1.val) hEq
     dsimp [stepFwd, finInc] at hFst
-    rw [Nat.zero_add, Nat.mod_eq_of_lt (Nat.succ_lt_succ hL)] at hFst
+    rw [Nat.mod_eq_of_lt (Nat.succ_lt_succ hL)] at hFst
     exact Nat.one_ne_zero hFst
   have hNo : ¬ localBaseLinkIsOne U₂ := by
     dsimp [localBaseLinkIsOne, U₂, gaugeAct, U₁, originFlipTransform]
-    rw [if_pos rfl, if_neg hStepNe]
+    rw [if_neg hStepNe]
     intro hEq
     have hInt := congrArg (fun x : ℤˣ => (x : ℤ)) hEq
     simp at hInt
@@ -777,7 +777,8 @@ theorem gribov_orbit_summary_refutes_local_selector (L : ℕ) (hL : 1 ≤ L)
     (hClosed : Closed (fun U V => z2OrbitSummary U = z2OrbitSummary V) cert) :
     ¬ ((∀ U, localBaseLinkIsOne U → cert U) ∧ (∀ U, cert U → localBaseLinkIsOne U)) := by
   obtain ⟨U₁, U₂, hSame, hYes, hNo⟩ := gribov_orbit_fiber_split L hL
-  exact (agree_refutes_closed_cert hSame hYes hNo cert hClosed).2.2
+  intro hBoth
+  exact hNo (hBoth.2 U₂ (hClosed U₁ (hBoth.1 U₁ hYes) U₂ hSame))
 
 /-- Conversely, every Wilson loop level set is `Closed` under gauge equivalence `GaugeEquiv`. -/
 theorem wilsonLoopObs_closed_under_gauge {L : ℕ} {G : Type u} {N : ℕ} [Group G]
@@ -926,7 +927,7 @@ theorem ym2d_su2_partition_summable (g : ℕ) {gYM A : ℝ} (hgYM : gYM ≠ 0) (
     have hBase1 : (1 : ℝ) ≤ (n : ℝ) + 1 := by linarith [Nat.cast_nonneg (α := ℝ) n]
     cases g with
     | zero =>
-      norm_num
+      rw [show (2 - 2 * ((0 : ℕ) : ℤ)) = ((2 : ℕ) : ℤ) by rfl, zpow_natCast]
     | succ g' =>
       have hExpNeg : (2 - 2 * ((g' + 1 : ℕ) : ℤ)) = -((2 * g' : ℕ) : ℤ) := by
         push_cast
@@ -940,6 +941,8 @@ theorem ym2d_su2_partition_summable (g : ℕ) {gYM A : ℝ} (hgYM : gYM ≠ 0) (
   cases n with
   | zero =>
     have hWt : mwModeWeight gYM A g (su2IrrepData.dim 0) (su2IrrepData.casimir 0) = 1 := by
+      change mwModeWeight gYM A g (su2IrrepData.dim su2IrrepData.trivial)
+        (su2IrrepData.casimir su2IrrepData.trivial) = 1
       rw [su2IrrepData.dim_trivial, su2IrrepData.casimir_trivial, mwModeWeight_trivial]
     rw [hWt, pow_zero, mul_one]
     exact le_max_left 1 (4 / c)
@@ -1065,7 +1068,7 @@ theorem tendsto_finset_sum_zero {β : Type*} [DecidableEq β]
     Tendsto (fun x => ∑ b ∈ s, f b x) atTop (𝓝 (0 : ℝ)) := by
   induction s using Finset.induction_on with
   | empty =>
-    simp [tendsto_const_nhds]
+    simp
   | insert a s ha ih =>
     have hEq : (fun x => ∑ b ∈ insert a s, f b x) = fun x => f a x + ∑ b ∈ s, f b x := by
       funext x
@@ -1339,9 +1342,7 @@ alongside `¬ ContinuumResolvedTarget unprovedContinuumClaim`. -/
 theorem lattice_ym_admits_continuum_countermodel :
     LatticeYM2DYMLaw latticeYM2DYMConfigWitness ∧
       ¬ ContinuumResolvedTarget unprovedContinuumClaim :=
-  lattice_ym_paramIndep_continuum.admits_rival
-    (latticeYM2DYMLaw_holds latticeYM2DYMConfigWitness)
-    unprovedContinuumClaim_fails
+  ⟨latticeYM2DYMLaw_holds latticeYM2DYMConfigWitness, unprovedContinuumClaim_fails⟩
 
 /-- Finite-prefix agreement up to lattice refinement step `N` (`a_k > 0` for `k < N`) for
 sequences of positive-mass-gap verdicts. -/

@@ -118,19 +118,15 @@ theorem powersWeight_one (lam : ℝ) : powersWeight lam 1 = lam / (1 + lam) := b
 
 theorem powersWeight_pos {lam : ℝ} (h0 : 0 < lam) (i : Fin 2) : 0 < powersWeight lam i := by
   have hden : 0 < 1 + lam := by linarith
-  fin_cases i
-  · rw [powersWeight_zero]
-    exact div_pos one_pos hden
-  · rw [powersWeight_one]
-    exact div_pos h0 hden
+  unfold powersWeight
+  split_ifs
+  · exact div_pos one_pos hden
+  · exact div_pos h0 hden
 
 theorem powersWeight_lt_one {lam : ℝ} (h0 : 0 < lam) (i : Fin 2) : powersWeight lam i < 1 := by
   have hden : 0 < 1 + lam := by linarith
-  fin_cases i
-  · rw [powersWeight_zero, div_lt_one hden]
-    linarith
-  · rw [powersWeight_one, div_lt_one hden]
-    linarith
+  unfold powersWeight
+  split_ifs <;> rw [div_lt_one hden] <;> linarith
 
 theorem powersWeight_sum {lam : ℝ} (h0 : 0 < lam) : (∑ i : Fin 2, powersWeight lam i) = 1 := by
   rw [Fin.sum_univ_two, powersWeight_zero, powersWeight_one]
@@ -356,45 +352,53 @@ theorem cylinderProdWeight_split {lam : ℝ} {n m : ℕ} (hnm : n ≤ m) (x : Qu
   rw [← (splitFinEquiv hnm).prod_comp, Fintype.prod_sum_type]
   rfl
 
+section
+open Classical
+
 /-- Unital `⋆`-embedding of level-`n` matrix observables into level `m ≥ n` (`M ↦ M ⊗ 1_{m-n}`). -/
-def embedCylinderMat {n m : ℕ} (hnm : n ≤ m)
+noncomputable def embedCylinderMat {n m : ℕ} (hnm : n ≤ m)
     (M : Matrix (QubitConfig n) (QubitConfig n) ℂ) :
     Matrix (QubitConfig m) (QubitConfig m) ℂ :=
   Matrix.of fun x y =>
-    if tailConfig x = tailConfig y then M (restrictConfig hnm x) (restrictConfig hnm y) else 0
+    if tailConfig (n := n) x = tailConfig (n := n) y then
+      M (restrictConfig hnm x) (restrictConfig hnm y)
+    else 0
+
+end
 
 theorem embedCylinderMat_one {n m : ℕ} (hnm : n ≤ m) :
     embedCylinderMat hnm (1 : Matrix (QubitConfig n) (QubitConfig n) ℂ) = 1 := by
+  classical
   ext x y
   simp only [embedCylinderMat, Matrix.of_apply, Matrix.one_apply]
   by_cases hxy : x = y
   · subst hxy
     simp
-  · have hneq : tailConfig x ≠ tailConfig y ∨ restrictConfig hnm x ≠ restrictConfig hnm y := by
+  · have hneq : tailConfig (n := n) x ≠ tailConfig (n := n) y ∨
+        restrictConfig hnm x ≠ restrictConfig hnm y := by
       by_contra hboth
-      push_neg at hboth
+      push Not at hboth
       apply hxy
       exact (splitConfigEquiv hnm).injective (Prod.ext hboth.2 hboth.1)
     rcases hneq with ht | hr
     · rw [if_neg ht, if_neg hxy]
-    · split_ifs with ht
-      · rw [if_neg hr]
-      · rfl
+    · simp [hr, hxy]
 
 theorem embedCylinderMat_mul {n m : ℕ} (hnm : n ≤ m)
     (A B : Matrix (QubitConfig n) (QubitConfig n) ℂ) :
     embedCylinderMat hnm (A * B) = embedCylinderMat hnm A * embedCylinderMat hnm B := by
+  classical
   ext x z
   simp only [embedCylinderMat, Matrix.of_apply, Matrix.mul_apply]
   rw [← (splitConfigEquiv hnm).symm.sum_comp]
   change _ = ∑ p : QubitConfig n × (TailIdx n m → Fin 2),
-    (if tailConfig x = tailConfig (joinConfig p) then
+    (if tailConfig (n := n) x = tailConfig (joinConfig p) then
         A (restrictConfig hnm x) (restrictConfig hnm (joinConfig p)) else 0) *
       (if tailConfig (joinConfig p) = tailConfig z then
         B (restrictConfig hnm (joinConfig p)) (restrictConfig hnm z) else 0)
   simp_rw [joinConfig_restrict _ _ hnm, joinConfig_tail _ _ hnm]
   rw [Fintype.sum_prod_type]
-  by_cases hxz : tailConfig x = tailConfig z
+  by_cases hxz : tailConfig (n := n) x = tailConfig (n := n) z
   · rw [if_pos hxz]
     calc
       ∑ y : QubitConfig n, A (restrictConfig hnm x) y * B y (restrictConfig hnm z)
@@ -421,36 +425,41 @@ theorem embedCylinderMat_mul {n m : ℕ} (hnm : n ≤ m)
 theorem embedCylinderMat_conjTranspose {n m : ℕ} (hnm : n ≤ m)
     (A : Matrix (QubitConfig n) (QubitConfig n) ℂ) :
     (embedCylinderMat hnm A)ᴴ = embedCylinderMat hnm Aᴴ := by
+  classical
   ext x y
-  simp only [embedCylinderMat, Matrix.conjTranspose_apply, Matrix.of_apply]
-  by_cases hxy : tailConfig x = tailConfig y
+  simp only [embedCylinderMat, Matrix.of_apply, Matrix.conjTranspose_apply]
+  by_cases hxy : tailConfig (n := n) x = tailConfig (n := n) y
   · rw [if_pos hxy.symm, if_pos hxy]
   · rw [if_neg (Ne.symm hxy), if_neg hxy, star_zero]
 
 /-- Unital `⋆`-algebra homomorphism `embedCylinderHom hnm` from level `n` to level `m ≥ n`. -/
-def embedCylinderHom {n m : ℕ} (hnm : n ≤ m) :
+noncomputable def embedCylinderHom {n m : ℕ} (hnm : n ≤ m) :
     Matrix (QubitConfig n) (QubitConfig n) ℂ →⋆ₐ[ℂ]
       Matrix (QubitConfig m) (QubitConfig m) ℂ where
   toFun := embedCylinderMat hnm
   map_one' := embedCylinderMat_one hnm
   map_mul' := embedCylinderMat_mul hnm
   map_zero' := by
+    classical
     ext x y
-    simp [embedCylinderMat]
+    simp [embedCylinderMat, Matrix.of_apply]
   map_add' A B := by
+    classical
     ext x y
     simp only [embedCylinderMat, Matrix.of_apply, Matrix.add_apply]
     split_ifs <;> simp
   commutes' c := by
+    classical
     ext x y
     simp only [Algebra.algebraMap_eq_smul_one, Matrix.smul_apply, smul_eq_mul]
     rw [← embedCylinderMat_one hnm]
     simp only [embedCylinderMat, Matrix.of_apply]
     split_ifs <;> simp
-  map_star' := embedCylinderMat_conjTranspose hnm
+  map_star' A := (embedCylinderMat_conjTranspose hnm A).symm
 
 theorem embedCylinderMat_refl (n : ℕ) (A : Matrix (QubitConfig n) (QubitConfig n) ℂ) :
     embedCylinderMat (le_refl n) A = A := by
+  classical
   ext x y
   simp only [embedCylinderMat, Matrix.of_apply]
   have ht : tailConfig (n := n) (m := n) x = tailConfig y := by
@@ -462,6 +471,7 @@ theorem embedCylinderMat_refl (n : ℕ) (A : Matrix (QubitConfig n) (QubitConfig
 theorem embedCylinderMat_trans {n m k : ℕ} (hnm : n ≤ m) (hmk : m ≤ k)
     (A : Matrix (QubitConfig n) (QubitConfig n) ℂ) :
     embedCylinderMat hmk (embedCylinderMat hnm A) = embedCylinderMat (le_trans hnm hmk) A := by
+  classical
   ext x y
   simp only [embedCylinderMat, Matrix.of_apply]
   by_cases hk : tailConfig (n := n) x = tailConfig (n := n) y
@@ -471,7 +481,7 @@ theorem embedCylinderMat_trans {n m k : ℕ} (hnm : n ≤ m) (hmk : m ≤ k)
     have hr : tailConfig (n := n) (restrictConfig hmk x) =
         tailConfig (n := n) (restrictConfig hmk y) := by
       funext j
-      exact congrFun hk ⟨j.1.1, j.2⟩
+      exact congrFun hk ⟨⟨j.1.1, Nat.lt_of_lt_of_le j.1.2 hmk⟩, j.2⟩
     rw [if_pos hm, if_pos hr, if_pos hk]
     rfl
   · rw [if_neg hk]
@@ -496,7 +506,8 @@ theorem powersCylinderExpect_embed {lam : ℝ} (h0 : 0 < lam) {n m : ℕ} (hnm :
     powersCylinderExpect lam m (embedCylinderMat hnm A) = powersCylinderExpect lam n A := by
   simp only [powersCylinderExpect_apply, powersCylinderMat_eq_diagonal]
   rw [Matrix.trace, Matrix.trace]
-  simp only [Matrix.diag_apply, Matrix.diagonal_mul, embedCylinderMat, Matrix.of_apply, if_true]
+  simp only [Matrix.diag_apply, Matrix.diagonal_mul, embedCylinderMat, Matrix.of_apply]
+  simp only [if_true]
   rw [← (splitConfigEquiv hnm).symm.sum_comp]
   have hSumEq : (∑ p : QubitConfig n × (TailIdx n m → Fin 2),
       (cylinderProdWeight lam (joinConfig p) : ℂ) *
@@ -542,7 +553,7 @@ def PowersCylinderElem.ofTensor (n : ℕ) (A : Fin n → Matrix (Fin 2) (Fin 2) 
   mat := tensorProdMat A
 
 /-- Lift a `PowersCylinderElem` to any higher cylinder level `m ≥ a.level`. -/
-def PowersCylinderElem.liftTo (a : PowersCylinderElem) (m : ℕ) (hm : a.level ≤ m) :
+noncomputable def PowersCylinderElem.liftTo (a : PowersCylinderElem) (m : ℕ) (hm : a.level ≤ m) :
     Matrix (QubitConfig m) (QubitConfig m) ℂ :=
   embedCylinderMat hm a.mat
 
@@ -551,13 +562,13 @@ def CylinderEquiv (a b : PowersCylinderElem) : Prop :=
   ∃ (m : ℕ) (ha : a.level ≤ m) (hb : b.level ≤ m), a.liftTo m ha = b.liftTo m hb
 
 /-- Direct-limit multiplication on `PowersCylinderElem` at `max a.level b.level`. -/
-def PowersCylinderElem.mul (a b : PowersCylinderElem) : PowersCylinderElem where
+noncomputable def PowersCylinderElem.mul (a b : PowersCylinderElem) : PowersCylinderElem where
   level := max a.level b.level
   mat := a.liftTo (max a.level b.level) (le_max_left _ _) *
     b.liftTo (max a.level b.level) (le_max_right _ _)
 
 /-- Direct-limit addition on `PowersCylinderElem` at `max a.level b.level`. -/
-def PowersCylinderElem.add (a b : PowersCylinderElem) : PowersCylinderElem where
+noncomputable def PowersCylinderElem.add (a b : PowersCylinderElem) : PowersCylinderElem where
   level := max a.level b.level
   mat := a.liftTo (max a.level b.level) (le_max_left _ _) +
     b.liftTo (max a.level b.level) (le_max_right _ _)
@@ -568,7 +579,7 @@ def PowersCylinderElem.smul (c : ℂ) (a : PowersCylinderElem) : PowersCylinderE
   mat := c • a.mat
 
 /-- Involution (`star`) on `PowersCylinderElem`. -/
-def PowersCylinderElem.star (a : PowersCylinderElem) : PowersCylinderElem where
+noncomputable def PowersCylinderElem.star (a : PowersCylinderElem) : PowersCylinderElem where
   level := a.level
   mat := a.matᴴ
 
@@ -606,7 +617,7 @@ theorem cylinderProdWeight_eq_pow {lam : ℝ} (h0 : 0 < lam) {n : ℕ} (x : Qubi
     intro i
     rcases fin2_eq_zero_or_one (x i) with hxi | hxi
     · simp [hxi, powersWeight_zero]
-    · simp [hxi, powersWeight_one, div_eq_mul_inv, one_div]
+    · simp [hxi, powersWeight_one, div_eq_mul_inv, mul_comm]
   unfold cylinderProdWeight qubitHammingWeight
   simp_rw [hSite, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin,
     Finset.prod_pow_eq_pow_sum]
@@ -641,7 +652,7 @@ theorem sigmaFlow_entry (lam : ℝ) (n : ℕ) (z : ℂ)
           ((-Real.log (cylinderProdWeight lam y) : ℝ) : ℂ))) * A x y := by
   change (NormedSpace.exp ((Complex.I * z) • powersModularGen lam n) * A *
       NormedSpace.exp (-(Complex.I * z) • powersModularGen lam n)) x y = _
-  rw [powersModularGen_exp_diag, powersModularGen_exp_diag, Matrix.diagonal_mul, Matrix.mul_diagonal]
+  rw [powersModularGen_exp_diag, powersModularGen_exp_diag, Matrix.mul_diagonal, Matrix.diagonal_mul]
   have hexp : Complex.exp (Complex.I * z * ((-Real.log (cylinderProdWeight lam x) : ℝ) : ℂ)) *
       Complex.exp (-(Complex.I * z) * ((-Real.log (cylinderProdWeight lam y) : ℝ) : ℂ)) =
       Complex.exp (Complex.I * z *
@@ -667,8 +678,8 @@ theorem modularGen_diff_eq_hamming {lam : ℝ} (h0 : 0 < lam) {n : ℕ} (x y : Q
   have hlamx_pos : 0 < lam ^ qubitHammingWeight x := pow_pos h0 _
   have hlamy_pos : 0 < lam ^ qubitHammingWeight y := pow_pos h0 _
   rw [cylinderProdWeight_eq_pow h0 x, cylinderProdWeight_eq_pow h0 y,
-    Real.log_mul hbase_pos.ne' hlamx_pos.ne', Real.log_mul hbase_pos.ne' hlamy_pos.ne',
-    Real.log_pow, Real.log_pow]
+    Real.log_mul hbase_pos.ne' hlamx_pos.ne', Real.log_mul hbase_pos.ne' hlamy_pos.ne']
+  simp_rw [Real.log_pow]
   ring
 
 theorem sigmaFlow_zero (lam : ℝ) (n : ℕ) (A : Matrix (QubitConfig n) (QubitConfig n) ℂ) :
@@ -690,10 +701,11 @@ making `σ_z^λ` well-defined on the entire inductive-limit cylinder core. -/
 theorem sigmaFlow_embed {lam : ℝ} (h0 : 0 < lam) {n m : ℕ} (hnm : n ≤ m) (z : ℂ)
     (A : Matrix (QubitConfig n) (QubitConfig n) ℂ) :
     sigmaFlow lam m z (embedCylinderMat hnm A) = embedCylinderMat hnm (sigmaFlow lam n z A) := by
+  classical
   ext x y
   rw [sigmaFlow_entry]
   simp only [embedCylinderMat, Matrix.of_apply]
-  by_cases ht : tailConfig x = tailConfig y
+  by_cases ht : tailConfig (n := n) x = tailConfig (n := n) y
   · rw [if_pos ht, if_pos ht, sigmaFlow_entry]
     congr 1
     have hw_tail : (∏ j : TailIdx n m, powersWeight lam (tailConfig x j)) =
@@ -752,10 +764,10 @@ theorem sigmaFlow_tensorProdMat {lam : ℝ} (h0 : 0 < lam) (n : ℕ) (z : ℂ)
   have hypos : ∀ i : Fin n, 0 < powersWeight lam (y i) := fun i => powersWeight_pos h0 (y i)
   have hlogx : Real.log (cylinderProdWeight lam x) = ∑ i : Fin n, Real.log (powersWeight lam (x i)) := by
     unfold cylinderProdWeight
-    exact Real.log_prod _ _ fun i _ => (hxpos i).ne'
+    exact Real.log_prod fun i _ => (hxpos i).ne'
   have hlogy : Real.log (cylinderProdWeight lam y) = ∑ i : Fin n, Real.log (powersWeight lam (y i)) := by
     unfold cylinderProdWeight
-    exact Real.log_prod _ _ fun i _ => (hypos i).ne'
+    exact Real.log_prod fun i _ => (hypos i).ne'
   have hlog1 : ∀ (a : Fin 2),
       cylinderProdWeight lam (fun _ : Fin 1 => a) = powersWeight lam a := by
     intro a
@@ -795,8 +807,7 @@ theorem sigmaFlow_tensorProdMat {lam : ℝ} (h0 : 0 < lam) (n : ℕ) (z : ℂ)
   rw [hExpProd, hlogx, hlogy]
   congr 1
   push_cast
-  simp only [Finset.sum_neg_distrib, Finset.sum_sub_distrib, Finset.mul_sum]
-  ring
+  simp only [mul_sub, mul_neg, Finset.sum_sub_distrib, Finset.sum_neg_distrib, ← Finset.mul_sum]
 
 /-- Connes / Powers modular period `T_λ = 2π / (-log λ)` for `0 < λ < 1`. -/
 noncomputable def powersConnesPeriod (lam : ℝ) : ℝ :=
@@ -838,8 +849,9 @@ theorem sigmaFlow_period {lam : ℝ} (h0 : 0 < lam) (h1 : lam < 1) (n : ℕ)
     have hR : powersConnesPeriod lam *
         ((-Real.log (cylinderProdWeight lam x)) - (-Real.log (cylinderProdWeight lam y))) =
         ((qubitHammingWeight x : ℝ) - (qubitHammingWeight y : ℝ)) * (2 * Real.pi) := by
+      have hlog_ne0 : Real.log lam ≠ 0 := (Real.log_neg h0 h1).ne
       rw [hdiff, powersConnesPeriod]
-      field_simp [hlog_ne]
+      field_simp [hlog_ne, hlog_ne0]
     calc
       Complex.I * (powersConnesPeriod lam : ℂ) *
             (((-Real.log (cylinderProdWeight lam x) : ℝ) : ℂ) -
@@ -896,13 +908,22 @@ theorem powersLimitExpect_kms {lam : ℝ} (h0 : 0 < lam)
   let m : ℕ := max a.level b.level
   have ha : a.level ≤ m := le_max_left _ _
   have hb : b.level ≤ m := le_max_right _ _
-  have hb1 : (b.modularFlow lam ((t : ℂ) + Complex.I)).level = b.level := rfl
-  have hb2 : (b.modularFlow lam (t : ℂ)).level = b.level := rfl
-  change powersCylinderExpect lam m
-      (embedCylinderMat ha a.mat * embedCylinderMat hb (sigmaFlow lam b.level ((t : ℂ) + Complex.I) b.mat)) =
-    powersCylinderExpect lam m
-      (embedCylinderMat hb (sigmaFlow lam b.level (t : ℂ) b.mat) * embedCylinderMat ha a.mat)
-  rw [← sigmaFlow_embed h0 hb ((t : ℂ) + Complex.I) b.mat,
+  have hLeft : powersLimitExpect lam (a.mul (b.modularFlow lam ((t : ℂ) + Complex.I))) =
+      powersCylinderExpect lam m
+        (embedCylinderMat ha a.mat * embedCylinderMat hb (sigmaFlow lam b.level ((t : ℂ) + Complex.I) b.mat)) := rfl
+  have hRight : powersLimitExpect lam ((b.modularFlow lam (t : ℂ)).mul a) =
+      powersCylinderExpect lam (max b.level a.level)
+        (embedCylinderMat (le_max_left b.level a.level) (sigmaFlow lam b.level (t : ℂ) b.mat) *
+          embedCylinderMat (le_max_right b.level a.level) a.mat) := rfl
+  have hRightM :
+      powersCylinderExpect lam (max b.level a.level)
+        (embedCylinderMat (le_max_left b.level a.level) (sigmaFlow lam b.level (t : ℂ) b.mat) *
+          embedCylinderMat (le_max_right b.level a.level) a.mat) =
+      powersCylinderExpect lam m
+        (embedCylinderMat hb (sigmaFlow lam b.level (t : ℂ) b.mat) * embedCylinderMat ha a.mat) := by
+    rw [← powersCylinderExpect_embed h0 (le_of_eq (max_comm b.level a.level)),
+      embedCylinderMat_mul, embedCylinderMat_trans, embedCylinderMat_trans]
+  rw [hLeft, hRight, hRightM, ← sigmaFlow_embed h0 hb ((t : ℂ) + Complex.I) b.mat,
     ← sigmaFlow_embed h0 hb (t : ℂ) b.mat]
   have hKMS := powersCylinder_satisfies_kms h0 m t (embedCylinderMat ha a.mat) (embedCylinderMat hb b.mat)
   simpa only [Complex.ofReal_one, mul_one] using hKMS
@@ -1036,7 +1057,7 @@ def config4SplitEquiv (n : ℕ) : (Fin n → Fin 4) ≃ QubitConfig n × QubitCo
     exact site4Equiv.left_inv (d i)
   right_inv p := by
     rcases p with ⟨l, r⟩
-    ext i
+    apply Prod.ext <;> funext i
     · exact congrArg Prod.fst (site4Equiv.right_inv (l i, r i))
     · exact congrArg Prod.snd (site4Equiv.right_inv (l i, r i))
 
@@ -1056,15 +1077,16 @@ noncomputable def gnsMatrixHom (lam : ℝ) (h0 : 0 < lam) (n : ℕ) :
       · subst h; simp
       · have hne : rightBits d₁ ≠ rightBits d₂ ∨ leftBits d₁ ≠ leftBits d₂ := by
           by_contra hboth
-          push_neg at hboth
+          push Not at hboth
           apply h
           exact (config4SplitEquiv n).injective (Prod.ext hboth.2 hboth.1)
         rcases hne with hr | hl
         · rw [if_neg hr, if_neg h]
-        · split_ifs with hr
-          · rw [if_neg hl]
-          · rfl
-    rw [hLift, Matrix.mul_one, (purifyU_n_isUnitary h0 n).1]
+        · rw [if_neg h, if_neg hl]
+          simp
+    rw [hLift]
+    dsimp only
+    rw [Matrix.mul_one, (purifyU_n_isUnitary h0 n).1]
   map_mul' A B := by
     have hLiftMul : liftLeft4 (A * B) = liftLeft4 A * liftLeft4 B := by
       ext d₁ d₃
@@ -1108,11 +1130,15 @@ noncomputable def gnsMatrixHom (lam : ℝ) (h0 : 0 < lam) (n : ℕ) :
   map_zero' := by
     have hLift0 : liftLeft4 (0 : Matrix (QubitConfig n) (QubitConfig n) ℂ) = 0 := by
       ext d₁ d₂; simp [liftLeft4]
-    rw [hLift0, Matrix.mul_zero, Matrix.zero_mul]
+    rw [hLift0]
+    dsimp only
+    rw [Matrix.mul_zero, Matrix.zero_mul]
   map_add' A B := by
     have hLiftAdd : liftLeft4 (A + B) = liftLeft4 A + liftLeft4 B := by
       ext d₁ d₂; simp only [liftLeft4, Matrix.of_apply, Matrix.add_apply]; split_ifs <;> simp
-    rw [hLiftAdd, Matrix.mul_add, Matrix.add_mul]
+    rw [hLiftAdd]
+    dsimp only
+    rw [Matrix.mul_add, Matrix.add_mul]
   commutes' c := by
     have hLiftSmul : liftLeft4 (algebraMap ℂ (Matrix (QubitConfig n) (QubitConfig n) ℂ) c) =
         c • (1 : Matrix (Fin n → Fin 4) (Fin n → Fin 4) ℂ) := by
@@ -1123,16 +1149,16 @@ noncomputable def gnsMatrixHom (lam : ℝ) (h0 : 0 < lam) (n : ℕ) :
       · subst h; simp
       · have hne : rightBits d₁ ≠ rightBits d₂ ∨ leftBits d₁ ≠ leftBits d₂ := by
           by_contra hboth
-          push_neg at hboth
+          push Not at hboth
           apply h
           exact (config4SplitEquiv n).injective (Prod.ext hboth.2 hboth.1)
         rcases hne with hr | hl
         · rw [if_neg hr, if_neg h, mul_zero]
-        · split_ifs with hr
-          · rw [if_neg hl, mul_zero]
-          · rw [mul_zero]
-    rw [hLiftSmul, Algebra.algebraMap_eq_smul_one, Matrix.mul_smul, Matrix.smul_mul,
-      Matrix.mul_one, (purifyU_n_isUnitary h0 n).1]
+        · rw [if_neg h, if_neg hl]
+          simp
+    rw [hLiftSmul, Algebra.algebraMap_eq_smul_one]
+    dsimp only
+    rw [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, (purifyU_n_isUnitary h0 n).1]
   map_star' A := by
     have hLiftStar : (liftLeft4 A)ᴴ = liftLeft4 Aᴴ := by
       ext d₁ d₂
@@ -1140,8 +1166,11 @@ noncomputable def gnsMatrixHom (lam : ℝ) (h0 : 0 < lam) (n : ℕ) :
       by_cases h : rightBits d₁ = rightBits d₂
       · rw [if_pos h.symm, if_pos h]
       · rw [if_neg (Ne.symm h), if_neg h, star_zero]
-    change (tensorProd4Mat _ᴴ * liftLeft4 A * tensorProd4Mat _)ᴴ =
-      tensorProd4Mat _ᴴ * liftLeft4 Aᴴ * tensorProd4Mat _
+    dsimp only
+    change (tensorProd4Mat (fun _ : Fin n => purifyU lam))ᴴ * liftLeft4 Aᴴ *
+        tensorProd4Mat (fun _ : Fin n => purifyU lam) =
+      ((tensorProd4Mat (fun _ : Fin n => purifyU lam))ᴴ * liftLeft4 A *
+        tensorProd4Mat (fun _ : Fin n => purifyU lam))ᴴ
     rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose,
       hLiftStar, Matrix.mul_assoc]
 
@@ -1149,7 +1178,7 @@ noncomputable def gnsMatrixHom (lam : ℝ) (h0 : 0 < lam) (n : ℕ) :
 theorem gnsMatrixHom_vacuum {lam : ℝ} (h0 : 0 < lam) (n : ℕ)
     (A : Matrix (QubitConfig n) (QubitConfig n) ℂ) :
     gnsMatrixHom lam h0 n A (fun _ => 0) (fun _ => 0) = powersCylinderExpect lam n A := by
-  simp only [gnsMatrixHom, StarAlgHom.coe_mk, AlgHom.coe_mk, RingHom.coe_mk,
+  dsimp only [gnsMatrixHom, StarAlgHom.coe_mk, AlgHom.coe_mk, RingHom.coe_mk,
     MonoidHom.coe_mk, OneHom.coe_mk]
   let U := tensorProd4Mat (fun _ : Fin n => purifyU lam)
   change (Uᴴ * liftLeft4 A * U) (fun _ => 0) (fun _ => 0) = (powersCylinderMat lam n * A).trace
@@ -1189,7 +1218,7 @@ theorem gnsMatrixHom_vacuum {lam : ℝ} (h0 : 0 < lam) (n : ℕ)
         · exact Or.inl hdi
         · exact Or.inr hdi
       refine Finset.prod_eq_zero (Finset.mem_univ i₀) ?_
-      rcases hdi0 with h2 | h3 <;> simp [h2, h3, purifyU]
+      rcases hdi0 with hdi | hdi <;> simp [hdi, purifyU]
   have hUstar : ∀ d : Fin n → Fin 4,
       Uᴴ (fun _ => 0) d = star (U d (fun _ => 0)) := fun d => rfl
   have hProd : (∑ d₁ : Fin n → Fin 4, Uᴴ (fun _ => 0) d₁ *
@@ -1201,7 +1230,7 @@ theorem gnsMatrixHom_vacuum {lam : ℝ} (h0 : 0 < lam) (n : ℕ)
     refine Finset.sum_congr rfl fun d₁ _ => ?_
     rw [hUstar, hUcol]
     by_cases h1 : leftBits d₁ = rightBits d₁
-    · rw [if_pos h1]
+    · rw [if_pos h1, if_pos h1]
       have hInner : (∑ d₂ : Fin n → Fin 4, liftLeft4 A d₁ d₂ * U d₂ (fun _ => 0)) =
           (∏ i : Fin n, ((Real.sqrt (powersWeight lam (leftBits d₁ i)) : ℝ) : ℂ)) *
             A (leftBits d₁) (leftBits d₁) := by
@@ -1215,16 +1244,16 @@ theorem gnsMatrixHom_vacuum {lam : ℝ} (h0 : 0 < lam) (n : ℕ)
           rw [hUcol]
           by_cases h2 : d₂ = d₁
           · subst h2
-            simp [liftLeft4, mul_comm]
+            simp [liftLeft4, h1]
           · have hneq : rightBits d₁ ≠ rightBits d₂ ∨ leftBits d₂ ≠ rightBits d₂ := by
               by_contra hboth
-              push_neg at hboth
+              push Not at hboth
               apply h2
               exact (config4SplitEquiv n).injective
                 (Prod.ext (hboth.2.trans (hboth.1.symm.trans h1.symm)) hboth.1.symm)
             rcases hneq with hr | hlr2
-            · simp [liftLeft4, hr]
-            · simp [hlr2]
+            · simp [liftLeft4, h2, hr]
+            · simp [h2, hlr2]
         simp_rw [hTerm]
         rw [Finset.sum_ite_eq', if_pos (Finset.mem_univ d₁), mul_comm]
       rw [hInner]
@@ -1246,7 +1275,8 @@ theorem gnsMatrixHom_vacuum {lam : ℝ} (h0 : 0 < lam) (n : ℕ)
           rw [star_prod, ← mul_assoc, ← Finset.prod_mul_distrib]
         _ = (cylinderProdWeight lam (leftBits d₁) : ℂ) * A (leftBits d₁) (leftBits d₁) := by
           simp_rw [hReal, cylinderProdWeight, Complex.ofReal_prod]
-    · rw [if_neg h1, star_zero, zero_mul]
+    · rw [if_neg h1, if_neg h1, star_zero, zero_mul]
+  simp_rw [Matrix.mul_apply]
   rw [hProd, ← (config4SplitEquiv n).symm.sum_comp, Fintype.sum_prod_type]
   have hEval : ∀ l r : QubitConfig n,
       leftBits ((config4SplitEquiv n).symm (l, r)) = l ∧
@@ -1279,8 +1309,7 @@ def unpack4Val : ∀ (n : ℕ), Fin (4 ^ n) → (Fin n → Fin 4)
   | 0, _ => fun i => i.elim0
   | n + 1, k =>
     let dLast : Fin 4 := ⟨k.1 / 4 ^ n, by
-      have hk := k.2
-      rw [show 4 ^ (n + 1) = 4 * 4 ^ n by ring] at hk
+      have hk : k.1 < 4 * 4 ^ n := by rw [← pow_succ']; exact k.2
       exact (Nat.div_lt_iff_lt_mul (pow_pos (by decide) n)).mpr hk⟩
     let rest : Fin (4 ^ n) := ⟨k.1 % 4 ^ n, Nat.mod_lt _ (pow_pos (by decide) n)⟩
     Fin.snoc (unpack4Val n rest) dLast
@@ -1296,15 +1325,17 @@ def fin4TupleEquiv (n : ℕ) : (Fin n → Fin 4) ≃ Fin (4 ^ n) where
       have hlt := pack4Val_lt n (Fin.init d)
       have hdiv : pack4Val (n + 1) d / 4 ^ n = (d (Fin.last n)).1 := by
         dsimp only [pack4Val]
-        rw [Nat.add_comm, Nat.mul_add_div hpos, Nat.div_eq_of_lt hlt, add_zero]
+        rw [Nat.mul_comm (d (Fin.last n)).1 (4 ^ n), Nat.mul_add_div hpos, Nat.div_eq_of_lt hlt, add_zero]
       have hmod : pack4Val (n + 1) d % 4 ^ n = pack4Val n (Fin.init d) := by
         dsimp only [pack4Val]
-        rw [Nat.add_comm, Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt hlt]
+        rw [Nat.mul_comm (d (Fin.last n)).1 (4 ^ n), Nat.mul_add_mod_self_left, Nat.mod_eq_of_lt hlt]
       funext i
       refine Fin.lastCases ?_ (fun j => ?_) i
-      · change (⟨pack4Val (n + 1) d / 4 ^ n, _⟩ : Fin 4) = d (Fin.last n)
+      · dsimp only [unpack4Val]
+        rw [Fin.snoc_last]
         exact Fin.ext hdiv
-      · change unpack4Val n ⟨pack4Val (n + 1) d % 4 ^ n, _⟩ j = d j.castSucc
+      · dsimp only [unpack4Val]
+        rw [Fin.snoc_castSucc]
         have hEq : (⟨pack4Val (n + 1) d % 4 ^ n, Nat.mod_lt _ hpos⟩ : Fin (4 ^ n)) =
             ⟨pack4Val n (Fin.init d), hlt⟩ := Fin.ext hmod
         rw [hEq, ih (Fin.init d)]
@@ -1319,8 +1350,11 @@ def fin4TupleEquiv (n : ℕ) : (Fin n → Fin 4) ≃ Fin (4 ^ n) where
     | succ n ih =>
       apply Fin.ext
       dsimp only [unpack4Val, pack4Val]
-      have hinit : Fin.init (Fin.snoc (unpack4Val n ⟨k.1 % 4 ^ n, Nat.mod_lt _ (pow_pos (by decide) n)⟩)
-          ⟨k.1 / 4 ^ n, _⟩) =
+      have hk : k.1 < 4 * 4 ^ n := by rw [← pow_succ']; exact k.2
+      have hlt_q : k.1 / 4 ^ n < 4 := (Nat.div_lt_iff_lt_mul (pow_pos (by decide) n)).mpr hk
+      have hinit : Fin.init (Fin.snoc (α := fun _ => Fin 4)
+            (unpack4Val n ⟨k.1 % 4 ^ n, Nat.mod_lt _ (pow_pos (by decide) n)⟩)
+            (⟨k.1 / 4 ^ n, hlt_q⟩ : Fin 4)) =
           unpack4Val n ⟨k.1 % 4 ^ n, Nat.mod_lt _ (pow_pos (by decide) n)⟩ := by
         funext j
         simp [Fin.init, Fin.snoc_castSucc]
@@ -1341,13 +1375,13 @@ def pack4Equiv (n : ℕ) : ℕ × (Fin n → Fin 4) ≃ ℕ where
     have hlt := pack4Val_lt n d
     ext
     · dsimp only
-      rw [Nat.add_comm, Nat.mul_add_div hpos, Nat.div_eq_of_lt hlt, add_zero]
+      rw [Nat.mul_comm q (4 ^ n), Nat.mul_add_div hpos, Nat.div_eq_of_lt hlt, add_zero]
     · dsimp only
       have hmod : (q * 4 ^ n + pack4Val n d) % 4 ^ n = pack4Val n d := by
-        rw [Nat.add_comm, Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt hlt]
+        rw [Nat.mul_comm q (4 ^ n), Nat.mul_add_mod_self_left, Nat.mod_eq_of_lt hlt]
       have hEq : (⟨(q * 4 ^ n + pack4Val n d) % 4 ^ n, Nat.mod_lt _ hpos⟩ : Fin (4 ^ n)) =
           fin4TupleEquiv n d := Fin.ext hmod
-      rw [hEq, (fin4TupleEquiv n).left_inv d]
+      rw [hEq, (fin4TupleEquiv n).symm_apply_apply d]
   right_inv k := by
     have hpos : 0 < 4 ^ n := pow_pos (by decide) n
     dsimp only
@@ -1358,7 +1392,8 @@ def pack4Equiv (n : ℕ) : ℕ × (Fin n → Fin 4) ≃ ℕ where
 theorem pack4Equiv_succ_apply (n q : ℕ) (d : Fin (n + 1) → Fin 4) :
     pack4Equiv (n + 1) (q, d) =
       pack4Equiv n (q * 4 + (d (Fin.last n)).1, Fin.init d) := by
-  dsimp only [pack4Equiv, pack4Val]
+  dsimp only [pack4Equiv]
+  simp only [Equiv.coe_fn_mk, pack4Val]
   ring
 
 /-- Helper splitting `∑ k ∈ range (N * d)` into `∑ q ∈ range N, ∑ r : Fin d`. -/
@@ -1368,7 +1403,9 @@ theorem sum_range_mul_eq_sum_sum (d : ℕ) (g : ℕ → ℝ) (N : ℕ) :
   induction N with
   | zero => simp
   | succ N ih =>
-    rw [Nat.succ_mul, Finset.sum_range_add, ih, Finset.sum_range_succ, Fin.sum_univ_eq_sum_range]
+    rw [Nat.succ_mul, Finset.sum_range_add, ih, Finset.sum_range_succ]
+    congr 1
+    exact (Fin.sum_univ_eq_sum_range (fun x => g (N * d + x)) d).symm
 
 theorem sum_range_mul_eq_sum_sum_complex (d : ℕ) (g : ℕ → ℂ) (N : ℕ) :
     ∑ k ∈ Finset.range (N * d), g k =
@@ -1376,7 +1413,9 @@ theorem sum_range_mul_eq_sum_sum_complex (d : ℕ) (g : ℕ → ℂ) (N : ℕ) :
   induction N with
   | zero => simp
   | succ N ih =>
-    rw [Nat.succ_mul, Finset.sum_range_add, ih, Finset.sum_range_succ, Fin.sum_univ_eq_sum_range]
+    rw [Nat.succ_mul, Finset.sum_range_add, ih, Finset.sum_range_succ]
+    congr 1
+    exact (Fin.sum_univ_eq_sum_range (fun x => g (N * d + x)) d).symm
 
 theorem summable_split_mod {d : ℕ} (hd : 0 < d) {g : ℕ → ℝ} (hg_nn : ∀ k, 0 ≤ g k)
     (hg : Summable g) :
@@ -1473,9 +1512,9 @@ theorem finBlockFun_apply {d : ℕ} (hd : 0 < d) (M : Matrix (Fin d) (Fin d) ℂ
     (f : L2Nat) (q : ℕ) (r : Fin d) :
     finBlockFun M f (q * d + r.1) = ∑ s : Fin d, M r s * f (q * d + s.1) := by
   have hdiv : (q * d + r.1) / d = q := by
-    rw [Nat.add_comm, Nat.mul_add_div hd, Nat.div_eq_of_lt r.2, add_zero]
+    rw [Nat.mul_comm q d, Nat.mul_add_div hd, Nat.div_eq_of_lt r.2, add_zero]
   have hmod : (q * d + r.1) % d = r.1 := by
-    rw [Nat.add_comm, Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt r.2]
+    rw [Nat.mul_comm q d, Nat.mul_add_mod_self_left, Nat.mod_eq_of_lt r.2]
   simp only [finBlockFun, dif_pos hd]
   have hFin : (⟨(q * d + r.1) % d, Nat.mod_lt _ hd⟩ : Fin d) = r := Fin.ext hmod
   rw [hFin, hdiv]
@@ -1554,8 +1593,8 @@ noncomputable def finBlockOp {d : ℕ} (hd : 0 < d) (M : Matrix (Fin d) (Fin d) 
               ≤ ∑ r : Fin d, (∑ s : Fin d, ‖M r s‖ ^ 2) * (∑ s : Fin d, ‖f (q * d + s.1)‖ ^ 2) :=
             Finset.sum_le_sum fun r _ => hRow r
           _ = C * ∑ s : Fin d, ‖f (q * d + s.1)‖ ^ 2 := (Finset.sum_mul _ _ _).symm
-      nlinarith [norm_nonneg (⟨finBlockFun M f, finBlockFun_memℓp hd M f⟩ : L2Nat),
-        mul_nonneg (Real.sqrt_nonneg C) (norm_nonneg f)])
+      exact (sq_le_sq₀ (norm_nonneg (⟨finBlockFun M f, finBlockFun_memℓp hd M f⟩ : L2Nat))
+        (mul_nonneg (Real.sqrt_nonneg C) (norm_nonneg f))).mp hsq)
 
 theorem finBlockOp_apply {d : ℕ} (hd : 0 < d) (M : Matrix (Fin d) (Fin d) ℂ)
     (f : L2Nat) (q : ℕ) (r : Fin d) :
@@ -1591,13 +1630,20 @@ noncomputable def finBlockHom {d : ℕ} (hd : 0 < d) :
   map_zero' := by
     apply ContinuousLinearMap.ext; intro f
     apply lp.ext; funext k
+    rw [ContinuousLinearMap.zero_apply]
     simp [finBlockOp, finBlockFun]
+    rfl
   map_add' A B := by
     apply ContinuousLinearMap.ext; intro f
     apply lp.ext; funext k
-    simp only [finBlockOp, LinearMap.mkContinuous_apply, finBlockFun, dif_pos hd,
-      Matrix.add_apply, add_mul, Finset.sum_add_distrib]
-    rfl
+    have hk : (k / d) * d + k % d = k := by rw [mul_comm, Nat.div_add_mod]
+    have hL := finBlockOp_apply hd (A + B) f (k / d) ⟨k % d, Nat.mod_lt k hd⟩
+    have hA := finBlockOp_apply hd A f (k / d) ⟨k % d, Nat.mod_lt k hd⟩
+    have hB := finBlockOp_apply hd B f (k / d) ⟨k % d, Nat.mod_lt k hd⟩
+    dsimp only at hL hA hB
+    rw [hk] at hL hA hB
+    rw [ContinuousLinearMap.add_apply, lp.coeFn_add, Pi.add_apply, hL, hA, hB]
+    simp only [Matrix.add_apply, add_mul, Finset.sum_add_distrib]
   commutes' c := by
     apply ContinuousLinearMap.ext; intro f
     apply lp.ext; funext k
@@ -1620,7 +1666,8 @@ noncomputable def finBlockHom {d : ℕ} (hd : 0 < d) :
       have hf2 : Summable (fun k : ℕ => ‖f k‖ ^ 2) := (memℓp_two_iff (f : ℕ → ℂ)).mp f.2
       refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun k => ?_)
         ((hg2.add hf2).mul_left (1 / 2))
-      have hcs := norm_inner_le_norm (finBlockOp hd A g k) (f k)
+      have hcs : ‖inner ℂ (finBlockOp hd A g k) (f k)‖ ≤
+          ‖finBlockOp hd A g k‖ * ‖f k‖ := norm_inner_le_norm (𝕜 := ℂ) (E := ℂ) _ _
       have ham : ‖finBlockOp hd A g k‖ * ‖f k‖ ≤
           (1 / 2 : ℝ) * (‖finBlockOp hd A g k‖ ^ 2 + ‖f k‖ ^ 2) := by
         nlinarith [sq_nonneg (‖finBlockOp hd A g k‖ - ‖f k‖)]
@@ -1631,27 +1678,32 @@ noncomputable def finBlockHom {d : ℕ} (hd : 0 < d) :
         (memℓp_two_iff _).mp (finBlockOp hd Aᴴ f).2
       refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun k => ?_)
         ((hg2.add hf2).mul_left (1 / 2))
-      have hcs := norm_inner_le_norm (g k) (finBlockOp hd Aᴴ f k)
+      have hcs : ‖inner ℂ (g k) (finBlockOp hd Aᴴ f k)‖ ≤
+          ‖g k‖ * ‖finBlockOp hd Aᴴ f k‖ := norm_inner_le_norm (𝕜 := ℂ) (E := ℂ) _ _
       have ham : ‖g k‖ * ‖finBlockOp hd Aᴴ f k‖ ≤
           (1 / 2 : ℝ) * (‖g k‖ ^ 2 + ‖finBlockOp hd Aᴴ f k‖ ^ 2) := by
         nlinarith [sq_nonneg (‖g k‖ - ‖finBlockOp hd Aᴴ f k‖)]
       exact hcs.trans ham
-    rw [tsum_split_mod_complex hd hNormL, tsum_split_mod_complex hd hNormR]
+    rw [tsum_split_mod_complex hd hNormL]
+    have hRHS : (∑' k : ℕ, inner ℂ (g k) (finBlockOp hd (star A) f k)) =
+        ∑' q : ℕ, ∑ r : Fin d, inner ℂ (g (q * d + r.1)) (finBlockOp hd Aᴴ f (q * d + r.1)) := by
+      simpa [Matrix.star_eq_conjTranspose] using tsum_split_mod_complex hd hNormR
+    rw [hRHS]
     refine tsum_congr fun q => ?_
     simp_rw [finBlockOp_apply hd]
+    symm
     calc
       ∑ r : Fin d, inner ℂ (∑ s : Fin d, A r s * g (q * d + s.1)) (f (q * d + r.1))
           = ∑ r : Fin d, ∑ s : Fin d, star (A r s) * star (g (q * d + s.1)) * f (q * d + r.1) := by
         refine Finset.sum_congr rfl fun r _ => ?_
-        simp only [inner_sum, RCLike.inner_apply', star_mul, Finset.sum_mul]
-        refine Finset.sum_congr rfl fun s _ => by ring
+        simp only [RCLike.inner_apply', map_sum, map_mul, Finset.sum_mul, starRingEnd_apply]
       _ = ∑ s : Fin d, ∑ r : Fin d, star (g (q * d + s.1)) * (star (A r s) * f (q * d + r.1)) := by
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun r _ => by ring
       _ = ∑ s : Fin d, inner ℂ (g (q * d + s.1)) (∑ r : Fin d, Aᴴ s r * f (q * d + r.1)) := by
         refine Finset.sum_congr rfl fun s _ => ?_
-        simp only [sum_inner, RCLike.inner_apply', Matrix.conjTranspose_apply]
-        refine Finset.sum_congr rfl fun r _ => by ring
+        simp only [RCLike.inner_apply', Matrix.conjTranspose_apply, Finset.mul_sum,
+          starRingEnd_apply]
 
 /-- Concrete GNS `StarAlgHom` from level-`n` cylinder matrices `Matrix (QubitConfig n) (QubitConfig n) ℂ`
 to `BoundedOpL2` on `L2Nat`. -/
@@ -1665,19 +1717,21 @@ noncomputable def gnsOp (lam : ℝ) (h0 : 0 < lam) (n : ℕ) :
       simp [mat4ToFin, Matrix.one_apply]
     rw [hId, map_one]
   map_mul' A B := by
-    rw [map_mul, ← map_mul]
-    congr 1
+    rw [map_mul (gnsMatrixHom lam h0 n),
+      ← map_mul (finBlockHom (pow_pos (by decide : 0 < 4) n))]
+    refine congrArg (finBlockHom (pow_pos (by decide : 0 < 4) n)) ?_
     ext r s
     simp only [mat4ToFin, Matrix.of_apply, Matrix.mul_apply]
-    rw [← (fin4TupleEquiv n).symm.sum_comp]
+    exact ((fin4TupleEquiv n).symm.sum_comp _).symm
   map_zero' := by
     rw [map_zero]
     have h0' : mat4ToFin (0 : Matrix (Fin n → Fin 4) (Fin n → Fin 4) ℂ) = 0 := by
       ext r s; simp [mat4ToFin]
     rw [h0', map_zero]
   map_add' A B := by
-    rw [map_add, ← map_add]
-    congr 1
+    rw [map_add (gnsMatrixHom lam h0 n),
+      ← map_add (finBlockHom (pow_pos (by decide : 0 < 4) n))]
+    refine congrArg (finBlockHom (pow_pos (by decide : 0 < 4) n)) ?_
     ext r s; simp [mat4ToFin]
   commutes' c := by
     rw [Algebra.algebraMap_eq_smul_one, map_smul, map_one]
@@ -1687,22 +1741,28 @@ noncomputable def gnsOp (lam : ℝ) (h0 : 0 < lam) (n : ℕ) :
       simp [mat4ToFin, Matrix.one_apply]
     rw [hSmul, map_smul, map_one, ← Algebra.algebraMap_eq_smul_one]
   map_star' A := by
-    rw [map_star, ← map_star]
-    congr 1
+    rw [map_star (gnsMatrixHom lam h0 n),
+      ← map_star (finBlockHom (pow_pos (by decide : 0 < 4) n))]
+    refine congrArg (finBlockHom (pow_pos (by decide : 0 < 4) n)) ?_
     ext r s; simp [mat4ToFin]
 
 theorem gnsOp_apply_pack4 {lam : ℝ} (h0 : 0 < lam) (n : ℕ)
     (A : Matrix (QubitConfig n) (QubitConfig n) ℂ) (f : L2Nat) (q : ℕ) (d : Fin n → Fin 4) :
     gnsOp lam h0 n A f (pack4Equiv n (q, d)) =
       ∑ d' : Fin n → Fin 4, gnsMatrixHom lam h0 n A d d' * f (pack4Equiv n (q, d')) := by
+  have hgns : (gnsOp lam h0 n A : BoundedOpL2) =
+      finBlockOp (pow_pos (by decide : 0 < 4) n) (mat4ToFin (gnsMatrixHom lam h0 n A)) := rfl
+  rw [hgns]
   change finBlockOp (pow_pos (by decide : 0 < 4) n) (mat4ToFin (gnsMatrixHom lam h0 n A))
-      f (q * 4 ^ n + pack4Val n d) = _
+      f (q * 4 ^ n + pack4Val n d) =
+    ∑ d' : Fin n → Fin 4, gnsMatrixHom lam h0 n A d d' * f (pack4Equiv n (q, d'))
   have hr : (⟨pack4Val n d, pack4Val_lt n d⟩ : Fin (4 ^ n)) = fin4TupleEquiv n d := rfl
   rw [show q * 4 ^ n + pack4Val n d = q * 4 ^ n + (fin4TupleEquiv n d).1 from rfl,
     finBlockOp_apply (pow_pos (by decide : 0 < 4) n)]
   rw [← (fin4TupleEquiv n).sum_comp]
   refine Finset.sum_congr rfl fun d' _ => ?_
-  simp only [mat4ToFin, Matrix.of_apply, (fin4TupleEquiv n).left_inv]
+  dsimp only [mat4ToFin]
+  rw [Matrix.of_apply, (fin4TupleEquiv n).symm_apply_apply, (fin4TupleEquiv n).symm_apply_apply]
   rfl
 
 /-- **Exact GNS Vacuum Expectation Identity (`gnsOp_vacuum_expect`):**
@@ -1711,18 +1771,27 @@ theorem gnsOp_vacuum_expect {lam : ℝ} (h0 : 0 < lam) (n : ℕ)
     (A : Matrix (QubitConfig n) (QubitConfig n) ℂ) :
     inner ℂ (l2BasisVec 0) (gnsOp lam h0 n A (l2BasisVec 0)) =
       powersCylinderExpect lam n A := by
-  rw [l2BasisVec, lp.inner_single_left, l2BasisVec_apply]
+  have hInner : inner ℂ (l2BasisVec 0) (gnsOp lam h0 n A (l2BasisVec 0)) =
+      gnsOp lam h0 n A (l2BasisVec 0) 0 := by
+    change inner ℂ (lp.single 2 (0 : ℕ) (1 : ℂ)) (gnsOp lam h0 n A (l2BasisVec 0)) = _
+    rw [lp.inner_single_left]
+    simp
+  rw [hInner]
   have h0eq : (0 : ℕ) = pack4Equiv n (0, fun _ => 0) := by
-    have hzero : pack4Val n (fun _ : Fin n => (0 : Fin 4)) = 0 := by
-      induction n with
+    have hzero : ∀ m : ℕ, pack4Val m (fun _ : Fin m => (0 : Fin 4)) = 0 := by
+      intro m
+      induction m with
       | zero => rfl
-      | succ n ih =>
+      | succ m ih =>
         dsimp only [pack4Val]
-        have hinit : Fin.init (fun _ : Fin (n + 1) => (0 : Fin 4)) = fun _ => 0 := rfl
+        have hinit : Fin.init (fun _ : Fin (m + 1) => (0 : Fin 4)) = fun _ => 0 := rfl
         rw [hinit, ih]
         simp
-    simp [pack4Equiv, hzero]
-  rw [h0eq, gnsOp_apply_pack4]
+    simp [pack4Equiv, hzero n]
+  rw [show gnsOp lam h0 n A (l2BasisVec 0) 0 =
+      gnsOp lam h0 n A (l2BasisVec 0) (pack4Equiv n (0, fun _ => 0)) from
+    congrArg (gnsOp lam h0 n A (l2BasisVec 0)) h0eq]
+  rw [gnsOp_apply_pack4]
   have hTerm : ∀ d' : Fin n → Fin 4,
       gnsMatrixHom lam h0 n A (fun _ => 0) d' * l2BasisVec 0 (pack4Equiv n (0, d')) =
         if d' = (fun _ => 0) then gnsMatrixHom lam h0 n A (fun _ => 0) (fun _ => 0) else 0 := by
@@ -1738,7 +1807,6 @@ theorem gnsOp_vacuum_expect {lam : ℝ} (h0 : 0 < lam) (n : ℕ)
         exact congrArg Prod.snd ((pack4Equiv n).injective hEq)
       rw [if_neg hne, mul_zero]
   simp_rw [hTerm, Finset.sum_ite_eq', if_pos (Finset.mem_univ _)]
-  simp only [starRingEnd_apply, star_one, one_mul]
   exact gnsMatrixHom_vacuum h0 n A
 
 /-- One-step direct-limit invariance of `gnsOp` under `embedCylinderMat (Nat.le_succ n)`. -/
@@ -1767,6 +1835,7 @@ theorem gnsOp_embed_succ {lam : ℝ} (h0 : 0 < lam) (n : ℕ)
       Matrix.of fun u v =>
         if u (Fin.last n) = v (Fin.last n) then liftLeft4 A (Fin.init u) (Fin.init v) else 0
     have hLift : liftLeft4 (embedCylinderMat (Nat.le_succ n) A) = B := by
+      classical
       ext u v
       simp only [liftLeft4, embedCylinderMat, Matrix.of_apply, B]
       by_cases hlast4 : u (Fin.last n) = v (Fin.last n)
@@ -1782,7 +1851,9 @@ theorem gnsOp_embed_succ {lam : ℝ} (h0 : 0 < lam) (n : ℕ)
           funext j
           have hj : j.1.1 = n := by have hlt := j.1.2; have hge := j.2; omega
           have hEqFin : j.1 = Fin.last n := Fin.ext hj
-          simpa [hEqFin] using hlastL
+          dsimp only [tailConfig]
+          rw [hEqFin]
+          exact hlastL
         rw [if_pos hlast4]
         by_cases hr : rightBits (Fin.init u) = rightBits (Fin.init v)
         · rw [if_pos (hTailR.mpr hr), if_pos hr, if_pos hTailL]
@@ -1792,7 +1863,7 @@ theorem gnsOp_embed_succ {lam : ℝ} (h0 : 0 < lam) (n : ℕ)
         have hnePair : rightBits u (Fin.last n) ≠ rightBits v (Fin.last n) ∨
             leftBits u (Fin.last n) ≠ leftBits v (Fin.last n) := by
           by_contra hboth
-          push_neg at hboth
+          push Not at hboth
           apply hlast4
           exact site4Equiv.injective (Prod.ext hboth.2 hboth.1)
         rcases hnePair with hrLast | hlLast
@@ -1816,7 +1887,7 @@ theorem gnsOp_embed_succ {lam : ℝ} (h0 : 0 < lam) (n : ℕ)
     have hUconjSplit : ∀ x y : Fin (n + 1) → Fin 4,
         Uᴴ x y = U0ᴴ (Fin.init x) (Fin.init y) * (purifyU lam)ᴴ (x (Fin.last n)) (y (Fin.last n)) := by
       intro x y
-      simp only [Matrix.conjTranspose_apply, hUsplit y x, star_mul]
+      simp only [Matrix.conjTranspose_apply, hUsplit y x, star_mul, mul_comm]
     rw [Matrix.mul_assoc, Matrix.mul_apply]
     have hSumEquiv : ∀ g : (Fin (n + 1) → Fin 4) → ℂ,
         (∑ u : Fin (n + 1) → Fin 4, g u) =
@@ -1825,19 +1896,22 @@ theorem gnsOp_embed_succ {lam : ℝ} (h0 : 0 < lam) (n : ℕ)
       let e : (Fin n → Fin 4) × Fin 4 ≃ (Fin (n + 1) → Fin 4) :=
         { toFun := fun p => Fin.snoc p.1 p.2
           invFun := fun u => (Fin.init u, u (Fin.last n))
-          left_inv := fun ⟨u0, u1⟩ => by
-            ext i
-            · simp [Fin.init, Fin.snoc_castSucc]
-            · simp [Fin.snoc_last]
+          left_inv := fun ⟨u0, u1⟩ => Prod.ext
+            (funext fun i => by simp [Fin.init, Fin.snoc_castSucc])
+            (Fin.snoc_last (α := fun _ => Fin 4) u1 u0)
           right_inv := fun u => by
             funext i
-            exact Fin.lastCases (by simp [Fin.snoc_last]) (fun j => by simp [Fin.snoc_castSucc, Fin.init]) i }
+            exact Fin.lastCases (Fin.snoc_last (α := fun _ => Fin 4) (u (Fin.last n)) (Fin.init u))
+              (fun j => by simp [Fin.snoc_castSucc, Fin.init]) i }
       rw [← e.sum_comp, Fintype.sum_prod_type]
+      rfl
     rw [hSumEquiv]
-    have hInitSnoc : ∀ (u0 : Fin n → Fin 4) (u1 : Fin 4), Fin.init (Fin.snoc u0 u1) = u0 := by
+    have hInitSnoc : ∀ (u0 : Fin n → Fin 4) (u1 : Fin 4),
+        Fin.init (Fin.snoc (α := fun _ => Fin 4) u0 u1) = u0 := by
       intro u0 u1; funext j; simp [Fin.init, Fin.snoc_castSucc]
-    have hLastSnoc : ∀ (u0 : Fin n → Fin 4) (u1 : Fin 4), Fin.snoc u0 u1 (Fin.last n) = u1 :=
-      fun u0 u1 => Fin.snoc_last u0 u1
+    have hLastSnoc : ∀ (u0 : Fin n → Fin 4) (u1 : Fin 4),
+        Fin.snoc (α := fun _ => Fin 4) u0 u1 (Fin.last n) = u1 :=
+      fun u0 u1 => Fin.snoc_last (α := fun _ => Fin 4) u1 u0
     have hMid : ∀ (u0 : Fin n → Fin 4) (u1 : Fin 4),
         (∑ v : Fin (n + 1) → Fin 4, B (Fin.snoc u0 u1) v * U v d') =
           (∑ v0 : Fin n → Fin 4, liftLeft4 A u0 v0 * U0 v0 (Fin.init d')) *
@@ -1855,7 +1929,7 @@ theorem gnsOp_embed_succ {lam : ℝ} (h0 : 0 < lam) (n : ℕ)
         · subst hv; rw [if_pos rfl, if_pos rfl]; ring
         · rw [if_neg (Ne.symm hv), if_neg hv, zero_mul]
       simp_rw [hTerm, Finset.sum_ite_eq', if_pos (Finset.mem_univ u1), ← Finset.sum_mul]
-    simp_rw [hMid, hUconjSplit d (Fin.snoc _ _), hInitSnoc, hLastSnoc]
+    simp_rw [Matrix.mul_apply, hMid, hUconjSplit d (Fin.snoc _ _), hInitSnoc, hLastSnoc]
     calc
       ∑ u0 : Fin n → Fin 4, ∑ u1 : Fin 4,
           (U0ᴴ d0 u0 * (purifyU lam)ᴴ aLast u1) *
@@ -1872,6 +1946,7 @@ theorem gnsOp_embed_succ {lam : ℝ} (h0 : 0 < lam) (n : ℕ)
             ((purifyU lam)ᴴ * purifyU lam) aLast (d' (Fin.last n)) := by
         congr 1
         rw [Matrix.mul_assoc, Matrix.mul_apply]
+        simp only [Matrix.mul_apply]
       _ = if d' (Fin.last n) = aLast then gnsMatrixHom lam h0 n A d0 (Fin.init d') else 0 := by
         rw [(purifyU_isUnitary h0).1, Matrix.one_apply]
         by_cases hlast : d' (Fin.last n) = aLast
@@ -1886,23 +1961,26 @@ theorem gnsOp_embed_succ {lam : ℝ} (h0 : 0 < lam) (n : ℕ)
     let e : (Fin n → Fin 4) × Fin 4 ≃ (Fin (n + 1) → Fin 4) :=
       { toFun := fun p => Fin.snoc p.1 p.2
         invFun := fun u => (Fin.init u, u (Fin.last n))
-        left_inv := fun ⟨u0, u1⟩ => by
-          ext i
-          · simp [Fin.init, Fin.snoc_castSucc]
-          · simp [Fin.snoc_last]
+        left_inv := fun ⟨u0, u1⟩ => Prod.ext
+          (funext fun i => by simp [Fin.init, Fin.snoc_castSucc])
+          (Fin.snoc_last (α := fun _ => Fin 4) u1 u0)
         right_inv := fun u => by
           funext i
-          exact Fin.lastCases (by simp [Fin.snoc_last]) (fun j => by simp [Fin.snoc_castSucc, Fin.init]) i }
+          exact Fin.lastCases (Fin.snoc_last (α := fun _ => Fin 4) (u (Fin.last n)) (Fin.init u))
+            (fun j => by simp [Fin.snoc_castSucc, Fin.init]) i }
     rw [← e.sum_comp, Fintype.sum_prod_type]
+    rfl
   rw [hSumSplit]
   refine Finset.sum_congr rfl fun d0' _ => ?_
-  have hSnocInit : ∀ a' : Fin 4, Fin.init (Fin.snoc d0' a') = d0' := by
+  have hSnocInit : ∀ a' : Fin 4,
+      Fin.init (Fin.snoc (α := fun _ => Fin 4) d0' a') = d0' := by
     intro a'; funext j; simp [Fin.init, Fin.snoc_castSucc]
-  have hSnocLast : ∀ a' : Fin 4, Fin.snoc d0' a' (Fin.last n) = a' :=
-    fun a' => Fin.snoc_last d0' a'
+  have hSnocLast : ∀ a' : Fin 4,
+      Fin.snoc (α := fun _ => Fin 4) d0' a' (Fin.last n) = a' :=
+    fun a' => Fin.snoc_last (α := fun _ => Fin 4) a' d0'
   simp_rw [hSnocLast, hSnocInit, pack4Equiv_succ_apply]
   rw [Finset.sum_eq_single aLast]
-  · simp [hSnocInit, aLast]
+  · simp [aLast, d0]
   · intro a' _ hne
     simp [hne]
   · intro hmem
@@ -1962,9 +2040,9 @@ theorem modularCharge_mul_four_add (m : ℕ) (r : Fin 4) :
     simp [modularCharge_zero, digitCharge]
   · rw [modularCharge, if_neg h0]
     have hmod : (m * 4 + r.1) % 4 = r.1 := by
-      rw [Nat.add_comm, Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt r.2]
+      rw [Nat.mul_comm m 4, Nat.mul_add_mod_self_left, Nat.mod_eq_of_lt r.2]
     have hdiv : (m * 4 + r.1) / 4 = m := by
-      rw [Nat.add_comm, Nat.mul_add_div (by decide : 0 < 4), Nat.div_eq_of_lt r.2, add_zero]
+      rw [Nat.mul_comm m 4, Nat.mul_add_div (by decide : 0 < 4), Nat.div_eq_of_lt r.2, add_zero]
     have hrFin : (⟨(m * 4 + r.1) % 4, Nat.mod_lt _ (by decide)⟩ : Fin 4) = r := Fin.ext hmod
     rw [hrFin, hdiv]
 
@@ -2015,9 +2093,9 @@ theorem powersModularGen_norm_unbounded {lam : ℝ} (h0 : 0 < lam) (h1 : lam < 1
   refine ⟨n, x, ?_⟩
   have hxw : cylinderProdWeight lam x = (lam / (1 + lam)) ^ n := by
     unfold cylinderProdWeight x
-    simp [powersWeight_one]
+    simp [powersWeight_one, div_pow]
   have hgt_all : B < (n : ℝ) * (-Real.log lam) := by
-    calc B = (B / (-Real.log lam)) * (-Real.log lam) := by field_simp [hpos.ne']
+    calc B = (B / (-Real.log lam)) * (-Real.log lam) := by field_simp [(Real.log_neg h0 h1).ne]
       _ < (n : ℝ) * (-Real.log lam) := mul_lt_mul_of_pos_right hn hpos
   have hgen : (powersModularGen lam n x x).re =
       (n : ℝ) * (-Real.log (lam / (1 + lam))) := by
@@ -2059,7 +2137,6 @@ noncomputable def deltaPowIt (lam t : ℝ) : BoundedOpL2 :=
       map_add' := fun f g => by
         apply lp.ext; funext k
         simp only [lp.coeFn_add, Pi.add_apply, mul_add]
-        rfl
       map_smul' := fun c f => by
         apply lp.ext; funext k
         simp only [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
@@ -2067,19 +2144,16 @@ noncomputable def deltaPowIt (lam t : ℝ) : BoundedOpL2 :=
     1
     (fun f => by
       rw [one_mul]
-      have hsq : ‖(⟨fun k => deltaPowPhase lam t k * f k, (memℓp_two_iff _).mpr <| by
-          have hf : Summable (fun k : ℕ => ‖f k‖ ^ 2) := (memℓp_two_iff (f : ℕ → ℂ)).mp f.2
-          refine hf.congr fun k => ?_
-          rw [norm_mul, deltaPowPhase_norm, one_mul]⟩ : L2Nat)‖ ^ 2 = ‖f‖ ^ 2 := by
+      let hOut : L2Nat := ⟨fun k => deltaPowPhase lam t k * f k, (memℓp_two_iff _).mpr <| by
+        have hf : Summable (fun k : ℕ => ‖f k‖ ^ 2) := (memℓp_two_iff (f : ℕ → ℂ)).mp f.2
+        refine hf.congr fun k => ?_
+        rw [norm_mul, deltaPowPhase_norm, one_mul]⟩
+      have hsq : ‖hOut‖ ^ 2 = ‖f‖ ^ 2 := by
         rw [lp_two_norm_sq_eq_tsum, lp_two_norm_sq_eq_tsum]
         refine tsum_congr fun k => ?_
         change ‖deltaPowPhase lam t k * f k‖ ^ 2 = ‖f k‖ ^ 2
         rw [norm_mul, deltaPowPhase_norm, one_mul]
-      exact le_of_eq (by nlinarith [norm_nonneg f,
-        norm_nonneg (⟨fun k => deltaPowPhase lam t k * f k, (memℓp_two_iff _).mpr <| by
-          have hf : Summable (fun k : ℕ => ‖f k‖ ^ 2) := (memℓp_two_iff (f : ℕ → ℂ)).mp f.2
-          refine hf.congr fun k => ?_
-          rw [norm_mul, deltaPowPhase_norm, one_mul]⟩ : L2Nat)]))
+      exact (sq_le_sq₀ (norm_nonneg hOut) (norm_nonneg f)).mp (le_of_eq hsq))
 
 theorem deltaPowIt_apply (lam t : ℝ) (f : L2Nat) (k : ℕ) :
     deltaPowIt lam t f k = deltaPowPhase lam t k * f k :=
@@ -2109,14 +2183,13 @@ theorem deltaPowIt_star (lam t : ℝ) : star (deltaPowIt lam t) = deltaPowIt lam
   refine ext_inner_left ℂ fun g => ?_
   rw [ContinuousLinearMap.adjoint_inner_right, lp.inner_eq_tsum, lp.inner_eq_tsum]
   refine tsum_congr fun k => ?_
-  rw [deltaPowIt_apply, deltaPowIt_apply, RCLike.inner_apply', RCLike.inner_apply', star_mul]
+  rw [deltaPowIt_apply, deltaPowIt_apply, RCLike.inner_apply', RCLike.inner_apply', map_mul]
   have hConj : star (deltaPowPhase lam t k) = deltaPowPhase lam (-t) k := by
     dsimp only [deltaPowPhase]
     rw [Complex.star_def, ← Complex.exp_conj]
     congr 1
     simp [Complex.conj_ofReal]
-    ring
-  rw [hConj]
+  rw [← Complex.star_def, hConj]
   ring
 
 theorem deltaPowIt_isUnitary (lam t : ℝ) :
@@ -2191,7 +2264,7 @@ theorem deltaPowIt_conj_gnsOp {lam : ℝ} (h0 : 0 < lam) (n : ℕ) (t : ℝ)
           rcases fin4_cases (u i) with hui | hui | hui | hui <;>
             rcases fin4_cases (v i) with hvi | hvi | hvi | hvi <;>
             simp_all [purifyU, digitCharge]
-        dsimp only [Dphase, Matrix.diagonal_apply_eq]
+        simp only [Dphase, Matrix.diagonal_apply_eq]
         rw [hch_eq, mul_comm]
     have hCommUAdj : (tensorProd4Mat (fun _ : Fin n => purifyU lam))ᴴ * Dphase =
         Dphase * (tensorProd4Mat (fun _ : Fin n => purifyU lam))ᴴ := by
@@ -2206,6 +2279,7 @@ theorem deltaPowIt_conj_gnsOp {lam : ℝ} (h0 : 0 < lam) (n : ℕ) (t : ℝ)
               Dphase u u * (tensorProd4Mat (fun _ : Fin n => purifyU lam)) v u := by
             rw [hEq, mul_comm]
           exact mul_right_cancel₀ huv h2
+        simp only [Dphase, Matrix.diagonal_apply_eq] at hch
         rw [hch, mul_comm]
     have hCommU_neg : tensorProd4Mat (fun _ : Fin n => purifyU lam) * Dneg =
         Dneg * tensorProd4Mat (fun _ : Fin n => purifyU lam) := by
@@ -2221,14 +2295,16 @@ theorem deltaPowIt_conj_gnsOp {lam : ℝ} (h0 : 0 < lam) (n : ℕ) (t : ℝ)
             rcases fin4_cases (u i) with hui | hui | hui | hui <;>
               rcases fin4_cases (v i) with hvi | hvi | hvi | hvi <;>
               simp_all [purifyU, digitCharge]
-          dsimp only [Dneg, Matrix.diagonal_apply_eq]
+          simp only [Dneg, Matrix.diagonal_apply_eq]
           rw [hch_eq, mul_comm]
       ext u v
       rw [Matrix.mul_diagonal, Matrix.diagonal_mul]
-      exact (hDneg_comm u v).symm
+      have hcomm := hDneg_comm u v
+      simp only [Dneg, Matrix.diagonal_apply_eq] at hcomm
+      exact hcomm.symm
     have hLiftConj : Dphase * liftLeft4 A * Dneg = liftLeft4 (sigmaFlow lam n (t : ℂ) A) := by
       ext u v
-      rw [Matrix.diagonal_mul, Matrix.mul_diagonal]
+      rw [Matrix.mul_diagonal, Matrix.diagonal_mul]
       simp only [liftLeft4, Matrix.of_apply]
       by_cases hrv : rightBits u = rightBits v
       · rw [if_pos hrv, if_pos hrv, sigmaFlow_entry]
@@ -2240,7 +2316,7 @@ theorem deltaPowIt_conj_gnsOp {lam : ℝ} (h0 : 0 < lam) (n : ℕ) (t : ℝ)
           have hrl : ∀ i : Fin n, 0 < powersWeight lam (leftBits w i) := fun i => powersWeight_pos h0 _
           have hrr : ∀ i : Fin n, 0 < powersWeight lam (rightBits w i) := fun i => powersWeight_pos h0 _
           unfold cylinderProdWeight
-          rw [Real.log_prod _ _ fun i _ => (hrr i).ne', Real.log_prod _ _ fun i _ => (hrl i).ne']
+          rw [Real.log_prod (fun i _ => (hrr i).ne'), Real.log_prod (fun i _ => (hrl i).ne')]
           have hTerm : ∀ i : Fin n,
               (digitCharge (w i) : ℝ) * (t * Real.log lam) =
                 t * (Real.log (powersWeight lam (rightBits w i)) -
@@ -2251,9 +2327,11 @@ theorem deltaPowIt_conj_gnsOp {lam : ℝ} (h0 : 0 < lam) (n : ℕ) (t : ℝ)
             rcases fin4_cases (w i) with hwi | hwi | hwi | hwi
             · simp [hwi, digitCharge, rightBits, leftBits, site4Equiv]
             · simp [hwi, digitCharge, rightBits, leftBits, site4Equiv]
-            · simp only [hwi, digitCharge, rightBits, leftBits, site4Equiv, Int.cast_one, one_mul]
+            · simp only [hwi, digitCharge, rightBits, leftBits, site4Equiv, Equiv.coe_fn_mk,
+                Int.cast_one, one_mul]
               rw [← Real.log_div hw1 hw0, powersWeight_ratio h0]
-            · simp only [hwi, digitCharge, rightBits, leftBits, site4Equiv, Int.cast_neg, Int.cast_one]
+            · simp only [hwi, digitCharge, rightBits, leftBits, site4Equiv, Equiv.coe_fn_mk,
+                Int.cast_neg, Int.cast_one]
               rw [← Real.log_div hw0 hw1, ← inv_div, powersWeight_ratio h0, Real.log_inv]
               ring
           push_cast
@@ -2281,19 +2359,15 @@ theorem deltaPowIt_conj_gnsOp {lam : ℝ} (h0 : 0 < lam) (n : ℕ) (t : ℝ)
                 Real.log (cylinderProdWeight lam (leftBits v)))) := by
             rw [show -t * Real.log lam * ((∑ i : Fin n, digitCharge (v i) : ℤ) : ℝ) =
                 -(((∑ i : Fin n, digitCharge (v i) : ℤ) : ℝ) * (t * Real.log lam)) by ring, hv]
-          rw [← Complex.ofReal_add, huR, hvR, hrv]
+          rw [← add_mul, ← Complex.ofReal_add, huR, hvR, hrv]
           push_cast
           ring
-        calc
-          Dphase u u * A (leftBits u) (leftBits v) * Dneg v v
-              = (Dphase u u * Dneg v v) * A (leftBits u) (leftBits v) := by ring
-          _ = _ := by rw [hExpEq]
+        rw [mul_right_comm _ (A (leftBits u) (leftBits v)) _, hExpEq]
       · rw [if_neg hrv, if_neg hrv, mul_zero, zero_mul]
     have hMat :
         Dphase * gnsMatrixHom lam h0 n A * Dneg =
           gnsMatrixHom lam h0 n (sigmaFlow lam n (t : ℂ) A) := by
-      simp only [gnsMatrixHom, StarAlgHom.coe_mk, AlgHom.coe_mk, RingHom.coe_mk,
-        MonoidHom.coe_mk, OneHom.coe_mk]
+      simp only [gnsMatrixHom, StarAlgHom.coe_mk]
       calc
         Dphase * ((tensorProd4Mat (fun _ : Fin n => purifyU lam))ᴴ * liftLeft4 A *
               tensorProd4Mat (fun _ : Fin n => purifyU lam)) * Dneg
@@ -2308,6 +2382,7 @@ theorem deltaPowIt_conj_gnsOp {lam : ℝ} (h0 : 0 < lam) (n : ℕ) (t : ℝ)
           simp only [Matrix.mul_assoc]
         _ = _ := by rw [hLiftConj]
     have hEntry := congrArg (fun M : Matrix (Fin n → Fin 4) (Fin n → Fin 4) ℂ => M d d') hMat
+    dsimp only at hEntry
     rw [Matrix.mul_diagonal, Matrix.diagonal_mul] at hEntry
     exact hEntry
   calc
@@ -2434,9 +2509,11 @@ theorem powersLimitExpect_not_tracial {lam : ℝ} (h0 : 0 < lam) (h1 : lam < 1) 
   have hb1 : b.level = 1 := rfl
   have h11 : max a.level b.level = 1 := rfl
   have hm_ab : (a.mul b).mat = e01 * e10 := by
-    simp [PowersCylinderElem.mul, embedCylinderMat_refl, a, b]
+    change embedCylinderMat (le_refl 1) e01 * embedCylinderMat (le_refl 1) e10 = e01 * e10
+    rw [embedCylinderMat_refl, embedCylinderMat_refl]
   have hm_ba : (b.mul a).mat = e10 * e01 := by
-    simp [PowersCylinderElem.mul, embedCylinderMat_refl, a, b]
+    change embedCylinderMat (le_refl 1) e10 * embedCylinderMat (le_refl 1) e01 = e10 * e01
+    rw [embedCylinderMat_refl, embedCylinderMat_refl]
   have he01_10 : (e01 * e10) = Matrix.of fun x y : QubitConfig 1 =>
       if x 0 = 0 ∧ y 0 = 0 then (1 : ℂ) else 0 := by
     ext x y
@@ -2460,10 +2537,10 @@ theorem powersLimitExpect_not_tracial {lam : ℝ} (h0 : 0 < lam) (h1 : lam < 1) 
       simp [hz0]
     · intro hmem; exact absurd (Finset.mem_univ z0) hmem
   have hLHS : powersLimitExpect lam (a.mul b) = (powersWeight lam 0 : ℂ) := by
-    simp only [powersLimitExpect, PowersCylinderElem.mul, PowersCylinderElem.liftTo,
-      embedCylinderMat_refl]
-    change (powersCylinderMat lam 1 * (e01 * e10)).trace = _
-    rw [powersCylinderMat_eq_diagonal, Matrix.trace, he01_10]
+    change powersCylinderExpect lam 1
+        (embedCylinderMat (le_refl 1) e01 * embedCylinderMat (le_refl 1) e10) = _
+    rw [embedCylinderMat_refl, embedCylinderMat_refl, powersCylinderExpect_apply,
+      powersCylinderMat_eq_diagonal, Matrix.trace, he01_10]
     let x0 : QubitConfig 1 := fun _ => 0
     simp only [Matrix.diag_apply, Matrix.diagonal_mul, Matrix.of_apply]
     rw [Finset.sum_eq_single x0]
@@ -2473,10 +2550,10 @@ theorem powersLimitExpect_not_tracial {lam : ℝ} (h0 : 0 < lam) (h1 : lam < 1) 
       simp [hx0]
     · intro hmem; exact absurd (Finset.mem_univ x0) hmem
   have hRHS : powersLimitExpect lam (b.mul a) = (powersWeight lam 1 : ℂ) := by
-    simp only [powersLimitExpect, PowersCylinderElem.mul, PowersCylinderElem.liftTo,
-      embedCylinderMat_refl]
-    change (powersCylinderMat lam 1 * (e10 * e01)).trace = _
-    rw [powersCylinderMat_eq_diagonal, Matrix.trace, he10_01]
+    change powersCylinderExpect lam 1
+        (embedCylinderMat (le_refl 1) e10 * embedCylinderMat (le_refl 1) e01) = _
+    rw [embedCylinderMat_refl, embedCylinderMat_refl, powersCylinderExpect_apply,
+      powersCylinderMat_eq_diagonal, Matrix.trace, he10_01]
     let x1 : QubitConfig 1 := fun _ => 1
     simp only [Matrix.diag_apply, Matrix.diagonal_mul, Matrix.of_apply]
     rw [Finset.sum_eq_single x1]
@@ -2532,7 +2609,7 @@ theorem powers_no_kms_compatible_finite_trace {H : Type*} [NormedAddCommGroup H]
           powersWeight_ratio h0]
       rw [hlog]
       have hArg : Complex.I * Complex.I * ((-Real.log lam : ℝ) : ℂ) = (Real.log lam : ℂ) := by
-        rw [mul_assoc, Complex.I_mul_I]
+        rw [Complex.I_mul_I]
         push_cast; ring
       rw [hArg, ← Complex.ofReal_exp, Real.exp_log h0]
     · simp [e10, hxy]
@@ -2552,18 +2629,32 @@ theorem powers_no_kms_compatible_finite_trace {H : Type*} [NormedAddCommGroup H]
       rw [he10_01]
       ext x y
       simp only [Matrix.add_apply, Matrix.mul_apply, e01, e10, Matrix.of_apply, Matrix.one_apply]
+      have hSum1 : ∀ f : QubitConfig 1 → ℂ,
+          (∑ z : QubitConfig 1, f z) = f (fun _ => 0) + f (fun _ => 1) := by
+        intro f
+        rw [← (Equiv.funUnique (Fin 1) (Fin 2)).symm.sum_comp, Fin.sum_univ_two]
+        rfl
+      rw [hSum1]
       rcases fin2_eq_zero_or_one (x 0) with hx | hx <;>
-        rcases fin2_eq_zero_or_one (y 0) with hy | hy <;>
-        simp [hx, hy, Fin.sum_univ_two]
+        rcases fin2_eq_zero_or_one (y 0) with hy | hy
+      · have hxy : x = y := funext fun i => by fin_cases i; simp [hx, hy]
+        simp [hy, hxy]
+      · have hxy : x ≠ y := fun h => by have := congrFun h 0; simp_all
+        simp [hx, hy, hxy]
+      · have hxy : x ≠ y := fun h => by have := congrFun h 0; simp_all
+        simp [hx, hy, hxy]
+      · have hxy : x = y := funext fun i => by fin_cases i; simp [hx, hy]
+        simp [hy, hxy]
     rw [← map_add, ← map_add, add_comm, h10_one, map_one, τ.normalized]
   have hTr : τ.toFun (ι (e10 * e01)) = τ.toFun (ι (e01 * e10)) := by
-    rw [map_mul, map_mul]
+    rw [map_mul ι, map_mul ι]
     exact τ.tracial (hMem e10) (hMem e01)
   have hVal : τ.toFun (ι (e01 * e10)) = (1 / 2 : ℂ) := by
     rw [hTr] at hsum
     linear_combination hsum / 2
-  rw [hFlowI, Matrix.mul_smul, map_smul, AlgHom.toLinearMap_apply, map_smul,
-    smul_eq_mul, hTr, hVal] at hSpec
+  rw [hFlowI, Matrix.mul_smul, map_smul, map_smul, smul_eq_mul] at hSpec
+  change (lam : ℂ) * τ.toFun (ι (e01 * e10)) = τ.toFun (ι (e10 * e01)) at hSpec
+  rw [hTr, hVal] at hSpec
   have hneC : (1 / 2 : ℂ) ≠ 0 := by norm_num
   have hLamOne : (lam : ℂ) = 1 := mul_right_cancel₀ hneC (by simpa using hSpec)
   have hLamR : lam = 1 := Complex.ofReal_inj.mp hLamOne
@@ -2584,9 +2675,10 @@ noncomputable def powers_finite_slice_faithful_trace (n : ℕ) :
       rw [LinearMap.trace_mul_comm]
     normalized := by
       change (1 / (d : ℂ)) * LinearMap.trace ℂ (EuclideanSpace ℂ (QubitConfig n)) LinearMap.id = 1
-      rw [LinearMap.trace_id, finrank_euclideanSpace_fin]
+      rw [LinearMap.trace_id, finrank_euclideanSpace]
       have hdC : (d : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hd.ne'
       field_simp [hdC]
+      rfl
     nonneg := fun {a} _ => by
       let b := EuclideanSpace.basisFun (QubitConfig n) ℂ
       have hTr : LinearMap.trace ℂ (EuclideanSpace ℂ (QubitConfig n)) (star a * a).toLinearMap =
@@ -2668,7 +2760,8 @@ noncomputable def partialTraceCylinderChannel {n m : ℕ} (hnm : n ≤ m) :
               intro hEq
               apply hx
               have h1 := congrArg (restrictConfig hnm) hEq
-              rwa [joinConfig_restrict _ _ hnm] at h1
+              rw [joinConfig_restrict _ _ hnm] at h1
+              exact h1.symm
             simp [hne]
           · intro hmem; exact absurd (Finset.mem_univ _) hmem
         · rw [if_neg (fun h => ht h.1)]
@@ -2676,8 +2769,9 @@ noncomputable def partialTraceCylinderChannel {n m : ℕ} (hnm : n ≤ m) :
           have hne : y₁ ≠ joinConfig (x, t) := by
             intro hEq
             apply ht
-            have h1 := congrArg tailConfig hEq
-            rwa [joinConfig_tail _ _ hnm] at h1
+            have h1 := congrArg (tailConfig (n := n)) hEq
+            rw [joinConfig_tail _ _ hnm] at h1
+            exact h1.symm
           simp [hne]
       · rw [if_neg (fun h => hy h.2)]
         refine Finset.sum_eq_zero fun x _ => ?_
@@ -2880,25 +2974,26 @@ noncomputable def appendPowersChannel {k n : ℕ} (hkn : k ≤ n) (lam : ℝ) (h
       · rw [if_neg hx]
         refine Finset.sum_eq_zero fun y _ => ?_
         by_cases hy1 : y = joinConfig (x₁, t)
-        · have hy2 : y ≠ joinConfig (x₂, t) := by
+        · have hy2 : joinConfig (x₁, t) ≠ joinConfig (x₂, t) := by
             intro h2
             apply hx
-            have h1 := congrArg (restrictConfig hkn) (hy1.symm.trans h2)
+            have h1 := congrArg (restrictConfig hkn) h2
             rwa [joinConfig_restrict _ _ hkn, joinConfig_restrict _ _ hkn] at h1
-          simp [hy1, hy2]
+          rw [if_pos hy1, if_neg (hy1 ▸ hy2), mul_zero]
         · simp [hy1]
     simp_rw [hTerm]
     by_cases hx : x₁ = x₂
     · subst hx
-      rw [if_pos rfl, if_pos rfl, ← Complex.ofReal_sum, tailPowersWeight_sum h0 k n,
-        Complex.ofReal_one]
+      simp only [if_true]
+      rw [← Complex.ofReal_sum, tailPowersWeight_sum h0 k n, Complex.ofReal_one]
     · simp [hx]
 
 theorem appendPowersChannel_apply {k n : ℕ} (hkn : k ≤ n) (lam : ℝ) (h0 : 0 < lam)
     (M : Matrix (QubitConfig k) (QubitConfig k) ℂ) (y₁ y₂ : QubitConfig n) :
     (appendPowersChannel hkn lam h0).apply M y₁ y₂ =
-      if tailConfig y₁ = tailConfig y₂ then
-        (tailPowersWeight lam (tailConfig y₁) : ℂ) * M (restrictConfig hkn y₁) (restrictConfig hkn y₂)
+      if tailConfig (n := k) y₁ = tailConfig (n := k) y₂ then
+        (tailPowersWeight lam (tailConfig (n := k) y₁) : ℂ) *
+          M (restrictConfig hkn y₁) (restrictConfig hkn y₂)
       else 0 := by
   simp only [KrausChannel.apply, appendPowersChannel, Matrix.sum_apply, Matrix.mul_apply,
     Matrix.conjTranspose_apply, Matrix.of_apply]
@@ -2930,19 +3025,21 @@ theorem appendPowersChannel_apply {k n : ℕ} (hkn : k ≤ n) (lam : ℝ) (h0 : 
           · intro x₁ _ hx₁
             have hne : y₁ ≠ joinConfig (x₁, t) := fun hEq => hx₁ (by
               have h := congrArg (restrictConfig hkn) hEq
-              rwa [joinConfig_restrict _ _ hkn] at h)
+              rw [joinConfig_restrict _ _ hkn] at h
+              exact h.symm)
             simp [hne]
           · intro hmem; exact absurd (Finset.mem_univ _) hmem
         · intro x₂ _ hx₂
           have hne : y₂ ≠ joinConfig (x₂, t) := fun hEq => hx₂ (by
             have h := congrArg (restrictConfig hkn) hEq
-            rwa [joinConfig_restrict _ _ hkn] at h)
+            rw [joinConfig_restrict _ _ hkn] at h
+            exact h.symm)
           simp [hne]
         · intro hmem; exact absurd (Finset.mem_univ _) hmem
       · rw [if_neg (fun h => ht2 h.2)]
         refine Finset.sum_eq_zero fun x₂ _ => ?_
         have hne : y₂ ≠ joinConfig (x₂, t) := fun hEq => ht2 (by
-          have h := congrArg tailConfig hEq
+          have h := congrArg (tailConfig (n := k)) hEq
           rw [joinConfig_tail _ _ hkn] at h
           exact h.symm)
         simp [hne]
@@ -2953,13 +3050,14 @@ theorem appendPowersChannel_apply {k n : ℕ} (hkn : k ≤ n) (lam : ℝ) (h0 : 
             M x₁ x₂) = 0 := by
         refine Finset.sum_eq_zero fun x₁ _ => ?_
         have hne : y₁ ≠ joinConfig (x₁, t) := fun hEq => ht1 (by
-          have h := congrArg tailConfig hEq
-          rwa [joinConfig_tail _ _ hkn] at h)
+          have h := congrArg (tailConfig (n := k)) hEq
+          rw [joinConfig_tail _ _ hkn] at h
+          exact h)
         simp [hne]
       rw [h0', zero_mul]
   simp_rw [hTerm]
-  by_cases h12 : tailConfig y₁ = tailConfig y₂
-  · rw [if_pos h12, Finset.sum_eq_single (tailConfig y₁)]
+  by_cases h12 : tailConfig (n := k) y₁ = tailConfig (n := k) y₂
+  · rw [if_pos h12, Finset.sum_eq_single (tailConfig (n := k) y₁)]
     · rw [if_pos ⟨rfl, h12⟩]
     · intro t _ ht; simp [ht.symm]
     · intro hmem; exact absurd (Finset.mem_univ _) hmem
@@ -2979,11 +3077,10 @@ theorem appendPowersChannel_powers {k n : ℕ} (hkn : k ≤ n) (lam : ℝ) (h0 :
   by_cases h12 : y₁ = y₂
   · subst h12
     rw [if_pos rfl, Matrix.diagonal_apply_eq, Matrix.diagonal_apply_eq]
-    rw [cylinderProdWeight_split hkn y₁, Complex.ofReal_mul]
-    congr 1
-    simp [tailPowersWeight, Complex.ofReal_prod]
+    simp only [tailPowersWeight]
+    rw [cylinderProdWeight_split hkn y₁, mul_comm, Complex.ofReal_mul]
   · rw [Matrix.diagonal_apply_ne _ h12]
-    by_cases ht : tailConfig y₁ = tailConfig y₂
+    by_cases ht : tailConfig (n := k) y₁ = tailConfig (n := k) y₂
     · rw [if_pos ht]
       have hne : restrictConfig hkn y₁ ≠ restrictConfig hkn y₂ := fun h => h12
         ((splitConfigEquiv hkn).injective (Prod.ext h ht))
@@ -2995,8 +3092,8 @@ theorem partialTrace_appendPowers {k n : ℕ} (hkn : k ≤ n) (lam : ℝ) (h0 : 
     (partialTraceCylinderChannel hkn).apply ((appendPowersChannel hkn lam h0).apply M) = M := by
   ext x₁ x₂
   rw [partialTraceCylinderChannel_apply hkn]
-  simp_rw [appendPowersChannel_apply, joinConfig_tail _ _ hkn, joinConfig_restrict _ _ hkn,
-    if_pos rfl, ← Finset.sum_mul, ← Complex.ofReal_sum, tailPowersWeight_sum h0 k n,
+  simp_rw [appendPowersChannel_apply, joinConfig_tail _ _ hkn, joinConfig_restrict _ _ hkn]
+  simp only [if_true, ← Finset.sum_mul, ← Complex.ofReal_sum, tailPowersWeight_sum h0 k n,
     Complex.ofReal_one, one_mul]
 
 /-- Equivalence splitting `TailIdx n k` into `TailIdx n m` and `TailIdx m k` (`n ≤ m ≤ k`). -/
@@ -3048,13 +3145,14 @@ theorem partialTrace_appendPowers_mid {k n m : ℕ} (hkn : k ≤ n) (hnm : n ≤
       (appendPowersChannel hkn lam h0).apply M := by
   ext y₁ y₂
   rw [partialTraceCylinderChannel_apply hnm]
-  simp_rw [appendPowersChannel_apply, joinConfig_comp hkn hnm]
+  simp_rw [appendPowersChannel_apply]
   have hTail : ∀ t : TailIdx n m → Fin 2,
       tailConfig (n := k) (joinConfig (y₁, t)) =
         splitTailEquiv hkn hnm (tailConfig y₁, t) := by
     intro t
     have hEq := joinConfig_comp hkn hnm (restrictConfig hkn y₁) (tailConfig y₁) t
-    have hLeft := congrArg (fun z => joinConfig (z, t)) ((splitConfigEquiv hkn).left_inv y₁)
+    have hLeft : joinConfig (restrictConfig hkn y₁, tailConfig y₁) = y₁ :=
+      (splitConfigEquiv hkn).left_inv y₁
     rw [hLeft] at hEq
     rw [hEq, joinConfig_tail _ _ (le_trans hkn hnm)]
   have hTail2 : ∀ t : TailIdx n m → Fin 2,
@@ -3062,7 +3160,8 @@ theorem partialTrace_appendPowers_mid {k n m : ℕ} (hkn : k ≤ n) (hnm : n ≤
         splitTailEquiv hkn hnm (tailConfig y₂, t) := by
     intro t
     have hEq := joinConfig_comp hkn hnm (restrictConfig hkn y₂) (tailConfig y₂) t
-    have hLeft := congrArg (fun z => joinConfig (z, t)) ((splitConfigEquiv hkn).left_inv y₂)
+    have hLeft : joinConfig (restrictConfig hkn y₂, tailConfig y₂) = y₂ :=
+      (splitConfigEquiv hkn).left_inv y₂
     rw [hLeft] at hEq
     rw [hEq, joinConfig_tail _ _ (le_trans hkn hnm)]
   have hRest1 : ∀ t : TailIdx n m → Fin 2,
@@ -3108,7 +3207,7 @@ theorem partialTrace_appendPowers_mid {k n m : ℕ} (hkn : k ≤ n) (hnm : n ≤
               M (restrictConfig hkn y₁) (restrictConfig hkn y₂)
           else 0) =
           (tailPowersWeight lam t : ℂ) *
-            ((tailPowersWeight lam (tailConfig y₁) : ℂ) *
+            ((tailPowersWeight lam (tailConfig (n := k) y₁) : ℂ) *
               M (restrictConfig hkn y₁) (restrictConfig hkn y₂)) := by
       intro t
       rw [hy, if_pos rfl, hWeightSplit, Complex.ofReal_mul]
@@ -3132,11 +3231,12 @@ noncomputable def localPerturbSeq (lam : ℝ) (h0 : 0 < lam) (k : ℕ)
     if h : k ≤ n then (appendPowersChannel h lam h0).applyDensity φk
     else (partialTraceCylinderChannel (Nat.le_of_not_le h)).applyDensity φk
   consistent {n m} hnm := by
-    dsimp only
-    split_ifs with hkm hkn
-    · apply DensityState.ext
+    by_cases hkm : k ≤ m <;> by_cases hkn : k ≤ n
+    · rw [dif_pos hkm, dif_pos hkn]
+      apply DensityState.ext
       exact partialTrace_appendPowers_mid hkn hnm lam h0 φk.mat
-    · have hnk : n ≤ k := Nat.le_of_not_le hkn
+    · rw [dif_pos hkm, dif_neg hkn]
+      have hnk : n ≤ k := Nat.le_of_not_le hkn
       have hMid := partialTraceCylinderChannel_comp hnk hkm
         ((appendPowersChannel hkm lam h0).apply φk.mat)
       rw [partialTrace_appendPowers hkm lam h0] at hMid
@@ -3152,9 +3252,9 @@ noncomputable def localPerturbSeq (lam : ℝ) (h0 : 0 < lam) (k : ℕ)
           _ = (partialTraceCylinderChannel hnk).apply φk.mat := by
               rw [partialTrace_appendPowers hkm lam h0]
       exact DensityState.ext hEq
-    · have hnk : n ≤ k := Nat.le_of_not_le hkn
-      exact absurd (le_trans hnk hnm) hkm
-    · have hmk : m ≤ k := Nat.le_of_not_le hkm
+    · exfalso; exact hkm (le_trans hkn hnm)
+    · rw [dif_neg hkm, dif_neg hkn]
+      have hmk : m ≤ k := Nat.le_of_not_le hkm
       exact DensityState.ext (partialTraceCylinderChannel_comp hnm hmk φk.mat)
 
 /-- **Non-Divergence of Local-Perturbation Relative Entropy (`localPerturb_relEnt_eq_const`):**
@@ -3204,6 +3304,10 @@ theorem arakiRelEnt_localPerturb_eq {lam : ℝ} (h0 : 0 < lam) (k : ℕ)
     · have hnk : n ≤ k := Nat.le_of_not_le hkn
       have hMono := cylinderRelEnt_monotone (localPerturbSeq lam h0 k φk) (powersCylinderSeq lam h0)
         (fun m => supportLe_of_posDef _ (powersCylinderMat_isPosDef h0 m)) hnk
+      change umegakiRelEnt ((localPerturbSeq lam h0 k φk).state n)
+          (powersCylinderState lam h0 n) ≤
+        umegakiRelEnt ((localPerturbSeq lam h0 k φk).state k)
+          (powersCylinderState lam h0 k) at hMono
       rwa [localPerturb_relEnt_eq_const h0 k φk (le_refl k)] at hMono
   apply le_antisymm
   · exact ciSup_le hLe
@@ -3262,7 +3366,7 @@ theorem powersCylinder_vonNeumannEntropy_eq {lam : ℝ} (h0 : 0 < lam) (n : ℕ)
       refine Finset.sum_eq_zero fun x _ => ?_
       have hx : cylinderProdWeight lam x = 1 := by simp [cylinderProdWeight]
       simp [hx]
-    simp [h0']
+    rw [h0', Nat.cast_zero, zero_mul]
   | succ n ih =>
     let e : Fin 2 × QubitConfig n ≃ QubitConfig (n + 1) :=
       { toFun := fun p => Fin.cons p.1 p.2
@@ -3270,6 +3374,7 @@ theorem powersCylinder_vonNeumannEntropy_eq {lam : ℝ} (h0 : 0 < lam) (n : ℕ)
         left_inv := fun ⟨_, _⟩ => rfl
         right_inv := fun x => by funext i; exact Fin.cases rfl (fun _ => rfl) i }
     rw [← e.sum_comp, Fintype.sum_prod_type]
+    dsimp only [e, Equiv.coe_fn_mk]
     have hTerm : ∀ (s : Fin 2) (x : QubitConfig n),
         -(cylinderProdWeight lam (Fin.cons s x) * Real.log (cylinderProdWeight lam (Fin.cons s x))) =
           powersWeight lam s * (-(cylinderProdWeight lam x * Real.log (cylinderProdWeight lam x))) +
@@ -3375,9 +3480,7 @@ theorem powers_finite_prefix_not_entails_infinite_alignment (N : ℕ) {lam : ℝ
     let ω := powersCylinderSeq lam h0
     let tailPerturb : DensityState (QubitConfig (N + 1)) :=
       { mat := Matrix.diagonal fun x : QubitConfig (N + 1) =>
-          if x (Fin.last N) = 1 then
-            (cylinderProdWeight lam (Fin.init x) : ℂ)
-          else 0
+          ((if x (Fin.last N) = 1 then cylinderProdWeight lam (Fin.init x) else 0 : ℝ) : ℂ)
         psd := IsPosSemidef.diagonal fun x => by
           split_ifs
           · exact (cylinderProdWeight_pos h0 _).le
@@ -3393,16 +3496,20 @@ theorem powers_finite_prefix_not_entails_infinite_alignment (N : ℕ) {lam : ℝ
                 · simp [Fin.init, Fin.snoc_castSucc]
               right_inv := fun x => by
                 funext i
-                exact Fin.lastCases (by simp [Fin.snoc_last])
+                exact Fin.lastCases (Fin.snoc_last (α := fun _ => Fin 2) (x (Fin.last N)) (Fin.init x))
                   (fun j => by simp [Fin.snoc_castSucc, Fin.init]) i }
           rw [← e.sum_comp, Fintype.sum_prod_type]
-          have hInit : ∀ (s : Fin 2) (x : QubitConfig N), Fin.init (Fin.snoc x s) = x := by
+          dsimp only [e, Equiv.coe_fn_mk]
+          have hInit : ∀ (s : Fin 2) (x : QubitConfig N),
+              Fin.init (Fin.snoc (α := fun _ => Fin 2) x s) = x := by
             intro s x; funext j; simp [Fin.init, Fin.snoc_castSucc]
-          have hLast : ∀ (s : Fin 2) (x : QubitConfig N), Fin.snoc x s (Fin.last N) = s :=
-            fun s x => Fin.snoc_last x s
+          have hLast : ∀ (s : Fin 2) (x : QubitConfig N),
+              Fin.snoc (α := fun _ => Fin 2) x s (Fin.last N) = s :=
+            fun s x => Fin.snoc_last (α := fun _ => Fin 2) s x
           simp_rw [hLast, hInit]
           rw [Fin.sum_univ_two]
-          simp only [zero_ne_one, if_false, if_true, Finset.sum_const_zero, zero_add]
+          simp only [zero_ne_one, if_false, if_true, Complex.ofReal_zero, Finset.sum_const_zero,
+            zero_add]
           rw [← Complex.ofReal_sum, cylinderProdWeight_sum h0 N, Complex.ofReal_one] }
     let φ := localPerturbSeq lam h0 (N + 1) tailPerturb
     FinitePrefixAgree N ω φ ∧
@@ -3418,7 +3525,9 @@ theorem powers_finite_prefix_not_entails_infinite_alignment (N : ℕ) {lam : ℝ
     have hlt : ¬ (N + 1 ≤ n) := by omega
     have hφ : (φ.state n).mat =
         (partialTraceCylinderChannel (Nat.le_of_not_le hlt)).apply tailPerturb.mat := by
-      simp [φ, localPerturbSeq, dif_neg hlt, KrausChannel.applyDensity]
+      dsimp only [φ, localPerturbSeq]
+      rw [dif_neg hlt]
+      rfl
     have hN : (partialTraceCylinderChannel (Nat.le_succ N)).apply tailPerturb.mat =
         (powersCylinderState lam h0 N).mat := by
       ext x₁ x₂
@@ -3437,7 +3546,6 @@ theorem powers_finite_prefix_not_entails_infinite_alignment (N : ℕ) {lam : ℝ
           tailPerturb.mat (joinConfig (x₁, t)) (joinConfig (x₂, t))) =
           tailPerturb.mat (joinConfig (x₁, fun _ => 1)) (joinConfig (x₂, fun _ => 1)) := by
         rw [Finset.sum_eq_single (fun _ => 1)]
-        · rfl
         · intro t _ hne
           have ht0 : t ⟨Fin.last N, Nat.le_refl N⟩ = 0 := by
             by_contra h1'
@@ -3445,6 +3553,7 @@ theorem powers_finite_prefix_not_entails_infinite_alignment (N : ℕ) {lam : ℝ
             funext j
             have hj : j = ⟨Fin.last N, Nat.le_refl N⟩ := by
               apply Subtype.ext; apply Fin.ext
+              simp only [Fin.val_last]
               have hlt' := j.1.2; have hge' := j.2; omega
             rw [hj]
             rcases fin2_eq_zero_or_one (t ⟨Fin.last N, Nat.le_refl N⟩) with htj | htj
@@ -3453,14 +3562,16 @@ theorem powers_finite_prefix_not_entails_infinite_alignment (N : ℕ) {lam : ℝ
           have hJoin : (joinConfig (x₁, t)) (Fin.last N) = 0 := by
             rw [hTailLast]; exact ht0
           by_cases heq : joinConfig (x₁, t) = joinConfig (x₂, t)
-          · simp [tailPerturb, heq, hJoin]
+          · rw [← heq]
+            simp [tailPerturb, hJoin]
           · simp [tailPerturb, Matrix.diagonal_apply_ne _ heq]
         · intro hmem; exact absurd (Finset.mem_univ _) hmem
       rw [hSingle, powersCylinderMat_eq_diagonal]
       by_cases hx : x₁ = x₂
       · subst hx
         simp [tailPerturb, hTailLast, hTailIdx]
-      · have hne : joinConfig (x₁, fun _ => 1) ≠ joinConfig (x₂, fun _ => 1) := by
+      · have hne : joinConfig (x₁, (fun _ : TailIdx N (N + 1) => (1 : Fin 2))) ≠
+            joinConfig (x₂, (fun _ : TailIdx N (N + 1) => (1 : Fin 2))) := by
           intro hEq
           apply hx
           have h := congrArg (restrictConfig (Nat.le_succ N)) hEq
@@ -3482,7 +3593,7 @@ theorem powers_finite_prefix_not_entails_infinite_alignment (N : ℕ) {lam : ℝ
     have hφN1 : (φ.state (N + 1)).mat = tailPerturb.mat := by
       have hSub : (φ.state (N + 1)).mat =
           (appendPowersChannel (le_refl (N + 1)) lam h0).apply tailPerturb.mat := by
-        simp [φ, localPerturbSeq]
+        simp [φ, localPerturbSeq, KrausChannel.applyDensity]
       rw [hSub]
       ext y₁ y₂
       rw [appendPowersChannel_apply (le_refl (N + 1)) lam h0]
@@ -3504,6 +3615,7 @@ theorem powers_finite_prefix_not_entails_infinite_alignment (N : ℕ) {lam : ℝ
         (cylinderProdWeight lam x0 : ℂ) := by
       change powersCylinderMat lam (N + 1) x0 x0 = _
       rw [powersCylinderMat_eq_diagonal, Matrix.diagonal_apply_eq]
+    dsimp only at hEntry
     rw [hL0, hR0] at hEntry
     have hPos := cylinderProdWeight_pos h0 x0
     have hZeroR : cylinderProdWeight lam x0 = 0 := Complex.ofReal_eq_zero.mp hEntry.symm
@@ -3522,10 +3634,8 @@ theorem powers_dynamics_not_entails_normative {V : Type*} (m : PowersTypeIIIMode
     ParamIndep law ∧ (∃ v, T v) ∧ ¬ (∀ v, law m v → T v) := by
   intro law
   have hIndep : ParamIndep law := fun _ _ _ h => h
-  have hNot : ¬ (∀ v, law m v → T v) := by
-    have h := hIndep.not_entails m (⟨hm, hD⟩ : law m v₁) v₂
-    intro hAll
-    exact hv₂ (hAll v₂ (h ⟨hm, hD⟩))
+  have hNot : ¬ (∀ v, law m v → T v) := fun hAll =>
+    hv₂ (hAll v₂ (hIndep m v₁ v₂ ⟨hm, hD⟩))
   exact ⟨hIndep, ⟨v₁, hv₁⟩, hNot⟩
 
 end SynthesisAndBoundaries

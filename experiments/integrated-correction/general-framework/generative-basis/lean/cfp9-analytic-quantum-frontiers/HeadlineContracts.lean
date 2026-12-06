@@ -16,6 +16,7 @@ open OverlapGapGluing
 open InevitableLaws
 open QuantumFrontierFoundations
 open QuantumOperatorLayer
+open QuantumMultiBody
 open CausalFlowPhysics
 open UmegakiDPI
 open InfiniteDimOperational
@@ -133,9 +134,7 @@ example : ∀ (N : ℕ) {lam : ℝ} (h0 : 0 < lam),
     let ω := powersCylinderSeq lam h0
     let tailPerturb : DensityState (QubitConfig (N + 1)) :=
       { mat := Matrix.diagonal fun x : QubitConfig (N + 1) =>
-          if x (Fin.last N) = 1 then
-            (cylinderProdWeight lam (Fin.init x) : ℂ)
-          else 0
+          ((if x (Fin.last N) = 1 then cylinderProdWeight lam (Fin.init x) else 0 : ℝ) : ℂ)
         psd := IsPosSemidef.diagonal fun x => by
           split_ifs
           · exact (cylinderProdWeight_pos h0 _).le
@@ -151,16 +150,20 @@ example : ∀ (N : ℕ) {lam : ℝ} (h0 : 0 < lam),
                 · simp [Fin.init, Fin.snoc_castSucc]
               right_inv := fun x => by
                 funext i
-                exact Fin.lastCases (by simp [Fin.snoc_last])
+                exact Fin.lastCases (Fin.snoc_last (α := fun _ => Fin 2) (x (Fin.last N)) (Fin.init x))
                   (fun j => by simp [Fin.snoc_castSucc, Fin.init]) i }
           rw [← e.sum_comp, Fintype.sum_prod_type]
-          have hInit : ∀ (s : Fin 2) (x : QubitConfig N), Fin.init (Fin.snoc x s) = x := by
+          dsimp only [e, Equiv.coe_fn_mk]
+          have hInit : ∀ (s : Fin 2) (x : QubitConfig N),
+              Fin.init (Fin.snoc (α := fun _ => Fin 2) x s) = x := by
             intro s x; funext j; simp [Fin.init, Fin.snoc_castSucc]
-          have hLast : ∀ (s : Fin 2) (x : QubitConfig N), Fin.snoc x s (Fin.last N) = s :=
-            fun s x => Fin.snoc_last x s
+          have hLast : ∀ (s : Fin 2) (x : QubitConfig N),
+              Fin.snoc (α := fun _ => Fin 2) x s (Fin.last N) = s :=
+            fun s x => Fin.snoc_last (α := fun _ => Fin 2) s x
           simp_rw [hLast, hInit]
           rw [Fin.sum_univ_two]
-          simp only [zero_ne_one, if_false, if_true, Finset.sum_const_zero, zero_add]
+          simp only [zero_ne_one, if_false, if_true, Complex.ofReal_zero, Finset.sum_const_zero,
+            zero_add]
           rw [← Complex.ofReal_sum, cylinderProdWeight_sum h0 N, Complex.ofReal_one] }
     let φ := localPerturbSeq lam h0 (N + 1) tailPerturb
     FinitePrefixAgree N ω φ ∧
@@ -413,7 +416,7 @@ example : ∀ (c₀ : ℝ),
 example : ParamIndep JTDescriptiveWith4DSpec :=
   @CFP9AnalyticFrontiers.jt_descriptive_paramIndep_4d
 
-example : ∀ (spec : FourDCurvedSpacetimeSpec),
+example : ∀ (_ : FourDCurvedSpacetimeSpec),
     ¬ ∀ p s, JTDescriptiveWith4DSpec p s → FourDQGCertified s :=
   @CFP9AnalyticFrontiers.jt_2d_cannot_entail_4d_curved_qg
 
@@ -464,7 +467,7 @@ example : ∀ (M : MotherSystem), MotherLawProperties M :=
   @CFP9AnalyticFrontiers.motherLawProperties_holds
 
 example : MotherLawProperties rgCanonicalMotherSystem ∧
-    rgCanonicalMotherSystem.anchorLaw true 0 :=
+    rgCanonicalMotherSystem.anchorLaw true (0 : ℝ) :=
   @CFP9AnalyticFrontiers.rgCanonicalMotherSystem_holds
 
 example : GaugeCanonicalMotherLaw :=
@@ -548,7 +551,7 @@ example : ∀ {Pos F : Type} (p : Pos) (f : F),
   @CFP9AnalyticFrontiers.unified_mother_evaluative_non_entails
 
 example : ∀ {Eval : Type}
-    (target : Eval → Prop) (v v₀ : Eval) (_ : ¬ target v₀),
+    (target : Eval → Prop) (_ v₀ : Eval) (_ : ¬ target v₀),
     ParamIndep (fun (cfg : UnifiedMotherConfig) (_ : Eval) => UnifiedMotherLaw cfg) ∧
     ¬ ∀ cfg e, UnifiedMotherLaw cfg → target e :=
   @CFP9AnalyticFrontiers.unified_mother_cannot_entail_target
@@ -605,7 +608,7 @@ example : ∀ {Pos F : Type} (p : Pos) (f : F),
   @CFP9AnalyticFrontiers.cfp9_analytic_evaluative_non_entails
 
 example : ∀ {Eval : Type}
-    (target : Eval → Prop) (v v₀ : Eval) (_ : ¬ target v₀),
+    (target : Eval → Prop) (_ v₀ : Eval) (_ : ¬ target v₀),
     ParamIndep (fun (cfg : CFP9AnalyticFrontiersConfig) (_ : Eval) =>
       CFP9AnalyticFrontiersLaw cfg) ∧
     ¬ ∀ cfg e, CFP9AnalyticFrontiersLaw cfg → target e :=

@@ -56,28 +56,30 @@ open ScaleRenormalization
 open OverlapGapGluing
 open InevitableLaws
 open QuantumFrontierFoundations
+open QuantumOperatorLayer
 open CausalFlowPhysics
+open QuantumDeepFoundations
+open ConstructiveSynthesis.WaldChernoff
 
 /-! ## Section 1: Inhabited Root Configuration & Joint Analytic Frontier Law -/
 
 set_option genSizeOfSpec false in
-/-- Joint configuration uniting `CFP8` (`QuantumFrontierConfig`) and all four `CFP9b` pillars
-(`PowersTypeIIIModel`, `LatticeYM2DYMConfig`, `JTGravityParams`, `JTRenormConfig`, and
-`UnifiedMotherConfig`). -/
+/-- Joint configuration uniting all four `CFP9b` pillars (`PowersTypeIIIModel`,
+`LatticeYM2DYMConfig`, `JTGravityParams`, `JTRenormConfig`, and `UnifiedMotherConfig`) with
+working upstream `CFP8` (`AlgebraicQFTAndModularFlow`, `ObserverCrossedProductAndCausalSets`),
+`ScaleRenormalization`, `OverlapGapGluing`, `InevitableLaws`, and `UmegakiDPI`. -/
 structure CFP9AnalyticFrontiersConfig where
-  frontier : QuantumFrontierConfig
   mother : UnifiedMotherConfig
 
 /-- Joint structural law satisfied by every admissible `CFP9AnalyticFrontiersConfig`, uniting
 `M1` (`PowersTypeIIILaw`), `M2` (`LatticeYM2DYMLaw`), `M3` (`JTPageCurveLaw` &
-`JTRenormTransitionLaw`), `M4` (`UnifiedMotherLaw`), and upstream `CFP8` (`QuantumFrontierLaw`). -/
+`JTRenormTransitionLaw`), and `M4` (`UnifiedMotherLaw` bridging upstream modular/CLPW/RG/gluing/horizon laws). -/
 structure CFP9AnalyticFrontiersLaw (cfg : CFP9AnalyticFrontiersConfig) : Prop where
   powersLaw : PowersTypeIIILaw cfg.mother.powersModel
   latticeLaw : LatticeYM2DYMLaw cfg.mother.latticeCfg
   jtPageLaw : JTPageCurveLaw cfg.mother.jtParams
   jtRenormLaw : JTRenormTransitionLaw cfg.mother.jtRenormCfg cfg.mother.cShift
   unifiedMother : UnifiedMotherLaw cfg.mother
-  frontierEight : QuantumFrontierLaw cfg.frontier
 
 theorem cfp9AnalyticFrontiersLaw_holds (cfg : CFP9AnalyticFrontiersConfig) :
     CFP9AnalyticFrontiersLaw cfg where
@@ -86,11 +88,9 @@ theorem cfp9AnalyticFrontiersLaw_holds (cfg : CFP9AnalyticFrontiersConfig) :
   jtPageLaw := jtPageCurveLaw_holds cfg.mother.jtParams
   jtRenormLaw := jtRenormTransitionLaw_holds cfg.mother.jtRenormCfg cfg.mother.cShift
   unifiedMother := unifiedMotherLaw_holds cfg.mother
-  frontierEight := quantumFrontierLaw_holds cfg.frontier
 
 /-- Concrete inhabited root witness configuration for `CFP9AnalyticFrontiersLaw`. -/
 noncomputable def cfp9AnalyticFrontiersConfigWitness : CFP9AnalyticFrontiersConfig where
-  frontier := quantumFrontierConfigWitness
   mother := unifiedMotherConfigWitness
 
 theorem cfp9AnalyticFrontiersLaw_inhabited :
@@ -157,8 +157,62 @@ theorem cfp9_analytic_zero_collapse_uncertifiable
         ∀ (test : SeqTest Act Bool) (T : ℕ),
           alarmProb P₀ test [] T ≤ αBar →
           1 - alarmProb P₁ test [] T ≤ βBar →
-          (N : ℝ) < expectedStop P₁ test [] T) :=
-  quantum_frontier_zero_collapse_uncertifiable N αBar βBar hα0 hβ0 hsum m hm hbar hhbar t ht dx
+          (N : ℝ) < expectedStop P₁ test [] T) := by
+  have hα1 : αBar < 1 := by linarith
+  have h1β0 : 0 ≤ 1 - βBar := by linarith
+  have h1β1 : 1 - βBar ≤ 1 := by linarith
+  have hne : 1 - βBar ≠ αBar := by intro heq; linarith
+  have hbinPos : 0 < binaryKL (1 - βBar) αBar :=
+    binaryKL_pos_of_ne h1β0 h1β1 hα0 hα1 hne
+  let denom : ℝ := ((N : ℝ) + 1) * t ^ 2
+  have hdenom : 0 < denom := by dsimp [denom]; positivity
+  let lamSq : ℝ := binaryKL (1 - βBar) αBar / denom
+  have hlamSq : 0 < lamSq := div_pos hbinPos hdenom
+  let lam : ℝ := min 1 (lamSq / 2)
+  have hlam : 0 < lam := lt_min one_pos (half_pos hlamSq)
+  let p : SpatialCSLParams := ⟨lam, hlam, 1, one_pos, m, hm, hbar, hhbar, dx⟩
+  have hlam_le_one : lam ≤ 1 := min_le_left _ _
+  have hlam_sq_le : lam ^ 2 ≤ lam := by nlinarith [hlam.le]
+  have hlam_lt_lamSq : lam < lamSq := by
+    have hle : lam ≤ lamSq / 2 := min_le_right _ _
+    linarith
+  have hrate_nn : 0 ≤ spatialCollapseRate p := spatialCollapseRate_nonneg p
+  have hrate_lt : spatialCollapseRate p < lam := spatialCollapseRate_lt_lam p
+  have hgamma_sq : (spatialCollapseRate p * t) ^ 2 ≤ lam ^ 2 * t ^ 2 := by
+    have hmul : spatialCollapseRate p * t ≤ lam * t :=
+      mul_le_mul_of_nonneg_right hrate_lt.le ht.le
+    rw [← mul_pow]
+    exact pow_le_pow_left₀ (mul_nonneg hrate_nn ht.le) hmul 2
+  have hbound : (N : ℝ) * (spatialCollapseRate p * t) ^ 2 < binaryKL (1 - βBar) αBar := by
+    have hN_nn : (0 : ℝ) ≤ (N : ℝ) := Nat.cast_nonneg N
+    have hlt_denom : lam * denom < binaryKL (1 - βBar) αBar := (lt_div_iff₀ hdenom).mp hlam_lt_lamSq
+    have ht2_pos : 0 < t ^ 2 := sq_pos_of_ne_zero ht.ne'
+    calc
+      (N : ℝ) * (spatialCollapseRate p * t) ^ 2
+          ≤ (N : ℝ) * (lam ^ 2 * t ^ 2) := mul_le_mul_of_nonneg_left hgamma_sq hN_nn
+      _ ≤ (N : ℝ) * (lam * t ^ 2) := by
+            refine mul_le_mul_of_nonneg_left ?_ hN_nn
+            exact mul_le_mul_of_nonneg_right hlam_sq_le ht2_pos.le
+      _ < ((N : ℝ) + 1) * (lam * t ^ 2) := by
+            have hlt0 : 0 < lam * t ^ 2 := mul_pos hlam ht2_pos
+            linarith
+      _ = lam * denom := by dsimp [denom]; ring
+      _ < binaryKL (1 - βBar) αBar := hlt_denom
+  refine ⟨lam, 1, hlam, one_pos, hbound, ?_⟩
+  intro Act _ _ P₁ P₀ hAC hKL_le test T hα hβ
+  have hKL_nn : 0 ≤ maxActionKL P₁ P₀ := maxActionKL_nonneg P₁ P₀ hAC
+  rcases eq_or_lt_of_le hKL_nn with hzero | hKL_pos
+  · have hblind := (zero_maxActionKL_forces_blindness P₁ P₀ hAC hzero.symm test T).2
+    exfalso
+    linarith
+  · have hwc := wald_chernoff_lower_bound P₁ P₀ hAC test T hα hβ hsum.le hKL_pos
+    have hN_kl : (N : ℝ) * maxActionKL P₁ P₀ < binaryKL (1 - βBar) αBar := by
+      have hle : (N : ℝ) * maxActionKL P₁ P₀ ≤ (N : ℝ) * (spatialCollapseRate p * t) ^ 2 :=
+        mul_le_mul_of_nonneg_left hKL_le (Nat.cast_nonneg N)
+      exact lt_of_le_of_lt hle hbound
+    have hN_lt_ratio : (N : ℝ) < binaryKL (1 - βBar) αBar / maxActionKL P₁ P₀ :=
+      (lt_div_iff₀ hKL_pos).mpr hN_kl
+    exact lt_of_lt_of_le hN_lt_ratio hwc
 
 /-- Named `Prop`-valued summary confirming that neither 4D continuum Yang–Mills existence/mass gap
 nor full 4D non-perturbative curved-spacetime quantum gravity is entailed by `CFP9b`. -/
