@@ -122,11 +122,13 @@ theorem kernel_certificate (P : Process S A) (guard : S → Prop) :
    invariant_iff_closedUnder.mpr fun x y kept step =>
      kernel_iff_held.mpr («所闭之承闭» (Steps P) guard x y (kernel_iff_held.mp kept) step)⟩
 
-/-- **No course from `s` leaves the guard exactly when some certificate contains `s`.** -/
+/-- **No course from `s` leaves the guard exactly when some certificate contains `s`**
+(routed through `Kernel.Modal.gfp_step_viability_iff_cert`). -/
 theorem kernel_iff_certificate {P : Process S A} {guard : S → Prop} {s : S} :
     Kernel P guard s ↔ ∃ K : S → Prop, K s ∧ Certificate P guard K :=
-  ⟨fun kept => ⟨Kernel P guard, kept, kernel_certificate P guard⟩,
-   fun ⟨_, held, cert⟩ => cert.kernel held⟩
+  (kernel_iff_gfp.trans (_root_.Becoming.Kernel.Modal.gfp_step_viability_iff_cert P guard s)).trans
+    ⟨fun ⟨K, hs, hWithin, hInv⟩ => ⟨K, hs, ⟨hWithin, hInv⟩⟩,
+     fun ⟨K, hs, cert⟩ => ⟨K, hs, cert.within, cert.closed⟩⟩
 
 /-- **The kernel is the largest certificate**: it is one, and it contains every other. -/
 theorem kernel_largest {P : Process S A} {guard : S → Prop} :

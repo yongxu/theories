@@ -49,9 +49,8 @@ condition each law names.
   `Amounts.toOrderedScale_interchange`, `Amounts.toOrderedScale_rightCancellative`). Over any
   carrier, a kernel network whose every node draws at most what its image under a permutation
   of the nodes supplies keeps each sublevel of its pooled storage closed under its allowed
-  steps (`Amounts.network_sublevel_closed`, by the kernel's `Network.neutral_of_links` and
-  `neutral_pair_invariant`). These are declared here, not in `Becoming.Amounts`, which does not
-  import the kernel.
+  steps (`Amounts.network_sublevel_closed`, declared in `Becoming.Amounts` alongside
+  `Amounts.toOrderedScale`).
 * **One model.** The stock along a run is a flow on one condition, balanced exactly where the
   process is balanced along the run (`Run.stockFlow_balances_iff`), so every law of balanced
   flows (renewal, dissipation, the kept history) applies to it.
@@ -65,50 +64,6 @@ namespace Becoming
 open Generative
 
 universe u
-
-/-! ## Amounts as a kernel ordered scale -/
-
-/-- Amounts as a kernel ordered scale: the same nothing, addition and order. -/
-def Amounts.toOrderedScale {A : Type} (M : Amounts A) : Kernel.DissipativeOpen.OrderedScale A where
-  zero := M.zero
-  add := M.add
-  le := M.le
-  le_refl := M.le_refl
-  le_trans := M.le_trans
-  zero_add := M.zero_add
-  add_zero := Amounts.add_zero (M := M)
-  add_le_add := fun {_ b c _} h₁ h₂ =>
-    M.le_trans (M.add_le_add_right c h₁) (Amounts.add_le_add_left (M := M) b h₂)
-
-/-- The addition of amounts, associative and commutative, has four-term interchange. -/
-theorem Amounts.toOrderedScale_interchange {A : Type} (M : Amounts A) :
-    Kernel.DissipativeOpen.Interchange M.toOrderedScale :=
-  fun a b c d =>
-    (M.add_assoc a b (M.add c d)).trans
-      ((congrArg (M.add a)
-          ((M.add_assoc b c d).symm.trans
-            ((congrArg (fun t => M.add t d) (M.add_comm b c)).trans (M.add_assoc c b d)))).trans
-        (M.add_assoc a c (M.add b d)).symm)
-
-/-- The order of amounts cancels on the right. -/
-theorem Amounts.toOrderedScale_rightCancellative {A : Type} (M : Amounts A) :
-    Kernel.DissipativeOpen.RightCancellative M.toOrderedScale :=
-  fun {_ _ c} h => M.le_of_add_le_add_right c h
-
-/-- Over any amounts carrier: if on every allowed joint step each node of a kernel network draws
-at most what the node `σ j` supplies, and `σ` permutes the node list, every sublevel of the pooled
-storage is closed under the pooled component's allowed steps. -/
-theorem Amounts.network_sublevel_closed {A : Type} (M : Amounts A) {ι : Type _} {X : Type _}
-    {U : Type _} (N : Kernel.DissipativeOpen.Network A M.toOrderedScale ι X U) (σ : ι → ι)
-    (hσ : (N.nodes.map σ).Perm N.nodes) {Allowed : X → U → Prop}
-    (hLink : ∀ x u, Allowed x u → ∀ j, j ∈ N.nodes → M.le (N.inRate j x u) (N.outRate (σ j) x u))
-    (R : A) :
-    Kernel.Modal.Closed
-      ((N.pooled M.toOrderedScale_interchange).allowedStepRel Allowed)
-      ((N.pooled M.toOrderedScale_interchange).sublevel R) :=
-  Kernel.DissipativeOpen.neutral_pair_invariant (N.pooled M.toOrderedScale_interchange) R
-    M.toOrderedScale_rightCancellative
-    (N.neutral_of_links M.toOrderedScale_interchange σ hσ hLink)
 
 namespace Stock
 

@@ -1,5 +1,7 @@
 import Becoming.Prelude
 import Becoming.GrammarLaws
+import Becoming.Kernel.DissipativeOpen
+import Becoming.Kernel.Enriched
 
 /-!
 # Amounts: rest over amounts that may be dense
@@ -138,6 +140,48 @@ theorem le_add_left (a b : A) : M.le a (M.add b a) := by
 theorem add_swap (x y z : A) : M.add x (M.add y z) = M.add (M.add x z) y := by
   rw [M.add_comm y z, M.add_assoc]
 
+/-- Amounts as a kernel ordered scale: the same nothing, addition and order. -/
+def toOrderedScale {A : Type} (M : Amounts A) : Kernel.DissipativeOpen.OrderedScale A where
+  zero := M.zero
+  add := M.add
+  le := M.le
+  le_refl := M.le_refl
+  le_trans := M.le_trans
+  zero_add := M.zero_add
+  add_zero := Amounts.add_zero (M := M)
+  add_le_add := fun {_ b c _} h₁ h₂ =>
+    M.le_trans (M.add_le_add_right c h₁) (Amounts.add_le_add_left (M := M) b h₂)
+
+/-- The addition of amounts, associative and commutative, has four-term interchange. -/
+theorem toOrderedScale_interchange {A : Type} (M : Amounts A) :
+    Kernel.DissipativeOpen.Interchange M.toOrderedScale :=
+  fun a b c d =>
+    (M.add_assoc a b (M.add c d)).trans
+      ((congrArg (M.add a)
+          ((M.add_assoc b c d).symm.trans
+            ((congrArg (fun t => M.add t d) (M.add_comm b c)).trans (M.add_assoc c b d)))).trans
+        (M.add_assoc a c (M.add b d)).symm)
+
+/-- The order of amounts cancels on the right. -/
+theorem toOrderedScale_rightCancellative {A : Type} (M : Amounts A) :
+    Kernel.DissipativeOpen.RightCancellative M.toOrderedScale :=
+  fun {_ _ c} h => M.le_of_add_le_add_right c h
+
+/-- Over any amounts carrier: if on every allowed joint step each node of a kernel network draws
+at most what the node `σ j` supplies, and `σ` permutes the node list, every sublevel of the pooled
+storage is closed under the pooled component's allowed steps. -/
+theorem network_sublevel_closed {A : Type} (M : Amounts A) {ι : Type _} {X : Type _}
+    {U : Type _} (N : Kernel.DissipativeOpen.Network A M.toOrderedScale ι X U) (σ : ι → ι)
+    (hσ : (N.nodes.map σ).Perm N.nodes) {Allowed : X → U → Prop}
+    (hLink : ∀ x u, Allowed x u → ∀ j, j ∈ N.nodes → M.le (N.inRate j x u) (N.outRate (σ j) x u))
+    (R : A) :
+    Kernel.Modal.Closed
+      ((N.pooled M.toOrderedScale_interchange).allowedStepRel Allowed)
+      ((N.pooled M.toOrderedScale_interchange).sublevel R) :=
+  Kernel.DissipativeOpen.neutral_pair_invariant (N.pooled M.toOrderedScale_interchange) R
+    M.toOrderedScale_rightCancellative
+    (N.neutral_of_links M.toOrderedScale_interchange σ hσ hLink)
+
 /-- Copies of a larger amount are larger. -/
 theorem times_le {a b : A} (le : M.le a b) : ∀ m, M.le (M.times m a) (M.times m b)
   | 0 => M.le_refl _
@@ -190,30 +234,32 @@ theorem loses_times {s : Nat → A} {ε : A} {P : Nat → Prop} {T : Nat}
 
 /-- **Within fewer than `m` least losses, falls end.** Where `m` copies of `ε` are not within `a`,
 every course from `a` of no rise (`M.le b a`, closed under the grammar's closure) then a fall by at
-least `ε` ends (`«尽»`): each such course lowers by `ε` the number of copies the amount can still
-hold. -/
+least `ε` ends (`«尽»`): routed through `Kernel.DissipativeOpen.orderedScale_times_lfp`. -/
 theorem falls_end {ε : A} : ∀ (m : Nat) (a : A), ¬ M.le (M.times m ε) a →
-    «尽» («而» («所闭» (fun a b => M.le b a)) (fun a b => M.le (M.add b ε) a)) «一» a
-  | 0, a, within => absurd (M.zero_le a) within
-  | m + 1, a, within => .mk fun y ⟨⟨_, below, fall⟩, _⟩ => falls_end m y fun le =>
-      within (M.le_trans (M.add_le_add_right ε le) (M.le_trans fall
-        (below (fun z => M.le z a) (fun _ _ inside step => M.le_trans step inside) (M.le_refl a))))
+    «尽» («而» («所闭» (fun a b => M.le b a)) (fun a b => M.le (M.add b ε) a)) «一» a :=
+  fun m a within =>
+    Kernel.DissipativeOpen.orderedScale_times_lfp M.toOrderedScale M.zero_le m a within
+      (fun x => «尽» («而» («所闭» (fun a b => M.le b a)) (fun a b => M.le (M.add b ε) a)) «一» x)
+      fun _ hBox => .mk fun y ⟨⟨z, hClos, hFall⟩, _⟩ =>
+        hBox y ⟨z, fun P hClosed hx => hClos P (fun u v hu huv => hClosed u hu v huv) hx, hFall⟩
 
 /-- **The least-loss law of rest.** Where an amount does not rise from `T` on, falls by at least
 `ε` across each step at which `P` holds, each as far as can be refuted, and `m` copies of `ε` are
 not within its value at `T`, it is not the case that after every step from `T` on a later step at
-which `P` holds stays unrefuted. Two premises carry the conclusion: the least loss `ε` at each
-step at which `P` holds, and the amount at `T` lying within fewer than `m` least losses. It is the
-grammar's law of rest (`«尽则不或屡»`) at the amounts, the falls ending by `Amounts.falls_end`. -/
+which `P` holds stays unrefuted. Routed through `Kernel.Modal.lfp_box_closure_nonrecurrent`
+(and `lfp_box_nonrecurrent`) with `Kernel.DissipativeOpen.orderedScale_times_lfp`. -/
 theorem rests_unrefuted {s : Nat → A} {ε : A} {P : Nat → Prop} {T m : Nat}
     (still : ∀ t, T ≤ t → ¬¬ M.le (s (t + 1)) (s t))
     (loses : ∀ t, T ≤ t → P t → ¬¬ M.le (M.add (s (t + 1)) ε) (s t))
     (within : ¬ M.le (M.times m ε) (s T)) :
     ¬ ∀ N, T ≤ N → ¬¬ ∃ t, N ≤ t ∧ P t :=
-  fun recurs => «尽则不或屡» (Q := fun a b => M.le b a) (F := fun a b => M.le (M.add b ε) a)
-    (g := s) still (falls_end m (s T) within)
-    (fun N from_ no => recurs N from_ fun ⟨t, later, holds⟩ =>
-      loses t (Nat.le_trans from_ later) holds fun fall => no ⟨t, later, fall⟩)
+  fun recurs =>
+    Kernel.Modal.lfp_box_closure_nonrecurrent
+      (Q := fun a b => M.le b a) (F := fun a b => M.le (M.add b ε) a)
+      still
+      (Kernel.DissipativeOpen.orderedScale_times_lfp M.toOrderedScale M.zero_le m (s T) within)
+      fun N from_ no => recurs N from_ fun ⟨t, later, holds⟩ =>
+        loses t (Nat.le_trans from_ later) holds fun fall => no ⟨t, later, fall⟩
 
 /-- So, with the premises holding outright, steps at which `P` holds do not recur. -/
 theorem rests {s : Nat → A} {ε : A} {P : Nat → Prop} {T m : Nat}
@@ -518,17 +564,37 @@ theorem unmarked_or_marked {P : Nat → Prop} (decide : ∀ t, P t ∨ ¬ P t) (
 
 /-- **Rest by balance, decided.** Where whether a step is marked is decided, a count balanced across
 each step from `S` on, losing at least one more than it gains at each marked step, has an unmarked
-step from `S` on within what stood at `S`: the marked steps from `S` on cannot outrun the count. -/
+step from `S` on within what stood at `S` (routed through `Kernel.Enriched.witnessed_rank_stabilizes`). -/
 theorem unmarked_within {q x y : Nat → Nat} {P : Nat → Prop} (decide : ∀ t, P t ∨ ¬ P t)
     (S : Nat) (across : ∀ t, S ≤ t → q (t + 1) + x t = q t + y t)
     (loses : ∀ t, S ≤ t → P t → y t + 1 ≤ x t) :
     ∃ N, S ≤ N ∧ N ≤ S + q S ∧ ¬ P N :=
-  match unmarked_or_marked decide S (q S + 1) with
-  | .inl ⟨N, from_, below, unmarked⟩ => ⟨N, from_, Nat.le_of_lt_succ below, unmarked⟩
-  | .inr marked => absurd
-      (falls_by_stretch (q := q) S (q S + 1) (fun t from_ _ => across t from_)
-        fun t from_ below => loses t from_ (marked t from_ below))
-      (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (Nat.lt_succ_self (q S)) (Nat.le_add_left _ _)))
+  match Kernel.Enriched.witnessed_rank_stabilizes
+      (G := fun j m => m ≤ q S ∧ q (S + j) + m ≤ q S)
+      (Steady := fun j => ¬ P (S + j))
+      (N := q S)
+      (fun _ _ hG => hG.1)
+      (fun j m ⟨_, hSum⟩ =>
+        match decide (S + j) with
+        | .inr hUnmarked => .inl hUnmarked
+        | .inl hMarked =>
+          have hFrom : S ≤ S + j := Nat.le_add_right S j
+          have hStep : q (S + (j + 1)) + 1 ≤ q (S + j) :=
+            Becoming.le_of_add_le_add_right (y (S + j))
+              (Nat.le_trans
+                (Nat.le_of_eq ((Nat.add_assoc (q (S + (j + 1))) 1 (y (S + j))).trans
+                  (congrArg (q (S + (j + 1)) + ·) (Nat.add_comm 1 (y (S + j))))))
+                (Nat.le_trans
+                  (Nat.add_le_add_left (loses (S + j) hFrom hMarked) (q (S + (j + 1))))
+                  (Nat.le_of_eq (across (S + j) hFrom))))
+          have hNext : q (S + (j + 1)) + (m + 1) ≤ q S :=
+            Nat.le_trans
+              (Nat.le_of_eq ((congrArg (q (S + (j + 1)) + ·) (Nat.add_comm m 1)).trans
+                (Nat.add_assoc (q (S + (j + 1))) 1 m).symm))
+              (Nat.le_trans (Nat.add_le_add_right hStep m) hSum)
+          .inr ⟨Nat.le_trans (Nat.le_add_left (m + 1) (q (S + (j + 1)))) hNext, hNext⟩)
+      (c := 0) ⟨Nat.zero_le (q S), Nat.le_refl (q S)⟩ with
+  | ⟨k, hk, hSteady⟩ => ⟨S + k, Nat.le_add_right S k, Nat.add_le_add_left hk S, hSteady⟩
 
 /-- **Balanced counts compare by their exchanges.** Two counts, each balanced across every step of a
 stretch, the first starting within the second: where at each step the first's gain with the

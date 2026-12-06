@@ -80,6 +80,19 @@ theorem closed_iff_process_invariant {S : Type u} {A : Type v}
   ⟨fun hClosed s a t hStep hs => hClosed s hs t ⟨a, hStep⟩,
    fun hInv s hs t ⟨a, hStep⟩ => hInv s a t hStep hs⟩
 
+/-- **2-Line Unified Judging/Refuting/Firewall Mother Theorem (`respecting_reads_alike`, `0` axioms):**
+Whenever one output `w` reads at most one answer up to `same` (`hOne`), an `R`-step `u₁ → u₂`
+carries reading `a` from `j u₁` to `j u₂` (`hPass`), and `j u₂` reads `b`, then `same a b`.
+Unifies summary judging (`merged_reads_alike`), indistinguishability refutation
+(`agree_refutes_closed_cert`), and the universal modal firewall (`Closed.not_entails`). -/
+theorem respecting_reads_alike {U : Type u} {W : Type v} {V : Type w}
+    {R : U → U → Prop} {reads : W → V → Prop} {same : V → V → Prop}
+    (hOne : ∀ w a b, reads w a → reads w b → same a b)
+    {j : U → W} {u₁ u₂ : U} (hR : R u₁ u₂) {a b : V}
+    (hPass : R u₁ u₂ → reads (j u₁) a → reads (j u₂) a)
+    (ha : reads (j u₁) a) (hb : reads (j u₂) b) : same a b :=
+  hOne (j u₂) a b (hPass hR ha) hb
+
 /-! ## 2. Indistinguishability Bus and Contextual Summaries -/
 
 /-- An `Agree`-closed certificate pointwise equivalent to `PropU` exists iff `PropU` is `Agree`-closed. -/
@@ -100,9 +113,9 @@ theorem agree_refutes_closed_cert {U : Type u} {Agree : U → U → Prop} {PropU
     ((∀ u, cert u → PropU u) → ¬ cert u₁) ∧
     ((∀ u, PropU u → cert u) → cert u₂) ∧
     ¬ ((∀ u, PropU u → cert u) ∧ (∀ u, cert u → PropU u)) :=
-  ⟨fun hSound hc₁ => hNo (hSound u₂ (hClosed u₁ hc₁ u₂ hAgree)),
+  ⟨fun hSound => hClosed.not_entails hSound hAgree hNo,
    fun hComp => hClosed u₁ (hComp u₁ hYes) u₂ hAgree,
-   fun ⟨hComp, hSound⟩ => hNo (hSound u₂ (hClosed u₁ (hComp u₁ hYes) u₂ hAgree))⟩
+   fun ⟨hComp, hSound⟩ => hClosed.not_entails hSound hAgree hNo (hComp u₁ hYes)⟩
 
 /-- Any refinement `AgreeWide ⊆ AgreeCoarse` preserves closure of every `AgreeCoarse`-closed predicate. -/
 theorem widening_preserves_closed {U : Type u} {AgreeCoarse AgreeWide : U → U → Prop}
@@ -173,7 +186,8 @@ theorem merged_reads_alike {Q : Type u} {W : Type v} {V : Type w}
     (hOne : ∀ w a b, reads w a → reads w b → same a b)
     {judge : Q → W} {k k' : Q} (hk : k = k') {a b : V}
     (ha : reads (judge k) a) (hb : reads (judge k') b) : same a b :=
-  hOne (judge k') a b (Eq.subst (motive := fun z => reads (judge z) a) hk ha) hb
+  respecting_reads_alike (R := Eq) hOne hk
+    (fun hEq hRead => Eq.subst (motive := fun z => reads (judge z) a) hEq hRead) ha hb
 
 /-- **On a part `D` of the carrier, a judge of `f` through `q` forces `f` alike across the states
 of `D` that `q` merges (`judge_alike_on`).** -/
@@ -273,15 +287,54 @@ theorem exactSummary_iff_closed_fibers {C : Type u} {S : Type v} {Q : Type w}
     ⟨fun hFib c s hs t hEq => (hFib s t hEq c).mp hs,
      fun hClosed s t hEq c => ⟨fun hs => hClosed c s hs t hEq, fun ht => hClosed c t ht s hEq.symm⟩⟩
 
+/-- Quotient image of a transition relation `R : S → S → Prop` along `q : S → Q`. -/
+def quotRel {S : Type u} {Q : Type v} (q : S → Q) (R : S → S → Prop) (k k' : Q) : Prop :=
+  ∃ s t, q s = k ∧ R s t ∧ q t = k'
+
+/-- The quotient image `quotRel q R` is functional iff `R` sends `q`-merged states to
+`q`-merged successors (`merged_reads_alike` in the forward direction). -/
+theorem quotRel_functional_iff {S : Type u} {Q : Type v} (q : S → Q) (R : S → S → Prop) :
+    (∀ k y z, quotRel q R k y → quotRel q R k z → y = z) ↔
+      ∀ s s', q s = q s' → ∀ t t', R s t → R s' t' → q t = q t' :=
+  ⟨fun hFunc s s' hq t t' hR hR' =>
+     merged_reads_alike (reads := quotRel q R) (same := Eq) hFunc (judge := fun k => k) hq
+       ⟨s, t, rfl, hR, rfl⟩ ⟨s', t', rfl, hR', rfl⟩,
+   fun hAlike _ _ _ ⟨s, t, hs, hR, ht⟩ ⟨s', t', hs', hR', ht'⟩ =>
+     ht.symm.trans ((hAlike s s' (hs.trans hs'.symm) t t' hR hR').trans ht')⟩
+
+/-- **Section-Backed Quotient Existence (`realized_quotient_exists_iff`, `0` axioms):**
+Given an explicit section `sectionMap : Q → S` (`∀ k, q (sectionMap k) = k`), a reduced transition
+law `reduced : Q → A → Q` commuting with `q` exists iff `next` has consistent `q`-fibers. -/
+theorem realized_quotient_exists_iff {S : Type u} {Q : Type v} {A : Type w}
+    (next : S → A → S) (q : S → Q) (sectionMap : Q → S)
+    (hBack : ∀ k, q (sectionMap k) = k) :
+    (∃ reduced : Q → A → Q, ∀ s a, q (next s a) = reduced (q s) a) ↔
+      ∀ s t, q s = q t → ∀ a, q (next s a) = q (next t a) :=
+  ⟨fun ⟨reduced, hComm⟩ s t hq a =>
+     merged_reads_alike (reads := fun w b => b = w)
+       (fun _ _ _ h h' => h.trans h'.symm) (judge := fun k => reduced k a) hq
+       (hComm s a) (hComm t a),
+   fun hFib =>
+     ⟨fun k a => q (next (sectionMap k) a),
+      fun s a => hFib s (sectionMap (q s)) (hBack (q s)).symm a⟩⟩
+
 /-! ## 3. Universal Modal Firewall (`Closed.not_entails` & `ParamIndep`) -/
 
 /-- **Universal 1-Line Modal Firewall (`Closed.not_entails`):**
 If `P` is closed under `R`, entails `Target`, and `R u u₀` reaches a counter-instance `¬ Target u₀`,
-then `¬ P u`. -/
+then `¬ P u` (via `respecting_reads_alike`). -/
 theorem Closed.not_entails {U : Type u} {R : U → U → Prop} {P Target : U → Prop}
     (hClosed : Closed R P) (hEntails : ∀ u, P u → Target u)
     {u u₀ : U} (hRel : R u u₀) (hFails : ¬ Target u₀) : ¬ P u :=
-  fun hu => hFails (hEntails u₀ (hClosed u hu u₀ hRel))
+  fun hu =>
+    respecting_reads_alike (R := R)
+      (reads := fun (c : Prop) (b : Bool) => Bool.casesOn b (¬ c) c)
+      (same := fun (a b : Bool) => Bool.casesOn a True (Bool.casesOn b False True))
+      (fun _ a => Bool.casesOn a
+        (fun _ _ _ => trivial)
+        (fun b => Bool.casesOn b (fun ha hb => hb ha) (fun _ _ => trivial)))
+      (j := P) (a := true) (b := false) hRel
+      (fun hR hPu => hClosed u hPu u₀ hR) hu (fun hPu₀ => hFails (hEntails u₀ hPu₀))
 
 /-- Refutation form of `Closed.not_entails`: no satisfiable `R`-closed predicate reaching a
 counter-instance of `Target` entails `Target`. -/
@@ -531,39 +584,18 @@ theorem gfp_step_viability_iff_cert {S : Type u} {A : Type v}
      ⟨K, (postFixed_guardBoxOp_iff (procStepRel P) guard K).mpr
            ⟨hWithin, closed_iff_process_invariant.mpr hInv⟩, hs⟩⟩
 
-/-! ## 5. Unified Reading/Firewall Mother Theorem & Dual Fixed Points (`Diamond`, `PreFixed`, `Lfp`) -/
+/-! ## 5. Dual Fixed Points (`Diamond`, `PreFixed`, `Lfp`) & Relational Closure -/
 
 /-- Modal closure `Closed R P` is definitionally identical (`rfl`) to `PostFixed (Box R) P`. -/
 theorem closed_iff_postFixed {S : Type u} (R : S → S → Prop) (P : S → Prop) :
     Closed R P ↔ PostFixed (Box R) P :=
   Iff.rfl
 
-/-- **2-Line Unified Judging/Refuting/Firewall Mother Theorem (`respecting_reads_alike`, `0` axioms):**
-Whenever one output `w` reads at most one answer up to `same` (`hOne`), an `R`-step `u₁ → u₂`
-carries reading `a` from `j u₁` to `j u₂` (`hPass`), and `j u₂` reads `b`, then `same a b`.
-Unifies summary judging (`merged_reads_alike`), indistinguishability refutation
-(`agree_refutes_closed_cert`), and the universal modal firewall (`Closed.not_entails`). -/
-theorem respecting_reads_alike {U : Type u} {W : Type v} {V : Type w}
-    {R : U → U → Prop} {reads : W → V → Prop} {same : V → V → Prop}
-    (hOne : ∀ w a b, reads w a → reads w b → same a b)
-    {j : U → W} {u₁ u₂ : U} (hR : R u₁ u₂) {a b : V}
-    (hPass : R u₁ u₂ → reads (j u₁) a → reads (j u₂) a)
-    (ha : reads (j u₁) a) (hb : reads (j u₂) b) : same a b :=
-  hOne (j u₂) a b (hPass hR ha) hb
-
-/-- `Closed.not_entails` recovered in one call to `respecting_reads_alike` (`0` axioms). -/
+/-- `Closed.not_entails` alias kept for backward compatibility (`0` axioms). -/
 theorem closed_not_entails_of_respecting {U : Type u} {R : U → U → Prop} {P Target : U → Prop}
     (hClosed : Closed R P) (hEntails : ∀ u, P u → Target u)
     {u u₀ : U} (hRel : R u u₀) (hFails : ¬ Target u₀) : ¬ P u :=
-  fun hu =>
-    respecting_reads_alike (R := R)
-      (reads := fun (c : Prop) (b : Bool) => Bool.casesOn b (¬ c) c)
-      (same := fun (a b : Bool) => Bool.casesOn a True (Bool.casesOn b False True))
-      (fun _ a => Bool.casesOn a
-        (fun _ _ _ => trivial)
-        (fun b => Bool.casesOn b (fun ha hb => hb ha) (fun _ _ => trivial)))
-      (j := P) (a := true) (b := false) hRel
-      (fun hR hPu => hClosed u hPu u₀ hR) hu (fun hPu₀ => hFails (hEntails u₀ hPu₀))
+  hClosed.not_entails hEntails hRel hFails
 
 /-- Relational modal diamond (dual of `Box`): some `R`-successor of `x` satisfies `P`. -/
 def Diamond {S : Type u} (R : S → S → Prop) (P : S → Prop) (x : S) : Prop :=
@@ -644,5 +676,62 @@ theorem lfp_force_not_gfp_avoid {S : Type u} {R : S → S → Prop} {Q : S → P
       match hStep with
       | .inl hQ => hNotQ hQ
       | .inr hBox => hBox v huv hGfpV
+
+/-- Relational closure of `Q`: `y` lies in every `Q`-closed predicate holding `x`. -/
+def relClosure {S : Type u} (Q : S → S → Prop) (x y : S) : Prop :=
+  ∀ P : S → Prop, Closed Q P → P x → P y
+
+/-- Sequential composition of two relations `R₁` and `R₂` (`R₁ ; R₂`). -/
+def seqRel {S : Type u} (R₁ R₂ : S → S → Prop) (x z : S) : Prop :=
+  ∃ y, R₁ x y ∧ R₂ y z
+
+theorem relClosure_refl {S : Type u} (Q : S → S → Prop) (x : S) : relClosure Q x x :=
+  fun _ _ hx => hx
+
+theorem relClosure_step {S : Type u} {Q : S → S → Prop} {x y : S} (h : Q x y) :
+    relClosure Q x y :=
+  fun _ hClosed hx => hClosed x hx y h
+
+theorem relClosure_trans {S : Type u} {Q : S → S → Prop} {x y z : S}
+    (h₁ : relClosure Q x y) (h₂ : relClosure Q y z) : relClosure Q x z :=
+  fun P hClosed hx => h₂ P hClosed (h₁ P hClosed hx)
+
+theorem not_not_relClosure_of_le {S : Type u} {Q : S → S → Prop} {g : Nat → S} {N : Nat}
+    (hStill : ∀ t, N ≤ t → ¬¬ Q (g t) (g (t + 1))) :
+    ∀ {t : Nat}, N ≤ t → ¬¬ relClosure Q (g N) (g t)
+  | _, .refl => fun hNo => hNo (relClosure_refl Q (g N))
+  | _, .step hLe => fun hNo =>
+    not_not_relClosure_of_le hStill hLe fun hClos =>
+      hStill _ hLe fun hStep =>
+        hNo (relClosure_trans hClos (relClosure_step hStep))
+
+/-- **Undecidable Global Non-Recurrence from `Lfp (Box R)` (`lfp_box_nonrecurrent`, `0` axioms):**
+If `g T` lies in the well-founded termination kernel `Lfp (Box R)`, then `g` cannot have, from
+every `N ≥ T`, an unrefuted later step `g (t + 1)` (`N ≤ t`) staying `R`-reachable from `g N`. -/
+theorem lfp_box_nonrecurrent {S : Type u} {R : S → S → Prop} {g : Nat → S} {T : Nat}
+    (hLfp : Lfp (Box R) (g T)) :
+    ¬ ∀ N, T ≤ N → ¬¬ ∃ t, N ≤ t ∧ R (g N) (g (t + 1)) :=
+  fun hRec =>
+    (hLfp (fun x => ∀ T', g T' = x →
+        (∀ N, T' ≤ N → ¬¬ ∃ t, N ≤ t ∧ R (g N) (g (t + 1))) → False)
+      fun x hBox T' hx hRec' =>
+        hRec' T' (Nat.le_refl T') fun ⟨t, hLe, hR⟩ =>
+          hBox (g (t + 1)) (Eq.subst (motive := fun z => R z (g (t + 1))) hx hR)
+            (t + 1) rfl fun N hN =>
+              hRec' N (Nat.le_trans hLe (Nat.le_of_succ_le hN)))
+      T rfl hRec
+
+/-- **Undecidable Non-Recurrence Along `Q`-Steps with `F`-Events (`lfp_box_closure_nonrecurrent`, `0` axioms):**
+Whenever `g` stays in `Q` up to double negation from `T` on, and `g T` lies in
+`Lfp (Box (seqRel (relClosure Q) F))`, `F`-steps along `g` cannot recur up to double negation from `T` on. -/
+theorem lfp_box_closure_nonrecurrent {S : Type u} {Q F : S → S → Prop} {g : Nat → S} {T : Nat}
+    (hStill : ∀ t, T ≤ t → ¬¬ Q (g t) (g (t + 1)))
+    (hLfp : Lfp (Box (seqRel (relClosure Q) F)) (g T)) :
+    ¬ ∀ N, T ≤ N → ¬¬ ∃ t, N ≤ t ∧ F (g t) (g (t + 1)) :=
+  fun hRec =>
+    lfp_box_nonrecurrent hLfp fun N hTN hNo =>
+      hRec N hTN fun ⟨t, hNt, hFall⟩ =>
+        not_not_relClosure_of_le (fun u hu => hStill u (Nat.le_trans hTN hu)) hNt fun hClos =>
+          hNo ⟨t, hNt, g t, hClos, hFall⟩
 
 end Becoming.Kernel.Modal
