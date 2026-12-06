@@ -3760,6 +3760,81 @@
       "region": "knowing",
       "base": "periphery",
       "note": "rows SF1/SF2 (P7): SymbolicFlow 57 theorems on quotient collapse vs. residual pass-through, live symbolic duality, and Firewall 1/2 walls"
+    },
+    "aesthetic-mirror-frustration-and-cognitive-learning": {
+      "region": "significance",
+      "base": "periphery",
+      "note": "row HA2: AestheticCognitionMirror (4 L1 Init 0-ax + 2 L2 Mathlib modules, 177 explicit theorems) on negative aesthetics, taste cycles, arbitrary-length holonomy, dynamic six-word gates, and MLP mirror experiments"
+    },
+    "cross-scale-unification-windows-and-conditioning": {
+      "region": "map",
+      "base": "periphery",
+      "note": "row GU0 Track C (#117): CrossScaleUnification window order, renormalization pullback, conditioning ledger, and split divergence"
+    },
+    "harmony-aesthetics-and-six-word-boundaries": {
+      "region": "significance",
+      "base": "periphery",
+      "note": "row HA1 (#108): HarmonyAesthetics musical incommensurability, dissipative aesthetic persistence, and six-word boundary cuts"
+    },
+    "infinite-dimensional-operational-base-and-exergy-bridge": {
+      "region": "map",
+      "base": "periphery",
+      "note": "row WH1 (#115): InfiniteDimOperational signed-measure and C*-algebra base-norm spaces, measure DV, no-broadcasting, and exergy Willems bridge"
+    },
+    "krw-composition-universal-and-spectral-bounds": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "row KRW1 (#111): two-stage universal-relation depth, Meir-CKM strong composition, and agreement-compatible spectral DV bounds"
+    },
+    "neural-cognitive-dynamics-four-primitives": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "row NC1 (#110): dual-timescale plasticity, superposition interference, hierarchical predictive coding, and Edge-of-Stability oscillation tubes"
+    },
+    "open-carrier-emergence-and-non-markov-scope": {
+      "region": "life",
+      "base": "periphery",
+      "note": "row OC1: time-varying open carriers, non-Markov history policies, structural renewal richness, and one-way newborn walls"
+    },
+    "overlap-gap-gluing-and-step-stability": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "row OGP1 (#116): local-global parity gluing, light-cone horizons, and the overlap-gap wall vs. global jumps"
+    },
+    "pnp-frontier-bridge-and-complexity-walls": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "row PNP1 (#120): P vs. NP frontier bridge, 3D spatial packing, Williams algorithm-to-lower-bound, K^t meta-complexity, and catalytic/convexity walls"
+    },
+    "polynomial-time-oversight-and-delegated-verification": {
+      "region": "significance",
+      "base": "periphery",
+      "note": "row PTO1 (#121): polynomial-time oversight blindness, asymptotic hybrid indistinguishability, and delegated verification bounds"
+    },
+    "quantum-ac0-advantage-and-leaky-bgk": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "row GU0 Track A (#119): quantitative measurement-dependence ceilings, deterministic AC^0 switching walls, and WKST parity-halving separation"
+    },
+    "quantum-shallow-circuit-advantage-and-light-cone-bound": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "row BGK1 (#112): unconditional QNC^0 vs. NC^0 quantum circuit advantage, 2D-local GHZ grid protocol, and classical light-cone lower bounds"
+    },
+    "robust-internal-model-stability-and-nonlinear-iss": {
+      "region": "map",
+      "base": "periphery",
+      "note": "row WF0: discrete and continuous Francis-Wonham perturbation robustness, nonlinear ISS small-gain tracking, and stabilizing synthesis"
+    },
+    "statistical-learning-bounds-and-bandit-blindness": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "row SL1: VC-Rademacher generalization, Catoni PAC-Bayes, bandit minimax blindness, and linear/two-layer implicit bias"
+    },
+    "unified-structural-axes-and-scale-renormalization": {
+      "region": "map",
+      "base": "periphery",
+      "note": "row RG1/RG2 (#109): unified structural axes, cross-scale renormalization trichotomy, and complete time-scale self-similarity boundaries"
     }
   },
   "modules": {
