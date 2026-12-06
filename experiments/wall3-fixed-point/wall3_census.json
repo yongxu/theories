@@ -14,7 +14,7 @@
     "total_type_constructors": 336,
     "total_relations_and_operators": 2543,
     "total_theorems": 4381,
-    "dependency_edges": 965,
+    "dependency_edges": 966,
     "duplicate_clusters": 5,
     "daoli_wasm_crates": 14
   },
@@ -29173,13 +29173,14 @@
     {
       "module": "CharacterPolymorphism.InformationBounds",
       "path": "character-polymorphism/CharacterPolymorphism/InformationBounds.lean",
-      "sha256": "ca4db9bfdcc2ba7a8985b99a14a3918494cd3b76ebb2fba020408fe6564cd4a6",
-      "bytes": 42143,
-      "lines": 796,
+      "sha256": "c26d08fa5f38b614918fc8e3ab7e97c56dab5b508e1e1ad966ec53040a78ce1d",
+      "bytes": 42366,
+      "lines": 798,
       "imports": [
         "Mathlib.Analysis.SpecialFunctions.Log.Basic",
         "Mathlib.Tactic",
         "ProbabilityCore.RelativeEntropyDPI",
+        "InfoTheoryClosure.FanoSlepianWolf",
         "CharacterPolymorphism.Core"
       ],
       "uses_mathlib_or_periphery": true,
@@ -29194,63 +29195,63 @@
           "short_name": "marginalM",
           "kind": "def",
           "private": false,
-          "line": 50
+          "line": 51
         },
         {
           "name": "CharacterPolymorphism.InformationBounds.marginalC",
           "short_name": "marginalC",
           "kind": "def",
           "private": false,
-          "line": 54
+          "line": 55
         },
         {
           "name": "CharacterPolymorphism.InformationBounds.charContextPush",
           "short_name": "charContextPush",
           "kind": "def",
           "private": false,
-          "line": 58
+          "line": 59
         },
         {
           "name": "CharacterPolymorphism.InformationBounds.shannonEntropy",
           "short_name": "shannonEntropy",
-          "kind": "def",
+          "kind": "abbrev",
           "private": false,
-          "line": 63
+          "line": 65
         },
         {
           "name": "CharacterPolymorphism.InformationBounds.condEntropy",
           "short_name": "condEntropy",
           "kind": "def",
           "private": false,
-          "line": 67
+          "line": 69
         },
         {
           "name": "CharacterPolymorphism.InformationBounds.condEntropyGivenChar",
           "short_name": "condEntropyGivenChar",
           "kind": "def",
           "private": false,
-          "line": 73
+          "line": 75
         },
         {
           "name": "CharacterPolymorphism.InformationBounds.mutualInfo",
           "short_name": "mutualInfo",
           "kind": "def",
           "private": false,
-          "line": 79
+          "line": 81
         },
         {
           "name": "CharacterPolymorphism.InformationBounds.activeFiber",
           "short_name": "activeFiber",
           "kind": "def",
           "private": false,
-          "line": 84
+          "line": 86
         },
         {
           "name": "CharacterPolymorphism.InformationBounds.maxFiberCard",
           "short_name": "maxFiberCard",
           "kind": "def",
           "private": false,
-          "line": 89
+          "line": 91
         }
       ],
       "theorem_count": 26,
@@ -33191,6 +33192,10 @@
     {
       "from": "CharacterPolymorphism.InformationBounds",
       "to": "ProbabilityCore.RelativeEntropyDPI"
+    },
+    {
+      "from": "CharacterPolymorphism.InformationBounds",
+      "to": "InfoTheoryClosure.FanoSlepianWolf"
     },
     {
       "from": "CharacterPolymorphism.InformationBounds",

@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "wave": "UFOLD2_Wave_A1_ufold2_prob",
+  "audit_mode": "EXACT_LEAN=0_static_stdlib",
+  "lean_build_status": "pending_slot10_solo_j1_lean_build",
+  "status": "passed",
+  "owned_lean_packages": [
+    "ObservationalChannels",
+    "ConstructiveSynthesis"
+  ],
+  "dual_gluing_disjointness": {
+    "module": "DualGluing",
+    "lakefile_src_dir": "consequence-duality",
+    "dual_gluing_dir_exists": false,
+    "owned_by": "UFOLD1 (order: 214, Slot 7)",
+    "ranks_covered_by_ufold1": [
+      "rank_4",
+      "rank_6"
+    ],
+    "ufold2_prob_action": "skipped_strictly_untouched_disjoint_ownership"
+  },
+  "dag_verification": {
+    "package_edges": {
+      "ConstructiveSynthesis": [
+        "ObservationalChannels",
+        "OperationalSpace",
+        "ProbabilityCore"
+      ],
+      "ObservationalChannels": [
+        "OperationalSpace",
+        "ProbabilityCore"
+      ],
+      "OperationalSpace": [],
+      "ProbabilityCore": [
+        "OperationalSpace"
+      ]
+    },
+    "package_cycles": [],
+    "file_cycles": [],
+    "zero_axiom_reflective_capture_isolated": true
+  },
+  "overlap_reduction": {
+    "ObservationalChannels_vs_ProbabilityCore": {
+      "rank": 5,
+      "before_non_abbrev_shared": 10,
+      "after_non_abbrev_shared": 0,
+      "delta": -10,
+      "residual_decls": []
+    },
+    "ConstructiveSynthesis_vs_ProbabilityCore": {
+      "rank": 9,
+      "before_non_abbrev_shared": 7,
+      "after_non_abbrev_shared": 0,
+      "delta": -7,
+      "residual_decls": []
+    },
+    "ConstructiveSynthesis_vs_OperationalSpace": {
+      "rank": "bonus_real_scale",
+      "before_non_abbrev_shared": 1,
+      "after_non_abbrev_shared": 0,
+      "delta": -1,
+      "residual_decls": []
+    },
+    "ObservationalChannels_vs_ConstructiveSynthesis": {
+      "before_non_abbrev_shared": 0,
+      "after_non_abbrev_shared": 0,
+      "delta": 0,
+      "residual_decls": []
+    },
+    "total_folded_non_abbrev_decls": 18
+  },
+  "folded_declarations": [
+    {
+      "name": "FinDist.ext",
+      "qualified": "ObservationalFidelity.FinDist.ext",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
+      "upstream": "FiniteProb.FinDist.ext",
+      "rank": "rank_5"
+    },
+    {
+      "name": "pushforward_comp",
+      "qualified": "ObservationalFidelity.pushforward_comp",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
+      "upstream": "FiniteProb.pushforward_comp",
+      "rank": "rank_5"
+    },
+    {
+      "name": "tvDist_nonneg",
+      "qualified": "ObservationalFidelity.tvDist_nonneg",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
+      "upstream": "FiniteProb.tvDist_nonneg",
+      "rank": "rank_5"
+    },
+    {
+      "name": "tvDist_self",
+      "qualified": "ObservationalFidelity.tvDist_self",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
+      "upstream": "FiniteProb.tvDist_self",
+      "rank": "rank_5"
+    },
+    {
+      "name": "tvDist_symm",
+      "qualified": "ObservationalFidelity.tvDist_symm",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
+      "upstream": "FiniteProb.tvDist_symm",
+      "rank": "rank_5"
+    },
+    {
+      "name": "tvDist_triangle",
+      "qualified": "ObservationalFidelity.tvDist_triangle",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
+      "upstream": "FiniteProb.tvDist_triangle",
+      "rank": "rank_5"
+    },
+    {
+      "name": "tvDist_pushforward_le",
+      "qualified": "ObservationalFidelity.tvDist_pushforward_le",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
+      "upstream": "FiniteProb.tvDist_pushforward_le",
+      "rank": "rank_5"
+    },
+    {
+      "name": "massOutside_nonneg",
+      "qualified": "ObservationalFidelity.massOutside_nonneg",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
+      "upstream": "FiniteProb.massOutside_nonneg",
+      "rank": "rank_5"
+    },
+    {
+      "name": "optimal_query_tv_floor",
+      "qualified": "ObservationalFidelity.optimal_query_tv_floor",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
+      "upstream": "FiniteProb.optimal_query_tv_floor",
+      "rank": "rank_5"
+    },
+    {
+      "name": "empty_source_infeasible",
+      "qualified": "ObservationalFidelity.empty_source_infeasible",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
+      "upstream": "FiniteProb.empty_source_infeasible",
+      "rank": "rank_5"
+    },
+    {
+      "name": "bernWeight",
+      "qualified": "ConstructiveSynthesis.WaldChernoff.bernWeight",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean",
+      "upstream": "ProbabilityCore.bernWeight",
+      "rank": "rank_9"
+    },
+    {
+      "name": "bernWeight_nonneg",
+      "qualified": "ConstructiveSynthesis.WaldChernoff.bernWeight_nonneg",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean",
+      "upstream": "ProbabilityCore.bernWeight_nonneg",
+      "rank": "rank_9"
+    },
+    {
+      "name": "sum_bernWeight",
+      "qualified": "ConstructiveSynthesis.WaldChernoff.sum_bernWeight",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean",
+      "upstream": "ProbabilityCore.sum_bernWeight",
+      "rank": "rank_9"
+    },
+    {
+      "name": "binaryKL",
+      "qualified": "ConstructiveSynthesis.WaldChernoff.binaryKL",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean",
+      "upstream": "ProbabilityCore.binaryKL",
+      "rank": "rank_9"
+    },
+    {
+      "name": "binaryKL_eq_sub",
+      "qualified": "ConstructiveSynthesis.WaldChernoff.binaryKL_eq_sub",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean",
+      "upstream": "ProbabilityCore.binaryKL_eq_sub",
+      "rank": "rank_9"
+    },
+    {
+      "name": "binaryKL_eq_log_div",
+      "qualified": "ConstructiveSynthesis.WaldChernoff.binaryKL_eq_log_div",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean",
+      "upstream": "ProbabilityCore.binaryKL_eq_log_div",
+      "rank": "rank_9"
+    },
+    {
+      "name": "binaryKL_nonneg",
+      "qualified": "ConstructiveSynthesis.WaldChernoff.binaryKL_nonneg",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean",
+      "upstream": "ProbabilityCore.binaryKL_nonneg",
+      "rank": "rank_9"
+    },
+    {
+      "name": "realOrderedScale_rightCancellative",
+      "qualified": "ConstructiveSynthesis.StochasticDissipativity.realOrderedScale_rightCancellative",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean",
+      "upstream": "_root_.OperationalSpace.realOrderedScale_rightCancellative",
+      "rank": "bonus_cs_os"
+    }
+  ],
+  "preserved_public_exports_checked": [
+    "ObservationalFidelity.FinDist",
+    "ObservationalFidelity.FinDist.ext",
+    "ObservationalFidelity.diracDist",
+    "ObservationalFidelity.pushforward",
+    "ObservationalFidelity.pushforward_comp",
+    "ObservationalFidelity.tvDist",
+    "ObservationalFidelity.tvDist_nonneg",
+    "ObservationalFidelity.tvDist_self",
+    "ObservationalFidelity.tvDist_symm",
+    "ObservationalFidelity.tvDist_triangle",
+    "ObservationalFidelity.tvDist_pushforward_le",
+    "ObservationalFidelity.massOutside",
+    "ObservationalFidelity.massOutside_nonneg",
+    "ObservationalFidelity.optimal_query_tv_floor",
+    "ObservationalFidelity.empty_source_infeasible",
+    "ObservationalFidelity.diagSupport",
+    "ObservationalFidelity.diagSupport_fst_eq_snd",
+    "ObservationalFidelity.diagLift",
+    "ObservationalFidelity.fourFifthsBool",
+    "ObservationalFidelity.oneFifthBool",
+    "ObservationalFidelity.uniformPairBool",
+    "ObservationalFidelity.fairBool"
+  ],
+  "module_checker_static_scans": {
+    "ObservationalChannels": {
+      "scanned_lean_files": 4,
+      "barrel_files": 1,
+      "public_declarations": 129,
+      "private_declarations": 0,
+      "strict_legacy_scan_match": true,
+      "sorry_or_axiom_count": 0
+    },
+    "ConstructiveSynthesis": {
+      "scanned_lean_files": 26,
+      "barrel_files": 6,
+      "public_declarations": 668,
+      "private_declarations": 0,
+      "strict_legacy_scan_match": true,
+      "sorry_or_axiom_count": 0
+    }
+  },
+  "unfolded_or_deferred_items": [
+    {
+      "item": "DualGluing (Ranks 4 & 6)",
+      "reason": "DualGluing has srcDir = 'consequence-duality' in lakefile.toml (no lean/dual-gluing/ directory exists). consequence-duality/ is exclusively owned and already folded by UFOLD1 (order: 214, Slot 7).",
+      "action": "Strictly untouched by ufold2-prob; rebase UFOLD2 onto post-UFOLD1 main before Solo -j 1 Slot 10."
+    },
+    {
+      "item": "Verification receipt refresh (observational-channels-verification.json, constructive-synthesis-verification.json)",
+      "reason": "Phase 1 is strictly EXACT_LEAN=0 (zero lean/lake invocations).",
+      "action": "Deferred to Solo -j 1 Slot 10 build."
+    }
+  ]
+}

@@ -259,27 +259,27 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sure-safety-verification.json",
       "role": "receipt",
-      "sha256": "7edc38521c63dbe5db5c17aae4a1464503db62bb0a830e06eba61d8bd36e1ee8"
+      "sha256": "89858d66bf65b31af5fa9b40ebb54b5fefbad78328327530f71090a8c1e09a30"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
       "role": "receipt",
-      "sha256": "56d1de99ac544ef8b01b902eb0f910b2a86aaeba10513e9bd6e12e10219b35f6"
+      "sha256": "3413f8190e63bcf0411a6ac6b703823660b22a44fbd35aeaede092ba35d1ee0e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/context-join-verification.json",
       "role": "receipt",
-      "sha256": "c8d228d61714e82d94b6453f8168abd376d0135e2a17fcc85aad60e48e8849f4"
+      "sha256": "4dd314e5a183d91703f73f7842df743c2bd08a10d8e615f9568f8d0f372a8fe1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/diagonal-image-verification.json",
       "role": "receipt",
-      "sha256": "57ef8518205ddda3acd4e67b1423331213c355716ae3262ab7d8e8d68b022e71"
+      "sha256": "b2aedf18146402f7aea5bf010ef1c02ab1991b300a864b75538eb0aaff4dbfcb"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
       "role": "receipt",
-      "sha256": "e50c85dca5d3147bc1de6d162e18816fad98f1a81485f8d58a66393a585cc127"
+      "sha256": "935e2e112cca82f37e80209f37e82ce1a26987a4bab51adc65eb8f80a72d5177"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
@@ -383,13 +383,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "2f2049aed624812136cebae88f079d7c6386b5d49a641a23056015dfc049031a"
+      "sha256": "488ce12a963971d27ac4f74a35b57a770e8cfdfbc43f70d299b89f36ab935d6f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "5ac058f55f77e699d7d8d759be8fad724d5404b868e8ca60d4267864840d41c0"
+      "sha256": "ba3371ad34c04e293e8a796420719a36503939a7b8561b3773b9dbb7d59dd537"
     }
   ],
   "proof_bindings": [

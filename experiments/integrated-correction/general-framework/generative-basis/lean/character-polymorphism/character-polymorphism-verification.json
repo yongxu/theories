@@ -6,7 +6,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261205T125542.358284Z",
+  "utc": "20261206T170531.756150Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "scope": "Stratum-1 Lean 4 formalization of Chinese character polysemy and polymorphism across a 0-axiom Init+Becoming+GenerativeViability core (CharacterPolymorphism.Core) and Mathlib+ProbabilityCore.RelativeEntropyDPI Slepian-Wolf information bounds (CharacterPolymorphism.InformationBounds, CharacterPolymorphism). Proves contextual decoding, confusability clique lower bounds, operator-domain O(k)->O(1) compression, cross-domain transfer, Pareto sweet-spot sandwich, fiber collisions, context under-determination, false isomorphism, and controlled superposition. Limitations and failure walls: empirical correspondence on actual Chinese corpora is not proved here (Rule 2 correspondence wall), finite passing context prefixes never certify eternal premise satisfaction (Firewall 1), and purely lexical regularities never entail Stratum-3 normative commitments (Firewall 2).",
@@ -17,7 +17,7 @@
   },
   "source_sha256": {
     "CharacterPolymorphism.Core": "5783b88d4c8d6d4bdae0100c60f5b96b415f3c775389a86d12369142f74f9729",
-    "CharacterPolymorphism.InformationBounds": "ca4db9bfdcc2ba7a8985b99a14a3918494cd3b76ebb2fba020408fe6564cd4a6",
+    "CharacterPolymorphism.InformationBounds": "c26d08fa5f38b614918fc8e3ab7e97c56dab5b508e1e1ad966ec53040a78ce1d",
     "CharacterPolymorphism": "7725ae45abc4356c8590341e5b8bd93605d20dde267685ea112b0fbe2d10cc02"
   },
   "modules": [
@@ -244,7 +244,7 @@
     {
       "module": "CharacterPolymorphism.InformationBounds",
       "file": "character-polymorphism/CharacterPolymorphism/InformationBounds.lean",
-      "sha256": "ca4db9bfdcc2ba7a8985b99a14a3918494cd3b76ebb2fba020408fe6564cd4a6",
+      "sha256": "c26d08fa5f38b614918fc8e3ab7e97c56dab5b508e1e1ad966ec53040a78ce1d",
       "layer_role": "L2-information-bounds",
       "allowed_axioms": [
         "Classical.choice",
@@ -258,13 +258,14 @@
       ],
       "header_imports": [
         "CharacterPolymorphism.Core",
+        "InfoTheoryClosure.FanoSlepianWolf",
         "Init",
         "Init",
         "Mathlib.Analysis.SpecialFunctions.Log.Basic",
         "Mathlib.Tactic",
         "ProbabilityCore.RelativeEntropyDPI"
       ],
-      "transitive_import_count": 5586,
+      "transitive_import_count": 5592,
       "total_env_constants": 41,
       "theorems": 28,
       "authored_theorem_count": 28,
@@ -502,7 +503,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 5587,
+      "transitive_import_count": 5593,
       "total_env_constants": 13,
       "theorems": 7,
       "authored_theorem_count": 7,

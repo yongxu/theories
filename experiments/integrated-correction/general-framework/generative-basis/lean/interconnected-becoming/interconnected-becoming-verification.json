@@ -5,13 +5,13 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261204T081308.733196Z",
+  "utc": "20261206T154151.029580Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "modules": {
     "InterconnectedBecomingCore": {
       "file": "interconnected-becoming/InterconnectedBecomingCore.lean",
-      "sha256": "746094b5e7a88586c3b31b803961a6dc3a87e7119bd8c31b388d78a20e347b12",
+      "sha256": "b3e402a0128d72fd4fd5adb3ce748fa693d264996cf0c74b5c06c7b1e25c75a3",
       "axiom_policy": "zero-axiom-authored (enforced denylist: zero transitive Mathlib/QuantumOperatorLayer/UniversalKernel; observed transitive_root_namespaces recorded in receipt; compiler .mk.injEq reported transparently)",
       "header_imports": [
         "Becoming.Boundaries",
@@ -21,10 +21,11 @@
         "Becoming.Interdependence",
         "Becoming.Kernel.Modal",
         "Becoming.PremiseRecognition",
+        "Becoming.Recurrence",
         "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
         "Init"
       ],
-      "transitive_import_count": 825,
+      "transitive_import_count": 832,
       "transitive_root_namespaces": [
         "Becoming",
         "ConstructiveSynthesis",
@@ -33,10 +34,10 @@
         "InquirySufficiency",
         "RelationalRenewal"
       ],
-      "total_env_constants": 305,
+      "total_env_constants": 296,
       "authored_theorem_count": 28,
       "authored_def_and_type_count": 81,
-      "compiler_generated_def_count": 80,
+      "compiler_generated_def_count": 71,
       "compiler_helper_count": 116,
       "pinned_eq_helper_count": 0,
       "authored_theorems": {
@@ -212,6 +213,7 @@
         "InterconnectedBecoming.alternatingEnv._f": [],
         "InterconnectedBecoming.alternatingEnv._sunfold": [],
         "InterconnectedBecoming.alternatingEnv._unsafe_rec": [],
+        "InterconnectedBecoming.alternatingEnv.match_1": [],
         "InterconnectedBecoming.alternatingEnv_double._f": [],
         "InterconnectedBecoming.alternatingEnv_double.match_1_1": [],
         "InterconnectedBecoming.careBoundaryStep.match_1": [],
@@ -222,16 +224,6 @@
         "InterconnectedBecoming.coupledEnvyStep.match_1": [],
         "InterconnectedBecoming.danceDownstreamStep.match_1": [],
         "InterconnectedBecoming.danceStep.match_1": [],
-        "InterconnectedBecoming.detOrbit._f": [],
-        "InterconnectedBecoming.detOrbit._sunfold": [],
-        "InterconnectedBecoming.detOrbit._unsafe_rec": [],
-        "InterconnectedBecoming.detOrbit.match_1": [],
-        "InterconnectedBecoming.det_orbit_add._f": [],
-        "InterconnectedBecoming.det_orbit_add.match_1_1": [],
-        "InterconnectedBecoming.det_orbit_shift._f": [],
-        "InterconnectedBecoming.det_orbit_shift.match_1_1": [],
-        "InterconnectedBecoming.reach_det_iff_orbit.match_1_1": [],
-        "InterconnectedBecoming.reach_det_iff_orbit.match_1_3": [],
         "InterconnectedBecoming.socialEcoStep.match_1": []
       },
       "authored_union_axioms": [],
@@ -268,7 +260,7 @@
         "Mathlib.Tactic.Linarith",
         "Mathlib.Tactic.Ring"
       ],
-      "transitive_import_count": 3009,
+      "transitive_import_count": 3006,
       "transitive_root_namespaces": [
         "Aesop",
         "Batteries",
