@@ -127,15 +127,15 @@ structure BipolarTower : Type 1 where
 /-! ## 2. Downward Forgetful Projections & Core Tower Properties -/
 
 /-- Forgetful projection from `BipolarTower` to `InvarianceLayer`. -/
-def BipolarTower.toInvariance (T : BipolarTower) : InvarianceLayer :=
+abbrev BipolarTower.toInvariance (T : BipolarTower) : InvarianceLayer :=
   T.agency.invariance
 
 /-- Forgetful projection from `BipolarTower` to `DissipativeLayer`. -/
-def BipolarTower.toDissipative (T : BipolarTower) : DissipativeLayer :=
+abbrev BipolarTower.toDissipative (T : BipolarTower) : DissipativeLayer :=
   T.toInvariance.dissipative
 
 /-- Forgetful projection from `BipolarTower` to `CarrierLayer`. -/
-def BipolarTower.toCarrier (T : BipolarTower) : CarrierLayer :=
+abbrev BipolarTower.toCarrier (T : BipolarTower) : CarrierLayer :=
   T.toDissipative.carrier
 
 /-- Package-level alias for downward projection to `InvarianceLayer`. -/
@@ -186,7 +186,7 @@ theorem BipolarTower.unfolding_never_closes (T : BipolarTower) (k : Nat) :
 /-! ## 3. Constructive No-Global-Section Separation Theorems -/
 
 /-- Witness carrier on `Nat` for `carrier_not_determines_dissipative`. -/
-def natCarrierWitness : CarrierLayer where
+abbrev natCarrierWitness : CarrierLayer where
   X := Nat
   U := Unit
   Y := Unit
@@ -196,7 +196,7 @@ def natCarrierWitness : CarrierLayer where
   baseInput := ()
 
 /-- Neutral identity dissipative layer over `natCarrierWitness`. -/
-def neutralNatDissipative : DissipativeLayer where
+abbrev neutralNatDissipative : DissipativeLayer where
   carrier := natCarrierWitness
   sys := DiscreteDissipative.ofDet (fun x _ => x) (fun _ _ => ()) (fun x => x)
     (fun _ _ => 0) (fun _ _ => 0) (fun x _ => Nat.le_refl (x + 0))
@@ -206,7 +206,7 @@ def neutralNatDissipative : DissipativeLayer where
   baseBounded := Nat.le_refl 1
 
 /-- Strictly growing (non-neutral) dissipative layer over `natCarrierWitness`. -/
-def runawayNatDissipative : DissipativeLayer where
+abbrev runawayNatDissipative : DissipativeLayer where
   carrier := natCarrierWitness
   sys := DiscreteDissipative.ofDet (fun x _ => x + 1) (fun _ _ => ()) (fun x => x)
     (fun _ _ => 1) (fun _ _ => 0) (fun x _ => Nat.le_refl ((x + 1) + 0))
@@ -232,7 +232,7 @@ theorem carrier_not_determines_dissipative :
   exact ⟨neutralNatDissipative, runawayNatDissipative, rfl, hClosed, hNotClosed⟩
 
 /-- Witness carrier on `Bool` for `dissipative_not_determines_invariance`. -/
-def boolCarrierWitness : CarrierLayer where
+abbrev boolCarrierWitness : CarrierLayer where
   X := Bool
   U := Unit
   Y := Unit
@@ -242,19 +242,19 @@ def boolCarrierWitness : CarrierLayer where
   baseInput := ()
 
 /-- Dissipative layer on `Bool` whose storage separates `false` (`0`) from `true` (`1`). -/
-def boolDissipativeWitness : DissipativeLayer where
+abbrev boolDissipativeWitness : DissipativeLayer where
   carrier := boolCarrierWitness
   sys := DiscreteDissipative.ofDet (fun x _ => x) (fun _ _ => ())
     (fun b => match b with | false => 0 | true => 1)
     (fun _ _ => 0) (fun _ _ => 0)
-    (fun x _ => Nat.le_refl _)
+    (fun _ _ => Nat.le_refl _)
   Allowed := fun _ _ => True
   threshold := 0
   baseAllowed := trivial
   baseBounded := Nat.le_refl 0
 
 /-- Exact `Eq` quotient over `boolDissipativeWitness`. -/
-def exactBoolInvariance : InvarianceLayer where
+abbrev exactBoolInvariance : InvarianceLayer where
   dissipative := boolDissipativeWitness
   Rel := Becoming.«静»
   relClass := ⟨fun _ => rfl, fun h => h.symm, fun h₁ h₂ => h₁.trans h₂⟩
@@ -264,7 +264,7 @@ def exactBoolInvariance : InvarianceLayer where
   target := boolDissipativeWitness.sys.sublevel boolDissipativeWitness.threshold
 
 /-- Collapsed `Unit` quotient over `boolDissipativeWitness`. -/
-def collapsedBoolInvariance : InvarianceLayer where
+abbrev collapsedBoolInvariance : InvarianceLayer where
   dissipative := boolDissipativeWitness
   Rel := Becoming.«一»
   relClass := Becoming.«一为类»
@@ -290,7 +290,7 @@ theorem dissipative_not_determines_invariance :
   exact ⟨exactBoolInvariance, collapsedBoolInvariance, rfl, hExact, hBlind⟩
 
 /-- Carrier with two control inputs (`true` admissible, `false` inadmissible). -/
-def gatedCarrierWitness : CarrierLayer where
+abbrev gatedCarrierWitness : CarrierLayer where
   X := Nat
   U := Bool
   Y := Unit
@@ -300,7 +300,7 @@ def gatedCarrierWitness : CarrierLayer where
   baseInput := true
 
 /-- Dissipative layer permitting only `u = true`. -/
-def gatedDissipativeWitness : DissipativeLayer where
+abbrev gatedDissipativeWitness : DissipativeLayer where
   carrier := gatedCarrierWitness
   sys := DiscreteDissipative.ofDet
     (fun x u => match u with | true => x | false => x + 1)
@@ -317,7 +317,7 @@ def gatedDissipativeWitness : DissipativeLayer where
   baseBounded := Nat.le_refl 1
 
 /-- Invariance layer over `gatedDissipativeWitness`. -/
-def gatedInvarianceWitness : InvarianceLayer where
+abbrev gatedInvarianceWitness : InvarianceLayer where
   dissipative := gatedDissipativeWitness
   Rel := Becoming.«静»
   relClass := ⟨fun _ => rfl, fun h => h.symm, fun h₁ h₂ => h₁.trans h₂⟩
@@ -327,7 +327,7 @@ def gatedInvarianceWitness : InvarianceLayer where
   target := gatedDissipativeWitness.sys.sublevel gatedDissipativeWitness.threshold
 
 /-- Tower whose policy selects admissible control `true`. -/
-def admissiblePolicyTower : BipolarTower where
+abbrev admissiblePolicyTower : BipolarTower where
   agency :=
     { invariance := gatedInvarianceWitness
       A := Nat
@@ -341,7 +341,7 @@ def admissiblePolicyTower : BipolarTower where
       policy := fun _ => true }
 
 /-- Tower sharing the exact same `InvarianceLayer` whose policy selects inadmissible control `false`. -/
-def defectPolicyTower : BipolarTower where
+abbrev defectPolicyTower : BipolarTower where
   agency :=
     { invariance := gatedInvarianceWitness
       A := Nat
@@ -370,7 +370,7 @@ theorem invariance_not_determines_agency :
 
 /-- Disembodied tower with active diagonal unfolding yet collapsed class (`Becoming.«一»`)
 and strictly non-neutral runaway dissipation. -/
-def disembodiedTowerWitness : BipolarTower where
+abbrev disembodiedTowerWitness : BipolarTower where
   agency :=
     { invariance :=
         { dissipative := runawayNatDissipative
@@ -418,7 +418,7 @@ inductive ExternalStance : Type where
 
 /-- Constructive open tower witness realizing neutrality, exact readout, admissible policy,
 and unenclosed diagonal unfolding simultaneously. -/
-def canonicalOpenTower : BipolarTower where
+abbrev canonicalOpenTower : BipolarTower where
   agency :=
     { invariance := gatedInvarianceWitness
       A := Nat

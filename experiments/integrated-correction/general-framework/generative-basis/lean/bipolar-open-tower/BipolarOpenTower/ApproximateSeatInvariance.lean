@@ -274,7 +274,7 @@ theorem approxSeat_trace_within_radius {V : Type u} {M : OrderedScale V}
   | ⟨bs, q', hLen, hTrR, hNear'⟩ =>
     ⟨bs, q', hLen, hTrR,
       sim.fwd.near_mono
-        (iterMap_le_of_absorb M sim.fwd.gain_mono sim.fwd_absorb as.length hr₀)
+        (iterMap_le_of_absorb M sim.fwd_absorb as.length hr₀)
         hNear'⟩
 
 /-- **Absorbing-Radius `Modal.Gfp` Transfer (`approxSeat_absorbing_preserves_gfp`, `0` axioms):**
@@ -328,7 +328,7 @@ def supercriticalDriftVSim :
   gain r := r + 1
   near_mono hLe hNear := Nat.le_trans hNear hLe
   gain_mono hLe := Nat.succ_le_succ hLe
-  step_sim := fun {s _ s' q r} hStep hNear =>
+  step_sim := fun {s _ _ q _} hStep hNear =>
     ⟨(), q, rfl,
       Nat.le_trans
         (Eq.subst (motive := fun t => t - q ≤ (s - q) + 1) hStep.symm (sub_succ_le_sub_add_one s q))
@@ -387,7 +387,7 @@ theorem supercritical_gain_cannot_close_tube {gain : Nat → Nat} {radius ε : N
 /-- Explicit affine supercritical witness `gain r := 2 * r + 1` also cannot close any `ScaleTube`. -/
 theorem supercritical_double_gain_cannot_close_tube (radius ε : Nat) :
     ¬ ((2 * radius + 1) + ε ≤ radius) :=
-  supercritical_gain_cannot_close_tube
+  supercritical_gain_cannot_close_tube (gain := fun r => 2 * r + 1)
     (Nat.succ_le_succ
       (Eq.subst (motive := fun t => radius ≤ t) (Naturals.two_mul radius).symm
         (Nat.le_add_left radius radius)))
