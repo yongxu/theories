@@ -709,3 +709,8 @@ roots = ["NeuroExecutiveAllostasis"]
 name = "DiscoveryAndPhaseOperators"
 srcDir = "discovery-and-phase-operators"
 roots = ["DiscoveryAndPhaseOperators"]
+
+[[lean_lib]]
+name = "OpenCarrierIdentity"
+srcDir = "open-carrier-identity"
+roots = ["OpenCarrierIdentity"]
