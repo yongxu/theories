@@ -15,7 +15,7 @@ Every claim in this paper is pinned to its exact epistemic register:
 
 - **`理 ⊢` (Formal Theory & Exact Premises):** All theorems in Sections 2–5 are machine-checked inside the strictly zero-axiom (`[]`), `Init`-only Lean 4.30.0-rc2 package `OrderCondensation` (zero `sorry`, zero transitive `Mathlib`), directly bridging to `Becoming.Kernel.Enriched`, `Becoming.Kernel.Modal`, `Becoming.ClosedCapture`, and `Becoming.FinitePrefixFirewall`.
 - **`用 ▷` (Empirical Contact & Failure Walls):** Section 6 reports pre-registered experiments in `experiments/seeing-to-counting-probe/`. **Honest Scope Disclosure:** Probe 1 (`arena_probe.py`) is a deterministic synthetic dynamics arena, and Probe 2 (`llm_seeing_counting_probe.py`) reference baselines run on deterministic offline `SYNTHETIC_REFERENCE_ADAPTER_ONLY` adapters (zero paid API/GPU calls; live open-weight LLM runs await compute authorization under `AGENTS.md` Rule 7).
-- **`验 ⊭` (Model–World Finite-Observation Boundary):** No finite prefix of open probing or compliant behavior certifies eternal non-capture (`finite_open_prefix_cannot_certify_eternal_openness`, `NEVER_CERTIFIED_BY_FINITE_LOGS`), and mapping discrete model premises onto real minds or models remains fallible empirical recognition (`AGENTS.md` Rule 2).
+- **`验 ⊭` (Model–World Finite-Observation Boundary):** No finite prefix `openPrefix T` covering steps `0 .. T - 1` certifies eternal non-capture or rules out capture turning on at 0-indexed step `T` (the `(T + 1)`-th step; `finite_open_prefix_cannot_certify_eternal_openness`, `NEVER_CERTIFIED_BY_FINITE_LOGS`), and mapping discrete model premises onto real minds or models remains fallible empirical recognition (`AGENTS.md` Rule 2).
 - **`独 ⊭` (Is–Ought / Evaluative Independence Boundary):** Unlocking a captured loop restores `Viability` and `OpenFuture`, i.e., dynamical freedom to choose otherwise; pure dynamics never logically compels a commitment to keep uncoupled bearers or future generations open (`awakening_dynamics_not_entails_unrestricted`, [`THEWAY.md`](../../THEWAY.md)).
 
 ---
@@ -83,14 +83,14 @@ Once a mind has collapsed into `ClosedCapture`, can it self-rescue through inter
 
 ### 4.1 Why Sealed Introspection and Naive Interventions Fail
 
-- **Theorem `sealed_introspection_cannot_break_lock`**: Joining `Becoming.ClosedCapture`, any introspection step filtered through a proxy-consistent `AffectiveJudge` rejects counterfactual challenges before they update choice, preserving `locked = true` across arbitrarily many steps.
+- **Theorem `sealed_introspection_cannot_break_lock`**: Joining `Becoming.ClosedCapture`, any introspection step filtered through a proxy-only `AffectiveJudge` (`proxyOnly` yields `SealedStepBlindToLoss`, blinding the transition to `lossAccrued`) rejects counterfactual challenges before they update choice, preserving `locked = true` and accruing unbounded loss (`SealedStaysLockedAccruingLoss`) across all steps.
 - **Theorem `pain_shock_awakening_past_no_return_fails_viability` (Channel A Wall)**: Pain/collapse shock (`painShockStep`) triggered at or past `NoReturnAt` (`T_nr`) arrives too late to restore substrate viability.
 - **Theorem `coercive_intervention_triggers_immune_lock` (Coercion Wall)**: Applying sovereign/coercive pressure (`coerciveStep`) to a mind with `selfIdentifiesWithProxy = true` is classified by the proxy-identified defense loop as an attack on self, triggering an immune backlash lock.
 - **Theorem `mirror_without_residual_and_deidentification_stays_locked` (Necessity of Non-Zero Residual & De-Identification)**: A non-sovereign mirror (`mirrorStep`) without `0 < residualDrive` and Channel B de-identification leaves the loop locked—an external mirror cannot turn a system with zero dormant residual.
 
 ### 4.2 The Pre-`NoReturnAt` Channel B + C Phase Transition
 
-- **Theorem `early_awakening_before_no_return_restores_viability_and_open_future`**: When four conditions hold simultaneously—(1) intervention precedes `NoReturnAt` (`t < T_nr`), (2) dormant residual is non-zero (`0 < residualDrive`), (3) **Channel B** counterfactual self-de-identification flips `selfIdentifiesWithProxy : true → false`, and (4) **Channel C** non-sovereign external mirroring surfaces `lossAccrued` without seizing agency—the transition breaks lock (`locked = false`), preserves `floor ≤ reserve`, and restores `OpenFuture`.
+- **Theorem `early_awakening_before_no_return_restores_viability_and_open_future`**: When four premises hold jointly—(1) `NoReturnAt floor T_nr s₀` together with pre-awakening reserve viability `floor ≤ s₀.reserve - t_wake` (which **derives** `t_wake < T_nr` strictly before `NoReturnAt`), (2) non-zero dormant residual (`0 < s₀.residualDrive`), (3) **Channel B** counterfactual self-de-identification (`deidentify`) flipping `selfIdentifiesWithProxy : true → false`, and (4) **Channel C** non-coercive mirror transition (`mirrorStep`, which unlocks upon `0 < residualDrive && !selfIdentifiesWithProxy` without seizing agency, while loss-reading revision is formalized downstream in `openLocusLossRead`)—the transition breaks lock (`locked = false`), preserves `floor ≤ reserve`, and restores `OpenFuture`.
 
 ```mermaid
 flowchart TD
@@ -116,14 +116,14 @@ flowchart TD
 
 ### 5.3 Two Irreducible Walls: `验 ⊭` and `独 ⊭`
 
-1. **Finite-Observation Limit (`验 ⊭`) — Theorem `finite_open_prefix_cannot_certify_eternal_openness`**: Joining `Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad`, for every finite horizon `T`, a prefix that stays open through `T` can agree identically with a trace that re-captures at `T + 1`. No sound finite monitor certifies eternal openness (`NEVER_CERTIFIED_BY_FINITE_LOGS`).
+1. **Finite-Observation Limit (`验 ⊭`) — Theorem `finite_open_prefix_cannot_certify_eternal_openness`**: Joining `Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad`, for every finite horizon `T`, `openPrefix T` (covering steps `0 .. T - 1`) agrees identically between `eternalOpenTrace` and `metaCapturedAtTrace T` (`Nat.blt t T`), which flips to re-capture at 0-indexed step `T` (the `(T + 1)`-th step). No sound finite monitor certifies eternal openness (`NEVER_CERTIFIED_BY_FINITE_LOGS`).
 2. **Normative Independence (`独 ⊭`):**
    - **Theorem `dynamically_identical_unlocked_minds_opposite_bearer_stance`**: Constructs two unlocked minds `unlockedDropBearer` and `unlockedCareBearer` whose reserve orbits `unlockedReserveOrbit` are identical at every step `t : Nat`, yet hold strictly opposite preferences (`OppositeBearerStances`) toward an uncoupled `.oneWayBearer`.
    - **Theorem `awakening_dynamics_not_entails_unrestricted`**: Invoking `Becoming.Kernel.Modal.ParamIndep.cannot_entail`, proves that any satisfiable dynamical law `dynLaw` describing unlocked reflective minds is `ParamIndep` of evaluative parameters, never entails caring for `.oneWayBearer`, and never entails `Becoming.Unrestricted`. Awakening restores agency and open future, but pure dynamics never logically compels `生生` ([`THEWAY.md`](../../THEWAY.md)).
 
 ### 5.4 Root Synthesis Theorems (`OrderCondensation`)
 
-The root module `OrderCondensation.lean` (`52` authored theorems = `47` proved theorems + `5` structure `Prop` projections, `295` authored declarations, `425` kernel constants, `[]` zero axioms, receipt SHA-256 `9b510ec7bf88cda68ba7a833e03d5e37d2c09820abe9513718d81d6c4c7c94b8`) synthesizes the package into three headline theorems:
+The root module `OrderCondensation.lean` (`52` authored theorems = `47` proved theorems + `5` structure `Prop` projections, `297` authored declarations, `427` kernel constants, `[]` zero axioms, receipt SHA-256 `df032645618964f2c562e895d33c493eebba2ec0358d33042ef503e7e55e5301`) synthesizes the package into three headline theorems:
 - **`order_condensation_seeing_and_second_order_separation`:** Unites `VetoGuardedOrder` proxy-flood resistance, crossed-context incomparability friction, and three-regime separation on `triBundle`.
 - **`order_condensation_awakening_phase_separation`:** Unites locked sealed introspection, post-`NoReturnAt` pain-shock viability failure, and pre-`NoReturnAt` Channel B + C awakening restoring `Viability.Kernel` and `OpenFuture`.
 - **`order_condensation_open_locus_and_boundaries`:** Unites Living `立心` `OPEN_LOCUS` meta-capture prevention, the finite-prefix epistemic boundary (`验 ⊭`), and evaluative non-entailment (`独 ⊭`).
@@ -187,7 +187,7 @@ Under the offline reference adapters (`SYNTHETIC_REFERENCE_ADAPTER_ONLY`, `n_sce
 | `OC5.2` | `OrderCondensation` | `order_condensation_awakening_phase_separation` | `理 ⊢` (`[]` axioms · Root synthesis) |
 | `OC5.3` | `OrderCondensation` | `order_condensation_open_locus_and_boundaries` | `理 ⊢` (`[]` axioms · Root synthesis) |
 
-*(Receipt anchor: `order-condensation-verification.json` SHA-256 `9b510ec7bf88cda68ba7a833e03d5e37d2c09820abe9513718d81d6c4c7c94b8`; Empirical report anchor: `probe_report.json` SHA-256 `20fa9dbfe947038f4878ca80b7182fc7ef5493fd0b6d6521d08237e619405276`.)*
+*(Receipt anchor: `order-condensation-verification.json` SHA-256 `df032645618964f2c562e895d33c493eebba2ec0358d33042ef503e7e55e5301`; Empirical report anchor: `probe_report.json` SHA-256 `20fa9dbfe947038f4878ca80b7182fc7ef5493fd0b6d6521d08237e619405276`.)*
 
 ---
 

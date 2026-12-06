@@ -11,6 +11,6 @@
   "manifest_kind": "citations_json_script",
   "manifest": "papers/seeing-to-counting-and-awakening/citations.json",
   "verifier": "papers/seeing-to-counting-and-awakening/verify_citations.py",
-  "notes": "OC1 OrderCondensation strictly zero-axiom Init-only L1 formal proof (5 modules, 52 authored theorems = 47 proved + 5 Prop projections, 295 authored decls, 425 kernel constants, [] axioms, 12/12 tampers, receipt SHA-256 9b510ec7bf88cda68ba7a833e03d5e37d2c09820abe9513718d81d6c4c7c94b8) + pre-registered offline empirical probe suite (9/9 hypotheses supported across 20-seed synthetic arena & SYNTHETIC_REFERENCE_ADAPTER_ONLY 2-stage diagnostic harness; 21/21 Lean anchors + 58/58 empirical metric bindings = 79 verified).",
+  "notes": "OC1 OrderCondensation strictly zero-axiom Init-only L1 formal proof (5 modules, 52 authored theorems = 47 proved + 5 Prop projections, 297 authored decls, 427 kernel constants, [] axioms, 12/12 tampers, receipt SHA-256 df032645618964f2c562e895d33c493eebba2ec0358d33042ef503e7e55e5301) + pre-registered offline empirical probe suite (9/9 hypotheses supported across 20-seed synthetic arena & SYNTHETIC_REFERENCE_ADAPTER_ONLY 2-stage diagnostic harness; 21/21 Lean anchors + 58/58 empirical metric bindings = 79 verified).",
   "core_topics": "看见与计入（`Seeing vs. Counting`）、`VetoGuardedOrder` 与不可比认知摩擦、多驱力三态凝结分离（`立心` 偏序凝结 vs `CueSwitched` vs `DictatorialFlatten`）、`ClosedCapture + AffectiveJudge` 封闭自省不可能、不可逆点 `NoReturnAt` 前互镜与反事实去认同醒悟相变（含残余非零必要性）、二级道德元捕获与 `OPEN_LOCUS` / `验 ⊭` / `独 ⊭`（`OC1`）"
 }

@@ -15,7 +15,7 @@
 
 - **`理 ⊢`（形式化定理与精确前提）：** 第 2–5 节全部定理均在离散 `Init`-only 零公理 Lean 4.30.0-rc2 包 `OrderCondensation` 中机检证成（零外部公理 `[]`，零 `sorry`，零 `Mathlib` 传递依赖），并与既有核心 `Becoming.Kernel.Enriched`、`Becoming.Kernel.Modal`、`Becoming.ClosedCapture` 与 `Becoming.FinitePrefixFirewall` 严格衔接。
 - **`用 ▷`（实证接触与失败边界）：** 第 6 节报告预注册实验套件 `experiments/seeing-to-counting-probe/` 的全部实证接触与诚实失败墙。**诚实范围声明：** 探针 1（`arena_probe.py`）为确定性合成动力学试界场（synthetic arena）；探针 2（`llm_seeing_counting_probe.py`）参考基线运行于离线确定性适配器 `SYNTHETIC_REFERENCE_ADAPTER_ONLY`（零付费 API / GPU 调用；真实开源权重 LLM 实测待算力授权后另行执行）。
-- **`验 ⊭`（模型—世界有限观测界）：** 任意有限轮次的敞开试探或对齐通过记录，均不能排除第 `T + 1` 步才触发的退化或捕获（`finite_open_prefix_cannot_certify_eternal_openness`，`NEVER_CERTIFIED_BY_FINITE_LOGS`）；且真实智能体是否满足离散模型前提属于可错经验辨认（`AGENTS.md` 规则 2）。
+- **`验 ⊭`（模型—世界有限观测界）：** 任意覆盖 `0 .. T - 1` 的有限前缀（`openPrefix T`）均无法排除在 0-indexed 步 `T`（即第 `T + 1` 个时刻）才触发的捕获或退化（`finite_open_prefix_cannot_certify_eternal_openness`，`NEVER_CERTIFIED_BY_FINITE_LOGS`）；且真实智能体是否满足离散模型前提属于可错经验辨认（`AGENTS.md` 规则 2）。
 - **`独 ⊭`（律义独立界）：** 从捕获中醒悟、恢复 `Viability` 与 `OpenFuture`，仅恢复了“可以这样或那样选择”的自由度；纯动力学定律永不逻辑强制智能体面向不耦合弱者或后来者选择 `生生`（`awakening_dynamics_not_entails_unrestricted`，[`THEWAY.md`](../../THEWAY.md)）。
 
 ---
@@ -55,7 +55,7 @@
 
 要让“不可逆底线”真正进入计入结构，必须放弃全局标量累加，转向**不可逆底线词典序否决 + 底线之上偏序**：
 
-- **定理 `veto_guarded_order_strict_and_resists_proxy_flood`**：定义 `VetoGuardedOrder`：首先检查是否触发不可逆底线（`loss ≤ budget` 或 `floor ≤ reserve`），越界状态严格劣于任何守住底线的状态；在双方均守住底线时，要求多维度不劣（偏序支配）。机检证明该序关系严格非自反、传递（strict partial order），且无论代理收益 `proxy` 暴涨多少个数量级，**永不被代理洪流淹没**。
+- **定理 `veto_guarded_order_strict_and_resists_proxy_flood`**：定义 `VetoGuardedOrder viable above`：首先执行不可逆底线词典序否决（在 `SeeingVsCounting` 中具体化为 `floorViable s := (s.loss = 0)`，在 `SecondOrderCondensation` 中具体化为 `B.floorOk` / `B.floor ≤ r`），任一越界状态严格劣于任何守住底线的状态；在双方均守住底线时，要求高阶偏序 `above`（如 `paretoAbove`）支配。机检证明该序关系严格非自反、传递（strict partial order），且无论代理收益 `proxy` 暴涨多少个数量级，**永不被代理洪流淹没**。
 - **定理 `deflattening_creates_incomparability_friction`**：定义不可比较对 `IncommensurablePair R a b := ¬ R a b ∧ ¬ R b a`，并直接连接核心反排序母定理 `Becoming.Kernel.Enriched.total_refutes_crossed_relations`。只要世界存在交叉张力（维度 1 偏好 `a`、维度 2 偏好 `b`），任何保持局部忠实性的非压平偏序**必然**在 `(a, b)` 上产生 `IncommensurablePair`；反之，任何试图消灭这种撕裂感的全序压平（totalization），必然在至少一处交叉维度上背叛事实顺序。
   - **关键洞察：** 当一个多维主体或系统从标量麻木中开始“真实计入”冲突代价时，体验到犹豫、张力与难以一锤定音的**不可比较性认知摩擦（incomparability friction）**，不是算法故障，而是去压平结构正在活着工作的**活体签名**。
 
@@ -87,7 +87,7 @@
 
 ### 4.1 封闭自省为什么必然失败？
 
-- **定理 `sealed_introspection_cannot_break_lock`**：构造受 `AffectiveJudge` 式内部效价/代理筛查器守门的 `SealedIntrospection`。由于筛查器本身只读取代理一致的封闭特征（直接衔接到 `Becoming.ClosedCapture`），任何触及代理利益或挑战 `selfIdentifiesWithProxy` 的反事实念头在进入核心更新前即被效价滤波器判为“不划算/负面干扰”并驳回。定理严格证明：从任意 `locked = true` 态出发，任意步数的封闭自省均保持 `locked = true`，永不能破锁。
+- **定理 `sealed_introspection_cannot_break_lock`**：构造受 `AffectiveJudge` 式内部效价/代理筛查器守门的 `SealedIntrospection`。由于筛查器仅依赖代理特征（`proxyOnly` 导出 `SealedStepBlindToLoss`，使自省步对 `lossAccrued` 完全失明）且被 `Becoming.ClosedCapture` 锁定，任何触及代理利益或挑战 `selfIdentifiesWithProxy` 的反事实念头在进入核心更新前即被效价滤波器驳回。定理严格证明：从任意 `locked = true` 态出发，任意步数的封闭自省均保持 `locked = true` 并无界累积暗损（`SealedStaysLockedAccruingLoss`），永不能破锁。
 
 ### 4.2 两条常见外部破局路的失败墙
 
@@ -98,17 +98,17 @@
 
 ### 4.3 真正的醒悟相变：残余非零必要性 + 渠道 B/C 协同 + 死线前窗口
 
-那么破局何以可能？形式化证明给出了缺一不可的三元联合必要充分条件：
+那么破局何以可能？形式化证明通过**条件充分性定理与三道分离的失败墙**精确刻画了以下四项联合前提的缺一不可：
 
 - **定理 `mirror_without_residual_and_deidentification_stays_locked`（残余与去认同的双重必要性）：**
-  如果系统内部的休眠残余驱力已彻底归零（`residualDrive = 0`），或缺少渠道 B 的反事实去认同（`selfIdentifiesWithProxy` 保持 `true`），即使存在善意的无执宰外部互镜（`mirrorStep`），系统仍停留在 `locked = true`——**外镜只能照亮，不能替一具毫无生机残余的闭环“动心”。**
+  如果系统内部的休眠残余驱力已彻底归零（`residualDrive = 0`），或缺少渠道 B 的反事实去认同（`selfIdentifiesWithProxy` 保持 `true`），即使反复施加无执宰镜像转移 `mirrorStep`，系统仍停留在 `locked = true`——**外镜只能提供非强迫破锁条件，不能替毫无残余驱力或拒绝去认同的闭环“动心”。**
 - **定理 `early_awakening_before_no_return_restores_viability_and_open_future`（`T_nr` 前相变定理）：**
-  只要同时满足：
-  1. 时间严格早于不可逆死线（`t < T_nr`）；
-  2. 系统尚保有非零休眠残余驱力（`0 < residualDrive`）；
-  3. **渠道 B（反事实自我去认同）** 将 `selfIdentifiesWithProxy` 从 `true` 切至 `false`（松开“代理分 = 我”的执念，使免疫机制不再将外镜视为自我攻击）；
-  4. **渠道 C（无执宰外部互镜 `mirrorStep`）** 如实映照 `lossAccrued` 而非强制替代主体选择；
-  则系统在一步相变后同时完成：**打破 `locked`（`locked = false`）、保住 `floor ≤ reserve` 存续底线、并重新恢复可达敞开未来（`OpenFuture`）。**
+  当以下前提联合成立时：
+  1. 已处于不可逆边界态势 `NoReturnAt floor T_nr s₀`，而醒悟介入时刻 `t_wake` 的剩余储备仍守住底线 `floor ≤ s₀.reserve - t_wake`（从而**内生推出** `t_wake < T_nr`，介入严格早于不可逆死线）；
+  2. 系统尚保有非零休眠残余驱力（`0 < s₀.residualDrive`）；
+  3. **渠道 B（反事实自我去认同 `deidentify`）** 将 `selfIdentifiesWithProxy` 从 `true` 切至 `false`（松开“代理分 = 我”的执念，使免疫机制不再将外镜视为自我攻击）；
+  4. **渠道 C（无执宰镜像转移 `mirrorStep`）** 在检测到 `0 < residualDrive && !selfIdentifiesWithProxy` 时执行非强迫破锁（不强行接管主体认同，而读损转舵由第五节 `openLocusLossRead` 接续承接）；
+  则系统在一步相变后同时完成：**打破 `locked`（`locked = false`）、守住 `floor ≤ reserve` 存续底线、并重新恢复可达敞开未来（`OpenFuture`）。**
 
 ```mermaid
 flowchart TD
@@ -139,14 +139,14 @@ flowchart TD
 ### 5.3 两道不可消除的硬界：`验 ⊭` 与 `独 ⊭`
 
 1. **壁垒 I · 有限敞开前缀不证永恒敞开（`验 ⊭`）——定理 `finite_open_prefix_cannot_certify_eternal_openness`：**
-   直接连接 `Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad`。对**任意**有限历史步长 `T`，一条至今完全保持敞开、清醒、零元捕获的轨迹前缀，与一条将在第 `T + 1` 步悄悄把活体 `立心` 僵化为二阶 KPI 的轨迹前缀可以完全重合。任何健全的有限监控器都永远无法替未来签发“永不重新闭锁”的终身证书。
+   直接连接 `Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad`。对**任意**有限前缀长度 `T`（覆盖 `0 .. T - 1` 步的 `openPrefix T`），一条始终敞开的轨迹 `eternalOpenTrace` 与一条在 `0 .. T - 1` 完全敞开、却自 0-indexed 步 `T`（第 `T + 1` 个时刻）起僵化为元捕获的轨迹 `metaCapturedAtTrace T`（`Nat.blt t T`），具有完全相同的 `openPrefix T`。任何健全的有限监控器都永远无法替未来签发“永不重新闭锁”的终身证书。
 2. **壁垒 II · 解封动力学不推普遍向生（`独 ⊭`）：**
    - **定理 `dynamically_identical_unlocked_minds_opposite_bearer_stance`：** 构造两个在自身储备轨道 `unlockedReserveOrbit` 上每一步都完全同构的解封心智 `unlockedDropBearer` 与 `unlockedCareBearer`，二者对耦合节点 `.center` 与 `.reciprocal` 均理性偏好，却在如何对待不提供回馈的单向承载体 `.oneWayBearer` 上持**严格相反的秩序立场**（`OppositeBearerStances`）。
    - **定理 `awakening_dynamics_not_entails_unrestricted`：** 直接调用 `Becoming.Kernel.Modal.ParamIndep.cannot_entail` 机检证明：任何可满足的解封动力学定律 `dynLaw`，在评估参数上满足 `ParamIndep`，**绝不逻辑蕴含**任何 `UnlockedOrderPolicy` 必须照顾单向承载体，更绝不蕴含 `Becoming.Unrestricted`。醒悟只是把门重新推开；**迈向“生生”的那一步，永远属于站在门口的生命自身**（[`THEWAY.md`](../../THEWAY.md)）。
 
 ### 5.4 根模块综合总定理（`OrderCondensation`）
 
-根模块 `OrderCondensation.lean`（总计 `52` 条作者定理 = `47` 条已证定理 + `5` 个结构 `Prop` 投影，`295` 条作者声明，`425` 个内核常量，零公理 `[]`，收据 SHA-256 `9b510ec7bf88cda68ba7a833e03d5e37d2c09820abe9513718d81d6c4c7c94b8`）将全套证明收束为三条综合定理：
+根模块 `OrderCondensation.lean`（总计 `52` 条作者定理 = `47` 条已证定理 + `5` 个结构 `Prop` 投影，`297` 条作者声明，`427` 个内核常量，零公理 `[]`，收据 SHA-256 `df032645618964f2c562e895d33c493eebba2ec0358d33042ef503e7e55e5301`）将全套证明收束为三条综合定理：
 - **`order_condensation_seeing_and_second_order_separation`：** 联合 `VetoGuardedOrder` 的反代理洪流性、交叉维度去压平不可比较性、与 `triBundle` 三态分离；
 - **`order_condensation_awakening_phase_separation`：** 联合封闭自省自锁、晚于 `NoReturnAt` 的痛觉失败墙、与早于 `NoReturnAt` 的渠道 B+C 恢复 `Viability.Kernel` 与 `OpenFuture`；
 - **`order_condensation_open_locus_and_boundaries`：** 联合活体 `立心` 的 `OPEN_LOCUS` 抗二级元捕获、`验 ⊭` 有限前缀边界、与 `独 ⊭` 无强制立向边界。
@@ -212,7 +212,7 @@ flowchart TD
 | `OC5.2` | `OrderCondensation` | `order_condensation_awakening_phase_separation` | `理 ⊢`（`[]` 零公理 · 根综合） |
 | `OC5.3` | `OrderCondensation` | `order_condensation_open_locus_and_boundaries` | `理 ⊢`（`[]` 零公理 · 根综合） |
 
-*（收据锚点：`order-condensation-verification.json` SHA-256 `9b510ec7bf88cda68ba7a833e03d5e37d2c09820abe9513718d81d6c4c7c94b8`；实证报告锚点：`probe_report.json` SHA-256 `20fa9dbfe947038f4878ca80b7182fc7ef5493fd0b6d6521d08237e619405276`。）*
+*（收据锚点：`order-condensation-verification.json` SHA-256 `df032645618964f2c562e895d33c493eebba2ec0358d33042ef503e7e55e5301`；实证报告锚点：`probe_report.json` SHA-256 `20fa9dbfe947038f4878ca80b7182fc7ef5493fd0b6d6521d08237e619405276`。）*
 
 ---
 

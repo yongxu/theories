@@ -3,7 +3,7 @@
   "paper": "seeing-to-counting-and-awakening",
   "row": "OC1",
   "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/order-condensation-verification.json",
-  "receipt_sha256": "9b510ec7bf88cda68ba7a833e03d5e37d2c09820abe9513718d81d6c4c7c94b8",
+  "receipt_sha256": "df032645618964f2c562e895d33c493eebba2ec0358d33042ef503e7e55e5301",
   "probe_report_file": "experiments/seeing-to-counting-probe/results/probe_report.json",
   "probe_report_sha256": "20fa9dbfe947038f4878ca80b7182fc7ef5493fd0b6d6521d08237e619405276",
   "anchors": [
@@ -76,7 +76,7 @@
       "module": "AwakeningPhaseTransition",
       "file": "order-condensation/OrderCondensation/AwakeningPhaseTransition.lean",
       "full_name": "OrderCondensation.sealed_introspection_cannot_break_lock",
-      "line": 133,
+      "line": 150,
       "axioms": []
     },
     {
@@ -84,7 +84,7 @@
       "module": "AwakeningPhaseTransition",
       "file": "order-condensation/OrderCondensation/AwakeningPhaseTransition.lean",
       "full_name": "OrderCondensation.pain_shock_awakening_past_no_return_fails_viability",
-      "line": 242,
+      "line": 264,
       "axioms": []
     },
     {
@@ -92,7 +92,7 @@
       "module": "AwakeningPhaseTransition",
       "file": "order-condensation/OrderCondensation/AwakeningPhaseTransition.lean",
       "full_name": "OrderCondensation.coercive_intervention_triggers_immune_lock",
-      "line": 314,
+      "line": 336,
       "axioms": []
     },
     {
@@ -100,7 +100,7 @@
       "module": "AwakeningPhaseTransition",
       "file": "order-condensation/OrderCondensation/AwakeningPhaseTransition.lean",
       "full_name": "OrderCondensation.mirror_without_residual_and_deidentification_stays_locked",
-      "line": 367,
+      "line": 389,
       "axioms": []
     },
     {
@@ -108,7 +108,7 @@
       "module": "AwakeningPhaseTransition",
       "file": "order-condensation/OrderCondensation/AwakeningPhaseTransition.lean",
       "full_name": "OrderCondensation.early_awakening_before_no_return_restores_viability_and_open_future",
-      "line": 435,
+      "line": 458,
       "axioms": []
     },
     {
