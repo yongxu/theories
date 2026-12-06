@@ -17,6 +17,7 @@ if str(REPO_ROOT) not in sys.path:
 from daoli.full_picture_audit import (  # noqa: E402
     ETERNAL_CERTIFICATION,
     ORIENTATION_STATUS,
+    audit_bipolar_nexus_balance,
     audit_full_picture_seams,
 )
 
@@ -95,6 +96,35 @@ class FullPictureGuardTests(unittest.TestCase):
         self._assert_firewalls(empty_report)
         self.assertFalse(empty_report["any_seam_flagged"])
         self.assertEqual(empty_report["flagged_seams"], [])
+        self.assertIn("nexus_law_anchors", empty_report)
+
+    def test_bipolar_nexus_balance_steward_vs_left_pole_failure(self) -> None:
+        steward = audit_bipolar_nexus_balance(self.outcomes["steward_L4_plural"])
+        self._assert_firewalls(steward)
+        self.assertEqual(steward["bipolar_status"], "BILATERAL_COUPLED_PERSISTENCE")
+
+        extractive = audit_bipolar_nexus_balance(self.outcomes["extractive_L3"])
+        self._assert_firewalls(extractive)
+        self.assertEqual(extractive["bipolar_status"], "LEFT_POLE_LOCK_OR_DRAIN")
+
+        monoculture = audit_bipolar_nexus_balance(self.outcomes["monoculture_self_only"])
+        self._assert_firewalls(monoculture)
+        self.assertEqual(monoculture["bipolar_status"], "LEFT_POLE_LOCK_OR_DRAIN")
+
+    def test_bipolar_nexus_balance_right_pole_flux_without_instantiation(self) -> None:
+        d1 = audit_bipolar_nexus_balance(self.outcomes["wall_D1_renewal_without_arising"])
+        self._assert_firewalls(d1)
+        self.assertEqual(d1["bipolar_status"], "RIGHT_POLE_FLUX_WITHOUT_INSTANTIATION")
+        self.assertEqual(d1["reinstantiations"], 0)
+        self.assertEqual(d1["renewal_events"], 20)
+
+    def test_bipolar_nexus_balance_validation_and_empty(self) -> None:
+        with self.assertRaises(TypeError):
+            audit_bipolar_nexus_balance(["invalid"])  # type: ignore[arg-type]
+
+        empty = audit_bipolar_nexus_balance({})
+        self._assert_firewalls(empty)
+        self.assertEqual(empty["bipolar_status"], "INSUFFICIENT_FIELDS")
 
 
 if __name__ == "__main__":
