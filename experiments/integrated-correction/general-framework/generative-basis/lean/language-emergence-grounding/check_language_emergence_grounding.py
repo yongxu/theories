@@ -99,8 +99,6 @@ FROZEN_HOTSPOT_EXACT = frozenset({
     "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
     "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
     "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
-    "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
-    "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
     "README.md",
     "README.zh.md",
     "papers/CATALOG.json",
