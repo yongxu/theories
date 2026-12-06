@@ -93,6 +93,29 @@ theorem respecting_reads_alike {U : Type u} {W : Type v} {V : Type w}
     (ha : reads (j u₁) a) (hb : reads (j u₂) b) : same a b :=
   hOne (j u₂) a b (hPass hR ha) hb
 
+/-- **Universal 1-Line Modal Firewall (`Closed.not_entails`):**
+If `P` is closed under `R`, entails `Target`, and `R u u₀` reaches a counter-instance `¬ Target u₀`,
+then `¬ P u` (via `respecting_reads_alike`). -/
+theorem Closed.not_entails {U : Type u} {R : U → U → Prop} {P Target : U → Prop}
+    (hClosed : Closed R P) (hEntails : ∀ u, P u → Target u)
+    {u u₀ : U} (hRel : R u u₀) (hFails : ¬ Target u₀) : ¬ P u :=
+  fun hu =>
+    respecting_reads_alike (R := R)
+      (reads := fun (c : Prop) (b : Bool) => Bool.casesOn b (¬ c) c)
+      (same := fun (a b : Bool) => Bool.casesOn a True (Bool.casesOn b False True))
+      (fun _ a => Bool.casesOn a
+        (fun _ _ _ => trivial)
+        (fun b => Bool.casesOn b (fun ha hb => hb ha) (fun _ _ => trivial)))
+      (j := P) (a := true) (b := false) hRel
+      (fun hR hPu => hClosed u hPu u₀ hR) hu (fun hPu₀ => hFails (hEntails u₀ hPu₀))
+
+/-- Refutation form of `Closed.not_entails`: no satisfiable `R`-closed predicate reaching a
+counter-instance of `Target` entails `Target`. -/
+theorem Closed.cannot_entail {U : Type u} {R : U → U → Prop} {P Target : U → Prop}
+    (hClosed : Closed R P) {u u₀ : U} (hHolds : P u) (hRel : R u u₀) (hFails : ¬ Target u₀) :
+    ¬ (∀ x, P x → Target x) :=
+  fun hEntails => hClosed.not_entails hEntails hRel hFails hHolds
+
 /-! ## 2. Indistinguishability Bus and Contextual Summaries -/
 
 /-- An `Agree`-closed certificate pointwise equivalent to `PropU` exists iff `PropU` is `Agree`-closed. -/
@@ -113,9 +136,9 @@ theorem agree_refutes_closed_cert {U : Type u} {Agree : U → U → Prop} {PropU
     ((∀ u, cert u → PropU u) → ¬ cert u₁) ∧
     ((∀ u, PropU u → cert u) → cert u₂) ∧
     ¬ ((∀ u, PropU u → cert u) ∧ (∀ u, cert u → PropU u)) :=
-  ⟨fun hSound => hClosed.not_entails hSound hAgree hNo,
+  ⟨fun hSound => Closed.not_entails hClosed hSound hAgree hNo,
    fun hComp => hClosed u₁ (hComp u₁ hYes) u₂ hAgree,
-   fun ⟨hComp, hSound⟩ => hClosed.not_entails hSound hAgree hNo (hComp u₁ hYes)⟩
+   fun ⟨hComp, hSound⟩ => Closed.not_entails hClosed hSound hAgree hNo (hComp u₁ hYes)⟩
 
 /-- Any refinement `AgreeWide ⊆ AgreeCoarse` preserves closure of every `AgreeCoarse`-closed predicate. -/
 theorem widening_preserves_closed {U : Type u} {AgreeCoarse AgreeWide : U → U → Prop}
@@ -319,29 +342,6 @@ theorem realized_quotient_exists_iff {S : Type u} {Q : Type v} {A : Type w}
       fun s a => hFib s (sectionMap (q s)) (hBack (q s)).symm a⟩⟩
 
 /-! ## 3. Universal Modal Firewall (`Closed.not_entails` & `ParamIndep`) -/
-
-/-- **Universal 1-Line Modal Firewall (`Closed.not_entails`):**
-If `P` is closed under `R`, entails `Target`, and `R u u₀` reaches a counter-instance `¬ Target u₀`,
-then `¬ P u` (via `respecting_reads_alike`). -/
-theorem Closed.not_entails {U : Type u} {R : U → U → Prop} {P Target : U → Prop}
-    (hClosed : Closed R P) (hEntails : ∀ u, P u → Target u)
-    {u u₀ : U} (hRel : R u u₀) (hFails : ¬ Target u₀) : ¬ P u :=
-  fun hu =>
-    respecting_reads_alike (R := R)
-      (reads := fun (c : Prop) (b : Bool) => Bool.casesOn b (¬ c) c)
-      (same := fun (a b : Bool) => Bool.casesOn a True (Bool.casesOn b False True))
-      (fun _ a => Bool.casesOn a
-        (fun _ _ _ => trivial)
-        (fun b => Bool.casesOn b (fun ha hb => hb ha) (fun _ _ => trivial)))
-      (j := P) (a := true) (b := false) hRel
-      (fun hR hPu => hClosed u hPu u₀ hR) hu (fun hPu₀ => hFails (hEntails u₀ hPu₀))
-
-/-- Refutation form of `Closed.not_entails`: no satisfiable `R`-closed predicate reaching a
-counter-instance of `Target` entails `Target`. -/
-theorem Closed.cannot_entail {U : Type u} {R : U → U → Prop} {P Target : U → Prop}
-    (hClosed : Closed R P) {u u₀ : U} (hHolds : P u) (hRel : R u u₀) (hFails : ¬ Target u₀) :
-    ¬ (∀ x, P x → Target x) :=
-  fun hEntails => hClosed.not_entails hEntails hRel hFails hHolds
 
 /-- Parameter independence: `law : D → V → Prop` does not vary with the parameter `v : V`. -/
 def ParamIndep {D : Type u} {V : Type v} (law : D → V → Prop) : Prop :=
@@ -714,7 +714,7 @@ theorem lfp_box_nonrecurrent {S : Type u} {R : S → S → Prop} {g : Nat → S}
   fun hRec =>
     (hLfp (fun x => ∀ T', g T' = x →
         (∀ N, T' ≤ N → ¬¬ ∃ t, N ≤ t ∧ R (g N) (g (t + 1))) → False)
-      fun x hBox T' hx hRec' =>
+      fun _ hBox T' hx hRec' =>
         hRec' T' (Nat.le_refl T') fun ⟨t, hLe, hR⟩ =>
           hBox (g (t + 1)) (Eq.subst (motive := fun z => R z (g (t + 1))) hx hR)
             (t + 1) rfl fun N hN =>

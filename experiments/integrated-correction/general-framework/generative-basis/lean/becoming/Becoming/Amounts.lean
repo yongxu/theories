@@ -152,6 +152,10 @@ def toOrderedScale {A : Type} (M : Amounts A) : Kernel.DissipativeOpen.OrderedSc
   add_le_add := fun {_ b c _} h₁ h₂ =>
     M.le_trans (M.add_le_add_right c h₁) (Amounts.add_le_add_left (M := M) b h₂)
 
+theorem times_eq_scale_times : ∀ (m : Nat) (a : A), M.times m a = M.toOrderedScale.times m a
+  | 0, _ => rfl
+  | m + 1, a => congrArg (M.add · a) (times_eq_scale_times m a)
+
 /-- The addition of amounts, associative and commutative, has four-term interchange. -/
 theorem toOrderedScale_interchange {A : Type} (M : Amounts A) :
     Kernel.DissipativeOpen.Interchange M.toOrderedScale :=
@@ -238,7 +242,8 @@ least `ε` ends (`«尽»`): routed through `Kernel.DissipativeOpen.orderedScale
 theorem falls_end {ε : A} : ∀ (m : Nat) (a : A), ¬ M.le (M.times m ε) a →
     «尽» («而» («所闭» (fun a b => M.le b a)) (fun a b => M.le (M.add b ε) a)) «一» a :=
   fun m a within =>
-    Kernel.DissipativeOpen.orderedScale_times_lfp M.toOrderedScale M.zero_le m a within
+    Kernel.DissipativeOpen.orderedScale_times_lfp M.toOrderedScale M.zero_le (ε := ε) m a
+      (times_eq_scale_times m ε ▸ within)
       (fun x => «尽» («而» («所闭» (fun a b => M.le b a)) (fun a b => M.le (M.add b ε) a)) «一» x)
       fun _ hBox => .mk fun y ⟨⟨z, hClos, hFall⟩, _⟩ =>
         hBox y ⟨z, fun P hClosed hx => hClos P (fun u v hu huv => hClosed u hu v huv) hx, hFall⟩
@@ -257,7 +262,8 @@ theorem rests_unrefuted {s : Nat → A} {ε : A} {P : Nat → Prop} {T m : Nat}
     Kernel.Modal.lfp_box_closure_nonrecurrent
       (Q := fun a b => M.le b a) (F := fun a b => M.le (M.add b ε) a)
       still
-      (Kernel.DissipativeOpen.orderedScale_times_lfp M.toOrderedScale M.zero_le m (s T) within)
+      (Kernel.DissipativeOpen.orderedScale_times_lfp M.toOrderedScale M.zero_le (ε := ε) m (s T)
+        (times_eq_scale_times m ε ▸ within))
       fun N from_ no => recurs N from_ fun ⟨t, later, holds⟩ =>
         loses t (Nat.le_trans from_ later) holds fun fall => no ⟨t, later, fall⟩
 
