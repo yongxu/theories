@@ -619,3 +619,8 @@ roots = ["QuantumFrontierFoundations"]
 name = "BipolarOpenTower"
 srcDir = "bipolar-open-tower"
 roots = ["BipolarOpenTower"]
+
+[[lean_lib]]
+name = "EpistemicConcernUnification"
+srcDir = "epistemic-concern-unification"
+roots = ["EpistemicConcernUnification"]

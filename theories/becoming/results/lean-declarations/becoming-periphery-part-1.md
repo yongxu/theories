@@ -4268,5 +4268,66 @@ Definitions and types:
 
 </details>
 
+<a id="module-3f13645dec8e"></a>
+
+<details>
+<summary>KRWPotentialAndTilting.lean — 42 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean`
+
+Imports: `CompositionalDepth.KarchmerWigderson`, `ProbabilityCore.DonskerVaradhan`, `OperationalSpace.Base`, `Becoming.Kernel.Enriched`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CompositionalDepth.condPrior_isFullSupportPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L31) | 31 |
+| [CompositionalDepth.partitionFn_split_conservation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L39) | 39 |
+| [CompositionalDepth.partitionFn_condPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L45) | 45 |
+| [CompositionalDepth.dv_conditional_drift_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L49) | 49 |
+| [CompositionalDepth.dv_one_bit_branch_drift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L65) | 65 |
+| [CompositionalDepth.leafRects_length_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L99) | 99 |
+| [CompositionalDepth.leafRects_length_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L106) | 106 |
+| [CompositionalDepth.partitionFn_filter_bit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L109) | 109 |
+| [CompositionalDepth.partitionFn_sum_leafRects_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L119) | 119 |
+| [CompositionalDepth.leafRects_run_constant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L129) | 129 |
+| [CompositionalDepth.leafRects_subset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L153) | 153 |
+| [CompositionalDepth.leafRects_isCombRect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L156) | 156 |
+| [CompositionalDepth.leafRects_monochromatic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L173) | 173 |
+| [CompositionalDepth.kw_protocol_dv_leaves_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L179) | 179 |
+| [CompositionalDepth.kw_protocol_dv_depth_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L194) | 194 |
+| [CompositionalDepth.kw_protocol_dv_log_depth_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L204) | 204 |
+| [CompositionalDepth.kw_dv_monotone_theta_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L220) | 220 |
+| [CompositionalDepth.krw_iterated_depth_linear](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L282) | 282 |
+| [CompositionalDepth.krw_conditional_escapes_nc1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L292) | 292 |
+| [CompositionalDepth.krw_superlog_escapes_every_nc1_constant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L314) | 314 |
+| [CompositionalDepth.krw_parity_two_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L333) | 333 |
+| [CompositionalDepth.compatiblePairs_card](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L370) | 370 |
+| [CompositionalDepth.conditionedBlocks_weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L372) | 372 |
+| [CompositionalDepth.blockMarginals_uniform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L376) | 376 |
+| [CompositionalDepth.krw_cross_block_correlation_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L390) | 390 |
+
+Definitions and types:
+
+- `def` [CompositionalDepth.subMass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L27) (L27)
+- `def` [CompositionalDepth.condPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L29) (L29)
+- `abbrev` [CompositionalDepth.WordPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L88) (L88)
+- `def` [CompositionalDepth.leafRects](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L90) (L90)
+- `def` [CompositionalDepth.Monochromatic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L145) (L145)
+- `def` [CompositionalDepth.IsCombRect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L148) (L148)
+- `def` [CompositionalDepth.IsMonoRect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L151) (L151)
+- `def` [CompositionalDepth.skewPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L216) (L216)
+- `def` [CompositionalDepth.skewLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L218) (L218)
+- `def` [CompositionalDepth.KRWAdditiveLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L278) (L278)
+- `def` [CompositionalDepth.blockMajority](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L350) (L350)
+- `def` [CompositionalDepth.majorityXor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L354) (L354)
+- `def` [CompositionalDepth.compatiblePairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L356) (L356)
+- `def` [CompositionalDepth.blockProductPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L360) (L360)
+- `def` [CompositionalDepth.conditionedBlocks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L363) (L363)
+- `def` [CompositionalDepth.leftBlockMarginal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L366) (L366)
+- `def` [CompositionalDepth.rightBlockMarginal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L368) (L368)
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 2](../lean-declarations/becoming-periphery-part-2.md)
 

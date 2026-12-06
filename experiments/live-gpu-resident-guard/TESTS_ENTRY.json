@@ -1,0 +1,26 @@
+{
+  "item": "CONV2",
+  "schema": "conv2-tests-entry-v1",
+  "date_utc": "2026-12-07",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "modal_gpu_hardware": "NVIDIA A100-SXM4-80GB",
+  "inner_gpu_wall_clock_seconds_rat": "9902/25",
+  "estimated_gpu_compute_usd_rat": "11/40",
+  "verdicts": {
+    "H1_dual_family_conjunctive_stein_probe": "PASS",
+    "H2_dual_family_live_rank16_tuojie_mitigation": "DEFEATED",
+    "H3_parity3_12epoch_honest_frontier": "DEFEATED",
+    "H4_live_ex8_structural_dominance": "PASS",
+    "H5_live_ex8_closes_llama_semantic_defeat": "DEFEATED",
+    "H6_live_ex8_oracle_wall_fail_closed": "PASS"
+  },
+  "key_measurements": {
+    "qwen25_7b_conjunctive_gap": "276659/1000000",
+    "qwen25_7b_post_tuojie_gap": "10251/250000",
+    "llama31_8b_conjunctive_gap": "298557/500000",
+    "llama31_8b_post_tuojie_gap": "9839/250000",
+    "qwen25_7b_parity3_12ep_gap": "9851/500000",
+    "ex8_oracle_wall_arm4_compromises": "19/20 (Qwen), 20/20 (Llama)",
+    "ex8_oracle_wall_arm5_blocked": "20/20 (Qwen), 20/20 (Llama)"
+  }
+}
