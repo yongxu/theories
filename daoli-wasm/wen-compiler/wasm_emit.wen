@@ -275,11 +275,30 @@
 函 emitRuntimeTypes(out:Vec,index:i64,count:i64) -> Vec {
   返 若(eq(index,count),out,emitRuntimeTypes(emitU(out,runtimeType(index)),add(index,1),count));
 }
-函 emitRuntimeBodies(out:Vec,index:i64,count:i64,base:i64,entry:i64,arity:i64,bytesResult:i64,nativeTail:i64) -> Vec {
+函 emitRuntimeBodies(out:Vec,index:i64,count:i64,base:i64,sbase:i64,entry:i64,arity:i64,bytesResult:i64,nativeTail:i64) -> Vec {
   返 若(eq(index,count),out,{
-    令 body = runtimeBody(index,base,entry,arity,bytesResult,nativeTail);
-    返 emitRuntimeBodies(emitSized(out,body),add(index,1),count,base,entry,arity,bytesResult,nativeTail);
+    令 body = runtimeBody(index,base,sbase,entry,arity,bytesResult,nativeTail);
+    返 emitRuntimeBodies(emitSized(out,body),add(index,1),count,base,sbase,entry,arity,bytesResult,nativeTail);
   });
+}
+// A module reserves a Result arena only when some worker promotes.
+函 opsPromote(ops:Ops) -> i64 {
+  返 配 ops {
+    Done => 0;
+    ConstI(d,v,n) => opsPromote(n); ConstB(d,v,n) => opsPromote(n); CopyReg(d,r,n) => opsPromote(n);
+    Primitive(d,p,a,n) => 若(bytes.eq(p,"promote"),1,opsPromote(n));
+    MakeCtor(d,t,a,n) => opsPromote(n); GetField(d,r,k,n) => opsPromote(n);
+    MakeClosure(d,f,k,a,n) => opsPromote(n); Direct(d,f,a,t,n) => opsPromote(n);
+    Invoke(d,r,a,k,t,n) => opsPromote(n);
+    Branch(r,y,b,n) => 若(opsPromote(y),1,若(opsPromote(b),1,opsPromote(n)));
+    Switch(r,a,n) => 若(casesPromote(a),1,opsPromote(n));
+  };
+}
+函 casesPromote(xs:CasesIR) -> i64 {
+  返 配 xs { NoCases => 0; CaseIR(t,c,rest) => 若(opsPromote(c),1,casesPromote(rest)); };
+}
+函 funcsPromote(ws:Funcs) -> i64 {
+  返 配 ws { NoFuncs => 0; Worker(n,id,c,p,r,t,code,v,rest) => 若(opsPromote(code),1,funcsPromote(rest)); };
 }
 函 emitExports() -> Vec {
   令 memory = emitExport(vec.push(vec.new(64),5),"memory",2,0);
@@ -296,13 +315,18 @@
   令 layout = Image(data,bytes.alloc(16384),literalBase);
   令 workerBodies = emitWorkers(vec.new(1024),layout,workers,nativeTail);
   令 heapBase = add(literalBase,vec.len(emitPad(data)));
-  令 code = emitRuntimeBodies(emitU(vec.new(2048),total),0,runtime,heapBase,
+  令 scratchBase = 若(funcsPromote(workers),add(heapBase,resultArenaSize()),heapBase);
+  令 code = emitRuntimeBodies(emitU(vec.new(2048),total),0,runtime,heapBase,scratchBase,
     add(runtime,entry),entryArity,bytes.eq(result,"Bytes"),nativeTail);
   令 allCode = vec.append(code,vec.bytes(workerBodies));
   令 signatures = emitRuntimeTypes(emitU(vec.new(64),total),0,runtime);
   令 functions = emitRepeat(signatures,1,count);
-  令 cursor = vec.push(emitI(vec.append(vec.new(20),字节 [3,127,1]),heapBase),11);
-  令 global = vec.append(cursor,字节 [127,1,65,127,11,127,1,65,32,11]);
+  // Globals: Scratch cursor, scheduled worker, scheduled arguments,
+  // Result cursor, and the immutable scratch base.
+  令 cursor = vec.push(emitI(vec.append(vec.new(32),字节 [5,127,1]),scratchBase),11);
+  令 tails = vec.append(cursor,字节 [127,1,65,127,11,127,1,65,32,11]);
+  令 promoted = vec.push(emitI(vec.append(tails,字节 [127,1]),heapBase),11);
+  令 global = vec.push(emitI(vec.append(promoted,字节 [127,0]),scratchBase),11);
   令 module = vec.append(vec.new(2048),字节 [0,97,115,109,1,0,0,0]);
   令 types = emitSection(module,1,emitTypes());
   令 declared = emitSection(types,3,functions);

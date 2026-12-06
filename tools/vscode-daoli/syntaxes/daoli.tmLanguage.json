@@ -1,0 +1,145 @@
+{
+  "name": "Daoli (Unified 文 / 中文)",
+  "scopeName": "source.daoli",
+  "fileTypes": ["wen", "daoli", "dl"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#strata" },
+    { "include": "#declarations" },
+    { "include": "#tactics" },
+    { "include": "#particles" },
+    { "include": "#numbers" },
+    { "include": "#operators" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.daoli",
+          "begin": "/\\*",
+          "end": "\\*/"
+        },
+        {
+          "name": "comment.line.double-slash.daoli",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.line.double-dash.daoli",
+          "match": "(?<![-<>|])--(?![->]).*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.daoli",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.daoli", "match": "\\\\." }
+          ]
+        },
+        {
+          "name": "string.quoted.other.corner.daoli",
+          "begin": "「",
+          "end": "」"
+        },
+        {
+          "name": "string.quoted.other.white-corner.daoli",
+          "begin": "『",
+          "end": "』"
+        },
+        {
+          "name": "string.quoted.other.guillemet.daoli",
+          "match": "«[^»]*»"
+        }
+      ]
+    },
+    "strata": {
+      "patterns": [
+        {
+          "name": "entity.name.tag.stratum.daoli",
+          "match": "\\[(?:S1|S2|S3|U|理|用|向|读)(?:@[0-9]+)?\\]"
+        },
+        {
+          "name": "entity.name.tag.orientation.daoli",
+          "match": "〔[^〕]*〕"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "name": "storage.type.declaration.zh.daoli",
+          "match": "引入序|类型类|型类|结构|实例|导入|归纳(?!证)|定义|定理|愿景|解读|形式锚|归图"
+        },
+        {
+          "name": "storage.type.declaration.wen.daoli",
+          "match": "序|构|类|例|型|函|律|愿|读|锚|曰|命"
+        },
+        {
+          "name": "storage.type.declaration.ascii.daoli",
+          "match": "\\b(?:prelude|import|struct|structure|class|instance|inductive|def|fn|theorem|offer|reading|lean_anchor|where|partial|transparent|opaque|Prop|Type|Sort)\\b"
+        }
+      ]
+    },
+    "tactics": {
+      "patterns": [
+        {
+          "name": "keyword.control.tactic.zh.daoli",
+          "match": "以证|引入|施用|确证|分析|归纳证|自反|同反|判定|改写|重写|合一|统一|机算|化简|既得|等链"
+        },
+        {
+          "name": "keyword.control.tactic.wen.daoli",
+          "match": "证|引|施|确|分|归|决|算|化|得|链|令|配|返|前"
+        },
+        {
+          "name": "keyword.control.tactic.ascii.daoli",
+          "match": "\\b(?:by|intro|apply|exact|cases|induction|rfl|decide|rw|rewrite|unify|smt|simp|have|calc|let|in|fun|lam|forall|exists|match|return|if|then|else|pre)\\b"
+        }
+      ]
+    },
+    "particles": {
+      "patterns": [
+        {
+          "name": "keyword.operator.particle.classical.daoli",
+          "match": "若|则|故|必|诚|未|已|虽|然|而|以|为|者|也|彼|己|不|非"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.rational.daoli",
+          "match": "(?<![A-Za-z_0-9])-?[0-9]+/[0-9]+(?![A-Za-z_0-9])"
+        },
+        {
+          "name": "constant.numeric.integer.daoli",
+          "match": "(?<![A-Za-z_0-9])-?[0-9]+(?![A-Za-z_0-9])"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.logical.daoli",
+          "match": "→|->|↔|<->|⊩|\\|-|∀|∃|λ|¬|∧|∨|=>|:=|⊢|⊭|⇄|▷"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.terminator.daoli",
+          "match": "[。；;！？]"
+        },
+        {
+          "name": "punctuation.separator.daoli",
+          "match": "[，、：,:|]"
+        }
+      ]
+    }
+  }
+}

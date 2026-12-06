@@ -67,5 +67,9 @@ footer{display:flex;gap:2rem;justify-content:space-between;align-items:baseline;
 footer span{white-space:nowrap}
 footer p{max-width:48rem;margin:0}
 #status[data-error=true]{color:var(--coral)}
+/* PRC8 IDE v2: 语 · Semantic CGG tab and M5.3 primer line */
+.primer p+p{margin-top:.45rem}
+#tab-cgg[aria-selected=true]{border-color:var(--mint);color:var(--mint)}
+.infoview .viz-note+.viz-note{margin-top:.3rem}
 @media(max-width:850px){.local{display:none}.intro{gap:1.5rem;padding:1.8rem 0}.lede{max-width:20rem;font-size:.95rem}.tabs{gap:.4rem}.tabs button{font-size:.85rem}.panes{grid-template-columns:1fr}.pane+.pane{border-left:0;border-top:1px solid var(--line)}textarea{min-height:280px}.engine{display:none}footer{display:block}footer p{margin-top:.5rem}}
 @media(max-width:540px){.intro{display:block}.lede{margin-top:1.2rem;max-width:none}.brand{font-size:1.2rem}.tabs{margin:0 -4vw;padding:0 4vw}.pane-title span:last-child{display:none}.toolbar .spacer{display:none}h1{font-size:2.4rem}.context{align-items:start}}

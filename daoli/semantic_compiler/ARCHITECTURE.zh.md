@@ -1,8 +1,12 @@
-# 见道全句中文语义编译器与开放关系情境引擎架构（`daoli.semantic_compiler` — `PRC8 v2` / `v3` / `v4`）
+# 见道全句中文语义编译器与开放关系情境引擎架构（`daoli.semantic_compiler` — `PRC8 v2`–`v6`）
 
 > `v3` 增量（第六节）：情境绑定自动派生词库、`verb_schemas.py` 定义式编译泛化、否定意动视角、`bridge_zh_grammar.py`、`tools/daoli.py zh-compile|zh-judge|zh-target-b`、`daoli-cgg` 中 23 个互异 μCIC 组合子与 `bridge_cgg.py`。
 >
 > `v4` 增量（6.2、6.3、6.6 更新与第七节）：`劫` 的显式受使者 `$recipient`、内层否定意动 `彼以为不真`、`daoli-cgg` `wire_v1.rs` Op `12` 经 `daoli_cgg_wasm.wasm` 的内核往返（`bridge_cgg.verify_expr_via_cgg_wasm` / `differential_check_cgg_wasm`、`zh-compile --verify-kernel`），以及 `daoli/lsp.py` JSON-RPC 2.0 语言服务器（`daoli lsp --stdio`）。
+>
+> `v5` 增量（第八节）：`daoli-cgg` Op `13`（`VerbSchema` 规格 → 内核）、Op `12` 一元 `cgg_checker` 修正，以及 `daoli-elab` 的 `M5.3`（`引` 多模块、`构/类/例`、`算`、`化/得/链`）。
+>
+> `v6` 增量（第九节）：`M5.4` Stage 2 自举追平；`M5.5` 本地 VS Code 插件 `tools/vscode-daoli/` 与离线 `见道` IDE v2（`语 · Semantic CGG` 标签、`M5.3` 多模块信封）。各版本的落地提交与实测台账见 [`CONVERGENCE-ROADMAP.zh.md`](CONVERGENCE-ROADMAP.zh.md)。
 
 > 定位：以**开放关系图变换（`GraphOp` + `VerbSchema`）**、**开放类型化关系状态（`RelationalState(E, A, R, V, T)`）**、**古典句法算子真实归约**、**二道不推护栏（`验 ⊭` / `独 ⊭`）**与**零关键词作弊的组合求值器**，建立整句中文直接编译并接入跨领域情境的统一语义引擎。
 
@@ -192,5 +196,62 @@
 | `tools/daoli.py zh-compile <句> --verify-kernel --json` | 命令行内核往返；`0` 通过且一致，`4` 拒收或不一致，`2` 环境不可用 |
 | `tools/daoli.py lsp --stdio` | 编辑器侧实时诊断、悬停、文档符号 |
 | `tests/test_v4_roundtrip_and_lsp.py` | 上述入口的单元与子进程测试（运行状态见 [`CONVERGENCE-ROADMAP.zh.md`](CONVERGENCE-ROADMAP.zh.md)） |
+| `bridge_cgg.verify_verb_schema_via_cgg_wasm` / `differential_check_verb_schema_wasm`（`v5`） | `VerbSchema` 经 Op 13 的内核往返与 Python 差分 |
+| `tools/vscode-daoli/`（`v6`） | VS Code 中驱动同一 `lsp --stdio` 的本地客户端（第九节） |
+| `daoli-wasm/web/` `语 · Semantic CGG`（`v6`） | 浏览器内离线调用 Op 12 / Op 13（第九节） |
 
 - 边界：Op 12 的 `KERNEL_VERIFIED` 只说明降维后的项通过内核检查；它不认证任何经验前提（`验 ⊭`），也不让 `S1/S2` 推出 `S3`（`独 ⊭`）。语言服务器只是同一编译器的编辑器前端，不另立裁决。
+
+---
+
+## 八、`v5`：`VerbSchema` 进入内核（Op `13`）与 `M5.3`
+
+### 8.1 `daoli-cgg` Op `13`：`VerbSchema` 规格 → `daoli-kernel`
+
+[`wire_v1.rs`](../../daoli-wasm/cgg/daoli-cgg/src/wire_v1.rs) 的 `execute_verb_schema_wire_op` 在 `lib.rs` 中注册为 Op `13`，读入 `bridge_cgg.verb_schema_to_cgg_spec` 的规格（裸规格，或 `{"spec": {...}, "export_lean": bool}`），顺序与 Op 12 相同：
+
+1. 语法：`schema_version == "cgg-wall3-v1"`；`effects` 只能是 11 个 `GraphOp`（字段表与 `_serialize_graph_op` 一一对应）；`Precondition.kind ∈ {attr, edge, entity, view}`；`delta` 只收整数或精确 `"p/q"`（`q > 0`），浮点一律 `E-CGG-SYNTAX`；声明的 `operator_kind` / `const_id` / `combinator_symbol` 须与效果推出的一致（纯观测 `set_view` / `observed_by` → `OBSERVE` → `K4.ContextEq`，`ConstId 13`；否则 `VERB_ACTION` → `K1.App`，`ConstId 4`）。
+2. Firewall 2：`S3` / `U` 规格带 `lean_anchors` → `REJECTED_FW2`（`E-CGG-FW2-TAINT`，`python_code = E-FW2-SMUGGLE`），先于 Rule 2。
+3. Rule 2：`status`/`verb`/角色/字段为 `依然未知` 或空、或既无前提也无效果 → `UNDECIDED_UNMAPPED_YET`，附 `unmapped_slots`；不认证、不删除。
+4. `[U]` 规格 → `REJECTED_READING_U`。
+5. 其余把签名 `roles ∧ (preconditions ⇒ effects)` 降到 `CGGExpr`（`S2` 包在有限 `K6a` 窗口内，`S3` 用规格自身的 offer），经 `checker::check` 与 `daoli-kernel` DCERT 检验 → `KERNEL_VERIFIED`。内核检验的是签名的形状与层级，不检验动词名或数值。
+
+内置中性动词（如 `抓`：`add_edge held_by` + `restrict_transitions free_move`）在 `S1`/`S2`/无锚 `S3` 均通过；同一词条不带褒贬，稳定或伤害仍由情境动力学决定（第二节）。
+
+### 8.2 Op `12` 的一元应用修正
+
+一元/零元应用（`PRED`、`VERB_ACTION`、`DO_INTERVENE` 等至多一个操作数）原先降为 `Unfold`，要求 ≥1 阶的 reify 操作数，使 `若开，则流` 这类句子在 `cgg_checker` 报 `E-CGG-ILL-TYPED`、却在内核通过。现降为 `K1.App` 的 `RoleApp`（`patient` 槽，内核绑定 `Value`），两侧一致；显式 `UNFOLD` 作用于 0 阶载体仍是真正的类型错误。
+
+### 8.3 `M5.3`：`daoli-elab` 的模块、结构与委托
+
+- [`module_graph.rs`](../../daoli-wasm/crates/daoli-elab/src/module_graph.rs)：`{ entry, modules, cache?, guitu? }` 按 `引` / `import` 建拓扑 DAG 逐模块繁饰；每模块的 `.dcert` 按摘要缓存（篡改 → `E-CACHE-CORRUPT`），环 → `E-MODULE-CYCLE`，读法模块被导入 → `E-READ-IMPORT`，导入时降低污点 → `E-FW2-TAINT-DROP`（须如实写 `引 X [S3@7]`）。入口证明的目标为繁饰所得陈述（`goal_origin = "elaborated-statement"`），再由独立 `daoli-kernel` 重放。
+- `构` / `类` / `例`（`struct` / `class` / `instance`）：实例解析有歧义墙 `WALL_INSTANCE_AMBIGUOUS` 与深度墙 `WALL_INSTANCE_DEPTH`。
+- [`smt_bridge.rs`](../../daoli-wasm/crates/daoli-elab/src/smt_bridge.rs)：`算` / `smt` 把闭合目标委托给不受信的 `daoli-smt`，其答案仍须作为证明项被内核接受；有反模型或开放 `DNat` 量化 → `WALL_UNDECIDABLE_DELEGATE`。`化` / `得` / `链`（`simp` / `have` / `calc`）为繁饰期战术。
+
+---
+
+## 九、`v6`：`M5.4` 与 `M5.5` 的收束
+
+### 9.1 `M5.4`：Stage 2 自举追平
+
+`daoli-wasm/wen-compiler/` 的自举编译器要求 Stage 2 与 Stage 3 产物逐位一致（`wen-stage2.wasm == wen-stage3.wasm`），合同见 [`DAOLI-WEN-FULL-MAP.md`](../../theories/becoming/daoli/DAOLI-WEN-FULL-MAP.md) §5.2。该项由 `v6` 并行通道交付，本页不另记其实现细节；实测见路线图台账。
+
+### 9.2 `M5.5`：本地 VS Code 插件（[`tools/vscode-daoli/`](../../tools/vscode-daoli/README.md)）
+
+- **零依赖**：`extension.js` 只 `require('vscode')`、`child_process`、`path`，无 npm、无打包步骤；本地以符号链接装入 `~/.vscode/extensions/`。
+- **传输**：以 `<daoli.pythonPath> -B -O <daoli.cliPath> lsp --stdio` 启动第七节的服务器，按字节计的 `Content-Length` 分帧读写 JSON-RPC 2.0；请求带超时，进程退出时拒绝所有挂起请求。
+- **能力对应**：`initialize`（声明 `positionEncodings: ["utf-16"]`，与服务器及 VS Code 列单位一致）→ `initialized`；全量 `didOpen` / `didChange` / `didClose`（`textDocumentSync: 1`）；`textDocument/hover` → `MarkdownString`（不受信、无 HTML）；`textDocument/documentSymbol` → `DocumentSymbol`（LSP 从 1 起的 `SymbolKind` 换为 VS Code 从 0 起，`12 → Function`、`13 → Variable`）；`publishDiagnostics` 严重度 `1/2/3/4` → `Error/Warning/Information/Hint`，Rule 2 `依然未知` 保持 Information；`daoli.restartLsp` 与配置变更时重启；停用时 `shutdown` → `exit` → 必要时 `SIGTERM`。
+- **语法高亮**：`source.daoli` TextMate 语法覆盖 `[S1]/[S2]/[S3@n]/[U]/[理]/[用]/[向]/[读]`、`文`/中文/EN 声明与战术（含 `M5.3`）、古典虚词 `若 则 故 必 诚 未 已 虽 然 而 以 为 者 也 彼 己 不 非`、整数与 `p/q`、字符串（`"…"`、`「…」`、`『…』`）与注释。
+- **已知缝**：`daoli.school` 经 `initializationOptions.school` 与 `DAOLI_SCHOOL` 转发，但 `daoli/lsp.py` 0.1.0 尚未读取。
+
+### 9.3 `M5.5`：离线 `见道` IDE v2（[`daoli-wasm/web/`](../../daoli-wasm/web/README.md)）
+
+- **`语 · Semantic CGG` 标签**：请求为 `{ op, payload }`，或扁平载荷——`"kind": "cgg-wall3-v1"`（或含 `ast` / `node` / `wire`）选 Op `12`，`"kind": "cgg-verb-schema-v1"`、`"mode": "verb_schema"`、`spec` 或 `verb`+`effects` 选 Op `13`；`worker.mjs` 剥去信封键后调用零导入的 `daoli_cgg_wasm`，返回原样裁决（`status` / `verdict`、`kernel_verified`、`cgg_checker`、`dcert_len`、`steps_used`、`unmapped_glyphs` / `unmapped_slots`、`errors`）并恒附 `NEVER_CERTIFIED_BY_FINITE_LOGS`。内置五例取自 `cgg_suite.rs` 已通过的用例：`若开，则流`（`KERNEL_VERIFIED`）、`S1→S3` 偷渡（`REJECTED_FW2`）、`鲲`（`UNDECIDED_UNMAPPED_YET`）、中性 `抓`（Op 13 `KERNEL_VERIFIED`）、`S3` 带锚 `指`（Op 13 `REJECTED_FW2`）。
+- **`证` 标签的 `M5.3`**：单源 `算`、`构/类/例` 照旧走“`daoli-elab` 繁饰 + 独立 `daoli-kernel` 重放”；`{ entry, modules, cache?, guitu? }` 信封（对象或以 `{` 开头的 JSON 文本）走 Op 1/2 的多模块路径，返回 `module_order`、`modules`、`goal_origin`、`kernel`、`lean4` 与可直接回传的 `cache`。
+- **三表层投影**：新增 `构/结构/struct`、`类/型类/class`、`例/实例/instance`、`算/机算/smt`、`化/化简/simp`、`得/既得/have`、`链/等链/calc`；`引` 按位置读——任何 `{ … }` 之外为模块导入（`导入` / `import`），之内为 `intro` 战术。中文骨架中 `型类`、`机算`、`既得`、`等链` 只是显示用词（`daoli-elab` 词法认 `类型类`、`算`、`得`、`链`，前者亦作为输入接受）；可重新证明的是 `文` 与 EN 表层。
+- **离线与 CSP**：`copy_wasm.mjs` 现要求全部 6 个 release 模块（含 `daoli_cgg_wasm`）；页面 `<meta>` 与 `serve_local.mjs` 响应头同为 `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; …; object-src 'none'`，零外部字体、CDN 或脚本。
+- **检验**：`daoli-wasm/tests/test_web_ide_v1.mjs`（`run_all.mjs` 第 22 段）保留全部 v1 断言，并新增 `M5.3` 单源与多模块（含缓存命中）、`语` 标签 Op 12 三例与 Op 13 两例、`M5.3` 投影往返、页面与服务器 CSP 断言。
+
+### 9.4 仍开放
+
+真人冷读盲评为 **`awaiting_human_run`**：`3/3` 模型家族 `15` 轮已完成（[`BLIND-EVAL-REPORT.md`](../../experiments/prc-phase3-eval/BLIND-EVAL-REPORT.md)），真人计时与错误率须按 [`HUMAN-BLIND-PACKET.md`](../../experiments/prc-phase3-eval/HUMAN-BLIND-PACKET.md) 实测后才记。其余开放项见 [`CONVERGENCE-ROADMAP.zh.md`](CONVERGENCE-ROADMAP.zh.md) 第五节。

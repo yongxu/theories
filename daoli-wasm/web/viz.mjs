@@ -31,6 +31,10 @@ function renderElabInfoView(container, result) {
     wrap.append(el('p', { class: 'viz-note' },
       `Independent μCIC kernel replayed root #${result.kernel.root_id} in ${result.kernel.steps} steps (${result.kernel.traversals} traversals), 0 WASI imports.`));
   }
+  if (Array.isArray(result.module_order) && result.module_order.length) {
+    wrap.append(el('p', { class: 'viz-note' },
+      `引 module order: ${result.module_order.join(' → ')} (entry ${result.entry ?? '?'}; goal: ${result.goal_origin ?? '?'})`));
+  }
   container.append(wrap);
 }
 
@@ -170,6 +174,31 @@ function renderSmtTable(container, result) {
   container.append(wrap);
 }
 
+function renderCggInfoView(container, result) {
+  const wrap = el('div', { class: 'infoview' });
+  const badges = el('div', { class: 'badges' });
+  const status = String(result.status ?? result.verdict ?? 'UNKNOWN');
+  const cls = status === 'KERNEL_VERIFIED' ? 'badge ok' : status === 'UNDECIDED_UNMAPPED_YET' ? 'badge' : 'badge bad';
+  badges.append(
+    el('span', { class: cls }, `Op ${result.cgg_op ?? '?'} · ${status}`),
+    el('span', { class: 'badge' }, `Stratum: ${result.stratum ?? '?'}${result.kernel_stratum ? ` → kernel ${result.kernel_stratum}` : ''}`),
+  );
+  if (result.dcert_len) badges.append(el('span', { class: 'badge ok' }, `DCERT: ${result.dcert_len} B`));
+  if (result.cgg_checker) {
+    badges.append(el('span', { class: result.cgg_checker.ok ? 'badge ok' : 'badge bad' },
+      result.cgg_checker.ok ? 'cgg_checker: ok' : `cgg_checker: ${(result.cgg_checker.error_codes ?? []).join(', ')}`));
+  }
+  wrap.append(badges);
+  if (Array.isArray(result.unmapped_glyphs) && result.unmapped_glyphs.length) {
+    wrap.append(el('p', { class: 'viz-note' }, `依然未知 (still unknown, never deadwood): ${result.unmapped_glyphs.join(' · ')}`));
+  } else if (Array.isArray(result.unmapped_slots) && result.unmapped_slots.length) {
+    wrap.append(el('p', { class: 'viz-note' }, `依然未知 slots: ${result.unmapped_slots.join(' · ')}`));
+  }
+  if (result.error?.message) wrap.append(el('p', { class: 'viz-note' }, String(result.error.message)));
+  wrap.append(el('p', { class: 'viz-note' }, 'A kernel check covers the lowered term only; it never certifies the world the sentence speaks of (NEVER_CERTIFIED_BY_FINITE_LOGS).'));
+  container.append(wrap);
+}
+
 export function renderVisual(container, tab, result) {
   container.replaceChildren();
   if (!result || typeof result !== 'object') {
@@ -180,5 +209,6 @@ export function renderVisual(container, tab, result) {
   else if (tab === 'referee' && result.model) renderModalGraph(container, result);
   else if (tab === 'monitor') renderMonitorChart(container, result);
   else if (tab === 'smt') renderSmtTable(container, result);
+  else if (tab === 'cgg') renderCggInfoView(container, result);
   container.hidden = container.childElementCount === 0;
 }

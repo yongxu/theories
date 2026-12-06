@@ -36,7 +36,21 @@ const SURFACE_ENTRIES = [
   ['返', '返回', 'return'],
   ['前', '前提', 'pre'],
   ['字节', '字节列', 'bytes'],
+  // PRC8 v5 M5.3 declarations and tactics ([文, 中文骨架, EN, ...extra spellings accepted as input]).
+  // The 中文骨架 column is a display skeleton like 愿景/解读/命题 above; the elaborator's own
+  // spellings (类型类, 结构, 实例, 导入, 化简) are accepted as input and the EN column re-proves.
+  ['构', '结构', 'struct', 'structure'],
+  ['类', '型类', 'class', '类型类'],
+  ['例', '实例', 'instance'],
+  ['算', '机算', 'smt'],
+  ['化', '化简', 'simp'],
+  ['得', '既得', 'have'],
+  ['链', '等链', 'calc'],
 ];
+
+// `引` is one 文 keyword with two readings (`daoli-elab` lexes it as `Kw::Intro`): a top-level
+// module import (`引 A;`, M5.3) outside any `{ ... }` block, and the `intro` tactic inside one.
+const IMPORT_ENTRY = ['引', '导入', 'import'];
 
 export function projectUnifiedSurface(source, target) {
   const col = target === 'wen' ? 0 : target === 'zh' ? 1 : 2;
@@ -47,6 +61,11 @@ export function projectUnifiedSurface(source, target) {
       if (src !== dst && !wordMap.has(src)) wordMap.set(src, dst);
     }
   }
+  const importDst = IMPORT_ENTRY[col];
+  for (const src of IMPORT_ENTRY.slice(1)) {
+    if (src !== importDst) wordMap.set(src, importDst);
+  }
+  let depth = 0;
   const symMap = target === 'ascii'
     ? new Map([['→', '->'], ['⊩', '|-'], ['∀', 'forall'], ['∃', 'exists'], ['λ', 'lam']])
     : new Map([['->', '→'], ['|-', '⊩'], ['forall', '∀'], ['exists', '∃'], ['lam', 'λ']]);
@@ -82,6 +101,8 @@ export function projectUnifiedSurface(source, target) {
       out += source.slice(start, i);
       continue;
     }
+    if (ch === '{') depth++;
+    else if (ch === '}') depth = Math.max(0, depth - 1);
     const two = source.slice(i, i + 2);
     if (symMap.has(two)) { out += symMap.get(two); i += 2; continue; }
     if (symMap.has(ch)) { out += symMap.get(ch); i += 1; continue; }
@@ -101,13 +122,47 @@ export function projectUnifiedSurface(source, target) {
         else break;
       }
       const w = source.slice(start, i);
-      out += wordMap.get(w) ?? w;
+      out += w === '引' && depth === 0 ? importDst : (wordMap.get(w) ?? w);
       continue;
     }
     out += ch;
     i++;
   }
   return out;
+}
+
+// `{ entry, modules, cache?, guitu?, export_lean4? }` (object, or JSON text starting with `{`);
+// anything else is a single-source request and keeps the v1 behaviour.
+export function moduleEnvelope(input) {
+  let v = input;
+  if (typeof v === 'string') {
+    if (!v.trimStart().startsWith('{')) return null;
+    try { v = JSON.parse(v); } catch { return null; }
+  }
+  if (!v || typeof v !== 'object' || Array.isArray(v) || !('modules' in v)) return null;
+  return v;
+}
+
+const CGG_ENVELOPE_KEYS = new Set(['op', 'payload', 'kind', 'mode']);
+
+// `daoli-cgg` request: `{ op, payload }`, or a flat payload whose shape selects the op —
+// Op 13 for a `VerbSchema` spec (`kind: 'cgg-verb-schema-v1'`, `mode: 'verb_schema'`, `spec`,
+// or `verb`/`name` with `effects`), Op 12 for a `cgg-wall3-v1` wire (`ast` / `node` / `wire`).
+export function selectCggOp(input) {
+  const req = typeof input === 'string' ? JSON.parse(input) : input;
+  if (!req || typeof req !== 'object' || Array.isArray(req)) throw new Error('CGG request must be a JSON object');
+  if (Number.isInteger(req.op)) {
+    const payload = 'payload' in req ? req.payload : Object.fromEntries(Object.entries(req).filter(([k]) => !CGG_ENVELOPE_KEYS.has(k)));
+    return { op: req.op, payload };
+  }
+  const payload = Object.fromEntries(Object.entries(req).filter(([k]) => !CGG_ENVELOPE_KEYS.has(k)));
+  if (req.kind === 'cgg-verb-schema-v1' || req.mode === 'verb_schema' || 'spec' in req || (('verb' in req || 'name' in req) && 'effects' in req)) {
+    return { op: 13, payload };
+  }
+  if (req.kind === 'cgg-wall3-v1' || 'ast' in req || 'node' in req || 'wire' in req) {
+    return { op: 12, payload };
+  }
+  throw new Error('Cannot select a CGG op: give { op, payload }, a cgg-wall3-v1 wire (ast), or a VerbSchema spec (verb + effects)');
 }
 
 export async function instantiateBufferModule(bytes) {
@@ -136,6 +191,7 @@ export async function createHandler(
   let stage2;
   let elab;
   let smt;
+  let cgg;
 
   async function selectCompiler(compiler) {
     if (compiler === 'stage0') return stage0;
@@ -144,6 +200,7 @@ export async function createHandler(
   }
   async function getElab() { return (elab ??= load('daoli_elab_wasm')); }
   async function getSmt() { return (smt ??= load('daoli_smt_wasm')); }
+  async function getCgg() { return (cgg ??= load('daoli_cgg_wasm')); }
 
   const json = (f, op, v) => JSON.parse(decoder.decode(f(op, v)));
 
@@ -159,12 +216,59 @@ export async function createHandler(
     return json(kernel, 1, b);
   }
 
+  const isDcertBytes = (b) => b.length >= 6 && b[0] === 0x44 && b[1] === 0x43 && b[2] === 0x45 && b[3] === 0x52 && b[4] === 0x54 && b[5] === 0x01;
+
+  // PRC8 v5 M5.3 multi-module `引` envelope: daoli-elab compiles the DAG (op 1 JSON, op 2 raw
+  // DCERT); the frozen daoli-kernel then replays the entry DCERT against the op 1 goal bundle.
+  function elabModuleGraph(elabMod, envelope) {
+    const graphReq = { entry: envelope.entry, modules: envelope.modules };
+    if (envelope.cache) graphReq.cache = envelope.cache;
+    if (envelope.guitu) graphReq.guitu = envelope.guitu;
+    const elabRes = json(elabMod, 1, { ...graphReq, export_lean4: envelope.export_lean4 ?? true });
+    if (!elabRes.ok) {
+      return {
+        ok: false,
+        verdict: elabRes.code ?? elabRes.verdict ?? 'E-ELAB-REJECTED',
+        entry: envelope.entry,
+        elab: elabRes,
+        kernel: null,
+      };
+    }
+    const certBytes = elabMod(2, graphReq);
+    const goalBytes = new Uint8Array(elabRes.goal_dcert ?? []);
+    const kernelVer = isDcertBytes(certBytes) && goalBytes.length ? verify(certBytes, goalBytes) : { ok: false, code: 'E-MISSING-DCERT' };
+    const dualOk = Boolean(elabRes.ok && kernelVer.ok);
+    const modules = (elabRes.modules ?? []).map(({ dcert, ...rest }) => ({ ...rest, dcert_bytes: Array.isArray(dcert) ? dcert.length : 0 }));
+    const cache = Object.fromEntries((elabRes.modules ?? [])
+      .filter((m) => Array.isArray(m.dcert) && m.digest && m.sha256)
+      .map((m) => [m.name, { digest: m.digest, sha256: m.sha256, dcert: m.dcert }]));
+    return {
+      ok: dualOk,
+      verdict: dualOk ? 'PROVED_DUAL_REFEREE_OK' : (kernelVer.code ?? 'KERNEL_REJECTED'),
+      referee_scope: 'independent_dcert_proof_check_against_elaborated_goal',
+      elab_verdict: elabRes.verdict,
+      entry: elabRes.entry ?? envelope.entry,
+      module_order: elabRes.order ?? [],
+      modules,
+      goal_origin: elabRes.goal_origin ?? null,
+      root_name: elabRes.root_name ?? null,
+      dcert_bytes: certBytes.length,
+      kernel: kernelVer,
+      certificate: [...certBytes],
+      goal: [...goalBytes],
+      cache,
+      lean4: elabRes.lean4 ?? null,
+    };
+  }
+
   return async function handle({ tab, input, profile = 'mvp', compiler = 'stage0', execute = true, runtimeInput = [], op = 0, surface = 'wen' }) {
     switch (tab) {
       case 'project':
         return { surface, projected: projectUnifiedSurface(String(input ?? ''), surface) };
       case 'elab': {
         const elabMod = await getElab();
+        const envelope = moduleEnvelope(input);
+        if (envelope) return elabModuleGraph(elabMod, envelope);
         const source = typeof input === 'string' ? input : String(input?.source ?? '');
         const elabRes = json(elabMod, 1, { source, export_lean4: true });
         if (!elabRes.ok) {
@@ -208,6 +312,17 @@ export async function createHandler(
           smt_op: smtOp,
           verdict: res.status ?? res.verdict ?? res.error?.code ?? 'UNKNOWN',
           overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+        };
+      }
+      case 'cgg': {
+        const cggMod = await getCgg();
+        const { op: cggOp, payload } = selectCggOp(input);
+        const res = json(cggMod, cggOp, payload);
+        return {
+          ...res,
+          cgg_op: cggOp,
+          verdict: res.status ?? res.verdict ?? res.error?.code ?? 'UNKNOWN',
+          overall_certification: res.overall_certification ?? 'NEVER_CERTIFIED_BY_FINITE_LOGS',
         };
       }
       case 'surface':

@@ -1,4 +1,4 @@
-import { examples, stageExamples, stage0OnlyExamples, elabExamples, smtExamples } from './examples.mjs';
+import { examples, stageExamples, stage0OnlyExamples, elabExamples, smtExamples, cggExamples } from './examples.mjs';
 import { renderVisual } from './viz.mjs';
 
 const $ = (s) => document.querySelector(s);
@@ -8,7 +8,8 @@ const status = $('#status');
 const visual = $('#visual');
 
 const descriptions = {
-  elab: ['Unified 文 1.0 Proof & Dual Referee', 'Elaborate tactics in daoli-elab, replay the DCERT independently in frozen daoli-kernel, and export 0-axiom Lean 4.', 'daoli-elab + daoli-kernel WASM', 'Prove & verify'],
+  elab: ['Unified 文 1.0 Proof & Dual Referee', 'Elaborate tactics in daoli-elab (incl. M5.3 引 modules, 构/类/例, 算/化/得/链), replay the DCERT independently in frozen daoli-kernel, and export 0-axiom Lean 4. A JSON { entry, modules } envelope compiles a multi-module 引 DAG.', 'daoli-elab + daoli-kernel WASM', 'Prove & verify'],
+  cgg: ['Chinese semantics, checked in the kernel', 'Send a cgg-wall3-v1 SemExpr wire (Op 12) or a VerbSchema spec (Op 13) to daoli-cgg: Firewall 2 re-check, Rule 2 依然未知, [U] isolation, then an independent daoli-kernel DCERT.', 'daoli-cgg.wasm (+ daoli-kernel)', 'Check in kernel'],
   surface: ['One expression, three surfaces', 'Parse, type-check and print through the live core.', 'daoli-core.wasm', 'Check expression'],
   referee: ['A witness, checked independently', 'Find a finite closure violation, then replay its certificate in the separate kernel.', 'core + kernel WASM', 'Find & verify'],
   smt: ['Exact-Rational Symbolic SMT', 'Solve QF_LRA + Bool + EUF or unbounded PRC3 projection-loss audits with zero floating-point math.', 'daoli-smt.wasm', 'Solve / audit'],
@@ -28,6 +29,7 @@ const drafts = new Map();
 function exampleCatalogFor(tab) {
   if (tab === 'elab') return elabExamples;
   if (tab === 'smt') return smtExamples;
+  if (tab === 'cgg') return cggExamples;
   if (tab === 'stage0') return stageExamples;
   return null;
 }
@@ -60,7 +62,7 @@ function startWorker() {
       status.textContent = `Projected → ${data.result.surface}`;
       return;
     }
-    const isErr = !data.ok || Boolean(data.result?.error) || (active === 'elab' && !data.result?.ok);
+    const isErr = !data.ok || Boolean(data.result?.error) || ((active === 'elab' || active === 'cgg') && !data.result?.ok);
     status.dataset.error = String(isErr);
     status.textContent = isErr ? 'Rejected / Error' : 'Complete';
     if (!data.ok) {
@@ -74,12 +76,15 @@ function startWorker() {
     delete shown.certificate;
     delete shown.goal;
     delete shown.input_snapshot;
+    delete shown.cache;
     output.textContent = JSON.stringify(shown, null, 2);
     renderVisual(visual, active, last);
     $('#summary').hidden = false;
     $('#summary').textContent =
       last.result !== undefined
         ? `Result: ${last.result} · ${last.byteLength.toLocaleString()} bytes · 0 imports (${last.compiler})`
+        : active === 'cgg'
+          ? `Op ${last.cgg_op} · ${last.verdict} · kernel_verified: ${Boolean(last.kernel_verified)} · ${last.overall_certification}`
         : last.kernel
           ? `${last.verdict} · Independent kernel: ${last.kernel.ok ? 'ACCEPTED' : 'REJECTED'}`
           : (last.verdict ?? (last.ok ? 'Parsed and checked' : (last.error?.code ?? 'Checked')));
@@ -155,7 +160,10 @@ async function run() {
   if (pending) return;
   let input;
   try {
-    input = (active === 'stage0' || active === 'elab') ? source.value : JSON.parse(source.value);
+    if (active === 'stage0') input = source.value;
+    // elab: 文 source text, or a JSON `{ entry, modules }` multi-module 引 envelope.
+    else if (active === 'elab') input = source.value.trimStart().startsWith('{') ? JSON.parse(source.value) : source.value;
+    else input = JSON.parse(source.value);
   } catch (e) {
     status.textContent = 'Input error';
     status.dataset.error = 'true';

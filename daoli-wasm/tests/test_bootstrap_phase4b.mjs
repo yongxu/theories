@@ -221,6 +221,124 @@ for(const [input,code] of [
 }
 console.log('PASS self-hosted parser bounds and malformed UTF-8 diagnostics');
 
+// M5.4: the prelude follows identifier tokens, Eq.rec keeps its argument's
+// type, and promote copies Scratch values into Result once per shared node.
+const auditNames=(mod,program)=>json(mod,2,program).functions.map(f=>f.name);
+const quietPrelude=`
+ // Acc.rec(Eq.rec) in a line comment declares nothing.
+ 函 main() -> i64 {
+   令 text = "Acc.rec(Eq.rec)";
+   返 bytes.len(text); /* Eq.rec Acc.rec */
+ }`;
+parity('Acc.rec and Eq.rec inside a string and comments',quietPrelude,integer(15));
+assert.deepEqual(auditNames(baseline.mod,quietPrelude),['main'],'string and comment mentions add no declarations');
+const accProgram='fn main(){return Acc.rec(lam(n:i64,go:Closure){return if(eq(n,0),0,add(1,go(sub(n,1))));},42);}';
+parity('Acc.rec identifier nested in groups',accProgram,integer(42));
+{
+ const names=auditNames(baseline.mod,accProgram);
+ assert.ok(names.includes('Acc.rec'),'an Acc.rec identifier declares the recursive prelude');
+ assert.ok(!names.includes('Eq.rec'),'Eq.rec is never declared as text');
+}
+console.log('PASS lexical prelude: identifiers declare Acc.rec, strings and comments declare nothing');
+
+parity('first-class Eq.rec and zero-argument saturation',`
+ 函 main() -> i64 {
+   令 same = Eq.rec;
+   令 later = Eq.rec();
+   返 add(same(40),later(2));
+ }`,integer(42));
+// Stage 0 still appends the source prelude fn Eq.rec(value:i64) -> i64, which
+// shadows its polymorphic Eq.rec rule. Until that changes it rejects these
+// programs with E-TYPE:MISMATCH; once it accepts them, outputs must agree.
+function stage2Polymorphic(name,program,samples){
+ const self=compile(baseline.mod,program,'文 '+name);
+ for(const [op,input,expected] of samples)assert.deepEqual(invoke(self.mod,op,input),expected,name+' Stage 2 output');
+ const reference=invoke(rust,1,program);
+ if(reference[0]===0){
+  const mod=verified(reference,'Rust '+name);
+  for(const [op,input] of samples)assert.deepEqual(invoke(self.mod,op,input),invoke(mod,op,input),name+' Stage 2 / Stage 0 parity');
+  console.log('PASS parity: '+name+' ('+samples.length+' inputs)');
+ }else{
+  assert.equal(JSON.parse(utf8.decode(reference)).error?.code,'E-TYPE:MISMATCH',name+' Stage 0 reply');
+  console.log('PASS Stage 2: '+name+' ('+samples.length+' inputs); Stage 0 rejects it under its Eq.rec(value:i64) prelude');
+ }
+}
+stage2Polymorphic('polymorphic Eq.rec on Bytes, an ADT and a closure',`
+ 型 Term { None; One(n:i64); Pair(a:i64,b:i64); }
+ 函 main(op:i32,ptr:i32,len:i32) -> Bytes {
+   令 word = Eq.rec(bytes.from_buffer(ptr,len));
+   令 term = Eq.rec(Pair(13,29));
+   令 step = Eq.rec(函(x:i64) { 返 add(x,1); });
+   令 sum = 配 term { Pair(a,b) => add(a,b); None => 0; One(n) => n; };
+   返 bytes.concat(word,bytes.set(bytes.alloc(1),0,sub(step(sum),1)));
+ }`,[[1,'ok',Buffer.from('ok*')],[2,'见道',Buffer.from('见道*')]]);
+for(const [label,program] of [
+ ['Eq.rec','fn main() -> i64 {return Eq.rec(taint(9,42));}'],
+ ['promote','fn main() -> i64 {return promote(taint(9,42));}']
+]){
+ parity(label+' of a tainted word',program,integer(42));
+ const audit=json(baseline.mod,2,program);
+ assert.deepEqual(audit.functions.find(f=>f.name===audit.entry).anf_eff,{stratum:'S2',offers:[9],eff_vars:[]},label+' keeps its argument offers');
+}
+for(const [label,invalid,code] of [
+ ['Eq.rec with two arguments','fn main(){return Eq.rec(1,2);}','E-ARITY'],
+ ['promote with two arguments','fn main(){return promote(1,2);}','E-ARITY'],
+ ['declared Eq.rec','fn Eq.rec(x:i64) -> i64 {return x;} fn main(){return 1;}','E-NAME:DUPLICATE']
+]){
+ for(const mod of [rust,baseline.mod])assert.equal(json(mod,1,invalid).error?.code,code,label);
+}
+console.log('PASS Eq.rec: argument type and offers kept, first-class i64 closure, arity and name checks');
+
+parity('promote keeps a depth-30 shared DAG',`
+ 型 Tree { Leaf; Node(l:Tree,r:Tree); }
+ 函 grow(n:i64,t:Tree) -> Tree { 返 若(eq(n,0),t,grow(sub(n,1),Node(t,t))); }
+ 函 depth(t:Tree) -> i64 { 返 配 t { Leaf => 0; Node(l,r) => add(1,depth(r)); }; }
+ 函 main() -> i64 { 返 add(depth(promote(grow(30,Leaf))),12); }`,integer(42));
+{
+ // The 文 Result arena lies below its 16 MiB Scratch base; Leaf is static data.
+ const program=`
+ 型 Tree { Leaf; Node(l:Tree,r:Tree); }
+ 函 grow(n:i64,t:Tree) -> Tree { 返 若(eq(n,0),t,grow(sub(n,1),Node(t,t))); }
+ 函 main() -> Tree { 返 promote(grow(30,Leaf)); }`;
+ const e=new WebAssembly.Instance(compile(baseline.mod,program,'文 promoted DAG').mod).exports;
+ const start=performance.now();
+ const root=Number(e.run());
+ assert.ok(performance.now()-start<5000,'promotion is linear in distinct nodes');
+ const view=new DataView(e.memory.buffer);
+ const seen=new Set(),todo=[root];
+ while(todo.length){
+  const p=todo.pop();
+  if(seen.has(p))continue;
+  seen.add(p);
+  const tag=view.getUint32(p,true);
+  if(tag===1){
+   assert.ok(p<16*1024*1024,'promoted node lies in Result');
+   const left=Number(view.getBigUint64(p+8,true)),right=Number(view.getBigUint64(p+16,true));
+   assert.equal(left,right,'both edges reach one shared child');
+   todo.push(left);
+  }else assert.equal(tag,0);
+ }
+ assert.equal(seen.size,31);
+ assert.ok(e.memory.buffer.byteLength<24*1024*1024);
+}
+parity('promote copies Scratch bytes into Result',`
+ 函 main() -> i64 {
+   令 b = bytes.set(bytes.alloc(2),0,7);
+   令 c = promote(b);
+   令 m = bytes.set(b,0,9);
+   返 add(mul(bytes.get(c,0),100),bytes.get(m,0));
+ }`,integer(709));
+parity('promote copies an ADT and the Bytes it holds',`
+ 型 Box { Hold(b:Bytes,n:i64); }
+ 函 main() -> i64 {
+   令 b = bytes.set(bytes.alloc(1),0,5);
+   令 h = promote(Hold(b,37));
+   令 m = bytes.set(b,0,99);
+   返 配 h { Hold(x,n) => add(add(bytes.get(x,0),n),sub(bytes.get(m,0),99)); };
+ }`,integer(42));
+parity('promoted Vec builder stays writable','fn main(){let v=promote(vec.new(0));let w=vec.push(v,42);return bytes.get(vec.bytes(w),0);}',integer(42));
+console.log('PASS promote: shared DAG of 31 nodes in Result, Bytes, ADT and Vec copies independent of Scratch writes');
+
 // Supply three independently printed representations from the live logical core.
 // This small executable recognizes the three conjunction spellings, then checks
 // the conjunction on every two-atom valuation of a one-state finite model.

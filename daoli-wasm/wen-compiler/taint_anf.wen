@@ -172,12 +172,12 @@
         令 d=freshReg(f);
         返 V(d,Plain(fam),NoOffers,inStream(MakeCtor(d,tag,NoRegs,streamCode(out)),out));
       };
-      Absent => {
+      Absent => 若(bytes.eq(n,"Eq.rec"),eqRecValue(f,out),{
         令 sort=or(bytes.eq(n,"True"),bytes.eq(n,"False"));
         令 ok=required(f,or(sort,bytes.eq(n,"proof")),1);
         令 d=freshReg(f);
         返 V(d,Plain(若(sort,"Prop","True")),NoOffers,inStream(ConstI(d,0,streamCode(out)),out));
-      };
+      });
     };
   };
 }
@@ -290,10 +290,109 @@
   返 配 args {
     NoExprs => lowerFailure(f,out,2);
     Arg(v,rest) => 配 rest {
-      NoExprs => lowerExpr(f,v,scope,out,0);
+      NoExprs => promoteValue(f,lowerExpr(f,v,scope,out,0));
       Arg(x,xs) => lowerFailure(f,out,2);
     };
   };
+}
+// The value keeps its signature and offers. Erased evidence has no word to copy.
+函 promoteValue(f:Frame,v:Value) -> Value {
+  返 配 v { V(r,s,e,after) => 若(erasedType(sigName(s)),v,{
+    令 shape=freshReg(f);
+    令 d=freshReg(f);
+    令 code=Primitive(d,"promote",Reg(r,Reg(shape,NoRegs)),ConstB(shape,promoteShape(f,s),streamCode(after)));
+    返 V(d,s,e,inStream(code,after));
+  }); };
+}
+// The static shape read by the runtime promotion (see rtPromote). Families
+// reachable through kept constructor fields each get one record.
+函 frameDecls(f:Frame) -> Decls {
+  返 配 f { FrameAt(s,c) => 配 s { SessionAt(tab,ds,state) => ds; }; };
+}
+函 isFamily(ds:Decls,t:Bytes) -> i64 {
+  返 配 ds { NoDecls => 0;
+    Function(n,p,r,b,rest) => isFamily(rest,t);
+    Constructor(n,fam,tag,ps,rest) => 若(bytes.eq(fam,t),1,isFamily(rest,t)); };
+}
+函 keptFields(ps:Params,n:i64) -> i64 {
+  返 配 ps { NoParams => n; Param(k,t,rest) => keptFields(rest,若(erasedType(t),n,add(n,1))); };
+}
+函 familyCount(ds:Decls,fam:Bytes,n:i64) -> i64 {
+  返 配 ds { NoDecls => n;
+    Function(k,p,r,b,rest) => familyCount(rest,fam,n);
+    Constructor(k,f,tag,ps,rest) => familyCount(rest,fam,若(bytes.eq(f,fam),add(n,1),n)); };
+}
+// Row-offset slots and rows of one family: 8 bytes plus 4 per kept field each.
+函 familyBytes(ds:Decls,fam:Bytes,n:i64) -> i64 {
+  返 配 ds { NoDecls => n;
+    Function(k,p,r,b,rest) => familyBytes(rest,fam,n);
+    Constructor(k,f,tag,ps,rest) => familyBytes(rest,fam,
+      若(bytes.eq(f,fam),add(n,add(8,mul(4,keptFields(normalParams(ps,NoNames),0)))),n)); };
+}
+函 familyOffset(all:Decls,fams:Names,t:Bytes,at:i64) -> i64 {
+  返 配 fams { NoNames => 0;
+    Name(k,rest) => 若(bytes.eq(k,t),at,familyOffset(all,rest,t,add(at,add(4,familyBytes(all,k,0))))); };
+}
+函 shapeCode(all:Decls,fams:Names,t:Bytes) -> i64 {
+  返 若(bytes.eq(t,"Bytes"),1,若(bytes.eq(t,"Vec"),2,若(bytes.eq(t,"Closure"),3,familyOffset(all,fams,t,4))));
+}
+函 shapeFamily(all:Decls,t:Bytes,found:Names) -> Names {
+  返 若(or(hasName(found,t),eq(isFamily(all,t),0)),found,shapeMembers(all,all,t,Name(t,found)));
+}
+函 shapeMembers(ds:Decls,all:Decls,fam:Bytes,found:Names) -> Names {
+  返 配 ds { NoDecls => found;
+    Function(k,p,r,b,rest) => shapeMembers(rest,all,fam,found);
+    Constructor(k,f,tag,ps,rest) => shapeMembers(rest,all,fam,
+      若(bytes.eq(f,fam),shapeFields(all,normalParams(ps,NoNames),found),found)); };
+}
+函 shapeFields(all:Decls,ps:Params,found:Names) -> Names {
+  返 配 ps { NoParams => found; Param(k,t,rest) => shapeFields(all,rest,shapeFamily(all,t,found)); };
+}
+函 shapeRowOffsets(out:Vec,ds:Decls,fam:Bytes,at:i64) -> Vec {
+  返 配 ds { NoDecls => out;
+    Function(k,p,r,b,rest) => shapeRowOffsets(out,rest,fam,at);
+    Constructor(k,f,tag,ps,rest) => 若(bytes.eq(f,fam),
+      shapeRowOffsets(emitWord(out,at),rest,fam,add(at,add(4,mul(4,keptFields(normalParams(ps,NoNames),0))))),
+      shapeRowOffsets(out,rest,fam,at)); };
+}
+函 shapeFieldCodes(out:Vec,all:Decls,fams:Names,ps:Params) -> Vec {
+  返 配 ps { NoParams => out; Param(k,t,rest) =>
+    shapeFieldCodes(若(erasedType(t),out,emitWord(out,shapeCode(all,fams,t))),all,fams,rest); };
+}
+函 shapeRows(out:Vec,ds:Decls,all:Decls,fams:Names,fam:Bytes) -> Vec {
+  返 配 ds { NoDecls => out;
+    Function(k,p,r,b,rest) => shapeRows(out,rest,all,fams,fam);
+    Constructor(k,f,tag,ps,rest) => {
+      令 fields=normalParams(ps,NoNames);
+      令 row=若(bytes.eq(f,fam),shapeFieldCodes(emitWord(out,keptFields(fields,0)),all,fams,fields),out);
+      返 shapeRows(row,rest,all,fams,fam);
+    }; };
+}
+函 shapeRecords(out:Vec,all:Decls,fams:Names,todo:Names) -> Vec {
+  返 配 todo { NoNames => out; Name(fam,rest) => {
+    令 count=familyCount(all,fam,0);
+    令 rows=add(familyOffset(all,fams,fam,4),add(4,mul(4,count)));
+    令 table=shapeRowOffsets(emitWord(out,count),all,fam,rows);
+    返 shapeRecords(shapeRows(table,all,all,fams,fam),all,fams,rest);
+  }; };
+}
+函 promoteShape(f:Frame,s:Sig) -> Bytes {
+  令 all=frameDecls(f);
+  令 t=sigName(s);
+  令 fams=shapeFamily(all,t,NoNames);
+  返 vec.bytes(shapeRecords(emitWord(vec.new(64),shapeCode(all,fams,t)),all,fams,fams));
+}
+// Eq.rec applied to one argument is that argument: same register, signature
+// and offers. Unapplied, it is the closure of value:i64 -> i64, the binding
+// Stage 0's prelude declares; any other arity goes through that closure.
+函 lowerEqRec(f:Frame,args:Exprs,scope:Scope,out:Stream,tail:i64) -> Value {
+  返 若(eq(countArgs(args),1),配 args {
+      Arg(x,rest) => lowerExpr(f,x,scope,out,tail);
+      NoExprs => lowerFailure(f,out,2); },
+    applyClosure(f,eqRecValue(f,out),args,scope,tail));
+}
+函 eqRecValue(f:Frame,out:Stream) -> Value {
+  返 lowerLambda(f,Param("value","i64",NoParams),Variable("value"),Unbound,out);
 }
 函 lowerFailure(f:Frame,out:Stream,code:i64) -> Value {
   令 bad=required(f,0,code);
@@ -325,7 +424,8 @@
         }; };
       };
       Absent => 若(bytes.eq(n,"taint"),lowerTaint(f,args,scope,out),
-                若(bytes.eq(n,"promote"),lowerPromote(f,args,scope,out),lowerBuiltin(f,n,args,scope,out)));
+                若(bytes.eq(n,"promote"),lowerPromote(f,args,scope,out),
+                若(bytes.eq(n,"Eq.rec"),lowerEqRec(f,args,scope,out,tail),lowerBuiltin(f,n,args,scope,out))));
     };
   };
 }
@@ -502,7 +602,7 @@
 }
 函 declare(tab:Symbols,n:Bytes,d:Definition,state:Bytes) -> Symbols {
   令 h=nameHash(n,0,2166136261);
-  令 duplicate=or(present(mapGet(tab,h,n)),or(or(bytes.eq(n,"taint"),bytes.eq(n,"promote")),lt(primIndex(n),999)));
+  令 duplicate=or(present(mapGet(tab,h,n)),or(or(bytes.eq(n,"taint"),bytes.eq(n,"promote")),or(bytes.eq(n,"Eq.rec"),lt(primIndex(n),999))));
   令 check=若(duplicate,bytes.set(state,0,5),state);
   返 mapPut(tab,h,n,d);
 }
