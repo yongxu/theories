@@ -4,7 +4,7 @@
 
 > **Current Stage & Rule 2 / Rule 7 Boundary:**
 > - **Completed:** Stage 1 candidate selection + Stage 2 pre-registered rival-discriminating freeze (`FREEZE-SPEC.json` SHA-256 `59e11967c35b155b0c1ba72778be086feb6ee95742dc441c4c8a5ef3e8b3f148`), synthetic discrimination + deliberate-defeat dry-run (`ev19_stage2_freeze_dryrun.json`), and live `daoli-trace-v1` `Op 14` WASM provenance (`kernel_verified: true`, `overall_certification: NEVER_CERTIFIED_BY_FINITE_LOGS`).
-> - **Stage 3 (`status: frozen_awaiting_ren_download_authorization`):** **`data_opened: false`**, **`data_downloaded: false`**. Pending Ren's explicit Rule-7 approval before downloading the public CC-BY 4.0 dataset (`Sanchez & Gore 2013`, *PLOS Biology*, `doi:10.1371/journal.pbio.1001547`, supplementary files `s001–s004`, `~4 MB`).
+> - **Stage 3 (`status: stage3_no_raw_numeric_table_in_plos_si`):** Following `CONV1` landing on `main @ ed951db0db73` and Ren's Stage 3 approval, all 6 public PLOS Biology SI files (`s001–s005` `.eps` figures + `s006` `.docx` Text S1) were downloaded outside the repository and audited ([STAGE3-DATA-AUDIT.md](STAGE3-DATA-AUDIT.md), [ev19_stage3_data_audit.json](receipts/ev19_stage3_data_audit.json)): **no machine-readable CSV/XLS trajectory tables exist in the PLOS SI**, so scoring halts honestly without fabricating numbers from plots.
 
 ---
 
