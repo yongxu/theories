@@ -1,0 +1,553 @@
+{
+  "trial_id": "BOT1-BIPOLAR-OPEN-TOWER-TRIAL-v1",
+  "row": "BOT1",
+  "horizon": 40,
+  "deterministic": true,
+  "never_certified_by_finite_logs": true,
+  "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "dynamics_entails_external_stance": false,
+  "orientation_status": "DYNAMICS_GUARDED_ORIENTATION_OPEN",
+  "regime_count": 7,
+  "pre_registered_checks": {
+    "C1_viable_four_wall_holds_floor": true,
+    "C2_breach_coarse_only_isolated": true,
+    "C3_breach_interface_only_isolated": true,
+    "C4_breach_lag_only_exceeds_cut_at": true,
+    "C5_breach_pooled_only_isolated": true,
+    "C6_v4_group_slice_vs_unit_dissipation": true,
+    "C7_vsim_absorbing_vs_supercritical": true
+  },
+  "all_checks_passed": true,
+  "outcomes": {
+    "viable_four_wall_cone": {
+      "regime": "viable_four_wall_cone",
+      "horizon": 40,
+      "floor": 10,
+      "initial_reserve": 30,
+      "headroom": 20,
+      "cut_at_deadline": 5,
+      "walls": {
+        "coarse_draw": 3,
+        "iface_draw": 2,
+        "lag_steps": 2,
+        "lag_rate": 2,
+        "lag_draw": 4,
+        "pooled_deficit": 3,
+        "total_draw": 12,
+        "replenish_per_step": 12
+      },
+      "individual_wall_fit": {
+        "coarse": true,
+        "interface": true,
+        "lag_and_cut_at": true,
+        "pooled": true
+      },
+      "other_three_walls_fit": true,
+      "unified_headroom_holds": true,
+      "holds_floor_over_horizon": true,
+      "min_post_draw_reserve": 18,
+      "final_reserve": 30,
+      "breach_step": null,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "pre_reserve": 30,
+          "post_draw_reserve": 18,
+          "next_reserve": 30
+        },
+        {
+          "step": 1,
+          "pre_reserve": 30,
+          "post_draw_reserve": 18,
+          "next_reserve": 30
+        },
+        {
+          "step": 2,
+          "pre_reserve": 30,
+          "post_draw_reserve": 18,
+          "next_reserve": 30
+        },
+        {
+          "step": 3,
+          "pre_reserve": 30,
+          "post_draw_reserve": 18,
+          "next_reserve": 30
+        },
+        {
+          "step": 39,
+          "pre_reserve": 30,
+          "post_draw_reserve": 18,
+          "next_reserve": 30
+        }
+      ],
+      "verdict": "VIABLE_CONE_HELD"
+    },
+    "breach_coarse_only": {
+      "regime": "breach_coarse_only",
+      "horizon": 40,
+      "floor": 10,
+      "initial_reserve": 25,
+      "headroom": 15,
+      "cut_at_deadline": 5,
+      "walls": {
+        "coarse_draw": 16,
+        "iface_draw": 2,
+        "lag_steps": 2,
+        "lag_rate": 1,
+        "lag_draw": 2,
+        "pooled_deficit": 2,
+        "total_draw": 22,
+        "replenish_per_step": 6
+      },
+      "individual_wall_fit": {
+        "coarse": false,
+        "interface": true,
+        "lag_and_cut_at": true,
+        "pooled": true
+      },
+      "other_three_walls_fit": true,
+      "unified_headroom_holds": false,
+      "holds_floor_over_horizon": false,
+      "min_post_draw_reserve": -16,
+      "final_reserve": 6,
+      "breach_step": 0,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "pre_reserve": 25,
+          "post_draw_reserve": 3,
+          "next_reserve": 9
+        },
+        {
+          "step": 1,
+          "pre_reserve": 9,
+          "post_draw_reserve": -13,
+          "next_reserve": 6
+        },
+        {
+          "step": 2,
+          "pre_reserve": 6,
+          "post_draw_reserve": -16,
+          "next_reserve": 6
+        },
+        {
+          "step": 3,
+          "pre_reserve": 6,
+          "post_draw_reserve": -16,
+          "next_reserve": 6
+        },
+        {
+          "step": 39,
+          "pre_reserve": 6,
+          "post_draw_reserve": -16,
+          "next_reserve": 6
+        }
+      ],
+      "verdict": "SINGLE_WALL_BREACH"
+    },
+    "breach_interface_only": {
+      "regime": "breach_interface_only",
+      "horizon": 40,
+      "floor": 10,
+      "initial_reserve": 25,
+      "headroom": 15,
+      "cut_at_deadline": 5,
+      "walls": {
+        "coarse_draw": 2,
+        "iface_draw": 16,
+        "lag_steps": 2,
+        "lag_rate": 1,
+        "lag_draw": 2,
+        "pooled_deficit": 2,
+        "total_draw": 22,
+        "replenish_per_step": 6
+      },
+      "individual_wall_fit": {
+        "coarse": true,
+        "interface": false,
+        "lag_and_cut_at": true,
+        "pooled": true
+      },
+      "other_three_walls_fit": true,
+      "unified_headroom_holds": false,
+      "holds_floor_over_horizon": false,
+      "min_post_draw_reserve": -16,
+      "final_reserve": 6,
+      "breach_step": 0,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "pre_reserve": 25,
+          "post_draw_reserve": 3,
+          "next_reserve": 9
+        },
+        {
+          "step": 1,
+          "pre_reserve": 9,
+          "post_draw_reserve": -13,
+          "next_reserve": 6
+        },
+        {
+          "step": 2,
+          "pre_reserve": 6,
+          "post_draw_reserve": -16,
+          "next_reserve": 6
+        },
+        {
+          "step": 3,
+          "pre_reserve": 6,
+          "post_draw_reserve": -16,
+          "next_reserve": 6
+        },
+        {
+          "step": 39,
+          "pre_reserve": 6,
+          "post_draw_reserve": -16,
+          "next_reserve": 6
+        }
+      ],
+      "verdict": "SINGLE_WALL_BREACH"
+    },
+    "breach_lag_only": {
+      "regime": "breach_lag_only",
+      "horizon": 40,
+      "floor": 10,
+      "initial_reserve": 25,
+      "headroom": 15,
+      "cut_at_deadline": 5,
+      "walls": {
+        "coarse_draw": 2,
+        "iface_draw": 2,
+        "lag_steps": 6,
+        "lag_rate": 3,
+        "lag_draw": 18,
+        "pooled_deficit": 2,
+        "total_draw": 24,
+        "replenish_per_step": 6
+      },
+      "individual_wall_fit": {
+        "coarse": true,
+        "interface": true,
+        "lag_and_cut_at": false,
+        "pooled": true
+      },
+      "other_three_walls_fit": true,
+      "unified_headroom_holds": false,
+      "holds_floor_over_horizon": false,
+      "min_post_draw_reserve": -18,
+      "final_reserve": 6,
+      "breach_step": 0,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "pre_reserve": 25,
+          "post_draw_reserve": 1,
+          "next_reserve": 7
+        },
+        {
+          "step": 1,
+          "pre_reserve": 7,
+          "post_draw_reserve": -17,
+          "next_reserve": 6
+        },
+        {
+          "step": 2,
+          "pre_reserve": 6,
+          "post_draw_reserve": -18,
+          "next_reserve": 6
+        },
+        {
+          "step": 3,
+          "pre_reserve": 6,
+          "post_draw_reserve": -18,
+          "next_reserve": 6
+        },
+        {
+          "step": 39,
+          "pre_reserve": 6,
+          "post_draw_reserve": -18,
+          "next_reserve": 6
+        }
+      ],
+      "verdict": "SINGLE_WALL_BREACH"
+    },
+    "breach_pooled_only": {
+      "regime": "breach_pooled_only",
+      "horizon": 40,
+      "floor": 10,
+      "initial_reserve": 25,
+      "headroom": 15,
+      "cut_at_deadline": 5,
+      "walls": {
+        "coarse_draw": 2,
+        "iface_draw": 2,
+        "lag_steps": 2,
+        "lag_rate": 1,
+        "lag_draw": 2,
+        "pooled_deficit": 16,
+        "total_draw": 22,
+        "replenish_per_step": 6
+      },
+      "individual_wall_fit": {
+        "coarse": true,
+        "interface": true,
+        "lag_and_cut_at": true,
+        "pooled": false
+      },
+      "other_three_walls_fit": true,
+      "unified_headroom_holds": false,
+      "holds_floor_over_horizon": false,
+      "min_post_draw_reserve": -16,
+      "final_reserve": 6,
+      "breach_step": 0,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "pre_reserve": 25,
+          "post_draw_reserve": 3,
+          "next_reserve": 9
+        },
+        {
+          "step": 1,
+          "pre_reserve": 9,
+          "post_draw_reserve": -13,
+          "next_reserve": 6
+        },
+        {
+          "step": 2,
+          "pre_reserve": 6,
+          "post_draw_reserve": -16,
+          "next_reserve": 6
+        },
+        {
+          "step": 3,
+          "pre_reserve": 6,
+          "post_draw_reserve": -16,
+          "next_reserve": 6
+        },
+        {
+          "step": 39,
+          "pre_reserve": 6,
+          "post_draw_reserve": -16,
+          "next_reserve": 6
+        }
+      ],
+      "verdict": "SINGLE_WALL_BREACH"
+    },
+    "v4_lossless_group_slice_vs_unit_dissipation": {
+      "regime": "v4_lossless_group_slice_vs_unit_dissipation",
+      "horizon": 40,
+      "v4_order": 4,
+      "lossless_slice": {
+        "all_generators_bijective": true,
+        "all_generators_involutive": true,
+        "period2_closes_bijectively": true,
+        "period4_visits_all_v4_and_closes": true,
+        "constant_storage": 10,
+        "zero_dissipation_preserved": true,
+        "orbit_period4_first5": [
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            false,
+            false
+          ]
+        ]
+      },
+      "unit_dissipation_slice": {
+        "initial_storage": 10,
+        "unit_drop_per_step": 1,
+        "collapsed_to_zero": true,
+        "collapse_step": 10,
+        "final_storage": 0,
+        "breaks_injectivity": true,
+        "non_injective_collision": {
+          "pre_a": [
+            [
+              false,
+              false
+            ],
+            1
+          ],
+          "pre_b": [
+            [
+              false,
+              false
+            ],
+            0
+          ],
+          "shared_post": [
+            [
+              true,
+              false
+            ],
+            0
+          ]
+        },
+        "trace_sample": [
+          {
+            "step": 1,
+            "v4_state": [
+              true,
+              false
+            ],
+            "storage": 9
+          },
+          {
+            "step": 2,
+            "v4_state": [
+              false,
+              false
+            ],
+            "storage": 8
+          },
+          {
+            "step": 3,
+            "v4_state": [
+              true,
+              false
+            ],
+            "storage": 7
+          },
+          {
+            "step": 4,
+            "v4_state": [
+              false,
+              false
+            ],
+            "storage": 6
+          },
+          {
+            "step": 5,
+            "v4_state": [
+              true,
+              false
+            ],
+            "storage": 5
+          },
+          {
+            "step": 6,
+            "v4_state": [
+              false,
+              false
+            ],
+            "storage": 4
+          },
+          {
+            "step": 7,
+            "v4_state": [
+              true,
+              false
+            ],
+            "storage": 3
+          },
+          {
+            "step": 8,
+            "v4_state": [
+              false,
+              false
+            ],
+            "storage": 2
+          },
+          {
+            "step": 9,
+            "v4_state": [
+              true,
+              false
+            ],
+            "storage": 1
+          },
+          {
+            "step": 10,
+            "v4_state": [
+              false,
+              false
+            ],
+            "storage": 0
+          },
+          {
+            "step": 11,
+            "v4_state": [
+              true,
+              false
+            ],
+            "storage": 0
+          },
+          {
+            "step": 12,
+            "v4_state": [
+              false,
+              false
+            ],
+            "storage": 0
+          },
+          {
+            "step": 40,
+            "v4_state": [
+              false,
+              false
+            ],
+            "storage": 0
+          }
+        ]
+      },
+      "verdict": "GROUP_SLICE_LOSSLESS_VS_UNIT_DISSIPATION_COLLAPSE"
+    },
+    "vsim_absorbing_vs_supercritical": {
+      "regime": "vsim_absorbing_vs_supercritical",
+      "horizon": 40,
+      "radius": 4,
+      "absorbing_branch": {
+        "initial_excursion": 4,
+        "gain_rule": "min(radius, (r + 1) // 2)",
+        "gain_monotone": true,
+        "absorbing_condition_holds": true,
+        "stays_in_seat_tube": true,
+        "max_excursion": 4,
+        "final_excursion": 1,
+        "first_8_steps": [
+          4,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "supercritical_branch": {
+        "initial_excursion": 1,
+        "gain_rule": "2 * r + 1",
+        "stays_in_seat_tube": false,
+        "escaped_tube": true,
+        "escape_step": 2,
+        "excursion_at_escape": 7,
+        "final_excursion_bit_length": 41,
+        "first_6_steps": [
+          1,
+          3,
+          7,
+          15,
+          31,
+          63
+        ]
+      },
+      "verdict": "ABSORBING_PRESERVES_TUBE_VS_SUPERCRITICAL_ESCAPE"
+    }
+  }
+}
