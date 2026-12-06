@@ -5,12 +5,12 @@
 
 [Home](README.md) · [中文](README.zh.md) · **Read** · [One page](theories/becoming/ONE-PAGE.md) · [The theory](theories/becoming/topics/THE-THEORY-OF-BECOMING.md) · [Chapters](theories/becoming/chapters/README.md) · [Uses](theories/becoming/topics/USES.md) · **Check** · [Tests](TESTS.md) · [Results](RESULTS.md) · [Proofs](MAP.md#check-the-proofs-yourself) · [Open questions](OPEN-QUESTIONS.md) · [Reviewers](theories/becoming/review/README.md) · **See** · [Atlas](theories/becoming/results/atlas/ATLAS.md) · [Graph](theories/becoming/results/THEORY-GRAPH.md) · [Connections](theories/becoming/results/atlas/CROSSWALK.md) · [How it grew](theories/LINEAGE.md) · [Glossary](GLOSSARY.md) · [Where everything is](MAP.md)
 
-799 registered results: 768 with a recorded Lean receipt (`recorded-checked`), 20 reviewed at their stated scope (`reviewed-scoped`), 3 open targets (`open`), 7 superseded (`superseded`) and 1 withdrawn (`withdrawn`). Results not yet migrated keep their existing sources and are not counted here. `recorded-checked` credits an existing Lean receipt and `reviewed-scoped` an existing substantive review; neither certifies a stronger claim. Files, checks and repeated acceptances are not independent results. Each row links the result's record, which names its premises, evidence and boundary.
+800 registered results: 769 with a recorded Lean receipt (`recorded-checked`), 20 reviewed at their stated scope (`reviewed-scoped`), 3 open targets (`open`), 7 superseded (`superseded`) and 1 withdrawn (`withdrawn`). Results not yet migrated keep their existing sources and are not counted here. `recorded-checked` credits an existing Lean receipt and `reviewed-scoped` an existing substantive review; neither certifies a stronger claim. Files, checks and repeated acceptances are not independent results. Each row links the result's record, which names its premises, evidence and boundary.
 
 <a id="主干分层视图-core-spine-by-dependency-tier-tier-0--tier-1--tier-2"></a>
 ## Core spine by dependency tier (Tier 0 / Tier 1 / Tier 2)
 
-Computed purely from live record DAG topology and Lean bindings (zero edits to sealed JSONs): **Tier 0 Mother Laws (`0`)** · **Tier 1 Core Counterexamples & Pillars (`0`)** · **Tier 2 Leaf Corollaries & Domain Instances (`799`)** (total `799`). [Kernel module & layer index](theories/becoming/results/KERNEL-INDEX.md).
+Computed purely from live record DAG topology and Lean bindings (zero edits to sealed JSONs): **Tier 0 Mother Laws (`0`)** · **Tier 1 Core Counterexamples & Pillars (`0`)** · **Tier 2 Leaf Corollaries & Domain Instances (`800`)** (total `800`). [Kernel module & layer index](theories/becoming/results/KERNEL-INDEX.md).
 
 ### Tier 0 — Core Mother Laws (0)
 
@@ -22,7 +22,7 @@ Computed purely from live record DAG topology and Lean bindings (zero edits to s
 | ID | Result | In-Degree | Counterexamples |
 |---|---|---:|---:|
 
-*Tier 2 holds `799` derived corollaries and domain instances indexed by chapter below.*
+*Tier 2 holds `800` derived corollaries and domain instances indexed by chapter below.*
 
 ## Start here
 
@@ -40,7 +40,7 @@ Every evaluation is with respect to something that formed, and no theorem here p
 <a id="已登记成果--registered-results"></a>
 ## Registered results
 
-By the chapter that states each, in that chapter's order: [Chapter 1](#chapter-01) (91) · [Chapter 2](#chapter-02) (110) · [Chapter 3](#chapter-03) (155) · [Chapter 4](#chapter-04) (69) · [Chapter 5](#chapter-05) (91) · [Chapter 6](#chapter-06) (16) · [Chapter 7](#chapter-07) (109) · [Chapter 8](#chapter-08) (25) · [Stated in no chapter](#not-in-a-chapter) (133).
+By the chapter that states each, in that chapter's order: [Chapter 1](#chapter-01) (91) · [Chapter 2](#chapter-02) (110) · [Chapter 3](#chapter-03) (155) · [Chapter 4](#chapter-04) (69) · [Chapter 5](#chapter-05) (91) · [Chapter 6](#chapter-06) (16) · [Chapter 7](#chapter-07) (109) · [Chapter 8](#chapter-08) (25) · [Stated in no chapter](#not-in-a-chapter) (134).
 
 <a id="chapter-01"></a>
 ### Chapter 1. The root: continuation relative to a class
@@ -779,6 +779,7 @@ By the chapter that states each, in that chapter's order: [Chapter 1](#chapter-0
 | `alignment-frontiers-eval-aware-krylov-and-airgap` | [Alignment frontiers: evaluation-aware deception, online Krylov drift with change-point Ville mixtures, and write-access air-gap audit cones](theories/becoming/results/records/alignment-frontiers-eval-aware-krylov-and-airgap.md) | theorem | recorded-checked | [AlignmentFrontiers.lean](experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean) |
 | `an-answered-breach-does-not-end` | [An answered breach does not end](theories/becoming/results/records/an-answered-breach-does-not-end.md) | theorem | recorded-checked | [AnsweredBreach.lean](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AnsweredBreach.lean) |
 | `any-number-of-drawers-in-turn` | [Any number of drawers in turn](theories/becoming/results/records/any-number-of-drawers-in-turn.md) | theorem | superseded | [Becoming.Optimum.lean](experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261022T040548.209667Z/Becoming.Optimum.lean) |
+| `batch-coordination-and-multi-agent-engineering` | [Zero-axiom multi-agent batch coordination: micro-batch viability, bottleneck migration, sharded views, group fault isolation, hermetic caching, and backpressure](theories/becoming/results/records/batch-coordination-and-multi-agent-engineering.md) | theorem | recorded-checked | [BatchCoordination.lean](experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination.lean) |
 | `boundary-calculus-and-human-vocabulary-map` | [Zero-axiom boundary calculus, twelve relational operators, and executable admissibility contracts](theories/becoming/results/records/boundary-calculus-and-human-vocabulary-map.md) | theorem | recorded-checked | [BoundaryCalculusCore.lean](experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean) |
 | `cat-closure-fibration-sheaf-and-passthrough-lens` | [Zero-axiom categorical closure: Grothendieck fibration sandwiches, Cech sheaf gluing, and pass-through lenses](theories/becoming/results/records/cat-closure-fibration-sheaf-and-passthrough-lens.md) | theorem | recorded-checked | [CatClosure.lean](experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure.lean) |
 | `causal-cone-downstream-impossibility` | [Causal-cone downstream impossibility, latency dichotomy, and return channels](theories/becoming/results/records/causal-cone-downstream-impossibility.md) | theorem | recorded-checked | [CausalConeDownstream.lean](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalConeDownstream.lean) |

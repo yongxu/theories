@@ -17,15 +17,15 @@
   "extended_domains_summary": {
     "layer_counts": {
       "L0-universal": 1,
-      "L1-L3-constructive": 61,
+      "L1-L3-constructive": 62,
       "L2-continuous": 16,
       "L3-operator": 4,
       "bridges-domain": 37,
       "bridges-legacy": 2
     },
     "mathlib": 101,
-    "non_mathlib": 20,
-    "total": 121
+    "non_mathlib": 21,
+    "total": 122
   },
   "legacy_debt_audit": {
     "legacy_prelude_importers": 52,
@@ -3597,11 +3597,11 @@
       "layer": "mother_kernel",
       "loc": 823,
       "module": "Becoming.Kernel.FiniteCounting",
-      "periphery_importers": 33,
+      "periphery_importers": 34,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
       "theorems": 34,
-      "total_importers": 45
+      "total_importers": 46
     },
     {
       "core_importers": 26,
@@ -3610,11 +3610,11 @@
       "layer": "mother_kernel",
       "loc": 648,
       "module": "Becoming.Kernel.Modal",
-      "periphery_importers": 139,
+      "periphery_importers": 140,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
       "theorems": 59,
-      "total_importers": 165
+      "total_importers": 166
     },
     {
       "core_importers": 7,
@@ -8192,11 +8192,11 @@
       "layer": "mother_kernel",
       "loc": 648,
       "module": "Becoming.Kernel.Modal",
-      "periphery_importers": 139,
+      "periphery_importers": 140,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
       "theorems": 59,
-      "total_importers": 165
+      "total_importers": 166
     },
     {
       "core_importers": 5,
@@ -8270,11 +8270,11 @@
       "layer": "mother_kernel",
       "loc": 823,
       "module": "Becoming.Kernel.FiniteCounting",
-      "periphery_importers": 33,
+      "periphery_importers": 34,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
       "theorems": 34,
-      "total_importers": 45
+      "total_importers": 46
     },
     {
       "core_importers": 43,
