@@ -7,6 +7,8 @@ Init-only module (zero `import Lean`) generated from `spec/surface_keywords.json
 
 namespace Daoli.DSL.Glyphs
 
+set_option genInjectivity false
+
 inductive SurfaceStratum where
   | S1 | S2 | S3 | U | Exec | Meta
   deriving BEq, DecidableEq, Repr, Inhabited
@@ -107,9 +109,12 @@ def fw2ForbiddenTokens : List String :=
   ["愿", "愿景", "offer", "读", "解读", "reading", "向", "生生向", "Register.Way"]
 
 def isForbiddenLeanAnchorStratum : SurfaceStratum → Bool
+  | .S1 => false
+  | .S2 => false
   | .S3 => true
   | .U => true
-  | _ => false
+  | .Exec => false
+  | .Meta => false
 
 def lookupWenKeyword? (tok : String) : Option WenKeywordSpec :=
   unifiedWenKeywords.find? fun k =>
