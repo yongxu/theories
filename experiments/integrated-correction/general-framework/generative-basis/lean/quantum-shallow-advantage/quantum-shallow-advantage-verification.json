@@ -5,7 +5,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "2026-12-06T12:52:25Z",
+  "utc": "2026-12-06T13:33:41Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "scope": "Formal Lean 4 verification of Bravyi-Gosset-Konig (Science 2018) unconditional QNC^0 vs. randomized NC^0 quantum advantage (Row BGK1) across one zero-axiom Init+Becoming L1 core (QuantumShallowAdvantage.ClassicalLightCone) and four standard-Mathlib L2/root modules (GHZQuantumPrimitives, QNC0GridProtocol, RandomizedSeparation, QuantumShallowAdvantage): exact depth-5 2D-local quantum protocol winning with Born probability 1, maximally mixed single-qubit marginal blindness, deterministic/randomized NC^0 upper bound 3/4 + O(K^d/L), and Omega(log L) classical depth lower bound. Limitations and failure walls: finite-horizon hardware benchmarks never certify eternal fidelity (Rule 2 boundary wall), descriptive circuit complexity never entails normative orientation, and shallow QNC^0 != NC^0 does not entail P != BQP, P != NP, or AC^0 separation.",
@@ -25,7 +25,7 @@
     "QuantumShallowAdvantage.QNC0GridProtocol": "9e489a539925ce199ce6eee0eee5c1cfb2bdf7b73e27783201818209bf3faf85",
     "QuantumShallowAdvantage.RandomizedSeparation": "1332713dc0bb78dc0b1df3c109ea2edcdc77664db4916906969983a7fc67cd50",
     "QuantumShallowAdvantage.NoisyCSSMerminPeres": "5bcc36ea1f4974c9b0cf797e066697125720cc4f18c76466b187ef67690377fb",
-    "QuantumShallowAdvantage": "9dc28137fcd35a1492c2346ac5d3f5744cc8ea03ffa2502ed45b4ff0066fd88b"
+    "QuantumShallowAdvantage": "58936974cc61dc685bf964b8db2534064b42011b8c1cd63df995087344a6fb8f"
   },
   "modules": {
     "QuantumShallowAdvantage.ClassicalLightCone": {
@@ -7946,7 +7946,7 @@
       ]
     },
     "QuantumShallowAdvantage": {
-      "sha256": "9dc28137fcd35a1492c2346ac5d3f5744cc8ea03ffa2502ed45b4ff0066fd88b",
+      "sha256": "58936974cc61dc685bf964b8db2534064b42011b8c1cd63df995087344a6fb8f",
       "header_imports": [
         "Init",
         "Init",
@@ -7996,14 +7996,6 @@
           "kind": "theorem",
           "axioms": [
             "propext",
-            "Quot.sound"
-          ]
-        },
-        "QuantumShallowAdvantage.bgk2_headline_noisy_css_separation": {
-          "kind": "theorem",
-          "axioms": [
-            "propext",
-            "Classical.choice",
             "Quot.sound"
           ]
         },
@@ -8188,7 +8180,6 @@
         "QuantumShallowAdvantage.bgk_headline_separation",
         "QuantumShallowAdvantage.bgk_ghz_marginal_blindness",
         "QuantumShallowAdvantage.bgk_finite_grid_prefix_wall",
-        "QuantumShallowAdvantage.bgk2_headline_noisy_css_separation",
         "QuantumShallowAdvantage.bgk_cannot_entail_target",
         "QuantumShallowAdvantage.BGKSystem.mk.inj",
         "QuantumShallowAdvantage.bgk_evaluative_non_entails",
@@ -8260,14 +8251,13 @@
     "QuantumShallowAdvantage.bgk2_code_capacity_prep_not_entails_full_rhg",
     "QuantumShallowAdvantage.bgk2_noisy_separation_not_entails_p_ne_bqp",
     "QuantumShallowAdvantage.bgk2_evaluative_non_entails",
-    "QuantumShallowAdvantage.bgk2_finite_noise_benchmark_prefix_wall",
-    "QuantumShallowAdvantage.bgk2_headline_noisy_css_separation"
+    "QuantumShallowAdvantage.bgk2_finite_noise_benchmark_prefix_wall"
   ],
   "counts": {
     "modules": 7,
-    "authored_theorems": 402,
+    "authored_theorems": 401,
     "authored_defs": 380,
-    "headline_contracts": 59,
+    "headline_contracts": 58,
     "l1_axioms": []
   },
   "frozen": {
@@ -8278,8 +8268,8 @@
       "papers/CATALOG.json",
       "results/FOUNDATION-FREEZE-v1.json"
     ],
-    "main": "2540f27c69b4521f31aa0d3046cab1e9a7d47739",
-    "head": "8731959b959776bc4a76ff2c173cf173ee81b0eb",
+    "main": "54f7a82729b36f8162cfac36ccbea84c0f8b166e",
+    "head": "de8fa569e7ed093b38af45c3f70b23518ce620c2",
     "diff_merge_base": [],
     "diff_main_tip": [],
     "status": []

@@ -142,7 +142,6 @@ HEADLINE_THEOREMS = (
     'QuantumShallowAdvantage.bgk2_noisy_separation_not_entails_p_ne_bqp',
     'QuantumShallowAdvantage.bgk2_evaluative_non_entails',
     'QuantumShallowAdvantage.bgk2_finite_noise_benchmark_prefix_wall',
-    'QuantumShallowAdvantage.bgk2_headline_noisy_css_separation',
 )
 MANDATORY_TAMPERS = frozenset('''
     ghz_local_3_of_4_wall nonisolated_depth1_cheat finite_grid_prefix_wall

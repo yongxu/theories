@@ -396,17 +396,3 @@ example :
     ∀ T : Nat, ∃ trace : Nat → ℝ,
       (∀ k, k ≤ T → (8 : ℝ) / 9 < trace k) ∧ trace (T + 1) ≤ (8 : ℝ) / 9 :=
   @QuantumShallowAdvantage.bgk2_finite_noise_benchmark_prefix_wall
-
-example :
-    (∀ rng : QuantumShallowAdvantage.RandomizedMPStrategy,
-      QuantumShallowAdvantage.mpRandomizedAvgWinProb rng ≤ (8 : ℝ) / 9) ∧
-    (∀ r c : QuantumShallowAdvantage.MPIdx,
-      QuantumShallowAdvantage.mpQuantumQueryWinProb r c = 1) ∧
-    QuantumShallowAdvantage.fourPatchLowWeightProb 3 1 ((1 : ℝ) / 40) ≥ (91 : ℝ) / 100 ∧
-    (∀ r c : QuantumShallowAdvantage.MPIdx,
-      (8 : ℝ) / 9 < QuantumShallowAdvantage.fourPatchDecodedGameWinProb r c 1 ((1 : ℝ) / 40)) ∧
-    ¬ (∀ w : QuantumShallowAdvantage.BGK2Witness,
-      QuantumShallowAdvantage.BGK2NoisyLaw w → w.provesFull3DRHGFaultTolerance = true) ∧
-    ¬ (∀ w : QuantumShallowAdvantage.BGK2Witness,
-      QuantumShallowAdvantage.BGK2NoisyLaw w → w.establishesPNeBQP = true) :=
-  @QuantumShallowAdvantage.bgk2_headline_noisy_css_separation
