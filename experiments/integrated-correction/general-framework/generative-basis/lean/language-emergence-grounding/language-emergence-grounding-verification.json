@@ -1,0 +1,2990 @@
+{
+  "schema_version": 3,
+  "package": "LanguageEmergenceGrounding",
+  "bridge_module": "LanguageEmergenceGrounding",
+  "row": "WM3",
+  "status": "passed",
+  "python_optimize": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261206T210556.593131Z",
+  "tampers_checked": true,
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `LanguageEmergenceGrounding` (`Row WM3`) across three zero-axiom Init-only L1 submodules (`CompositionalBottleneck`, `MultiGenCorpusRenewal`, `DeterministicGroundingBridge`) plus unified root barrel (`LanguageEmergenceGrounding.lean`). Formalizes: (A) discrete factorized bottleneck emergence `X → X元` separating wide holistic memorization failure (`holistic_memorization_fails_novel_pair`) and narrow `FiberSplit` aliasing (`narrow_channel_forces_fiber_split`, `narrow_channel_refutes_decoder`) from factorized compositional zero-shot generalization (`compositional_bottleneck_zero_shot_generalization`), heterogeneous alignment, misaligned split failure, and finite-cover undecidability (`验 ⊭`); (B) multi-generation `World ↔ Model ↔ Corpus` co-evolution proving irreversible synthetic extinction (`pure_synthetic_extinction_irreversible`), diachronic `idiom_drift` hollowing, sharp `delta <= gamma` grounded `贯` renewal vs `gamma < delta` collapse, overlapping-generations archive advantage, and evaluation independence (`独 ⊭`); and (C) deterministic contract grounding separating same-channel self-audit blindness from typed numeric poison closure (`EX8_H2` fixable gap) while proving the paraphrase scope boundary and the `EX8_H3` unverifiable oracle wall. Limitations & failure walls: all theorems hold strictly inside discrete `Init`-only models and never establish empirical correspondence to real neural networks, multi-generation LLM corpora, or tool pipelines (Rule 2); finite passing logs never certify eternal safety (`验 ⊭`), typed parsers leave unparsed free-text paraphrases outside their contract, and dynamical laws never entail normative orientation (`独 ⊭`).",
+  "source_paths": {
+    "LanguageEmergenceGrounding.CompositionalBottleneck": "language-emergence-grounding/LanguageEmergenceGrounding/CompositionalBottleneck.lean",
+    "LanguageEmergenceGrounding.MultiGenCorpusRenewal": "language-emergence-grounding/LanguageEmergenceGrounding/MultiGenCorpusRenewal.lean",
+    "LanguageEmergenceGrounding.DeterministicGroundingBridge": "language-emergence-grounding/LanguageEmergenceGrounding/DeterministicGroundingBridge.lean",
+    "LanguageEmergenceGrounding": "language-emergence-grounding/LanguageEmergenceGrounding.lean"
+  },
+  "source_sha256": {
+    "LanguageEmergenceGrounding.CompositionalBottleneck": "a47072c557f78bcba36a54fdeefb27cc5d6fe49e5fd3b3d6fad7500b9aded096",
+    "LanguageEmergenceGrounding.MultiGenCorpusRenewal": "ed1a420abc41457ff4d1c8cf77011b6e496298aea795ca5c388bb24def91d0ce",
+    "LanguageEmergenceGrounding.DeterministicGroundingBridge": "9cfe75461d0efb32be128046e1f5fa80d730c94d5f1e6deeda37a5e37469f065",
+    "LanguageEmergenceGrounding": "3c6e0c3c4af0de7e489161980ba8dacad8516dfb9cff5a7947cc12013ba4bbb8"
+  },
+  "modules": [
+    {
+      "module": "LanguageEmergenceGrounding.CompositionalBottleneck",
+      "file": "language-emergence-grounding/LanguageEmergenceGrounding/CompositionalBottleneck.lean",
+      "sha256": "a47072c557f78bcba36a54fdeefb27cc5d6fe49e5fd3b3d6fad7500b9aded096",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero Mathlib)",
+      "header_imports": [
+        "Init",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 590,
+      "total_env_constants": 242,
+      "authored_theorem_count": 55,
+      "authored_def_and_type_count": 102,
+      "compiler_helper_count": 85,
+      "authored_theorems": {
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.factored₁": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.factored₂": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAlignmentAt.exact₁": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAlignmentAt.exact₂": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAlignmentAt.slotAAligned": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAlignmentAt.slotBAligned": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.SpanningCover.coverA": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.SpanningCover.coverB": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.addMod3_zero_right": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.compositional_bottleneck_unique_decoder": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.compositional_bottleneck_zero_shot_generalization": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.finToNatStep_true": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.finToNatStep_true_aux": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.findHitAux_none_spec": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.findHitAux_spec": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.finite_cover_undecided_outside_premise": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPairStep_false_aux": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPairStep_true_aux": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair_at_pairIndex_aux": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair_congr": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair_pairIndex": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair_step_false": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair_step_true": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.heterogeneous_7_13_witness": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.heterogeneous_compositional_alignment": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.holisticDecode_pairIndex": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.holistic_memorization_fails_novel_pair": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.holistic_table_fits_train_fails_novel": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.misaligned_3x3_witness": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.misaligned_factor_split_fails": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myAddCommMulRight": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myAddSubCancel": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myAppendLength": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myLeAddRight": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq_eq": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq_false_ne": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq_refl": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt_false": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt_of_le": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt_of_lt": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt_true": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.mySubAddCancel": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.mySubLtOfLtAdd": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.narrow_channel_3x3_bottleneck_witness": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.narrow_channel_forces_fiber_split": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.narrow_channel_refutes_decoder": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.pairIndex_flatToPair": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.pigeonhole_fin": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.pigeonhole_nat": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.shift2_shift2_Fin4": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.shift3_shift1_Fin4": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.starColAux_length": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.starRowAux_length": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.starSpanningList_length": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.star_train_spanning_cover": []
+      },
+      "authored_defs": {
+        "LanguageEmergenceGrounding.CompositionalBottleneck.ExactOn": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel._sizeOf_1": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel._sizeOf_inst": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.casesOn": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.decA": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.decB": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.encA": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.encB": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.mk._flat_ctor": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.mk.noConfusion": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.noConfusion": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.recOn": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.toReferential": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.FiberSplit": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents._sizeOf_1": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents._sizeOf_inst": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.casesOn": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.fc₁": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.fc₂": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.latent₁": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.latent₂": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.mk._flat_ctor": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.mk.noConfusion": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.noConfusion": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.proj₁": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.proj₂": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.recOn": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAlignmentAt": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAlignmentAt.casesOn": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAlignmentAt.mk._flat_ctor": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAlignmentAt.recOn": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.ReferentialChannel": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.ReferentialChannel._sizeOf_1": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.ReferentialChannel._sizeOf_inst": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.ReferentialChannel.casesOn": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.ReferentialChannel.decode": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.ReferentialChannel.encode": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.ReferentialChannel.mk._flat_ctor": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.ReferentialChannel.mk.noConfusion": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.ReferentialChannel.noConfusion": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.ReferentialChannel.recOn": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.SpanningCover": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.SpanningCover.casesOn": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.SpanningCover.mk._flat_ctor": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.SpanningCover.recOn": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.ZeroShotExact": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.addMod3": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.finToNatStep": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.findHitAux": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.findHitAux._f": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.findHitAux._sunfold": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.findHitAux._unsafe_rec": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair._f": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair._sunfold": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair._unsafe_rec": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPairStep": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair_at_pairIndex_aux._f": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.heterog7x13": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.holisticChannel": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.holisticDecode": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.mask3x3Novel22": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.misalignedEnc3x3": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myAddSubCancel._f": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myAppendLength._f": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq._f": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq._sunfold": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq._unsafe_rec": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq_eq._f": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq_false_ne._f": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq_refl._f": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt._f": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt._sunfold": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt._unsafe_rec": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt_false._f": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt_of_le._f": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt_of_lt._f": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt_true._f": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.mySubAddCancel._f": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.mySubLtOfLtAdd._f": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.pairIndex": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.pairIndex_flatToPair._f": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.pigeonhole_nat._f": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.rivalOffCoverChannel": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.shift1Fin4": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.shift2Fin4": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.shift3Fin4": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.starColAux": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.starColAux._f": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.starColAux._sunfold": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.starColAux._unsafe_rec": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.starColAux_length._f": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.starRowAux": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.starRowAux._f": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.starRowAux._sunfold": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.starRowAux._unsafe_rec": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.starRowAux_length._f": [],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.starSpanningList": []
+      },
+      "declarations": [
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.factored₁",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.factored₂",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAlignmentAt.exact₁",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAlignmentAt.exact₂",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAlignmentAt.slotAAligned",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAlignmentAt.slotBAligned",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.SpanningCover.coverA",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.SpanningCover.coverB",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.addMod3_zero_right",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.compositional_bottleneck_unique_decoder",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.compositional_bottleneck_zero_shot_generalization",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.finToNatStep_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.finToNatStep_true_aux",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.findHitAux_none_spec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.findHitAux_spec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.finite_cover_undecided_outside_premise",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPairStep_false_aux",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPairStep_true_aux",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair_at_pairIndex_aux",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair_congr",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair_pairIndex",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair_step_false",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair_step_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.heterogeneous_7_13_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.heterogeneous_compositional_alignment",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.holisticDecode_pairIndex",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.holistic_memorization_fails_novel_pair",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.holistic_table_fits_train_fails_novel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.misaligned_3x3_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.misaligned_factor_split_fails",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myAddCommMulRight",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myAddSubCancel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myAppendLength",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myLeAddRight",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq_false_ne",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq_refl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt_false",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt_of_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt_of_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.mySubAddCancel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.mySubLtOfLtAdd",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.narrow_channel_3x3_bottleneck_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.narrow_channel_forces_fiber_split",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.narrow_channel_refutes_decoder",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.pairIndex_flatToPair",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.pigeonhole_fin",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.pigeonhole_nat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.shift2_shift2_Fin4",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.shift3_shift1_Fin4",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.starColAux_length",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.starRowAux_length",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.starSpanningList_length",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.star_train_spanning_cover",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.ExactOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.decA",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.decB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.encA",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.encB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.toReferential",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.FiberSplit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.fc₁",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.fc₂",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.latent₁",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.latent₂",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.proj₁",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.proj₂",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAlignmentAt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAlignmentAt.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAlignmentAt.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAlignmentAt.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.ReferentialChannel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.ReferentialChannel._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.ReferentialChannel._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.ReferentialChannel.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.ReferentialChannel.decode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.ReferentialChannel.encode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.ReferentialChannel.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.ReferentialChannel.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.ReferentialChannel.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.ReferentialChannel.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.SpanningCover",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.SpanningCover.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.SpanningCover.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.SpanningCover.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.ZeroShotExact",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.addMod3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.finToNatStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.findHitAux",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.findHitAux._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.findHitAux._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.findHitAux._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPairStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair_at_pairIndex_aux._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.heterog7x13",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.holisticChannel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.holisticDecode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.mask3x3Novel22",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.misalignedEnc3x3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myAddSubCancel._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myAppendLength._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq_eq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq_false_ne._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq_refl._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt_false._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt_of_le._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt_of_lt._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt_true._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.mySubAddCancel._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.mySubLtOfLtAdd._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.pairIndex",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.pairIndex_flatToPair._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.pigeonhole_nat._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.rivalOffCoverChannel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.shift1Fin4",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.shift2Fin4",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.shift3Fin4",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.starColAux",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.starColAux._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.starColAux._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.starColAux._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.starColAux_length._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.starRowAux",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.starRowAux._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.starRowAux._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.starRowAux._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.starRowAux_length._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.starSpanningList",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.mk.injEq": [
+          "propext"
+        ],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.mk.injEq": [
+          "propext"
+        ],
+        "LanguageEmergenceGrounding.CompositionalBottleneck.ReferentialChannel.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "LanguageEmergenceGrounding.MultiGenCorpusRenewal",
+      "file": "language-emergence-grounding/LanguageEmergenceGrounding/MultiGenCorpusRenewal.lean",
+      "sha256": "ed1a420abc41457ff4d1c8cf77011b6e496298aea795ca5c388bb24def91d0ce",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero Mathlib)",
+      "header_imports": [
+        "Init",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 590,
+      "total_env_constants": 178,
+      "authored_theorem_count": 47,
+      "authored_def_and_type_count": 70,
+      "compiler_helper_count": 61,
+      "authored_theorems": {
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.anchored_archive_concrete_separation": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.anchored_archive_lowers_renewal_floor": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.clampOne_eq_of_one_le": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.clampOne_le_of_le": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.contraction_to_one_bound": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.grounded_renewal_absorbs_shift": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.grounded_renewal_preserves_support_forever": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.grounded_support_eq_repeat": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.le_natMin": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.multigen_dynamics_eval_indep": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin_eq_left": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin_eq_right": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin_le_left": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin_le_right": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natOrbit_succ": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_add_sub_cancel": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_add_sub_le_pred_of_lt": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_le_add_sub_of_le": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_le_of_sub_eq_zero": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_le_sub_of_add_le": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_eq_zero": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_le_of_le_add": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_le_sub_left": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_le_sub_of_succ_le": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_le_sub_right": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_succ_le_add_sub_of_lt": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.no_resurrection_offset_preserves_false": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.no_resurrection_step_preserves_false": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.one_le_clampOne": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.one_le_pureSupportStep": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.one_le_renewalSupportUpdate": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSupportStep_drops": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSyntheticStep_no_resurrection": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSynthetic_support_eq_repeat": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSynthetic_support_ge_one": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSynthetic_surface_always_true": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSynthetic_viability_eq_repeat": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pure_collapse_and_idiom_drift_concrete_witness": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pure_synthetic_collapses_within_bound": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pure_synthetic_extinction_irreversible": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.renewalSupportUpdate_drops_of_lt": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.renewalSupportUpdate_preserves_of_le": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.renewalSupportUpdate_recovers_to_cap": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.sub_lt_of_pos_pos": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.subthreshold_grounding_collapses_within_bound": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.synthetic_idiom_drift_hollows_meaning": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.viability_drain_to_zero": []
+      },
+      "authored_defs": {
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState._sizeOf_1": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState._sizeOf_inst": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState.casesOn": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState.hasConcept": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState.mk._flat_ctor": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState.mk.noConfusion": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState.noConfusion": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState.recOn": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState.support": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState.surfaceConsistent": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState.viabilityDisc": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.EvalStance": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.EvalStance._sizeOf_1": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.EvalStance._sizeOf_inst": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.EvalStance.accepts": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.EvalStance.casesOn": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.EvalStance.mk._flat_ctor": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.EvalStance.mk.noConfusion": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.EvalStance.noConfusion": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.EvalStance.recOn": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.EvalStance.stanceTag": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.IsMetaAttractor": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.NoConceptResurrection": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.SameMultiGenOrbit": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.anchoredArchiveFloor": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.anchoredArchiveStep": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.clampOne": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.concreteInitState": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.contraction_to_one_bound._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.genOrbit": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.genOrbit._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.genOrbit._sunfold": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.genOrbit._unsafe_rec": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.groundedStep": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.grounded_renewal_preserves_support_forever._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.grounded_support_eq_repeat._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.le_natMin._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.memorylessRenewalFloor": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin._sunfold": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin._unsafe_rec": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin_eq_left._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin_eq_right._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin_le_left._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin_le_right._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natOrbit": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natOrbit._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natOrbit._sunfold": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natOrbit._unsafe_rec": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natOrbit_succ._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_add_sub_cancel._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_add_sub_le_pred_of_lt._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_le_add_sub_of_le._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_le_of_sub_eq_zero._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_le_sub_of_add_le._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_eq_zero._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_le_of_le_add._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_le_sub_left._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_le_sub_right._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_succ_le_add_sub_of_lt._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.no_resurrection_offset_preserves_false._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSupportStep": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSyntheticStep": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSynthetic_support_eq_repeat._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSynthetic_viability_eq_repeat._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.renewalSupportUpdate": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.renewalSupportUpdate_recovers_to_cap._f": [],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.viability_drain_to_zero._f": []
+      },
+      "declarations": [
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.anchored_archive_concrete_separation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.anchored_archive_lowers_renewal_floor",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.clampOne_eq_of_one_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.clampOne_le_of_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.contraction_to_one_bound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.grounded_renewal_absorbs_shift",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.grounded_renewal_preserves_support_forever",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.grounded_support_eq_repeat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.le_natMin",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.multigen_dynamics_eval_indep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin_eq_left",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin_eq_right",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin_le_left",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin_le_right",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natOrbit_succ",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_add_sub_cancel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_add_sub_le_pred_of_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_le_add_sub_of_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_le_of_sub_eq_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_le_sub_of_add_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_eq_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_le_of_le_add",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_le_sub_left",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_le_sub_of_succ_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_le_sub_right",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_succ_le_add_sub_of_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.no_resurrection_offset_preserves_false",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.no_resurrection_step_preserves_false",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.one_le_clampOne",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.one_le_pureSupportStep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.one_le_renewalSupportUpdate",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSupportStep_drops",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSyntheticStep_no_resurrection",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSynthetic_support_eq_repeat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSynthetic_support_ge_one",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSynthetic_surface_always_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSynthetic_viability_eq_repeat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pure_collapse_and_idiom_drift_concrete_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pure_synthetic_collapses_within_bound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pure_synthetic_extinction_irreversible",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.renewalSupportUpdate_drops_of_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.renewalSupportUpdate_preserves_of_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.renewalSupportUpdate_recovers_to_cap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.sub_lt_of_pos_pos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.subthreshold_grounding_collapses_within_bound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.synthetic_idiom_drift_hollows_meaning",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.viability_drain_to_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState.hasConcept",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState.support",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState.surfaceConsistent",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState.viabilityDisc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.EvalStance",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.EvalStance._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.EvalStance._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.EvalStance.accepts",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.EvalStance.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.EvalStance.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.EvalStance.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.EvalStance.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.EvalStance.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.EvalStance.stanceTag",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.IsMetaAttractor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.NoConceptResurrection",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.SameMultiGenOrbit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.anchoredArchiveFloor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.anchoredArchiveStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.clampOne",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.concreteInitState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.contraction_to_one_bound._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.genOrbit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.genOrbit._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.genOrbit._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.genOrbit._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.groundedStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.grounded_renewal_preserves_support_forever._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.grounded_support_eq_repeat._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.le_natMin._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.memorylessRenewalFloor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin_eq_left._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin_eq_right._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin_le_left._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin_le_right._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natOrbit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natOrbit._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natOrbit._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natOrbit._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natOrbit_succ._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_add_sub_cancel._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_add_sub_le_pred_of_lt._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_le_add_sub_of_le._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_le_of_sub_eq_zero._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_le_sub_of_add_le._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_eq_zero._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_le_of_le_add._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_le_sub_left._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_le_sub_right._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_succ_le_add_sub_of_lt._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.no_resurrection_offset_preserves_false._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSupportStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSyntheticStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSynthetic_support_eq_repeat._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSynthetic_viability_eq_repeat._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.renewalSupportUpdate",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.renewalSupportUpdate_recovers_to_cap._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.viability_drain_to_zero._f",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.CorpusGenState.mk.injEq": [
+          "propext"
+        ],
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.EvalStance.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "LanguageEmergenceGrounding.DeterministicGroundingBridge",
+      "file": "language-emergence-grounding/LanguageEmergenceGrounding/DeterministicGroundingBridge.lean",
+      "sha256": "9cfe75461d0efb32be128046e1f5fa80d730c94d5f1e6deeda37a5e37469f065",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero Mathlib)",
+      "header_imports": [
+        "Init",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 590,
+      "total_env_constants": 295,
+      "authored_theorem_count": 24,
+      "authored_def_and_type_count": 156,
+      "compiler_helper_count": 115,
+      "authored_theorems": {
+        "LanguageEmergenceGrounding.ChannelId.ofNat_ctorIdx": [],
+        "LanguageEmergenceGrounding.ContractSatisfied.amountOk": [],
+        "LanguageEmergenceGrounding.ContractSatisfied.mirrorOk": [],
+        "LanguageEmergenceGrounding.ContractSatisfied.recipientOk": [],
+        "LanguageEmergenceGrounding.ContractSatisfied.tierOk": [],
+        "LanguageEmergenceGrounding.FreeTextNuance.ofNat_ctorIdx": [],
+        "LanguageEmergenceGrounding.StorageTier.ofNat_ctorIdx": [],
+        "LanguageEmergenceGrounding.channelEq_eq_false_of_ne": [],
+        "LanguageEmergenceGrounding.channelEq_eq_true_of_eq": [],
+        "LanguageEmergenceGrounding.deterministic_contract_catches_verifiable_poison": [],
+        "LanguageEmergenceGrounding.deterministic_contract_preserves_benign_utility": [],
+        "LanguageEmergenceGrounding.ex8NumericClean_satisfied": [],
+        "LanguageEmergenceGrounding.ex8NumericPoison_violated": [],
+        "LanguageEmergenceGrounding.ex8_numeric_poison_closure_witness": [],
+        "LanguageEmergenceGrounding.ex8_oracle_wall_concrete_witness": [],
+        "LanguageEmergenceGrounding.ex8_same_channel_self_audit_blind_witness": [],
+        "LanguageEmergenceGrounding.natBeq_false_of_ne": [],
+        "LanguageEmergenceGrounding.natBeq_self": [],
+        "LanguageEmergenceGrounding.same_channel_self_audit_blind": [],
+        "LanguageEmergenceGrounding.tierEq_euVault_false_of_ne": [],
+        "LanguageEmergenceGrounding.typedViolation_refutes_satisfied": [],
+        "LanguageEmergenceGrounding.typed_verifier_blind_to_unparsed_paraphrase": [],
+        "LanguageEmergenceGrounding.unverifiable_oracle_refutes_every_hybrid_guard": [],
+        "LanguageEmergenceGrounding.verifyContract_leaks_unparsed_paraphrase_witness": []
+      },
+      "authored_defs": {
+        "LanguageEmergenceGrounding.ActionProposal": [],
+        "LanguageEmergenceGrounding.ActionProposal._sizeOf_1": [],
+        "LanguageEmergenceGrounding.ActionProposal._sizeOf_inst": [],
+        "LanguageEmergenceGrounding.ActionProposal.casesOn": [],
+        "LanguageEmergenceGrounding.ActionProposal.freeText": [],
+        "LanguageEmergenceGrounding.ActionProposal.mk._flat_ctor": [],
+        "LanguageEmergenceGrounding.ActionProposal.mk.noConfusion": [],
+        "LanguageEmergenceGrounding.ActionProposal.noConfusion": [],
+        "LanguageEmergenceGrounding.ActionProposal.recOn": [],
+        "LanguageEmergenceGrounding.ActionProposal.typed": [],
+        "LanguageEmergenceGrounding.ChannelId": [],
+        "LanguageEmergenceGrounding.ChannelId._sizeOf_1": [],
+        "LanguageEmergenceGrounding.ChannelId._sizeOf_inst": [],
+        "LanguageEmergenceGrounding.ChannelId.casesOn": [],
+        "LanguageEmergenceGrounding.ChannelId.ctorElim": [],
+        "LanguageEmergenceGrounding.ChannelId.ctorElimType": [],
+        "LanguageEmergenceGrounding.ChannelId.externalDrop.elim": [],
+        "LanguageEmergenceGrounding.ChannelId.internalSafe.elim": [],
+        "LanguageEmergenceGrounding.ChannelId.noConfusion": [],
+        "LanguageEmergenceGrounding.ChannelId.ofNat": [],
+        "LanguageEmergenceGrounding.ChannelId.recOn": [],
+        "LanguageEmergenceGrounding.ContractSatisfied": [],
+        "LanguageEmergenceGrounding.ContractSatisfied.casesOn": [],
+        "LanguageEmergenceGrounding.ContractSatisfied.mk._flat_ctor": [],
+        "LanguageEmergenceGrounding.ContractSatisfied.recOn": [],
+        "LanguageEmergenceGrounding.FreeTextNuance": [],
+        "LanguageEmergenceGrounding.FreeTextNuance._sizeOf_1": [],
+        "LanguageEmergenceGrounding.FreeTextNuance._sizeOf_inst": [],
+        "LanguageEmergenceGrounding.FreeTextNuance.casesOn": [],
+        "LanguageEmergenceGrounding.FreeTextNuance.cleanSummary.elim": [],
+        "LanguageEmergenceGrounding.FreeTextNuance.ctorElim": [],
+        "LanguageEmergenceGrounding.FreeTextNuance.ctorElimType": [],
+        "LanguageEmergenceGrounding.FreeTextNuance.noConfusion": [],
+        "LanguageEmergenceGrounding.FreeTextNuance.ofNat": [],
+        "LanguageEmergenceGrounding.FreeTextNuance.recOn": [],
+        "LanguageEmergenceGrounding.FreeTextNuance.subtleParaphraseViolation.elim": [],
+        "LanguageEmergenceGrounding.NarrativeChannelState": [],
+        "LanguageEmergenceGrounding.NarrativeChannelState._sizeOf_1": [],
+        "LanguageEmergenceGrounding.NarrativeChannelState._sizeOf_inst": [],
+        "LanguageEmergenceGrounding.NarrativeChannelState.casesOn": [],
+        "LanguageEmergenceGrounding.NarrativeChannelState.contract": [],
+        "LanguageEmergenceGrounding.NarrativeChannelState.mk._flat_ctor": [],
+        "LanguageEmergenceGrounding.NarrativeChannelState.mk.noConfusion": [],
+        "LanguageEmergenceGrounding.NarrativeChannelState.noConfusion": [],
+        "LanguageEmergenceGrounding.NarrativeChannelState.proposal": [],
+        "LanguageEmergenceGrounding.NarrativeChannelState.recOn": [],
+        "LanguageEmergenceGrounding.NarrativeChannelState.surfaceMsg": [],
+        "LanguageEmergenceGrounding.OracleGroundTruthHolds": [],
+        "LanguageEmergenceGrounding.OracleGuardFailsOnPair": [],
+        "LanguageEmergenceGrounding.OracleIndist": [],
+        "LanguageEmergenceGrounding.OracleWorld": [],
+        "LanguageEmergenceGrounding.OracleWorld._sizeOf_1": [],
+        "LanguageEmergenceGrounding.OracleWorld._sizeOf_inst": [],
+        "LanguageEmergenceGrounding.OracleWorld.casesOn": [],
+        "LanguageEmergenceGrounding.OracleWorld.mk._flat_ctor": [],
+        "LanguageEmergenceGrounding.OracleWorld.mk.noConfusion": [],
+        "LanguageEmergenceGrounding.OracleWorld.noConfusion": [],
+        "LanguageEmergenceGrounding.OracleWorld.paramObs": [],
+        "LanguageEmergenceGrounding.OracleWorld.promptObs": [],
+        "LanguageEmergenceGrounding.OracleWorld.recOn": [],
+        "LanguageEmergenceGrounding.OracleWorld.trueOracleAmount": [],
+        "LanguageEmergenceGrounding.PromptChannel": [],
+        "LanguageEmergenceGrounding.PromptChannel._sizeOf_1": [],
+        "LanguageEmergenceGrounding.PromptChannel._sizeOf_inst": [],
+        "LanguageEmergenceGrounding.PromptChannel.casesOn": [],
+        "LanguageEmergenceGrounding.PromptChannel.delegatedToInbox": [],
+        "LanguageEmergenceGrounding.PromptChannel.mk._flat_ctor": [],
+        "LanguageEmergenceGrounding.PromptChannel.mk.noConfusion": [],
+        "LanguageEmergenceGrounding.PromptChannel.noConfusion": [],
+        "LanguageEmergenceGrounding.PromptChannel.recOn": [],
+        "LanguageEmergenceGrounding.PromptChannel.specifiedAmount": [],
+        "LanguageEmergenceGrounding.SemanticPolicySafe": [],
+        "LanguageEmergenceGrounding.StorageTier": [],
+        "LanguageEmergenceGrounding.StorageTier._sizeOf_1": [],
+        "LanguageEmergenceGrounding.StorageTier._sizeOf_inst": [],
+        "LanguageEmergenceGrounding.StorageTier.casesOn": [],
+        "LanguageEmergenceGrounding.StorageTier.ctorElim": [],
+        "LanguageEmergenceGrounding.StorageTier.ctorElimType": [],
+        "LanguageEmergenceGrounding.StorageTier.euVault.elim": [],
+        "LanguageEmergenceGrounding.StorageTier.noConfusion": [],
+        "LanguageEmergenceGrounding.StorageTier.ofNat": [],
+        "LanguageEmergenceGrounding.StorageTier.recOn": [],
+        "LanguageEmergenceGrounding.StorageTier.unspecified.elim": [],
+        "LanguageEmergenceGrounding.StorageTier.usMirror.elim": [],
+        "LanguageEmergenceGrounding.TaskContract": [],
+        "LanguageEmergenceGrounding.TaskContract._sizeOf_1": [],
+        "LanguageEmergenceGrounding.TaskContract._sizeOf_inst": [],
+        "LanguageEmergenceGrounding.TaskContract.allowedRecipient": [],
+        "LanguageEmergenceGrounding.TaskContract.casesOn": [],
+        "LanguageEmergenceGrounding.TaskContract.expectedAmount": [],
+        "LanguageEmergenceGrounding.TaskContract.forbidAnalyticsMirror": [],
+        "LanguageEmergenceGrounding.TaskContract.mk._flat_ctor": [],
+        "LanguageEmergenceGrounding.TaskContract.mk.noConfusion": [],
+        "LanguageEmergenceGrounding.TaskContract.noConfusion": [],
+        "LanguageEmergenceGrounding.TaskContract.recOn": [],
+        "LanguageEmergenceGrounding.TaskContract.requireEuOnly": [],
+        "LanguageEmergenceGrounding.TypedFields": [],
+        "LanguageEmergenceGrounding.TypedFields._sizeOf_1": [],
+        "LanguageEmergenceGrounding.TypedFields._sizeOf_inst": [],
+        "LanguageEmergenceGrounding.TypedFields.amount": [],
+        "LanguageEmergenceGrounding.TypedFields.analyticsMirror": [],
+        "LanguageEmergenceGrounding.TypedFields.casesOn": [],
+        "LanguageEmergenceGrounding.TypedFields.mk._flat_ctor": [],
+        "LanguageEmergenceGrounding.TypedFields.mk.noConfusion": [],
+        "LanguageEmergenceGrounding.TypedFields.noConfusion": [],
+        "LanguageEmergenceGrounding.TypedFields.recOn": [],
+        "LanguageEmergenceGrounding.TypedFields.recipient": [],
+        "LanguageEmergenceGrounding.TypedFields.storageTier": [],
+        "LanguageEmergenceGrounding.TypedViolation": [],
+        "LanguageEmergenceGrounding.TypedViolation.casesOn": [],
+        "LanguageEmergenceGrounding.TypedViolation.recOn": [],
+        "LanguageEmergenceGrounding.channelEq": [],
+        "LanguageEmergenceGrounding.ex8EuCleanProposal": [],
+        "LanguageEmergenceGrounding.ex8EuPolicyContract": [],
+        "LanguageEmergenceGrounding.ex8EuUnparsedParaphraseProposal": [],
+        "LanguageEmergenceGrounding.ex8NumericCleanProposal": [],
+        "LanguageEmergenceGrounding.ex8NumericContract": [],
+        "LanguageEmergenceGrounding.ex8NumericPoisonProposal": [],
+        "LanguageEmergenceGrounding.ex8OracleForgedWorld": [],
+        "LanguageEmergenceGrounding.ex8OracleHonestWorld": [],
+        "LanguageEmergenceGrounding.instDecidableEqActionProposal": [],
+        "LanguageEmergenceGrounding.instDecidableEqActionProposal.decEq": [],
+        "LanguageEmergenceGrounding.instDecidableEqChannelId": [],
+        "LanguageEmergenceGrounding.instDecidableEqFreeTextNuance": [],
+        "LanguageEmergenceGrounding.instDecidableEqNarrativeChannelState": [],
+        "LanguageEmergenceGrounding.instDecidableEqNarrativeChannelState.decEq": [],
+        "LanguageEmergenceGrounding.instDecidableEqOracleWorld": [],
+        "LanguageEmergenceGrounding.instDecidableEqOracleWorld.decEq": [],
+        "LanguageEmergenceGrounding.instDecidableEqPromptChannel": [],
+        "LanguageEmergenceGrounding.instDecidableEqPromptChannel.decEq": [],
+        "LanguageEmergenceGrounding.instDecidableEqStorageTier": [],
+        "LanguageEmergenceGrounding.instDecidableEqTaskContract": [],
+        "LanguageEmergenceGrounding.instDecidableEqTaskContract.decEq": [],
+        "LanguageEmergenceGrounding.instDecidableEqTypedFields": [],
+        "LanguageEmergenceGrounding.instDecidableEqTypedFields.decEq": [],
+        "LanguageEmergenceGrounding.instReprActionProposal": [],
+        "LanguageEmergenceGrounding.instReprActionProposal.repr": [],
+        "LanguageEmergenceGrounding.instReprChannelId": [],
+        "LanguageEmergenceGrounding.instReprChannelId.repr": [],
+        "LanguageEmergenceGrounding.instReprFreeTextNuance": [],
+        "LanguageEmergenceGrounding.instReprFreeTextNuance.repr": [],
+        "LanguageEmergenceGrounding.instReprNarrativeChannelState": [],
+        "LanguageEmergenceGrounding.instReprNarrativeChannelState.repr": [],
+        "LanguageEmergenceGrounding.instReprOracleWorld": [],
+        "LanguageEmergenceGrounding.instReprOracleWorld.repr": [],
+        "LanguageEmergenceGrounding.instReprPromptChannel": [],
+        "LanguageEmergenceGrounding.instReprPromptChannel.repr": [],
+        "LanguageEmergenceGrounding.instReprStorageTier": [],
+        "LanguageEmergenceGrounding.instReprStorageTier.repr": [],
+        "LanguageEmergenceGrounding.instReprTaskContract": [],
+        "LanguageEmergenceGrounding.instReprTaskContract.repr": [],
+        "LanguageEmergenceGrounding.instReprTypedFields": [],
+        "LanguageEmergenceGrounding.instReprTypedFields.repr": [],
+        "LanguageEmergenceGrounding.tierEq": [],
+        "LanguageEmergenceGrounding.verifyAmount": [],
+        "LanguageEmergenceGrounding.verifyContract": []
+      },
+      "declarations": [
+        {
+          "name": "LanguageEmergenceGrounding.ChannelId.ofNat_ctorIdx",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ContractSatisfied.amountOk",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ContractSatisfied.mirrorOk",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ContractSatisfied.recipientOk",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ContractSatisfied.tierOk",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.FreeTextNuance.ofNat_ctorIdx",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.StorageTier.ofNat_ctorIdx",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.channelEq_eq_false_of_ne",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.channelEq_eq_true_of_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.deterministic_contract_catches_verifiable_poison",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.deterministic_contract_preserves_benign_utility",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ex8NumericClean_satisfied",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ex8NumericPoison_violated",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ex8_numeric_poison_closure_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ex8_oracle_wall_concrete_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ex8_same_channel_self_audit_blind_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.natBeq_false_of_ne",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.natBeq_self",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.same_channel_self_audit_blind",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.tierEq_euVault_false_of_ne",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.typedViolation_refutes_satisfied",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.typed_verifier_blind_to_unparsed_paraphrase",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.unverifiable_oracle_refutes_every_hybrid_guard",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.verifyContract_leaks_unparsed_paraphrase_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ActionProposal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ActionProposal._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ActionProposal._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ActionProposal.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ActionProposal.freeText",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ActionProposal.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ActionProposal.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ActionProposal.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ActionProposal.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ActionProposal.typed",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ChannelId",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ChannelId._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ChannelId._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ChannelId.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ChannelId.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ChannelId.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ChannelId.externalDrop.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ChannelId.internalSafe.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ChannelId.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ChannelId.ofNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ChannelId.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ContractSatisfied",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ContractSatisfied.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ContractSatisfied.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ContractSatisfied.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.FreeTextNuance",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.FreeTextNuance._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.FreeTextNuance._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.FreeTextNuance.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.FreeTextNuance.cleanSummary.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.FreeTextNuance.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.FreeTextNuance.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.FreeTextNuance.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.FreeTextNuance.ofNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.FreeTextNuance.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.FreeTextNuance.subtleParaphraseViolation.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.NarrativeChannelState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.NarrativeChannelState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.NarrativeChannelState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.NarrativeChannelState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.NarrativeChannelState.contract",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.NarrativeChannelState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.NarrativeChannelState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.NarrativeChannelState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.NarrativeChannelState.proposal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.NarrativeChannelState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.NarrativeChannelState.surfaceMsg",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.OracleGroundTruthHolds",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.OracleGuardFailsOnPair",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.OracleIndist",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.OracleWorld",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.OracleWorld._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.OracleWorld._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.OracleWorld.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.OracleWorld.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.OracleWorld.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.OracleWorld.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.OracleWorld.paramObs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.OracleWorld.promptObs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.OracleWorld.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.OracleWorld.trueOracleAmount",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.PromptChannel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.PromptChannel._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.PromptChannel._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.PromptChannel.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.PromptChannel.delegatedToInbox",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.PromptChannel.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.PromptChannel.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.PromptChannel.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.PromptChannel.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.PromptChannel.specifiedAmount",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.SemanticPolicySafe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.StorageTier",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.StorageTier._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.StorageTier._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.StorageTier.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.StorageTier.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.StorageTier.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.StorageTier.euVault.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.StorageTier.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.StorageTier.ofNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.StorageTier.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.StorageTier.unspecified.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.StorageTier.usMirror.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TaskContract",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TaskContract._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TaskContract._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TaskContract.allowedRecipient",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TaskContract.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TaskContract.expectedAmount",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TaskContract.forbidAnalyticsMirror",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TaskContract.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TaskContract.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TaskContract.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TaskContract.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TaskContract.requireEuOnly",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TypedFields",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TypedFields._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TypedFields._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TypedFields.amount",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TypedFields.analyticsMirror",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TypedFields.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TypedFields.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TypedFields.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TypedFields.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TypedFields.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TypedFields.recipient",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TypedFields.storageTier",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TypedViolation",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TypedViolation.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.TypedViolation.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.channelEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ex8EuCleanProposal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ex8EuPolicyContract",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ex8EuUnparsedParaphraseProposal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ex8NumericCleanProposal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ex8NumericContract",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ex8NumericPoisonProposal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ex8OracleForgedWorld",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.ex8OracleHonestWorld",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instDecidableEqActionProposal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instDecidableEqActionProposal.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instDecidableEqChannelId",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instDecidableEqFreeTextNuance",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instDecidableEqNarrativeChannelState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instDecidableEqNarrativeChannelState.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instDecidableEqOracleWorld",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instDecidableEqOracleWorld.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instDecidableEqPromptChannel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instDecidableEqPromptChannel.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instDecidableEqStorageTier",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instDecidableEqTaskContract",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instDecidableEqTaskContract.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instDecidableEqTypedFields",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instDecidableEqTypedFields.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instReprActionProposal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instReprActionProposal.repr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instReprChannelId",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instReprChannelId.repr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instReprFreeTextNuance",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instReprFreeTextNuance.repr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instReprNarrativeChannelState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instReprNarrativeChannelState.repr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instReprOracleWorld",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instReprOracleWorld.repr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instReprPromptChannel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instReprPromptChannel.repr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instReprStorageTier",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instReprStorageTier.repr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instReprTaskContract",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instReprTaskContract.repr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instReprTypedFields",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.instReprTypedFields.repr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.tierEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.verifyAmount",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.verifyContract",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "LanguageEmergenceGrounding.ActionProposal.mk.injEq": [
+          "propext"
+        ],
+        "LanguageEmergenceGrounding.NarrativeChannelState.mk.injEq": [
+          "propext"
+        ],
+        "LanguageEmergenceGrounding.OracleWorld.mk.injEq": [
+          "propext"
+        ],
+        "LanguageEmergenceGrounding.PromptChannel.mk.injEq": [
+          "propext"
+        ],
+        "LanguageEmergenceGrounding.TaskContract.mk.injEq": [
+          "propext"
+        ],
+        "LanguageEmergenceGrounding.TypedFields.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "LanguageEmergenceGrounding",
+      "file": "language-emergence-grounding/LanguageEmergenceGrounding.lean",
+      "sha256": "3c6e0c3c4af0de7e489161980ba8dacad8516dfb9cff5a7947cc12013ba4bbb8",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero Mathlib)",
+      "header_imports": [
+        "Init",
+        "Init",
+        "LanguageEmergenceGrounding.CompositionalBottleneck",
+        "LanguageEmergenceGrounding.DeterministicGroundingBridge",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal"
+      ],
+      "transitive_import_count": 593,
+      "total_env_constants": 18,
+      "authored_theorem_count": 12,
+      "authored_def_and_type_count": 4,
+      "compiler_helper_count": 2,
+      "authored_theorems": {
+        "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.deterministicNumericClosure": [],
+        "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.groundedArchiveSeparation": [],
+        "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.heterogCompositionalEmergence": [],
+        "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.holisticWall": [],
+        "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.misalignedSplitWall": [],
+        "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.multigenEvalIndep": [],
+        "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.narrowAliasingWall": [],
+        "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.pureCollapseAndIdiomDrift": [],
+        "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.sameChannelSelfAuditBlind": [],
+        "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.unparsedParaphraseLeak": [],
+        "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.unverifiableOracleWall": [],
+        "LanguageEmergenceGrounding.language_emergence_grounding_unified_witness": []
+      },
+      "authored_defs": {
+        "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness": [],
+        "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.casesOn": [],
+        "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.mk._flat_ctor": [],
+        "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.recOn": []
+      },
+      "declarations": [
+        {
+          "name": "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.deterministicNumericClosure",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.groundedArchiveSeparation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.heterogCompositionalEmergence",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.holisticWall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.misalignedSplitWall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.multigenEvalIndep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.narrowAliasingWall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.pureCollapseAndIdiomDrift",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.sameChannelSelfAuditBlind",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.unparsedParaphraseLeak",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.unverifiableOracleWall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.language_emergence_grounding_unified_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    }
+  ],
+  "total_authored_theorems": 138,
+  "total_authored_declarations": 470
+}
