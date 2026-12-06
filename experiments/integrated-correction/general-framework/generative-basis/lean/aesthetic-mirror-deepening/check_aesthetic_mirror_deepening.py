@@ -462,12 +462,16 @@ open Lean Elab Command in
         }
 
 
-def run_tampers() -> bool:
+def run_tampers(force_static_only: bool = False) -> bool:
     tamper_script = HERE / "test_aesthetic_mirror_deepening_tampers.py"
     require(tamper_script.exists(), f"Missing tamper suite {tamper_script}")
+    env = dict(os.environ)
+    if force_static_only:
+        env["EXACT_LEAN"] = "0"
     proc = subprocess.run(
         [sys.executable, "-B", "-O", "-m", "unittest", str(tamper_script), "-v"],
         cwd=str(HERE),
+        env=env,
         capture_output=True,
         text=True,
         check=False,
@@ -494,7 +498,7 @@ def run_static_only(allow_missing_cross_frontier: bool = False) -> int:
         forb = CORE_FORBIDDEN_IMPORTS if is_l1 else PHASE_FORBIDDEN_IMPORTS
         scan_source(src_path, forb)
         scanned.append(spec["mod"])
-    tampers_ok = run_tampers()
+    tampers_ok = run_tampers(force_static_only=True)
     print(json.dumps({
         "mode": "static-only",
         "status": "passed",
