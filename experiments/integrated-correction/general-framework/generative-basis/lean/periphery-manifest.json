@@ -1582,6 +1582,20 @@
       "receipt": "bipolar-open-tower/bipolar-open-tower-verification.json",
       "checker": "bipolar-open-tower/check_bipolar_open_tower.py",
       "tamper_test": "bipolar-open-tower/test_bipolar_open_tower_tampers.py"
+    },
+    {
+      "module": "EpistemicConcernUnification",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "epistemic-concern-unification-observed-scope-truncation-sub-rank-ablation-geometry-and-dormant-fiber-degree-wall",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "epistemic-concern-unification/EpistemicConcernUnification.lean",
+      "receipt": "epistemic-concern-unification/epistemic-concern-unification-verification.json",
+      "checker": "epistemic-concern-unification/check_epistemic_concern_unification.py",
+      "tamper_test": "epistemic-concern-unification/test_epistemic_concern_unification_tampers.py"
     }
   ]
 }
