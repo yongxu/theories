@@ -92,6 +92,6 @@ Note on placeholder manifest slugs: `RealDynamics`, `ComplexityBarriers`, `Compo
 ## 5. Verification Commands (`EXACT_LEAN=0`, `python3 -B -O`)
 
 - `registry.load_records()` -> `795 []` (`767` existing + `28` new records, `0` errors)
-- Programmatic check across all `28` new records -> `247` references (`100%` disk `sha256` match), `154` `proof_bindings`, `741` declarations (`100%` verified in source `.lean` files), `0` `/Users/` paths
+- Programmatic check across all `28` new records -> `247` references (`100%` disk `sha256` match), `154` `proof_bindings`, `741` declarations (`100%` verified in source `.lean` files), `0` host-home path literals
 - `style.lint()` across all `28` new records -> `0` errors, `0` warnings; `research.py lint --changed-since HEAD` -> `0` errors
 - `stores.py owners HEAD` -> `0 flagged`
