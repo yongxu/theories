@@ -6,6 +6,7 @@ import Becoming.DownstreamConcernAndMediatedReturn
 import Becoming.ClosedCapture
 import Becoming.FinitePrefixFirewall
 import Becoming.Kernel.Modal
+import Becoming.Kernel.Diagonal
 
 /-!
 # StructuralRecurrence.FullPictureBridge — Unifying the Five Evaluative Axes & Non-Entailments (`L1`, `0` axioms)
@@ -31,6 +32,12 @@ and the `Becoming` core spine:
    `Becoming.Flow` components, with zero raw `Bool` renewal shells) and `DynPairAgreement` /
    `DynSystem` (`dynCollusive_not_entails_external_renewal`), plus reverse breaks
    (`towardLife_not_entails_viability`, `towardLife_not_entails_classUnceasing`).
+5. **Bounded Local Agency vs. Unenclosed Cross-Scale Unfolding & External Orientation:**
+   Joins `Becoming.Kernel.Diagonal` (`Unfolds`, `gap_unsaid`, `complete_iff_alike`, `unfolding`)
+   to prove no local bounded readout exhausts open unfolding (`local_family_never_exhausts_unfolding`,
+   `no_complete_internal_readout_of_nontrivial_domain`, `open_unfolding_constructive_witness`) and
+   even the full open dynamical nexus (`OpenDynamicalNexus`, backed by `reflectiveSymbiosisSystem.toVitalityProfile`)
+   never entails `Orientation.towardLife` (`dynamical_nexus_with_unfolding_not_entails_towardLife`, `独 ⊭`).
 
 Not proved and outside this module (Rule 2 limitations): empirical premise recognition on physical,
 biological, or neural substrates; certification of eternal recurrence from finite logs; or
@@ -349,5 +356,73 @@ theorem towardLife_not_entails_classUnceasing {F C S : Type}
     (Target := fun w => ClassUnceasing w cls s)
     (d := Orientation.towardLife) (v := w₀) (v₀ := w₀)
     rfl hDead
+
+/-! ## 5. Bounded Local Agency vs. Unenclosed Cross-Scale Unfolding & External Orientation -/
+
+/-- **Unenclosed Cross-Scale Unfolding (`local_family_never_exhausts_unfolding`):**
+Along any open diagonal unfolding `U` (`Becoming.Kernel.Diagonal.Unfolds`), every local stage `n`
+misses its own diagonal gap, misses every later gap `n + k`, and never sees any later stage collapse
+back to stage `n`'s expressive scope. -/
+theorem local_family_never_exhausts_unfolding
+    {A B : Type} {same : B → B → Prop} {f : B → B} {φ : Nat → A → A → B}
+    (U : Becoming.Kernel.Diagonal.Unfolds same f φ)
+    (moves : Becoming.Kernel.Diagonal.Moves same f) (n k : Nat) :
+    (¬ Becoming.Kernel.Diagonal.Says same (φ n) (Becoming.Kernel.Diagonal.gap f (φ n))) ∧
+    (¬ Becoming.Kernel.Diagonal.Says same (φ n) (Becoming.Kernel.Diagonal.gap f (φ (n + k)))) ∧
+    (¬ ∀ g, Becoming.Kernel.Diagonal.Says same (φ (n + 1 + k)) g →
+        Becoming.Kernel.Diagonal.Says same (φ n) g) :=
+  ⟨U.incomplete moves n, U.gap_new moves n k, U.never_returns moves n k⟩
+
+/-- **No Exhaustive Local Readout on Non-Trivial Domains (`no_complete_internal_readout_of_nontrivial_domain`):**
+Whenever `B` contains two distinct values `b₀ ≠ b₁`, no self-indexed readout family `ψ : A → A → B`
+can realize every function `A → B` under equality (`Becoming.Kernel.Diagonal.complete_iff_alike`). -/
+theorem no_complete_internal_readout_of_nontrivial_domain
+    {A B : Type} [DecidableEq B] (a₀ : A) {b₀ b₁ : B} (hDiff : b₀ ≠ b₁) :
+    ¬ ∃ ψ : A → A → B, ∀ g, Becoming.Kernel.Diagonal.Says Eq ψ g :=
+  fun hAll =>
+    hDiff (((Becoming.Kernel.Diagonal.complete_iff_alike a₀ b₀).mp hAll) b₀ b₁)
+
+/-- **Constructive Open-Unfolding Witness (`open_unfolding_constructive_witness`):**
+`Becoming.Kernel.Diagonal.unfolding` constructively inhabits unenclosed unfolding at every stage `n`
+and offset `k`. -/
+theorem open_unfolding_constructive_witness (n k : Nat) :
+    (¬ Becoming.Kernel.Diagonal.Says Eq (Becoming.Kernel.Diagonal.unfolding n)
+        (Becoming.Kernel.Diagonal.gap (fun b => !b) (Becoming.Kernel.Diagonal.unfolding n))) ∧
+    (¬ ∀ g, Becoming.Kernel.Diagonal.Says Eq (Becoming.Kernel.Diagonal.unfolding (n + 1 + k)) g →
+        Becoming.Kernel.Diagonal.Says Eq (Becoming.Kernel.Diagonal.unfolding n) g) :=
+  let h := local_family_never_exhausts_unfolding
+    Becoming.Kernel.Diagonal.unfolding_unfolds
+    Becoming.Kernel.Diagonal.flip_moves n k
+  ⟨h.1, h.2.2⟩
+
+/-- Combined local profile and open-unfolding state representing the full dynamical nexus (`物↔子 · 动↔生 · 位↔命 · 灵↔神`)
+without embedding normative orientation inside the dynamics. -/
+structure OpenDynamicalNexus : Type where
+  profile : VitalityProfile
+  stage : Nat
+  horizon : Nat
+
+/-- Predicate witnessing that an `OpenDynamicalNexus` instantiates full `L4` capability alongside
+unenclosed diagonal unfolding (`Becoming.Kernel.Diagonal.Unfolds`). -/
+def HoldsOpenDynamicalNexus (d : OpenDynamicalNexus) : Prop :=
+  MeetsL4 d.profile ∧
+  Becoming.Kernel.Diagonal.Unfolds Eq (fun b => !b) Becoming.Kernel.Diagonal.unfolding
+
+/-- **External Orientation Across Firewall 2 (`dynamical_nexus_with_unfolding_not_entails_towardLife`, `独 ⊭`):**
+Even when full `L4` capability (witnessed by `reflectiveSymbiosisSystem.toVitalityProfile`) and
+unenclosed diagonal unfolding both hold (`HoldsOpenDynamicalNexus`), they remain
+parameter-independent of `Orientation` and never entail `Orientation.towardLife`. -/
+theorem dynamical_nexus_with_unfolding_not_entails_towardLife :
+    ¬ (∀ (d : OpenDynamicalNexus) (o : Orientation),
+        HoldsOpenDynamicalNexus d → o = Orientation.towardLife) :=
+  Becoming.Kernel.Modal.ParamIndep.cannot_entail
+    (D := OpenDynamicalNexus) (V := Orientation)
+    (law := fun d (_ : Orientation) => HoldsOpenDynamicalNexus d)
+    (Becoming.Kernel.Modal.paramIndep_of_dynamics HoldsOpenDynamicalNexus)
+    (Target := fun o => o = Orientation.towardLife)
+    (d := ⟨reflectiveSymbiosisSystem.toVitalityProfile, 0, 0⟩)
+    (v := Orientation.towardLife) (v₀ := Orientation.againstLife)
+    ⟨reflectiveSymbiosisSystem_l4, Becoming.Kernel.Diagonal.unfolding_unfolds⟩
+    (fun hEq => Orientation.noConfusion hEq)
 
 end StructuralRecurrence.FullPictureBridge
