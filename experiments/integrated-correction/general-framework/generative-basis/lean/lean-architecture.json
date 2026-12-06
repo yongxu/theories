@@ -188,7 +188,7 @@
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
       "freeze_policy": "additive-bridge",
-      "description": "Applied domain translations (BecomingReals, ProbabilisticLearning, entropy production, frequency representation, Perron certificates and the gap below the Perron root, the primitive case and the outer eigenvalues of an irreducible web, gluing by dual witnesses, a universal member among Mathlib's partial recursive codes, its length-first pairing and the halting forms at those codes, the linear internal model, regulation under every coupling of the exosystem and how a controller comes to carry the model, a fixed point on the unit square, ComputationalArrow). CausalFlowPhysics covers quantum entropy production, pointer-basis decoherence, and Curie–Weiss symmetry breaking. AlgebraicCancellation covers determinant-vs-permanent cancellation, Pólya/Grenet/Jerrum–Snir-style/Nisan algebraic lower bounds, BosonSampling transition amplitudes, and algebraic-vs-Boolean and semantic-gap firewalls. CausalSpaceProjection covers complex-vs-real composition, operational spaces, situational discrimination, and projection taxonomy. InevitableLaws covers complementarity, uncertainty, Planck radiation, horizon thermodynamics, and arithmetic information loss. MultiObserverNoGo covers Extended Wigner's Friend Local Friendliness, the Wigner–decoherence–Englert broadcastability phase bridge, and the 4-qubit Frauchiger–Renner memory model. QuantumUniqueness covers depolarized Information Causality, two-copy Local Orthogonality, Boxworld dynamical triviality, Short–Wehner entropic obstruction, and conditional D=3 Bloch-ball uniqueness. QuantumOnticFoundations covers arbitrary-angle PBR psi-onticity, Peres–Mermin contextuality with 0-axiom LinearGluing bridge, Busch POVM Born-rule uniqueness, and falsifiable objective-collapse bounds.",
+      "description": "Applied domain translations (BecomingReals, ProbabilisticLearning, entropy production, frequency representation, Perron certificates and the gap below the Perron root, the primitive case and the outer eigenvalues of an irreducible web, gluing by dual witnesses, a universal member among Mathlib's partial recursive codes, its length-first pairing and the halting forms at those codes, the linear internal model, regulation under every coupling of the exosystem and how a controller comes to carry the model, a fixed point on the unit square, ComputationalArrow). CausalFlowPhysics covers quantum entropy production, pointer-basis decoherence, and Curie\u2013Weiss symmetry breaking. AlgebraicCancellation covers determinant-vs-permanent cancellation, P\u00f3lya/Grenet/Jerrum\u2013Snir-style/Nisan algebraic lower bounds, BosonSampling transition amplitudes, and algebraic-vs-Boolean and semantic-gap firewalls. CausalSpaceProjection covers complex-vs-real composition, operational spaces, situational discrimination, and projection taxonomy. InevitableLaws covers complementarity, uncertainty, Planck radiation, horizon thermodynamics, and arithmetic information loss. MultiObserverNoGo covers Extended Wigner's Friend Local Friendliness, the Wigner\u2013decoherence\u2013Englert broadcastability phase bridge, and the 4-qubit Frauchiger\u2013Renner memory model. QuantumUniqueness covers depolarized Information Causality, two-copy Local Orthogonality, Boxworld dynamical triviality, Short\u2013Wehner entropic obstruction, and conditional D=3 Bloch-ball uniqueness. QuantumOnticFoundations covers arbitrary-angle PBR psi-onticity, Peres\u2013Mermin contextuality with 0-axiom LinearGluing bridge, Busch POVM Born-rule uniqueness, and falsifiable objective-collapse bounds.",
       "modules": [
         "BecomingReals",
         "ProbabilisticLearning.Agnostic",
@@ -298,7 +298,8 @@
         "PolyTimeOversight",
         "AlignmentFrontiers",
         "LivingCoexistence",
-        "FaultTolerantShallowQuantum"
+        "FaultTolerantShallowQuantum",
+        "StructuralRecurrence"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -355,7 +356,8 @@
         "PolyTimeOversight",
         "AlignmentFrontiers",
         "LivingCoexistence",
-        "FaultTolerantShallowQuantum"
+        "FaultTolerantShallowQuantum",
+        "StructuralRecurrence"
       ],
       "compat_alias_modules": [
         "PassThrough"
