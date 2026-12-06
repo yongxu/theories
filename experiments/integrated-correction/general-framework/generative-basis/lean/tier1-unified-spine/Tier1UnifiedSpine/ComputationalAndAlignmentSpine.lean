@@ -76,16 +76,17 @@ open PassThrough
 (`bgk3_rhg_beats_bgk2_lhv_and_joins_bgk1_lightCone`):**
 Chains `BGK2`'s randomized Mermin–Peres no-communication LHV ceiling (`≤ 8 / 9`) strictly below
 `BGK3`'s 3D RHG circuit-level fault-tolerant lower bound (`951 / 1000 > 8 / 9` at `d = 7`,
-`p_circ = 1 / 259200`, foliation depth `= 6`), joined beside `BGK2`'s rotated-surface CSS beat
-(`≥ 91 / 100 > 8 / 9`) and `BGK1`'s `WindowOrder` classical light-cone blindness. -/
+`p_circ = 1 / 259200`, foliation depth `= 6`), joined beside `BGK2`'s decoded rotated-surface CSS
+game win (`∀ r c, 8 / 9 < fourPatchDecodedGameWinProb r c 1 (1 / 40)` with low-weight mass
+`≥ 91 / 100`) and `BGK1`'s `WindowOrder` classical light-cone blindness. -/
 theorem bgk3_rhg_beats_bgk2_lhv_and_joins_bgk1_lightCone :
     (rhgFoliationSchedule.length = 6 ∧
       rhgMerminPeresWinLowerBound 7 3 rhgExplicitPCirc = (951 : ℝ) / 1000 ∧
       ∀ rng : QuantumShallowAdvantage.RandomizedMPStrategy,
         QuantumShallowAdvantage.mpRandomizedAvgWinProb rng <
           rhgMerminPeresWinLowerBound 7 3 rhgExplicitPCirc) ∧
-    ((8 : ℝ) / 9 < fourPatchNoisyCSSWinProb 3 1 ((1 : ℝ) / 40) ∧
-      (91 : ℝ) / 100 ≤ fourPatchNoisyCSSWinProb 3 1 ((1 : ℝ) / 40)) ∧
+    ((∀ r c : MPIdx, (8 : ℝ) / 9 < fourPatchDecodedGameWinProb r c 1 ((1 : ℝ) / 40)) ∧
+      (91 : ℝ) / 100 ≤ fourPatchLowWeightProb 3 1 ((1 : ℝ) / 40)) ∧
     (∀ {inBits outBits K d : Nat}
       (C : ClassicalCircuit (Fin inBits) K (Fin outBits) d)
       (j : Fin outBits) {T : (Fin inBits → Bool) → Prop} {x x' : Fin inBits → Bool},

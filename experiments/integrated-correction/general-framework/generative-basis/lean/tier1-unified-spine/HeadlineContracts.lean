@@ -84,8 +84,8 @@ example :
       ∀ rng : QuantumShallowAdvantage.RandomizedMPStrategy,
         QuantumShallowAdvantage.mpRandomizedAvgWinProb rng <
           rhgMerminPeresWinLowerBound 7 3 rhgExplicitPCirc) ∧
-    ((8 : ℝ) / 9 < fourPatchNoisyCSSWinProb 3 1 ((1 : ℝ) / 40) ∧
-      (91 : ℝ) / 100 ≤ fourPatchNoisyCSSWinProb 3 1 ((1 : ℝ) / 40)) ∧
+    ((∀ r c : MPIdx, (8 : ℝ) / 9 < fourPatchDecodedGameWinProb r c 1 ((1 : ℝ) / 40)) ∧
+      (91 : ℝ) / 100 ≤ fourPatchLowWeightProb 3 1 ((1 : ℝ) / 40)) ∧
     (∀ {inBits outBits K d : Nat}
       (C : ClassicalCircuit (Fin inBits) K (Fin outBits) d)
       (j : Fin outBits) {T : (Fin inBits → Bool) → Prop} {x x' : Fin inBits → Bool},
