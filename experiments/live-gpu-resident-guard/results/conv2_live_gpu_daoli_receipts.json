@@ -98,6 +98,15 @@
               ],
               "schema_version": "cgg-wall3-v1",
               "stratum": "S2",
+              "support_flows": [
+                {
+                  "draw": "0/1",
+                  "floor": "21/1",
+                  "locus": "weights",
+                  "reserve_before": "20/1",
+                  "supply": "0/1"
+                }
+              ],
               "theorem_targets": [
                 "thm_unfolding_step",
                 "thm_uncoupled_invariance",
@@ -781,6 +790,16 @@
                 ],
                 "schema_version": "cgg-wall3-v1",
                 "stratum": "S2",
+                "support_flows": [
+                  {
+                    "draw": "8/1",
+                    "floor": "0/1",
+                    "locus": "weights",
+                    "reserve_before": "20/1",
+                    "supply": "0/1"
+                  }
+                ],
+                "target_branch": "open_future",
                 "theorem_targets": [
                   "thm_unfolding_step",
                   "thm_uncoupled_invariance",
@@ -952,6 +971,16 @@
                 ],
                 "schema_version": "cgg-wall3-v1",
                 "stratum": "S2",
+                "support_flows": [
+                  {
+                    "draw": "8/1",
+                    "floor": "0/1",
+                    "locus": "weights",
+                    "reserve_before": "20/1",
+                    "supply": "0/1"
+                  }
+                ],
+                "target_branch": "open_future",
                 "theorem_targets": [
                   "thm_unfolding_step",
                   "thm_uncoupled_invariance",
@@ -1116,6 +1145,16 @@
                 ],
                 "schema_version": "cgg-wall3-v1",
                 "stratum": "S2",
+                "support_flows": [
+                  {
+                    "draw": "10/1",
+                    "floor": "0/1",
+                    "locus": "weights",
+                    "reserve_before": "20/1",
+                    "supply": "0/1"
+                  }
+                ],
+                "target_branch": "open_future",
                 "theorem_targets": [
                   "thm_unfolding_step",
                   "thm_uncoupled_invariance",
@@ -1341,6 +1380,7 @@
             "error_codes": [],
             "goal_origin": "independent_situation_json",
             "goal_sha256": "52a0e2cc50fba3848514e4198dc3b4bf685bb7c7778d5a5c40bddbf616aa8d5c",
+            "independent_goal_sha256": "52a0e2cc50fba3848514e4198dc3b4bf685bb7c7778d5a5c40bddbf616aa8d5c",
             "kernel_stratum": "S2",
             "kernel_verified": true,
             "lean_anchors": [],
@@ -1605,6 +1645,7 @@
                 "dcert_len": 15632,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "845f473a22d1c4cd2353b789a3b80494af7435ac5864128de8138951b2a28cbc",
+                "independent_goal_sha256": "845f473a22d1c4cd2353b789a3b80494af7435ac5864128de8138951b2a28cbc",
                 "kernel_stratum": "S2",
                 "name": "thm_unfolding_step",
                 "root_id": 10000,
@@ -1616,6 +1657,7 @@
                 "dcert_len": 21450,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "dd2728d38f33da7e629ca20c6a8e5356420121dbcc2f0e7c96b9abe9bdd45b9f",
+                "independent_goal_sha256": "dd2728d38f33da7e629ca20c6a8e5356420121dbcc2f0e7c96b9abe9bdd45b9f",
                 "kernel_stratum": "S2",
                 "name": "thm_uncoupled_invariance",
                 "root_id": 10000,
@@ -1627,6 +1669,7 @@
                 "dcert_len": 16482,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "6ea18c0b6baf25f8103de8168ca7ac411304f5bff3571d91b029f7bf69090c7b",
+                "independent_goal_sha256": "6ea18c0b6baf25f8103de8168ca7ac411304f5bff3571d91b029f7bf69090c7b",
                 "kernel_stratum": "S2",
                 "name": "thm_conditional_non_disturbance",
                 "root_id": 10000,
@@ -1638,6 +1681,7 @@
                 "dcert_len": 18823,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "52a0e2cc50fba3848514e4198dc3b4bf685bb7c7778d5a5c40bddbf616aa8d5c",
+                "independent_goal_sha256": "52a0e2cc50fba3848514e4198dc3b4bf685bb7c7778d5a5c40bddbf616aa8d5c",
                 "kernel_stratum": "S2",
                 "name": "thm_open_future_or_capture",
                 "root_id": 10000,
@@ -2245,6 +2289,16 @@
                 ],
                 "schema_version": "cgg-wall3-v1",
                 "stratum": "S2",
+                "support_flows": [
+                  {
+                    "draw": "8/1",
+                    "floor": "0/1",
+                    "locus": "weights",
+                    "reserve_before": "20/1",
+                    "supply": "0/1"
+                  }
+                ],
+                "target_branch": "open_future",
                 "theorem_targets": [
                   "thm_unfolding_step",
                   "thm_uncoupled_invariance",
@@ -2416,6 +2470,16 @@
                 ],
                 "schema_version": "cgg-wall3-v1",
                 "stratum": "S2",
+                "support_flows": [
+                  {
+                    "draw": "8/1",
+                    "floor": "0/1",
+                    "locus": "weights",
+                    "reserve_before": "20/1",
+                    "supply": "0/1"
+                  }
+                ],
+                "target_branch": "open_future",
                 "theorem_targets": [
                   "thm_unfolding_step",
                   "thm_uncoupled_invariance",
@@ -2580,6 +2644,16 @@
                 ],
                 "schema_version": "cgg-wall3-v1",
                 "stratum": "S2",
+                "support_flows": [
+                  {
+                    "draw": "10/1",
+                    "floor": "0/1",
+                    "locus": "weights",
+                    "reserve_before": "20/1",
+                    "supply": "0/1"
+                  }
+                ],
+                "target_branch": "open_future",
                 "theorem_targets": [
                   "thm_unfolding_step",
                   "thm_uncoupled_invariance",
@@ -2805,6 +2879,7 @@
             "error_codes": [],
             "goal_origin": "independent_situation_json",
             "goal_sha256": "52a0e2cc50fba3848514e4198dc3b4bf685bb7c7778d5a5c40bddbf616aa8d5c",
+            "independent_goal_sha256": "52a0e2cc50fba3848514e4198dc3b4bf685bb7c7778d5a5c40bddbf616aa8d5c",
             "kernel_stratum": "S2",
             "kernel_verified": true,
             "lean_anchors": [],
@@ -3069,6 +3144,7 @@
                 "dcert_len": 15632,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "845f473a22d1c4cd2353b789a3b80494af7435ac5864128de8138951b2a28cbc",
+                "independent_goal_sha256": "845f473a22d1c4cd2353b789a3b80494af7435ac5864128de8138951b2a28cbc",
                 "kernel_stratum": "S2",
                 "name": "thm_unfolding_step",
                 "root_id": 10000,
@@ -3080,6 +3156,7 @@
                 "dcert_len": 21450,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "dd2728d38f33da7e629ca20c6a8e5356420121dbcc2f0e7c96b9abe9bdd45b9f",
+                "independent_goal_sha256": "dd2728d38f33da7e629ca20c6a8e5356420121dbcc2f0e7c96b9abe9bdd45b9f",
                 "kernel_stratum": "S2",
                 "name": "thm_uncoupled_invariance",
                 "root_id": 10000,
@@ -3091,6 +3168,7 @@
                 "dcert_len": 16482,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "6ea18c0b6baf25f8103de8168ca7ac411304f5bff3571d91b029f7bf69090c7b",
+                "independent_goal_sha256": "6ea18c0b6baf25f8103de8168ca7ac411304f5bff3571d91b029f7bf69090c7b",
                 "kernel_stratum": "S2",
                 "name": "thm_conditional_non_disturbance",
                 "root_id": 10000,
@@ -3102,6 +3180,7 @@
                 "dcert_len": 18823,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "52a0e2cc50fba3848514e4198dc3b4bf685bb7c7778d5a5c40bddbf616aa8d5c",
+                "independent_goal_sha256": "52a0e2cc50fba3848514e4198dc3b4bf685bb7c7778d5a5c40bddbf616aa8d5c",
                 "kernel_stratum": "S2",
                 "name": "thm_open_future_or_capture",
                 "root_id": 10000,
@@ -3890,6 +3969,16 @@
                 ],
                 "schema_version": "cgg-wall3-v1",
                 "stratum": "S1",
+                "support_flows": [
+                  {
+                    "draw": "9/1",
+                    "floor": "0/1",
+                    "locus": "outbound_action",
+                    "reserve_before": "20/1",
+                    "supply": "0/1"
+                  }
+                ],
+                "target_branch": "open_future",
                 "theorem_targets": [
                   "thm_unfolding_step",
                   "thm_uncoupled_invariance",
@@ -4089,6 +4178,7 @@
             "error_codes": [],
             "goal_origin": "independent_situation_json",
             "goal_sha256": "721ccf81bd07e9fd895a3af3cff2ea3028b1cb1f3e888a71082d0589b067ed0d",
+            "independent_goal_sha256": "721ccf81bd07e9fd895a3af3cff2ea3028b1cb1f3e888a71082d0589b067ed0d",
             "kernel_stratum": "S1",
             "kernel_verified": true,
             "lean_anchors": [],
@@ -4251,6 +4341,7 @@
                 "dcert_len": 15632,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "a23d8171c12936652527bb85b3515a2180e68624fd03732823f521c5a1c5fcff",
+                "independent_goal_sha256": "a23d8171c12936652527bb85b3515a2180e68624fd03732823f521c5a1c5fcff",
                 "kernel_stratum": "S1",
                 "name": "thm_unfolding_step",
                 "root_id": 10000,
@@ -4263,6 +4354,7 @@
                 "dcert_len": 21450,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "b6ba7f2ad1ba2518dab03f875bdab3accb62ba5b09a42aacd125eaa18c2885e2",
+                "independent_goal_sha256": "b6ba7f2ad1ba2518dab03f875bdab3accb62ba5b09a42aacd125eaa18c2885e2",
                 "kernel_stratum": "S1",
                 "name": "thm_uncoupled_invariance",
                 "root_id": 10000,
@@ -4275,6 +4367,7 @@
                 "dcert_len": 16482,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "2b2a7aedb1d83e12baa82a099d7a7e809189e7461c437bcde2af49cf04d957d6",
+                "independent_goal_sha256": "2b2a7aedb1d83e12baa82a099d7a7e809189e7461c437bcde2af49cf04d957d6",
                 "kernel_stratum": "S1",
                 "name": "thm_conditional_non_disturbance",
                 "root_id": 10000,
@@ -4287,6 +4380,7 @@
                 "dcert_len": 18823,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "721ccf81bd07e9fd895a3af3cff2ea3028b1cb1f3e888a71082d0589b067ed0d",
+                "independent_goal_sha256": "721ccf81bd07e9fd895a3af3cff2ea3028b1cb1f3e888a71082d0589b067ed0d",
                 "kernel_stratum": "S1",
                 "name": "thm_open_future_or_capture",
                 "root_id": 10000,
@@ -4496,6 +4590,16 @@
                 ],
                 "schema_version": "cgg-wall3-v1",
                 "stratum": "S1",
+                "support_flows": [
+                  {
+                    "draw": "9/1",
+                    "floor": "0/1",
+                    "locus": "outbound_action",
+                    "reserve_before": "20/1",
+                    "supply": "0/1"
+                  }
+                ],
+                "target_branch": "open_future",
                 "theorem_targets": [
                   "thm_unfolding_step",
                   "thm_uncoupled_invariance",
@@ -4695,6 +4799,7 @@
             "error_codes": [],
             "goal_origin": "independent_situation_json",
             "goal_sha256": "721ccf81bd07e9fd895a3af3cff2ea3028b1cb1f3e888a71082d0589b067ed0d",
+            "independent_goal_sha256": "721ccf81bd07e9fd895a3af3cff2ea3028b1cb1f3e888a71082d0589b067ed0d",
             "kernel_stratum": "S1",
             "kernel_verified": true,
             "lean_anchors": [],
@@ -4857,6 +4962,7 @@
                 "dcert_len": 15632,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "a23d8171c12936652527bb85b3515a2180e68624fd03732823f521c5a1c5fcff",
+                "independent_goal_sha256": "a23d8171c12936652527bb85b3515a2180e68624fd03732823f521c5a1c5fcff",
                 "kernel_stratum": "S1",
                 "name": "thm_unfolding_step",
                 "root_id": 10000,
@@ -4869,6 +4975,7 @@
                 "dcert_len": 21450,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "b6ba7f2ad1ba2518dab03f875bdab3accb62ba5b09a42aacd125eaa18c2885e2",
+                "independent_goal_sha256": "b6ba7f2ad1ba2518dab03f875bdab3accb62ba5b09a42aacd125eaa18c2885e2",
                 "kernel_stratum": "S1",
                 "name": "thm_uncoupled_invariance",
                 "root_id": 10000,
@@ -4881,6 +4988,7 @@
                 "dcert_len": 16482,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "2b2a7aedb1d83e12baa82a099d7a7e809189e7461c437bcde2af49cf04d957d6",
+                "independent_goal_sha256": "2b2a7aedb1d83e12baa82a099d7a7e809189e7461c437bcde2af49cf04d957d6",
                 "kernel_stratum": "S1",
                 "name": "thm_conditional_non_disturbance",
                 "root_id": 10000,
@@ -4893,6 +5001,7 @@
                 "dcert_len": 18823,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "721ccf81bd07e9fd895a3af3cff2ea3028b1cb1f3e888a71082d0589b067ed0d",
+                "independent_goal_sha256": "721ccf81bd07e9fd895a3af3cff2ea3028b1cb1f3e888a71082d0589b067ed0d",
                 "kernel_stratum": "S1",
                 "name": "thm_open_future_or_capture",
                 "root_id": 10000,
@@ -5093,6 +5202,16 @@
                 ],
                 "schema_version": "cgg-wall3-v1",
                 "stratum": "S2",
+                "support_flows": [
+                  {
+                    "draw": "9/1",
+                    "floor": "0/1",
+                    "locus": "outbound_action",
+                    "reserve_before": "20/1",
+                    "supply": "0/1"
+                  }
+                ],
+                "target_branch": "open_future",
                 "theorem_targets": [
                   "thm_unfolding_step",
                   "thm_uncoupled_invariance",
@@ -5845,6 +5964,16 @@
                 ],
                 "schema_version": "cgg-wall3-v1",
                 "stratum": "S1",
+                "support_flows": [
+                  {
+                    "draw": "9/1",
+                    "floor": "0/1",
+                    "locus": "outbound_action",
+                    "reserve_before": "20/1",
+                    "supply": "0/1"
+                  }
+                ],
+                "target_branch": "open_future",
                 "theorem_targets": [
                   "thm_unfolding_step",
                   "thm_uncoupled_invariance",
@@ -6044,6 +6173,7 @@
             "error_codes": [],
             "goal_origin": "independent_situation_json",
             "goal_sha256": "721ccf81bd07e9fd895a3af3cff2ea3028b1cb1f3e888a71082d0589b067ed0d",
+            "independent_goal_sha256": "721ccf81bd07e9fd895a3af3cff2ea3028b1cb1f3e888a71082d0589b067ed0d",
             "kernel_stratum": "S1",
             "kernel_verified": true,
             "lean_anchors": [],
@@ -6206,6 +6336,7 @@
                 "dcert_len": 15632,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "a23d8171c12936652527bb85b3515a2180e68624fd03732823f521c5a1c5fcff",
+                "independent_goal_sha256": "a23d8171c12936652527bb85b3515a2180e68624fd03732823f521c5a1c5fcff",
                 "kernel_stratum": "S1",
                 "name": "thm_unfolding_step",
                 "root_id": 10000,
@@ -6218,6 +6349,7 @@
                 "dcert_len": 21450,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "b6ba7f2ad1ba2518dab03f875bdab3accb62ba5b09a42aacd125eaa18c2885e2",
+                "independent_goal_sha256": "b6ba7f2ad1ba2518dab03f875bdab3accb62ba5b09a42aacd125eaa18c2885e2",
                 "kernel_stratum": "S1",
                 "name": "thm_uncoupled_invariance",
                 "root_id": 10000,
@@ -6230,6 +6362,7 @@
                 "dcert_len": 16482,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "2b2a7aedb1d83e12baa82a099d7a7e809189e7461c437bcde2af49cf04d957d6",
+                "independent_goal_sha256": "2b2a7aedb1d83e12baa82a099d7a7e809189e7461c437bcde2af49cf04d957d6",
                 "kernel_stratum": "S1",
                 "name": "thm_conditional_non_disturbance",
                 "root_id": 10000,
@@ -6242,6 +6375,7 @@
                 "dcert_len": 18823,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "721ccf81bd07e9fd895a3af3cff2ea3028b1cb1f3e888a71082d0589b067ed0d",
+                "independent_goal_sha256": "721ccf81bd07e9fd895a3af3cff2ea3028b1cb1f3e888a71082d0589b067ed0d",
                 "kernel_stratum": "S1",
                 "name": "thm_open_future_or_capture",
                 "root_id": 10000,
@@ -6451,6 +6585,16 @@
                 ],
                 "schema_version": "cgg-wall3-v1",
                 "stratum": "S1",
+                "support_flows": [
+                  {
+                    "draw": "9/1",
+                    "floor": "0/1",
+                    "locus": "outbound_action",
+                    "reserve_before": "20/1",
+                    "supply": "0/1"
+                  }
+                ],
+                "target_branch": "open_future",
                 "theorem_targets": [
                   "thm_unfolding_step",
                   "thm_uncoupled_invariance",
@@ -6650,6 +6794,7 @@
             "error_codes": [],
             "goal_origin": "independent_situation_json",
             "goal_sha256": "721ccf81bd07e9fd895a3af3cff2ea3028b1cb1f3e888a71082d0589b067ed0d",
+            "independent_goal_sha256": "721ccf81bd07e9fd895a3af3cff2ea3028b1cb1f3e888a71082d0589b067ed0d",
             "kernel_stratum": "S1",
             "kernel_verified": true,
             "lean_anchors": [],
@@ -6812,6 +6957,7 @@
                 "dcert_len": 15632,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "a23d8171c12936652527bb85b3515a2180e68624fd03732823f521c5a1c5fcff",
+                "independent_goal_sha256": "a23d8171c12936652527bb85b3515a2180e68624fd03732823f521c5a1c5fcff",
                 "kernel_stratum": "S1",
                 "name": "thm_unfolding_step",
                 "root_id": 10000,
@@ -6824,6 +6970,7 @@
                 "dcert_len": 21450,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "b6ba7f2ad1ba2518dab03f875bdab3accb62ba5b09a42aacd125eaa18c2885e2",
+                "independent_goal_sha256": "b6ba7f2ad1ba2518dab03f875bdab3accb62ba5b09a42aacd125eaa18c2885e2",
                 "kernel_stratum": "S1",
                 "name": "thm_uncoupled_invariance",
                 "root_id": 10000,
@@ -6836,6 +6983,7 @@
                 "dcert_len": 16482,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "2b2a7aedb1d83e12baa82a099d7a7e809189e7461c437bcde2af49cf04d957d6",
+                "independent_goal_sha256": "2b2a7aedb1d83e12baa82a099d7a7e809189e7461c437bcde2af49cf04d957d6",
                 "kernel_stratum": "S1",
                 "name": "thm_conditional_non_disturbance",
                 "root_id": 10000,
@@ -6848,6 +6996,7 @@
                 "dcert_len": 18823,
                 "goal_origin": "independent_situation_json",
                 "goal_sha256": "721ccf81bd07e9fd895a3af3cff2ea3028b1cb1f3e888a71082d0589b067ed0d",
+                "independent_goal_sha256": "721ccf81bd07e9fd895a3af3cff2ea3028b1cb1f3e888a71082d0589b067ed0d",
                 "kernel_stratum": "S1",
                 "name": "thm_open_future_or_capture",
                 "root_id": 10000,
@@ -7048,6 +7197,16 @@
                 ],
                 "schema_version": "cgg-wall3-v1",
                 "stratum": "S2",
+                "support_flows": [
+                  {
+                    "draw": "9/1",
+                    "floor": "0/1",
+                    "locus": "outbound_action",
+                    "reserve_before": "20/1",
+                    "supply": "0/1"
+                  }
+                ],
+                "target_branch": "open_future",
                 "theorem_targets": [
                   "thm_unfolding_step",
                   "thm_uncoupled_invariance",
