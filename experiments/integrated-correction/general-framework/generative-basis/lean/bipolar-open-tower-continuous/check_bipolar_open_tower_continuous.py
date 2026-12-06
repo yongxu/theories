@@ -169,7 +169,8 @@ SCOPE_OPEN_RE = re.compile(r"^\s*(?:noncomputable\s+)?(namespace|section)\b\s*(\
 MUTUAL_OPEN_RE = re.compile(r"^\s*mutual\s*$")
 SCOPE_END_RE = re.compile(r"^\s*end(?:\s+\S+)?\s*$")
 AXIOMS_OUT_RE = re.compile(
-    r"^'([^']+)'\s+(does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])$"
+    r"^'([^']+)'\s+(does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",
+    re.M | re.S,
 )
 BODY_TACTIC_RE = re.compile(
     r"\b(?:have|let|rw|simp|calc|cases|induction|match|intro|fun|linarith|omega|"
@@ -675,8 +676,18 @@ def ensure_missing_operational_oleans(
     lean_bin: str,
     env: dict[str, str],
 ) -> list[str]:
-    """Compile any missing OperationalSpace submodules (e.g. ContinuousDissipative, DPIAsDissipation) into tmp_out."""
-    main_build_lib = main_lean / ".lake" / "build" / "lib" / "lean"
+    """Ensure all OperationalSpace .oleans are visible in tmp_out and compile any missing ones."""
+    main_op_dir = main_lean / ".lake" / "build" / "lib" / "lean" / "OperationalSpace"
+    tmp_op_dir = tmp_out / "OperationalSpace"
+    tmp_op_dir.mkdir(parents=True, exist_ok=True)
+    if main_op_dir.is_dir():
+        for entry in main_op_dir.iterdir():
+            dst = tmp_op_dir / entry.name
+            if not dst.exists():
+                dst.symlink_to(entry)
+
+    deps_cache = Path(tempfile.gettempdir()) / "bot2-opspace-deps-v1"
+    deps_cache.mkdir(parents=True, exist_ok=True)
     extra_mods = (
         ("OperationalSpace.DPIAsDissipation", "operational-space/OperationalSpace/DPIAsDissipation.lean"),
         ("OperationalSpace.ContinuousDissipative", "operational-space/OperationalSpace/ContinuousDissipative.lean"),
@@ -684,7 +695,8 @@ def ensure_missing_operational_oleans(
     errors: list[str] = []
     for mod_name, rel_src in extra_mods:
         rel_ol = Path(mod_name.replace(".", "/") + ".olean")
-        if (main_build_lib / rel_ol).is_file() or (tmp_out / rel_ol).is_file():
+        out_ol = tmp_out / rel_ol
+        if out_ol.is_file():
             continue
         src = LEAN_ROOT / rel_src
         if not src.is_file():
@@ -692,7 +704,10 @@ def ensure_missing_operational_oleans(
         if not src.is_file():
             errors.append(f"Missing dependency source for {mod_name}: {rel_src}")
             break
-        out_ol = tmp_out / rel_ol
+        cached_ol = deps_cache / rel_ol
+        if cached_ol.is_file() and cached_ol.stat().st_mtime >= src.stat().st_mtime:
+            out_ol.symlink_to(cached_ol)
+            continue
         out_ol.parent.mkdir(parents=True, exist_ok=True)
         proc = subprocess.run(
             [lean_bin, "-DwarningAsError=true", "-o", str(out_ol), str(src)],
@@ -707,6 +722,8 @@ def ensure_missing_operational_oleans(
                 f"Prebuild dependency {mod_name} failed: {proc.stderr.strip() or proc.stdout.strip()}"
             )
             break
+        cached_ol.parent.mkdir(parents=True, exist_ok=True)
+        cached_ol.write_bytes(out_ol.read_bytes())
     return errors
 
 
@@ -788,15 +805,18 @@ def compile_and_audit(pkg_dir: Path, lean_bin: str | None = None, main_lean: Pat
                 errors.append(f"Axiom audit failed: {proc.stderr.strip() or proc.stdout.strip()}")
             else:
                 parsed: dict[str, list[str]] = {}
-                for line in (proc.stdout + "\n" + proc.stderr).splitlines():
-                    m = AXIOMS_OUT_RE.match(line.strip())
-                    if m:
-                        name = m.group(1)
-                        if m.group(2) == "does not depend on any axioms":
-                            parsed[name] = []
-                        else:
-                            axs = sorted(a.strip() for a in m.group(3).split(",") if a.strip())
-                            parsed[name] = axs
+                combined_out = proc.stdout + "\n" + proc.stderr
+                for m in AXIOMS_OUT_RE.finditer(combined_out):
+                    name = m.group(1)
+                    if m.group(2) == "does not depend on any axioms":
+                        parsed[name] = []
+                    else:
+                        axs = sorted(
+                            a.strip()
+                            for a in re.sub(r"\s+", " ", m.group(3)).split(",")
+                            if a.strip()
+                        )
+                        parsed[name] = axs
                 mod_axioms: dict[str, set[str]] = {m: set() for m, _ in MODULES}
                 for mod_name, decl_name, kind in all_authored_list:
                     if decl_name not in parsed:
