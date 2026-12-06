@@ -3,7 +3,7 @@ import PnPFrontierBridge
 /-!
 # Headline Signature Contracts for `PnPFrontierBridge`
 
-Pins the exact type signatures of key public theorems across all five reconciled modules so
+Pins the exact type signatures of key public theorems across all six reconciled modules so
 any accidental weakening breaks compilation immediately.
 -/
 
@@ -13,6 +13,7 @@ open PnPFrontierBridge.SpatialPackingWall
 open PnPFrontierBridge.MetaComplexityKt
 open PnPFrontierBridge.WilliamsBridge
 open PnPFrontierBridge.CatalyticAndConvexityWalls
+open PnPFrontierBridge.WhiteBoxTC0FastCAPP
 
 def contract_exponential_hardware_forces_radius_wall :
     ∀ {n numGates R : Nat},
@@ -85,5 +86,145 @@ def contract_spatial_packing_never_entails_p_ne_np :
       (∀ d v, obeysSpatialPacking d v → asymptoticPNeNPTarget v) →
       ∀ v : Bool, ¬ obeysSpatialPacking w v :=
   @spatial_packing_never_entails_p_ne_np
+
+def contract_upper_threshold_kleene_sound :
+    ∀ {m : Nat} (U : UpperThresholdCircuit m) (k : Fin m → Kleene3) (x : Fin m → Bool),
+      (∀ j : Fin m, (k j).refines (x j)) →
+      (evalUpperKleene U k).refines (evalUpperBool U x) :=
+  @upper_threshold_kleene_sound
+
+def contract_greedy_quantile_bin_count_le_two_B :
+    ∀ (N B h H G nLight qPairs : Nat),
+      1 ≤ B → H ≤ N → G ≤ h + 1 →
+      h * (N + 1) ≤ B * H →
+      qPairs * (N + 1) ≤ B * (N - H) →
+      nLight ≤ 2 * qPairs + G →
+      h + nLight + 1 ≤ 2 * B :=
+  @greedy_quantile_bin_count_le_two_B
+
+def contract_exact_boundary_refinement_soundness :
+    ∀ {nL nR s1 B : Nat} (C : WhiteBoxTC0Circuit nL nR s1)
+      (parts : ∀ j : Fin s1, GateQuantilePartition nL B (C.layer1 j)),
+      exactSatCount C = sureOneCount C parts + refinedBoundarySatCount C parts :=
+  @exact_boundary_refinement_soundness
+
+def contract_quantile_mitm_ambig_count_union_bound :
+    ∀ {nL nR s1 B : Nat} (C : WhiteBoxTC0Circuit nL nR s1)
+      (parts : ∀ j : Fin s1, GateQuantilePartition nL B (C.layer1 j)),
+      B * ambigCount C parts ≤ s1 * 2 ^ (nL + nR) :=
+  @quantile_mitm_ambig_count_union_bound
+
+def contract_quantile_mitm_certified_additive_error :
+    ∀ {nL nR s1 B : Nat} (C : WhiteBoxTC0Circuit nL nR s1)
+      (parts : ∀ j : Fin s1, GateQuantilePartition nL B (C.layer1 j))
+      (eps : ℝ), 1 ≤ B → (s1 : ℝ) / (2 * (B : ℝ)) ≤ eps →
+      quantileProbLo C parts ≤ exactAcceptProb C ∧
+      exactAcceptProb C ≤ quantileProbHi C parts ∧
+      |quantileProbMid C parts - exactAcceptProb C| ≤ (s1 : ℝ) / (2 * (B : ℝ)) ∧
+      |quantileProbMid C parts - exactAcceptProb C| ≤ eps :=
+  @quantile_mitm_certified_additive_error
+
+def contract_quantile_mitm_capp_decides_two_thirds_one_third :
+    ∀ {nL nR s1 B : Nat} (C : WhiteBoxTC0Circuit nL nR s1)
+      (parts : ∀ j : Fin s1, GateQuantilePartition nL B (C.layer1 j)),
+      3 * s1 + 1 ≤ B →
+      ((2 / 3 : ℝ) ≤ exactAcceptProb C ∨ exactAcceptProb C ≤ (1 / 3 : ℝ)) →
+      (((1 / 2 : ℝ) ≤ quantileProbMid C parts) ↔ ((2 / 3 : ℝ) ≤ exactAcceptProb C)) :=
+  @quantile_mitm_capp_decides_two_thirds_one_third
+
+def contract_quantile_mitm_linear_saving :
+    ∀ (n s1 B L : Nat),
+      16 ≤ n → 2 ≤ L → L ≤ n / 8 →
+      2 * B ≤ 2 ^ L → s1 ≤ 2 ^ L → L * s1 ≤ n / 4 →
+      qmitmOps n s1 B ≤ 2 ^ (n - n / 16) ∧ qmitmOps n s1 B < 2 ^ n ∧ qmitmSpace n s1 B < 2 ^ n :=
+  @quantile_mitm_linear_saving
+
+def contract_quantile_mitm_cube_root_saving :
+    ∀ (n s1 B L k : Nat),
+      64 ≤ n → 4 ≤ k → k ^ 3 ≤ n → 2 ≤ L → L ≤ n / 8 →
+      2 * B ≤ 2 ^ L → s1 ≤ 2 ^ L → L * s1 ≤ n / 4 →
+      qmitmOps n s1 B ≤ 2 ^ (n - k) ∧ qmitmOps n s1 B < 2 ^ n ∧ qmitmSpace n s1 B < 2 ^ n :=
+  @quantile_mitm_cube_root_saving
+
+def contract_tc0_sparse_bottom_williams_separation :
+    ∀ {sys : ClockedNondetSystem} (spec : TC0SparseBottomSpec)
+      {T_sim T_exp : Nat → Nat},
+      NTimeHierarchyHyp sys T_sim T_exp →
+      HasEasyWitness sys spec.C T_exp T_exp →
+      HasSuccinctCookLevin sys spec.C T_exp (tc0SparseBottomOps spec) T_sim →
+      ¬ NEXPSubset sys spec.C T_exp :=
+  @tc0_sparse_bottom_williams_separation
+
+def contract_wall_1b_sharp_phase_dichotomy :
+    ∀ (n s1Sparse s1General B L k : Nat),
+      64 ≤ n → 4 ≤ k → k ^ 3 ≤ n → 1 ≤ B → 2 ≤ L → L ≤ n / 8 →
+      2 * B ≤ 2 ^ L → s1Sparse ≤ 2 ^ L → L * s1Sparse ≤ n / 4 → n + 1 ≤ s1General →
+      qmitmOps n s1Sparse B ≤ 2 ^ (n - k) ∧
+      qmitmOps n s1Sparse B < 2 ^ n ∧
+      2 ^ n < qmitmOps n s1General B :=
+  @wall_1b_sharp_phase_dichotomy
+
+def contract_theorem_a4a_linf_approx_lower_bound :
+    ∀ {N t : Nat} (P1 P0 : DistOnBits N)
+      (D : List Bool → ℝ) (Q : WalshPoly) (γ err : ℝ),
+      ExactTWiseIndist t P1 P0 → Q.degLe t →
+      γ ≤ |expectDist P1 D - expectDist P0 D| →
+      (∀ y : List Bool, y ∈ allBitStrings N → |D y - WalshPoly.eval Q y| ≤ err) →
+      γ / 2 ≤ err :=
+  @theorem_a4a_linf_approx_lower_bound
+
+def contract_theorem_a4a_sandwiching_gap_lower_bound :
+    ∀ {N t : Nat} (P1 P0 : DistOnBits N)
+      (D : List Bool → ℝ) (P_lo P_hi : WalshPoly) (γ : ℝ),
+      ExactTWiseIndist t P1 P0 → P_hi.degLe t →
+      (∀ y : List Bool, y ∈ allBitStrings N →
+        WalshPoly.eval P_lo y ≤ D y ∧ D y ≤ WalshPoly.eval P_hi y) →
+      γ ≤ expectDist P1 D - expectDist P0 D →
+      γ ≤ expectDist P0 (fun y => WalshPoly.eval P_hi y - WalshPoly.eval P_lo y) :=
+  @theorem_a4a_sandwiching_gap_lower_bound
+
+def contract_theorem_a4b_planted_tribe_coupling_tv_bound :
+    ∀ {k : Nat} (m t : Nat) (δ : ℝ) (alloc : Fin k → Nat),
+      1 ≤ m → sumFinNat alloc ≤ t → (t : ℝ) / (m : ℝ) ≤ δ →
+      sumFinReal (fun i => (alloc i : ℝ) / (m : ℝ)) ≤ (t : ℝ) / (m : ℝ) ∧
+      sumFinReal (fun i => (alloc i : ℝ) / (m : ℝ)) ≤ δ :=
+  @theorem_a4b_planted_tribe_coupling_tv_bound
+
+def contract_theorem_a4b_noisy_repetition_hellinger_tv_bound :
+    ∀ (t : Nat) (η δ : ℝ),
+      4 * η ^ 2 ≤ 1 → 4 * (t : ℝ) * η ^ 2 ≤ δ ^ 2 →
+      1 - (1 - 4 * η ^ 2) ^ t ≤ 4 * (t : ℝ) * η ^ 2 ∧
+      1 - (1 - 4 * η ^ 2) ^ t ≤ δ ^ 2 :=
+  @theorem_a4b_noisy_repetition_hellinger_tv_bound
+
+def contract_theorem_a4c_dnf_grouping_lower_bound :
+    ∀ {L : Nat}, 1 ≤ L → ∀ (pD μU δ γ : ℝ) (p1 pU : Fin L → ℝ),
+      pD ≤ sumFinReal p1 →
+      (∀ j : Fin L, p1 j ≤ pU j + δ) →
+      sumFinReal pU ≤ μU →
+      γ ≤ pD - μU →
+      γ ≤ (L : ℝ) * δ ∧ γ / (L : ℝ) ≤ δ :=
+  @theorem_a4c_dnf_grouping_lower_bound
+
+def contract_theorem_a4c_magnification_padding_collapse :
+    ∀ (epsMag α β : ℝ), 0 ≤ α → 0 ≤ β → epsMag < α + β →
+      (1 + epsMag) / (1 + α + β) < 1 :=
+  @theorem_a4c_magnification_padding_collapse
+
+def contract_sparse_tc0_not_entails_general_tc0 :
+    ¬ (∀ d v, holdsSparseTC0Separation d v → generalTC0SeparationTarget v) :=
+  sparse_tc0_not_entails_general_tc0
+
+def contract_whitebox_finite_benchmarks_never_entail_asymptotic_separation :
+    ∀ (T : Nat) (cert : WhiteBoxBenchmarkRun → Prop),
+      Becoming.Kernel.Modal.Closed
+        (fun a b => whiteBoxBenchmarkPrefix T a = whiteBoxBenchmarkPrefix T b) cert →
+      ¬ ((∀ r, r.asymptoticSeparated = true → cert r) ∧
+         (∀ r, cert r → r.asymptoticSeparated = true)) :=
+  @whitebox_finite_benchmarks_never_entail_asymptotic_separation
+
+def contract_whitebox_tc0_not_entails_orientation :
+    ¬ (∀ d v, whiteBoxMechanisticLaw d v → whiteBoxOrientationTarget v) :=
+  whitebox_tc0_not_entails_orientation
 
 end PnPFrontierBridge.HeadlineContracts
