@@ -123,7 +123,7 @@ Studies retired as a whole are under [`_process/history/`](../history/):
 | `2026-11-28-instructions/` | 3 |
 | `2026-12-03-instructions/` | 1 |
 | `2026-12-06-instructions/` | 1 |
-| `direction/` | 2 |
+| `direction/` | 3 |
 | `workboard/` | 2 |
 | `worktree-salvage-2026-10-18/` | 4 |
 
