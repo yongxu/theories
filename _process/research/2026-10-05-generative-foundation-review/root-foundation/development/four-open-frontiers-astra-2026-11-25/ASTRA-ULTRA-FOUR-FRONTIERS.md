@@ -239,7 +239,7 @@ For the prospective test, train a small local planner on raw upstream action-ret
 [lag]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean#L1236
 [switch]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean#L2184
 [wave2]: ../dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md
-[signed]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean#L1219
+[signed]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L1209
 [learnres]: ../learner-bridge-2026-11-25/RESULTS.md
 [metric]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/AlignmentReals.lean#L1102
 [trust]: ../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/QuantitativeTransfer.lean#L668

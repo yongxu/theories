@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from dataclasses import dataclass
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -623,13 +624,28 @@ def _rewrite_lean_path(path_str: str, rewrite_table: dict[str, str]) -> str:
     return path_str
 
 
+def _sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def _canonicalize_record_dict(
-    data: dict[str, Any], rewrite_table: dict[str, str]
+    data: dict[str, Any],
+    rewrite_table: dict[str, str],
+    repo_root: Path | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Canonicalize shell paths and drop redundant shell proof_bindings in one record."""
+    """Canonicalize shell paths and drop redundant shell proof_bindings/references in one record.
+
+    Crucially, if a shell `references[]` entry maps to a canonical path that ALREADY
+    appears anywhere in `references[]` (before or after), the redundant shell entry
+    is dropped so the genuine canonical entry (with real `declarations` and `sha256`)
+    is preserved intact. For rewritten shell entries with no pre-existing canonical
+    peer (e.g. canonical checkers), `sha256` is refreshed from disk when `repo_root`
+    is provided.
+    """
     rec = json.loads(json.dumps(data))
     rewritten_fields: list[dict[str, str]] = []
     dropped_bindings: list[str] = []
+    dropped_references: list[str] = []
     lean_prefix = LEAN_REL_ROOT.as_posix() + "/"
 
     def is_shell_lean_path(val: str) -> bool:
@@ -666,6 +682,13 @@ def _canonicalize_record_dict(
                     )
 
     if isinstance(rec.get("references"), list):
+        existing_canonical_paths = {
+            ref["path"]
+            for ref in rec["references"]
+            if isinstance(ref, dict)
+            and isinstance(ref.get("path"), str)
+            and not is_shell_lean_path(ref["path"])
+        }
         new_refs: list[Any] = []
         seen_paths: set[str] = set()
         for idx, ref in enumerate(rec["references"]):
@@ -673,9 +696,19 @@ def _canonicalize_record_dict(
                 old_p = ref["path"]
                 new_p = _rewrite_lean_path(old_p, rewrite_table)
                 if new_p != old_p:
+                    if new_p in existing_canonical_paths:
+                        dropped_references.append(old_p)
+                        continue
+                    if new_p in seen_paths:
+                        dropped_references.append(old_p)
+                        continue
                     rewritten_fields.append({"field": f"references[{idx}].path", "old": old_p, "new": new_p})
                     ref = dict(ref)
                     ref["path"] = new_p
+                    if repo_root is not None and isinstance(ref.get("sha256"), str):
+                        disk_fp = repo_root / new_p
+                        if disk_fp.is_file():
+                            ref["sha256"] = _sha256_file(disk_fp)
                 if ref["path"] in seen_paths:
                     continue
                 seen_paths.add(ref["path"])
@@ -700,9 +733,11 @@ def _canonicalize_record_dict(
     summary = {
         "id": rec.get("id"),
         "rewritten_field_count": len(rewritten_fields),
+        "dropped_shell_references_count": len(dropped_references),
         "dropped_shell_proof_bindings_count": len(dropped_bindings),
         "retained_canonical_proof_bindings_count": len(rec.get("proof_bindings") or []),
         "rewritten_fields": rewritten_fields,
+        "dropped_shell_references": dropped_references,
         "dropped_shell_proof_bindings": dropped_bindings,
     }
     return rec, summary
@@ -1369,14 +1404,44 @@ def verify_post_m5_state(repo_root: Path) -> dict[str, Any]:
         cs = rec.get("canonical_source")
         if isinstance(cs, str) and cs.startswith(LEAN_REL_ROOT.as_posix()) and not (repo_root / cs).is_file():
             record_binding_errors.append(f"{rel}: missing canonical_source {cs}")
+        refs_by_path = {
+            ref["path"]: ref
+            for ref in (rec.get("references") or [])
+            if isinstance(ref, dict) and isinstance(ref.get("path"), str)
+        }
+        for ref_path, ref_obj in refs_by_path.items():
+            disk_fp = repo_root / ref_path
+            if not disk_fp.is_file():
+                record_binding_errors.append(f"{rel}: missing reference file {ref_path}")
+                continue
+            pinned_sha = ref_obj.get("sha256")
+            # Enforce exact byte sha256 on Lean sources, checkers, and receipts (Markdown notes may track section hashes)
+            if (
+                ref_path.startswith(LEAN_REL_ROOT.as_posix() + "/")
+                and isinstance(pinned_sha, str)
+                and pinned_sha
+            ):
+                live_sha = _sha256_file(disk_fp)
+                if live_sha != pinned_sha:
+                    record_binding_errors.append(
+                        f"{rel}: reference sha256 drift on {ref_path} (pinned={pinned_sha[:12]} live={live_sha[:12]})"
+                    )
         pbs = rec.get("proof_bindings") or []
         if not pbs:
             record_binding_errors.append(f"{rel}: 0 proof_bindings retained")
         for pb in pbs:
             for key in ("source", "receipt"):
                 p_val = pb.get(key)
-                if isinstance(p_val, str) and not (repo_root / p_val).is_file():
+                if not isinstance(p_val, str) or not (repo_root / p_val).is_file():
                     record_binding_errors.append(f"{rel}: missing proof_binding.{key} {p_val}")
+                    continue
+                if p_val not in refs_by_path:
+                    record_binding_errors.append(f"{rel}: proof_binding.{key} missing from references[] {p_val}")
+                    continue
+                if key == "source":
+                    decls = refs_by_path[p_val].get("declarations") or []
+                    if not decls:
+                        record_binding_errors.append(f"{rel}: proof_binding.source has empty declarations[] in references[] {p_val}")
 
     # Verify 0 shell paths in all 7 affected paper files and both CITATION-MANIFEST.json files
     leftover_paper_shell_paths: list[str] = []
@@ -1762,7 +1827,7 @@ def run_tempdir_dry_run(
         for rel in AFFECTED_RECORD_FILES:
             rpath = tmp_root / rel
             orig = json.loads(rpath.read_text(encoding="utf-8"))
-            canon, _ = _canonicalize_record_dict(orig, rewrite_table)
+            canon, _ = _canonicalize_record_dict(orig, rewrite_table, repo_root=tmp_root)
             serialized = json.dumps(canon, indent=2, ensure_ascii=False) + "\n"
             rpath.write_text(serialized, encoding="utf-8")
             if SHELL_DIR_PATH_RE.search(serialized):

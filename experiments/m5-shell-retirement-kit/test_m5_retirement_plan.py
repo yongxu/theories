@@ -215,6 +215,28 @@ class M5NegativeAndScannerRegressionTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             m5._canonicalize_record_dict(bad_record, m5._build_path_rewrite_table())
 
+    def test_canonicalize_record_preserves_later_canonical_declarations_and_sha(self) -> None:
+        shell_src = "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean"
+        canon_src = "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/Dephasing.lean"
+        canon_rcpt = "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json"
+        rec = {
+            "id": "demo-preserve",
+            "references": [
+                {"path": shell_src, "sha256": "0" * 64, "declarations": []},
+                {"path": canon_src, "sha256": "a" * 64, "declarations": ["LayerJoins.pinch_apply"]},
+            ],
+            "proof_bindings": [
+                {"source": shell_src, "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dephasing-verification.json"},
+                {"source": canon_src, "receipt": canon_rcpt},
+            ],
+        }
+        canon, summary = m5._canonicalize_record_dict(rec, m5._build_path_rewrite_table())
+        self.assertEqual(len(canon["references"]), 1)
+        self.assertEqual(canon["references"][0]["path"], canon_src)
+        self.assertEqual(canon["references"][0]["sha256"], "a" * 64)
+        self.assertEqual(canon["references"][0]["declarations"], ["LayerJoins.pinch_apply"])
+        self.assertEqual(summary["dropped_shell_references_count"], 1)
+
     def test_manifest_sync_detects_orphan_shell_entry(self) -> None:
         with tempfile.TemporaryDirectory(prefix="m5_neg_sync_") as tmp:
             root = Path(tmp)

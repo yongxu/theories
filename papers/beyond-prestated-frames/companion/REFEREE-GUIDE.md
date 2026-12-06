@@ -39,7 +39,7 @@ From `experiments/integrated-correction/general-framework/generative-basis/lean/
 cd /Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean
 
 # Direct Lean 4 build
-lake +leanprover/lean4:v4.30.0-rc2 build ResourceSpectrum Becoming PassThrough OperationalSpace ConstructiveSynthesis
+lake +leanprover/lean4:v4.30.0-rc2 build ResourceSpectrum Becoming RealDynamics OperationalSpace ConstructiveSynthesis
 
 # Re-run JSON verification checkers without mutating the repo (BECOMING_OUT=/tmp/referee-out)
 BECOMING_OUT=/tmp/referee-out python3 -B -O resource-spectrum/check_resource_spectrum.py
@@ -47,7 +47,6 @@ python3 -B -O resource-spectrum/test_resource_spectrum_tampers.py
 
 BECOMING_OUT=/tmp/referee-out python3 -B -O becoming/check_becoming.py
 BECOMING_OUT=/tmp/referee-out python3 -B -O real-dynamics/check_real_dynamics.py
-python3 -B -O real-dynamics/check_real_dynamics.py -v
 BECOMING_OUT=/tmp/referee-out python3 -B -O operational-space/check_operational_space.py
 BECOMING_OUT=/tmp/referee-out python3 -B -O constructive-synthesis/check_constructive_synthesis.py
 ```

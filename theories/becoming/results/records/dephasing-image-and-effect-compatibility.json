@@ -117,38 +117,9 @@
   "related": [],
   "references": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/Dephasing.lean",
-      "role": "proof",
-      "sha256": "d0853b1729d79e6b90f15b6b34ec77567cf93b87011cf67840ed58cf06315a20",
-      "declarations": []
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
       "role": "integration",
-      "sha256": "b8c6aa9e0b84770d64bb0f8924e8e82a8b89ad2e328f24f69729189389de234d"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
-      "role": "receipt",
-      "sha256": "a2bae62f67d1771a2d47058b1ab346e5149cad13a177ad51ae3f5f24c729dea3"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean",
-      "role": "proof",
-      "sha256": "b1c9fb00a9b2a502b3c275b226148a4f78a83525e08af5b4e1494811dc6646a4",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean",
-      "role": "proof",
-      "sha256": "791435902b72c72b161489b2f78f8d0452aa15aff109b562463d1c940601014a",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean",
-      "role": "proof",
-      "sha256": "e2aa128825802193f7ad92f970febe23c38eb005cc0fa3d23c332c1800928ca9",
-      "declarations": []
+      "sha256": "eb9642ed32bcf43f34590cf28500ae13d94fd212acfbb06319d92cc0d2978bd7"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/classical-from-quantum-2026-12-01/BRIEF-BUILD.md",
@@ -164,6 +135,55 @@
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/classical-from-quantum-2026-12-01/REPORT.md",
       "role": "review",
       "sha256": "40ccb4c9d9ea21b64f840fedb15e8100b51085cf33a8cc6cd835f3ff735fb59c"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean",
+      "role": "proof",
+      "declarations": [
+        "LayerJoins.diagonal_effects_joint",
+        "LayerJoins.unsharp_joint_without_commuting"
+      ],
+      "sha256": "9e8d513fc0504a7b25ca00e0a271fb82427158100605afd3c776d7c5ad83dceb"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/Dephasing.lean",
+      "role": "proof",
+      "declarations": [
+        "LayerJoins.pinch_apply",
+        "LayerJoins.pinch_state",
+        "LayerJoins.pinch_range",
+        "LayerJoins.riesz_pullback",
+        "LayerJoins.pinch_pullback_matrix",
+        "LayerJoins.pinched_effects_joint",
+        "LayerJoins.pinch_traceDist",
+        "LayerJoins.partial_same_diag_distance",
+        "LayerJoins.partialPinch_pullback_matrix",
+        "LayerJoins.partialPinch_zx_joint_iff",
+        "LayerJoins.recording_reduces_to_pinch"
+      ],
+      "sha256": "9bc816a727eeebfa94d28828347da7211db6dc30bd8518585be39cea31624b3a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean",
+      "role": "proof",
+      "declarations": [
+        "LayerJoins.unsharp_xz_joint_iff"
+      ],
+      "sha256": "d16aa4ef2bbc58a632c2de5b1786a7215b613bf68a53ad34ac8caff08fee950c"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean",
+      "role": "proof",
+      "declarations": [
+        "LayerJoins.commuting_effects_joint"
+      ],
+      "sha256": "58943c1d163834ac384842033255b3ad9b959e018d93ce06d2ae6f6a70d01de8"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "ba3371ad34c04e293e8a796420719a36503939a7b8561b3773b9dbb7d59dd537"
     }
   ],
   "proof_bindings": [

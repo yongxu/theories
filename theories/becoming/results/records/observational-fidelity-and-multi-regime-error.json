@@ -176,20 +176,14 @@
   "related": [],
   "references": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
-      "role": "proof",
-      "declarations": [],
-      "sha256": "3177e4f5d3036c73db0b2d61c0dd24299d27f3b565ec48eb85fc1af96fc87cd0"
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/check_observational_channels.py",
       "role": "integration",
-      "sha256": "8f6942fa57864b6be29cf0e4b1dc2859ec6bd8ffb34569f3a25fe4715b1cd119"
+      "sha256": "c27b3ba0791472387d63c077607c2a66294949f12e5dcbb1e4f8f5d453cb9161"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u6-2026-11-24/NOTE.md",
       "role": "review",
-      "sha256": "b56d67b2a6f1391b0ab68e81b04b460d22545f6fb3e67ffba92a8e0dd979d4cb"
+      "sha256": "7e573aeee94d39dedd7c41b3c68cd3167774b73b12f3f425395b1551f180d394"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/learner-bridge-2026-11-25/PAPER-ATTACK.md",
@@ -197,10 +191,51 @@
       "sha256": "6d256e92aab323f31be8fee2a287a97573d14666952d738a800895bb505138b4"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
-      "role": "receipt",
-      "sha256": "a144d4511c27cc1703e9e3ddeada6b2324c9d100937f5f199027f11985f616ce",
-      "declarations": []
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
+      "role": "proof",
+      "declarations": [
+        "ObservationalFidelity.FinDist",
+        "ObservationalFidelity.pushforward",
+        "ObservationalFidelity.tvDist",
+        "ObservationalFidelity.tvDist_pushforward_le",
+        "ObservationalFidelity.massOutside",
+        "ObservationalFidelity.optimal_query_tv_floor",
+        "ObservationalFidelity.empty_source_infeasible",
+        "ObservationalFidelity.coarsening_tv_mono",
+        "ObservationalFidelity.macro_refinement_tv_mono",
+        "ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split",
+        "ObservationalFidelity.diagSupport",
+        "ObservationalFidelity.per_query_not_implies_joint_marginal",
+        "ObservationalFidelity.joint_marginal_not_implies_joint_dist",
+        "ObservationalFidelity.rowDefect",
+        "ObservationalFidelity.optimal_floor_le_rowDefect",
+        "ObservationalFidelity.tvDist_pushKernel_dobrushin",
+        "ObservationalFidelity.tvDist_pushKernel_dobrushin_step",
+        "ObservationalFidelity.kernelMetricLaxSim",
+        "ObservationalFidelity.tvDist_pushKernel_iter_bound",
+        "ObservationalFidelity.kernel_contraction_tube_via_metricLaxSim",
+        "ObservationalFidelity.viability_risk_transfer_bound",
+        "ObservationalFidelity.fiber_split_readout_floor",
+        "ObservationalFidelity.sharpBoolKernel",
+        "ObservationalFidelity.sharp_oplax_dobrushin_attainment",
+        "ObservationalFidelity.feedback_destroys_openloop_contraction",
+        "ObservationalFidelity.rowDefect_eq_zero_iff_pushforward",
+        "ObservationalFidelity.modeRowDefect_eq_zero_iff_pushforward",
+        "ObservationalFidelity.fiberLumpable_iff_exists_zero_rowDefect",
+        "ObservationalFidelity.fixed_macro_nonzero_rowDefect_witness",
+        "ObservationalFidelity.cemetery_dobrushin_eq_max_survival",
+        "ObservationalFidelity.cemetery_contraction_iff_death",
+        "ObservationalFidelity.cemetery_block_contraction_iff_death",
+        "ObservationalFidelity.aggDefect",
+        "ObservationalFidelity.occDefect",
+        "ObservationalFidelity.aggDefect_le_occDefect",
+        "ObservationalFidelity.aggregated_defect_support_tube",
+        "ObservationalFidelity.switched_defect_support_tube",
+        "ObservationalFidelity.uniform_defect_support_tube",
+        "ObservationalFidelity.signed_cancellation_beats_occupation_witness",
+        "ObservationalFidelity.cemetery_direction_tube_attained"
+      ],
+      "sha256": "f3175793e106f2fe54ebd146dcc3f0dd192a1fb5071d15e24c7dfbffc8b0241f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/FiniteProbKrylov.lean",
@@ -213,6 +248,12 @@
         "FiniteProb.independent_tensor_tv_bound"
       ],
       "sha256": "819dbe7e3924cfa497d5ad81952d63d6b7117cad6ec9f11ebcac85bfd52467a6"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "488ce12a963971d27ac4f74a35b57a770e8cfdfbc43f70d299b89f36ab935d6f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",

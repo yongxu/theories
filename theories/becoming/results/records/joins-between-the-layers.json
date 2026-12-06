@@ -199,57 +199,17 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
       "role": "proof",
-      "sha256": "af7f7ee7864d884701ef3f81daf06805451cbace9464c4b83cb09d16637ae2a0"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean",
-      "role": "proof",
-      "sha256": "a8f67365c2f433bc3ff5052c2443cc5d3fd66e7febb860e30e0609b24f412511",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean",
-      "role": "proof",
-      "sha256": "791435902b72c72b161489b2f78f8d0452aa15aff109b562463d1c940601014a",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ContextJoin.lean",
-      "role": "proof",
-      "sha256": "cfc22d1883fcfad1501453860b8af0f245be86ab906ba30841d4bd7ef6a1f1be",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/DiagonalImage.lean",
-      "role": "proof",
-      "sha256": "22b0447d7b9ec0a9ec6d3a4dabf00b9e48fd0cd15595372ca03d784eecd0d181",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean",
-      "role": "proof",
-      "sha256": "e2aa128825802193f7ad92f970febe23c38eb005cc0fa3d23c332c1800928ca9",
-      "declarations": []
+      "sha256": "e829b9f749474255e0c4a57333a0d54df91e0c8a580d62458b6d6059f2ad4cce"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/check_observational_channels.py",
       "role": "integration",
-      "sha256": "de7f6f6d062eff932415a4f8db20c5491871f7cb8f52559ba61edfce91304d29"
+      "sha256": "c27b3ba0791472387d63c077607c2a66294949f12e5dcbb1e4f8f5d453cb9161"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
       "role": "integration",
-      "sha256": "2f530ce876b3bd319b64e3688f4ae8c39d71f72cfe0c3d1ad4b1faba40c51467"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
-      "role": "receipt",
-      "sha256": "89858d66bf65b31af5fa9b40ebb54b5fefbad78328327530f71090a8c1e09a30"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
-      "role": "receipt",
-      "sha256": "3413f8190e63bcf0411a6ac6b703823660b22a44fbd35aeaede092ba35d1ee0e"
+      "sha256": "eb9642ed32bcf43f34590cf28500ae13d94fd212acfbb06319d92cc0d2978bd7"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
@@ -268,6 +228,65 @@
       "sha256": "16d0e7612ba3c8ad1356937bfd2b76e5a9daf58fd57fc36d0320a12ad3f2cbdf"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean",
+      "role": "proof",
+      "declarations": [
+        "LayerJoins.supportProcess",
+        "LayerJoins.massOff",
+        "LayerJoins.support_iterKernel_law",
+        "LayerJoins.support_iterKernel",
+        "LayerJoins.sure_iff_kernel",
+        "LayerJoins.sure_from_law",
+        "LayerJoins.certificate_gives_sure",
+        "LayerJoins.same_support_same_sure",
+        "LayerJoins.support_forgets_amounts"
+      ],
+      "sha256": "a80a114af8a486c955a2b4d6b07656eff5d09df0008713d7d35df66c2d0fe5cd"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean",
+      "role": "proof",
+      "declarations": [
+        "LayerJoins.diagonal_effects_joint",
+        "LayerJoins.joint_with_basis_iff_diagonal",
+        "LayerJoins.family_with_basis_pairwise_iff_diagonal",
+        "LayerJoins.all_pairs_joint_iff_subsingleton",
+        "LayerJoins.unsharp_joint_without_commuting"
+      ],
+      "sha256": "9e8d513fc0504a7b25ca00e0a271fb82427158100605afd3c776d7c5ad83dceb"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ContextJoin.lean",
+      "role": "proof",
+      "declarations": [
+        "LayerJoins.classical_respects_none",
+        "LayerJoins.classical_some_context_unsure",
+        "LayerJoins.classical_no_square",
+        "LayerJoins.toComplex_mul",
+        "LayerJoins.quantum_square_lines",
+        "LayerJoins.lineProj_isOrthoProjFamily",
+        "LayerJoins.lineDist_eq_orthoProjDist",
+        "LayerJoins.quantum_line_sure",
+        "LayerJoins.lineDist_agree",
+        "LayerJoins.square_joint_iff_commute_obs",
+        "LayerJoins.square_off_line_not_joint",
+        "LayerJoins.square_joint_iff_same_line",
+        "LayerJoins.square_not_classical"
+      ],
+      "sha256": "9004d3ac6db14359b7e88c121cf82063f579f14e37bfaf97d95050fa3de2eac9"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/DiagonalImage.lean",
+      "role": "proof",
+      "declarations": [
+        "LayerJoins.diagonal_iff_classical",
+        "LayerJoins.commute_basisProj_iff_offDiag_zero",
+        "LayerJoins.commutes_with_diagonals_iff_classical",
+        "LayerJoins.diagState_injective"
+      ],
+      "sha256": "658705c72f644cca2c2c9f527a362951e01e398fd9af6d886c5d8928f2d973e7"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean",
       "role": "proof",
       "declarations": [
@@ -275,6 +294,32 @@
         "OperationalSpace.Models.QuantumL3.l3_pauli_not_joint_effect_compatible"
       ],
       "sha256": "8409be5d6ae4a5e59a18059141bb93b92b83ba05a0de94d03bb7dbfaf5cc6340"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean",
+      "role": "proof",
+      "declarations": [
+        "LayerJoins.below_sharp_absorbed",
+        "LayerJoins.sharp_effect_joint_iff_commute",
+        "LayerJoins.sharp_joint_iff_commute",
+        "LayerJoins.effect_eq_effectOfMatrix",
+        "LayerJoins.sharp_effect_joint_iff_commute_all",
+        "LayerJoins.projZ0_mul_projXPlus_ne",
+        "LayerJoins.commuting_effects_joint"
+      ],
+      "sha256": "58943c1d163834ac384842033255b3ad9b959e018d93ce06d2ae6f6a70d01de8"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "488ce12a963971d27ac4f74a35b57a770e8cfdfbc43f70d299b89f36ab935d6f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "ba3371ad34c04e293e8a796420719a36503939a7b8561b3773b9dbb7d59dd537"
     }
   ],
   "proof_bindings": [

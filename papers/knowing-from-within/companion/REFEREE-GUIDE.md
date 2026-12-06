@@ -152,9 +152,8 @@ From `experiments/integrated-correction/general-framework/generative-basis/lean/
   - Receipt `real-dynamics/real-dynamics-verification.json` (`"status": "passed"`, `"utc": "20261202T180027.946021Z"`, `192/192` SHA-256 matched, `3/3` tamper tests):
     ```sh
     cd /Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean
-    lake +leanprover/lean4:v4.30.0-rc2 build PassThrough
+    lake +leanprover/lean4:v4.30.0-rc2 build RealDynamics
     BECOMING_OUT=/tmp/pt1-out python3 -O real-dynamics/check_real_dynamics.py
-    python3 -O real-dynamics/check_real_dynamics.py
     ```
 - **Component 2 — `PT1` Part B (`Becoming.PassThroughDiscovery`, `main`-verified):**
   - `becoming/Becoming/PassThroughDiscovery.lean` (`483` lines, **`40` declarations / `17` theorems**, `0` axioms `[]` `Init`-only) is now wired into `Becoming.lean` and verified inside `becoming/becoming-verification.json` (`"status": "passed"`, `"utc": "20261202T164633.825741Z"`, `605/605` SHA-256):

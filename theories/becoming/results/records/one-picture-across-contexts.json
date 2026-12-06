@@ -117,20 +117,9 @@
   "related": [],
   "references": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean",
-      "role": "proof",
-      "sha256": "957a1a5f2cb0b8bda5aad60850b548a5660b4e02d8219994a31973ad7168abe3",
-      "declarations": []
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
       "role": "integration",
-      "sha256": "9306b2b4de082812d0f89b248580fa11d79f1afea88869fcc8cfcd205800ec54"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
-      "role": "receipt",
-      "sha256": "cf50a8f75e1ede68a4ee247a2a84a8d4715427479fa543ebc2082e36deb3b55e"
+      "sha256": "eb9642ed32bcf43f34590cf28500ae13d94fd212acfbb06319d92cc0d2978bd7"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/global-tables-2026-12-01/README.md",
@@ -141,6 +130,27 @@
       "path": "sources/15-codex-theory-conversations/2026-12-01-no-single-picture-and-contexts.md",
       "role": "provenance",
       "sha256": "9fbfc2ab273d44330e32b0c179ce4a1dcf517d46c7b0358167381758ecdfec35"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean",
+      "role": "proof",
+      "declarations": [
+        "LayerJoins.GlobalTables.hasGlobalTable_of_sharp",
+        "LayerJoins.GlobalTables.not_hasGlobalTable_of_noGlobal",
+        "LayerJoins.GlobalTables.sharp_needed",
+        "LayerJoins.GlobalTables.triangle_agreement_bound",
+        "LayerJoins.GlobalTables.noisy_triangle",
+        "LayerJoins.GlobalTables.rankings_mixture_iff",
+        "LayerJoins.GlobalTables.rankings_weights_reproduce",
+        "LayerJoins.GlobalTables.rankings_nine_tenths"
+      ],
+      "sha256": "462f6a50a591010d709ab3af3743908b2071609f7ae2d1eef5927bb2b4978202"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "ba3371ad34c04e293e8a796420719a36503939a7b8561b3773b9dbb7d59dd537"
     }
   ],
   "proof_bindings": [
