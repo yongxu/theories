@@ -68,6 +68,12 @@ from .semantic_compiler.bridge_cgg import (
     verify_verb_transition_via_cgg_wasm,
 )
 from .semantic_compiler.evaluator import define_verb_from_chinese
+from .semantic_compiler.interactive import (
+    OverlayEntry,
+    materialize_overlay_to_wen,
+    overlay_to_wire_dict,
+    parse_wen_prelude_line,
+)
 from .semantic_compiler.lexicon import LEXICON
 from .semantic_compiler.parser import ParseResult, compile_chinese_sentence, render_natural_zh
 from .semantic_compiler.situation import Coupling, Locus, UnfoldingState
@@ -650,6 +656,7 @@ def analyze_document(
     eff_school = _effective_compiler_school(raw_school, norm_school)
     sentences: list[SentenceAnalysis] = []
     definition_sites: dict[str, int] = {}
+    prelude_entries: list[OverlayEntry] = []
 
     formal_doc = _looks_like_formal_wen(text, uri=uri)
     spans = _split_formal_wen_spans(text) if formal_doc else split_sentences(text)
@@ -674,11 +681,14 @@ def analyze_document(
             formal_chunks.append((start, end, sent_text))
             sentences.append(sent)
             continue
+        prelude_entry = parse_wen_prelude_line(sent_text)
+        active_overlay = overlay_to_wire_dict(prelude_entries) if prelude_entries else None
         try:
             result = compile_chinese_sentence(
                 sent_text,
                 context_school=eff_school,
                 registry=reg,
+                lexicon_overlay=active_overlay,
             )
         except FirewallError as exc:
             sent.diagnostics.append(
@@ -729,28 +739,39 @@ def analyze_document(
                         )
                     )
 
-            # `X者，Y也` definition: extend the document-local registry
-            lhs_name = _def_eq_lhs_name(result.expr)
-            if lhs_name is not None:
+            if prelude_entry is not None:
                 sent.is_definition = True
-                sent.definition_name = lhs_name
-                try:
-                    schema, new_reg = define_verb_from_chinese(sent_text, registry=reg)
-                except FirewallError as exc:
-                    sent.diagnostics.append(
-                        LocalDiagnostic(start, end, SEVERITY_ERROR, str(exc.code), str(exc.detail))
-                    )
-                except (ValueError, TypeError, KeyError) as exc:
-                    sent.diagnostics.append(
-                        LocalDiagnostic(start, end, SEVERITY_HINT, "I-DEF-NOT-VERB", str(exc))
-                    )
-                else:
-                    if schema.effects or schema.preconditions:
-                        sent.defined_schema = schema
-                        sent.definition_name = schema.name
-                        reg = new_reg
-                        sent.registry = reg
-                        definition_sites[schema.name] = start
+                sent.definition_name = prelude_entry.glyph
+                definition_sites[prelude_entry.glyph] = start
+                prelude_entries.append(prelude_entry)
+            else:
+                # `X者，Y也` definition: extend the document-local registry
+                lhs_name = _def_eq_lhs_name(result.expr)
+                if lhs_name is not None:
+                    sent.is_definition = True
+                    sent.definition_name = lhs_name
+                    try:
+                        schema, new_reg = define_verb_from_chinese(sent_text, registry=reg)
+                    except FirewallError as exc:
+                        sent.diagnostics.append(
+                            LocalDiagnostic(start, end, SEVERITY_ERROR, str(exc.code), str(exc.detail))
+                        )
+                    except (ValueError, TypeError, KeyError) as exc:
+                        sent.diagnostics.append(
+                            LocalDiagnostic(start, end, SEVERITY_HINT, "I-DEF-NOT-VERB", str(exc))
+                        )
+                    else:
+                        if schema.effects or schema.preconditions:
+                            sent.defined_schema = schema
+                            sent.definition_name = schema.name
+                            reg = new_reg
+                            sent.registry = reg
+                            definition_sites[schema.name] = start
+        elif prelude_entry is not None:
+            sent.is_definition = True
+            sent.definition_name = prelude_entry.glyph
+            definition_sites[prelude_entry.glyph] = start
+            prelude_entries.append(prelude_entry)
 
         # Rule 2: still unknown, never deadwood
         for glyph in result.unmapped_glyphs:
@@ -768,6 +789,22 @@ def analyze_document(
                         RULE2_MESSAGE_TEMPLATE.format(glyph=glyph),
                     )
                 )
+
+        # Guard 2: honest multi-parse ambiguity diagnostic (zero silent collapse)
+        if result.status == "AMBIGUOUS_MULTI_PARSE" and result.ambiguities:
+            alt_hashes = ", ".join(
+                f"#{a.get('rank', idx + 1)} [{a.get('ast_hash', '')}]"
+                for idx, a in enumerate(result.ambiguities)
+            )
+            sent.diagnostics.append(
+                LocalDiagnostic(
+                    start,
+                    end,
+                    SEVERITY_INFORMATION,
+                    "AMBIGUOUS_MULTI_PARSE",
+                    f"Ambiguous multi-parse ({result.parse_count} parses preserved; pin via ast_hash): {alt_hashes}",
+                )
+            )
         sentences.append(sent)
 
     if formal_chunks:
@@ -1303,6 +1340,7 @@ class DaoliLspServer:
                 "textDocumentSync": TEXT_DOCUMENT_SYNC_FULL,
                 "hoverProvider": True,
                 "documentSymbolProvider": True,
+                "codeActionProvider": True,
             },
             "serverInfo": {"name": SERVER_NAME, "version": SERVER_VERSION},
         }
@@ -1455,6 +1493,226 @@ class DaoliLspServer:
                 }
             )
         return symbols
+
+    def _code_action(self, params: dict[str, Any]) -> list[dict[str, Any]]:
+        uri = str((params.get("textDocument") or {}).get("uri", ""))
+        doc = self.documents.get(uri)
+        analysis = self.analyses.get(uri)
+        if doc is None or analysis is None:
+            return []
+
+        rng_raw = params.get("range")
+        if isinstance(rng_raw, dict) and isinstance(rng_raw.get("start"), dict) and isinstance(rng_raw.get("end"), dict):
+            req_start = doc.position_to_offset(
+                Position(int(rng_raw["start"].get("line", 0)), int(rng_raw["start"].get("character", 0)))
+            )
+            req_end = doc.position_to_offset(
+                Position(int(rng_raw["end"].get("line", 0)), int(rng_raw["end"].get("character", 0)))
+            )
+        else:
+            req_start, req_end = 0, len(doc.text)
+        if req_end < req_start:
+            req_start, req_end = req_end, req_start
+
+        context = params.get("context")
+        ctx_diags = context.get("diagnostics") if isinstance(context, dict) else None
+        ctx_diag_list = [d for d in (ctx_diags or ()) if isinstance(d, dict)]
+        only_kinds = context.get("only") if isinstance(context, dict) else None
+        if isinstance(only_kinds, list) and only_kinds:
+            wants_quickfix = any(
+                isinstance(k, str) and (k == "quickfix" or k.startswith("quickfix."))
+                for k in only_kinds
+            )
+            if not wants_quickfix:
+                return []
+
+        def _overlaps(a0: int, a1: int, b0: int, b1: int) -> bool:
+            return a0 <= b1 and b0 <= a1
+
+        def _to_lsp_diag(d: LocalDiagnostic) -> dict[str, Any]:
+            return {
+                "range": doc.range_of(d.start, d.end).to_lsp(),
+                "severity": d.severity,
+                "code": d.code,
+                "source": "daoli",
+                "message": d.message,
+            }
+
+        open_codes = frozenset({"RULE2-UNMAPPED-YET", "OPEN_LOCUS", "UNDECIDED_UNMAPPED_YET"})
+        actions: list[dict[str, Any]] = []
+        seen_open_glyphs: set[str] = set()
+        seen_ambig_sents: set[tuple[int, int]] = set()
+
+        overlapping_sents = [
+            s for s in analysis.sentences if _overlaps(s.start, s.end, req_start, req_end)
+        ]
+
+        for sent in overlapping_sents:
+            result = sent.result
+            if result is None:
+                continue
+
+            # 1. Quick-fix actions for OPEN_LOCUS / RULE2-UNMAPPED-YET diagnostics
+            candidate_glyphs: list[tuple[str, list[dict[str, Any]]]] = []
+            for d in sent.diagnostics:
+                if d.code not in open_codes:
+                    continue
+                if not _overlaps(d.start, d.end, req_start, req_end):
+                    continue
+                span_text = doc.text[d.start:d.end]
+                matched_g: str | None = None
+                for g in result.unmapped_glyphs:
+                    if g == span_text or f"({g})" in d.message:
+                        matched_g = g
+                        break
+                if matched_g is None and span_text:
+                    matched_g = span_text
+                if matched_g:
+                    candidate_glyphs.append((matched_g, [_to_lsp_diag(d)]))
+
+            for cd in ctx_diag_list:
+                code_str = str(cd.get("code") or "")
+                if code_str not in open_codes:
+                    continue
+                msg_str = str(cd.get("message") or "")
+                cd_rng = cd.get("range")
+                cd_text = ""
+                if isinstance(cd_rng, dict) and isinstance(cd_rng.get("start"), dict) and isinstance(cd_rng.get("end"), dict):
+                    cs = doc.position_to_offset(
+                        Position(int(cd_rng["start"].get("line", 0)), int(cd_rng["start"].get("character", 0)))
+                    )
+                    ce = doc.position_to_offset(
+                        Position(int(cd_rng["end"].get("line", 0)), int(cd_rng["end"].get("character", 0)))
+                    )
+                    if not _overlaps(cs, ce, sent.start, sent.end):
+                        continue
+                    cd_text = doc.text[cs:ce]
+                matched_g = None
+                for g in result.unmapped_glyphs:
+                    if g == cd_text or f"({g})" in msg_str or g in msg_str:
+                        matched_g = g
+                        break
+                if matched_g is None and cd_text:
+                    matched_g = cd_text
+                if matched_g:
+                    candidate_glyphs.append((matched_g, [cd]))
+
+            if not candidate_glyphs and result.has_open_locus and not ctx_diag_list:
+                for g in result.unmapped_glyphs:
+                    candidate_glyphs.append((g, []))
+
+            insert_pos = Position(doc.offset_to_position(sent.start).line, 0)
+            insert_range = Range(insert_pos, insert_pos).to_lsp()
+
+            for glyph, linked_diags in candidate_glyphs:
+                if glyph in seen_open_glyphs:
+                    continue
+                seen_open_glyphs.add(glyph)
+                specs = (
+                    (
+                        "S2 Carrier",
+                        OverlayEntry(glyph=glyph, category="CARRIER", stratum="S2"),
+                    ),
+                    (
+                        "S2 Action",
+                        OverlayEntry(glyph=glyph, category="VERB_ACTION", stratum="S2"),
+                    ),
+                    (
+                        "S3 Normative Offer",
+                        OverlayEntry(
+                            glyph=glyph,
+                            category="CARRIER",
+                            stratum="S3",
+                            offer_tag=f"fw2:{glyph}",
+                        ),
+                    ),
+                )
+                for label_kind, entry in specs:
+                    wen_line = materialize_overlay_to_wen((entry,))
+                    title = f"Define `{glyph}` as {label_kind} ({wen_line})"
+                    action_data: dict[str, Any] = {
+                        "kind": "define_open_locus",
+                        "glyph": glyph,
+                        "category": entry.category,
+                        "stratum": entry.stratum,
+                        "wen_line": wen_line,
+                    }
+                    if entry.offer_tag is not None:
+                        action_data["offer_tag"] = entry.offer_tag
+                    action: dict[str, Any] = {
+                        "title": title,
+                        "kind": "quickfix",
+                        "edit": {
+                            "changes": {
+                                uri: [
+                                    {
+                                        "range": insert_range,
+                                        "newText": f"{wen_line}\n",
+                                    }
+                                ]
+                            }
+                        },
+                        "data": action_data,
+                    }
+                    if linked_diags:
+                        action["diagnostics"] = linked_diags
+                    actions.append(action)
+
+            # 2. Quick-fix actions for AMBIGUOUS_MULTI_PARSE diagnostics (honest disambiguation pin)
+            sent_key = (sent.start, sent.end)
+            has_ambig_ctx = any(
+                str(cd.get("code") or "") == "AMBIGUOUS_MULTI_PARSE" for cd in ctx_diag_list
+            )
+            wants_ambig = has_ambig_ctx or (
+                not ctx_diag_list and result.status == "AMBIGUOUS_MULTI_PARSE"
+            )
+            if sent_key not in seen_ambig_sents and result.ambiguities and wants_ambig:
+                seen_ambig_sents.add(sent_key)
+                ambig_diags = [
+                    _to_lsp_diag(d)
+                    for d in sent.diagnostics
+                    if d.code == "AMBIGUOUS_MULTI_PARSE"
+                ]
+                if not ambig_diags:
+                    ambig_diags = [
+                        cd
+                        for cd in ctx_diag_list
+                        if str(cd.get("code") or "") == "AMBIGUOUS_MULTI_PARSE"
+                    ]
+                for idx, alt in enumerate(result.ambiguities):
+                    ast_hash = str(alt.get("ast_hash") or "")
+                    rank = int(alt.get("rank", idx + 1))
+                    structure = str(alt.get("clause_structure") or "")
+                    title = f"Pin parse #{rank} [{ast_hash}]: {structure}"
+                    action = {
+                        "title": title,
+                        "kind": "quickfix",
+                        "command": {
+                            "title": title,
+                            "command": "daoli.pinDisambiguation",
+                            "arguments": [
+                                {
+                                    "uri": uri,
+                                    "ast_hash": ast_hash,
+                                    "rank": rank,
+                                    "sentence": sent.text,
+                                    "parse_count": result.parse_count,
+                                }
+                            ],
+                        },
+                        "data": {
+                            "kind": "disambiguation_pin",
+                            "ast_hash": ast_hash,
+                            "rank": rank,
+                            "parse_count": result.parse_count,
+                            "clause_structure": structure,
+                        },
+                    }
+                    if ambig_diags:
+                        action["diagnostics"] = ambig_diags
+                    actions.append(action)
+
+        return actions
 
     def _verify_kernel(self, params: dict[str, Any]) -> dict[str, Any]:
         td = params.get("textDocument") or {}
@@ -2007,6 +2265,9 @@ class DaoliLspServer:
             return
         if method == "textDocument/documentSymbol":
             self._respond(msg_id, self._document_symbol(params))
+            return
+        if method == "textDocument/codeAction":
+            self._respond(msg_id, self._code_action(params))
             return
         if method == "daoli/verifyKernel":
             self._respond(msg_id, self._verify_kernel(params))
