@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3015,
-    "distinct_byte_contents": 2635,
+    "lean_paths": 3023,
+    "distinct_byte_contents": 2643,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1821
+      "working-source": 1829
     },
-    "working_named_theorem_lemma_occurrences": 52183,
-    "working_explicit_named_declaration_occurrences": 80203,
+    "working_named_theorem_lemma_occurrences": 52271,
+    "working_explicit_named_declaration_occurrences": 80382,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 544,
+      "becoming-periphery": 551,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 185,
+      "core": 186,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -8258,8 +8258,6 @@
       "direct_documentation_links_from": [
         "RESULTS.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.md",
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
@@ -10668,8 +10666,6 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
@@ -12638,8 +12634,6 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
       "direct_documentation_links_from": [
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
@@ -12658,8 +12652,6 @@
         "RESULTS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/kj-six-joins-2026-11-29/NOTE.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
@@ -12676,8 +12668,6 @@
       "direct_documentation_links_from": [
         "RESULTS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
@@ -12692,8 +12682,6 @@
       "receipt_bytes_match": true,
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
       "direct_documentation_links_from": [
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
@@ -14865,9 +14853,7 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/whole-traditions-2026-11-29/reads/medicine.md",
         "experiments/hard-unknowns/lean-rule2-recognition/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -16563,10 +16549,12 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/ONE-PAGE.md",
         "theories/becoming/ONE-PAGE.zh.md",
-        "theories/becoming/topics/CANONICAL-MAP.md",
-        "theories/becoming/topics/CANONICAL-MAP.zh.md",
+        "theories/becoming/history/CANONICAL-MAP-2026-12-07.md",
+        "theories/becoming/history/CANONICAL-MAP-2026-12-07.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
@@ -18499,8 +18487,6 @@
       "direct_documentation_links_from": [
         "RESULTS.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
@@ -18558,8 +18544,6 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
@@ -18726,7 +18710,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean",
-      "sha256": "0da220268680a9e8829b3d45a6513669fd12f53cc6c7fd4c12d8218479248f4e",
+      "sha256": "8686f5d07fbf707c7a0629dddc6e137af0b2e9043f4d1e722d6fd08dcef8c619",
       "role": "working-source",
       "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -18745,6 +18729,15 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL/Notation.lean",
       "sha256": "c92454e4f7cda3a536dd0c375280e7426c640f91031b1cc5e334c3f265392563",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL/Object.lean",
+      "sha256": "ca58e278e107bd6f6134f4e5f62df9630a4e223aa31d02e8f85cfde39a9eca00",
       "role": "working-source",
       "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -19035,9 +19028,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
       "direct_documentation_links_from": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19049,9 +19040,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
       "direct_documentation_links_from": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19090,9 +19079,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
       "direct_documentation_links_from": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19104,9 +19091,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
       "direct_documentation_links_from": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19149,9 +19134,7 @@
       "direct_documentation_links_from": [
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19377,9 +19360,7 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wisdom-domains-2026-11-29/scouts/WD5.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wisdom-domains-2026-11-29/scouts/WD5.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19425,10 +19406,7 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
-      ],
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -19447,9 +19425,7 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19477,10 +19453,7 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
-      ],
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -19525,10 +19498,7 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
-      ],
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -19585,9 +19555,7 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19597,10 +19565,7 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
-      ],
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -19615,6 +19580,42 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean",
       "sha256": "7f5ab15b012559bccfec2bf27aead6475bd1726bed5b90abb0243155052bf59f",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/continuous-concept-emergence/ContinuousConceptEmergence.lean",
+      "sha256": "eebbbe05d00b7e17f5d53901852ce1c554a652a98f6d0aa2eb0850cde9b8c169",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/continuous-concept-emergence/ContinuousConceptEmergence/NonlinearSpectralBridge.lean",
+      "sha256": "e87fd837a520eb3d1893fab0ad89e1ced2b3ec68b1c377411d072089026b5759",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/continuous-concept-emergence/ContinuousConceptEmergence/PassThroughBoundary.lean",
+      "sha256": "f4dc11fcbf445e1ac005a7ce4206f48a1ca84af8219ba2de8940b1848ec34006",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/continuous-concept-emergence/ContinuousConceptEmergence/StageBoundaryCore.lean",
+      "sha256": "a0a52c05684624d585cefd6593c00802110918ceba9b7455b248bc54bce7223f",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -20218,8 +20219,6 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
@@ -21830,8 +21829,6 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
@@ -21845,8 +21842,6 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-b-2026-12-03/FRONTIER-B-SYNTHESIS.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
@@ -21963,8 +21958,8 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "theories/becoming/topics/CANONICAL-MAP.md",
-        "theories/becoming/topics/CANONICAL-MAP.zh.md"
+        "theories/becoming/history/CANONICAL-MAP-2026-12-07.md",
+        "theories/becoming/history/CANONICAL-MAP-2026-12-07.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -23388,6 +23383,33 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics.lean",
+      "sha256": "892cf0de6b7e80780fb4d1025ecf1cdf247042b92757c6ff1c0546f63785e46d",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean",
+      "sha256": "c5adf26f976b3d767a18d50be8a0783df28c78d277f5edb0f92250688a7d11cb",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean",
+      "sha256": "bcb9a06e431bf0f6833b2f1edf605ecca198dec6e6a1057a1d9e49d5a40b6f5b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean",
       "sha256": "b3e402a0128d72fd4fd5adb3ce748fa693d264996cf0c74b5c06c7b1e25c75a3",
       "role": "working-source",
@@ -23522,9 +23544,7 @@
       "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
       "direct_documentation_links_from": [
-        "RESULTS.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
+        "RESULTS.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -24423,8 +24443,6 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.zh.md"
       ],
@@ -24535,8 +24553,6 @@
         "RESULTS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
@@ -24891,8 +24907,6 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.zh.md"
       ],
@@ -25020,8 +25034,6 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.zh.md"
       ],
@@ -25505,8 +25517,6 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/COMPOSITIONAL-DEPTH.md",
         "theories/becoming/topics/COMPOSITIONAL-DEPTH.zh.md"
       ],
@@ -25865,8 +25875,6 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.zh.md"
       ],
@@ -25965,10 +25973,7 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
-      ],
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -25996,8 +26001,6 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.zh.md"
       ],
@@ -26336,8 +26339,6 @@
       "direct_documentation_links_from": [
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
@@ -26876,7 +26877,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean",
-      "sha256": "638228b58a4d982e57907e2d994c0c21385e22c1bc97e628038b95335022932d",
+      "sha256": "b1a1cf86b1547756d3da72a9bd47496f28bf66cf101ef0f9a3ace4258e00a148",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -27432,8 +27433,6 @@
       "direct_documentation_links_from": [
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
@@ -77901,296 +77900,6 @@
       "declaration_counts": {
         "def": 4,
         "theorem": 17
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "0da220268680a9e8829b3d45a6513669fd12f53cc6c7fd4c12d8218479248f4e": {
-      "byte_size": 34714,
-      "line_count": 824,
-      "imports": [
-        "CompilerTarget",
-        "DaoliDSL.Notation",
-        "DaoliDSL.Glyphs",
-        "Lean"
-      ],
-      "declarations": [
-        {
-          "kind": "abbrev",
-          "name": "CausalPolicy",
-          "qualified_name_hint": "Daoli.DSL.CausalPolicy",
-          "line": 20
-        },
-        {
-          "kind": "structure",
-          "name": "Reading",
-          "qualified_name_hint": "Daoli.DSL.Reading",
-          "line": 22
-        },
-        {
-          "kind": "structure",
-          "name": "Offer",
-          "qualified_name_hint": "Daoli.DSL.Offer",
-          "line": 29
-        },
-        {
-          "kind": "structure",
-          "name": "CheckedMonitor",
-          "qualified_name_hint": "Daoli.DSL.CheckedMonitor",
-          "line": 34
-        },
-        {
-          "kind": "def",
-          "name": "CheckedMonitor.atTime",
-          "qualified_name_hint": "Daoli.DSL.CheckedMonitor.atTime",
-          "line": 39
-        },
-        {
-          "kind": "inductive",
-          "name": "Grade",
-          "qualified_name_hint": "Daoli.DSL.Grade",
-          "line": 44
-        },
-        {
-          "kind": "def",
-          "name": "Grade.label",
-          "qualified_name_hint": "Daoli.DSL.Grade.label",
-          "line": 48
-        },
-        {
-          "kind": "structure",
-          "name": "Origin",
-          "qualified_name_hint": "Daoli.DSL.Origin",
-          "line": 54
-        },
-        {
-          "kind": "abbrev",
-          "name": "Marks",
-          "qualified_name_hint": "Daoli.DSL.Marks",
-          "line": 59
-        },
-        {
-          "kind": "abbrev",
-          "name": "Entry",
-          "qualified_name_hint": "Daoli.DSL.Entry",
-          "line": 60
-        },
-        {
-          "kind": "def",
-          "name": "insertMark",
-          "qualified_name_hint": "Daoli.DSL.insertMark",
-          "line": 62
-        },
-        {
-          "kind": "def",
-          "name": "closeMarks",
-          "qualified_name_hint": "Daoli.DSL.closeMarks",
-          "line": 68
-        },
-        {
-          "kind": "inductive",
-          "name": "MetadataEntry",
-          "qualified_name_hint": "Daoli.DSL.MetadataEntry",
-          "line": 103
-        },
-        {
-          "kind": "structure",
-          "name": "MetadataState",
-          "qualified_name_hint": "Daoli.DSL.MetadataState",
-          "line": 108
-        },
-        {
-          "kind": "def",
-          "name": "insertMetadataImported",
-          "qualified_name_hint": "Daoli.DSL.insertMetadataImported",
-          "line": 114
-        },
-        {
-          "kind": "def",
-          "name": "insertMetadataLocal",
-          "qualified_name_hint": "Daoli.DSL.insertMetadataLocal",
-          "line": 119
-        },
-        {
-          "kind": "def",
-          "name": "provenanceOf",
-          "qualified_name_hint": "Daoli.DSL.provenanceOf",
-          "line": 134
-        },
-        {
-          "kind": "def",
-          "name": "resolveMetaName",
-          "qualified_name_hint": "Daoli.DSL.resolveMetaName",
-          "line": 148
-        },
-        {
-          "kind": "def",
-          "name": "termRefs",
-          "qualified_name_hint": "Daoli.DSL.termRefs",
-          "line": 156
-        },
-        {
-          "kind": "def",
-          "name": "extractStrLit",
-          "qualified_name_hint": "Daoli.DSL.extractStrLit",
-          "line": 166
-        },
-        {
-          "kind": "def",
-          "name": "extractStrList",
-          "qualified_name_hint": "Daoli.DSL.extractStrList",
-          "line": 175
-        },
-        {
-          "kind": "def",
-          "name": "extractNatLit",
-          "qualified_name_hint": "Daoli.DSL.extractNatLit",
-          "line": 186
-        },
-        {
-          "kind": "def",
-          "name": "extractNameLit",
-          "qualified_name_hint": "Daoli.DSL.extractNameLit",
-          "line": 197
-        },
-        {
-          "kind": "def",
-          "name": "collectAdoptedOffers",
-          "qualified_name_hint": "Daoli.DSL.collectAdoptedOffers",
-          "line": 210
-        },
-        {
-          "kind": "def",
-          "name": "collectIdentRefs",
-          "qualified_name_hint": "Daoli.DSL.collectIdentRefs",
-          "line": 230
-        },
-        {
-          "kind": "inductive",
-          "name": "Check",
-          "qualified_name_hint": "Daoli.DSL.Check",
-          "line": 236
-        },
-        {
-          "kind": "def",
-          "name": "resolveDeclaredOffers",
-          "qualified_name_hint": "Daoli.DSL.resolveDeclaredOffers",
-          "line": 244
-        },
-        {
-          "kind": "def",
-          "name": "precheckMetadataRefs",
-          "qualified_name_hint": "Daoli.DSL.precheckMetadataRefs",
-          "line": 257
-        },
-        {
-          "kind": "def",
-          "name": "declareChecked",
-          "qualified_name_hint": "Daoli.DSL.declareChecked",
-          "line": 281
-        },
-        {
-          "kind": "def",
-          "name": "isHan",
-          "qualified_name_hint": "Daoli.DSL.isHan",
-          "line": 382
-        },
-        {
-          "kind": "def",
-          "name": "isWenIdRest",
-          "qualified_name_hint": "Daoli.DSL.isWenIdRest",
-          "line": 389
-        },
-        {
-          "kind": "def",
-          "name": "wenIdentFn",
-          "qualified_name_hint": "Daoli.DSL.wenIdentFn",
-          "line": 392
-        },
-        {
-          "kind": "def",
-          "name": "wenIdentNoAntiquot",
-          "qualified_name_hint": "Daoli.DSL.wenIdentNoAntiquot",
-          "line": 414
-        },
-        {
-          "kind": "def",
-          "name": "wenIdent",
-          "qualified_name_hint": "Daoli.DSL.wenIdent",
-          "line": 419
-        },
-        {
-          "kind": "def",
-          "name": "wenIdentNoAntiquot.formatter",
-          "qualified_name_hint": "Daoli.DSL.wenIdentNoAntiquot.formatter",
-          "line": 423
-        },
-        {
-          "kind": "def",
-          "name": "wenIdentNoAntiquot.parenthesizer",
-          "qualified_name_hint": "Daoli.DSL.wenIdentNoAntiquot.parenthesizer",
-          "line": 427
-        },
-        {
-          "kind": "def",
-          "name": "suffixed",
-          "qualified_name_hint": "Daoli.DSL.suffixed",
-          "line": 444
-        },
-        {
-          "kind": "def",
-          "name": "sectionRef",
-          "qualified_name_hint": "Daoli.DSL.sectionRef",
-          "line": 449
-        },
-        {
-          "kind": "def",
-          "name": "atomicDecls",
-          "qualified_name_hint": "Daoli.DSL.atomicDecls",
-          "line": 460
-        },
-        {
-          "kind": "def",
-          "name": "isStd3Profile",
-          "qualified_name_hint": "Daoli.DSL.isStd3Profile",
-          "line": 514
-        },
-        {
-          "kind": "def",
-          "name": "nameToTerm",
-          "qualified_name_hint": "Daoli.DSL.nameToTerm",
-          "line": 525
-        },
-        {
-          "kind": "def",
-          "name": "elabStructDecl",
-          "qualified_name_hint": "Daoli.DSL.elabStructDecl",
-          "line": 571
-        },
-        {
-          "kind": "def",
-          "name": "elabInductiveDecl",
-          "qualified_name_hint": "Daoli.DSL.elabInductiveDecl",
-          "line": 579
-        },
-        {
-          "kind": "def",
-          "name": "checkUnusedMetaName",
-          "qualified_name_hint": "Daoli.DSL.checkUnusedMetaName",
-          "line": 665
-        }
-      ],
-      "declaration_counts": {
-        "abbrev": 3,
-        "def": 33,
-        "inductive": 3,
-        "structure": 5
       },
       "textual_markers": {
         "sorry": [],
@@ -335703,124 +335412,6 @@
       },
       "print_axioms_commands": 0
     },
-    "638228b58a4d982e57907e2d994c0c21385e22c1bc97e628038b95335022932d": {
-      "byte_size": 15298,
-      "line_count": 268,
-      "imports": [
-        "StructuralRecurrence.Core",
-        "StructuralRecurrence.VitalitySpectrum",
-        "Becoming.DeadlineCore",
-        "Becoming.DownstreamConcernAndMediatedReturn",
-        "Becoming.ClosedCapture",
-        "Becoming.FinitePrefixFirewall",
-        "Becoming.Kernel.Modal"
-      ],
-      "declarations": [
-        {
-          "kind": "theorem",
-          "name": "truth_not_entails_empirical_certification",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.truth_not_entails_empirical_certification",
-          "line": 49
-        },
-        {
-          "kind": "theorem",
-          "name": "prefix_monitor_cannot_certify_eternal",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.prefix_monitor_cannot_certify_eternal",
-          "line": 65
-        },
-        {
-          "kind": "theorem",
-          "name": "feasibility_boundary_diagnosis_vs_turnaround",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.feasibility_boundary_diagnosis_vs_turnaround",
-          "line": 81
-        },
-        {
-          "kind": "theorem",
-          "name": "exact_diagnosis_late_vs_in_time_witness",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.exact_diagnosis_late_vs_in_time_witness",
-          "line": 92
-        },
-        {
-          "kind": "theorem",
-          "name": "closed_capture_inTime_vs_late_boundary",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.closed_capture_inTime_vs_late_boundary",
-          "line": 115
-        },
-        {
-          "kind": "theorem",
-          "name": "mediated_latency_excess_impossibility",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.mediated_latency_excess_impossibility",
-          "line": 131
-        },
-        {
-          "kind": "theorem",
-          "name": "l4_not_entails_towardLife",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.l4_not_entails_towardLife",
-          "line": 152
-        },
-        {
-          "kind": "theorem",
-          "name": "a2_not_entails_towardLife",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.a2_not_entails_towardLife",
-          "line": 167
-        },
-        {
-          "kind": "theorem",
-          "name": "l4_admits_clearEyed_one_way_drain",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.l4_admits_clearEyed_one_way_drain",
-          "line": 182
-        },
-        {
-          "kind": "structure",
-          "name": "JointAgentPair",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.JointAgentPair",
-          "line": 198
-        },
-        {
-          "kind": "def",
-          "name": "MutualAgreement",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.MutualAgreement",
-          "line": 206
-        },
-        {
-          "kind": "theorem",
-          "name": "collusive_agreement_not_entails_towardLife",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.collusive_agreement_not_entails_towardLife",
-          "line": 212
-        },
-        {
-          "kind": "theorem",
-          "name": "agreement_not_entails_external_renewal",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.agreement_not_entails_external_renewal",
-          "line": 229
-        },
-        {
-          "kind": "theorem",
-          "name": "towardLife_not_entails_viability",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.towardLife_not_entails_viability",
-          "line": 241
-        },
-        {
-          "kind": "theorem",
-          "name": "towardLife_not_entails_classUnceasing",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.towardLife_not_entails_classUnceasing",
-          "line": 256
-        }
-      ],
-      "declaration_counts": {
-        "def": 1,
-        "structure": 1,
-        "theorem": 13
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "6388fd9a3ba58aedb78de84ef8c44af227e5033b4524db1085772aae1bfd22b0": {
       "byte_size": 12816,
       "line_count": 269,
@@ -444770,6 +444361,297 @@
       },
       "print_axioms_commands": 0
     },
+    "8686f5d07fbf707c7a0629dddc6e137af0b2e9043f4d1e722d6fd08dcef8c619": {
+      "byte_size": 34756,
+      "line_count": 825,
+      "imports": [
+        "CompilerTarget",
+        "DaoliDSL.Notation",
+        "DaoliDSL.Glyphs",
+        "DaoliDSL.Object",
+        "Lean"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "CausalPolicy",
+          "qualified_name_hint": "Daoli.DSL.CausalPolicy",
+          "line": 21
+        },
+        {
+          "kind": "structure",
+          "name": "Reading",
+          "qualified_name_hint": "Daoli.DSL.Reading",
+          "line": 23
+        },
+        {
+          "kind": "structure",
+          "name": "Offer",
+          "qualified_name_hint": "Daoli.DSL.Offer",
+          "line": 30
+        },
+        {
+          "kind": "structure",
+          "name": "CheckedMonitor",
+          "qualified_name_hint": "Daoli.DSL.CheckedMonitor",
+          "line": 35
+        },
+        {
+          "kind": "def",
+          "name": "CheckedMonitor.atTime",
+          "qualified_name_hint": "Daoli.DSL.CheckedMonitor.atTime",
+          "line": 40
+        },
+        {
+          "kind": "inductive",
+          "name": "Grade",
+          "qualified_name_hint": "Daoli.DSL.Grade",
+          "line": 45
+        },
+        {
+          "kind": "def",
+          "name": "Grade.label",
+          "qualified_name_hint": "Daoli.DSL.Grade.label",
+          "line": 49
+        },
+        {
+          "kind": "structure",
+          "name": "Origin",
+          "qualified_name_hint": "Daoli.DSL.Origin",
+          "line": 55
+        },
+        {
+          "kind": "abbrev",
+          "name": "Marks",
+          "qualified_name_hint": "Daoli.DSL.Marks",
+          "line": 60
+        },
+        {
+          "kind": "abbrev",
+          "name": "Entry",
+          "qualified_name_hint": "Daoli.DSL.Entry",
+          "line": 61
+        },
+        {
+          "kind": "def",
+          "name": "insertMark",
+          "qualified_name_hint": "Daoli.DSL.insertMark",
+          "line": 63
+        },
+        {
+          "kind": "def",
+          "name": "closeMarks",
+          "qualified_name_hint": "Daoli.DSL.closeMarks",
+          "line": 69
+        },
+        {
+          "kind": "inductive",
+          "name": "MetadataEntry",
+          "qualified_name_hint": "Daoli.DSL.MetadataEntry",
+          "line": 104
+        },
+        {
+          "kind": "structure",
+          "name": "MetadataState",
+          "qualified_name_hint": "Daoli.DSL.MetadataState",
+          "line": 109
+        },
+        {
+          "kind": "def",
+          "name": "insertMetadataImported",
+          "qualified_name_hint": "Daoli.DSL.insertMetadataImported",
+          "line": 115
+        },
+        {
+          "kind": "def",
+          "name": "insertMetadataLocal",
+          "qualified_name_hint": "Daoli.DSL.insertMetadataLocal",
+          "line": 120
+        },
+        {
+          "kind": "def",
+          "name": "provenanceOf",
+          "qualified_name_hint": "Daoli.DSL.provenanceOf",
+          "line": 135
+        },
+        {
+          "kind": "def",
+          "name": "resolveMetaName",
+          "qualified_name_hint": "Daoli.DSL.resolveMetaName",
+          "line": 149
+        },
+        {
+          "kind": "def",
+          "name": "termRefs",
+          "qualified_name_hint": "Daoli.DSL.termRefs",
+          "line": 157
+        },
+        {
+          "kind": "def",
+          "name": "extractStrLit",
+          "qualified_name_hint": "Daoli.DSL.extractStrLit",
+          "line": 167
+        },
+        {
+          "kind": "def",
+          "name": "extractStrList",
+          "qualified_name_hint": "Daoli.DSL.extractStrList",
+          "line": 176
+        },
+        {
+          "kind": "def",
+          "name": "extractNatLit",
+          "qualified_name_hint": "Daoli.DSL.extractNatLit",
+          "line": 187
+        },
+        {
+          "kind": "def",
+          "name": "extractNameLit",
+          "qualified_name_hint": "Daoli.DSL.extractNameLit",
+          "line": 198
+        },
+        {
+          "kind": "def",
+          "name": "collectAdoptedOffers",
+          "qualified_name_hint": "Daoli.DSL.collectAdoptedOffers",
+          "line": 211
+        },
+        {
+          "kind": "def",
+          "name": "collectIdentRefs",
+          "qualified_name_hint": "Daoli.DSL.collectIdentRefs",
+          "line": 231
+        },
+        {
+          "kind": "inductive",
+          "name": "Check",
+          "qualified_name_hint": "Daoli.DSL.Check",
+          "line": 237
+        },
+        {
+          "kind": "def",
+          "name": "resolveDeclaredOffers",
+          "qualified_name_hint": "Daoli.DSL.resolveDeclaredOffers",
+          "line": 245
+        },
+        {
+          "kind": "def",
+          "name": "precheckMetadataRefs",
+          "qualified_name_hint": "Daoli.DSL.precheckMetadataRefs",
+          "line": 258
+        },
+        {
+          "kind": "def",
+          "name": "declareChecked",
+          "qualified_name_hint": "Daoli.DSL.declareChecked",
+          "line": 282
+        },
+        {
+          "kind": "def",
+          "name": "isHan",
+          "qualified_name_hint": "Daoli.DSL.isHan",
+          "line": 383
+        },
+        {
+          "kind": "def",
+          "name": "isWenIdRest",
+          "qualified_name_hint": "Daoli.DSL.isWenIdRest",
+          "line": 390
+        },
+        {
+          "kind": "def",
+          "name": "wenIdentFn",
+          "qualified_name_hint": "Daoli.DSL.wenIdentFn",
+          "line": 393
+        },
+        {
+          "kind": "def",
+          "name": "wenIdentNoAntiquot",
+          "qualified_name_hint": "Daoli.DSL.wenIdentNoAntiquot",
+          "line": 415
+        },
+        {
+          "kind": "def",
+          "name": "wenIdent",
+          "qualified_name_hint": "Daoli.DSL.wenIdent",
+          "line": 420
+        },
+        {
+          "kind": "def",
+          "name": "wenIdentNoAntiquot.formatter",
+          "qualified_name_hint": "Daoli.DSL.wenIdentNoAntiquot.formatter",
+          "line": 424
+        },
+        {
+          "kind": "def",
+          "name": "wenIdentNoAntiquot.parenthesizer",
+          "qualified_name_hint": "Daoli.DSL.wenIdentNoAntiquot.parenthesizer",
+          "line": 428
+        },
+        {
+          "kind": "def",
+          "name": "suffixed",
+          "qualified_name_hint": "Daoli.DSL.suffixed",
+          "line": 445
+        },
+        {
+          "kind": "def",
+          "name": "sectionRef",
+          "qualified_name_hint": "Daoli.DSL.sectionRef",
+          "line": 450
+        },
+        {
+          "kind": "def",
+          "name": "atomicDecls",
+          "qualified_name_hint": "Daoli.DSL.atomicDecls",
+          "line": 461
+        },
+        {
+          "kind": "def",
+          "name": "isStd3Profile",
+          "qualified_name_hint": "Daoli.DSL.isStd3Profile",
+          "line": 515
+        },
+        {
+          "kind": "def",
+          "name": "nameToTerm",
+          "qualified_name_hint": "Daoli.DSL.nameToTerm",
+          "line": 526
+        },
+        {
+          "kind": "def",
+          "name": "elabStructDecl",
+          "qualified_name_hint": "Daoli.DSL.elabStructDecl",
+          "line": 572
+        },
+        {
+          "kind": "def",
+          "name": "elabInductiveDecl",
+          "qualified_name_hint": "Daoli.DSL.elabInductiveDecl",
+          "line": 580
+        },
+        {
+          "kind": "def",
+          "name": "checkUnusedMetaName",
+          "qualified_name_hint": "Daoli.DSL.checkUnusedMetaName",
+          "line": 666
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 3,
+        "def": 33,
+        "inductive": 3,
+        "structure": 5
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "868c645ac25ecb52464ed13d10a81267a6a77bb98947460b8e31fb88caa4509d": {
       "byte_size": 4221,
       "line_count": 94,
@@ -451138,6 +451020,24 @@
         "structure": 2,
         "theorem": 28
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "892cf0de6b7e80780fb4d1025ecf1cdf247042b92757c6ff1c0546f63785e46d": {
+      "byte_size": 2544,
+      "line_count": 35,
+      "imports": [
+        "InstitutionalDynamics.ExitVsVoiceFeedback",
+        "InstitutionalDynamics.GenerationalRateRace"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -517112,6 +517012,180 @@
       },
       "print_axioms_commands": 0
     },
+    "a0a52c05684624d585cefd6593c00802110918ceba9b7455b248bc54bce7223f": {
+      "byte_size": 19838,
+      "line_count": 332,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.PremiseRecognition"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "HistorySplitBridge",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.HistorySplitBridge",
+          "line": 66
+        },
+        {
+          "kind": "def",
+          "name": "runSuffix",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.runSuffix",
+          "line": 71
+        },
+        {
+          "kind": "def",
+          "name": "obsAfter",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.obsAfter",
+          "line": 76
+        },
+        {
+          "kind": "def",
+          "name": "DistinguishingSuffix",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.DistinguishingSuffix",
+          "line": 80
+        },
+        {
+          "kind": "def",
+          "name": "inducedCoord",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.inducedCoord",
+          "line": 85
+        },
+        {
+          "kind": "def",
+          "name": "listConsHeadEq",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.listConsHeadEq",
+          "line": 89
+        },
+        {
+          "kind": "def",
+          "name": "listConsTailEq",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.listConsTailEq",
+          "line": 92
+        },
+        {
+          "kind": "def",
+          "name": "prodEq",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.prodEq",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "inducedCoord_refines_raw",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.inducedCoord_refines_raw",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "inducedCoord_cons_refines",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.inducedCoord_cons_refines",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "splitting_suffix_refutes_raw_closed_cert",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.splitting_suffix_refutes_raw_closed_cert",
+          "line": 115
+        },
+        {
+          "kind": "def",
+          "name": "xorSplitBridge",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.xorSplitBridge",
+          "line": 129
+        },
+        {
+          "kind": "theorem",
+          "name": "historySplit_separates_hidden_bit",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.historySplit_separates_hidden_bit",
+          "line": 136
+        },
+        {
+          "kind": "theorem",
+          "name": "order_widening_separates_blind_summary",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.order_widening_separates_blind_summary",
+          "line": 164
+        },
+        {
+          "kind": "structure",
+          "name": "ContinuousSignalMonitor",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.ContinuousSignalMonitor",
+          "line": 180
+        },
+        {
+          "kind": "def",
+          "name": "MonitorSoundBridge",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.MonitorSoundBridge",
+          "line": 186
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_prefix_never_certifies_eternal_emergence",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.finite_prefix_never_certifies_eternal_emergence",
+          "line": 195
+        },
+        {
+          "kind": "theorem",
+          "name": "delayed_collapse_never_certified_by_finite_logs",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.delayed_collapse_never_certified_by_finite_logs",
+          "line": 215
+        },
+        {
+          "kind": "structure",
+          "name": "TransientTerminalScore",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.TransientTerminalScore",
+          "line": 249
+        },
+        {
+          "kind": "def",
+          "name": "WeaklyDominates",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.WeaklyDominates",
+          "line": 254
+        },
+        {
+          "kind": "def",
+          "name": "tc1Arm0Score",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.tc1Arm0Score",
+          "line": 258
+        },
+        {
+          "kind": "def",
+          "name": "tc1Arm3Score",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.tc1Arm3Score",
+          "line": 262
+        },
+        {
+          "kind": "theorem",
+          "name": "transient_vs_terminal_pareto_incomparable",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.transient_vs_terminal_pareto_incomparable",
+          "line": 268
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_emergence_evaluative_independence",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.continuous_emergence_evaluative_independence",
+          "line": 286
+        },
+        {
+          "kind": "theorem",
+          "name": "transient_terminal_preference_not_entailed",
+          "qualified_name_hint": "ContinuousConceptEmergence.StageBoundaryCore.transient_terminal_preference_not_entailed",
+          "line": 299
+        }
+      ],
+      "declaration_counts": {
+        "def": 12,
+        "structure": 3,
+        "theorem": 10
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "a0ab33a103dbc2423f5b789fd557d5305d73d4dc347b4d894d2fb2f17f2783d0": {
       "byte_size": 48079,
       "line_count": 857,
@@ -563814,6 +563888,161 @@
       },
       "print_axioms_commands": 0
     },
+    "b1a1cf86b1547756d3da72a9bd47496f28bf66cf101ef0f9a3ace4258e00a148": {
+      "byte_size": 20157,
+      "line_count": 343,
+      "imports": [
+        "StructuralRecurrence.Core",
+        "StructuralRecurrence.VitalitySpectrum",
+        "Becoming.DeadlineCore",
+        "Becoming.DownstreamConcernAndMediatedReturn",
+        "Becoming.ClosedCapture",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.Diagonal"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "truth_not_entails_empirical_certification",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.truth_not_entails_empirical_certification",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "prefix_monitor_cannot_certify_eternal",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.prefix_monitor_cannot_certify_eternal",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "feasibility_boundary_diagnosis_vs_turnaround",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.feasibility_boundary_diagnosis_vs_turnaround",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "exact_diagnosis_late_vs_in_time_witness",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.exact_diagnosis_late_vs_in_time_witness",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "closed_capture_inTime_vs_late_boundary",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.closed_capture_inTime_vs_late_boundary",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "mediated_latency_excess_impossibility",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.mediated_latency_excess_impossibility",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "l4_not_entails_towardLife",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.l4_not_entails_towardLife",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "a2_not_entails_towardLife",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.a2_not_entails_towardLife",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "l4_admits_clearEyed_one_way_drain",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.l4_admits_clearEyed_one_way_drain",
+          "line": 189
+        },
+        {
+          "kind": "structure",
+          "name": "JointAgentPair",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.JointAgentPair",
+          "line": 205
+        },
+        {
+          "kind": "def",
+          "name": "MutualAgreement",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.MutualAgreement",
+          "line": 213
+        },
+        {
+          "kind": "theorem",
+          "name": "collusive_agreement_not_entails_towardLife",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.collusive_agreement_not_entails_towardLife",
+          "line": 219
+        },
+        {
+          "kind": "theorem",
+          "name": "agreement_not_entails_external_renewal",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.agreement_not_entails_external_renewal",
+          "line": 236
+        },
+        {
+          "kind": "theorem",
+          "name": "towardLife_not_entails_viability",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.towardLife_not_entails_viability",
+          "line": 248
+        },
+        {
+          "kind": "theorem",
+          "name": "towardLife_not_entails_classUnceasing",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.towardLife_not_entails_classUnceasing",
+          "line": 263
+        },
+        {
+          "kind": "theorem",
+          "name": "local_family_never_exhausts_unfolding",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.local_family_never_exhausts_unfolding",
+          "line": 281
+        },
+        {
+          "kind": "theorem",
+          "name": "no_complete_internal_readout_of_nontrivial_domain",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.no_complete_internal_readout_of_nontrivial_domain",
+          "line": 294
+        },
+        {
+          "kind": "theorem",
+          "name": "open_unfolding_constructive_witness",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.open_unfolding_constructive_witness",
+          "line": 303
+        },
+        {
+          "kind": "structure",
+          "name": "OpenDynamicalNexus",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.OpenDynamicalNexus",
+          "line": 315
+        },
+        {
+          "kind": "def",
+          "name": "HoldsOpenDynamicalNexus",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.HoldsOpenDynamicalNexus",
+          "line": 322
+        },
+        {
+          "kind": "theorem",
+          "name": "dynamical_nexus_with_unfolding_not_entails_towardLife",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.dynamical_nexus_with_unfolding_not_entails_towardLife",
+          "line": 329
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "structure": 2,
+        "theorem": 17
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "b1c39d150e3badfc8efc85c638be911ede74b498a4b6aabb20cd02de8bdd7937": {
       "byte_size": 3786,
       "line_count": 75,
@@ -603999,6 +604228,237 @@
       },
       "print_axioms_commands": 0
     },
+    "bcb9a06e431bf0f6833b2f1edf605ecca198dec6e6a1057a1d9e49d5a40b6f5b": {
+      "byte_size": 31298,
+      "line_count": 578,
+      "imports": [
+        "Becoming.Prelude",
+        "Becoming.CoreHelpers",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "ceilSteps",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.ceilSteps",
+          "line": 73
+        },
+        {
+          "kind": "def",
+          "name": "rateStep",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.rateStep",
+          "line": 77
+        },
+        {
+          "kind": "def",
+          "name": "rateOrbit",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.rateOrbit",
+          "line": 81
+        },
+        {
+          "kind": "def",
+          "name": "rateStepRel",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.rateStepRel",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "rateStep_ge_of_le",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.rateStep_ge_of_le",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "rateStep_sub_of_le",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.rateStep_sub_of_le",
+          "line": 94
+        },
+        {
+          "kind": "theorem",
+          "name": "rateOrbit_eq_sub",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.rateOrbit_eq_sub",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_le_of_sub_le",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.sub_le_of_sub_le",
+          "line": 112
+        },
+        {
+          "kind": "def",
+          "name": "rateDissipativeComponent",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.rateDissipativeComponent",
+          "line": 121
+        },
+        {
+          "kind": "theorem",
+          "name": "rate_race_stability_invariant",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.rate_race_stability_invariant",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "rate_race_exhaustion_bound",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.rate_race_exhaustion_bound",
+          "line": 176
+        },
+        {
+          "kind": "theorem",
+          "name": "rate_race_overshoot_wall",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.rate_race_overshoot_wall",
+          "line": 217
+        },
+        {
+          "kind": "def",
+          "name": "khaldunTrace",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.khaldunTrace",
+          "line": 244
+        },
+        {
+          "kind": "theorem",
+          "name": "khaldunTrace_early_ge",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.khaldunTrace_early_ge",
+          "line": 250
+        },
+        {
+          "kind": "theorem",
+          "name": "khaldunTrace_post_eq",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.khaldunTrace_post_eq",
+          "line": 264
+        },
+        {
+          "kind": "theorem",
+          "name": "khaldun_erosion_breaches_within_bound",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.khaldun_erosion_breaches_within_bound",
+          "line": 287
+        },
+        {
+          "kind": "def",
+          "name": "hongMouths",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.hongMouths",
+          "line": 309
+        },
+        {
+          "kind": "def",
+          "name": "hongFields",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.hongFields",
+          "line": 312
+        },
+        {
+          "kind": "def",
+          "name": "hongCrossoverStep",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.hongCrossoverStep",
+          "line": 315
+        },
+        {
+          "kind": "def",
+          "name": "hongReserve",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.hongReserve",
+          "line": 319
+        },
+        {
+          "kind": "theorem",
+          "name": "hongMouths_sub_hongFields_pos",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.hongMouths_sub_hongFields_pos",
+          "line": 324
+        },
+        {
+          "kind": "theorem",
+          "name": "hongFields_lt_hongMouths_ge",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.hongFields_lt_hongMouths_ge",
+          "line": 357
+        },
+        {
+          "kind": "theorem",
+          "name": "hongReserve_drops_post_crossover",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.hongReserve_drops_post_crossover",
+          "line": 378
+        },
+        {
+          "kind": "theorem",
+          "name": "hong_rate_race_crossover_and_depletion",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.hong_rate_race_crossover_and_depletion",
+          "line": 429
+        },
+        {
+          "kind": "def",
+          "name": "ratePrefix",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.ratePrefix",
+          "line": 447
+        },
+        {
+          "kind": "theorem",
+          "name": "khaldun_prefix_matches_stable",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.khaldun_prefix_matches_stable",
+          "line": 452
+        },
+        {
+          "kind": "theorem",
+          "name": "generational_finite_prefix_never_certifies",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.generational_finite_prefix_never_certifies",
+          "line": 486
+        },
+        {
+          "kind": "structure",
+          "name": "RateRaceCfg",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.RateRaceCfg",
+          "line": 526
+        },
+        {
+          "kind": "structure",
+          "name": "RateRaceValue",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.RateRaceValue",
+          "line": 533
+        },
+        {
+          "kind": "def",
+          "name": "RateRaceMechanicsLaw",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.RateRaceMechanicsLaw",
+          "line": 538
+        },
+        {
+          "kind": "def",
+          "name": "RateRaceNormativeTarget",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.RateRaceNormativeTarget",
+          "line": 545
+        },
+        {
+          "kind": "def",
+          "name": "rateRaceWitnessCfg",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.rateRaceWitnessCfg",
+          "line": 548
+        },
+        {
+          "kind": "theorem",
+          "name": "rateRaceWitnessCfg_satisfies",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.rateRaceWitnessCfg_satisfies",
+          "line": 551
+        },
+        {
+          "kind": "theorem",
+          "name": "generational_mechanics_never_entails_value",
+          "qualified_name_hint": "InstitutionalDynamics.GenerationalRateRace.generational_mechanics_never_entails_value",
+          "line": 564
+        }
+      ],
+      "declaration_counts": {
+        "def": 14,
+        "structure": 2,
+        "theorem": 18
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "bcd46cbecbd4173232cba5ba15f11f9b22acebb44f65561e459955e5f7f5129f": {
       "byte_size": 160677,
       "line_count": 2781,
@@ -629904,6 +630364,225 @@
       },
       "print_axioms_commands": 39
     },
+    "c5adf26f976b3d767a18d50be8a0783df28c78d277f5edb0f92250688a7d11cb": {
+      "byte_size": 23337,
+      "line_count": 425,
+      "imports": [
+        "Becoming.Prelude",
+        "Becoming.CoreHelpers",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "FiberEq",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.FiberEq",
+          "line": 69
+        },
+        {
+          "kind": "inductive",
+          "name": "FiberReach",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.FiberReach",
+          "line": 73
+        },
+        {
+          "kind": "theorem",
+          "name": "internal_voice_blind_to_captured_degradation",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.internal_voice_blind_to_captured_degradation",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "inductive_partition_voice_invariance",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.inductive_partition_voice_invariance",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "captured_voice_trace_stays_silent",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.captured_voice_trace_stays_silent",
+          "line": 119
+        },
+        {
+          "kind": "structure",
+          "name": "ExitConfig",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.ExitConfig",
+          "line": 131
+        },
+        {
+          "kind": "def",
+          "name": "stepReserve",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.stepReserve",
+          "line": 139
+        },
+        {
+          "kind": "def",
+          "name": "reserveTrace",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.reserveTrace",
+          "line": 143
+        },
+        {
+          "kind": "def",
+          "name": "ResponseTriggered",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.ResponseTriggered",
+          "line": 148
+        },
+        {
+          "kind": "def",
+          "name": "DrainThresholdReached",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.DrainThresholdReached",
+          "line": 152
+        },
+        {
+          "kind": "def",
+          "name": "netExitGap",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.netExitGap",
+          "line": 156
+        },
+        {
+          "kind": "def",
+          "name": "exitTriggerSteps",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.exitTriggerSteps",
+          "line": 161
+        },
+        {
+          "kind": "theorem",
+          "name": "stepReserve_sub_of_le",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.stepReserve_sub_of_le",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "reserveTrace_eq_sub",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.reserveTrace_eq_sub",
+          "line": 171
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_le_of_sub_le",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.sub_le_of_sub_le",
+          "line": 182
+        },
+        {
+          "kind": "theorem",
+          "name": "stepReserve_ge_of_le",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.stepReserve_ge_of_le",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "reserveTrace_ge_init",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.reserveTrace_ge_init",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "netExitGap_pos",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.netExitGap_pos",
+          "line": 198
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_self_sub_ge",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.sub_self_sub_ge",
+          "line": 203
+        },
+        {
+          "kind": "theorem",
+          "name": "credible_exit_triggers_finite_step_correction",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.credible_exit_triggers_finite_step_correction",
+          "line": 223
+        },
+        {
+          "kind": "theorem",
+          "name": "credible_exit_reaches_drain_threshold",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.credible_exit_reaches_drain_threshold",
+          "line": 275
+        },
+        {
+          "kind": "theorem",
+          "name": "monopoly_blocked_exit_unchecked_forever",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.monopoly_blocked_exit_unchecked_forever",
+          "line": 297
+        },
+        {
+          "kind": "def",
+          "name": "voicePrefix",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.voicePrefix",
+          "line": 327
+        },
+        {
+          "kind": "def",
+          "name": "captureTurnTrace",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.captureTurnTrace",
+          "line": 332
+        },
+        {
+          "kind": "theorem",
+          "name": "captureTurnTrace_prefix_agrees",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.captureTurnTrace_prefix_agrees",
+          "line": 335
+        },
+        {
+          "kind": "theorem",
+          "name": "exit_voice_finite_prefix_never_certifies",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.exit_voice_finite_prefix_never_certifies",
+          "line": 355
+        },
+        {
+          "kind": "structure",
+          "name": "ExitVoiceValue",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.ExitVoiceValue",
+          "line": 379
+        },
+        {
+          "kind": "def",
+          "name": "ExitVoiceMechanicsLaw",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.ExitVoiceMechanicsLaw",
+          "line": 384
+        },
+        {
+          "kind": "def",
+          "name": "ExitVoiceNormativeTarget",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.ExitVoiceNormativeTarget",
+          "line": 392
+        },
+        {
+          "kind": "def",
+          "name": "exitVoiceWitnessCfg",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.exitVoiceWitnessCfg",
+          "line": 396
+        },
+        {
+          "kind": "theorem",
+          "name": "exitVoiceWitnessCfg_satisfies",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.exitVoiceWitnessCfg_satisfies",
+          "line": 399
+        },
+        {
+          "kind": "theorem",
+          "name": "exit_voice_mechanics_never_entails_value",
+          "qualified_name_hint": "InstitutionalDynamics.ExitVsVoiceFeedback.exit_voice_mechanics_never_entails_value",
+          "line": 411
+        }
+      ],
+      "declaration_counts": {
+        "def": 12,
+        "inductive": 1,
+        "structure": 2,
+        "theorem": 17
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "c5bd28266d38a2db108955263215706a75815aa72281643d1f544fb17d50964a": {
       "byte_size": 7729,
       "line_count": 178,
@@ -643426,6 +644105,182 @@
         "unsafe": []
       },
       "print_axioms_commands": 6
+    },
+    "ca58e278e107bd6f6134f4e5f62df9630a4e223aa31d02e8f85cfde39a9eca00": {
+      "byte_size": 13241,
+      "line_count": 271,
+      "imports": [
+        "CompilerTarget",
+        "DaoliDSL.Notation",
+        "DaoliDSL.Glyphs"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "LossStatus",
+          "qualified_name_hint": "Daoli.DSL.Object.LossStatus",
+          "line": 29
+        },
+        {
+          "kind": "inductive",
+          "name": "BoundaryStratum",
+          "qualified_name_hint": "Daoli.DSL.Object.BoundaryStratum",
+          "line": 37
+        },
+        {
+          "kind": "inductive",
+          "name": "OpenBoundaryTag",
+          "qualified_name_hint": "Daoli.DSL.Object.OpenBoundaryTag",
+          "line": 42
+        },
+        {
+          "kind": "def",
+          "name": "LossStatus.isPreserving",
+          "qualified_name_hint": "Daoli.DSL.Object.LossStatus.isPreserving",
+          "line": 46
+        },
+        {
+          "kind": "def",
+          "name": "LossStatus.isBlindnessRisk",
+          "qualified_name_hint": "Daoli.DSL.Object.LossStatus.isBlindnessRisk",
+          "line": 52
+        },
+        {
+          "kind": "def",
+          "name": "BoundaryStratum.toSurfaceStratum",
+          "qualified_name_hint": "Daoli.DSL.Object.BoundaryStratum.toSurfaceStratum",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "boundaryStratum_allows_lean_anchors",
+          "qualified_name_hint": "Daoli.DSL.Object.boundaryStratum_allows_lean_anchors",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "object_boundary_stratum_safe",
+          "qualified_name_hint": "Daoli.DSL.Object.object_boundary_stratum_safe",
+          "line": 66
+        },
+        {
+          "kind": "def",
+          "name": "OpenBoundaryTag.hasOpenLocus",
+          "qualified_name_hint": "Daoli.DSL.Object.OpenBoundaryTag.hasOpenLocus",
+          "line": 71
+        },
+        {
+          "kind": "structure",
+          "name": "ObservableObject",
+          "qualified_name_hint": "Daoli.DSL.Object.ObservableObject",
+          "line": 80
+        },
+        {
+          "kind": "abbrev",
+          "name": "«界体»",
+          "qualified_name_hint": "Daoli.DSL.Object.«界体»",
+          "line": 91
+        },
+        {
+          "kind": "def",
+          "name": "ObservableObject.obsAgree",
+          "qualified_name_hint": "Daoli.DSL.Object.ObservableObject.obsAgree",
+          "line": 95
+        },
+        {
+          "kind": "def",
+          "name": "ObservableObject.reserveSafe",
+          "qualified_name_hint": "Daoli.DSL.Object.ObservableObject.reserveSafe",
+          "line": 100
+        },
+        {
+          "kind": "def",
+          "name": "ObservableObject.uncoupledSubprocess",
+          "qualified_name_hint": "Daoli.DSL.Object.ObservableObject.uncoupledSubprocess",
+          "line": 105
+        },
+        {
+          "kind": "structure",
+          "name": "StepLedger",
+          "qualified_name_hint": "Daoli.DSL.Object.StepLedger",
+          "line": 113
+        },
+        {
+          "kind": "abbrev",
+          "name": "«行迹»",
+          "qualified_name_hint": "Daoli.DSL.Object.«行迹»",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "object_fiber_collision_refutes_exact_cert",
+          "qualified_name_hint": "Daoli.DSL.Object.object_fiber_collision_refutes_exact_cert",
+          "line": 130
+        },
+        {
+          "kind": "theorem",
+          "name": "object_uncoupled_step_invariant",
+          "qualified_name_hint": "Daoli.DSL.Object.object_uncoupled_step_invariant",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "object_non_disturbing_trace_preserves_obs",
+          "qualified_name_hint": "Daoli.DSL.Object.object_non_disturbing_trace_preserves_obs",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "object_dissipative_step_preserves_sublevel",
+          "qualified_name_hint": "Daoli.DSL.Object.object_dissipative_step_preserves_sublevel",
+          "line": 177
+        },
+        {
+          "kind": "theorem",
+          "name": "object_coupled_dissipative_preserves_sublevel",
+          "qualified_name_hint": "Daoli.DSL.Object.object_coupled_dissipative_preserves_sublevel",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "object_step_reserve_preserves_floor",
+          "qualified_name_hint": "Daoli.DSL.Object.object_step_reserve_preserves_floor",
+          "line": 215
+        },
+        {
+          "kind": "theorem",
+          "name": "object_open_future_preserved_under_handoff",
+          "qualified_name_hint": "Daoli.DSL.Object.object_open_future_preserved_under_handoff",
+          "line": 233
+        },
+        {
+          "kind": "theorem",
+          "name": "object_finite_ledger_never_eternal",
+          "qualified_name_hint": "Daoli.DSL.Object.object_finite_ledger_never_eternal",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "object_dynamics_cannot_entail_normative",
+          "qualified_name_hint": "Daoli.DSL.Object.object_dynamics_cannot_entail_normative",
+          "line": 262
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 2,
+        "def": 7,
+        "inductive": 3,
+        "structure": 2,
+        "theorem": 11
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "ca86bd879e469dff052ef6134789cc4755d64132c769e4db77b5889fa574b59d": {
       "byte_size": 6494,
@@ -731167,6 +732022,289 @@
       },
       "print_axioms_commands": 0
     },
+    "e87fd837a520eb3d1893fab0ad89e1ced2b3ec68b1c377411d072089026b5759": {
+      "byte_size": 33171,
+      "line_count": 609,
+      "imports": [
+        "ContinuousConceptEmergence.StageBoundaryCore",
+        "RealDynamics.FrobeniusResidual",
+        "ConstructiveSynthesis.VilleSupermartingale",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "SymmetricLaw",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw",
+          "line": 69
+        },
+        {
+          "kind": "def",
+          "name": "expectScalar",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.expectScalar",
+          "line": 80
+        },
+        {
+          "kind": "def",
+          "name": "firstOrderMean",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.firstOrderMean",
+          "line": 85
+        },
+        {
+          "kind": "def",
+          "name": "secondOrderStein",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.secondOrderStein",
+          "line": 90
+        },
+        {
+          "kind": "def",
+          "name": "bilinearInteraction",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.bilinearInteraction",
+          "line": 95
+        },
+        {
+          "kind": "def",
+          "name": "cubicInteraction",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.cubicInteraction",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "expectScalar_eq_zero_of_odd",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.expectScalar_eq_zero_of_odd",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "even_interaction_first_order_blind",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.even_interaction_first_order_blind",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "bilinearInteraction_even",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.bilinearInteraction_even",
+          "line": 135
+        },
+        {
+          "kind": "theorem",
+          "name": "bilinear_first_order_blind",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.bilinear_first_order_blind",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "odd_interaction_second_order_stein_blind",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.odd_interaction_second_order_stein_blind",
+          "line": 153
+        },
+        {
+          "kind": "theorem",
+          "name": "cubicInteraction_odd",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.cubicInteraction_odd",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "cubic_second_order_stein_blind",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.cubic_second_order_stein_blind",
+          "line": 173
+        },
+        {
+          "kind": "def",
+          "name": "steinRank2Op",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.steinRank2Op",
+          "line": 187
+        },
+        {
+          "kind": "def",
+          "name": "wPlusOf",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.wPlusOf",
+          "line": 191
+        },
+        {
+          "kind": "def",
+          "name": "wMinusOf",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.wMinusOf",
+          "line": 195
+        },
+        {
+          "kind": "def",
+          "name": "quadConcept",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.quadConcept",
+          "line": 199
+        },
+        {
+          "kind": "def",
+          "name": "matTranspose",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.matTranspose",
+          "line": 203
+        },
+        {
+          "kind": "def",
+          "name": "matMul",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.matMul",
+          "line": 207
+        },
+        {
+          "kind": "def",
+          "name": "IsOrthogonal",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.IsOrthogonal",
+          "line": 211
+        },
+        {
+          "kind": "theorem",
+          "name": "one_div_sqrt_two_sq",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.one_div_sqrt_two_sq",
+          "line": 214
+        },
+        {
+          "kind": "theorem",
+          "name": "wPlusMinus_orthonormal",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.wPlusMinus_orthonormal",
+          "line": 218
+        },
+        {
+          "kind": "theorem",
+          "name": "steinRank2Op_eq_bilinear_symm",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.steinRank2Op_eq_bilinear_symm",
+          "line": 238
+        },
+        {
+          "kind": "theorem",
+          "name": "quadConcept_recovers_bilinear",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.quadConcept_recovers_bilinear",
+          "line": 252
+        },
+        {
+          "kind": "theorem",
+          "name": "matVec_steinRank2Op",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.matVec_steinRank2Op",
+          "line": 264
+        },
+        {
+          "kind": "theorem",
+          "name": "frobSqNorm_steinRank2Op",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.frobSqNorm_steinRank2Op",
+          "line": 276
+        },
+        {
+          "kind": "theorem",
+          "name": "steinRank2Op_spectral_eigengap",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.steinRank2Op_spectral_eigengap",
+          "line": 316
+        },
+        {
+          "kind": "theorem",
+          "name": "matMul_steinRank2Op_matTranspose",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.matMul_steinRank2Op_matTranspose",
+          "line": 346
+        },
+        {
+          "kind": "theorem",
+          "name": "steinRank2Op_orthogonal_invariant",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.steinRank2Op_orthogonal_invariant",
+          "line": 375
+        },
+        {
+          "kind": "def",
+          "name": "signBool",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.signBool",
+          "line": 411
+        },
+        {
+          "kind": "theorem",
+          "name": "signBool_not",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.signBool_not",
+          "line": 414
+        },
+        {
+          "kind": "def",
+          "name": "rademacher3Sample",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3Sample",
+          "line": 418
+        },
+        {
+          "kind": "def",
+          "name": "rademacher3Law",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3Law",
+          "line": 425
+        },
+        {
+          "kind": "def",
+          "name": "basisE0",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.basisE0",
+          "line": 442
+        },
+        {
+          "kind": "def",
+          "name": "basisE1",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.basisE1",
+          "line": 445
+        },
+        {
+          "kind": "def",
+          "name": "basisE2",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.basisE2",
+          "line": 448
+        },
+        {
+          "kind": "def",
+          "name": "coneHeadroom",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.coneHeadroom",
+          "line": 451
+        },
+        {
+          "kind": "def",
+          "name": "order2BirthTriggers",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.order2BirthTriggers",
+          "line": 455
+        },
+        {
+          "kind": "theorem",
+          "name": "rademacher3_stage0_separation_and_degree3_wall",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3_stage0_separation_and_degree3_wall",
+          "line": 469
+        },
+        {
+          "kind": "def",
+          "name": "headroomAfterBirth",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.headroomAfterBirth",
+          "line": 557
+        },
+        {
+          "kind": "theorem",
+          "name": "ville_null_false_birth_ceiling",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.ville_null_false_birth_ceiling",
+          "line": 564
+        },
+        {
+          "kind": "theorem",
+          "name": "subthreshold_birth_does_not_entail_survival",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.subthreshold_birth_does_not_entail_survival",
+          "line": 575
+        },
+        {
+          "kind": "theorem",
+          "name": "w_subthreshold_snr_birth_without_survival_witness",
+          "qualified_name_hint": "ContinuousConceptEmergence.NonlinearSpectralBridge.w_subthreshold_snr_birth_without_survival_witness",
+          "line": 593
+        }
+      ],
+      "declaration_counts": {
+        "def": 21,
+        "structure": 1,
+        "theorem": 21
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "e88283cc6644791844133a862de06f429efd176400f7eda9666fa3ddbe907187": {
       "byte_size": 12477,
       "line_count": 296,
@@ -753804,6 +754942,25 @@
       },
       "print_axioms_commands": 0
     },
+    "eebbbe05d00b7e17f5d53901852ce1c554a652a98f6d0aa2eb0850cde9b8c169": {
+      "byte_size": 1219,
+      "line_count": 20,
+      "imports": [
+        "ContinuousConceptEmergence.StageBoundaryCore",
+        "ContinuousConceptEmergence.NonlinearSpectralBridge",
+        "ContinuousConceptEmergence.PassThroughBoundary"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "eebd07acb36c5b12c17df2b35b4f9ef1d71781e365df086bc7fd325ae761e78e": {
       "byte_size": 132624,
       "line_count": 2191,
@@ -775656,6 +776813,115 @@
         "inductive": 1,
         "structure": 4,
         "theorem": 6
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "f4dc11fcbf445e1ac005a7ce4206f48a1ca84af8219ba2de8940b1848ec34006": {
+      "byte_size": 17148,
+      "line_count": 287,
+      "imports": [
+        "ContinuousConceptEmergence.StageBoundaryCore",
+        "RealDynamics.OperationalDichotomy",
+        "RealDynamics.FrobeniusResidual",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "decayedChannelNorm",
+          "qualified_name_hint": "ContinuousConceptEmergence.PassThroughBoundary.decayedChannelNorm",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "weight_decay_passthrough_shrinkage",
+          "qualified_name_hint": "ContinuousConceptEmergence.PassThroughBoundary.weight_decay_passthrough_shrinkage",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "passthrough_floor_vs_severing_dichotomy",
+          "qualified_name_hint": "ContinuousConceptEmergence.PassThroughBoundary.passthrough_floor_vs_severing_dichotomy",
+          "line": 99
+        },
+        {
+          "kind": "structure",
+          "name": "SplitResidualTraj",
+          "qualified_name_hint": "ContinuousConceptEmergence.PassThroughBoundary.SplitResidualTraj",
+          "line": 119
+        },
+        {
+          "kind": "def",
+          "name": "AnchorLockedPhase2",
+          "qualified_name_hint": "ContinuousConceptEmergence.PassThroughBoundary.AnchorLockedPhase2",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "anchor_lock_exact_retention",
+          "qualified_name_hint": "ContinuousConceptEmergence.PassThroughBoundary.anchor_lock_exact_retention",
+          "line": 132
+        },
+        {
+          "kind": "theorem",
+          "name": "subcadence_emergence_wall",
+          "qualified_name_hint": "ContinuousConceptEmergence.PassThroughBoundary.subcadence_emergence_wall",
+          "line": 149
+        },
+        {
+          "kind": "structure",
+          "name": "DualPhasePerformance",
+          "qualified_name_hint": "ContinuousConceptEmergence.PassThroughBoundary.DualPhasePerformance",
+          "line": 174
+        },
+        {
+          "kind": "def",
+          "name": "linearScalarization",
+          "qualified_name_hint": "ContinuousConceptEmergence.PassThroughBoundary.linearScalarization",
+          "line": 180
+        },
+        {
+          "kind": "theorem",
+          "name": "pareto_incomparable_scalarization_reversal",
+          "qualified_name_hint": "ContinuousConceptEmergence.PassThroughBoundary.pareto_incomparable_scalarization_reversal",
+          "line": 189
+        },
+        {
+          "kind": "def",
+          "name": "tc1Arm0Perf",
+          "qualified_name_hint": "ContinuousConceptEmergence.PassThroughBoundary.tc1Arm0Perf",
+          "line": 223
+        },
+        {
+          "kind": "def",
+          "name": "tc1Arm3Perf",
+          "qualified_name_hint": "ContinuousConceptEmergence.PassThroughBoundary.tc1Arm3Perf",
+          "line": 227
+        },
+        {
+          "kind": "theorem",
+          "name": "tc1_stage1_h2_honest_defeat_separation",
+          "qualified_name_hint": "ContinuousConceptEmergence.PassThroughBoundary.tc1_stage1_h2_honest_defeat_separation",
+          "line": 234
+        },
+        {
+          "kind": "theorem",
+          "name": "passthrough_tradeoff_evaluative_independence",
+          "qualified_name_hint": "ContinuousConceptEmergence.PassThroughBoundary.passthrough_tradeoff_evaluative_independence",
+          "line": 264
+        }
+      ],
+      "declaration_counts": {
+        "def": 5,
+        "structure": 2,
+        "theorem": 7
       },
       "textual_markers": {
         "sorry": [],

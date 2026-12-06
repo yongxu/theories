@@ -13,6 +13,7 @@ class FrontConsistencyTest(unittest.TestCase):
         cls.receipt = json.loads((root / live_metrics.BECOMING_RECEIPT).read_text(encoding='utf-8'))
         cls.pages = {name: (root / 'theories/becoming' / name).read_text(encoding='utf-8')
                      for name in ('topics/CANONICAL-MAP.md', 'topics/CANONICAL-MAP.zh.md',
+                                  'results/KERNEL-INDEX.md',
                                   'ONE-PAGE.md', 'ONE-PAGE.zh.md',
                                   'ALIGNMENT-FOUNDATION.md',
                                   'topics/HUMAN-AUDIT-GUIDE.md', 'chapters/08-METHOD.md')}
@@ -42,13 +43,16 @@ class FrontConsistencyTest(unittest.TestCase):
         closure, core = lean['closure_modules'], lean['core_modules']
         thms, decls = lean['theorems'], lean['declarations']
         canonical = self.pages['topics/CANONICAL-MAP.md']
-        self.check_line(canonical, '*Verification ledger', f'core receipt `{utc}`')
-        self.check_line(canonical, '*Generated deterministically', f"receipt `{lean['receipt']}`")
-        for name, prefix, qualifier in [('topics/CANONICAL-MAP.md', '| **Core Lean Spine', 'core closure'),
-                                        ('ALIGNMENT-FOUNDATION.md', '- **`0`-Axiom Core Spine', 'closure')]:
-            with self.subTest(page=name):
-                self.check_line(self.pages[name], prefix, f'`{utc}`', f'`{closure}` {qualifier} modules',
-                                f'`{core}` core', f'`{thms}` theorems', f'`{decls}` authored declarations')
+        self.assertIn('KERNEL-INDEX.md', canonical)
+        self.assertIn('CANONICAL-MAP-2026-12-07.md', canonical)
+        core_layers = json.loads((live_metrics.ROOT / 'theories/becoming/results/data/core-layers.json').read_text(encoding='utf-8'))
+        total_becoming = core_layers['core_summary']['total_becoming_modules']
+        kernel_index = self.pages['results/KERNEL-INDEX.md']
+        self.check_line(kernel_index, '- **Receipt UTC:**', f'`{utc}`')
+        self.check_line(kernel_index, '- **Total `Becoming.*` files:**', f'`{total_becoming}`')
+        self.check_line(self.pages['ALIGNMENT-FOUNDATION.md'], '- **`0`-Axiom Core Spine', f'`{utc}`',
+                        f'`{closure}` closure modules', f'`{core}` core', f'`{thms}` theorems',
+                        f'`{decls}` authored declarations')
         guide = self.pages['topics/HUMAN-AUDIT-GUIDE.md']
         self.check_line(guide, '| [Step 1]', f'`{closure}` closure', f'`{core}` core',
                         f'`{decls}` decls', f'`{thms}` thms')
@@ -65,7 +69,7 @@ class FrontConsistencyTest(unittest.TestCase):
         self.assertEqual(periphery, self.metrics['periphery'])
         total = periphery['total']
         for name, prefix, total_field in (
-            ('topics/CANONICAL-MAP.md', '| **Extended Domains', f'`{total}/{total}` fresh modules'),
+            ('results/KERNEL-INDEX.md', '- **Total active modules:**', f'`{total}`'),
             ('ALIGNMENT-FOUNDATION.md', '- **Extended Domains', f'`{total}/{total}` modules'),
             ('topics/HUMAN-AUDIT-GUIDE.md', '- `check_periphery.py --check-stale`', f'"total": {total},'),
         ):
@@ -88,7 +92,9 @@ class FrontConsistencyTest(unittest.TestCase):
                 with self.subTest(page=name, pkg=pkg):
                     self.assertIn(pkg, self.pages[name])
         zh_canon = self.pages['topics/CANONICAL-MAP.zh.md']
-        self.assertIn(f"`{self.metrics['periphery']['total']}/{self.metrics['periphery']['total']}`", zh_canon)
+        self.assertIn('KERNEL-INDEX.md', zh_canon)
+        self.assertIn('CANONICAL-MAP-2026-12-07.zh.md', zh_canon)
+        self.assertIn(f"`{self.metrics['periphery']['total']}`", self.pages['results/KERNEL-INDEX.md'])
 
     def test_repository_runtime_count_is_live(self):
         prefix = '- `(cd experiments/guarded-alignment-runtime'

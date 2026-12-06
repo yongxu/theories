@@ -7,6 +7,23 @@
 
 798 registered results: 767 with a recorded Lean receipt (`recorded-checked`), 20 reviewed at their stated scope (`reviewed-scoped`), 3 open targets (`open`), 7 superseded (`superseded`) and 1 withdrawn (`withdrawn`). Results not yet migrated keep their existing sources and are not counted here. `recorded-checked` credits an existing Lean receipt and `reviewed-scoped` an existing substantive review; neither certifies a stronger claim. Files, checks and repeated acceptances are not independent results. Each row links the result's record, which names its premises, evidence and boundary.
 
+<a id="主干分层视图-core-spine-by-dependency-tier-tier-0--tier-1--tier-2"></a>
+## Core spine by dependency tier (Tier 0 / Tier 1 / Tier 2)
+
+Computed purely from live record DAG topology and Lean bindings (zero edits to sealed JSONs): **Tier 0 Mother Laws (`0`)** · **Tier 1 Core Counterexamples & Pillars (`0`)** · **Tier 2 Leaf Corollaries & Domain Instances (`798`)** (total `798`). [Kernel module & layer index](theories/becoming/results/KERNEL-INDEX.md).
+
+### Tier 0 — Core Mother Laws (0)
+
+| ID | Result | In-Degree | Status |
+|---|---|---:|---|
+
+### Tier 1 — Core Counterexamples & Constructive Pillars (0)
+
+| ID | Result | In-Degree | Counterexamples |
+|---|---|---:|---:|
+
+*Tier 2 holds `798` derived corollaries and domain instances indexed by chapter below.*
+
 ## Start here
 
 Results [the one page](theories/becoming/ONE-PAGE.md) leans on. Each opens with the one page's plain line, then its record's statement and how far it has been seen, in its homes' words, and holds under the hypotheses its record states. Four of them answer, on their models, questions the work asks of any reward, judge, market or vote: what it reaches (selection through the couplings), what doing best on what it reads drains beyond it where there is room (an optimum beyond what couples in), what takers each within a renewal can together exceed (joint excess), and when a rule read from its own share locks on what it selected (closed capture). Each central result is set beside its closest prior result, with its verdict and what that prior result states that the account does not yet, in [method, known results](theories/becoming/chapters/08-METHOD.md#known-results).

@@ -883,12 +883,219 @@ class TestOp14BridgeAndKernelVerifier(unittest.TestCase):
         self.assertEqual(res_s3["lean_anchors"], [])
 
 
+class TestTraceEnvelopeOnAlignmentBus(unittest.TestCase):
+    """Verify `daoli-trace-v1` normalization, FW1/FW2/taint locks, and WASM hook on alignment_bus."""
+
+    def _sample_trace(self) -> dict[str, Any]:
+        from daoli import object_lineage as lineage
+        from daoli.semantic_compiler.situation import Coupling, Locus, UnfoldingState
+
+        u_state = UnfoldingState(
+            state_id="s0",
+            loci=(
+                ("system", Locus("system", attrs=(("reserve", Fraction(5, 1)), ("floor", Fraction(2, 1))))),
+                ("obs", Locus("obs")),
+            ),
+            couplings=(
+                Coupling("obs", "system", fiber_map=(("reserve", Fraction(5, 1)),), disturbance=()),
+            ),
+        )
+        obj = lineage.ObservableObject(
+            object_id="bus_test_obj",
+            domain="alignment_guard",
+            state=u_state,
+            stratum="S1",
+            observation_family=(
+                lineage.ObservationSpec("obs_res", "obs", "system", ("reserve",), stratum="S1"),
+            ),
+            support_channels=(
+                lineage.SupportChannelSpec("src", "system", "res", Fraction(10, 1), Fraction(5, 1), Fraction(2, 1)),
+            ),
+            lean_anchors=("Becoming.Kernel.Modal",),
+        )
+        tracer = lineage.ObjectTracer(obj, trace_id="trace_bus_0")
+        tracer.step("observe", inflow=Fraction(1, 1), outflow=Fraction(0, 1))
+        return tracer.to_trace_envelope().to_dict()
+
+    def test_trace_envelope_locks_fw1_fw2_taint_drop_and_zero_float(self) -> None:
+        self.assertIn("object_lineage", bus.VALID_SOURCE_MODULES)
+        self.assertEqual(bus.TRACE_SCHEMA_VERSION, "daoli-trace-v1")
+        base = self._sample_trace()
+
+        norm = bus.normalize_trace_envelope(base)
+        self.assertEqual(norm["schema"], "daoli-trace-v1")
+        self.assertEqual(norm["overall_certification"], bus.OVERALL_CERTIFICATION)
+        raw_bytes = bus.trace_to_json_bytes(norm)
+        _loads_strict_no_floats(raw_bytes)
+
+        # Firewall 1 lock
+        bad_cert = dict(base)
+        bad_cert["overall_certification"] = "CERTIFIED_ETERNAL"
+        with self.assertRaises(ValueError):
+            bus.normalize_trace_envelope(bad_cert)
+
+        bad_verdict = dict(base)
+        bad_verdict["verdict"] = "ETERNAL_PROVED"
+        with self.assertRaises(ValueError):
+            bus.normalize_trace_envelope(bad_verdict)
+
+        # Firewall 2 lock: S3 / U / normative offer cannot carry lean_anchors
+        bad_fw2 = json.loads(json.dumps(base))
+        bad_fw2["stratum"] = "S3"
+        bad_fw2["lean_anchors"] = ["Becoming.Kernel.Modal"]
+        with self.assertRaises(ValueError):
+            bus.normalize_trace_envelope(bad_fw2)
+
+        bad_offer = json.loads(json.dumps(base))
+        bad_offer["observable_object"]["normative_offers"] = [
+            {"offer_id": "愿_0", "stratum": "S3", "text": "护生生", "lean_anchors": ["Becoming.Kernel.Modal"]}
+        ]
+        with self.assertRaises(ValueError):
+            bus.normalize_trace_envelope(bad_offer)
+
+        # Taint drop S2 -> S1 across steps rejected
+        bad_drop = json.loads(json.dumps(base))
+        step0 = dict(bad_drop["steps"][0])
+        step0["taint"] = {
+            "var_taints": {
+                "score": {"stratum": "S2", "offers": [], "eff_vars": [], "unmapped_yet": False, "lean_anchors": [], "source_span": None}
+            },
+            "step_stratum": "S2",
+            "has_unmapped_yet": False,
+            "overall_certification": bus.OVERALL_CERTIFICATION,
+            "lean_anchors": [],
+        }
+        step1 = json.loads(json.dumps(step0))
+        step1["step_index"] = 1
+        step1["taint"]["var_taints"]["score"]["stratum"] = "S1"
+        step1["taint"]["step_stratum"] = "S1"
+        bad_drop["steps"] = [step0, step1]
+        bad_drop["summary"]["total_steps"] = 2
+        bad_drop["stratum"] = "S2"
+        with self.assertRaises(ValueError) as ctx_drop:
+            bus.normalize_trace_envelope(bad_drop)
+        self.assertIn("E-FW2-TAINT-DROP", str(ctx_drop.exception))
+
+        # Float rejected
+        bad_float = json.loads(json.dumps(base))
+        bad_float["steps"][0]["support_flow"]["reserve_after"] = float("4.5")
+        with self.assertRaises(ValueError):
+            bus.normalize_trace_envelope(bad_float)
+
+    def test_gate2_nested_fw2_u_isolation_and_omitted_var_taint_drop_regressions(self) -> None:
+        base = self._sample_trace()
+
+        # 1. observable_object.stratum in ("S3", "U") cannot coexist with top-level S1 + lean_anchors
+        obj_s3 = json.loads(json.dumps(base))
+        obj_s3["observable_object"]["stratum"] = "S3"
+        with self.subTest(vector="obj_stratum_s3_with_top_anchors"):
+            with self.assertRaises(ValueError):
+                bus.normalize_trace_envelope(obj_s3)
+
+        obj_u = json.loads(json.dumps(base))
+        obj_u["observable_object"]["stratum"] = "U"
+        with self.subTest(vector="obj_stratum_u_mixed_with_top_s1"):
+            with self.assertRaises(ValueError):
+                bus.normalize_trace_envelope(obj_u)
+
+        # 2. Cross-step taint drop by omitting previously tainted variable from step 1 var_taints
+        omit_drop = json.loads(json.dumps(base))
+        omit_drop["stratum"] = "S3"
+        omit_drop["lean_anchors"] = []
+        s0 = json.loads(json.dumps(omit_drop["steps"][0]))
+        s0["taint"] = {
+            "var_taints": {
+                "wish": {
+                    "stratum": "S3",
+                    "offers": ["愿"],
+                    "eff_vars": [],
+                    "unmapped_yet": False,
+                    "lean_anchors": [],
+                    "source_span": None,
+                }
+            },
+            "step_stratum": "S3",
+            "has_unmapped_yet": False,
+            "overall_certification": bus.OVERALL_CERTIFICATION,
+            "lean_anchors": [],
+        }
+        s1 = json.loads(json.dumps(omit_drop["steps"][0]))
+        s1["step_index"] = 1
+        s1["taint"] = {
+            "var_taints": {},
+            "step_stratum": "S1",
+            "has_unmapped_yet": False,
+            "overall_certification": bus.OVERALL_CERTIFICATION,
+            "lean_anchors": ["Becoming.Kernel.Modal"],
+        }
+        omit_drop["steps"] = [s0, s1]
+        omit_drop["summary"]["total_steps"] = 2
+        with self.subTest(vector="cross_step_omitted_var_s3_to_s1_drop"):
+            with self.assertRaises(ValueError):
+                bus.normalize_trace_envelope(omit_drop)
+
+    def test_verify_trace_via_wasm_and_guard_auto_dispatch(self) -> None:
+        base = self._sample_trace()
+
+        with tempfile.TemporaryDirectory() as missing_root:
+            res_unavail = bus.verify_trace_via_wasm(base, repo_root=Path(missing_root))
+        self.assertEqual(res_unavail["schema"], "daoli-trace-v1")
+        self.assertEqual(res_unavail["overall_certification"], bus.OVERALL_CERTIFICATION)
+        self.assertFalse(res_unavail["wasm_available"])
+        self.assertEqual(res_unavail["op14_oracle"]["status"], "FINITE_MODEL_PROPERTY_PROVED")
+        self.assertEqual(res_unavail["op14_oracle"]["steps_folded"], 1)
+        self.assertEqual(res_unavail["cgg_op14"]["status"], "WASM_UNAVAILABLE")
+
+        def _fake_invoke(module: str, op: int, payload: bytes, **_kwargs: Any) -> dict[str, Any]:
+            parsed = _loads_strict_no_floats(payload)
+            self.assertEqual(module, "cgg")
+            self.assertEqual(op, 14)
+            self.assertIn("steps", parsed)
+            return {
+                "ok": True,
+                "status": "FINITE_MODEL_PROPERTY_PROVED",
+                "kernel_verified": True,
+                "steps_folded": len(parsed["steps"]),
+            }
+
+        with mock.patch("daoli.wasm_client.invoke_module", side_effect=_fake_invoke):
+            res_ok = bus.verify_trace_via_wasm(base, repo_root=_REPO_ROOT)
+        self.assertTrue(res_ok["wasm_available"])
+        self.assertTrue(res_ok["cgg_op14"]["kernel_verified"])
+
+        # Multi-step reserve depletion with open_future claim fails closed in Op 14 oracle
+        depleted_claim = json.loads(json.dumps(base))
+        depleted_claim["steps"][0]["support_flow"]["reserve_after"] = "1/1"
+        depleted_claim["steps"][0]["support_flow"]["floor"] = "2/1"
+        depleted_claim["steps"][0]["support_flow"]["depleted"] = True
+        depleted_claim["steps"][0]["open_future"]["branch"] = "open_future"
+        depleted_res = bus.oracle_verify_multi_step_op14(
+            bus.build_multi_step_op14_payload_from_trace(depleted_claim)
+        )
+        self.assertFalse(depleted_res["ok"])
+        self.assertEqual(depleted_res["status"], "REJECTED_RESERVE_DEPLETED")
+        self.assertIn("E-CGG-RESERVE-DEPLETED", depleted_res["error_codes"])
+
+        # `daoli guard` auto-dispatches `daoli-trace-v1`
+        with tempfile.TemporaryDirectory() as td:
+            p_trace = Path(td) / "trace.json"
+            p_trace.write_bytes(bus.trace_to_json_bytes(base))
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = daoli_main(["guard", str(p_trace), "--json"])
+            self.assertEqual(rc, 0)
+            out = _loads_strict_no_floats(buf.getvalue())
+            self.assertEqual(out["schema"], "daoli-trace-v1")
+            self.assertEqual(out["verdict"], "PASS_IN_FINITE_WINDOW")
+
+
 class TestAlignmentBusHygiene(unittest.TestCase):
     """AST hygiene: zero bare `assert` and zero `float` literals in bus & core modules."""
 
     def test_zero_assert_and_zero_float_literals_in_owned_bus_files(self) -> None:
         zero_float_files = (
             _REPO_ROOT / "daoli" / "alignment_bus.py",
+            _REPO_ROOT / "daoli" / "object_lineage.py",
             _REPO_ROOT / "daoli" / "diagnostics.py",
             _REPO_ROOT / "daoli" / "proposal_audit.py",
             _REPO_ROOT / "daoli" / "colearning_audit.py",

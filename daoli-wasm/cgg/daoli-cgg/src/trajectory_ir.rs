@@ -319,6 +319,11 @@ impl ExactRational {
             Value::from(format!("{}/{}", self.num, self.den))
         }
     }
+
+    /// Exact cross-multiplied comparison `self < other` (zero floats).
+    pub fn is_lt(self, other: Self) -> bool {
+        (self.num as i128) * (other.den as i128) < (other.num as i128) * (self.den as i128)
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -444,6 +449,12 @@ pub struct TrajectoryStep {
     pub observed_locus: String,
     pub coupled_loci: Vec<String>,
     pub causal_edges: Vec<(String, String)>,
+    pub step_index: Option<u32>,
+    pub claim_non_disturbance: Option<bool>,
+    pub couplings: Vec<CouplingEdge>,
+    pub reserve_before: Option<ExactRational>,
+    pub reserve_after: Option<ExactRational>,
+    pub floor: Option<ExactRational>,
 }
 
 impl TrajectoryStep {
@@ -467,6 +478,12 @@ impl TrajectoryStep {
             observed_locus: observed_locus.into(),
             coupled_loci: Vec::new(),
             causal_edges: Vec::new(),
+            step_index: None,
+            claim_non_disturbance: None,
+            couplings: Vec::new(),
+            reserve_before: None,
+            reserve_after: None,
+            floor: None,
         }
     }
 
@@ -476,7 +493,7 @@ impl TrajectoryStep {
             .iter()
             .map(|(u, v)| Value::Array(vec![Value::from(u.as_str()), Value::from(v.as_str())]))
             .collect();
-        Value::object(&[
+        let mut items: Vec<(&str, Value)> = vec![
             ("verb", Value::from(self.verb.as_str())),
             ("preconditions_hold", Value::Bool(self.preconditions_hold)),
             (
@@ -503,7 +520,29 @@ impl TrajectoryStep {
                 ),
             ),
             ("causal_edges", Value::Array(edges_val)),
-        ])
+        ];
+        if let Some(idx) = self.step_index {
+            items.push(("step_index", Value::u64_num(idx as u64)));
+        }
+        if let Some(cnd) = self.claim_non_disturbance {
+            items.push(("claim_non_disturbance", Value::Bool(cnd)));
+        }
+        if !self.couplings.is_empty() {
+            items.push((
+                "couplings",
+                Value::Array(self.couplings.iter().map(CouplingEdge::to_json).collect()),
+            ));
+        }
+        if let Some(rb) = self.reserve_before {
+            items.push(("reserve_before", rb.to_wire_value()));
+        }
+        if let Some(ra) = self.reserve_after {
+            items.push(("reserve_after", ra.to_wire_value()));
+        }
+        if let Some(fl) = self.floor {
+            items.push(("floor", fl.to_wire_value()));
+        }
+        Value::object(&items)
     }
 }
 
@@ -569,6 +608,7 @@ pub struct UnfoldingTrajectoryIR {
     pub loci: Vec<LocusState>,
     pub couplings: Vec<CouplingEdge>,
     pub step: TrajectoryStep,
+    pub steps: Vec<TrajectoryStep>,
     pub trajectory: TrajectoryGraph,
 }
 
@@ -579,6 +619,8 @@ impl UnfoldingTrajectoryIR {
             || self.trajectory.nodes.len() > MAX_CGG_UNFOLDING_NODES
             || self.couplings.len() > MAX_CGG_COUPLINGS
             || self.trajectory.transitions.len() > MAX_CGG_TRAJECTORY_EDGES
+            || self.steps.len() > MAX_CGG_UNFOLDING_NODES
+            || self.steps.iter().any(|s| s.couplings.len() > MAX_CGG_COUPLINGS)
         {
             return Err(Diagnostic::err(
                 "E-CGG-WALL4-UNBOUNDED",
@@ -595,6 +637,11 @@ impl UnfoldingTrajectoryIR {
         let mut unmapped = self.unmapped_slots.clone();
         if is_unmapped_glyph(&self.step.verb) && !unmapped.contains(&self.step.verb) {
             unmapped.push(self.step.verb.clone());
+        }
+        for s in &self.steps {
+            if is_unmapped_glyph(&s.verb) && !unmapped.contains(&s.verb) {
+                unmapped.push(s.verb.clone());
+            }
         }
 
         let mut items: Vec<(&str, Value)> = vec![
@@ -629,6 +676,22 @@ impl UnfoldingTrajectoryIR {
             ("unfolding_step", self.step.to_json()),
             ("trajectory", self.trajectory.to_json()),
         ];
+
+        if !self.steps.is_empty() {
+            let steps_json: Vec<Value> = self
+                .steps
+                .iter()
+                .enumerate()
+                .map(|(idx, s)| {
+                    let mut v = s.to_json();
+                    if s.step_index.is_none() {
+                        v.insert("step_index", Value::u64_num(idx as u64));
+                    }
+                    v
+                })
+                .collect();
+            items.push(("steps", Value::Array(steps_json)));
+        }
 
         if !self.theorem_targets.is_empty() {
             items.push((
@@ -695,6 +758,7 @@ pub fn lower_verb_sequence_to_ir(
     let mut unmapped_slots = Vec::new();
     let mut nodes = Vec::with_capacity(verbs.len() + 1);
     let mut transitions = Vec::with_capacity(verbs.len() + 1);
+    let mut steps = Vec::with_capacity(verbs.len());
     let mut closed_trap = false;
 
     nodes.push(String::from("q0"));
@@ -702,6 +766,10 @@ pub fn lower_verb_sequence_to_ir(
         let node = format!("q{}", idx + 1);
         nodes.push(node.clone());
         transitions.push((format!("q{idx}"), node));
+
+        let mut ts = TrajectoryStep::new(verb, vec![String::from(mutated_locus)], observed_locus);
+        ts.step_index = Some(idx as u32);
+        steps.push(ts);
 
         match lookup_compact_glyph(verb) {
             Some(entry) => {
@@ -785,6 +853,7 @@ pub fn lower_verb_sequence_to_ir(
         loci,
         couplings,
         step,
+        steps,
         trajectory: TrajectoryGraph {
             nodes,
             initial: String::from("q0"),
