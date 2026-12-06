@@ -1670,8 +1670,8 @@
     {
       "module": "AestheticMirrorDeepening",
       "region": "knowing",
-      "layer": "L1-L3-constructive",
-      "package": "BecomingConstructive",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
       "role": "pace-derived-gate-lag-abelian-holonomy-nonlinear-iss-learning-bridge-and-cross-frontier-folding",
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
