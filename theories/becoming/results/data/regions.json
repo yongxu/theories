@@ -3845,6 +3845,146 @@
       "region": "map",
       "base": "periphery",
       "note": "row RG1/RG2 (#109): unified structural axes, cross-scale renormalization trichotomy, and complete time-scale self-similarity boundaries"
+    },
+    "algebraic-cancellation-and-permanent-lower-bounds": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "row FM2: AlgebraicCancellation permanent & algebraic cancellation lower bounds"
+    },
+    "boundary-calculus-and-human-vocabulary-map": {
+      "region": "map",
+      "base": "periphery",
+      "note": "row FM2: BoundaryCalculus formal 6-word boundary vocabulary map"
+    },
+    "cat-closure-fibration-sheaf-and-passthrough-lens": {
+      "region": "map",
+      "base": "periphery",
+      "note": "row FM2: CatClosure fibration, sheaf gluing, and pass-through lens"
+    },
+    "causal-flow-physics-decoherence-and-entropy-production": {
+      "region": "map",
+      "base": "periphery",
+      "note": "row FM2: CausalFlowPhysics decoherence and entropy production bridges"
+    },
+    "causal-space-projection-and-complex-necessity": {
+      "region": "map",
+      "base": "periphery",
+      "note": "row FM2: CausalSpaceProjection complex necessity and Lorentzian/causal projections"
+    },
+    "character-polymorphism-and-fiber-entropy-bounds": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "row FM2: CharacterPolymorphism polysemy and fiber entropy bounds"
+    },
+    "cognitive-attractors-and-theory-of-mind": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "row FM2: CognitiveAttractors reflective capture and theory-of-mind models"
+    },
+    "complexity-barriers-and-resolution-lower-bounds": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "row FM2: ComplexityBarriers resolution and proof-complexity lower bounds"
+    },
+    "compositional-depth-krw-and-negation-seams": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "row FM2: CompositionalDepth KRW depth and negation seam theorems"
+    },
+    "computational-arrow-and-two-arrows-of-time": {
+      "region": "map",
+      "base": "periphery",
+      "note": "row FM2: ComputationalArrow thermodynamic and computational arrows of time"
+    },
+    "crypto-closure-commitments-zk-and-aps-bridge": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "row FM2: CryptoClosure commitments, zero-knowledge, and APS bridge"
+    },
+    "daoli-grammar-substrate-and-formal-chinese-contracts": {
+      "region": "map",
+      "base": "periphery",
+      "note": "row FM2: DaoliGrammar 28-module substrate and formal Chinese contracts"
+    },
+    "daoli-ucic-soundness-and-carneiro-metatheory": {
+      "region": "method",
+      "base": "periphery",
+      "note": "row FM2: DaoliUCIC kernel soundness and Carneiro metatheory bridge"
+    },
+    "evolutionary-way-selection-and-conscience": {
+      "region": "life",
+      "base": "periphery",
+      "note": "row FM2: EvolutionaryWay multi-level selection and conscience formation"
+    },
+    "inevitable-laws-and-unavoidable-information-loss": {
+      "region": "map",
+      "base": "periphery",
+      "note": "row FM2: InevitableLaws structural symmetries and unavoidable information loss"
+    },
+    "info-theory-closure-and-slepian-wolf-bounds": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "row FM2: InfoTheoryClosure source coding and Slepian-Wolf bounds"
+    },
+    "interconnected-becoming-and-phase-transitions": {
+      "region": "collective",
+      "base": "periphery",
+      "note": "row FM2: InterconnectedBecoming coupled phase transitions across scales"
+    },
+    "lightweight-runtime-theory-and-dual-taint-boundaries": {
+      "region": "method",
+      "base": "periphery",
+      "note": "row FM2: LightweightRuntimeTheory guarded runtime and dual-taint boundaries"
+    },
+    "multi-observer-nogo-and-local-friendliness": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "row FM2: MultiObserverNoGo Wigner-friend and local-friendliness obstructions"
+    },
+    "probability-closure-causal-scm-and-sequential-detection": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "row FM2: ProbabilityClosure causal SCMs and sequential detection"
+    },
+    "projection-audit-seams-and-situationality": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "row FM2: ProjectionAudit audit seams and bounded situationality"
+    },
+    "quantum-ontic-foundations-and-pbr-contextuality": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "row FM2: QuantumOnticFoundations PBR theorem, contextuality, and collapse bounds"
+    },
+    "quantum-uniqueness-and-post-quantum-obstructions": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "row FM2: QuantumUniqueness post-quantum obstructions and Born-rule uniqueness"
+    },
+    "real-dynamics-operational-residual-dichotomy": {
+      "region": "map",
+      "base": "periphery",
+      "note": "row FM2: RealDynamics operational residual pass-through dichotomy"
+    },
+    "scope-order-formation-and-endogenous-widening": {
+      "region": "life",
+      "base": "periphery",
+      "note": "row FM2: ScopeOrderFormation endogenous scope and order formation"
+    },
+    "societal-allostasis-and-guardian-free-probing": {
+      "region": "collective",
+      "base": "periphery",
+      "note": "row FM2: SocietalAllostasis guardian-free probing and collective allostasis"
+    },
+    "structural-basis-erlangen-and-minimal-generators": {
+      "region": "map",
+      "base": "periphery",
+      "note": "row FM2: StructuralBasis Erlangen invariants and minimal generator basis"
+    },
+    "transition-escape-and-coalition-basin-dynamics": {
+      "region": "collective",
+      "base": "periphery",
+      "note": "row FM2: TransitionEscape staged ladder escape and coalition basin dynamics"
     }
   },
   "modules": {
@@ -7178,6 +7318,11 @@
       "region": "root",
       "base": "general",
       "note": "Core Kernel I (L0, 0-axiom): monotone predicate iteration and finite-list stabilization (moved down from Becoming.PredicateIteration)"
+    },
+    "Becoming.GaleNetwork": {
+      "region": "map",
+      "base": "general",
+      "note": "constructive 0-axiom Gale network feasibility iff cut condition unifying DeliveryThroughBranches and DivisionAcrossConditions (WT Batch 3A)"
     }
   }
 }
