@@ -1,0 +1,12 @@
+{
+  "id": "CFP7-DQF",
+  "name": "Deep quantum foundations boundary lab: continuous PBR FGM walls, high-dim local tomography, and coupled CSL/microcausality",
+  "thesis": "becoming",
+  "folder": "experiments/deep-quantum-foundations-lab/RESULTS.md",
+  "frozen": "2026-12-06",
+  "run": "2026-12-06",
+  "outcome": "passed",
+  "quote": "All 18 -B -O unit tests pass across three labs: single-copy [0, 1] epistemic overlap measures 0.5000000000000003 while product overlap decays 0.5^n and an n=2 FGM copula cuts 4-way overlap to 0.109375 (extremal 0.0); 726-point Jordan grid selection isolates r=2 with two-qubit gaps (1, 0, -8), d=3..4 purities in [1/d, 1], and Y x Y blindness; and a 375-point spatial CSL exclusion scan confirms coupled visibility/heating ratios alongside rk4_err=6.93e-14, ns2_sig_err=0.00e+00, and instantaneous collapse signaling delta 1.00.",
+  "quote_path": "experiments/deep-quantum-foundations-lab/RESULTS.md",
+  "gloss": "Three -B -O numerical boundary-trial suites pairing QuantumDeepFoundations (#124): measure-PBR Lebesgue [0,1] overlap & FGM copula preparation-independence wall, d=2..12 r=1..6 Jordan local tomography & d=3,4 Busch reconstruction, and 375-point spatial CSL exclusion + WH1 l2 dephasing + multi-qubit microcausality; Rule 2 NEVER_CERTIFIED_BY_FINITE_LOGS."
+}
