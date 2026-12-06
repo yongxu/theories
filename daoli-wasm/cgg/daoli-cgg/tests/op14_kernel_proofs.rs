@@ -5,7 +5,14 @@
 //! pre-kernel gate ordering (Syntax -> FW2 -> Rule 2 -> Wall 4 -> `[U]`), and Lean 4 export.
 
 use daoli_cgg::json::{self, Value};
-use daoli_cgg::{execute_json_op, unfolding_cert};
+use daoli_cgg::unfolding_cert::{
+    self, build_independent_goal_bundle, prove_theorem_dcert, Op14TheoremKind,
+};
+use daoli_cgg::execute_json_op;
+use daoli_kernel::{
+    decode_dcert, encode_dcert, verify_dcert_against_goal_bundle, DeclInput, KernelBudget,
+    KernelError, Level, RoleSlot, TaintEffect, Term,
+};
 
 fn op14(payload: &Value) -> Value {
     let raw = json::stringify(payload);
@@ -570,4 +577,223 @@ fn op14_pre_kernel_gates_and_wall4_bounds() {
     assert_eq!(ru.get("ok").and_then(|v| v.as_bool()), Some(false), "{ru:?}");
     assert_eq!(ru.str("status"), Some("REJECTED_READING_U"));
     assert_eq!(err_codes(&ru), vec![String::from("E-CGG-FW2-TAINT")]);
+}
+
+#[test]
+fn op14_independent_goal_swapped_tamper_and_non_vacuity_rejections() {
+    let base = base_bundle_json();
+
+    // 1. `emit_goal_dcert: true` exposes independent `goal_sha256` & `goal_dcert`, and caller round-trips cleanly.
+    let mut emit_req = base.clone();
+    emit_req.insert("emit_goal_dcert", Value::Bool(true));
+    let emitted = op14(&emit_req);
+    assert_eq!(emitted.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"), "{emitted:?}");
+    assert_eq!(emitted.str("goal_origin"), Some("independent_situation_json"));
+    assert_eq!(emitted.str("goal_sha256").map(|s| s.len()), Some(64));
+
+    let thms = emitted.get("theorems").and_then(|v| v.as_array()).unwrap();
+    let mut caller_map = Vec::new();
+    for thm in thms {
+        let name = thm.str("name").unwrap();
+        assert_eq!(thm.str("goal_origin"), Some("independent_situation_json"));
+        assert_eq!(thm.str("goal_sha256").map(|s| s.len()), Some(64));
+        let gd = thm.get("goal_dcert").expect("goal_dcert emitted").clone();
+        assert!(gd.as_str().is_some_and(|s| s.starts_with("444345525401")), "expected DCERT hex: {gd:?}");
+        caller_map.push((name, gd));
+    }
+    let mut roundtrip_req = base.clone();
+    let mut map_obj = Value::object(&[]);
+    for (name, gd) in caller_map {
+        map_obj.insert(name, gd);
+    }
+    roundtrip_req.insert("goal_dcerts", map_obj);
+    let rt_resp = op14(&roundtrip_req);
+    assert_eq!(rt_resp.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"), "{rt_resp:?}");
+    assert_eq!(rt_resp.str("goal_origin"), Some("caller"));
+    assert_eq!(rt_resp.str("goal_sha256"), emitted.str("goal_sha256"));
+
+    // 2. Single-locus / single-edge / single-coupling / single-viable mutations MUST fail
+    //    `verify_dcert_against_goal_bundle` with `E-CERT-ROOT-MISMATCH` (`CertRootGoalMismatch`),
+    //    and MUST fail `Op 14` when passed as caller `goal_dcert`.
+    let mut mut_step = base.clone();
+    mut_step.insert(
+        "unfolding_step",
+        json::parse(
+            r#"{"verb":"开","preconditions_hold":false,"mutated_loci":["tgt"],"observed_locus":"unrelated","expected_step_admissible":false}"#,
+        )
+        .unwrap(),
+    );
+    let mut mut_inv_edge = base.clone();
+    mut_inv_edge.insert(
+        "unfolding_step",
+        json::parse(
+            r#"{"verb":"开","preconditions_hold":true,"mutated_loci":["tgt"],"observed_locus":"unrelated","causal_edges":[["tgt","unrelated"]]}"#,
+        )
+        .unwrap(),
+    );
+    let mut mut_dist = base.clone();
+    mut_dist.insert(
+        "couplings",
+        json::parse(
+            r#"[{"observer":"obs","observed":"tgt","fiber_map":[["open",true]],"disturbance":[["delta","1/4"]]}]"#,
+        )
+        .unwrap(),
+    );
+    let mut mut_viable = base.clone();
+    mut_viable.insert(
+        "trajectory",
+        json::parse(
+            r#"{"nodes":["q0","q1","q2"],"initial":"q0","transitions":[["q0","q1"],["q1","q2"],["q2","q2"]],"viable_nodes":["q1"],"captured_basin":[]}"#,
+        )
+        .unwrap(),
+    );
+
+    for (kind, mutated) in [
+        (Op14TheoremKind::UnfoldingStep, &mut_step),
+        (Op14TheoremKind::UncoupledInvariance, &mut_inv_edge),
+        (Op14TheoremKind::ConditionalNonDisturbance, &mut_dist),
+        (Op14TheoremKind::OpenFutureOrCapture, &mut_viable),
+    ] {
+        let (cert_bytes, orig_goal) = prove_theorem_dcert(&base, kind).unwrap();
+        verify_dcert_against_goal_bundle(&cert_bytes, &orig_goal, &mut KernelBudget::default())
+            .expect("original independent goal must verify");
+
+        let bad_goal = build_independent_goal_bundle(mutated, kind).unwrap();
+        let err = verify_dcert_against_goal_bundle(&cert_bytes, &bad_goal, &mut KernelBudget::default())
+            .unwrap_err();
+        assert_eq!(err, KernelError::CertRootGoalMismatch, "kind={kind:?}");
+
+        let mut swapped_req = base.clone();
+        swapped_req.insert(
+            "theorem_targets",
+            Value::Array(vec![Value::from(kind.as_str())]),
+        );
+        swapped_req.insert(
+            "goal_dcert",
+            Value::Array(bad_goal.iter().map(|&b| Value::number(b as usize)).collect()),
+        );
+        let rejected = op14(&swapped_req);
+        assert_eq!(rejected.get("ok").and_then(|v| v.as_bool()), Some(false), "{rejected:?}");
+        assert_eq!(rejected.str("status"), Some("KERNEL_REJECTED"));
+        assert_eq!(rejected.get("kernel_verified").and_then(|v| v.as_bool()), Some(false));
+        assert_eq!(err_codes(&rejected), vec![String::from("E-CERT-ROOT-MISMATCH")]);
+    }
+
+    // Cross-theorem goal swap + S2-cert-vs-S1-goal taint rejection
+    let (cert_step, _) = prove_theorem_dcert(&base, Op14TheoremKind::UnfoldingStep).unwrap();
+    let goal_inv = build_independent_goal_bundle(&base, Op14TheoremKind::UncoupledInvariance).unwrap();
+    assert_eq!(
+        verify_dcert_against_goal_bundle(&cert_step, &goal_inv, &mut KernelBudget::default()).unwrap_err(),
+        KernelError::CertRootGoalMismatch
+    );
+    let mut s2_base = base.clone();
+    s2_base.insert("stratum", Value::from("S2"));
+    s2_base.insert("lean_anchors", Value::Array(Vec::new()));
+    let (s2_cert, _) = prove_theorem_dcert(&s2_base, Op14TheoremKind::UnfoldingStep).unwrap();
+    let s1_goal = build_independent_goal_bundle(&base, Op14TheoremKind::UnfoldingStep).unwrap();
+    assert_eq!(
+        verify_dcert_against_goal_bundle(&s2_cert, &s1_goal, &mut KernelBudget::default()).unwrap_err(),
+        KernelError::TaintDrop
+    );
+
+    // 3. Non-vacuity check: forging `fun _ _ => Eq.refl` in Thms 2 & 3 MUST fail `daoli_kernel`!
+    for kind in [
+        Op14TheoremKind::UncoupledInvariance,
+        Op14TheoremKind::ConditionalNonDisturbance,
+    ] {
+        let (cert_bytes, goal_bytes) = prove_theorem_dcert(&base, kind).unwrap();
+        let (mut bundle, _) = decode_dcert(&cert_bytes, &mut KernelBudget::default()).unwrap();
+        let root_id = bundle.root_id;
+        // Locate `UBool`, `ObsVal`/`IntrinsicVal` + `val_pre`/`val_clean` + `CGGEq.refl` from decls.
+        let decl_by_name = |needle: &str| -> u32 {
+            bundle
+                .decls
+                .iter()
+                .find_map(|d| match d {
+                    DeclInput::Inductive(ind) if ind.name == needle => Some(ind.id),
+                    DeclInput::Inductive(ind) => ind
+                        .ctors
+                        .iter()
+                        .find(|c| c.name == needle)
+                        .map(|c| c.id),
+                    DeclInput::Def { id, name, .. } if name == needle => Some(*id),
+                    _ => None,
+                })
+                .unwrap_or_else(|| panic!("missing decl {needle}"))
+        };
+        let ubool_id = decl_by_name("UBool");
+        let eq_refl_id = decl_by_name("CGGEq.refl");
+        let vacuous = match kind {
+            Op14TheoremKind::UncoupledInvariance => {
+                let obs_val_id = decl_by_name("ObsVal");
+                let val_pre_id = decl_by_name("ObsVal.val_pre");
+                let eq_refl = Term::App(
+                    Box::new(Term::App(
+                        Box::new(Term::Const(eq_refl_id, Box::new([Level::one()]), Box::new([]))),
+                        Box::new(Term::Const(obs_val_id, Box::new([]), Box::new([]))),
+                    )),
+                    Box::new(Term::Const(val_pre_id, Box::new([]), Box::new([]))),
+                );
+                Term::Lam {
+                    role: RoleSlot::Domain,
+                    dom_eff: TaintEffect::clean_s1(),
+                    capture_eff: TaintEffect::clean_s1(),
+                    dom: Box::new(Term::Const(ubool_id, Box::new([]), Box::new([]))),
+                    body: Box::new(Term::Lam {
+                        role: RoleSlot::Domain,
+                        dom_eff: TaintEffect::clean_s1(),
+                        capture_eff: TaintEffect::clean_s1(),
+                        dom: Box::new(Term::Const(ubool_id, Box::new([]), Box::new([]))),
+                        body: Box::new(eq_refl),
+                    }),
+                }
+            }
+            Op14TheoremKind::ConditionalNonDisturbance => {
+                let val_id = decl_by_name("IntrinsicVal");
+                let val_clean_id = decl_by_name("IntrinsicVal.val_clean");
+                let eq_refl = Term::App(
+                    Box::new(Term::App(
+                        Box::new(Term::Const(eq_refl_id, Box::new([Level::one()]), Box::new([]))),
+                        Box::new(Term::Const(val_id, Box::new([]), Box::new([]))),
+                    )),
+                    Box::new(Term::Const(val_clean_id, Box::new([]), Box::new([]))),
+                );
+                Term::Lam {
+                    role: RoleSlot::Domain,
+                    dom_eff: TaintEffect::clean_s1(),
+                    capture_eff: TaintEffect::clean_s1(),
+                    dom: Box::new(Term::Const(ubool_id, Box::new([]), Box::new([]))),
+                    body: Box::new(eq_refl),
+                }
+            }
+            _ => unreachable!(),
+        };
+        for d in &mut bundle.decls {
+            if let DeclInput::Thm { id, proof, .. } = d {
+                if *id == root_id {
+                    *proof = vacuous.clone();
+                }
+            }
+        }
+        let forged_bytes = encode_dcert(&bundle, &mut KernelBudget::default()).unwrap();
+        let err = verify_dcert_against_goal_bundle(
+            &forged_bytes,
+            &goal_bytes,
+            &mut KernelBudget::default(),
+        )
+        .unwrap_err();
+        assert_eq!(err, KernelError::TypeMismatch, "vacuous proof must fail for {kind:?}");
+    }
+
+    // 4. Normative `[S3]` bundle remains unanchored (0 anchors, 0 Lean export).
+    let mut s3 = base;
+    s3.insert("stratum", Value::from("S3"));
+    s3.insert("lean_anchors", Value::Array(Vec::new()));
+    s3.insert("export_lean", Value::Bool(true));
+    let s3_resp = op14(&s3);
+    assert_eq!(s3_resp.get("ok").and_then(|v| v.as_bool()), Some(false), "{s3_resp:?}");
+    assert_eq!(s3_resp.str("status"), Some("NORMATIVE_OFFER_UNANCHORED"));
+    assert_eq!(s3_resp.get("kernel_verified").and_then(|v| v.as_bool()), Some(false));
+    assert!(s3_resp.get("theorems").is_none());
+    assert!(s3_resp.get("lean4").is_none());
 }

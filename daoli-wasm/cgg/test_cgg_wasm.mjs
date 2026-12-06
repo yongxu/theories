@@ -488,4 +488,94 @@ assert.equal(g100.report.stage, 'stage2_subsystem');
 assert.equal(g100.surfaces.math, '¬DistCross([物, 己], [喜, 悲])');
 assert.equal(g100.surfaces.ascii, 'not(dist_cross([物, 己], [喜, 悲]))');
 
-console.log(`OK: daoli_cgg_wasm.wasm (${wasmBytes.length} bytes, 0 imports, 0 floats, all ops 1..9 + E2/E4/E5/F5 passed)`);
+// Op 14 Hardening: independent goal_dcert / goal_sha256, swapped-goal rejection & [S3] gate
+const op14Base = {
+  schema_version: 'cgg-wall3-v1',
+  stratum: 'S1',
+  lean_anchors: ['Becoming.Kernel.Modal'],
+  unmapped_slots: [],
+  claim_non_disturbance: true,
+  emit_goal_dcert: true,
+  theorem_targets: [
+    'thm_unfolding_step',
+    'thm_uncoupled_invariance',
+    'thm_conditional_non_disturbance',
+    'thm_open_future_or_capture',
+  ],
+  loci: [
+    { id: 'tgt', kind: 'entity', attrs: { open: true } },
+    { id: 'obs', kind: 'observer', attrs: {} },
+    { id: 'unrelated', kind: 'entity', attrs: {} },
+  ],
+  couplings: [{ observer: 'obs', observed: 'tgt', fiber_map: [['open', true]], disturbance: [] }],
+  unfolding_step: {
+    verb: '观',
+    preconditions_hold: true,
+    mutated_loci: ['tgt'],
+    observed_locus: 'unrelated',
+    expected_step_admissible: true,
+  },
+  trajectory: {
+    nodes: ['q0', 'q1', 'q2'],
+    initial: 'q0',
+    transitions: [['q0', 'q1'], ['q1', 'q2'], ['q2', 'q2']],
+    viable_nodes: ['q2'],
+    captured_basin: [],
+  },
+};
+const r14Ok = callOp(14, op14Base);
+assert.equal(r14Ok.ok, true);
+assert.equal(r14Ok.status, 'FINITE_MODEL_PROPERTY_PROVED');
+assert.equal(r14Ok.kernel_verified, true);
+assert.equal(r14Ok.goal_origin, 'independent_situation_json');
+assert.equal(r14Ok.goal_sha256.length, 64);
+assert.ok(typeof r14Ok.goal_dcert === 'string' && r14Ok.goal_dcert.startsWith('444345525401'));
+
+const op14GoalMap = Object.fromEntries(r14Ok.theorems.map((t) => [t.name, t.goal_dcert]));
+const r14Caller = callOp(14, { ...op14Base, emit_goal_dcert: false, goal_dcerts: op14GoalMap });
+assert.equal(r14Caller.ok, true);
+assert.equal(r14Caller.goal_origin, 'caller');
+assert.equal(r14Caller.goal_sha256, r14Ok.goal_sha256);
+
+const r14MutViable = callOp(14, {
+  ...op14Base,
+  theorem_targets: ['thm_open_future_or_capture'],
+  trajectory: { ...op14Base.trajectory, viable_nodes: ['q1', 'q2'] },
+});
+assert.equal(r14MutViable.ok, true);
+const r14SwappedTraj = callOp(14, {
+  ...op14Base,
+  emit_goal_dcert: false,
+  theorem_targets: ['thm_open_future_or_capture'],
+  goal_dcert: r14MutViable.goal_dcert,
+});
+assert.equal(r14SwappedTraj.ok, false);
+assert.equal(r14SwappedTraj.status, 'KERNEL_REJECTED');
+assert.equal(r14SwappedTraj.kernel_verified, false);
+assert.equal(r14SwappedTraj.error.code, 'E-CERT-ROOT-MISMATCH');
+
+const r14MutCoupling = callOp(14, {
+  ...op14Base,
+  theorem_targets: ['thm_conditional_non_disturbance'],
+  claim_non_disturbance: false,
+  couplings: [{ observer: 'obs', observed: 'tgt', fiber_map: [['open', true]], disturbance: [['drift', '1/4']] }],
+});
+assert.equal(r14MutCoupling.ok, true);
+const r14SwappedDist = callOp(14, {
+  ...op14Base,
+  emit_goal_dcert: false,
+  theorem_targets: ['thm_conditional_non_disturbance'],
+  goal_dcert: r14MutCoupling.goal_dcert,
+});
+assert.equal(r14SwappedDist.ok, false);
+assert.equal(r14SwappedDist.status, 'KERNEL_REJECTED');
+assert.equal(r14SwappedDist.error.code, 'E-CERT-ROOT-MISMATCH');
+
+const r14S3 = callOp(14, { ...op14Base, stratum: 'S3', lean_anchors: [], export_lean: true });
+assert.equal(r14S3.ok, false);
+assert.equal(r14S3.status, 'NORMATIVE_OFFER_UNANCHORED');
+assert.equal(r14S3.kernel_verified, false);
+assert.equal(r14S3.theorems, undefined);
+assert.equal(r14S3.lean4, undefined);
+
+console.log(`OK: daoli_cgg_wasm.wasm (${wasmBytes.length} bytes, 0 imports, 0 floats, all ops 1..9 + E2/E4/E5/F5 + Op14 hardened passed)`);

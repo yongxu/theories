@@ -26,7 +26,7 @@ use alloc::vec::Vec;
 
 use daoli_kernel::{
     encode_dcert, export_env_to_lean4, verify_dcert_against_goal_bundle, CertBundle, CtorInput,
-    DeclInput, InductiveInput, KernelBudget, Level, RoleSlot as KRole, TaintEffect, Term,
+    DeclInput, InductiveInput, KernelBudget, Level, RoleSlot as KRole, Sha256, TaintEffect, Term,
     Totality,
 };
 
@@ -44,6 +44,36 @@ pub const MAX_CGG_UNFOLDING_NODES: usize = 64;
 pub const MAX_CGG_COUPLINGS: usize = 128;
 pub const MAX_CGG_TRAJECTORY_EDGES: usize = 256;
 const MAX_RATIONAL_DIGITS: usize = 4096;
+const GOAL_ROOT_ID: u32 = 10_000;
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum Op14TheoremKind {
+    UnfoldingStep,
+    UncoupledInvariance,
+    ConditionalNonDisturbance,
+    OpenFutureOrCapture,
+}
+
+impl Op14TheoremKind {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Self::UnfoldingStep => "thm_unfolding_step",
+            Self::UncoupledInvariance => "thm_uncoupled_invariance",
+            Self::ConditionalNonDisturbance => "thm_conditional_non_disturbance",
+            Self::OpenFutureOrCapture => "thm_open_future_or_capture",
+        }
+    }
+
+    pub fn from_str(s: &str) -> Option<Self> {
+        match s {
+            "thm_unfolding_step" => Some(Self::UnfoldingStep),
+            "thm_uncoupled_invariance" => Some(Self::UncoupledInvariance),
+            "thm_conditional_non_disturbance" => Some(Self::ConditionalNonDisturbance),
+            "thm_open_future_or_capture" => Some(Self::OpenFutureOrCapture),
+            _ => None,
+        }
+    }
+}
 
 pub const STATUS_FINITE_MODEL_PROVED: &str = "FINITE_MODEL_PROPERTY_PROVED";
 pub const STATUS_NORMATIVE_OFFER_UNANCHORED: &str = "NORMATIVE_OFFER_UNANCHORED";
@@ -207,16 +237,118 @@ struct ParsedTrajectory {
 struct ParsedBundle {
     stratum: Stratum,
     export_lean: bool,
+    emit_goal_dcert: bool,
     lean_anchors: Vec<String>,
     verb_schema_forbidden_anchors: Option<(Stratum, String)>,
     unmapped_slots: Vec<String>,
     unbounded: bool,
     claim_non_disturbance: bool,
     theorem_targets: Vec<String>,
+    caller_goal_dcert: Option<Vec<u8>>,
+    caller_goal_dcerts: BTreeMap<String, Vec<u8>>,
     loci: Vec<ParsedLocus>,
     couplings: Vec<ParsedCoupling>,
     step: ParsedStep,
     trajectory: ParsedTrajectory,
+}
+
+fn hex_nibble(b: u8) -> Option<u8> {
+    match b {
+        b'0'..=b'9' => Some(b - b'0'),
+        b'a'..=b'f' => Some(b - b'a' + 10),
+        b'A'..=b'F' => Some(b - b'A' + 10),
+        _ => None,
+    }
+}
+
+fn decode_dcert_value(v: &Value, path: &str) -> Result<Vec<u8>, Diagnostic> {
+    match v {
+        Value::Array(arr) => {
+            let mut bytes = Vec::with_capacity(arr.len());
+            for (i, item) in arr.iter().enumerate() {
+                let n = item.as_i64().ok_or_else(|| {
+                    syntax(format!("`{path}[{i}]` must be an integer byte 0..=255"))
+                })?;
+                if !(0..=255).contains(&n) {
+                    return Err(syntax(format!("`{path}[{i}]` = {n} out of byte range 0..=255")));
+                }
+                bytes.push(n as u8);
+            }
+            Ok(bytes)
+        }
+        Value::String(s) => {
+            let raw = s.as_bytes();
+            if raw.len() % 2 != 0 {
+                return Err(syntax(format!("`{path}` hex string must have even length")));
+            }
+            let mut bytes = Vec::with_capacity(raw.len() / 2);
+            let mut i = 0;
+            while i < raw.len() {
+                let hi = hex_nibble(raw[i]).ok_or_else(|| {
+                    syntax(format!("`{path}` contains non-hex character"))
+                })?;
+                let lo = hex_nibble(raw[i + 1]).ok_or_else(|| {
+                    syntax(format!("`{path}` contains non-hex character"))
+                })?;
+                bytes.push((hi << 4) | lo);
+                i += 2;
+            }
+            Ok(bytes)
+        }
+        _ => Err(syntax(format!(
+            "`{path}` must be a byte array or hex string"
+        ))),
+    }
+}
+
+fn parse_caller_goals(
+    root: &Value,
+    bundle: &Value,
+) -> Result<(Option<Vec<u8>>, BTreeMap<String, Vec<u8>>), Diagnostic> {
+    let mut flat: Option<Vec<u8>> = None;
+    let mut by_thm: BTreeMap<String, Vec<u8>> = BTreeMap::new();
+
+    for (src_name, container) in [("bundle", bundle), ("root", root)] {
+        if let Some(v) = container.get("goal_dcert") {
+            match v {
+                Value::Null => {}
+                Value::Object(map) => {
+                    for (k, val) in map {
+                        if !matches!(val, Value::Null) {
+                            by_thm.insert(
+                                k.clone(),
+                                decode_dcert_value(val, &format!("{src_name}.goal_dcert.{k}"))?,
+                            );
+                        }
+                    }
+                }
+                _ => {
+                    flat = Some(decode_dcert_value(v, &format!("{src_name}.goal_dcert"))?);
+                }
+            }
+        }
+        if let Some(v) = container.get("goal_dcerts") {
+            match v {
+                Value::Null => {}
+                Value::Object(map) => {
+                    for (k, val) in map {
+                        if !matches!(val, Value::Null) {
+                            by_thm.insert(
+                                k.clone(),
+                                decode_dcert_value(val, &format!("{src_name}.goal_dcerts.{k}"))?,
+                            );
+                        }
+                    }
+                }
+                _ => {
+                    return Err(syntax(format!(
+                        "`{src_name}.goal_dcerts` must be a JSON object mapping theorem names to byte arrays or hex strings"
+                    )));
+                }
+            }
+        }
+    }
+    Ok((flat, by_thm))
 }
 
 fn parse_kv_pairs_or_object(
@@ -267,6 +399,11 @@ fn parse_bundle(root: &Value) -> Result<ParsedBundle, Diagnostic> {
         Some(_) => return Err(syntax("`bundle` must be a JSON object")),
     };
     let export_lean = is_true(root.get("export_lean")) || is_true(bundle.get("export_lean"));
+    let emit_goal_dcert = is_true(root.get("emit_goal_dcert"))
+        || is_true(bundle.get("emit_goal_dcert"))
+        || is_true(root.get("include_goal_dcert"))
+        || is_true(bundle.get("include_goal_dcert"));
+    let (caller_goal_dcert, caller_goal_dcerts) = parse_caller_goals(root, bundle)?;
     check_schema_version(bundle)?;
 
     let stratum = bundle
@@ -665,12 +802,15 @@ fn parse_bundle(root: &Value) -> Result<ParsedBundle, Diagnostic> {
     Ok(ParsedBundle {
         stratum,
         export_lean,
+        emit_goal_dcert,
         lean_anchors,
         verb_schema_forbidden_anchors,
         unmapped_slots,
         unbounded,
         claim_non_disturbance,
         theorem_targets,
+        caller_goal_dcert,
+        caller_goal_dcerts,
         loci,
         couplings,
         step,
@@ -776,8 +916,22 @@ struct CoreHelpers {
     empty_rec_id: u32,
     and_id: u32,
     and_intro_id: u32,
+    or_id: u32,
+    or_inl_id: u32,
+    or_inr_id: u32,
     exists_id: u32,
     exists_intro_id: u32,
+}
+
+enum VerifyErr {
+    Diag(Diagnostic),
+    KernelRejected(Diagnostic),
+}
+
+impl From<Diagnostic> for VerifyErr {
+    fn from(d: Diagnostic) -> Self {
+        Self::Diag(d)
+    }
 }
 
 struct KernelBuilder {
@@ -913,6 +1067,60 @@ impl KernelBuilder {
             level_constraints: Vec::new(),
         }));
 
+        let or_id = self.alloc_id();
+        let or_inl_id = self.alloc_id();
+        let or_inr_id = self.alloc_id();
+        let or_rec_id = self.alloc_id();
+        self.decls.push(DeclInput::Inductive(InductiveInput {
+            id: or_id,
+            name: String::from("CGGOr"),
+            level_params: 0,
+            eff_params: 0,
+            declared_eff: s1(),
+            num_params: 2,
+            mutual_count: 1,
+            ty: pi(KRole::Domain, prop(), pi(KRole::Domain, prop(), prop())),
+            ctors: vec![
+                CtorInput {
+                    id: or_inl_id,
+                    name: String::from("CGGOr.inl"),
+                    ty: pi(
+                        KRole::Domain,
+                        prop(),
+                        pi(
+                            KRole::Domain,
+                            prop(),
+                            pi(
+                                KRole::Witness,
+                                Term::Var(1),
+                                apps(c(or_id), &[Term::Var(2), Term::Var(1)]),
+                            ),
+                        ),
+                    ),
+                },
+                CtorInput {
+                    id: or_inr_id,
+                    name: String::from("CGGOr.inr"),
+                    ty: pi(
+                        KRole::Domain,
+                        prop(),
+                        pi(
+                            KRole::Domain,
+                            prop(),
+                            pi(
+                                KRole::Witness,
+                                Term::Var(0),
+                                apps(c(or_id), &[Term::Var(2), Term::Var(1)]),
+                            ),
+                        ),
+                    ),
+                },
+            ],
+            rec_id: or_rec_id,
+            rec_name: String::from("CGGOr.rec"),
+            level_constraints: Vec::new(),
+        }));
+
         let exists_id = self.alloc_id();
         let exists_intro_id = self.alloc_id();
         let exists_rec_id = self.alloc_id();
@@ -966,6 +1174,9 @@ impl KernelBuilder {
             empty_rec_id,
             and_id,
             and_intro_id,
+            or_id,
+            or_inl_id,
+            or_inr_id,
             exists_id,
             exists_intro_id,
         }
@@ -1036,30 +1247,21 @@ impl KernelBuilder {
         )
     }
 
-    fn verify_thm(
+    fn encode_proof_cert(
         mut self,
         name: &str,
-        branch: &str,
-        becoming_anchor: &str,
         stratum: Stratum,
         ty: Term,
         proof: Term,
-        export_lean: bool,
-    ) -> Result<VerifiedTheorem, Diagnostic> {
-        let root_id = self.alloc_id();
+    ) -> Result<(u32, Vec<u8>), Diagnostic> {
+        if self.next_id >= GOAL_ROOT_ID {
+            return Err(Diagnostic::err(
+                "E-CGG-LIMIT",
+                format!("declaration count exceeded GOAL_ROOT_ID ({GOAL_ROOT_ID})"),
+            ));
+        }
+        let root_id = GOAL_ROOT_ID;
         let eff = target_taint_effect(stratum);
-        let mut goal_decls = self.decls.clone();
-        goal_decls.push(DeclInput::Thm {
-            id: root_id,
-            name: String::from(name),
-            level_params: 0,
-            eff_params: 0,
-            declared_eff: eff.clone(),
-            totality: Totality::Total,
-            ty: ty.clone(),
-            proof: Term::prop(),
-            level_constraints: Vec::new(),
-        });
         self.decls.push(DeclInput::Thm {
             id: root_id,
             name: String::from(name),
@@ -1071,56 +1273,17 @@ impl KernelBuilder {
             proof,
             level_constraints: Vec::new(),
         });
-
         let mut budget = KernelBudget::default();
-        let cert_bytes = encode_dcert(
+        let (_, cert_bytes) = encode_dcert(
             &CertBundle {
                 root_id,
                 decls: self.decls,
             },
             &mut budget,
         )
+        .map(|b| (root_id, b))
         .map_err(|e| Diagnostic::err("E-CGG-KERNEL", format!("encode_dcert failed: {e:?}")))?;
-        let goal_bytes = encode_dcert(
-            &CertBundle {
-                root_id,
-                decls: goal_decls,
-            },
-            &mut budget,
-        )
-        .map_err(|e| Diagnostic::err("E-CGG-KERNEL", format!("encode goal failed: {e:?}")))?;
-
-        let (verified, env) =
-            verify_dcert_against_goal_bundle(&cert_bytes, &goal_bytes, &mut budget).map_err(|e| {
-                Diagnostic::err(
-                    "E-CGG-KERNEL",
-                    format!("kernel verification failed for `{name}`: {e:?}"),
-                )
-            })?;
-
-        let effective_export = stratum == Stratum::S1 && export_lean;
-        let lean4 = if effective_export {
-            Some(export_env_to_lean4(&env, root_id).map_err(|e| format!("{e:?}")))
-        } else {
-            None
-        };
-        let effective_anchor = if stratum == Stratum::S1 {
-            Some(String::from(becoming_anchor))
-        } else {
-            None
-        };
-
-        Ok(VerifiedTheorem {
-            name: String::from(name),
-            branch: String::from(branch),
-            kernel_stratum: Stratum::from_kernel(verified.root_eff.stratum).as_str(),
-            root_id,
-            dcert_len: cert_bytes.len(),
-            sha256: hex_bytes(&verified.sha256),
-            steps_used: verified.steps_used,
-            becoming_anchor: effective_anchor,
-            lean4,
-        })
+        Ok((root_id, cert_bytes))
     }
 }
 
@@ -1131,6 +1294,9 @@ struct VerifiedTheorem {
     root_id: u32,
     dcert_len: usize,
     sha256: String,
+    goal_sha256: String,
+    goal_origin: &'static str,
+    goal_dcert: Option<Vec<u8>>,
     steps_used: u64,
     becoming_anchor: Option<String>,
     lean4: Option<Result<String, String>>,
@@ -1145,8 +1311,13 @@ impl VerifiedTheorem {
             ("root_id", Value::number(self.root_id as usize)),
             ("dcert_len", Value::number(self.dcert_len)),
             ("sha256", Value::from(self.sha256.as_str())),
+            ("goal_sha256", Value::from(self.goal_sha256.as_str())),
+            ("goal_origin", Value::from(self.goal_origin)),
             ("steps_used", Value::u64_num(self.steps_used)),
         ]);
+        if let Some(bytes) = &self.goal_dcert {
+            obj.insert("goal_dcert", Value::from(hex_bytes(bytes)));
+        }
         if let Some(anchor) = &self.becoming_anchor {
             obj.insert("becoming_anchor", Value::from(anchor.as_str()));
         }
@@ -1170,6 +1341,1127 @@ fn hex_bytes(bytes: &[u8]) -> String {
 }
 
 // ---------------------------------------------------------------------------
+// Independent Proof-Agnostic Goal Lowering (`Situation JSON` -> `"DCERT\x01"`)
+// ---------------------------------------------------------------------------
+
+fn extract_goal_bundle_root(situation: &Value) -> Result<(&Value, Stratum), Diagnostic> {
+    if situation.as_object().is_none() {
+        return Err(syntax("Op 14 situation must be a JSON object"));
+    }
+    let bundle = match situation.get("bundle") {
+        None => situation,
+        Some(b @ Value::Object(_)) => b,
+        Some(_) => return Err(syntax("`bundle` must be a JSON object")),
+    };
+    check_schema_version(bundle)?;
+    let stratum = bundle
+        .str("stratum")
+        .and_then(parse_stratum)
+        .ok_or_else(|| syntax("`stratum` must be one of S1/S2/S3/U"))?;
+    if matches!(stratum, Stratum::S3 | Stratum::U) {
+        return Err(Diagnostic::err(
+            "E-CGG-FW2-TAINT",
+            format!(
+                "Stratum {} situation cannot enter independent logical goal bundle",
+                stratum.as_str()
+            ),
+        ));
+    }
+    Ok((bundle, stratum))
+}
+
+fn raw_goal_loci_count(bundle: &Value) -> Result<usize, Diagnostic> {
+    match bundle.get("loci") {
+        None | Some(Value::Null) => Ok(1),
+        Some(Value::Array(arr)) => Ok(arr.len().max(1)),
+        Some(_) => Err(syntax("`loci` must be an array")),
+    }
+}
+
+fn raw_goal_preconditions_hold(bundle: &Value) -> Result<bool, Diagnostic> {
+    match bundle.get("unfolding_step") {
+        None | Some(Value::Null) => Ok(true),
+        Some(s @ Value::Object(_)) => match s.get("preconditions_hold") {
+            None | Some(Value::Null) => Ok(true),
+            Some(Value::Bool(b)) => Ok(*b),
+            Some(_) => Err(syntax("`unfolding_step.preconditions_hold` must be a boolean")),
+        },
+        Some(_) => Err(syntax("`unfolding_step` must be an object")),
+    }
+}
+
+struct RawGoalLocusSpec {
+    names: Vec<String>,
+    mut_set: Vec<bool>,
+    obs_idx: usize,
+    seed_indices: Vec<usize>,
+    direct_edges: Vec<(usize, usize)>,
+    has_disturbance: bool,
+    dist_tgt_idx: usize,
+}
+
+fn raw_goal_locus_spec(bundle: &Value) -> Result<RawGoalLocusSpec, Diagnostic> {
+    let mut names: Vec<String> = Vec::new();
+    let mut index: BTreeMap<String, usize> = BTreeMap::new();
+    let mut push_name = |name: &str| {
+        if !name.is_empty() && !index.contains_key(name) {
+            let idx = names.len();
+            names.push(String::from(name));
+            index.insert(String::from(name), idx);
+        }
+    };
+
+    let mut locus_ids: Vec<String> = Vec::new();
+    if let Some(v) = bundle.get("loci") {
+        if !matches!(v, Value::Null) {
+            let arr = v
+                .as_array()
+                .ok_or_else(|| syntax("`loci` must be an array"))?;
+            for (i, item) in arr.iter().enumerate() {
+                if item.as_object().is_none() {
+                    return Err(syntax(format!("`loci[{i}]` must be an object")));
+                }
+                let id = item
+                    .str("id")
+                    .or_else(|| item.str("locus_id"))
+                    .ok_or_else(|| syntax(format!("`loci[{i}].id` must be a string")))?;
+                if id.is_empty() {
+                    return Err(syntax(format!("`loci[{i}].id` must be non-empty")));
+                }
+                locus_ids.push(String::from(id));
+            }
+        }
+    }
+
+    let mut couplings_raw: Vec<(String, String, bool)> = Vec::new();
+    if let Some(v) = bundle.get("couplings") {
+        if !matches!(v, Value::Null) {
+            let arr = v
+                .as_array()
+                .ok_or_else(|| syntax("`couplings` must be an array"))?;
+            for (i, item) in arr.iter().enumerate() {
+                if item.as_object().is_none() {
+                    return Err(syntax(format!("`couplings[{i}]` must be an object")));
+                }
+                let obs = item
+                    .str("observer")
+                    .or_else(|| item.str("observer_locus"))
+                    .ok_or_else(|| syntax(format!("`couplings[{i}].observer` must be a string")))?;
+                let tgt = item
+                    .str("observed")
+                    .or_else(|| item.str("observed_locus"))
+                    .ok_or_else(|| syntax(format!("`couplings[{i}].observed` must be a string")))?;
+                if obs.is_empty() || tgt.is_empty() {
+                    return Err(syntax(format!(
+                        "`couplings[{i}]` observer and observed must be non-empty"
+                    )));
+                }
+                let mut dummy_unmapped = Vec::new();
+                let dist_len = parse_kv_pairs_or_object(
+                    item.get("disturbance"),
+                    &format!("couplings[{i}].disturbance"),
+                    &mut dummy_unmapped,
+                )?;
+                couplings_raw.push((String::from(obs), String::from(tgt), dist_len > 0));
+            }
+        }
+    }
+
+    let step_obj = match bundle.get("unfolding_step") {
+        None | Some(Value::Null) => None,
+        Some(s @ Value::Object(_)) => Some(s),
+        Some(_) => return Err(syntax("`unfolding_step` must be an object")),
+    };
+    let mutated_loci = match step_obj {
+        Some(s) => parse_string_list(s, "mutated_loci")?,
+        None => Vec::new(),
+    };
+    let observed_locus = match step_obj.and_then(|s| s.get("observed_locus")) {
+        None | Some(Value::Null) => couplings_raw
+            .first()
+            .map(|c| c.1.clone())
+            .unwrap_or_else(|| String::from("_obs_locus")),
+        Some(Value::String(ol)) => {
+            if ol.is_empty() {
+                return Err(syntax("`unfolding_step.observed_locus` must be non-empty"));
+            }
+            ol.clone()
+        }
+        Some(_) => return Err(syntax("`unfolding_step.observed_locus` must be a string")),
+    };
+    let coupled_loci = match step_obj {
+        Some(s) => parse_string_list(s, "coupled_loci")?,
+        None => Vec::new(),
+    };
+    let mut causal_edges: Vec<(String, String)> = Vec::new();
+    if let Some(ce) = step_obj.and_then(|s| s.get("causal_edges")) {
+        if !matches!(ce, Value::Null) {
+            let arr = ce
+                .as_array()
+                .ok_or_else(|| syntax("`unfolding_step.causal_edges` must be an array"))?;
+            for (i, edge) in arr.iter().enumerate() {
+                let pair = edge.as_array().ok_or_else(|| {
+                    syntax(format!("`unfolding_step.causal_edges[{i}]` must be [src, dst]"))
+                })?;
+                if pair.len() != 2 {
+                    return Err(syntax(format!(
+                        "`unfolding_step.causal_edges[{i}]` must have length 2"
+                    )));
+                }
+                let u = pair[0].as_str().ok_or_else(|| {
+                    syntax(format!("`unfolding_step.causal_edges[{i}][0]` must be string"))
+                })?;
+                let v = pair[1].as_str().ok_or_else(|| {
+                    syntax(format!("`unfolding_step.causal_edges[{i}][1]` must be string"))
+                })?;
+                causal_edges.push((String::from(u), String::from(v)));
+            }
+        }
+    }
+
+    for id in &locus_ids {
+        push_name(id);
+    }
+    for m in &mutated_loci {
+        push_name(m);
+    }
+    push_name(&observed_locus);
+    for (o, t, _) in &couplings_raw {
+        push_name(o);
+        push_name(t);
+    }
+    for cl in &coupled_loci {
+        push_name(cl);
+    }
+    for (u, v) in &causal_edges {
+        push_name(u);
+        push_name(v);
+    }
+    drop(push_name);
+
+    if names.is_empty() {
+        names.push(String::from("_locus_0"));
+        index.insert(String::from("_locus_0"), 0);
+    }
+    if names.len() > MAX_CGG_UNFOLDING_NODES {
+        return Err(Diagnostic::err(
+            "E-CGG-LIMIT",
+            format!("combined loci exceed {MAX_CGG_UNFOLDING_NODES}"),
+        ));
+    }
+
+    let n = names.len();
+    let mut mut_set = vec![false; n];
+    for m in &mutated_loci {
+        if let Some(&idx) = index.get(m) {
+            mut_set[idx] = true;
+        }
+    }
+    let obs_idx = index[&observed_locus];
+
+    let mut seed_indices = Vec::with_capacity(coupled_loci.len());
+    for cl in &coupled_loci {
+        if let Some(&idx) = index.get(cl) {
+            seed_indices.push(idx);
+        }
+    }
+    let mut direct_edges = Vec::new();
+    for (u, v) in &causal_edges {
+        if let (Some(&ui), Some(&vi)) = (index.get(u), index.get(v)) {
+            direct_edges.push((ui, vi));
+        }
+    }
+    for (o, t, has_dist) in &couplings_raw {
+        if *has_dist {
+            if let (Some(&oi), Some(&di)) = (index.get(o), index.get(t)) {
+                direct_edges.push((oi, di));
+                direct_edges.push((di, oi));
+            }
+        }
+    }
+
+    let disturbed = couplings_raw.iter().find(|c| c.2);
+    let has_disturbance = disturbed.is_some();
+    let dist_tgt_idx = disturbed
+        .and_then(|c| index.get(&c.1).copied())
+        .or_else(|| couplings_raw.first().and_then(|c| index.get(&c.1).copied()))
+        .unwrap_or(0);
+
+    Ok(RawGoalLocusSpec {
+        names,
+        mut_set,
+        obs_idx,
+        seed_indices,
+        direct_edges,
+        has_disturbance,
+        dist_tgt_idx,
+    })
+}
+
+fn encode_goal_bundle(
+    mut kb: KernelBuilder,
+    name: &str,
+    stratum: Stratum,
+    ty: Term,
+) -> Result<Vec<u8>, Diagnostic> {
+    if kb.next_id >= GOAL_ROOT_ID {
+        return Err(Diagnostic::err(
+            "E-CGG-LIMIT",
+            format!("goal declaration count exceeded GOAL_ROOT_ID ({GOAL_ROOT_ID})"),
+        ));
+    }
+    let eff = target_taint_effect(stratum);
+    kb.decls.push(DeclInput::Thm {
+        id: GOAL_ROOT_ID,
+        name: String::from(name),
+        level_params: 0,
+        eff_params: 0,
+        declared_eff: eff,
+        totality: Totality::Total,
+        ty,
+        proof: Term::prop(),
+        level_constraints: Vec::new(),
+    });
+    let mut budget = KernelBudget::default();
+    encode_dcert(
+        &CertBundle {
+            root_id: GOAL_ROOT_ID,
+            decls: kb.decls,
+        },
+        &mut budget,
+    )
+    .map_err(|e| Diagnostic::err("E-CGG-KERNEL", format!("encode goal failed: {e:?}")))
+}
+
+fn build_goal_unfolding_step(bundle: &Value, stratum: Stratum) -> Result<Vec<u8>, Diagnostic> {
+    let locus_count = raw_goal_loci_count(bundle)?;
+    let preconditions_hold = raw_goal_preconditions_hold(bundle)?;
+
+    let mut kb = KernelBuilder::new();
+    let h = kb.add_core_helpers();
+
+    let locus_ctors: Vec<String> = (0..locus_count).map(|i| format!("L_{i}")).collect();
+    let locus_refs: Vec<&str> = locus_ctors.iter().map(|s| s.as_str()).collect();
+    let (_ulocus_id, _, _) = kb.add_enum("ULocus", &locus_refs);
+
+    let (state_tag_id, state_ctors, _) = kb.add_enum("StateTag", &["s_pre", "s_post"]);
+    let s_pre = state_ctors[0];
+    let s_post = state_ctors[1];
+
+    let pre_check_id = kb.add_def(
+        "preCheck",
+        c(h.ubool_id),
+        c(if preconditions_hold {
+            h.btrue_id
+        } else {
+            h.bfalse_id
+        }),
+    );
+    let pre_hold_id = kb.add_def(
+        "PreHold",
+        prop(),
+        apps(
+            c_lvls(CONST_EQ, vec![Level::one()]),
+            &[c(h.ubool_id), c(h.btrue_id), c(pre_check_id)],
+        ),
+    );
+    let _step_guard_id = kb.add_def(
+        "stepGuard",
+        arrow(c(h.ubool_id), prop()),
+        lam(
+            KRole::Domain,
+            c(h.ubool_id),
+            apps(
+                c_lvls(h.ubool_rec_id, vec![Level::one()]),
+                &[
+                    lam(KRole::Domain, c(h.ubool_id), prop()),
+                    c(h.unit_prop_id),
+                    c(h.empty_id),
+                    Term::Var(0),
+                ],
+            ),
+        ),
+    );
+
+    let step_witness_id = kb.alloc_id();
+    let step_witness_mk_id = kb.alloc_id();
+    let step_witness_rec_id = kb.alloc_id();
+    kb.decls.push(DeclInput::Inductive(InductiveInput {
+        id: step_witness_id,
+        name: String::from("StepWitness"),
+        level_params: 0,
+        eff_params: 0,
+        declared_eff: s1(),
+        num_params: 0,
+        mutual_count: 1,
+        ty: arrow(c(h.ubool_id), arrow(c(state_tag_id), arrow(c(state_tag_id), prop()))),
+        ctors: vec![CtorInput {
+            id: step_witness_mk_id,
+            name: String::from("StepWitness.mk"),
+            ty: apps(c(step_witness_id), &[c(h.btrue_id), c(s_pre), c(s_post)]),
+        }],
+        rec_id: step_witness_rec_id,
+        rec_name: String::from("StepWitness.rec"),
+        level_constraints: Vec::new(),
+    }));
+
+    let thm_ty = if preconditions_hold {
+        let rhs_ty = pi(
+            KRole::Domain,
+            c(h.ubool_id),
+            pi(
+                KRole::Premise,
+                apps(
+                    c_lvls(CONST_EQ, vec![Level::one()]),
+                    &[c(h.ubool_id), c(h.btrue_id), Term::Var(0)],
+                ),
+                apps(c(step_witness_id), &[Term::Var(1), c(s_pre), c(s_post)]),
+            ),
+        );
+        apps(c(h.and_id), &[c(pre_hold_id), rhs_ty])
+    } else {
+        arrow(c(pre_hold_id), c(h.empty_id))
+    };
+
+    encode_goal_bundle(kb, "thm_unfolding_step", stratum, thm_ty)
+}
+
+fn build_goal_uncoupled_invariance(bundle: &Value, stratum: Stratum) -> Result<Vec<u8>, Diagnostic> {
+    let spec = raw_goal_locus_spec(bundle)?;
+    let n = spec.names.len();
+
+    let mut kb = KernelBuilder::new();
+    let h = kb.add_core_helpers();
+
+    let ctor_labels: Vec<String> = (0..n).map(|i| format!("L_{i}")).collect();
+    let ctor_refs: Vec<&str> = ctor_labels.iter().map(|s| s.as_str()).collect();
+    let (ulocus_id, ulocus_ctors, ulocus_rec_id) = kb.add_enum("ULocus", &ctor_refs);
+
+    let (state_id, state_ctors, state_rec_id) = kb.add_enum("StateInd", &["s0", "s1"]);
+    let s0_id = state_ctors[0];
+
+    let (obs_val_id, obs_val_ctors, _) = kb.add_enum("ObsVal", &["val_pre", "val_mut"]);
+    let val_pre = obs_val_ctors[0];
+    let val_mut = obs_val_ctors[1];
+
+    let mut overlaps_args = vec![lam(KRole::Domain, c(ulocus_id), c(h.ubool_id))];
+    for &is_mut in &spec.mut_set {
+        overlaps_args.push(c(if is_mut { h.btrue_id } else { h.bfalse_id }));
+    }
+    overlaps_args.push(Term::Var(0));
+    let overlaps_id = kb.add_def(
+        "overlaps",
+        arrow(c(ulocus_id), c(h.ubool_id)),
+        lam(
+            KRole::Domain,
+            c(ulocus_id),
+            apps(c_lvls(ulocus_rec_id, vec![Level::one()]), &overlaps_args),
+        ),
+    );
+
+    let direct_coupled_id = kb.alloc_id();
+    let direct_coupled_rec_id = kb.alloc_id();
+    let mut direct_ctors = Vec::with_capacity(spec.direct_edges.len());
+    for (k, &(u, v)) in spec.direct_edges.iter().enumerate() {
+        let cid = kb.alloc_id();
+        direct_ctors.push(CtorInput {
+            id: cid,
+            name: format!("DirectCoupled.e_{k}"),
+            ty: apps(c(direct_coupled_id), &[c(ulocus_ctors[u]), c(ulocus_ctors[v])]),
+        });
+    }
+    kb.decls.push(DeclInput::Inductive(InductiveInput {
+        id: direct_coupled_id,
+        name: String::from("DirectCoupled"),
+        level_params: 0,
+        eff_params: 0,
+        declared_eff: s1(),
+        num_params: 0,
+        mutual_count: 1,
+        ty: arrow(c(ulocus_id), arrow(c(ulocus_id), prop())),
+        ctors: direct_ctors,
+        rec_id: direct_coupled_rec_id,
+        rec_name: String::from("DirectCoupled.rec"),
+        level_constraints: Vec::new(),
+    }));
+
+    let seed_coupled_id = kb.alloc_id();
+    let seed_coupled_rec_id = kb.alloc_id();
+    let mut seed_ctors = Vec::with_capacity(spec.seed_indices.len());
+    for (k, &idx) in spec.seed_indices.iter().enumerate() {
+        let cid = kb.alloc_id();
+        seed_ctors.push(CtorInput {
+            id: cid,
+            name: format!("SeedCoupled.s_{k}"),
+            ty: app(c(seed_coupled_id), c(ulocus_ctors[idx])),
+        });
+    }
+    kb.decls.push(DeclInput::Inductive(InductiveInput {
+        id: seed_coupled_id,
+        name: String::from("SeedCoupled"),
+        level_params: 0,
+        eff_params: 0,
+        declared_eff: s1(),
+        num_params: 0,
+        mutual_count: 1,
+        ty: arrow(c(ulocus_id), prop()),
+        ctors: seed_ctors,
+        rec_id: seed_coupled_rec_id,
+        rec_name: String::from("SeedCoupled.rec"),
+        level_constraints: Vec::new(),
+    }));
+
+    let has_path_id = kb.alloc_id();
+    let has_path_seed_id = kb.alloc_id();
+    let has_path_mut_id = kb.alloc_id();
+    let has_path_trans_id = kb.alloc_id();
+    let has_path_rec_id = kb.alloc_id();
+    kb.decls.push(DeclInput::Inductive(InductiveInput {
+        id: has_path_id,
+        name: String::from("HasCausalPath"),
+        level_params: 0,
+        eff_params: 0,
+        declared_eff: s1(),
+        num_params: 0,
+        mutual_count: 1,
+        ty: arrow(c(ulocus_id), prop()),
+        ctors: vec![
+            CtorInput {
+                id: has_path_seed_id,
+                name: String::from("HasCausalPath.seed"),
+                ty: pi(
+                    KRole::Domain,
+                    c(ulocus_id),
+                    pi(
+                        KRole::Premise,
+                        app(c(seed_coupled_id), Term::Var(0)),
+                        app(c(has_path_id), Term::Var(1)),
+                    ),
+                ),
+            },
+            CtorInput {
+                id: has_path_mut_id,
+                name: String::from("HasCausalPath.stepMut"),
+                ty: pi(
+                    KRole::Domain,
+                    c(ulocus_id),
+                    pi(
+                        KRole::Domain,
+                        c(ulocus_id),
+                        pi(
+                            KRole::Premise,
+                            apps(
+                                c_lvls(CONST_EQ, vec![Level::one()]),
+                                &[
+                                    c(h.ubool_id),
+                                    app(c(overlaps_id), Term::Var(1)),
+                                    c(h.btrue_id),
+                                ],
+                            ),
+                            pi(
+                                KRole::Premise,
+                                apps(c(direct_coupled_id), &[Term::Var(2), Term::Var(1)]),
+                                app(c(has_path_id), Term::Var(2)),
+                            ),
+                        ),
+                    ),
+                ),
+            },
+            CtorInput {
+                id: has_path_trans_id,
+                name: String::from("HasCausalPath.stepTrans"),
+                ty: pi(
+                    KRole::Domain,
+                    c(ulocus_id),
+                    pi(
+                        KRole::Domain,
+                        c(ulocus_id),
+                        pi(
+                            KRole::Premise,
+                            app(c(has_path_id), Term::Var(1)),
+                            pi(
+                                KRole::Premise,
+                                apps(c(direct_coupled_id), &[Term::Var(2), Term::Var(1)]),
+                                app(c(has_path_id), Term::Var(2)),
+                            ),
+                        ),
+                    ),
+                ),
+            },
+        ],
+        rec_id: has_path_rec_id,
+        rec_name: String::from("HasCausalPath.rec"),
+        level_constraints: Vec::new(),
+    }));
+
+    let apply_by_flag_id = kb.add_def(
+        "applyByFlag",
+        arrow(c(h.ubool_id), arrow(c(h.ubool_id), arrow(c(obs_val_id), c(obs_val_id)))),
+        lam(
+            KRole::Domain,
+            c(h.ubool_id),
+            lam(
+                KRole::Domain,
+                c(h.ubool_id),
+                lam(
+                    KRole::Domain,
+                    c(obs_val_id),
+                    apps(
+                        c_lvls(h.ubool_rec_id, vec![Level::one()]),
+                        &[
+                            lam(KRole::Domain, c(h.ubool_id), c(obs_val_id)),
+                            c(val_mut),
+                            apps(
+                                c_lvls(h.ubool_rec_id, vec![Level::one()]),
+                                &[
+                                    lam(KRole::Domain, c(h.ubool_id), c(obs_val_id)),
+                                    c(val_mut),
+                                    Term::Var(0),
+                                    Term::Var(1),
+                                ],
+                            ),
+                            Term::Var(2),
+                        ],
+                    ),
+                ),
+            ),
+        ),
+    );
+
+    let locus_to_obs = arrow(c(ulocus_id), c(obs_val_id));
+    let s0_fn = lam(KRole::Domain, c(ulocus_id), c(val_pre));
+    let s1_fn = lam(
+        KRole::Domain,
+        c(ulocus_id),
+        apps(
+            c(apply_by_flag_id),
+            &[app(c(overlaps_id), Term::Var(0)), c(h.bfalse_id), c(val_pre)],
+        ),
+    );
+    let state_at_id = kb.add_def(
+        "stateAt",
+        arrow(c(state_id), locus_to_obs.clone()),
+        lam(
+            KRole::Domain,
+            c(state_id),
+            lam(
+                KRole::Domain,
+                c(ulocus_id),
+                app(
+                    apps(
+                        c_lvls(state_rec_id, vec![Level::one()]),
+                        &[
+                            lam(KRole::Domain, c(state_id), locus_to_obs),
+                            s0_fn,
+                            s1_fn,
+                            Term::Var(1),
+                        ],
+                    ),
+                    Term::Var(0),
+                ),
+            ),
+        ),
+    );
+
+    let obs_locus = c(ulocus_ctors[spec.obs_idx]);
+    let proj_observed_id = kb.add_def(
+        "projObserved",
+        arrow(c(state_id), c(obs_val_id)),
+        lam(
+            KRole::Domain,
+            c(state_id),
+            apps(c(state_at_id), &[Term::Var(0), obs_locus.clone()]),
+        ),
+    );
+
+    let hyp_disj = apps(
+        c_lvls(CONST_EQ, vec![Level::one()]),
+        &[c(h.ubool_id), app(c(overlaps_id), obs_locus.clone()), c(h.bfalse_id)],
+    );
+    let hyp_uncoupled = arrow(app(c(has_path_id), obs_locus), c(h.empty_id));
+    let pre_obs = app(c(proj_observed_id), c(s0_id));
+    let transport_ty = pi(
+        KRole::Domain,
+        c(h.ubool_id),
+        pi(
+            KRole::Domain,
+            c(h.ubool_id),
+            pi(
+                KRole::Premise,
+                apps(
+                    c_lvls(CONST_EQ, vec![Level::one()]),
+                    &[c(h.ubool_id), c(h.bfalse_id), Term::Var(1)],
+                ),
+                pi(
+                    KRole::Premise,
+                    apps(
+                        c_lvls(CONST_EQ, vec![Level::one()]),
+                        &[c(h.ubool_id), c(h.bfalse_id), Term::Var(1)],
+                    ),
+                    apps(
+                        c_lvls(CONST_EQ, vec![Level::one()]),
+                        &[
+                            c(obs_val_id),
+                            apps(c(apply_by_flag_id), &[Term::Var(3), Term::Var(2), pre_obs.clone()]),
+                            pre_obs,
+                        ],
+                    ),
+                ),
+            ),
+        ),
+    );
+
+    let thm_ty = apps(
+        c(h.and_id),
+        &[
+            hyp_disj,
+            apps(c(h.and_id), &[hyp_uncoupled, transport_ty]),
+        ],
+    );
+
+    encode_goal_bundle(kb, "thm_uncoupled_invariance", stratum, thm_ty)
+}
+
+fn build_goal_conditional_non_disturbance(
+    bundle: &Value,
+    stratum: Stratum,
+) -> Result<Vec<u8>, Diagnostic> {
+    let spec = raw_goal_locus_spec(bundle)?;
+    let n = spec.names.len();
+
+    let mut kb = KernelBuilder::new();
+    let h = kb.add_core_helpers();
+
+    let ctor_labels: Vec<String> = (0..n).map(|i| format!("L_{i}")).collect();
+    let ctor_refs: Vec<&str> = ctor_labels.iter().map(|s| s.as_str()).collect();
+    let (ulocus_id, ulocus_ctors, _) = kb.add_enum("ULocus", &ctor_refs);
+
+    let (state_id, state_ctors, state_rec_id) = kb.add_enum("ObsState", &["s0", "s_obs"]);
+    let s0_id = state_ctors[0];
+    let s_obs_id = state_ctors[1];
+
+    let (val_id, val_ctors, _) = kb.add_enum("IntrinsicVal", &["val_clean", "val_perturbed"]);
+    let val_clean = val_ctors[0];
+    let val_perturbed = val_ctors[1];
+
+    let has_dist_id = kb.add_def(
+        "hasDisturbance",
+        c(h.ubool_id),
+        c(if spec.has_disturbance {
+            h.btrue_id
+        } else {
+            h.bfalse_id
+        }),
+    );
+    let zero_dist_id = kb.add_def(
+        "ZeroDisturbance",
+        prop(),
+        apps(
+            c_lvls(CONST_EQ, vec![Level::one()]),
+            &[c(h.ubool_id), c(h.bfalse_id), c(has_dist_id)],
+        ),
+    );
+    let observe_step_id = kb.add_def(
+        "observeStep",
+        arrow(c(state_id), c(state_id)),
+        lam(KRole::Domain, c(state_id), c(s_obs_id)),
+    );
+
+    let intrinsic_at_id = kb.add_def(
+        "intrinsicAt",
+        arrow(c(h.ubool_id), arrow(c(ulocus_id), arrow(c(state_id), c(val_id)))),
+        lam(
+            KRole::Domain,
+            c(h.ubool_id),
+            lam(
+                KRole::Domain,
+                c(ulocus_id),
+                lam(
+                    KRole::Domain,
+                    c(state_id),
+                    apps(
+                        c_lvls(state_rec_id, vec![Level::one()]),
+                        &[
+                            lam(KRole::Domain, c(state_id), c(val_id)),
+                            c(val_clean),
+                            apps(
+                                c_lvls(h.ubool_rec_id, vec![Level::one()]),
+                                &[
+                                    lam(KRole::Domain, c(h.ubool_id), c(val_id)),
+                                    c(val_perturbed),
+                                    c(val_clean),
+                                    Term::Var(2),
+                                ],
+                            ),
+                            Term::Var(0),
+                        ],
+                    ),
+                ),
+            ),
+        ),
+    );
+    let intrinsic_id = kb.add_def(
+        "intrinsic",
+        arrow(c(ulocus_id), arrow(c(state_id), c(val_id))),
+        app(c(intrinsic_at_id), c(has_dist_id)),
+    );
+
+    let tgt = c(ulocus_ctors[spec.dist_tgt_idx]);
+    let thm_ty = if !spec.has_disturbance {
+        let transport_ty = pi(
+            KRole::Domain,
+            c(h.ubool_id),
+            pi(
+                KRole::Premise,
+                apps(
+                    c_lvls(CONST_EQ, vec![Level::one()]),
+                    &[c(h.ubool_id), c(h.bfalse_id), Term::Var(0)],
+                ),
+                apps(
+                    c_lvls(CONST_EQ, vec![Level::one()]),
+                    &[
+                        c(val_id),
+                        apps(
+                            c(intrinsic_at_id),
+                            &[Term::Var(1), tgt.clone(), app(c(observe_step_id), c(s0_id))],
+                        ),
+                        apps(c(intrinsic_at_id), &[Term::Var(1), tgt, c(s0_id)]),
+                    ],
+                ),
+            ),
+        );
+        apps(c(h.and_id), &[c(zero_dist_id), transport_ty])
+    } else {
+        let post_val = apps(
+            c(intrinsic_id),
+            &[tgt.clone(), app(c(observe_step_id), c(s0_id))],
+        );
+        let pre_val = apps(c(intrinsic_id), &[tgt, c(s0_id)]);
+        let eq_prop = apps(
+            c_lvls(CONST_EQ, vec![Level::one()]),
+            &[c(val_id), post_val, pre_val],
+        );
+        arrow(eq_prop, c(h.empty_id))
+    };
+
+    encode_goal_bundle(kb, "thm_conditional_non_disturbance", stratum, thm_ty)
+}
+
+fn build_goal_open_future_or_capture(
+    bundle: &Value,
+    stratum: Stratum,
+) -> Result<Vec<u8>, Diagnostic> {
+    let traj_obj = match bundle.get("trajectory") {
+        Some(t @ Value::Object(_)) => t,
+        _ => return Err(syntax("`trajectory.nodes` must be non-empty")),
+    };
+    let nodes = parse_string_list(traj_obj, "nodes")?;
+    let n = nodes.len();
+    if n == 0 {
+        return Err(syntax("`trajectory.nodes` must be non-empty"));
+    }
+    if n > MAX_CGG_UNFOLDING_NODES {
+        return Err(Diagnostic::err(
+            "E-CGG-LIMIT",
+            format!("trajectory nodes exceed {MAX_CGG_UNFOLDING_NODES}"),
+        ));
+    }
+    let mut node_idx = BTreeMap::new();
+    for (i, name) in nodes.iter().enumerate() {
+        if name.is_empty() {
+            return Err(syntax(format!("`trajectory.nodes[{i}]` must be non-empty")));
+        }
+        if node_idx.insert(name.as_str(), i).is_some() {
+            return Err(syntax(format!("duplicate trajectory node `{name}`")));
+        }
+    }
+    let q0_idx = match traj_obj.get("initial") {
+        None | Some(Value::Null) => 0,
+        Some(Value::String(s)) => *node_idx
+            .get(s.as_str())
+            .ok_or_else(|| syntax(format!("`trajectory.initial` `{s}` is not in `trajectory.nodes`")))?,
+        Some(_) => return Err(syntax("`trajectory.initial` must be a string")),
+    };
+
+    let mut edges: Vec<(usize, usize)> = Vec::new();
+    if let Some(tr) = traj_obj.get("transitions") {
+        if !matches!(tr, Value::Null) {
+            let arr = tr
+                .as_array()
+                .ok_or_else(|| syntax("`trajectory.transitions` must be an array"))?;
+            for (i, edge) in arr.iter().enumerate() {
+                let pair = edge.as_array().ok_or_else(|| {
+                    syntax(format!("`trajectory.transitions[{i}]` must be [src, dst]"))
+                })?;
+                if pair.len() != 2 {
+                    return Err(syntax(format!(
+                        "`trajectory.transitions[{i}]` must have length 2"
+                    )));
+                }
+                let u = pair[0].as_str().ok_or_else(|| {
+                    syntax(format!("`trajectory.transitions[{i}][0]` must be string"))
+                })?;
+                let v = pair[1].as_str().ok_or_else(|| {
+                    syntax(format!("`trajectory.transitions[{i}][1]` must be string"))
+                })?;
+                let ui = *node_idx.get(u).ok_or_else(|| {
+                    syntax(format!("`trajectory.transitions[{i}]` ({u} -> {v}) references unknown node"))
+                })?;
+                let vi = *node_idx.get(v).ok_or_else(|| {
+                    syntax(format!("`trajectory.transitions[{i}]` ({u} -> {v}) references unknown node"))
+                })?;
+                edges.push((ui, vi));
+            }
+        }
+    }
+
+    let viable_nodes = parse_string_list(traj_obj, "viable_nodes")?;
+    let mut viable = vec![false; n];
+    let mut viable_list = Vec::new();
+    for (i, vn) in viable_nodes.iter().enumerate() {
+        let vi = *node_idx.get(vn.as_str()).ok_or_else(|| {
+            syntax(format!(
+                "`trajectory.viable_nodes[{i}]` `{vn}` is not in `trajectory.nodes`"
+            ))
+        })?;
+        if !viable[vi] {
+            viable[vi] = true;
+            viable_list.push(vi);
+        }
+    }
+
+    let captured_basin = parse_string_list(traj_obj, "captured_basin")?;
+    let explicit_basin = !captured_basin.is_empty();
+    let mut basin = vec![false; n];
+    for (i, cn) in captured_basin.iter().enumerate() {
+        let ci = *node_idx.get(cn.as_str()).ok_or_else(|| {
+            syntax(format!(
+                "`trajectory.captured_basin[{i}]` `{cn}` is not in `trajectory.nodes`"
+            ))
+        })?;
+        basin[ci] = true;
+    }
+
+    let mut kb = KernelBuilder::new();
+    let h = kb.add_core_helpers();
+
+    let q_labels: Vec<String> = (0..n).map(|i| format!("Q_{i}")).collect();
+    let q_refs: Vec<&str> = q_labels.iter().map(|s| s.as_str()).collect();
+    let (qnode_id, qnode_ctors, qnode_rec_id) = kb.add_enum("QNode", &q_refs);
+    let q0_term = c(qnode_ctors[q0_idx]);
+
+    let trans_id = kb.alloc_id();
+    let trans_rec_id = kb.alloc_id();
+    let mut trans_ctors = Vec::with_capacity(edges.len());
+    for (k, &(u, v)) in edges.iter().enumerate() {
+        let cid = kb.alloc_id();
+        trans_ctors.push(CtorInput {
+            id: cid,
+            name: format!("Trans.e_{k}"),
+            ty: apps(c(trans_id), &[c(qnode_ctors[u]), c(qnode_ctors[v])]),
+        });
+    }
+    kb.decls.push(DeclInput::Inductive(InductiveInput {
+        id: trans_id,
+        name: String::from("Trans"),
+        level_params: 0,
+        eff_params: 0,
+        declared_eff: s1(),
+        num_params: 0,
+        mutual_count: 1,
+        ty: arrow(c(qnode_id), arrow(c(qnode_id), prop())),
+        ctors: trans_ctors,
+        rec_id: trans_rec_id,
+        rec_name: String::from("Trans.rec"),
+        level_constraints: Vec::new(),
+    }));
+
+    let viable_id = kb.alloc_id();
+    let viable_rec_id = kb.alloc_id();
+    let mut viable_ctors = Vec::with_capacity(viable_list.len());
+    for (j, &vi) in viable_list.iter().enumerate() {
+        let cid = kb.alloc_id();
+        viable_ctors.push(CtorInput {
+            id: cid,
+            name: format!("Viable.v_{j}"),
+            ty: app(c(viable_id), c(qnode_ctors[vi])),
+        });
+    }
+    kb.decls.push(DeclInput::Inductive(InductiveInput {
+        id: viable_id,
+        name: String::from("Viable"),
+        level_params: 0,
+        eff_params: 0,
+        declared_eff: s1(),
+        num_params: 0,
+        mutual_count: 1,
+        ty: arrow(c(qnode_id), prop()),
+        ctors: viable_ctors,
+        rec_id: viable_rec_id,
+        rec_name: String::from("Viable.rec"),
+        level_constraints: Vec::new(),
+    }));
+
+    let reach_id = kb.alloc_id();
+    let reach_refl_id = kb.alloc_id();
+    let reach_step_id = kb.alloc_id();
+    let reach_rec_id = kb.alloc_id();
+    kb.decls.push(DeclInput::Inductive(InductiveInput {
+        id: reach_id,
+        name: String::from("Reach"),
+        level_params: 0,
+        eff_params: 0,
+        declared_eff: s1(),
+        num_params: 0,
+        mutual_count: 1,
+        ty: arrow(c(qnode_id), arrow(c(qnode_id), prop())),
+        ctors: vec![
+            CtorInput {
+                id: reach_refl_id,
+                name: String::from("Reach.refl"),
+                ty: pi(
+                    KRole::Domain,
+                    c(qnode_id),
+                    apps(c(reach_id), &[Term::Var(0), Term::Var(0)]),
+                ),
+            },
+            CtorInput {
+                id: reach_step_id,
+                name: String::from("Reach.step"),
+                ty: pi(
+                    KRole::Domain,
+                    c(qnode_id),
+                    pi(
+                        KRole::Domain,
+                        c(qnode_id),
+                        pi(
+                            KRole::Domain,
+                            c(qnode_id),
+                            pi(
+                                KRole::Premise,
+                                apps(c(trans_id), &[Term::Var(2), Term::Var(1)]),
+                                pi(
+                                    KRole::Premise,
+                                    apps(c(reach_id), &[Term::Var(2), Term::Var(1)]),
+                                    apps(c(reach_id), &[Term::Var(4), Term::Var(2)]),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            },
+        ],
+        rec_id: reach_rec_id,
+        rec_name: String::from("Reach.rec"),
+        level_constraints: Vec::new(),
+    }));
+
+    let in_basin_id = if explicit_basin {
+        let mut in_basin_args = vec![lam(KRole::Domain, c(qnode_id), prop())];
+        for &in_k in &basin {
+            in_basin_args.push(c(if in_k { h.unit_prop_id } else { h.empty_id }));
+        }
+        in_basin_args.push(Term::Var(0));
+        kb.add_def(
+            "InBasin",
+            arrow(c(qnode_id), prop()),
+            lam(
+                KRole::Domain,
+                c(qnode_id),
+                apps(c_lvls(qnode_rec_id, vec![Level::one()]), &in_basin_args),
+            ),
+        )
+    } else {
+        kb.add_def(
+            "InBasin",
+            arrow(c(qnode_id), prop()),
+            lam(
+                KRole::Domain,
+                c(qnode_id),
+                apps(c(reach_id), &[q0_term.clone(), Term::Var(0)]),
+            ),
+        )
+    };
+
+    let open_goal_at = |q_term: Term| -> Term {
+        let q_shifted = q_term
+            .shift(1, 0, &mut KernelBudget::default())
+            .unwrap_or_else(|_| q_term.clone());
+        let pred = lam(
+            KRole::Domain,
+            c(qnode_id),
+            apps(
+                c(h.and_id),
+                &[
+                    apps(c(reach_id), &[q_shifted, Term::Var(0)]),
+                    app(c(viable_id), Term::Var(0)),
+                ],
+            ),
+        );
+        arrow_shifted(
+            apps(c(reach_id), &[q0_term.clone(), q_term]),
+            apps(c(h.exists_id), &[c(qnode_id), pred]),
+        )
+    };
+    let open_future_prop = pi(KRole::Domain, c(qnode_id), open_goal_at(Term::Var(0)));
+
+    let init_prop = app(c(in_basin_id), q0_term.clone());
+    let closed_prop = apps(c(CONST_CLOSED), &[c(qnode_id), c(trans_id), c(in_basin_id)]);
+    let disjoint_prop = pi(
+        KRole::Domain,
+        c(qnode_id),
+        arrow(
+            app(c(in_basin_id), Term::Var(0)),
+            arrow(app(c(viable_id), Term::Var(1)), c(h.empty_id)),
+        ),
+    );
+    let capture_prop = apps(
+        c(h.and_id),
+        &[
+            init_prop,
+            apps(c(h.and_id), &[closed_prop, disjoint_prop]),
+        ],
+    );
+
+    let thm_ty = apps(c(h.or_id), &[open_future_prop, capture_prop]);
+    encode_goal_bundle(kb, "thm_open_future_or_capture", stratum, thm_ty)
+}
+
+/// Independently lower raw `UnfoldingSituation` JSON into a proof-agnostic
+/// `"DCERT\x01"` goal bundle (`proof = Term::prop()`) without running proof search.
+pub fn build_independent_goal_bundle(
+    situation: &Value,
+    thm_kind: Op14TheoremKind,
+) -> Result<Vec<u8>, Diagnostic> {
+    let (bundle, stratum) = extract_goal_bundle_root(situation)?;
+    match thm_kind {
+        Op14TheoremKind::UnfoldingStep => build_goal_unfolding_step(bundle, stratum),
+        Op14TheoremKind::UncoupledInvariance => build_goal_uncoupled_invariance(bundle, stratum),
+        Op14TheoremKind::ConditionalNonDisturbance => {
+            build_goal_conditional_non_disturbance(bundle, stratum)
+        }
+        Op14TheoremKind::OpenFutureOrCapture => build_goal_open_future_or_capture(bundle, stratum),
+    }
+}
+
+fn resolve_goal_bytes<'a>(
+    bundle: &'a ParsedBundle,
+    raw_val: &Value,
+    thm_kind: Op14TheoremKind,
+) -> Result<(Vec<u8>, &'static str), Diagnostic> {
+    if let Some(bytes) = bundle.caller_goal_dcerts.get(thm_kind.as_str()) {
+        return Ok((bytes.clone(), "caller"));
+    }
+    if let Some(bytes) = &bundle.caller_goal_dcert {
+        return Ok((bytes.clone(), "caller"));
+    }
+    Ok((
+        build_independent_goal_bundle(raw_val, thm_kind)?,
+        "independent_situation_json",
+    ))
+}
+
+// ---------------------------------------------------------------------------
 // Theorem 1: `thm_unfolding_step`
 // ---------------------------------------------------------------------------
 
@@ -1178,7 +2470,7 @@ enum StepOutcome {
     RejectedPrecondition(VerifiedTheorem),
 }
 
-fn prove_unfolding_step(bundle: &ParsedBundle) -> Result<StepOutcome, Diagnostic> {
+fn build_unfolding_step_cert(bundle: &ParsedBundle) -> Result<(&'static str, Vec<u8>), Diagnostic> {
     let mut kb = KernelBuilder::new();
     let h = kb.add_core_helpers();
 
@@ -1190,10 +2482,9 @@ fn prove_unfolding_step(bundle: &ParsedBundle) -> Result<StepOutcome, Diagnostic
     let locus_refs: Vec<&str> = locus_ctors.iter().map(|s| s.as_str()).collect();
     let (_ulocus_id, _, _) = kb.add_enum("ULocus", &locus_refs);
 
-    let (_state_tag_id, state_ctors, _) = kb.add_enum("StateTag", &["s_pre", "s_post"]);
+    let (state_tag_id, state_ctors, _) = kb.add_enum("StateTag", &["s_pre", "s_post"]);
     let s_pre = state_ctors[0];
     let s_post = state_ctors[1];
-    let state_tag_id = _state_tag_id;
 
     let pre_check_val = if bundle.step.preconditions_hold {
         c(h.btrue_id)
@@ -1206,22 +2497,30 @@ fn prove_unfolding_step(bundle: &ParsedBundle) -> Result<StepOutcome, Diagnostic
         prop(),
         apps(
             c_lvls(CONST_EQ, vec![Level::one()]),
-            &[c(h.ubool_id), c(pre_check_id), c(h.btrue_id)],
+            &[c(h.ubool_id), c(h.btrue_id), c(pre_check_id)],
+        ),
+    );
+    let step_guard_id = kb.add_def(
+        "stepGuard",
+        arrow(c(h.ubool_id), prop()),
+        lam(
+            KRole::Domain,
+            c(h.ubool_id),
+            apps(
+                c_lvls(h.ubool_rec_id, vec![Level::one()]),
+                &[
+                    lam(KRole::Domain, c(h.ubool_id), prop()),
+                    c(h.unit_prop_id),
+                    c(h.empty_id),
+                    Term::Var(0),
+                ],
+            ),
         ),
     );
 
     let step_witness_id = kb.alloc_id();
     let step_witness_mk_id = kb.alloc_id();
     let step_witness_rec_id = kb.alloc_id();
-    let step_ctors = if bundle.step.preconditions_hold {
-        vec![CtorInput {
-            id: step_witness_mk_id,
-            name: String::from("StepWitness.mk"),
-            ty: apps(c(step_witness_id), &[c(s_pre), c(s_post)]),
-        }]
-    } else {
-        Vec::new()
-    };
     kb.decls.push(DeclInput::Inductive(InductiveInput {
         id: step_witness_id,
         name: String::from("StepWitness"),
@@ -1230,75 +2529,193 @@ fn prove_unfolding_step(bundle: &ParsedBundle) -> Result<StepOutcome, Diagnostic
         declared_eff: s1(),
         num_params: 0,
         mutual_count: 1,
-        ty: arrow(c(state_tag_id), arrow(c(state_tag_id), prop())),
-        ctors: step_ctors,
+        ty: arrow(c(h.ubool_id), arrow(c(state_tag_id), arrow(c(state_tag_id), prop()))),
+        ctors: vec![CtorInput {
+            id: step_witness_mk_id,
+            name: String::from("StepWitness.mk"),
+            ty: apps(c(step_witness_id), &[c(h.btrue_id), c(s_pre), c(s_post)]),
+        }],
         rec_id: step_witness_rec_id,
         rec_name: String::from("StepWitness.rec"),
         level_constraints: Vec::new(),
     }));
 
     if bundle.step.preconditions_hold {
-        let step_prop = apps(c(step_witness_id), &[c(s_pre), c(s_post)]);
-        let thm_ty = apps(c(h.and_id), &[c(pre_hold_id), step_prop.clone()]);
+        let rhs_ty = pi(
+            KRole::Domain,
+            c(h.ubool_id),
+            pi(
+                KRole::Premise,
+                apps(
+                    c_lvls(CONST_EQ, vec![Level::one()]),
+                    &[c(h.ubool_id), c(h.btrue_id), Term::Var(0)],
+                ),
+                apps(c(step_witness_id), &[Term::Var(1), c(s_pre), c(s_post)]),
+            ),
+        );
+        let thm_ty = apps(c(h.and_id), &[c(pre_hold_id), rhs_ty.clone()]);
+        let transport_motive = lam(
+            KRole::Value,
+            c(h.ubool_id),
+            lam(
+                KRole::Proof,
+                apps(
+                    c_lvls(CONST_EQ, vec![Level::one()]),
+                    &[c(h.ubool_id), c(h.btrue_id), Term::Var(0)],
+                ),
+                apps(c(step_witness_id), &[Term::Var(1), c(s_pre), c(s_post)]),
+            ),
+        );
+        let rhs_proof = lam(
+            KRole::Domain,
+            c(h.ubool_id),
+            lam(
+                KRole::Premise,
+                apps(
+                    c_lvls(CONST_EQ, vec![Level::one()]),
+                    &[c(h.ubool_id), c(h.btrue_id), Term::Var(0)],
+                ),
+                apps(
+                    c_lvls(CONST_EQ_REC, vec![Level::one(), Level::Zero]),
+                    &[
+                        c(h.ubool_id),
+                        c(h.btrue_id),
+                        transport_motive,
+                        c(step_witness_mk_id),
+                        Term::Var(1),
+                        Term::Var(0),
+                    ],
+                ),
+            ),
+        );
         let thm_proof = apps(
             c(h.and_intro_id),
             &[
                 c(pre_hold_id),
-                step_prop,
+                rhs_ty,
                 apps(
                     c_lvls(CONST_EQ_REFL, vec![Level::one()]),
                     &[c(h.ubool_id), c(h.btrue_id)],
                 ),
-                c(step_witness_mk_id),
+                rhs_proof,
             ],
         );
-        let vt = kb.verify_thm(
-            "thm_unfolding_step",
-            "admissible",
-            "Becoming.Kernel.Modal",
-            bundle.stratum,
-            thm_ty,
-            thm_proof,
-            bundle.export_lean,
-        )?;
-        Ok(StepOutcome::Verified(vt))
+        let (_, cert_bytes) =
+            kb.encode_proof_cert("thm_unfolding_step", bundle.stratum, thm_ty, thm_proof)?;
+        Ok(("admissible", cert_bytes))
     } else {
         let thm_ty = arrow(c(pre_hold_id), c(h.empty_id));
-        let refute = kb.refute_two_ctor_eq(
-            &h,
-            h.ubool_id,
-            h.bfalse_id,
-            h.btrue_id,
-            h.ubool_rec_id,
-            false,
-            Term::Var(0),
+        let refute_motive = lam(
+            KRole::Value,
+            c(h.ubool_id),
+            lam(
+                KRole::Proof,
+                apps(
+                    c_lvls(CONST_EQ, vec![Level::one()]),
+                    &[c(h.ubool_id), c(h.btrue_id), Term::Var(0)],
+                ),
+                app(c(step_guard_id), Term::Var(1)),
+            ),
         );
-        let thm_proof = lam(KRole::Premise, c(pre_hold_id), refute);
-        let vt = kb.verify_thm(
-            "thm_unfolding_step",
-            "precondition_blocked",
-            "Becoming.Kernel.Modal",
-            bundle.stratum,
-            thm_ty,
-            thm_proof,
-            bundle.export_lean,
-        )?;
-        if bundle.step.expected_step_admissible {
-            Ok(StepOutcome::RejectedPrecondition(vt))
-        } else {
-            Ok(StepOutcome::Verified(vt))
-        }
+        let thm_proof = lam(
+            KRole::Premise,
+            c(pre_hold_id),
+            apps(
+                c_lvls(CONST_EQ_REC, vec![Level::one(), Level::Zero]),
+                &[
+                    c(h.ubool_id),
+                    c(h.btrue_id),
+                    refute_motive,
+                    c(h.unit_prop_intro_id),
+                    c(pre_check_id),
+                    Term::Var(0),
+                ],
+            ),
+        );
+        let (_, cert_bytes) =
+            kb.encode_proof_cert("thm_unfolding_step", bundle.stratum, thm_ty, thm_proof)?;
+        Ok(("precondition_blocked", cert_bytes))
     }
+}
+
+fn prove_unfolding_step(bundle: &ParsedBundle, raw_val: &Value) -> Result<StepOutcome, VerifyErr> {
+    let (branch, cert_bytes) = build_unfolding_step_cert(bundle)?;
+    let (goal_bytes, goal_origin) =
+        resolve_goal_bytes(bundle, raw_val, Op14TheoremKind::UnfoldingStep)?;
+    let vt = verify_cert_against_goal_bytes(
+        "thm_unfolding_step",
+        branch,
+        "Becoming.Kernel.Modal",
+        bundle.stratum,
+        cert_bytes,
+        &goal_bytes,
+        goal_origin,
+        bundle.emit_goal_dcert,
+        bundle.export_lean,
+    )?;
+    if !bundle.step.preconditions_hold && bundle.step.expected_step_admissible {
+        Ok(StepOutcome::RejectedPrecondition(vt))
+    } else {
+        Ok(StepOutcome::Verified(vt))
+    }
+}
+
+fn verify_cert_against_goal_bytes(
+    name: &str,
+    branch: &str,
+    becoming_anchor: &str,
+    stratum: Stratum,
+    cert_bytes: Vec<u8>,
+    goal_bytes: &[u8],
+    goal_origin: &'static str,
+    emit_goal_dcert: bool,
+    export_lean: bool,
+) -> Result<VerifiedTheorem, VerifyErr> {
+    let mut budget = KernelBudget::default();
+    let (verified, env) =
+        verify_dcert_against_goal_bundle(&cert_bytes, goal_bytes, &mut budget).map_err(|e| {
+            VerifyErr::KernelRejected(Diagnostic::err(
+                e.code(),
+                format!("kernel verification failed for `{name}`: {e:?}"),
+            ))
+        })?;
+
+    let effective_export = stratum == Stratum::S1 && export_lean;
+    let lean4 = if effective_export {
+        Some(export_env_to_lean4(&env, verified.root_id).map_err(|e| format!("{e:?}")))
+    } else {
+        None
+    };
+    let effective_anchor = if stratum == Stratum::S1 {
+        Some(String::from(becoming_anchor))
+    } else {
+        None
+    };
+    let goal_sha256 = hex_bytes(&Sha256::digest(goal_bytes));
+
+    Ok(VerifiedTheorem {
+        name: String::from(name),
+        branch: String::from(branch),
+        kernel_stratum: Stratum::from_kernel(verified.root_eff.stratum).as_str(),
+        root_id: verified.root_id,
+        dcert_len: cert_bytes.len(),
+        sha256: hex_bytes(&verified.sha256),
+        goal_sha256,
+        goal_origin,
+        goal_dcert: if emit_goal_dcert {
+            Some(goal_bytes.to_vec())
+        } else {
+            None
+        },
+        steps_used: verified.steps_used,
+        becoming_anchor: effective_anchor,
+        lean4,
+    })
 }
 
 // ---------------------------------------------------------------------------
 // Theorem 2: `thm_uncoupled_invariance`
 // ---------------------------------------------------------------------------
-
-enum InvarianceOutcome {
-    Verified(VerifiedTheorem),
-    RejectedCoupled(String),
-}
 
 fn build_locus_universe(bundle: &ParsedBundle) -> Result<(Vec<String>, BTreeMap<String, usize>), Diagnostic> {
     let mut names: Vec<String> = Vec::new();
@@ -1342,7 +2759,17 @@ fn build_locus_universe(bundle: &ParsedBundle) -> Result<(Vec<String>, BTreeMap<
     Ok((names, index))
 }
 
-fn prove_uncoupled_invariance(bundle: &ParsedBundle) -> Result<InvarianceOutcome, Diagnostic> {
+enum InvarianceOutcome {
+    Verified(VerifiedTheorem),
+    RejectedCoupled(String),
+}
+
+enum InvarianceBuild {
+    Cert(Vec<u8>),
+    RejectedCoupled(String),
+}
+
+fn build_uncoupled_invariance_cert(bundle: &ParsedBundle) -> Result<InvarianceBuild, Diagnostic> {
     let (locus_names, locus_idx) = build_locus_universe(bundle)?;
     let n = locus_names.len();
     let obs_idx = locus_idx[&bundle.step.observed_locus];
@@ -1354,26 +2781,30 @@ fn prove_uncoupled_invariance(bundle: &ParsedBundle) -> Result<InvarianceOutcome
         }
     }
 
-    // Compute causal reachability from `mut_set` via explicit `causal_edges`,
-    // `coupled_loci`, and any disturbing couplings (`disturbance != []`).
+    let mut direct_edges: Vec<(usize, usize)> = Vec::new();
     let mut adj: Vec<Vec<usize>> = vec![Vec::new(); n];
     for (u, v) in &bundle.step.causal_edges {
         if let (Some(&ui), Some(&vi)) = (locus_idx.get(u), locus_idx.get(v)) {
+            direct_edges.push((ui, vi));
             adj[ui].push(vi);
         }
     }
     for c in &bundle.couplings {
         if c.has_disturbance {
             if let (Some(&oi), Some(&di)) = (locus_idx.get(&c.observer), locus_idx.get(&c.observed)) {
+                direct_edges.push((oi, di));
+                direct_edges.push((di, oi));
                 adj[oi].push(di);
                 adj[di].push(oi);
             }
         }
     }
+    let mut seed_indices = Vec::new();
     let mut coupled_set = vec![false; n];
     let mut queue = VecDeque::new();
     for cl in &bundle.step.coupled_loci {
         if let Some(&idx) = locus_idx.get(cl) {
+            seed_indices.push(idx);
             coupled_set[idx] = true;
             queue.push_back(idx);
         }
@@ -1398,13 +2829,13 @@ fn prove_uncoupled_invariance(bundle: &ParsedBundle) -> Result<InvarianceOutcome
     }
 
     if mut_set[obs_idx] {
-        return Ok(InvarianceOutcome::RejectedCoupled(format!(
+        return Ok(InvarianceBuild::RejectedCoupled(format!(
             "observed_locus `{}` is in mutated_loci; cannot certify uncoupled invariance",
             bundle.step.observed_locus
         )));
     }
     if coupled_set[obs_idx] {
-        return Ok(InvarianceOutcome::RejectedCoupled(format!(
+        return Ok(InvarianceBuild::RejectedCoupled(format!(
             "observed_locus `{}` is causally coupled to mutated_loci; cannot certify uncoupled invariance",
             bundle.step.observed_locus
         )));
@@ -1419,13 +2850,12 @@ fn prove_uncoupled_invariance(bundle: &ParsedBundle) -> Result<InvarianceOutcome
 
     let (state_id, state_ctors, state_rec_id) = kb.add_enum("StateInd", &["s0", "s1"]);
     let s0_id = state_ctors[0];
-    let _s1_id = state_ctors[1];
 
     let (obs_val_id, obs_val_ctors, _) = kb.add_enum("ObsVal", &["val_pre", "val_mut"]);
     let val_pre = obs_val_ctors[0];
     let val_mut = obs_val_ctors[1];
 
-    // `overlaps : ULocus -> UBool`
+    // Spec 1: `overlaps : ULocus -> UBool`
     let mut overlaps_args = vec![lam(KRole::Domain, c(ulocus_id), c(h.ubool_id))];
     for &is_mut in &mut_set {
         overlaps_args.push(c(if is_mut { h.btrue_id } else { h.bfalse_id }));
@@ -1441,20 +2871,64 @@ fn prove_uncoupled_invariance(bundle: &ParsedBundle) -> Result<InvarianceOutcome
         ),
     );
 
-    // `HasCausalPath : ULocus -> Prop`
-    let has_path_id = kb.alloc_id();
-    let has_path_rec_id = kb.alloc_id();
-    let mut path_ctors = Vec::new();
-    for (i, &is_coupled) in coupled_set.iter().enumerate() {
-        if is_coupled {
-            let cid = kb.alloc_id();
-            path_ctors.push(CtorInput {
-                id: cid,
-                name: format!("HasCausalPath.c_{i}"),
-                ty: app(c(has_path_id), c(ulocus_ctors[i])),
-            });
-        }
+    // Spec 2: `DirectCoupled`, `SeedCoupled`, `HasCausalPath`
+    let direct_coupled_id = kb.alloc_id();
+    let direct_coupled_rec_id = kb.alloc_id();
+    let mut direct_ctors = Vec::with_capacity(direct_edges.len());
+    for (k, &(u, v)) in direct_edges.iter().enumerate() {
+        let cid = kb.alloc_id();
+        direct_ctors.push(CtorInput {
+            id: cid,
+            name: format!("DirectCoupled.e_{k}"),
+            ty: apps(c(direct_coupled_id), &[c(ulocus_ctors[u]), c(ulocus_ctors[v])]),
+        });
     }
+    kb.decls.push(DeclInput::Inductive(InductiveInput {
+        id: direct_coupled_id,
+        name: String::from("DirectCoupled"),
+        level_params: 0,
+        eff_params: 0,
+        declared_eff: s1(),
+        num_params: 0,
+        mutual_count: 1,
+        ty: arrow(c(ulocus_id), arrow(c(ulocus_id), prop())),
+        ctors: direct_ctors,
+        rec_id: direct_coupled_rec_id,
+        rec_name: String::from("DirectCoupled.rec"),
+        level_constraints: Vec::new(),
+    }));
+
+    let seed_coupled_id = kb.alloc_id();
+    let seed_coupled_rec_id = kb.alloc_id();
+    let mut seed_ctors = Vec::with_capacity(seed_indices.len());
+    for (k, &idx) in seed_indices.iter().enumerate() {
+        let cid = kb.alloc_id();
+        seed_ctors.push(CtorInput {
+            id: cid,
+            name: format!("SeedCoupled.s_{k}"),
+            ty: app(c(seed_coupled_id), c(ulocus_ctors[idx])),
+        });
+    }
+    kb.decls.push(DeclInput::Inductive(InductiveInput {
+        id: seed_coupled_id,
+        name: String::from("SeedCoupled"),
+        level_params: 0,
+        eff_params: 0,
+        declared_eff: s1(),
+        num_params: 0,
+        mutual_count: 1,
+        ty: arrow(c(ulocus_id), prop()),
+        ctors: seed_ctors,
+        rec_id: seed_coupled_rec_id,
+        rec_name: String::from("SeedCoupled.rec"),
+        level_constraints: Vec::new(),
+    }));
+
+    let has_path_id = kb.alloc_id();
+    let has_path_seed_id = kb.alloc_id();
+    let has_path_mut_id = kb.alloc_id();
+    let has_path_trans_id = kb.alloc_id();
+    let has_path_rec_id = kb.alloc_id();
     kb.decls.push(DeclInput::Inductive(InductiveInput {
         id: has_path_id,
         name: String::from("HasCausalPath"),
@@ -1464,55 +2938,143 @@ fn prove_uncoupled_invariance(bundle: &ParsedBundle) -> Result<InvarianceOutcome
         num_params: 0,
         mutual_count: 1,
         ty: arrow(c(ulocus_id), prop()),
-        ctors: path_ctors,
+        ctors: vec![
+            CtorInput {
+                id: has_path_seed_id,
+                name: String::from("HasCausalPath.seed"),
+                ty: pi(
+                    KRole::Domain,
+                    c(ulocus_id),
+                    pi(
+                        KRole::Premise,
+                        app(c(seed_coupled_id), Term::Var(0)),
+                        app(c(has_path_id), Term::Var(1)),
+                    ),
+                ),
+            },
+            CtorInput {
+                id: has_path_mut_id,
+                name: String::from("HasCausalPath.stepMut"),
+                ty: pi(
+                    KRole::Domain,
+                    c(ulocus_id),
+                    pi(
+                        KRole::Domain,
+                        c(ulocus_id),
+                        pi(
+                            KRole::Premise,
+                            apps(
+                                c_lvls(CONST_EQ, vec![Level::one()]),
+                                &[
+                                    c(h.ubool_id),
+                                    app(c(overlaps_id), Term::Var(1)),
+                                    c(h.btrue_id),
+                                ],
+                            ),
+                            pi(
+                                KRole::Premise,
+                                apps(c(direct_coupled_id), &[Term::Var(2), Term::Var(1)]),
+                                app(c(has_path_id), Term::Var(2)),
+                            ),
+                        ),
+                    ),
+                ),
+            },
+            CtorInput {
+                id: has_path_trans_id,
+                name: String::from("HasCausalPath.stepTrans"),
+                ty: pi(
+                    KRole::Domain,
+                    c(ulocus_id),
+                    pi(
+                        KRole::Domain,
+                        c(ulocus_id),
+                        pi(
+                            KRole::Premise,
+                            app(c(has_path_id), Term::Var(1)),
+                            pi(
+                                KRole::Premise,
+                                apps(c(direct_coupled_id), &[Term::Var(2), Term::Var(1)]),
+                                app(c(has_path_id), Term::Var(2)),
+                            ),
+                        ),
+                    ),
+                ),
+            },
+        ],
         rec_id: has_path_rec_id,
         rec_name: String::from("HasCausalPath.rec"),
         level_constraints: Vec::new(),
     }));
 
-    // `stateAt : StateInd -> ULocus -> ObsVal`
+    // Spec 3: `applyByFlag`, `stateAt`, `projObserved`
+    let apply_by_flag_id = kb.add_def(
+        "applyByFlag",
+        arrow(c(h.ubool_id), arrow(c(h.ubool_id), arrow(c(obs_val_id), c(obs_val_id)))),
+        lam(
+            KRole::Domain,
+            c(h.ubool_id),
+            lam(
+                KRole::Domain,
+                c(h.ubool_id),
+                lam(
+                    KRole::Domain,
+                    c(obs_val_id),
+                    apps(
+                        c_lvls(h.ubool_rec_id, vec![Level::one()]),
+                        &[
+                            lam(KRole::Domain, c(h.ubool_id), c(obs_val_id)),
+                            c(val_mut),
+                            apps(
+                                c_lvls(h.ubool_rec_id, vec![Level::one()]),
+                                &[
+                                    lam(KRole::Domain, c(h.ubool_id), c(obs_val_id)),
+                                    c(val_mut),
+                                    Term::Var(0),
+                                    Term::Var(1),
+                                ],
+                            ),
+                            Term::Var(2),
+                        ],
+                    ),
+                ),
+            ),
+        ),
+    );
+
     let locus_to_obs = arrow(c(ulocus_id), c(obs_val_id));
     let s0_fn = lam(KRole::Domain, c(ulocus_id), c(val_pre));
-    let mut s1_args = vec![lam(KRole::Domain, c(ulocus_id), c(obs_val_id))];
-    for &is_mut in &mut_set {
-        s1_args.push(c(if is_mut { val_mut } else { val_pre }));
-    }
-    s1_args.push(Term::Var(0));
     let s1_fn = lam(
         KRole::Domain,
         c(ulocus_id),
-        apps(c_lvls(ulocus_rec_id, vec![Level::one()]), &s1_args),
-    );
-    let state_at_body = lam(
-        KRole::Domain,
-        c(state_id),
-        lam(
-            KRole::Domain,
-            c(ulocus_id),
-            app(
-                apps(
-                    c_lvls(state_rec_id, vec![Level::one()]),
-                    &[
-                        lam(KRole::Domain, c(state_id), locus_to_obs.clone()),
-                        s0_fn,
-                        s1_fn,
-                        Term::Var(1),
-                    ],
-                ),
-                Term::Var(0),
-            ),
+        apps(
+            c(apply_by_flag_id),
+            &[app(c(overlaps_id), Term::Var(0)), c(h.bfalse_id), c(val_pre)],
         ),
     );
     let state_at_id = kb.add_def(
         "stateAt",
-        arrow(c(state_id), locus_to_obs),
-        state_at_body,
-    );
-
-    let apply_step_id = kb.add_def(
-        "applyStep",
-        arrow(c(state_id), c(state_id)),
-        lam(KRole::Domain, c(state_id), c(state_ctors[1])),
+        arrow(c(state_id), locus_to_obs.clone()),
+        lam(
+            KRole::Domain,
+            c(state_id),
+            lam(
+                KRole::Domain,
+                c(ulocus_id),
+                app(
+                    apps(
+                        c_lvls(state_rec_id, vec![Level::one()]),
+                        &[
+                            lam(KRole::Domain, c(state_id), locus_to_obs),
+                            s0_fn,
+                            s1_fn,
+                            Term::Var(1),
+                        ],
+                    ),
+                    Term::Var(0),
+                ),
+            ),
+        ),
     );
 
     let obs_locus = c(ulocus_ctors[obs_idx]);
@@ -1526,46 +3088,517 @@ fn prove_uncoupled_invariance(bundle: &ParsedBundle) -> Result<InvarianceOutcome
         ),
     );
 
-    let hyp_disj = apps(
-        c_lvls(CONST_EQ, vec![Level::one()]),
-        &[c(h.ubool_id), app(c(overlaps_id), obs_locus.clone()), c(h.bfalse_id)],
-    );
-    let hyp_uncoupled = arrow(app(c(has_path_id), obs_locus), c(h.empty_id));
-    let post_obs = app(c(proj_observed_id), app(c(apply_step_id), c(s0_id)));
-    let pre_obs = app(c(proj_observed_id), c(s0_id));
-    let concl = apps(
-        c_lvls(CONST_EQ, vec![Level::one()]),
-        &[c(obs_val_id), post_obs, pre_obs.clone()],
+    // Proof-only helpers (outside goal vocabulary!)
+    let mut in_coupled_args = vec![lam(KRole::Domain, c(ulocus_id), prop())];
+    for &is_coupled in &coupled_set {
+        in_coupled_args.push(c(if is_coupled { h.unit_prop_id } else { h.empty_id }));
+    }
+    in_coupled_args.push(Term::Var(0));
+    let in_coupled_id = kb.add_def(
+        "InCoupledSet",
+        arrow(c(ulocus_id), prop()),
+        lam(
+            KRole::Domain,
+            c(ulocus_id),
+            apps(c_lvls(ulocus_rec_id, vec![Level::one()]), &in_coupled_args),
+        ),
     );
 
-    let thm_ty = pi(
-        KRole::Premise,
-        hyp_disj.clone(),
-        pi(KRole::Premise, hyp_uncoupled.clone(), concl),
+    let seed_in_ty = pi(
+        KRole::Domain,
+        c(ulocus_id),
+        arrow(
+            app(c(seed_coupled_id), Term::Var(0)),
+            app(c(in_coupled_id), Term::Var(1)),
+        ),
     );
-    let thm_proof = lam(
-        KRole::Premise,
-        hyp_disj,
+    let seed_motive = lam(
+        KRole::Domain,
+        c(ulocus_id),
         lam(
             KRole::Premise,
-            hyp_uncoupled,
-            apps(
-                c_lvls(CONST_EQ_REFL, vec![Level::one()]),
-                &[c(obs_val_id), pre_obs],
+            app(c(seed_coupled_id), Term::Var(0)),
+            app(c(in_coupled_id), Term::Var(1)),
+        ),
+    );
+    let mut seed_rec_args = vec![seed_motive];
+    for _ in &seed_indices {
+        seed_rec_args.push(c(h.unit_prop_intro_id));
+    }
+    seed_rec_args.extend([Term::Var(1), Term::Var(0)]);
+    let seed_in_id = kb.add_def(
+        "seedInCoupled",
+        seed_in_ty,
+        lam(
+            KRole::Domain,
+            c(ulocus_id),
+            lam(
+                KRole::Premise,
+                app(c(seed_coupled_id), Term::Var(0)),
+                apps(
+                    c_lvls(seed_coupled_rec_id, prop_rec_levels(seed_indices.len())),
+                    &seed_rec_args,
+                ),
             ),
         ),
     );
 
-    let vt = kb.verify_thm(
-        "thm_uncoupled_invariance",
-        "uncoupled_invariant",
-        "OperationalSpace",
-        bundle.stratum,
-        thm_ty,
-        thm_proof,
-        bundle.export_lean,
-    )?;
-    Ok(InvarianceOutcome::Verified(vt))
+    let direct_pres_ty = pi(
+        KRole::Domain,
+        c(ulocus_id),
+        pi(
+            KRole::Domain,
+            c(ulocus_id),
+            arrow_shifted(
+                apps(c(direct_coupled_id), &[Term::Var(1), Term::Var(0)]),
+                arrow_shifted(
+                    app(c(in_coupled_id), Term::Var(1)),
+                    app(c(in_coupled_id), Term::Var(0)),
+                ),
+            ),
+        ),
+    );
+    let direct_motive = lam(
+        KRole::Domain,
+        c(ulocus_id),
+        lam(
+            KRole::Domain,
+            c(ulocus_id),
+            lam(
+                KRole::Premise,
+                apps(c(direct_coupled_id), &[Term::Var(1), Term::Var(0)]),
+                arrow_shifted(
+                    app(c(in_coupled_id), Term::Var(2)),
+                    app(c(in_coupled_id), Term::Var(1)),
+                ),
+            ),
+        ),
+    );
+    let mut direct_rec_args = vec![direct_motive];
+    for &(u, v) in &direct_edges {
+        let dom_u = app(c(in_coupled_id), c(ulocus_ctors[u]));
+        let minor = if coupled_set[u] {
+            lam(KRole::Premise, dom_u, c(h.unit_prop_intro_id))
+        } else {
+            let empty_motive = lam(
+                KRole::Domain,
+                c(h.empty_id),
+                app(c(in_coupled_id), c(ulocus_ctors[v])),
+            );
+            lam(
+                KRole::Premise,
+                dom_u,
+                apps(
+                    c_lvls(h.empty_rec_id, vec![Level::Zero]),
+                    &[empty_motive, Term::Var(0)],
+                ),
+            )
+        };
+        direct_rec_args.push(minor);
+    }
+    direct_rec_args.extend([Term::Var(2), Term::Var(1), Term::Var(0)]);
+    let direct_pres_id = kb.add_def(
+        "directPreservesCoupled",
+        direct_pres_ty,
+        lam(
+            KRole::Domain,
+            c(ulocus_id),
+            lam(
+                KRole::Domain,
+                c(ulocus_id),
+                lam(
+                    KRole::Premise,
+                    apps(c(direct_coupled_id), &[Term::Var(1), Term::Var(0)]),
+                    apps(
+                        c_lvls(direct_coupled_rec_id, prop_rec_levels(direct_edges.len())),
+                        &direct_rec_args,
+                    ),
+                ),
+            ),
+        ),
+    );
+
+    let mut_direct_ty = pi(
+        KRole::Domain,
+        c(ulocus_id),
+        pi(
+            KRole::Domain,
+            c(ulocus_id),
+            arrow_shifted(
+                apps(c(direct_coupled_id), &[Term::Var(1), Term::Var(0)]),
+                arrow_shifted(
+                    apps(
+                        c_lvls(CONST_EQ, vec![Level::one()]),
+                        &[
+                            c(h.ubool_id),
+                            app(c(overlaps_id), Term::Var(1)),
+                            c(h.btrue_id),
+                        ],
+                    ),
+                    app(c(in_coupled_id), Term::Var(0)),
+                ),
+            ),
+        ),
+    );
+    let mut_direct_motive = lam(
+        KRole::Domain,
+        c(ulocus_id),
+        lam(
+            KRole::Domain,
+            c(ulocus_id),
+            lam(
+                KRole::Premise,
+                apps(c(direct_coupled_id), &[Term::Var(1), Term::Var(0)]),
+                arrow_shifted(
+                    apps(
+                        c_lvls(CONST_EQ, vec![Level::one()]),
+                        &[
+                            c(h.ubool_id),
+                            app(c(overlaps_id), Term::Var(2)),
+                            c(h.btrue_id),
+                        ],
+                    ),
+                    app(c(in_coupled_id), Term::Var(1)),
+                ),
+            ),
+        ),
+    );
+    let mut mut_direct_rec_args = vec![mut_direct_motive];
+    for &(u, v) in &direct_edges {
+        let hyp_u = apps(
+            c_lvls(CONST_EQ, vec![Level::one()]),
+            &[
+                c(h.ubool_id),
+                app(c(overlaps_id), c(ulocus_ctors[u])),
+                c(h.btrue_id),
+            ],
+        );
+        let minor = if mut_set[u] {
+            lam(KRole::Premise, hyp_u, c(h.unit_prop_intro_id))
+        } else {
+            let empty_proof = kb.refute_two_ctor_eq(
+                &h,
+                h.ubool_id,
+                h.bfalse_id,
+                h.btrue_id,
+                h.ubool_rec_id,
+                false,
+                Term::Var(0),
+            );
+            let empty_motive = lam(
+                KRole::Domain,
+                c(h.empty_id),
+                app(c(in_coupled_id), c(ulocus_ctors[v])),
+            );
+            lam(
+                KRole::Premise,
+                hyp_u,
+                apps(
+                    c_lvls(h.empty_rec_id, vec![Level::Zero]),
+                    &[empty_motive, empty_proof],
+                ),
+            )
+        };
+        mut_direct_rec_args.push(minor);
+    }
+    mut_direct_rec_args.extend([Term::Var(2), Term::Var(1), Term::Var(0)]);
+    let mut_direct_id = kb.add_def(
+        "mutDirectInCoupled",
+        mut_direct_ty,
+        lam(
+            KRole::Domain,
+            c(ulocus_id),
+            lam(
+                KRole::Domain,
+                c(ulocus_id),
+                lam(
+                    KRole::Premise,
+                    apps(c(direct_coupled_id), &[Term::Var(1), Term::Var(0)]),
+                    apps(
+                        c_lvls(direct_coupled_rec_id, prop_rec_levels(direct_edges.len())),
+                        &mut_direct_rec_args,
+                    ),
+                ),
+            ),
+        ),
+    );
+
+    let has_path_motive = lam(
+        KRole::Domain,
+        c(ulocus_id),
+        lam(
+            KRole::Premise,
+            app(c(has_path_id), Term::Var(0)),
+            app(c(in_coupled_id), Term::Var(1)),
+        ),
+    );
+    let minor_seed = lam(
+        KRole::Domain,
+        c(ulocus_id),
+        lam(
+            KRole::Premise,
+            app(c(seed_coupled_id), Term::Var(0)),
+            apps(c(seed_in_id), &[Term::Var(1), Term::Var(0)]),
+        ),
+    );
+    let minor_step_mut = lam(
+        KRole::Domain,
+        c(ulocus_id),
+        lam(
+            KRole::Domain,
+            c(ulocus_id),
+            lam(
+                KRole::Premise,
+                apps(
+                    c_lvls(CONST_EQ, vec![Level::one()]),
+                    &[
+                        c(h.ubool_id),
+                        app(c(overlaps_id), Term::Var(1)),
+                        c(h.btrue_id),
+                    ],
+                ),
+                lam(
+                    KRole::Premise,
+                    apps(c(direct_coupled_id), &[Term::Var(2), Term::Var(1)]),
+                    apps(
+                        c(mut_direct_id),
+                        &[Term::Var(3), Term::Var(2), Term::Var(0), Term::Var(1)],
+                    ),
+                ),
+            ),
+        ),
+    );
+    let minor_step_trans = lam(
+        KRole::Domain,
+        c(ulocus_id),
+        lam(
+            KRole::Domain,
+            c(ulocus_id),
+            lam(
+                KRole::Premise,
+                app(c(has_path_id), Term::Var(1)),
+                lam(
+                    KRole::Premise,
+                    apps(c(direct_coupled_id), &[Term::Var(2), Term::Var(1)]),
+                    lam(
+                        KRole::Premise,
+                        app(c(in_coupled_id), Term::Var(3)),
+                        apps(
+                            c(direct_pres_id),
+                            &[Term::Var(4), Term::Var(3), Term::Var(1), Term::Var(0)],
+                        ),
+                    ),
+                ),
+            ),
+        ),
+    );
+    let has_path_implies_id = kb.add_def(
+        "hasPathImpliesInCoupled",
+        pi(
+            KRole::Domain,
+            c(ulocus_id),
+            arrow(
+                app(c(has_path_id), Term::Var(0)),
+                app(c(in_coupled_id), Term::Var(1)),
+            ),
+        ),
+        lam(
+            KRole::Domain,
+            c(ulocus_id),
+            lam(
+                KRole::Premise,
+                app(c(has_path_id), Term::Var(0)),
+                apps(
+                    c(has_path_rec_id),
+                    &[
+                        has_path_motive,
+                        minor_seed,
+                        minor_step_mut,
+                        minor_step_trans,
+                        Term::Var(1),
+                        Term::Var(0),
+                    ],
+                ),
+            ),
+        ),
+    );
+
+    // Theorem statement & non-vacuous proof:
+    let hyp_disj = apps(
+        c_lvls(CONST_EQ, vec![Level::one()]),
+        &[c(h.ubool_id), app(c(overlaps_id), obs_locus.clone()), c(h.bfalse_id)],
+    );
+    let hyp_uncoupled = arrow(app(c(has_path_id), obs_locus.clone()), c(h.empty_id));
+    let pre_obs = app(c(proj_observed_id), c(s0_id));
+    let transport_ty = pi(
+        KRole::Domain,
+        c(h.ubool_id),
+        pi(
+            KRole::Domain,
+            c(h.ubool_id),
+            pi(
+                KRole::Premise,
+                apps(
+                    c_lvls(CONST_EQ, vec![Level::one()]),
+                    &[c(h.ubool_id), c(h.bfalse_id), Term::Var(1)],
+                ),
+                pi(
+                    KRole::Premise,
+                    apps(
+                        c_lvls(CONST_EQ, vec![Level::one()]),
+                        &[c(h.ubool_id), c(h.bfalse_id), Term::Var(1)],
+                    ),
+                    apps(
+                        c_lvls(CONST_EQ, vec![Level::one()]),
+                        &[
+                            c(obs_val_id),
+                            apps(c(apply_by_flag_id), &[Term::Var(3), Term::Var(2), pre_obs.clone()]),
+                            pre_obs.clone(),
+                        ],
+                    ),
+                ),
+            ),
+        ),
+    );
+
+    let step1_motive = lam(
+        KRole::Value,
+        c(h.ubool_id),
+        lam(
+            KRole::Proof,
+            apps(
+                c_lvls(CONST_EQ, vec![Level::one()]),
+                &[c(h.ubool_id), c(h.bfalse_id), Term::Var(0)],
+            ),
+            apps(
+                c_lvls(CONST_EQ, vec![Level::one()]),
+                &[
+                    c(obs_val_id),
+                    apps(c(apply_by_flag_id), &[Term::Var(1), c(h.bfalse_id), pre_obs.clone()]),
+                    pre_obs.clone(),
+                ],
+            ),
+        ),
+    );
+    let step1_proof = apps(
+        c_lvls(CONST_EQ_REC, vec![Level::one(), Level::Zero]),
+        &[
+            c(h.ubool_id),
+            c(h.bfalse_id),
+            step1_motive,
+            apps(
+                c_lvls(CONST_EQ_REFL, vec![Level::one()]),
+                &[c(obs_val_id), pre_obs.clone()],
+            ),
+            Term::Var(3),
+            Term::Var(1),
+        ],
+    );
+    let step2_motive = lam(
+        KRole::Value,
+        c(h.ubool_id),
+        lam(
+            KRole::Proof,
+            apps(
+                c_lvls(CONST_EQ, vec![Level::one()]),
+                &[c(h.ubool_id), c(h.bfalse_id), Term::Var(0)],
+            ),
+            apps(
+                c_lvls(CONST_EQ, vec![Level::one()]),
+                &[
+                    c(obs_val_id),
+                    apps(c(apply_by_flag_id), &[Term::Var(5), Term::Var(1), pre_obs.clone()]),
+                    pre_obs,
+                ],
+            ),
+        ),
+    );
+    let transport_proof = lam(
+        KRole::Domain,
+        c(h.ubool_id),
+        lam(
+            KRole::Domain,
+            c(h.ubool_id),
+            lam(
+                KRole::Premise,
+                apps(
+                    c_lvls(CONST_EQ, vec![Level::one()]),
+                    &[c(h.ubool_id), c(h.bfalse_id), Term::Var(1)],
+                ),
+                lam(
+                    KRole::Premise,
+                    apps(
+                        c_lvls(CONST_EQ, vec![Level::one()]),
+                        &[c(h.ubool_id), c(h.bfalse_id), Term::Var(1)],
+                    ),
+                    apps(
+                        c_lvls(CONST_EQ_REC, vec![Level::one(), Level::Zero]),
+                        &[
+                            c(h.ubool_id),
+                            c(h.bfalse_id),
+                            step2_motive,
+                            step1_proof,
+                            Term::Var(2),
+                            Term::Var(0),
+                        ],
+                    ),
+                ),
+            ),
+        ),
+    );
+
+    let uncoupled_proof = lam(
+        KRole::Premise,
+        app(c(has_path_id), obs_locus.clone()),
+        apps(c(has_path_implies_id), &[obs_locus, Term::Var(0)]),
+    );
+    let right_ty = apps(c(h.and_id), &[hyp_uncoupled.clone(), transport_ty.clone()]);
+    let right_proof = apps(
+        c(h.and_intro_id),
+        &[hyp_uncoupled, transport_ty, uncoupled_proof, transport_proof],
+    );
+    let thm_ty = apps(c(h.and_id), &[hyp_disj.clone(), right_ty.clone()]);
+    let thm_proof = apps(
+        c(h.and_intro_id),
+        &[
+            hyp_disj,
+            right_ty,
+            apps(
+                c_lvls(CONST_EQ_REFL, vec![Level::one()]),
+                &[c(h.ubool_id), c(h.bfalse_id)],
+            ),
+            right_proof,
+        ],
+    );
+
+    let (_, cert_bytes) =
+        kb.encode_proof_cert("thm_uncoupled_invariance", bundle.stratum, thm_ty, thm_proof)?;
+    Ok(InvarianceBuild::Cert(cert_bytes))
+}
+
+fn prove_uncoupled_invariance(
+    bundle: &ParsedBundle,
+    raw_val: &Value,
+) -> Result<InvarianceOutcome, VerifyErr> {
+    match build_uncoupled_invariance_cert(bundle)? {
+        InvarianceBuild::RejectedCoupled(msg) => Ok(InvarianceOutcome::RejectedCoupled(msg)),
+        InvarianceBuild::Cert(cert_bytes) => {
+            let (goal_bytes, goal_origin) =
+                resolve_goal_bytes(bundle, raw_val, Op14TheoremKind::UncoupledInvariance)?;
+            let vt = verify_cert_against_goal_bytes(
+                "thm_uncoupled_invariance",
+                "uncoupled_invariant",
+                "OperationalSpace",
+                bundle.stratum,
+                cert_bytes,
+                &goal_bytes,
+                goal_origin,
+                bundle.emit_goal_dcert,
+                bundle.export_lean,
+            )?;
+            Ok(InvarianceOutcome::Verified(vt))
+        }
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -1577,7 +3610,9 @@ enum DisturbanceOutcome {
     RejectedBackaction(VerifiedTheorem),
 }
 
-fn prove_conditional_non_disturbance(bundle: &ParsedBundle) -> Result<DisturbanceOutcome, Diagnostic> {
+fn build_conditional_non_disturbance_cert(
+    bundle: &ParsedBundle,
+) -> Result<(&'static str, Vec<u8>), Diagnostic> {
     let disturbed_coupling = bundle.couplings.iter().find(|c| c.has_disturbance);
     let has_disturbance = disturbed_coupling.is_some();
 
@@ -1623,7 +3658,7 @@ fn prove_conditional_non_disturbance(bundle: &ParsedBundle) -> Result<Disturbanc
         prop(),
         apps(
             c_lvls(CONST_EQ, vec![Level::one()]),
-            &[c(h.ubool_id), c(has_dist_id), c(h.bfalse_id)],
+            &[c(h.ubool_id), c(h.bfalse_id), c(has_dist_id)],
         ),
     );
     let observe_step_id = kb.add_def(
@@ -1632,66 +3667,147 @@ fn prove_conditional_non_disturbance(bundle: &ParsedBundle) -> Result<Disturbanc
         lam(KRole::Domain, c(state_id), c(s_obs_id)),
     );
 
-    let s_obs_val = if has_disturbance {
-        val_perturbed
-    } else {
-        val_clean
-    };
-    let intrinsic_body = lam(
-        KRole::Domain,
-        c(ulocus_id),
+    let intrinsic_at_id = kb.add_def(
+        "intrinsicAt",
+        arrow(c(h.ubool_id), arrow(c(ulocus_id), arrow(c(state_id), c(val_id)))),
         lam(
             KRole::Domain,
-            c(state_id),
-            apps(
-                c_lvls(state_rec_id, vec![Level::one()]),
-                &[
-                    lam(KRole::Domain, c(state_id), c(val_id)),
-                    c(val_clean),
-                    c(s_obs_val),
-                    Term::Var(0),
-                ],
+            c(h.ubool_id),
+            lam(
+                KRole::Domain,
+                c(ulocus_id),
+                lam(
+                    KRole::Domain,
+                    c(state_id),
+                    apps(
+                        c_lvls(state_rec_id, vec![Level::one()]),
+                        &[
+                            lam(KRole::Domain, c(state_id), c(val_id)),
+                            c(val_clean),
+                            apps(
+                                c_lvls(h.ubool_rec_id, vec![Level::one()]),
+                                &[
+                                    lam(KRole::Domain, c(h.ubool_id), c(val_id)),
+                                    c(val_perturbed),
+                                    c(val_clean),
+                                    Term::Var(2),
+                                ],
+                            ),
+                            Term::Var(0),
+                        ],
+                    ),
+                ),
             ),
         ),
     );
     let intrinsic_id = kb.add_def(
         "intrinsic",
         arrow(c(ulocus_id), arrow(c(state_id), c(val_id))),
-        intrinsic_body,
+        app(c(intrinsic_at_id), c(has_dist_id)),
     );
 
     let tgt = c(ulocus_ctors[tgt_idx]);
-    let post_val = apps(
-        c(intrinsic_id),
-        &[tgt.clone(), app(c(observe_step_id), c(s0_id))],
-    );
-    let pre_val = apps(c(intrinsic_id), &[tgt, c(s0_id)]);
-    let eq_prop = apps(
-        c_lvls(CONST_EQ, vec![Level::one()]),
-        &[c(val_id), post_val, pre_val.clone()],
-    );
 
     if !has_disturbance {
-        let thm_ty = pi(KRole::Premise, c(zero_dist_id), eq_prop);
-        let thm_proof = lam(
-            KRole::Premise,
-            c(zero_dist_id),
-            apps(
-                c_lvls(CONST_EQ_REFL, vec![Level::one()]),
-                &[c(val_id), pre_val],
+        let transport_ty = pi(
+            KRole::Domain,
+            c(h.ubool_id),
+            pi(
+                KRole::Premise,
+                apps(
+                    c_lvls(CONST_EQ, vec![Level::one()]),
+                    &[c(h.ubool_id), c(h.bfalse_id), Term::Var(0)],
+                ),
+                apps(
+                    c_lvls(CONST_EQ, vec![Level::one()]),
+                    &[
+                        c(val_id),
+                        apps(
+                            c(intrinsic_at_id),
+                            &[Term::Var(1), tgt.clone(), app(c(observe_step_id), c(s0_id))],
+                        ),
+                        apps(c(intrinsic_at_id), &[Term::Var(1), tgt.clone(), c(s0_id)]),
+                    ],
+                ),
             ),
         );
-        let vt = kb.verify_thm(
+        let thm_ty = apps(c(h.and_id), &[c(zero_dist_id), transport_ty.clone()]);
+        let transport_motive = lam(
+            KRole::Value,
+            c(h.ubool_id),
+            lam(
+                KRole::Proof,
+                apps(
+                    c_lvls(CONST_EQ, vec![Level::one()]),
+                    &[c(h.ubool_id), c(h.bfalse_id), Term::Var(0)],
+                ),
+                apps(
+                    c_lvls(CONST_EQ, vec![Level::one()]),
+                    &[
+                        c(val_id),
+                        apps(
+                            c(intrinsic_at_id),
+                            &[Term::Var(1), tgt.clone(), app(c(observe_step_id), c(s0_id))],
+                        ),
+                        apps(c(intrinsic_at_id), &[Term::Var(1), tgt, c(s0_id)]),
+                    ],
+                ),
+            ),
+        );
+        let transport_proof = lam(
+            KRole::Domain,
+            c(h.ubool_id),
+            lam(
+                KRole::Premise,
+                apps(
+                    c_lvls(CONST_EQ, vec![Level::one()]),
+                    &[c(h.ubool_id), c(h.bfalse_id), Term::Var(0)],
+                ),
+                apps(
+                    c_lvls(CONST_EQ_REC, vec![Level::one(), Level::Zero]),
+                    &[
+                        c(h.ubool_id),
+                        c(h.bfalse_id),
+                        transport_motive,
+                        apps(
+                            c_lvls(CONST_EQ_REFL, vec![Level::one()]),
+                            &[c(val_id), c(val_clean)],
+                        ),
+                        Term::Var(1),
+                        Term::Var(0),
+                    ],
+                ),
+            ),
+        );
+        let thm_proof = apps(
+            c(h.and_intro_id),
+            &[
+                c(zero_dist_id),
+                transport_ty,
+                apps(
+                    c_lvls(CONST_EQ_REFL, vec![Level::one()]),
+                    &[c(h.ubool_id), c(h.bfalse_id)],
+                ),
+                transport_proof,
+            ],
+        );
+        let (_, cert_bytes) = kb.encode_proof_cert(
             "thm_conditional_non_disturbance",
-            "zero_disturbance",
-            "OperationalSpace",
             bundle.stratum,
             thm_ty,
             thm_proof,
-            bundle.export_lean,
         )?;
-        Ok(DisturbanceOutcome::Verified(vt))
+        Ok(("zero_disturbance", cert_bytes))
     } else {
+        let post_val = apps(
+            c(intrinsic_id),
+            &[tgt.clone(), app(c(observe_step_id), c(s0_id))],
+        );
+        let pre_val = apps(c(intrinsic_id), &[tgt, c(s0_id)]);
+        let eq_prop = apps(
+            c_lvls(CONST_EQ, vec![Level::one()]),
+            &[c(val_id), post_val, pre_val],
+        );
         let thm_ty = arrow(eq_prop.clone(), c(h.empty_id));
         let refute = kb.refute_two_ctor_eq(
             &h,
@@ -1708,20 +3824,39 @@ fn prove_conditional_non_disturbance(bundle: &ParsedBundle) -> Result<Disturbanc
         } else {
             "performative_backaction"
         };
-        let vt = kb.verify_thm(
+        let (_, cert_bytes) = kb.encode_proof_cert(
             "thm_conditional_non_disturbance",
-            branch,
-            "OperationalSpace",
             bundle.stratum,
             thm_ty,
             thm_proof,
-            bundle.export_lean,
         )?;
-        if bundle.claim_non_disturbance {
-            Ok(DisturbanceOutcome::RejectedBackaction(vt))
-        } else {
-            Ok(DisturbanceOutcome::Verified(vt))
-        }
+        Ok((branch, cert_bytes))
+    }
+}
+
+fn prove_conditional_non_disturbance(
+    bundle: &ParsedBundle,
+    raw_val: &Value,
+) -> Result<DisturbanceOutcome, VerifyErr> {
+    let has_disturbance = bundle.couplings.iter().any(|c| c.has_disturbance);
+    let (branch, cert_bytes) = build_conditional_non_disturbance_cert(bundle)?;
+    let (goal_bytes, goal_origin) =
+        resolve_goal_bytes(bundle, raw_val, Op14TheoremKind::ConditionalNonDisturbance)?;
+    let vt = verify_cert_against_goal_bytes(
+        "thm_conditional_non_disturbance",
+        branch,
+        "OperationalSpace",
+        bundle.stratum,
+        cert_bytes,
+        &goal_bytes,
+        goal_origin,
+        bundle.emit_goal_dcert,
+        bundle.export_lean,
+    )?;
+    if has_disturbance && bundle.claim_non_disturbance {
+        Ok(DisturbanceOutcome::RejectedBackaction(vt))
+    } else {
+        Ok(DisturbanceOutcome::Verified(vt))
     }
 }
 
@@ -1734,7 +3869,12 @@ enum TrajectoryOutcome {
     Rejected(String),
 }
 
-fn prove_open_future_or_capture(bundle: &ParsedBundle) -> Result<TrajectoryOutcome, Diagnostic> {
+enum TrajectoryBuild {
+    Cert { branch: &'static str, becoming_anchor: &'static str, cert_bytes: Vec<u8> },
+    Rejected(String),
+}
+
+fn build_open_future_or_capture_cert(bundle: &ParsedBundle) -> Result<TrajectoryBuild, Diagnostic> {
     let traj = &bundle.trajectory;
     let n = traj.nodes.len();
     if n == 0 {
@@ -1787,7 +3927,7 @@ fn prove_open_future_or_capture(bundle: &ParsedBundle) -> Result<TrajectoryOutco
 
     // Reverse BFS from viable nodes to compute shortest paths `(next_edge_idx, target_viable)`.
     let mut can_reach_viable = vec![false; n];
-    let mut next_hop: Vec<Option<(usize, usize)>> = vec![None; n]; // (edge_idx, next_node)
+    let mut next_hop: Vec<Option<(usize, usize)>> = vec![None; n];
     let mut target_viable: Vec<Option<usize>> = vec![None; n];
     let mut rq = VecDeque::new();
     for &vi in &viable_list {
@@ -1795,7 +3935,6 @@ fn prove_open_future_or_capture(bundle: &ParsedBundle) -> Result<TrajectoryOutco
         target_viable[vi] = Some(vi);
         rq.push_back(vi);
     }
-    // Build edge lookup `(u, v) -> edge_idx`.
     let mut edge_lookup: BTreeMap<(usize, usize), usize> = BTreeMap::new();
     for (eidx, &(u, v)) in edges.iter().enumerate() {
         edge_lookup.entry((u, v)).or_insert(eidx);
@@ -1815,7 +3954,6 @@ fn prove_open_future_or_capture(bundle: &ParsedBundle) -> Result<TrajectoryOutco
     let open_future_holds =
         !viable_list.is_empty() && (0..n).all(|i| !reachable_q0[i] || can_reach_viable[i]);
 
-    // Determine capture basin `K`: explicit if non-empty, else `reachable_q0` when q0 cannot reach viable.
     let explicit_basin = !traj.captured_basin.is_empty();
     let mut basin = vec![false; n];
     if explicit_basin {
@@ -1835,17 +3973,17 @@ fn prove_open_future_or_capture(bundle: &ParsedBundle) -> Result<TrajectoryOutco
         && basin_disjoint;
 
     if explicit_basin && !capture_holds {
-        return Ok(TrajectoryOutcome::Rejected(String::from(
+        return Ok(TrajectoryBuild::Rejected(String::from(
             "explicit `captured_basin` violates InBasin(q0), closure under Trans, or disjointness from Viable",
         )));
     }
     if !open_future_holds && !capture_holds {
-        return Ok(TrajectoryOutcome::Rejected(String::from(
+        return Ok(TrajectoryBuild::Rejected(String::from(
             "trajectory satisfies neither AG EF open_future (a dead-end trap is reachable) nor q0 post-fixed capture",
         )));
     }
 
-    // Build shared finite transition vocabulary in `daoli-kernel`.
+    // Shared specification declarations (matching `build_goal_open_future_or_capture` ConstIds).
     let mut kb = KernelBuilder::new();
     let h = kb.add_core_helpers();
 
@@ -1912,47 +4050,11 @@ fn prove_open_future_or_capture(bundle: &ParsedBundle) -> Result<TrajectoryOutco
         level_constraints: Vec::new(),
     }));
 
-    // `Reach : QNode -> QNode -> Prop` (`Reach.refl`, `Reach.step`)
+    // `Reach : QNode -> QNode -> Prop`
     let reach_id = kb.alloc_id();
     let reach_refl_id = kb.alloc_id();
     let reach_step_id = kb.alloc_id();
     let reach_rec_id = kb.alloc_id();
-    let reach_ctors = vec![
-        CtorInput {
-            id: reach_refl_id,
-            name: String::from("Reach.refl"),
-            ty: pi(
-                KRole::Domain,
-                c(qnode_id),
-                apps(c(reach_id), &[Term::Var(0), Term::Var(0)]),
-            ),
-        },
-        CtorInput {
-            id: reach_step_id,
-            name: String::from("Reach.step"),
-            ty: pi(
-                KRole::Domain,
-                c(qnode_id),
-                pi(
-                    KRole::Domain,
-                    c(qnode_id),
-                    pi(
-                        KRole::Domain,
-                        c(qnode_id),
-                        pi(
-                            KRole::Premise,
-                            apps(c(trans_id), &[Term::Var(2), Term::Var(1)]),
-                            pi(
-                                KRole::Premise,
-                                apps(c(reach_id), &[Term::Var(2), Term::Var(1)]),
-                                apps(c(reach_id), &[Term::Var(4), Term::Var(2)]),
-                            ),
-                        ),
-                    ),
-                ),
-            ),
-        },
-    ];
     kb.decls.push(DeclInput::Inductive(InductiveInput {
         id: reach_id,
         name: String::from("Reach"),
@@ -1962,15 +4064,121 @@ fn prove_open_future_or_capture(bundle: &ParsedBundle) -> Result<TrajectoryOutco
         num_params: 0,
         mutual_count: 1,
         ty: arrow(c(qnode_id), arrow(c(qnode_id), prop())),
-        ctors: reach_ctors,
+        ctors: vec![
+            CtorInput {
+                id: reach_refl_id,
+                name: String::from("Reach.refl"),
+                ty: pi(
+                    KRole::Domain,
+                    c(qnode_id),
+                    apps(c(reach_id), &[Term::Var(0), Term::Var(0)]),
+                ),
+            },
+            CtorInput {
+                id: reach_step_id,
+                name: String::from("Reach.step"),
+                ty: pi(
+                    KRole::Domain,
+                    c(qnode_id),
+                    pi(
+                        KRole::Domain,
+                        c(qnode_id),
+                        pi(
+                            KRole::Domain,
+                            c(qnode_id),
+                            pi(
+                                KRole::Premise,
+                                apps(c(trans_id), &[Term::Var(2), Term::Var(1)]),
+                                pi(
+                                    KRole::Premise,
+                                    apps(c(reach_id), &[Term::Var(2), Term::Var(1)]),
+                                    apps(c(reach_id), &[Term::Var(4), Term::Var(2)]),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            },
+        ],
         rec_id: reach_rec_id,
         rec_name: String::from("Reach.rec"),
         level_constraints: Vec::new(),
     }));
 
-    if open_future_holds && !explicit_basin {
-        // Branch A (`open_future` / `AG EF`): termination-safe `QNode.rec` proof.
-        // 1. `IsReachable : QNode -> Prop`
+    // `InBasin : QNode -> Prop` (from `captured_basin` when explicit, else `fun q => Reach q0 q`).
+    let in_basin_id = if explicit_basin {
+        let mut in_basin_args = vec![lam(KRole::Domain, c(qnode_id), prop())];
+        for &in_k in &basin {
+            in_basin_args.push(c(if in_k { h.unit_prop_id } else { h.empty_id }));
+        }
+        in_basin_args.push(Term::Var(0));
+        kb.add_def(
+            "InBasin",
+            arrow(c(qnode_id), prop()),
+            lam(
+                KRole::Domain,
+                c(qnode_id),
+                apps(c_lvls(qnode_rec_id, vec![Level::one()]), &in_basin_args),
+            ),
+        )
+    } else {
+        kb.add_def(
+            "InBasin",
+            arrow(c(qnode_id), prop()),
+            lam(
+                KRole::Domain,
+                c(qnode_id),
+                apps(c(reach_id), &[q0_term.clone(), Term::Var(0)]),
+            ),
+        )
+    };
+
+    let open_goal_at = |q_term: Term| -> Term {
+        let q_shifted = q_term
+            .shift(1, 0, &mut KernelBudget::default())
+            .unwrap_or_else(|_| q_term.clone());
+        let pred = lam(
+            KRole::Domain,
+            c(qnode_id),
+            apps(
+                c(h.and_id),
+                &[
+                    apps(c(reach_id), &[q_shifted, Term::Var(0)]),
+                    app(c(viable_id), Term::Var(0)),
+                ],
+            ),
+        );
+        arrow_shifted(
+            apps(c(reach_id), &[q0_term.clone(), q_term]),
+            apps(c(h.exists_id), &[c(qnode_id), pred]),
+        )
+    };
+    let open_future_prop = pi(KRole::Domain, c(qnode_id), open_goal_at(Term::Var(0)));
+
+    let init_prop = app(c(in_basin_id), q0_term.clone());
+    let closed_prop = apps(c(CONST_CLOSED), &[c(qnode_id), c(trans_id), c(in_basin_id)]);
+    let disjoint_prop = pi(
+        KRole::Domain,
+        c(qnode_id),
+        arrow(
+            app(c(in_basin_id), Term::Var(0)),
+            arrow(app(c(viable_id), Term::Var(1)), c(h.empty_id)),
+        ),
+    );
+    let capture_prop = apps(
+        c(h.and_id),
+        &[
+            init_prop.clone(),
+            apps(c(h.and_id), &[closed_prop.clone(), disjoint_prop.clone()]),
+        ],
+    );
+    let thm_ty = apps(
+        c(h.or_id),
+        &[open_future_prop.clone(), capture_prop.clone()],
+    );
+
+    // Proof-only helper defs (`IsReachable`, `transPreservesReach`, `reachPreservesReach`)
+    let add_reach_helpers = |kb: &mut KernelBuilder| -> u32 {
         let mut is_reach_args = vec![lam(KRole::Domain, c(qnode_id), prop())];
         for &r in &reachable_q0 {
             is_reach_args.push(c(if r { h.unit_prop_id } else { h.empty_id }));
@@ -1986,7 +4194,6 @@ fn prove_open_future_or_capture(bundle: &ParsedBundle) -> Result<TrajectoryOutco
             ),
         );
 
-        // 2. `trans_preserves_reach : ∀ x y, Trans x y -> IsReachable x -> IsReachable y`
         let trans_motive = lam(
             KRole::Domain,
             c(qnode_id),
@@ -2059,7 +4266,6 @@ fn prove_open_future_or_capture(bundle: &ParsedBundle) -> Result<TrajectoryOutco
         );
         let trans_pres_id = kb.add_def("transPreservesReach", trans_pres_ty, trans_pres_proof);
 
-        // 3. `reach_preserves_reach : ∀ x y, Reach x y -> IsReachable x -> IsReachable y`
         let reach_motive = lam(
             KRole::Domain,
             c(qnode_id),
@@ -2157,30 +4363,11 @@ fn prove_open_future_or_capture(bundle: &ParsedBundle) -> Result<TrajectoryOutco
                 ),
             ),
         );
-        let reach_pres_id = kb.add_def("reachPreservesReach", reach_pres_ty, reach_pres_proof);
+        kb.add_def("reachPreservesReach", reach_pres_ty, reach_pres_proof)
+    };
 
-        // 4. `open_future_goal(q) : Reach q0 q -> CGGExists QNode (fun w => CGGAnd (Reach q w) (Viable w))`
-        let open_goal_at = |q_term: Term| -> Term {
-            let q_shifted = q_term
-                .shift(1, 0, &mut KernelBudget::default())
-                .unwrap_or_else(|_| q_term.clone());
-            let pred = lam(
-                KRole::Domain,
-                c(qnode_id),
-                apps(
-                    c(h.and_id),
-                    &[
-                        apps(c(reach_id), &[q_shifted, Term::Var(0)]),
-                        app(c(viable_id), Term::Var(0)),
-                    ],
-                ),
-            );
-            arrow_shifted(
-                apps(c(reach_id), &[q0_term.clone(), q_term]),
-                apps(c(h.exists_id), &[c(qnode_id), pred]),
-            )
-        };
-
+    if open_future_holds && !explicit_basin {
+        let reach_pres_id = add_reach_helpers(&mut kb);
         let q_motive = lam(KRole::Domain, c(qnode_id), open_goal_at(Term::Var(0)));
         let mut q_rec_args = vec![q_motive];
         for i in 0..n {
@@ -2188,7 +4375,6 @@ fn prove_open_future_or_capture(bundle: &ParsedBundle) -> Result<TrajectoryOutco
             let hyp_reach = apps(c(reach_id), &[q0_term.clone(), qi.clone()]);
             if can_reach_viable[i] {
                 let w_idx = target_viable[i].expect("target viable node");
-                // Construct finite shortest path `Reach Q_i Q_{w_idx}` via `Reach.step` + `Reach.refl`.
                 let mut hops: Vec<(usize, usize, usize)> = Vec::new();
                 let mut cur = i;
                 while cur != w_idx {
@@ -2234,7 +4420,6 @@ fn prove_open_future_or_capture(bundle: &ParsedBundle) -> Result<TrajectoryOutco
                 let witness = apps(c(h.exists_intro_id), &[c(qnode_id), pred, w_term, pair]);
                 q_rec_args.push(lam(KRole::Premise, hyp_reach, witness));
             } else {
-                // `i` is unreachable from `q0`; `reach_preserves_reach q0 Q_i h UnitProp.intro : Empty`.
                 let pred = lam(
                     KRole::Domain,
                     c(qnode_id),
@@ -2268,48 +4453,28 @@ fn prove_open_future_or_capture(bundle: &ParsedBundle) -> Result<TrajectoryOutco
         }
         q_rec_args.push(Term::Var(0));
 
-        let thm_ty = pi(KRole::Domain, c(qnode_id), open_goal_at(Term::Var(0)));
-        let thm_proof = lam(
+        let open_proof = lam(
             KRole::Domain,
             c(qnode_id),
             apps(c_lvls(qnode_rec_id, vec![Level::Zero]), &q_rec_args),
         );
-        let vt = kb.verify_thm(
+        let thm_proof = apps(
+            c(h.or_inl_id),
+            &[open_future_prop, capture_prop, open_proof],
+        );
+        let (_, cert_bytes) = kb.encode_proof_cert(
             "thm_open_future_or_capture",
-            "open_future",
-            "ConstructiveSynthesis",
             bundle.stratum,
             thm_ty,
             thm_proof,
-            bundle.export_lean,
         )?;
-        Ok(TrajectoryOutcome::Verified(vt))
-    } else {
-        // Branch B (`post_fixed_capture` / `自盲吸锁`):
-        // `InBasin q0 ∧ (CGGClosed QNode Trans InBasin ∧ (∀ u, InBasin u -> Viable u -> Empty))`
-        let mut in_basin_args = vec![lam(KRole::Domain, c(qnode_id), prop())];
-        for &in_k in &basin {
-            in_basin_args.push(c(if in_k { h.unit_prop_id } else { h.empty_id }));
-        }
-        in_basin_args.push(Term::Var(0));
-        let in_basin_id = kb.add_def(
-            "InBasin",
-            arrow(c(qnode_id), prop()),
-            lam(
-                KRole::Domain,
-                c(qnode_id),
-                apps(c_lvls(qnode_rec_id, vec![Level::one()]), &in_basin_args),
-            ),
-        );
-
-        let init_prop = app(c(in_basin_id), q0_term.clone());
+        Ok(TrajectoryBuild::Cert {
+            branch: "open_future",
+            becoming_anchor: "ConstructiveSynthesis",
+            cert_bytes,
+        })
+    } else if explicit_basin {
         let init_proof = c(h.unit_prop_intro_id);
-
-        // `closed_prop := CGGClosed QNode Trans InBasin`
-        let closed_prop = apps(
-            c(CONST_CLOSED),
-            &[c(qnode_id), c(trans_id), c(in_basin_id)],
-        );
         let closed_motive = lam(
             KRole::Domain,
             c(qnode_id),
@@ -2348,8 +4513,6 @@ fn prove_open_future_or_capture(bundle: &ParsedBundle) -> Result<TrajectoryOutco
             };
             trans_rec_args.push(minor);
         }
-        // Inside `fun x y hx ht => (Trans.rec ... x y ht) hx`:
-        // `ht` = `Var(0)`, `hx` = `Var(1)`, `y` = `Var(2)`, `x` = `Var(3)`.
         trans_rec_args.extend([Term::Var(3), Term::Var(2), Term::Var(0)]);
         let closed_proof = lam(
             KRole::Domain,
@@ -2375,15 +4538,6 @@ fn prove_open_future_or_capture(bundle: &ParsedBundle) -> Result<TrajectoryOutco
             ),
         );
 
-        // `disjoint_prop := ∀ u : QNode, InBasin u -> Viable u -> Empty`
-        let disjoint_prop = pi(
-            KRole::Domain,
-            c(qnode_id),
-            arrow(
-                app(c(in_basin_id), Term::Var(0)),
-                arrow(app(c(viable_id), Term::Var(1)), c(h.empty_id)),
-            ),
-        );
         let disjoint_motive = lam(
             KRole::Domain,
             c(qnode_id),
@@ -2395,12 +4549,9 @@ fn prove_open_future_or_capture(bundle: &ParsedBundle) -> Result<TrajectoryOutco
         );
         let mut viable_rec_args = vec![disjoint_motive];
         for &vi in &viable_list {
-            // `vi` is NOT in `basin`, so `InBasin Q_{vi}` reduces to `Empty`.
             let dom_v = app(c(in_basin_id), c(qnode_ctors[vi]));
             viable_rec_args.push(lam(KRole::Premise, dom_v, Term::Var(0)));
         }
-        // Inside `fun u hu hv => (Viable.rec ... u hv) hu`:
-        // `hv` = `Var(0)`, `hu` = `Var(1)`, `u` = `Var(2)`.
         viable_rec_args.extend([Term::Var(2), Term::Var(0)]);
         let disjoint_proof = lam(
             KRole::Domain,
@@ -2427,22 +4578,325 @@ fn prove_open_future_or_capture(bundle: &ParsedBundle) -> Result<TrajectoryOutco
             c(h.and_intro_id),
             &[closed_prop, disjoint_prop, closed_proof, disjoint_proof],
         );
-        let thm_ty = apps(c(h.and_id), &[init_prop.clone(), right_conj.clone()]);
-        let thm_proof = apps(
+        let capture_proof = apps(
             c(h.and_intro_id),
             &[init_prop, right_conj, init_proof, right_proof],
         );
-        let vt = kb.verify_thm(
+        let thm_proof = apps(
+            c(h.or_inr_id),
+            &[open_future_prop, capture_prop, capture_proof],
+        );
+        let (_, cert_bytes) = kb.encode_proof_cert(
             "thm_open_future_or_capture",
-            "post_fixed_capture",
-            "Becoming.Kernel.Modal",
             bundle.stratum,
             thm_ty,
             thm_proof,
-            bundle.export_lean,
         )?;
-        Ok(TrajectoryOutcome::Verified(vt))
+        Ok(TrajectoryBuild::Cert {
+            branch: "post_fixed_capture",
+            becoming_anchor: "Becoming.Kernel.Modal",
+            cert_bytes,
+        })
+    } else {
+        // Implicit capture (`InBasin := fun q => Reach q0 q`).
+        let reach_pres_id = add_reach_helpers(&mut kb);
+        let append_motive = lam(
+            KRole::Domain,
+            c(qnode_id),
+            lam(
+                KRole::Domain,
+                c(qnode_id),
+                lam(
+                    KRole::Premise,
+                    apps(c(reach_id), &[Term::Var(1), Term::Var(0)]),
+                    pi(
+                        KRole::Domain,
+                        c(qnode_id),
+                        arrow(
+                            apps(c(trans_id), &[Term::Var(2), Term::Var(0)]),
+                            apps(c(reach_id), &[Term::Var(4), Term::Var(1)]),
+                        ),
+                    ),
+                ),
+            ),
+        );
+        let append_minor_refl = lam(
+            KRole::Domain,
+            c(qnode_id),
+            lam(
+                KRole::Domain,
+                c(qnode_id),
+                lam(
+                    KRole::Premise,
+                    apps(c(trans_id), &[Term::Var(1), Term::Var(0)]),
+                    apps(
+                        c(reach_step_id),
+                        &[
+                            Term::Var(2),
+                            Term::Var(1),
+                            Term::Var(1),
+                            Term::Var(0),
+                            app(c(reach_refl_id), Term::Var(1)),
+                        ],
+                    ),
+                ),
+            ),
+        );
+        let append_minor_step = lam(
+            KRole::Domain,
+            c(qnode_id),
+            lam(
+                KRole::Domain,
+                c(qnode_id),
+                lam(
+                    KRole::Domain,
+                    c(qnode_id),
+                    lam(
+                        KRole::Premise,
+                        apps(c(trans_id), &[Term::Var(2), Term::Var(1)]),
+                        lam(
+                            KRole::Premise,
+                            apps(c(reach_id), &[Term::Var(2), Term::Var(1)]),
+                            lam(
+                                KRole::Premise,
+                                pi(
+                                    KRole::Domain,
+                                    c(qnode_id),
+                                    arrow(
+                                        apps(c(trans_id), &[Term::Var(3), Term::Var(0)]),
+                                        apps(c(reach_id), &[Term::Var(5), Term::Var(1)]),
+                                    ),
+                                ),
+                                lam(
+                                    KRole::Domain,
+                                    c(qnode_id),
+                                    lam(
+                                        KRole::Premise,
+                                        apps(c(trans_id), &[Term::Var(4), Term::Var(0)]),
+                                        apps(
+                                            c(reach_step_id),
+                                            &[
+                                                Term::Var(7),
+                                                Term::Var(6),
+                                                Term::Var(1),
+                                                Term::Var(4),
+                                                apps(Term::Var(2), &[Term::Var(1), Term::Var(0)]),
+                                            ],
+                                        ),
+                                    ),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+        );
+        let reach_append_ty = pi(
+            KRole::Domain,
+            c(qnode_id),
+            pi(
+                KRole::Domain,
+                c(qnode_id),
+                pi(
+                    KRole::Domain,
+                    c(qnode_id),
+                    arrow(
+                        apps(c(reach_id), &[Term::Var(2), Term::Var(1)]),
+                        arrow(
+                            apps(c(trans_id), &[Term::Var(2), Term::Var(1)]),
+                            apps(c(reach_id), &[Term::Var(4), Term::Var(2)]),
+                        ),
+                    ),
+                ),
+            ),
+        );
+        let reach_append_proof = lam(
+            KRole::Domain,
+            c(qnode_id),
+            lam(
+                KRole::Domain,
+                c(qnode_id),
+                lam(
+                    KRole::Domain,
+                    c(qnode_id),
+                    lam(
+                        KRole::Premise,
+                        apps(c(reach_id), &[Term::Var(2), Term::Var(1)]),
+                        lam(
+                            KRole::Premise,
+                            apps(c(trans_id), &[Term::Var(2), Term::Var(1)]),
+                            apps(
+                                apps(
+                                    c(reach_rec_id),
+                                    &[
+                                        append_motive,
+                                        append_minor_refl,
+                                        append_minor_step,
+                                        Term::Var(4),
+                                        Term::Var(3),
+                                        Term::Var(1),
+                                    ],
+                                ),
+                                &[Term::Var(2), Term::Var(0)],
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+        );
+        let reach_append_id = kb.add_def("reachAppend", reach_append_ty, reach_append_proof);
+
+        let init_proof = app(c(reach_refl_id), q0_term.clone());
+        let closed_proof = lam(
+            KRole::Domain,
+            c(qnode_id),
+            lam(
+                KRole::Domain,
+                c(qnode_id),
+                lam(
+                    KRole::Premise,
+                    app(c(in_basin_id), Term::Var(1)),
+                    lam(
+                        KRole::Premise,
+                        apps(c(trans_id), &[Term::Var(2), Term::Var(1)]),
+                        apps(
+                            c(reach_append_id),
+                            &[q0_term.clone(), Term::Var(3), Term::Var(2), Term::Var(1), Term::Var(0)],
+                        ),
+                    ),
+                ),
+            ),
+        );
+
+        let disjoint_motive = lam(
+            KRole::Domain,
+            c(qnode_id),
+            lam(
+                KRole::Premise,
+                app(c(viable_id), Term::Var(0)),
+                arrow(app(c(in_basin_id), Term::Var(1)), c(h.empty_id)),
+            ),
+        );
+        let mut viable_rec_args = vec![disjoint_motive];
+        for &vi in &viable_list {
+            let dom_v = app(c(in_basin_id), c(qnode_ctors[vi]));
+            viable_rec_args.push(lam(
+                KRole::Premise,
+                dom_v,
+                apps(
+                    c(reach_pres_id),
+                    &[
+                        q0_term.clone(),
+                        c(qnode_ctors[vi]),
+                        Term::Var(0),
+                        c(h.unit_prop_intro_id),
+                    ],
+                ),
+            ));
+        }
+        viable_rec_args.extend([Term::Var(2), Term::Var(0)]);
+        let disjoint_proof = lam(
+            KRole::Domain,
+            c(qnode_id),
+            lam(
+                KRole::Premise,
+                app(c(in_basin_id), Term::Var(0)),
+                lam(
+                    KRole::Premise,
+                    app(c(viable_id), Term::Var(1)),
+                    app(
+                        apps(
+                            c_lvls(viable_rec_id, prop_rec_levels(viable_list.len())),
+                            &viable_rec_args,
+                        ),
+                        Term::Var(1),
+                    ),
+                ),
+            ),
+        );
+
+        let right_conj = apps(c(h.and_id), &[closed_prop.clone(), disjoint_prop.clone()]);
+        let right_proof = apps(
+            c(h.and_intro_id),
+            &[closed_prop, disjoint_prop, closed_proof, disjoint_proof],
+        );
+        let capture_proof = apps(
+            c(h.and_intro_id),
+            &[init_prop, right_conj, init_proof, right_proof],
+        );
+        let thm_proof = apps(
+            c(h.or_inr_id),
+            &[open_future_prop, capture_prop, capture_proof],
+        );
+        let (_, cert_bytes) = kb.encode_proof_cert(
+            "thm_open_future_or_capture",
+            bundle.stratum,
+            thm_ty,
+            thm_proof,
+        )?;
+        Ok(TrajectoryBuild::Cert {
+            branch: "post_fixed_capture",
+            becoming_anchor: "Becoming.Kernel.Modal",
+            cert_bytes,
+        })
     }
+}
+
+fn prove_open_future_or_capture(
+    bundle: &ParsedBundle,
+    raw_val: &Value,
+) -> Result<TrajectoryOutcome, VerifyErr> {
+    match build_open_future_or_capture_cert(bundle)? {
+        TrajectoryBuild::Rejected(msg) => Ok(TrajectoryOutcome::Rejected(msg)),
+        TrajectoryBuild::Cert {
+            branch,
+            becoming_anchor,
+            cert_bytes,
+        } => {
+            let (goal_bytes, goal_origin) =
+                resolve_goal_bytes(bundle, raw_val, Op14TheoremKind::OpenFutureOrCapture)?;
+            let vt = verify_cert_against_goal_bytes(
+                "thm_open_future_or_capture",
+                branch,
+                becoming_anchor,
+                bundle.stratum,
+                cert_bytes,
+                &goal_bytes,
+                goal_origin,
+                bundle.emit_goal_dcert,
+                bundle.export_lean,
+            )?;
+            Ok(TrajectoryOutcome::Verified(vt))
+        }
+    }
+}
+
+/// Compile a proof `"DCERT\x01"` and independent goal `"DCERT\x01"` for a single theorem kind.
+pub fn prove_theorem_dcert(
+    situation: &Value,
+    thm_kind: Op14TheoremKind,
+) -> Result<(Vec<u8>, Vec<u8>), Diagnostic> {
+    let bundle = parse_bundle(situation)?;
+    let cert_bytes = match thm_kind {
+        Op14TheoremKind::UnfoldingStep => build_unfolding_step_cert(&bundle)?.1,
+        Op14TheoremKind::UncoupledInvariance => match build_uncoupled_invariance_cert(&bundle)? {
+            InvarianceBuild::Cert(b) => b,
+            InvarianceBuild::RejectedCoupled(msg) => {
+                return Err(Diagnostic::err("E-CGG-COUPLED-LOCUS", msg))
+            }
+        },
+        Op14TheoremKind::ConditionalNonDisturbance => {
+            build_conditional_non_disturbance_cert(&bundle)?.1
+        }
+        Op14TheoremKind::OpenFutureOrCapture => match build_open_future_or_capture_cert(&bundle)? {
+            TrajectoryBuild::Cert { cert_bytes, .. } => cert_bytes,
+            TrajectoryBuild::Rejected(msg) => {
+                return Err(Diagnostic::err("E-CGG-TRAJECTORY-REJECTED", msg))
+            }
+        },
+    };
+    let goal_bytes = build_independent_goal_bundle(situation, thm_kind)?;
+    Ok((cert_bytes, goal_bytes))
 }
 
 // ---------------------------------------------------------------------------
@@ -2596,10 +5050,13 @@ fn execute_inner(val: &Value) -> Result<Value, Diagnostic> {
     let mut disturbance_branch = String::from("none");
 
     for target in &bundle.theorem_targets {
-        match target.as_str() {
-            "thm_unfolding_step" => match prove_unfolding_step(&bundle)? {
-                StepOutcome::Verified(vt) => verified_theorems.push(vt),
-                StepOutcome::RejectedPrecondition(vt) => {
+        let res: Result<(), VerifyErr> = match target.as_str() {
+            "thm_unfolding_step" => match prove_unfolding_step(&bundle, val) {
+                Ok(StepOutcome::Verified(vt)) => {
+                    verified_theorems.push(vt);
+                    Ok(())
+                }
+                Ok(StepOutcome::RejectedPrecondition(vt)) => {
                     let msg = "step preconditions_hold=false while expected_step_admissible=true";
                     out.insert("ok", Value::Bool(false));
                     out.insert("status", Value::from(STATUS_KERNEL_REJECTED));
@@ -2611,24 +5068,30 @@ fn execute_inner(val: &Value) -> Result<Value, Diagnostic> {
                     out.insert("refutation_witness", vt.to_json());
                     return Ok(out);
                 }
+                Err(e) => Err(e),
             },
-            "thm_uncoupled_invariance" => match prove_uncoupled_invariance(&bundle)? {
-                InvarianceOutcome::Verified(vt) => verified_theorems.push(vt),
-                InvarianceOutcome::RejectedCoupled(msg) => {
+            "thm_uncoupled_invariance" => match prove_uncoupled_invariance(&bundle, val) {
+                Ok(InvarianceOutcome::Verified(vt)) => {
+                    verified_theorems.push(vt);
+                    Ok(())
+                }
+                Ok(InvarianceOutcome::RejectedCoupled(msg)) => {
                     out.insert("ok", Value::Bool(false));
                     out.insert("status", Value::from(STATUS_REJECTED_COUPLED_LOCUS));
                     out.insert("error", diag_json("E-CGG-COUPLED-LOCUS", &msg));
                     out.insert("error_codes", str_array(["E-CGG-COUPLED-LOCUS"].into_iter()));
                     return Ok(out);
                 }
+                Err(e) => Err(e),
             },
             "thm_conditional_non_disturbance" => {
-                match prove_conditional_non_disturbance(&bundle)? {
-                    DisturbanceOutcome::Verified(vt) => {
+                match prove_conditional_non_disturbance(&bundle, val) {
+                    Ok(DisturbanceOutcome::Verified(vt)) => {
                         disturbance_branch = vt.branch.clone();
                         verified_theorems.push(vt);
+                        Ok(())
                     }
-                    DisturbanceOutcome::RejectedBackaction(vt) => {
+                    Ok(DisturbanceOutcome::RejectedBackaction(vt)) => {
                         let msg = "non-disturbance claimed while coupling disturbance is non-empty";
                         out.insert("ok", Value::Bool(false));
                         out.insert("status", Value::from(STATUS_REJECTED_BACKACTION));
@@ -2638,14 +5101,16 @@ fn execute_inner(val: &Value) -> Result<Value, Diagnostic> {
                         out.insert("refutation_witness", vt.to_json());
                         return Ok(out);
                     }
+                    Err(e) => Err(e),
                 }
             }
-            "thm_open_future_or_capture" => match prove_open_future_or_capture(&bundle)? {
-                TrajectoryOutcome::Verified(vt) => {
+            "thm_open_future_or_capture" => match prove_open_future_or_capture(&bundle, val) {
+                Ok(TrajectoryOutcome::Verified(vt)) => {
                     open_future_branch = vt.branch.clone();
                     verified_theorems.push(vt);
+                    Ok(())
                 }
-                TrajectoryOutcome::Rejected(msg) => {
+                Ok(TrajectoryOutcome::Rejected(msg)) => {
                     out.insert("ok", Value::Bool(false));
                     out.insert("status", Value::from(STATUS_KERNEL_REJECTED));
                     out.insert("error", diag_json("E-CGG-TRAJECTORY-REJECTED", &msg));
@@ -2655,9 +5120,24 @@ fn execute_inner(val: &Value) -> Result<Value, Diagnostic> {
                     );
                     return Ok(out);
                 }
+                Err(e) => Err(e),
             },
             other => {
                 return Err(syntax(format!("unknown theorem target `{other}`")));
+            }
+        };
+        if let Err(err) = res {
+            match err {
+                VerifyErr::Diag(d) => return Err(d),
+                VerifyErr::KernelRejected(d) => {
+                    out.insert("ok", Value::Bool(false));
+                    out.insert("status", Value::from(STATUS_KERNEL_REJECTED));
+                    out.insert("kernel_verified", Value::Bool(false));
+                    out.insert("code", Value::from(d.code));
+                    out.insert("error", d.to_json());
+                    out.insert("error_codes", str_array([d.code].into_iter()));
+                    return Ok(out);
+                }
             }
         }
     }
@@ -2669,6 +5149,14 @@ fn execute_inner(val: &Value) -> Result<Value, Diagnostic> {
         .last()
         .map(|t| t.sha256.clone())
         .unwrap_or_default();
+    let goal_sha256 = verified_theorems
+        .last()
+        .map(|t| t.goal_sha256.clone())
+        .unwrap_or_default();
+    let goal_origin = verified_theorems
+        .last()
+        .map(|t| t.goal_origin)
+        .unwrap_or("independent_situation_json");
     let kernel_stratum = verified_theorems
         .last()
         .map(|t| t.kernel_stratum)
@@ -2696,6 +5184,13 @@ fn execute_inner(val: &Value) -> Result<Value, Diagnostic> {
     out.insert("kernel_stratum", Value::from(kernel_stratum));
     out.insert("dcert_len", Value::number(total_dcert_len));
     out.insert("sha256", Value::from(sha256.as_str()));
+    out.insert("goal_sha256", Value::from(goal_sha256.as_str()));
+    out.insert("goal_origin", Value::from(goal_origin));
+    if bundle.emit_goal_dcert {
+        if let Some(bytes) = verified_theorems.last().and_then(|t| t.goal_dcert.as_ref()) {
+            out.insert("goal_dcert", Value::from(hex_bytes(bytes)));
+        }
+    }
     out.insert("steps_used", Value::u64_num(total_steps));
     out.insert(
         "theorems",
