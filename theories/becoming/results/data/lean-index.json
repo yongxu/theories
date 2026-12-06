@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2989,
-    "distinct_byte_contents": 2609,
+    "lean_paths": 2991,
+    "distinct_byte_contents": 2611,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1795
+      "working-source": 1797
     },
-    "working_named_theorem_lemma_occurrences": 51676,
-    "working_explicit_named_declaration_occurrences": 79142,
+    "working_named_theorem_lemma_occurrences": 51731,
+    "working_explicit_named_declaration_occurrences": 79238,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 523,
+      "becoming-periphery": 525,
       "becoming-ring": 19,
       "concern": 15,
       "core": 181,
@@ -19559,7 +19559,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification.lean",
-      "sha256": "c6bec0c7597022afa4df673e3352ed61933a7eacf802ed5f31eeb8fc6e3f60b2",
+      "sha256": "9a4ff53e301d763ea3f4a7f87f32e02fbea5aea405a009ac8f29c0024f03a498",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -19582,6 +19582,24 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ConditioningLedger.lean",
       "sha256": "3973eb8f66bd02e88070546b521172e8c9ed4517a088a21248000173529f95a8",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean",
+      "sha256": "80e2f0e25f928d5e931e15625d9d77129da1069c37126ed8ef0003e081aa6cbb",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean",
+      "sha256": "ea61df6ea8e76fa44e012829ba1d85c7ce90d6b759d24ed14045e231ffe87132",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -419019,6 +419037,324 @@
       },
       "print_axioms_commands": 0
     },
+    "80e2f0e25f928d5e931e15625d9d77129da1069c37126ed8ef0003e081aa6cbb": {
+      "byte_size": 22937,
+      "line_count": 583,
+      "imports": [
+        "Init"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "FockBasis",
+          "qualified_name_hint": "CrossScaleUnification.FockBasis",
+          "line": 31
+        },
+        {
+          "kind": "abbrev",
+          "name": "FockState",
+          "qualified_name_hint": "CrossScaleUnification.FockState",
+          "line": 36
+        },
+        {
+          "kind": "def",
+          "name": "getBit",
+          "qualified_name_hint": "CrossScaleUnification.getBit",
+          "line": 39
+        },
+        {
+          "kind": "def",
+          "name": "setBit",
+          "qualified_name_hint": "CrossScaleUnification.setBit",
+          "line": 45
+        },
+        {
+          "kind": "def",
+          "name": "parityBelow",
+          "qualified_name_hint": "CrossScaleUnification.parityBelow",
+          "line": 52
+        },
+        {
+          "kind": "def",
+          "name": "applySign",
+          "qualified_name_hint": "CrossScaleUnification.applySign",
+          "line": 59
+        },
+        {
+          "kind": "def",
+          "name": "createOp",
+          "qualified_name_hint": "CrossScaleUnification.createOp",
+          "line": 64
+        },
+        {
+          "kind": "def",
+          "name": "annihOp",
+          "qualified_name_hint": "CrossScaleUnification.annihOp",
+          "line": 70
+        },
+        {
+          "kind": "def",
+          "name": "unsignedCreateOp",
+          "qualified_name_hint": "CrossScaleUnification.unsignedCreateOp",
+          "line": 76
+        },
+        {
+          "kind": "def",
+          "name": "carDelta",
+          "qualified_name_hint": "CrossScaleUnification.carDelta",
+          "line": 82
+        },
+        {
+          "kind": "theorem",
+          "name": "natBeqSelf",
+          "qualified_name_hint": "CrossScaleUnification.natBeqSelf",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "natBeqFalseOfNe",
+          "qualified_name_hint": "CrossScaleUnification.natBeqFalseOfNe",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "finExtVal",
+          "qualified_name_hint": "CrossScaleUnification.finExtVal",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_succ_succ",
+          "qualified_name_hint": "CrossScaleUnification.nat_sub_succ_succ",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_self",
+          "qualified_name_hint": "CrossScaleUnification.nat_sub_self",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_zero_add",
+          "qualified_name_hint": "CrossScaleUnification.nat_zero_add",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "int_subNatNat_self",
+          "qualified_name_hint": "CrossScaleUnification.int_subNatNat_self",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_zero",
+          "qualified_name_hint": "CrossScaleUnification.int_add_zero",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "int_zero_add",
+          "qualified_name_hint": "CrossScaleUnification.int_zero_add",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "int_neg_neg",
+          "qualified_name_hint": "CrossScaleUnification.int_neg_neg",
+          "line": 127
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_right_neg",
+          "qualified_name_hint": "CrossScaleUnification.int_add_right_neg",
+          "line": 132
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_left_neg",
+          "qualified_name_hint": "CrossScaleUnification.int_add_left_neg",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_xor_not_left",
+          "qualified_name_hint": "CrossScaleUnification.bool_xor_not_left",
+          "line": 142
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_xor_not_right",
+          "qualified_name_hint": "CrossScaleUnification.bool_xor_not_right",
+          "line": 148
+        },
+        {
+          "kind": "theorem",
+          "name": "applySign_zero",
+          "qualified_name_hint": "CrossScaleUnification.applySign_zero",
+          "line": 154
+        },
+        {
+          "kind": "theorem",
+          "name": "applySign_xor_self",
+          "qualified_name_hint": "CrossScaleUnification.applySign_xor_self",
+          "line": 158
+        },
+        {
+          "kind": "theorem",
+          "name": "applySign_not_add_zero",
+          "qualified_name_hint": "CrossScaleUnification.applySign_not_add_zero",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "applySign_add_not_zero",
+          "qualified_name_hint": "CrossScaleUnification.applySign_add_not_zero",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "getBit_setBit_same",
+          "qualified_name_hint": "CrossScaleUnification.getBit_setBit_same",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "getBit_setBit_ne",
+          "qualified_name_hint": "CrossScaleUnification.getBit_setBit_ne",
+          "line": 195
+        },
+        {
+          "kind": "theorem",
+          "name": "setBit_same",
+          "qualified_name_hint": "CrossScaleUnification.setBit_same",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "setBit_getBit",
+          "qualified_name_hint": "CrossScaleUnification.setBit_getBit",
+          "line": 212
+        },
+        {
+          "kind": "theorem",
+          "name": "setBit_comm",
+          "qualified_name_hint": "CrossScaleUnification.setBit_comm",
+          "line": 221
+        },
+        {
+          "kind": "theorem",
+          "name": "parityBelow_setBit_same",
+          "qualified_name_hint": "CrossScaleUnification.parityBelow_setBit_same",
+          "line": 232
+        },
+        {
+          "kind": "theorem",
+          "name": "parityBelow_setBit_of_gt",
+          "qualified_name_hint": "CrossScaleUnification.parityBelow_setBit_of_gt",
+          "line": 239
+        },
+        {
+          "kind": "theorem",
+          "name": "parityBelow_setBit_flip_of_lt",
+          "qualified_name_hint": "CrossScaleUnification.parityBelow_setBit_flip_of_lt",
+          "line": 249
+        },
+        {
+          "kind": "theorem",
+          "name": "car_LL_lt",
+          "qualified_name_hint": "CrossScaleUnification.car_LL_lt",
+          "line": 263
+        },
+        {
+          "kind": "theorem",
+          "name": "car_LL_gt",
+          "qualified_name_hint": "CrossScaleUnification.car_LL_gt",
+          "line": 298
+        },
+        {
+          "kind": "theorem",
+          "name": "car_LL_anticomm",
+          "qualified_name_hint": "CrossScaleUnification.car_LL_anticomm",
+          "line": 335
+        },
+        {
+          "kind": "theorem",
+          "name": "car_DD_lt",
+          "qualified_name_hint": "CrossScaleUnification.car_DD_lt",
+          "line": 355
+        },
+        {
+          "kind": "theorem",
+          "name": "car_DD_gt",
+          "qualified_name_hint": "CrossScaleUnification.car_DD_gt",
+          "line": 390
+        },
+        {
+          "kind": "theorem",
+          "name": "car_DD_anticomm",
+          "qualified_name_hint": "CrossScaleUnification.car_DD_anticomm",
+          "line": 427
+        },
+        {
+          "kind": "theorem",
+          "name": "car_DL_same",
+          "qualified_name_hint": "CrossScaleUnification.car_DL_same",
+          "line": 447
+        },
+        {
+          "kind": "theorem",
+          "name": "car_DL_ne_lt",
+          "qualified_name_hint": "CrossScaleUnification.car_DL_ne_lt",
+          "line": 462
+        },
+        {
+          "kind": "theorem",
+          "name": "car_DL_ne_gt",
+          "qualified_name_hint": "CrossScaleUnification.car_DL_ne_gt",
+          "line": 497
+        },
+        {
+          "kind": "theorem",
+          "name": "car_DL_anticomm",
+          "qualified_name_hint": "CrossScaleUnification.car_DL_anticomm",
+          "line": 534
+        },
+        {
+          "kind": "theorem",
+          "name": "unsigned_create_breaks_anticomm",
+          "qualified_name_hint": "CrossScaleUnification.unsigned_create_breaks_anticomm",
+          "line": 557
+        },
+        {
+          "kind": "structure",
+          "name": "ExteriorCARLaw",
+          "qualified_name_hint": "CrossScaleUnification.ExteriorCARLaw",
+          "line": 568
+        },
+        {
+          "kind": "theorem",
+          "name": "exterior_car_holds",
+          "qualified_name_hint": "CrossScaleUnification.exterior_car_holds",
+          "line": 578
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 8,
+        "inductive": 1,
+        "structure": 1,
+        "theorem": 38
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "80f4664c7b645e7e81b76e6a37d3ae35b19a4e297ea96dc93edd690838c6b34d": {
       "byte_size": 51398,
       "line_count": 939,
@@ -495425,6 +495761,39 @@
         "inductive": 4,
         "structure": 4,
         "theorem": 27
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "9a4ff53e301d763ea3f4a7f87f32e02fbea5aea405a009ac8f29c0024f03a498": {
+      "byte_size": 5408,
+      "line_count": 73,
+      "imports": [
+        "CrossScaleUnification.CompositionAsRenormalization",
+        "CrossScaleUnification.ConditioningLedger",
+        "CrossScaleUnification.WindowOrder",
+        "CrossScaleUnification.SplitDivergence",
+        "CrossScaleUnification.MeasureLedger",
+        "CrossScaleUnification.TwoLayerObstruction",
+        "CrossScaleUnification.ExteriorCAR",
+        "CrossScaleUnification.GeometricCapacity"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "composed_gap_blind_up_the_tower",
+          "qualified_name_hint": "CrossScaleUnification.composed_gap_blind_up_the_tower",
+          "line": 63
+        }
+      ],
+      "declaration_counts": {
+        "theorem": 1
       },
       "textual_markers": {
         "sorry": [],
@@ -626607,37 +626976,6 @@
       },
       "print_axioms_commands": 0
     },
-    "c6bec0c7597022afa4df673e3352ed61933a7eacf802ed5f31eeb8fc6e3f60b2": {
-      "byte_size": 4093,
-      "line_count": 65,
-      "imports": [
-        "CrossScaleUnification.CompositionAsRenormalization",
-        "CrossScaleUnification.ConditioningLedger",
-        "CrossScaleUnification.WindowOrder",
-        "CrossScaleUnification.SplitDivergence",
-        "CrossScaleUnification.MeasureLedger",
-        "CrossScaleUnification.TwoLayerObstruction"
-      ],
-      "declarations": [
-        {
-          "kind": "theorem",
-          "name": "composed_gap_blind_up_the_tower",
-          "qualified_name_hint": "CrossScaleUnification.composed_gap_blind_up_the_tower",
-          "line": 55
-        }
-      ],
-      "declaration_counts": {
-        "theorem": 1
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "c6d9b6da53dab174664fa94c1610e4a01b4fc662eedc2958af3b5d6b603b9e79": {
       "byte_size": 84901,
       "line_count": 1578,
@@ -731418,6 +731756,317 @@
         "def": 34,
         "structure": 1,
         "theorem": 59
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "ea61df6ea8e76fa44e012829ba1d85c7ce90d6b759d24ed14045e231ffe87132": {
+      "byte_size": 46578,
+      "line_count": 912,
+      "imports": [
+        "CrossScaleUnification.ExteriorCAR",
+        "CrossScaleUnification.SplitDivergence",
+        "CrossScaleUnification.MeasureLedger",
+        "CrossScaleUnification.TwoLayerObstruction",
+        "ProbabilityCore.FiniteProbKrylov",
+        "OperationalSpace.SimplexBase",
+        "Becoming.FinitePrefixFirewall",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "dotProd",
+          "qualified_name_hint": "CrossScaleUnification.dotProd",
+          "line": 63
+        },
+        {
+          "kind": "def",
+          "name": "dirWidth",
+          "qualified_name_hint": "CrossScaleUnification.dirWidth",
+          "line": 67
+        },
+        {
+          "kind": "def",
+          "name": "meanWidth",
+          "qualified_name_hint": "CrossScaleUnification.meanWidth",
+          "line": 71
+        },
+        {
+          "kind": "def",
+          "name": "InConvexHull",
+          "qualified_name_hint": "CrossScaleUnification.InConvexHull",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "inConvexHull_nonempty",
+          "qualified_name_hint": "CrossScaleUnification.inConvexHull_nonempty",
+          "line": 82
+        },
+        {
+          "kind": "theorem",
+          "name": "inConvexHull_dot_bounds",
+          "qualified_name_hint": "CrossScaleUnification.inConvexHull_dot_bounds",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "dirWidth_intersecting_hull_submodular",
+          "qualified_name_hint": "CrossScaleUnification.dirWidth_intersecting_hull_submodular",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "meanWidth_intersecting_hull_submodular",
+          "qualified_name_hint": "CrossScaleUnification.meanWidth_intersecting_hull_submodular",
+          "line": 174
+        },
+        {
+          "kind": "def",
+          "name": "geomE0",
+          "qualified_name_hint": "CrossScaleUnification.geomE0",
+          "line": 183
+        },
+        {
+          "kind": "def",
+          "name": "geomE1",
+          "qualified_name_hint": "CrossScaleUnification.geomE1",
+          "line": 185
+        },
+        {
+          "kind": "def",
+          "name": "geomDirs",
+          "qualified_name_hint": "CrossScaleUnification.geomDirs",
+          "line": 187
+        },
+        {
+          "kind": "def",
+          "name": "disjPtA0",
+          "qualified_name_hint": "CrossScaleUnification.disjPtA0",
+          "line": 189
+        },
+        {
+          "kind": "def",
+          "name": "disjPtA1",
+          "qualified_name_hint": "CrossScaleUnification.disjPtA1",
+          "line": 191
+        },
+        {
+          "kind": "def",
+          "name": "disjPtB0",
+          "qualified_name_hint": "CrossScaleUnification.disjPtB0",
+          "line": 193
+        },
+        {
+          "kind": "def",
+          "name": "disjPtB1",
+          "qualified_name_hint": "CrossScaleUnification.disjPtB1",
+          "line": 195
+        },
+        {
+          "kind": "def",
+          "name": "disjHullA",
+          "qualified_name_hint": "CrossScaleUnification.disjHullA",
+          "line": 197
+        },
+        {
+          "kind": "def",
+          "name": "disjHullB",
+          "qualified_name_hint": "CrossScaleUnification.disjHullB",
+          "line": 198
+        },
+        {
+          "kind": "theorem",
+          "name": "meanWidth_disjoint_hull_breaks_submodularity",
+          "qualified_name_hint": "CrossScaleUnification.meanWidth_disjoint_hull_breaks_submodularity",
+          "line": 204
+        },
+        {
+          "kind": "def",
+          "name": "cdfAt",
+          "qualified_name_hint": "CrossScaleUnification.cdfAt",
+          "line": 402
+        },
+        {
+          "kind": "def",
+          "name": "w1PathDist",
+          "qualified_name_hint": "CrossScaleUnification.w1PathDist",
+          "line": 408
+        },
+        {
+          "kind": "def",
+          "name": "w1DualWitness",
+          "qualified_name_hint": "CrossScaleUnification.w1DualWitness",
+          "line": 412
+        },
+        {
+          "kind": "theorem",
+          "name": "w1DualWitness_step",
+          "qualified_name_hint": "CrossScaleUnification.w1DualWitness_step",
+          "line": 415
+        },
+        {
+          "kind": "theorem",
+          "name": "w1DualWitness_lip1",
+          "qualified_name_hint": "CrossScaleUnification.w1DualWitness_lip1",
+          "line": 446
+        },
+        {
+          "kind": "theorem",
+          "name": "abel_summation_fin",
+          "qualified_name_hint": "CrossScaleUnification.abel_summation_fin",
+          "line": 452
+        },
+        {
+          "kind": "theorem",
+          "name": "lip1_expectation_diff_le_w1PathDist",
+          "qualified_name_hint": "CrossScaleUnification.lip1_expectation_diff_le_w1PathDist",
+          "line": 519
+        },
+        {
+          "kind": "theorem",
+          "name": "w1PathDist_attained_by_lip1",
+          "qualified_name_hint": "CrossScaleUnification.w1PathDist_attained_by_lip1",
+          "line": 553
+        },
+        {
+          "kind": "def",
+          "name": "pathP0",
+          "qualified_name_hint": "CrossScaleUnification.pathP0",
+          "line": 595
+        },
+        {
+          "kind": "def",
+          "name": "pathQNear",
+          "qualified_name_hint": "CrossScaleUnification.pathQNear",
+          "line": 603
+        },
+        {
+          "kind": "def",
+          "name": "pathQFar",
+          "qualified_name_hint": "CrossScaleUnification.pathQFar",
+          "line": 610
+        },
+        {
+          "kind": "theorem",
+          "name": "w1_separates_equal_tv_and_baseDist",
+          "qualified_name_hint": "CrossScaleUnification.w1_separates_equal_tv_and_baseDist",
+          "line": 622
+        },
+        {
+          "kind": "def",
+          "name": "sqDist",
+          "qualified_name_hint": "CrossScaleUnification.sqDist",
+          "line": 677
+        },
+        {
+          "kind": "theorem",
+          "name": "euclidean_cat0_cn_identity",
+          "qualified_name_hint": "CrossScaleUnification.euclidean_cat0_cn_identity",
+          "line": 682
+        },
+        {
+          "kind": "def",
+          "name": "sphereDist",
+          "qualified_name_hint": "CrossScaleUnification.sphereDist",
+          "line": 692
+        },
+        {
+          "kind": "def",
+          "name": "spherePtX",
+          "qualified_name_hint": "CrossScaleUnification.spherePtX",
+          "line": 695
+        },
+        {
+          "kind": "def",
+          "name": "spherePtY",
+          "qualified_name_hint": "CrossScaleUnification.spherePtY",
+          "line": 698
+        },
+        {
+          "kind": "def",
+          "name": "spherePtM",
+          "qualified_name_hint": "CrossScaleUnification.spherePtM",
+          "line": 701
+        },
+        {
+          "kind": "def",
+          "name": "spherePtZ",
+          "qualified_name_hint": "CrossScaleUnification.spherePtZ",
+          "line": 704
+        },
+        {
+          "kind": "theorem",
+          "name": "sphere_s2_breaks_cat0_cn_inequality",
+          "qualified_name_hint": "CrossScaleUnification.sphere_s2_breaks_cat0_cn_inequality",
+          "line": 711
+        },
+        {
+          "kind": "def",
+          "name": "w1Pair",
+          "qualified_name_hint": "CrossScaleUnification.w1Pair",
+          "line": 797
+        },
+        {
+          "kind": "def",
+          "name": "w1NearBool",
+          "qualified_name_hint": "CrossScaleUnification.w1NearBool",
+          "line": 801
+        },
+        {
+          "kind": "theorem",
+          "name": "w1NearBool_iff_le_one",
+          "qualified_name_hint": "CrossScaleUnification.w1NearBool_iff_le_one",
+          "line": 803
+        },
+        {
+          "kind": "theorem",
+          "name": "w1_tv_window_split_coarsens_to_kl_witness",
+          "qualified_name_hint": "CrossScaleUnification.w1_tv_window_split_coarsens_to_kl_witness",
+          "line": 819
+        },
+        {
+          "kind": "def",
+          "name": "w1Prefix",
+          "qualified_name_hint": "CrossScaleUnification.w1Prefix",
+          "line": 849
+        },
+        {
+          "kind": "def",
+          "name": "w1StayNear",
+          "qualified_name_hint": "CrossScaleUnification.w1StayNear",
+          "line": 853
+        },
+        {
+          "kind": "def",
+          "name": "w1JumpAfter",
+          "qualified_name_hint": "CrossScaleUnification.w1JumpAfter",
+          "line": 856
+        },
+        {
+          "kind": "theorem",
+          "name": "w1_prefix_monitor_cannot_certify_tail",
+          "qualified_name_hint": "CrossScaleUnification.w1_prefix_monitor_cannot_certify_tail",
+          "line": 863
+        },
+        {
+          "kind": "theorem",
+          "name": "geometric_capacity_not_entails_target",
+          "qualified_name_hint": "CrossScaleUnification.geometric_capacity_not_entails_target",
+          "line": 892
+        }
+      ],
+      "declaration_counts": {
+        "def": 30,
+        "theorem": 17
       },
       "textual_markers": {
         "sorry": [],
