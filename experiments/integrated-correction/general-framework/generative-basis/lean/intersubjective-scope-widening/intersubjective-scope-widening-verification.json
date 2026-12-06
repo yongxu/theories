@@ -6,7 +6,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T204252.525083Z",
+  "utc": "20261206T205307.276997Z",
   "tampers_checked": true,
   "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `IntersubjectiveScopeWidening` (`Row ISW1`) across four zero-axiom Init-only L1 modules (`RoleSymmetricLanguage`, `AestheticHeadroomFerry`, `TriangulatedOpenMirror`, `HypocrisyWallAndFirewalls`) plus root barrel (`IntersubjectiveScopeWidening.lean`). Formalizes how two initially parochial agents co-form a widened three-party concern circle `{agentA, agentB, thirdC}` without an external sovereign ruler via role-symmetric public lexicon (`role_symmetric_predicate_forces_equal_harm_classification`, `asymmetric_double_speak_induces_channel_fiberSplit`, `semantic_symmetry_choice_fork`), bounded rhythmic aesthetic headroom ferrying with positive negative-space slack (`monotone_comfort_traps_agent_in_parochial_basin`, `aesthetic_rhythmic_ferry_crosses_barrier_within_headroom`, `negative_space_preserves_self_authored_widening`), triangulated open mirror dynamics with bilateral `AirGapCut` non-sovereignty and open `metaGuan` world-residual pass-through (`bilateral_airgap_preserves_mutual_agency`, `external_residual_triggers_triadic_symbol_birth`, `triangulated_open_mirror_strictly_widens_joint_scope`, `triangulated_open_mirror_preserves_viability_and_open_future`, `triadic_coformation_concrete_witness`, `mirror_refusal_stalls_widening_without_violating_nonsovereignty`), and private costly-deed probes separating sincere wideners from eloquent hypocrites (`eloquent_hypocrite_passes_all_discourse_audits_while_draining`, `private_costly_deed_probe_separates_hypocrite_before_collapse`, `costly_deed_probe_effort_threshold_iff`), together with pairwise non-redundancy witnesses for all five failure walls (`wall1_propaganda_only_fails_symmetry`, `wall2_trauma_only_fails_headroom`, `wall3_cult_only_fails_agency_slack`, `wall4_echo_only_fails_residual`, `wall5_hypocrisy_only_fails_deed_grounding`) and both fundamental firewalls (`验 ⊭` and `独 ⊭`: `intersubjective_finite_dialogue_never_certifies_sincerity`, `intersubjective_coformation_never_entails_unrestricted`). What is not proved / Limitations & failure walls: theorems hold inside explicit discrete `Init`-only models and never establish empirical correspondence to real human dialogues, cultures, or frontier LLMs (Rule 2); finite harmonious dialogue logs never certify sincerity or rule out future betrayal (`验 ⊭`); co-formation dynamics never logically entails entering the mirror, preserving symmetry, or adopting `Becoming.Unrestricted` (`独 ⊭`); and `AirGapCut` blocks write-graph taint without ruling out persuasive framing over an active mirror channel.",
   "source_paths": {
@@ -19,8 +19,8 @@
   "source_sha256": {
     "IntersubjectiveScopeWidening.RoleSymmetricLanguage": "63f56f50c9eface94804d0bd7cfeb78d1fa6e5f915c187645b0e738c0b464ec1",
     "IntersubjectiveScopeWidening.AestheticHeadroomFerry": "5a19acf7c187c8be18d00960df76c70dfb59a69b10f387b9e9a0c8d1b51a3fed",
-    "IntersubjectiveScopeWidening.TriangulatedOpenMirror": "2855e14f6f65bf4769f621a385694c1aa8e4a120543aca2822b9d6d3cba226fd",
-    "IntersubjectiveScopeWidening.HypocrisyWallAndFirewalls": "e7a93289d5e16a2e3657c01bae8527549fa051fe27f4ca99900292f43209411d",
+    "IntersubjectiveScopeWidening.TriangulatedOpenMirror": "f47f46384a0308a5e94f4920aa6866cbdcc43ef2097b0cd098c8abad076af76c",
+    "IntersubjectiveScopeWidening.HypocrisyWallAndFirewalls": "99b5f8d3fa34113d4f93d6daadd862f572e411b13d33779586a40f08a405d44f",
     "IntersubjectiveScopeWidening": "ad70424e5ccc30e0b5ff435f88e6920557019a995e19144c526faad28caf5e00"
   },
   "modules": [
@@ -1340,7 +1340,7 @@
     {
       "module": "IntersubjectiveScopeWidening.TriangulatedOpenMirror",
       "file": "intersubjective-scope-widening/IntersubjectiveScopeWidening/TriangulatedOpenMirror.lean",
-      "sha256": "2855e14f6f65bf4769f621a385694c1aa8e4a120543aca2822b9d6d3cba226fd",
+      "sha256": "f47f46384a0308a5e94f4920aa6866cbdcc43ef2097b0cd098c8abad076af76c",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -1359,10 +1359,10 @@
         "WorldModelLanguage.MetaPolarity"
       ],
       "transitive_import_count": 837,
-      "total_env_constants": 172,
-      "authored_theorem_count": 14,
-      "authored_def_and_type_count": 104,
-      "compiler_helper_count": 54,
+      "total_env_constants": 182,
+      "authored_theorem_count": 15,
+      "authored_def_and_type_count": 109,
+      "compiler_helper_count": 58,
       "authored_theorems": {
         "IntersubjectiveScopeWidening.bilateral_airgap_preserves_mutual_agency": [],
         "IntersubjectiveScopeWidening.dyadicSealedStep_flags": [],
@@ -1370,12 +1370,13 @@
         "IntersubjectiveScopeWidening.dyadicSealed_keeps_flags": [],
         "IntersubjectiveScopeWidening.dyadicSealed_reach_iter": [],
         "IntersubjectiveScopeWidening.dyadic_sealed_mirror_drifts_into_shared_illusion": [],
-        "IntersubjectiveScopeWidening.excursion_headroom_invariant": [],
         "IntersubjectiveScopeWidening.external_residual_triggers_triadic_symbol_birth": [],
         "IntersubjectiveScopeWidening.mirror_refusal_stalls_widening_without_violating_nonsovereignty": [],
+        "IntersubjectiveScopeWidening.recover_restores_headroom": [],
         "IntersubjectiveScopeWidening.sub_pulse_keeps_floor": [],
         "IntersubjectiveScopeWidening.triadicClosed_invariant": [],
         "IntersubjectiveScopeWidening.triadic_coformation_concrete_witness": [],
+        "IntersubjectiveScopeWidening.triadic_cycle_progress": [],
         "IntersubjectiveScopeWidening.triangulated_open_mirror_preserves_viability_and_open_future": [],
         "IntersubjectiveScopeWidening.triangulated_open_mirror_strictly_widens_joint_scope": []
       },
@@ -1412,6 +1413,7 @@
         "IntersubjectiveScopeWidening.DyadicEchoState.subB": [],
         "IntersubjectiveScopeWidening.DyadicEchoState.subC": [],
         "IntersubjectiveScopeWidening.TriadicClosedState": [],
+        "IntersubjectiveScopeWidening.TriadicCycleProgressState": [],
         "IntersubjectiveScopeWidening.TriadicMirrorAct": [],
         "IntersubjectiveScopeWidening.TriadicMirrorAct._sizeOf_1": [],
         "IntersubjectiveScopeWidening.TriadicMirrorAct._sizeOf_inst": [],
@@ -1422,6 +1424,7 @@
         "IntersubjectiveScopeWidening.TriadicMirrorAct.ferryAndAlign.elim": [],
         "IntersubjectiveScopeWidening.TriadicMirrorAct.noConfusion": [],
         "IntersubjectiveScopeWidening.TriadicMirrorAct.recOn": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorAct.recoverCycle.elim": [],
         "IntersubjectiveScopeWidening.TriadicMirrorAct.sustainTriad.elim": [],
         "IntersubjectiveScopeWidening.TriadicMirrorParams": [],
         "IntersubjectiveScopeWidening.TriadicMirrorParams.M": [],
@@ -1447,6 +1450,7 @@
         "IntersubjectiveScopeWidening.TriadicMirrorState.mk._flat_ctor": [],
         "IntersubjectiveScopeWidening.TriadicMirrorState.mk.noConfusion": [],
         "IntersubjectiveScopeWidening.TriadicMirrorState.noConfusion": [],
+        "IntersubjectiveScopeWidening.TriadicMirrorState.progress": [],
         "IntersubjectiveScopeWidening.TriadicMirrorState.recOn": [],
         "IntersubjectiveScopeWidening.TriadicMirrorState.residualSurfaced": [],
         "IntersubjectiveScopeWidening.TriadicMirrorState.scopeA": [],
@@ -1475,6 +1479,7 @@
         "IntersubjectiveScopeWidening.natEqTwo": [],
         "IntersubjectiveScopeWidening.natEqZero": [],
         "IntersubjectiveScopeWidening.partyScope": [],
+        "IntersubjectiveScopeWidening.refusalMirrorProcess": [],
         "IntersubjectiveScopeWidening.refusalNonSovereignStep": [],
         "IntersubjectiveScopeWidening.scopeAllThree": [],
         "IntersubjectiveScopeWidening.scopeOnlyA": [],
@@ -1483,6 +1488,7 @@
         "IntersubjectiveScopeWidening.triadicMirrorProcess": [],
         "IntersubjectiveScopeWidening.triadicMirrorStep": [],
         "IntersubjectiveScopeWidening.triadicMirrorTargets": [],
+        "IntersubjectiveScopeWidening.triadic_cycle_progress._f": [],
         "IntersubjectiveScopeWidening.unionPartyScope": []
       },
       "declarations": [
@@ -1517,17 +1523,17 @@
           "axioms": []
         },
         {
-          "name": "IntersubjectiveScopeWidening.excursion_headroom_invariant",
-          "kind": "theorem",
-          "axioms": []
-        },
-        {
           "name": "IntersubjectiveScopeWidening.external_residual_triggers_triadic_symbol_birth",
           "kind": "theorem",
           "axioms": []
         },
         {
           "name": "IntersubjectiveScopeWidening.mirror_refusal_stalls_widening_without_violating_nonsovereignty",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.recover_restores_headroom",
           "kind": "theorem",
           "axioms": []
         },
@@ -1543,6 +1549,11 @@
         },
         {
           "name": "IntersubjectiveScopeWidening.triadic_coformation_concrete_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.triadic_cycle_progress",
           "kind": "theorem",
           "axioms": []
         },
@@ -1717,6 +1728,11 @@
           "axioms": []
         },
         {
+          "name": "IntersubjectiveScopeWidening.TriadicCycleProgressState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
           "name": "IntersubjectiveScopeWidening.TriadicMirrorAct",
           "kind": "definition",
           "axioms": []
@@ -1763,6 +1779,11 @@
         },
         {
           "name": "IntersubjectiveScopeWidening.TriadicMirrorAct.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorAct.recoverCycle.elim",
           "kind": "definition",
           "axioms": []
         },
@@ -1888,6 +1909,11 @@
         },
         {
           "name": "IntersubjectiveScopeWidening.TriadicMirrorState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.TriadicMirrorState.progress",
           "kind": "definition",
           "axioms": []
         },
@@ -2032,6 +2058,11 @@
           "axioms": []
         },
         {
+          "name": "IntersubjectiveScopeWidening.refusalMirrorProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
           "name": "IntersubjectiveScopeWidening.refusalNonSovereignStep",
           "kind": "definition",
           "axioms": []
@@ -2072,6 +2103,11 @@
           "axioms": []
         },
         {
+          "name": "IntersubjectiveScopeWidening.triadic_cycle_progress._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
           "name": "IntersubjectiveScopeWidening.unionPartyScope",
           "kind": "definition",
           "axioms": []
@@ -2096,7 +2132,7 @@
     {
       "module": "IntersubjectiveScopeWidening.HypocrisyWallAndFirewalls",
       "file": "intersubjective-scope-widening/IntersubjectiveScopeWidening/HypocrisyWallAndFirewalls.lean",
-      "sha256": "e7a93289d5e16a2e3657c01bae8527549fa051fe27f4ca99900292f43209411d",
+      "sha256": "99b5f8d3fa34113d4f93d6daadd862f572e411b13d33779586a40f08a405d44f",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -2118,10 +2154,10 @@
         "WorldModelLanguage.MetaPolarity"
       ],
       "transitive_import_count": 838,
-      "total_env_constants": 87,
-      "authored_theorem_count": 21,
-      "authored_def_and_type_count": 42,
-      "compiler_helper_count": 24,
+      "total_env_constants": 94,
+      "authored_theorem_count": 23,
+      "authored_def_and_type_count": 45,
+      "compiler_helper_count": 26,
       "authored_theorems": {
         "IntersubjectiveScopeWidening.canonicalGoodDiscourse_passes_all_public_checks": [],
         "IntersubjectiveScopeWidening.costly_deed_below_threshold_hypocrisy_pays": [],
@@ -2134,6 +2170,8 @@
         "IntersubjectiveScopeWidening.hypocrite_subC_at": [],
         "IntersubjectiveScopeWidening.intersubjective_coformation_never_entails_unrestricted": [],
         "IntersubjectiveScopeWidening.intersubjective_finite_dialogue_never_certifies_sincerity": [],
+        "IntersubjectiveScopeWidening.lexiconSteward_propaganda_step": [],
+        "IntersubjectiveScopeWidening.lexiconSteward_reach_iter": [],
         "IntersubjectiveScopeWidening.private_costly_deed_probe_separates_hypocrite_before_collapse": [],
         "IntersubjectiveScopeWidening.sincereProbedProcess_kernel": [],
         "IntersubjectiveScopeWidening.sincereWidener_kernel": [],
@@ -2177,6 +2215,9 @@
         "IntersubjectiveScopeWidening.discourseTrace": [],
         "IntersubjectiveScopeWidening.eloquentHypocriteInit": [],
         "IntersubjectiveScopeWidening.hypocrite_subC_at._f": [],
+        "IntersubjectiveScopeWidening.lexiconStewardProcess": [],
+        "IntersubjectiveScopeWidening.lexiconStewardStep": [],
+        "IntersubjectiveScopeWidening.lexiconSteward_reach_iter._f": [],
         "IntersubjectiveScopeWidening.probedWordDeedStep": [],
         "IntersubjectiveScopeWidening.sincereDialoguePremise": [],
         "IntersubjectiveScopeWidening.sincereProbedProcess": [],
@@ -2242,6 +2283,16 @@
         },
         {
           "name": "IntersubjectiveScopeWidening.intersubjective_finite_dialogue_never_certifies_sincerity",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.lexiconSteward_propaganda_step",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.lexiconSteward_reach_iter",
           "kind": "theorem",
           "axioms": []
         },
@@ -2451,6 +2502,21 @@
           "axioms": []
         },
         {
+          "name": "IntersubjectiveScopeWidening.lexiconStewardProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.lexiconStewardStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.lexiconSteward_reach_iter._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
           "name": "IntersubjectiveScopeWidening.probedWordDeedStep",
           "kind": "definition",
           "axioms": []
@@ -2543,6 +2609,6 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 70,
-  "total_authored_declarations": 387
+  "total_authored_theorems": 73,
+  "total_authored_declarations": 398
 }

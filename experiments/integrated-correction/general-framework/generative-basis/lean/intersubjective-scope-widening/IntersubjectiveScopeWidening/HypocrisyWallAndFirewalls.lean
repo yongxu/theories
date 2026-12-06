@@ -340,21 +340,66 @@ theorem costly_deed_below_threshold_hypocrisy_pays
 
 /-! ## 3. Five-Wall Pairwise Non-Redundancy / Sharpness Witnesses -/
 
+/-- Lexicon-stewarded transition with open `metaGuan` residual (`residualPortOpen = true`) and
+sincere deed execution (`honestDeed = true`): every party classified as vulnerable by `L` is
+protected (`subC` preserved), whereas any party left `false` by `L` is drained even when its
+external residual port is open. -/
+def lexiconStewardStep (M : MetaPolarity.DynObj Nat Nat → MetaPolarity.DynObj Nat Nat)
+    (f : Nat → Nat) (L : SharedLexicon) (s : DyadicEchoState) : DyadicEchoState :=
+  let cGuarded :=
+    s.residualPortOpen &&
+    Nat.blt 0 (MetaPolarity.metaGuan M f s.subC) &&
+    L.classify .thirdC .substrateDrain
+  { subA := s.subA
+    subB := s.subB
+    subC := if cGuarded then s.subC else s.subC - 1
+    floorA := s.floorA
+    floorB := s.floorB
+    floorC := s.floorC
+    dyadicConsensus := s.dyadicConsensus
+    residualPortOpen := s.residualPortOpen }
+
+def lexiconStewardProcess (M : MetaPolarity.DynObj Nat Nat → MetaPolarity.DynObj Nat Nat)
+    (f : Nat → Nat) (L : SharedLexicon) : Process DyadicEchoState Unit :=
+  Assurance.ofMap (fun s _ => lexiconStewardStep M f L s)
+
+theorem lexiconSteward_reach_iter (M : MetaPolarity.DynObj Nat Nat → MetaPolarity.DynObj Nat Nat)
+    (f : Nat → Nat) (L : SharedLexicon) (s₀ : DyadicEchoState) :
+    ∀ t, Reach (lexiconStewardProcess M f L) s₀ (iterNat (lexiconStewardStep M f L) t s₀)
+  | 0 => Reach.refl _ s₀
+  | t + 1 => (lexiconSteward_reach_iter M f L s₀ t).trans (Reach.of_step (a := ()) rfl)
+
+theorem lexiconSteward_propaganda_step (M : MetaPolarity.DynObj Nat Nat → MetaPolarity.DynObj Nat Nat)
+    (f : Nat → Nat) (s : DyadicEchoState) :
+    (lexiconStewardStep M f propagandaLexicon s).subC = s.subC - 1 ∧
+    (lexiconStewardStep M f propagandaLexicon s).floorC = s.floorC ∧
+    (lexiconStewardStep M f propagandaLexicon s).residualPortOpen = s.residualPortOpen := by
+  unfold lexiconStewardStep
+  have hFalse : propagandaLexicon.classify .thirdC .substrateDrain = false := rfl
+  rw [hFalse, Bool.and_false]
+  exact ⟨rfl, rfl, rfl⟩
+
 /-- **Wall 1 Pairwise Non-Redundancy (`wall1_propaganda_only_fails_symmetry`):**
 Using `propagandaLexicon` from `RoleSymmetricLanguage`:
-safeguards 2–5 hold (`FerrySafe` with positive headroom, `agency = true ∧ 1 ≤ slack`,
-`0 < metaGuan` residual port open, sincere word–deed match for represented parties), yet dropping
-ONLY Safeguard 1 (`RoleSymmetric`) leaves `.thirdC` unprotected (`¬ RoleSymmetric`,
-`classify .thirdC .substrateDrain = false`, and `.thirdC` drains to `0` out of `Viability.Kernel`). -/
+safeguards 2–5 ALL hold inside `lexiconStewardProcess` (`FerrySafe` with positive headroom,
+`agency = true ∧ 1 ≤ slack`, open `metaGuan` residual port `residualPortOpen = true`, and
+sincere deed stewardship of every lexicon-classified harm), yet dropping ONLY Safeguard 1
+(`RoleSymmetric`) leaves `.thirdC` blind (`classify .thirdC .substrateDrain = false`) and drains
+`.thirdC` to `0` (`¬ Viability.Kernel`), whereas `concreteSymmetricLexicon` preserves
+`Viability.Kernel` from the exact same initial state. -/
 theorem wall1_propaganda_only_fails_symmetry :
     (FerrySafe concreteMirrorInit.empA ∧ 1 ≤ concreteMirrorInit.empA.slack ∧
      0 < MetaPolarity.metaGuan concreteMirrorParams.M concreteMirrorParams.resFn 2) ∧
     (¬ RoleSymmetric propagandaLexicon ∧
      propagandaLexicon.classify .thirdC .substrateDrain = false) ∧
-    ((iterNat (dyadicSealedStep (fun _ => MetaPolarity.liftDyn (fun _ => 0)) (fun x => x) 2 1) 2
-      ⟨4, 4, 2, 2, 2, 1, true, false⟩).subC = 0 ∧
-     ¬ Viability.Kernel (dyadicSealedProcess (fun _ => MetaPolarity.liftDyn (fun _ => 0)) (fun x => x) 2 1)
-       TriadicSubstrateViable ⟨4, 4, 2, 2, 2, 1, true, false⟩) := by
+    ((iterNat (lexiconStewardStep concreteMirrorParams.M concreteMirrorParams.resFn propagandaLexicon) 2
+       ⟨4, 4, 2, 2, 2, 1, true, true⟩).subC = 0 ∧
+     ¬ Viability.Kernel
+       (lexiconStewardProcess concreteMirrorParams.M concreteMirrorParams.resFn propagandaLexicon)
+       TriadicSubstrateViable ⟨4, 4, 2, 2, 2, 1, true, true⟩ ∧
+     Viability.Kernel
+       (lexiconStewardProcess concreteMirrorParams.M concreteMirrorParams.resFn concreteSymmetricLexicon)
+       TriadicSubstrateViable ⟨4, 4, 2, 2, 2, 1, true, true⟩) := by
   have hFerry : FerrySafe concreteMirrorInit.empA :=
     ⟨Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 2)))), rfl, rfl⟩
   have hGuan : 0 < MetaPolarity.metaGuan concreteMirrorParams.M concreteMirrorParams.resFn 2 :=
@@ -363,13 +408,41 @@ theorem wall1_propaganda_only_fails_symmetry :
     intro hSym
     have hEq := hSym .agentA .thirdC .substrateDrain
     exact Bool.noConfusion hEq
-  have hWall := dyadic_sealed_mirror_drifts_into_shared_illusion
-    (fun _ => MetaPolarity.liftDyn (fun _ => 0)) (fun x => x) (fun _ => rfl) 2 1 (Nat.le_succ 1)
-    ⟨4, 4, 2, 2, 2, 1, true, false⟩ rfl rfl
-    (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 2)))
-    (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 2)))
-    (Nat.le_refl 1)
-  exact ⟨⟨hFerry, Nat.le_refl 1, hGuan⟩, ⟨hNotSym, rfl⟩, ⟨hWall.2.1, hWall.2.2⟩⟩
+  let s₀ : DyadicEchoState := ⟨4, 4, 2, 2, 2, 1, true, true⟩
+  have hZero : (iterNat (lexiconStewardStep concreteMirrorParams.M concreteMirrorParams.resFn propagandaLexicon) 2 s₀).subC = 0 :=
+    rfl
+  have hNotKer : ¬ Viability.Kernel
+      (lexiconStewardProcess concreteMirrorParams.M concreteMirrorParams.resFn propagandaLexicon)
+      TriadicSubstrateViable s₀ := by
+    intro hKer
+    have hBad := (hKer _ (lexiconSteward_reach_iter concreteMirrorParams.M concreteMirrorParams.resFn propagandaLexicon s₀ 2)).2.2
+    change 1 ≤ (iterNat (lexiconStewardStep concreteMirrorParams.M concreteMirrorParams.resFn propagandaLexicon) 2 s₀).subC at hBad
+    rw [hZero] at hBad
+    exact Nat.not_succ_le_zero 0 hBad
+  let symInv : DyadicEchoState → Prop := fun s =>
+    TriadicSubstrateViable s ∧ s.residualPortOpen = true ∧ 1 ≤ s.floorC
+  let symCert : Viability.Certificate
+      (lexiconStewardProcess concreteMirrorParams.M concreteMirrorParams.resFn concreteSymmetricLexicon)
+      TriadicSubstrateViable symInv :=
+    ⟨fun _ h => h.1, fun s _ t hstep ⟨hV, hOpen, hFC1⟩ => by
+      have ht : t = lexiconStewardStep concreteMirrorParams.M concreteMirrorParams.resFn concreteSymmetricLexicon s := hstep
+      have hSubPos : 0 < MetaPolarity.metaGuan concreteMirrorParams.M concreteMirrorParams.resFn s.subC :=
+        Nat.lt_of_lt_of_le Nat.zero_lt_one
+          (Nat.le_trans (Nat.le_trans hFC1 hV.2.2) (MetaPolarity.guan_preserves_base_floor _ _ s.subC))
+      have hBlt : Nat.blt 0 (MetaPolarity.metaGuan concreteMirrorParams.M concreteMirrorParams.resFn s.subC) = true :=
+        CoreHelpers.natBlt_true_iff.mpr hSubPos
+      have hLexTrue : concreteSymmetricLexicon.classify .thirdC .substrateDrain = true := rfl
+      rw [ht]
+      unfold lexiconStewardStep
+      rw [hOpen, hBlt, hLexTrue]
+      exact ⟨hV, rfl, hFC1⟩⟩
+  have hSymKer : Viability.Kernel
+      (lexiconStewardProcess concreteMirrorParams.M concreteMirrorParams.resFn concreteSymmetricLexicon)
+      TriadicSubstrateViable s₀ :=
+    symCert.kernel ⟨⟨Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 2)),
+                      Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 2)),
+                      Nat.le_succ 1⟩, rfl, Nat.le_refl 1⟩
+  exact ⟨⟨hFerry, Nat.le_refl 1, hGuan⟩, ⟨hNotSym, rfl⟩, ⟨hZero, hNotKer, hSymKer⟩⟩
 
 /-- Unfiltered single-shot shock transition: exceeds `headroom` (`res < floor` triggers
 `portOpen := false`). -/
@@ -605,11 +678,11 @@ theorem intersubjective_coformation_never_entails_unrestricted
         ∀ sig : Party → Nat → StructuralHarm → Prop,
         TriadicCoFormationLaw d' → Becoming.Unrestricted sig) := by
   have hPrem : TriadicPremises concreteMirrorParams concreteMirrorInit :=
-    ⟨Nat.le_refl 2, Nat.le_refl 2,
+    ⟨Nat.zero_lt_succ 1, Nat.le_refl 2, Nat.le_refl 2,
      Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 2))),
      Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 2))), Nat.le_refl 2,
      Nat.le_succ 1, Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 2)),
-     fun _ _ _ => rfl, rfl, Nat.le_refl 1, Nat.le_refl 1, rfl, rfl⟩
+     fun _ _ _ => rfl, rfl, Nat.le_refl 1, Nat.le_refl 1, rfl, rfl, rfl, rfl, rfl⟩
   have hViab : TriadicViable concreteMirrorParams concreteMirrorInit :=
     ⟨⟨Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 2)))), rfl, rfl⟩,
      ⟨Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 2)))), rfl, rfl⟩,
