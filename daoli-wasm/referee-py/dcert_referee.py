@@ -10,12 +10,23 @@ from dataclasses import dataclass
 from enum import IntEnum
 import hashlib
 import struct
-from typing import Dict, List, Optional, Sequence, Set, Tuple
+from typing import Callable, Dict, List, Optional, Sequence, Set, Tuple
 
 DCERT_MAGIC = b"DCERT\x01"
 DCERT_VERSION = 1
 MAX_ARITY = 256
 U64_MAX = (1 << 64) - 1
+MAX_HEAP_BYTES = 128 * 1024 * 1024
+DEFAULT_MAX_STEPS = 200_000
+DEFAULT_MAX_LEVEL_BRANCHES = 4_096
+DEFAULT_MAX_TRAVERSALS = 2_000_000
+DEFAULT_MAX_DEPTH = 1_024
+DEFAULT_MAX_ALLOC_BYTES = 32 * 1024 * 1024
+CEILING_MAX_STEPS = 200_000_000
+CEILING_MAX_LEVEL_BRANCHES = 16_777_216
+CEILING_MAX_TRAVERSALS = 2_000_000_000
+CEILING_MAX_DEPTH = 2_048
+CEILING_MAX_ALLOC_BYTES = 1024 * 1024 * 1024
 
 
 class KernelError(Exception):
@@ -37,6 +48,7 @@ class KernelBudget:
         max_traversals: int = 2_000_000,
         max_alloc_bytes: int = 16 * 1024 * 1024,
         max_depth: int = 1024,
+        alloc_probe: Optional[Callable[[], int]] = None,
     ) -> None:
         self.max_steps = max_steps
         self.steps = 0
@@ -47,6 +59,7 @@ class KernelBudget:
         self.max_alloc_bytes = max_alloc_bytes
         self.alloc_bytes = 0
         self.max_depth = max_depth
+        self.alloc_probe = alloc_probe
 
     @classmethod
     def tight(
@@ -80,6 +93,8 @@ class KernelBudget:
             raise KernelError("E-LIMIT:TRAVERSAL", "LimitTraversal")
 
     def charge_alloc(self, amount: int) -> None:
+        if self.alloc_probe is not None and amount > self.alloc_probe():
+            raise KernelError("E-LIMIT:MEMORY_BUDGET", "LimitMemoryBudget")
         self.alloc_bytes += amount
         if self.alloc_bytes > self.max_alloc_bytes:
             raise KernelError("E-LIMIT:MEMORY_BUDGET", "LimitMemoryBudget")
@@ -109,6 +124,15 @@ class Stratum(IntEnum):
         if v == 4:
             return cls.U
         raise KernelError("E-CERT-INVALID-TAG", f"CertInvalidTag {{ tag: {v} }}")
+
+    def as_str(self) -> str:
+        if self == Stratum.S1:
+            return "S1"
+        if self == Stratum.S2:
+            return "S2"
+        if self == Stratum.S3:
+            return "S3"
+        return "U"
 
 
 def _stratum_rank(s: Stratum) -> int:
@@ -560,7 +584,8 @@ def _compare_branches(
     branch_index = {p: i for i, p in enumerate(params)}
     count = 1 << len(params)
     for mask in range(count):
-        budget.charge_level_branch()
+        if mask > 0:
+            budget.charge_level_branch()
         na = _eval_branch(a, branch_index, mask, budget)
         nb = _eval_branch(b, branch_index, mask, budget)
         if not na.leq(nb) or (equality and not nb.leq(na)):
@@ -572,27 +597,58 @@ def level_leq(a: Level, b: Level, budget: KernelBudget) -> bool:
     return _compare_branches(a, b, False, budget)
 
 
-def level_eq(a: Level, b: Level, budget: KernelBudget) -> bool:
-    x = a
-    y = b
+def _level_structurally_eq(
+    a: Level, b: Level, budget: KernelBudget
+) -> bool:
+    stack: List[Tuple[Level, Level, int]] = []
+    cur_a = a
+    cur_b = b
     depth = 0
     while True:
         budget.check_depth(depth)
         budget.charge_traversal()
-        if x.kind == LevelKind.ZERO and y.kind == LevelKind.ZERO:
-            return True
-        if x.kind == LevelKind.SUCC and y.kind == LevelKind.SUCC:
-            if x.a is None or y.a is None:
+        if cur_a.kind == LevelKind.ZERO and cur_b.kind == LevelKind.ZERO:
+            pass
+        elif cur_a.kind == LevelKind.PARAM and cur_b.kind == LevelKind.PARAM:
+            if cur_a.param != cur_b.param:
                 return False
-            x = x.a
-            y = y.a
+        elif cur_a.kind == LevelKind.SUCC and cur_b.kind == LevelKind.SUCC:
+            if cur_a.a is None or cur_b.a is None:
+                return False
+            cur_a = cur_a.a
+            cur_b = cur_b.a
             depth += 1
             continue
-        if (x.kind == LevelKind.ZERO and y.kind == LevelKind.SUCC) or (
-            x.kind == LevelKind.SUCC and y.kind == LevelKind.ZERO
+        elif (cur_a.kind == LevelKind.MAX and cur_b.kind == LevelKind.MAX) or (
+            cur_a.kind == LevelKind.IMAX and cur_b.kind == LevelKind.IMAX
         ):
+            if (
+                cur_a.a is None
+                or cur_a.b is None
+                or cur_b.a is None
+                or cur_b.b is None
+            ):
+                return False
+            stack.append((cur_a.b, cur_b.b, depth + 1))
+            cur_a = cur_a.a
+            cur_b = cur_b.a
+            depth += 1
+            continue
+        else:
             return False
-        break
+        if not stack:
+            return True
+        cur_a, cur_b, depth = stack.pop()
+
+
+def level_eq(a: Level, b: Level, budget: KernelBudget) -> bool:
+    if (a.kind == LevelKind.ZERO and b.kind == LevelKind.SUCC) or (
+        a.kind == LevelKind.SUCC and b.kind == LevelKind.ZERO
+    ):
+        budget.charge_traversal()
+        return False
+    if _level_structurally_eq(a, b, budget):
+        return True
     return _compare_branches(a, b, True, budget)
 
 
@@ -601,7 +657,8 @@ def level_can_be_zero(lvl: Level, budget: KernelBudget) -> bool:
     branch_index = {p: i for i, p in enumerate(params)}
     count = 1 << len(params)
     for mask in range(count):
-        budget.charge_level_branch()
+        if mask > 0:
+            budget.charge_level_branch()
         nl = _eval_branch(lvl, branch_index, mask, budget)
         if nl.min_value() == 0:
             return True
@@ -1506,6 +1563,11 @@ def _build_rec_ih_callback(
     return body
 
 
+_WHNF_CORE = 0
+_WHNF_ONE_DELTA = 1
+_WHNF_FULL = 2
+
+
 def whnf_with_ctx(
     env: Env, ctx: Sequence[LocalEntry], term: Term, budget: KernelBudget
 ) -> Term:
@@ -1521,7 +1583,7 @@ def _whnf_inner(
 ) -> Term:
     budget.check_depth(depth)
     cur = term.clone_budgeted(budget)
-    return _whnf_owned(env, ctx, cur, depth, budget)
+    return _whnf_owned_mode(env, ctx, cur, depth, _WHNF_FULL, budget)
 
 
 def _whnf_owned(
@@ -1529,6 +1591,17 @@ def _whnf_owned(
     ctx: Sequence[LocalEntry],
     cur: Term,
     depth: int,
+    budget: KernelBudget,
+) -> Term:
+    return _whnf_owned_mode(env, ctx, cur, depth, _WHNF_FULL, budget)
+
+
+def _whnf_owned_mode(
+    env: Env,
+    ctx: Sequence[LocalEntry],
+    cur: Term,
+    depth: int,
+    mode: int,
     budget: KernelBudget,
 ) -> Term:
     budget.check_depth(depth)
@@ -1568,11 +1641,13 @@ def _whnf_owned(
             if decl is None:
                 break
             dk = decl.kind
-            if isinstance(dk, KindDef) and dk.transparent:
+            if isinstance(dk, KindDef) and dk.transparent and mode != _WHNF_CORE:
                 budget.charge_step()
                 cur = dk.val.inst_levels_and_effs(
                     cur.levels, cur.effs, budget
                 )
+                if mode == _WHNF_ONE_DELTA:
+                    mode = _WHNF_CORE
                 continue
             if (
                 isinstance(dk, KindRecursor)
@@ -1659,8 +1734,7 @@ def _same_application(
         elif cur_a.kind == TermKind.CONST and cur_b.kind == TermKind.CONST:
             if (
                 cur_a.cid != cur_b.cid
-                or cur_a.effs
-                or cur_b.effs
+                or cur_a.effs != cur_b.effs
                 or len(cur_a.levels) != len(cur_b.levels)
             ):
                 return False
@@ -1680,11 +1754,142 @@ def _same_application(
             cur_b = cur_b.t1
             cur_depth += 1
             continue
+        elif (
+            (cur_a.kind == TermKind.PI and cur_b.kind == TermKind.PI)
+            or (cur_a.kind == TermKind.LAM and cur_b.kind == TermKind.LAM)
+        ):
+            if (
+                cur_a.eff1 != cur_b.eff1
+                or cur_a.eff2 != cur_b.eff2
+                or cur_a.t1 is None
+                or cur_a.t2 is None
+                or cur_b.t1 is None
+                or cur_b.t2 is None
+            ):
+                return False
+            siblings.append((cur_b.t2, cur_a.t2, cur_depth + 1))
+            cur_a = cur_a.t1
+            cur_b = cur_b.t1
+            cur_depth += 1
+            continue
         else:
             return False
         if not siblings:
             return True
         cur_b, cur_a, cur_depth = siblings.pop()
+
+
+def _levels_all_eq(
+    l1: Tuple[Level, ...], l2: Tuple[Level, ...], budget: KernelBudget
+) -> bool:
+    if len(l1) != len(l2):
+        return False
+    for la, lb in zip(l1, l2):
+        if not level_eq(la, lb, budget):
+            return False
+    return True
+
+
+def _is_limit_error(exc: KernelError) -> bool:
+    return exc.code.startswith("E-LIMIT:")
+
+
+def _try_proof_irrelevance(
+    env: Env,
+    ctx: List[LocalEntry],
+    n1: Term,
+    n2: Term,
+    depth: int,
+    budget: KernelBudget,
+) -> bool:
+    try:
+        ty1, _ = _infer_type_inner(env, ctx, n1, depth + 1, budget)
+        ty2, _ = _infer_type_inner(env, ctx, n2, depth + 1, budget)
+        sort_lvl = _check_term_is_sort_inner(env, ctx, ty1, depth + 1, budget)
+    except KernelError as exc:
+        if _is_limit_error(exc):
+            raise
+        return False
+    return level_is_always_zero(sort_lvl, budget) and _is_def_eq_inner(
+        env, ctx, ty1, ty2, depth + 1, budget
+    )
+
+
+def _head_ty_can_return_prop(env: Env, ty: Term, arg_count: int) -> bool:
+    cur = ty
+    for _ in range(arg_count):
+        if cur.kind == TermKind.PI and cur.t2 is not None:
+            cur = cur.t2
+        else:
+            return True
+    while cur.kind == TermKind.APP and cur.t1 is not None:
+        cur = cur.t1
+    if cur.kind == TermKind.SORT:
+        return False
+    if cur.kind == TermKind.CONST:
+        decl = env.get(cur.cid)
+        if decl is not None and isinstance(decl.kind, KindInductive):
+            return decl.kind.info.result_level.kind != LevelKind.SUCC
+    return True
+
+
+def _app_head_info(
+    env: Env, term: Term, budget: KernelBudget
+) -> Tuple[Term, int, Optional[int], bool, bool]:
+    arg_count = 0
+    depth = 0
+    cur = term
+    while cur.kind == TermKind.APP and cur.t1 is not None:
+        depth += 1
+        budget.check_depth(depth)
+        budget.charge_traversal()
+        arg_count += 1
+        cur = cur.t1
+    transparent_def: Optional[int] = None
+    is_prop_ctor_or_thm = False
+    maybe_prop = True
+    if cur.kind == TermKind.CONST:
+        decl = env.get(cur.cid)
+        if decl is None:
+            maybe_prop = False
+        elif isinstance(decl.kind, KindDef):
+            transparent_def = cur.cid if decl.kind.transparent else None
+            maybe_prop = _head_ty_can_return_prop(env, decl.ty, arg_count)
+        elif isinstance(decl.kind, KindThm):
+            is_prop_ctor_or_thm = True
+            maybe_prop = True
+        elif isinstance(decl.kind, KindCtor):
+            ind_decl = env.get(decl.kind.info.ind_id)
+            can_be_prop = True
+            if ind_decl is not None and isinstance(ind_decl.kind, KindInductive):
+                can_be_prop = (
+                    ind_decl.kind.info.result_level.kind != LevelKind.SUCC
+                )
+            is_prop_ctor_or_thm = can_be_prop
+            maybe_prop = can_be_prop
+        elif isinstance(decl.kind, KindRecursor):
+            maybe_prop = True
+        else:
+            maybe_prop = False
+    elif cur.kind in (TermKind.SORT, TermKind.PI):
+        maybe_prop = False
+    return cur, arg_count, transparent_def, is_prop_ctor_or_thm, maybe_prop
+
+
+def _heads_compatible(h1: Term, h2: Term, budget: KernelBudget) -> bool:
+    if h1.kind == TermKind.VAR and h2.kind == TermKind.VAR:
+        return h1.index == h2.index
+    if h1.kind == TermKind.SORT and h2.kind == TermKind.SORT:
+        if h1.level is None or h2.level is None:
+            return False
+        return level_eq(h1.level, h2.level, budget)
+    if h1.kind == TermKind.CONST and h2.kind == TermKind.CONST:
+        return (
+            h1.cid == h2.cid
+            and h1.effs == h2.effs
+            and _levels_all_eq(h1.levels, h2.levels, budget)
+        )
+    return False
 
 
 def is_def_eq_with_ctx(
@@ -1709,17 +1914,61 @@ def _is_def_eq_inner(
         return True
     saved_len = len(ctx)
     try:
-        # frame ops: 0=Check(t1, t2, depth), 1=PushCtx(entry), 2=PopCtx
+        # frame ops: 0=Check(t1, t2, depth), 1=PushCtx(entry, None, 0), 2=PopCtx,
+        # 3=OrElseDelta((t1, t2), (saved_ctx_len, saved_ctx_epoch), depth),
+        # 4=MarkFailOnBacktrack((t1, t2), ctx_epoch, 0)
         stack: List[Tuple[int, object, object, int]] = [
             (0, a.clone_budgeted(budget), b.clone_budgeted(budget), base_depth)
         ]
+        ctx_epoch = 0
+        next_epoch = 0
+        epoch_stack: List[int] = []
+        max_failed_cache = 128
+        failed_cache: List[Tuple[int, Term, Term]] = []
+        failed_cursor = 0
+
+        def backtrack() -> bool:
+            nonlocal ctx_epoch, failed_cursor
+            while stack:
+                fop, fp1, fp2, fdepth = stack.pop()
+                if fop == 4:
+                    ep = fp2  # type: ignore[assignment]
+                    ft1, ft2 = fp1  # type: ignore[misc]
+                    if len(failed_cache) < max_failed_cache:
+                        failed_cache.append((ep, ft1, ft2))  # type: ignore[arg-type]
+                    else:
+                        failed_cache[failed_cursor] = (ep, ft1, ft2)  # type: ignore[arg-type]
+                        failed_cursor = (failed_cursor + 1) % max_failed_cache
+                elif fop == 3:
+                    saved_ctx, saved_ep = fp2  # type: ignore[misc]
+                    bt1, bt2 = fp1  # type: ignore[misc]
+                    del ctx[saved_ctx:]  # type: ignore[misc]
+                    del epoch_stack[saved_ctx - saved_len :]  # type: ignore[misc]
+                    ctx_epoch = saved_ep  # type: ignore[assignment]
+                    u1 = _whnf_owned_mode(
+                        env, ctx, bt1, fdepth, _WHNF_ONE_DELTA, budget
+                    )
+                    u2 = _whnf_owned_mode(
+                        env, ctx, bt2, fdepth, _WHNF_ONE_DELTA, budget
+                    )
+                    stack.append((4, (bt1, bt2), saved_ep, 0))
+                    stack.append((0, u1, u2, fdepth))
+                    return True
+            return False
+
         while stack:
             op, p1, p2, depth = stack.pop()
             if op == 1:
                 ctx.append(p1)  # type: ignore[arg-type]
+                epoch_stack.append(ctx_epoch)
+                next_epoch += 1
+                ctx_epoch = next_epoch
                 continue
             if op == 2:
                 ctx.pop()
+                ctx_epoch = epoch_stack.pop() if epoch_stack else 0
+                continue
+            if op in (3, 4):
                 continue
             t1 = p1  # type: ignore[assignment]
             t2 = p2  # type: ignore[assignment]
@@ -1731,30 +1980,49 @@ def _is_def_eq_inner(
             if _same_application(t1, t2, depth, budget):
                 continue
             if t1.kind == TermKind.SORT and t2.kind == TermKind.SORT:
+                if backtrack():
+                    continue
                 return False
 
-            n1 = _whnf_owned(env, ctx, t1, depth, budget)
-            n2 = _whnf_owned(env, ctx, t2, depth, budget)
+            n1 = _whnf_owned_mode(env, ctx, t1, depth, _WHNF_CORE, budget)
+            n2 = _whnf_owned_mode(env, ctx, t2, depth, _WHNF_CORE, budget)
 
-            matched = False
+            if failed_cache and any(
+                ep == ctx_epoch and f1 == n1 and f2 == n2
+                for ep, f1, f2 in failed_cache
+            ):
+                if backtrack():
+                    continue
+                return False
+
+            if _same_application(n1, n2, depth, budget):
+                continue
+
             if n1.kind == TermKind.SORT and n2.kind == TermKind.SORT:
-                if n1.level is not None and n2.level is not None:
-                    matched = level_eq(n1.level, n2.level, budget)
-            elif n1.kind == TermKind.VAR and n2.kind == TermKind.VAR:
-                matched = n1.index == n2.index
-            elif n1.kind == TermKind.CONST and n2.kind == TermKind.CONST:
                 if (
-                    n1.cid == n2.cid
-                    and len(n1.levels) == len(n2.levels)
-                    and n1.effs == n2.effs
+                    n1.level is not None
+                    and n2.level is not None
+                    and level_eq(n1.level, n2.level, budget)
                 ):
-                    all_eq = True
-                    for la, lb in zip(n1.levels, n2.levels):
-                        if not level_eq(la, lb, budget):
-                            all_eq = False
-                            break
-                    matched = all_eq
-            elif (n1.kind == TermKind.PI and n2.kind == TermKind.PI) or (
+                    continue
+                if backtrack():
+                    continue
+                return False
+            if (
+                n1.kind == TermKind.VAR
+                and n2.kind == TermKind.VAR
+                and n1.index == n2.index
+            ):
+                continue
+            if (
+                n1.kind == TermKind.CONST
+                and n2.kind == TermKind.CONST
+                and n1.cid == n2.cid
+                and n1.effs == n2.effs
+                and _levels_all_eq(n1.levels, n2.levels, budget)
+            ):
+                continue
+            if (n1.kind == TermKind.PI and n2.kind == TermKind.PI) or (
                 n1.kind == TermKind.LAM and n2.kind == TermKind.LAM
             ):
                 if (
@@ -1767,14 +2035,7 @@ def _is_def_eq_inner(
                     and n1.eff1 is not None
                 ):
                     stack.append((2, None, None, 0))
-                    stack.append(
-                        (
-                            0,
-                            n1.t2.clone_budgeted(budget),
-                            n2.t2.clone_budgeted(budget),
-                            depth + 1,
-                        )
-                    )
+                    stack.append((0, n1.t2, n2.t2, depth + 1))
                     stack.append(
                         (
                             1,
@@ -1783,115 +2044,136 @@ def _is_def_eq_inner(
                             0,
                         )
                     )
-                    stack.append(
-                        (
-                            0,
-                            n1.t1.clone_budgeted(budget),
-                            n2.t1.clone_budgeted(budget),
-                            depth + 1,
-                        )
-                    )
-                    matched = True
-            elif n1.kind == TermKind.LAM or n2.kind == TermKind.LAM:
+                    stack.append((0, n1.t1, n2.t1, depth + 1))
+                    continue
+                if backtrack():
+                    continue
+                return False
+            if n1.kind == TermKind.LAM or n2.kind == TermKind.LAM:
                 lam_term, other = (
                     (n1, n2) if n1.kind == TermKind.LAM else (n2, n1)
                 )
                 other_ty, _ = _infer_type_inner(
                     env, ctx, other, depth + 1, budget
                 )
-                other_ty_norm = _whnf_inner(
-                    env, ctx, other_ty, depth + 1, budget
+                other_ty_norm = _whnf_owned_mode(
+                    env, ctx, other_ty, depth + 1, _WHNF_FULL, budget
                 )
-                if other_ty_norm.kind != TermKind.PI:
-                    return False
                 if (
-                    other_ty_norm.eff1 != lam_term.eff1
+                    other_ty_norm.kind != TermKind.PI
+                    or other_ty_norm.eff1 != lam_term.eff1
                     or other_ty_norm.eff2 != lam_term.eff2
                     or lam_term.t1 is None
                     or other_ty_norm.t1 is None
                     or lam_term.t2 is None
                     or lam_term.eff1 is None
+                    or not _is_def_eq_inner(
+                        env, ctx, lam_term.t1, other_ty_norm.t1, depth + 1, budget
+                    )
                 ):
-                    return False
-                if not _is_def_eq_inner(
-                    env, ctx, lam_term.t1, other_ty_norm.t1, depth + 1, budget
-                ):
+                    if backtrack():
+                        continue
                     return False
                 applied = Term.app(other.shift(1, 0, budget), Term.var(0))
-                body = lam_term.t2.clone_budgeted(budget)
                 left, right = (
-                    (body, applied)
+                    (lam_term.t2, applied)
                     if n1.kind == TermKind.LAM
-                    else (applied, body)
+                    else (applied, lam_term.t2)
                 )
                 stack.append((2, None, None, 0))
                 stack.append((0, left, right, depth + 1))
-                stack.append(
-                    (
-                        1,
-                        LocalEntry(
-                            lam_term.t1.clone_budgeted(budget), lam_term.eff1
-                        ),
-                        None,
-                        0,
-                    )
-                )
-                matched = True
-            elif n1.kind == TermKind.APP and n2.kind == TermKind.APP:
-                h1, a1s = n1.unfold_apps(budget)
-                h2, a2s = n2.unfold_apps(budget)
-                if len(a1s) == len(a2s):
-                    for x, y in reversed(list(zip(a1s, a2s))):
-                        stack.append(
-                            (
-                                0,
-                                x.clone_budgeted(budget),
-                                y.clone_budgeted(budget),
-                                depth + 1,
-                            )
-                        )
-                    stack.append(
-                        (
-                            0,
-                            h1.clone_budgeted(budget),
-                            h2.clone_budgeted(budget),
-                            depth + 1,
-                        )
-                    )
-                    matched = True
+                stack.append((1, LocalEntry(lam_term.t1, lam_term.eff1), None, 0))
+                continue
 
-            if not matched:
-                # Directional proof irrelevance ONLY after verifying common Prop type.
-                if depth + 2 <= budget.max_depth:
-                    irrel = False
-                    try:
-                        ty1, _ = _infer_type_inner(
-                            env, ctx, n1, depth + 1, budget
-                        )
-                        ty2, _ = _infer_type_inner(
-                            env, ctx, n2, depth + 1, budget
-                        )
-                        sort_lvl = _check_term_is_sort_inner(
-                            env, ctx, ty1, depth + 1, budget
-                        )
-                        if level_is_always_zero(sort_lvl, budget) and _is_def_eq_inner(
-                            env, ctx, ty1, ty2, depth + 1, budget
-                        ):
-                            irrel = True
-                    except KernelError as exc:
-                        # Budget exhaustion must propagate? Wait: in Rust `if let (Ok, Ok)` swallows inner errors
-                        # UNLESS `level_is_always_zero` or outer `is_def_eq_inner` errors?
-                        # Actually in Rust `check.rs:559-571`:
-                        # `if let (Ok((ty1, _)), Ok((ty2, _))) = (...)`
-                        # `  if let Ok(sort_lvl) = ...`
-                        # `    if level_is_always_zero(&sort_lvl, budget)? && is_def_eq_inner(...)? { continue; }`
-                        # We match that exact behavior!
-                        if exc.code.startswith("E-LIMIT:"):
-                            pass
-                        irrel = False
-                    if irrel:
-                        continue
+            h1, argc1, def1, prop_ctor1, maybe_prop1 = _app_head_info(
+                env, n1, budget
+            )
+            h2, argc2, def2, prop_ctor2, maybe_prop2 = _app_head_info(
+                env, n2, budget
+            )
+
+            ran_early_pi = prop_ctor1 or prop_ctor2
+            if ran_early_pi and _try_proof_irrelevance(
+                env, ctx, n1, n2, depth, budget
+            ):
+                continue
+
+            if (
+                def1 is not None
+                and def2 is not None
+                and def1 == def2
+                and argc1 == argc2
+                and argc1 > 0
+                and _heads_compatible(h1, h2, budget)
+            ):
+                stack.append((3, (n1, n2), (len(ctx), ctx_epoch), depth))
+                _, a1s = n1.unfold_apps(budget)
+                _, a2s = n2.unfold_apps(budget)
+                for x, y in reversed(list(zip(a1s, a2s))):
+                    stack.append((0, x, y, depth + 1))
+                continue
+
+            if (
+                n1.kind == TermKind.APP
+                and n2.kind == TermKind.APP
+                and def1 is None
+                and def2 is None
+            ):
+                if (
+                    not ran_early_pi
+                    and maybe_prop1
+                    and maybe_prop2
+                    and _try_proof_irrelevance(env, ctx, n1, n2, depth, budget)
+                ):
+                    continue
+                if argc1 == argc2 and _heads_compatible(h1, h2, budget):
+                    _, a1s = n1.unfold_apps(budget)
+                    _, a2s = n2.unfold_apps(budget)
+                    for x, y in reversed(list(zip(a1s, a2s))):
+                        stack.append((0, x, y, depth + 1))
+                    continue
+                if backtrack():
+                    continue
                 return False
+
+            if def1 is not None or def2 is not None:
+                if def1 is not None and def2 is not None:
+                    if def1 > def2:
+                        n1 = _whnf_owned_mode(
+                            env, ctx, n1, depth, _WHNF_ONE_DELTA, budget
+                        )
+                    elif def2 > def1:
+                        n2 = _whnf_owned_mode(
+                            env, ctx, n2, depth, _WHNF_ONE_DELTA, budget
+                        )
+                    else:
+                        n1 = _whnf_owned_mode(
+                            env, ctx, n1, depth, _WHNF_ONE_DELTA, budget
+                        )
+                        n2 = _whnf_owned_mode(
+                            env, ctx, n2, depth, _WHNF_ONE_DELTA, budget
+                        )
+                elif def1 is not None:
+                    n1 = _whnf_owned_mode(
+                        env, ctx, n1, depth, _WHNF_ONE_DELTA, budget
+                    )
+                else:
+                    n2 = _whnf_owned_mode(
+                        env, ctx, n2, depth, _WHNF_ONE_DELTA, budget
+                    )
+                stack.append((0, n1, n2, depth))
+                continue
+
+            if (
+                not ran_early_pi
+                and maybe_prop1
+                and maybe_prop2
+                and _try_proof_irrelevance(env, ctx, n1, n2, depth, budget)
+            ):
+                continue
+            if backtrack():
+                continue
+            return False
         return True
     finally:
         del ctx[saved_len:]
@@ -2105,7 +2387,7 @@ def _infer_type_inner(
                 if len(results) < 2:
                     raise KernelError("E-LIMIT:DEPTH", "LimitDepth")
                 body_ty, body_eff = results.pop()
-                ctx.pop()
+                local_entry = ctx.pop()
                 _, dom_infer_eff = results.pop()
                 if not outer_capture_eff.le_taint(
                     capture_eff
@@ -2118,7 +2400,7 @@ def _infer_type_inner(
                     role,
                     dom_eff,
                     capture_eff,
-                    dom.clone_budgeted(budget),
+                    local_entry.ty,
                     body_ty,
                 )
                 results.append((pi_ty, lam_eff))
@@ -3514,8 +3796,56 @@ def verify_dcert_clean_s1(
     return verified, env
 
 
-def verify_kernel_op1_frame(payload: bytes) -> Dict[str, object]:
-    """Emulate `daoli-kernel-wasm` op 1 wire protocol in pure Python."""
+def check_export_clean_s1(env: Env, root_id: int) -> None:
+    """Enforce the FW2 taint gate for Lean 4 export (clean S1 and eff_params == 0)."""
+    if env.get(root_id) is None:
+        raise KernelError(
+            "E-CERT-MISSING-ROOT", f"CertMissingRoot {{ root_id: {root_id} }}"
+        )
+    for cid in env.decl_order():
+        decl = env.get(cid)
+        if decl is None:
+            raise KernelError(
+                "E-KERNEL-UNKNOWN-CONST", f"UnknownConst {{ id: {cid} }}"
+            )
+        if decl.declared_eff.stratum == Stratum.S3:
+            raise KernelError("E-FW2-OFFER-LEAN-ANCHOR", "OfferLeanAnchor")
+        if not decl.declared_eff.is_clean_s1() or decl.eff_params > 0:
+            raise KernelError("E-FW2-TAINT-DROP", "TaintDrop")
+
+
+def _build_kernel_budget(
+    max_steps: int,
+    max_branches: int,
+    max_traversals: int,
+    max_depth: int,
+    max_alloc: int,
+) -> KernelBudget:
+    budget = KernelBudget.tight(
+        DEFAULT_MAX_STEPS
+        if max_steps == 0
+        else min(max_steps, CEILING_MAX_STEPS),
+        DEFAULT_MAX_LEVEL_BRANCHES
+        if max_branches == 0
+        else min(max_branches, CEILING_MAX_LEVEL_BRANCHES),
+        DEFAULT_MAX_TRAVERSALS
+        if max_traversals == 0
+        else min(max_traversals, CEILING_MAX_TRAVERSALS),
+        DEFAULT_MAX_DEPTH
+        if max_depth == 0
+        else min(max_depth, CEILING_MAX_DEPTH),
+    )
+    budget.max_alloc_bytes = (
+        DEFAULT_MAX_ALLOC_BYTES
+        if max_alloc == 0
+        else min(max_alloc, CEILING_MAX_ALLOC_BYTES)
+    )
+    return budget
+
+
+def _verify_kernel_framed(
+    payload: bytes, with_alloc_field: bool
+) -> Dict[str, object]:
     try:
         pos = 0
 
@@ -3531,6 +3861,7 @@ def verify_kernel_op1_frame(payload: bytes) -> Dict[str, object]:
         max_branches = read_u32()
         max_traversals = read_u32()
         max_depth = read_u32()
+        max_alloc = read_u32() if with_alloc_field else 0
         dcert_len = read_u32()
         if pos + dcert_len > len(payload):
             raise KernelError("E-CERT-TRUNCATED", "CertTruncated")
@@ -3547,13 +3878,13 @@ def verify_kernel_op1_frame(payload: bytes) -> Dict[str, object]:
                 f"CertTrailingBytes {{ extra: {len(payload) - pos} }}",
             )
 
-        budget = KernelBudget.tight(
-            200_000 if max_steps == 0 else max_steps,
-            4_096 if max_branches == 0 else max_branches,
-            2_000_000 if max_traversals == 0 else max_traversals,
-            1024 if max_depth == 0 else min(max_depth, 2048),
+        budget = _build_kernel_budget(
+            max_steps,
+            max_branches,
+            max_traversals,
+            max_depth,
+            max_alloc,
         )
-        budget.max_alloc_bytes = 32 * 1024 * 1024
         verified, _ = verify_dcert_against_goal_bundle(
             dcert_bytes, goal_bytes, budget
         )
@@ -3561,9 +3892,95 @@ def verify_kernel_op1_frame(payload: bytes) -> Dict[str, object]:
             "ok": True,
             "root_id": verified.root_id,
             "sha256": verified.sha256.hex(),
+            "stratum": verified.root_eff.stratum.as_str(),
             "steps": verified.steps_used,
             "level_branches": budget.level_branches,
             "traversals": budget.traversals,
+            "alloc_bytes": budget.alloc_bytes,
+        }
+    except KernelError as exc:
+        return {
+            "ok": False,
+            "code": exc.code,
+            "detail": exc.detail,
+        }
+
+
+def verify_kernel_op1_frame(payload: bytes) -> Dict[str, object]:
+    """Emulate `daoli-kernel-wasm` op 1 wire protocol in pure Python."""
+    return _verify_kernel_framed(payload, False)
+
+
+def verify_kernel_op5_frame(payload: bytes) -> Dict[str, object]:
+    """Emulate `daoli-kernel-wasm` op 5 budgeted verify wire protocol in pure Python."""
+    return _verify_kernel_framed(payload, True)
+
+
+def verify_kernel_op2_export_gate(cert_bytes: bytes) -> Dict[str, object]:
+    """Emulate `daoli-kernel-wasm` op 2 bundle check + FW2 S1 export gate."""
+    try:
+        budget = _build_kernel_budget(0, 0, 0, 0, 0)
+        verified, env = verify_dcert_bundle(cert_bytes, budget)
+        check_export_clean_s1(env, verified.root_id)
+        return {
+            "ok": True,
+            "root_id": verified.root_id,
+            "sha256": verified.sha256.hex(),
+        }
+    except KernelError as exc:
+        return {
+            "ok": False,
+            "code": exc.code,
+            "detail": exc.detail,
+        }
+
+
+def verify_kernel_op6_frame(payload: bytes) -> Dict[str, object]:
+    """Emulate `daoli-kernel-wasm` op 6 budgeted export gate in pure Python."""
+    try:
+        pos = 0
+
+        def read_u32() -> int:
+            nonlocal pos
+            if pos + 4 > len(payload):
+                raise KernelError("E-CERT-TRUNCATED", "CertTruncated")
+            (v,) = struct.unpack_from("<I", payload, pos)
+            pos += 4
+            return v
+
+        max_steps = read_u32()
+        max_branches = read_u32()
+        max_traversals = read_u32()
+        max_depth = read_u32()
+        max_alloc = read_u32()
+        dcert_len = read_u32()
+        if pos + dcert_len > len(payload):
+            raise KernelError("E-CERT-TRUNCATED", "CertTruncated")
+        dcert_bytes = payload[pos : pos + dcert_len]
+        pos += dcert_len
+        if pos < len(payload):
+            raise KernelError(
+                "E-CERT-TRAILING-BYTES",
+                f"CertTrailingBytes {{ extra: {len(payload) - pos} }}",
+            )
+        budget = _build_kernel_budget(
+            max_steps,
+            max_branches,
+            max_traversals,
+            max_depth,
+            max_alloc,
+        )
+        verified, env = verify_dcert_bundle(dcert_bytes, budget)
+        check_export_clean_s1(env, verified.root_id)
+        return {
+            "ok": True,
+            "root_id": verified.root_id,
+            "sha256": verified.sha256.hex(),
+            "stratum": verified.root_eff.stratum.as_str(),
+            "steps": verified.steps_used,
+            "level_branches": budget.level_branches,
+            "traversals": budget.traversals,
+            "alloc_bytes": budget.alloc_bytes,
         }
     except KernelError as exc:
         return {
@@ -3600,26 +4017,13 @@ def _main() -> int:
             out.append(verify_kernel_op1_frame(frame))
         elif op == 2:
             cert_b = base64.b64decode(item["cert"])
-            try:
-                v, _ = verify_dcert_bundle(
-                    cert_b,
-                    KernelBudget(max_alloc_bytes=32 * 1024 * 1024),
-                )
-                out.append(
-                    {
-                        "ok": True,
-                        "root_id": v.root_id,
-                        "sha256": v.sha256.hex(),
-                    }
-                )
-            except KernelError as exc:
-                out.append(
-                    {
-                        "ok": False,
-                        "code": exc.code,
-                        "detail": exc.detail,
-                    }
-                )
+            out.append(verify_kernel_op2_export_gate(cert_b))
+        elif op == 5:
+            frame = base64.b64decode(item["frame"])
+            out.append(verify_kernel_op5_frame(frame))
+        elif op == 6:
+            frame = base64.b64decode(item["frame"])
+            out.append(verify_kernel_op6_frame(frame))
         else:
             out.append({"ok": False, "code": "E-ABI-UNKNOWN-OP"})
     json.dump(out, sys.stdout)

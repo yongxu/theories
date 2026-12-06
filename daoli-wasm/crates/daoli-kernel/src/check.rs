@@ -130,6 +130,13 @@ pub fn scan_term_taint_and_scope(
     Ok(acc)
 }
 
+#[derive(Clone, Copy, Eq, PartialEq)]
+enum WhnfMode {
+    Core,
+    OneDelta,
+    Full,
+}
+
 /// Iterative WHNF reduction (`beta`, `zeta`, `delta`, `iota`).
 pub fn whnf_with_ctx(
     env: &Env,
@@ -148,14 +155,25 @@ fn whnf_inner(
     budget: &mut KernelBudget,
 ) -> Result<Term, KernelError> {
     budget.check_depth(depth)?;
-    whnf_owned(env, ctx, term.clone_budgeted(budget)?, depth, budget)
+    whnf_owned_mode(env, ctx, term.clone_budgeted(budget)?, depth, WhnfMode::Full, budget)
 }
 
 fn whnf_owned(
     env: &Env,
     ctx: &[LocalEntry],
+    cur: Term,
+    depth: u32,
+    budget: &mut KernelBudget,
+) -> Result<Term, KernelError> {
+    whnf_owned_mode(env, ctx, cur, depth, WhnfMode::Full, budget)
+}
+
+fn whnf_owned_mode(
+    env: &Env,
+    ctx: &[LocalEntry],
     mut cur: Term,
     depth: u32,
+    mut mode: WhnfMode,
     budget: &mut KernelBudget,
 ) -> Result<Term, KernelError> {
     budget.check_depth(depth)?;
@@ -166,7 +184,7 @@ fn whnf_owned(
         match cur {
             Term::App(f, a) => {
                 budget.charge_traversal()?;
-                spine.push(*a);
+                push_pending(&mut spine, *a, budget)?;
                 cur = *f;
             }
             Term::Let { val, body, .. } => {
@@ -197,9 +215,12 @@ fn whnf_owned(
                         DeclKind::Def {
                             val,
                             transparent: true,
-                        } => {
+                        } if mode != WhnfMode::Core => {
                             budget.charge_step()?;
                             cur = val.inst_levels_and_effs(&lvls, &effs, budget)?;
+                            if mode == WhnfMode::OneDelta {
+                                mode = WhnfMode::Core;
+                            }
                             continue;
                         }
                         DeclKind::Recursor(rec_info) if spine.len() > rec_info.major_arg_pos => {
@@ -380,9 +401,8 @@ pub fn is_def_eq_with_ctx(
     is_def_eq_inner(env, ctx, a, b, 0, budget)
 }
 
-/// Reflexivity for applications of variables, sorts and constants with
-/// no effect arguments. This avoids unfolding a common function on identical arguments.
-/// Binders, effect arguments and all mismatches use ordinary conversion.
+/// Reflexivity for structurally matching applications and binders with equal effects
+/// (`RoleSlot` erased). This avoids unfolding common definitions on identical arguments.
 fn same_application(
     mut a: &Term,
     mut b: &Term,
@@ -396,7 +416,9 @@ fn same_application(
         match (a, b) {
             (Term::Var(i), Term::Var(j)) if i == j => {}
             (Term::Sort(i), Term::Sort(j)) if level_eq(i, j, budget)? => {}
-            (Term::Const(i, x, p), Term::Const(j, y, q)) if i == j && p.is_empty() && q.is_empty() && x.len() == y.len() => {
+            (Term::Const(i, x, p), Term::Const(j, y, q))
+                if i == j && p == q && x.len() == y.len() =>
+            {
                 for (l, r) in x.iter().zip(y.iter()) {
                     if !level_eq(l, r, budget)? {
                         return Ok(false);
@@ -408,12 +430,208 @@ fn same_application(
                 (a, b, depth) = (f, g, depth + 1);
                 continue;
             }
+            (
+                Term::Pi {
+                    dom_eff: de1,
+                    latent_eff: le1,
+                    dom: d1,
+                    cod: c1,
+                    ..
+                },
+                Term::Pi {
+                    dom_eff: de2,
+                    latent_eff: le2,
+                    dom: d2,
+                    cod: c2,
+                    ..
+                },
+            )
+            | (
+                Term::Lam {
+                    dom_eff: de1,
+                    capture_eff: le1,
+                    dom: d1,
+                    body: c1,
+                    ..
+                },
+                Term::Lam {
+                    dom_eff: de2,
+                    capture_eff: le2,
+                    dom: d2,
+                    body: c2,
+                    ..
+                },
+            ) if de1 == de2 && le1 == le2 => {
+                push_pending(&mut siblings, (c1.as_ref(), c2.as_ref(), depth + 1), budget)?;
+                (a, b, depth) = (d1, d2, depth + 1);
+                continue;
+            }
             _ => return Ok(false),
         }
         match siblings.pop() {
             Some(next) => (a, b, depth) = next,
             None => return Ok(true),
         }
+    }
+}
+
+fn levels_all_eq(
+    l1: &[Level],
+    l2: &[Level],
+    budget: &mut KernelBudget,
+) -> Result<bool, KernelError> {
+    if l1.len() != l2.len() {
+        return Ok(false);
+    }
+    for (la, lb) in l1.iter().zip(l2.iter()) {
+        if !level_eq(la, lb, budget)? {
+            return Ok(false);
+        }
+    }
+    Ok(true)
+}
+
+fn is_limit_error(e: &KernelError) -> bool {
+    matches!(
+        e,
+        KernelError::LimitSteps
+            | KernelError::LimitLevelBranch
+            | KernelError::LimitTraversal
+            | KernelError::LimitMemoryBudget
+            | KernelError::LimitDepth
+            | KernelError::LevelOverflow
+    )
+}
+
+fn try_proof_irrelevance(
+    env: &Env,
+    ctx: &mut Vec<LocalEntry>,
+    n1: &Term,
+    n2: &Term,
+    depth: u32,
+    budget: &mut KernelBudget,
+) -> Result<bool, KernelError> {
+    let ty1 = match infer_type_inner(env, ctx, n1, depth + 1, budget) {
+        Ok((t, _)) => t,
+        Err(e) if is_limit_error(&e) => return Err(e),
+        Err(_) => return Ok(false),
+    };
+    let ty2 = match infer_type_inner(env, ctx, n2, depth + 1, budget) {
+        Ok((t, _)) => t,
+        Err(e) if is_limit_error(&e) => return Err(e),
+        Err(_) => return Ok(false),
+    };
+    let sort_lvl = match check_term_is_sort_inner(env, ctx, &ty1, depth + 1, budget) {
+        Ok(l) => l,
+        Err(e) if is_limit_error(&e) => return Err(e),
+        Err(_) => return Ok(false),
+    };
+    if level_is_always_zero(&sort_lvl, budget)?
+        && is_def_eq_inner(env, ctx, &ty1, &ty2, depth + 1, budget)?
+    {
+        Ok(true)
+    } else {
+        Ok(false)
+    }
+}
+
+fn head_ty_can_return_prop(env: &Env, ty: &Term, arg_count: usize) -> bool {
+    let mut cur = ty;
+    for _ in 0..arg_count {
+        if let Term::Pi { cod, .. } = cur {
+            cur = cod;
+        } else {
+            return true;
+        }
+    }
+    while let Term::App(f, _) = cur {
+        cur = f;
+    }
+    match cur {
+        Term::Sort(_) => false,
+        Term::Const(cid, _, _) => {
+            if let Some(decl) = env.get(*cid) {
+                if let DeclKind::Inductive(info) = &decl.kind {
+                    return !matches!(info.result_level, Level::Succ(_));
+                }
+            }
+            true
+        }
+        _ => true,
+    }
+}
+
+struct AppHeadInfo<'a> {
+    head: &'a Term,
+    arg_count: usize,
+    transparent_def: Option<ConstId>,
+    is_prop_ctor_or_thm: bool,
+    maybe_prop: bool,
+}
+
+fn app_head_info<'a>(
+    env: &Env,
+    mut term: &'a Term,
+    budget: &mut KernelBudget,
+) -> Result<AppHeadInfo<'a>, KernelError> {
+    let mut arg_count = 0usize;
+    let mut depth = 0u32;
+    while let Term::App(f, _) = term {
+        depth += 1;
+        budget.check_depth(depth)?;
+        budget.charge_traversal()?;
+        arg_count += 1;
+        term = f;
+    }
+    let (transparent_def, is_prop_ctor_or_thm, maybe_prop) = match term {
+        Term::Const(id, _, _) => match env.get(*id) {
+            Some(decl) => match &decl.kind {
+                DeclKind::Def { transparent, .. } => (
+                    if *transparent { Some(*id) } else { None },
+                    false,
+                    head_ty_can_return_prop(env, &decl.ty, arg_count),
+                ),
+                DeclKind::Thm { .. } => (None, true, true),
+                DeclKind::Ctor(cinfo) => {
+                    let can_be_prop = env
+                        .get(cinfo.ind_id)
+                        .is_none_or(|ind_decl| match &ind_decl.kind {
+                            DeclKind::Inductive(info) => {
+                                !matches!(info.result_level, Level::Succ(_))
+                            }
+                            _ => true,
+                        });
+                    (None, can_be_prop, can_be_prop)
+                }
+                DeclKind::Recursor(_) => (None, false, true),
+                DeclKind::Inductive(_) => (None, false, false),
+            },
+            None => (None, false, false),
+        },
+        Term::Sort(_) | Term::Pi { .. } => (None, false, false),
+        Term::Var(_) | Term::Lam { .. } | Term::App(..) | Term::Let { .. } => (None, false, true),
+    };
+    Ok(AppHeadInfo {
+        head: term,
+        arg_count,
+        transparent_def,
+        is_prop_ctor_or_thm,
+        maybe_prop,
+    })
+}
+
+fn heads_compatible(
+    h1: &Term,
+    h2: &Term,
+    budget: &mut KernelBudget,
+) -> Result<bool, KernelError> {
+    match (h1, h2) {
+        (Term::Var(i), Term::Var(j)) => Ok(i == j),
+        (Term::Sort(l1), Term::Sort(l2)) => level_eq(l1, l2, budget),
+        (Term::Const(c1, l1, e1), Term::Const(c2, l2, e2)) => {
+            Ok(c1 == c2 && e1 == e2 && levels_all_eq(l1, l2, budget)?)
+        }
+        _ => Ok(false),
     }
 }
 
@@ -432,6 +650,18 @@ fn is_def_eq_inner(
         Check(Term, Term, u32),
         PushCtx(LocalEntry),
         PopCtx,
+        OrElseDelta {
+            t1: Term,
+            t2: Term,
+            depth: u32,
+            saved_ctx_len: usize,
+            saved_ctx_epoch: u64,
+        },
+        MarkFailOnBacktrack {
+            ctx_epoch: u64,
+            t1: Term,
+            t2: Term,
+        },
     }
     let saved_len = ctx.len();
     let result = (|| {
@@ -440,12 +670,81 @@ fn is_def_eq_inner(
             b.clone_budgeted(budget)?,
             base_depth,
         )];
+        let mut ctx_epoch: u64 = 0;
+        let mut next_epoch: u64 = 0;
+        let mut epoch_stack: Vec<u64> = Vec::new();
+        const MAX_FAILED_CACHE: usize = 128;
+        let mut failed_cache: Vec<(u64, Term, Term)> = Vec::new();
+        let mut failed_cursor: usize = 0;
 
-        while let Some(frame) = stack.pop() {
+        let backtrack = |ctx: &mut Vec<LocalEntry>,
+                         stack: &mut Vec<EqFrame>,
+                         epoch_stack: &mut Vec<u64>,
+                         ctx_epoch: &mut u64,
+                         failed_cache: &mut Vec<(u64, Term, Term)>,
+                         failed_cursor: &mut usize,
+                         budget: &mut KernelBudget|
+         -> Result<bool, KernelError> {
+            while let Some(f) = stack.pop() {
+                match f {
+                    EqFrame::MarkFailOnBacktrack {
+                        ctx_epoch: ep,
+                        t1,
+                        t2,
+                    } => {
+                        if failed_cache.len() < MAX_FAILED_CACHE {
+                            failed_cache.push((ep, t1, t2));
+                        } else {
+                            failed_cache[*failed_cursor] = (ep, t1, t2);
+                            *failed_cursor = (*failed_cursor + 1) % MAX_FAILED_CACHE;
+                        }
+                    }
+                    EqFrame::OrElseDelta {
+                        t1,
+                        t2,
+                        depth,
+                        saved_ctx_len,
+                        saved_ctx_epoch,
+                    } => {
+                        ctx.truncate(saved_ctx_len);
+                        epoch_stack.truncate(saved_ctx_len - saved_len);
+                        *ctx_epoch = saved_ctx_epoch;
+                        let mf1 = t1.clone_budgeted(budget)?;
+                        let mf2 = t2.clone_budgeted(budget)?;
+                        let u1 = whnf_owned_mode(env, ctx, t1, depth, WhnfMode::OneDelta, budget)?;
+                        let u2 = whnf_owned_mode(env, ctx, t2, depth, WhnfMode::OneDelta, budget)?;
+                        push_pending(
+                            stack,
+                            EqFrame::MarkFailOnBacktrack {
+                                ctx_epoch: saved_ctx_epoch,
+                                t1: mf1,
+                                t2: mf2,
+                            },
+                            budget,
+                        )?;
+                        push_pending(stack, EqFrame::Check(u1, u2, depth), budget)?;
+                        return Ok(true);
+                    }
+                    _ => {}
+                }
+            }
+            Ok(false)
+        };
+
+        'frame_loop: while let Some(frame) = stack.pop() {
             match frame {
-                EqFrame::PushCtx(entry) => ctx.push(entry),
+                EqFrame::PushCtx(entry) => {
+                    ctx.push(entry);
+                    epoch_stack.push(ctx_epoch);
+                    next_epoch += 1;
+                    ctx_epoch = next_epoch;
+                }
                 EqFrame::PopCtx => {
                     ctx.pop();
+                    ctx_epoch = epoch_stack.pop().unwrap_or(0);
+                }
+                EqFrame::OrElseDelta { .. } | EqFrame::MarkFailOnBacktrack { .. } => {
+                    // Speculative or fallback check succeeded; discard.
                 }
                 EqFrame::Check(t1, t2, depth) => {
                     budget.check_depth(depth)?;
@@ -456,121 +755,393 @@ fn is_def_eq_inner(
                     }
                     // Distinct sorts cannot become equal by reduction.
                     if matches!((&t1, &t2), (Term::Sort(_), Term::Sort(_))) {
+                        if backtrack(
+                            ctx,
+                            &mut stack,
+                            &mut epoch_stack,
+                            &mut ctx_epoch,
+                            &mut failed_cache,
+                            &mut failed_cursor,
+                            budget,
+                        )? {
+                            continue;
+                        }
                         return Ok(false);
                     }
 
-                    let n1 = whnf_owned(env, ctx, t1, depth, budget)?;
-                    let n2 = whnf_owned(env, ctx, t2, depth, budget)?;
+                    let mut n1 = whnf_owned_mode(env, ctx, t1, depth, WhnfMode::Core, budget)?;
+                    let mut n2 = whnf_owned_mode(env, ctx, t2, depth, WhnfMode::Core, budget)?;
 
-                    let matched = match (&n1, &n2) {
-                        (Term::Sort(l1), Term::Sort(l2)) => level_eq(l1, l2, budget)?,
-                        (Term::Var(i), Term::Var(j)) => i == j,
-                        (Term::Const(c1, l1, e1), Term::Const(c2, l2, e2)) => {
-                            if c1 != c2 || l1.len() != l2.len() || e1 != e2 {
-                                false
-                            } else {
-                                let mut all_eq = true;
-                                for (la, lb) in l1.iter().zip(l2.iter()) {
-                                    if !level_eq(la, lb, budget)? {
-                                        all_eq = false;
-                                        break;
-                                    }
-                                }
-                                all_eq
+                    if !failed_cache.is_empty()
+                        && failed_cache
+                            .iter()
+                            .any(|(ep, f1, f2)| *ep == ctx_epoch && f1 == &n1 && f2 == &n2)
+                    {
+                        if backtrack(
+                            ctx,
+                            &mut stack,
+                            &mut epoch_stack,
+                            &mut ctx_epoch,
+                            &mut failed_cache,
+                            &mut failed_cursor,
+                            budget,
+                        )? {
+                            continue;
+                        }
+                        return Ok(false);
+                    }
+
+                    if same_application(&n1, &n2, depth, budget)? {
+                        continue;
+                    }
+
+                    match (n1, n2) {
+                        (Term::Sort(l1), Term::Sort(l2)) => {
+                            if level_eq(&l1, &l2, budget)? {
+                                continue;
                             }
+                            if backtrack(
+                                ctx,
+                                &mut stack,
+                                &mut epoch_stack,
+                                &mut ctx_epoch,
+                                &mut failed_cache,
+                                &mut failed_cursor,
+                                budget,
+                            )? {
+                                continue;
+                            }
+                            return Ok(false);
+                        }
+                        (Term::Var(i), Term::Var(j)) if i == j => {
+                            continue;
+                        }
+                        (Term::Const(c1, l1, e1), Term::Const(c2, l2, e2))
+                            if c1 == c2 && e1 == e2 && levels_all_eq(&l1, &l2, budget)? =>
+                        {
+                            continue;
                         }
                         (
-                            Term::Pi { dom_eff: de1, latent_eff: le1, dom: d1, cod: c1, .. },
-                            Term::Pi { dom_eff: de2, latent_eff: le2, dom: d2, cod: c2, .. },
+                            Term::Pi {
+                                dom_eff: de1,
+                                latent_eff: le1,
+                                dom: d1,
+                                cod: c1,
+                                ..
+                            },
+                            Term::Pi {
+                                dom_eff: de2,
+                                latent_eff: le2,
+                                dom: d2,
+                                cod: c2,
+                                ..
+                            },
                         )
                         | (
-                            Term::Lam { dom_eff: de1, capture_eff: le1, dom: d1, body: c1, .. },
-                            Term::Lam { dom_eff: de2, capture_eff: le2, dom: d2, body: c2, .. },
+                            Term::Lam {
+                                dom_eff: de1,
+                                capture_eff: le1,
+                                dom: d1,
+                                body: c1,
+                                ..
+                            },
+                            Term::Lam {
+                                dom_eff: de2,
+                                capture_eff: le2,
+                                dom: d2,
+                                body: c2,
+                                ..
+                            },
                         ) => {
                             if de1 != de2 || le1 != le2 {
-                                false
-                            } else {
-                                stack.push(EqFrame::PopCtx);
-                                stack.push(EqFrame::Check(c1.clone_budgeted(budget)?, c2.clone_budgeted(budget)?, depth + 1));
-                                stack.push(EqFrame::PushCtx(LocalEntry {
-                                    ty: d1.clone_budgeted(budget)?,
-                                    eff: de1.clone(),
-                                    val: None,
-                                }));
-                                stack.push(EqFrame::Check(d1.clone_budgeted(budget)?, d2.clone_budgeted(budget)?, depth + 1));
-                                true
+                                if backtrack(
+                                    ctx,
+                                    &mut stack,
+                                    &mut epoch_stack,
+                                    &mut ctx_epoch,
+                                    &mut failed_cache,
+                                    &mut failed_cursor,
+                                    budget,
+                                )? {
+                                    continue;
+                                }
+                                return Ok(false);
                             }
+                            let d1_ctx = d1.clone_budgeted(budget)?;
+                            push_pending(&mut stack, EqFrame::PopCtx, budget)?;
+                            push_pending(&mut stack, EqFrame::Check(*c1, *c2, depth + 1), budget)?;
+                            push_pending(
+                                &mut stack,
+                                EqFrame::PushCtx(LocalEntry {
+                                    ty: d1_ctx,
+                                    eff: de1,
+                                    val: None,
+                                }),
+                                budget,
+                            )?;
+                            push_pending(&mut stack, EqFrame::Check(*d1, *d2, depth + 1), budget)?;
+                            continue;
                         }
-                        // Eta compares the lambda body and the other term applied
-                        // to the fresh bound variable, in their original order.
-                        (Term::Lam { dom_eff, capture_eff, dom, body, .. }, other)
-                        | (other, Term::Lam { dom_eff, capture_eff, dom, body, .. }) => {
-                            let (other_ty, _) = infer_type_inner(env, ctx, other, depth + 1, budget)?;
-                            let other_ty = whnf_inner(env, ctx, &other_ty, depth + 1, budget)?;
-                            let Term::Pi { dom_eff: de, latent_eff: le, dom: other_dom, .. } = other_ty else {
+                        (
+                            Term::Lam {
+                                dom_eff,
+                                capture_eff,
+                                dom,
+                                body,
+                                ..
+                            },
+                            other,
+                        ) => {
+                            let (other_ty, _) = infer_type_inner(env, ctx, &other, depth + 1, budget)?;
+                            let other_ty = whnf_owned(env, ctx, other_ty, depth + 1, budget)?;
+                            let Term::Pi {
+                                dom_eff: de,
+                                latent_eff: le,
+                                dom: other_dom,
+                                ..
+                            } = other_ty
+                            else {
+                                if backtrack(
+                                    ctx,
+                                    &mut stack,
+                                    &mut epoch_stack,
+                                    &mut ctx_epoch,
+                                    &mut failed_cache,
+                                    &mut failed_cursor,
+                                    budget,
+                                )? {
+                                    continue;
+                                }
                                 return Ok(false);
                             };
-                            if &de != dom_eff || &le != capture_eff || !is_def_eq_inner(env, ctx, dom, &other_dom, depth + 1, budget)? {
+                            if de != dom_eff
+                                || le != capture_eff
+                                || !is_def_eq_inner(env, ctx, &dom, &other_dom, depth + 1, budget)?
+                            {
+                                if backtrack(
+                                    ctx,
+                                    &mut stack,
+                                    &mut epoch_stack,
+                                    &mut ctx_epoch,
+                                    &mut failed_cache,
+                                    &mut failed_cursor,
+                                    budget,
+                                )? {
+                                    continue;
+                                }
                                 return Ok(false);
                             }
                             let applied = Term::app(other.shift(1, 0, budget)?, Term::Var(0));
-                            let body = body.clone_budgeted(budget)?;
-                            let (left, right) = if matches!(n1, Term::Lam { .. }) {
-                                (body, applied)
-                            } else {
-                                (applied, body)
+                            push_pending(&mut stack, EqFrame::PopCtx, budget)?;
+                            push_pending(
+                                &mut stack,
+                                EqFrame::Check(*body, applied, depth + 1),
+                                budget,
+                            )?;
+                            push_pending(
+                                &mut stack,
+                                EqFrame::PushCtx(LocalEntry {
+                                    ty: *dom,
+                                    eff: dom_eff,
+                                    val: None,
+                                }),
+                                budget,
+                            )?;
+                            continue;
+                        }
+                        (
+                            other,
+                            Term::Lam {
+                                dom_eff,
+                                capture_eff,
+                                dom,
+                                body,
+                                ..
+                            },
+                        ) => {
+                            let (other_ty, _) = infer_type_inner(env, ctx, &other, depth + 1, budget)?;
+                            let other_ty = whnf_owned(env, ctx, other_ty, depth + 1, budget)?;
+                            let Term::Pi {
+                                dom_eff: de,
+                                latent_eff: le,
+                                dom: other_dom,
+                                ..
+                            } = other_ty
+                            else {
+                                if backtrack(
+                                    ctx,
+                                    &mut stack,
+                                    &mut epoch_stack,
+                                    &mut ctx_epoch,
+                                    &mut failed_cache,
+                                    &mut failed_cursor,
+                                    budget,
+                                )? {
+                                    continue;
+                                }
+                                return Ok(false);
                             };
-                            stack.push(EqFrame::PopCtx);
-                            stack.push(EqFrame::Check(left, right, depth + 1));
-                            stack.push(EqFrame::PushCtx(LocalEntry {
-                                ty: dom.clone_budgeted(budget)?,
-                                eff: dom_eff.clone(),
-                                val: None,
-                            }));
-                            true
-                        }
-                        (Term::App(_, _), Term::App(_, _)) => {
-                            let (h1, a1s) = n1.unfold_apps(budget)?;
-                            let (h2, a2s) = n2.unfold_apps(budget)?;
-                            if a1s.len() != a2s.len() {
-                                false
-                            } else {
-                                for (x, y) in a1s.into_iter().zip(a2s.into_iter()).rev() {
-                                    stack.push(EqFrame::Check(
-                                        x.clone_budgeted(budget)?,
-                                        y.clone_budgeted(budget)?,
-                                        depth + 1,
-                                    ));
+                            if de != dom_eff
+                                || le != capture_eff
+                                || !is_def_eq_inner(env, ctx, &dom, &other_dom, depth + 1, budget)?
+                            {
+                                if backtrack(
+                                    ctx,
+                                    &mut stack,
+                                    &mut epoch_stack,
+                                    &mut ctx_epoch,
+                                    &mut failed_cache,
+                                    &mut failed_cursor,
+                                    budget,
+                                )? {
+                                    continue;
                                 }
-                                stack.push(EqFrame::Check(
-                                    h1.clone_budgeted(budget)?,
-                                    h2.clone_budgeted(budget)?,
-                                    depth + 1,
-                                ));
-                                true
+                                return Ok(false);
                             }
+                            let applied = Term::app(other.shift(1, 0, budget)?, Term::Var(0));
+                            push_pending(&mut stack, EqFrame::PopCtx, budget)?;
+                            push_pending(
+                                &mut stack,
+                                EqFrame::Check(applied, *body, depth + 1),
+                                budget,
+                            )?;
+                            push_pending(
+                                &mut stack,
+                                EqFrame::PushCtx(LocalEntry {
+                                    ty: *dom,
+                                    eff: dom_eff,
+                                    val: None,
+                                }),
+                                budget,
+                            )?;
+                            continue;
                         }
-                        _ => false,
-                    };
+                        (left, right) => {
+                            n1 = left;
+                            n2 = right;
+                        }
+                    }
 
-                    if !matched {
-                        // Directional proof irrelevance: ONLY if `n1` and `n2` share a common `Prop` type!
-                        if depth + 2 <= budget.max_depth {
-                            if let (Ok((ty1, _)), Ok((ty2, _))) = (
-                                infer_type_inner(env, ctx, &n1, depth + 1, budget),
-                                infer_type_inner(env, ctx, &n2, depth + 1, budget),
-                            ) {
-                                if let Ok(sort_lvl) = check_term_is_sort_inner(env, ctx, &ty1, depth + 1, budget) {
-                                    if level_is_always_zero(&sort_lvl, budget)?
-                                        && is_def_eq_inner(env, ctx, &ty1, &ty2, depth + 1, budget)?
-                                    {
-                                        continue;
-                                    }
-                                }
+                    let info1 = app_head_info(env, &n1, budget)?;
+                    let info2 = app_head_info(env, &n2, budget)?;
+
+                    let ran_early_pi = info1.is_prop_ctor_or_thm || info2.is_prop_ctor_or_thm;
+                    if ran_early_pi && try_proof_irrelevance(env, ctx, &n1, &n2, depth, budget)? {
+                        continue 'frame_loop;
+                    }
+
+                    // Lazy same-head delta: try argument congruence first with OrElseDelta fallback.
+                    if let (Some(id1), Some(id2)) = (info1.transparent_def, info2.transparent_def)
+                    {
+                        if id1 == id2
+                            && info1.arg_count == info2.arg_count
+                            && info1.arg_count > 0
+                            && heads_compatible(info1.head, info2.head, budget)?
+                        {
+                            let fallback_t1 = n1.clone_budgeted(budget)?;
+                            let fallback_t2 = n2.clone_budgeted(budget)?;
+                            push_pending(
+                                &mut stack,
+                                EqFrame::OrElseDelta {
+                                    t1: fallback_t1,
+                                    t2: fallback_t2,
+                                    depth,
+                                    saved_ctx_len: ctx.len(),
+                                    saved_ctx_epoch: ctx_epoch,
+                                },
+                                budget,
+                            )?;
+                            let (_h1, rev_a1) = n1.unfold_apps_owned(budget)?;
+                            let (_h2, rev_a2) = n2.unfold_apps_owned(budget)?;
+                            for (x, y) in rev_a1.into_iter().zip(rev_a2.into_iter()) {
+                                push_pending(&mut stack, EqFrame::Check(x, y, depth + 1), budget)?;
                             }
+                            continue 'frame_loop;
+                        }
+                    }
+
+                    // Non-delta App congruence (check PI before committing irreversibly).
+                    if matches!((&n1, &n2), (Term::App(..), Term::App(..)))
+                        && info1.transparent_def.is_none()
+                        && info2.transparent_def.is_none()
+                    {
+                        if !ran_early_pi
+                            && info1.maybe_prop
+                            && info2.maybe_prop
+                            && try_proof_irrelevance(env, ctx, &n1, &n2, depth, budget)?
+                        {
+                            continue 'frame_loop;
+                        }
+                        if info1.arg_count == info2.arg_count
+                            && heads_compatible(info1.head, info2.head, budget)?
+                        {
+                            let (_h1, rev_a1) = n1.unfold_apps_owned(budget)?;
+                            let (_h2, rev_a2) = n2.unfold_apps_owned(budget)?;
+                            for (x, y) in rev_a1.into_iter().zip(rev_a2.into_iter()) {
+                                push_pending(&mut stack, EqFrame::Check(x, y, depth + 1), budget)?;
+                            }
+                            continue 'frame_loop;
+                        }
+                        if backtrack(
+                            ctx,
+                            &mut stack,
+                            &mut epoch_stack,
+                            &mut ctx_epoch,
+                            &mut failed_cache,
+                            &mut failed_cursor,
+                            budget,
+                        )? {
+                            continue 'frame_loop;
                         }
                         return Ok(false);
                     }
+
+                    // Delta step on higher/transparent Def head.
+                    match (info1.transparent_def, info2.transparent_def) {
+                        (Some(id1), Some(id2)) => {
+                            if id1 > id2 {
+                                n1 = whnf_owned_mode(env, ctx, n1, depth, WhnfMode::OneDelta, budget)?;
+                            } else if id2 > id1 {
+                                n2 = whnf_owned_mode(env, ctx, n2, depth, WhnfMode::OneDelta, budget)?;
+                            } else {
+                                n1 = whnf_owned_mode(env, ctx, n1, depth, WhnfMode::OneDelta, budget)?;
+                                n2 = whnf_owned_mode(env, ctx, n2, depth, WhnfMode::OneDelta, budget)?;
+                            }
+                            push_pending(&mut stack, EqFrame::Check(n1, n2, depth), budget)?;
+                            continue 'frame_loop;
+                        }
+                        (Some(_), None) => {
+                            n1 = whnf_owned_mode(env, ctx, n1, depth, WhnfMode::OneDelta, budget)?;
+                            push_pending(&mut stack, EqFrame::Check(n1, n2, depth), budget)?;
+                            continue 'frame_loop;
+                        }
+                        (None, Some(_)) => {
+                            n2 = whnf_owned_mode(env, ctx, n2, depth, WhnfMode::OneDelta, budget)?;
+                            push_pending(&mut stack, EqFrame::Check(n1, n2, depth), budget)?;
+                            continue 'frame_loop;
+                        }
+                        (None, None) => {}
+                    }
+
+                    if !ran_early_pi
+                        && info1.maybe_prop
+                        && info2.maybe_prop
+                        && try_proof_irrelevance(env, ctx, &n1, &n2, depth, budget)?
+                    {
+                        continue 'frame_loop;
+                    }
+                    if backtrack(
+                        ctx,
+                        &mut stack,
+                        &mut epoch_stack,
+                        &mut ctx_epoch,
+                        &mut failed_cache,
+                        &mut failed_cursor,
+                        budget,
+                    )? {
+                        continue 'frame_loop;
+                    }
+                    return Ok(false);
                 }
             }
         }
@@ -647,7 +1218,6 @@ fn infer_type_inner(
         },
         FinishLam {
             role: RoleSlot,
-            dom: &'a Term,
             dom_eff: &'a TaintEffect,
             capture_eff: &'a TaintEffect,
             outer_capture_eff: TaintEffect,
@@ -859,7 +1429,6 @@ fn infer_type_inner(
                     });
                     stack.push(Frame::FinishLam {
                         role,
-                        dom,
                         dom_eff,
                         capture_eff,
                         outer_capture_eff,
@@ -868,13 +1437,12 @@ fn infer_type_inner(
                 }
                 Frame::FinishLam {
                     role,
-                    dom,
                     dom_eff,
                     capture_eff,
                     outer_capture_eff,
                 } => {
                     let (body_ty, body_eff) = results.pop().ok_or(KernelError::LimitDepth)?;
-                    ctx.pop();
+                    let local_entry = ctx.pop().ok_or(KernelError::LimitDepth)?;
                     let (_placeholder, dom_infer_eff) =
                         results.pop().ok_or(KernelError::LimitDepth)?;
                     // Sound closure capture enforcement (K-ATK-5):
@@ -887,7 +1455,7 @@ fn infer_type_inner(
                         role,
                         dom_eff: dom_eff.clone(),
                         latent_eff: capture_eff.clone(),
-                        dom: Box::new(dom.clone_budgeted(budget)?),
+                        dom: Box::new(local_entry.ty),
                         cod: Box::new(body_ty),
                     };
                     results.push((pi_ty, lam_eff));

@@ -912,14 +912,30 @@ fn k_atk_9_acc_rec_callback() {
 
 #[test]
 fn k_atk_10_shared_budget_level_explosion_and_deep_skewed_tree() {
-    // 1. Zero-term-reduction universe branch explosion (16 distinct params in IMax RHS!)
-    let mut lvl = Level::param(0);
+    // 1. Zero-term-reduction universe branch explosion with two structurally
+    //    different-but-equal levels (16 distinct params in IMax RHS!) so the
+    //    structural fast-path does not bypass `compare_branches`.
+    let mut lvl1 = Level::param(0);
+    let mut lvl2 = Level::param(0);
     for i in 1..16u32 {
-        lvl = Level::imax(Level::one(), Level::max(lvl, Level::param(i)));
+        lvl1 = Level::imax(Level::one(), Level::max(lvl1, Level::param(i)));
+        lvl2 = Level::imax(Level::one(), Level::max(Level::param(i), lvl2));
     }
     let mut tight = KernelBudget::tight(100_000, 64, 1_000_000, 512);
-    let res = level_eq(&lvl, &lvl, &mut tight);
+    // Identical level takes structural fast-path with zero branch charges.
+    assert_eq!(level_eq(&lvl1, &lvl1, &mut tight), Ok(true));
+    assert_eq!(tight.level_branches, 0);
+    // Structurally different-but-equal levels exercise branch splitting and hit the cap.
+    let res = level_eq(&lvl1, &lvl2, &mut tight);
     assert_eq!(res, Err(KernelError::LimitLevelBranch));
+
+    // 63+ branch parameters rejected upfront.
+    let mut lvl63 = Level::param(0);
+    for i in 1..63u32 {
+        lvl63 = Level::imax(Level::one(), Level::max(lvl63, Level::param(i)));
+    }
+    let mut large_br = KernelBudget::default();
+    assert_eq!(level_eq(&lvl63, &Level::succ(lvl63.clone()), &mut large_br), Err(KernelError::LimitLevelBranch));
 
     // 2. 5,000-deep skewed Let tree: fails cleanly on max_depth=512, succeeds iteratively on max_depth=6000!
     let mut deep = Term::prop();
@@ -1421,4 +1437,393 @@ fn lean_replays_early_definitions_named_like_family_members() {
     let output = child.wait_with_output().unwrap();
     assert!(output.status.success(), "{output:?}");
     assert!(String::from_utf8_lossy(&output.stdout).contains("'DaoliKernelExport.Tree.casesOn_c100' does not depend on any axioms"));
+}
+
+#[test]
+fn v1_1_fw2_lean_export_rejects_s2_s3_and_eff_params() {
+    let mut b = KernelBudget::default();
+    // [S2] definition rejected by Lean export
+    let mut env_s2 = Env::new();
+    env_s2
+        .add_decl(
+            DeclInput::Def {
+                id: 1,
+                name: "s2_def".into(),
+                level_params: 0,
+                eff_params: 0,
+                declared_eff: TaintEffect::s2([7].into()),
+                totality: Totality::Total,
+                ty: Term::type0(),
+                val: Term::prop(),
+                transparent: false,
+                level_constraints: vec![],
+            },
+            &mut b,
+        )
+        .unwrap();
+    assert_eq!(export_env_to_lean4(&env_s2, 1), Err(KernelError::TaintDrop));
+
+    // Clean [S1] root depending on [S2] helper in cone also rejected
+    env_s2
+        .add_decl(
+            DeclInput::Def {
+                id: 2,
+                name: "clean_root".into(),
+                level_params: 0,
+                eff_params: 0,
+                declared_eff: TaintEffect::clean_s1(),
+                totality: Totality::Total,
+                ty: Term::type0(),
+                val: Term::prop(),
+                transparent: false,
+                level_constraints: vec![],
+            },
+            &mut b,
+        )
+        .unwrap();
+    assert_eq!(export_env_to_lean4(&env_s2, 2), Err(KernelError::TaintDrop));
+
+    // [S3] definition rejected with OfferLeanAnchor
+    let mut env_s3 = Env::new();
+    env_s3
+        .add_decl(
+            DeclInput::Def {
+                id: 1,
+                name: "s3_def".into(),
+                level_params: 0,
+                eff_params: 0,
+                declared_eff: TaintEffect::s3([9].into()),
+                totality: Totality::Total,
+                ty: Term::type0(),
+                val: Term::prop(),
+                transparent: false,
+                level_constraints: vec![],
+            },
+            &mut b,
+        )
+        .unwrap();
+    assert_eq!(
+        export_env_to_lean4(&env_s3, 1),
+        Err(KernelError::OfferLeanAnchor)
+    );
+
+    // Effect-polymorphic clean-S1 declaration (eff_params > 0) rejected
+    let mut env_ep = Env::new();
+    env_ep
+        .add_decl(
+            DeclInput::Def {
+                id: 1,
+                name: "ep_def".into(),
+                level_params: 0,
+                eff_params: 1,
+                declared_eff: TaintEffect::clean_s1(),
+                totality: Totality::Total,
+                ty: Term::type0(),
+                val: Term::prop(),
+                transparent: false,
+                level_constraints: vec![],
+            },
+            &mut b,
+        )
+        .unwrap();
+    assert_eq!(export_env_to_lean4(&env_ep, 1), Err(KernelError::TaintDrop));
+}
+
+#[test]
+fn v1_1_pi_before_app_or_exists_and_limit_propagation() {
+    let mut b = KernelBudget::default();
+    let mut env = Env::new();
+    add_bool(&mut env, &mut b);
+    // DOr (P Q : Prop) : Prop | inl : P -> DOr P Q | inr : Q -> DOr P Q
+    let dor_ty = Term::pi_clean(
+        RoleSlot::Domain,
+        Term::prop(),
+        Term::pi_clean(RoleSlot::Domain, Term::prop(), Term::prop()),
+    );
+    let inl_ty = Term::pi_clean(
+        RoleSlot::Domain,
+        Term::prop(),
+        Term::pi_clean(
+            RoleSlot::Domain,
+            Term::prop(),
+            Term::pi_clean(
+                RoleSlot::Proof,
+                Term::var(1),
+                Term::app(Term::app(Term::const_simple(30), Term::var(2)), Term::var(1)),
+            ),
+        ),
+    );
+    let inr_ty = Term::pi_clean(
+        RoleSlot::Domain,
+        Term::prop(),
+        Term::pi_clean(
+            RoleSlot::Domain,
+            Term::prop(),
+            Term::pi_clean(
+                RoleSlot::Proof,
+                Term::var(0),
+                Term::app(Term::app(Term::const_simple(30), Term::var(2)), Term::var(1)),
+            ),
+        ),
+    );
+    env.add_decl(
+        DeclInput::Inductive(InductiveInput {
+            id: 30,
+            name: "DOr".into(),
+            level_params: 0,
+            eff_params: 0,
+            declared_eff: TaintEffect::clean_s1(),
+            num_params: 2,
+            mutual_count: 1,
+            ty: dor_ty,
+            ctors: vec![
+                CtorInput { id: 31, name: "inl".into(), ty: inl_ty },
+                CtorInput { id: 32, name: "inr".into(), ty: inr_ty },
+            ],
+            rec_id: 33,
+            rec_name: "DOr.rec".into(),
+            level_constraints: vec![],
+        }),
+        &mut b,
+    )
+    .unwrap();
+
+    // DTrue : Prop | intro : DTrue
+    env.add_decl(
+        DeclInput::Inductive(InductiveInput {
+            id: 40,
+            name: "DTrue".into(),
+            level_params: 0,
+            eff_params: 0,
+            declared_eff: TaintEffect::clean_s1(),
+            num_params: 0,
+            mutual_count: 1,
+            ty: Term::prop(),
+            ctors: vec![CtorInput {
+                id: 41,
+                name: "intro".into(),
+                ty: Term::const_simple(40),
+            }],
+            rec_id: 42,
+            rec_name: "DTrue.rec".into(),
+            level_constraints: vec![],
+        }),
+        &mut b,
+    )
+    .unwrap();
+
+    // DEx (A : Type 0) (P : A -> Prop) : Prop | intro : (w : A) -> P w -> DEx A P
+    let dex_ty = Term::pi_clean(
+        RoleSlot::Domain,
+        Term::type0(),
+        Term::pi_clean(
+            RoleSlot::Domain,
+            Term::pi_clean(RoleSlot::Domain, Term::var(0), Term::prop()),
+            Term::prop(),
+        ),
+    );
+    let dex_intro_ty = Term::pi_clean(
+        RoleSlot::Domain,
+        Term::type0(),
+        Term::pi_clean(
+            RoleSlot::Domain,
+            Term::pi_clean(RoleSlot::Domain, Term::var(0), Term::prop()),
+            Term::pi_clean(
+                RoleSlot::Witness,
+                Term::var(1),
+                Term::pi_clean(
+                    RoleSlot::Proof,
+                    Term::app(Term::var(1), Term::var(0)),
+                    Term::app(Term::app(Term::const_simple(50), Term::var(3)), Term::var(2)),
+                ),
+            ),
+        ),
+    );
+    env.add_decl(
+        DeclInput::Inductive(InductiveInput {
+            id: 50,
+            name: "DEx".into(),
+            level_params: 0,
+            eff_params: 0,
+            declared_eff: TaintEffect::clean_s1(),
+            num_params: 2,
+            mutual_count: 1,
+            ty: dex_ty,
+            ctors: vec![CtorInput { id: 51, name: "intro".into(), ty: dex_intro_ty }],
+            rec_id: 52,
+            rec_name: "DEx.rec".into(),
+            level_constraints: vec![],
+        }),
+        &mut b,
+    )
+    .unwrap();
+
+    // 1. Or.inl vs Or.inr proofs of the same `DOr DTrue DTrue`
+    let p_inl = Term::app(
+        Term::app(Term::app(Term::const_simple(31), Term::const_simple(40)), Term::const_simple(40)),
+        Term::const_simple(41),
+    );
+    let p_inr = Term::app(
+        Term::app(Term::app(Term::const_simple(32), Term::const_simple(40)), Term::const_simple(40)),
+        Term::const_simple(41),
+    );
+    assert!(is_def_eq_with_ctx(&env, &mut vec![], &p_inl, &p_inr, &mut b).unwrap());
+
+    // 2. Exists.intro with distinct witness args (`bfalse` vs `btrue` in `DBool : Type 0`)
+    let pred = Term::lam_clean(RoleSlot::Domain, Term::const_simple(1), Term::const_simple(40));
+    let ex1 = Term::app(
+        Term::app(
+            Term::app(Term::app(Term::const_simple(51), Term::const_simple(1)), pred.clone()),
+            Term::const_simple(2), // bfalse
+        ),
+        Term::const_simple(41),
+    );
+    let ex2 = Term::app(
+        Term::app(
+            Term::app(Term::app(Term::const_simple(51), Term::const_simple(1)), pred),
+            Term::const_simple(3), // btrue
+        ),
+        Term::const_simple(41),
+    );
+    assert!(is_def_eq_with_ctx(&env, &mut vec![], &ex1, &ex2, &mut b).unwrap());
+
+    // 3. Budget exhaustion inside PI probe MUST propagate `E-LIMIT`, never turn into `Ok(false)`!
+    let mut tiny_steps = KernelBudget::tight(3, 64, 10_000, 512);
+    let err = is_def_eq_with_ctx(&env, &mut vec![], &p_inl, &p_inr, &mut tiny_steps).unwrap_err();
+    assert_eq!(err, KernelError::LimitSteps);
+}
+
+#[test]
+fn v1_1_lazy_same_head_delta_tower_and_role_erasure() {
+    let mut b = KernelBudget::default();
+    let mut env = Env::new();
+    env.add_decl(nat_decl(), &mut b).unwrap();
+
+    // Base `d0 (x : DNat) : DNat := x` (id = 100)
+    // Tower `d_k (x : DNat) : DNat := d_{k-1} (d_{k-1} x)`? Actually `d_k (x : DNat) : DNat := let _ := d_{k-1} x; d_{k-1} x`
+    // or binary `d_k (x y : DNat) : DNat := d_{k-1} (d_{k-1} x x) (d_{k-1} y y)` -> wait: `d_k x := pair/add(d_{k-1} x, d_{k-1} x)`!
+    // Build `comb : DNat -> DNat -> DNat := fun a b => a` (id = 99), and
+    // `d_0 x := x` (100), `d_n x := comb (d_{n-1} x) (d_{n-1} x)` (101..120)!
+    let nat_ty = Term::const_simple(10);
+    let nat_to_nat = Term::pi_clean(RoleSlot::Domain, nat_ty.clone(), nat_ty.clone());
+    let nat2_to_nat = Term::pi_clean(RoleSlot::Domain, nat_ty.clone(), nat_to_nat.clone());
+    env.add_decl(
+        DeclInput::Def {
+            id: 99,
+            name: "comb".into(),
+            level_params: 0,
+            eff_params: 0,
+            declared_eff: TaintEffect::clean_s1(),
+            totality: Totality::Total,
+            ty: nat2_to_nat,
+            val: Term::lam_clean(
+                RoleSlot::Domain,
+                nat_ty.clone(),
+                Term::lam_clean(RoleSlot::Domain, nat_ty.clone(), Term::var(1)),
+            ),
+            transparent: true,
+            level_constraints: vec![],
+        },
+        &mut b,
+    )
+    .unwrap();
+    env.add_decl(
+        DeclInput::Def {
+            id: 100,
+            name: "d0".into(),
+            level_params: 0,
+            eff_params: 0,
+            declared_eff: TaintEffect::clean_s1(),
+            totality: Totality::Total,
+            ty: nat_to_nat.clone(),
+            val: Term::lam_clean(RoleSlot::Domain, nat_ty.clone(), Term::var(0)),
+            transparent: true,
+            level_constraints: vec![],
+        },
+        &mut b,
+    )
+    .unwrap();
+    for k in 1..=20u32 {
+        let prev = Term::const_simple(100 + k - 1);
+        let call_prev = Term::app(prev, Term::var(0));
+        let body = Term::app(Term::app(Term::const_simple(99), call_prev.clone()), call_prev);
+        env.add_decl(
+            DeclInput::Def {
+                id: 100 + k,
+                name: format!("d{k}"),
+                level_params: 0,
+                eff_params: 0,
+                declared_eff: TaintEffect::clean_s1(),
+                totality: Totality::Total,
+                ty: nat_to_nat.clone(),
+                val: Term::lam_clean(RoleSlot::Domain, nat_ty.clone(), body),
+                transparent: true,
+                level_constraints: vec![],
+            },
+            &mut b,
+        )
+        .unwrap();
+    }
+
+    // Equal leaves modulo beta: `(fun z => z) zero` vs `zero` under `d20` succeeds in O(1) steps!
+    let beta_zero = Term::app(
+        Term::lam_clean(RoleSlot::Domain, nat_ty.clone(), Term::var(0)),
+        nat_lit(0),
+    );
+    let d20_lhs = Term::app(Term::const_simple(120), beta_zero);
+    let d20_rhs = Term::app(Term::const_simple(120), nat_lit(0));
+    let mut b_eq = KernelBudget::tight(50, 64, 5_000, 512);
+    assert!(is_def_eq_with_ctx(&env, &mut vec![], &d20_lhs, &d20_rhs, &mut b_eq).unwrap());
+
+    // Unequal leaves `d20 0` vs `d20 1` returns `false` cleanly without 2^20 blowup!
+    let d20_one = Term::app(Term::const_simple(120), nat_lit(1));
+    let mut b_neq = KernelBudget::tight(2_000, 64, 50_000, 512);
+    assert!(!is_def_eq_with_ctx(&env, &mut vec![], &d20_rhs, &d20_one, &mut b_neq).unwrap());
+
+    // Constant function backtracking: `const_fn zero === const_fn one` (`OrElseDelta` fallback!)
+    env.add_decl(
+        DeclInput::Def {
+            id: 130,
+            name: "const_fn".into(),
+            level_params: 0,
+            eff_params: 0,
+            declared_eff: TaintEffect::clean_s1(),
+            totality: Totality::Total,
+            ty: nat_to_nat,
+            val: Term::lam_clean(RoleSlot::Domain, nat_ty, nat_lit(0)),
+            transparent: true,
+            level_constraints: vec![],
+        },
+        &mut b,
+    )
+    .unwrap();
+    let c0 = Term::app(Term::const_simple(130), nat_lit(0));
+    let c1 = Term::app(Term::const_simple(130), nat_lit(1));
+    assert!(is_def_eq_with_ctx(&env, &mut vec![], &c0, &c1, &mut b).unwrap());
+
+    // RoleSlot erasure: `若 P 则 Q` (Premise) ≡ `P -> Q` (Domain/Value)
+    let p_premise = Term::pi_clean(RoleSlot::Premise, Term::prop(), Term::prop());
+    let p_domain = Term::pi_clean(RoleSlot::Domain, Term::prop(), Term::prop());
+    assert!(is_def_eq_with_ctx(&env, &mut vec![], &p_premise, &p_domain, &mut b).unwrap());
+
+    // Different-but-equal Levels
+    let u = Level::param(0);
+    let v = Level::param(1);
+    assert!(level_eq(
+        &Level::max(u.clone(), v.clone()),
+        &Level::max(v, u),
+        &mut b
+    )
+    .unwrap());
+}
+
+#[test]
+fn v1_1_alloc_probe_rejects_headroom_exhaustion_before_work_cap() {
+    fn tiny_probe() -> u64 {
+        16
+    }
+    let mut b = KernelBudget::default().with_alloc_probe(tiny_probe);
+    assert_eq!(b.max_alloc_bytes, 16 * 1024 * 1024);
+    assert_eq!(b.charge_alloc(32), Err(KernelError::LimitMemoryBudget));
+    assert_eq!(b.alloc_bytes, 0);
 }

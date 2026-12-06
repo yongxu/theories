@@ -57,6 +57,10 @@ from dcert_referee import (  # noqa: E402
     verify_dcert_bundle,
     verify_dcert_clean_s1,
     verify_kernel_op1_frame,
+    verify_kernel_op2_export_gate,
+    verify_kernel_op5_frame,
+    verify_kernel_op6_frame,
+    is_def_eq_with_ctx,
 )
 
 
@@ -601,6 +605,179 @@ class RefereeKernelUnitTests(unittest.TestCase):
         self.assertEqual(restore_role_slot_11(RoleSlot.DOMAIN, "subjectSub"), "subject")
         self.assertEqual(restore_role_slot_11(RoleSlot.PREMISE, "relSub"), "rel")
         self.assertEqual(restore_role_slot_11(RoleSlot.DOMAIN, "scaleSub"), "scale")
+
+    def test_v1_1_fw2_export_gate_pi_tower_level_probe_and_ops_parity(self) -> None:
+        # (a) FW2 S2/S3 rejected by op 2 & op 6, stratum returned in op 1 / op 5
+        s2_pkt = _seal_dcert(
+            1, [_build_def_bytes(1, "s2d", Term.type0(), Term.prop(), stratum_u8=2, offers=[7])]
+        )
+        s3_pkt = _seal_dcert(
+            1, [_build_def_bytes(1, "s3d", Term.type0(), Term.prop(), stratum_u8=3, offers=[9])]
+        )
+        ep_pkt = _seal_dcert(
+            1, [_build_def_bytes(1, "epd", Term.type0(), Term.prop(), eff_params=1)]
+        )
+        self.assertEqual(verify_kernel_op2_export_gate(s2_pkt)["code"], "E-FW2-TAINT-DROP")
+        self.assertEqual(verify_kernel_op2_export_gate(s3_pkt)["code"], "E-FW2-OFFER-LEAN-ANCHOR")
+        self.assertEqual(verify_kernel_op2_export_gate(ep_pkt)["code"], "E-FW2-TAINT-DROP")
+
+        op1_s2 = verify_kernel_op1_frame(_op1_frame(s2_pkt, s2_pkt))
+        self.assertTrue(op1_s2["ok"])
+        self.assertEqual(op1_s2["stratum"], "S2")
+
+        op5_s2 = verify_kernel_op5_frame(
+            b"".join((bytes(20), _pack_u32(len(s2_pkt)), s2_pkt, _pack_u32(len(s2_pkt)), s2_pkt))
+        )
+        self.assertTrue(op5_s2["ok"])
+        self.assertEqual(op5_s2["stratum"], "S2")
+
+        op6_s3 = verify_kernel_op6_frame(b"".join((bytes(20), _pack_u32(len(s3_pkt)), s3_pkt)))
+        self.assertEqual(op6_s3["code"], "E-FW2-OFFER-LEAN-ANCHOR")
+
+        # (b) PI-before-App (Or.inl vs Or.inr) + E-LIMIT propagation
+        env = Env()
+        b = KernelBudget()
+        env.add_decl(
+            DeclInductive(
+                InductiveInput(
+                    id=1, name="DTrue", level_params=0, eff_params=0,
+                    declared_eff=TaintEffect.clean_s1(), num_params=0, mutual_count=1,
+                    ty=Term.prop(),
+                    ctors=(CtorInput(id=2, name="intro", ty=Term.const(1)),),
+                    rec_id=3, rec_name="DTrue.rec", level_constraints=(),
+                )
+            ),
+            b,
+        )
+        env.add_decl(
+            DeclInductive(
+                InductiveInput(
+                    id=10, name="DOr", level_params=0, eff_params=0,
+                    declared_eff=TaintEffect.clean_s1(), num_params=2, mutual_count=1,
+                    ty=Term.pi(RoleSlot.DOMAIN, TaintEffect.clean_s1(), TaintEffect.clean_s1(), Term.prop(),
+                               Term.pi(RoleSlot.DOMAIN, TaintEffect.clean_s1(), TaintEffect.clean_s1(), Term.prop(), Term.prop())),
+                    ctors=(
+                        CtorInput(
+                            id=11, name="inl",
+                            ty=Term.pi(RoleSlot.DOMAIN, TaintEffect.clean_s1(), TaintEffect.clean_s1(), Term.prop(),
+                                       Term.pi(RoleSlot.DOMAIN, TaintEffect.clean_s1(), TaintEffect.clean_s1(), Term.prop(),
+                                               Term.pi(RoleSlot.PROOF, TaintEffect.clean_s1(), TaintEffect.clean_s1(), Term.var(1),
+                                                       Term.app(Term.app(Term.const(10), Term.var(2)), Term.var(1))))),
+                        ),
+                        CtorInput(
+                            id=12, name="inr",
+                            ty=Term.pi(RoleSlot.DOMAIN, TaintEffect.clean_s1(), TaintEffect.clean_s1(), Term.prop(),
+                                       Term.pi(RoleSlot.DOMAIN, TaintEffect.clean_s1(), TaintEffect.clean_s1(), Term.prop(),
+                                               Term.pi(RoleSlot.PROOF, TaintEffect.clean_s1(), TaintEffect.clean_s1(), Term.var(0),
+                                                       Term.app(Term.app(Term.const(10), Term.var(2)), Term.var(1))))),
+                        ),
+                    ),
+                    rec_id=13, rec_name="DOr.rec", level_constraints=(),
+                )
+            ),
+            b,
+        )
+        p_inl = Term.app(Term.app(Term.app(Term.const(11), Term.const(1)), Term.const(1)), Term.const(2))
+        p_inr = Term.app(Term.app(Term.app(Term.const(12), Term.const(1)), Term.const(1)), Term.const(2))
+        self.assertTrue(is_def_eq_with_ctx(env, [], p_inl, p_inr, b))
+        with self.assertRaises(KernelError) as pi_exc:
+            is_def_eq_with_ctx(env, [], p_inl, p_inr, KernelBudget.tight(3, 64, 10_000, 512))
+        self.assertEqual(pi_exc.exception.code, "E-LIMIT:STEPS")
+
+        # (c) d_n tower equal/unequal
+        env.add_decl(
+            DeclInductive(
+                InductiveInput(
+                    id=20, name="DNat", level_params=0, eff_params=0,
+                    declared_eff=TaintEffect.clean_s1(), num_params=0, mutual_count=1,
+                    ty=Term.type0(),
+                    ctors=(
+                        CtorInput(id=21, name="zero", ty=Term.const(20)),
+                        CtorInput(id=22, name="succ", ty=Term.pi(RoleSlot.DOMAIN, TaintEffect.clean_s1(), TaintEffect.clean_s1(), Term.const(20), Term.const(20))),
+                    ),
+                    rec_id=23, rec_name="DNat.rec", level_constraints=(),
+                )
+            ),
+            b,
+        )
+        n_ty = Term.const(20)
+        n2n = Term.pi(RoleSlot.DOMAIN, TaintEffect.clean_s1(), TaintEffect.clean_s1(), n_ty, n_ty)
+        env.add_decl(
+            DeclDef(
+                id=29, name="comb", level_params=0, eff_params=0,
+                declared_eff=TaintEffect.clean_s1(), totality=Totality.TOTAL,
+                ty=Term.pi(RoleSlot.DOMAIN, TaintEffect.clean_s1(), TaintEffect.clean_s1(), n_ty, n2n),
+                val=Term.lam(RoleSlot.DOMAIN, TaintEffect.clean_s1(), TaintEffect.clean_s1(), n_ty,
+                             Term.lam(RoleSlot.DOMAIN, TaintEffect.clean_s1(), TaintEffect.clean_s1(), n_ty, Term.var(1))),
+                transparent=True, level_constraints=(),
+            ),
+            b,
+        )
+        env.add_decl(
+            DeclDef(
+                id=30, name="d0", level_params=0, eff_params=0,
+                declared_eff=TaintEffect.clean_s1(), totality=Totality.TOTAL,
+                ty=n2n, val=Term.lam(RoleSlot.DOMAIN, TaintEffect.clean_s1(), TaintEffect.clean_s1(), n_ty, Term.var(0)),
+                transparent=True, level_constraints=(),
+            ),
+            b,
+        )
+        for k in range(1, 21):
+            call_prev = Term.app(Term.const(30 + k - 1), Term.var(0))
+            env.add_decl(
+                DeclDef(
+                    id=30 + k, name=f"d{k}", level_params=0, eff_params=0,
+                    declared_eff=TaintEffect.clean_s1(), totality=Totality.TOTAL,
+                    ty=n2n,
+                    val=Term.lam(RoleSlot.DOMAIN, TaintEffect.clean_s1(), TaintEffect.clean_s1(), n_ty,
+                                 Term.app(Term.app(Term.const(29), call_prev), call_prev)),
+                    transparent=True, level_constraints=(),
+                ),
+                b,
+            )
+        zero = Term.const(21)
+        one = Term.app(Term.const(22), zero)
+        beta_zero = Term.app(Term.lam(RoleSlot.DOMAIN, TaintEffect.clean_s1(), TaintEffect.clean_s1(), n_ty, Term.var(0)), zero)
+        self.assertTrue(
+            is_def_eq_with_ctx(env, [], Term.app(Term.const(50), beta_zero), Term.app(Term.const(50), zero), KernelBudget.tight(50, 64, 5_000, 512))
+        )
+        self.assertFalse(
+            is_def_eq_with_ctx(env, [], Term.app(Term.const(50), zero), Term.app(Term.const(50), one), KernelBudget.tight(2_000, 64, 50_000, 512))
+        )
+
+        # (d) alloc_probe rejects headroom exhaustion while work meter < cap
+        probe_budget = KernelBudget(max_alloc_bytes=16 * 1024 * 1024, alloc_probe=lambda: 16)
+        with self.assertRaises(KernelError) as mem_exc:
+            probe_budget.charge_alloc(32)
+        self.assertEqual(mem_exc.exception.code, "E-LIMIT:MEMORY_BUDGET")
+        self.assertEqual(probe_budget.alloc_bytes, 0)
+
+        # (e) Two different-but-equal Levels (fast-path skips branch, diff-but-equal exercises branches)
+        lvl1 = Level.param_lvl(0)
+        lvl2 = Level.param_lvl(0)
+        for i in range(1, 16):
+            lvl1 = Level.imax(Level.one(), Level.max(lvl1, Level.param_lvl(i)))
+            lvl2 = Level.imax(Level.one(), Level.max(Level.param_lvl(i), lvl2))
+        tight_lvl = KernelBudget.tight(100_000, 64, 1_000_000, 512)
+        self.assertTrue(level_eq(lvl1, lvl1, tight_lvl))
+        self.assertEqual(tight_lvl.level_branches, 0)
+        with self.assertRaises(KernelError) as lvl_exc:
+            level_eq(lvl1, lvl2, tight_lvl)
+        self.assertEqual(lvl_exc.exception.code, "E-LIMIT:LEVEL_BRANCH")
+
+        # Differential parity on WASM ops 2, 5, 6 for S2/S3/S1
+        s1_pkt = _seal_dcert(
+            1, [_build_def_bytes(1, "s1d", Term.type0(), Term.prop(), stratum_u8=1)]
+        )
+        frame5 = b"".join((bytes(20), _pack_u32(len(s2_pkt)), s2_pkt, _pack_u32(len(s2_pkt)), s2_pkt))
+        frame6 = b"".join((bytes(20), _pack_u32(len(s1_pkt)), s1_pkt))
+        wasm_out = _wasm_kernel_batch([(2, s2_pkt), (2, s3_pkt), (5, frame5), (6, frame6)])
+        self.assertEqual(wasm_out[0]["code"], "E-FW2-TAINT-DROP")
+        self.assertEqual(wasm_out[1]["code"], "E-FW2-OFFER-LEAN-ANCHOR")
+        self.assertTrue(wasm_out[2]["ok"])
+        self.assertEqual(wasm_out[2]["stratum"], "S2")
+        self.assertTrue(wasm_out[3]["ok"])
+        self.assertEqual(wasm_out[3]["stratum"], "S1")
 
 
 if __name__ == "__main__":

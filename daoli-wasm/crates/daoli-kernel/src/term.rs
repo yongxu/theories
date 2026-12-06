@@ -510,6 +510,24 @@ impl Term {
         Ok((cur, rev_args))
     }
 
+    /// Unwrap nested `App` spines by move into `(head, rev_args)` where
+    /// `rev_args` starts with the outermost argument.
+    pub(crate) fn unfold_apps_owned(
+        mut self,
+        budget: &mut KernelBudget,
+    ) -> Result<(Term, Vec<Term>), KernelError> {
+        let mut rev_args: Vec<Term> = Vec::new();
+        let mut depth = 0u32;
+        while let Term::App(f, a) = self {
+            depth += 1;
+            budget.check_depth(depth)?;
+            budget.charge_traversal()?;
+            push_pending(&mut rev_args, *a, budget)?;
+            self = *f;
+        }
+        Ok((self, rev_args))
+    }
+
     /// Rebuild `App(App(head, a0), a1)...` iteratively.
     pub fn mk_apps(mut head: Term, args: Vec<Term>, budget: &mut KernelBudget) -> Result<Term, KernelError> {
         for a in args {
