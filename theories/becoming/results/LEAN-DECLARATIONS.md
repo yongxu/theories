@@ -14,7 +14,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 |---|---:|---:|
 | [Becoming pure core](lean-declarations/becoming-core.md) | 594 | 27,269 |
 | [Becoming instances and applications](lean-declarations/becoming-ring.md) | 19 | 1,090 |
-| [Becoming active periphery](lean-declarations/becoming-periphery.md) | 543 | 11,607 |
+| [Becoming active periphery](lean-declarations/becoming-periphery.md) | 544 | 11,629 |
 | [The ethics and the generative direction](lean-declarations/ethics.md) | 139 | 2,533 |
 | [Valuation development and liangzhi](lean-declarations/valuation.md) | 19 | 202 |
 | [Attainable inquiry, contact and process laws](lean-declarations/inquiry.md) | 71 | 1,864 |
@@ -692,6 +692,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [FrustrationGluingCore.lean](lean-declarations/becoming-periphery-part-1.md#module-81a535db0314) | Becoming active periphery |
 | [FrustrationPhaseBridge.lean](lean-declarations/becoming-periphery-part-1.md#module-dad7d75ff32d) | Becoming active periphery |
 | [FulfillmentStatus.lean](lean-declarations/shared.md#module-641fa8f3ad8b) | Organizational formation through revisable evaluation |
+| [FullPictureBridge.lean](lean-declarations/becoming-periphery-part-6.md#module-4148de474ec1) | Becoming active periphery |
 | [FunctionGraphs.lean](lean-declarations/abstraction.md#module-967f5a53d7df) | Abstraction, applicability and constitution |
 | [GHZQuantumPrimitives.lean](lean-declarations/becoming-periphery-part-5.md#module-ea40f9d1ff2f) | Becoming active periphery |
 | [Gain.lean](lean-declarations/becoming-core-part-3.md#module-188ce1040026) | Becoming pure core |

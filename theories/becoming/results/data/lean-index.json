@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3011,
-    "distinct_byte_contents": 2631,
+    "lean_paths": 3012,
+    "distinct_byte_contents": 2632,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1817
+      "working-source": 1818
     },
-    "working_named_theorem_lemma_occurrences": 52178,
-    "working_explicit_named_declaration_occurrences": 80114,
+    "working_named_theorem_lemma_occurrences": 52200,
+    "working_explicit_named_declaration_occurrences": 80142,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 543,
+      "becoming-periphery": 544,
       "becoming-ring": 19,
       "concern": 15,
       "core": 183,
@@ -26834,12 +26834,11 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence.lean",
-      "sha256": "718084d60d0d9ad76aa5687fb46b2828ec63dea9881f7e82771db0860936fc0b",
+      "sha256": "f023366a001f831fa282b5840c772e8fc579d9bba807fcb96d26351cb0332aac",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "experiments/structural-recurrence-boundary-trial/README.md",
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md"
       ],
@@ -26858,8 +26857,20 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean",
+      "sha256": "638228b58a4d982e57907e2d994c0c21385e22c1bc97e628038b95335022932d",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean",
-      "sha256": "555c9eaf04ea914ee3ff51813405bf63d2f59e3c0b791ad3d6d59b317322ee5f",
+      "sha256": "6a3234a8fd2c9d83659ac01aadc3d038deea34e0888bb9c92c207420f916e5eb",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -291809,149 +291820,6 @@
       },
       "print_axioms_commands": 0
     },
-    "555c9eaf04ea914ee3ff51813405bf63d2f59e3c0b791ad3d6d59b317322ee5f": {
-      "byte_size": 6528,
-      "line_count": 128,
-      "imports": [
-        "Becoming.Kernel.Modal"
-      ],
-      "declarations": [
-        {
-          "kind": "structure",
-          "name": "VitalityProfile",
-          "qualified_name_hint": "StructuralRecurrence.VitalityProfile",
-          "line": 29
-        },
-        {
-          "kind": "def",
-          "name": "MeetsL0",
-          "qualified_name_hint": "StructuralRecurrence.MeetsL0",
-          "line": 37
-        },
-        {
-          "kind": "def",
-          "name": "MeetsL1",
-          "qualified_name_hint": "StructuralRecurrence.MeetsL1",
-          "line": 41
-        },
-        {
-          "kind": "def",
-          "name": "MeetsL2",
-          "qualified_name_hint": "StructuralRecurrence.MeetsL2",
-          "line": 45
-        },
-        {
-          "kind": "def",
-          "name": "MeetsL3",
-          "qualified_name_hint": "StructuralRecurrence.MeetsL3",
-          "line": 49
-        },
-        {
-          "kind": "def",
-          "name": "MeetsL4",
-          "qualified_name_hint": "StructuralRecurrence.MeetsL4",
-          "line": 53
-        },
-        {
-          "kind": "theorem",
-          "name": "l1_implies_l0",
-          "qualified_name_hint": "StructuralRecurrence.l1_implies_l0",
-          "line": 56
-        },
-        {
-          "kind": "theorem",
-          "name": "l2_implies_l1",
-          "qualified_name_hint": "StructuralRecurrence.l2_implies_l1",
-          "line": 57
-        },
-        {
-          "kind": "theorem",
-          "name": "l3_implies_l2",
-          "qualified_name_hint": "StructuralRecurrence.l3_implies_l2",
-          "line": 58
-        },
-        {
-          "kind": "theorem",
-          "name": "l4_implies_l3",
-          "qualified_name_hint": "StructuralRecurrence.l4_implies_l3",
-          "line": 59
-        },
-        {
-          "kind": "theorem",
-          "name": "l4_implies_l0",
-          "qualified_name_hint": "StructuralRecurrence.l4_implies_l0",
-          "line": 61
-        },
-        {
-          "kind": "theorem",
-          "name": "l0_separates_from_l1",
-          "qualified_name_hint": "StructuralRecurrence.l0_separates_from_l1",
-          "line": 67
-        },
-        {
-          "kind": "theorem",
-          "name": "l1_separates_from_l2",
-          "qualified_name_hint": "StructuralRecurrence.l1_separates_from_l2",
-          "line": 72
-        },
-        {
-          "kind": "theorem",
-          "name": "l2_separates_from_l3",
-          "qualified_name_hint": "StructuralRecurrence.l2_separates_from_l3",
-          "line": 77
-        },
-        {
-          "kind": "theorem",
-          "name": "l3_separates_from_l4",
-          "qualified_name_hint": "StructuralRecurrence.l3_separates_from_l4",
-          "line": 82
-        },
-        {
-          "kind": "theorem",
-          "name": "l4_inhabited",
-          "qualified_name_hint": "StructuralRecurrence.l4_inhabited",
-          "line": 87
-        },
-        {
-          "kind": "theorem",
-          "name": "l3_lossy_summary_blind",
-          "qualified_name_hint": "StructuralRecurrence.l3_lossy_summary_blind",
-          "line": 95
-        },
-        {
-          "kind": "theorem",
-          "name": "l4_refined_readout_separates",
-          "qualified_name_hint": "StructuralRecurrence.l4_refined_readout_separates",
-          "line": 105
-        },
-        {
-          "kind": "inductive",
-          "name": "DrainState",
-          "qualified_name_hint": "StructuralRecurrence.DrainState",
-          "line": 112
-        },
-        {
-          "kind": "theorem",
-          "name": "l3_blind_vs_l4_separates_witness",
-          "qualified_name_hint": "StructuralRecurrence.l3_blind_vs_l4_separates_witness",
-          "line": 119
-        }
-      ],
-      "declaration_counts": {
-        "def": 5,
-        "inductive": 1,
-        "structure": 1,
-        "theorem": 13
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "55a069ca07199c6c127fb2e23c1c0de4a0fe2584ce492d4fcb2d943535db37a6": {
       "byte_size": 31427,
       "line_count": 554,
@@ -336795,6 +336663,124 @@
       },
       "print_axioms_commands": 0
     },
+    "638228b58a4d982e57907e2d994c0c21385e22c1bc97e628038b95335022932d": {
+      "byte_size": 15298,
+      "line_count": 268,
+      "imports": [
+        "StructuralRecurrence.Core",
+        "StructuralRecurrence.VitalitySpectrum",
+        "Becoming.DeadlineCore",
+        "Becoming.DownstreamConcernAndMediatedReturn",
+        "Becoming.ClosedCapture",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "truth_not_entails_empirical_certification",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.truth_not_entails_empirical_certification",
+          "line": 49
+        },
+        {
+          "kind": "theorem",
+          "name": "prefix_monitor_cannot_certify_eternal",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.prefix_monitor_cannot_certify_eternal",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "feasibility_boundary_diagnosis_vs_turnaround",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.feasibility_boundary_diagnosis_vs_turnaround",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "exact_diagnosis_late_vs_in_time_witness",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.exact_diagnosis_late_vs_in_time_witness",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "closed_capture_inTime_vs_late_boundary",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.closed_capture_inTime_vs_late_boundary",
+          "line": 115
+        },
+        {
+          "kind": "theorem",
+          "name": "mediated_latency_excess_impossibility",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.mediated_latency_excess_impossibility",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "l4_not_entails_towardLife",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.l4_not_entails_towardLife",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "a2_not_entails_towardLife",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.a2_not_entails_towardLife",
+          "line": 167
+        },
+        {
+          "kind": "theorem",
+          "name": "l4_admits_clearEyed_one_way_drain",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.l4_admits_clearEyed_one_way_drain",
+          "line": 182
+        },
+        {
+          "kind": "structure",
+          "name": "JointAgentPair",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.JointAgentPair",
+          "line": 198
+        },
+        {
+          "kind": "def",
+          "name": "MutualAgreement",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.MutualAgreement",
+          "line": 206
+        },
+        {
+          "kind": "theorem",
+          "name": "collusive_agreement_not_entails_towardLife",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.collusive_agreement_not_entails_towardLife",
+          "line": 212
+        },
+        {
+          "kind": "theorem",
+          "name": "agreement_not_entails_external_renewal",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.agreement_not_entails_external_renewal",
+          "line": 229
+        },
+        {
+          "kind": "theorem",
+          "name": "towardLife_not_entails_viability",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.towardLife_not_entails_viability",
+          "line": 241
+        },
+        {
+          "kind": "theorem",
+          "name": "towardLife_not_entails_classUnceasing",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.towardLife_not_entails_classUnceasing",
+          "line": 256
+        }
+      ],
+      "declaration_counts": {
+        "def": 1,
+        "structure": 1,
+        "theorem": 13
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "6388fd9a3ba58aedb78de84ef8c44af227e5033b4524db1085772aae1bfd22b0": {
       "byte_size": 12816,
       "line_count": 269,
@@ -354229,6 +354215,227 @@
         "unsafe": []
       },
       "print_axioms_commands": 11
+    },
+    "6a3234a8fd2c9d83659ac01aadc3d038deea34e0888bb9c92c207420f916e5eb": {
+      "byte_size": 9772,
+      "line_count": 193,
+      "imports": [
+        "Becoming.Kernel.Modal"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "VitalityProfile",
+          "qualified_name_hint": "StructuralRecurrence.VitalityProfile",
+          "line": 27
+        },
+        {
+          "kind": "def",
+          "name": "MeetsL0",
+          "qualified_name_hint": "StructuralRecurrence.MeetsL0",
+          "line": 35
+        },
+        {
+          "kind": "def",
+          "name": "MeetsL1",
+          "qualified_name_hint": "StructuralRecurrence.MeetsL1",
+          "line": 39
+        },
+        {
+          "kind": "def",
+          "name": "MeetsL2",
+          "qualified_name_hint": "StructuralRecurrence.MeetsL2",
+          "line": 43
+        },
+        {
+          "kind": "def",
+          "name": "MeetsA1",
+          "qualified_name_hint": "StructuralRecurrence.MeetsA1",
+          "line": 47
+        },
+        {
+          "kind": "def",
+          "name": "MeetsA2",
+          "qualified_name_hint": "StructuralRecurrence.MeetsA2",
+          "line": 52
+        },
+        {
+          "kind": "def",
+          "name": "MeetsL3",
+          "qualified_name_hint": "StructuralRecurrence.MeetsL3",
+          "line": 56
+        },
+        {
+          "kind": "def",
+          "name": "MeetsL4",
+          "qualified_name_hint": "StructuralRecurrence.MeetsL4",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "SpectrumLe",
+          "qualified_name_hint": "StructuralRecurrence.SpectrumLe",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "spectrumLe_refl",
+          "qualified_name_hint": "StructuralRecurrence.spectrumLe_refl",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "spectrumLe_trans",
+          "qualified_name_hint": "StructuralRecurrence.spectrumLe_trans",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "l1_implies_l0",
+          "qualified_name_hint": "StructuralRecurrence.l1_implies_l0",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "l2_implies_l1",
+          "qualified_name_hint": "StructuralRecurrence.l2_implies_l1",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "l3_implies_l2",
+          "qualified_name_hint": "StructuralRecurrence.l3_implies_l2",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "l4_implies_l3",
+          "qualified_name_hint": "StructuralRecurrence.l4_implies_l3",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "a2_implies_a1",
+          "qualified_name_hint": "StructuralRecurrence.a2_implies_a1",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "l3_implies_a1",
+          "qualified_name_hint": "StructuralRecurrence.l3_implies_a1",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "l4_implies_a2",
+          "qualified_name_hint": "StructuralRecurrence.l4_implies_a2",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "l4_implies_l0",
+          "qualified_name_hint": "StructuralRecurrence.l4_implies_l0",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "l4_iff_l2_and_a2",
+          "qualified_name_hint": "StructuralRecurrence.l4_iff_l2_and_a2",
+          "line": 94
+        },
+        {
+          "kind": "theorem",
+          "name": "l0_separates_from_l1",
+          "qualified_name_hint": "StructuralRecurrence.l0_separates_from_l1",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "l1_separates_from_l2",
+          "qualified_name_hint": "StructuralRecurrence.l1_separates_from_l2",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "l2_separates_from_l3",
+          "qualified_name_hint": "StructuralRecurrence.l2_separates_from_l3",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "l3_separates_from_l4",
+          "qualified_name_hint": "StructuralRecurrence.l3_separates_from_l4",
+          "line": 116
+        },
+        {
+          "kind": "theorem",
+          "name": "a1_separates_from_a2",
+          "qualified_name_hint": "StructuralRecurrence.a1_separates_from_a2",
+          "line": 121
+        },
+        {
+          "kind": "theorem",
+          "name": "a2_without_l2_software_agent_witness",
+          "qualified_name_hint": "StructuralRecurrence.a2_without_l2_software_agent_witness",
+          "line": 129
+        },
+        {
+          "kind": "theorem",
+          "name": "l2_a2_poset_incomparable",
+          "qualified_name_hint": "StructuralRecurrence.l2_a2_poset_incomparable",
+          "line": 135
+        },
+        {
+          "kind": "theorem",
+          "name": "l4_inhabited",
+          "qualified_name_hint": "StructuralRecurrence.l4_inhabited",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "l3_lossy_summary_blind",
+          "qualified_name_hint": "StructuralRecurrence.l3_lossy_summary_blind",
+          "line": 151
+        },
+        {
+          "kind": "theorem",
+          "name": "l4_refined_readout_separates",
+          "qualified_name_hint": "StructuralRecurrence.l4_refined_readout_separates",
+          "line": 161
+        },
+        {
+          "kind": "inductive",
+          "name": "DrainState",
+          "qualified_name_hint": "StructuralRecurrence.DrainState",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "l3_blind_vs_l4_separates_witness",
+          "qualified_name_hint": "StructuralRecurrence.l3_blind_vs_l4_separates_witness",
+          "line": 175
+        },
+        {
+          "kind": "inductive",
+          "name": "Orientation",
+          "qualified_name_hint": "StructuralRecurrence.Orientation",
+          "line": 188
+        }
+      ],
+      "declaration_counts": {
+        "def": 8,
+        "inductive": 2,
+        "structure": 1,
+        "theorem": 22
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "6a370047dcceda88ddee1c90fddbfb96f9ec3801184ff4f0c71b08d66d8cca41": {
       "byte_size": 10742,
@@ -378138,25 +378345,6 @@
         "structure": 2,
         "theorem": 64
       },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "718084d60d0d9ad76aa5687fb46b2828ec63dea9881f7e82771db0860936fc0b": {
-      "byte_size": 1216,
-      "line_count": 20,
-      "imports": [
-        "StructuralRecurrence.Core",
-        "StructuralRecurrence.VitalitySpectrum",
-        "StructuralRecurrence.Witnesses"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -763048,6 +763236,26 @@
         "def": 7,
         "theorem": 15
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "f023366a001f831fa282b5840c772e8fc579d9bba807fcb96d26351cb0332aac": {
+      "byte_size": 1767,
+      "line_count": 26,
+      "imports": [
+        "StructuralRecurrence.Core",
+        "StructuralRecurrence.VitalitySpectrum",
+        "StructuralRecurrence.Witnesses",
+        "StructuralRecurrence.FullPictureBridge"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
