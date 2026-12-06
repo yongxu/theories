@@ -218,7 +218,7 @@ class TestEpistemicConcernUnificationTampers(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
             p = Path(td) / "UnusedPremise.lean"
             p.write_text(
-                "theorem sneakyUnused (unusedPrem : True) : True := trivial\n",
+                "theorem sneakyUnused (_unusedPrem : True) : True := trivial\n",
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(RuntimeError, r"unused theorem premise"):

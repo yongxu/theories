@@ -134,7 +134,8 @@ probes, echo tracking, and Tier-1 audit prefixes (`验 ⊭`, `NEVER_CERTIFIED_BY
 theorem epistemic_concern_model_world_boundary : UnificationModelWorldWall := by
   have hHa4Echo := AestheticMirrorHA4Dynamics.asymmetric_iss_boundary_separations
   have hDouble := ObservedScopeTruncation.apparent_zero_return_not_entails_true_one_way
-    (fun _ : Unit => True) trivial (fun b : Bool => b = true) Bool.noConfusion
+    (fun _ : Unit => True) (d := ()) trivial (fun b : Bool => b = true) (v₀ := false)
+    (fun h => Bool.noConfusion h)
   exact {
     endogenousFiniteProbingWall := fun T cert hCl =>
       (EndogenousDiscovery.SemanticGrounding.finite_probing_never_certifies_eternal_grounding T).2.2.2.1 cert hCl
