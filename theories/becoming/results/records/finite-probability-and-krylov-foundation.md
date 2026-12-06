@@ -30,7 +30,7 @@
 - Normalized stochastic Markov kernels trivially satisfy survVec K w s = 1 for all words w, so FiberLumpable observable-horizon reduction carries distinguishing power only for substochastic or general real survival/reward matrices.
 - FiberLumpable is an intrinsic invariance on K; for prescribed (K, L) it does not force zero rowDefect without a compatible L (fixed_macro_nonzero_rowDefect_witness).
 - Does not prove that empirical transition dynamics are finite, time-homogeneous, or exactly FiberLumpable (Rule 2).
-- **Counterexample:** empty_source_infeasible refutes FinDist U under IsEmpty U; lumpable_obs_horizon_one_witness gives a substochastic 3-state/2-observation FiberLumpable system where length-0 agrees and length 1 = card Bool - 1 < card (Fin 3) - 1 separates. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean)
+- **Counterexample:** empty_source_infeasible refutes FinDist U under IsEmpty U; lumpable_obs_horizon_one_witness gives a substochastic 3-state/2-observation FiberLumpable system where length-0 agrees and length 1 = card Bool - 1 < card (Fin 3) - 1 separates. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/FiniteProbKrylov.lean)
 
 **Standard boundaries:** No ethical premise and no Lean axiom is used. · Contains no ethical predicate and evaluates neither arising nor ceasing. · Stated for discrete steps. · A law of the formal model; its correspondence to actual systems is a separate obligation. · Names follow the structural naming criteria and are adopted only where the statement has their exact meaning; readings are interpretations, open to revision. · The model omits relations; what it omits it neither shows nor rules out.
 
@@ -39,7 +39,7 @@
 
 Record dated Wave 1, 24 November 2026. Machine-checked by -O-safe Lean 4.30.0-rc2 Mathlib checker (receipt 20261124T172818.351051Z): all 33 declaration audits (21 theorems, 12 defs/structures, 0 private) pass under standard axioms [Classical.choice, Quot.sound, propext] with 0 sorryAx and 0 forbidden market words. Consumed by ObservationalFidelity, SurvivalDistinguishability, ConsequenceDuality, and DualityBridges (FinDist becomes an abbrev for FiniteProb.FinDist while explicit theorem signatures stay intact).
 
-Canonical source: [FiniteProbKrylov.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean)
+Canonical source: [FiniteProbKrylov.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/FiniteProbKrylov.lean)
 
 <a id="next--下一步"></a>
 ## Next
@@ -67,9 +67,7 @@ Eliminates duplicated FinDist/TV and Krylov code across four Mathlib periphery m
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [FiniteProbKrylov.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean) | — |
-| integration | [check_finite_prob_krylov.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/check_finite_prob_krylov.py) | — |
-| receipt | [finite-prob-krylov-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/finite-prob-krylov-verification.json) | — |
+| integration | [check_probability_core.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/check_probability_core.py) | — |
 | proof | [FiniteProbKrylov.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/FiniteProbKrylov.lean) | `FiniteProb.FinDist`, `FiniteProb.FinDist.ext`, `FiniteProb.diracDist`, `FiniteProb.pushforward`, `FiniteProb.pushforward_comp`, `FiniteProb.tvDist`, `FiniteProb.tvDist_nonneg`, `FiniteProb.tvDist_self`, `FiniteProb.tvDist_symm`, `FiniteProb.tvDist_eq_zero_iff`, `FiniteProb.tvDist_triangle`, `FiniteProb.tvDist_pushforward_le`, `FiniteProb.massOutside`, `FiniteProb.massOutside_nonneg`, `FiniteProb.optimal_query_tv_floor`, `FiniteProb.empty_source_infeasible`, `FiniteKrylov.stepOp`, `FiniteKrylov.stepLinearMap`, `FiniteKrylov.wordVec`, `FiniteKrylov.survVec`, `FiniteKrylov.krylovSub`, `FiniteKrylov.krylovSub_mono`, `FiniteKrylov.stepLinearMap_mem_krylovSub_succ`, `FiniteKrylov.krylovSub_step_eq_of_eq`, `FiniteKrylov.krylovSub_stabilizes_from`, `FiniteKrylov.krylovSub_stabilizes_before_rank`, `FiniteKrylov.krylovSub_stabilizes_before_card`, `FiniteKrylov.wordVec_mem_krylovSub_pred`, `FiniteKrylov.FiberLumpable`, `FiniteKrylov.pullbackLinear`, `FiniteKrylov.mem_range_pullbackLinear_iff`, `FiniteKrylov.survival_indistinguishable_iff_le_obs_pred`, `FiniteKrylov.lumpable_obs_horizon_one_witness` |
 | receipt | [probability-core-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json) | — |
 

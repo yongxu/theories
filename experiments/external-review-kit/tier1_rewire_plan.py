@@ -188,10 +188,29 @@ def _strip_lean_comments(text: str) -> str:
 def _scan_shell_metadata(lean_root: Path, spec: ShellSpec) -> dict[str, Any]:
     shell_path = lean_root / spec.shell_rel_path
     canonical_path = lean_root / spec.canonical_rel_path
-    if not shell_path.is_file():
-        raise RuntimeError(f"Missing shell Lean file: {spec.shell_rel_path}")
     if not canonical_path.is_file():
         raise RuntimeError(f"Missing canonical target Lean file: {spec.canonical_rel_path}")
+
+    canonical_text = canonical_path.read_text(encoding="utf-8")
+    canonical_ns = re.findall(r"^\s*namespace\s+(\S+)", canonical_text, re.MULTILINE)
+    missing_ns = [ns for ns in spec.expected_namespaces if ns not in canonical_ns]
+    if missing_ns:
+        raise RuntimeError(
+            f"Canonical target {spec.canonical_rel_path} missing expected namespaces: {missing_ns}"
+        )
+
+    if not shell_path.is_file():
+        return {
+            "shell_module": spec.shell_module,
+            "canonical_import": spec.canonical_import,
+            "shell_rel_path": (LEAN_REL_ROOT / spec.shell_rel_path).as_posix(),
+            "canonical_rel_path": (LEAN_REL_ROOT / spec.canonical_rel_path).as_posix(),
+            "shell_retired_in_m5": True,
+            "shell_file_exists": False,
+            "shell_declaration_count": 0,
+            "canonical_namespaces_verified": list(spec.expected_namespaces),
+            "open_namespaces_preserved": True,
+        }
 
     shell_text = shell_path.read_text(encoding="utf-8")
     stripped_shell = _strip_lean_comments(shell_text)
@@ -211,19 +230,13 @@ def _scan_shell_metadata(lean_root: Path, spec: ShellSpec) -> dict[str, Any]:
             f"Shell {spec.shell_rel_path} does not forward to `{expected_forward}`"
         )
 
-    canonical_text = canonical_path.read_text(encoding="utf-8")
-    canonical_ns = re.findall(r"^\s*namespace\s+(\S+)", canonical_text, re.MULTILINE)
-    missing_ns = [ns for ns in spec.expected_namespaces if ns not in canonical_ns]
-    if missing_ns:
-        raise RuntimeError(
-            f"Canonical target {spec.canonical_rel_path} missing expected namespaces: {missing_ns}"
-        )
-
     return {
         "shell_module": spec.shell_module,
         "canonical_import": spec.canonical_import,
         "shell_rel_path": (LEAN_REL_ROOT / spec.shell_rel_path).as_posix(),
         "canonical_rel_path": (LEAN_REL_ROOT / spec.canonical_rel_path).as_posix(),
+        "shell_retired_in_m5": False,
+        "shell_file_exists": True,
         "shell_declaration_count": len(shell_decl_hits),
         "canonical_namespaces_verified": list(spec.expected_namespaces),
         "open_namespaces_preserved": True,
@@ -340,7 +353,10 @@ def _scan_secondary_references(lean_root: Path, manifest: dict[str, Any], state:
                     "checker": mod.get("checker"),
                 }
             )
-    if len(manifest_shells) != 2 or any(m.get("role") != "compat-alias" for m in manifest_shells):
+    if state == "shells_retired":
+        if manifest_shells:
+            raise RuntimeError(f"Expected 0 compat-alias shell entries in manifest post-M5, got: {manifest_shells}")
+    elif len(manifest_shells) != 2 or any(m.get("role") != "compat-alias" for m in manifest_shells):
         raise RuntimeError(f"Expected 2 compat-alias shell entries in manifest, got: {manifest_shells}")
 
     checker_updates: list[dict[str, Any]] = []
@@ -360,47 +376,88 @@ def _scan_secondary_references(lean_root: Path, manifest: dict[str, Any], state:
             'L2_ALLOWED_IMPORTS updated to canonical "ProbabilityCore.FiniteProbKrylov" (UFOLD1)',
         )
     )
-    rules: tuple[tuple[str, str, str, str], ...] = (
-        ed_rule,
-        (
-            "crypto-closure/check_crypto_closure.py",
-            "observational-fidelity/ObservationalFidelity.lean",
-            "keep_during_rewire_update_on_shell_retire",
-            "FROZEN list names shell path; keep during caller rewire, drop/update only on atomic M5 shell retirement",
-        ),
-        (
-            "probability-closure/check_probability_closure.py",
-            '"ObservationalFidelity"',
-            "keep_denylist_entry",
-            "L1_FORBIDDEN_IMPORTS already blocks both ObservationalFidelity and ObservationalChannels; keep both",
-        ),
-        (
-            "probability-closure/test_probability_closure_tampers.py",
-            r"AUDIT_IMPORT\tObservationalFidelity",
-            "rewire_or_keep_audit_tamper",
-            "Update tamper fixture if shell is retired; until M5 retirement, keep/verify against ObservationalChannels.ObservationalFidelity",
-        ),
-        (
-            "endogenous-discovery/test_endogenous_discovery_tampers.py",
-            "import ObservationalFidelity",
-            "keep_denylist_tamper",
-            "L1 negative tamper test for forbidden L2 import; keep intact",
-        ),
-        (
-            "daoli-l2/check_daoli_native.py",
-            "_root_.ObservationalFidelity.FinDist",
-            "no_change_namespace_preserved",
-            "References kernel namespace _root_.ObservationalFidelity.FinDist, preserved identically by ObservationalChannels.ObservationalFidelity",
-        ),
-        (
-            "quantitative-transfer/check_quantitative_transfer.py",
-            "ObservationalFidelity",
-            "docstring_only_optional",
-            "Prose/SCOPE mention only; namespace ObservationalFidelity preserved identically",
-        ),
-    )
+    if state == "shells_retired":
+        cc_text = (lean_root / "crypto-closure/check_crypto_closure.py").read_text(encoding="utf-8")
+        if "observational-fidelity/ObservationalFidelity.lean" in cc_text or "layer-joins/LayerJoins" in cc_text:
+            raise RuntimeError("Retired shell paths still present in crypto-closure/check_crypto_closure.py FROZEN list")
+        pc_tamp_text = (lean_root / "probability-closure/test_probability_closure_tampers.py").read_text(encoding="utf-8")
+        if r"AUDIT_IMPORT\tObservationalFidelity" in pc_tamp_text:
+            raise RuntimeError("Legacy AUDIT_IMPORT\\tObservationalFidelity mock still present in test_probability_closure_tampers.py")
+        rules: tuple[tuple[str, str, str, str], ...] = (
+            ed_rule,
+            (
+                "probability-closure/check_probability_closure.py",
+                '"ObservationalFidelity"',
+                "keep_denylist_entry",
+                "L1_FORBIDDEN_IMPORTS continues to block both ObservationalFidelity and ObservationalChannels (UFOLD1-4)",
+            ),
+            (
+                "probability-closure/test_probability_closure_tampers.py",
+                r"AUDIT_IMPORT\tObservationalChannels.ObservationalFidelity",
+                "rewired_audit_tamper_post_m5",
+                "Mock audit import updated to canonical ObservationalChannels.ObservationalFidelity in M5",
+            ),
+            (
+                "endogenous-discovery/test_endogenous_discovery_tampers.py",
+                "import ObservationalFidelity",
+                "keep_denylist_tamper",
+                "L1 negative tamper test for forbidden L2 import kept intact post-M5 (UFOLD1-4)",
+            ),
+            (
+                "daoli-l2/check_daoli_native.py",
+                "_root_.ObservationalFidelity.FinDist",
+                "no_change_namespace_preserved",
+                "References kernel namespace _root_.ObservationalFidelity.FinDist, preserved identically by ObservationalChannels.ObservationalFidelity",
+            ),
+            (
+                "quantitative-transfer/check_quantitative_transfer.py",
+                "ObservationalFidelity",
+                "docstring_only_optional",
+                "Prose/SCOPE mention only; namespace ObservationalFidelity preserved identically",
+            ),
+        )
+    else:
+        rules = (
+            ed_rule,
+            (
+                "crypto-closure/check_crypto_closure.py",
+                "observational-fidelity/ObservationalFidelity.lean",
+                "keep_during_rewire_update_on_shell_retire",
+                "FROZEN list names shell path; keep during caller rewire, drop/update only on atomic M5 shell retirement",
+            ),
+            (
+                "probability-closure/check_probability_closure.py",
+                '"ObservationalFidelity"',
+                "keep_denylist_entry",
+                "L1_FORBIDDEN_IMPORTS already blocks both ObservationalFidelity and ObservationalChannels; keep both",
+            ),
+            (
+                "probability-closure/test_probability_closure_tampers.py",
+                r"AUDIT_IMPORT\tObservationalFidelity",
+                "rewire_or_keep_audit_tamper",
+                "Update tamper fixture if shell is retired; until M5 retirement, keep/verify against ObservationalChannels.ObservationalFidelity",
+            ),
+            (
+                "endogenous-discovery/test_endogenous_discovery_tampers.py",
+                "import ObservationalFidelity",
+                "keep_denylist_tamper",
+                "L1 negative tamper test for forbidden L2 import; keep intact",
+            ),
+            (
+                "daoli-l2/check_daoli_native.py",
+                "_root_.ObservationalFidelity.FinDist",
+                "no_change_namespace_preserved",
+                "References kernel namespace _root_.ObservationalFidelity.FinDist, preserved identically by ObservationalChannels.ObservationalFidelity",
+            ),
+            (
+                "quantitative-transfer/check_quantitative_transfer.py",
+                "ObservationalFidelity",
+                "docstring_only_optional",
+                "Prose/SCOPE mention only; namespace ObservationalFidelity preserved identically",
+            ),
+        )
 
-    if state == "fulfilled_zero_remaining_callers":
+    if state in ("fulfilled_zero_remaining_callers", "shells_retired"):
         ed_text = (lean_root / "endogenous-discovery/check_endogenous_discovery.py").read_text(encoding="utf-8")
         if '"FiniteProbKrylov"' in ed_text:
             raise RuntimeError('Stale `"FiniteProbKrylov"` allowlist entry still present in check_endogenous_discovery.py')
@@ -542,7 +599,20 @@ def build_plan(repo_root: Path, run_simulation: bool = True) -> dict[str, Any]:
 
     if len(states) != 1:
         raise RuntimeError(f"Inconsistent shell rewire state across specs: {sorted(states)}")
-    state = next(iter(states))
+    caller_state = next(iter(states))
+
+    retired_flags = {bool(s["shell_retired_in_m5"]) for s in shells_summary}
+    if len(retired_flags) != 1:
+        raise RuntimeError(f"Partial shell retirement state across Tier-1 specs: {shells_summary}")
+    shells_retired = next(iter(retired_flags))
+    if shells_retired:
+        if caller_state != "fulfilled_zero_remaining_callers":
+            raise RuntimeError(
+                f"Shell files retired on disk while callers remain unrewired: state={caller_state}"
+            )
+        state = "shells_retired"
+    else:
+        state = caller_state
 
     secondary = _scan_secondary_references(lean_root, manifest, state)
 
@@ -567,9 +637,10 @@ def build_plan(repo_root: Path, run_simulation: bool = True) -> dict[str, Any]:
         }
     else:
         patches = []
+        sim_status = "skipped_shells_retired_in_m5" if state == "shells_retired" else "skipped_already_fulfilled"
         simulation = (
             {
-                "status": "skipped_already_fulfilled",
+                "status": sim_status,
                 "simulated_lean_files": 0,
                 "rewired_import_lines": 0,
                 "leftover_legacy_shell_imports": 0,
@@ -663,6 +734,15 @@ def main(argv: list[str] | None = None) -> int:
             f"files={summary['lean_files_to_rewire']} "
             f"lines={summary['import_lines_to_rewire']} "
             f"sim_leftover={plan['tempdir_simulation']['leftover_legacy_shell_imports']}\n"
+        )
+    elif plan["status"] == "shells_retired":
+        sys.stdout.write(
+            "TIER1_REWIRE_SHELLS_RETIRED "
+            f"shells={summary['compat_shells_targeted']} "
+            f"remaining_packages={summary['remaining_caller_packages_count']} "
+            f"remaining_files={summary['remaining_lean_files']} "
+            f"remaining_lines={summary['remaining_import_lines']} "
+            f"canonical_verified_files={summary['canonical_verified_files']}\n"
         )
     else:
         sys.stdout.write(

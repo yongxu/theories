@@ -1023,15 +1023,16 @@
     {
       "char": "元",
       "tag": "边界与对角",
-      "def_expr": "以指言自读自界而愈增耗之高阶",
+      "def_expr": "聚分流开新读亦以指言自读自界愈增耗之高阶",
       "module": "generative-viability/GenerativeViability/RefinedReadingPartitions.lean",
       "anchors": [
+        "flow_tension_metacog_births_concept_and_opens_correction",
         "metacognitive_diagonal_tower_breaches_cone"
       ],
-      "premise_note": "元认知对角高塔：高阶自封读界不降反增耗散负担",
+      "premise_note": "跨层双向极性算子：X → X元 依流分聚成新元（见 OpenOntology.ScaleCondensation 与流张力生读），元X → 落×贯 经有界透传/分层门升层反身而防对角高塔破耗散锥（见 WorldModelLanguage、DaoliGrammar.Semantics.OrderTower 与 Wall3AST.wall4Gate/称）",
       "role": "invariant",
-      "semantic_status": "name_checked_only",
-      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "RefinedReadingPartitions.lean:244-290 flow_tension_metacog_births_concept_and_opens_correction (post-step reserve divergence triggers splitBy, witnesses OpensAlong on closedLoopProcess, and certifies Viability.Kernel within headroom) & RefinedReadingPartitions.lean:46-85 metacognitive_diagonal_tower_breaches_cone (unbounded Diagonal.unfolding_open cover pays >= n * stepMetaDraw and breaches every finite R_max, while interior c1_coarse_viable_fine_sandwich stays viable). Cross-layer polarity X -> X元 / 元X -> 落×贯 links to OpenOntology.ScaleCondensation, DaoliGrammar.Semantics.OrderTower (L131), Wall3AST.wall4Gate / K_6c (Metatheory.lean:541), and WorldModelLanguage."
     },
     {
       "char": "逾",
@@ -11737,6 +11738,134 @@
       "mechanism_hooks": [],
       "homograph_note": "",
       "residue": "“己欲达而达人”中含“仁”之心愿，“通达”机制即介导贯通。"
+    },
+    {
+      "char": "物",
+      "family": "F1 道体、纹路与演化",
+      "traditions": "道/易/儒/墨",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA2",
+        "SA5"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "于际中承实存量而随步起变之体",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "structural-recurrence/StructuralRecurrence/Core.lean:dissipation_ends_classUnceasing",
+        "structural-recurrence/StructuralRecurrence/FullPictureBridge.lean:left_pole_only_depletes_or_blinds"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "古典‘万物’兼含具象器物与世间品汇，此仅定域为在际中承载实存量、随步起变且无外补则耗尽的载体基底（八字网络 物↔子 之左极）。"
+    },
+    {
+      "char": "子",
+      "family": "F4 关系、秩序与共同体",
+      "traditions": "儒/道/易",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA2",
+        "SA6"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "属于全中分立而随复起之新体",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "structural-recurrence/StructuralRecurrence/Core.lean:diverseReinstantiation_implies_classUnceasing",
+        "structural-recurrence/StructuralRecurrence/Core.lean:classUnceasing_needs_fed_from_beyond"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "人伦血缘亲子或诸子尊称（相分），此仅指在同一演化网中分立复起、承接跨代延展的新承载个体（八字网络 物↔子 之右极）。"
+    },
+    {
+      "char": "位",
+      "family": "F1 道体、纹路与演化",
+      "traditions": "易/儒/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1",
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "跨异体而守同际不变之核",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "structural-recurrence/StructuralRecurrence/Core.lean:seat_core_preserves_arising_and_ceasing",
+        "structural-recurrence/StructuralRecurrence/Core.lean:different_lives_via_yi"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "礼法尊卑爵位或空间方位（相分），此与《易》‘当位/失位’相合，定域为跨不同载体而守同际结构不变之核位，并与‘命’成对构成‘同位异命’（八字网络 位↔命 之左极）。"
+    },
+    {
+      "char": "灵",
+      "family": "F2 明察、学思与认知智慧",
+      "traditions": "道/儒/禅/医",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K3",
+      "sa_rows": [
+        "SA1",
+        "SA3"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "于局内分层耦动而能反观盲分并转策之能",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean:l4_iff_l2_and_a2",
+        "structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean:l3_blind_vs_l4_separates_witness",
+        "structural-recurrence/StructuralRecurrence/FullPictureBridge.lean:stratified_poset_non_total_and_no_terminal_stage"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "灵魂不朽、鬼神灵异或超自然感通（相分），此仅定域为有限局部系统在分层耦应中能识别盲分并及时转策的动力能力（八字网络 灵↔神 之左极，且本身仍不推向生立向）。"
+    },
+    {
+      "char": "神",
+      "family": "F10 超域、空寂与生命气象",
+      "traditions": "易/道/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K5",
+      "sa_rows": [
+        "SA2",
+        "SA5"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "无方无体且跨层自协而永非有限局观所能测尽之开展",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "structural-recurrence/StructuralRecurrence/FullPictureBridge.lean:local_family_never_exhausts_unfolding",
+        "structural-recurrence/StructuralRecurrence/FullPictureBridge.lean:no_complete_internal_readout_of_nontrivial_domain",
+        "structural-recurrence/StructuralRecurrence/FullPictureBridge.lean:cross_diagonal_no_exhaustive_certification_or_readout",
+        "structural-recurrence/StructuralRecurrence/FullPictureBridge.lean:dynamical_nexus_with_unfolding_not_entails_towardLife"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "严禁解释为外部人格神、造物主宰或崇拜对象，亦不作 Lean 标识符；此纯取《周易·系辞》‘神无方而易无体’‘阴阳不测之谓神’之动力学义，定域为跨层自协而永非任何有限局观所能测尽的开放开展（八字网络 灵↔神 之右极；规范立向 愿 / 向〔生〕 独立悬于八字之外，不从神推导出）。"
     }
   ],
   "native_kernel_bindings": [

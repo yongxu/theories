@@ -2864,21 +2864,6 @@ Definitions and types:
 
 </details>
 
-<a id="module-f7e2e8968e2e"></a>
-
-<details>
-<summary>LayerJoins.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean`
-
-Imports: `LayerJoins.SureSafety`, `LayerJoins.SharpCompatibility`, `LayerJoins.ContextJoin`, `LayerJoins.DiagonalImage`, `LayerJoins.PauliCompatibility`, `LayerJoins.ClassicalFamilies`, `LayerJoins.Dephasing`, `LayerJoins.PairwiseTables`, `LayerJoins.GeneratedCones`, `LayerJoins.FiniteSeparation`, `LayerJoins.FinitelyGeneratedCones`, `LayerJoins.DualClosed`, `LayerJoins.ClosedCones`, `LayerJoins.DiscCone`, `LayerJoins.QuantumCone`, `LayerJoins.GlobalTables`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
 <a id="module-619dc251989d"></a>
 
 <details>
@@ -3403,6 +3388,21 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 `experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/HeadlineContracts.lean`
 
 Imports: `QuantumDeepFoundations`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-d741a485ba54"></a>
+
+<details>
+<summary>HeadlineContracts.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/HeadlineContracts.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/HeadlineContracts.lean`
+
+Imports: `QuantumFrontierFoundations`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 

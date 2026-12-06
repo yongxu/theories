@@ -76,7 +76,7 @@ def _verify_lean_refs(trace_spec: Dict[str, Any]) -> List[str]:
         "Becoming": LEAN_ROOT / "becoming",
         "FrontierB": LEAN_ROOT / "frontier-b",
         "OpenFrontier": LEAN_ROOT / "open-frontier",
-        "PassThrough": LEAN_ROOT / "pass-through",
+        "RealDynamics": LEAN_ROOT / "real-dynamics",
         "ConstructiveSynthesis": LEAN_ROOT / "constructive-synthesis",
         "SeeingTheWay": LEAN_ROOT / "seeing-the-way",
     }

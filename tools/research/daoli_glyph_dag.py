@@ -1059,7 +1059,7 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
             f"extra={sorted(seen_l2 - umbrella_thms)}"
         )
 
-    # Check 15: Classical Wisdom Lexicon (198-glyph Firewall-2 & 4D Map Verification)
+    # Check 15: Classical Wisdom Lexicon (Firewall-2 & 4D Map Verification)
     w_entries = data.get("classical_wisdom_map", [])
     if not w_entries:
         errors.append("Missing classical_wisdom_map")
@@ -2472,7 +2472,7 @@ def render_sa_context(data: dict, metrics: dict, computed: dict) -> str:
 
 
 def render_wisdom_lexicon(data: dict, metrics: dict, computed: dict) -> str:
-    """Render the 198-glyph Classical Wisdom Lexicon & 4D Map Coordinate Index."""
+    """Render the Classical Wisdom Lexicon & 4D Map Coordinate Index."""
     w_entries = data["classical_wisdom_map"]
     wfb_thms = computed["wfb_theorems"]
     w_depth = computed["wisdom_depth"]
@@ -2505,7 +2505,7 @@ def render_wisdom_lexicon(data: dict, metrics: dict, computed: dict) -> str:
     lines = [
         AUTO_GENERATED_BANNER,
         "",
-        "# 道理 / 智慧古典总谱：198 字正交展开与 4D 地图定位（Classical Wisdom Orthogonal Lexicon）",
+        f"# 道理 / 智慧古典总谱：{metrics['wisdom_total']} 字正交展开与 4D 地图定位（Classical Wisdom Orthogonal Lexicon）",
         "",
         "[English README](../../../README.md) · [Canonical Map](../topics/CANONICAL-MAP.md) · [Daoli Rosetta](DAOLI-ROSETTA.md) · [全图无环释字总谱](DAOLI-GLYPH-ATLAS.zh.md) · [《道理经》三层对照](DAOLI-JING-TRILAYER.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [L2 无损规范](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [THEWAY](../../../THEWAY.md)",
         "",

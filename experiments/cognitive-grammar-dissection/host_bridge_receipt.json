@@ -294,8 +294,8 @@
       "global_index": 40,
       "family": "LayerJoins",
       "verification_mode": "SEALED_RECEIPT_SHA256_VERIFIED",
-      "module": "LayerJoins.PauliCompatibility",
-      "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json",
+      "module": "QuantumOperatorLayer.PauliCompatibility",
+      "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "constant": "LayerJoins.fin2_real_isPosSemidef",
       "bridge_witness": null,
       "budget": "MATHLIB_STD3",
@@ -305,7 +305,7 @@
         "propext"
       ],
       "source_sha256_verified": true,
-      "source_sha256": "dfa21aee3f2214afed5a9081e1f72a0e3301c171fb01aca508b45907a0398329",
+      "source_sha256": "d16aa4ef2bbc58a632c2de5b1786a7215b613bf68a53ad34ac8caff08fee950c",
       "status": "VERIFIED",
       "errors": []
     },
@@ -313,8 +313,8 @@
       "global_index": 41,
       "family": "LayerJoins",
       "verification_mode": "SEALED_RECEIPT_SHA256_VERIFIED",
-      "module": "LayerJoins.PauliCompatibility",
-      "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json",
+      "module": "QuantumOperatorLayer.PauliCompatibility",
+      "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "constant": "LayerJoins.pauliPlane_psd",
       "bridge_witness": null,
       "budget": "MATHLIB_STD3",
@@ -324,7 +324,7 @@
         "propext"
       ],
       "source_sha256_verified": true,
-      "source_sha256": "dfa21aee3f2214afed5a9081e1f72a0e3301c171fb01aca508b45907a0398329",
+      "source_sha256": "d16aa4ef2bbc58a632c2de5b1786a7215b613bf68a53ad34ac8caff08fee950c",
       "status": "VERIFIED",
       "errors": []
     },
@@ -332,8 +332,8 @@
       "global_index": 42,
       "family": "LayerJoins",
       "verification_mode": "SEALED_RECEIPT_SHA256_VERIFIED",
-      "module": "LayerJoins.PauliCompatibility",
-      "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json",
+      "module": "QuantumOperatorLayer.PauliCompatibility",
+      "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "constant": "LayerJoins.unsharpTableAt_isPosSemidef",
       "bridge_witness": null,
       "budget": "MATHLIB_STD3",
@@ -343,7 +343,7 @@
         "propext"
       ],
       "source_sha256_verified": true,
-      "source_sha256": "dfa21aee3f2214afed5a9081e1f72a0e3301c171fb01aca508b45907a0398329",
+      "source_sha256": "d16aa4ef2bbc58a632c2de5b1786a7215b613bf68a53ad34ac8caff08fee950c",
       "status": "VERIFIED",
       "errors": []
     },
@@ -351,8 +351,8 @@
       "global_index": 43,
       "family": "LayerJoins",
       "verification_mode": "SEALED_RECEIPT_SHA256_VERIFIED",
-      "module": "LayerJoins.PauliCompatibility",
-      "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json",
+      "module": "QuantumOperatorLayer.PauliCompatibility",
+      "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "constant": "LayerJoins.unsharpTableAt_row",
       "bridge_witness": null,
       "budget": "MATHLIB_STD3",
@@ -362,7 +362,7 @@
         "propext"
       ],
       "source_sha256_verified": true,
-      "source_sha256": "dfa21aee3f2214afed5a9081e1f72a0e3301c171fb01aca508b45907a0398329",
+      "source_sha256": "d16aa4ef2bbc58a632c2de5b1786a7215b613bf68a53ad34ac8caff08fee950c",
       "status": "VERIFIED",
       "errors": []
     },
@@ -370,8 +370,8 @@
       "global_index": 44,
       "family": "LayerJoins",
       "verification_mode": "SEALED_RECEIPT_SHA256_VERIFIED",
-      "module": "LayerJoins.PauliCompatibility",
-      "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json",
+      "module": "QuantumOperatorLayer.PauliCompatibility",
+      "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "constant": "LayerJoins.unsharpTableAt_col",
       "bridge_witness": null,
       "budget": "MATHLIB_STD3",
@@ -381,7 +381,7 @@
         "propext"
       ],
       "source_sha256_verified": true,
-      "source_sha256": "dfa21aee3f2214afed5a9081e1f72a0e3301c171fb01aca508b45907a0398329",
+      "source_sha256": "d16aa4ef2bbc58a632c2de5b1786a7215b613bf68a53ad34ac8caff08fee950c",
       "status": "VERIFIED",
       "errors": []
     },
@@ -389,8 +389,8 @@
       "global_index": 45,
       "family": "LayerJoins",
       "verification_mode": "SEALED_RECEIPT_SHA256_VERIFIED",
-      "module": "LayerJoins.PauliCompatibility",
-      "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json",
+      "module": "QuantumOperatorLayer.PauliCompatibility",
+      "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "constant": "LayerJoins.cell_trace_bound",
       "bridge_witness": null,
       "budget": "MATHLIB_STD3",
@@ -400,7 +400,7 @@
         "propext"
       ],
       "source_sha256_verified": true,
-      "source_sha256": "dfa21aee3f2214afed5a9081e1f72a0e3301c171fb01aca508b45907a0398329",
+      "source_sha256": "d16aa4ef2bbc58a632c2de5b1786a7215b613bf68a53ad34ac8caff08fee950c",
       "status": "VERIFIED",
       "errors": []
     },
@@ -408,8 +408,8 @@
       "global_index": 46,
       "family": "LayerJoins",
       "verification_mode": "SEALED_RECEIPT_SHA256_VERIFIED",
-      "module": "LayerJoins.PauliCompatibility",
-      "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json",
+      "module": "QuantumOperatorLayer.PauliCompatibility",
+      "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "constant": "LayerJoins.unsharp_xz_joint_iff",
       "bridge_witness": null,
       "budget": "MATHLIB_STD3",
@@ -419,7 +419,7 @@
         "propext"
       ],
       "source_sha256_verified": true,
-      "source_sha256": "dfa21aee3f2214afed5a9081e1f72a0e3301c171fb01aca508b45907a0398329",
+      "source_sha256": "d16aa4ef2bbc58a632c2de5b1786a7215b613bf68a53ad34ac8caff08fee950c",
       "status": "VERIFIED",
       "errors": []
     },
@@ -427,8 +427,8 @@
       "global_index": 47,
       "family": "LayerJoins",
       "verification_mode": "SEALED_RECEIPT_SHA256_VERIFIED",
-      "module": "LayerJoins.Dephasing",
-      "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dephasing-verification.json",
+      "module": "QuantumOperatorLayer.Dephasing",
+      "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "constant": "LayerJoins.pinch_apply",
       "bridge_witness": null,
       "budget": "MATHLIB_STD3",
@@ -438,7 +438,7 @@
         "propext"
       ],
       "source_sha256_verified": true,
-      "source_sha256": "bcba5f2ec4bba125b89b19e623f4210b924fbbb34e7b1eab828e98ca6d74db7f",
+      "source_sha256": "9bc816a727eeebfa94d28828347da7211db6dc30bd8518585be39cea31624b3a",
       "status": "VERIFIED",
       "errors": []
     },
@@ -598,8 +598,8 @@
       "global_index": 59,
       "family": "PassThrough",
       "verification_mode": "SEALED_RECEIPT_SHA256_VERIFIED",
-      "module": "PassThrough.OperationalDichotomy",
-      "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "module": "RealDynamics.OperationalDichotomy",
+      "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "constant": "PassThrough.residualChannel_apply",
       "bridge_witness": null,
       "budget": "MATHLIB_STD3",
@@ -609,7 +609,7 @@
         "propext"
       ],
       "source_sha256_verified": true,
-      "source_sha256": "9dab08a03f0da0f39893bd74e62970932e2f63c1bba8fb4ee0e212754ff4961f",
+      "source_sha256": "0490b572bbbcc7d6f23dea1f28cb8b4e2b1fc8bab020b74b0dc65fc1357aff54",
       "status": "VERIFIED",
       "errors": []
     },
@@ -617,8 +617,8 @@
       "global_index": 60,
       "family": "PassThrough",
       "verification_mode": "SEALED_RECEIPT_SHA256_VERIFIED",
-      "module": "PassThrough.OperationalDichotomy",
-      "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "module": "RealDynamics.OperationalDichotomy",
+      "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "constant": "PassThrough.prod_one_sub_ge_one_sub_sum",
       "bridge_witness": null,
       "budget": "MATHLIB_STD3",
@@ -628,7 +628,7 @@
         "propext"
       ],
       "source_sha256_verified": true,
-      "source_sha256": "9dab08a03f0da0f39893bd74e62970932e2f63c1bba8fb4ee0e212754ff4961f",
+      "source_sha256": "0490b572bbbcc7d6f23dea1f28cb8b4e2b1fc8bab020b74b0dc65fc1357aff54",
       "status": "VERIFIED",
       "errors": []
     },

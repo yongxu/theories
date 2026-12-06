@@ -39,7 +39,7 @@
 
 The module checkers compile the declarations and audit their axioms. An independent reading checked the threshold necessity against an arbitrary positive joint table, the sharp-Z endpoint, and the entrywise cast of the recording law.
 
-Canonical source: [Dephasing.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean)
+Canonical source: [Dephasing.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/Dephasing.lean)
 
 <a id="next--下一步"></a>
 ## Next
@@ -65,18 +65,7 @@ Our reading is that a classical description can depend on which preparations and
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [Dephasing.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean) | — |
-| integration | [check_dephasing.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_dephasing.py) | — |
-| receipt | [dephasing-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dephasing-verification.json) | — |
-| proof | [PauliCompatibility.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean) | — |
-| integration | [check_pauli_compatibility.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_pauli_compatibility.py) | — |
-| receipt | [pauli-compatibility-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json) | — |
-| proof | [SharpCompatibility.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean) | — |
-| integration | [check_sharp_compatibility.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sharp_compatibility.py) | — |
-| receipt | [sharp-compatibility-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json) | — |
-| proof | [ClassicalFamilies.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean) | — |
-| integration | [check_classical_families.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_classical_families.py) | — |
-| receipt | [classical-families-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json) | — |
+| integration | [check_quantum_operator_layer.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py) | — |
 | provenance | [BRIEF-BUILD.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/classical-from-quantum-2026-12-01/BRIEF-BUILD.md) | — |
 | review | [BRIEF-INSTALL.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/classical-from-quantum-2026-12-01/BRIEF-INSTALL.md) | — |
 | review | [REPORT.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/classical-from-quantum-2026-12-01/REPORT.md) | — |

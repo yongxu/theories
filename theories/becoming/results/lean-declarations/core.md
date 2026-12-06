@@ -186,7 +186,6 @@ This group's 186 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-bb97d8fc46dd"></a>[ImmanentChainDynamics.lean](../lean-declarations/core-part-2.md#module-bb97d8fc46dd) | part 2 | 6 |
 | <a id="module-6c7f262a3d2d"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-6c7f262a3d2d) | part 2 | 0 |
 | <a id="module-4ee6191d002b"></a>[InterconnectedBecomingPhaseTransitions.lean](../lean-declarations/core-part-2.md#module-4ee6191d002b) | part 2 | 10 |
-| <a id="module-f7e2e8968e2e"></a>[LayerJoins.lean](../lean-declarations/core-part-2.md#module-f7e2e8968e2e) | part 2 | 0 |
 | <a id="module-619dc251989d"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-619dc251989d) | part 2 | 0 |
 | <a id="module-6b8e6a0d66ac"></a>[ActualRecovery.lean](../lean-declarations/core-part-2.md#module-6b8e6a0d66ac) | part 2 | 21 |
 | <a id="module-ce2fc7445eba"></a>[EmbeddedEvaluation.lean](../lean-declarations/core-part-2.md#module-ce2fc7445eba) | part 2 | 5 |
@@ -202,6 +201,7 @@ This group's 186 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-4467b65b01d7"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-4467b65b01d7) | part 2 | 0 |
 | <a id="module-6bb27513d46a"></a>[ProbabilisticLearning.lean](../lean-declarations/core-part-2.md#module-6bb27513d46a) | part 2 | 0 |
 | <a id="module-cc5f33b2c829"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-cc5f33b2c829) | part 2 | 0 |
+| <a id="module-d741a485ba54"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-d741a485ba54) | part 2 | 0 |
 | <a id="module-6893ae9233f4"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-6893ae9233f4) | part 2 | 0 |
 | <a id="module-f66f4dba8a1b"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-f66f4dba8a1b) | part 2 | 0 |
 | <a id="module-5d79125faf2b"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-5d79125faf2b) | part 2 | 0 |

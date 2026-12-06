@@ -373,7 +373,7 @@ All four capabilities join back onto the frozen Layer 1 and Layer 2 modules thro
 - All new files live inside the isolated package directory:
   `experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/`
 - **Zero edits** to `Becoming/*.lean`, `Becoming.lean`, `periphery-manifest.json` (`18` entries), `check_foundation_freeze.py`, or `main` until integration.
-- **Build & Verification Harness (`check_quantum_operator_layer.py`):** Mirrors `observational-fidelity/check_observational_fidelity.py` cleanly:
+- **Build & Verification Harness (`check_quantum_operator_layer.py`):** Mirrors `observational-channels/check_observational_channels.py` cleanly:
   - Toolchain: `leanprover/lean4:v4.30.0-rc2` (`~/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean`).
   - `LEAN_PATH`: temporary compilation directory + `~/.cache/becoming-lean` transitive dependencies (`Becoming.OpenComposition`, `Becoming.OplaxHistory`, `Becoming.PacedStock`, `FiniteProbKrylov`, `ObservationalFidelity`, `AlignmentReals`, `BecomingReals`) + `~/repos/生生不息/.lake/packages/*/.lake/build/lib/lean` (Mathlib rev `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`).
   - Enforces: exit `0`, `0` warnings/errors, `0` `sorryAx`, `0` `private`/`lemma`/`class`/unnamed `instance`, `0` forbidden market words in declaration names, `#print axioms` strictly `⊆ {"propext", "Classical.choice", "Quot.sound"}`.

@@ -4,7 +4,7 @@
 
 [English README](../../../README.md) · [Canonical Map](../topics/CANONICAL-MAP.md) · [Formal Kernel](../KERNEL.md) · [Alignment Foundation](../ALIGNMENT-FOUNDATION.md) · [原生字数内核](DAOLI-NATIVE-KERNEL.zh.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [《道理经》三层对照总典](DAOLI-JING-TRILAYER.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md)
 
-> **Scope / 定位声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 根据权威数据源 [`results/data/daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json)（`schema_version: 3.1.0`）自动生成（请勿手改）。它在 **L1 极简汉字密文层** 与 **L3 Lean 4 形式化内核** 之间建立无环依赖拓扑：`30` 个 Tier-0 核心极核 → `239` 个递归衍生字 = **`269` 形式字**（配 `162` 非领域词汇基底 = v2.5 `53` 基核 + v2.6 `109` 零碰撞正交扩展，含 `5` 隔离 `FW2` 模态与 `1` 依然未知 `如` = **`431` 闭集**），配套 **`17`** 跨 FW2 双面字护栏、**三层边界律**（`Tier A 虚 / Tier B 动 化反成坏体用立 / Tier C 20 纯域根`）、**`8`** 领域劫持别名表与 **`8`** 常用词回归基底、以及 **`57` A 级 + `2` B 级古典归约方程**，并通过 [`DAOLI-NATIVE-KERNEL.zh.md`](DAOLI-NATIVE-KERNEL.zh.md) 提供完整 `12/12` Rosetta 槽位的原生 `字 × 数学` Lean 4 脊梁（`41` 条 `0`-axiom + `10` 条操作算核 + `10` 条构造综合 = `61` 条，配 `1:1` ASCII 镜像与 `52` 个 `@[app_unexpander]`），向 [`DAOLI-WISDOM-LEXICON.zh.md`](DAOLI-WISDOM-LEXICON.zh.md) 延展出 **`198` 个古典智慧正交字坐标**（`Δ|ROOTS|=0`），全面映射 [`CANONICAL-MAP.md`](../topics/CANONICAL-MAP.md) 的 **`12` 大理论支柱**与 **`88` 条跨层标志性定理**，同时严守 **不推一 · 验**（`PremiseRecognition`）与 **不推二 · 独**（`EvaluativeIndependence`，规范立向 `向〔生〕` 刻意零动力学锚点）。**校验边界**：Checks 1–24 为结构、词表闭集、DAG 无环性、防火墙隔离与 Lean 声明标识符存在性校验，不单独声称释义语义等价已证；Check 25 另行统计逐字语义核审台账（`verified_against_lean=59` · `name_checked_only=207` · `normative_zero_anchor=3`）。
+> **Scope / 定位声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 根据权威数据源 [`results/data/daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json)（`schema_version: 3.1.0`）自动生成（请勿手改）。它在 **L1 极简汉字密文层** 与 **L3 Lean 4 形式化内核** 之间建立无环依赖拓扑：`30` 个 Tier-0 核心极核 → `239` 个递归衍生字 = **`269` 形式字**（配 `162` 非领域词汇基底 = v2.5 `53` 基核 + v2.6 `109` 零碰撞正交扩展，含 `5` 隔离 `FW2` 模态与 `1` 依然未知 `如` = **`431` 闭集**），配套 **`17`** 跨 FW2 双面字护栏、**三层边界律**（`Tier A 虚 / Tier B 动 化反成坏体用立 / Tier C 20 纯域根`）、**`8`** 领域劫持别名表与 **`8`** 常用词回归基底、以及 **`57` A 级 + `2` B 级古典归约方程**，并通过 [`DAOLI-NATIVE-KERNEL.zh.md`](DAOLI-NATIVE-KERNEL.zh.md) 提供完整 `12/12` Rosetta 槽位的原生 `字 × 数学` Lean 4 脊梁（`41` 条 `0`-axiom + `10` 条操作算核 + `10` 条构造综合 = `61` 条，配 `1:1` ASCII 镜像与 `52` 个 `@[app_unexpander]`），向 [`DAOLI-WISDOM-LEXICON.zh.md`](DAOLI-WISDOM-LEXICON.zh.md) 延展出 **`203` 个古典智慧正交字坐标**（`Δ|ROOTS|=0`），全面映射 [`CANONICAL-MAP.md`](../topics/CANONICAL-MAP.md) 的 **`12` 大理论支柱**与 **`88` 条跨层标志性定理**，同时严守 **不推一 · 验**（`PremiseRecognition`）与 **不推二 · 独**（`EvaluativeIndependence`，规范立向 `向〔生〕` 刻意零动力学锚点）。**校验边界**：Checks 1–24 为结构、词表闭集、DAG 无环性、防火墙隔离与 Lean 声明标识符存在性校验，不单独声称释义语义等价已证；Check 25 另行统计逐字语义核审台账（`verified_against_lean=60` · `name_checked_only=206` · `normative_zero_anchor=3`）。
 
 ## 一、25 重结构、词表与声明名校验 Scorecard（Checks 1–24 仅核结构/词表/DAG/声明名；Check 25 为语义核审台账）
 
@@ -16,7 +16,7 @@
 | 4. 递归定义 `0 OOV` | `239/239` 定义式零未定义字 | 严格落于下层形式字与非领域词汇基底 | PASS |
 | 5. Kahn DAG 无环性 | `0` 环路，拓扑深 `0..10`（`{0: 30, 1: 38, 2: 33, 3: 37, 4: 51, 5: 39, 6: 17, 7: 10, 8: 9, 9: 3, 10: 2}`） | 严格偏序展开 | PASS |
 | 6. 极核全活跃 + 不推二（独） | `30/30` 极核后代 `> 0`；规范立向 `向〔生〕` (`生/计/愿`) 锚点为 `[]` | 零悬空基字；断绝是→应当偷渡 | PASS |
-| 7. 实仓 Lean 4 声明名存在性校验 | **`189`** 模块 / **`604`** 声明标识符命中 | 扫描 `.lean` 源码匹配模块与声明名（语义核审见 Check 25） | PASS |
+| 7. 实仓 Lean 4 声明名存在性校验 | **`192`** 模块 / **`618`** 声明标识符命中 | 扫描 `.lean` 源码匹配模块与声明名（语义核审见 Check 25） | PASS |
 | 8. 定理 + 支柱 + 《道理经》 | **`88/88`** 定理、`12/12` 支柱、`40/40` 经文全 `0 OOV` | 全图结构拓扑贯通 | PASS |
 | 9. 四重操作角色分类 | `Invariant=176` · `Projection=49` · `Construction=41` · `Orientation=3` | 严格区分不变纹理、切面、解法与立向 | PASS |
 | 10. 叠词/复合词代数层 | `AA` 叠词 **`7`** 项 · `AB` 复合词 **`22`** 项（`0 OOV`） | `Δ\|GLYPHS\|=0` 合词不造新字 | PASS |
@@ -24,7 +24,7 @@
 | 12. 文法原语对齐桥接（`Grammar.lean`） | **`9`** 条文法标识存在性与字位让渡明示 | 对齐 `Grammar.lean ≻ 字符图`，防 `«生»` 越界进入 Firewall 2 | PASS |
 | 13. 6 维当下态势矩阵 | **`6/6`** 态势行四角色零越界、`daoli.py` 接口与 Lean 锚全检 | 把全图转化为可操作随身态势包 | PASS |
 | 14. L2-Display ↔ L2-Lean 双向同步 | **`20/20`** 定理 1:1 对应（`零公理核 12` + `算析拓域 8`） | 防 L2 规范与实编 Lean 漂移 | PASS |
-| 15. 古典智慧 4D 正交总谱 | **`198`** 字（`169M/23E/6D`，`Δ\|ROOTS\|=0`，`0` OOV，`0` 环，深 `≤13`） | 防火墙 2 血缘自动隔离 + `P×K×SA` 全定址 | PASS |
+| 15. 古典智慧 4D 正交总谱 | **`203`** 字（`174M/23E/6D`，`Δ\|ROOTS\|=0`，`0` OOV，`0` 环，深 `≤13`） | 防火墙 2 血缘自动隔离 + `P×K×SA` 全定址 | PASS |
 | 16. 防火墙 2 自动双分 Lean 内核 | [`WisdomFirewallBifurcation.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/WisdomFirewallBifurcation.lean) **`27/27`** 声明（`0` 公理） | `THM_DECL` × `#print axioms` 1:1 全检 | PASS |
 | 17. 原生字数内核 × 分离输入 `.olean` 收据 × 防火墙词法锁 | [`DaoliNativeKernel.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean) **`41`**（`0` 公理，`6` 项 `rfl` 自检）+ [`DaoliNativePeriphery.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) **`10`** + [`DaoliNativeSynthesis.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean) **`10`** = **`61`** 条；由 [`daoli-native-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json) SHA-256 锁定分离输入 `.olean` 实编（`-DwarningAsError`）、`58/58` 原语精确集合闭锁与 `rfl` 钉死、`17` 核心定理裸类型钉死、`61/61` 镜像核检与 `Lean.collectAxioms` | 候选模块独立传递导入闭集 + 零豁免常量表闭集审计 + 静态禁 `生/计/愿` / `sorry` / `axiom` / `#eval` / `initialize` | PASS |
 | 18. 原生内核 `0 OOV` 与记号↔反展开双射 | **`58`** 汉字原语与 **`61`** 定理全落 `431` 闭集（`0 OOV`）；**`52`** 个 `@[app_unexpander]` 全覆盖全部 `scoped notation` | `Δ\|ROOTS\|=0, Δ\|GLYPHS\|=0`；删任一反展开器即失败 | PASS |
@@ -34,7 +34,7 @@
 | 22. 领域劫持登记、常用词回归与 CWM 同形清污 | **`8`** 劫持字标准别名（`退相/鞅聚/扰破/共显/界隐/外源/补开/对易`）+ **`8`** 常用词回归基底（`间/中/实/随/共/未/先/后`） | 释出常用字免误建依赖边；CWM `变` 等 10 字清零误引量子「易」，`盈` 清零「折/退」 | PASS |
 | 23. 古典汉语显式归约表 | **`57`** 条 A 级共识方程 + **`2`** 条 B 级假说（含 `counterexample_watch`） | `≥ 35` A 级等价；`弗:=不之` / `勿:=毋之` 显式挂反例守望 | PASS |
 | 24. 运行时文法与 Wire 契约 | 5 种构词读法 / 306+321+329+407+430 闭集映射 / `zh_grammar` 原语角色双向一致 | 与 `prc_v3_adt_schema.json` 及 `zh_grammar_golden_v1.json` 零漂移 | PASS |
-| 25. 语义核审台账（Semantic Audit Ledger） | `verified_against_lean=59` · `name_checked_only=207` · `normative_zero_anchor=3` | 明确区分「已逐条对照 Lean 核审」「仅声明名存在性校验」「向〔生〕刻意零锚」 | PASS |
+| 25. 语义核审台账（Semantic Audit Ledger） | `verified_against_lean=60` · `name_checked_only=206` · `normative_zero_anchor=3` | 明确区分「已逐条对照 Lean 核审」「仅声明名存在性校验」「向〔生〕刻意零锚」 | PASS |
 
 ## 二、全图拓扑结构（`30` 极核 → `12` 大支柱 → `269` 形式字）
 
@@ -84,7 +84,7 @@ flowchart TD
 | 12 | **失** | `invariant` | R2·量度与储耗 | 22 | **94** | `becoming/Becoming/Optimum.lean`: `optima_lack_iff` | 失去、缺失或误差损失（lack / loss）。*不可逆缺失或检出误差原语* |
 | 13 | **限** | `invariant` | R2·量度与储耗 | 44 | **94** | `becoming/Becoming/GuardHorizon.lean`: `Viable, viable_iff_every_horizon` | 有界视界、门槛上限或三限截止。*有限时间视界与临界上界原语* |
 | 14 | **读** | `invariant` | R3·信息与通道 | 29 | **81** | `becoming/Becoming/Unread.lean`: `read, twin_selected` | 接口实际读取坐标或观测提取。*一切可观测量化与重读前提原语* |
-| 15 | **分** | `invariant` | R1·关系与界隔 | 28 | **70** | `operational-space/OperationalSpace/Classicality.lean`: `IsSeparableState` | 等价切分、局域可分或纤维拆分。*划分与分解之几何原语* |
+| 15 | **分** | `invariant` | R1·关系与界隔 | 29 | **70** | `operational-space/OperationalSpace/Classicality.lean`: `IsSeparableState` | 等价切分、局域可分或纤维拆分。*划分与分解之几何原语* |
 | 16 | **选** | `invariant` | R3·信息与通道 | 26 | **52** | `becoming/Becoming/Selection.lean`: `SelectsThrough, selects_alike_iff` | 通过接口做出选择之行动/机制。*优化、判定与策略择取原语* |
 | 17 | **储** | `invariant` | R2·量度与储耗 | 13 | **45** | `becoming/Becoming/Kernel/DissipativeOpen.lean`: `DiscreteDissipative, DiscreteDissipative.sublevel` | 存量或耗散势能储函数（storage / reserve）。*维持存续的安全垫与结构势能原语* |
 | 18 | **耗** | `invariant` | R2·量度与储耗 | 23 | **44** | `becoming/Becoming/Kernel/DissipativeOpen.lean`: `nat_stretch_balance` | 每步结构性汲取或耗损（draw）。*演化代价与物理耗散原语* |
@@ -151,7 +151,7 @@ flowchart TD
 | **权** | `invariant` | 多体与演化 | **权** := `在际与选上所与大小之量率` | `率(0)` `选(0)` `量(0)` `际(0)` | 0 | `becoming/Becoming/TreeThreshold.lean`: `linkWeight, branchWeight`；图与树网络分支权重（影响临界渗流或阈值） |
 | **效** | `invariant` | 空间与量子古典 | **效** := `在态上而界于无与一之间之可读量` | `态(0)` `界(0)` `读(0)` `量(0)` | 4 | `operational-space/OperationalSpace/Classicality.lean`: `Effect, abs_effect_diff_le_baseDist`；广义效应算子（Effect）：其差值受基底分辨距上界控 |
 | **方** | `invariant` | 跨尺度与组合 | **方** := `于界分与际内各相分之一界` | `内(0)` `分(0)` `界(0)` `际(0)` | 4 | `becoming/Becoming/PolyComposition.lean`: `ofOpenState`；耦合接口或互动边界中相对立之一侧主体/方向（party / side） |
-| **新** | `invariant` | 边界与对角 | **新** := `先步与先读所未入之态` | `入(0)` `态(0)` `步(0)` `读(0)` | 5 | `becoming/Becoming/NoFreeSearch.lean`: `Fresh, fresh_on_runs`；既往步读未曾见之新样本/新运行 |
+| **新** | `invariant` | 边界与对角 | **新** := `先步与先读所未入之态` | `入(0)` `态(0)` `步(0)` `读(0)` | 6 | `becoming/Becoming/NoFreeSearch.lean`: `Fresh, fresh_on_runs`；既往步读未曾见之新样本/新运行 |
 | **真** | `invariant` | 边界与对角 | **真** := `态于全界自同而不失者` | `同(0)` `失(0)` `态(0)` `界(0)` | 8 | `becoming/Becoming/Kernel/Modal.lean`: `exactSummary_iff_fibers`；不依局读假象的底层真实态与逻辑真值（ground truth / ⊤） |
 | **移** | `invariant` | 边界与对角 | **移** := `凡态入其律皆非同于先` | `入(0)` `同(0)` `律(0)` `态(0)` | 3 | `becoming/Becoming/Kernel/Diagonal.lean`: `Moves, moves_not`；无不动点遍移算子（Moves）：对角化反例引擎 |
 | **窗** | `invariant` | 边界与对角 | **窗** := `从先步至后步之有限间` | `步(0)` `限(0)` | 2 | `becoming/Becoming/PinwheelTwoThree.lean`: `WithinWindow`；有限观测窗口期（Window） |
@@ -191,7 +191,7 @@ flowchart TD
 | **众** | `invariant` | 多体与演化 | **众** := `合多态与多律于一界内` | `内(0)` `合(0)` `多(1)` `律(0)` `态(0)` `界(0)` | 10 | `becoming/Becoming/GroupMixing.lean`: `among_mixed`；多主体/多状态并存于一界之群体集合（finite ensemble） |
 | **受** | `invariant` | 多体与演化 | **受** := `入外选之害与失者` | `入(0)` `外(1)` `失(0)` `害(0)` `选(0)` | 2 | `becoming/Becoming/AffectedPartyVerification.lean`: `affectedTriggerLoop, preventiveGateStep`；承受外部选择所生害与失之主/客体 |
 | **折** | `projection` ← `率 失 补` | 多体与演化 | **折** := `于多步中以率少后步之失补量` | `多(1)` `失(0)` `少(1)` `步(0)` `率(0)` `补(0)` `量(0)` | 0 | `constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean`: `gc2DeltaCrit, coop_in_selfGenSet_iff`；未来折现因子 δ：合作自生成门槛的关键物理控制参量 |
-| **流** | `invariant` | 空间与量子古典 | **流** := `每步由际相及之态` | `及(1)` `态(0)` `步(0)` `际(0)` | 16 | `becoming/Becoming/Flow.lean`: `total_le, total_add`；跨步由际及达的过程轨迹（依赖及(T1)故居T2） |
+| **流** | `invariant` | 空间与量子古典 | **流** := `每步由际相及之态` | `及(1)` `态(0)` `步(0)` `际(0)` | 17 | `becoming/Becoming/Flow.lean`: `total_le, total_add`；跨步由际及达的过程轨迹（依赖及(T1)故居T2） |
 | **误** | `invariant` | 空间与量子古典 | **误** := `于有限验窗内读选失真之率` | `内(0)` `失(0)` `率(0)` `真(1)` `窗(1)` `读(0)` `选(0)` `限(0)` `验(0)` | 4 | `constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean`: `wald_chernoff_lower_bound`；I/II 类错判总错误率，受 Wald–Chernoff 信息下界严格限制 |
 | **局** | `invariant` | 边界与对角 | **局** := `仅在小界之内而不及全外` | `内(0)` `及(1)` `外(1)` `界(0)` | 9 | `becoming/Becoming/Context.lean`: `Local, Contextual`；局部上下文视野；局部成立不蕴含全局一致 |
 | **秩** | `invariant` | 边界与对角 | **秩** := `由有限序分步之高低` | `低(1)` `分(0)` `序(0)` `步(0)` `限(0)` `高(1)` | 0 | `becoming/Becoming/Kernel/Enriched.lean`: `BoundedRankChain.stabilizes_within_slack`；有界整数秩（Rank）：确保下降或回归在有限步内止定 |
@@ -210,12 +210,12 @@ flowchart TD
 | **变** | `invariant` | 关系与模态 | **变** := `由步际而态异于先` | `异(2)` `态(0)` `步(0)` `际(0)` | 16 | `becoming/Becoming/GrammarReadings.lean`: `«化之二说同形»`；Tier B1 通用过程：步际异态之变（与 CWM P01/K5 交连） |
 | **守** | `construction` ⚔ `出 亡` | 关系与模态 | **守** := `于门与律内保闭而不得出` | `保(2)` `内(0)` `出(1)` `律(0)` `门(2)` `闭(2)` | 10 | `becoming/Becoming/Kernel/Modal.lean`: `guardBoxOp`；安全守卫算子（guard）；仅防越界不保证有解 |
 | **并** | `invariant` | 关系与模态 | **并** := `两态或两流相合为一` | `合(0)` `态(0)` `流(2)` | 15 | `becoming/Becoming/GrammarLaws.lean`: `«线不并», «同行»`；并行共存或合并归同；受不可并线定理约束 |
-| **开** | `invariant` | 关系与模态 | **开** := `界不闭而仍有步际可入` | `仍(1)` `入(0)` `步(0)` `界(0)` `闭(2)` `际(0)` | 3 | `becoming/Becoming/Kernel/Modal.lean`: `Diamond`；通用 Tier B1 拓扑开放（外有补流之无尽破闭已改绑标准别名「补开」） |
+| **开** | `invariant` | 关系与模态 | **开** := `界不闭而仍有步际可入` | `仍(1)` `入(0)` `步(0)` `界(0)` `闭(2)` `际(0)` | 4 | `becoming/Becoming/Kernel/Modal.lean`: `Diamond`；通用 Tier B1 拓扑开放（外有补流之无尽破闭已改绑标准别名「补开」） |
 | **显** | `invariant` | 关系与模态 | **显** := `两态于闭界一有而一无则必分而不同` | `分(0)` `同(0)` `态(0)` `界(0)` `闭(2)` | 1 | `becoming/Becoming/Kernel/Modal.lean`: `widening_pair_breaks_agree`；边界可分性（widening_pair_breaks_agree）：若谓词 PropU 对二元关系 AgreeWide 封闭，且一态满足而另一态不满足，则 AgreeWide 必不并合此二态（¬ AgreeWide u₁ u₂） |
 | **更** | `invariant` | 关系与模态 | **更** := `态或律由步际而异于先` | `异(2)` `律(0)` `态(0)` `步(0)` `际(0)` | 0 | `becoming/Becoming/RuleCapture.lean`: `paced_shift`；跨步发生状态转移或规则更新（state/rule update） |
 | **破** | `invariant` | 关系与模态 | **破** := `先有闭界而后由步际出其界` | `出(1)` `步(0)` `界(0)` `闭(2)` `际(0)` | 5 | `becoming/Becoming/Kernel/Modal.lean`: `Closed.not_entails`；通用 Tier B1 过程破界而出（量子测扰破缺已改绑标准别名「扰破」） |
 | **终** | `invariant` | 关系与模态 | **终** := `有限步际所至而止之态` | `态(0)` `止(2)` `步(0)` `际(0)` `限(0)` | 11 | `becoming/Becoming/Kernel/Enriched.lean`: `BoundedRankChain.stabilizes, becoming/Becoming/Amounts.lean:falls_end`；有界单调链或演化过程最终抵达并止定之终态（eventual stabilization） |
-| **聚** | `invariant` | 关系与模态 | **聚** := `二以上异态由步际皆归于同一界` | `同(0)` `异(2)` `态(0)` `步(0)` `界(0)` `际(0)` | 0 | `becoming/Becoming/Kernel/FiniteCounting.lean`: `Reach.last_step`；通用 Tier B1 过程汇聚归界（后验正鞅收敛已改绑标准别名「鞅聚」） |
+| **聚** | `invariant` | 关系与模态 | **聚** := `二以上异态由步际皆归于同一界` | `同(0)` `异(2)` `态(0)` `步(0)` `界(0)` `际(0)` | 1 | `becoming/Becoming/Kernel/FiniteCounting.lean`: `Reach.last_step`；通用 Tier B1 过程汇聚归界（后验正鞅收敛已改绑标准别名「鞅聚」） |
 | **虚** | `invariant` | 关系与模态 | **虚** := `界不闭而仍有可入` | `仍(1)` `入(0)` `界(0)` `闭(2)` | 0 | `becoming/Becoming/Kernel/Modal.lean`: `Diamond`；Tier B1 通用过程：留空容入（与 CWM P09/K12 交连） |
 | **养** | `construction` ⚔ `枯` | 多体与演化 | **养** := `多流以各自所出互为内补而为环迭续` | `内(0)` `出(1)` `多(1)` `流(2)` `环(2)` `续(1)` `补(0)` | 0 | `becoming/Becoming/WhatLasts.lean`: `GivenFromWithin, lasting_composition_fed_from_a_loop`；内生自养回环组合（Auto-poietic / Self-Feeding Loop） |
 | **博** | `projection` ← `选 合 界` | 多体与演化 | **博** := `众者各选而由共界相际之多局` | `众(2)` `多(1)` `局(2)` `界(0)` `选(0)` `际(0)` | 0 | `constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean`: `PublicGame, PublicStrategy`；公共监测重复博弈（APS 框架） |
@@ -371,7 +371,7 @@ flowchart TD
 | **借** | `construction` ⚔ `枯` | 储耗与余量 | **借** := `于窗内暂多耗不逾其裕而必在限步内补返于核` | `内(0)` `多(1)` `核(4)` `步(0)` `窗(1)` `耗(0)` `补(0)` `裕(6)` `返(2)` `逾(2)` `限(0)` | 0 | `becoming/Becoming/CatalyticBlockViability.lean`: `catalytic_block_return, catalytic_block_gfp_viability`；催化块透支返还：允许在有限历元块（窗）内以不逾裕度 B 暂行透支（Σd ≤ B + Σs），前提为满块总补给覆盖总耗且 sublevel(R+B) 蕴含守卫 |
 | **扶** | `construction` ⚔ `占 亡` | 多体与演化 | **扶** := `以补相助而不减自储且撤后仍各守核` | `仍(1)` `储(0)` `减(1)` `助(6)` `守(3)` `撤(6)` `核(4)` `补(0)` | 2 | `generative-viability/GenerativeViability/NonPossessiveSupport.lean`: `generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean:NonPossessive, generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean:CareKeepsFloorsOnlyEnablingSurvivesExit`；非占有式赋能扶持（Non-Possessive Support）：真正健康治理/人机共生判准 |
 | **网** | `construction` ⚔ `锁 溃` | 多体与演化 | **网** := `众者以互助合际而一撤仍续` | `仍(1)` `众(2)` `助(6)` `合(0)` `撤(6)` `续(1)` `际(0)` | 0 | `generative-viability/GenerativeViability/CoRegulationAndNetworks.lean`: `coregTrajectory_after_withdrawal`；去中心互助协同网络：单点退出后全网轨迹持续健壮 |
-| **元** | `invariant` | 边界与对角 | **元** := `以指言自读自界而愈增耗之高阶` | `增(1)` `指(0)` `界(0)` `耗(0)` `言(0)` `读(0)` `阶(6)` `高(1)` | 0 | `generative-viability/GenerativeViability/RefinedReadingPartitions.lean`: `metacognitive_diagonal_tower_breaches_cone`；元认知对角高塔：高阶自封读界不降反增耗散负担 |
+| **元** | `invariant` | 边界与对角 | **元** := `聚分流开新读亦以指言自读自界愈增耗之高阶` | `分(0)` `增(1)` `开(3)` `指(0)` `新(1)` `流(2)` `界(0)` `耗(0)` `聚(3)` `言(0)` `读(0)` `阶(6)` `高(1)` | 0 | `generative-viability/GenerativeViability/RefinedReadingPartitions.lean`: `flow_tension_metacog_births_concept_and_opens_correction, metacognitive_diagonal_tower_breaches_cone`；跨层双向极性算子：X → X元 依流分聚成新元（见 OpenOntology.ScaleCondensation 与流张力生读），元X → 落×贯 经有界透传/分层门升层反身而防对角高塔破耗散锥（见 WorldModelLanguage、DaoliGrammar.Semantics.OrderTower 与 Wall3AST.wall4Gate/称） |
 | **托** | `construction` ⚔ `溃 误` | 锁定与探转 | **托** := `含读误裕与补耗衡算之底限守接` | `守(3)` `底(3)` `接(5)` `算(3)` `耗(0)` `衡(2)` `补(0)` `裕(6)` `误(2)` `读(0)` `限(0)` | 0 | `concern-emergence/OpenConcern/MeasuredHandoffs.lean`: `MeasuredReserveHandoff, MeasuredReserveHandoff.floor_and_balance`；带测量误差裕度之储备衡算托付（MeasuredReserveHandoff / floor_and_balance）：计入读表误差 E ≤ R 与补给 inflow，F + R ≤ reading 即保真实储备 F ≤ actual 且平衡成立 |
 | **探** | `construction` ⚔ `盲 晦` | 锁定与探转 | **探** := `耗裕而保底限以读新态乃破界盲之自选` | `保(2)` `底(3)` `态(0)` `新(1)` `界(0)` `盲(3)` `破(3)` `耗(0)` `裕(6)` `读(0)` `选(0)` `限(0)` | 5 | `constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesisWitnesses.lean`: `ProbeState, probe_resolution_reserve_iff`；部分可观测主动探查（probe_resolution_reserve_iff）：赢得博弈当且仅当 floor + probeDraw ≤ res（无 Nat 截断，支付探查耗损后仍守底限） |
 | **稳** | `projection` ← `静 扰 敛` | 锁定与探转 | **稳** := `静态虽有小扰而仍敛返于自者` | `仍(1)` `态(0)` `扰(5)` `敛(6)` `返(2)` `静(2)` | 3 | `warning/FoldBifurcation.lean`: `fold_rests_stability`；局域渐近稳定性；过拐则骤失 |

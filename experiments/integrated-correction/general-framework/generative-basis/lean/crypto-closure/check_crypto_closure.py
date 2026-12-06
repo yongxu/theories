@@ -67,9 +67,8 @@ MANDATORY_TAMPERS = frozenset('''lexical_injection forbidden_imports source_hygi
 FROZEN = (
     'becoming/Becoming', 'operational-space/OperationalSpace',
     'constructive-synthesis/ConstructiveSynthesis',
-    'observational-fidelity/ObservationalFidelity.lean',
     'umegaki-dpi/UmegakiDPI', 'quantum-operator-layer/QuantumOperatorLayer',
-    'quantum-multi-body/QuantumMultiBody', 'layer-joins/LayerJoins',
+    'quantum-multi-body/QuantumMultiBody',
     'free-energy/FreeEnergyReals.lean', 'alignment-reals/AlignmentReals.lean',
     'becoming/GenerativeCore.lean', 'GenerativeCore.lean',
     'becoming/Becoming.lean', 'operational-space/OperationalSpace.lean',
