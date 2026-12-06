@@ -95,13 +95,13 @@ class TestTier1RewireAndExternalPackets(unittest.TestCase):
 
         p1 = (PACKETS_DIR / "PACKET-I-CROSS-SCALE-UNIFICATION.md").read_text(encoding="utf-8")
         self.assertIn("GeometricCapacity", p1)
-        self.assertIn("status: planned_slot3_not_yet_compiled", p1)
+        self.assertIn("status: verified_on_main", p1)
         self.assertIn("fiberSplit_iff_exists_kl_witness", p1)
         self.assertIn("endogenous_splitting_synthesizes_feasible_coord", p1)
 
         p2 = (PACKETS_DIR / "PACKET-II-SHALLOW-QUANTUM-ADVANTAGE.md").read_text(encoding="utf-8")
         self.assertIn("NoisyCSSMerminPeres", p2)
-        self.assertIn("status: planned_slot4_not_yet_compiled", p2)
+        self.assertIn("status: verified_on_main", p2)
         self.assertIn("bgk_classical_win_count_le", p2)
         self.assertIn("collapsed_rphp_success_le", p2)
 
@@ -109,7 +109,7 @@ class TestTier1RewireAndExternalPackets(unittest.TestCase):
         self.assertIn("W_SUBTHRESHOLD_SNR", p3)
         self.assertIn("H2_post_shift_retention_and_emergence", p3)
         self.assertIn("simple_ewma_baseline", p3)
-        self.assertIn("status: ready_for_gpu_run", p3)
+        self.assertIn("archived_modal_gpu_EX1_to_EX9", p3)
 
     def test_zero_bare_asserts_zero_users_paths_zero_pycache(self) -> None:
         prod_py = KIT_DIR / "tier1_rewire_plan.py"

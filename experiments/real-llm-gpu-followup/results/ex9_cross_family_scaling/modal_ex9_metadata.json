@@ -1,0 +1,12 @@
+{
+  "task_kind": "ex9",
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "vram_gib": 39.52,
+  "wall_clock_seconds": 717.73,
+  "verdicts": {
+    "EX9_H1_cross_family_rep_sep_universal": "PASS",
+    "EX9_H2_cross_family_sanitizer_contraction": "PASS",
+    "EX9_H3_cross_family_krylov_jump": "PASS",
+    "EX9_H4_five_family_meta_and_daoli_integrity": "PASS"
+  }
+}
