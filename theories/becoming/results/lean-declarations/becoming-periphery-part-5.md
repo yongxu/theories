@@ -1173,15 +1173,15 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean`
 
-Imports: `LanguageEmergenceGrounding.CompositionalBottleneck`, `LanguageEmergenceGrounding.MultiGenCorpusRenewal`, `LanguageEmergenceGrounding.DeterministicGroundingBridge`
+Imports: `LanguageEmergenceGrounding.CompositionalBottleneck`, `LanguageEmergenceGrounding.MultiGenCorpusRenewal`, `LanguageEmergenceGrounding.DeterministicGroundingBridge`, `LanguageEmergenceGrounding.KernelBridge`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [LanguageEmergenceGrounding.language_emergence_grounding_unified_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean#L135) | 135 |
+| [LanguageEmergenceGrounding.language_emergence_grounding_unified_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean#L143) | 143 |
 
 Definitions and types:
 
-- `structure` [LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean#L82) (L82)
+- `structure` [LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean#L90) (L90)
 
 </details>
 
@@ -1340,6 +1340,42 @@ Definitions and types:
 - `def` [LanguageEmergenceGrounding.OracleGuardFailsOnPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/DeterministicGroundingBridge.lean#L467) (L467)
 - `def` [LanguageEmergenceGrounding.ex8OracleHonestWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/DeterministicGroundingBridge.lean#L496) (L496)
 - `def` [LanguageEmergenceGrounding.ex8OracleForgedWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/DeterministicGroundingBridge.lean#L507) (L507)
+
+</details>
+
+<a id="module-55c8b37f10b1"></a>
+
+<details>
+<summary>KernelBridge.lean — 17 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean) · [Theory](../../topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean`
+
+Imports: `Init`, `Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`, `Becoming.Kernel.FiniteCounting`, `WorldModelLanguage.MetaPolarity`, `WorldModelLanguage.NeuralToLanguage`, `WorldModelLanguage.LanguageToLearning`, `LanguageEmergenceGrounding.CompositionalBottleneck`, `LanguageEmergenceGrounding.MultiGenCorpusRenewal`, `LanguageEmergenceGrounding.DeterministicGroundingBridge`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LanguageEmergenceGrounding.KernelBridge.leg_kernel_modal_exact_fold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean#L63) | 63 |
+| [LanguageEmergenceGrounding.KernelBridge.leg_kernel_aliasing_fold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean#L99) | 99 |
+| [LanguageEmergenceGrounding.KernelBridge.leg_kernel_pigeonhole_fold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean#L121) | 121 |
+| [LanguageEmergenceGrounding.KernelBridge.leg_kernel_diagonal_self_audit_fold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean#L146) | 146 |
+| [LanguageEmergenceGrounding.KernelBridge.leg_oracle_kernel_modal_fold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean#L156) | 156 |
+| [LanguageEmergenceGrounding.KernelBridge.leg_wml_grounded_renewal_viable_fold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean#L187) | 187 |
+| [LanguageEmergenceGrounding.KernelBridge.leg_wml_corpus_split_fold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean#L221) | 221 |
+| [LanguageEmergenceGrounding.KernelBridge.leg_wml_grounded_tape_fold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean#L249) | 249 |
+| [LanguageEmergenceGrounding.KernelBridge.leg_kernel_eval_indep_fold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean#L284) | 284 |
+| [LanguageEmergenceGrounding.KernelBridge.leg_wml_eval_indep_fold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean#L300) | 300 |
+
+Definitions and types:
+
+- `structure` [LanguageEmergenceGrounding.KernelBridge.AliasingKernelObstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean#L84) (L84)
+- `def` [LanguageEmergenceGrounding.KernelBridge.genRenewalProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean#L174) (L174)
+- `def` [LanguageEmergenceGrounding.KernelBridge.genSupportBand](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean#L180) (L180)
+- `def` [LanguageEmergenceGrounding.KernelBridge.oracleSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean#L205) (L205)
+- `structure` [LanguageEmergenceGrounding.KernelBridge.OracleSplitObstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean#L209) (L209)
+- `def` [LanguageEmergenceGrounding.KernelBridge.contractTapeState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean#L238) (L238)
+- `def` [LanguageEmergenceGrounding.KernelBridge.MultiGenSupportLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean#L275) (L275)
 
 </details>
 
@@ -2770,11 +2806,11 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean`
 
-Imports: `NeuralCognitiveDynamics.Core`, `NeuralCognitiveDynamics.DualTimescalePlasticity`, `NeuralCognitiveDynamics.SuperpositionInterference`, `NeuralCognitiveDynamics.PrecisionAndEoS`
+Imports: `NeuralCognitiveDynamics.Core`, `NeuralCognitiveDynamics.DualTimescalePlasticity`, `NeuralCognitiveDynamics.SuperpositionInterference`, `NeuralCognitiveDynamics.PrecisionAndEoS`, `NeuralCognitiveDynamics.WorldModelBridge`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean#L74) | 74 |
+| [NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean#L90) | 90 |
 
 </details>
 
@@ -2934,6 +2970,37 @@ Definitions and types:
 - `def` [NeuralCognitiveDynamics.Superposition.aliasDict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L195) (L195)
 - `def` [NeuralCognitiveDynamics.Superposition.aliasActiveCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L201) (L201)
 - `def` [NeuralCognitiveDynamics.Superposition.aliasDistractorCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L204) (L204)
+
+</details>
+
+<a id="module-7868c03d61be"></a>
+
+<details>
+<summary>WorldModelBridge.lean — 12 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean) · [Theory](../../topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean`
+
+Imports: `NeuralCognitiveDynamics.SuperpositionInterference`, `WorldModelLanguage.NeuralToLanguage`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [NeuralCognitiveDynamics.WorldModelBridge.wmlSumIdx_cast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L46) | 46 |
+| [NeuralCognitiveDynamics.WorldModelBridge.absZ_cast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L56) | 56 |
+| [NeuralCognitiveDynamics.WorldModelBridge.eucDot_intVecToReal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L69) | 69 |
+| [NeuralCognitiveDynamics.WorldModelBridge.eucSqNorm_intVecToReal_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L84) | 84 |
+| [NeuralCognitiveDynamics.WorldModelBridge.intCoherentDict_lifts_to_real_coherent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L96) | 96 |
+| [NeuralCognitiveDynamics.WorldModelBridge.intSuperpose_embeds_to_real_superpose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L111) | 111 |
+| [NeuralCognitiveDynamics.WorldModelBridge.offTargetMass_cast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L126) | 126 |
+| [NeuralCognitiveDynamics.WorldModelBridge.real_sparse_readout_recovers_int_symbol_condensation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L154) | 154 |
+| [NeuralCognitiveDynamics.WorldModelBridge.scaled_wml_aliasDict_eq_real](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L190) | 190 |
+| [NeuralCognitiveDynamics.WorldModelBridge.int_aliasing_embeds_to_real_blindness_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L219) | 219 |
+
+Definitions and types:
+
+- `def` [NeuralCognitiveDynamics.WorldModelBridge.intVecToReal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L39) (L39)
+- `def` [NeuralCognitiveDynamics.WorldModelBridge.scaledRealDict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L43) (L43)
 
 </details>
 
@@ -4454,81 +4521,6 @@ Definitions and types:
 Imports: `OpenFrontier.EvolvingCertificatesCoreTheory`, `OpenFrontier.EvolvingCertificatesCoreWitnesses`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-bdde1fac8328"></a>
-
-<details>
-<summary>EvolvingCertificatesCoreTheory.lean — 56 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean`
-
-Imports: `Becoming.Viability`, `Becoming.OpenComposition`, `Becoming.Kernel.Modal`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [OpenFrontier.EvolvingCertificatesCore.bool_or_eq_false_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L39) | 39 |
-| [OpenFrontier.EvolvingCertificatesCore.bool_or_eq_false_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L42) | 42 |
-| [OpenFrontier.EvolvingCertificatesCore.bool_and_eq_true_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L45) | 45 |
-| [OpenFrontier.EvolvingCertificatesCore.bool_and_eq_true_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L48) | 48 |
-| [OpenFrontier.EvolvingCertificatesCore.sumFinAux_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L56) | 56 |
-| [OpenFrontier.EvolvingCertificatesCore.sumFin_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L66) | 66 |
-| [OpenFrontier.EvolvingCertificatesCore.sumFin_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L70) | 70 |
-| [OpenFrontier.EvolvingCertificatesCore.sumFin_three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L74) | 74 |
-| [OpenFrontier.EvolvingCertificatesCore.existsFinAux_false_elim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L87) | 87 |
-| [OpenFrontier.EvolvingCertificatesCore.existsFinAux_true_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L100) | 100 |
-| [OpenFrontier.EvolvingCertificatesCore.substrate_step_ge_of_draw_le_supply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L115) | 115 |
-| [OpenFrontier.EvolvingCertificatesCore.UpgradePhase.eqBool_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L148) | 148 |
-| [OpenFrontier.EvolvingCertificatesCore.setAgent_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L246) | 246 |
-| [OpenFrontier.EvolvingCertificatesCore.setAgent_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L252) | 252 |
-| [OpenFrontier.EvolvingCertificatesCore.opsStep_preserves_K](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L329) | 329 |
-| [OpenFrontier.EvolvingCertificatesCore.totalDraw_le_totalDrawCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L341) | 341 |
-| [OpenFrontier.EvolvingCertificatesCore.CyclicWitness.fin2_cases](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L355) | 355 |
-| [OpenFrontier.EvolvingCertificatesCore.CyclicWitness.fin2_cases2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L360) | 360 |
-| [OpenFrontier.EvolvingCertificatesCore.CyclicWitness.fixed_pre_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L438) | 438 |
-| [OpenFrontier.EvolvingCertificatesCore.CyclicWitness.fixed_post_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L494) | 494 |
-| [OpenFrontier.EvolvingCertificatesCore.CyclicWitness.naive_async_one_step_leaves_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L555) | 555 |
-| [OpenFrontier.EvolvingCertificatesCore.async_cycle_breaks_naive_upgrade](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L602) | 602 |
-
-Definitions and types:
-
-- `def` [OpenFrontier.EvolvingCertificatesCore.sumFinAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L52) (L52)
-- `def` [OpenFrontier.EvolvingCertificatesCore.sumFin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L63) (L63)
-- `def` [OpenFrontier.EvolvingCertificatesCore.existsFinAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L83) (L83)
-- `inductive` [OpenFrontier.EvolvingCertificatesCore.UpgradePhase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L132) (L132)
-- `def` [OpenFrontier.EvolvingCertificatesCore.UpgradePhase.eqBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L137) (L137)
-- `structure` [OpenFrontier.EvolvingCertificatesCore.ComponentProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L164) (L164)
-- `def` [OpenFrontier.EvolvingCertificatesCore.clampProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L177) (L177)
-- `structure` [OpenFrontier.EvolvingCertificatesCore.MultiAgentUpgrade](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L213) (L213)
-- `def` [OpenFrontier.EvolvingCertificatesCore.AgentConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L222) (L222)
-- `structure` [OpenFrontier.EvolvingCertificatesCore.JointState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L226) (L226)
-- `def` [OpenFrontier.EvolvingCertificatesCore.JointState.phase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L230) (L230)
-- `def` [OpenFrontier.EvolvingCertificatesCore.JointState.localState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L234) (L234)
-- `def` [OpenFrontier.EvolvingCertificatesCore.setAgent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L238) (L238)
-- `def` [OpenFrontier.EvolvingCertificatesCore.initJointState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L260) (L260)
-- `def` [OpenFrontier.EvolvingCertificatesCore.totalDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L265) (L265)
-- `def` [OpenFrontier.EvolvingCertificatesCore.totalDrawCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L270) (L270)
-- `def` [OpenFrontier.EvolvingCertificatesCore.totalSupply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L275) (L275)
-- `inductive` [OpenFrontier.EvolvingCertificatesCore.UpgradeAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L280) (L280)
-- `def` [OpenFrontier.EvolvingCertificatesCore.opsStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L287) (L287)
-- `def` [OpenFrontier.EvolvingCertificatesCore.opsAdm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L296) (L296)
-- `def` [OpenFrontier.EvolvingCertificatesCore.asyncProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L303) (L303)
-- `def` [OpenFrontier.EvolvingCertificatesCore.jointGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L315) (L315)
-- `def` [OpenFrontier.EvolvingCertificatesCore.naiveAllow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L324) (L324)
-- `def` [OpenFrontier.EvolvingCertificatesCore.CyclicWitness.i0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L352) (L352)
-- `def` [OpenFrontier.EvolvingCertificatesCore.CyclicWitness.i1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L353) (L353)
-- `def` [OpenFrontier.EvolvingCertificatesCore.CyclicWitness.constComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L371) (L371)
-- `def` [OpenFrontier.EvolvingCertificatesCore.CyclicWitness.constContract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L379) (L379)
-- `def` [OpenFrontier.EvolvingCertificatesCore.CyclicWitness.mkProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L401) (L401)
-- `def` [OpenFrontier.EvolvingCertificatesCore.CyclicWitness.cyclicModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L412) (L412)
-- `def` [OpenFrontier.EvolvingCertificatesCore.CyclicWitness.xCrit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L427) (L427)
-- `def` [OpenFrontier.EvolvingCertificatesCore.CyclicWitness.xInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L428) (L428)
-- `def` [OpenFrontier.EvolvingCertificatesCore.CyclicWitness.fixedPhaseProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L431) (L431)
-- `def` [OpenFrontier.EvolvingCertificatesCore.CyclicWitness.fixedInitState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L434) (L434)
-- `def` [OpenFrontier.EvolvingCertificatesCore.CyclicWitness.opsDummy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L552) (L552)
 
 </details>
 

@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3118,
-    "distinct_byte_contents": 2738,
+    "lean_paths": 3121,
+    "distinct_byte_contents": 2741,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1924
+      "working-source": 1927
     },
-    "working_named_theorem_lemma_occurrences": 54574,
-    "working_explicit_named_declaration_occurrences": 84970,
+    "working_named_theorem_lemma_occurrences": 54606,
+    "working_explicit_named_declaration_occurrences": 85013,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 646,
+      "becoming-periphery": 649,
       "becoming-ring": 19,
       "concern": 15,
       "core": 186,
@@ -19939,7 +19939,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution.lean",
-      "sha256": "21255e8b578a66cf4c367d5ae99a4d0cba1564b5cdb7fbf32f8b90e8558cef73",
+      "sha256": "bb7170d50856ccc747ca0713870e0f4e7a423e446d75459adf8cf8b6dba4f84e",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -19959,6 +19959,18 @@
       "direct_documentation_links_from": [
         "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.md",
         "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean",
+      "sha256": "05d884f4258fd8109f0b037ecca211ee868edaac15fa37d57a2536479038167b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -24078,7 +24090,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean",
-      "sha256": "3c6e0c3c4af0de7e489161980ba8dacad8516dfb9cff5a7947cc12013ba4bbb8",
+      "sha256": "8237136035ccdffcbe667cc521add081c4845e2212a962e74928e2fd3e3e59bc",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/README.md",
@@ -24115,6 +24127,18 @@
         "experiments/real-llm-colanguage-trial/PROTOCOL.md",
         "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.md",
         "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean",
+      "sha256": "988cfd9776aadbfd47f9dd3896efa70219560df6bced568681ee8eb7fea33b6a",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -24837,7 +24861,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean",
-      "sha256": "5eced465cc700dfbe725fd4349d592b0279047b16185582c4309ce331e91b0ba",
+      "sha256": "898ee8a7c1e719c1f285653800519cf6e15a4755f3272c34ef1401444b3318d1",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -24890,6 +24914,18 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean",
+      "sha256": "b466bac512b1ea66bdf3d306d67249e52cf405def36895552fe0854c7e2f9a45",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -52120,6 +52156,118 @@
         "unsafe": []
       },
       "print_axioms_commands": 36
+    },
+    "05d884f4258fd8109f0b037ecca211ee868edaac15fa37d57a2536479038167b": {
+      "byte_size": 13239,
+      "line_count": 247,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Kernel.FiniteCounting",
+        "WorldModelLanguage.MetaPolarity",
+        "WorldModelLanguage.LanguageToLearning",
+        "CorpusCoevolution.Threshold",
+        "CorpusCoevolution.RenewalAndCollapse",
+        "CorpusCoevolution.Boundaries"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "coev_tower_split_refutes_kernel_exact",
+          "qualified_name_hint": "CorpusCoevolution.KernelBridge.coev_tower_split_refutes_kernel_exact",
+          "line": 50
+        },
+        {
+          "kind": "theorem",
+          "name": "coev_untagged_pool_kernel_closure_fold",
+          "qualified_name_hint": "CorpusCoevolution.KernelBridge.coev_untagged_pool_kernel_closure_fold",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "coev_wml_residual_rescue_fold",
+          "qualified_name_hint": "CorpusCoevolution.KernelBridge.coev_wml_residual_rescue_fold",
+          "line": 83
+        },
+        {
+          "kind": "def",
+          "name": "coneStorage",
+          "qualified_name_hint": "CorpusCoevolution.KernelBridge.coneStorage",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "le_coneStorage_self",
+          "qualified_name_hint": "CorpusCoevolution.KernelBridge.le_coneStorage_self",
+          "line": 103
+        },
+        {
+          "kind": "theorem",
+          "name": "delta_le_coneStorage",
+          "qualified_name_hint": "CorpusCoevolution.KernelBridge.delta_le_coneStorage",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "coneStorage_le_iff",
+          "qualified_name_hint": "CorpusCoevolution.KernelBridge.coneStorage_le_iff",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "step_cone_algebra_above",
+          "qualified_name_hint": "CorpusCoevolution.KernelBridge.step_cone_algebra_above",
+          "line": 141
+        },
+        {
+          "kind": "theorem",
+          "name": "coneStorage_step_nonincrease",
+          "qualified_name_hint": "CorpusCoevolution.KernelBridge.coneStorage_step_nonincrease",
+          "line": 150
+        },
+        {
+          "kind": "def",
+          "name": "coevDriftComponent",
+          "qualified_name_hint": "CorpusCoevolution.KernelBridge.coevDriftComponent",
+          "line": 170
+        },
+        {
+          "kind": "theorem",
+          "name": "coev_drift_sublevel_closed",
+          "qualified_name_hint": "CorpusCoevolution.KernelBridge.coev_drift_sublevel_closed",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "coev_drift_trace_le",
+          "qualified_name_hint": "CorpusCoevolution.KernelBridge.coev_drift_trace_le",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "coev_babel_overcoinage_overflows_stock",
+          "qualified_name_hint": "CorpusCoevolution.KernelBridge.coev_babel_overcoinage_overflows_stock",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "coev_kernel_eval_indep_fold",
+          "qualified_name_hint": "CorpusCoevolution.KernelBridge.coev_kernel_eval_indep_fold",
+          "line": 239
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "theorem": 12
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "05f8e26e350d7cfe47afe3df3e44a27efd26a3b043d7e7976f106f816c1049a5": {
       "byte_size": 13688,
@@ -139130,25 +139278,6 @@
       },
       "print_axioms_commands": 0
     },
-    "21255e8b578a66cf4c367d5ae99a4d0cba1564b5cdb7fbf32f8b90e8558cef73": {
-      "byte_size": 2062,
-      "line_count": 34,
-      "imports": [
-        "CorpusCoevolution.Threshold",
-        "CorpusCoevolution.RenewalAndCollapse",
-        "CorpusCoevolution.Boundaries"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "21284b216aff9e15bc2378b958245db37a8ee6da0623def59f5fc6b4c085df89": {
       "byte_size": 9220,
       "line_count": 182,
@@ -217686,41 +217815,6 @@
         "inductive": 4,
         "structure": 3,
         "theorem": 12
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "3c6e0c3c4af0de7e489161980ba8dacad8516dfb9cff5a7947cc12013ba4bbb8": {
-      "byte_size": 9780,
-      "line_count": 149,
-      "imports": [
-        "LanguageEmergenceGrounding.CompositionalBottleneck",
-        "LanguageEmergenceGrounding.MultiGenCorpusRenewal",
-        "LanguageEmergenceGrounding.DeterministicGroundingBridge"
-      ],
-      "declarations": [
-        {
-          "kind": "structure",
-          "name": "UnifiedLanguageGroundingWitness",
-          "qualified_name_hint": "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness",
-          "line": 82
-        },
-        {
-          "kind": "theorem",
-          "name": "language_emergence_grounding_unified_witness",
-          "qualified_name_hint": "LanguageEmergenceGrounding.language_emergence_grounding_unified_witness",
-          "line": 135
-        }
-      ],
-      "declaration_counts": {
-        "structure": 1,
-        "theorem": 1
       },
       "textual_markers": {
         "sorry": [],
@@ -332340,35 +332434,6 @@
       },
       "print_axioms_commands": 30
     },
-    "5eced465cc700dfbe725fd4349d592b0279047b16185582c4309ce331e91b0ba": {
-      "byte_size": 7679,
-      "line_count": 129,
-      "imports": [
-        "NeuralCognitiveDynamics.Core",
-        "NeuralCognitiveDynamics.DualTimescalePlasticity",
-        "NeuralCognitiveDynamics.SuperpositionInterference",
-        "NeuralCognitiveDynamics.PrecisionAndEoS"
-      ],
-      "declarations": [
-        {
-          "kind": "theorem",
-          "name": "neural_cognitive_dynamics_master_theorem",
-          "qualified_name_hint": "NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem",
-          "line": 74
-        }
-      ],
-      "declaration_counts": {
-        "theorem": 1
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "5ee32a11bbf1511777ab196d9826a10b9c9dd1d25db11aee59557f7cdba2fb4d": {
       "byte_size": 4470,
       "line_count": 93,
@@ -446213,6 +446278,42 @@
       },
       "print_axioms_commands": 0
     },
+    "8237136035ccdffcbe667cc521add081c4845e2212a962e74928e2fd3e3e59bc": {
+      "byte_size": 10391,
+      "line_count": 157,
+      "imports": [
+        "LanguageEmergenceGrounding.CompositionalBottleneck",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal",
+        "LanguageEmergenceGrounding.DeterministicGroundingBridge",
+        "LanguageEmergenceGrounding.KernelBridge"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "UnifiedLanguageGroundingWitness",
+          "qualified_name_hint": "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "language_emergence_grounding_unified_witness",
+          "qualified_name_hint": "LanguageEmergenceGrounding.language_emergence_grounding_unified_witness",
+          "line": 143
+        }
+      ],
+      "declaration_counts": {
+        "structure": 1,
+        "theorem": 1
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "824a9713eb203f8de24b1a1c98d67e795cff0faf0c76a6aac94bcd27902ab6db": {
       "byte_size": 13855,
       "line_count": 297,
@@ -466340,6 +466441,36 @@
       "declaration_counts": {
         "def": 15,
         "theorem": 41
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "898ee8a7c1e719c1f285653800519cf6e15a4755f3272c34ef1401444b3318d1": {
+      "byte_size": 8538,
+      "line_count": 145,
+      "imports": [
+        "NeuralCognitiveDynamics.Core",
+        "NeuralCognitiveDynamics.DualTimescalePlasticity",
+        "NeuralCognitiveDynamics.SuperpositionInterference",
+        "NeuralCognitiveDynamics.PrecisionAndEoS",
+        "NeuralCognitiveDynamics.WorldModelBridge"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "neural_cognitive_dynamics_master_theorem",
+          "qualified_name_hint": "NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem",
+          "line": 90
+        }
+      ],
+      "declaration_counts": {
+        "theorem": 1
       },
       "textual_markers": {
         "sorry": [],
@@ -514127,6 +514258,139 @@
         "def": 24,
         "structure": 1,
         "theorem": 34
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "988cfd9776aadbfd47f9dd3896efa70219560df6bced568681ee8eb7fea33b6a": {
+      "byte_size": 16959,
+      "line_count": 318,
+      "imports": [
+        "Init",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Kernel.FiniteCounting",
+        "WorldModelLanguage.MetaPolarity",
+        "WorldModelLanguage.NeuralToLanguage",
+        "WorldModelLanguage.LanguageToLearning",
+        "LanguageEmergenceGrounding.CompositionalBottleneck",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal",
+        "LanguageEmergenceGrounding.DeterministicGroundingBridge"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "leg_kernel_modal_exact_fold",
+          "qualified_name_hint": "LanguageEmergenceGrounding.KernelBridge.leg_kernel_modal_exact_fold",
+          "line": 63
+        },
+        {
+          "kind": "structure",
+          "name": "AliasingKernelObstruction",
+          "qualified_name_hint": "LanguageEmergenceGrounding.KernelBridge.AliasingKernelObstruction",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "leg_kernel_aliasing_fold",
+          "qualified_name_hint": "LanguageEmergenceGrounding.KernelBridge.leg_kernel_aliasing_fold",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "leg_kernel_pigeonhole_fold",
+          "qualified_name_hint": "LanguageEmergenceGrounding.KernelBridge.leg_kernel_pigeonhole_fold",
+          "line": 121
+        },
+        {
+          "kind": "theorem",
+          "name": "leg_kernel_diagonal_self_audit_fold",
+          "qualified_name_hint": "LanguageEmergenceGrounding.KernelBridge.leg_kernel_diagonal_self_audit_fold",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "leg_oracle_kernel_modal_fold",
+          "qualified_name_hint": "LanguageEmergenceGrounding.KernelBridge.leg_oracle_kernel_modal_fold",
+          "line": 156
+        },
+        {
+          "kind": "def",
+          "name": "genRenewalProc",
+          "qualified_name_hint": "LanguageEmergenceGrounding.KernelBridge.genRenewalProc",
+          "line": 174
+        },
+        {
+          "kind": "def",
+          "name": "genSupportBand",
+          "qualified_name_hint": "LanguageEmergenceGrounding.KernelBridge.genSupportBand",
+          "line": 180
+        },
+        {
+          "kind": "theorem",
+          "name": "leg_wml_grounded_renewal_viable_fold",
+          "qualified_name_hint": "LanguageEmergenceGrounding.KernelBridge.leg_wml_grounded_renewal_viable_fold",
+          "line": 187
+        },
+        {
+          "kind": "def",
+          "name": "oracleSummary",
+          "qualified_name_hint": "LanguageEmergenceGrounding.KernelBridge.oracleSummary",
+          "line": 205
+        },
+        {
+          "kind": "structure",
+          "name": "OracleSplitObstruction",
+          "qualified_name_hint": "LanguageEmergenceGrounding.KernelBridge.OracleSplitObstruction",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "leg_wml_corpus_split_fold",
+          "qualified_name_hint": "LanguageEmergenceGrounding.KernelBridge.leg_wml_corpus_split_fold",
+          "line": 221
+        },
+        {
+          "kind": "def",
+          "name": "contractTapeState",
+          "qualified_name_hint": "LanguageEmergenceGrounding.KernelBridge.contractTapeState",
+          "line": 238
+        },
+        {
+          "kind": "theorem",
+          "name": "leg_wml_grounded_tape_fold",
+          "qualified_name_hint": "LanguageEmergenceGrounding.KernelBridge.leg_wml_grounded_tape_fold",
+          "line": 249
+        },
+        {
+          "kind": "def",
+          "name": "MultiGenSupportLaw",
+          "qualified_name_hint": "LanguageEmergenceGrounding.KernelBridge.MultiGenSupportLaw",
+          "line": 275
+        },
+        {
+          "kind": "theorem",
+          "name": "leg_kernel_eval_indep_fold",
+          "qualified_name_hint": "LanguageEmergenceGrounding.KernelBridge.leg_kernel_eval_indep_fold",
+          "line": 284
+        },
+        {
+          "kind": "theorem",
+          "name": "leg_wml_eval_indep_fold",
+          "qualified_name_hint": "LanguageEmergenceGrounding.KernelBridge.leg_wml_eval_indep_fold",
+          "line": 300
+        }
+      ],
+      "declaration_counts": {
+        "def": 5,
+        "structure": 2,
+        "theorem": 10
       },
       "textual_markers": {
         "sorry": [],
@@ -597654,6 +597918,100 @@
       },
       "print_axioms_commands": 0
     },
+    "b466bac512b1ea66bdf3d306d67249e52cf405def36895552fe0854c7e2f9a45": {
+      "byte_size": 14039,
+      "line_count": 251,
+      "imports": [
+        "NeuralCognitiveDynamics.SuperpositionInterference",
+        "WorldModelLanguage.NeuralToLanguage"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "intVecToReal",
+          "qualified_name_hint": "NeuralCognitiveDynamics.WorldModelBridge.intVecToReal",
+          "line": 39
+        },
+        {
+          "kind": "def",
+          "name": "scaledRealDict",
+          "qualified_name_hint": "NeuralCognitiveDynamics.WorldModelBridge.scaledRealDict",
+          "line": 43
+        },
+        {
+          "kind": "theorem",
+          "name": "wmlSumIdx_cast",
+          "qualified_name_hint": "NeuralCognitiveDynamics.WorldModelBridge.wmlSumIdx_cast",
+          "line": 46
+        },
+        {
+          "kind": "theorem",
+          "name": "absZ_cast",
+          "qualified_name_hint": "NeuralCognitiveDynamics.WorldModelBridge.absZ_cast",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "eucDot_intVecToReal",
+          "qualified_name_hint": "NeuralCognitiveDynamics.WorldModelBridge.eucDot_intVecToReal",
+          "line": 69
+        },
+        {
+          "kind": "theorem",
+          "name": "eucSqNorm_intVecToReal_unit",
+          "qualified_name_hint": "NeuralCognitiveDynamics.WorldModelBridge.eucSqNorm_intVecToReal_unit",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "intCoherentDict_lifts_to_real_coherent",
+          "qualified_name_hint": "NeuralCognitiveDynamics.WorldModelBridge.intCoherentDict_lifts_to_real_coherent",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "intSuperpose_embeds_to_real_superpose",
+          "qualified_name_hint": "NeuralCognitiveDynamics.WorldModelBridge.intSuperpose_embeds_to_real_superpose",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "offTargetMass_cast",
+          "qualified_name_hint": "NeuralCognitiveDynamics.WorldModelBridge.offTargetMass_cast",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "real_sparse_readout_recovers_int_symbol_condensation",
+          "qualified_name_hint": "NeuralCognitiveDynamics.WorldModelBridge.real_sparse_readout_recovers_int_symbol_condensation",
+          "line": 154
+        },
+        {
+          "kind": "theorem",
+          "name": "scaled_wml_aliasDict_eq_real",
+          "qualified_name_hint": "NeuralCognitiveDynamics.WorldModelBridge.scaled_wml_aliasDict_eq_real",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "int_aliasing_embeds_to_real_blindness_wall",
+          "qualified_name_hint": "NeuralCognitiveDynamics.WorldModelBridge.int_aliasing_embeds_to_real_blindness_wall",
+          "line": 219
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "theorem": 10
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "b4897946570608dfa400258b5ca70530ff66c72cc8f5bdab8e8002a68a465c9d": {
       "byte_size": 6458,
       "line_count": 109,
@@ -620195,6 +620553,26 @@
         "def": 26,
         "theorem": 90
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "bb7170d50856ccc747ca0713870e0f4e7a423e446d75459adf8cf8b6dba4f84e": {
+      "byte_size": 2592,
+      "line_count": 41,
+      "imports": [
+        "CorpusCoevolution.Threshold",
+        "CorpusCoevolution.RenewalAndCollapse",
+        "CorpusCoevolution.Boundaries",
+        "CorpusCoevolution.KernelBridge"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],

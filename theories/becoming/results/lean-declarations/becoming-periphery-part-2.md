@@ -3784,7 +3784,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution.lean`
 
-Imports: `CorpusCoevolution.Threshold`, `CorpusCoevolution.RenewalAndCollapse`, `CorpusCoevolution.Boundaries`
+Imports: `CorpusCoevolution.Threshold`, `CorpusCoevolution.RenewalAndCollapse`, `CorpusCoevolution.Boundaries`, `CorpusCoevolution.KernelBridge`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
@@ -3824,6 +3824,39 @@ Definitions and types:
 - `def` [CorpusCoevolution.Boundaries.CoevConfigHolds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/Boundaries.lean#L156) (L156)
 - `def` [CorpusCoevolution.Boundaries.UnrestrictedNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/Boundaries.lean#L159) (L159)
 - `def` [CorpusCoevolution.Boundaries.boundedRivalNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/Boundaries.lean#L162) (L162)
+
+</details>
+
+<a id="module-da9fff3f2f21"></a>
+
+<details>
+<summary>KernelBridge.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean) · [Theory](../../topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.Kernel.FiniteCounting`, `WorldModelLanguage.MetaPolarity`, `WorldModelLanguage.LanguageToLearning`, `CorpusCoevolution.Threshold`, `CorpusCoevolution.RenewalAndCollapse`, `CorpusCoevolution.Boundaries`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CorpusCoevolution.KernelBridge.coev_tower_split_refutes_kernel_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L50) | 50 |
+| [CorpusCoevolution.KernelBridge.coev_untagged_pool_kernel_closure_fold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L66) | 66 |
+| [CorpusCoevolution.KernelBridge.coev_wml_residual_rescue_fold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L83) | 83 |
+| [CorpusCoevolution.KernelBridge.le_coneStorage_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L103) | 103 |
+| [CorpusCoevolution.KernelBridge.delta_le_coneStorage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L109) | 109 |
+| [CorpusCoevolution.KernelBridge.coneStorage_le_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L128) | 128 |
+| [CorpusCoevolution.KernelBridge.step_cone_algebra_above](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L141) | 141 |
+| [CorpusCoevolution.KernelBridge.coneStorage_step_nonincrease](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L150) | 150 |
+| [CorpusCoevolution.KernelBridge.coev_drift_sublevel_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L183) | 183 |
+| [CorpusCoevolution.KernelBridge.coev_drift_trace_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L194) | 194 |
+| [CorpusCoevolution.KernelBridge.coev_babel_overcoinage_overflows_stock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L209) | 209 |
+| [CorpusCoevolution.KernelBridge.coev_kernel_eval_indep_fold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L239) | 239 |
+
+Definitions and types:
+
+- `def` [CorpusCoevolution.KernelBridge.coneStorage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L100) (L100)
+- `def` [CorpusCoevolution.KernelBridge.coevDriftComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L170) (L170)
 
 </details>
 
