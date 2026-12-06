@@ -338,7 +338,7 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             (REPO / "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json").read_text(encoding="utf-8")
         )
         live_total = len(live_manifest.get("modules") or [])
-        self.assertGreaterEqual(live_total, 121)
+        self.assertGreaterEqual(live_total, 120)
         self.assertEqual(report["tier_b_periphery"]["total"], live_total)
         self.assertEqual(report["tier_b_periphery"]["unique_modules"], live_total)
         self.assertEqual(report["tier_b_periphery"]["stale_count"], 0)

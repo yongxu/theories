@@ -140,14 +140,8 @@ GRANDFATHERED_UNDERSCORE_PREMISES: frozenset[tuple[str, str]] = frozenset({
     ("structural-basis/StructuralBasis/ErlangenInvariance.lean", "StructuralBasis.ErlangenInvariance.erlangen_g0_g3_polymorphic_laws"),
 })
 
-# Shrinking ratchet for pre-LU1 landed standalone CGG2 Firewall-2 stubs folded into root by LU1 (named cleanup debt for LR1/LR2; 0 new allowed).
-GRANDFATHERED_EMPTY_FIREWALL2: frozenset[tuple[str, str]] = frozenset({
-    ("daoli-grammar/DaoliGrammar/PhaseSplits.lean", "CognitiveSubstrate.v_closed_not_entails"),
-    ("daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean", "HostBridge.host_bridge_preserves_firewall2"),
-    # Pre-SK1 Wave-B-based sealed FPC3 package landed by HC-TRAIN-23 (0 new allowed):
-    ("crypto-closure/CryptoClosure.lean", "CryptoClosure.crypto_verifiability_not_entails_normative_worth"),
-    ("crypto-closure/CryptoClosure.lean", "CryptoClosure.crypto_verifiability_not_entails_normative_worth_dep"),
-})
+# Cleared to empty in Stage 1 (4 -> 0): all Firewall-2 theorems name Modal.Closed / Modal.ParamIndep directly.
+GRANDFATHERED_EMPTY_FIREWALL2: frozenset[tuple[str, str]] = frozenset()
 
 # After fixing signature termination at pattern-match clauses, the ratchet covers exactly 179 live theorems.
 # Shrinking ratchet for existing pure tuple-conjunction (`n >= 4` `∧`) theorems (0 new allowed).
@@ -457,9 +451,9 @@ GRANDFATHERED_FIREWALL_THEOREMS: frozenset[tuple[str, str]] = frozenset({
     ("multi-observer-nogo/MultiObserverNoGo.lean", "MultiObserverNoGo.multiObserverFirewallWitness"),
     ("multi-observer-nogo/MultiObserverNoGo.lean", "MultiObserverNoGo.multi_observer_firewall1_macroscopic_wall"),
     ("multi-observer-nogo/MultiObserverNoGo.lean", "MultiObserverNoGo.multi_observer_firewall2_not_entails"),
-    # Pre-SK1 Wave A1/A2/B main modules (DaoliGrammar/HostBridge/UCIC, CFP5, CFP6):
-    ("daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean", "HostBridge.host_bridge_preserves_firewall2"),
-    ("daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean", "HostBridge.real_field_firewall2_witness"),
+    # Pre-SK1 Wave A1/A2/B main modules (DaoliGrammar/HostBridge folded into DaoliL2/UCIC, CFP5, CFP6):
+    ("daoli-l2/DaoliL2HostBridge.lean", "HostBridge.host_bridge_preserves_firewall2"),
+    ("daoli-l2/DaoliL2HostBridge.lean", "HostBridge.real_field_firewall2_witness"),
     ("daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean", "CognitiveGrammarAlignment.firewall1_concrete_witness"),
     ("daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean", "FormalChineseContract.hasFirewall2PosNode"),
     ("daoli-grammar/DaoliGrammar/LiveCognition.lean", "CognitiveGrammar.live_revision_preserves_firewall1"),

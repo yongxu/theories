@@ -1328,19 +1328,6 @@
       "checker": "daoli-ucic-metatheory/verify_daoli_ucic.py"
     },
     {
-      "module": "DaoliGrammarHostBridge",
-      "region": "method",
-      "layer": "bridges-domain",
-      "package": "BecomingBridges",
-      "role": "mathlib-host-offload-bridge-for-daoli-grammar",
-      "axiom_policy": "standard-mathlib",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "mathlib": true,
-      "source": "daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean",
-      "receipt": "daoli-grammar-host-bridge/daoli-grammar-host-bridge-verification.json",
-      "checker": "daoli-grammar-host-bridge/check_daoli_grammar_host_bridge.py"
-    },
-    {
       "module": "LightweightRuntimeTheory",
       "region": "method",
       "layer": "L1-L3-constructive",

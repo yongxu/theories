@@ -6,7 +6,7 @@
   ],
   "bridge_module": "CryptoClosure",
   "checker_files": {
-    "HeadlineContracts.lean": "997fb35897d595400fef3597ee251e0f4d6b9fcd33f27b16bd6bb8ea75fd7a0e",
+    "HeadlineContracts.lean": "4ffef1ccca0c7ca934a56f839794ab7993180a7a565261a8f6209ef4ab866d3d",
     "check_crypto_closure.py": "cc51c34d7583800dc9652be3ca87101a880b2edf8d299c4189fefb91b1063ebf",
     "test_crypto_closure_tampers.py": "c1235233888dec2beb4f0569442966ca491266aaf89a17f9e47a77259bb1e362"
   },
@@ -18,8 +18,8 @@
   "frozen": {
     "diff_main_tip": [],
     "diff_merge_base": [],
-    "head": "30c2104b70a3fb043c9993f30ad4f6aa334d456b",
-    "main": "7f9fb54d6360f701d15c7914c08376d50fd284a0",
+    "head": "3008ccdfc43e32e01dc009d9a7beb7a818ccaa61",
+    "main": "3351fcd6996a2e08bd32457963b93eb27d7b1fbe",
     "paths": [
       "becoming/Becoming",
       "operational-space/OperationalSpace",
@@ -204,7 +204,7 @@
           "kind": "theorem"
         }
       },
-      "sha256": "369c488da83df6c38a98835bd1ad13432906b6720c0d37ece86248ccef13223b",
+      "sha256": "18fdef99510e4b5468205dde1090a8f6af63df000724edd0e2b05bf154fd34c4",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -1653,7 +1653,7 @@
     "CryptoClosure.ZeroKnowledgeAndThreshold": "crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean"
   },
   "source_sha256": {
-    "CryptoClosure": "369c488da83df6c38a98835bd1ad13432906b6720c0d37ece86248ccef13223b",
+    "CryptoClosure": "18fdef99510e4b5468205dde1090a8f6af63df000724edd0e2b05bf154fd34c4",
     "CryptoClosure.CommitmentAndAntiRewrite": "39bc6687752df50a33c6ac6894c793bbfe69813000123a093c1433bb94c3992a",
     "CryptoClosure.ComputationalIndistinguishability": "b5a90cb4259d7ca46c73658ada7fdbbe550daad0ec7e2db9aee5354d24f2e3bb",
     "CryptoClosure.ThresholdAndAPSBridge": "5520aa840980b4838f094d5d5245d5e22617f3418f72362b1cfa62b55b5a93bc",
@@ -1681,5 +1681,5 @@
     "zk_predictable_challenge_wall": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261205T060805.515728Z"
+  "utc": "20261206T061208.070986Z"
 }

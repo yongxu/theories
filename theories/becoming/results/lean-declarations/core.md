@@ -1869,6 +1869,39 @@ Contains 12 textual `#print axioms` commands; their results belong to the origin
 
 </details>
 
+<a id="module-ce59da84ce92"></a>
+
+<details>
+<summary>DaoliL2HostBridge.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean`
+
+Imports: `OperationalSpace.RealScale`, `FiniteProbKrylov`, `Becoming.DescriptionComplexity`, `DaoliGrammar`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [HostBridge.realValueBase_to_kernel_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean#L35) | 35 |
+| [HostBridge.realValueBase_rightCancellative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean#L39) | 39 |
+| [HostBridge.real_not_idempotent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean#L74) | 74 |
+| [HostBridge.real_field_eliminate_coef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean#L77) | 77 |
+| [HostBridge.pushforward_satisfies_cgg_vdpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean#L90) | 90 |
+| [HostBridge.descriptionComplexity_fuelMonotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean#L104) | 104 |
+| [HostBridge.descriptionComplexity_universal_in_cgg_fiber](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean#L111) | 111 |
+| [HostBridge.discharge_finite_prob_krylov](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean#L120) | 120 |
+| [HostBridge.host_bridge_preserves_firewall2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean#L137) | 137 |
+| [HostBridge.real_field_firewall2_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean#L146) | 146 |
+
+Definitions and types:
+
+- `def` [HostBridge.realValueBase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean#L32) (L32)
+- `def` [HostBridge.realFieldFiber](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean#L44) (L44)
+- `def` [HostBridge.finDist_tvDist_is_cgg_quasiMetric](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean#L84) (L84)
+- `def` [HostBridge.descriptionComplexity_embeds_fuelFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean#L100) (L100)
+
+</details>
+
 <a id="module-4352da4290e9"></a>
 
 <details>

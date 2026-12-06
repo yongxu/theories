@@ -11,12 +11,12 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 
 ## Becoming active periphery
 
-This group's 502 modules are listed on 6 parts of about equal size, the largest 762,001 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 501 modules are listed on 6 parts of about equal size, the largest 758,353 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
 | [Part 1 of 6](../lean-declarations/becoming-periphery-part-1.md) | 52, from AestheticCognitionMirror.lean to CausalLoopAndNonlinearCollapse.lean | 1,637 |
-| [Part 2 of 6](../lean-declarations/becoming-periphery-part-2.md) | 91, from CompositionalScaffolding.lean to CarneiroSoundness.lean | 1,856 |
+| [Part 2 of 6](../lean-declarations/becoming-periphery-part-2.md) | 90, from CompositionalScaffolding.lean to CarneiroSoundness.lean | 1,846 |
 | [Part 3 of 6](../lean-declarations/becoming-periphery-part-3.md) | 56, from ClassicalConsistency.lean to ReserveCoupledReadingBridgesTheory.lean | 1,677 |
 | [Part 4 of 6](../lean-declarations/becoming-periphery-part-4.md) | 123, from ReserveCoupledReadingBridgesWitnesses.lean to Base.lean | 1,719 |
 | [Part 5 of 6](../lean-declarations/becoming-periphery-part-5.md) | 92, from Classicality.lean to QuantumOperatorBase.lean | 2,073 |
@@ -134,7 +134,6 @@ This group's 502 modules are listed on 6 parts of about equal size, the largest 
 | <a id="module-375be5e6a744"></a>[ComputationalIndistinguishability.lean](../lean-declarations/becoming-periphery-part-2.md#module-375be5e6a744) | part 2 | 26 |
 | <a id="module-612a61cd6c1e"></a>[ThresholdAndAPSBridge.lean](../lean-declarations/becoming-periphery-part-2.md#module-612a61cd6c1e) | part 2 | 17 |
 | <a id="module-7f2fdf46c648"></a>[ZeroKnowledgeAndThreshold.lean](../lean-declarations/becoming-periphery-part-2.md#module-7f2fdf46c648) | part 2 | 25 |
-| <a id="module-341897a5d0cd"></a>[DaoliGrammarHostBridge.lean](../lean-declarations/becoming-periphery-part-2.md#module-341897a5d0cd) | part 2 | 10 |
 | <a id="module-9373319b04f7"></a>[DaoliGrammar.lean](../lean-declarations/becoming-periphery-part-2.md#module-9373319b04f7) | part 2 | 3 |
 | <a id="module-3e59bfdf28ec"></a>[AlignmentPathologies.lean](../lean-declarations/becoming-periphery-part-2.md#module-3e59bfdf28ec) | part 2 | 14 |
 | <a id="module-95c559a1b4d0"></a>[Core.lean](../lean-declarations/becoming-periphery-part-2.md#module-95c559a1b4d0) | part 2 | 22 |
