@@ -1848,6 +1848,34 @@
       "receipt": "open-carrier-identity/open-carrier-identity-verification.json",
       "checker": "open-carrier-identity/check_open_carrier_identity.py",
       "tamper_test": "open-carrier-identity/test_open_carrier_identity_tampers.py"
+    },
+    {
+      "module": "OpenOperatorsFullPicture",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-open-operators-full-picture-four-insights-perspective-shift-and-wisdom-candidates",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "open-operators-full-picture/OpenOperatorsFullPicture.lean",
+      "receipt": "open-operators-full-picture/open-operators-full-picture-verification.json",
+      "checker": "open-operators-full-picture/check_open_operators_full_picture.py",
+      "tamper_test": "open-operators-full-picture/test_open_operators_full_picture_tampers.py"
+    },
+    {
+      "module": "MindGenesisChain",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-subtractive-five-stage-mind-genesis-chain-and-truthful-persuasive-framing-wall",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "mind-genesis-chain/MindGenesisChain.lean",
+      "receipt": "mind-genesis-chain/mind-genesis-chain-verification.json",
+      "checker": "mind-genesis-chain/check_mind_genesis_chain.py",
+      "tamper_test": "mind-genesis-chain/test_mind_genesis_chain_tampers.py"
     }
   ]
 }

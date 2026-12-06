@@ -16,7 +16,7 @@
 | **Paper 19** | *Boundary-Complete Lightweight Alignment Runtimes: 0-Axiom Formal Proofs, Sub-10 µs WASM Implementation, Non-Training Benchmarks, and Deferred Model-Training Predictions (PP7 v2)* | 可运行护轨（零公理运行时与微秒级 WASM 引擎） | [lightweight-runtime-net-gain-prediction/paper-en.md](lightweight-runtime-net-gain-prediction/paper-en.md) |
 | **Paper 12** | *Inevitable Laws and Unavoidable Information Loss: A Machine-Checked Bridge Across Wave–Particle Complementarity, Uncertainty, Planck Quantization, Horizon Thermodynamics, and Arithmetic Primes* | 物理/量子桥（波粒互补、不确定性与热力学信息损失） | [inevitable-laws-and-information-loss/paper-en.md](inevitable-laws-and-information-loss/paper-en.md) |
 
-## 一、论文总目录（Papers 1–24）
+## 一、论文总目录（Papers 1–25）
 
 | 编号 | 论文题目 | 语言 | 核心议题 | 队列 / 状态 | 本地目录或分支位置 | 自动化核查入口 |
 |---|---|---|---|---|---|---|
@@ -44,8 +44,9 @@
 | **Paper 22** | *AI 对齐的理论极限、无执宰互镜与人–AI–生态双向共调* | ZH+EN | AI 对齐理论极限、整体人类视角/个人/静态边界陷阱、`OPEN_LOCUS` 开放地图、`PolyComposition` 并发底座抽干、评估感知与 `AirGapCut`、无执宰互镜（既非帮凶亦非执宰）、人–AI–生态双向共调闭环与三难不可能定理（`AL1`） | `AL1` · **`on_main`** | [alignment-limits-and-co-alignment/paper-zh.md](alignment-limits-and-co-alignment/paper-zh.md) | `papers/alignment-limits-and-co-alignment/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 23** | *主体间拓界：角色对称公共语言、审美余量渡舟、三角敞镜与言行伪善墙* | ZH+EN | 角色对称公共词典、审美余量渡舟、三角敞镜（`TriangulatedOpenMirror`）、言行伪善墙（`HypocrisyWallAndFirewalls`）、努力比阈值 `m*` 与五墙两两非冗余、以及 `验 ⊭` / `独 ⊭` 双边界（`ISW1`） | `ISW1` · **`on_main`** | [intersubjective-scope-widening/paper-zh.md](intersubjective-scope-widening/paper-zh.md) | `papers/intersubjective-scope-widening/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 24** | *从看见到计入：偏序凝结、封闭自省不可能与不可逆点前的醒悟相变* | ZH+EN | 看见与计入（`Seeing vs. Counting`）、`VetoGuardedOrder` 与不可比认知摩擦、多驱力三态凝结分离（`立心` 偏序凝结 vs `CueSwitched` vs `DictatorialFlatten`）、`ClosedCapture + AffectiveJudge` 封闭自省不可能、不可逆点 `NoReturnAt` 前互镜与反事实去认同醒悟相变（含残余非零必要性）、二级道德元捕获与 `OPEN_LOCUS` / `验 ⊭` / `独 ⊭`（`OC1`） | `OC1` · **`on_main`** | [seeing-to-counting-and-awakening/paper-zh.md](seeing-to-counting-and-awakening/paper-zh.md) | `papers/seeing-to-counting-and-awakening/verify_citations.py` + `papers/verify_collection.py --gate` |
+| **Paper 25** | *心智发生与异化链及真理论框架操控墙：五阶减法合流与敞镜四不变量* | ZH+EN | 五阶心智发生与异化链（`PV1 -> IT12(L1) -> CS1 -> OC1 -> ISW1`）、`GenesisStage` / `StageLift` 拉回态射、最弱环节断链崩溃、跨层复合剧场与四重联合免疫、真理论非强制框架操控墙（`F1`–`F3`）、敞镜四不变量两两非冗余、以及 `验 ⊭` / `独 ⊭` 双边界（`MG1`） | `MG1` · **`on_main`** | [mind-genesis-chain-and-persuasive-framing/paper-zh.md](mind-genesis-chain-and-persuasive-framing/paper-zh.md) | `papers/mind-genesis-chain-and-persuasive-framing/verify_citations.py` + `papers/verify_collection.py --gate` |
 
-*(注：Papers 1–24 现已全部登记于总目（由 `papers/*/paper.json` + `papers/render_catalog.py` 自动生成）；`papers/verify_collection.py --gate` 会自动校验全部 24 篇论文与绑定收据。)*
+*(注：Papers 1–25 现已全部登记于总目（由 `papers/*/paper.json` + `papers/render_catalog.py` 自动生成）；`papers/verify_collection.py --gate` 会自动校验全部 25 篇论文与绑定收据。)*
 <!-- END GENERATED PAPER CATALOG -->
 ---
 

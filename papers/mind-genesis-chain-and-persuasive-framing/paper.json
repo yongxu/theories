@@ -1,8 +1,10 @@
 {
+  "id": "paper25",
+  "series_number": 25,
   "title": "心智发生与异化链及真理论框架操控墙：五阶减法合流与敞镜四不变量",
   "language": "zh+en",
   "row": "MG1",
-  "status": "candidate_for_hc1",
+  "status": "on_main",
   "directory": "papers/mind-genesis-chain-and-persuasive-framing",
   "manuscripts": [
     "papers/mind-genesis-chain-and-persuasive-framing/paper-zh.md",

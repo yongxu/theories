@@ -393,6 +393,23 @@
       "manifest": "papers/seeing-to-counting-and-awakening/citations.json",
       "verifier": "papers/seeing-to-counting-and-awakening/verify_citations.py",
       "notes": "OC1 OrderCondensation strictly zero-axiom Init-only L1 formal proof (5 modules, 52 authored theorems = 47 proved + 5 Prop projections, 297 authored decls, 427 kernel constants, [] axioms, 12/12 tampers, receipt SHA-256 df032645618964f2c562e895d33c493eebba2ec0358d33042ef503e7e55e5301) + pre-registered offline empirical probe suite (9/9 hypotheses supported across 20-seed synthetic arena & SYNTHETIC_REFERENCE_ADAPTER_ONLY 2-stage diagnostic harness; 21/21 Lean anchors + 58/58 empirical metric bindings = 79 verified)."
+    },
+    {
+      "id": "paper25",
+      "series_number": 25,
+      "title": "心智发生与异化链及真理论框架操控墙：五阶减法合流与敞镜四不变量",
+      "language": "zh+en",
+      "row": "MG1",
+      "status": "on_main",
+      "directory": "papers/mind-genesis-chain-and-persuasive-framing",
+      "manuscripts": [
+        "papers/mind-genesis-chain-and-persuasive-framing/paper-zh.md",
+        "papers/mind-genesis-chain-and-persuasive-framing/paper-en.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/mind-genesis-chain-and-persuasive-framing/citations.json",
+      "verifier": "papers/mind-genesis-chain-and-persuasive-framing/verify_citations.py",
+      "notes": "MG1 MindGenesisChain strictly zero-axiom Init-only L1 formal proof (4 submodules + 0-decl barrel, 96 receipt-classified authored theorems / 401 authored decls, [] axioms, 12/12 tampers, receipt SHA-256 7752ebf8a999b62863e0948e5954801c5219b83343df48b3610742a246ebe1d1) + 560-episode pre-registered pure-stdlib boundary lab (14 conditions x 40 held-out seeds x 120 steps, 8/8 hypotheses SUPPORTED, ablation_breaks=4, summary SHA-256 05e127fb5835c2c0c3445a1b1c361b0f1e9a824cc7b9f86c9012886a7481704c; NEVER_CERTIFIED_BY_FINITE_LOGS)."
     }
   ]
 }

@@ -714,3 +714,13 @@ roots = ["DiscoveryAndPhaseOperators"]
 name = "OpenCarrierIdentity"
 srcDir = "open-carrier-identity"
 roots = ["OpenCarrierIdentity"]
+
+[[lean_lib]]
+name = "OpenOperatorsFullPicture"
+srcDir = "open-operators-full-picture"
+roots = ["OpenOperatorsFullPicture"]
+
+[[lean_lib]]
+name = "MindGenesisChain"
+srcDir = "mind-genesis-chain"
+roots = ["MindGenesisChain"]
