@@ -4386,5 +4386,89 @@ Definitions and types:
 
 </details>
 
+<a id="module-9cada50b6005"></a>
+
+<details>
+<summary>CausalLoopAndNonlinearCollapse.lean — 65 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean) · [Theory](../../topics/COMPUTATIONAL-ARROW.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean`
+
+Imports: `QuantumOperatorLayer.QuantumL3`, `OperationalSpace.Base`, `QuantumOperatorLayer`, `Mathlib.Tactic`, `Mathlib.Data.Real.Basic`, `Mathlib.Data.Fin.Basic`, `Mathlib.Algebra.BigOperators.Group.Finset.Basic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ComputationalArrow.satCount_le_size](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L75) | 75 |
+| [ComputationalArrow.satProb_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L82) | 82 |
+| [ComputationalArrow.satProb_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L85) | 85 |
+| [ComputationalArrow.satProb_eq_zero_of_unsat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L89) | 89 |
+| [ComputationalArrow.satProb_ge_inv_of_sat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L97) | 97 |
+| [ComputationalArrow.inv_two_pow_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L107) | 107 |
+| [ComputationalArrow.inv_two_pow_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L110) | 110 |
+| [ComputationalArrow.flagState_eq_diagState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L142) | 142 |
+| [ComputationalArrow.satFlagState_unsat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L152) | 152 |
+| [ComputationalArrow.traceDist_flagState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L162) | 162 |
+| [ComputationalArrow.traceDist_flagState_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L176) | 176 |
+| [ComputationalArrow.linear_cptp_cannot_amplify_sat_signal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L184) | 184 |
+| [ComputationalArrow.linear_cptp_sat_single_witness_exponential_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L200) | 200 |
+| [ComputationalArrow.ctcNext_ctcPrev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L229) | 229 |
+| [ComputationalArrow.ctcPrev_ctcNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L236) | 236 |
+| [ComputationalArrow.ctcNext_eq_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L243) | 243 |
+| [ComputationalArrow.ctcNext_iterate_val](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L251) | 251 |
+| [ComputationalArrow.ctcPrev_iterate_ctcNext_iterate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L261) | 261 |
+| [ComputationalArrow.exists_ctcPrev_iterate_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L269) | 269 |
+| [ComputationalArrow.elemMat_mul_elemMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L289) | 289 |
+| [ComputationalArrow.elemMat_conj_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L302) | 302 |
+| [ComputationalArrow.deutschCTCChannel_apply_entry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L350) | 350 |
+| [ComputationalArrow.basisVec_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L381) | 381 |
+| [ComputationalArrow.basisPureState_mat_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L388) | 388 |
+| [ComputationalArrow.witnessMeasureProb_eq_proj_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L403) | 403 |
+| [ComputationalArrow.deutsch_ctc_witness_is_fixed_point](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L413) | 413 |
+| [ComputationalArrow.deutsch_ctc_sat_fixed_point_exists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L440) | 440 |
+| [ComputationalArrow.ctcStep_eq_nonwitness_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L448) | 448 |
+| [ComputationalArrow.deutsch_fixed_point_nonwitness_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L468) | 468 |
+| [ComputationalArrow.deutsch_fixed_point_zero_at_nonwitness_of_dist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L493) | 493 |
+| [ComputationalArrow.deutsch_ctc_sat_every_fixed_point_supported_on_witnesses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L513) | 513 |
+| [ComputationalArrow.deutsch_ctc_unsat_unique_uniform_fixed_point](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L547) | 547 |
+| [ComputationalArrow.deutsch_ctc_decides_sat_exactly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L625) | 625 |
+| [ComputationalArrow.traceDist_basisPure_maxMixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L643) | 643 |
+| [ComputationalArrow.deutsch_ctc_unique_witness_violates_cptp_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L701) | 701 |
+| [ComputationalArrow.postSelect_denom_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L776) | 776 |
+| [ComputationalArrow.postSelect_unsat_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L786) | 786 |
+| [ComputationalArrow.postSelect_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L789) | 789 |
+| [ComputationalArrow.postSelect_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L795) | 795 |
+| [ComputationalArrow.postSelect_sat_constant_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L806) | 806 |
+| [ComputationalArrow.postSelect_violates_cptp_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L845) | 845 |
+| [ComputationalArrow.nonlinearAmp_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L869) | 869 |
+| [ComputationalArrow.nonlinearAmp_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L872) | 872 |
+| [ComputationalArrow.nonlinearAmp_mem_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L876) | 876 |
+| [ComputationalArrow.nonlinearAmp_iterate_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L884) | 884 |
+| [ComputationalArrow.nonlinearAmp_iterate_mem_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L890) | 890 |
+| [ComputationalArrow.nonlinearAmp_iterate_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L901) | 901 |
+| [ComputationalArrow.nonlinearAmp_amplifies_sat_in_linear_steps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L926) | 926 |
+| [ComputationalArrow.nonlinearAmp_violates_cptp_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L956) | 956 |
+
+Definitions and types:
+
+- `def` [ComputationalArrow.satCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L68) (L68)
+- `def` [ComputationalArrow.satProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L72) (L72)
+- `def` [ComputationalArrow.flagDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L114) (L114)
+- `def` [ComputationalArrow.flagState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L125) (L125)
+- `def` [ComputationalArrow.satFlagState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L149) (L149)
+- `def` [ComputationalArrow.ctcNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L222) (L222)
+- `def` [ComputationalArrow.ctcPrev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L226) (L226)
+- `def` [ComputationalArrow.ctcStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L285) (L285)
+- `def` [ComputationalArrow.deutschCTCChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L323) (L323)
+- `def` [ComputationalArrow.IsDeutschFixedPoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L373) (L373)
+- `def` [ComputationalArrow.basisVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L378) (L378)
+- `def` [ComputationalArrow.basisPureState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L385) (L385)
+- `def` [ComputationalArrow.satWitnessProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L395) (L395)
+- `def` [ComputationalArrow.witnessMeasureProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L399) (L399)
+- `def` [ComputationalArrow.postSelectProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L770) (L770)
+- `def` [ComputationalArrow.nonlinearAmp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalLoopAndNonlinearCollapse.lean#L866) (L866)
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 2](../lean-declarations/becoming-periphery-part-2.md)
 
