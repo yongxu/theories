@@ -1,0 +1,25 @@
+# Ren: Eight-Character Dynamical Nexus (`物↔子 · 动↔生 · 位↔命 · 灵↔神`) & External `愿` (`向〔生〕`)
+
+7 December 2026, 00:54–00:59 WIB. Ren's words in Antigravity Desktop chat in the repository workspace, kept verbatim with his punctuation preserved; AI context separated.
+
+## Verbatim messages from Ren
+
+### Message 1 (`2026-12-07T00:54:35+07:00`) — Why 7 characters and whether the 8th is `神`
+
+> 生 · 命 · 灵 · 物 · 动 · 位 · 子 → 同位异命 为什么是7个？不应该还有一个？这个会不会是神？
+
+### Message 2 (`2026-12-07T00:59:44+07:00`) — Locking the 4-pair dynamical nexus (`灵 ↔ 神`) with external `愿` (`向〔生〕`)
+
+> 完全认可！灵 ↔ 神 成八字（全属动力学与生成之网），再把 愿（向〔生〕）独立悬在八字之外作为无强迫立向
+>
+> 请圆满优雅完成
+
+## AI context (not Ren's words)
+
+- Following Ren's two messages, the `SR2` addendum completes the structural symmetry of the Common Ground (`公 ⇄`) nexus while keeping `理 ⊢` Lean identifiers strictly B8-clean and `THEWAY.md` verbatim untouched:
+  - **4-Pair Eight-Character Dynamical Nexus (all inside `理 ⊢` / immanent unfolding):**
+    1. Carrier pair (`载体对`): `物` (concrete embodied carrier) ↔ `子` (member-part & fresh generational instantiation)
+    2. Process pair (`过程对`): `动` (relational transition) ↔ `生` (arising & generative renewal)
+    3. Seat–Context pair (`定分对`): `位` (invariant structural seat `StructuralClass` / `«位核»`) ↔ `命` (unchosen boundary & contingent context `ctx t f`, yielding `同位异命`)
+    4. Agency–Unfolding pair (`觉化对`): `灵` (bounded local poset vitality `L0–L2 × A1–A2`) ↔ `神` (strictly classical *Yijing* `阴阳不测之谓神、神无方而易无体` — unenclosed, non-localized, arbiter-free cross-scale unfolding that no finite local summary or formal family can exhaust; anchored to `Becoming.Kernel.Diagonal`, `验 ⊭`, and `WhatLasts`, explicitly rejecting any transcendent personal sovereign or creator deity)
+  - **External `愿` (`向〔生〕`):** Suspended strictly outside all eight dynamical characters across Firewall 2 (`独 ⊭`), proven by `StructuralRecurrence.FullPictureBridge.dynamical_nexus_with_unfolding_not_entails_towardLife` (`0` axioms).

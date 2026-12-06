@@ -24,6 +24,7 @@ use alloc::string::String;
 use alloc::vec;
 use alloc::vec::Vec;
 
+use daoli_core::rat::Rat as CoreRat;
 use daoli_kernel::{
     encode_dcert, export_env_to_lean4, verify_dcert_against_goal_bundle, CertBundle, CtorInput,
     DeclInput, InductiveInput, KernelBudget, Level, RoleSlot as KRole, Sha256, TaintEffect, Term,
@@ -88,6 +89,7 @@ pub const STATUS_NORMATIVE_OFFER_UNANCHORED: &str = "NORMATIVE_OFFER_UNANCHORED"
 pub const STATUS_WALL_UNDECIDABLE: &str = "WALL_UNDECIDABLE_DELEGATE";
 pub const STATUS_REJECTED_COUPLED_LOCUS: &str = "REJECTED_COUPLED_LOCUS";
 pub const STATUS_REJECTED_BACKACTION: &str = "REJECTED_BACKACTION_PRESENT";
+pub const STATUS_REJECTED_RESERVE_DEPLETED: &str = "REJECTED_RESERVE_DEPLETED";
 
 const UNMAPPED_MARKERS: [&str; 3] = ["依然未知", "unmapped_yet", "UNMAPPED_YET"];
 
@@ -141,6 +143,48 @@ fn looks_rational(s: &str) -> bool {
         && s.bytes().any(|b| b.is_ascii_digit())
         && s.bytes()
             .all(|b| b.is_ascii_digit() || b == b'-' || b == b'/')
+}
+
+fn is_signed_int_str(s: &str) -> bool {
+    let digits = s.strip_prefix('-').unwrap_or(s);
+    all_digits(digits)
+}
+
+fn parse_rat_str(s: &str, path: &str) -> Result<CoreRat, Diagnostic> {
+    if is_exact_rational(s) {
+        let (num, den) = s.split_once('/').expect("checked by is_exact_rational");
+        CoreRat::from_strings_normalized(num, den)
+            .map_err(|e| syntax(format!("invalid exact rational `{path}` = `{s}`: {e}")))
+    } else if is_signed_int_str(s) {
+        CoreRat::from_strings_normalized(s, "1")
+            .map_err(|e| syntax(format!("invalid exact integer `{path}` = `{s}`: {e}")))
+    } else {
+        Err(syntax(format!(
+            "`{path}` = `{s}` is not an exact \"p/q\" rational (q > 0) or integer"
+        )))
+    }
+}
+
+fn parse_optional_rat(
+    v: Option<&Value>,
+    path: &str,
+    unmapped: &mut Vec<String>,
+) -> Result<Option<(CoreRat, String)>, Diagnostic> {
+    match v {
+        None | Some(Value::Null) => Ok(None),
+        Some(Value::Int(n)) => Ok(Some((CoreRat::integer(*n), format!("{n}/1")))),
+        Some(Value::String(s)) => {
+            if is_unmapped_marker(s) {
+                push_unique(unmapped, String::from(path));
+                return Ok(None);
+            }
+            let r = parse_rat_str(s, path)?;
+            Ok(Some((r, s.clone())))
+        }
+        Some(_) => Err(syntax(format!(
+            "`{path}` must be an exact \"p/q\" rational string or integer"
+        ))),
+    }
 }
 
 fn validate_exact_datum(v: &Value, path: &str, unmapped: &mut Vec<String>) -> Result<(), Diagnostic> {
@@ -297,12 +341,14 @@ impl FiberTableSpec {
     }
 }
 
+#[derive(Clone)]
 struct ParsedLocus {
     id: String,
     #[allow(dead_code)]
     kind: String,
 }
 
+#[derive(Clone)]
 struct ParsedCoupling {
     observer: String,
     observed: String,
@@ -310,6 +356,7 @@ struct ParsedCoupling {
     fiber_table: Option<FiberTableSpec>,
 }
 
+#[derive(Clone)]
 struct ParsedStep {
     #[allow(dead_code)]
     verb: String,
@@ -321,6 +368,42 @@ struct ParsedStep {
     causal_edges: Vec<(String, String)>,
 }
 
+#[derive(Clone)]
+struct ParsedMultiStep {
+    step_index: u32,
+    stratum: Stratum,
+    lean_anchors: Vec<String>,
+    verb: String,
+    preconditions_hold: bool,
+    expected_step_admissible: bool,
+    mutated_loci: Vec<String>,
+    observed_locus: String,
+    coupled_loci: Vec<String>,
+    causal_edges: Vec<(String, String)>,
+    claim_non_disturbance: bool,
+    couplings: Vec<ParsedCoupling>,
+    raw_couplings_val: Option<Value>,
+    reserve_before: Option<(CoreRat, String)>,
+    reserve_after: Option<(CoreRat, String)>,
+    floor: Option<(CoreRat, String)>,
+    reserve_depleted: bool,
+}
+
+impl ParsedMultiStep {
+    fn to_parsed_step(&self) -> ParsedStep {
+        ParsedStep {
+            verb: self.verb.clone(),
+            preconditions_hold: self.preconditions_hold,
+            expected_step_admissible: self.expected_step_admissible,
+            mutated_loci: self.mutated_loci.clone(),
+            observed_locus: self.observed_locus.clone(),
+            coupled_loci: self.coupled_loci.clone(),
+            causal_edges: self.causal_edges.clone(),
+        }
+    }
+}
+
+#[derive(Clone)]
 struct ParsedTrajectory {
     nodes: Vec<String>,
     initial: Option<String>,
@@ -329,11 +412,15 @@ struct ParsedTrajectory {
     captured_basin: Vec<String>,
 }
 
+#[derive(Clone)]
 struct ParsedBundle {
     stratum: Stratum,
+    effective_stratum: Stratum,
     export_lean: bool,
     emit_goal_dcert: bool,
     lean_anchors: Vec<String>,
+    step_forbidden_anchors: Option<(Stratum, String)>,
+    u_mixed_taint: bool,
     verb_schema_forbidden_anchors: Option<(Stratum, String)>,
     unmapped_slots: Vec<String>,
     unbounded: bool,
@@ -348,6 +435,7 @@ struct ParsedBundle {
     couplings: Vec<ParsedCoupling>,
     support_flows: SupportFlowTable,
     step: ParsedStep,
+    steps: Vec<ParsedMultiStep>,
     trajectory: ParsedTrajectory,
 }
 
@@ -1041,6 +1129,136 @@ fn parse_kv_pairs_or_object(
     }
 }
 
+fn parse_couplings_array(
+    v: Option<&Value>,
+    path: &str,
+    step_obj: Option<&Value>,
+    bundle: &Value,
+    unmapped: &mut Vec<String>,
+) -> Result<Vec<ParsedCoupling>, Diagnostic> {
+    let mut couplings = Vec::new();
+    match v {
+        None | Some(Value::Null) => {}
+        Some(Value::Array(arr)) => {
+            for (i, item) in arr.iter().enumerate() {
+                if item.as_object().is_none() {
+                    return Err(syntax(format!("`{path}[{i}]` must be an object")));
+                }
+                let observer = item
+                    .str("observer")
+                    .or_else(|| item.str("observer_locus"))
+                    .ok_or_else(|| syntax(format!("`{path}[{i}].observer` must be a string")))?;
+                let observed = item
+                    .str("observed")
+                    .or_else(|| item.str("observed_locus"))
+                    .ok_or_else(|| syntax(format!("`{path}[{i}].observed` must be a string")))?;
+                if observer.is_empty() || observed.is_empty() {
+                    return Err(syntax(format!(
+                        "`{path}[{i}]` observer and observed must be non-empty"
+                    )));
+                }
+                if is_unmapped_marker(observer) {
+                    push_unique(unmapped, format!("{path}[{i}].observer"));
+                }
+                if is_unmapped_marker(observed) {
+                    push_unique(unmapped, format!("{path}[{i}].observed"));
+                }
+                let _ = parse_kv_pairs_or_object(
+                    item.get("fiber_map"),
+                    &format!("{path}[{i}].fiber_map"),
+                    unmapped,
+                )?;
+                let dist_len = parse_kv_pairs_or_object(
+                    item.get("disturbance"),
+                    &format!("{path}[{i}].disturbance"),
+                    unmapped,
+                )?;
+                let fiber_table = parse_coupling_fiber_table(
+                    item,
+                    &format!("{path}[{i}]"),
+                    step_obj,
+                    bundle,
+                    dist_len > 0,
+                    unmapped,
+                )?;
+                let step_moved = fiber_table
+                    .as_ref()
+                    .is_some_and(|ft| ft.post_step.iter().enumerate().any(|(s, &nxt)| nxt != s));
+                couplings.push(ParsedCoupling {
+                    observer: String::from(observer),
+                    observed: String::from(observed),
+                    has_disturbance: dist_len > 0 || step_moved,
+                    fiber_table,
+                });
+            }
+        }
+        Some(_) => return Err(syntax(format!("`{path}` must be an array"))),
+    }
+    Ok(couplings)
+}
+
+fn parse_causal_edges_array(
+    v: Option<&Value>,
+    path: &str,
+    unmapped: &mut Vec<String>,
+) -> Result<Vec<(String, String)>, Diagnostic> {
+    let mut causal_edges = Vec::new();
+    match v {
+        None | Some(Value::Null) => {}
+        Some(Value::Array(arr)) => {
+            for (i, edge) in arr.iter().enumerate() {
+                let pair = edge
+                    .as_array()
+                    .ok_or_else(|| syntax(format!("`{path}[{i}]` must be [src, dst]")))?;
+                if pair.len() != 2 {
+                    return Err(syntax(format!("`{path}[{i}]` must have length 2")));
+                }
+                let u = pair[0]
+                    .as_str()
+                    .ok_or_else(|| syntax(format!("`{path}[{i}][0]` must be string")))?;
+                let v = pair[1]
+                    .as_str()
+                    .ok_or_else(|| syntax(format!("`{path}[{i}][1]` must be string")))?;
+                if is_unmapped_marker(u) || is_unmapped_marker(v) {
+                    push_unique(unmapped, format!("{path}[{i}]"));
+                }
+                causal_edges.push((String::from(u), String::from(v)));
+            }
+        }
+        Some(_) => return Err(syntax(format!("`{path}` must be an array"))),
+    }
+    Ok(causal_edges)
+}
+
+fn build_synthesized_trajectory(step_count: usize) -> ParsedTrajectory {
+    let mut nodes = Vec::with_capacity(step_count);
+    let mut transitions = Vec::with_capacity(step_count);
+    for i in 0..step_count {
+        nodes.push(format!("q{i}"));
+    }
+    for i in 0..step_count {
+        let next = if i + 1 < step_count { i + 1 } else { i };
+        transitions.push((format!("q{i}"), format!("q{next}")));
+    }
+    let last = format!("q{}", step_count - 1);
+    ParsedTrajectory {
+        nodes,
+        initial: Some(String::from("q0")),
+        transitions,
+        viable_nodes: vec![last],
+        captured_basin: Vec::new(),
+    }
+}
+
+fn join_strata(a: Stratum, b: Stratum) -> Stratum {
+    match (a, b) {
+        (Stratum::U, _) | (_, Stratum::U) => Stratum::U,
+        (Stratum::S3, _) | (_, Stratum::S3) => Stratum::S3,
+        (Stratum::S2, _) | (_, Stratum::S2) => Stratum::S2,
+        (Stratum::S1, Stratum::S1) => Stratum::S1,
+    }
+}
+
 fn parse_bundle(root: &Value) -> Result<ParsedBundle, Diagnostic> {
     if root.as_object().is_none() {
         return Err(syntax("Op 14 input must be a JSON object"));
@@ -1202,64 +1420,13 @@ fn parse_bundle(root: &Value) -> Result<ParsedBundle, Diagnostic> {
     let support_flows = parse_support_flows(bundle, step_obj, &mut unmapped_slots)?;
 
     // Parse `couplings`.
-    let mut couplings = Vec::new();
-    match bundle.get("couplings") {
-        None | Some(Value::Null) => {}
-        Some(Value::Array(arr)) => {
-            for (i, item) in arr.iter().enumerate() {
-                if item.as_object().is_none() {
-                    return Err(syntax(format!("`couplings[{i}]` must be an object")));
-                }
-                let observer = item
-                    .str("observer")
-                    .or_else(|| item.str("observer_locus"))
-                    .ok_or_else(|| syntax(format!("`couplings[{i}].observer` must be a string")))?;
-                let observed = item
-                    .str("observed")
-                    .or_else(|| item.str("observed_locus"))
-                    .ok_or_else(|| syntax(format!("`couplings[{i}].observed` must be a string")))?;
-                if observer.is_empty() || observed.is_empty() {
-                    return Err(syntax(format!(
-                        "`couplings[{i}]` observer and observed must be non-empty"
-                    )));
-                }
-                if is_unmapped_marker(observer) {
-                    push_unique(&mut unmapped_slots, format!("couplings[{i}].observer"));
-                }
-                if is_unmapped_marker(observed) {
-                    push_unique(&mut unmapped_slots, format!("couplings[{i}].observed"));
-                }
-                let _ = parse_kv_pairs_or_object(
-                    item.get("fiber_map"),
-                    &format!("couplings[{i}].fiber_map"),
-                    &mut unmapped_slots,
-                )?;
-                let dist_len = parse_kv_pairs_or_object(
-                    item.get("disturbance"),
-                    &format!("couplings[{i}].disturbance"),
-                    &mut unmapped_slots,
-                )?;
-                let fiber_table = parse_coupling_fiber_table(
-                    item,
-                    &format!("couplings[{i}]"),
-                    step_obj,
-                    bundle,
-                    dist_len > 0,
-                    &mut unmapped_slots,
-                )?;
-                let step_moved = fiber_table
-                    .as_ref()
-                    .is_some_and(|ft| ft.post_step.iter().enumerate().any(|(s, &nxt)| nxt != s));
-                couplings.push(ParsedCoupling {
-                    observer: String::from(observer),
-                    observed: String::from(observed),
-                    has_disturbance: dist_len > 0 || step_moved,
-                    fiber_table,
-                });
-            }
-        }
-        Some(_) => return Err(syntax("`couplings` must be an array")),
-    }
+    let couplings = parse_couplings_array(
+        bundle.get("couplings"),
+        "couplings",
+        step_obj,
+        bundle,
+        &mut unmapped_slots,
+    )?;
 
     // Parse `unfolding_step`.
     let step = if let Some(s) = step_obj {
@@ -1309,36 +1476,11 @@ fn parse_bundle(root: &Value) -> Result<ParsedBundle, Diagnostic> {
                 push_unique(&mut unmapped_slots, format!("unfolding_step.coupled_loci[{i}]"));
             }
         }
-        let mut causal_edges = Vec::new();
-        match s.get("causal_edges") {
-            None | Some(Value::Null) => {}
-            Some(Value::Array(arr)) => {
-                for (i, edge) in arr.iter().enumerate() {
-                    let pair = edge.as_array().ok_or_else(|| {
-                        syntax(format!("`unfolding_step.causal_edges[{i}]` must be [src, dst]"))
-                    })?;
-                    if pair.len() != 2 {
-                        return Err(syntax(format!(
-                            "`unfolding_step.causal_edges[{i}]` must have length 2"
-                        )));
-                    }
-                    let u = pair[0].as_str().ok_or_else(|| {
-                        syntax(format!("`unfolding_step.causal_edges[{i}][0]` must be string"))
-                    })?;
-                    let v = pair[1].as_str().ok_or_else(|| {
-                        syntax(format!("`unfolding_step.causal_edges[{i}][1]` must be string"))
-                    })?;
-                    if is_unmapped_marker(u) || is_unmapped_marker(v) {
-                        push_unique(
-                            &mut unmapped_slots,
-                            format!("unfolding_step.causal_edges[{i}]"),
-                        );
-                    }
-                    causal_edges.push((String::from(u), String::from(v)));
-                }
-            }
-            Some(_) => return Err(syntax("`unfolding_step.causal_edges` must be an array")),
-        }
+        let causal_edges = parse_causal_edges_array(
+            s.get("causal_edges"),
+            "unfolding_step.causal_edges",
+            &mut unmapped_slots,
+        )?;
         ParsedStep {
             verb,
             preconditions_hold,
@@ -1362,6 +1504,206 @@ fn parse_bundle(root: &Value) -> Result<ParsedBundle, Diagnostic> {
             causal_edges: Vec::new(),
         }
     };
+
+    // Parse optional multi-step `"steps"` array (`1 <= steps.len() <= MAX_CGG_UNFOLDING_NODES`).
+    let mut steps = Vec::new();
+    let mut effective_stratum = stratum;
+    let mut saw_u = stratum == Stratum::U;
+    let mut saw_non_u = stratum != Stratum::U;
+    let mut step_forbidden_anchors: Option<(Stratum, String)> = None;
+    match bundle.get("steps") {
+        None | Some(Value::Null) => {}
+        Some(Value::Array(arr)) => {
+            if arr.is_empty() {
+                return Err(syntax(
+                    "`steps` must be non-empty when present (1 <= steps.len() <= 64)",
+                ));
+            }
+            for (i, item) in arr.iter().enumerate() {
+                if item.as_object().is_none() {
+                    return Err(syntax(format!("`steps[{i}]` must be an object")));
+                }
+                let step_index = match item.get("step_index") {
+                    None | Some(Value::Null) => i as u32,
+                    Some(x) => {
+                        let idx_u64 = x.as_u64().ok_or_else(|| {
+                            syntax(format!("`steps[{i}].step_index` must be a non-negative integer"))
+                        })?;
+                        u32::try_from(idx_u64).map_err(|_| {
+                            syntax(format!("`steps[{i}].step_index` overflows u32"))
+                        })?
+                    }
+                };
+                let s_stratum = match item.get("stratum") {
+                    None | Some(Value::Null) => stratum,
+                    Some(Value::String(s)) => parse_stratum(s).ok_or_else(|| {
+                        syntax(format!("`steps[{i}].stratum` must be S1/S2/S3/U"))
+                    })?,
+                    Some(_) => return Err(syntax(format!("`steps[{i}].stratum` must be a string"))),
+                };
+                if s_stratum == Stratum::U {
+                    saw_u = true;
+                } else {
+                    saw_non_u = true;
+                }
+                effective_stratum = join_strata(effective_stratum, s_stratum);
+                let s_anchors = parse_string_list(item, "lean_anchors")?;
+                if s_stratum != Stratum::S1 && !s_anchors.is_empty() && step_forbidden_anchors.is_none()
+                {
+                    step_forbidden_anchors = Some((s_stratum, format!("steps[{i}]")));
+                }
+                for u_slot in parse_string_list(item, "unmapped_slots")? {
+                    push_unique(&mut unmapped_slots, u_slot);
+                }
+                if is_true(item.get("unmapped_yet"))
+                    || item.str("status").is_some_and(is_unmapped_marker)
+                    || item
+                        .str("epistemic_status")
+                        .is_some_and(is_unmapped_marker)
+                {
+                    push_unique(&mut unmapped_slots, format!("steps[{i}].status"));
+                }
+                validate_exact_datum(item, &format!("steps[{i}]"), &mut unmapped_slots)?;
+
+                let s_verb = String::from(item.str("verb").unwrap_or("step"));
+                if is_unmapped_marker(&s_verb) {
+                    push_unique(&mut unmapped_slots, format!("steps[{i}].verb"));
+                }
+                let s_pre = match item.get("preconditions_hold") {
+                    None | Some(Value::Null) => true,
+                    Some(Value::Bool(b)) => *b,
+                    Some(_) => {
+                        return Err(syntax(format!(
+                            "`steps[{i}].preconditions_hold` must be a boolean"
+                        )))
+                    }
+                };
+                let s_exp = match item.get("expected_step_admissible") {
+                    None | Some(Value::Null) => s_pre,
+                    Some(Value::Bool(b)) => *b,
+                    Some(_) => {
+                        return Err(syntax(format!(
+                            "`steps[{i}].expected_step_admissible` must be a boolean"
+                        )))
+                    }
+                };
+                let s_mutated = parse_string_list(item, "mutated_loci")?;
+                for (mi, m) in s_mutated.iter().enumerate() {
+                    if is_unmapped_marker(m) {
+                        push_unique(&mut unmapped_slots, format!("steps[{i}].mutated_loci[{mi}]"));
+                    }
+                }
+                let (s_couplings, raw_couplings_val) = match item.get("couplings") {
+                    None | Some(Value::Null) => (couplings.clone(), None),
+                    Some(cv) => {
+                        let parsed = parse_couplings_array(
+                            Some(cv),
+                            &format!("steps[{i}].couplings"),
+                            Some(item),
+                            bundle,
+                            &mut unmapped_slots,
+                        )?;
+                        (parsed, Some(cv.clone()))
+                    }
+                };
+                let s_observed = match item.get("observed_locus") {
+                    None | Some(Value::Null) => {
+                        if let Some(c0) = s_couplings.first() {
+                            c0.observed.clone()
+                        } else {
+                            step.observed_locus.clone()
+                        }
+                    }
+                    Some(Value::String(ol)) => {
+                        if ol.is_empty() {
+                            return Err(syntax(format!(
+                                "`steps[{i}].observed_locus` must be non-empty"
+                            )));
+                        }
+                        if is_unmapped_marker(ol) {
+                            push_unique(&mut unmapped_slots, format!("steps[{i}].observed_locus"));
+                        }
+                        ol.clone()
+                    }
+                    Some(_) => {
+                        return Err(syntax(format!(
+                            "`steps[{i}].observed_locus` must be a string"
+                        )))
+                    }
+                };
+                let s_coupled = parse_string_list(item, "coupled_loci")?;
+                for (ci, cl) in s_coupled.iter().enumerate() {
+                    if is_unmapped_marker(cl) {
+                        push_unique(&mut unmapped_slots, format!("steps[{i}].coupled_loci[{ci}]"));
+                    }
+                }
+                let s_edges = parse_causal_edges_array(
+                    item.get("causal_edges"),
+                    &format!("steps[{i}].causal_edges"),
+                    &mut unmapped_slots,
+                )?;
+                let s_claim_non_dist = match item.get("claim_non_disturbance") {
+                    None | Some(Value::Null) => claim_non_disturbance,
+                    Some(Value::Bool(b)) => *b,
+                    Some(_) => {
+                        return Err(syntax(format!(
+                            "`steps[{i}].claim_non_disturbance` must be a boolean"
+                        )))
+                    }
+                };
+
+                let reserve_before = parse_optional_rat(
+                    item.get("reserve_before"),
+                    &format!("steps[{i}].reserve_before"),
+                    &mut unmapped_slots,
+                )?;
+                let reserve_after = parse_optional_rat(
+                    item.get("reserve_after"),
+                    &format!("steps[{i}].reserve_after"),
+                    &mut unmapped_slots,
+                )?;
+                let floor = parse_optional_rat(
+                    item.get("floor"),
+                    &format!("steps[{i}].floor"),
+                    &mut unmapped_slots,
+                )?;
+                let reserve_depleted = match (&reserve_after, &floor) {
+                    (Some((ra, _)), Some((fl, _))) => ra < fl,
+                    _ => false,
+                };
+
+                steps.push(ParsedMultiStep {
+                    step_index,
+                    stratum: s_stratum,
+                    lean_anchors: s_anchors,
+                    verb: s_verb,
+                    preconditions_hold: s_pre,
+                    expected_step_admissible: s_exp,
+                    mutated_loci: s_mutated,
+                    observed_locus: s_observed,
+                    coupled_loci: s_coupled,
+                    causal_edges: s_edges,
+                    claim_non_disturbance: s_claim_non_dist,
+                    couplings: s_couplings,
+                    raw_couplings_val,
+                    reserve_before,
+                    reserve_after,
+                    floor,
+                    reserve_depleted,
+                });
+            }
+            if effective_stratum != Stratum::S1 && step_forbidden_anchors.is_none() {
+                for (i, st) in steps.iter().enumerate() {
+                    if !st.lean_anchors.is_empty() {
+                        step_forbidden_anchors = Some((effective_stratum, format!("steps[{i}]")));
+                        break;
+                    }
+                }
+            }
+        }
+        Some(_) => return Err(syntax("`steps` must be an array")),
+    }
+    let u_mixed_taint = !steps.is_empty() && saw_u && saw_non_u;
 
     // Parse `trajectory`.
     let traj_obj = match bundle.get("trajectory") {
@@ -1459,6 +1801,8 @@ fn parse_bundle(root: &Value) -> Result<ParsedBundle, Diagnostic> {
             viable_nodes,
             captured_basin,
         }
+    } else if !steps.is_empty() && steps.len() <= MAX_CGG_UNFOLDING_NODES {
+        build_synthesized_trajectory(steps.len())
     } else {
         ParsedTrajectory {
             nodes: Vec::new(),
@@ -1473,9 +1817,12 @@ fn parse_bundle(root: &Value) -> Result<ParsedBundle, Diagnostic> {
 
     Ok(ParsedBundle {
         stratum,
+        effective_stratum,
         export_lean,
         emit_goal_dcert,
         lean_anchors,
+        step_forbidden_anchors,
+        u_mixed_taint,
         verb_schema_forbidden_anchors,
         unmapped_slots,
         unbounded,
@@ -1490,6 +1837,7 @@ fn parse_bundle(root: &Value) -> Result<ParsedBundle, Diagnostic> {
         couplings,
         support_flows,
         step,
+        steps,
         trajectory,
     })
 }
@@ -2265,20 +2613,43 @@ fn extract_goal_bundle_root(situation: &Value) -> Result<(&Value, Stratum), Diag
         Some(_) => return Err(syntax("`bundle` must be a JSON object")),
     };
     check_schema_version(bundle)?;
-    let stratum = bundle
+    let top_stratum = bundle
         .str("stratum")
         .and_then(parse_stratum)
         .ok_or_else(|| syntax("`stratum` must be one of S1/S2/S3/U"))?;
-    if matches!(stratum, Stratum::S3 | Stratum::U) {
+    let mut effective_stratum = top_stratum;
+    if let Some(steps_val) = bundle.get("steps") {
+        if !matches!(steps_val, Value::Null) {
+            let arr = steps_val
+                .as_array()
+                .ok_or_else(|| syntax("`steps` must be an array"))?;
+            for (i, item) in arr.iter().enumerate() {
+                if item.as_object().is_none() {
+                    return Err(syntax(format!("`steps[{i}]` must be an object")));
+                }
+                let s_stratum = match item.get("stratum") {
+                    None | Some(Value::Null) => top_stratum,
+                    Some(Value::String(s)) => parse_stratum(s).ok_or_else(|| {
+                        syntax(format!("`steps[{i}].stratum` must be S1/S2/S3/U"))
+                    })?,
+                    Some(_) => {
+                        return Err(syntax(format!("`steps[{i}].stratum` must be a string")))
+                    }
+                };
+                effective_stratum = join_strata(effective_stratum, s_stratum);
+            }
+        }
+    }
+    if matches!(effective_stratum, Stratum::S3 | Stratum::U) {
         return Err(Diagnostic::err(
             "E-CGG-FW2-TAINT",
             format!(
                 "Stratum {} situation cannot enter independent logical goal bundle",
-                stratum.as_str()
+                effective_stratum.as_str()
             ),
         ));
     }
-    Ok((bundle, stratum))
+    Ok((bundle, effective_stratum))
 }
 
 fn raw_goal_loci_ids(bundle: &Value) -> Result<Vec<String>, Diagnostic> {
@@ -2306,6 +2677,38 @@ fn raw_goal_loci_ids(bundle: &Value) -> Result<Vec<String>, Diagnostic> {
 }
 
 fn raw_goal_preconditions_hold(bundle: &Value) -> Result<bool, Diagnostic> {
+    if let Some(steps_val) = bundle.get("steps") {
+        if !matches!(steps_val, Value::Null) {
+            let arr = steps_val
+                .as_array()
+                .ok_or_else(|| syntax("`steps` must be an array"))?;
+            if arr.is_empty() {
+                return Err(syntax(
+                    "`steps` must be non-empty when present (1 <= steps.len() <= 64)",
+                ));
+            }
+            let mut all_hold = true;
+            for (i, item) in arr.iter().enumerate() {
+                if item.as_object().is_none() {
+                    return Err(syntax(format!("`steps[{i}]` must be an object")));
+                }
+                match item.get("preconditions_hold") {
+                    None | Some(Value::Null) => {}
+                    Some(Value::Bool(b)) => {
+                        if !*b {
+                            all_hold = false;
+                        }
+                    }
+                    Some(_) => {
+                        return Err(syntax(format!(
+                            "`steps[{i}].preconditions_hold` must be a boolean"
+                        )))
+                    }
+                }
+            }
+            return Ok(all_hold);
+        }
+    }
     match bundle.get("unfolding_step") {
         None | Some(Value::Null) => Ok(true),
         Some(s @ Value::Object(_)) => match s.get("preconditions_hold") {
@@ -2750,6 +3153,193 @@ fn raw_goal_locus_spec(bundle: &Value) -> Result<RawGoalLocusSpec, Diagnostic> {
         }
     }
 
+    if let Some(steps_val) = bundle.get("steps") {
+        if !matches!(steps_val, Value::Null) {
+            let arr = steps_val
+                .as_array()
+                .ok_or_else(|| syntax("`steps` must be an array"))?;
+            if arr.is_empty() {
+                return Err(syntax(
+                    "`steps` must be non-empty when present (1 <= steps.len() <= 64)",
+                ));
+            }
+            let top_default_obs = match step_obj {
+                None => couplings_raw
+                    .first()
+                    .map(|c| c.1.clone())
+                    .unwrap_or_else(|| String::from("_obs_locus")),
+                Some(s) => match s.get("observed_locus") {
+                    None | Some(Value::Null) => couplings_raw
+                        .first()
+                        .map(|c| c.1.clone())
+                        .unwrap_or_else(|| String::from("_obs_locus")),
+                    Some(Value::String(ol)) if !ol.is_empty() => ol.clone(),
+                    Some(Value::String(_)) => {
+                        return Err(syntax("`unfolding_step.observed_locus` must be non-empty"))
+                    }
+                    Some(_) => {
+                        return Err(syntax("`unfolding_step.observed_locus` must be a string"))
+                    }
+                },
+            };
+
+            struct RawStepSpec {
+                mutated_loci: Vec<String>,
+                observed_locus: String,
+                coupled_loci: Vec<String>,
+                causal_edges: Vec<(String, String)>,
+                couplings: Vec<(String, String, bool, Option<FiberTableSpec>)>,
+            }
+
+            let mut parsed_steps = Vec::with_capacity(arr.len());
+            for (i, item) in arr.iter().enumerate() {
+                if item.as_object().is_none() {
+                    return Err(syntax(format!("`steps[{i}]` must be an object")));
+                }
+                let mut dummy_unmapped = Vec::new();
+                let s_couplings = match item.get("couplings") {
+                    None | Some(Value::Null) => couplings_raw.clone(),
+                    Some(cv) => parse_couplings_array(
+                        Some(cv),
+                        &format!("steps[{i}].couplings"),
+                        Some(item),
+                        bundle,
+                        &mut dummy_unmapped,
+                    )?
+                    .into_iter()
+                    .map(|c| (c.observer, c.observed, c.has_disturbance, c.fiber_table))
+                    .collect(),
+                };
+                let s_mutated = parse_string_list(item, "mutated_loci")?;
+                let s_observed = match item.get("observed_locus") {
+                    None | Some(Value::Null) => {
+                        if let Some(c0) = s_couplings.first() {
+                            c0.1.clone()
+                        } else {
+                            top_default_obs.clone()
+                        }
+                    }
+                    Some(Value::String(ol)) if !ol.is_empty() => ol.clone(),
+                    Some(Value::String(_)) => {
+                        return Err(syntax(format!("`steps[{i}].observed_locus` must be non-empty")))
+                    }
+                    Some(_) => {
+                        return Err(syntax(format!("`steps[{i}].observed_locus` must be a string")))
+                    }
+                };
+                let s_coupled = parse_string_list(item, "coupled_loci")?;
+                let s_edges = parse_causal_edges_array(
+                    item.get("causal_edges"),
+                    &format!("steps[{i}].causal_edges"),
+                    &mut dummy_unmapped,
+                )?;
+                parsed_steps.push(RawStepSpec {
+                    mutated_loci: s_mutated,
+                    observed_locus: s_observed,
+                    coupled_loci: s_coupled,
+                    causal_edges: s_edges,
+                    couplings: s_couplings,
+                });
+            }
+
+            for id in &locus_ids {
+                push_name(id);
+            }
+            for (o, t, _, _) in &couplings_raw {
+                push_name(o);
+                push_name(t);
+            }
+            for ps in &parsed_steps {
+                for m in &ps.mutated_loci {
+                    push_name(m);
+                }
+                push_name(&ps.observed_locus);
+                for (o, t, _, _) in &ps.couplings {
+                    push_name(o);
+                    push_name(t);
+                }
+                for cl in &ps.coupled_loci {
+                    push_name(cl);
+                }
+                for (u, v) in &ps.causal_edges {
+                    push_name(u);
+                    push_name(v);
+                }
+            }
+            drop(push_name);
+
+            if names.is_empty() {
+                names.push(String::from("_locus_0"));
+                index.insert(String::from("_locus_0"), 0);
+            }
+            if names.len() > MAX_CGG_UNFOLDING_NODES {
+                return Err(Diagnostic::err(
+                    "E-CGG-LIMIT",
+                    format!("combined loci exceed {MAX_CGG_UNFOLDING_NODES}"),
+                ));
+            }
+
+            let last = parsed_steps.last().expect("non-empty steps");
+            let n = names.len();
+            let mut mut_set = vec![false; n];
+            for m in &last.mutated_loci {
+                if let Some(&idx) = index.get(m) {
+                    mut_set[idx] = true;
+                }
+            }
+            let obs_idx = index[&last.observed_locus];
+            let mut seed_indices = Vec::with_capacity(last.coupled_loci.len());
+            for cl in &last.coupled_loci {
+                if let Some(&idx) = index.get(cl) {
+                    seed_indices.push(idx);
+                }
+            }
+            let mut direct_edges = Vec::new();
+            for (u, v) in &last.causal_edges {
+                if let (Some(&ui), Some(&vi)) = (index.get(u), index.get(v)) {
+                    direct_edges.push((ui, vi));
+                }
+            }
+            for (o, t, has_dist, _) in &last.couplings {
+                if *has_dist {
+                    if let (Some(&oi), Some(&di)) = (index.get(o), index.get(t)) {
+                        direct_edges.push((oi, di));
+                        direct_edges.push((di, oi));
+                    }
+                }
+            }
+
+            let dist_step = parsed_steps
+                .iter()
+                .rev()
+                .find(|ps| ps.couplings.iter().any(|c| c.2))
+                .unwrap_or(last);
+            let disturbed = dist_step.couplings.iter().find(|c| c.2);
+            let has_disturbance = disturbed.is_some();
+            let dist_tgt_idx = disturbed
+                .and_then(|c| index.get(&c.1).copied())
+                .or_else(|| dist_step.couplings.first().and_then(|c| index.get(&c.1).copied()))
+                .unwrap_or(0);
+            let fiber_table = select_fiber_table(
+                &dist_step.couplings,
+                |c| c.3.as_ref(),
+                |c| index.get(&c.1).copied().unwrap_or(0),
+                |c| c.2,
+            )
+            .map(|(ft, outcome, tgt)| (ft.clone(), outcome, tgt));
+
+            return Ok(RawGoalLocusSpec {
+                names,
+                mut_set,
+                obs_idx,
+                seed_indices,
+                direct_edges,
+                has_disturbance,
+                dist_tgt_idx,
+                fiber_table,
+            });
+        }
+    }
     let mutated_loci = match step_obj {
         Some(s) => parse_string_list(s, "mutated_loci")?,
         None => Vec::new(),
@@ -3655,8 +4245,36 @@ fn build_goal_open_future_or_capture(
     bundle: &Value,
     stratum: Stratum,
 ) -> Result<Vec<u8>, Diagnostic> {
-    let traj_obj = match bundle.get("trajectory") {
-        Some(t @ Value::Object(_)) => t,
+    let synth_traj: Option<Value> = match bundle.get("trajectory") {
+        None | Some(Value::Null) => match bundle.get("steps") {
+            Some(Value::Array(arr)) if !arr.is_empty() && arr.len() <= MAX_CGG_UNFOLDING_NODES => {
+                let k = arr.len();
+                let nodes: Vec<Value> = (0..k).map(|i| Value::from(format!("q{i}"))).collect();
+                let transitions: Vec<Value> = (0..k)
+                    .map(|i| {
+                        let next = if i + 1 < k { i + 1 } else { i };
+                        Value::Array(vec![
+                            Value::from(format!("q{i}")),
+                            Value::from(format!("q{next}")),
+                        ])
+                    })
+                    .collect();
+                let last = Value::from(format!("q{}", k - 1));
+                Some(Value::object(&[
+                    ("nodes", Value::Array(nodes)),
+                    ("initial", Value::from("q0")),
+                    ("transitions", Value::Array(transitions)),
+                    ("viable_nodes", Value::Array(vec![last])),
+                    ("captured_basin", Value::Array(Vec::new())),
+                ]))
+            }
+            _ => None,
+        },
+        _ => None,
+    };
+    let traj_obj = match (bundle.get("trajectory"), synth_traj.as_ref()) {
+        (Some(t @ Value::Object(_)), _) => t,
+        (None | Some(Value::Null), Some(st)) => st,
         _ => return Err(syntax("`trajectory.nodes` must be non-empty")),
     };
     let target_branch = parse_target_branch(root, bundle, Some(traj_obj))?;
@@ -4487,23 +5105,50 @@ fn build_locus_universe(bundle: &ParsedBundle) -> Result<(Vec<String>, BTreeMap<
             index.insert(String::from(name), idx);
         }
     };
-    for l in &bundle.loci {
-        add(&l.id);
-    }
-    for m in &bundle.step.mutated_loci {
-        add(m);
-    }
-    add(&bundle.step.observed_locus);
-    for c in &bundle.couplings {
-        add(&c.observer);
-        add(&c.observed);
-    }
-    for cl in &bundle.step.coupled_loci {
-        add(cl);
-    }
-    for (u, v) in &bundle.step.causal_edges {
-        add(u);
-        add(v);
+    if bundle.steps.is_empty() {
+        for l in &bundle.loci {
+            add(&l.id);
+        }
+        for m in &bundle.step.mutated_loci {
+            add(m);
+        }
+        add(&bundle.step.observed_locus);
+        for c in &bundle.couplings {
+            add(&c.observer);
+            add(&c.observed);
+        }
+        for cl in &bundle.step.coupled_loci {
+            add(cl);
+        }
+        for (u, v) in &bundle.step.causal_edges {
+            add(u);
+            add(v);
+        }
+    } else {
+        for l in &bundle.loci {
+            add(&l.id);
+        }
+        for c in &bundle.couplings {
+            add(&c.observer);
+            add(&c.observed);
+        }
+        for ps in &bundle.steps {
+            for m in &ps.mutated_loci {
+                add(m);
+            }
+            add(&ps.observed_locus);
+            for c in &ps.couplings {
+                add(&c.observer);
+                add(&c.observed);
+            }
+            for cl in &ps.coupled_loci {
+                add(cl);
+            }
+            for (u, v) in &ps.causal_edges {
+                add(u);
+                add(v);
+            }
+        }
     }
     drop(add);
     if names.is_empty() {
@@ -7368,12 +8013,118 @@ fn prove_open_future_or_capture(
     }
 }
 
+impl ParsedBundle {
+    fn to_folded_bundle(&self, thm_kind: Op14TheoremKind) -> ParsedBundle {
+        if self.steps.is_empty() {
+            return self.clone();
+        }
+        let mut out = self.clone();
+        out.stratum = self.effective_stratum;
+        let last = self.steps.last().expect("non-empty steps");
+        match thm_kind {
+            Op14TheoremKind::UnfoldingStep => {
+                let chosen = self
+                    .steps
+                    .iter()
+                    .rev()
+                    .find(|s| !s.preconditions_hold)
+                    .unwrap_or(last);
+                out.step = chosen.to_parsed_step();
+            }
+            Op14TheoremKind::UncoupledInvariance => {
+                out.step = last.to_parsed_step();
+                out.couplings = last.couplings.clone();
+            }
+            Op14TheoremKind::ConditionalNonDisturbance => {
+                let chosen = self
+                    .steps
+                    .iter()
+                    .rev()
+                    .find(|s| s.couplings.iter().any(|c| c.has_disturbance))
+                    .unwrap_or(last);
+                out.couplings = chosen.couplings.clone();
+                out.claim_non_disturbance = chosen.claim_non_disturbance;
+            }
+            Op14TheoremKind::OpenFutureOrCapture => {}
+        }
+        out
+    }
+
+    fn single_step_view(&self, ms: &ParsedMultiStep) -> ParsedBundle {
+        let mut out = self.clone();
+        out.stratum = self.effective_stratum;
+        out.steps = Vec::new();
+        out.step = ms.to_parsed_step();
+        out.couplings = ms.couplings.clone();
+        out.claim_non_disturbance = ms.claim_non_disturbance;
+        out.emit_goal_dcert = false;
+        out.export_lean = false;
+        out.caller_goal_dcert = None;
+        out.caller_goal_dcerts = BTreeMap::new();
+        out.caller_goal_sha256 = None;
+        out.caller_goal_sha256s = BTreeMap::new();
+        out
+    }
+}
+
+fn step_to_situation_value(
+    raw_bundle_val: &Value,
+    ms: &ParsedMultiStep,
+    effective_stratum: Stratum,
+) -> Value {
+    let edges_val: Vec<Value> = ms
+        .causal_edges
+        .iter()
+        .map(|(u, v)| Value::Array(vec![Value::from(u.as_str()), Value::from(v.as_str())]))
+        .collect();
+    let step_val = Value::object(&[
+        ("verb", Value::from(ms.verb.as_str())),
+        ("preconditions_hold", Value::Bool(ms.preconditions_hold)),
+        (
+            "expected_step_admissible",
+            Value::Bool(ms.expected_step_admissible),
+        ),
+        (
+            "mutated_loci",
+            str_array(ms.mutated_loci.iter().map(|s| s.as_str())),
+        ),
+        ("observed_locus", Value::from(ms.observed_locus.as_str())),
+        (
+            "coupled_loci",
+            str_array(ms.coupled_loci.iter().map(|s| s.as_str())),
+        ),
+        ("causal_edges", Value::Array(edges_val)),
+    ]);
+    let mut items: Vec<(&str, Value)> = vec![
+        ("schema_version", Value::from(WIRE_SCHEMA_VERSION)),
+        ("stratum", Value::from(effective_stratum.as_str())),
+        (
+            "claim_non_disturbance",
+            Value::Bool(ms.claim_non_disturbance),
+        ),
+        ("unfolding_step", step_val),
+    ];
+    if let Some(loci_v) = raw_bundle_val.get("loci") {
+        items.push(("loci", loci_v.clone()));
+    }
+    if let Some(ref c_v) = ms.raw_couplings_val {
+        items.push(("couplings", c_v.clone()));
+    } else if let Some(c_v) = raw_bundle_val.get("couplings") {
+        items.push(("couplings", c_v.clone()));
+    }
+    if let Some(sf_v) = raw_bundle_val.get("support_flows") {
+        items.push(("support_flows", sf_v.clone()));
+    }
+    Value::object(&items)
+}
+
 /// Compile a proof `"DCERT\x01"` and independent goal `"DCERT\x01"` for a single theorem kind.
 pub fn prove_theorem_dcert(
     situation: &Value,
     thm_kind: Op14TheoremKind,
 ) -> Result<(Vec<u8>, Vec<u8>), Diagnostic> {
-    let bundle = parse_bundle(situation)?;
+    let parsed = parse_bundle(situation)?;
+    let bundle = parsed.to_folded_bundle(thm_kind);
     let cert_bytes = match thm_kind {
         Op14TheoremKind::UnfoldingStep => build_unfolding_step_cert(&bundle)?.1,
         Op14TheoremKind::UncoupledInvariance => match build_uncoupled_invariance_cert(&bundle)? {
@@ -7408,6 +8159,568 @@ fn str_array<'a>(items: impl Iterator<Item = &'a str>) -> Value {
     Value::Array(items.map(Value::from).collect())
 }
 
+fn execute_multi_step(
+    bundle: &ParsedBundle,
+    val: &Value,
+    mut out: Value,
+) -> Result<Value, Diagnostic> {
+    let raw_bundle_val = match val.get("bundle") {
+        Some(b @ Value::Object(_)) => b,
+        _ => val,
+    };
+    let total_steps = bundle.steps.len();
+    let mut step_verdicts: Vec<Value> = Vec::with_capacity(total_steps);
+    let mut any_reserve_depleted = false;
+
+    for ms in &bundle.steps {
+        let step_bundle = bundle.single_step_view(ms);
+        let step_val = step_to_situation_value(raw_bundle_val, ms, bundle.effective_stratum);
+        let mut sv = Value::object(&[
+            ("step_index", Value::u64_num(ms.step_index as u64)),
+            ("stratum", Value::from(ms.stratum.as_str())),
+            ("verb", Value::from(ms.verb.as_str())),
+            ("reserve_depleted", Value::Bool(ms.reserve_depleted)),
+        ]);
+        if let Some((_, ref rb)) = ms.reserve_before {
+            sv.insert("reserve_before", Value::from(rb.as_str()));
+        }
+        if let Some((_, ref ra)) = ms.reserve_after {
+            sv.insert("reserve_after", Value::from(ra.as_str()));
+        }
+        if let Some((_, ref fl)) = ms.floor {
+            sv.insert("floor", Value::from(fl.as_str()));
+        }
+
+        if ms.reserve_depleted {
+            any_reserve_depleted = true;
+        }
+
+        for target in &bundle.theorem_targets {
+            match target.as_str() {
+                "thm_unfolding_step" => match prove_unfolding_step(&step_bundle, &step_val) {
+                    Ok(StepOutcome::Verified(vt)) => {
+                        sv.insert(
+                            "thm_unfolding_step",
+                            Value::object(&[
+                                ("branch", Value::from(vt.branch.as_str())),
+                                ("sha256", Value::from(vt.sha256.as_str())),
+                                ("dcert_len", Value::number(vt.dcert_len)),
+                            ]),
+                        );
+                    }
+                    Ok(StepOutcome::RejectedPrecondition(vt)) => {
+                        let msg = format!(
+                            "step {} preconditions_hold=false while expected_step_admissible=true",
+                            ms.step_index
+                        );
+                        sv.insert("ok", Value::Bool(false));
+                        sv.insert("status", Value::from(STATUS_KERNEL_REJECTED));
+                        sv.insert("error_code", Value::from("E-CGG-PRECONDITION-BLOCKED"));
+                        step_verdicts.push(sv);
+                        out.insert("ok", Value::Bool(false));
+                        out.insert("status", Value::from(STATUS_KERNEL_REJECTED));
+                        out.insert("error", diag_json("E-CGG-PRECONDITION-BLOCKED", &msg));
+                        out.insert(
+                            "error_codes",
+                            str_array(["E-CGG-PRECONDITION-BLOCKED"].into_iter()),
+                        );
+                        out.insert("failing_step_index", Value::u64_num(ms.step_index as u64));
+                        out.insert("steps_folded", Value::number(step_verdicts.len()));
+                        out.insert("total_steps", Value::number(total_steps));
+                        out.insert("reserve_depleted", Value::Bool(any_reserve_depleted));
+                        out.insert("step_verdicts", Value::Array(step_verdicts));
+                        out.insert("refutation_witness", vt.to_json());
+                        return Ok(out);
+                    }
+                    Ok(StepOutcome::RejectedSupportFlow(vt)) => {
+                        let msg = format!(
+                            "step {} support_flows budget depleted (reserve_before + supply < draw + floor) while expected_step_admissible=true",
+                            ms.step_index
+                        );
+                        sv.insert("ok", Value::Bool(false));
+                        sv.insert("status", Value::from(STATUS_KERNEL_REJECTED));
+                        sv.insert("error_code", Value::from("E-CGG-SUPPORT-FLOW-DEPLETED"));
+                        step_verdicts.push(sv);
+                        out.insert("ok", Value::Bool(false));
+                        out.insert("status", Value::from(STATUS_KERNEL_REJECTED));
+                        out.insert("error", diag_json("E-CGG-SUPPORT-FLOW-DEPLETED", &msg));
+                        out.insert(
+                            "error_codes",
+                            str_array(["E-CGG-SUPPORT-FLOW-DEPLETED"].into_iter()),
+                        );
+                        out.insert("failing_step_index", Value::u64_num(ms.step_index as u64));
+                        out.insert("steps_folded", Value::number(step_verdicts.len()));
+                        out.insert("total_steps", Value::number(total_steps));
+                        out.insert("reserve_depleted", Value::Bool(any_reserve_depleted));
+                        out.insert("step_verdicts", Value::Array(step_verdicts));
+                        out.insert("refutation_witness", vt.to_json());
+                        return Ok(out);
+                    }
+                    Err(VerifyErr::Diag(d)) => return Err(d),
+                    Err(VerifyErr::KernelRejected(d)) => {
+                        sv.insert("ok", Value::Bool(false));
+                        sv.insert("status", Value::from(STATUS_KERNEL_REJECTED));
+                        sv.insert("error_code", Value::from(d.code));
+                        step_verdicts.push(sv);
+                        out.insert("ok", Value::Bool(false));
+                        out.insert("status", Value::from(STATUS_KERNEL_REJECTED));
+                        out.insert("code", Value::from(d.code));
+                        out.insert("error", d.to_json());
+                        out.insert("error_codes", str_array([d.code].into_iter()));
+                        out.insert("failing_step_index", Value::u64_num(ms.step_index as u64));
+                        out.insert("steps_folded", Value::number(step_verdicts.len()));
+                        out.insert("total_steps", Value::number(total_steps));
+                        out.insert("reserve_depleted", Value::Bool(any_reserve_depleted));
+                        out.insert("step_verdicts", Value::Array(step_verdicts));
+                        return Ok(out);
+                    }
+                },
+                "thm_uncoupled_invariance" => {
+                    match prove_uncoupled_invariance(&step_bundle, &step_val) {
+                        Ok(InvarianceOutcome::Verified(vt)) => {
+                            sv.insert(
+                                "thm_uncoupled_invariance",
+                                Value::object(&[
+                                    ("branch", Value::from(vt.branch.as_str())),
+                                    ("sha256", Value::from(vt.sha256.as_str())),
+                                    ("dcert_len", Value::number(vt.dcert_len)),
+                                ]),
+                            );
+                        }
+                        Ok(InvarianceOutcome::RejectedCoupled(msg)) => {
+                            let full_msg = format!("step {}: {msg}", ms.step_index);
+                            let ref_wit = Value::object(&[
+                                ("name", Value::from("thm_uncoupled_invariance")),
+                                ("theorem", Value::from("thm_uncoupled_invariance")),
+                                ("branch", Value::from("coupled_locus_refuted")),
+                                ("step_index", Value::u64_num(ms.step_index as u64)),
+                                ("observed_locus", Value::from(ms.observed_locus.as_str())),
+                                (
+                                    "mutated_loci",
+                                    str_array(ms.mutated_loci.iter().map(|s| s.as_str())),
+                                ),
+                                ("message", Value::from(full_msg.as_str())),
+                            ]);
+                            sv.insert("ok", Value::Bool(false));
+                            sv.insert("status", Value::from(STATUS_REJECTED_COUPLED_LOCUS));
+                            sv.insert("error_code", Value::from("E-CGG-COUPLED-LOCUS"));
+                            step_verdicts.push(sv);
+                            out.insert("ok", Value::Bool(false));
+                            out.insert("status", Value::from(STATUS_REJECTED_COUPLED_LOCUS));
+                            out.insert("error", diag_json("E-CGG-COUPLED-LOCUS", &full_msg));
+                            out.insert(
+                                "error_codes",
+                                str_array(["E-CGG-COUPLED-LOCUS"].into_iter()),
+                            );
+                            out.insert("failing_step_index", Value::u64_num(ms.step_index as u64));
+                            out.insert("steps_folded", Value::number(step_verdicts.len()));
+                            out.insert("total_steps", Value::number(total_steps));
+                            out.insert("reserve_depleted", Value::Bool(any_reserve_depleted));
+                            out.insert("step_verdicts", Value::Array(step_verdicts));
+                            out.insert("refutation_witness", ref_wit);
+                            return Ok(out);
+                        }
+                        Err(VerifyErr::Diag(d)) => return Err(d),
+                        Err(VerifyErr::KernelRejected(d)) => {
+                            sv.insert("ok", Value::Bool(false));
+                            sv.insert("status", Value::from(STATUS_KERNEL_REJECTED));
+                            sv.insert("error_code", Value::from(d.code));
+                            step_verdicts.push(sv);
+                            out.insert("ok", Value::Bool(false));
+                            out.insert("status", Value::from(STATUS_KERNEL_REJECTED));
+                            out.insert("code", Value::from(d.code));
+                            out.insert("error", d.to_json());
+                            out.insert("error_codes", str_array([d.code].into_iter()));
+                            out.insert("failing_step_index", Value::u64_num(ms.step_index as u64));
+                            out.insert("steps_folded", Value::number(step_verdicts.len()));
+                            out.insert("total_steps", Value::number(total_steps));
+                            out.insert("reserve_depleted", Value::Bool(any_reserve_depleted));
+                            out.insert("step_verdicts", Value::Array(step_verdicts));
+                            return Ok(out);
+                        }
+                    }
+                }
+                "thm_conditional_non_disturbance" => {
+                    match prove_conditional_non_disturbance(&step_bundle, &step_val) {
+                        Ok(DisturbanceOutcome::Verified(vt)) => {
+                            sv.insert(
+                                "thm_conditional_non_disturbance",
+                                Value::object(&[
+                                    ("branch", Value::from(vt.branch.as_str())),
+                                    ("sha256", Value::from(vt.sha256.as_str())),
+                                    ("dcert_len", Value::number(vt.dcert_len)),
+                                ]),
+                            );
+                        }
+                        Ok(DisturbanceOutcome::RejectedBackaction(vt)) => {
+                            let msg = format!(
+                                "step {}: non-disturbance claimed while coupling disturbance is non-empty",
+                                ms.step_index
+                            );
+                            sv.insert("ok", Value::Bool(false));
+                            sv.insert("status", Value::from(STATUS_REJECTED_BACKACTION));
+                            sv.insert("error_code", Value::from("E-CGG-BACKACTION"));
+                            step_verdicts.push(sv);
+                            out.insert("ok", Value::Bool(false));
+                            out.insert("status", Value::from(STATUS_REJECTED_BACKACTION));
+                            out.insert("disturbance_branch", Value::from("backaction_refuted"));
+                            out.insert("error", diag_json("E-CGG-BACKACTION", &msg));
+                            out.insert(
+                                "error_codes",
+                                str_array(["E-CGG-BACKACTION"].into_iter()),
+                            );
+                            out.insert("failing_step_index", Value::u64_num(ms.step_index as u64));
+                            out.insert("steps_folded", Value::number(step_verdicts.len()));
+                            out.insert("total_steps", Value::number(total_steps));
+                            out.insert("reserve_depleted", Value::Bool(any_reserve_depleted));
+                            out.insert("step_verdicts", Value::Array(step_verdicts));
+                            out.insert("refutation_witness", vt.to_json());
+                            return Ok(out);
+                        }
+                        Err(VerifyErr::Diag(d)) => return Err(d),
+                        Err(VerifyErr::KernelRejected(d)) => {
+                            sv.insert("ok", Value::Bool(false));
+                            sv.insert("status", Value::from(STATUS_KERNEL_REJECTED));
+                            sv.insert("error_code", Value::from(d.code));
+                            step_verdicts.push(sv);
+                            out.insert("ok", Value::Bool(false));
+                            out.insert("status", Value::from(STATUS_KERNEL_REJECTED));
+                            out.insert("code", Value::from(d.code));
+                            out.insert("error", d.to_json());
+                            out.insert("error_codes", str_array([d.code].into_iter()));
+                            out.insert("failing_step_index", Value::u64_num(ms.step_index as u64));
+                            out.insert("steps_folded", Value::number(step_verdicts.len()));
+                            out.insert("total_steps", Value::number(total_steps));
+                            out.insert("reserve_depleted", Value::Bool(any_reserve_depleted));
+                            out.insert("step_verdicts", Value::Array(step_verdicts));
+                            return Ok(out);
+                        }
+                    }
+                }
+                "thm_open_future_or_capture" => {}
+                other => return Err(syntax(format!("unknown theorem target `{other}`"))),
+            }
+        }
+
+        // Enforce exact-rational reserve dynamics per SPEC.md §4.2:
+        // When reserve_after < floor and trajectory does not classify into captured_basin,
+        // fail closed under `thm_open_future_or_capture` with `REJECTED_RESERVE_DEPLETED`.
+        if ms.reserve_depleted && bundle.trajectory.captured_basin.is_empty() {
+            let (_, ra_str) = ms
+                .reserve_after
+                .as_ref()
+                .expect("reserve_depleted requires reserve_after");
+            let (_, fl_str) = ms
+                .floor
+                .as_ref()
+                .expect("reserve_depleted requires floor");
+            let msg = format!(
+                "step {} reserve_after ({ra_str}) < floor ({fl_str}) while trajectory claims open viability (captured_basin empty)",
+                ms.step_index
+            );
+            let ref_wit = Value::object(&[
+                ("name", Value::from("thm_open_future_or_capture")),
+                ("theorem", Value::from("thm_open_future_or_capture")),
+                ("branch", Value::from("reserve_depleted_refuted")),
+                ("step_index", Value::u64_num(ms.step_index as u64)),
+                ("reserve_after", Value::from(ra_str.as_str())),
+                ("floor", Value::from(fl_str.as_str())),
+                ("message", Value::from(msg.as_str())),
+            ]);
+            sv.insert("ok", Value::Bool(false));
+            sv.insert("status", Value::from(STATUS_REJECTED_RESERVE_DEPLETED));
+            sv.insert("error_code", Value::from("E-CGG-RESERVE-DEPLETED"));
+            step_verdicts.push(sv);
+            out.insert("ok", Value::Bool(false));
+            out.insert("status", Value::from(STATUS_REJECTED_RESERVE_DEPLETED));
+            out.insert("open_future_branch", Value::from("reserve_depleted_refuted"));
+            out.insert("error", diag_json("E-CGG-RESERVE-DEPLETED", &msg));
+            out.insert(
+                "error_codes",
+                str_array(["E-CGG-RESERVE-DEPLETED"].into_iter()),
+            );
+            out.insert("failing_step_index", Value::u64_num(ms.step_index as u64));
+            out.insert("steps_folded", Value::number(step_verdicts.len()));
+            out.insert("total_steps", Value::number(total_steps));
+            out.insert("reserve_depleted", Value::Bool(true));
+            out.insert("step_verdicts", Value::Array(step_verdicts));
+            out.insert("refutation_witness", ref_wit);
+            return Ok(out);
+        }
+
+        sv.insert("ok", Value::Bool(true));
+        sv.insert("status", Value::from(STATUS_FINITE_MODEL_PROVED));
+        step_verdicts.push(sv);
+    }
+
+    // All individual steps passed; now build and verify the folded kernel theorem bundle.
+    let mut verified_theorems: Vec<VerifiedTheorem> =
+        Vec::with_capacity(bundle.theorem_targets.len());
+    let mut open_future_branch = String::from("none");
+    let mut disturbance_branch = String::from("none");
+    let last_step_index = bundle.steps.last().map(|s| s.step_index).unwrap_or(0);
+
+    for target in &bundle.theorem_targets {
+        let res: Result<(), VerifyErr> = match target.as_str() {
+            "thm_unfolding_step" => {
+                let fb = bundle.to_folded_bundle(Op14TheoremKind::UnfoldingStep);
+                match prove_unfolding_step(&fb, val) {
+                    Ok(StepOutcome::Verified(vt)) => {
+                        verified_theorems.push(vt);
+                        Ok(())
+                    }
+                    Ok(StepOutcome::RejectedPrecondition(vt)) => {
+                        out.insert("ok", Value::Bool(false));
+                        out.insert("status", Value::from(STATUS_KERNEL_REJECTED));
+                        out.insert(
+                            "error",
+                            diag_json(
+                                "E-CGG-PRECONDITION-BLOCKED",
+                                "folded step preconditions_hold=false while expected_step_admissible=true",
+                            ),
+                        );
+                        out.insert(
+                            "error_codes",
+                            str_array(["E-CGG-PRECONDITION-BLOCKED"].into_iter()),
+                        );
+                        out.insert("failing_step_index", Value::u64_num(last_step_index as u64));
+                        out.insert("steps_folded", Value::number(step_verdicts.len()));
+                        out.insert("total_steps", Value::number(total_steps));
+                        out.insert("reserve_depleted", Value::Bool(any_reserve_depleted));
+                        out.insert("step_verdicts", Value::Array(step_verdicts));
+                        out.insert("refutation_witness", vt.to_json());
+                        return Ok(out);
+                    }
+                    Ok(StepOutcome::RejectedSupportFlow(vt)) => {
+                        out.insert("ok", Value::Bool(false));
+                        out.insert("status", Value::from(STATUS_KERNEL_REJECTED));
+                        out.insert(
+                            "error",
+                            diag_json(
+                                "E-CGG-SUPPORT-FLOW-DEPLETED",
+                                "folded support_flows budget depleted (reserve_before + supply < draw + floor) while expected_step_admissible=true",
+                            ),
+                        );
+                        out.insert(
+                            "error_codes",
+                            str_array(["E-CGG-SUPPORT-FLOW-DEPLETED"].into_iter()),
+                        );
+                        out.insert("failing_step_index", Value::u64_num(last_step_index as u64));
+                        out.insert("steps_folded", Value::number(step_verdicts.len()));
+                        out.insert("total_steps", Value::number(total_steps));
+                        out.insert("reserve_depleted", Value::Bool(any_reserve_depleted));
+                        out.insert("step_verdicts", Value::Array(step_verdicts));
+                        out.insert("refutation_witness", vt.to_json());
+                        return Ok(out);
+                    }
+                    Err(e) => Err(e),
+                }
+            }
+            "thm_uncoupled_invariance" => {
+                let fb = bundle.to_folded_bundle(Op14TheoremKind::UncoupledInvariance);
+                match prove_uncoupled_invariance(&fb, val) {
+                    Ok(InvarianceOutcome::Verified(vt)) => {
+                        verified_theorems.push(vt);
+                        Ok(())
+                    }
+                    Ok(InvarianceOutcome::RejectedCoupled(msg)) => {
+                        out.insert("ok", Value::Bool(false));
+                        out.insert("status", Value::from(STATUS_REJECTED_COUPLED_LOCUS));
+                        out.insert("error", diag_json("E-CGG-COUPLED-LOCUS", &msg));
+                        out.insert(
+                            "error_codes",
+                            str_array(["E-CGG-COUPLED-LOCUS"].into_iter()),
+                        );
+                        out.insert("failing_step_index", Value::u64_num(last_step_index as u64));
+                        out.insert("steps_folded", Value::number(step_verdicts.len()));
+                        out.insert("total_steps", Value::number(total_steps));
+                        out.insert("reserve_depleted", Value::Bool(any_reserve_depleted));
+                        out.insert("step_verdicts", Value::Array(step_verdicts));
+                        return Ok(out);
+                    }
+                    Err(e) => Err(e),
+                }
+            }
+            "thm_conditional_non_disturbance" => {
+                let fb = bundle.to_folded_bundle(Op14TheoremKind::ConditionalNonDisturbance);
+                match prove_conditional_non_disturbance(&fb, val) {
+                    Ok(DisturbanceOutcome::Verified(vt)) => {
+                        disturbance_branch = vt.branch.clone();
+                        verified_theorems.push(vt);
+                        Ok(())
+                    }
+                    Ok(DisturbanceOutcome::RejectedBackaction(vt)) => {
+                        out.insert("ok", Value::Bool(false));
+                        out.insert("status", Value::from(STATUS_REJECTED_BACKACTION));
+                        out.insert("disturbance_branch", Value::from("backaction_refuted"));
+                        out.insert(
+                            "error",
+                            diag_json(
+                                "E-CGG-BACKACTION",
+                                "non-disturbance claimed while coupling disturbance is non-empty",
+                            ),
+                        );
+                        out.insert(
+                            "error_codes",
+                            str_array(["E-CGG-BACKACTION"].into_iter()),
+                        );
+                        out.insert("failing_step_index", Value::u64_num(last_step_index as u64));
+                        out.insert("steps_folded", Value::number(step_verdicts.len()));
+                        out.insert("total_steps", Value::number(total_steps));
+                        out.insert("reserve_depleted", Value::Bool(any_reserve_depleted));
+                        out.insert("step_verdicts", Value::Array(step_verdicts));
+                        out.insert("refutation_witness", vt.to_json());
+                        return Ok(out);
+                    }
+                    Err(e) => Err(e),
+                }
+            }
+            "thm_open_future_or_capture" => {
+                let fb = bundle.to_folded_bundle(Op14TheoremKind::OpenFutureOrCapture);
+                match prove_open_future_or_capture(&fb, val) {
+                    Ok(TrajectoryOutcome::Verified(vt)) => {
+                        open_future_branch = vt.branch.clone();
+                        if let Some(last_sv) = step_verdicts.last_mut() {
+                            last_sv.insert(
+                                "thm_open_future_or_capture",
+                                Value::object(&[
+                                    ("branch", Value::from(vt.branch.as_str())),
+                                    ("sha256", Value::from(vt.sha256.as_str())),
+                                    ("dcert_len", Value::number(vt.dcert_len)),
+                                ]),
+                            );
+                        }
+                        verified_theorems.push(vt);
+                        Ok(())
+                    }
+                    Ok(TrajectoryOutcome::Rejected(msg)) => {
+                        let ref_wit = Value::object(&[
+                            ("name", Value::from("thm_open_future_or_capture")),
+                            ("theorem", Value::from("thm_open_future_or_capture")),
+                            ("branch", Value::from("trajectory_rejected")),
+                            ("step_index", Value::u64_num(last_step_index as u64)),
+                            ("message", Value::from(msg.as_str())),
+                        ]);
+                        out.insert("ok", Value::Bool(false));
+                        out.insert("status", Value::from(STATUS_KERNEL_REJECTED));
+                        out.insert("error", diag_json("E-CGG-TRAJECTORY-REJECTED", &msg));
+                        out.insert(
+                            "error_codes",
+                            str_array(["E-CGG-TRAJECTORY-REJECTED"].into_iter()),
+                        );
+                        out.insert("failing_step_index", Value::u64_num(last_step_index as u64));
+                        out.insert("steps_folded", Value::number(step_verdicts.len()));
+                        out.insert("total_steps", Value::number(total_steps));
+                        out.insert("reserve_depleted", Value::Bool(any_reserve_depleted));
+                        out.insert("step_verdicts", Value::Array(step_verdicts));
+                        out.insert("refutation_witness", ref_wit);
+                        return Ok(out);
+                    }
+                    Err(e) => Err(e),
+                }
+            }
+            other => return Err(syntax(format!("unknown theorem target `{other}`"))),
+        };
+        if let Err(err) = res {
+            match err {
+                VerifyErr::Diag(d) => return Err(d),
+                VerifyErr::KernelRejected(d) => {
+                    out.insert("ok", Value::Bool(false));
+                    out.insert("status", Value::from(STATUS_KERNEL_REJECTED));
+                    out.insert("kernel_verified", Value::Bool(false));
+                    out.insert("code", Value::from(d.code));
+                    out.insert("error", d.to_json());
+                    out.insert("error_codes", str_array([d.code].into_iter()));
+                    out.insert("failing_step_index", Value::u64_num(last_step_index as u64));
+                    out.insert("steps_folded", Value::number(step_verdicts.len()));
+                    out.insert("total_steps", Value::number(total_steps));
+                    out.insert("reserve_depleted", Value::Bool(any_reserve_depleted));
+                    out.insert("step_verdicts", Value::Array(step_verdicts));
+                    return Ok(out);
+                }
+            }
+        }
+    }
+
+    let total_dcert_len: usize = verified_theorems.iter().map(|t| t.dcert_len).sum();
+    let total_steps_used: u64 = verified_theorems.iter().map(|t| t.steps_used).sum();
+    let root_id = verified_theorems.last().map(|t| t.root_id).unwrap_or(0);
+    let sha256 = verified_theorems
+        .last()
+        .map(|t| t.sha256.clone())
+        .unwrap_or_default();
+    let independent_goal_sha256 = verified_theorems
+        .last()
+        .map(|t| t.independent_goal_sha256.clone())
+        .unwrap_or_default();
+    let goal_sha256 = independent_goal_sha256.clone();
+    let caller_goal_sha256 = verified_theorems
+        .last()
+        .and_then(|t| t.caller_goal_sha256.clone());
+    let any_caller_goal = verified_theorems
+        .iter()
+        .any(|t| t.caller_goal_verified.is_some());
+    let goal_origin = verified_theorems
+        .last()
+        .map(|t| t.goal_origin)
+        .unwrap_or("independent_situation_json");
+    let kernel_stratum = verified_theorems
+        .last()
+        .map(|t| t.kernel_stratum)
+        .unwrap_or(bundle.effective_stratum.as_str());
+
+    if bundle.effective_stratum == Stratum::S1 && bundle.export_lean {
+        let mut lean_parts = Vec::new();
+        for t in &verified_theorems {
+            if let Some(Ok(src)) = &t.lean4 {
+                lean_parts.push(format!("-- === {} ({}) ===\n{}", t.name, t.branch, src));
+            }
+        }
+        if !lean_parts.is_empty() {
+            out.insert("lean4", Value::from(lean_parts.join("\n")));
+        }
+    }
+
+    out.insert("ok", Value::Bool(true));
+    out.insert("status", Value::from(STATUS_FINITE_MODEL_PROVED));
+    out.insert("kernel_verified", Value::Bool(true));
+    out.insert("error_codes", Value::Array(Vec::new()));
+    out.insert("open_future_branch", Value::from(open_future_branch.as_str()));
+    out.insert("disturbance_branch", Value::from(disturbance_branch.as_str()));
+    out.insert("root_id", Value::number(root_id as usize));
+    out.insert("kernel_stratum", Value::from(kernel_stratum));
+    out.insert("dcert_len", Value::number(total_dcert_len));
+    out.insert("sha256", Value::from(sha256.as_str()));
+    out.insert(
+        "independent_goal_sha256",
+        Value::from(independent_goal_sha256.as_str()),
+    );
+    out.insert("goal_sha256", Value::from(goal_sha256.as_str()));
+    if let Some(ref csha) = caller_goal_sha256 {
+        out.insert("caller_goal_sha256", Value::from(csha.as_str()));
+    }
+    if any_caller_goal {
+        out.insert("caller_goal_verified", Value::Bool(true));
+    }
+    out.insert("goal_origin", Value::from(goal_origin));
+    if bundle.emit_goal_dcert {
+        if let Some(bytes) = verified_theorems.last().and_then(|t| t.goal_dcert.as_ref()) {
+            out.insert("goal_dcert", Value::from(hex_bytes(bytes)));
+        }
+    }
+    out.insert("steps_used", Value::u64_num(total_steps_used));
+    out.insert("steps_folded", Value::number(step_verdicts.len()));
+    out.insert("total_steps", Value::number(total_steps));
+    out.insert("reserve_depleted", Value::Bool(any_reserve_depleted));
+    out.insert("step_verdicts", Value::Array(step_verdicts));
+    out.insert(
+        "theorems",
+        Value::Array(verified_theorems.iter().map(VerifiedTheorem::to_json).collect()),
+    );
+
+    Ok(out)
+}
+
 fn execute_inner(val: &Value) -> Result<Value, Diagnostic> {
     // 1. Syntax & Schema (`E-CGG-SYNTAX` / `E-CGG-LIMIT`)
     let bundle = parse_bundle(val)?;
@@ -7416,7 +8729,7 @@ fn execute_inner(val: &Value) -> Result<Value, Diagnostic> {
         ("schema_version", Value::from(WIRE_SCHEMA_VERSION)),
         ("overall_certification", Value::from(OVERALL_CERTIFICATION)),
         ("role_retraction", Value::from(ROLE_RETRACTION)),
-        ("stratum", Value::from(bundle.stratum.as_str())),
+        ("stratum", Value::from(bundle.effective_stratum.as_str())),
         (
             "theorem_targets",
             str_array(bundle.theorem_targets.iter().map(|s| s.as_str())),
@@ -7427,10 +8740,30 @@ fn execute_inner(val: &Value) -> Result<Value, Diagnostic> {
 
     // 2. Firewall 2 (`REJECTED_FW2`, `E-CGG-FW2-SMUGGLE`)
     // Any non-S1 bundle (`S2`/`S3`/`U`) is forbidden from declaring `lean_anchors`.
-    if bundle.stratum != Stratum::S1 && !bundle.lean_anchors.is_empty() {
+    if bundle.effective_stratum != Stratum::S1 && !bundle.lean_anchors.is_empty() {
         let msg = format!(
             "E-FW2-SMUGGLE: Stratum {} Op 14 bundle cannot declare lean_anchors",
-            bundle.stratum.as_str()
+            bundle.effective_stratum.as_str()
+        );
+        out.insert("ok", Value::Bool(false));
+        out.insert("status", Value::from(STATUS_REJECTED_FW2));
+        out.insert("error", diag_json("E-CGG-FW2-SMUGGLE", &msg));
+        out.insert(
+            "errors",
+            Value::Array(vec![Value::object(&[
+                ("code", Value::from("E-CGG-FW2-SMUGGLE")),
+                ("python_code", Value::from("E-FW2-SMUGGLE")),
+                ("message", Value::from(msg.as_str())),
+            ])]),
+        );
+        out.insert("error_codes", str_array(["E-CGG-FW2-SMUGGLE"].into_iter()));
+        return Ok(out);
+    }
+    if let Some((s_st, s_path)) = &bundle.step_forbidden_anchors {
+        let msg = format!(
+            "E-FW2-SMUGGLE: Stratum {} step `{}` cannot declare lean_anchors",
+            s_st.as_str(),
+            s_path
         );
         out.insert("ok", Value::Bool(false));
         out.insert("status", Value::from(STATUS_REJECTED_FW2));
@@ -7491,14 +8824,20 @@ fn execute_inner(val: &Value) -> Result<Value, Diagnostic> {
         || bundle.trajectory.nodes.len() > MAX_CGG_UNFOLDING_NODES
         || bundle.couplings.len() > MAX_CGG_COUPLINGS
         || bundle.trajectory.transitions.len() > MAX_CGG_TRAJECTORY_EDGES
+        || bundle.steps.len() > MAX_CGG_UNFOLDING_NODES
+        || bundle
+            .steps
+            .iter()
+            .any(|s| s.couplings.len() > MAX_CGG_COUPLINGS)
     {
         let msg = format!(
-            "Wall 4 undecidability boundary reached (unbounded={}, loci={}, nodes={}, couplings={}, edges={}); delegate to host Lean only",
+            "Wall 4 undecidability boundary reached (unbounded={}, loci={}, nodes={}, couplings={}, edges={}, steps={}); delegate to host Lean only",
             bundle.unbounded,
             bundle.loci.len(),
             bundle.trajectory.nodes.len(),
             bundle.couplings.len(),
             bundle.trajectory.transitions.len(),
+            bundle.steps.len(),
         );
         out.insert("ok", Value::Bool(false));
         out.insert("status", Value::from(STATUS_WALL_UNDECIDABLE));
@@ -7509,7 +8848,7 @@ fn execute_inner(val: &Value) -> Result<Value, Diagnostic> {
     }
 
     // 5. Isolated Reading `[U]` (`REJECTED_READING_U`, `E-CGG-FW2-TAINT`)
-    if bundle.stratum == Stratum::U {
+    if bundle.effective_stratum == Stratum::U || bundle.u_mixed_taint {
         let msg = "Reading [U] cannot enter logical kernel (E-READ-IMPORT)";
         out.insert("ok", Value::Bool(false));
         out.insert("status", Value::from(STATUS_REJECTED_READING_U));
@@ -7519,7 +8858,7 @@ fn execute_inner(val: &Value) -> Result<Value, Diagnostic> {
     }
 
     // 5b. Normative `[S3]` offers cannot launder into kernel verification, anchors, or Lean export.
-    if bundle.stratum == Stratum::S3 {
+    if bundle.effective_stratum == Stratum::S3 {
         let msg = "Normative [S3] offer stays unanchored and cannot enter Op 14 kernel certification (独 ⊭)";
         out.insert("ok", Value::Bool(false));
         out.insert("status", Value::from(STATUS_NORMATIVE_OFFER_UNANCHORED));
@@ -7529,10 +8868,10 @@ fn execute_inner(val: &Value) -> Result<Value, Diagnostic> {
     }
 
     // 5c. Non-S1 (`S2`) bundles cannot export Lean 4 code.
-    if bundle.stratum != Stratum::S1 && bundle.export_lean {
+    if bundle.effective_stratum != Stratum::S1 && bundle.export_lean {
         let msg = format!(
             "Stratum {} Op 14 bundle cannot export Lean 4 (only S1 may export)",
-            bundle.stratum.as_str()
+            bundle.effective_stratum.as_str()
         );
         out.insert("ok", Value::Bool(false));
         out.insert("status", Value::from(STATUS_REJECTED_FW2));
@@ -7542,6 +8881,9 @@ fn execute_inner(val: &Value) -> Result<Value, Diagnostic> {
     }
 
     // 6. Verify requested kernel theorems via `"DCERT\x01"` + `daoli_kernel`.
+    if !bundle.steps.is_empty() {
+        return execute_multi_step(&bundle, val, out);
+    }
     let mut verified_theorems: Vec<VerifiedTheorem> = Vec::with_capacity(bundle.theorem_targets.len());
     let mut open_future_branch = String::from("none");
     let mut disturbance_branch = String::from("none");

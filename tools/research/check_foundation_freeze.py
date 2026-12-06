@@ -1050,12 +1050,16 @@ def check_tier_b_periphery(
     tier_a_cfg = bar3.get("tier_a") if isinstance(bar3.get("tier_a"), dict) else {}
     tier_b_cfg = bar3.get("tier_b") if isinstance(bar3.get("tier_b"), dict) else {}
     count_mode = str(tier_b_cfg.get("count_mode", "exact"))
-    if count_mode not in ("exact", "at_least"):
-        base_errors.append(f"Tier B invalid count_mode {count_mode!r}; expected 'exact' or 'at_least'")
+    if count_mode not in ("exact", "at_least", "dynamic"):
+        base_errors.append(
+            f"Tier B invalid count_mode {count_mode!r}; expected 'exact', 'at_least', or 'dynamic'"
+        )
     expected_exact = int(tier_b_cfg.get("expected_entries", tier_b_cfg.get("expected_min_entries", 19)))
     max_stale = int(tier_b_cfg.get("max_stale_entries", 0))
     expected_mathlib = tier_b_cfg.get("expected_mathlib_entries", 17)
     expected_non_mathlib = tier_b_cfg.get("expected_non_mathlib_entries", 2)
+    req_mothers_raw = tier_b_cfg.get("required_mother_modules")
+    required_mother_modules = [str(m) for m in req_mothers_raw] if isinstance(req_mothers_raw, list) else []
     require_unified_tc = bool(tier_b_cfg.get("require_unified_toolchain", False))
     expected_tc = tier_a_cfg.get("expected_toolchain", "leanprover/lean4:v4.30.0-rc2")
     expected_layers = tier_b_cfg.get("expected_layers") if isinstance(tier_b_cfg.get("expected_layers"), dict) else None
@@ -1076,7 +1080,10 @@ def check_tier_b_periphery(
             "stale": [],
         }
 
-    if count_mode == "at_least":
+    if count_mode == "dynamic":
+        if len(entries) == 0:
+            base_errors.append("Tier B periphery-manifest.json has 0 entries in dynamic mode")
+    elif count_mode == "at_least":
         if len(entries) < expected_exact:
             base_errors.append(
                 f"Tier B periphery-manifest.json has {len(entries)} entries, expected at least {expected_exact}"
@@ -1233,7 +1240,21 @@ def check_tier_b_periphery(
             }
         )
 
-    if count_mode == "at_least":
+    if count_mode == "dynamic":
+        if mathlib_count <= 0:
+            base_errors.append(f"Tier B periphery has {mathlib_count} Mathlib modules in dynamic mode")
+        if non_mathlib_count <= 0:
+            base_errors.append(f"Tier B periphery has {non_mathlib_count} non-Mathlib modules in dynamic mode")
+        if not duplicate_modules and (mathlib_count + non_mathlib_count) != len(entries):
+            base_errors.append(
+                f"Tier B periphery split ({mathlib_count} + {non_mathlib_count}) != total {len(entries)}"
+            )
+        missing_mothers = [m for m in required_mother_modules if m not in seen_modules]
+        if missing_mothers:
+            base_errors.append(
+                f"Tier B periphery missing required mother module(s): {missing_mothers}"
+            )
+    elif count_mode == "at_least":
         if mathlib_count < int(expected_mathlib):
             base_errors.append(
                 f"Tier B periphery has {mathlib_count} Mathlib modules, expected at least {int(expected_mathlib)}"
@@ -1263,7 +1284,11 @@ def check_tier_b_periphery(
 
     if expected_layers is not None:
         exp_norm = {str(k): int(v) for k, v in expected_layers.items()}
-        if count_mode == "at_least":
+        if count_mode == "dynamic":
+            unknown_layers = sorted(set(layer_counts) - set(exp_norm))
+            if unknown_layers:
+                base_errors.append(f"Tier B unexpected layer name(s): {unknown_layers}")
+        elif count_mode == "at_least":
             unknown_layers = sorted(set(layer_counts) - set(exp_norm))
             if unknown_layers:
                 base_errors.append(f"Tier B unexpected layer name(s): {unknown_layers}")
