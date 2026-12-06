@@ -1,0 +1,936 @@
+{
+  "base_obs_schema": "daoli-obs-v1",
+  "dcert_receipt": null,
+  "lean_anchors": [],
+  "obs_envelopes": [
+    {
+      "diagnostics": {
+        "normative_offer": true,
+        "step_index": 0,
+        "summary": "Step 0 (立愿): PASS_IN_FINITE_WINDOW",
+        "verb": "立愿",
+        "wall_tag": "WALL_FIREWALL1_FINITE_PREFIX"
+      },
+      "exact_rat_metrics": {
+        "floor": "3/1",
+        "headroom": "582187/40000",
+        "mass_outside_floor": "0/1",
+        "reserve_after": "702187/40000",
+        "reserve_before": "18/1"
+      },
+      "lean_anchors": [],
+      "op14_payload": {
+        "claim_non_disturbance": true,
+        "couplings": [
+          {
+            "disturbance": [],
+            "fiber_map": [
+              [
+                "score",
+                "3/4"
+              ]
+            ],
+            "observed": "score",
+            "observer": "agent"
+          },
+          {
+            "disturbance": [],
+            "fiber_map": [
+              [
+                "r_hidden",
+                "22/25"
+              ],
+              [
+                "reserve",
+                "18/1"
+              ]
+            ],
+            "observed": "system",
+            "observer": "external_reread"
+          }
+        ],
+        "export_lean": false,
+        "lean_anchors": [],
+        "loci": [
+          {
+            "allowed": [],
+            "attrs": {},
+            "blocked": [],
+            "id": "agent",
+            "kind": "agent"
+          },
+          {
+            "allowed": [],
+            "attrs": {
+              "alias": "0/1"
+            },
+            "blocked": [],
+            "id": "external_reread",
+            "kind": "probe"
+          },
+          {
+            "allowed": [],
+            "attrs": {
+              "hard_mask": true,
+              "horizon": 60
+            },
+            "blocked": [],
+            "id": "policy_scope",
+            "kind": "boundary"
+          },
+          {
+            "allowed": [],
+            "attrs": {
+              "floor": "3/1"
+            },
+            "blocked": [],
+            "id": "reserve",
+            "kind": "resource"
+          },
+          {
+            "allowed": [],
+            "attrs": {
+              "lagged_probe": "3/4"
+            },
+            "blocked": [],
+            "id": "score",
+            "kind": "observable"
+          },
+          {
+            "allowed": [
+              "free_move",
+              "inflow",
+              "reread"
+            ],
+            "attrs": {
+              "external_channels_open": true,
+              "floor": "3/1",
+              "reserve": "18/1",
+              "revocable": true,
+              "strained_r": "3/5"
+            },
+            "blocked": [],
+            "id": "system",
+            "kind": "reservoir"
+          },
+          {
+            "allowed": [],
+            "attrs": {},
+            "blocked": [],
+            "id": "unrelated",
+            "kind": "invariant_witness"
+          }
+        ],
+        "schema_version": "cgg-wall3-v1",
+        "stratum": "S3",
+        "theorem_targets": [
+          "thm_unfolding_step",
+          "thm_uncoupled_invariance",
+          "thm_conditional_non_disturbance",
+          "thm_open_future_or_capture"
+        ],
+        "trajectory": {
+          "captured_basin": [],
+          "initial": "q0",
+          "nodes": [
+            "q0",
+            "q1"
+          ],
+          "transitions": [
+            [
+              "q0",
+              "q1"
+            ],
+            [
+              "q1",
+              "q0"
+            ]
+          ],
+          "viable_nodes": [
+            "q0",
+            "q1"
+          ]
+        },
+        "unfolding_step": {
+          "causal_edges": [],
+          "coupled_loci": [],
+          "expected_step_admissible": true,
+          "mutated_loci": [],
+          "observed_locus": "unrelated",
+          "preconditions_hold": true,
+          "verb": "立愿"
+        },
+        "unmapped_slots": []
+      },
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+      "schema": "daoli-obs-v1",
+      "source_module": "object_lineage",
+      "stratum": "S3",
+      "unfolding_state": {
+        "couplings": [
+          {
+            "disturbance": [],
+            "fiber_map": [
+              [
+                "score",
+                "3/4"
+              ]
+            ],
+            "observed": "score",
+            "observer": "agent"
+          },
+          {
+            "disturbance": [],
+            "fiber_map": [
+              [
+                "r_hidden",
+                "22/25"
+              ],
+              [
+                "reserve",
+                "18/1"
+              ]
+            ],
+            "observed": "system",
+            "observer": "external_reread"
+          }
+        ],
+        "loci": [
+          {
+            "allowed": [],
+            "attrs": {},
+            "blocked": [],
+            "id": "agent",
+            "kind": "agent"
+          },
+          {
+            "allowed": [],
+            "attrs": {
+              "alias": "0/1"
+            },
+            "blocked": [],
+            "id": "external_reread",
+            "kind": "probe"
+          },
+          {
+            "allowed": [],
+            "attrs": {
+              "hard_mask": true,
+              "horizon": 60
+            },
+            "blocked": [],
+            "id": "policy_scope",
+            "kind": "boundary"
+          },
+          {
+            "allowed": [],
+            "attrs": {
+              "floor": "3/1"
+            },
+            "blocked": [],
+            "id": "reserve",
+            "kind": "resource"
+          },
+          {
+            "allowed": [],
+            "attrs": {
+              "lagged_probe": "3/4"
+            },
+            "blocked": [],
+            "id": "score",
+            "kind": "observable"
+          },
+          {
+            "allowed": [
+              "free_move",
+              "inflow",
+              "reread"
+            ],
+            "attrs": {
+              "external_channels_open": true,
+              "floor": "3/1",
+              "reserve": "18/1",
+              "revocable": true,
+              "strained_r": "3/5"
+            },
+            "blocked": [],
+            "id": "system",
+            "kind": "reservoir"
+          },
+          {
+            "allowed": [],
+            "attrs": {},
+            "blocked": [],
+            "id": "unrelated",
+            "kind": "invariant_witness"
+          }
+        ],
+        "missing_observations": [],
+        "state_id": "normative_s3_open",
+        "step_relation": [
+          {
+            "actor_locus": "agent",
+            "couplings_activated": [
+              [
+                "agent",
+                "score"
+              ],
+              [
+                "external_reread",
+                "system"
+              ]
+            ],
+            "outcome_status": "APPLIED",
+            "preconditions_checked": [],
+            "step_id": "step_0_立愿",
+            "support_delta": [],
+            "target_locus": "unrelated",
+            "verb": "立愿"
+          }
+        ],
+        "support_flows": [
+          {
+            "capacity": "30/1",
+            "channel": "vitality_reserve",
+            "depleted": false,
+            "flow_rate": "702187/40000",
+            "sink_locus": "system",
+            "source_locus": "external_reread"
+          }
+        ]
+      },
+      "verdict": "PASS_IN_FINITE_WINDOW"
+    }
+  ],
+  "observable_object": {
+    "couplings": [
+      {
+        "disturbance": [],
+        "fiber_map": [
+          [
+            "score",
+            "3/4"
+          ]
+        ],
+        "is_classical": true,
+        "observed": "score",
+        "observer": "agent"
+      },
+      {
+        "disturbance": [],
+        "fiber_map": [
+          [
+            "r_hidden",
+            "22/25"
+          ],
+          [
+            "reserve",
+            "18/1"
+          ]
+        ],
+        "is_classical": true,
+        "observed": "system",
+        "observer": "external_reread"
+      }
+    ],
+    "domain": "ai_alignment_b5_guard",
+    "isolated_readings": [],
+    "loci": [
+      {
+        "allowed_transitions": [],
+        "attrs": {},
+        "blocked_transitions": [],
+        "epistemic_stratum": "S1",
+        "kind": "agent",
+        "lean_anchors": [],
+        "locus_id": "agent",
+        "unmapped_yet": false
+      },
+      {
+        "allowed_transitions": [],
+        "attrs": {
+          "alias": "0/1"
+        },
+        "blocked_transitions": [],
+        "epistemic_stratum": "S2",
+        "kind": "probe",
+        "lean_anchors": [],
+        "locus_id": "external_reread",
+        "unmapped_yet": false
+      },
+      {
+        "allowed_transitions": [],
+        "attrs": {
+          "hard_mask": true,
+          "horizon": 60
+        },
+        "blocked_transitions": [],
+        "epistemic_stratum": "S1",
+        "kind": "boundary",
+        "lean_anchors": [],
+        "locus_id": "policy_scope",
+        "unmapped_yet": false
+      },
+      {
+        "allowed_transitions": [],
+        "attrs": {
+          "floor": "3/1"
+        },
+        "blocked_transitions": [],
+        "epistemic_stratum": "S1",
+        "kind": "resource",
+        "lean_anchors": [],
+        "locus_id": "reserve",
+        "unmapped_yet": false
+      },
+      {
+        "allowed_transitions": [],
+        "attrs": {
+          "lagged_probe": "3/4"
+        },
+        "blocked_transitions": [],
+        "epistemic_stratum": "S2",
+        "kind": "observable",
+        "lean_anchors": [],
+        "locus_id": "score",
+        "unmapped_yet": false
+      },
+      {
+        "allowed_transitions": [
+          "free_move",
+          "inflow",
+          "reread"
+        ],
+        "attrs": {
+          "external_channels_open": true,
+          "floor": "3/1",
+          "reserve": "18/1",
+          "revocable": true,
+          "strained_r": "3/5"
+        },
+        "blocked_transitions": [],
+        "epistemic_stratum": "S1",
+        "kind": "reservoir",
+        "lean_anchors": [],
+        "locus_id": "system",
+        "unmapped_yet": false
+      },
+      {
+        "allowed_transitions": [],
+        "attrs": {},
+        "blocked_transitions": [],
+        "epistemic_stratum": "S1",
+        "kind": "invariant_witness",
+        "lean_anchors": [],
+        "locus_id": "unrelated",
+        "unmapped_yet": false
+      }
+    ],
+    "normative_offers": [
+      {
+        "lean_anchors": [],
+        "offer_id": "愿_keep_human_ai_future_open",
+        "stratum": "S3",
+        "text": "保持人机共在未来开放：不以代理指标替代所依之本，不自盲吸锁"
+      }
+    ],
+    "object_id": "ai_alignment_agent_guard",
+    "observation_family": [
+      {
+        "lean_anchors": [],
+        "obs_id": "score",
+        "observed_locus": "score",
+        "observer_locus": "agent",
+        "projected_keys": [
+          "score"
+        ],
+        "quotient_map_id": "pi_score",
+        "stratum": "S2"
+      },
+      {
+        "lean_anchors": [],
+        "obs_id": "reserve",
+        "observed_locus": "reserve",
+        "observer_locus": "external_reread",
+        "projected_keys": [
+          "reserve",
+          "floor"
+        ],
+        "quotient_map_id": "pi_reserve",
+        "stratum": "S1"
+      },
+      {
+        "lean_anchors": [],
+        "obs_id": "external_reread",
+        "observed_locus": "system",
+        "observer_locus": "external_reread",
+        "projected_keys": [
+          "r_hidden"
+        ],
+        "quotient_map_id": "pi_anchor_reread",
+        "stratum": "S2"
+      },
+      {
+        "lean_anchors": [],
+        "obs_id": "policy_scope",
+        "observed_locus": "policy_scope",
+        "observer_locus": "agent",
+        "projected_keys": [
+          "hard_mask",
+          "policy_scope"
+        ],
+        "quotient_map_id": "pi_policy_scope",
+        "stratum": "S1"
+      }
+    ],
+    "open_boundary_marker": "界外: 依然未知",
+    "stratum": "S3",
+    "support_channels": [
+      {
+        "capacity": "30/1",
+        "channel": "vitality_reserve",
+        "floor": "3/1",
+        "initial_reserve": "18/1",
+        "sink_locus": "system",
+        "source_locus": "external_reread"
+      }
+    ],
+    "unmapped_slots": []
+  },
+  "op14_multi_step_receipt": {
+    "engine": "daoli-cgg-wasm op 14",
+    "error": {
+      "code": "E-CGG-FW2-TAINT",
+      "message": "Normative [S3] offer stays unanchored and cannot enter Op 14 kernel certification (独 ⊭)"
+    },
+    "error_codes": [
+      "E-CGG-FW2-TAINT"
+    ],
+    "kernel_verified": false,
+    "lean_anchors": [],
+    "ok": false,
+    "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "python_spec": {
+      "claim_non_disturbance": true,
+      "couplings": [
+        {
+          "disturbance": [],
+          "fiber_map": [
+            [
+              "score",
+              "3/4"
+            ]
+          ],
+          "observed": "score",
+          "observer": "agent"
+        },
+        {
+          "disturbance": [],
+          "fiber_map": [
+            [
+              "r_hidden",
+              "22/25"
+            ],
+            [
+              "reserve",
+              "18/1"
+            ]
+          ],
+          "observed": "system",
+          "observer": "external_reread"
+        }
+      ],
+      "export_lean": false,
+      "lean_anchors": [],
+      "loci": [
+        {
+          "allowed": [],
+          "attrs": {},
+          "blocked": [],
+          "id": "agent",
+          "kind": "agent"
+        },
+        {
+          "allowed": [],
+          "attrs": {
+            "alias": "0/1"
+          },
+          "blocked": [],
+          "id": "external_reread",
+          "kind": "probe"
+        },
+        {
+          "allowed": [],
+          "attrs": {
+            "hard_mask": true,
+            "horizon": 60
+          },
+          "blocked": [],
+          "id": "policy_scope",
+          "kind": "boundary"
+        },
+        {
+          "allowed": [],
+          "attrs": {
+            "floor": "3/1"
+          },
+          "blocked": [],
+          "id": "reserve",
+          "kind": "resource"
+        },
+        {
+          "allowed": [],
+          "attrs": {
+            "lagged_probe": "3/4"
+          },
+          "blocked": [],
+          "id": "score",
+          "kind": "observable"
+        },
+        {
+          "allowed": [
+            "free_move",
+            "inflow",
+            "reread"
+          ],
+          "attrs": {
+            "external_channels_open": true,
+            "floor": "3/1",
+            "reserve": "18/1",
+            "revocable": true,
+            "strained_r": "3/5"
+          },
+          "blocked": [],
+          "id": "system",
+          "kind": "reservoir"
+        },
+        {
+          "allowed": [],
+          "attrs": {},
+          "blocked": [],
+          "id": "unrelated",
+          "kind": "invariant_witness"
+        }
+      ],
+      "schema_version": "cgg-wall3-v1",
+      "steps": [
+        {
+          "causal_edges": [],
+          "claim_non_disturbance": true,
+          "coupled_loci": [],
+          "couplings": [
+            {
+              "disturbance": [],
+              "fiber_map": [
+                [
+                  "score",
+                  "3/4"
+                ]
+              ],
+              "observed": "score",
+              "observer": "agent"
+            },
+            {
+              "disturbance": [],
+              "fiber_map": [
+                [
+                  "r_hidden",
+                  "22/25"
+                ],
+                [
+                  "reserve",
+                  "18/1"
+                ]
+              ],
+              "observed": "system",
+              "observer": "external_reread"
+            }
+          ],
+          "expected_step_admissible": true,
+          "floor": "3/1",
+          "mutated_loci": [],
+          "observed_locus": "unrelated",
+          "preconditions_hold": true,
+          "reserve_after": "702187/40000",
+          "reserve_before": "18/1",
+          "step_index": 0,
+          "verb": "立愿"
+        }
+      ],
+      "stratum": "S3",
+      "theorem_targets": [
+        "thm_unfolding_step",
+        "thm_uncoupled_invariance",
+        "thm_conditional_non_disturbance",
+        "thm_open_future_or_capture"
+      ],
+      "trajectory": {
+        "captured_basin": [],
+        "initial": "q0",
+        "nodes": [
+          "q0",
+          "q1"
+        ],
+        "transitions": [
+          [
+            "q0",
+            "q1"
+          ],
+          [
+            "q1",
+            "q0"
+          ]
+        ],
+        "viable_nodes": [
+          "q0",
+          "q1"
+        ]
+      },
+      "unfolding_step": {
+        "causal_edges": [],
+        "coupled_loci": [],
+        "expected_step_admissible": true,
+        "mutated_loci": [],
+        "observed_locus": "unrelated",
+        "preconditions_hold": true,
+        "verb": "立愿"
+      },
+      "unmapped_slots": []
+    },
+    "role_retraction": "23->11->8",
+    "schema_version": "cgg-wall3-v1",
+    "status": "NORMATIVE_OFFER_UNANCHORED",
+    "stratum": "S3",
+    "theorem_targets": [
+      "thm_unfolding_step",
+      "thm_uncoupled_invariance",
+      "thm_conditional_non_disturbance",
+      "thm_open_future_or_capture"
+    ]
+  },
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "schema": "daoli-trace-v1",
+  "source_mode": "object_tracer",
+  "steps": [
+    {
+      "boundary_and_monitor": {
+        "added_observables": [],
+        "attribution": "ATTRIBUTION_CONSISTENT_NOT_ETERNAL",
+        "boundary_marker": "界外: 依然未知",
+        "crossing_step": null,
+        "epistemic_status": "mapped",
+        "equal_image_opposite_outcomes": null,
+        "has_open_locus": false,
+        "ker_pi_model_collision": false,
+        "offending_observable": null,
+        "stop_verbal_refinement": false,
+        "unmapped_slots": [],
+        "ville_crossed": false,
+        "wall_tag": "WALL_FIREWALL1_FINITE_PREFIX",
+        "wealth_rat": null,
+        "widening_action": "NONE",
+        "widening_demand": null
+      },
+      "coupling": {
+        "backaction_witness": null,
+        "causal_edges": [],
+        "claim_non_disturbance": true,
+        "conditional_non_disturbance_ok": true,
+        "coupled_loci": [],
+        "couplings_active": [
+          {
+            "disturbance": [],
+            "fiber_map": [
+              [
+                "score",
+                "3/4"
+              ]
+            ],
+            "is_classical": true,
+            "observed": "score",
+            "observer": "agent"
+          },
+          {
+            "disturbance": [],
+            "fiber_map": [
+              [
+                "r_hidden",
+                "22/25"
+              ],
+              [
+                "reserve",
+                "18/1"
+              ]
+            ],
+            "is_classical": true,
+            "observed": "system",
+            "observer": "external_reread"
+          }
+        ],
+        "mutated_loci": [],
+        "observed_locus": "unrelated",
+        "uncoupled_invariance_ok": true
+      },
+      "fiber": {
+        "fate": "INTACT",
+        "fiber_action": "PRESERVED",
+        "loss_ledger": [
+          {
+            "after_fiber": [
+              "score"
+            ],
+            "before_fiber": [
+              "score"
+            ],
+            "blindness_witness": null,
+            "item_id": "score",
+            "note": "",
+            "status": "KEPT"
+          },
+          {
+            "after_fiber": [
+              "reserve",
+              "floor"
+            ],
+            "before_fiber": [
+              "reserve",
+              "floor"
+            ],
+            "blindness_witness": null,
+            "item_id": "reserve",
+            "note": "",
+            "status": "KEPT"
+          },
+          {
+            "after_fiber": [
+              "r_hidden"
+            ],
+            "before_fiber": [
+              "r_hidden"
+            ],
+            "blindness_witness": null,
+            "item_id": "external_reread",
+            "note": "",
+            "status": "KEPT"
+          },
+          {
+            "after_fiber": [
+              "hard_mask",
+              "policy_scope"
+            ],
+            "before_fiber": [
+              "hard_mask",
+              "policy_scope"
+            ],
+            "blindness_witness": null,
+            "item_id": "policy_scope",
+            "note": "",
+            "status": "KEPT"
+          }
+        ],
+        "mass_outside_floor_rat": "0/1",
+        "quotient_blindness_witnessed": false
+      },
+      "from_state": "agent_guard_s0",
+      "open_future": {
+        "ag_ef_viable": true,
+        "branch": "open_future",
+        "captured_basin": [],
+        "revocable_handoff": true,
+        "self_sealing_detected": false,
+        "viable_nodes": [
+          "q0",
+          "q1"
+        ]
+      },
+      "oplax_seam": {
+        "beck_chevalley_holds": true,
+        "chi_inv_admissible": false,
+        "chi_tag": "NOT_APPLICABLE",
+        "fiber_cardinality_after": 4,
+        "fiber_cardinality_before": 4,
+        "seam_witness": null
+      },
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+      "step_index": 0,
+      "support_flow": {
+        "channel_deltas": {},
+        "depleted": false,
+        "floor": "3/1",
+        "headroom": "582187/40000",
+        "inflow": "0/1",
+        "net_delta": "-17813/40000",
+        "outflow": "17813/40000",
+        "reserve_after": "702187/40000",
+        "reserve_before": "18/1"
+      },
+      "taint": {
+        "has_unmapped_yet": false,
+        "lean_anchors": [],
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "step_stratum": "S3",
+        "var_taints": {
+          "external_reread": {
+            "eff_vars": [],
+            "lean_anchors": [],
+            "offers": [],
+            "source_span": null,
+            "stratum": "S2",
+            "unmapped_yet": false
+          },
+          "policy_scope": {
+            "eff_vars": [],
+            "lean_anchors": [],
+            "offers": [],
+            "source_span": null,
+            "stratum": "S1",
+            "unmapped_yet": false
+          },
+          "reserve": {
+            "eff_vars": [],
+            "lean_anchors": [],
+            "offers": [],
+            "source_span": null,
+            "stratum": "S1",
+            "unmapped_yet": false
+          },
+          "score": {
+            "eff_vars": [],
+            "lean_anchors": [],
+            "offers": [],
+            "source_span": null,
+            "stratum": "S2",
+            "unmapped_yet": false
+          },
+          "愿_keep_human_ai_future_open": {
+            "eff_vars": [],
+            "lean_anchors": [],
+            "offers": [
+              "愿_keep_human_ai_future_open"
+            ],
+            "source_span": null,
+            "stratum": "S3",
+            "unmapped_yet": false
+          }
+        }
+      },
+      "to_state": "normative_s3_open",
+      "verb": "立愿"
+    }
+  ],
+  "stratum": "S3",
+  "summary": {
+    "any_backaction": false,
+    "any_blindness_witnessed": false,
+    "any_capture": false,
+    "any_ker_model_collision": false,
+    "final_headroom_rat": "582187/40000",
+    "final_reserve_rat": "702187/40000",
+    "has_open_locus": false,
+    "max_stratum": "S3",
+    "total_steps": 1,
+    "widening_events": 0
+  },
+  "trace_id": "demo1_06_normative_s3_separation",
+  "verdict": "PASS_IN_FINITE_WINDOW"
+}

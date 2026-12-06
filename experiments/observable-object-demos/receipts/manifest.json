@@ -1,0 +1,45 @@
+{
+  "demo_objects": {
+    "demo1": "demo1_ai_alignment_agent_guard.json",
+    "demo2": "demo2_adaptive_dissipative_scheduler.json",
+    "demo3": "demo3_yu_op15_dual_verified.json"
+  },
+  "files": [
+    "demo1_01_clean_pass.json",
+    "demo1_02_blindness_coarsening.json",
+    "demo1_03_undeclared_backaction.json",
+    "demo1_04a_reserve_depleted_rejection.json",
+    "demo1_04b_self_sealing_capture.json",
+    "demo1_05_taint_and_anchor_smuggling.json",
+    "demo1_06_normative_s3_separation.json",
+    "demo1_07_ker_pi_model_tuojie_recovery.json",
+    "demo1_ai_alignment_agent_guard.json",
+    "demo2_01_scheduler_clean_handoff.json",
+    "demo2_02_scheduler_seam_collapse_and_backaction.json",
+    "demo2_adaptive_dissipative_scheduler.json",
+    "demo3_01_yu_intact_dual_verified.json",
+    "demo3_02_yu_projected_blindness.json",
+    "demo3_03_yu_open_locus_ru.json",
+    "demo3_yu_op15_dual_verified.json",
+    "manifest.json"
+  ],
+  "frozen_kernel_wasm": {
+    "expected_bytes": 178251,
+    "expected_sha256": "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9",
+    "files": [
+      {
+        "bytes": 178251,
+        "path": "daoli-wasm/target/wasm32-unknown-unknown/release/daoli_kernel_wasm.wasm",
+        "sha256": "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9"
+      },
+      {
+        "bytes": 178251,
+        "path": "daoli-wasm/web/dist/daoli_kernel_wasm.wasm",
+        "sha256": "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9"
+      }
+    ],
+    "ok": true
+  },
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "schema": "daoli-demo-receipts-manifest-v1"
+}

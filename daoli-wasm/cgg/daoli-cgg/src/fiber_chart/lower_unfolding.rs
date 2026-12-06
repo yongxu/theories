@@ -129,6 +129,7 @@ pub fn lower_to_unfolding_ir(
         loci: vec![tgt, obs, aside],
         couplings: vec![coupling],
         step: TrajectoryStep::new(verb_label, vec![String::from(target_locus)], "unrelated"),
+        steps: Vec::new(),
         trajectory: TrajectoryGraph {
             nodes: vec![String::from("q0"), String::from("q1")],
             initial: String::from("q0"),

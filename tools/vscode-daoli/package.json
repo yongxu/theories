@@ -16,7 +16,8 @@
     "onLanguage:daoli",
     "onCommand:daoli.parseYuAtCursor",
     "onCommand:daoli.verifyDcertFile",
-    "onCommand:daoli.lookupRosetta"
+    "onCommand:daoli.lookupRosetta",
+    "onCommand:daoli.inspectTraceLineage"
   ],
   "contributes": {
     "languages": [
@@ -62,6 +63,10 @@
       {
         "command": "daoli.lookupRosetta",
         "title": "Daoli: Lookup 道理 Rosetta"
+      },
+      {
+        "command": "daoli.inspectTraceLineage",
+        "title": "Daoli: Inspect StepLedger (行迹) Trace Lineage"
       }
     ],
     "configuration": {

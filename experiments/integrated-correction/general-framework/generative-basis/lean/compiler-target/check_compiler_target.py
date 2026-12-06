@@ -54,8 +54,27 @@ CT_MODULES = (
     "CompilerTarget.Periphery",
     "DaoliDSL.Notation",
     "DaoliDSL.Glyphs",
+    "DaoliDSL.Object",
     "DaoliDSL",
 )
+CT_OBJECT_REQUIRED_DECLS: tuple[tuple[tuple[str, ...], str], ...] = (
+    (("Daoli", "DSL", "Object", "LossStatus"), "inductive"),
+    (("Daoli", "DSL", "Object", "BoundaryStratum"), "inductive"),
+    (("Daoli", "DSL", "Object", "OpenBoundaryTag"), "inductive"),
+    (("Daoli", "DSL", "Object", "ObservableObject"), "inductive"),
+    (("Daoli", "DSL", "Object", "StepLedger"), "inductive"),
+    (("Daoli", "DSL", "Object", "object_fiber_collision_refutes_exact_cert"), "theorem"),
+    (("Daoli", "DSL", "Object", "object_uncoupled_step_invariant"), "theorem"),
+    (("Daoli", "DSL", "Object", "object_dissipative_step_preserves_sublevel"), "theorem"),
+    (("Daoli", "DSL", "Object", "object_open_future_preserved_under_handoff"), "theorem"),
+    (("Daoli", "DSL", "Object", "object_finite_ledger_never_eternal"), "theorem"),
+    (("Daoli", "DSL", "Object", "object_dynamics_cannot_entail_normative"), "theorem"),
+)
+CT_OBJECT_ALLOWED_IMPORTS = frozenset({
+    "CompilerTarget",
+    "DaoliDSL.Notation",
+    "DaoliDSL.Glyphs",
+})
 CT_NATIVE = "Daoli.Target"
 CT_EN = "Daoli.EN.Target"
 
@@ -611,6 +630,33 @@ def ct_check_source(src: str, module: str = "CompilerTarget") -> None:
             raise ValueError(f"{module}: Init-only submodule must not import Lean")
         return
 
+    if module == "DaoliDSL.Object":
+        code, errors = ct_strip_source(src, strip_strings=True)
+        if errors:
+            raise ValueError(f"{module}: " + "\n".join(errors))
+        with_atoms, errors = ct_strip_source(src, strip_strings=False)
+        if errors:
+            raise ValueError(f"{module}: " + "\n".join(errors))
+        if re.findall(r'"([^"\n]*)"', with_atoms):
+            raise ValueError(f"{module}: string literals are forbidden in Init-only DaoliDSL.Object")
+        forbidden = FORBIDDEN_SOURCE_TOKENS_RE.search(code)
+        if forbidden:
+            raise ValueError(f"{module}: forbidden source token {forbidden.group(0)!r}")
+        lean_ref = re.search(r"(?<![\w'])Lean(?:»)?\s*\.", code)
+        if lean_ref:
+            raise ValueError(f"{module}: forbidden Lean.* reference {lean_ref.group(0)!r}")
+        s3 = sorted(STRATUM3_GLYPHS.intersection(code))
+        if s3:
+            raise ValueError(f"{module}: Stratum-3 glyphs forbidden in Init-only module: {s3}")
+        imports = re.findall(r"^\s*import\s+([A-Za-z0-9_.]+)", code, re.MULTILINE)
+        bad_imports = [imp for imp in imports if imp not in CT_OBJECT_ALLOWED_IMPORTS]
+        if bad_imports:
+            raise ValueError(f"{module}: forbidden imports {bad_imports}")
+        missing_imports = sorted(CT_OBJECT_ALLOWED_IMPORTS - set(imports))
+        if missing_imports:
+            raise ValueError(f"{module}: missing required imports {missing_imports}")
+        return
+
     if module == "DaoliDSL":
         # DaoliDSL legitimately imports Lean and registers private provenance/metadata extensions,
         # but must still reject sorry/admit/axiom/unsafe/implemented_by/eval/run_cmd/run_elab.
@@ -693,11 +739,59 @@ def ct_check_report(module: str, report: dict) -> None:
                 raise ValueError(f"{module}: {row['name']} depends on {sorted(row['axioms'])}")
         return
 
+    if module == "DaoliDSL.Object":
+        missing_direct = sorted(CT_OBJECT_ALLOWED_IMPORTS - direct)
+        if missing_direct:
+            raise ValueError(f"{module}: missing required direct imports {missing_direct}")
+        extra_direct = sorted(direct - CT_OBJECT_ALLOWED_IMPORTS)
+        if extra_direct:
+            raise ValueError(f"{module}: unexpected direct imports {extra_direct}")
+        blocked = (
+            "Lean", "Mathlib", "OperationalSpace", "SeeingTheWay",
+            "CompilerTarget.Periphery", "CompilerTarget.Way",
+        )
+        bad = {
+            m for m in closure
+            if m == "DaoliDSL"
+            or any(ct_in_family(m, root) for root in blocked)
+            or not (
+                _is_allowed_core_mod(m)
+                or m in ("DaoliNativeKernel", "CompilerTarget", "DaoliDSL.Notation", "DaoliDSL.Glyphs")
+            )
+        }
+        if bad:
+            raise ValueError(f"{module}: forbidden transitive imports {sorted(bad)}")
+        actual_obj: dict[tuple[str, ...], str] = {}
+        for row in report["decls"]:
+            name = row["name"]
+            parts = tuple(row["parts"])
+            if parts in actual_obj:
+                raise ValueError(f"{module}: duplicate declaration record for {name}")
+            actual_obj[parts] = row["kind"]
+            if row["kind"] == "axiom":
+                raise ValueError(f"{module}: authored axiom {name}")
+            if row["axioms"]:
+                raise ValueError(f"{module}: {name} depends on {sorted(row['axioms'])}")
+            if STRATUM3_GLYPHS.intersection(name):
+                raise ValueError(f"{module}: Stratum-3 glyph in {name}")
+            if name.startswith(FORBIDDEN_HIJACK_PREFIXES):
+                raise ValueError(f"{module}: declaration '{name}' hijacks reserved prefix")
+        for req_parts, req_kind in CT_OBJECT_REQUIRED_DECLS:
+            got_kind = actual_obj.get(req_parts)
+            if got_kind != req_kind:
+                raise ValueError(
+                    f"{module}: missing or mismatched declaration {'.'.join(req_parts)} "
+                    f"(expected {req_kind!r}, got {got_kind!r})"
+                )
+        return
+
     if module == "DaoliDSL":
         if "CompilerTarget" not in direct:
             raise ValueError("DaoliDSL must directly import CompilerTarget")
         if "DaoliDSL.Notation" not in direct or "DaoliDSL.Glyphs" not in direct:
             raise ValueError("DaoliDSL must directly import DaoliDSL.Notation and DaoliDSL.Glyphs")
+        if "DaoliDSL.Object" not in direct:
+            raise ValueError("DaoliDSL must directly import DaoliDSL.Object")
         return
 
     if module == "CompilerTarget":
@@ -865,7 +959,10 @@ def run_compiler_target_check(write_receipt: bool) -> int:
                 "  | zero => 自反\n"
                 "  | succ k ih => 化 [Nat.add_zero]\n"
                 "律 tacSmt [S1/Std3] (a b : Nat) (h : a ≤ b) : a ≤ b + 1 := 证\n"
-                "  算\n",
+                "  算\n"
+                "example : Daoli.DSL.Object.LossStatus := .kept\n"
+                "example : Daoli.DSL.Object.BoundaryStratum := .s1\n"
+                "example : Daoli.DSL.Object.OpenBoundaryTag := .unmappedYet\n",
                 encoding="utf-8",
             )
             ct_lean(lean, tmp, env, dsl)
@@ -980,6 +1077,7 @@ def run_compiler_target_check(write_receipt: bool) -> int:
             f"OK CompilerTarget: {len(CT_API)} mirrors, "
             f"{len(reports['CompilerTarget']['decls'])} core constants, "
             f"{len(consumers)} fresh consumers, "
+            f"Object={len(reports['DaoliDSL.Object']['decls'])} decls (0 ax), "
             f"Way={len(reports['CompilerTarget.Way']['decls'])} decls (0 ax), "
             f"Periphery={len(reports['CompilerTarget.Periphery']['decls'])} decls (Std3)"
         )

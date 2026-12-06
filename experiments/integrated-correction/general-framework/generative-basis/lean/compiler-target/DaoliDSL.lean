@@ -1,12 +1,13 @@
 import CompilerTarget
 import DaoliDSL.Notation
 import DaoliDSL.Glyphs
+import DaoliDSL.Object
 import Lean
 
 /-!
 # Daoli Isolated Surface DSL (`Daoli.DSL`)
 
-Unilaterally imports `CompilerTarget`, `DaoliDSL.Notation`, `DaoliDSL.Glyphs`, and `Lean`
+Unilaterally imports `CompilerTarget`, `DaoliDSL.Notation`, `DaoliDSL.Glyphs`, `DaoliDSL.Object`, and `Lean`
 for surface-language syntax, macros, elaboration, zero-constant `MetadataExt` (`愿 [S3]` / `读 [U]`),
 Chinese tactic aliases, bare CJK `wenIdent` heads, and compile-time provenance/Firewall-2/Rule-2 enforcement.
 Never imported by `CompilerTarget`, `CompilerTarget.Periphery`, or `CompilerTarget.Way`.
