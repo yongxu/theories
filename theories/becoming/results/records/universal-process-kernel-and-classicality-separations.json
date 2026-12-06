@@ -340,7 +340,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-verification.json",
       "role": "receipt",
-      "sha256": "917ebd46e2481fe935e50de3849d29310ca4509992bcf6527bd9f1bd3da3f590",
+      "sha256": "7246625b140da14790e8ec3aec7c4bf27b5bcf4e64304f3fd18001f4fc6049a0",
       "declarations": []
     },
     {
@@ -393,7 +393,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "5ac058f55f77e699d7d8d759be8fad724d5404b868e8ca60d4267864840d41c0"
+      "sha256": "ba3371ad34c04e293e8a796420719a36503939a7b8561b3773b9dbb7d59dd537"
     }
   ],
   "proof_bindings": [
