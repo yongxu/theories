@@ -586,7 +586,7 @@ Definitions and types:
 <details>
 <summary>QuantumUniqueness.lean — 27 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean`
 
@@ -1048,7 +1048,7 @@ Definitions and types:
 <details>
 <summary>RealDynamics.lean — 0 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics.lean`
 
@@ -1844,7 +1844,7 @@ Definitions and types:
 <details>
 <summary>RobustInternalModelStability.lean — 0 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability.lean`
 
@@ -2318,7 +2318,7 @@ Definitions and types:
 <details>
 <summary>ScaleRenormalization.lean — 9 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization.lean) · [Theory](../../topics/SCALE-RENORMALIZATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization.lean`
 
@@ -2697,7 +2697,7 @@ Definitions and types:
 <details>
 <summary>ScopeOrderFormation.lean — 0 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation.lean`
 
@@ -2878,7 +2878,7 @@ Definitions and types:
 <details>
 <summary>SeeingTheWay.lean — 0 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay.lean`
 
@@ -3121,7 +3121,7 @@ Definitions and types:
 <details>
 <summary>SocietalAllostasisCore.lean — 90 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean) · [Theory](../../topics/SOCIETAL-ALLOSTASIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean`
 
@@ -3230,7 +3230,7 @@ Definitions and types:
 <details>
 <summary>StatisticalLearningBounds.lean — 0 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean`
 
@@ -3455,7 +3455,7 @@ Definitions and types:
 <details>
 <summary>StructuralBasis.lean — 0 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis.lean) · [Theory](../../topics/SCALE-RENORMALIZATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis.lean`
 
@@ -3923,7 +3923,7 @@ Definitions and types:
 <details>
 <summary>TransitionEscape.lean — 0 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape.lean`
 
@@ -4393,7 +4393,7 @@ Definitions and types:
 <details>
 <summary>FoldBifurcation.lean — 15 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean`
 
@@ -4424,7 +4424,7 @@ Imports: `SlowingDown`
 <details>
 <summary>SlowingDown.lean — 32 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean`
 

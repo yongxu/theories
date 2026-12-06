@@ -60,7 +60,7 @@ Eliminates duplicated FinDist/TV and Krylov code across four Mathlib periphery m
 - related, not a proved adapter: [observational-fidelity-and-multi-regime-error](observational-fidelity-and-multi-regime-error.md). Re-exports FiniteProb.* laws and bridges FiniteKrylov.FiberLumpable with zero mode-indexed rowDefect.
 - related, not a proved adapter: [finite-mode-survival-distinguishability](finite-mode-survival-distinguishability.md). Delegates Krylov card - 1 distinguishability and observable-horizon reduction to FiniteKrylov.
 
-**Used by:** [finite-mode-survival-distinguishability](finite-mode-survival-distinguishability.md) · [observational-fidelity-and-multi-regime-error](observational-fidelity-and-multi-regime-error.md)
+**Used by:** [cross-scale-unification-windows-and-conditioning](cross-scale-unification-windows-and-conditioning.md) · [finite-mode-survival-distinguishability](finite-mode-survival-distinguishability.md) · [observational-fidelity-and-multi-regime-error](observational-fidelity-and-multi-regime-error.md) · [quantum-ac0-advantage-and-leaky-bgk](quantum-ac0-advantage-and-leaky-bgk.md)
 
 <a id="sources--来源"></a>
 ### Sources

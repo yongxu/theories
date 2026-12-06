@@ -58,6 +58,8 @@ The relation to freedom beyond the training record is a reading of the orthogona
 - related, not a proved adapter: [what-training-installs](what-training-installs.md). The training record constrains the scores read by its features.
 - related, not a proved adapter: [unread-mass-and-singletons](unread-mass-and-singletons.md). A nonzero residual is the linear analogue of an unread lump.
 
+**Used by:** [statistical-learning-bounds-and-bandit-blindness](statistical-learning-bounds-and-bandit-blindness.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

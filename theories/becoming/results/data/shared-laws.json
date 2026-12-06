@@ -58,9 +58,9 @@
   ]
  },
  "counts": {
-  "laws": 5551,
+  "laws": 5603,
   "no_declarations": 10,
-  "outside": 678,
+  "outside": 730,
   "grammar": 1375,
   "balance, represented": 683,
   "anchor, not reached": 115,
@@ -19211,6 +19211,92 @@
     "dependence": "grammar"
    }
   ],
+  "cross-scale-unification-windows-and-conditioning": [
+   {
+    "law": 1,
+    "declarations": [
+     "CrossScaleUnification.strongComposeKW_eq_blockSpin_pullback",
+     "CrossScaleUnification.pullRel_accepts_closed",
+     "CrossScaleUnification.strongAccepts_iff_composed_not_fiberRel",
+     "CrossScaleUnification.composed_gap_iff_fiber",
+     "CrossScaleUnification.composed_gap_fiberSplit",
+     "CrossScaleUnification.blockSpin_fiberSplit_iff",
+     "CrossScaleUnification.composed_gap_refutes_block_cert",
+     "CrossScaleUnification.sc2_witness_splits_andTwo_fiber",
+     "CrossScaleUnification.sc2_valid_gap_is_fiberRel_pair"
+    ],
+    "outside": [
+     "CrossScaleUnification.strongComposeKW_eq_blockSpin_pullback",
+     "CrossScaleUnification.pullRel_accepts_closed",
+     "CrossScaleUnification.strongAccepts_iff_composed_not_fiberRel",
+     "CrossScaleUnification.composed_gap_iff_fiber",
+     "CrossScaleUnification.composed_gap_fiberSplit",
+     "CrossScaleUnification.blockSpin_fiberSplit_iff",
+     "CrossScaleUnification.composed_gap_refutes_block_cert",
+     "CrossScaleUnification.sc2_witness_splits_andTwo_fiber",
+     "CrossScaleUnification.sc2_valid_gap_is_fiberRel_pair"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "CrossScaleUnification.kl_supported_chain_rule",
+     "CrossScaleUnification.log_inv_mass_le_kl",
+     "CrossScaleUnification.exp_neg_kl_le_mass",
+     "CrossScaleUnification.kl_support_density_uniform_case",
+     "CrossScaleUnification.kl_exceeds_of_small_mass",
+     "CrossScaleUnification.kl_condLaw_eq_log_inv_mass",
+     "CrossScaleUnification.kl_dirac_eq_log_inv_mass",
+     "CrossScaleUnification.dv_conditioning_gap_eq",
+     "CrossScaleUnification.dv_conditioning_le"
+    ],
+    "outside": [
+     "CrossScaleUnification.kl_supported_chain_rule",
+     "CrossScaleUnification.log_inv_mass_le_kl",
+     "CrossScaleUnification.exp_neg_kl_le_mass",
+     "CrossScaleUnification.kl_support_density_uniform_case",
+     "CrossScaleUnification.kl_exceeds_of_small_mass",
+     "CrossScaleUnification.kl_condLaw_eq_log_inv_mass",
+     "CrossScaleUnification.kl_dirac_eq_log_inv_mass",
+     "CrossScaleUnification.dv_conditioning_gap_eq",
+     "CrossScaleUnification.dv_conditioning_le"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "CrossScaleUnification.fiberSplit_coarsen",
+     "CrossScaleUnification.readable_refine",
+     "CrossScaleUnification.rg_comp_preserves_fiberSplit",
+     "CrossScaleUnification.lightCone_blind_to_split_target",
+     "CrossScaleUnification.lag_window_closed",
+     "CrossScaleUnification.lag_window_wall_via_kernel"
+    ],
+    "outside": [
+     "CrossScaleUnification.fiberSplit_coarsen",
+     "CrossScaleUnification.readable_refine",
+     "CrossScaleUnification.rg_comp_preserves_fiberSplit",
+     "CrossScaleUnification.lightCone_blind_to_split_target",
+     "CrossScaleUnification.lag_window_closed",
+     "CrossScaleUnification.lag_window_wall_via_kernel"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "CrossScaleUnification.push_massShift",
+     "CrossScaleUnification.fiber_split_kl_witness",
+     "CrossScaleUnification.fiberSplit_kl_witness",
+     "CrossScaleUnification.composed_gap_blind_up_the_tower"
+    ],
+    "outside": [
+     "CrossScaleUnification.push_massShift",
+     "CrossScaleUnification.fiber_split_kl_witness",
+     "CrossScaleUnification.fiberSplit_kl_witness",
+     "CrossScaleUnification.composed_gap_blind_up_the_tower"
+    ]
+   }
+  ],
   "daoli-native-glyph-math-spine": [
    {
     "law": 1,
@@ -33436,6 +33522,94 @@
     "dependence": "no shared law"
    }
   ],
+  "infinite-dimensional-operational-base-and-exergy-bridge": [
+   {
+    "law": 1,
+    "declarations": [
+     "InfiniteDimOperational.signedMeasure_baseSeminorm_eq_totalVariation",
+     "InfiniteDimOperational.signedMeasure_markovKernel_tv_dpi",
+     "InfiniteDimOperational.probabilityMeasure_markovKernel_tv_dpi",
+     "InfiniteDimOperational.signedMeasure_finite_simplex_recovery",
+     "InfiniteDimOperational.positive_functional_norm_eq_apply_one",
+     "InfiniteDimOperational.cstar_effect_diff_le_baseDist",
+     "InfiniteDimOperational.cstar_unital_positive_baseDist_dpi",
+     "InfiniteDimOperational.boundedOpL2_unital_positive_baseDist_dpi"
+    ],
+    "outside": [
+     "InfiniteDimOperational.signedMeasure_baseSeminorm_eq_totalVariation",
+     "InfiniteDimOperational.signedMeasure_markovKernel_tv_dpi",
+     "InfiniteDimOperational.probabilityMeasure_markovKernel_tv_dpi",
+     "InfiniteDimOperational.signedMeasure_finite_simplex_recovery",
+     "InfiniteDimOperational.positive_functional_norm_eq_apply_one",
+     "InfiniteDimOperational.cstar_effect_diff_le_baseDist",
+     "InfiniteDimOperational.cstar_unital_positive_baseDist_dpi",
+     "InfiniteDimOperational.boundedOpL2_unital_positive_baseDist_dpi"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "InfiniteDimOperational.measure_dv_gap_eq_kl",
+     "InfiniteDimOperational.measure_dv_gibbs_attained",
+     "InfiniteDimOperational.measure_riskSensitive_mono_theta",
+     "InfiniteDimOperational.measure_klDiv_eq_iSup_bounded",
+     "InfiniteDimOperational.measure_klDiv_markovKernel_dpi",
+     "InfiniteDimOperational.measure_dv_recovers_finite"
+    ],
+    "outside": [
+     "InfiniteDimOperational.measure_dv_gap_eq_kl",
+     "InfiniteDimOperational.measure_dv_gibbs_attained",
+     "InfiniteDimOperational.measure_riskSensitive_mono_theta",
+     "InfiniteDimOperational.measure_klDiv_eq_iSup_bounded",
+     "InfiniteDimOperational.measure_klDiv_markovKernel_dpi",
+     "InfiniteDimOperational.measure_dv_recovers_finite"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "InfiniteDimOperational.two_proj_baseDist_lower_bound",
+     "InfiniteDimOperational.pureState_baseDist_eq",
+     "InfiniteDimOperational.pure_marginal_factorization",
+     "InfiniteDimOperational.infinite_dim_no_broadcasting",
+     "InfiniteDimOperational.orthogonal_broadcasting_of_product_states",
+     "InfiniteDimOperational.l2Nat_infinite_dim",
+     "InfiniteDimOperational.l2Nat_no_broadcasting_witness",
+     "InfiniteDimOperational.l2Nat_orthogonal_broadcasting_witness"
+    ],
+    "outside": [
+     "InfiniteDimOperational.two_proj_baseDist_lower_bound",
+     "InfiniteDimOperational.pureState_baseDist_eq",
+     "InfiniteDimOperational.pure_marginal_factorization",
+     "InfiniteDimOperational.infinite_dim_no_broadcasting",
+     "InfiniteDimOperational.orthogonal_broadcasting_of_product_states",
+     "InfiniteDimOperational.l2Nat_infinite_dim",
+     "InfiniteDimOperational.l2Nat_no_broadcasting_witness",
+     "InfiniteDimOperational.l2Nat_orthogonal_broadcasting_witness"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "InfiniteDimOperational.exergyStoresToCyclicNetwork",
+     "InfiniteDimOperational.klExergy_willems_dissipative",
+     "InfiniteDimOperational.ift_tilted_kl_and_tail",
+     "InfiniteDimOperational.nonpositive_trace_preserving_expansion_wall",
+     "InfiniteDimOperational.singular_measure_kl_top_wall",
+     "InfiniteDimOperational.landauer_reversible_erasure_wall",
+     "InfiniteDimOperational.dense_halving_no_fixed_quantum_wall"
+    ],
+    "outside": [
+     "InfiniteDimOperational.exergyStoresToCyclicNetwork",
+     "InfiniteDimOperational.klExergy_willems_dissipative",
+     "InfiniteDimOperational.ift_tilted_kl_and_tail",
+     "InfiniteDimOperational.nonpositive_trace_preserving_expansion_wall",
+     "InfiniteDimOperational.singular_measure_kl_top_wall",
+     "InfiniteDimOperational.landauer_reversible_erasure_wall",
+     "InfiniteDimOperational.dense_halving_no_fixed_quantum_wall"
+    ]
+   }
+  ],
   "inherited-structural-copying": [
    {
     "law": 1,
@@ -35516,6 +35690,71 @@
     "shared_laws": [],
     "grammar": true,
     "dependence": "grammar"
+   }
+  ],
+  "krw-composition-universal-and-spectral-bounds": [
+   {
+    "law": 1,
+    "declarations": [
+     "KRWComposition.univ_two_stage_compose_upper",
+     "KRWComposition.univ_two_stage_compose_leaves_lower_bound",
+     "KRWComposition.univ_two_stage_compose_depth_lower_bound",
+     "KRWComposition.univ_two_stage_compose_tight_at_one",
+     "KRWComposition.rel_protocol_dv_log_depth_lower_bound",
+     "KRWComposition.univ_direct_prod_nonneg_leaf_wall"
+    ],
+    "outside": [
+     "KRWComposition.univ_two_stage_compose_upper",
+     "KRWComposition.univ_two_stage_compose_leaves_lower_bound",
+     "KRWComposition.univ_two_stage_compose_depth_lower_bound",
+     "KRWComposition.univ_two_stage_compose_tight_at_one",
+     "KRWComposition.rel_protocol_dv_log_depth_lower_bound",
+     "KRWComposition.univ_direct_prod_nonneg_leaf_wall"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "KRWComposition.strong_compose_formula_upper",
+     "KRWComposition.strong_vs_std_compose_gap_witness",
+     "KRWComposition.strong_compose_kappa_lower_bound",
+     "KRWComposition.strong_compose_unconditional_khrap_product",
+     "KRWComposition.strong_compose_xor_and_breaks_cb4_gap",
+     "KRWComposition.kappaHalf_triv_le_k"
+    ],
+    "outside": [
+     "KRWComposition.strong_compose_formula_upper",
+     "KRWComposition.strong_vs_std_compose_gap_witness",
+     "KRWComposition.strong_compose_kappa_lower_bound",
+     "KRWComposition.strong_compose_unconditional_khrap_product",
+     "KRWComposition.strong_compose_xor_and_breaks_cb4_gap",
+     "KRWComposition.kappaHalf_triv_le_k"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "KRWComposition.static_dv_log_two_n_ceiling",
+     "KRWComposition.renyi_heavy_branch_drift",
+     "KRWComposition.switching_component_kl_jump_witness",
+     "KRWComposition.compat_bilinear_compose_leaves_bound",
+     "KRWComposition.xor2_and2_exact_eight_leaves",
+     "KRWComposition.xor2_maj3_sixteen_leaves",
+     "KRWComposition.relaxed_strong_compose_mi_decay",
+     "KRWComposition.strong_compose_xor2_and2_exact_eight_leaves",
+     "KRWComposition.xor2_maj3_beats_static_dv_ceiling"
+    ],
+    "outside": [
+     "KRWComposition.static_dv_log_two_n_ceiling",
+     "KRWComposition.renyi_heavy_branch_drift",
+     "KRWComposition.switching_component_kl_jump_witness",
+     "KRWComposition.compat_bilinear_compose_leaves_bound",
+     "KRWComposition.xor2_and2_exact_eight_leaves",
+     "KRWComposition.xor2_maj3_sixteen_leaves",
+     "KRWComposition.relaxed_strong_compose_mi_decay",
+     "KRWComposition.strong_compose_xor2_and2_exact_eight_leaves",
+     "KRWComposition.xor2_maj3_beats_static_dv_ceiling"
+    ]
    }
   ],
   "laws-at-coarser-steps": [
@@ -42746,6 +42985,90 @@
     "dependence": "no shared law"
    }
   ],
+  "neural-cognitive-dynamics-four-primitives": [
+   {
+    "law": 1,
+    "declarations": [
+     "NeuralCognitiveDynamics.dualTimescale_viable_kernel",
+     "NeuralCognitiveDynamics.dualTimescale_runaway_vs_freeze_separation",
+     "NeuralCognitiveDynamics.superposition_aliasing_refutes_closed_cert",
+     "NeuralCognitiveDynamics.unaliased_probe_restores_cert",
+     "NeuralCognitiveDynamics.neural_finite_monitors_never_entail_eternal_premise",
+     "NeuralCognitiveDynamics.neural_mechanics_never_entail_orientation",
+     "NeuralCognitiveDynamics.neural_core_l1_master_theorem"
+    ],
+    "outside": [
+     "NeuralCognitiveDynamics.dualTimescale_viable_kernel",
+     "NeuralCognitiveDynamics.dualTimescale_runaway_vs_freeze_separation",
+     "NeuralCognitiveDynamics.superposition_aliasing_refutes_closed_cert",
+     "NeuralCognitiveDynamics.unaliased_probe_restores_cert",
+     "NeuralCognitiveDynamics.neural_finite_monitors_never_entail_eternal_premise",
+     "NeuralCognitiveDynamics.neural_mechanics_never_entail_orientation",
+     "NeuralCognitiveDynamics.neural_core_l1_master_theorem"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "NeuralCognitiveDynamics.DualTimescale.dualTimescale_willems_kernel",
+     "NeuralCognitiveDynamics.DualTimescale.dualTimescale_exp_decay_run",
+     "NeuralCognitiveDynamics.DualTimescale.dualTimescale_moving_target_tracking_tube",
+     "NeuralCognitiveDynamics.DualTimescale.dualTimescale_runaway_escape_wall",
+     "NeuralCognitiveDynamics.DualTimescale.dualTimescale_frozen_plasticity_wall"
+    ],
+    "outside": [
+     "NeuralCognitiveDynamics.DualTimescale.dualTimescale_willems_kernel",
+     "NeuralCognitiveDynamics.DualTimescale.dualTimescale_exp_decay_run",
+     "NeuralCognitiveDynamics.DualTimescale.dualTimescale_moving_target_tracking_tube",
+     "NeuralCognitiveDynamics.DualTimescale.dualTimescale_runaway_escape_wall",
+     "NeuralCognitiveDynamics.DualTimescale.dualTimescale_frozen_plasticity_wall"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "NeuralCognitiveDynamics.Superposition.superposition_interference_bound",
+     "NeuralCognitiveDynamics.Superposition.sparse_superposition_interference_bound",
+     "NeuralCognitiveDynamics.Superposition.sparse_linear_readout_separates",
+     "NeuralCognitiveDynamics.Superposition.cross_task_interference_update_bound",
+     "NeuralCognitiveDynamics.Superposition.nonorthogonal_em1_leakage_wall",
+     "NeuralCognitiveDynamics.Superposition.superposition_aliasing_blindness_wall"
+    ],
+    "outside": [
+     "NeuralCognitiveDynamics.Superposition.superposition_interference_bound",
+     "NeuralCognitiveDynamics.Superposition.sparse_superposition_interference_bound",
+     "NeuralCognitiveDynamics.Superposition.sparse_linear_readout_separates",
+     "NeuralCognitiveDynamics.Superposition.cross_task_interference_update_bound",
+     "NeuralCognitiveDynamics.Superposition.nonorthogonal_em1_leakage_wall",
+     "NeuralCognitiveDynamics.Superposition.superposition_aliasing_blindness_wall"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "NeuralCognitiveDynamics.PrecisionEoS.calibrated_precision_tracking_tube",
+     "NeuralCognitiveDynamics.PrecisionEoS.over_precision_delusion_lock_wall",
+     "NeuralCognitiveDynamics.PrecisionEoS.zero_precision_blindness_wall",
+     "NeuralCognitiveDynamics.PrecisionEoS.precision_donsker_varadhan_bridge",
+     "NeuralCognitiveDynamics.PrecisionEoS.eos_local_overshoot_near_origin",
+     "NeuralCognitiveDynamics.PrecisionEoS.eos_bounded_oscillation_tube",
+     "NeuralCognitiveDynamics.PrecisionEoS.adaptive_ema_lag_delays_alarm",
+     "NeuralCognitiveDynamics.PrecisionEoS.momentum_tracking_viability_tube",
+     "NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem"
+    ],
+    "outside": [
+     "NeuralCognitiveDynamics.PrecisionEoS.calibrated_precision_tracking_tube",
+     "NeuralCognitiveDynamics.PrecisionEoS.over_precision_delusion_lock_wall",
+     "NeuralCognitiveDynamics.PrecisionEoS.zero_precision_blindness_wall",
+     "NeuralCognitiveDynamics.PrecisionEoS.precision_donsker_varadhan_bridge",
+     "NeuralCognitiveDynamics.PrecisionEoS.eos_local_overshoot_near_origin",
+     "NeuralCognitiveDynamics.PrecisionEoS.eos_bounded_oscillation_tube",
+     "NeuralCognitiveDynamics.PrecisionEoS.adaptive_ema_lag_delays_alarm",
+     "NeuralCognitiveDynamics.PrecisionEoS.momentum_tracking_viability_tube",
+     "NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem"
+    ]
+   }
+  ],
   "no-finite-part-bears-taking": [
    {
     "law": 1,
@@ -44676,6 +44999,98 @@
     "dependence": "no shared law"
    }
   ],
+  "open-carrier-emergence-and-non-markov-scope": [
+   {
+    "law": 1,
+    "declarations": [
+     "OpenCarrierEmergence.OpenCarrierWeb.IsSplit.allocation_conserved",
+     "OpenCarrierEmergence.OpenCarrierWeb.IsMerge.inherits_obligation",
+     "OpenCarrierEmergence.OpenIncludes.openWidens_comp",
+     "OpenCarrierEmergence.openWidens_fixedWeb_iff",
+     "OpenCarrierEmergence.openWidens_grownWeb_iff",
+     "OpenCarrierEmergence.merge_collapses_earlier_openWidens",
+     "OpenCarrierEmergence.openWidens_conservative_splitMerge_and_D6"
+    ],
+    "outside": [
+     "OpenCarrierEmergence.OpenCarrierWeb.IsSplit.allocation_conserved",
+     "OpenCarrierEmergence.OpenCarrierWeb.IsMerge.inherits_obligation",
+     "OpenCarrierEmergence.OpenIncludes.openWidens_comp",
+     "OpenCarrierEmergence.openWidens_fixedWeb_iff",
+     "OpenCarrierEmergence.openWidens_grownWeb_iff",
+     "OpenCarrierEmergence.merge_collapses_earlier_openWidens",
+     "OpenCarrierEmergence.openWidens_conservative_splitMerge_and_D6"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "OpenCarrierEmergence.historyPolicy_lockstep",
+     "OpenCarrierEmergence.lag_window_lockstep_wall",
+     "OpenCarrierEmergence.delay2_lockstep_wall",
+     "OpenCarrierEmergence.delay3Policy_succeeds",
+     "OpenCarrierEmergence.posAt_lineage_chain_accumulates",
+     "OpenCarrierEmergence.ProbeHeadroomCert.certifies_gfp_and_run",
+     "OpenCarrierEmergence.split_dilution_vs_joint_pooling",
+     "OpenCarrierEmergence.nonMarkov_open_scope_emergence_and_obstructions"
+    ],
+    "outside": [
+     "OpenCarrierEmergence.historyPolicy_lockstep",
+     "OpenCarrierEmergence.lag_window_lockstep_wall",
+     "OpenCarrierEmergence.delay2_lockstep_wall",
+     "OpenCarrierEmergence.delay3Policy_succeeds",
+     "OpenCarrierEmergence.posAt_lineage_chain_accumulates",
+     "OpenCarrierEmergence.ProbeHeadroomCert.certifies_gfp_and_run",
+     "OpenCarrierEmergence.split_dilution_vs_joint_pooling",
+     "OpenCarrierEmergence.nonMarkov_open_scope_emergence_and_obstructions"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "OpenCarrierEmergence.StructuralRenewalDominates.trans",
+     "OpenCarrierEmergence.StrictStructuralRenewalDominates.irrefl",
+     "OpenCarrierEmergence.RenewalWebIso.invariants_eq",
+     "OpenCarrierEmergence.structuralRenewal_mono_of_inj_openWidens",
+     "OpenCarrierEmergence.turnover_separates_and_churn_rejected",
+     "OpenCarrierEmergence.mixed_profiles_incomparable_and_reversed",
+     "OpenCarrierEmergence.structuralRenewal_coherence_invariance_and_mixed_separation"
+    ],
+    "outside": [
+     "OpenCarrierEmergence.StructuralRenewalDominates.trans",
+     "OpenCarrierEmergence.StrictStructuralRenewalDominates.irrefl",
+     "OpenCarrierEmergence.RenewalWebIso.invariants_eq",
+     "OpenCarrierEmergence.structuralRenewal_mono_of_inj_openWidens",
+     "OpenCarrierEmergence.turnover_separates_and_churn_rejected",
+     "OpenCarrierEmergence.mixed_profiles_incomparable_and_reversed",
+     "OpenCarrierEmergence.structuralRenewal_coherence_invariance_and_mixed_separation"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "OpenCarrierEmergence.oneWay_newborn_dependent_zero_forever",
+     "OpenCarrierEmergence.returning_vs_oneWay_newborn_split",
+     "OpenCarrierEmergence.mixed_tradeoff_resolution_unentailed",
+     "OpenCarrierEmergence.open_carrier_emergence_non_entailment",
+     "OpenCarrierEmergence.master_open_carrier_witness",
+     "OpenCarrierEmergence.wall1_fixed_carrier_projection_blindness",
+     "OpenCarrierEmergence.wall2_delayed_return_d2_trap",
+     "OpenCarrierEmergence.wall3_split_dilution_vs_joint_pooling",
+     "OpenCarrierEmergence.wall4_one_way_newborn_dependent_vs_returning"
+    ],
+    "outside": [
+     "OpenCarrierEmergence.oneWay_newborn_dependent_zero_forever",
+     "OpenCarrierEmergence.returning_vs_oneWay_newborn_split",
+     "OpenCarrierEmergence.mixed_tradeoff_resolution_unentailed",
+     "OpenCarrierEmergence.open_carrier_emergence_non_entailment",
+     "OpenCarrierEmergence.master_open_carrier_witness",
+     "OpenCarrierEmergence.wall1_fixed_carrier_projection_blindness",
+     "OpenCarrierEmergence.wall2_delayed_return_d2_trap",
+     "OpenCarrierEmergence.wall3_split_dilution_vs_joint_pooling",
+     "OpenCarrierEmergence.wall4_one_way_newborn_dependent_vs_returning"
+    ]
+   }
+  ],
   "open-concern": [
    {
     "law": 1,
@@ -46312,6 +46727,115 @@
     "outside": [
      "OwedCommandBoundary.outcomes",
      "OwedCommandBoundary.extra_draw_refutes_effects"
+    ]
+   }
+  ],
+  "overlap-gap-gluing-and-step-stability": [
+   {
+    "law": 1,
+    "declarations": [
+     "OverlapGapGluing.parity_met_iff_support",
+     "OverlapGapGluing.parity_contradiction_forbids_global_section",
+     "OverlapGapGluing.parity_glues_or_contradicts",
+     "OverlapGapGluing.parity_met_ceiling_and_indexed_gap",
+     "OverlapGapGluing.disjoint_balls_of_far",
+     "OverlapGapGluing.ball_subset_length_le_box",
+     "OverlapGapGluing.physical_2d_lightcone_linear_time_lower_bound",
+     "OverlapGapGluing.manhattanDist_merge_requires_linear_time"
+    ],
+    "outside": [
+     "OverlapGapGluing.parity_met_iff_support",
+     "OverlapGapGluing.parity_contradiction_forbids_global_section",
+     "OverlapGapGluing.parity_glues_or_contradicts",
+     "OverlapGapGluing.parity_met_ceiling_and_indexed_gap",
+     "OverlapGapGluing.disjoint_balls_of_far",
+     "OverlapGapGluing.ball_subset_length_le_box",
+     "OverlapGapGluing.physical_2d_lightcone_linear_time_lower_bound",
+     "OverlapGapGluing.manhattanDist_merge_requires_linear_time"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "OverlapGapGluing.hammingDist_add_overlapCount",
+     "OverlapGapGluing.discrete_iv_hits_band",
+     "OverlapGapGluing.stable_evolution_hits_overlap_gap",
+     "OverlapGapGluing.bounded_lightcone_implies_step_stable",
+     "OverlapGapGluing.bounded_lightcone_fails_ogp",
+     "OverlapGapGluing.dualIsland_has_overlap_gap",
+     "OverlapGapGluing.dualIsland_traps_stable_solver"
+    ],
+    "outside": [
+     "OverlapGapGluing.hammingDist_add_overlapCount",
+     "OverlapGapGluing.discrete_iv_hits_band",
+     "OverlapGapGluing.stable_evolution_hits_overlap_gap",
+     "OverlapGapGluing.bounded_lightcone_implies_step_stable",
+     "OverlapGapGluing.bounded_lightcone_fails_ogp",
+     "OverlapGapGluing.dualIsland_has_overlap_gap",
+     "OverlapGapGluing.dualIsland_traps_stable_solver"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "OverlapGapGluing.boolXor3_is_maltsev",
+     "OverlapGapGluing.xorSat_maltsev_closed",
+     "OverlapGapGluing.twoIslandXorSat_has_overlap_gap",
+     "OverlapGapGluing.twoIslandXorSat_traps_every_stable_algorithm",
+     "OverlapGapGluing.gaussianJumpSolver_valid_everywhere",
+     "OverlapGapGluing.gaussianJumpSolver_jumps_n",
+     "OverlapGapGluing.ogp_and_poly_solver_coexist"
+    ],
+    "outside": [
+     "OverlapGapGluing.boolXor3_is_maltsev",
+     "OverlapGapGluing.xorSat_maltsev_closed",
+     "OverlapGapGluing.twoIslandXorSat_has_overlap_gap",
+     "OverlapGapGluing.twoIslandXorSat_traps_every_stable_algorithm",
+     "OverlapGapGluing.gaussianJumpSolver_valid_everywhere",
+     "OverlapGapGluing.gaussianJumpSolver_jumps_n",
+     "OverlapGapGluing.ogp_and_poly_solver_coexist"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "OverlapGapGluing.local_quantum_readout_l1_stable",
+     "OverlapGapGluing.local_quantum_rounded_step_stable",
+     "OverlapGapGluing.local_quantum_rounded_hits_overlap_gap",
+     "OverlapGapGluing.quantum_marginal_blindness_and_nonlocality_anchor",
+     "OverlapGapGluing.compositional_depth_and_lightcone_regime_summary",
+     "OverlapGapGluing.parity_width_capped_by_depth_horizon"
+    ],
+    "outside": [
+     "OverlapGapGluing.local_quantum_readout_l1_stable",
+     "OverlapGapGluing.local_quantum_rounded_step_stable",
+     "OverlapGapGluing.local_quantum_rounded_hits_overlap_gap",
+     "OverlapGapGluing.quantum_marginal_blindness_and_nonlocality_anchor",
+     "OverlapGapGluing.compositional_depth_and_lightcone_regime_summary",
+     "OverlapGapGluing.parity_width_capped_by_depth_horizon"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "OverlapGapGluing.local_quantum_readout_trapped_on_xorSat_path",
+     "OverlapGapGluing.ogp_three_layer_unification",
+     "OverlapGapGluing.ogp_finite_prefix_wall",
+     "OverlapGapGluing.ogp_sound_monitor_passes_late_shattering",
+     "OverlapGapGluing.ogpLaw_holds",
+     "OverlapGapGluing.ogp_evaluative_non_entails",
+     "OverlapGapGluing.ogp_cannot_entail_target",
+     "OverlapGapGluing.ogp_obstruction_cannot_entail_p_ne_np"
+    ],
+    "outside": [
+     "OverlapGapGluing.local_quantum_readout_trapped_on_xorSat_path",
+     "OverlapGapGluing.ogp_three_layer_unification",
+     "OverlapGapGluing.ogp_finite_prefix_wall",
+     "OverlapGapGluing.ogp_sound_monitor_passes_late_shattering",
+     "OverlapGapGluing.ogpLaw_holds",
+     "OverlapGapGluing.ogp_evaluative_non_entails",
+     "OverlapGapGluing.ogp_cannot_entail_target",
+     "OverlapGapGluing.ogp_obstruction_cannot_entail_p_ne_np"
     ]
    }
   ],
@@ -48225,6 +48749,109 @@
     "dependence": "balance, represented"
    }
   ],
+  "pnp-frontier-bridge-and-complexity-walls": [
+   {
+    "law": 1,
+    "declarations": [
+     "PnPFrontierBridge.SpatialPackingWall.packing_monotone",
+     "PnPFrontierBridge.SpatialPackingWall.exponential_hardware_forces_radius_wall",
+     "PnPFrontierBridge.SpatialPackingWall.small_radius_insufficient_for_five_bit_exponential",
+     "PnPFrontierBridge.SpatialPackingWall.polytime_1d_tm_obeys_packing_bound"
+    ],
+    "outside": [
+     "PnPFrontierBridge.SpatialPackingWall.packing_monotone",
+     "PnPFrontierBridge.SpatialPackingWall.exponential_hardware_forces_radius_wall",
+     "PnPFrontierBridge.SpatialPackingWall.small_radius_insufficient_for_five_bit_exponential",
+     "PnPFrontierBridge.SpatialPackingWall.polytime_1d_tm_obeys_packing_bound"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "PnPFrontierBridge.WilliamsBridge.universal_diagonal_separates_family",
+     "PnPFrontierBridge.WilliamsBridge.concrete_ntime_hierarchy_witness",
+     "PnPFrontierBridge.WilliamsBridge.easyWitness_joins_described",
+     "PnPFrontierBridge.WilliamsBridge.williams_algo_to_lb_contradiction",
+     "PnPFrontierBridge.WilliamsBridge.williams_dichotomy_of_fast_capp",
+     "PnPFrontierBridge.WilliamsBridge.affine_parity_capp_count",
+     "PnPFrontierBridge.WilliamsBridge.nexp_lower_bound_never_entails_np_lower_bound"
+    ],
+    "outside": [
+     "PnPFrontierBridge.WilliamsBridge.universal_diagonal_separates_family",
+     "PnPFrontierBridge.WilliamsBridge.concrete_ntime_hierarchy_witness",
+     "PnPFrontierBridge.WilliamsBridge.easyWitness_joins_described",
+     "PnPFrontierBridge.WilliamsBridge.williams_algo_to_lb_contradiction",
+     "PnPFrontierBridge.WilliamsBridge.williams_dichotomy_of_fast_capp",
+     "PnPFrontierBridge.WilliamsBridge.affine_parity_capp_count",
+     "PnPFrontierBridge.WilliamsBridge.nexp_lower_bound_never_entails_np_lower_bound"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "PnPFrontierBridge.MetaComplexityKt.bitSize_le_iff",
+     "PnPFrontierBridge.MetaComplexityKt.invariance",
+     "PnPFrontierBridge.MetaComplexityKt.not_all_bounded_described",
+     "PnPFrontierBridge.MetaComplexityKt.fast_inverter_bounds_soi_defect",
+     "PnPFrontierBridge.MetaComplexityKt.no_fast_inverter_forces_positive_soi_defect",
+     "PnPFrontierBridge.MetaComplexityKt.opaque_bijection_positive_soi_defect",
+     "PnPFrontierBridge.MetaComplexityKt.exact_mktp_oracle_breaks_forward_injection",
+     "PnPFrontierBridge.MetaComplexityKt.concrete_bit_shift_oracle_inversion",
+     "PnPFrontierBridge.MetaComplexityKt.choprs_locality_barrier_refutes_q_local_distinguisher",
+     "PnPFrontierBridge.MetaComplexityKt.non_black_box_code_witness_escapes_locality"
+    ],
+    "outside": [
+     "PnPFrontierBridge.MetaComplexityKt.bitSize_le_iff",
+     "PnPFrontierBridge.MetaComplexityKt.invariance",
+     "PnPFrontierBridge.MetaComplexityKt.not_all_bounded_described",
+     "PnPFrontierBridge.MetaComplexityKt.fast_inverter_bounds_soi_defect",
+     "PnPFrontierBridge.MetaComplexityKt.no_fast_inverter_forces_positive_soi_defect",
+     "PnPFrontierBridge.MetaComplexityKt.opaque_bijection_positive_soi_defect",
+     "PnPFrontierBridge.MetaComplexityKt.exact_mktp_oracle_breaks_forward_injection",
+     "PnPFrontierBridge.MetaComplexityKt.concrete_bit_shift_oracle_inversion",
+     "PnPFrontierBridge.MetaComplexityKt.choprs_locality_barrier_refutes_q_local_distinguisher",
+     "PnPFrontierBridge.MetaComplexityKt.non_black_box_code_witness_escapes_locality"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "PnPFrontierBridge.CatalyticAndConvexityWalls.hjkp_convexity_linear_ceiling",
+     "PnPFrontierBridge.CatalyticAndConvexityWalls.hjkp_quadratic_proxy_ceiling",
+     "PnPFrontierBridge.CatalyticAndConvexityWalls.nonconvex_parity3_escapes_quadratic_ceiling",
+     "PnPFrontierBridge.CatalyticAndConvexityWalls.cook_mertz_catalytic_commutator",
+     "PnPFrontierBridge.CatalyticAndConvexityWalls.catalytic_three_register_exact_restoration",
+     "PnPFrontierBridge.CatalyticAndConvexityWalls.catalytic_depth_composition",
+     "PnPFrontierBridge.CatalyticAndConvexityWalls.randomized_bgk_collision_upper_bound",
+     "PnPFrontierBridge.CatalyticAndConvexityWalls.randomized_bgk_collision_strict_gap",
+     "PnPFrontierBridge.CatalyticAndConvexityWalls.noisy_majority3_amplification"
+    ],
+    "outside": [
+     "PnPFrontierBridge.CatalyticAndConvexityWalls.hjkp_convexity_linear_ceiling",
+     "PnPFrontierBridge.CatalyticAndConvexityWalls.hjkp_quadratic_proxy_ceiling",
+     "PnPFrontierBridge.CatalyticAndConvexityWalls.nonconvex_parity3_escapes_quadratic_ceiling",
+     "PnPFrontierBridge.CatalyticAndConvexityWalls.cook_mertz_catalytic_commutator",
+     "PnPFrontierBridge.CatalyticAndConvexityWalls.catalytic_three_register_exact_restoration",
+     "PnPFrontierBridge.CatalyticAndConvexityWalls.catalytic_depth_composition",
+     "PnPFrontierBridge.CatalyticAndConvexityWalls.randomized_bgk_collision_upper_bound",
+     "PnPFrontierBridge.CatalyticAndConvexityWalls.randomized_bgk_collision_strict_gap",
+     "PnPFrontierBridge.CatalyticAndConvexityWalls.noisy_majority3_amplification"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "PnPFrontierBridge.pnp_finite_monitors_never_entail_eternal_premise",
+     "PnPFrontierBridge.pnp_complexity_invariants_never_entail_orientation",
+     "PnPFrontierBridge.spatial_packing_never_entails_p_ne_np"
+    ],
+    "outside": [
+     "PnPFrontierBridge.pnp_finite_monitors_never_entail_eternal_premise",
+     "PnPFrontierBridge.pnp_complexity_invariants_never_entail_orientation",
+     "PnPFrontierBridge.spatial_packing_never_entails_p_ne_np"
+    ]
+   }
+  ],
   "polynomial-dynamic-interfaces-and-coupled-laxity": [
    {
     "law": 1,
@@ -48728,6 +49355,130 @@
     "shared_laws": [],
     "grammar": false,
     "dependence": "no shared law"
+   }
+  ],
+  "polynomial-time-oversight-and-delegated-verification": [
+   {
+    "law": 1,
+    "declarations": [
+     "PolyTimeOversight.QTree.path_length_le_depth",
+     "PolyTimeOversight.QTree.run_eq_of_agree_on_path",
+     "PolyTimeOversight.accepted_challenges_le_openings",
+     "PolyTimeOversight.binding_commit_accepts_at_most_one",
+     "PolyTimeOversight.parity_uncommitted_prover_needs_two_openings",
+     "PolyTimeOversight.pad_commit_collision_accepts_two",
+     "PolyTimeOversight.bisectProbes_length",
+     "PolyTimeOversight.honest_prover_never_refuted",
+     "PolyTimeOversight.local_to_global_bad_step",
+     "PolyTimeOversight.unbound_responder_passes_every_local_check",
+     "PolyTimeOversight.colluding_provers_silence_bisection",
+     "PolyTimeOversight.short_monitor_misses_colluding_detour",
+     "PolyTimeOversight.DebateGame.optimal_debate_outcome_eq_eval",
+     "PolyTimeOversight.DebateGame.colluding_debate_reaches_any_leaf_wall"
+    ],
+    "outside": [
+     "PolyTimeOversight.QTree.path_length_le_depth",
+     "PolyTimeOversight.QTree.run_eq_of_agree_on_path",
+     "PolyTimeOversight.accepted_challenges_le_openings",
+     "PolyTimeOversight.binding_commit_accepts_at_most_one",
+     "PolyTimeOversight.parity_uncommitted_prover_needs_two_openings",
+     "PolyTimeOversight.pad_commit_collision_accepts_two",
+     "PolyTimeOversight.bisectProbes_length",
+     "PolyTimeOversight.honest_prover_never_refuted",
+     "PolyTimeOversight.local_to_global_bad_step",
+     "PolyTimeOversight.unbound_responder_passes_every_local_check",
+     "PolyTimeOversight.colluding_provers_silence_bisection",
+     "PolyTimeOversight.short_monitor_misses_colluding_detour",
+     "PolyTimeOversight.DebateGame.optimal_debate_outcome_eq_eval",
+     "PolyTimeOversight.DebateGame.colluding_debate_reaches_any_leaf_wall"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "PolyTimeOversight.negl_add",
+     "PolyTimeOversight.negl_mul_polyBounded",
+     "PolyTimeOversight.negl_exp_decay",
+     "PolyTimeOversight.inv_poly_not_negl",
+     "PolyTimeOversight.asympCompIndist_iff_forall_selection",
+     "PolyTimeOversight.asympCompIndist_univ_iff",
+     "PolyTimeOversight.asympCompIndist_poly_hybrid",
+     "PolyTimeOversight.hybrid_uniformity_necessary_wall",
+     "PolyTimeOversight.hybrid_poly_length_necessary_wall",
+     "PolyTimeOversight.compIndist_iid",
+     "PolyTimeOversight.asympCompIndist_poly_iid",
+     "PolyTimeOversight.parity_stretch_asympIndist",
+     "PolyTimeOversight.parity_stretch_unbounded_gap"
+    ],
+    "outside": [
+     "PolyTimeOversight.negl_add",
+     "PolyTimeOversight.negl_mul_polyBounded",
+     "PolyTimeOversight.negl_exp_decay",
+     "PolyTimeOversight.inv_poly_not_negl",
+     "PolyTimeOversight.asympCompIndist_iff_forall_selection",
+     "PolyTimeOversight.asympCompIndist_univ_iff",
+     "PolyTimeOversight.asympCompIndist_poly_hybrid",
+     "PolyTimeOversight.hybrid_uniformity_necessary_wall",
+     "PolyTimeOversight.hybrid_poly_length_necessary_wall",
+     "PolyTimeOversight.compIndist_iid",
+     "PolyTimeOversight.asympCompIndist_poly_iid",
+     "PolyTimeOversight.parity_stretch_asympIndist",
+     "PolyTimeOversight.parity_stretch_unbounded_gap"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "PolyTimeOversight.random_trigger_backdoor_blind",
+     "PolyTimeOversight.poly_blackbox_backdoor_blindness",
+     "PolyTimeOversight.trapdoor_auditor_detects_backdoor_with_one",
+     "PolyTimeOversight.monitor_tpr_fpr_tradeoff",
+     "PolyTimeOversight.whitebox_asymp_oversight_blindness",
+     "PolyTimeOversight.parity_plant_asympIndist_tv_one",
+     "PolyTimeOversight.parity_plant_monitor_blind",
+     "PolyTimeOversight.parityKeyedCommit_binding_inhabited",
+     "PolyTimeOversight.padKeyedCommit_fails_unbounded",
+     "PolyTimeOversight.bound_rounds_accept_le",
+     "PolyTimeOversight.keyed_binding_multi_round_soundness",
+     "PolyTimeOversight.broken_binding_or_predictable_wall"
+    ],
+    "outside": [
+     "PolyTimeOversight.random_trigger_backdoor_blind",
+     "PolyTimeOversight.poly_blackbox_backdoor_blindness",
+     "PolyTimeOversight.trapdoor_auditor_detects_backdoor_with_one",
+     "PolyTimeOversight.monitor_tpr_fpr_tradeoff",
+     "PolyTimeOversight.whitebox_asymp_oversight_blindness",
+     "PolyTimeOversight.parity_plant_asympIndist_tv_one",
+     "PolyTimeOversight.parity_plant_monitor_blind",
+     "PolyTimeOversight.parityKeyedCommit_binding_inhabited",
+     "PolyTimeOversight.padKeyedCommit_fails_unbounded",
+     "PolyTimeOversight.bound_rounds_accept_le",
+     "PolyTimeOversight.keyed_binding_multi_round_soundness",
+     "PolyTimeOversight.broken_binding_or_predictable_wall"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "PolyTimeOversight.pto_oversight_blindness_headline",
+     "PolyTimeOversight.pto_delegation_amplification_headline",
+     "PolyTimeOversight.pto_debate_amplification_headline",
+     "PolyTimeOversight.pto_finite_audit_prefix_wall",
+     "PolyTimeOversight.pto_sound_audit_monitor_passes_delayed_breach",
+     "PolyTimeOversight.pto_evaluative_non_entails",
+     "PolyTimeOversight.pto_delegation_non_entails",
+     "PolyTimeOversight.pto_conditional_bounds_not_entail_p_ne_np"
+    ],
+    "outside": [
+     "PolyTimeOversight.pto_oversight_blindness_headline",
+     "PolyTimeOversight.pto_delegation_amplification_headline",
+     "PolyTimeOversight.pto_debate_amplification_headline",
+     "PolyTimeOversight.pto_finite_audit_prefix_wall",
+     "PolyTimeOversight.pto_sound_audit_monitor_passes_delayed_breach",
+     "PolyTimeOversight.pto_evaluative_non_entails",
+     "PolyTimeOversight.pto_delegation_non_entails",
+     "PolyTimeOversight.pto_conditional_bounds_not_entail_p_ne_np"
+    ]
    }
   ],
   "pooling-across-independent-draws": [
@@ -50681,6 +51432,120 @@
     ]
    }
   ],
+  "quantum-ac0-advantage-and-leaky-bgk": [
+   {
+    "law": 1,
+    "declarations": [
+     "QuantumAC0Advantage.leaky_dv_win_bound",
+     "QuantumAC0Advantage.leaky_perfect_win_requires_leakage",
+     "QuantumAC0Advantage.leaky_win_lt_one_of_leakage_lt",
+     "QuantumAC0Advantage.leaky_zero_leakage_win_le",
+     "QuantumAC0Advantage.ghz_local_won_density",
+     "QuantumAC0Advantage.leaky_ghz_win_dv",
+     "QuantumAC0Advantage.leaky_ghz_explicit_curve",
+     "QuantumAC0Advantage.leaky_ghz_win_lt_one",
+     "QuantumAC0Advantage.leaky_ghz_isolated_three_quarters",
+     "QuantumAC0Advantage.leaky_pauli_framed_win_lt_one",
+     "QuantumAC0Advantage.leaky_ghz_threshold_tight"
+    ],
+    "outside": [
+     "QuantumAC0Advantage.leaky_dv_win_bound",
+     "QuantumAC0Advantage.leaky_perfect_win_requires_leakage",
+     "QuantumAC0Advantage.leaky_win_lt_one_of_leakage_lt",
+     "QuantumAC0Advantage.leaky_zero_leakage_win_le",
+     "QuantumAC0Advantage.ghz_local_won_density",
+     "QuantumAC0Advantage.leaky_ghz_win_dv",
+     "QuantumAC0Advantage.leaky_ghz_explicit_curve",
+     "QuantumAC0Advantage.leaky_ghz_win_lt_one",
+     "QuantumAC0Advantage.leaky_ghz_isolated_three_quarters",
+     "QuantumAC0Advantage.leaky_pauli_framed_win_lt_one",
+     "QuantumAC0Advantage.leaky_ghz_threshold_tight"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "QuantumAC0Advantage.xorParity_flipAt",
+     "QuantumAC0Advantage.DTree.eval_congr",
+     "QuantumAC0Advantage.DTree.card_vars_lt",
+     "QuantumAC0Advantage.DTree.depth_ge_of_sensitive",
+     "QuantumAC0Advantage.parity_dtree_depth_ge",
+     "QuantumAC0Advantage.parity_not_collapses",
+     "QuantumAC0Advantage.DTree.toDNF_eval",
+     "QuantumAC0Advantage.DTree.toDNF_width",
+     "QuantumAC0Advantage.DTree.toDNF_neg_eval",
+     "QuantumAC0Advantage.parity_dnf_term_covers",
+     "QuantumAC0Advantage.parity_dnf_width_ge",
+     "QuantumAC0Advantage.parity_dnf_wide_term"
+    ],
+    "outside": [
+     "QuantumAC0Advantage.xorParity_flipAt",
+     "QuantumAC0Advantage.DTree.eval_congr",
+     "QuantumAC0Advantage.DTree.card_vars_lt",
+     "QuantumAC0Advantage.DTree.depth_ge_of_sensitive",
+     "QuantumAC0Advantage.parity_dtree_depth_ge",
+     "QuantumAC0Advantage.parity_not_collapses",
+     "QuantumAC0Advantage.DTree.toDNF_eval",
+     "QuantumAC0Advantage.DTree.toDNF_width",
+     "QuantumAC0Advantage.DTree.toDNF_neg_eval",
+     "QuantumAC0Advantage.parity_dnf_term_covers",
+     "QuantumAC0Advantage.parity_dnf_width_ge",
+     "QuantumAC0Advantage.parity_dnf_wide_term"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "QuantumAC0Advantage.stateAmp_ne_zero_wins",
+     "QuantumAC0Advantage.php_cat_exact",
+     "QuantumAC0Advantage.php_cat_amp_eq",
+     "QuantumAC0Advantage.php_cat_born_total",
+     "QuantumAC0Advantage.rphp_quantum_exact",
+     "QuantumAC0Advantage.slice_php_bias_bound",
+     "QuantumAC0Advantage.exists_separated_large",
+     "QuantumAC0Advantage.php_local_success_le",
+     "QuantumAC0Advantage.rphp_reduction_correct",
+     "QuantumAC0Advantage.reduction_readsOnly",
+     "QuantumAC0Advantage.reduction_locality",
+     "QuantumAC0Advantage.rphp_local_success_le",
+     "QuantumAC0Advantage.php_pair_gates_solve"
+    ],
+    "outside": [
+     "QuantumAC0Advantage.stateAmp_ne_zero_wins",
+     "QuantumAC0Advantage.php_cat_exact",
+     "QuantumAC0Advantage.php_cat_amp_eq",
+     "QuantumAC0Advantage.php_cat_born_total",
+     "QuantumAC0Advantage.rphp_quantum_exact",
+     "QuantumAC0Advantage.slice_php_bias_bound",
+     "QuantumAC0Advantage.exists_separated_large",
+     "QuantumAC0Advantage.php_local_success_le",
+     "QuantumAC0Advantage.rphp_reduction_correct",
+     "QuantumAC0Advantage.reduction_readsOnly",
+     "QuantumAC0Advantage.reduction_locality",
+     "QuantumAC0Advantage.rphp_local_success_le",
+     "QuantumAC0Advantage.php_pair_gates_solve"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "QuantumAC0Advantage.subcube_eq_slice",
+     "QuantumAC0Advantage.dtree_family_readsOnly",
+     "QuantumAC0Advantage.collapsed_php_success_le",
+     "QuantumAC0Advantage.collapsed_php_loses_somewhere",
+     "QuantumAC0Advantage.collapsed_rphp_success_le",
+     "QuantumAC0Advantage.collapsed_rphp_loses_somewhere"
+    ],
+    "outside": [
+     "QuantumAC0Advantage.subcube_eq_slice",
+     "QuantumAC0Advantage.dtree_family_readsOnly",
+     "QuantumAC0Advantage.collapsed_php_success_le",
+     "QuantumAC0Advantage.collapsed_php_loses_somewhere",
+     "QuantumAC0Advantage.collapsed_rphp_success_le",
+     "QuantumAC0Advantage.collapsed_rphp_loses_somewhere"
+    ]
+   }
+  ],
   "quantum-operator-layer-three-layer-architecture": [
    {
     "law": 1,
@@ -50837,6 +51702,87 @@
      "QuantumOperatorLayer.petz_specializes_to_bayes_any",
      "QuantumOperatorLayer.diagonal_state_obeys_chsh_two",
      "QuantumOperatorLayer.commutative_subalgebra_induced_openComponent"
+    ]
+   }
+  ],
+  "quantum-shallow-circuit-advantage-and-light-cone-bound": [
+   {
+    "law": 1,
+    "declarations": [
+     "QuantumShallowAdvantage.ghz_local_strategy_win_count_le_three",
+     "QuantumShallowAdvantage.ghz_local_strategy_fails_one",
+     "QuantumShallowAdvantage.lightCone_length_le",
+     "QuantumShallowAdvantage.eval_closed_under_lightCone",
+     "QuantumShallowAdvantage.isolated_spec_wins_at_most_three",
+     "QuantumShallowAdvantage.nonIsolated_specs_count_le",
+     "QuantumShallowAdvantage.bgk_classical_win_count_le",
+     "QuantumShallowAdvantage.bgk_deterministic_nc0_impossibility"
+    ],
+    "outside": [
+     "QuantumShallowAdvantage.ghz_local_strategy_win_count_le_three",
+     "QuantumShallowAdvantage.ghz_local_strategy_fails_one",
+     "QuantumShallowAdvantage.lightCone_length_le",
+     "QuantumShallowAdvantage.eval_closed_under_lightCone",
+     "QuantumShallowAdvantage.isolated_spec_wins_at_most_three",
+     "QuantumShallowAdvantage.nonIsolated_specs_count_le",
+     "QuantumShallowAdvantage.bgk_classical_win_count_le",
+     "QuantumShallowAdvantage.bgk_deterministic_nc0_impossibility"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "QuantumShallowAdvantage.ghzDensity_single_marginal_maximally_mixed",
+     "QuantumShallowAdvantage.ghz_prepared_in_depth_three",
+     "QuantumShallowAdvantage.pauliFramed_ghz_born_prob_win_one",
+     "QuantumShallowAdvantage.bell_swap_four_qubit_exact",
+     "QuantumShallowAdvantage.hub_ghz_fusion_six_qubit_exact",
+     "QuantumShallowAdvantage.path_swapping_exact_frame",
+     "QuantumShallowAdvantage.bgkGridCircuit_depth_eq_five",
+     "QuantumShallowAdvantage.bgkGridCircuit_all_layers_disjoint",
+     "QuantumShallowAdvantage.bgkGridCircuit_grid_local",
+     "QuantumShallowAdvantage.bgkGridCircuit_win_prob_one"
+    ],
+    "outside": [
+     "QuantumShallowAdvantage.ghzDensity_single_marginal_maximally_mixed",
+     "QuantumShallowAdvantage.ghz_prepared_in_depth_three",
+     "QuantumShallowAdvantage.pauliFramed_ghz_born_prob_win_one",
+     "QuantumShallowAdvantage.bell_swap_four_qubit_exact",
+     "QuantumShallowAdvantage.hub_ghz_fusion_six_qubit_exact",
+     "QuantumShallowAdvantage.path_swapping_exact_frame",
+     "QuantumShallowAdvantage.bgkGridCircuit_depth_eq_five",
+     "QuantumShallowAdvantage.bgkGridCircuit_all_layers_disjoint",
+     "QuantumShallowAdvantage.bgkGridCircuit_grid_local",
+     "QuantumShallowAdvantage.bgkGridCircuit_win_prob_one"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "QuantumShallowAdvantage.bgk_randomized_nc0_upper_bound",
+     "QuantumShallowAdvantage.bgk_randomized_linear_tail_bound",
+     "QuantumShallowAdvantage.bgk_unconditional_qnc0_vs_nc0_separation",
+     "QuantumShallowAdvantage.bgk_classical_depth_log_lower_bound",
+     "QuantumShallowAdvantage.bgk_headline_separation",
+     "QuantumShallowAdvantage.bgk_ghz_marginal_blindness",
+     "QuantumShallowAdvantage.bgk_finite_grid_prefix_wall",
+     "QuantumShallowAdvantage.bgk_sound_monitor_passes_hardware_collapse",
+     "QuantumShallowAdvantage.bgk_evaluative_non_entails",
+     "QuantumShallowAdvantage.bgk_cannot_entail_target",
+     "QuantumShallowAdvantage.bgk_separation_cannot_entail_p_ne_bqp"
+    ],
+    "outside": [
+     "QuantumShallowAdvantage.bgk_randomized_nc0_upper_bound",
+     "QuantumShallowAdvantage.bgk_randomized_linear_tail_bound",
+     "QuantumShallowAdvantage.bgk_unconditional_qnc0_vs_nc0_separation",
+     "QuantumShallowAdvantage.bgk_classical_depth_log_lower_bound",
+     "QuantumShallowAdvantage.bgk_headline_separation",
+     "QuantumShallowAdvantage.bgk_ghz_marginal_blindness",
+     "QuantumShallowAdvantage.bgk_finite_grid_prefix_wall",
+     "QuantumShallowAdvantage.bgk_sound_monitor_passes_hardware_collapse",
+     "QuantumShallowAdvantage.bgk_evaluative_non_entails",
+     "QuantumShallowAdvantage.bgk_cannot_entail_target",
+     "QuantumShallowAdvantage.bgk_separation_cannot_entail_p_ne_bqp"
     ]
    }
   ],
@@ -57512,6 +58458,80 @@
     "dependence": "no shared law"
    }
   ],
+  "robust-internal-model-stability-and-nonlinear-iss": [
+   {
+    "law": 1,
+    "declarations": [
+     "RobustInternalModelStability.ContractingMetric.perturb",
+     "RobustInternalModelStability.exponential_convergence_to_regulated_course",
+     "RobustInternalModelStability.errorLyapRelDissipative_supply_nonpos",
+     "RobustInternalModelStability.discrete_lyapunov_certifies_viability_kernel",
+     "RobustInternalModelStability.regulated_course_stays_in_lyapunov_tube"
+    ],
+    "outside": [
+     "RobustInternalModelStability.ContractingMetric.perturb",
+     "RobustInternalModelStability.exponential_convergence_to_regulated_course",
+     "RobustInternalModelStability.errorLyapRelDissipative_supply_nonpos",
+     "RobustInternalModelStability.discrete_lyapunov_certifies_viability_kernel",
+     "RobustInternalModelStability.regulated_course_stays_in_lyapunov_tube"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "RobustInternalModelStability.neumannSylvester_solves",
+     "RobustInternalModelStability.discrete_francis_wonham_perturbation_robustness",
+     "RobustInternalModelStability.InnerLyapunov.perturb_of_le",
+     "RobustInternalModelStability.continuous_exponential_convergence",
+     "RobustInternalModelStability.continuous_francis_wonham_perturbation_robustness",
+     "RobustInternalModelStability.continuous_step_nonresonant_of_hurwitz",
+     "RobustInternalModelStability.continuous_constant_disturbance_francis_wonham"
+    ],
+    "outside": [
+     "RobustInternalModelStability.neumannSylvester_solves",
+     "RobustInternalModelStability.discrete_francis_wonham_perturbation_robustness",
+     "RobustInternalModelStability.InnerLyapunov.perturb_of_le",
+     "RobustInternalModelStability.continuous_exponential_convergence",
+     "RobustInternalModelStability.continuous_francis_wonham_perturbation_robustness",
+     "RobustInternalModelStability.continuous_step_nonresonant_of_hurwitz",
+     "RobustInternalModelStability.continuous_constant_disturbance_francis_wonham"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "RobustInternalModelStability.iss_one_step_contraction",
+     "RobustInternalModelStability.iss_finite_time_storage_bound",
+     "RobustInternalModelStability.iss_exists_continuing_run",
+     "RobustInternalModelStability.iss_small_gain_tracking_and_viability"
+    ],
+    "outside": [
+     "RobustInternalModelStability.iss_one_step_contraction",
+     "RobustInternalModelStability.iss_finite_time_storage_bound",
+     "RobustInternalModelStability.iss_exists_continuing_run",
+     "RobustInternalModelStability.iss_small_gain_tracking_and_viability"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "RobustInternalModelStability.oscLoop_carries_internal_model",
+     "RobustInternalModelStability.oscillator_stabilizing_synthesis_witness",
+     "RobustInternalModelStability.integrator_and_unstable_loop_wall",
+     "RobustInternalModelStability.small_gain_and_perturbation_escape_wall",
+     "RobustInternalModelStability.missing_internal_model_error_floor_wall",
+     "RobustInternalModelStability.continuous_margin_sharpness_wall"
+    ],
+    "outside": [
+     "RobustInternalModelStability.oscLoop_carries_internal_model",
+     "RobustInternalModelStability.oscillator_stabilizing_synthesis_witness",
+     "RobustInternalModelStability.integrator_and_unstable_loop_wall",
+     "RobustInternalModelStability.small_gain_and_perturbation_escape_wall",
+     "RobustInternalModelStability.missing_internal_model_error_floor_wall",
+     "RobustInternalModelStability.continuous_margin_sharpness_wall"
+    ]
+   }
+  ],
   "room-read-off-the-exchange": [
    {
     "law": 1,
@@ -63122,6 +64142,88 @@
     ],
     "grammar": true,
     "dependence": "grammar"
+   }
+  ],
+  "statistical-learning-bounds-and-bandit-blindness": [
+   {
+    "law": 1,
+    "declarations": [
+     "StatisticalLearningBounds.VCRademacher.sauer_shelah_trace_card_le",
+     "StatisticalLearningBounds.VCRademacher.massart_finite_bound",
+     "StatisticalLearningBounds.VCRademacher.vc_expected_uniform_generalization",
+     "StatisticalLearningBounds.VCRademacher.vc_uniform_error_le",
+     "StatisticalLearningBounds.VCRademacher.traceFamily_shatters_univ_to_freeMass_shattering_wall",
+     "StatisticalLearningBounds.VCRademacher.infinite_vcDim_univ_hits_shattering_wall"
+    ],
+    "outside": [
+     "StatisticalLearningBounds.VCRademacher.sauer_shelah_trace_card_le",
+     "StatisticalLearningBounds.VCRademacher.massart_finite_bound",
+     "StatisticalLearningBounds.VCRademacher.vc_expected_uniform_generalization",
+     "StatisticalLearningBounds.VCRademacher.vc_uniform_error_le",
+     "StatisticalLearningBounds.VCRademacher.traceFamily_shatters_univ_to_freeMass_shattering_wall",
+     "StatisticalLearningBounds.VCRademacher.infinite_vcDim_univ_hits_shattering_wall"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "StatisticalLearningBounds.PACBayes.pac_bayes_catoni_high_prob",
+     "StatisticalLearningBounds.PACBayes.pac_bayes_gibbs_minimizes_bound",
+     "StatisticalLearningBounds.PACBayes.dv_fails_without_full_support",
+     "StatisticalLearningBounds.PACBayes.kl_dirac_eq_log_inv",
+     "StatisticalLearningBounds.PACBayes.kl_blows_up_as_prior_vanishes"
+    ],
+    "outside": [
+     "StatisticalLearningBounds.PACBayes.pac_bayes_catoni_high_prob",
+     "StatisticalLearningBounds.PACBayes.pac_bayes_gibbs_minimizes_bound",
+     "StatisticalLearningBounds.PACBayes.dv_fails_without_full_support",
+     "StatisticalLearningBounds.PACBayes.kl_dirac_eq_log_inv",
+     "StatisticalLearningBounds.PACBayes.kl_blows_up_as_prior_vanishes"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "StatisticalLearningBounds.BanditBlindness.bandit_blindness_modal_refutation",
+     "StatisticalLearningBounds.BanditBlindness.finite_pinsker",
+     "StatisticalLearningBounds.BanditBlindness.detBandit_event_wald_binary_kl_dpi",
+     "StatisticalLearningBounds.BanditBlindness.transcript_kl_chain_rule",
+     "StatisticalLearningBounds.BanditBlindness.bandit_minimax_regret_lower_bound",
+     "StatisticalLearningBounds.BanditBlindness.etc_expected_regret_le",
+     "StatisticalLearningBounds.BanditBlindness.active_probe_widening_separation",
+     "StatisticalLearningBounds.BanditBlindness.locked_arm0_policy_blind_and_linear_regret"
+    ],
+    "outside": [
+     "StatisticalLearningBounds.BanditBlindness.bandit_blindness_modal_refutation",
+     "StatisticalLearningBounds.BanditBlindness.finite_pinsker",
+     "StatisticalLearningBounds.BanditBlindness.detBandit_event_wald_binary_kl_dpi",
+     "StatisticalLearningBounds.BanditBlindness.transcript_kl_chain_rule",
+     "StatisticalLearningBounds.BanditBlindness.bandit_minimax_regret_lower_bound",
+     "StatisticalLearningBounds.BanditBlindness.etc_expected_regret_le",
+     "StatisticalLearningBounds.BanditBlindness.active_probe_widening_separation",
+     "StatisticalLearningBounds.BanditBlindness.locked_arm0_policy_blind_and_linear_regret"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "StatisticalLearningBounds.ImplicitBias.min_norm_interpolant_iff_in_span",
+     "StatisticalLearningBounds.ImplicitBias.least_squares_gram_cocoercive_on_span",
+     "StatisticalLearningBounds.ImplicitBias.witness_2_1_gram_cocoercive",
+     "StatisticalLearningBounds.ImplicitBias.gd_least_squares_converges_to_min_norm",
+     "StatisticalLearningBounds.ImplicitBias.two_layer_variational_l2_equals_l1_norm",
+     "StatisticalLearningBounds.ImplicitBias.linear_l2_vs_twolayer_l1_strict_separation",
+     "StatisticalLearningBounds.ImplicitBias.off_span_init_defeats_min_norm"
+    ],
+    "outside": [
+     "StatisticalLearningBounds.ImplicitBias.min_norm_interpolant_iff_in_span",
+     "StatisticalLearningBounds.ImplicitBias.least_squares_gram_cocoercive_on_span",
+     "StatisticalLearningBounds.ImplicitBias.witness_2_1_gram_cocoercive",
+     "StatisticalLearningBounds.ImplicitBias.gd_least_squares_converges_to_min_norm",
+     "StatisticalLearningBounds.ImplicitBias.two_layer_variational_l2_equals_l1_norm",
+     "StatisticalLearningBounds.ImplicitBias.linear_l2_vs_twolayer_l1_strict_separation",
+     "StatisticalLearningBounds.ImplicitBias.off_span_init_defeats_min_norm"
+    ]
    }
   ],
   "steps-met-again-after-a-fall": [
@@ -72845,6 +73947,112 @@
     ],
     "grammar": true,
     "dependence": "grammar"
+   }
+  ],
+  "unified-structural-axes-and-scale-renormalization": [
+   {
+    "law": 1,
+    "declarations": [
+     "ScaleRenormalization.RenormalizationCore.rg_exact_preserves_gfp_viability",
+     "ScaleRenormalization.RenormalizationCore.rg_exact_preserves_open_future",
+     "ScaleRenormalization.RenormalizationCore.rg_macro_pullback_exact_iff_fiber_closed",
+     "ScaleRenormalization.RenormalizationCore.rg_non_lifting_breaks_viability_witness",
+     "ScaleRenormalization.AxisRotationAndDuality.axis_rotation_fast_dynamics_to_slow_structure",
+     "ScaleRenormalization.AxisRotationAndDuality.fast_lock_collapses_macro_structure",
+     "ScaleRenormalization.AxisRotationAndDuality.compatible_bidirectional_preserves_living_dance",
+     "ScaleRenormalization.AxisRotationAndDuality.blind_top_down_imposition_breaks_micro_viability",
+     "ScaleRenormalization.AxisRotationAndDuality.internal_observer_diagonal_and_pigeonhole_wall",
+     "ScaleRenormalization.AxisIndependence.axis_temporal_asymmetry_independent_of_closure",
+     "ScaleRenormalization.AxisIndependence.l1_firewall1_finite_horizon_never_certifies_eternal_self_similarity",
+     "ScaleRenormalization.AxisIndependence.l1_firewall2_unified_axes_never_entail_normative_target"
+    ],
+    "outside": [
+     "ScaleRenormalization.RenormalizationCore.rg_exact_preserves_gfp_viability",
+     "ScaleRenormalization.RenormalizationCore.rg_exact_preserves_open_future",
+     "ScaleRenormalization.RenormalizationCore.rg_macro_pullback_exact_iff_fiber_closed",
+     "ScaleRenormalization.RenormalizationCore.rg_non_lifting_breaks_viability_witness",
+     "ScaleRenormalization.AxisRotationAndDuality.axis_rotation_fast_dynamics_to_slow_structure",
+     "ScaleRenormalization.AxisRotationAndDuality.fast_lock_collapses_macro_structure",
+     "ScaleRenormalization.AxisRotationAndDuality.compatible_bidirectional_preserves_living_dance",
+     "ScaleRenormalization.AxisRotationAndDuality.blind_top_down_imposition_breaks_micro_viability",
+     "ScaleRenormalization.AxisRotationAndDuality.internal_observer_diagonal_and_pigeonhole_wall",
+     "ScaleRenormalization.AxisIndependence.axis_temporal_asymmetry_independent_of_closure",
+     "ScaleRenormalization.AxisIndependence.l1_firewall1_finite_horizon_never_certifies_eternal_self_similarity",
+     "ScaleRenormalization.AxisIndependence.l1_firewall2_unified_axes_never_entail_normative_target"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "ScaleRenormalization.StrideDivisibilityBoundary.rg_divisibility_preserves_exactLifting",
+     "ParityStrideWitness.parity_even_stride_exactLifting",
+     "ParityStrideWitness.parity_odd_stride_no_macro_cert",
+     "ParityStrideWitness.stride_monotonicity_complete_boundary",
+     "BilateralTower.dissipative_coarser_bilateral",
+     "BilateralTower.origin_aligned_global_change_ceiling",
+     "BilateralTower.unaligned_bilateral_no_global_ceiling",
+     "BilateralTower.bilateral_tower_complete_boundary"
+    ],
+    "outside": [
+     "ScaleRenormalization.StrideDivisibilityBoundary.rg_divisibility_preserves_exactLifting",
+     "ParityStrideWitness.parity_even_stride_exactLifting",
+     "ParityStrideWitness.parity_odd_stride_no_macro_cert",
+     "ParityStrideWitness.stride_monotonicity_complete_boundary",
+     "BilateralTower.dissipative_coarser_bilateral",
+     "BilateralTower.origin_aligned_global_change_ceiling",
+     "BilateralTower.unaligned_bilateral_no_global_ceiling",
+     "BilateralTower.bilateral_tower_complete_boundary"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "ScaleRenormalization.PhaseTransitionAndRG.rg_willems_small_gain_vs_escape_trichotomy",
+     "ScaleRenormalization.PhaseTransitionAndRG.rg_dv_averaging_to_minimax_axis",
+     "ScaleRenormalization.PhaseTransitionAndRG.l2_fast_residual_decays_to_slow_manifold",
+     "ScaleRenormalization.ContinuousTimeScaling.contSemigroup_viability_iff_dyadic",
+     "ScaleRenormalization.ContinuousTimeScaling.self_similar_observable_forced_power_law",
+     "ScaleRenormalization.ContinuousTimeScaling.cont_gronwall_to_discrete_rg_isomorphism",
+     "ScaleRenormalization.ContinuousTimeScaling.fbmCov_scale_self_similar",
+     "ScaleRenormalization.ContinuousTimeScaling.fbm_sub_ballistic_breaks_smoothness_wall",
+     "ScaleRenormalization.ContinuousTimeScaling.continuous_finite_horizon_cutoff_wall",
+     "ScaleRenormalization.WaveParticleDecoherenceRG.dephaseChannel_obeys_baseDist_dpi",
+     "ScaleRenormalization.WaveParticleDecoherenceRG.pinch_is_rg_idempotent_fixed_point",
+     "ScaleRenormalization.WaveParticleDecoherenceRG.quantum_to_classical_rg_axis_collapse"
+    ],
+    "outside": [
+     "ScaleRenormalization.PhaseTransitionAndRG.rg_willems_small_gain_vs_escape_trichotomy",
+     "ScaleRenormalization.PhaseTransitionAndRG.rg_dv_averaging_to_minimax_axis",
+     "ScaleRenormalization.PhaseTransitionAndRG.l2_fast_residual_decays_to_slow_manifold",
+     "ScaleRenormalization.ContinuousTimeScaling.contSemigroup_viability_iff_dyadic",
+     "ScaleRenormalization.ContinuousTimeScaling.self_similar_observable_forced_power_law",
+     "ScaleRenormalization.ContinuousTimeScaling.cont_gronwall_to_discrete_rg_isomorphism",
+     "ScaleRenormalization.ContinuousTimeScaling.fbmCov_scale_self_similar",
+     "ScaleRenormalization.ContinuousTimeScaling.fbm_sub_ballistic_breaks_smoothness_wall",
+     "ScaleRenormalization.ContinuousTimeScaling.continuous_finite_horizon_cutoff_wall",
+     "ScaleRenormalization.WaveParticleDecoherenceRG.dephaseChannel_obeys_baseDist_dpi",
+     "ScaleRenormalization.WaveParticleDecoherenceRG.pinch_is_rg_idempotent_fixed_point",
+     "ScaleRenormalization.WaveParticleDecoherenceRG.quantum_to_classical_rg_axis_collapse"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "ScaleRenormalization.unified_scale_renormalization_master_theorem",
+     "ScaleRenormalization.complete_time_scale_self_similarity_boundary_theorem",
+     "ScaleRenormalization.unified_rg_firewall1_finite_prefix_cannot_certify_eternal_self_similarity",
+     "ScaleRenormalization.unified_rg_firewall2_not_entails_unrestricted",
+     "ScaleRenormalization.unified_rg_firewall2_cannot_entail_target",
+     "ScaleRenormalization.complete_time_scale_boundary_non_entails"
+    ],
+    "outside": [
+     "ScaleRenormalization.unified_scale_renormalization_master_theorem",
+     "ScaleRenormalization.complete_time_scale_self_similarity_boundary_theorem",
+     "ScaleRenormalization.unified_rg_firewall1_finite_prefix_cannot_certify_eternal_self_similarity",
+     "ScaleRenormalization.unified_rg_firewall2_not_entails_unrestricted",
+     "ScaleRenormalization.unified_rg_firewall2_cannot_entail_target",
+     "ScaleRenormalization.complete_time_scale_boundary_non_entails"
+    ]
    }
   ],
   "unity-of-readings": [

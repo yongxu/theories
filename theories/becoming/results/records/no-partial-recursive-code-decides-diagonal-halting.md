@@ -68,6 +68,8 @@ Reading: the halting problem for partial recursive functions (Turing 1936; Kleen
   - Preserved conditions: None. [KolmogorovHalting.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean)
 - related, not a proved adapter: [a-family-without-reflection-has-a-member-universal-under-the-length-first-pairing](a-family-without-reflection-has-a-member-universal-under-the-length-first-pairing.md). The core family instantiates the same abstract results. No translation between the two families is proved.
 
+**Used by:** [pnp-frontier-bridge-and-complexity-walls](pnp-frontier-bridge-and-complexity-walls.md)
+
 <a id="sources--来源"></a>
 ### Sources
 
