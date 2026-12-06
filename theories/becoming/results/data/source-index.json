@@ -5989,6 +5989,16 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean"
       ]
     },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md": {
+      "title": "ProtoValenceGenesis (`PV1`) — 从物理维续到原生价值与内生偏序",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/AnticipatoryPullback.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/AutopoieticLadder.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/MultiChannelAndBudget.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean"
+      ]
+    },
     "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md": {
       "title": "Scale Irreducibility & Constructive Recursive Hierarchy (`ScaleIrreducibility`)",
       "local_links": [

@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3043,
-    "distinct_byte_contents": 2663,
+    "lean_paths": 3048,
+    "distinct_byte_contents": 2668,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1849
+      "working-source": 1854
     },
-    "working_named_theorem_lemma_occurrences": 53321,
-    "working_explicit_named_declaration_occurrences": 82424,
+    "working_named_theorem_lemma_occurrences": 53373,
+    "working_explicit_named_declaration_occurrences": 82555,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 571,
+      "becoming-periphery": 576,
       "becoming-ring": 19,
       "concern": 15,
       "core": 186,
@@ -25659,6 +25659,61 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis.lean",
+      "sha256": "ff64c57e46e40a92d51d7585cc9b52ece1c6bba35f80b5a788abf6d5d9433b2c",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/AnticipatoryPullback.lean",
+      "sha256": "21e5944e17b17d93d74eb8c4c390e20c1729f25a4054635569f96a23e1486767",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/AutopoieticLadder.lean",
+      "sha256": "cc14c6f3da86c6f48279b86bb2f82fbd5ad1a5956e734a3b537df0f0eb14fa94",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/MultiChannelAndBudget.lean",
+      "sha256": "cb8a329486110b659bf8c4a9658080ed7e441e21f5fb628bd069e9bd70051a32",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean",
+      "sha256": "27f6abbb349adffac106c0b9e1329e7798ae985d3548c86a6bb8993c0975eff2",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -140568,6 +140623,224 @@
       },
       "print_axioms_commands": 0
     },
+    "21e5944e17b17d93d74eb8c4c390e20c1729f25a4054635569f96a23e1486767": {
+      "byte_size": 27691,
+      "line_count": 554,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.Blanket",
+        "Becoming.Weightings"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "iterPolicy",
+          "qualified_name_hint": "ProtoValenceGenesis.iterPolicy",
+          "line": 46
+        },
+        {
+          "kind": "structure",
+          "name": "DelayedCliffEnv",
+          "qualified_name_hint": "ProtoValenceGenesis.DelayedCliffEnv",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "memoryless_reflex_crashes_at_delayed_cliff",
+          "qualified_name_hint": "ProtoValenceGenesis.memoryless_reflex_crashes_at_delayed_cliff",
+          "line": 77
+        },
+        {
+          "kind": "inductive",
+          "name": "CliffAct",
+          "qualified_name_hint": "ProtoValenceGenesis.CliffAct",
+          "line": 102
+        },
+        {
+          "kind": "structure",
+          "name": "CliffState",
+          "qualified_name_hint": "ProtoValenceGenesis.CliffState",
+          "line": 107
+        },
+        {
+          "kind": "def",
+          "name": "cliffViable",
+          "qualified_name_hint": "ProtoValenceGenesis.cliffViable",
+          "line": 113
+        },
+        {
+          "kind": "def",
+          "name": "coupledEnvStep",
+          "qualified_name_hint": "ProtoValenceGenesis.coupledEnvStep",
+          "line": 122
+        },
+        {
+          "kind": "def",
+          "name": "concreteDelayedCliffEnv",
+          "qualified_name_hint": "ProtoValenceGenesis.concreteDelayedCliffEnv",
+          "line": 136
+        },
+        {
+          "kind": "theorem",
+          "name": "concrete_memoryless_reserve_policy_crashes",
+          "qualified_name_hint": "ProtoValenceGenesis.concrete_memoryless_reserve_policy_crashes",
+          "line": 162
+        },
+        {
+          "kind": "structure",
+          "name": "L4State",
+          "qualified_name_hint": "ProtoValenceGenesis.L4State",
+          "line": 185
+        },
+        {
+          "kind": "def",
+          "name": "l4ChooseAct",
+          "qualified_name_hint": "ProtoValenceGenesis.l4ChooseAct",
+          "line": 190
+        },
+        {
+          "kind": "def",
+          "name": "l4StepWith",
+          "qualified_name_hint": "ProtoValenceGenesis.l4StepWith",
+          "line": 194
+        },
+        {
+          "kind": "def",
+          "name": "l4CoupledProcess",
+          "qualified_name_hint": "ProtoValenceGenesis.l4CoupledProcess",
+          "line": 199
+        },
+        {
+          "kind": "def",
+          "name": "l4CoupledInvariant",
+          "qualified_name_hint": "ProtoValenceGenesis.l4CoupledInvariant",
+          "line": 203
+        },
+        {
+          "kind": "theorem",
+          "name": "l4_coupled_certificate",
+          "qualified_name_hint": "ProtoValenceGenesis.l4_coupled_certificate",
+          "line": 207
+        },
+        {
+          "kind": "theorem",
+          "name": "anticipatory_tension_rescues_delayed_cliff",
+          "qualified_name_hint": "ProtoValenceGenesis.anticipatory_tension_rescues_delayed_cliff",
+          "line": 244
+        },
+        {
+          "kind": "def",
+          "name": "KernelSafe",
+          "qualified_name_hint": "ProtoValenceGenesis.KernelSafe",
+          "line": 260
+        },
+        {
+          "kind": "def",
+          "name": "ViabilityPullbackOrder",
+          "qualified_name_hint": "ProtoValenceGenesis.ViabilityPullbackOrder",
+          "line": 267
+        },
+        {
+          "kind": "structure",
+          "name": "StrictPartialOrder",
+          "qualified_name_hint": "ProtoValenceGenesis.StrictPartialOrder",
+          "line": 273
+        },
+        {
+          "kind": "theorem",
+          "name": "viability_pullback_induces_strict_partial_order",
+          "qualified_name_hint": "ProtoValenceGenesis.viability_pullback_induces_strict_partial_order",
+          "line": 285
+        },
+        {
+          "kind": "def",
+          "name": "cliffContinuationProcess",
+          "qualified_name_hint": "ProtoValenceGenesis.cliffContinuationProcess",
+          "line": 325
+        },
+        {
+          "kind": "theorem",
+          "name": "cliff_fixed_trace_eq",
+          "qualified_name_hint": "ProtoValenceGenesis.cliff_fixed_trace_eq",
+          "line": 330
+        },
+        {
+          "kind": "theorem",
+          "name": "cliff_pullback_separation",
+          "qualified_name_hint": "ProtoValenceGenesis.cliff_pullback_separation",
+          "line": 342
+        },
+        {
+          "kind": "theorem",
+          "name": "blanketed_branch_differentiation_from_agent_through_sensory",
+          "qualified_name_hint": "ProtoValenceGenesis.blanketed_branch_differentiation_from_agent_through_sensory",
+          "line": 388
+        },
+        {
+          "kind": "structure",
+          "name": "CliffBranchExt",
+          "qualified_name_hint": "ProtoValenceGenesis.CliffBranchExt",
+          "line": 411
+        },
+        {
+          "kind": "def",
+          "name": "branchNextExternal",
+          "qualified_name_hint": "ProtoValenceGenesis.branchNextExternal",
+          "line": 418
+        },
+        {
+          "kind": "def",
+          "name": "branchNextSensory",
+          "qualified_name_hint": "ProtoValenceGenesis.branchNextSensory",
+          "line": 436
+        },
+        {
+          "kind": "def",
+          "name": "mkInternalBlanketedAgent",
+          "qualified_name_hint": "ProtoValenceGenesis.mkInternalBlanketedAgent",
+          "line": 440
+        },
+        {
+          "kind": "def",
+          "name": "calmBranchStart",
+          "qualified_name_hint": "ProtoValenceGenesis.calmBranchStart",
+          "line": 449
+        },
+        {
+          "kind": "def",
+          "name": "cliffBranchStart",
+          "qualified_name_hint": "ProtoValenceGenesis.cliffBranchStart",
+          "line": 455
+        },
+        {
+          "kind": "theorem",
+          "name": "persistent_l4_survivor_must_differentiate_precursor_internally",
+          "qualified_name_hint": "ProtoValenceGenesis.persistent_l4_survivor_must_differentiate_precursor_internally",
+          "line": 466
+        },
+        {
+          "kind": "theorem",
+          "name": "explicit_blanketed_l4_survivor_witness",
+          "qualified_name_hint": "ProtoValenceGenesis.explicit_blanketed_l4_survivor_witness",
+          "line": 510
+        }
+      ],
+      "declaration_counts": {
+        "def": 16,
+        "inductive": 1,
+        "structure": 5,
+        "theorem": 10
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "21fe112d1a0908421dda387e1ba18b75228a4d85a8021ed4d19f3a40739b1b2a": {
       "byte_size": 2067,
       "line_count": 48,
@@ -160189,6 +160462,177 @@
         "unsafe": []
       },
       "print_axioms_commands": 20
+    },
+    "27f6abbb349adffac106c0b9e1329e7798ae985d3548c86a6bb8993c0975eff2": {
+      "byte_size": 23315,
+      "line_count": 449,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.Blanket",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "ProtoValenceGenesis.AnticipatoryPullback"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "hijackEnvStep",
+          "qualified_name_hint": "ProtoValenceGenesis.hijackEnvStep",
+          "line": 49
+        },
+        {
+          "kind": "theorem",
+          "name": "hijack_preserves_sensory_cue_channel",
+          "qualified_name_hint": "ProtoValenceGenesis.hijack_preserves_sensory_cue_channel",
+          "line": 63
+        },
+        {
+          "kind": "def",
+          "name": "l4HijackProcess",
+          "qualified_name_hint": "ProtoValenceGenesis.l4HijackProcess",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "l4_hijack_reserve_drain",
+          "qualified_name_hint": "ProtoValenceGenesis.l4_hijack_reserve_drain",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "proto_valence_same_policy_hijacked_under_cue_decoupling",
+          "qualified_name_hint": "ProtoValenceGenesis.proto_valence_same_policy_hijacked_under_cue_decoupling",
+          "line": 114
+        },
+        {
+          "kind": "def",
+          "name": "mkCueBlanketed",
+          "qualified_name_hint": "ProtoValenceGenesis.mkCueBlanketed",
+          "line": 147
+        },
+        {
+          "kind": "theorem",
+          "name": "blind_cue_reroute_hijack_orbit",
+          "qualified_name_hint": "ProtoValenceGenesis.blind_cue_reroute_hijack_orbit",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "delayed_cliff_proxy_duality_tradeoff",
+          "qualified_name_hint": "ProtoValenceGenesis.delayed_cliff_proxy_duality_tradeoff",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "ble_true_of_le",
+          "qualified_name_hint": "ProtoValenceGenesis.ble_true_of_le",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "ble_false_of_lt",
+          "qualified_name_hint": "ProtoValenceGenesis.ble_false_of_lt",
+          "line": 253
+        },
+        {
+          "kind": "def",
+          "name": "onsetCueStream",
+          "qualified_name_hint": "ProtoValenceGenesis.onsetCueStream",
+          "line": 260
+        },
+        {
+          "kind": "def",
+          "name": "l4TracePrefix",
+          "qualified_name_hint": "ProtoValenceGenesis.l4TracePrefix",
+          "line": 264
+        },
+        {
+          "kind": "def",
+          "name": "EternalCoupledValence",
+          "qualified_name_hint": "ProtoValenceGenesis.EternalCoupledValence",
+          "line": 269
+        },
+        {
+          "kind": "theorem",
+          "name": "calm_prefix_constant",
+          "qualified_name_hint": "ProtoValenceGenesis.calm_prefix_constant",
+          "line": 274
+        },
+        {
+          "kind": "theorem",
+          "name": "prefix_eq_of_pointwise",
+          "qualified_name_hint": "ProtoValenceGenesis.prefix_eq_of_pointwise",
+          "line": 298
+        },
+        {
+          "kind": "theorem",
+          "name": "onsetCueStream_ge",
+          "qualified_name_hint": "ProtoValenceGenesis.onsetCueStream_ge",
+          "line": 307
+        },
+        {
+          "kind": "theorem",
+          "name": "hijack_post_onset_collapse",
+          "qualified_name_hint": "ProtoValenceGenesis.hijack_post_onset_collapse",
+          "line": 314
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_calm_prefix_never_certifies_coupled_valence",
+          "qualified_name_hint": "ProtoValenceGenesis.finite_calm_prefix_never_certifies_coupled_valence",
+          "line": 357
+        },
+        {
+          "kind": "inductive",
+          "name": "CareStance",
+          "qualified_name_hint": "ProtoValenceGenesis.CareStance",
+          "line": 399
+        },
+        {
+          "kind": "def",
+          "name": "NormativeCare",
+          "qualified_name_hint": "ProtoValenceGenesis.NormativeCare",
+          "line": 404
+        },
+        {
+          "kind": "def",
+          "name": "AutopoieticDynamics",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticDynamics",
+          "line": 409
+        },
+        {
+          "kind": "def",
+          "name": "AutopoieticPersistenceLaw",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticPersistenceLaw",
+          "line": 414
+        },
+        {
+          "kind": "theorem",
+          "name": "autopoietic_persistence_not_entails_normative_care",
+          "qualified_name_hint": "ProtoValenceGenesis.autopoietic_persistence_not_entails_normative_care",
+          "line": 423
+        },
+        {
+          "kind": "theorem",
+          "name": "autopoietic_identical_orbits_opposite_care",
+          "qualified_name_hint": "ProtoValenceGenesis.autopoietic_identical_orbits_opposite_care",
+          "line": 438
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "inductive": 1,
+        "theorem": 14
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "27fff38ed633794876c46cbf2f32a4a0e7f2391c12c1402219ed33401896d274": {
       "byte_size": 209,
@@ -656088,6 +656532,265 @@
       },
       "print_axioms_commands": 0
     },
+    "cb8a329486110b659bf8c4a9658080ed7e441e21f5fb628bd069e9bd70051a32": {
+      "byte_size": 27334,
+      "line_count": 541,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.Enriched",
+        "Becoming.Viability"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "TwoChannelState",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState",
+          "line": 53
+        },
+        {
+          "kind": "structure",
+          "name": "TwoChannelFloor",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor",
+          "line": 58
+        },
+        {
+          "kind": "def",
+          "name": "TwoChannelViable",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelViable",
+          "line": 63
+        },
+        {
+          "kind": "structure",
+          "name": "ChannelSystem",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem",
+          "line": 67
+        },
+        {
+          "kind": "def",
+          "name": "Survives",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.Survives",
+          "line": 72
+        },
+        {
+          "kind": "def",
+          "name": "ChannelDominates",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.ChannelDominates",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "channelDominates_irrefl",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.channelDominates_irrefl",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "channelDominates_asymm",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.channelDominates_asymm",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "channelDominates_trans",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.channelDominates_trans",
+          "line": 99
+        },
+        {
+          "kind": "inductive",
+          "name": "TwoChannelAct",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct",
+          "line": 111
+        },
+        {
+          "kind": "def",
+          "name": "twoChannelSys",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.twoChannelSys",
+          "line": 117
+        },
+        {
+          "kind": "def",
+          "name": "waterShortCtx",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.waterShortCtx",
+          "line": 126
+        },
+        {
+          "kind": "def",
+          "name": "energyShortCtx",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.energyShortCtx",
+          "line": 129
+        },
+        {
+          "kind": "theorem",
+          "name": "drinkWater_crossed",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.drinkWater_crossed",
+          "line": 132
+        },
+        {
+          "kind": "theorem",
+          "name": "eatFood_crossed",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.eatFood_crossed",
+          "line": 142
+        },
+        {
+          "kind": "theorem",
+          "name": "conjunctive_viability_pullback_strictly_partial",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.conjunctive_viability_pullback_strictly_partial",
+          "line": 155
+        },
+        {
+          "kind": "theorem",
+          "name": "crossed_shortage_refutes_total_and_utility",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.crossed_shortage_refutes_total_and_utility",
+          "line": 189
+        },
+        {
+          "kind": "theorem",
+          "name": "conjunctive_viability_refutes_scalar_utility",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.conjunctive_viability_refutes_scalar_utility",
+          "line": 214
+        },
+        {
+          "kind": "def",
+          "name": "pairViableFromDepleted",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.pairViableFromDepleted",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "conjunctive_viability_monotone_aggregator_collapse",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.conjunctive_viability_monotone_aggregator_collapse",
+          "line": 234
+        },
+        {
+          "kind": "structure",
+          "name": "BudgetModel",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel",
+          "line": 251
+        },
+        {
+          "kind": "def",
+          "name": "budgetProcess",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.budgetProcess",
+          "line": 264
+        },
+        {
+          "kind": "theorem",
+          "name": "reach_budgetProcess_iterMap",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.reach_budgetProcess_iterMap",
+          "line": 268
+        },
+        {
+          "kind": "theorem",
+          "name": "budget_step_drops",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.budget_step_drops",
+          "line": 278
+        },
+        {
+          "kind": "theorem",
+          "name": "budget_run_horizon_bound",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.budget_run_horizon_bound",
+          "line": 302
+        },
+        {
+          "kind": "theorem",
+          "name": "full_deliberation_starves_own_reserve",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.full_deliberation_starves_own_reserve",
+          "line": 334
+        },
+        {
+          "kind": "structure",
+          "name": "SpotState",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.SpotState",
+          "line": 365
+        },
+        {
+          "kind": "inductive",
+          "name": "SpotAct",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.SpotAct",
+          "line": 371
+        },
+        {
+          "kind": "def",
+          "name": "spotViable",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.spotViable",
+          "line": 376
+        },
+        {
+          "kind": "def",
+          "name": "nextHorizon",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.nextHorizon",
+          "line": 380
+        },
+        {
+          "kind": "def",
+          "name": "spotStep",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.spotStep",
+          "line": 386
+        },
+        {
+          "kind": "def",
+          "name": "spotControlledProcess",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.spotControlledProcess",
+          "line": 395
+        },
+        {
+          "kind": "def",
+          "name": "spotInit",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.spotInit",
+          "line": 400
+        },
+        {
+          "kind": "def",
+          "name": "reflexRouter",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.reflexRouter",
+          "line": 403
+        },
+        {
+          "kind": "def",
+          "name": "pvRouter",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.pvRouter",
+          "line": 408
+        },
+        {
+          "kind": "def",
+          "name": "spotCert",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.spotCert",
+          "line": 415
+        },
+        {
+          "kind": "theorem",
+          "name": "pvRouter_preserves_spotCert",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.pvRouter_preserves_spotCert",
+          "line": 422
+        },
+        {
+          "kind": "def",
+          "name": "spotFullBudgetModel",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.spotFullBudgetModel",
+          "line": 468
+        },
+        {
+          "kind": "theorem",
+          "name": "compressed_proto_valence_metabolic_sweet_spot",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.compressed_proto_valence_metabolic_sweet_spot",
+          "line": 493
+        }
+      ],
+      "declaration_counts": {
+        "def": 17,
+        "inductive": 2,
+        "structure": 5,
+        "theorem": 15
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "cb923eb389a2ee2531e4ab2d515704e3caee11b57af9de02d3d8799e23b6783c": {
       "byte_size": 15579,
       "line_count": 316,
@@ -658278,6 +658981,234 @@
         "unsafe": []
       },
       "print_axioms_commands": 3
+    },
+    "cc14c6f3da86c6f48279b86bb2f82fbd5ad1a5956e734a3b537df0f0eb14fa94": {
+      "byte_size": 19492,
+      "line_count": 389,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.Blanket"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "MetabolicSystem",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem",
+          "line": 47
+        },
+        {
+          "kind": "def",
+          "name": "passiveStep",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.passiveStep",
+          "line": 55
+        },
+        {
+          "kind": "def",
+          "name": "passiveProcess",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.passiveProcess",
+          "line": 59
+        },
+        {
+          "kind": "def",
+          "name": "closedLoopStep",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.closedLoopStep",
+          "line": 63
+        },
+        {
+          "kind": "def",
+          "name": "controlledProcess",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.controlledProcess",
+          "line": 67
+        },
+        {
+          "kind": "def",
+          "name": "PassiveViable",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.PassiveViable",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "HasActionBranchAt",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.HasActionBranchAt",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "HasActionBranch",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.HasActionBranch",
+          "line": 84
+        },
+        {
+          "kind": "def",
+          "name": "MetabolicallyClosed",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.MetabolicallyClosed",
+          "line": 89
+        },
+        {
+          "kind": "def",
+          "name": "DecoupledTarget",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.DecoupledTarget",
+          "line": 94
+        },
+        {
+          "kind": "structure",
+          "name": "AutopoieticControl",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.AutopoieticControl",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "decoupled_refutes_closed",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.decoupled_refutes_closed",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "passive_trace_in_controlled_if_agree",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.passive_trace_in_controlled_if_agree",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "kernel_non_passive_forces_divergence",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.kernel_non_passive_forces_divergence",
+          "line": 136
+        },
+        {
+          "kind": "def",
+          "name": "stoneSys",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.stoneSys",
+          "line": 154
+        },
+        {
+          "kind": "def",
+          "name": "stoneInit",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.stoneInit",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "stone_passive_viable_not_autopoietic",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.stone_passive_viable_not_autopoietic",
+          "line": 165
+        },
+        {
+          "kind": "def",
+          "name": "flameSys",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.flameSys",
+          "line": 190
+        },
+        {
+          "kind": "def",
+          "name": "flameInit",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.flameInit",
+          "line": 198
+        },
+        {
+          "kind": "theorem",
+          "name": "flame_dissipative_no_branch_not_autopoietic",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.flame_dissipative_no_branch_not_autopoietic",
+          "line": 202
+        },
+        {
+          "kind": "def",
+          "name": "thermBlanket",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.thermBlanket",
+          "line": 226
+        },
+        {
+          "kind": "def",
+          "name": "thermBlanketInit",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.thermBlanketInit",
+          "line": 236
+        },
+        {
+          "kind": "theorem",
+          "name": "thermBlanket_step_init",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.thermBlanket_step_init",
+          "line": 240
+        },
+        {
+          "kind": "theorem",
+          "name": "thermBlanket_course_eq",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.thermBlanket_course_eq",
+          "line": 244
+        },
+        {
+          "kind": "theorem",
+          "name": "thermBlanket_course_holds",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.thermBlanket_course_holds",
+          "line": 251
+        },
+        {
+          "kind": "def",
+          "name": "thermostatSys",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.thermostatSys",
+          "line": 266
+        },
+        {
+          "kind": "def",
+          "name": "thermBrokenState",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.thermBrokenState",
+          "line": 274
+        },
+        {
+          "kind": "theorem",
+          "name": "thermostat_holds_target_yet_decoupled",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.thermostat_holds_target_yet_decoupled",
+          "line": 283
+        },
+        {
+          "kind": "def",
+          "name": "reflexSys",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.reflexSys",
+          "line": 312
+        },
+        {
+          "kind": "def",
+          "name": "reflexCtrl",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.reflexCtrl",
+          "line": 320
+        },
+        {
+          "kind": "def",
+          "name": "reflexInit",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.reflexInit",
+          "line": 323
+        },
+        {
+          "kind": "theorem",
+          "name": "reflex_step_preserves_viable",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.reflex_step_preserves_viable",
+          "line": 326
+        },
+        {
+          "kind": "theorem",
+          "name": "autopoietic_reflex_witness_strictly_separates_L0_L1_L2",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.autopoietic_reflex_witness_strictly_separates_L0_L1_L2",
+          "line": 336
+        },
+        {
+          "kind": "theorem",
+          "name": "autopoietic_control_requires_active_choice_and_self_coupling",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.autopoietic_control_requires_active_choice_and_self_coupling",
+          "line": 376
+        }
+      ],
+      "declaration_counts": {
+        "def": 20,
+        "structure": 2,
+        "theorem": 12
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "cc17b1bafb66a0fddc63a9f0e69b68f0b3643d1ae15bf947b8bcde55dd2583b5": {
       "byte_size": 63140,
@@ -823691,6 +824622,42 @@
         "inductive": 1,
         "structure": 5,
         "theorem": 17
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "ff64c57e46e40a92d51d7585cc9b52ece1c6bba35f80b5a788abf6d5d9433b2c": {
+      "byte_size": 9834,
+      "line_count": 167,
+      "imports": [
+        "ProtoValenceGenesis.AutopoieticLadder",
+        "ProtoValenceGenesis.MultiChannelAndBudget",
+        "ProtoValenceGenesis.AnticipatoryPullback",
+        "ProtoValenceGenesis.ValenceAlienationDuality"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "UnifiedStaircaseWitness",
+          "qualified_name_hint": "ProtoValenceGenesis.UnifiedStaircaseWitness",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "proto_valence_genesis_unified_staircase",
+          "qualified_name_hint": "ProtoValenceGenesis.proto_valence_genesis_unified_staircase",
+          "line": 138
+        }
+      ],
+      "declaration_counts": {
+        "structure": 1,
+        "theorem": 1
       },
       "textual_markers": {
         "sorry": [],
