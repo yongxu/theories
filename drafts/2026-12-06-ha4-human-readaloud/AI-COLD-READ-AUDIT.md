@@ -2,7 +2,8 @@
 
 > **Provenance & Honesty Guard (`AGENTS.md` Rule 2 & Rule 7):**
 > - `simulated_ai_cold_read: true` — audits below were executed strictly from `cd /tmp` (zero repo `CLAUDE.md` / `AGENTS.md` / project-memory context) via `claude -p --model opus --effort high --permission-mode plan --no-session-persistence`.
-> - `real_human_status: awaiting_human_run` — AI cold reads effectively catch prose stumbles and missing logic, **and cannot substitute for genuine external human reading**. Zero human scores have been recorded or fabricated.
+> - `ren_first_read_status: acceptable_for_now_frozen_until_full_map` — on 6 December 2026 (`18:10 +07:00`), Ren reviewed `SEEING-THE-WAY-READ-ALOUD.zh.md` and recorded: *"反馈：目前看起来还可以，它也揭示如果我们full map不做完之前，没有必要再更新"* ([source note](../../sources/15-codex-theory-conversations/2026-12-06-ha4-readaloud-feedback-freeze-until-full-map.md)).
+> - `external_human_status: deferred_until_full_map_complete` — **do NOT update `SEEING-THE-WAY-READ-ALOUD.zh.md` or `SEEING-THE-WAY-READ-ALOUD.md` until the full map is complete**; AI cold reads effectively catch prose stumbles and missing logic, and zero external human scores have been recorded or fabricated.
 
 ---
 
@@ -20,7 +21,7 @@
 
 ## 2. How to Collect Genuine Human Cold Reads Later (Strict Rule 2)
 
-Wait for Ren's authorization before sharing externally. When two or three external human readers read `SEEING-THE-WAY-READ-ALOUD.zh.md` or `SEEING-THE-WAY-READ-ALOUD.md` aloud:
+**Paused until the full map is complete** per Ren's 6 December 2026 directive ([source note](../../sources/15-codex-theory-conversations/2026-12-06-ha4-readaloud-feedback-freeze-until-full-map.md)); future sessions must NOT modify `SEEING-THE-WAY-READ-ALOUD.zh.md` or `SEEING-THE-WAY-READ-ALOUD.md` before the full map is finished. Once the full map is done and Ren authorizes external reading, when two or three external human readers read `SEEING-THE-WAY-READ-ALOUD.zh.md` or `SEEING-THE-WAY-READ-ALOUD.md` aloud:
 1. Time the natural read-aloud (`target ~11–13 min`).
 2. Mark every sentence where the speaker pauses, re-reads, or frowns.
 3. Ask the reader to close the page and summarize the three takeaways from memory.
