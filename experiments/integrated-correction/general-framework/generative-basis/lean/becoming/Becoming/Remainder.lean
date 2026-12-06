@@ -224,8 +224,17 @@ theorem responses_le_missBound {M D : Nat} (start : ∀ c, δ c ≤ D)
     (into : ∀ t c, inflow cs part k present t c ≤ M) (j t : Nat) (c : C) :
     responses cs part k present (carried cs part (fun _ _ _ => 0) k present δ) (j + 1) t c ≤
       Loops.missBound M D j t :=
-  Naturals.le_of_add_le_add_left (Nat.le_trans (Nat.le_of_eq (carried_eq_carriedWithin_add j t c).symm)
-    (carried_le_carriedWithin_add start into j t c))
+  _root_.Becoming.Kernel.DissipativeOpen.natOrderedScale_rightCancellative
+    (Nat.le_trans
+      (_root_.Becoming.Kernel.DissipativeOpen.natOrderedScale.le_of_eq
+        ((_root_.Becoming.Kernel.DissipativeOpen.natOrderedScale.add_comm_of_interchange
+          _root_.Becoming.Kernel.DissipativeOpen.natOrderedScale_interchange _ _).trans
+          (carried_eq_carriedWithin_add j t c).symm))
+      (Nat.le_trans
+        (carried_le_carriedWithin_add start into j t c)
+        (_root_.Becoming.Kernel.DissipativeOpen.natOrderedScale.le_of_eq
+          (_root_.Becoming.Kernel.DissipativeOpen.natOrderedScale.add_comm_of_interchange
+            _root_.Becoming.Kernel.DissipativeOpen.natOrderedScale_interchange _ _))))
 
 /-- **What a cut loses, read on the world the carrying law generates.** In the carried world with the
 part giving no gap, the standing of each condition at step `t` is within what the cut at order `j`

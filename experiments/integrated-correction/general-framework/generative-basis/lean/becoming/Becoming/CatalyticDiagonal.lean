@@ -30,9 +30,9 @@ Formalizes:
    Connects `Diagonal.Unfolds` to `stock_unheld_rel`, proving that no finite library of
    predictors `r`-covers all diagonal gaps of an unfolding whose shift moves beyond
    `M.add r_chase (M.add r r)` (specializing to `M.add r r` when `r_chase = M.zero`).
-5. **Proof-Term Joins to `DissipativeOpen`, `BoundaryCone`, and `VSimulation`:**
+5. **Proof-Term Joins to `DissipativeOpen`, `ContractiveSublevel`, and `VSimulation`:**
    `catalytic_load_step_far`, `catalytic_load_moves`, `dissipative_drain_step_far`,
-   `dissipative_drain_trace_fuel`, `BoundaryCone.no_self_tracking_catalytic`, and
+   `dissipative_drain_trace_fuel`, `ContractiveSublevel.no_self_tracking_catalytic`, and
    `VSimulation.no_catalytic_self_sim`.
 6. **Concrete `Nat` Non-Vacuous & Exact Sharpness Witnesses:**
    Realized via `natBufferComponent`, `SlackDist.nat.toQuasiDist`, and `natUnfolding δ`, with
@@ -221,7 +221,7 @@ theorem approx_unfolding_unheld {V : Type u} {M : OrderedScale V} {A : Type v} {
       (M.le_trans hLe (DissipativeOpen.OrderedScale.le_of_eq M (M.zero_add (M.add r r)))))
     stock
 
-/-! ## 4. Joins to `DissipativeOpen`, `BoundaryCone`, and `VSimulation` -/
+/-! ## 4. Joins to `DissipativeOpen`, `ContractiveSublevel`, and `VSimulation` -/
 
 /-- Canonical `Nat` `QuasiDist` over `DissipativeOpen.natOrderedScale`, unwrapped from `SlackDist.nat`. -/
 def natQuasiDist : QuasiDist DissipativeOpen.natOrderedScale Nat :=

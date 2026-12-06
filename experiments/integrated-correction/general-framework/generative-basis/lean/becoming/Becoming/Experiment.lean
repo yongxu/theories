@@ -121,11 +121,15 @@ is read: determined processes admitting every step of the run send it to any two
 configurations. -/
 theorem not_fixes_of_untaken (determined : Determined P) (r : Run P) {t : Nat} {s : S} {b : A}
     (untaken : ¬ r.Takes t s b) {x y : S} (two : x ≠ y) : ¬ ∃ u, r.Fixes t s b u :=
-  fun ⟨_, fixes⟩ => two
-    ((fixes _ (retarget_determined determined s b x) (r.stepsOf_retarget untaken x) x
-        (retarget_step P s b x)).trans
+  fun ⟨u, fixes⟩ => two
+    (_root_.Becoming.Kernel.Modal.merged_reads_alike
+      (reads := fun w v => v = w) (same := Eq)
+      (fun _ _ _ h1 h2 => h1.trans h2.symm)
+      (judge := fun _ : Unit => u) (k := ()) (k' := ()) rfl
+      (fixes _ (retarget_determined determined s b x) (r.stepsOf_retarget untaken x) x
+        (retarget_step P s b x))
       (fixes _ (retarget_determined determined s b y) (r.stepsOf_retarget untaken y) y
-        (retarget_step P s b y)).symm)
+        (retarget_step P s b y)))
 
 /-- **What one's act would have done otherwise is fixed where the configuration returns.**
 Where the run comes back at step `m` to the configuration of step `n` and takes a move

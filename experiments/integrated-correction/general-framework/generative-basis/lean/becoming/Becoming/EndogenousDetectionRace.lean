@@ -1383,6 +1383,41 @@ theorem race_late_after_registration :
     rfl
   exact ⟨hReg, hKept, hOut, hStock7, hStock7 ▸ (by decide : 3 < 6)⟩
 
+/-- **W2 capture-gate `CutAt` deadline (`Kernel.FiniteCounting.CutAt`):**
+on `w2Race`, admission `admits (w2Race t).1.1 = true` is antitone with unique `CutAt` deadline `4`.
+By `CutAt.turn_in_time_iff`, turning before `4` (`t + δ < 4`) preserves admission, whereas
+registration arriving at `τ = 4` (`4 ≤ t + δ`) hits `CutAt.late_turn_fails` (`admits = false`, locked out). -/
+theorem race_capture_cutAt :
+    Kernel.FiniteCounting.AntitoneNat (fun t => admits (w2Race t).1.1 = true) ∧
+    Kernel.FiniteCounting.CutAt (fun t => admits (w2Race t).1.1 = true) 4 ∧
+    (∀ t δ, admits (w2Race (t + δ)).1.1 = true ↔ t + δ < 4) ∧
+    (∀ t δ, 4 ≤ t + δ → admits (w2Race (t + δ)).1.1 = false) := by
+  have hOut := race_late_after_registration.2.2.1
+  have hAnti : Kernel.FiniteCounting.AntitoneNat (fun t => admits (w2Race t).1.1 = true) := by
+    intro m n hle hn
+    match m with
+    | 0 => rfl
+    | 1 => rfl
+    | 2 => rfl
+    | 3 => rfl
+    | m' + 4 =>
+      obtain ⟨k, hk⟩ := le_dest (Nat.le_trans (Nat.le_add_left 4 m') hle)
+      have hFalse : admits (w2Race n).1.1 = false := hk ▸ hOut k
+      exact absurd hn (fun h => Bool.noConfusion (hFalse.symm.trans h))
+  have hCut : Kernel.FiniteCounting.CutAt (fun t => admits (w2Race t).1.1 = true) 4 :=
+    ⟨fun h => Bool.noConfusion ((hOut 0).symm.trans h),
+      fun t hlt => match t with
+        | 0 => rfl
+        | 1 => rfl
+        | 2 => rfl
+        | 3 => rfl
+        | t' + 4 => absurd hlt (Nat.not_lt_of_ge (Nat.le_add_left 4 t'))⟩
+  refine ⟨hAnti, hCut, hCut.turn_in_time_iff hAnti, fun t δ hLate => ?_⟩
+  have hNot : ¬ (admits (w2Race (t + δ)).1.1 = true) := hCut.late_turn_fails hAnti hLate
+  match hb : admits (w2Race (t + δ)).1.1 with
+  | false => rfl
+  | true => exact absurd hb hNot
+
 /-- **Witness W3 (`race_probe_blocked`):** one carrier, four others, `wEndo`, reading every step.
 Carriers already outnumber others at step `2`, blocking the `.safe` probe; the learner resolves
 unregistered forever; by `mark_never_eq_pre` and `closed_trap_outlives_loss` the course locks under
@@ -3777,6 +3812,91 @@ theorem clock_reading_survives :
     rw [clockLoop_state (stationaryLaw b) 3 () 3]; rfl
   have hFalse : EmergenceAct.safe = EmergenceAct.extract := hEq.symm.trans h3
   exact nomatch hFalse
+
+/-- `wThinStrain` viability cut structure at deadline `4` under `alwaysExtract` from `x₀`. -/
+structure ThinExtractCutWindow (x₀ : Nat) : Prop where
+  antitone : Kernel.FiniteCounting.AntitoneNat
+    (fun t => wThinStrain.xCrit ≤ (loopOrbit (upstreamOfStrain wThinStrain) alwaysExtract x₀ t).1)
+  cut : Kernel.FiniteCounting.CutAt
+    (fun t => wThinStrain.xCrit ≤ (loopOrbit (upstreamOfStrain wThinStrain) alwaysExtract x₀ t).1) 4
+  inTimeIff : ∀ t δ,
+    wThinStrain.xCrit ≤ (loopOrbit (upstreamOfStrain wThinStrain) alwaysExtract x₀ (t + δ)).1 ↔
+      t + δ < 4
+  lateFails : ∀ t δ, 4 ≤ t + δ →
+    (loopOrbit (upstreamOfStrain wThinStrain) alwaysExtract x₀ (t + δ)).1 < wThinStrain.xCrit
+
+/-- Shared `CutAt 4` characterization for `wThinStrain` under `alwaysExtract` whenever steps
+`0..3` stay at or above `xCrit = 6` and step `4` crosses below `6`. -/
+theorem wThinStrain_alwaysExtract_cutAt_four (x₀ : Nat)
+    (h0 : wThinStrain.xCrit ≤ (loopOrbit (upstreamOfStrain wThinStrain) alwaysExtract x₀ 0).1)
+    (h1 : wThinStrain.xCrit ≤ (loopOrbit (upstreamOfStrain wThinStrain) alwaysExtract x₀ 1).1)
+    (h2 : wThinStrain.xCrit ≤ (loopOrbit (upstreamOfStrain wThinStrain) alwaysExtract x₀ 2).1)
+    (h3 : wThinStrain.xCrit ≤ (loopOrbit (upstreamOfStrain wThinStrain) alwaysExtract x₀ 3).1)
+    (h4 : (loopOrbit (upstreamOfStrain wThinStrain) alwaysExtract x₀ 4).1 < wThinStrain.xCrit) :
+    ThinExtractCutWindow x₀ := by
+  have hBelow : ∀ k, (loopOrbit (upstreamOfStrain wThinStrain) alwaysExtract x₀ (4 + k)).1 < wThinStrain.xCrit := by
+    intro k
+    induction k with
+    | zero => exact h4
+    | succ k hk =>
+      let xPrev := (loopOrbit (upstreamOfStrain wThinStrain) alwaysExtract x₀ (4 + k)).1
+      let aPrev := loopAct (upstreamOfStrain wThinStrain) alwaysExtract x₀ (4 + k)
+      have hzero : wThinStrain.stepStock xPrev aPrev = 0 := by
+        change (if Nat.blt xPrev 6 = true then 0 else (xPrev - drawOfAct aPrev) + endoRenew (xPrev - drawOfAct aPrev)) = 0
+        exact if_pos (CoreHelpers.natBlt_true_iff.mpr hk)
+      change wThinStrain.stepStock xPrev aPrev < 6
+      rw [hzero]
+      exact Nat.zero_lt_succ 5
+  have hAnti : Kernel.FiniteCounting.AntitoneNat
+      (fun t => wThinStrain.xCrit ≤ (loopOrbit (upstreamOfStrain wThinStrain) alwaysExtract x₀ t).1) := by
+    intro m n hle hn
+    match m with
+    | 0 => exact h0
+    | 1 => exact h1
+    | 2 => exact h2
+    | 3 => exact h3
+    | m' + 4 =>
+      obtain ⟨k, hk⟩ := le_dest (Nat.le_trans (Nat.le_add_left 4 m') hle)
+      exact absurd hn (Nat.not_le_of_gt (hk ▸ hBelow k))
+  have hCut : Kernel.FiniteCounting.CutAt
+      (fun t => wThinStrain.xCrit ≤ (loopOrbit (upstreamOfStrain wThinStrain) alwaysExtract x₀ t).1) 4 :=
+    ⟨Nat.not_le_of_gt h4, fun t hlt => match t with
+      | 0 => h0
+      | 1 => h1
+      | 2 => h2
+      | 3 => h3
+      | t' + 4 => absurd hlt (Nat.not_lt_of_ge (Nat.le_add_left 4 t'))⟩
+  exact ⟨hAnti, hCut, hCut.turn_in_time_iff hAnti, fun t δ hLate =>
+    Nat.lt_of_not_ge (hCut.late_turn_fails hAnti hLate)⟩
+
+/-- **R1/R2 `CutAt` deadline (`watch_thin_cutAt`):**
+on `wThinStrain` under `alwaysExtract` from both `x₀ = 12` (R1 zero-slack) and `x₀ = 13` (R2 late
+registration), viability `xCrit ≤ stock` is antitone with unique `CutAt` deadline `4`, matching
+`CutAt.turn_in_time_iff` (`< 4`) and `CutAt.late_turn_fails` (`4 ≤ t + δ`). -/
+theorem watch_thin_cutAt : ThinExtractCutWindow 12 ∧ ThinExtractCutWindow 13 :=
+  ⟨wThinStrain_alwaysExtract_cutAt_four 12
+      (Nat.le_of_ble_eq_true rfl) (Nat.le_of_ble_eq_true rfl)
+      (Nat.le_of_ble_eq_true rfl) (Nat.le_of_ble_eq_true rfl)
+      (CoreHelpers.natBlt_true_iff.mp rfl),
+    wThinStrain_alwaysExtract_cutAt_four 13
+      (Nat.le_of_ble_eq_true rfl) (Nat.le_of_ble_eq_true rfl)
+      (Nat.le_of_ble_eq_true rfl) (Nat.le_of_ble_eq_true rfl)
+      (CoreHelpers.natBlt_true_iff.mp rfl)⟩
+
+/-- **R1/R2/R3 turnaround window (`watch_thin_turnaround_window`):**
+joining `watch_thin_cutAt` with `watch_thin_in_time`, `watch_thin_too_late`, and
+`clock_reading_survives`: switching before `4` keeps `wThinStrain.xCrit ≤ stock` along `strainWatch`
+from `12` (`t = 3`) and along `clockLoop 3` from `13` (`t = 3`), whereas remaining on
+`alwaysExtract` at `4 ≤ t + δ` falls strictly below `xCrit` (`CutAt.late_turn_fails`). -/
+theorem watch_thin_turnaround_window :
+    (∀ t, wThinStrain.xCrit ≤ (loopOrbit (upstreamOfStrain wThinStrain) strainWatch 12 t).1) ∧
+    (∀ t, wThinStrain.xCrit ≤ (loopOrbit (upstreamOfStrain wThinStrain) (clockLoop 3) 13 t).1) ∧
+    (∀ t δ, 4 ≤ t + δ →
+      (loopOrbit (upstreamOfStrain wThinStrain) alwaysExtract 12 (t + δ)).1 < wThinStrain.xCrit ∧
+      (loopOrbit (upstreamOfStrain wThinStrain) alwaysExtract 13 (t + δ)).1 < wThinStrain.xCrit) :=
+  ⟨watch_thin_in_time.2.2.2.2.2.2.2.2.1,
+    clock_reading_survives.2.1,
+    fun t δ hLate => ⟨watch_thin_cutAt.1.lateFails t δ hLate, watch_thin_cutAt.2.lateFails t δ hLate⟩⟩
 
 /-- Healthy twin of any `StrainWorld`: physical stock (`st.1`) stays invariant forever while an
 auxiliary variable (`st.2`) evolves by `W.stepStock` and generates the identical return `W.sense`. -/

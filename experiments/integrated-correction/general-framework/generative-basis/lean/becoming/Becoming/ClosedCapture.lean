@@ -1,5 +1,6 @@
 import Becoming.RuleCapture
 import Becoming.LumpingCore
+import Becoming.Kernel.FiniteCounting
 
 /-!
 # Closed capture: a loop whose every level reads only the share
@@ -1060,6 +1061,46 @@ theorem turned_iff (accrues : Accrues fB) (hc : w.carrier = u.other) (ho : w.oth
       (Eq.subst (motive := disfavours) (rule_read accrues at_r past) (turned 0).1),
    fun more k => (read_in_time_turns accrues (mirror_le hc ho strict) at_r past dis
       ((mirror_disfavours_iff hc ho strict).mpr more) k).1⟩
+
+/-- **Turnaround window before capture lock (`CutAt`):** when the share remains antitone against
+capture (`carrier ≤ other`), reading the loss at `t + δ` past `N` under a disfavouring rule turns
+the course for good iff `t + δ` beats the `CutAt` point `K` (`CutAt.turn_in_time_iff`). -/
+theorem turnable_cutAt_iff (accrues : Accrues fB) (hc : w.carrier = u.other)
+    (ho : w.other = u.carrier) (strict : u.other < u.carrier)
+    {c : (CarrierCounts × Nat) × CarrierCounts} {K t δ : Nat}
+    (hAnti : Kernel.FiniteCounting.AntitoneNat
+      (fun s => (course fB u v w N reads c s).1.1.carrier ≤
+        (course fB u v w N reads c s).1.1.other))
+    (cut : Kernel.FiniteCounting.CutAt
+      (fun s => (course fB u v w N reads c s).1.1.carrier ≤
+        (course fB u v w N reads c s).1.1.other) K)
+    (at_r : reads (t + δ) = true) (past : N ≤ (course fB u v w N reads c (t + δ)).1.2)
+    (dis : disfavours (course fB u v w N reads c (t + δ)).2) :
+    (∀ k, Locked (reverse order) disfavours (poolRead u w)
+        ((course fB u v w N reads c (t + δ + (1 + k))).1.1,
+          (course fB u v w N reads c (t + δ + (1 + k))).2)) ↔
+      t + δ < K :=
+  (turned_iff accrues hc ho strict at_r past dis).trans (cut.turn_in_time_iff hAnti t δ)
+
+/-- **Late capture lock (`CutAt`):** past the `CutAt` point `K ≤ t + δ`, reading the loss under a
+favouring rule locks the course in capture (`CutAt.late_turn_fails` + `kept_iff`). -/
+theorem late_capture_locks_of_cutAt (accrues : Accrues fB) (hc : w.carrier = u.other)
+    (ho : w.other = u.carrier) (strict : u.other < u.carrier)
+    {c : (CarrierCounts × Nat) × CarrierCounts} {K t δ : Nat}
+    (hAnti : Kernel.FiniteCounting.AntitoneNat
+      (fun s => (course fB u v w N reads c s).1.1.carrier ≤
+        (course fB u v w N reads c s).1.1.other))
+    (cut : Kernel.FiniteCounting.CutAt
+      (fun s => (course fB u v w N reads c s).1.1.carrier ≤
+        (course fB u v w N reads c s).1.1.other) K)
+    (hLate : K ≤ t + δ)
+    (at_r : reads (t + δ) = true) (past : N ≤ (course fB u v w N reads c (t + δ)).1.2)
+    (fav : favours (course fB u v w N reads c (t + δ)).2) :
+    ∀ k, Locked order favours (poolRead u w)
+      ((course fB u v w N reads c (t + δ + (1 + k))).1.1,
+        (course fB u v w N reads c (t + δ + (1 + k))).2) :=
+  (kept_iff accrues hc ho strict at_r past fav).mpr
+    (Nat.le_of_lt (Nat.lt_of_not_ge fun h => cut.late_turn_fails hAnti hLate h))
 
 /-! ### Witnesses: one loss, the same readers, read in time and read late
 

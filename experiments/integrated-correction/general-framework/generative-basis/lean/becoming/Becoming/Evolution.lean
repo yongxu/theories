@@ -233,8 +233,20 @@ theorem selected_le (acting : L.Acting W) (dependent : W.Dependent) {t : Nat} {c
     (descend : ∀ p k, p ∈ ps → k ∈ kids p → L.DescendsAt W t k p)
     (depends : ∀ p, p ∈ ps → W.requires t p c) :
     selected ps kids (fun p => W.need t p c) ≤ selected ps kids (fun _ => W.level t c) :=
-  selected_le_at descend depends
-    (fun p k mem kid gives => acting t p k (descend p k mem kid).1 gives) fun p _ => dependent t p
+  let a : X → Nat := fun p => (kids p).length * W.need t p c
+  let b : X → Nat := fun p => (kids p).length * W.level t c
+  Nat.le_trans
+    (Nat.le_of_eq
+      (_root_.Becoming.Kernel.DissipativeOpen.natOrderedScale.sum_eq_total rfl (fun _ _ => rfl) a ps).symm)
+    (Nat.le_trans
+      (_root_.Becoming.Kernel.DissipativeOpen.OrderedScale.sum_le
+        _root_.Becoming.Kernel.DissipativeOpen.natOrderedScale a b ps fun p mem =>
+        length_mul_le fun k kid =>
+          (descend p k mem kid).supported_at
+            (fun _ gives => acting t p k (descend p k mem kid).1 gives)
+            (dependent t p) c (depends p mem))
+      (Nat.le_of_eq
+        (_root_.Becoming.Kernel.DissipativeOpen.natOrderedScale.sum_eq_total rfl (fun _ _ => rfl) b ps)))
 
 /-- So the offspring's total of any amount, with what transmission lowered from the
 parents' needs, is at most the level counted once for every offspring, with what
@@ -292,8 +304,24 @@ theorem transmitted_supported (acting : L.Acting W) (dependent : W.Dependent) {c
     {δ : Nat} (transmits : L.TransmitsWithin W c δ) {t : Nat} {x g : X}
     (descends : L.DescendsAt W t x g) (depends : W.requires (t + 1) x c) :
     W.need (t + 1) x c ≤ W.level t c + δ :=
-  transmitted_supported_at (transmits t x g descends) (descends.supported acting dependent)
-    depends
+  match transmits t x g descends depends with
+  | ⟨inherited, within⟩ =>
+    let D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative
+        Nat _root_.Becoming.Kernel.DissipativeOpen.natOrderedScale Bool Unit Unit :=
+      { step := fun b _ b' => b = false ∧ b' = true
+        out := fun _ _ => ()
+        storage := fun b => cond b (W.need (t + 1) x c) (W.level t c + δ)
+        inRate := fun _ _ => W.need t g c + δ
+        outRate := fun _ _ => W.level t c + δ
+        dissipative := fun _ _ _ ⟨hb, hb'⟩ => by
+          subst hb
+          subst hb'
+          exact Nat.le_trans (Nat.add_le_add_right within (W.level t c + δ))
+            (Nat.le_of_eq (Nat.add_comm _ (W.level t c + δ))) }
+    D.storage_step_le (Allowed := fun _ _ => True) (u := ())
+      _root_.Becoming.Kernel.DissipativeOpen.natOrderedScale_rightCancellative
+      (fun _ _ _ => Nat.add_le_add_right (descends.supported acting dependent c inherited) δ)
+      ⟨trivial, rfl, rfl⟩
 
 /-- Activity sets later selection: in a balanced flow, a descendant's need with everything
 taken from its condition since an earlier step is at most the condition's level then, with

@@ -615,9 +615,12 @@ theorem run_agrees_every_start_iff {a b : F} (apart : a ≠ b) (acts : Nat → H
   ⟨fun agree => (agrees_every_start_iff apart (hearings acts 0 k) m).mp fun X i j =>
       (state_hearings (hearingRun always X acts) (fun _ => rfl) k i m).symm.trans
         ((agree _ (fun _ => rfl) i j).trans (state_hearings (hearingRun always X acts) (fun _ => rfl) k j m)),
-   fun one r heard i j => (state_hearings r heard k i m).trans
-     (((agrees_every_start_iff apart (hearings acts 0 k) m).mpr one (r.state 0) i j).trans
-       (state_hearings r heard k j m).symm)⟩
+   fun one r heard i j => _root_.Becoming.Kernel.Modal.merged_reads_alike
+     (reads := fun w v => v = w) (same := Eq)
+     (fun _ _ _ h1 h2 => h1.trans h2.symm)
+     (judge := fun o => r.state 0 o m) (one i j)
+     ((state_hearings r heard k i m).trans (run_origin (hearings acts 0 k) (r.state 0) i m))
+     ((state_hearings r heard k j m).trans (run_origin (hearings acts 0 k) (r.state 0) j m))⟩
 
 /-- The list `es` as hearings, `fill` after it. -/
 def listed (fill : Hearing I M) : List (Hearing I M) → Nat → Hearing I M

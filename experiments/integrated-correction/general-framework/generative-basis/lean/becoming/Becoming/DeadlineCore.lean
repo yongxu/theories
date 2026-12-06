@@ -161,18 +161,18 @@ end NoReturn
 section CompetingClocksCut
 
 /-- A time-indexed predicate is antitone when holding later implies holding earlier. -/
-def AntitoneNat (Rec : Nat → Prop) : Prop :=
-  ∀ ⦃m n : Nat⦄, m ≤ n → Rec n → Rec m
+abbrev AntitoneNat (Rec : Nat → Prop) : Prop :=
+  Kernel.FiniteCounting.AntitoneNat Rec
 
 /-- A time-indexed quantity is monotone when it never decreases with time. -/
-def MonotoneNat (f : Nat → Nat) : Prop :=
-  ∀ ⦃m n : Nat⦄, m ≤ n → f m ≤ f n
+abbrev MonotoneNat (f : Nat → Nat) : Prop :=
+  Kernel.FiniteCounting.MonotoneNat f
 
 /-- **Abstract deadline cut (`CutAt`):** the first step `N` at which an antitone recoverability
 predicate `Rec` fails. Generalizes `NoReturnAt` across webs, causal cones, paced reserves,
 and competing-clocks rollback horizons. -/
-def CutAt (Rec : Nat → Prop) (N : Nat) : Prop :=
-  ¬ Rec N ∧ ∀ n, n < N → Rec n
+abbrev CutAt (Rec : Nat → Prop) (N : Nat) : Prop :=
+  Kernel.FiniteCounting.CutAt Rec N
 
 /-- `NoReturnAt` is literally `CutAt` applied to `Recoverable feasible keeps l`. -/
 theorem noReturnAt_iff_cutAt {C : Type} {feasible keeps : (Nat → C → Nat) → Prop}
@@ -183,58 +183,37 @@ theorem noReturnAt_iff_cutAt {C : Type} {feasible keeps : (Nat → C → Nat) �
 /-- **Before the cut, and only before it, `Rec` holds** (under `AntitoneNat Rec`). -/
 theorem CutAt.iff_lt {Rec : Nat → Prop} (hAnti : AntitoneNat Rec) {N : Nat}
     (cut : CutAt Rec N) {n : Nat} : Rec n ↔ n < N :=
-  ⟨fun rec => match Nat.lt_or_ge n N with
-     | .inl lt => lt
-     | .inr ge => absurd (hAnti ge rec) cut.1,
-   cut.2 n⟩
+  Kernel.FiniteCounting.CutAt.iff_lt hAnti cut
 
 /-- The deadline cut is unique. -/
 theorem CutAt.unique {Rec : Nat → Prop} {N N' : Nat}
     (cut : CutAt Rec N) (cut' : CutAt Rec N') : N = N' :=
-  match Nat.lt_or_ge N N' with
-  | .inl lt => absurd (cut'.2 N lt) cut.1
-  | .inr ge => match Nat.lt_or_eq_of_le ge with
-    | .inl lt => absurd (cut.2 N' lt) cut'.1
-    | .inr same => same.symm
+  Kernel.FiniteCounting.CutAt.unique cut cut'
 
 /-- A deadline cut exists whenever `Rec` is decided at each step and fails at some step `n`. -/
 theorem cutAt_of_past {Rec : Nat → Prop} (decided : ∀ n, Rec n ∨ ¬ Rec n)
     {n : Nat} (past : ¬ Rec n) : ∃ N, N ≤ n ∧ CutAt Rec N :=
-  match first_of_decided decided n with
-  | .inl all => absurd (all n (Nat.le_refl n)) past
-  | .inr ⟨m, le, fails, before⟩ => ⟨m, le, fails, before⟩
+  Kernel.FiniteCounting.cutAt_of_past decided past
 
 /-- **Competing-clocks turnaround window (`CutAt.turn_in_time_iff`):** with turnaround delay `δ`,
 a turn initiated at `t` completes in time (`Rec (t + δ)`) iff `t + δ < N`. -/
 theorem CutAt.turn_in_time_iff {Rec : Nat → Prop} (hAnti : AntitoneNat Rec) {N : Nat}
     (cut : CutAt Rec N) (t δ : Nat) : Rec (t + δ) ↔ t + δ < N :=
-  cut.iff_lt hAnti
+  Kernel.FiniteCounting.CutAt.turn_in_time_iff hAnti cut t δ
 
 /-- **Late turn impossibility (`CutAt.late_turn_fails`):** whenever `N ≤ t + δ`, turning at `t`
 with turnaround delay `δ` arrives too late (`¬ Rec (t + δ)`). -/
 theorem CutAt.late_turn_fails {Rec : Nat → Prop} (hAnti : AntitoneNat Rec) {N : Nat}
     (cut : CutAt Rec N) {t δ : Nat} (hLate : N ≤ t + δ) : ¬ Rec (t + δ) :=
-  fun rec => Nat.not_lt_of_ge hLate ((cut.iff_lt hAnti).mp rec)
+  Kernel.FiniteCounting.CutAt.late_turn_fails hAnti cut hLate
 
 /-- **Reserve-margin viability biconditional (`reserve_margin_viable_iff`):**
 For a positive floor `0 < floor ≤ reserve`, subtracting a cumulative drain `d` preserves `floor`
 (`floor ≤ reserve - d`) iff `d ≤ reserve - floor`. -/
 theorem reserve_margin_viable_iff {floor reserve d : Nat}
     (hPosFloor : 0 < floor) (hInit : floor ≤ reserve) :
-    floor ≤ reserve - d ↔ d ≤ reserve - floor := by
-  constructor
-  · intro hPost
-    have hSub : d ≤ reserve :=
-      match Nat.lt_or_ge reserve d with
-      | .inl hLt =>
-        have hZero : reserve - d = 0 := sub_eq_zero_of_le (Nat.le_of_lt hLt)
-        False.elim (Nat.not_lt_zero _ (Nat.lt_of_lt_of_le hPosFloor (hZero ▸ hPost)))
-      | .inr hGe => hGe
-    have h1 : d + floor ≤ reserve := Naturals.add_le_of_le_sub hSub hPost
-    exact Naturals.le_sub_of_add_le (Nat.add_comm d floor ▸ h1)
-  · intro hMargin
-    have h1 : floor + d ≤ reserve := Naturals.add_le_of_le_sub hInit hMargin
-    exact Naturals.le_sub_of_add_le (Nat.add_comm floor d ▸ h1)
+    floor ≤ reserve - d ↔ d ≤ reserve - floor :=
+  Kernel.FiniteCounting.reserve_margin_viable_iff hPosFloor hInit
 
 /-- **Late-margin breach (`late_margin_breach`):**
 When `0 < floor ≤ reserve` and total drain exceeds headroom (`reserve - floor < d`),
@@ -242,25 +221,20 @@ the post-drain reserve drops strictly below `floor`. -/
 theorem late_margin_breach {floor reserve d : Nat}
     (hPosFloor : 0 < floor) (hInit : floor ≤ reserve) (hTooLate : reserve - floor < d) :
     reserve - d < floor :=
-  match Nat.lt_or_ge (reserve - d) floor with
-  | .inl hLt => hLt
-  | .inr hGe =>
-    False.elim (Nat.not_lt_of_ge ((reserve_margin_viable_iff hPosFloor hInit).mp hGe) hTooLate)
+  Kernel.FiniteCounting.late_margin_breach hPosFloor hInit hTooLate
 
 /-- For any monotone cumulative drain `drain : Nat → Nat`, staying within headroom
 `drain t ≤ headroom` is antitone in time. -/
 theorem monotone_drain_antitone {drain : Nat → Nat} (hMono : MonotoneNat drain) (headroom : Nat) :
     AntitoneNat (fun t => drain t ≤ headroom) :=
-  fun _ _ hLe hHold => Nat.le_trans (hMono hLe) hHold
+  Kernel.FiniteCounting.monotone_drain_antitone hMono headroom
 
 /-- Under positive floor `0 < floor ≤ reserve`, reserve survival `floor ≤ reserve - drain t`
 for a monotone cumulative drain is antitone in time. -/
 theorem monotone_reserve_antitone {floor reserve : Nat} {drain : Nat → Nat}
     (hPosFloor : 0 < floor) (hInit : floor ≤ reserve) (hMono : MonotoneNat drain) :
     AntitoneNat (fun t => floor ≤ reserve - drain t) :=
-  fun _ _ hLe hHold =>
-    (reserve_margin_viable_iff hPosFloor hInit).mpr
-      (Nat.le_trans (hMono hLe) ((reserve_margin_viable_iff hPosFloor hInit).mp hHold))
+  Kernel.FiniteCounting.monotone_reserve_antitone hPosFloor hInit hMono
 
 end CompetingClocksCut
 

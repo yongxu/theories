@@ -734,8 +734,26 @@ theorem optimum_broken_iff (rising : Optimum.Rising ds better)
     (met : W.MetOn dep rest t) {c : C} (mem : c ∈ rest) :
     W.Broken t (dep c) c ↔ ∃ o, eligible o ∧ o c < W.need t (dep c) c :=
   ⟨fun broken => ⟨W.level (t + 1), optimum.1, broken.2.2⟩,
-   fun ⟨_, eligibleO, below⟩ => ⟨(met c mem).1, (met c mem).2,
-     Nat.lt_of_le_of_lt (Optimum.least_of_room rising room optimum c mem _ eligibleO) below⟩⟩
+   fun ⟨o, eligibleO, below⟩ =>
+     let D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative
+         Nat _root_.Becoming.Kernel.DissipativeOpen.natOrderedScale Bool Unit Unit :=
+       { step := fun b _ b' => b = false ∧ b' = true
+         out := fun _ _ => ()
+         storage := fun b => cond b (W.level (t + 1) c + 1) (W.need t (dep c) c)
+         inRate := fun _ _ => o c + 1
+         outRate := fun _ _ => W.need t (dep c) c
+         dissipative := fun _ _ _ ⟨hb, hb'⟩ => by
+           subst hb
+           subst hb'
+           exact Nat.le_trans
+             (Nat.add_le_add_right
+               (Nat.add_le_add_right (Optimum.least_of_room rising room optimum c mem o eligibleO) 1)
+               (W.need t (dep c) c))
+             (Nat.le_of_eq (Nat.add_comm _ (W.need t (dep c) c))) }
+     ⟨(met c mem).1, (met c mem).2,
+       D.storage_step_le (Allowed := fun _ _ => True) (u := ())
+         _root_.Becoming.Kernel.DissipativeOpen.natOrderedScale_rightCancellative
+         (fun _ _ _ => below) ⟨trivial, rfl, rfl⟩⟩⟩
 
 /-- **The formations beyond end, unseen.** Under the conditions of `Web.optimum_broken_iff`, where
 activity needs support, some eligible outcome leaves a condition beyond below the need of the

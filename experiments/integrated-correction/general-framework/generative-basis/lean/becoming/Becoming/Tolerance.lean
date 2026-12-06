@@ -474,9 +474,19 @@ theorem restores_from (decided : ∀ a, src a ∨ ¬ src a) {L : Nat}
 gives at step `n` from every start exactly where no chain of `n` waits leads into it. -/
 theorem answers_restores_iff (n : Nat) (a : α) :
     (∀ s, (Law.run (answers up) s).state n a) ↔ ∀ b, ¬ Chain up n b a :=
+  have closed : ∀ s : α → Prop,
+      (Law.run (answers up) s).state n a ↔ ∀ b, Chain up n b a → s b := fun s =>
+    Eq.subst (motive := fun f => f a ↔ ∀ b, Chain up n b a → s b)
+      (iter_eq_orbit (answers up) s n)
+      (Iteration.iter_iff_stages (stage := fun k z => ∀ b, Chain up k b z → s b)
+        ((monotone_iff_keepsInclusion _).mpr (answers_keeps up))
+        (fun z => ⟨fun hz _ ch => ch.zero_eq ▸ hz, fun h => h z (.here z)⟩)
+        (fun _ _ => ⟨fun h _ ch => match ch.last with | ⟨_, rest, link⟩ => h _ link _ rest,
+          fun h _ link b ch => h b (.step ch link)⟩)
+        n a)
   ⟨fun all b ch =>
-    (answers_closed up allWithheld n a).mp ((worst_start (answers_keeps up) n a).mp all) b ch,
-   fun empty s => (answers_closed up s n a).mpr fun b ch => (empty b ch).elim⟩
+    (closed allWithheld).mp ((worst_start (answers_keeps up) n a).mp all) b ch,
+   fun empty s => (closed s).mpr fun b ch => (empty b ch).elim⟩
 
 /-- **Giving first never restores later.** With the sources decided, where waiting on all
 restores a formation by step `n`, so does `givesFirst`: a clear chain is a chain. -/

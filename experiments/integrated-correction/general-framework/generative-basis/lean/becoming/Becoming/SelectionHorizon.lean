@@ -5,6 +5,7 @@ import Becoming.SelectionShift
 import Becoming.UnifiedDrawdown
 import Becoming.Exclusion
 import Becoming.OrderNormal
+import Becoming.Kernel.FiniteCounting
 
 /-!
 # Selection horizon: what a selection favours depends on the horizon and the system one is in
@@ -779,27 +780,36 @@ theorem deadline_budget (level m : Nat) {loss : Nat} (strict : 0 < loss) :
       (Nat.add_lt_add_right less m)
 
 
-/-- **The deadline is at most `w` exactly where `w` losses would take the level below the gate**: the
-converse of `deadline_budget`, joined with it. -/
-theorem drawDeadline_le_iff (level m : Nat) {loss w : Nat} (strict : 0 < loss) :
-    drawDeadline level m loss ≤ w ↔ level < m + w * loss := by
-  constructor
-  · intro within
-    rw [Nat.add_comm m]
-    exact Nat.lt_of_lt_of_le (deadline_budget level m strict)
-      (Nat.add_le_add_right (Nat.mul_le_mul_right loss within) m)
-  · intro room
-    unfold drawDeadline
+/-- **`drawDeadline` is the exact `CutAt` point** for surviving `j` losses of size `loss > 0`
+above threshold `m` (`Kernel.FiniteCounting.CutAt`). -/
+theorem drawDeadline_cutAt (level m : Nat) {loss : Nat} (strict : 0 < loss) :
+    Kernel.FiniteCounting.CutAt (fun j => m + j * loss ≤ level) (drawDeadline level m loss) :=
+  ⟨Nat.not_le_of_gt ((Nat.add_comm _ m) ▸ deadline_budget level m strict), fun j hj => by
+    unfold drawDeadline at hj
     match Nat.lt_or_ge level m with
-    | .inl low => rw [if_pos low]; exact Nat.zero_le w
+    | .inl low =>
+      rw [if_pos low] at hj
+      exact absurd hj (Nat.not_lt_zero j)
     | .inr met =>
-      rw [if_neg (Nat.not_lt_of_ge met)]
+      rw [if_neg (Nat.not_lt_of_ge met)] at hj
+      have hle : j ≤ (level - m) / loss := Nat.le_of_lt_succ hj
       obtain ⟨split, _⟩ := CoreHelpers.div_mod_decomp strict (level - m)
-      have short : level - m < w * loss :=
-        Naturals.lt_of_add_lt_add_left (k := m) (by rw [Naturals.add_sub_of_le met]; exact room)
-      exact Nat.lt_of_not_le fun many => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le short
-        (Nat.le_trans (Nat.mul_le_mul_right loss many)
-          (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_of_eq split.symm))))
+      have hmul : j * loss ≤ level - m :=
+        Nat.le_trans (Nat.mul_le_mul_right loss hle)
+          (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_of_eq split.symm))
+      exact Naturals.add_le_of_le_sub met hmul⟩
+
+/-- **The deadline is at most `w` exactly where `w` losses would take the level below the gate**:
+wired directly through `drawDeadline_cutAt` and `Kernel.FiniteCounting.CutAt.iff_lt`. -/
+theorem drawDeadline_le_iff (level m : Nat) {loss w : Nat} (strict : 0 < loss) :
+    drawDeadline level m loss ≤ w ↔ level < m + w * loss :=
+  have hAnti : Kernel.FiniteCounting.AntitoneNat (fun j => m + j * loss ≤ level) :=
+    fun _ _ hle h => Nat.le_trans (Nat.add_le_add_left (Nat.mul_le_mul_right loss hle) m) h
+  have hCut := drawDeadline_cutAt level m strict
+  ⟨fun hle => Nat.lt_of_not_ge fun hge =>
+      Nat.not_lt_of_ge hle ((hCut.iff_lt hAnti).mp hge),
+   fun hlt => Nat.le_of_not_lt fun hlt' =>
+      Nat.not_lt_of_ge ((hCut.iff_lt hAnti).mpr hlt') hlt⟩
 
 variable {L : Flow F C} {W : Web F C} {c : C} {S m loss : Nat}
 
@@ -826,6 +836,34 @@ theorem deficit_while_met_ends (balances : L.Balances W) (acting : L.Acting W)
     (fun j _ => balances.on [c] (S + j))
     (fun j f _ present => Flow.gate_single (gated (S + j) f present))
     (fun j _ d _ => acting.giversSupported dependent (S + j) d) deficit (deadline_budget _ _ strict)
+
+/-- **Deficit cut (`CutAt`) before the draw deadline:** whenever the gated level meets `m` under a
+shortfall `loss > 0` up to `drawDeadline (W.level S c) m loss`, a `CutAt` point `D ≤
+drawDeadline (W.level S c) m loss` marks the exact turnaround horizon before `m` fails
+(`Kernel.FiniteCounting.cutAt_of_past`, `CutAt.turn_in_time_iff`, `CutAt.late_turn_fails`). -/
+theorem deficit_cutAt_of_ends (balances : L.Balances W) (acting : L.Acting W)
+    (dependent : W.Dependent)
+    (gated : ∀ t f, f ∈ L.present t → 0 < L.give t f c → W.requires t f c ∧ m ≤ W.need t f c)
+    (strict : 0 < loss)
+    (deficit : ∀ j, j < drawDeadline (W.level S c) m loss → m ≤ W.level (S + j) c →
+      L.given (S + j) c + loss ≤ L.taken (S + j) c) :
+    ∃ D, D ≤ drawDeadline (W.level S c) m loss ∧
+      Kernel.FiniteCounting.CutAt (fun j => m ≤ W.level (S + j) c) D ∧
+      (∀ t δ, t + δ < D → m ≤ W.level (S + (t + δ)) c) ∧
+      (∀ t δ, D ≤ t + δ → ¬ m ≤ W.level (S + (t + δ)) c) := by
+  have hPast : ¬ m ≤ W.level (S + drawDeadline (W.level S c) m loss) c :=
+    Nat.not_le_of_gt (deficit_while_met_ends balances acting dependent gated strict deficit 0)
+  obtain ⟨D, hDle, hCut⟩ := Kernel.FiniteCounting.cutAt_of_past
+    (Rec := fun j => m ≤ W.level (S + j) c)
+    (fun j => match Nat.decLe m (W.level (S + j) c) with
+      | isTrue h => .inl h
+      | isFalse h => .inr h)
+    hPast
+  have hAnti : Kernel.FiniteCounting.AntitoneNat (fun j => m ≤ W.level (S + j) c) :=
+    fun _ _ hle hmet => met_before balances acting dependent gated
+      (Nat.add_le_add_left hle S) hmet
+  exact ⟨D, hDle, hCut, fun t δ hlt => (hCut.turn_in_time_iff hAnti t δ).mpr hlt,
+    fun t δ hlate => hCut.late_turn_fails hAnti hlate⟩
 
 /-- The actual draw of the named part of the present list. -/
 def memberDraw (L : Flow F C) (kind : F → Bool) (t : Nat) (c : C) : Nat :=
