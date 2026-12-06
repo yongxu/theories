@@ -209,15 +209,13 @@ theorem carrying_margin_necessary_and_sufficient_for_spillover
     {X Code : Type} (F : ReserveFormation X) (q : X → Code)
     {x_lat x_ow : X} (hMerge : q x_lat = q x_ow)
     (baseRenew baseDraw spilloverCost : Nat)
+    (renew draw : (X → Bool) → Nat)
+    (hStep : ∀ c r, F.step c r = flooredReserveStep F.floor renew draw c r)
     (hFloorPos : 0 < F.floor) (hInit : F.floor ≤ F.initRes)
     (hBaseSurplus : baseDraw ≤ baseRenew)
     (hFailNoLat : ∀ c : X → Bool, c x_lat = false → ¬ F.CourseViable c)
-    (hStepBoth : ∀ c : X → Bool, c x_lat = true → c x_ow = true →
-      ∀ r, F.step c r = flooredReserveStep F.floor (fun _ => baseRenew)
-        (fun _ => baseDraw + spilloverCost) c r)
-    (hAllSafeStep : ∀ c : X → Bool, c x_lat = true → c x_ow = true →
-      ∀ c' r, F.step c' r = flooredReserveStep F.floor (fun _ => baseRenew)
-        (fun _ => baseDraw + spilloverCost) c' r) :
+    (hBothRenew : ∀ c : X → Bool, c x_lat = true → c x_ow = true → renew c = baseRenew)
+    (hBothDraw : ∀ c : X → Bool, c x_lat = true → c x_ow = true → draw c = baseDraw + spilloverCost) :
     (∃ policy : Code → Bool, F.CourseViable (fun x => policy (q x))) ↔
       spilloverCost ≤ baseRenew - baseDraw := by
   constructor
@@ -237,18 +235,24 @@ theorem carrying_margin_necessary_and_sufficient_for_spillover
         have hAdd := Nat.add_lt_add_left hShort baseDraw
         rw [Becoming.add_sub_of_le hBaseSurplus] at hAdd
         exact hAdd
+      have hStepEq : ∀ r, F.step (fun x => policy (q x)) r =
+          flooredReserveStep F.floor (fun _ => baseRenew) (fun _ => baseDraw + spilloverCost)
+            (fun x => policy (q x)) r := by
+        intro r
+        rw [hStep (fun x => policy (q x)) r]
+        unfold flooredReserveStep
+        rw [hBothRenew _ hLat hOw, hBothDraw _ hLat hOw]
       exact False.elim (floored_deficit_not_viable F baseRenew (baseDraw + spilloverCost)
-        (fun x => policy (q x)) hFloorPos hDeficit (hStepBoth (fun x => policy (q x)) hLat hOw) hViable)
+        (fun x => policy (q x)) hFloorPos hDeficit hStepEq hViable)
     | inr hGe => exact hGe
   · intro hMargin
     refine ⟨fun _ => true, ?_⟩
-    have hSust : baseDraw + spilloverCost ≤ baseRenew := by
+    have hSust : draw (fun _ => true) ≤ renew (fun _ => true) := by
+      rw [hBothRenew _ rfl rfl, hBothDraw _ rfl rfl]
       have hAdd := Nat.add_le_add_left hMargin baseDraw
       rw [Becoming.add_sub_of_le hBaseSurplus] at hAdd
       exact hAdd
-    exact (floored_sustainable_viable F.floor (fun _ => baseRenew)
-      (fun _ => baseDraw + spilloverCost) F
-      (hAllSafeStep (fun _ => true) rfl rfl) rfl hInit hSust).2
+    exact (floored_sustainable_viable F.floor renew draw F hStep rfl hInit hSust).2
 
 /-- Concrete cleaner version of the quantitative threshold when `F.step` is uniformly defined by
 `flooredReserveStep` over `renew` and `draw` without needing an existential step quantifier. -/
@@ -267,6 +271,9 @@ theorem carrying_margin_threshold_of_floored
       F.CourseViable (fun x => (fun _ : Code => true) (q x))) ∧
     (baseRenew - baseDraw < spilloverCost →
       ∀ policy : Code → Bool, ¬ F.CourseViable (fun x => policy (q x))) := by
+  have hIff := carrying_margin_necessary_and_sufficient_for_spillover F q hMerge
+    baseRenew baseDraw spilloverCost renew draw hStep hFloorPos hInit hBaseSurplus
+    hFailNoLat hBothRenew hBothDraw
   constructor
   · intro hMargin
     have hSust : draw (fun _ => true) ≤ renew (fun _ => true) := by
@@ -276,28 +283,93 @@ theorem carrying_margin_threshold_of_floored
       exact hAdd
     exact (floored_sustainable_viable F.floor renew draw F hStep rfl hInit hSust).2
   · intro hShort policy hViable
-    have hLat : policy (q x_lat) = true := by
-      cases hB : policy (q x_lat) with
-      | true => rfl
-      | false => exact False.elim (hFailNoLat (fun x => policy (q x)) hB hViable)
-    have hOw : policy (q x_ow) = true :=
-      viable_compressed_policy_carries_oneWay_bearer
-        (reads := fun w b => w = b)
-        (fun _ _ _ ha hb => ha.symm.trans hb)
-        q policy hMerge hLat ⟨policy (q x_ow), rfl⟩
-    have hDeficit : baseRenew < baseDraw + spilloverCost := by
-      have hAdd := Nat.add_lt_add_left hShort baseDraw
-      rw [Becoming.add_sub_of_le hBaseSurplus] at hAdd
-      exact hAdd
-    have hStepEq : ∀ r, F.step (fun x => policy (q x)) r =
-        flooredReserveStep F.floor (fun _ => baseRenew) (fun _ => baseDraw + spilloverCost)
-          (fun x => policy (q x)) r := by
-      intro r
-      rw [hStep (fun x => policy (q x)) r]
-      unfold flooredReserveStep
-      rw [hBothRenew _ hLat hOw, hBothDraw _ hLat hOw]
-    exact floored_deficit_not_viable F baseRenew (baseDraw + spilloverCost)
-      (fun x => policy (q x)) hFloorPos hDeficit hStepEq hViable
+    exact absurd (hIff.mp ⟨policy, hViable⟩) (Nat.not_le_of_gt hShort)
+
+/-- Two-item ecosystem proving non-vacuity of `carrying_margin_necessary_and_sufficient_for_spillover`
+on both sides of the threshold (`spilloverCost = 2 ≤ 2` vs `spilloverCost = 3 > 2`). -/
+inductive MarginItem where
+  | lat
+  | ow
+
+def marginEq : MarginItem → MarginItem → Bool
+  | .lat, .lat => true
+  | .lat, .ow => false
+  | .ow, .lat => false
+  | .ow, .ow => true
+
+theorem marginEq_true_iff : ∀ x y : MarginItem, marginEq x y = true ↔ x = y
+  | .lat, .lat => ⟨fun _ => rfl, fun _ => rfl⟩
+  | .ow, .ow => ⟨fun _ => rfl, fun _ => rfl⟩
+  | .lat, .ow => ⟨fun h => Bool.noConfusion h, fun h => MarginItem.noConfusion h⟩
+  | .ow, .lat => ⟨fun h => Bool.noConfusion h, fun h => MarginItem.noConfusion h⟩
+
+def marginRenew (c : MarginItem → Bool) : Nat :=
+  cond (c .lat) 4 0
+
+def marginDraw (spilloverCost : Nat) (c : MarginItem → Bool) : Nat :=
+  2 + cond (c .ow) spilloverCost 0
+
+def marginFormation (spilloverCost : Nat) : ReserveFormation MarginItem where
+  items := [.lat, .ow]
+  eqX := marginEq
+  eqX_true := marginEq_true_iff
+  floor := 2
+  initRes := 4
+  step := flooredReserveStep 2 marginRenew (marginDraw spilloverCost)
+
+theorem marginFormation_noLat_fails (spilloverCost : Nat) (c : MarginItem → Bool)
+    (hNoLat : c .lat = false) :
+    ¬ (marginFormation spilloverCost).CourseViable c := by
+  intro hViab
+  have hAt2 : 2 ≤ (marginFormation spilloverCost).orbit c 2 :=
+    ((marginFormation spilloverCost).courseViable_iff_all_orbit c).mp hViab 2
+  have hR1 : (marginFormation spilloverCost).orbit c 1 ≤ 2 := by
+    change flooredReserveStep 2 marginRenew (marginDraw spilloverCost) c 4 ≤ 2
+    unfold flooredReserveStep marginRenew marginDraw
+    rw [hNoLat]
+    cases c .ow with
+    | false => dsimp only; exact Nat.le_refl 2
+    | true =>
+      dsimp only
+      exact Nat.le_trans (Naturals.sub_antitone 4 (Nat.le_add_right 2 spilloverCost)) (by decide)
+  have hR2 : (marginFormation spilloverCost).orbit c 2 = 0 := by
+    change flooredReserveStep 2 marginRenew (marginDraw spilloverCost) c
+      ((marginFormation spilloverCost).orbit c 1) = 0
+    unfold flooredReserveStep
+    cases hb : Nat.ble 2 ((marginFormation spilloverCost).orbit c 1) with
+    | false => rfl
+    | true =>
+      have hEq2 : (marginFormation spilloverCost).orbit c 1 = 2 :=
+        Nat.le_antisymm hR1 ((CoreHelpers.natBle_true_iff 2 _).mp hb)
+      rw [hEq2]
+      unfold marginRenew marginDraw
+      rw [hNoLat]
+      cases c .ow with
+      | false => rfl
+      | true => exact Becoming.sub_eq_zero_of_le (Nat.le_add_right 2 spilloverCost)
+  rw [hR2] at hAt2
+  exact Nat.not_succ_le_zero 1 hAt2
+
+/-- **Non-Vacuity Witness (`carrying_margin_nonvacuity_witness`, `0` axioms):**
+Instantiates `carrying_margin_necessary_and_sufficient_for_spillover` constructively on
+`marginFormation`: at `spilloverCost = 2 ≤ 4 - 2`, a `Unit`-compressed viable policy exists;
+at `spilloverCost = 3 > 4 - 2`, NO `Unit`-compressed policy is viable. -/
+theorem carrying_margin_nonvacuity_witness :
+    (∃ policy : Unit → Bool, (marginFormation 2).CourseViable (fun _ => policy ())) ∧
+    ¬ (∃ policy : Unit → Bool, (marginFormation 3).CourseViable (fun _ => policy ())) := by
+  have hSurv := (carrying_margin_necessary_and_sufficient_for_spillover
+    (marginFormation 2) (fun _ => ()) (x_lat := .lat) (x_ow := .ow) rfl
+    4 2 2 marginRenew (marginDraw 2) (fun _ _ => rfl) (by decide) (by decide) (by decide)
+    (marginFormation_noLat_fails 2)
+    (fun _ hLat _ => by unfold marginRenew; rw [hLat]; rfl)
+    (fun _ _ hOw => by unfold marginDraw; rw [hOw]; rfl)).mpr (by decide)
+  have hFail := carrying_margin_necessary_and_sufficient_for_spillover
+    (marginFormation 3) (fun _ => ()) (x_lat := .lat) (x_ow := .ow) rfl
+    4 2 3 marginRenew (marginDraw 3) (fun _ _ => rfl) (by decide) (by decide) (by decide)
+    (marginFormation_noLat_fails 3)
+    (fun _ hLat _ => by unfold marginRenew; rw [hLat]; rfl)
+    (fun _ _ hOw => by unfold marginDraw; rw [hOw]; rfl)
+  exact ⟨hSurv, fun hEx => absurd (hFail.mp hEx) (by decide)⟩
 
 /-! ## 4. Shared Latent Vulnerability Encoder & `StandpointInvariant` Care -/
 

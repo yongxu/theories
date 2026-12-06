@@ -16,7 +16,7 @@ Pure `0`-axiom (`[]`), `Init`-only L1 Lean 4 formalization of **Compression Spil
 2. **[`CompressionSpillover/FiberSpilloverGenesis.lean`](CompressionSpillover/FiberSpilloverGenesis.lean)**
    - `viable_compressed_policy_carries_oneWay_bearer` & `viable_compressed_formation_policy_carries_oneWay_bearer` (`Becoming.Kernel.Modal.merged_reads_alike`)
    - `spillover_strictly_widens_beyond_endogenous_scope` (`ScopeOrderFormation.WideningAndFirewall.one_way_bearer_never_in_endogenous_scope`, `Becoming.EvaluativeIndependence.ScopeLt`)
-   - `carrying_margin_necessary_and_sufficient_for_spillover` & `carrying_margin_threshold_of_floored` (sharp two-way threshold: `spilloverCost ≤ netSurplus` vs `netSurplus < spilloverCost`)
+   - `carrying_margin_necessary_and_sufficient_for_spillover`, `carrying_margin_threshold_of_floored`, & `carrying_margin_nonvacuity_witness` (sharp two-way threshold: `spilloverCost ≤ netSurplus` vs `netSurplus < spilloverCost` with concrete non-vacuity witness `marginFormation`)
    - `shared_latent_induces_standpoint_invariant_care` (`Becoming.Boundaries.{StandpointInvariant, BoundaryInvariant, unrestricted_iff_presupposed_along}`)
    - `dual_truncation_vs_spillover` (downward collapse = scope truncation; upward collapse = fiber spillover on a single `FiberSplit` pair)
 

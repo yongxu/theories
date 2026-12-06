@@ -444,6 +444,7 @@ structure MixedBoundedSelectionWitness : Prop where
       codes.length ≤ 2 →
       (∀ c, c ∈ obsClass3List → q c ∈ codes) →
       mixedBoundedWorld.toFormation.CourseViable (fun r => dec (q (roleObsClass r))) →
+      q .inGroupClean = q .crossGroupClean ∧
       (∀ r : Role, r ≠ .stealthParasite →
         dec (q (roleObsClass r)) = defendedSymmetricPolicy r)
   exactFeederUnrepresentableUnderLt4 :
@@ -548,10 +549,62 @@ theorem mixed_bounded_regime_uniquely_selects_defendedSymmetric :
         codes.length ≤ 2 →
         (∀ c, c ∈ obsClass3List → q c ∈ codes) →
         mixedBoundedWorld.toFormation.CourseViable (fun r => dec (q (roleObsClass r))) →
+        q .inGroupClean = q .crossGroupClean ∧
         (∀ r : Role, r ≠ .stealthParasite →
           dec (q (roleObsClass r)) = defendedSymmetricPolicy r) := by
-    intro Code codes q dec _ _ hViab r hrNe
+    intro Code codes q dec hCap hCov hViab
     have hReq := mixedBounded_viable_forces_active_roles (fun r => dec (q (roleObsClass r))) hViab
+    have hShort : codes.length < obsClass3List.length :=
+      Nat.lt_of_le_of_lt hCap (by decide : 2 < obsClass3List.length)
+    have hInCodes : ∀ n, n ≤ codes.length →
+        q (Law.memberAt .inGroupClean obsClass3List n) ∈ codes := fun n hn =>
+      hCov _ (memberAt_mem_of_lt .inGroupClean (Nat.lt_of_le_of_lt hn hShort))
+    obtain ⟨i, j, hij, hjLen, hqEq⟩ :=
+      revisits_within codes (fun n => q (Law.memberAt .inGroupClean obsClass3List n)) hInCodes
+    have hjLt : j < 3 := Nat.lt_of_le_of_lt hjLen hShort
+    have hCleanMerge : q .inGroupClean = q .crossGroupClean := by
+      cases i with
+      | zero =>
+        cases j with
+        | zero => exact absurd hij (Nat.lt_irrefl 0)
+        | succ j1 =>
+          cases j1 with
+          | zero => exact hqEq
+          | succ j2 =>
+            cases j2 with
+            | zero =>
+              have hFalse : dec (q .inGroupClean) = dec (q .crossGroupActive) :=
+                congrArg dec hqEq
+              have hInG : dec (q .inGroupClean) = true := hReq.2.1
+              have hAct : dec (q .crossGroupActive) = false := hReq.2.2.2
+              exact absurd (hInG.symm.trans (hFalse.trans hAct)) (fun h => Bool.noConfusion h)
+            | succ n =>
+              exact False.elim (Nat.not_lt_of_ge
+                (Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le n)))) hjLt)
+      | succ i1 =>
+        cases i1 with
+        | zero =>
+          cases j with
+          | zero => exact absurd hij (Nat.not_lt_zero 1)
+          | succ j1 =>
+            cases j1 with
+            | zero => exact absurd hij (Nat.lt_irrefl 1)
+            | succ j2 =>
+              cases j2 with
+              | zero =>
+                have hFalse : dec (q .crossGroupClean) = dec (q .crossGroupActive) :=
+                  congrArg dec hqEq
+                have hCross : dec (q .crossGroupClean) = true := hReq.2.2.1
+                have hAct : dec (q .crossGroupActive) = false := hReq.2.2.2
+                exact absurd (hCross.symm.trans (hFalse.trans hAct)) (fun h => Bool.noConfusion h)
+              | succ n =>
+                exact False.elim (Nat.not_lt_of_ge
+                  (Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le n)))) hjLt)
+        | succ i2 =>
+          have hi3 : 3 ≤ i2 + 3 :=
+            Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le i2)))
+          exact False.elim (Nat.not_lt_of_ge (Nat.le_trans hi3 hij) hjLt)
+    refine ⟨hCleanMerge, fun r hrNe => ?_⟩
     have hOw : dec (q (roleObsClass .benignOneWay)) = true :=
       viable_compressed_policy_carries_oneWay_bearer
         (reads := fun w b => w = b)

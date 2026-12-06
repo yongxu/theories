@@ -6,7 +6,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T205314.474440Z",
+  "utc": "20261206T210718.125091Z",
   "frozen_and_hotspots_untouched": true,
   "tampers_checked": true,
   "scope": "Formal Theory (`理 ⊢`) pure 0-axiom (`[]`) Init-only L1 Lean 4 package for Row `CS1` (`CompressionSpillover`: PrefixAndCapacityObstruction, FiberSpilloverGenesis, FourPhaseRegimes, EvaluativeBoundaryAndSynthesis, and root barrel). Formalizes finite-prefix separator impossibility, bounded-capacity pigeonhole FiberSplit, O(1) vs |Code| >= K lower bounds, Core Fiber Spillover via Kernel.Modal.merged_reads_alike, strict ScopeLt widening beyond EndoRelevantAt, sharp carrying-margin threshold, shared-latent StandpointInvariant care, truncation-vs-spillover duality, four-phase scope genesis across a 6-role PhaseWorld, scarcity/stealth/scaling de-generalization walls, ParamIndep evaluative boundary over SpilloverSystem, and architectural surface re-gating. Limitations & Failure Walls (Rule 2): empirical correspondence with real neural networks or biological systems is outside the proof; finite prefixes never certify permanent irrelevance (`验 ⊭`); dynamics never entail ethical choices (`独 ⊭`); spillover fails under scarcity, stealth extraction, and scaling reversal.",
@@ -19,8 +19,8 @@
   },
   "source_sha256": {
     "CompressionSpillover.PrefixAndCapacityObstruction": "33e8307ef4ef05f0c84c0d05a337ad1c443ce8c899d5fe0c200efeffe0636c7e",
-    "CompressionSpillover.FiberSpilloverGenesis": "3e3a514c3c92c94281d5555f16ee2b9c9dee6be3a821dd2500ffb162eca97c64",
-    "CompressionSpillover.FourPhaseRegimes": "d93290c8cc82f5a893346463d79ba2b3a3ca29ae46fa8f043c2f202826a6d04d",
+    "CompressionSpillover.FiberSpilloverGenesis": "f7f911096f727e3c25212a89116351b24a210b7a055018d3ae5ebe9f2b1c88ec",
+    "CompressionSpillover.FourPhaseRegimes": "43a150fe0d63857ec5b26227259a18b64da1cefc26c936ad549cd444fa5445bc",
     "CompressionSpillover.EvaluativeBoundaryAndSynthesis": "d5126212833437aa996d9a64d80aac5d64e03063db20aad74d8e49d750ac719d",
     "CompressionSpillover": "1dd7f2e9d0d7d7f8d48d04c59b952719497c357e9f30d95bf46cfc2f4a2686a1"
   },
@@ -67,7 +67,7 @@
     },
     "CompressionSpillover.FiberSpilloverGenesis": {
       "file": "compression-spillover/CompressionSpillover/FiberSpilloverGenesis.lean",
-      "sha256": "3e3a514c3c92c94281d5555f16ee2b9c9dee6be3a821dd2500ffb162eca97c64",
+      "sha256": "f7f911096f727e3c25212a89116351b24a210b7a055018d3ae5ebe9f2b1c88ec",
       "axiom_policy": "zero-axiom-all-constants (Init-only L1, strictly [] across every authored and compiler constant; zero transitive Mathlib)",
       "header_imports": [
         "Becoming.Boundaries",
@@ -78,29 +78,44 @@
         "ScopeOrderFormation.WideningAndFirewall"
       ],
       "transitive_import_count": 664,
-      "total_env_constants": 13,
-      "authored_theorem_count": 10,
-      "authored_def_and_type_count": 0,
-      "compiler_helper_count": 3,
+      "total_env_constants": 40,
+      "authored_theorem_count": 13,
+      "authored_def_and_type_count": 11,
+      "compiler_helper_count": 16,
       "authored_theorems": {
         "CompressionSpillover.FiberSpilloverGenesis.carrying_margin_necessary_and_sufficient_for_spillover": [],
+        "CompressionSpillover.FiberSpilloverGenesis.carrying_margin_nonvacuity_witness": [],
         "CompressionSpillover.FiberSpilloverGenesis.carrying_margin_threshold_of_floored": [],
         "CompressionSpillover.FiberSpilloverGenesis.dual_truncation_vs_spillover": [],
         "CompressionSpillover.FiberSpilloverGenesis.floored_deficit_not_viable": [],
         "CompressionSpillover.FiberSpilloverGenesis.floored_deficit_orbit_bound": [],
         "CompressionSpillover.FiberSpilloverGenesis.floored_deficit_step_drops": [],
+        "CompressionSpillover.FiberSpilloverGenesis.marginEq_true_iff": [],
+        "CompressionSpillover.FiberSpilloverGenesis.marginFormation_noLat_fails": [],
         "CompressionSpillover.FiberSpilloverGenesis.shared_latent_induces_standpoint_invariant_care": [],
         "CompressionSpillover.FiberSpilloverGenesis.spillover_strictly_widens_beyond_endogenous_scope": [],
         "CompressionSpillover.FiberSpilloverGenesis.viable_compressed_formation_policy_carries_oneWay_bearer": [],
         "CompressionSpillover.FiberSpilloverGenesis.viable_compressed_policy_carries_oneWay_bearer": []
       },
-      "authored_defs": {},
+      "authored_defs": {
+        "CompressionSpillover.FiberSpilloverGenesis.MarginItem": [],
+        "CompressionSpillover.FiberSpilloverGenesis.MarginItem.casesOn": [],
+        "CompressionSpillover.FiberSpilloverGenesis.MarginItem.ctorElim": [],
+        "CompressionSpillover.FiberSpilloverGenesis.MarginItem.lat.elim": [],
+        "CompressionSpillover.FiberSpilloverGenesis.MarginItem.noConfusion": [],
+        "CompressionSpillover.FiberSpilloverGenesis.MarginItem.ow.elim": [],
+        "CompressionSpillover.FiberSpilloverGenesis.MarginItem.recOn": [],
+        "CompressionSpillover.FiberSpilloverGenesis.marginDraw": [],
+        "CompressionSpillover.FiberSpilloverGenesis.marginEq": [],
+        "CompressionSpillover.FiberSpilloverGenesis.marginFormation": [],
+        "CompressionSpillover.FiberSpilloverGenesis.marginRenew": []
+      },
       "authored_union_axioms": [],
       "all_constants_union_axioms": []
     },
     "CompressionSpillover.FourPhaseRegimes": {
       "file": "compression-spillover/CompressionSpillover/FourPhaseRegimes.lean",
-      "sha256": "d93290c8cc82f5a893346463d79ba2b3a3ca29ae46fa8f043c2f202826a6d04d",
+      "sha256": "43a150fe0d63857ec5b26227259a18b64da1cefc26c936ad549cd444fa5445bc",
       "axiom_policy": "zero-axiom-all-constants (Init-only L1, strictly [] across every authored and compiler constant; zero transitive Mathlib)",
       "header_imports": [
         "Becoming.FinitePrefixFirewall",
@@ -342,8 +357,8 @@
       "all_constants_union_axioms": []
     }
   },
-  "authored_theorems": 80,
-  "authored_declarations": 192,
-  "total_env_constants": 318,
+  "authored_theorems": 83,
+  "authored_declarations": 206,
+  "total_env_constants": 345,
   "authored_axioms": []
 }

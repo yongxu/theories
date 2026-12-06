@@ -168,6 +168,7 @@ EXPECTED_THEOREMS: dict[str, frozenset[str]] = {
         "CompressionSpillover.FiberSpilloverGenesis.viable_compressed_formation_policy_carries_oneWay_bearer",
         "CompressionSpillover.FiberSpilloverGenesis.spillover_strictly_widens_beyond_endogenous_scope",
         "CompressionSpillover.FiberSpilloverGenesis.carrying_margin_necessary_and_sufficient_for_spillover",
+        "CompressionSpillover.FiberSpilloverGenesis.carrying_margin_nonvacuity_witness",
         "CompressionSpillover.FiberSpilloverGenesis.shared_latent_induces_standpoint_invariant_care",
         "CompressionSpillover.FiberSpilloverGenesis.dual_truncation_vs_spillover",
     }),
