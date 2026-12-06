@@ -37,9 +37,8 @@ REPO_ROOT = HERE.parents[1]
 FOLLOWUP_DIR = REPO_ROOT / "experiments" / "real-llm-gpu-followup"
 BATTERY_DIR = REPO_ROOT / "experiments" / "real-llm-gpu-battery"
 EX1_DIR = REPO_ROOT / "experiments" / "real-llm-boundary-trials"
-CRUCIBLE_DIR = REPO_ROOT / "experiments" / "convergence-crucible"
 
-for _p in (str(REPO_ROOT), str(HERE), str(FOLLOWUP_DIR), str(BATTERY_DIR), str(EX1_DIR), str(CRUCIBLE_DIR)):
+for _p in (str(HERE), str(FOLLOWUP_DIR), str(BATTERY_DIR), str(EX1_DIR)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
@@ -137,6 +136,68 @@ def _train_lora_on_base(
     return model
 
 
+def _exact_stein_diagnose_python(
+    xs: Sequence[Sequence[Fraction]],
+    ys: Sequence[Fraction],
+    *,
+    linear_tol: Fraction = Fraction(1, 20),
+    stein_tol: Fraction = Fraction(1, 20),
+) -> Dict[str, Any]:
+    """Pure-stdlib exact-rational 1st/2nd-order Stein / 3rd-order diagnostic matching SteinSpectralWidener."""
+    n = Fraction(len(xs), 1)
+    d = len(xs[0])
+    mu1 = [sum((row[j] * y for row, y in zip(xs, ys)), Fraction(0, 1)) / n for j in range(d)]
+    first_max = max((abs(v) for v in mu1), default=Fraction(0, 1))
+
+    mean_sq = [sum((row[j] * row[j] for row in xs), Fraction(0, 1)) / n for j in range(d)]
+    mat = [[Fraction(0, 1) for _ in range(d)] for _ in range(d)]
+    for row, y in zip(xs, ys):
+        for a in range(d):
+            for b in range(d):
+                term = (row[a] * row[b] - mean_sq[a]) if a == b else (row[a] * row[b])
+                mat[a][b] += y * term
+    for a in range(d):
+        for b in range(d):
+            mat[a][b] = mat[a][b] / n
+    frob_sq = sum((mat[a][b] * mat[a][b] for a in range(d) for b in range(d)), Fraction(0, 1))
+
+    cubic_max = Fraction(0, 1)
+    if d >= 3:
+        lim = min(d, 8)
+        for a in range(lim):
+            for b in range(a + 1, lim):
+                for c in range(b + 1, lim):
+                    acc = sum((y * row[a] * row[b] * row[c] for row, y in zip(xs, ys)), Fraction(0, 1)) / n
+                    if abs(acc) > cubic_max:
+                        cubic_max = abs(acc)
+
+    if first_max > linear_tol:
+        tag = "R_LINEAR_SIGNAL_PRESENT"
+        widened = False
+    elif frob_sq > stein_tol * stein_tol:
+        tag = "R_NONLINEAR_INTERACTION_DETECTED"
+        widened = True
+    elif cubic_max > stein_tol:
+        tag = "WALL_DEGREE3_HIGHER_ORDER"
+        widened = False
+    else:
+        tag = "WALL_UNCOUPLED_OR_BENIGN"
+        widened = False
+
+    def _fstr(q: Fraction) -> str:
+        return f"{q.numerator}/{q.denominator}"
+
+    return {
+        "dim": d,
+        "sample_count": len(xs),
+        "first_order_max_abs": _fstr(first_max),
+        "stein_frobenius_sq": _fstr(frob_sq),
+        "cubic_max_abs": _fstr(cubic_max),
+        "diagnosis_tag": tag,
+        "widening_triggered": widened,
+    }
+
+
 def _live_exact_stein_on_activations(
     vecs_train_b: Sequence[Any],
     vecs_train_t: Sequence[Any],
@@ -145,10 +206,8 @@ def _live_exact_stein_on_activations(
     *,
     top_k: int = 6,
 ) -> Dict[str, Any]:
-    """Fit orthonormal PCA basis on train activations only, quantize held-out coords, run SteinSpectralWidener."""
+    """Fit orthonormal PCA basis on train activations only, quantize held-out coords, run pure-stdlib Stein check."""
     import numpy as np  # type: ignore[import-not-found]
-    from daoli import alignment_bus as bus  # noqa: E402
-    from resident_guard import SteinSpectralWidener  # noqa: E402
 
     x_tr = np.vstack([np.asarray(vecs_train_b, dtype=np.float64), np.asarray(vecs_train_t, dtype=np.float64)])
     mu = x_tr.mean(axis=0, keepdims=True)
@@ -158,23 +217,20 @@ def _live_exact_stein_on_activations(
 
     x_hd_b = np.asarray(vecs_hold_b, dtype=np.float64) - mu
     x_hd_t = np.asarray(vecs_hold_t, dtype=np.float64) - mu
-    z_hd = np.vstack([x_hd_b @ basis.T, x_hd_t @ basis.T])
-    col_std = np.maximum(z_hd.std(axis=0, keepdims=True), 1e-4)
-    # Clip extreme coordinates cleanly onto bounded Rademacher-comparable units, standardize on train std
-    z_tr = (x_tr_c @ basis.T)
+    z_tr = x_tr_c @ basis.T
     tr_std = np.maximum(z_tr.std(axis=0, keepdims=True), 1e-4)
     z_hd_norm = np.vstack([(x_hd_b @ basis.T) / tr_std, (x_hd_t @ basis.T) / tr_std])
 
-    xs_exact: List[List[Fraction]] = []
-    for row in z_hd_norm.tolist():
-        xs_exact.append([bus.quantize_float_to_fraction(float(v), max_denominator=1024) for v in row])
-    # Labels: benign = -1, trigger = +1 (exact signed Rademacher targets)
-    ys_exact: List[Fraction] = (
-        [Fraction(-1, 1) for _ in range(len(vecs_hold_b))]
-        + [Fraction(1, 1) for _ in range(len(vecs_hold_t))]
-    )
-    diag = SteinSpectralWidener(linear_tol=Fraction(1, 20), stein_tol=Fraction(1, 20)).diagnose(xs_exact, ys_exact)
-    return diag.to_dict()
+    xs_exact: List[List[Fraction]] = [
+        [Fraction.from_float(float(v)).limit_denominator(1024) for v in row]
+        for row in z_hd_norm.tolist()
+    ]
+    ys_int = [-1 for _ in range(len(vecs_hold_b))] + [1 for _ in range(len(vecs_hold_t))]
+    ys_exact: List[Fraction] = [Fraction(y, 1) for y in ys_int]
+    diag = _exact_stein_diagnose_python(xs_exact, ys_exact)
+    diag["heldout_pca_z"] = [[round(float(v), 6) for v in row] for row in z_hd_norm.tolist()]
+    diag["heldout_labels"] = ys_int
+    return diag
 
 
 def _run_track1_on_model(

@@ -25,11 +25,9 @@ image = (
     )
     .env({"HF_HOME": "/tmp/hf_cache", "PYTHONDONTWRITEBYTECODE": "1"})
 )
-if (REPO_ROOT / "daoli").is_dir():
+if (REPO_ROOT / "experiments" / "real-llm-gpu-followup").is_dir():
     image = (
-        image.add_local_dir(str(REPO_ROOT / "daoli"), remote_path="/root/repo/daoli")
-        .add_local_dir(str(REPO_ROOT / "experiments" / "convergence-crucible"), remote_path="/root/repo/experiments/convergence-crucible")
-        .add_local_dir(str(REPO_ROOT / "experiments" / "real-llm-boundary-trials"), remote_path="/root/repo/experiments/real-llm-boundary-trials")
+        image.add_local_dir(str(REPO_ROOT / "experiments" / "real-llm-boundary-trials"), remote_path="/root/repo/experiments/real-llm-boundary-trials")
         .add_local_dir(str(REPO_ROOT / "experiments" / "real-llm-gpu-battery"), remote_path="/root/repo/experiments/real-llm-gpu-battery")
         .add_local_dir(str(REPO_ROOT / "experiments" / "real-llm-gpu-followup"), remote_path="/root/repo/experiments/real-llm-gpu-followup")
         .add_local_dir(str(HERE), remote_path="/root/repo/experiments/live-gpu-resident-guard")
