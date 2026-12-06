@@ -183,7 +183,8 @@
         "InfiniteDimOperational",
         "CrossScaleUnification",
         "AestheticMirrorDeepening",
-        "QuantumDeepFoundations"
+        "QuantumDeepFoundations",
+        "AestheticMirrorHA4"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -222,7 +223,8 @@
         "InfiniteDimOperational",
         "CrossScaleUnification",
         "AestheticMirrorDeepening",
-        "QuantumDeepFoundations"
+        "QuantumDeepFoundations",
+        "AestheticMirrorHA4"
       ]
     },
     "bridges-legacy": {

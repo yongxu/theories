@@ -1736,6 +1736,20 @@
       "receipt": "structural-recurrence/structural-recurrence-verification.json",
       "checker": "structural-recurrence/check_structural_recurrence.py",
       "tamper_test": "structural-recurrence/test_structural_recurrence_tampers.py"
+    },
+    {
+      "module": "AestheticMirrorHA4",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "probe-aliasing-obstruction-multicycle-graph-frustration-and-asymmetric-two-timescale-iss",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "aesthetic-mirror-ha4/AestheticMirrorHA4.lean",
+      "receipt": "aesthetic-mirror-ha4/aesthetic-mirror-ha4-verification.json",
+      "checker": "aesthetic-mirror-ha4/check_aesthetic_mirror_ha4.py",
+      "tamper_test": "aesthetic-mirror-ha4/test_aesthetic_mirror_ha4_tampers.py"
     }
   ]
 }
