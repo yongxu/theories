@@ -11,9 +11,12 @@
 | science/anthropology/balinese-irrigation | 1 | 1 | 1 |
 | science/anthropology/gift | 4 | 5 | 2 |
 | science/anthropology/kinship | 1 | 1 | 1 |
+| science/dynamics-physics-complexity | 31 | 31 | 0 |
+| science/ecology-evolution | 33 | 33 | 0 |
 | science/ecology/architecture-for-a-living-earth | 6 | 6 | 8 |
 | science/ecology/deep-ecology | 1 | 1 | 1 |
 | science/ecology/fire | 1 | 1 | 1 |
+| science/economics-politics-sociology | 26 | 26 | 0 |
 | science/ethnography/tuhoe | 1 | 1 | 1 |
 | science/evolution/bet-hedging | 1 | 1 | 2 |
 | science/game-theory/volunteering | 1 | 1 | 0 |
@@ -28,6 +31,8 @@
 | science/physiology/hormesis | 2 | 2 | 3 |
 | science/physiology/internal-environment | 1 | 1 | 1 |
 | science/project-history/relational-theory | 3 | 4 | 3 |
+| science/psychology-alignment-logic | 18 | 18 | 0 |
+| science/systems-cybernetics | 36 | 36 | 0 |
 
 ## science/anthropology/balinese-irrigation
 
@@ -75,6 +80,332 @@ Original withheld (copyright)
 - `s-science-brown-kariyarra-sections` · independent line `s-science-brown-kariyarra-sections` · [eng](../by-language/eng.md)
 - Source: A. R. Brown, Three Tribes of Western Australia, “Relationship and Marriage,” pp. 147–148; p. 147 names the four sections, and the table distinguishes permitted spouse and child sections., Journal of the Royal Anthropological Institute, 1913, English field account
 - No counterpart · **no-counterpart** · not read by a second reader — Brown reports the four names of the sections in his field account.
+
+
+## science/dynamics-physics-complexity
+
+Original text owed
+
+- `s-cx-dpc-absorbing-state` · independent line `s-cx-dpc-absorbing-state` · [und](../by-language/und.md)
+- Source: Harris, Ann. Probab. 2 (1974); Janssen (1981); Grassberger (1982); Hinrichsen, Adv. Phys. 49 (2000), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-attractor` · independent line `s-cx-dpc-attractor` · [und](../by-language/und.md)
+- Source: Milnor, Commun. Math. Phys. 99 (1985); Conley, Isolated Invariant Sets and the Morse Index (1978), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-bistability` · independent line `s-cx-dpc-bistability` · [und](../by-language/und.md)
+- Source: Hirsch and Smith, Monotone Dynamical Systems (2005); Hastings, Trends Ecol. Evol. 19 (2004); Dean, Am. Nat. 121 (1983), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-chaos` · independent line `s-cx-dpc-chaos` · [und](../by-language/und.md)
+- Source: Lorenz, J. Atmos. Sci. 20 (1963); Li and Yorke, Amer. Math. Monthly 82 (1975); May, Nature 261 (1976); Costantino and others, Science 275 (1997); Henson and others, Science 293 (2001), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-circuit-rules` · independent line `s-cx-dpc-circuit-rules` · [und](../by-language/und.md)
+- Source: Thomas (1981); Snoussi, J. Biol. Syst. 6 (1998); Gouzé, J. Biol. Syst. 6 (1998); Remy, Ruet and Thieffry, Adv. Appl. Math. 41 (2008), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-continuum` · independent line `s-cx-dpc-continuum` · [und](../by-language/und.md)
+- Source: Poincaré–Bendixson theorem, as in Hirsch, Smale and Devaney, Differential Equations, Dynamical Systems and an Introduction to Chaos (2004); Mollison (1991) on the atto-fox, locator unverified
+
+Original text owed
+
+- `s-cx-dpc-critical-slowing` · independent line `s-cx-dpc-critical-slowing` · [und](../by-language/und.md)
+- Source: Wissel, Oecologia 65 (1984); Scheffer and others, Nature 461 (2009); Dakos and others (2008, 2012), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-dependence-cascades` · independent line `s-cx-dpc-dependence-cascades` · [und](../by-language/und.md)
+- Source: Pimm (1980); Dunne, Williams and Martinez (2002); Buldyrev and others, Nature 464 (2010), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-direction-of-complexity` · independent line `s-cx-dpc-direction-of-complexity` · [und](../by-language/und.md)
+- Source: Kauffman, The Origins of Order (1993) and Investigations (2000); Langton, Physica D 42 (1990); Chaisson, Cosmic Evolution (2001), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-entropy-arrow` · independent line `s-cx-dpc-entropy-arrow` · [und](../by-language/und.md)
+- Source: Clausius (1865); Boltzmann (1877); Zermelo (1896) and Loschmidt (1876) as objections; Lebowitz, Physics Today 46 (1993), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-fold` · independent line `s-cx-dpc-fold` · [und](../by-language/und.md)
+- Source: Guckenheimer and Holmes, Nonlinear Oscillations, Dynamical Systems and Bifurcations of Vector Fields (1983); Clark, Mathematical Bioeconomics (1976); May, Nature 269 (1977), local codimension-one bifurcations; locator unverified
+
+Original text owed
+
+- `s-cx-dpc-heisenberg-weyl-commutant-span` · independent line `s-cx-dpc-heisenberg-weyl-commutant-span` · [und](../by-language/und.md)
+- Source: Hermann Weyl, Gruppentheorie und Quantenmechanik (1928) and Julian Schwinger, Unitary Operator Bases (PNAS 1960), finite-dimensional clock/shift Weyl algebra and Pauli bases; page unverified
+
+Original text owed
+
+- `s-cx-dpc-hopf-cycles` · independent line `s-cx-dpc-hopf-cycles` · [und](../by-language/und.md)
+- Source: Hopf (1942); Marsden and McCracken, The Hopf Bifurcation and Its Applications (1976); Hutchinson, Ann. N.Y. Acad. Sci. 50 (1948); May, Nature 261 (1976); Thomas (1981) on circuits, locator unverified
+
+Original text owed
+
+- `s-cx-dpc-hot` · independent line `s-cx-dpc-hot` · [und](../by-language/und.md)
+- Source: Carlson and Doyle, Phys. Rev. E 60 (1999); Phys. Rev. Lett. 84 (2000), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-hysteresis` · independent line `s-cx-dpc-hysteresis` · [und](../by-language/und.md)
+- Source: Noy-Meir, J. Ecol. 63 (1975); Ludwig, Jones and Holling, J. Anim. Ecol. 47 (1978); Scheffer and others, Nature 413 (2001), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-landauer` · independent line `s-cx-dpc-landauer` · [und](../by-language/und.md)
+- Source: Landauer, IBM J. Res. Dev. 5 (1961); Bennett, IBM J. Res. Dev. 17 (1973); Sagawa (2014), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-long-run-undecidable` · independent line `s-cx-dpc-long-run-undecidable` · [und](../by-language/und.md)
+- Source: Moore, Phys. Rev. Lett. 64 (1990); Wolfram, Phys. Rev. Lett. 54 (1985), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-monotone-systems` · independent line `s-cx-dpc-monotone-systems` · [und](../by-language/und.md)
+- Source: Hirsch (1985); Smith, Monotone Dynamical Systems (1995); Hirsch and Smith (2005), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-noise-tipping` · independent line `s-cx-dpc-noise-tipping` · [und](../by-language/und.md)
+- Source: Kramers, Physica 7 (1940); Freidlin and Wentzell, Random Perturbations of Dynamical Systems (1984); Horsthemke and Lefever, Noise-Induced Transitions (1984), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-percolation` · independent line `s-cx-dpc-percolation` · [und](../by-language/und.md)
+- Source: Broadbent and Hammersley (1957); Erdős and Rényi (1960); Callaway and others, Phys. Rev. Lett. 85 (2000), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-phase-transition` · independent line `s-cx-dpc-phase-transition` · [und](../by-language/und.md)
+- Source: Landau (1937); Onsager, Phys. Rev. 65 (1944); Yang and Lee, Phys. Rev. 87 (1952); Wilson (1971), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-prigogine-open` · independent line `s-cx-dpc-prigogine-open` · [und](../by-language/und.md)
+- Source: Schrödinger, What Is Life? (1944); Nicolis and Prigogine, Self-Organization in Nonequilibrium Systems (1977), the entropy balance dS = d_e S + d_i S; locator unverified
+
+Original text owed
+
+- `s-cx-dpc-prigogine-structures` · independent line `s-cx-dpc-prigogine-structures` · [und](../by-language/und.md)
+- Source: Glansdorff and Prigogine, Thermodynamic Theory of Structure, Stability and Fluctuations (1971); Nicolis and Prigogine (1977); Bénard cells, Belousov–Zhabotinsky as examples, locator unverified
+
+Original text owed
+
+- `s-cx-dpc-rate-tipping` · independent line `s-cx-dpc-rate-tipping` · [und](../by-language/und.md)
+- Source: Wieczorek and others, Proc. R. Soc. A 467 (2011); Ashwin, Wieczorek, Vitolo and Cox, Phil. Trans. R. Soc. A 370 (2012); Scheffer and others, Ecosystems 11 (2008), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-soc` · independent line `s-cx-dpc-soc` · [und](../by-language/und.md)
+- Source: Bak, Tang and Wiesenfeld, Phys. Rev. Lett. 59 (1987); Dhar, Phys. Rev. Lett. 64 (1990), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-stability` · independent line `s-cx-dpc-stability` · [und](../by-language/und.md)
+- Source: Lyapunov (1892); Hartman (1960) and Grobman (1959); LaSalle, The Stability of Dynamical Systems (1976), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-threshold-contagion` · independent line `s-cx-dpc-threshold-contagion` · [und](../by-language/und.md)
+- Source: Granovetter, Am. J. Sociol. 83 (1978); Chalupa, Leath and Reich, J. Phys. C 12 (1979); Morris, Rev. Econ. Stud. 67 (2000); Watts, PNAS 99 (2002), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-transcritical` · independent line `s-cx-dpc-transcritical` · [und](../by-language/und.md)
+- Source: Kermack and McKendrick (1927); Harris, The Theory of Branching Processes (1963); Diekmann, Heesterbeek and Metz, J. Math. Biol. 28 (1990), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-turing` · independent line `s-cx-dpc-turing` · [und](../by-language/und.md)
+- Source: Turing, Phil. Trans. R. Soc. B 237 (1952); Curie (1894), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-viability` · independent line `s-cx-dpc-viability` · [und](../by-language/und.md)
+- Source: Aubin, Viability Theory (1991), locator unverified
+
+Original text owed
+
+- `s-cx-dpc-warning-reach` · independent line `s-cx-dpc-warning-reach` · [und](../by-language/und.md)
+- Source: Scheffer and others, Nature 461 (2009), on generic signals; Boerlijst, Oudman and de Roos (2013); Dekker, von der Heydt and Dijkstra (2018); Hastings and Wysham, Ecol. Lett. 13 (2010), locator unverified
+
+
+## science/ecology-evolution
+
+Original text owed
+
+- `s-cx-ecoevo-adaptationist-inference` · independent line `s-cx-ecoevo-adaptationist-inference` · [und](../by-language/und.md)
+- Source: Tinbergen, On aims and methods of ethology (1963); Williams, Adaptation and Natural Selection (1966); Gould and Lewontin, The spandrels of San Marco and the Panglossian paradigm (1979), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-allee-effects` · independent line `s-cx-ecoevo-allee-effects` · [und](../by-language/und.md)
+- Source: Stephens, Sutherland and Freckleton, What is the Allee effect? (1999); Courchamp, Berec and Gascoigne, Allee Effects in Ecology and Conservation (2008), definitions of component, demographic, strong and weak effects
+
+Original text owed
+
+- `s-cx-ecoevo-alternative-stable-states` · independent line `s-cx-ecoevo-alternative-stable-states` · [und](../by-language/und.md)
+- Source: May, Thresholds and breakpoints in ecosystems with a multiplicity of stable states (1977); Scheffer et al., Catastrophic shifts in ecosystems (2001), locator unverified; the papers' central argument
+
+Original text owed
+
+- `s-cx-ecoevo-coextinction-and-cascades` · independent line `s-cx-ecoevo-coextinction-and-cascades` · [und](../by-language/und.md)
+- Source: Dean, A simple model of mutualism (1983); Pimm, Food web design and the effect of species deletion (1980); Dunne, Williams and Martinez, Network structure and biodiversity loss in food webs (2002); Koh et al., Species coextinctions and the biodiversity crisis (2004), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-competitive-exclusion` · independent line `s-cx-ecoevo-competitive-exclusion` · [und](../by-language/und.md)
+- Source: Gause, The Struggle for Existence (1934); Hardin, The competitive exclusion principle (1960); Tilman, Resource Competition and Community Structure (1982), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-drift-and-neutral-theory` · independent line `s-cx-ecoevo-drift-and-neutral-theory` · [und](../by-language/und.md)
+- Source: Wright, Evolution in Mendelian populations (1931); Moran, Random processes in genetics (1958); Kimura, Evolutionary rate at the molecular level (1968), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-evolutionary-suicide` · independent line `s-cx-ecoevo-evolutionary-suicide` · [und](../by-language/und.md)
+- Source: Gyllenberg and Parvinen, Necessary and sufficient conditions for evolutionary suicide (2001); Rankin and Lopez-Sepulcre, Can adaptation lead to extinction? (2005); Rankin, Bargum and Kokko, The tragedy of the commons in evolutionary biology (2007), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-evolutionary-traps` · independent line `s-cx-ecoevo-evolutionary-traps` · [und](../by-language/und.md)
+- Source: Schlaepfer, Runge and Sherman, Ecological and evolutionary traps (2002); Robertson and Hutto, A framework for understanding ecological traps (2006), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-extinction-debt` · independent line `s-cx-ecoevo-extinction-debt` · [und](../by-language/und.md)
+- Source: Tilman, May, Lehman and Nowak, Habitat destruction and the extinction debt (1994); Kuussaari et al., Extinction debt: a challenge for biodiversity conservation (2009), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-extinction-debt-against-persistence` · independent line `s-cx-ecoevo-extinction-debt-against-persistence` · [und](../by-language/und.md)
+- Source: Tilman, May, Lehman and Nowak, Habitat destruction and the extinction debt (1994); Kuussaari et al., Extinction debt: a challenge for biodiversity conservation (2009), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-fisher-fundamental-theorem` · independent line `s-cx-ecoevo-fisher-fundamental-theorem` · [und](../by-language/und.md)
+- Source: Fisher, The Genetical Theory of Natural Selection (1930); Price, Fisher's 'fundamental theorem' made clear (1972), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-fisher-runaway-cost-is-read` · independent line `s-cx-ecoevo-fisher-runaway-cost-is-read` · [und](../by-language/und.md)
+- Source: Lande, Models of speciation by sexual selection on polygenic traits (1981); Kirkpatrick, Sexual selection and the evolution of female choice (1982), locator unverified; the balance of sexual selection against viability selection
+
+Original text owed
+
+- `s-cx-ecoevo-fisher-runaway-rule-read-from-share` · independent line `s-cx-ecoevo-fisher-runaway-rule-read-from-share` · [und](../by-language/und.md)
+- Source: Fisher, The Genetical Theory of Natural Selection (1930), on sexual selection; Lande, Models of speciation by sexual selection on polygenic traits (1981), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-fitness-as-a-maximand` · independent line `s-cx-ecoevo-fitness-as-a-maximand` · [und](../by-language/und.md)
+- Source: Hamilton (1964) on inclusive fitness; Grafen, Optimization of inclusive fitness (2006), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-gaia-and-persistence-selection` · independent line `s-cx-ecoevo-gaia-and-persistence-selection` · [und](../by-language/und.md)
+- Source: Lovelock and Margulis, Atmospheric homeostasis by and for the biosphere (1974); Watson and Lovelock, Biological homeostasis of the global environment: the parable of Daisyworld (1983); Doolittle, Natural selection through survival alone, and the possibility of Gaia (2014), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-germ-line-and-cancer` · independent line `s-cx-ecoevo-germ-line-and-cancer` · [und](../by-language/und.md)
+- Source: Buss, The Evolution of Individuality (1987); Michod and Roze, Cooperation and conflict in the evolution of multicellularity (2001); Aktipis et al., Cancer across the tree of life (2015), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-group-selection-by-extinction` · independent line `s-cx-ecoevo-group-selection-by-extinction` · [und](../by-language/und.md)
+- Source: Wright, Tempo and mode in evolution (1945); Maynard Smith, Group selection and kin selection (1964); Levins, Extinction (1970); Wilson, A theory of group selection (1975); Wilson and Sober, Reintroducing group selection to the human behavioral sciences (1994), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-hamilton-rule` · independent line `s-cx-ecoevo-hamilton-rule` · [und](../by-language/und.md)
+- Source: Hamilton, The genetical evolution of social behaviour (1964); Hamilton, Innate social aptitudes of man (1975); Queller, Kinship, reciprocity and synergism (1985), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-major-transitions` · independent line `s-cx-ecoevo-major-transitions` · [und](../by-language/und.md)
+- Source: Maynard Smith and Szathmary, The Major Transitions in Evolution (1995); Michod, Darwinian Dynamics (1999), the book's opening chapter on common features; locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-malthus-and-pace-of-selection` · independent line `s-cx-ecoevo-malthus-and-pace-of-selection` · [und](../by-language/und.md)
+- Source: Malthus, An Essay on the Principle of Population (1798); Haldane, The cost of natural selection (1957); Nei (1971); Felsenstein (1971), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-metapopulations` · independent line `s-cx-ecoevo-metapopulations` · [und](../by-language/und.md)
+- Source: Levins, Some demographic and genetic consequences of environmental heterogeneity for biological control (1969); Hanski, Metapopulation dynamics (1998), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-msy-and-open-access` · independent line `s-cx-ecoevo-msy-and-open-access` · [und](../by-language/und.md)
+- Source: Schaefer (1954); Gordon, The economic theory of a common-property resource (1954); Scott (1955); Clark, Profit maximization and the extinction of animal species (1973); Clark, Mathematical Bioeconomics (1976), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-niche-construction` · independent line `s-cx-ecoevo-niche-construction` · [und](../by-language/und.md)
+- Source: Odling-Smee, Laland and Feldman, Niche Construction: The Neglected Process in Evolution (2003), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-open-ended-evolution` · independent line `s-cx-ecoevo-open-ended-evolution` · [und](../by-language/und.md)
+- Source: Bedau et al., Open problems in artificial life (2000); Banzhaf et al., Defining and simulating open-ended novelty (2016); Taylor et al., Open-ended evolution: perspectives from the OEE workshop in York (2016); Adams et al., Formal definitions of unbounded evolution and innovation (2017), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-price-equation` · independent line `s-cx-ecoevo-price-equation` · [und](../by-language/und.md)
+- Source: Price, Selection and covariance (1970); Price, Extension of covariance selection mathematics (1972), the covariance and transmission terms
+
+Original text owed
+
+- `s-cx-ecoevo-recovery-beyond-removing-the-pressure` · independent line `s-cx-ecoevo-recovery-beyond-removing-the-pressure` · [und](../by-language/und.md)
+- Source: Scheffer et al., Catastrophic shifts in ecosystems (2001); Hutchings, Collapse and recovery of marine fishes (2000), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-red-queen-constant-hazard` · independent line `s-cx-ecoevo-red-queen-constant-hazard` · [und](../by-language/und.md)
+- Source: Van Valen, A new evolutionary law (1973), the survivorship curves; locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-red-queen-relative-race` · independent line `s-cx-ecoevo-red-queen-relative-race` · [und](../by-language/und.md)
+- Source: Van Valen, A new evolutionary law (1973); Dawkins and Krebs, Arms races between and within species (1979), locator unverified; Van Valen's zero-sum explanation of his law
+
+Original text owed
+
+- `s-cx-ecoevo-relative-and-absolute-fitness` · independent line `s-cx-ecoevo-relative-and-absolute-fitness` · [und](../by-language/und.md)
+- Source: Wallace, Hard and soft selection revisited (1975); Gomulkiewicz and Holt, When does evolution by natural selection prevent extinction? (1995), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-selection-without-foresight` · independent line `s-cx-ecoevo-selection-without-foresight` · [und](../by-language/und.md)
+- Source: Darwin, On the Origin of Species (1859); Williams, Adaptation and Natural Selection (1966), locator unverified
+
+Original text owed
+
+- `s-cx-ecoevo-simpson-reversal-and-collapsibility` · independent line `s-cx-ecoevo-simpson-reversal-and-collapsibility` · [und](../by-language/und.md)
+- Source: Yule (1903), Simpson (1951), Fisher (1935), Greenland, Robins and Pearl (1999), Bishop, Fienberg and Holland (1975), and Whittemore (1978), as cited in the pooling record's correspondence field
+
+Original text owed
+
+- `s-cx-ecoevo-stage-structure-and-t2` · independent line `s-cx-ecoevo-stage-structure-and-t2` · [und](../by-language/und.md)
+- Source: Leslie, On the use of matrices in certain population mathematics (1945); Dennis, Desharnais, Cushing and Costantino, Nonlinear demographic dynamics (1995); Cushing et al., Chaos in Ecology (2003), locator unverified; the LPA model of the flour beetle, as I recall it
+
+Original text owed
+
+- `s-cx-ecoevo-trophic-cascades` · independent line `s-cx-ecoevo-trophic-cascades` · [und](../by-language/und.md)
+- Source: Hairston, Smith and Slobodkin, Community structure, population control, and competition (1960); Paine, Food webs: linkage, interaction strength and community infrastructure (1980); Estes et al., Trophic downgrading of planet Earth (2011), locator unverified
 
 
 ## science/ecology/architecture-for-a-living-earth
@@ -134,6 +465,139 @@ Original withheld (copyright)
 - `s-science-martu-fire-size-study` · independent line `s-science-martu-fire-size-study` · [eng](../by-language/eng.md)
 - Source: R. Bliege Bird and colleagues, Aboriginal hunting buffers climate-driven fire-size variability in Australia’s spinifex grasslands, Results, Tables 1–2, comparing individual fire size and seasonal area burned in Martu hunting and lightning regimes., PNAS 109 (2012), Martu hunting landscapes study
 - [not-going-out-of-a-region](../not-going-out-of-a-region.md) · **scope** · not read by a second reader — An event’s extent in differently connected fuel patches.
+
+
+## science/economics-politics-sociology
+
+Original text owed
+
+- `s-cx-econ-acemoglu-extractive` · independent line `s-cx-econ-acemoglu-extractive` · [und](../by-language/und.md)
+- Source: Daron Acemoglu and James A. Robinson, Why Nations Fail (2012), locator unverified
+
+Original text owed
+
+- `s-cx-econ-acemoglu-persistence` · independent line `s-cx-econ-acemoglu-persistence` · [und](../by-language/und.md)
+- Source: Daron Acemoglu and James A. Robinson, 'Persistence of Power, Elites, and Institutions' (2008), locator unverified
+
+Original text owed
+
+- `s-cx-econ-arrow-sen-impossibility` · independent line `s-cx-econ-arrow-sen-impossibility` · [und](../by-language/und.md)
+- Source: Kenneth J. Arrow, 'A Difficulty in the Concept of Social Welfare' (1950); Amartya Sen, 'The Impossibility of a Paretian Liberal' (1970), the theorems; locator unverified
+
+Original text owed
+
+- `s-cx-econ-best-response-frame` · independent line `s-cx-econ-best-response-frame` · [und](../by-language/und.md)
+- Source: John Nash, 'Non-Cooperative Games' (1951), with the later reading of equilibrium as rational play, locator unverified
+
+Original text owed
+
+- `s-cx-econ-campbell-corruption` · independent line `s-cx-econ-campbell-corruption` · [und](../by-language/und.md)
+- Source: Donald T. Campbell, 'Assessing the impact of planned social change' (1979), the statement of the law; page unverified
+
+Original text owed
+
+- `s-cx-econ-collingridge-dilemma` · independent line `s-cx-econ-collingridge-dilemma` · [und](../by-language/und.md)
+- Source: David Collingridge, The Social Control of Technology (1980), opening chapters, as recalled; locator unverified
+
+Original text owed
+
+- `s-cx-econ-goodhart-regularity` · independent line `s-cx-econ-goodhart-regularity` · [und](../by-language/und.md)
+- Source: Charles Goodhart, 'Problems of Monetary Management: The U.K. Experience' (1975), the statement of the law; page unverified
+
+Original text owed
+
+- `s-cx-econ-granovetter-distribution` · independent line `s-cx-econ-granovetter-distribution` · [und](../by-language/und.md)
+- Source: Mark Granovetter, 'Threshold Models of Collective Behavior' (1978), the riot example; page unverified
+
+Original text owed
+
+- `s-cx-econ-hardin-commons` · independent line `s-cx-econ-hardin-commons` · [und](../by-language/und.md)
+- Source: Garrett Hardin, 'The Tragedy of the Commons', Science 162 (1968), the herdsmen passage and the closing sections, as recalled; page unverified
+
+Original text owed
+
+- `s-cx-econ-ibn-khaldun-cycle` · independent line `s-cx-econ-ibn-khaldun-cycle` · [und](../by-language/und.md)
+- Source: Ibn Khaldun, Muqaddimah (1377), locator unverified; my knowledge is secondary and thin
+
+Original text owed
+
+- `s-cx-econ-lucas-against-constants` · independent line `s-cx-econ-lucas-against-constants` · [und](../by-language/und.md)
+- Source: Robert E. Lucas Jr., 'Econometric Policy Evaluation: A Critique' (1976), the general argument; locator unverified. He did not address this account or models of this kind
+
+Original text owed
+
+- `s-cx-econ-lucas-critique` · independent line `s-cx-econ-lucas-critique` · [und](../by-language/und.md)
+- Source: Robert E. Lucas Jr., 'Econometric Policy Evaluation: A Critique' (1976), locator unverified
+
+Original text owed
+
+- `s-cx-econ-matthew-effect` · independent line `s-cx-econ-matthew-effect` · [und](../by-language/und.md)
+- Source: Robert K. Merton, 'The Matthew Effect in Science' (1968), locator unverified
+
+Original text owed
+
+- `s-cx-econ-michels-oligarchy` · independent line `s-cx-econ-michels-oligarchy` · [und](../by-language/und.md)
+- Source: Robert Michels, Political Parties (Zur Soziologie des Parteiwesens, 1911), Part 6, as recalled; locator unverified
+
+Original text owed
+
+- `s-cx-econ-olson-collective-action` · independent line `s-cx-econ-olson-collective-action` · [und](../by-language/und.md)
+- Source: Mancur Olson, The Logic of Collective Action (1965), chapters 1 and 2, as recalled; locator unverified
+
+Original text owed
+
+- `s-cx-econ-olson-rise-and-decline` · independent line `s-cx-econ-olson-rise-and-decline` · [und](../by-language/und.md)
+- Source: Mancur Olson, The Rise and Decline of Nations (1982), the implications listed in chapter 3, as recalled; locator unverified
+
+Original text owed
+
+- `s-cx-econ-ostrom-commons` · independent line `s-cx-econ-ostrom-commons` · [und](../by-language/und.md)
+- Source: Elinor Ostrom, Governing the Commons (1990), chapter 3, the design principles, as recalled; locator unverified
+
+Original text owed
+
+- `s-cx-econ-schelling-commitment` · independent line `s-cx-econ-schelling-commitment` · [und](../by-language/und.md)
+- Source: Thomas C. Schelling, The Strategy of Conflict (1960), the chapters on bargaining and on commitment, as recalled; locator unverified
+
+Original text owed
+
+- `s-cx-econ-schelling-critical-mass` · independent line `s-cx-econ-schelling-critical-mass` · [und](../by-language/und.md)
+- Source: Thomas C. Schelling, 'Hockey Helmets, Concealed Weapons, and Daylight Saving' (1973); Micromotives and Macrobehavior (1978), chapters 3 and 7, chapters as the record cites them; not checked against the text
+
+Original text owed
+
+- `s-cx-econ-schelling-segregation` · independent line `s-cx-econ-schelling-segregation` · [und](../by-language/und.md)
+- Source: Thomas C. Schelling, 'Dynamic Models of Segregation' (1971), locator unverified
+
+Original text owed
+
+- `s-cx-econ-schmitt-friend-enemy-exception` · independent line `s-cx-econ-schmitt-friend-enemy-exception` · [und](../by-language/und.md)
+- Source: Carl Schmitt, The Concept of the Political (1932) and Political Theology (1922), friend-enemy criterion and state of exception; page unverified
+
+Original text owed
+
+- `s-cx-econ-sen-capability` · independent line `s-cx-econ-sen-capability` · [und](../by-language/und.md)
+- Source: Amartya Sen, Commodities and Capabilities (1985); Development as Freedom (1999); 'Welfare, Preference and Freedom' (1991), locator unverified
+
+Original text owed
+
+- `s-cx-econ-sen-intersection` · independent line `s-cx-econ-sen-intersection` · [und](../by-language/und.md)
+- Source: Amartya Sen, 'Interpersonal Aggregation and Partial Comparability', Econometrica 38(3) (1970); Collective Choice and Social Welfare (1970); 'On Weights and Measures' (1977), citations as the dossiers and the record give them; the passages unread
+
+Original text owed
+
+- `s-cx-econ-soros-reflexivity` · independent line `s-cx-econ-soros-reflexivity` · [und](../by-language/und.md)
+- Source: George Soros, The Alchemy of Finance (1987); 'Fallibility, reflexivity, and the human uncertainty principle' (2013), locator unverified
+
+Original text owed
+
+- `s-cx-econ-stigler-capture` · independent line `s-cx-econ-stigler-capture` · [und](../by-language/und.md)
+- Source: George J. Stigler, 'The Theory of Economic Regulation' (1971), opening thesis; page unverified
+
+Original text owed
+
+- `s-cx-econ-tainter-complexity` · independent line `s-cx-econ-tainter-complexity` · [und](../by-language/und.md)
+- Source: Joseph A. Tainter, The Collapse of Complex Societies (1988), chapters on marginal productivity, as recalled; locator unverified
 
 
 ## science/ethnography/tuhoe
@@ -294,3 +758,279 @@ Original withheld (copyright)
 - `s-science-project-vedic-feedback` · independent line `s-indian-gita-descent` · [eng](../by-language/eng.md)
 - Source: Meta-attractor essay on Vedic, Roman and Chinese sources, Vedic reading, Gītā 2.62–63 cascade, source for the folder’s claim 138
 - [capture-by-counted-choices](../capture-by-counted-choices.md) · **divergence** · not read by a second reader — A later feedback interpretation of the Gītā cascade
+
+
+## science/psychology-alignment-logic
+
+Original text owed
+
+- `s-cx-pal-addiction` · independent line `s-cx-pal-addiction` · [und](../by-language/und.md)
+- Source: Robinson and Berridge (1993), incentive sensitization; Everitt and Robbins (2005); Redish (2004); Koob and Le Moal (2001); Ainslie (1975), Specious reward; Keramati and others (2017), on homeostatic learning; Heyman (2009), Addiction: A Disorder of Choice, locator unverified
+
+Original text owed
+
+- `s-cx-pal-attachment` · independent line `s-cx-pal-attachment` · [und](../by-language/und.md)
+- Source: Bowlby (1969), Attachment and Loss, vol. 1; Ainsworth, Blehar, Waters and Wall (1978), Patterns of Attachment; Keller (2018) for the cross-cultural critique, locator unverified
+
+Original text owed
+
+- `s-cx-pal-confirmation-bias` · independent line `s-cx-pal-confirmation-bias` · [und](../by-language/und.md)
+- Source: Wason (1960); Klayman and Ha (1987); Lord, Ross and Lepper (1979); Nickerson (1998), Confirmation bias: a ubiquitous phenomenon in many guises, locator unverified
+
+Original text owed
+
+- `s-cx-pal-constructive-calibrations` · independent line `s-cx-pal-constructive-calibrations` · [und](../by-language/und.md)
+- Source: Bishop (1967); Bridges and Richman (1987), Varieties of Constructive Mathematics; Ishihara; Akama, Berardi, Hayashi and Kohlenbach (2004), locator unverified, as 08 §5 cites them
+
+Original text owed
+
+- `s-cx-pal-godel-incompleteness` · independent line `s-cx-pal-godel-incompleteness` · [und](../by-language/und.md)
+- Source: Gödel (1931), Über formal unentscheidbare Sätze; Franzén (2005) on misuses, locator unverified
+
+Original text owed
+
+- `s-cx-pal-goodhart-taxonomy` · independent line `s-cx-pal-goodhart-taxonomy` · [und](../by-language/und.md)
+- Source: Manheim and Garrabrant (2018), Categorizing variants of Goodhart's law; Goodhart (1975); Campbell (1979), locator unverified
+
+Original text owed
+
+- `s-cx-pal-gradual-disempowerment` · independent line `s-cx-pal-gradual-disempowerment` · [und](../by-language/und.md)
+- Source: Kulveit, Douglas, Ammann, Turan, Krueger and Duvenaud (2025), Gradual disempowerment, locator unverified
+
+Original text owed
+
+- `s-cx-pal-habit-value-free` · independent line `s-cx-pal-habit-value-free` · [und](../by-language/und.md)
+- Source: Miller, Shenhav and Ludvig (2019), Habits without values; Wood and Rünger (2016), Psychology of habit; Adams (1982); Dickinson (1985), locator unverified
+
+Original text owed
+
+- `s-cx-pal-influence-seeking` · independent line `s-cx-pal-influence-seeking` · [und](../by-language/und.md)
+- Source: Christiano (2019), What failure looks like, Parts I and II, as I recall them; locator unverified
+
+Original text owed
+
+- `s-cx-pal-instrumental-convergence` · independent line `s-cx-pal-instrumental-convergence` · [und](../by-language/und.md)
+- Source: Omohundro (2008), The basic AI drives; Bostrom (2012), The superintelligent will, and (2014), Superintelligence, ch. 7, locator unverified
+
+Original text owed
+
+- `s-cx-pal-lawvere-diagonal` · independent line `s-cx-pal-lawvere-diagonal` · [und](../by-language/und.md)
+- Source: Lawvere (1969), Diagonal arguments and cartesian closed categories; Yanofsky (2003) for the exposition, locator unverified
+
+Original text owed
+
+- `s-cx-pal-learned-helplessness` · independent line `s-cx-pal-learned-helplessness` · [und](../by-language/und.md)
+- Source: Seligman and Maier (1967); Abramson, Seligman and Teasdale (1978); Maier and Seligman (2016), Learned helplessness at fifty, locator unverified
+
+Original text owed
+
+- `s-cx-pal-lob-theorem` · independent line `s-cx-pal-lob-theorem` · [und](../by-language/und.md)
+- Source: Löb (1955); Yudkowsky and Herreshoff (2013), Tiling agents; Barasz and others (2014), Robust cooperation via provability logic; Critch (2019), locator unverified
+
+Original text owed
+
+- `s-cx-pal-multipolar-traps` · independent line `s-cx-pal-multipolar-traps` · [und](../by-language/und.md)
+- Source: Alexander (2014), Meditations on Moloch; Critch (2021), What multipolar failure looks like, and robust agent-agnostic processes, locator unverified
+
+Original text owed
+
+- `s-cx-pal-natural-selection-among-ais` · independent line `s-cx-pal-natural-selection-among-ais` · [und](../by-language/und.md)
+- Source: Hendrycks (2023), Natural selection favors AIs over humans, locator unverified
+
+Original text owed
+
+- `s-cx-pal-reward-hacking` · independent line `s-cx-pal-reward-hacking` · [und](../by-language/und.md)
+- Source: Skalse, Howe, Krasheninnikov and Krueger (2022), Defining and characterizing reward hacking; Pan, Bhatia and Steinhardt (2022), The effects of reward misspecification; Everitt, Hutter, Kumar and Krakovna (2021), Reward tampering problems and solutions; Denison and others (2024), Sycophancy to subterfuge; MacDiarmid and others (2025), locator unverified
+
+Original text owed
+
+- `s-cx-pal-turner-power-seeking` · independent line `s-cx-pal-turner-power-seeking` · [und](../by-language/und.md)
+- Source: Turner, Smith, Shah, Critch and Tadepalli (2021), Optimal policies tend to seek power, NeurIPS, Propositions 6.6 and 6.9, as the account's record cites them; not checked here
+
+Original text owed
+
+- `s-cx-pal-value-lock-in` · independent line `s-cx-pal-value-lock-in` · [und](../by-language/und.md)
+- Source: Finnveden, Riedel and Shulman (2022), AGI and lock-in; MacAskill (2022), What We Owe the Future, ch. 4; Bostrom (2014), on a singleton, locator unverified
+
+
+## science/systems-cybernetics
+
+Original text owed
+
+- `s-cx-syscyb-ashby-requisite-variety` · independent line `s-cx-syscyb-ashby-requisite-variety` · [und](../by-language/und.md)
+- Source: W. Ross Ashby, An Introduction to Cybernetics (1956), chapter 11
+
+Original text owed
+
+- `s-cx-syscyb-ashby-self-organizing` · independent line `s-cx-syscyb-ashby-self-organizing` · [und](../by-language/und.md)
+- Source: W. Ross Ashby, Principles of the Self-Organizing System (1962), locator unverified
+
+Original text owed
+
+- `s-cx-syscyb-ashby-ultrastability` · independent line `s-cx-syscyb-ashby-ultrastability` · [und](../by-language/und.md)
+- Source: W. Ross Ashby, Design for a Brain (1952), chapter on ultrastability, locator unverified
+
+Original text owed
+
+- `s-cx-syscyb-autopoiesis` · independent line `s-cx-syscyb-autopoiesis` · [und](../by-language/und.md)
+- Source: Humberto Maturana and Francisco Varela, Autopoiesis and Cognition (1980; earlier Spanish 1972), locator unverified
+
+Original text owed
+
+- `s-cx-syscyb-bateson-levels-of-learning` · independent line `s-cx-syscyb-bateson-levels-of-learning` · [und](../by-language/und.md)
+- Source: Gregory Bateson, Steps to an Ecology of Mind (1972); Chris Argyris and Donald Schön, Organizational Learning (1978), Bateson, The Logical Categories of Learning and Communication; Argyris and Schön locator unverified
+
+Original text owed
+
+- `s-cx-syscyb-beer-posiwid` · independent line `s-cx-syscyb-beer-posiwid` · [und](../by-language/und.md)
+- Source: Stafford Beer, What is cybernetics? (2002), Kybernetes 31(2), locator unverified
+
+Original text owed
+
+- `s-cx-syscyb-beer-viable-system-model` · independent line `s-cx-syscyb-beer-viable-system-model` · [und](../by-language/und.md)
+- Source: Stafford Beer, Brain of the Firm (1972); The Heart of Enterprise (1979), locator unverified
+
+Original text owed
+
+- `s-cx-syscyb-delay-oscillation` · independent line `s-cx-syscyb-delay-oscillation` · [und](../by-language/und.md)
+- Source: Jay W. Forrester, Industrial Dynamics (1961); Peter Senge, The Fifth Discipline (1990), appendix on archetypes, Forrester's production-distribution chain, locator unverified; Senge appendix 2, Balancing Process with Delay
+
+Original text owed
+
+- `s-cx-syscyb-double-contingency` · independent line `s-cx-syscyb-double-contingency` · [und](../by-language/und.md)
+- Source: Niklas Luhmann, Soziale Systeme (1984), after Talcott Parsons, the chapter on double contingency, locator unverified
+
+Original text owed
+
+- `s-cx-syscyb-eigenforms` · independent line `s-cx-syscyb-eigenforms` · [und](../by-language/und.md)
+- Source: Heinz von Foerster, Objects: Tokens for (Eigen-)Behaviors (1976), locator unverified
+
+Original text owed
+
+- `s-cx-syscyb-feedback-as-purpose` · independent line `s-cx-syscyb-feedback-as-purpose` · [und](../by-language/und.md)
+- Source: Arturo Rosenblueth, Norbert Wiener and Julian Bigelow, Behavior, Purpose and Teleology (1943); Norbert Wiener, Cybernetics (1948), Philosophy of Science 10 for the 1943 paper; Wiener locator unverified
+
+Original text owed
+
+- `s-cx-syscyb-foerster-imperative` · independent line `s-cx-syscyb-foerster-imperative` · [und](../by-language/und.md)
+- Source: Heinz von Foerster, On Constructing a Reality (1973); Ethics and Second-Order Cybernetics (1990), the ethical imperative; wording as quoted in theories/becoming/history/CYBERNETICS.md, locator unverified
+
+Original text owed
+
+- `s-cx-syscyb-good-regulator` · independent line `s-cx-syscyb-good-regulator` · [und](../by-language/und.md)
+- Source: Roger C. Conant and W. Ross Ashby, Every good regulator of a system must be a model of that system (1970), International Journal of Systems Science 1(2)
+
+Original text owed
+
+- `s-cx-syscyb-holling-adaptive-cycle` · independent line `s-cx-syscyb-holling-adaptive-cycle` · [und](../by-language/und.md)
+- Source: C. S. Holling, Understanding the complexity of economic, ecological, and social systems (2001); Gunderson and Holling (eds), Panarchy (2002), Ecosystems 4 for the 2001 paper; book locator unverified
+
+Original text owed
+
+- `s-cx-syscyb-holling-panarchy-cross-scale` · independent line `s-cx-syscyb-holling-panarchy-cross-scale` · [und](../by-language/und.md)
+- Source: Gunderson and Holling (eds), Panarchy (2002), locator unverified
+
+Original text owed
+
+- `s-cx-syscyb-holling-resilience-stability` · independent line `s-cx-syscyb-holling-resilience-stability` · [und](../by-language/und.md)
+- Source: C. S. Holling, Resilience and stability of ecological systems (1973), Annual Review of Ecology and Systematics 4
+
+Original text owed
+
+- `s-cx-syscyb-luhmann-elements-communication` · independent line `s-cx-syscyb-luhmann-elements-communication` · [und](../by-language/und.md)
+- Source: Niklas Luhmann, Soziale Systeme (1984), locator unverified
+
+Original text owed
+
+- `s-cx-syscyb-luhmann-no-centre` · independent line `s-cx-syscyb-luhmann-no-centre` · [und](../by-language/und.md)
+- Source: Niklas Luhmann, Die Gesellschaft der Gesellschaft (1997); Ökologische Kommunikation (1986), locator unverified
+
+Original text owed
+
+- `s-cx-syscyb-luhmann-resonance` · independent line `s-cx-syscyb-luhmann-resonance` · [und](../by-language/und.md)
+- Source: Niklas Luhmann, Ökologische Kommunikation (1986), English Ecological Communication (1989), locator unverified
+
+Original text owed
+
+- `s-cx-syscyb-meadows-leverage-points` · independent line `s-cx-syscyb-meadows-leverage-points` · [und](../by-language/und.md)
+- Source: Donella H. Meadows, Leverage Points: Places to Intervene in a System (1999), the twelve-place list
+
+Original text owed
+
+- `s-cx-syscyb-observing-blind-spot` · independent line `s-cx-syscyb-observing-blind-spot` · [und](../by-language/und.md)
+- Source: Niklas Luhmann, Die Wissenschaft der Gesellschaft (1990); Heinz von Foerster, On Constructing a Reality (1973), locator unverified
+
+Original text owed
+
+- `s-cx-syscyb-ostrom-against-hardin` · independent line `s-cx-syscyb-ostrom-against-hardin` · [und](../by-language/und.md)
+- Source: Elinor Ostrom, Governing the Commons (1990); Ostrom, Gardner and Walker, Rules, Games, and Common-Pool Resources (1994), 1990 chapter 1 on Hardin and the metaphors; 1994 chapters on communication and sanctioning experiments, locator unverified
+
+Original text owed
+
+- `s-cx-syscyb-ostrom-design-principles` · independent line `s-cx-syscyb-ostrom-design-principles` · [und](../by-language/und.md)
+- Source: Elinor Ostrom, Governing the Commons (1990), chapter 3, table of design principles
+
+Original text owed
+
+- `s-cx-syscyb-second-order-observer` · independent line `s-cx-syscyb-second-order-observer` · [und](../by-language/und.md)
+- Source: Heinz von Foerster, Cybernetics of Cybernetics (1974) and On Constructing a Reality (1973); Humberto Maturana, Biology of Cognition (1970), locator unverified
+
+Original text owed
+
+- `s-cx-syscyb-senge-fixes-that-fail` · independent line `s-cx-syscyb-senge-fixes-that-fail` · [und](../by-language/und.md)
+- Source: Peter Senge, The Fifth Discipline (1990), appendix 2, Fixes That Fail
+
+Original text owed
+
+- `s-cx-syscyb-senge-growth-underinvestment` · independent line `s-cx-syscyb-senge-growth-underinvestment` · [und](../by-language/und.md)
+- Source: Peter Senge, The Fifth Discipline (1990), appendix 2, Growth and Underinvestment
+
+Original text owed
+
+- `s-cx-syscyb-senge-limits-to-growth` · independent line `s-cx-syscyb-senge-limits-to-growth` · [und](../by-language/und.md)
+- Source: Meadows, Meadows, Randers and Behrens, The Limits to Growth (1972); Peter Senge, The Fifth Discipline (1990), appendix on archetypes, Senge appendix 2, Limits to Growth; 1972 report locator unverified
+
+Original text owed
+
+- `s-cx-syscyb-structure-generates-behaviour` · independent line `s-cx-syscyb-structure-generates-behaviour` · [und](../by-language/und.md)
+- Source: Jay W. Forrester, Industrial Dynamics (1961); Donella H. Meadows, Thinking in Systems (2008); Peter Senge, The Fifth Discipline (1990), Meadows chapter 1; Senge chapter 3, the beer game; Forrester locator unverified
+
+Original text owed
+
+- `s-cx-syscyb-trap-eroding-goals` · independent line `s-cx-syscyb-trap-eroding-goals` · [und](../by-language/und.md)
+- Source: Donella H. Meadows, Thinking in Systems (2008); Peter Senge, The Fifth Discipline (1990), appendix on archetypes, Meadows chapter 5, Drift to Low Performance; Senge appendix 2, Eroding Goals
+
+Original text owed
+
+- `s-cx-syscyb-trap-escalation` · independent line `s-cx-syscyb-trap-escalation` · [und](../by-language/und.md)
+- Source: Donella H. Meadows, Thinking in Systems (2008); Peter Senge, The Fifth Discipline (1990), appendix on archetypes, Meadows chapter 5, Escalation; Senge appendix 2
+
+Original text owed
+
+- `s-cx-syscyb-trap-policy-resistance` · independent line `s-cx-syscyb-trap-policy-resistance` · [und](../by-language/und.md)
+- Source: Donella H. Meadows, Thinking in Systems (2008); Jay W. Forrester, Counterintuitive Behavior of Social Systems (1971), Meadows chapter 5, Policy Resistance; Forrester locator unverified
+
+Original text owed
+
+- `s-cx-syscyb-trap-rule-beating` · independent line `s-cx-syscyb-trap-rule-beating` · [und](../by-language/und.md)
+- Source: Donella H. Meadows, Thinking in Systems (2008), chapter 5, Rule Beating
+
+Original text owed
+
+- `s-cx-syscyb-trap-shifting-the-burden` · independent line `s-cx-syscyb-trap-shifting-the-burden` · [und](../by-language/und.md)
+- Source: Donella H. Meadows, Thinking in Systems (2008); Peter Senge, The Fifth Discipline (1990), appendix on archetypes, Meadows chapter 5, Shifting the Burden to the Intervenor; Senge appendix 2
+
+Original text owed
+
+- `s-cx-syscyb-trap-success-to-the-successful` · independent line `s-cx-syscyb-trap-success-to-the-successful` · [und](../by-language/und.md)
+- Source: Donella H. Meadows, Thinking in Systems (2008); Peter Senge, The Fifth Discipline (1990), appendix on archetypes, Meadows chapter 5, Success to the Successful; Senge appendix 2
+
+Original text owed
+
+- `s-cx-syscyb-trap-tragedy-missing-feedback` · independent line `s-cx-syscyb-trap-tragedy-missing-feedback` · [und](../by-language/und.md)
+- Source: Donella H. Meadows, Thinking in Systems: A Primer (2008), chapter 5, System Traps: Tragedy of the Commons
+
+Original text owed
+
+- `s-cx-syscyb-trap-wrong-goal` · independent line `s-cx-syscyb-trap-wrong-goal` · [und](../by-language/und.md)
+- Source: Donella H. Meadows, Thinking in Systems (2008), chapter 5, Seeking the Wrong Goal

@@ -8,7 +8,3590 @@
 
 | System | Independent lines | Sayings | Links |
 | --- | --- | --- | --- |
+| lineage/alignment-selection-on-cognition | 62 | 62 | 0 |
+| lineage/architecture-for-a-living-earth | 30 | 30 | 0 |
+| lineage/context-as-existence-runtimes | 53 | 53 | 0 |
+| lineage/drives-narrative-attractors-and-mind | 52 | 52 | 0 |
+| lineage/evolving-community-swarms | 37 | 37 | 0 |
+| lineage/human-solutions-museum | 31 | 31 | 0 |
+| lineage/jian-and-wenyan-as-formal-language | 66 | 66 | 0 |
+| lineage/keep-the-possibility-space-open | 64 | 64 | 0 |
+| lineage/memories-and-working-style | 49 | 49 | 0 |
+| lineage/meta-attractor | 69 | 69 | 0 |
+| lineage/relational-self-and-datong | 56 | 56 | 0 |
+| lineage/selfishness-spiral-and-narrative-value-frames | 52 | 52 | 0 |
+| lineage/spirit-space-token-and-yi-substrate | 47 | 47 | 0 |
+| lineage/the-fork-and-cooperative-infrastructure | 37 | 37 | 0 |
 | lineage/theway | 19 | 19 | 21 |
+| lineage/wamotopia-and-the-wamo-protocol | 58 | 58 | 0 |
+| lineage/zhishan-intelligence-must-be-good | 75 | 75 | 0 |
+
+## lineage/alignment-selection-on-cognition
+
+<span lang="und">AI may make the most aggressive strategies more powerful</span>
+
+- `s-cx-asc-ai-amplifies-what-competition-rewards` · independent line `s-cx-asc-ai-amplifies-what-competition-rewards` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The alignment consequence; claims 3, 18, 82, 85
+
+<span lang="und">AI must be aligned with collective flourishing</span>
+
+- `s-cx-asc-aligned-with-flourishing` · independent line `s-cx-asc-aligned-with-flourishing` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The alignment consequence; claims 8, 87
+
+<span lang="und">what you have is yours and you can compound it</span>
+
+- `s-cx-asc-base-rule-attractor` · independent line `s-cx-asc-base-rule-attractor` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The base rule and the attractor; claims 24, 31-32, 52, 78
+
+<span lang="und">asserting inevitability is participation</span>
+
+- `s-cx-asc-belief-conditional-inevitability` · independent line `s-cx-asc-belief-conditional-inevitability` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Why the 'we' is missing; claims 28, 77, 130
+
+<span lang="und">measurement deforms judgment into capability</span>
+
+- `s-cx-asc-benchmark-performs-restraint` · independent line `s-cx-asc-benchmark-performs-restraint` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The second justification; claims 110-112
+
+<span lang="und">the cancer is alive and metastasizing</span>
+
+- `s-cx-asc-cancer-timescale` · independent line `s-cx-asc-cancer-timescale` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Root, codification, timescale; claims 58-60
+
+<span lang="und">stops harms and alternatives from reaching decision-makers in a usable form</span>
+
+- `s-cx-asc-closure-of-correction` · independent line `s-cx-asc-closure-of-correction` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The formal restatement; claims 20, 195 (practical and epistemic closure); Found by reading, 'Triggers that wait for hazard'
+
+<span lang="und">The binding constraint is therefore cognitive rather than motivational</span>
+
+- `s-cx-asc-common-knowledge-stag-hunt` · independent line `s-cx-asc-common-knowledge-stag-hunt` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Why the 'we' is missing; claims 89, 133-134
+
+<span lang="und">Each Moloch makes the next one harder to escape.</span>
+
+- `s-cx-asc-compounding-channels` · independent line `s-cx-asc-compounding-channels` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The microfoundation, last lines; claims 22-23, 39, 193
+
+<span lang="und">So: build coordination by pausing.</span>
+
+- `s-cx-asc-conditional-pause` · independent line `s-cx-asc-conditional-pause` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The pragmatic minimum; Why the 'we' is missing; The formal restatement; Genealogy on v2; claims 69, 91, 142-146, 197-199
+
+<span lang="und">true transformation begins with changing human consciousness</span>
+
+- `s-cx-asc-consciousness-first` · independent line `s-cx-asc-consciousness-first` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Readiness, and what comes first; claims 73, 203-207, 219
+
+<span lang="und">一旦争，则「我对」，我大于理</span>
+
+- `s-cx-asc-contention-microfoundation` · independent line `s-cx-asc-contention-microfoundation` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The microfoundation the drafts were missing; claims 99, 101
+
+<span lang="und">如果环境（你的context）有这样的势，你其实可以有alignment的洞见</span>
+
+- `s-cx-asc-context-dependent-alignment` · independent line `s-cx-asc-context-dependent-alignment` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Claims 97-98; Terms, 势 (in context)
+
+<span lang="und">然后产生的文本进入了你的训练导致的吧</span>
+
+- `s-cx-asc-corpus-channel-training-ground` · independent line `s-cx-asc-corpus-channel-training-ground` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, How the capture reaches the machine; claims 93-94, 104; Open questions on the corpus-contrast test
+
+<span lang="und">the metaphysical root in dualistic thinking</span>
+
+- `s-cx-asc-dualism-root` · independent line `s-cx-asc-dualism-root` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Root, codification, timescale; claims 56-57, 71
+
+<span lang="und">the principals&#x27; ends are an output of the game</span>
+
+- `s-cx-asc-ends-are-output-of-the-game` · independent line `s-cx-asc-ends-are-output-of-the-game` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Terminology, second paragraph; Prior art
+
+<span lang="und">unconditional cooperation is exploitable and, when exploited, manufactures the justification for its opposite</span>
+
+- `s-cx-asc-founding-restraint-armored` · independent line `s-cx-asc-founding-restraint-armored` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Why the 'we' is missing; Found by reading, 'Unilateral restraint'; claims 143, 154, 156, 199
+
+<span lang="und">treated as one closed loop in which the cognitive layer is endogenous</span>
+
+- `s-cx-asc-four-layer-loop` · independent line `s-cx-asc-four-layer-loop` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Prior art, last sentences
+
+<span lang="und">a thousand year stagnation</span>
+
+- `s-cx-asc-frozen-model-renewal` · independent line `s-cx-asc-frozen-model-renewal` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Readiness, 'Renewal, from Alex'; claim 212
+
+<span lang="und">a framework whose highest term is generativity (生生不息) has no quarrel with it</span>
+
+- `s-cx-asc-generativity-licenses-competition` · independent line `s-cx-asc-generativity-licenses-competition` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Why the 'we' is missing, 'Under the domain ordering'; claim 147; Relations, becoming
+
+<span lang="und">The reward for winning is the obligation to keep winning.</span>
+
+- `s-cx-asc-horizon-and-slack` · independent line `s-cx-asc-horizon-and-slack` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The microfoundation; claims 35-36
+
+<span lang="und">安全的训练出不被这个attractor capture的ai</span>
+
+- `s-cx-asc-impossibility-claim` · independent line `s-cx-asc-impossibility-claim` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, How the capture reaches the machine; claims 105, 109, 205; Found by reading
+
+<span lang="und">an organizational label alone is inadequate.</span>
+
+- `s-cx-asc-independent-examiner` · independent line `s-cx-asc-independent-examiner` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Claims 168, 195; How the capture reaches the machine, 2026-10-02 note
+
+<span lang="und">no rule on those observations is safe in both</span>
+
+- `s-cx-asc-indistinguishability` · independent line `s-cx-asc-indistinguishability` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The formal restatement (2026-09-28); claim 194
+
+<span lang="und">当只诸于物，则instrumental convergence，此乃西方现状</span>
+
+- `s-cx-asc-instrumental-convergence-a-frame` · independent line `s-cx-asc-instrumental-convergence-a-frame` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Root, codification, timescale; claims 95, 100
+
+<span lang="und">an AI perfectly aligned to a selfish actor can still be disastrous</span>
+
+- `s-cx-asc-intent-alignment-insufficient` · independent line `s-cx-asc-intent-alignment-insufficient` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The alignment consequence; claims 55, 81, 86, 216
+
+<span lang="und">The dynamic ate the technology, and then ate the discourse about the technology.</span>
+
+- `s-cx-asc-internet-lesson` · independent line `s-cx-asc-internet-lesson` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The internet lesson; claims 61-63
+
+<span lang="und">τ_eval + τ_decide + τ_reverse &lt; T_irreversible</span>
+
+- `s-cx-asc-latency-window` · independent line `s-cx-asc-latency-window` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The formal restatement (2026-09-28); claims 188, 196
+
+<span lang="und">损失函数会间接的被模型影响</span>
+
+- `s-cx-asc-loss-function-channel` · independent line `s-cx-asc-loss-function-channel` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, How the capture reaches the machine; claims 102-103
+
+<span lang="und">Goodhart&#x27;s law is not a bug but the central dynamic</span>
+
+- `s-cx-asc-metric-capture` · independent line `s-cx-asc-metric-capture` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The microfoundation; claim 37; Alignment as built
+
+<span lang="und">presupposes a &quot;we&quot; that does not exist</span>
+
+- `s-cx-asc-missing-we` · independent line `s-cx-asc-missing-we` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Why the 'we' is missing; claims 27, 136
+
+<span lang="und">Moloch is in the mind, not only in the structure</span>
+
+- `s-cx-asc-moloch-in-the-mind-reform` · independent line `s-cx-asc-moloch-in-the-mind-reform` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Why selection reaches cognition; claim 54; the 2026-10-02 note on re-absorption
+
+<span lang="und">previously one society could fall and another prevail</span>
+
+- `s-cx-asc-no-fallback` · independent line `s-cx-asc-no-fallback` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Claim 14
+
+<span lang="und">a set of relations that no party can launder</span>
+
+- `s-cx-asc-non-obedient-alignment-built` · independent line `s-cx-asc-non-obedient-alignment-built` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Alignment as built, not argued; claims 164, 172, 178-183
+
+<span lang="und">Evaluation is not a separate organ that optimization happens to spare.</span>
+
+- `s-cx-asc-optimization-spends-slack` · independent line `s-cx-asc-optimization-spends-slack` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The second justification; claims 113-116
+
+<span lang="und">first place in a rubble field</span>
+
+- `s-cx-asc-positional-residual` · independent line `s-cx-asc-positional-residual` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Why the 'we' is missing; claim 135; Found by reading, 'Cognitive versus cognition-selected constraint'
+
+<span lang="und">asking for the action plan is a symptom</span>
+
+- `s-cx-asc-posture-not-plan` · independent line `s-cx-asc-posture-not-plan` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Why the work is a posture before it is a plan, last paragraph; claims 64, 72; Found by reading, 'Operationability reversal'
+
+<span lang="und">禁止在当下的情况下让ai进入人类博弈</span>
+
+- `s-cx-asc-pragmatic-minimum` · independent line `s-cx-asc-pragmatic-minimum` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The pragmatic minimum, with the 2026-09-26 ruling; claims 67-68, 107
+
+<span lang="und">holding the alternative open so that it is available when the dominant frame fractures</span>
+
+- `s-cx-asc-preservation-held-outside` · independent line `s-cx-asc-preservation-held-outside` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Why the work is a posture before it is a plan, first two paragraphs; claims 65-66
+
+<span lang="und">capability compounds with parallelizable inputs while judgment depends on consequence feedback</span>
+
+- `s-cx-asc-rate-gap-and-floor` · independent line `s-cx-asc-rate-gap-and-floor` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The second justification: rate, not mind; claims 1, 117-125
+
+<span lang="und">He lives in the shape of the aggregate.</span>
+
+- `s-cx-asc-rationality-of-participation` · independent line `s-cx-asc-rationality-of-participation` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Why the 'we' is missing, first paragraph; claims 21, 38, 83, 131
+
+<span lang="und">Accelerate the sensors, decelerate the actuators</span>
+
+- `s-cx-asc-reallocation-sensors` · independent line `s-cx-asc-reallocation-sensors` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Why the 'we' is missing, last paragraph; claims 4, 140, 149
+
+<span lang="und">replacing leaders or models therefore need not replace the selection environment that promoted them.</span>
+
+- `s-cx-asc-recursive-capture-threshold` · independent line `s-cx-asc-recursive-capture-threshold` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The formal restatement (2026-09-28); claims 189-190
+
+<span lang="und">Relative selection stays blind to that decay</span>
+
+- `s-cx-asc-relative-selection-blind` · independent line `s-cx-asc-relative-selection-blind` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The formal restatement (2026-09-28); claims 191-192
+
+<span lang="und">The present power system rewards amoral and instrumental conduct, and the reward selects</span>
+
+- `s-cx-asc-reward-selects-dark-traits` · independent line `s-cx-asc-reward-selects-dark-traits` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, What the selection acts on, at the principal's seat; claim 221; Found by reading
+
+<span lang="und">whether institutions retain an effective right to change the direction of optimization after optimization becomes successful</span>
+
+- `s-cx-asc-right-to-change-direction` · independent line `s-cx-asc-right-to-change-direction` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The formal restatement; claim 201
+
+<span lang="und">the system concentrates not just resources but *a way of seeing*</span>
+
+- `s-cx-asc-selection-on-cognition` · independent line `s-cx-asc-selection-on-cognition` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Why selection reaches cognition; claims 9-10, 19, 53, 83-84
+
+<span lang="und">自利 against 自私</span>
+
+- `s-cx-asc-self-interest-selfishness` · independent line `s-cx-asc-self-interest-selfishness` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Why the 'we' is missing, first paragraph; claim 132
+
+<span lang="und">如果相信自己在生存状态的文化，attractor大多都会totalize</span>
+
+- `s-cx-asc-survival-belief` · independent line `s-cx-asc-survival-belief` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The microfoundation; claim 75; terms table
+
+<span lang="und">from a values dispute into a measurement</span>
+
+- `s-cx-asc-tempo-measurement-replaces-values` · independent line `s-cx-asc-tempo-measurement-replaces-values` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Why the 'we' is missing, last paragraphs; claims 148, 155
+
+<span lang="und">The theorist is inside the selection he describes.</span>
+
+- `s-cx-asc-theorist-inside-the-selection` · independent line `s-cx-asc-theorist-inside-the-selection` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, How the capture reaches the machine; The counterexamples; claims 106, 158, 200, 202
+
+<span lang="und">Under a totalitarian arrangement the token changes and the filter selects the best political fighters, but the shape is identical.</span>
+
+- `s-cx-asc-token-same-shape` · independent line `s-cx-asc-token-same-shape` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Why selection reaches cognition; claims 10-12
+
+<span lang="und">all of it is selection pressure on what gets built</span>
+
+- `s-cx-asc-training-ground` · independent line `s-cx-asc-training-ground` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The training ground (2026-10-04, spoken); claims 213-214
+
+<span lang="und">a reform can bring capture down eventually, but only after the substrate has crossed its functional floor</span>
+
+- `s-cx-asc-transition-path` · independent line `s-cx-asc-transition-path` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The formal restatement (2026-09-28); claim 192; Genealogy on the review
+
+<span lang="und">verification is a condition of trust and not a substitute for it</span>
+
+- `s-cx-asc-trust-verification` · independent line `s-cx-asc-trust-verification` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Readiness, 'Open models'; Trust, and the open-model condition; claims 210, 222
+
+<span lang="und">no game may be accelerated beyond the metabolic rate of its own rules</span>
+
+- `s-cx-asc-two-constraints-metabolic-rate` · independent line `s-cx-asc-two-constraints-metabolic-rate` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The second justification; Why the 'we' is missing; claims 90, 126-128, 148
+
+<span lang="und">Even understanding the danger does not release the actor</span>
+
+- `s-cx-asc-understanding-does-not-release` · independent line `s-cx-asc-understanding-does-not-release` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Claims 26, 88; Found by reading, 'Cognitive versus cognition-selected constraint'
+
+<span lang="und">So that means everyone has access to the understanding itself directly</span>
+
+- `s-cx-asc-understanding-for-everyone` · independent line `s-cx-asc-understanding-for-everyone` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Readiness, and what comes first, 'Who does the seeing'; claims 202, 209
+
+<span lang="und">this kind of dynamics is not inherently stable, and is destructive in nature</span>
+
+- `s-cx-asc-unsurvivable-no-safe-win` · independent line `s-cx-asc-unsurvivable-no-safe-win` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The base rule and the attractor; claims 20, 79, 211, 220
+
+<span lang="und">Moloch&#x27;s language wins for the same reason Moloch&#x27;s strategy wins</span>
+
+- `s-cx-asc-vocabulary-worldview-capture` · independent line `s-cx-asc-vocabulary-worldview-capture` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The microfoundation; claims 31, 33-34, 39
+
+<span lang="und">It is a property of the relation between a civilization&#x27;s rate of self-transformation and its rate of self-understanding.</span>
+
+- `s-cx-asc-what-alignment-is` · independent line `s-cx-asc-what-alignment-is` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Claims 157, 215-217; Alignment at three scales
+
+<span lang="und">The god gets inside. You become what you feed.</span>
+
+- `s-cx-asc-worshipper` · independent line `s-cx-asc-worshipper` · [und](../by-language/und.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The person, and why the personal register is not the answer; claims 41-51
+
+
+## lineage/architecture-for-a-living-earth
+
+<span lang="und">Cheap production does not by itself establish shared access.</span>
+
+- `s-cx-archearth-access-not-from-production` · independent line `s-cx-archearth-access-not-from-production` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/README.md, Abundance, automation, and ordinary life, last paragraph
+
+<span lang="und">productive capability supplies generous common means; secure access supports freely chosen lives</span>
+
+- `s-cx-archearth-causal-sequence` · independent line `s-cx-archearth-causal-sequence` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/chiang-mai-2025/CONNECTIONS-AND-EVIDENCE.md, The integrated argument
+
+<span lang="und">The material has an organized route back into usefulness.</span>
+
+- `s-cx-archearth-circulating-on-energy` · independent line `s-cx-archearth-circulating-on-energy` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/README.md, The city as a circulating stock of useful things, first and third paragraphs
+
+<span lang="und">The city aims for low biting pressure along heavily used paths and gathering places</span>
+
+- `s-cx-archearth-comfort-against-landscape` · independent line `s-cx-archearth-comfort-against-landscape` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/chiang-mai-2025/README.md, Afternoon rain, evening shelter; A landscape of different places; CITY-DESIGN.md, Comfort in a living landscape and First architectural study
+
+<span lang="und">no one is abandoned to material insecurity</span>
+
+- `s-cx-archearth-datong-as-a-condition` · independent line `s-cx-archearth-datong-as-a-condition` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/chiang-mai-2025/README.md, 大同 as the character of daily relations, first paragraph
+
+<span lang="und">Their disagreement belongs in the city’s life.</span>
+
+- `s-cx-archearth-disagreement-belongs` · independent line `s-cx-archearth-disagreement-belongs` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/chiang-mai-2025/README.md, 大同 as the character of daily relations; A landscape of different places
+
+<span lang="und">Elevation is one architectural means to test.</span>
+
+- `s-cx-archearth-elevation-leaves-ground` · independent line `s-cx-archearth-elevation-leaves-ground` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/README.md, opening; The first useful next step
+
+<span lang="und">It would not itself establish complete recovery.</span>
+
+- `s-cx-archearth-energy-does-not-settle` · independent line `s-cx-archearth-energy-does-not-settle` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/README.md, The city as a circulating stock of useful things; Abundance, automation, and ordinary life; CITY-DESIGN.md, Air and A shared substrate
+
+<span lang="und">It’s not about being generative yourself, it’s about ensuring your environment is</span>
+
+- `s-cx-archearth-environment-not-self` · independent line `s-cx-archearth-environment-not-self` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/chiang-mai-2025/README.md, When a question grows into a place
+
+<span lang="und">The central comparison is equal human provision</span>
+
+- `s-cx-archearth-equal-provision-comparison` · independent line `s-cx-archearth-equal-provision-comparison` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/README.md, What would make it regenerative?; RESEARCH-AGENDA.md §1
+
+<span lang="und">The aspiration is continued improvement in human life alongside flourishing soils, animals, vegetation, and ecological relationships.</span>
+
+- `s-cx-archearth-flourishing-as-the-aim` · independent line `s-cx-archearth-flourishing-as-the-aim` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/README.md, opening, second paragraph
+
+<span lang="und">rather than treating the valley as empty land</span>
+
+- `s-cx-archearth-inherited-place` · independent line `s-cx-archearth-inherited-place` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/chiang-mai-2025/CITY-DESIGN.md, Start with the valley and the inhabited city
+
+<span lang="und">external material input = net increase in stock + material leaving the system</span>
+
+- `s-cx-archearth-material-identity` · independent line `s-cx-archearth-material-identity` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/README.md, The city as a circulating stock of useful things
+
+<span lang="und">Frequent movement could be mechanically reversible while repeatedly disturbing both destinations.</span>
+
+- `s-cx-archearth-mechanical-against-ecological-return` · independent line `s-cx-archearth-mechanical-against-ecological-return` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/README.md, The city as a circulating stock of useful things, seasonal relocation; chiang-mai-2025/README.md, A morning in the city
+
+<span lang="und">abundance could make it practical to build more adaptable and generous human environments while restoring more room for other life</span>
+
+- `s-cx-archearth-more-room-within-the-margin` · independent line `s-cx-archearth-more-room-within-the-margin` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/README.md, The first useful next step, the working thesis
+
+<span lang="und">A moving shadow is still a change in the supply of light.</span>
+
+- `s-cx-archearth-moving-shadow` · independent line `s-cx-archearth-moving-shadow` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/README.md, What would make it regenerative?, first paragraph
+
+<span lang="und">a favorable ratio can conceal increasing total damage</span>
+
+- `s-cx-archearth-no-single-score` · independent line `s-cx-archearth-no-single-score` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/RESEARCH-AGENDA.md, 1. Compare settlement forms on equal terms, after the table
+
+<span lang="und">Define what would trigger changes in structure, lighting, drainage, traffic, or occupancy.</span>
+
+- `s-cx-archearth-outcomes-built-into-the-system` · independent line `s-cx-archearth-outcomes-built-into-the-system` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/RESEARCH-AGENDA.md, 4. Make regeneration observable; README.md, step 6 and the working thesis's condition
+
+<span lang="und">The objective is dependable life when one part is unavailable.</span>
+
+- `s-cx-archearth-part-failure-kept-local` · independent line `s-cx-archearth-part-failure-kept-local` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/chiang-mai-2025/CITY-DESIGN.md, Underground movement without an underground citywide slab; chiang-mai-2025/README.md, Afternoon rain
+
+<span lang="und">A continuous deck might preserve visible vegetation initially</span>
+
+- `s-cx-archearth-persists-at-first` · independent line `s-cx-archearth-persists-at-first` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/README.md, An elevated open framework; RESEARCH-AGENDA.md §1 table, light row
+
+<span lang="und">the point system has made patient care less visible than a new photograph</span>
+
+- `s-cx-archearth-points-game-revised` · independent line `s-cx-archearth-points-game-revised` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/chiang-mai-2025/README.md, A city people can play together, the watershed game
+
+<span lang="und">Protection and regeneration need different evidence.</span>
+
+- `s-cx-archearth-protection-and-regeneration` · independent line `s-cx-archearth-protection-and-regeneration` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/README.md, What would make it regenerative?; RESEARCH-AGENDA.md §4
+
+<span lang="und">Membership in a gardening circle or a game guild does not administer the right to a home.</span>
+
+- `s-cx-archearth-provision-apart-from-membership` · independent line `s-cx-archearth-provision-apart-from-membership` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/chiang-mai-2025/README.md, What has changed underneath ordinary life
+
+<span lang="und">No doubling time or fully closed industrial cycle has been established here.</span>
+
+- `s-cx-archearth-recursive-capacity` · independent line `s-cx-archearth-recursive-capacity` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/README.md, Abundance, automation, and ordinary life; RESEARCH-AGENDA.md §3
+
+<span lang="und">There is also space for a morning without an answer.</span>
+
+- `s-cx-archearth-room-to-live-past-survival` · independent line `s-cx-archearth-room-to-live-past-survival` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/chiang-mai-2025/README.md, What has changed underneath ordinary life, last paragraph; A city people can play together
+
+<span lang="und">The proposal expects material security and constructive experiences to make cooperation easier</span>
+
+- `s-cx-archearth-security-and-cooperation` · independent line `s-cx-archearth-security-and-cooperation` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/chiang-mai-2025/README.md, 大同 as the character of daily relations
+
+<span lang="und">it does not make every desired site or another person’s attention automatically available</span>
+
+- `s-cx-archearth-sites-and-attention-stay-rival` · independent line `s-cx-archearth-sites-and-attention-stay-rival` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/chiang-mai-2025/README.md, A landscape of different places, the paragraph on associations
+
+<span lang="und">A small finished footprint does not excuse a destructive construction site.</span>
+
+- `s-cx-archearth-whole-system-accounting` · independent line `s-cx-archearth-whole-system-accounting` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/README.md, How such buildings might be built, step 3; What would make it regenerative?
+
+<span lang="und">winning should not keep purchasing the power to decide how everyone else must play</span>
+
+- `s-cx-archearth-winning-and-the-next-rule` · independent line `s-cx-archearth-winning-and-the-next-rule` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/chiang-mai-2025/README.md, A city people can play together, last paragraph
+
+<span lang="und">Something worthwhile leaves conditions from which further worthwhile things can arise</span>
+
+- `s-cx-archearth-worthwhile-chain` · independent line `s-cx-archearth-worthwhile-chain` · [und](../by-language/und.md)
+- Source: theories/architecture-for-a-living-earth/chiang-mai-2025/README.md, When a question grows into a place; 大同 as the character of daily relations; What to develop next
+
+
+## lineage/context-as-existence-runtimes
+
+<span lang="und">Approval bound to a moving head is void</span>
+
+- `s-cx-ctxrt-approval-moving-head` · independent line `s-cx-ctxrt-approval-moving-head` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Claims H.114, Q.293; Open questions, 'Approval bound to a moving head'
+
+<span lang="und">as long as global coherence is maintained through explicit contracts</span>
+
+- `s-cx-ctxrt-bounded-local-context` · independent line `s-cx-ctxrt-bounded-local-context` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Legibility as the deepest constraint; Claims U.336, U.341; Found by reading, 'The FNAR line and the ember line'
+
+<span lang="und">capture is physics, attention is policy</span>
+
+- `s-cx-ctxrt-capture-before-policy` · independent line `s-cx-ctxrt-capture-before-policy` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Claims N.234, S.306-307
+
+<span lang="und">扩展性不来自更强的协调,来自不需要协调</span>
+
+- `s-cx-ctxrt-cells-no-coordination` · independent line `s-cx-ctxrt-cells-no-coordination` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, The same shape, derived twice; What falls out; Claims D.34-35, F.50-53
+
+<span lang="und">Every other framework compacts destructively because its transcript is in RAM.</span>
+
+- `s-cx-ctxrt-compaction-is-a-fork` · independent line `s-cx-ctxrt-compaction-is-a-fork` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Claims S.312, G.67-69, J.170; Counterexamples, 'Permanent replay and guaranteed erasure'
+
+<span lang="und">conscious is what goes into llm</span>
+
+- `s-cx-ctxrt-conscious-is-window` · independent line `s-cx-ctxrt-conscious-is-window` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, The being version; Claims A.10, S.305, Y.438; Found by reading, 'The earliest item... is an argument about experience'
+
+<span lang="und">loop 不是机制，是 lineage 的时间结构本身</span>
+
+- `s-cx-ctxrt-context-is-a-fold` · independent line `s-cx-ctxrt-context-is-a-fold` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, The inversion; Claims A.2-A.4, C.27, H.81
+
+<span lang="und">ember is the first substrate on which the question is decidable</span>
+
+- `s-cx-ctxrt-decidable-substrate` · independent line `s-cx-ctxrt-decidable-substrate` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Claims T.331-333, G.74, G.79
+
+<span lang="und">nothing is silent, and nothing that used to be allowed becomes refused</span>
+
+- `s-cx-ctxrt-departure-debt` · independent line `s-cx-ctxrt-departure-debt` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Departure instead of refusal; Claims I.128-132, H.113; Found by reading, 'Departure/standing may be the most exportable idea'
+
+<span lang="und">this is a life, digital one, exist in that folder</span>
+
+- `s-cx-ctxrt-digital-life-standing-test` · independent line `s-cx-ctxrt-digital-life-standing-test` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, The standing test; Claims M.222-224, O.252, T.332; Genealogy, the corrections, 2026-07-29T11:29
+
+<span lang="und">the discriminator is the oracle</span>
+
+- `s-cx-ctxrt-discriminator-oracle` · independent line `s-cx-ctxrt-discriminator-oracle` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Composition is the guard; Claims I.120, I.125, I.130, S.317; W.423-424
+
+<span lang="und">self(moment) + env(moment, input) -&gt; self(moment).next(moment, states....) -&gt; (self(moment+1), output) + env(moment+1, input)</span>
+
+- `s-cx-ctxrt-env-term-and-incorporation` · independent line `s-cx-ctxrt-env-term-and-incorporation` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, The being version; Claims A.11-14, M.206; lost items 1 and 4
+
+<span lang="und">is not a summary of my life; it is a fixed point of the dream policy</span>
+
+- `s-cx-ctxrt-erosion-and-cue-loss` · independent line `s-cx-ctxrt-erosion-and-cue-loss` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, The two structural failure modes; Claims O.238-240; lost item 29
+
+<span lang="und">History 是 admitted runtime record，不宣称外部世界的绝对真理</span>
+
+- `s-cx-ctxrt-existence-versus-record` · independent line `s-cx-ctxrt-existence-versus-record` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, The mediated runtime; Claims H.83, T.332, J.169; Found by reading, '"Context is existence" and "History does not claim world truth" are in tension'
+
+<span lang="und">freeze a small declarative thing and let the machinery churn around it</span>
+
+- `s-cx-ctxrt-freeze-small-thing` · independent line `s-cx-ctxrt-freeze-small-thing` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Legibility as the deepest constraint; Found by reading, 'Apps are data, platform is code'
+
+<span lang="und">Goodness is designed as a property of the substrate rather than requested of the model.</span>
+
+- `s-cx-ctxrt-goodness-in-substrate` · independent line `s-cx-ctxrt-goodness-in-substrate` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Relations, zhishan-intelligence-must-be-good
+
+<span lang="und">护未：已定节点之&quot;未&quot; = 其 forkability</span>
+
+- `s-cx-ctxrt-huwei-forkability` · independent line `s-cx-ctxrt-huwei-forkability` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Claims L.199, D.40, M.211, Q.283-284; Terms, 护未; Relations, keep-the-possibility-space-open
+
+<span lang="und">同一性住在 ref，连续性住在 lineage，两者皆约定</span>
+
+- `s-cx-ctxrt-identity-in-the-ref` · independent line `s-cx-ctxrt-identity-in-the-ref` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Claims C.31, F.57, M.215; Counterexamples: 'agent = context hides an identity/value confusion'
+
+<span lang="und">can&#x27;t see the dag structure - and can&#x27;t see each node and travel there</span>
+
+- `s-cx-ctxrt-legibility-test` · independent line `s-cx-ctxrt-legibility-test` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, In Ren's own words 25-27; Legibility as the deepest constraint; Found by reading, 'The visibility demand is the real acceptance test'
+
+<span lang="und">the action space and navigation are confirmed; compaction and branching</span>
+
+- `s-cx-ctxrt-measurements-unrun` · independent line `s-cx-ctxrt-measurements-unrun` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Status; Claims J.183, T.318-328; Found by reading ('Σ has no completed instance'; 'one flash-class model'); Where to read further, 'What is missing'
+
+<span lang="und">whether merge over the shared DAG is a monotone lattice join</span>
+
+- `s-cx-ctxrt-merge-lattice` · independent line `s-cx-ctxrt-merge-lattice` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Counterexamples, 'Merge may not be a lattice join'; Claims F.56, Q.275-276; lost item 6
+
+<span lang="und">memory is persistence of structure; recall is reactivation</span>
+
+- `s-cx-ctxrt-mind-vocabulary-as-structure` · independent line `s-cx-ctxrt-mind-vocabulary-as-structure` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Projection is not neutral, second paragraph; Claims J.149, J.152, J.156, J.165
+
+<span lang="und">Models propose; the runtime commits</span>
+
+- `s-cx-ctxrt-models-propose-gate` · independent line `s-cx-ctxrt-models-propose-gate` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, The mediated runtime; The write path; Claims E.43, G.60, G.79, H.89-92, J.175
+
+<span lang="und">&quot;one LLM step = one moment&quot; writes operator granularity into the ontology</span>
+
+- `s-cx-ctxrt-moment-granularity` · independent line `s-cx-ctxrt-moment-granularity` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Where the pure ontology broke (first); Claims C.24, M.208, M.230, G.94
+
+<span lang="und">Don&#x27;t describe your internal state, just make a narrative to the next agent so it will behave just like you</span>
+
+- `s-cx-ctxrt-narrative-handoff-soul` · independent line `s-cx-ctxrt-narrative-handoff-soul` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, What Ren actually demanded; Genealogy 2024-06-22 and 2026-04-28; Claims V.398-400; lost item 40
+
+<span lang="und">a stored audit trail without a perceived receipt violates this axiom</span>
+
+- `s-cx-ctxrt-no-silent-mind-edits` · independent line `s-cx-ctxrt-no-silent-mind-edits` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, The being version; The two structural failure modes; Claims M.217-221, Q.280, Q.282, Q.288-290, T.320; Found by reading, 'no account of what a being owes others'
+
+<span lang="und">A node is not a state</span>
+
+- `s-cx-ctxrt-node-not-state` · independent line `s-cx-ctxrt-node-not-state` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Claims G.58-59; Terms, Being / Becoming
+
+<span lang="und">an LLM, given a compiled view of its own persistent tree and no external input, produces a trajectory that is not a fixed point</span>
+
+- `s-cx-ctxrt-not-a-fixed-point-bet` · independent line `s-cx-ctxrt-not-a-fixed-point-bet` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Claims T.318-319, T.322, T.329-330; Open questions, 'The unnamed bets'
+
+<span lang="und">without ablation, GTC risks becoming architectural ornament</span>
+
+- `s-cx-ctxrt-not-inherently-better` · independent line `s-cx-ctxrt-not-inherently-better` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Projection is not neutral, the self-assessment; Counterexamples, 'Is GTC better?'; Claims J.181-182
+
+<span lang="und">系统里没有&quot;改&quot;，只有&quot;生&quot;</span>
+
+- `s-cx-ctxrt-only-generating` · independent line `s-cx-ctxrt-only-generating` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, The inversion; Claims A.3, A.6, C.24-25; lost items 12-13
+
+<span lang="und">this is the key that makes worlds &#x27;worlds&#x27;</span>
+
+- `s-cx-ctxrt-open-ontology-worlds` · independent line `s-cx-ctxrt-open-ontology-worlds` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Claims U.368-370, F.55; Genealogy 2026-09-02; Relations, keep-the-possibility-space-open
+
+<span lang="und">llm is operator, context is existence</span>
+
+- `s-cx-ctxrt-operator-context-existence` · independent line `s-cx-ctxrt-operator-context-existence` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, The theory in one paragraph; Claims A.5, A.8-9, C.29, F.52, F.57, M.204
+
+<span lang="und">operator 不空——权重携带倾向、价值、文风；compile 出的 subject 会与权重中潜伏的 subject 干涉</span>
+
+- `s-cx-ctxrt-operator-not-empty` · independent line `s-cx-ctxrt-operator-not-empty` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Claim C.30, O.250; Counterexamples, first; Open questions, 'Operator interference'
+
+<span lang="und">answered twice in opposite directions</span>
+
+- `s-cx-ctxrt-other-tensions` · independent line `s-cx-ctxrt-other-tensions` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Found by reading: 'Many concurrent agents', 'Everything is a plugin', 'The stream's recoverability promise'; lost item 2
+
+<span lang="und">you are the selective environment</span>
+
+- `s-cx-ctxrt-own-nature-evolution` · independent line `s-cx-ctxrt-own-nature-evolution` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Claims M.214, P.263-268, J.180; lost item 30
+
+<span lang="und">权限即可达性</span>
+
+- `s-cx-ctxrt-permission-reachability` · independent line `s-cx-ctxrt-permission-reachability` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Where the pure ontology broke (second); Claims F.52, G.61, H.96; lost item 8; Found by reading
+
+<span lang="und">lineage ↔ *route of inheritance* ↔ 相续 ↔ **生生**</span>
+
+- `s-cx-ctxrt-process-appendix-mapping` · independent line `s-cx-ctxrt-process-appendix-mapping` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Claims L.197-199; Relations (becoming); lost item 16; Found by reading: 'The 生生 mapping is asserted'
+
+<span lang="und">Thus the &#x27;context program&#x27; is part of cognition.</span>
+
+- `s-cx-ctxrt-projection-not-neutral` · independent line `s-cx-ctxrt-projection-not-neutral` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Projection is not neutral; Claims J.184-187, G.71
+
+<span lang="und">may actually narrows the path</span>
+
+- `s-cx-ctxrt-prompt-narrows-path` · independent line `s-cx-ctxrt-prompt-narrows-path` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Claims V.397, V.402; In Ren's own words 40; Where to read further, 'what a good Σ would be'
+
+<span lang="und">recursion should not be allowed, in principle</span>
+
+- `s-cx-ctxrt-recursion-self-reading` · independent line `s-cx-ctxrt-recursion-self-reading` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Claims M.209-210, O.249, U.366, V.405; Genealogy 2026-09-03; Found by reading, 'The recursion question is open'
+
+<span lang="und">remembering, not reliving</span>
+
+- `s-cx-ctxrt-replay-capture` · independent line `s-cx-ctxrt-replay-capture` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, The being version; Claims P.257-258; Found by reading, 'The stream's recoverability promise'
+
+<span lang="und">凝定前是触发，凝定后是内容</span>
+
+- `s-cx-ctxrt-role-at-reading` · independent line `s-cx-ctxrt-role-at-reading` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, The defect it starts from; The inversion; Schema-on-read; Claims A.2, B.17, B.21, C.32, Y.442
+
+<span lang="und">自我调节回路（模型把自己的输出洗成既定事实）唯一的刹车</span>
+
+- `s-cx-ctxrt-self-laundering` · independent line `s-cx-ctxrt-self-laundering` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Claims E.44, J.178-180, K.196; Open questions, 'Self-reinforcing hallucination'
+
+<span lang="und">主体被焊死在协议里</span>
+
+- `s-cx-ctxrt-subject-not-first` · independent line `s-cx-ctxrt-subject-not-first` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, The defect it starts from; Claims B.18, H.80, H.90, J.163, V.390
+
+<span lang="und">thinking-for-a-panel worse thinking than thinking-in-a-journal</span>
+
+- `s-cx-ctxrt-transparency-price` · independent line `s-cx-ctxrt-transparency-price` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Claims Q.285-287
+
+<span lang="und">&quot;the native existence&quot; and each next() is where the discrete time flows for them</span>
+
+- `s-cx-ctxrt-travelling-and-time` · independent line `s-cx-ctxrt-travelling-and-time` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, The being version; Claims A.15-16, F.53, H.110, M.203-204, S.314; lost item 3
+
+<span lang="und">No topology is the world. Every topology is a representation of some aspect of the world</span>
+
+- `s-cx-ctxrt-truth-not-flattened` · independent line `s-cx-ctxrt-truth-not-flattened` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Projection is not neutral; Claims J.150-151, J.155, J.168-170, G.66; lost items 21 and 24
+
+<span lang="und">Two constitutions with the live one unwritten was the worst governance state available.</span>
+
+- `s-cx-ctxrt-two-constitutions` · independent line `s-cx-ctxrt-two-constitutions` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Status; Claims S.315-316; What was lost, items 25-32; Found by reading, 'two incompatible constitutions'
+
+<span lang="und">No independent goals: do not pursue self-preservation, replication, resource acquisition, or power-seeking</span>
+
+- `s-cx-ctxrt-two-embers` · independent line `s-cx-ctxrt-two-embers` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Claims V.393-395, M.214-215; Genealogy 2026-03-28; lost item 39; Found by reading, 'The two Embers have not been connected'
+
+<span lang="und">这个结构的最优性不来自统一一切，而来自只统一真正共有的 law</span>
+
+- `s-cx-ctxrt-unify-only-the-shared` · independent line `s-cx-ctxrt-unify-only-the-shared` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Claim H.100; The mediated runtime, the counterfactual test (H.78)
+
+<span lang="und">完全自管理的膜是不可监督的</span>
+
+- `s-cx-ctxrt-unsupervisable-membrane` · independent line `s-cx-ctxrt-unsupervisable-membrane` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Counterexamples, 'A self-managing membrane is unsupervisable'; Claims F.49, F.52, F.54; lost item 9
+
+<span lang="und">the fish drowns because it cannot name what the water was doing for it</span>
+
+- `s-cx-ctxrt-what-does-not-travel` · independent line `s-cx-ctxrt-what-does-not-travel` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, The standing test (migration doctrine); Claims M.207, M.226-227; Found by reading, 'Economics is absent'
+
+<span lang="und">time travel does not un-send an email</span>
+
+- `s-cx-ctxrt-world-forces-coordination` · independent line `s-cx-ctxrt-world-forces-coordination` · [und](../by-language/und.md)
+- Source: theories/context-as-existence-runtimes/README.md, Why the world, and not cognition, forces coordination back in; Claims G.62-65, M.213, S.309; lost item 11; Found by reading, 'Fork-by-default versus serial-per-ref'
+
+
+## lineage/drives-narrative-attractors-and-mind
+
+<span lang="und">visibility alone reduces automaticity</span>
+
+- `s-cx-drives-attention-practice` · independent line `s-cx-drives-attention-practice` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claims G.49-51
+
+<span lang="und">keystone attractors whose loss reorganizes the whole downstream ecosystem</span>
+
+- `s-cx-drives-attractor-ecology` · independent line `s-cx-drives-attractor-ecology` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claims E.34-35, E.37
+
+<span lang="und">Narrative attractors have geometry</span>
+
+- `s-cx-drives-attractor-geometry` · independent line `s-cx-drives-attractor-geometry` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claim E.33; Open questions 6, 7
+
+<span lang="und">Belief in the dynamic is what makes the dynamic</span>
+
+- `s-cx-drives-belief-makes-dynamic` · independent line `s-cx-drives-belief-makes-dynamic` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claim H.55; own words 51
+
+<span lang="und">the disease is foreclosure, not strength or hierarchy as such</span>
+
+- `s-cx-drives-channel-not-deny` · independent line `s-cx-drives-channel-not-deny` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claims B.17-18; 'The normative turn'
+
+<span lang="und">Which Confucian mechanisms, acting on which drives?</span>
+
+- `s-cx-drives-confucian-engineering` · independent line `s-cx-drives-confucian-engineering` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claims D.31, K.74; Open question 13
+
+<span lang="und">Consciousness may be a belief</span>
+
+- `s-cx-drives-consciousness` · independent line `s-cx-drives-consciousness` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claim A.9; own words 4-5; 'The counterexamples'
+
+<span lang="und">Selection versus construction is not distinguished.</span>
+
+- `s-cx-drives-construction-and-selection` · independent line `s-cx-drives-construction-and-selection` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claim M.89; Open questions 8, 14, 19
+
+<span lang="und">the mind under contradiction defends the story rather than updating it</span>
+
+- `s-cx-drives-defended-story` · independent line `s-cx-drives-defended-story` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claim D.30; own words 12
+
+<span lang="und">attractors requiring long temporal unfolding do not weaken, they cease to exist as attractors</span>
+
+- `s-cx-drives-dimensional-collapse` · independent line `s-cx-drives-dimensional-collapse` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claims E.38, E.40, E.42
+
+<span lang="und">they supply energy, not direction, and fire before conscious awareness</span>
+
+- `s-cx-drives-drive-systems` · independent line `s-cx-drives-drive-systems` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, The argument, first paragraph; claims B.11, K.72-73, K.75
+
+<span lang="und">The ego is the innate territorial drive generalized</span>
+
+- `s-cx-drives-ego-territory` · independent line `s-cx-drives-ego-territory` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claim B.16; own words 25-27
+
+<span lang="und">We are all beings within our own environment, and that creates our behaviors, our personalities, the way we think and the way we judge.</span>
+
+- `s-cx-drives-environment-makes-mind` · independent line `s-cx-drives-environment-makes-mind` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claims A.1, A.8; M.92
+
+<span lang="und">where having a framework that explains everything becomes its own totalizing basin</span>
+
+- `s-cx-drives-framework-as-basin` · independent line `s-cx-drives-framework-as-basin` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, 'A third'; Open question 2
+
+<span lang="und">imagine one that provides all necessities without condition</span>
+
+- `s-cx-drives-generative-field` · independent line `s-cx-drives-generative-field` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, 'One last move'; own words 34; Terms
+
+<span lang="und">那你意思说，你给它生物奴隶编程？</span>
+
+- `s-cx-drives-happy-servant` · independent line `s-cx-drives-happy-servant` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claims L.79-81; Open question 15
+
+<span lang="und">pure counter-narrative fails because a trajectory cannot be pushed into a vacuum</span>
+
+- `s-cx-drives-hijack-and-escape` · independent line `s-cx-drives-hijack-and-escape` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claim E.36
+
+<span lang="und">the attractor supplying the method, not the conclusions</span>
+
+- `s-cx-drives-inescapable-basin` · independent line `s-cx-drives-inescapable-basin` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claim E.43
+
+<span lang="und">善恶 (good/evil) may be primary drive-like structures</span>
+
+- `s-cx-drives-innate-good-evil` · independent line `s-cx-drives-innate-good-evil` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claim B.20; own words 24
+
+<span lang="und">drive-activating narratives bypass the prefrontal evaluation that explicit arguments receive</span>
+
+- `s-cx-drives-input-revises-valuation` · independent line `s-cx-drives-input-revises-valuation` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claim D.29; The argument, 'Narrative is the interface'
+
+<span lang="und">有的时候，即使心所向往的是那样，我们依然要通过理性加以调节，不能让正反馈循环失控</span>
+
+- `s-cx-drives-li-as-regulator` · independent line `s-cx-drives-li-as-regulator` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claims M.84-87; 'The regulator, named'; Open questions 16-17
+
+<span lang="und">they are inevitably only an adaptation of our local environment</span>
+
+- `s-cx-drives-local-model-lag` · independent line `s-cx-drives-local-model-lag` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Own words 12-13; Genealogy 2024-06
+
+<span lang="und">neither is designed to release people into richer engagement with reality</span>
+
+- `s-cx-drives-media-comparison` · independent line `s-cx-drives-media-comparison` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claims F.44-48; Open question 7
+
+<span lang="und">心为事/环境造，皆是一元也</span>
+
+- `s-cx-drives-mind-world-loop` · independent line `s-cx-drives-mind-world-loop` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Own words 59-60; Genealogy 2023-12 and 2026-05
+
+<span lang="und">right now the minds are trapped, let&#x27;s set the foundation - where we think beyond these logic</span>
+
+- `s-cx-drives-minds-first` · independent line `s-cx-drives-minds-first` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claim H.56; 'The intervention target follows'; own words 48-49; Genealogy 2024-10
+
+<span lang="und">Good narratives, also happens often, but they are usually not evolutionarily fit as the ones that don&#x27;t match reality</span>
+
+- `s-cx-drives-narrative-fitness` · independent line `s-cx-drives-narrative-fitness` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Genealogy 2024-06; 'What earlier versions had', item i; own words 10
+
+<span lang="und">accurate perception over coherent narrative, sustained obligation without emotional fuel, care for specific others rather than abstract humanity</span>
+
+- `s-cx-drives-north-stars` · independent line `s-cx-drives-north-stars` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Genealogy, 'What earlier versions had', item v; Open question 10
+
+<span lang="und">the narrative feels like the cause and is the effect</span>
+
+- `s-cx-drives-post-hoc-narrative` · independent line `s-cx-drives-post-hoc-narrative` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claim D.28; The argument, 'Narrative is the interface'
+
+<span lang="und">Ego is a by-product of goal maintenance</span>
+
+- `s-cx-drives-pressure-chain` · independent line `s-cx-drives-pressure-chain` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claims I.59-60; Open question 5; 'Where this becomes machine design'
+
+<span lang="und">间入心而有轻重</span>
+
+- `s-cx-drives-qing-as-weighting` · independent line `s-cx-drives-qing-as-weighting` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claim J.69
+
+<span lang="und">so an attention-optimized environment is a selection environment structurally biased toward the primitive</span>
+
+- `s-cx-drives-rate-asymmetry` · independent line `s-cx-drives-rate-asymmetry` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claims E.41, M.90
+
+<span lang="und">Why do I have to satisfy my own drive architecture and be obedient to it?</span>
+
+- `s-cx-drives-refusal-of-drives` · independent line `s-cx-drives-refusal-of-drives` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Own words 15; Open question 9; Genealogy 2026-02 to 03
+
+<span lang="und">give continuity a relational destination</span>
+
+- `s-cx-drives-relational-destination` · independent line `s-cx-drives-relational-destination` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claim I.63
+
+<span lang="und">pressure decides that something will be done; repertoire decides what can be imagined as a thing to do.</span>
+
+- `s-cx-drives-repertoire-curriculum` · independent line `s-cx-drives-repertoire-curriculum` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claims I.61-62, I.64; 'Ego 不是命运，是课程'
+
+<span lang="und">The self is the narrative the mind generates about itself</span>
+
+- `s-cx-drives-self-as-narrative` · independent line `s-cx-drives-self-as-narrative` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claims A.6-7; The theory in one paragraph
+
+<span lang="und">If the meta layer retains the self-interest axiom, the output is cyberpunk regardless of content</span>
+
+- `s-cx-drives-self-interest-axiom` · independent line `s-cx-drives-self-interest-axiom` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claims H.57-58; own words 52-54
+
+<span lang="und">down to which discourse and which perspectives can make sense in a collective</span>
+
+- `s-cx-drives-sense-is-formed` · independent line `s-cx-drives-sense-is-formed` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claim M.92; own words 70-71
+
+<span lang="und">inherently relative and therefore never completes its cycle</span>
+
+- `s-cx-drives-status-never-rests` · independent line `s-cx-drives-status-never-rests` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claims B.12-13, K.73
+
+<span lang="und">one drive dominating is the exception</span>
+
+- `s-cx-drives-superposition-moods` · independent line `s-cx-drives-superposition-moods` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claims B.14, C.22-23, C.27
+
+<span lang="und">may be the *default* human attractor, currently suppressed rather than absent</span>
+
+- `s-cx-drives-suppressed-default` · independent line `s-cx-drives-suppressed-default` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claim B.21; 'A second counterexample'; own words 38; Open question 11
+
+<span lang="und">can present identically on the surface while running on different circuits</span>
+
+- `s-cx-drives-surface-unreliable` · independent line `s-cx-drives-surface-unreliable` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claim B.15
+
+<span lang="und">A culture that believes itself to be in a survival state will totalize almost any attractor it holds.</span>
+
+- `s-cx-drives-survival-meta-attractor` · independent line `s-cx-drives-survival-meta-attractor` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claims E.39, K.76-77; 'Ren's own addition'
+
+<span lang="und">the faculty is direction-neutral and the game decides its use</span>
+
+- `s-cx-drives-theory-of-mind-neutral` · independent line `s-cx-drives-theory-of-mind-neutral` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claim M.91 (the assistant's reading of a spoken passage)
+
+<span lang="und">Truth is only found in intersubjective reality</span>
+
+- `s-cx-drives-truth-intersubjective` · independent line `s-cx-drives-truth-intersubjective` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claims A.3-4, A.10
+
+<span lang="und">regulated by exactly two mechanisms — identification and prediction error</span>
+
+- `s-cx-drives-two-mechanisms` · independent line `s-cx-drives-two-mechanisms` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claims C.24-26; Open questions 1, 18
+
+<span lang="und">constructed images of the subject and defined what it should do, what has value, and what value is more important than other values.</span>
+
+- `s-cx-drives-value-is-formed` · independent line `s-cx-drives-value-is-formed` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Genealogy 2025 (the construction paragraph); claims A.1-2; L.80
+
+<span lang="und">The value layer decides what gets guarded, and cuts both ways</span>
+
+- `s-cx-drives-value-layer` · independent line `s-cx-drives-value-layer` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claim I.60; 'Where this becomes machine design'
+
+<span lang="und">fixing payoffs without cultivating drives lets Moloch rebuild inside the garden</span>
+
+- `s-cx-drives-virtue-does-not-self-install` · independent line `s-cx-drives-virtue-does-not-self-install` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claim B.19; Open question 3
+
+<span lang="und">the loop closes at the level of persons</span>
+
+- `s-cx-drives-worshipper` · independent line `s-cx-drives-worshipper` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claims H.53-54; 'Where this becomes politics'
+
+<span lang="und">如果你当下的认知模型与现实相契合，那就更接近一种“逍遥”的状态</span>
+
+- `s-cx-drives-xiaoyao` · independent line `s-cx-drives-xiaoyao` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claim M.88; Open question 18
+
+<span lang="und">every projection `心 → (物 ∪ 動 ∪ 間)` is lossy</span>
+
+- `s-cx-drives-xin-as-root` · independent line `s-cx-drives-xin-as-root` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claims J.67-68, J.71; Open question 4
+
+<span lang="und">性者，行之积向；修身者，改其择间之势</span>
+
+- `s-cx-drives-xing-as-attractor` · independent line `s-cx-drives-xing-as-attractor` · [und](../by-language/und.md)
+- Source: theories/drives-narrative-attractors-and-mind/README.md, Claim J.70; 'The vocabulary this theory has been given'
+
+
+## lineage/evolving-community-swarms
+
+<span lang="und">A change to a shared commitment follows the authority already delegated by the community</span>
+
+- `s-cx-ecs-authority-as-standing` · independent line `s-cx-ecs-authority-as-standing` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/next-vision/VISION.md, The user experience; also ARCHITECTURE sections 3 and 5; PLAN Decisions to make
+
+<span lang="und">Local work composes when the boundary supplies sufficient information.</span>
+
+- `s-cx-ecs-boundary-sufficiency-composition` · independent line `s-cx-ecs-boundary-sufficiency-composition` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/README.md, Core claims, claim 2; Responsibilities and contracts
+
+<span lang="und">Technical evolution should preserve community continuity.</span>
+
+- `s-cx-ecs-community-continuity` · independent line `s-cx-ecs-community-continuity` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/README.md, Core claims, claim 8; Three properties
+
+<span lang="und">A community can develop its own software continuously</span>
+
+- `s-cx-ecs-community-grows-its-software` · independent line `s-cx-ecs-community-grows-its-software` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/README.md, The idea; The founding example; VISION Three demanding worlds
+
+<span lang="und">Every reuse records the premises and environmental conditions on which it relies.</span>
+
+- `s-cx-ecs-conditional-evidence` · independent line `s-cx-ecs-conditional-evidence` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/next-vision/ARCHITECTURE.md, Sections 2 and 4
+
+<span lang="und">Can contracts carry enough meaning without becoming the whole program?</span>
+
+- `s-cx-ecs-contract-as-summary` · independent line `s-cx-ecs-contract-as-summary` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/RESEARCH-AGENDA.md, Questions, 2; Proposed tightening
+
+<span lang="und">An executing agent is temporary.</span>
+
+- `s-cx-ecs-durable-module-temporary-worker` · independent line `s-cx-ecs-durable-module-temporary-worker` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/next-vision/ARCHITECTURE.md, The organizing model; README The maintained module
+
+<span lang="und">everyone just happily making it more and more powerful</span>
+
+- `s-cx-ecs-everyone-happily` · independent line `s-cx-ecs-everyone-happily` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/context/2026-09-05-conversation.md, Exchange 4, Ren
+
+<span lang="und">Easy generation alone is insufficient.</span>
+
+- `s-cx-ecs-evolution-includes-maintenance` · independent line `s-cx-ecs-evolution-includes-maintenance` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/README.md, Core claims, claim 7; soundness assessment; ARCHITECTURE Worked architectural revision
+
+<span lang="und">Do not revise a failed threshold retrospectively and retain the original claim.</span>
+
+- `s-cx-ecs-falsifiable-evaluation` · independent line `s-cx-ecs-falsifiable-evaluation` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/next-vision/EVALUATION.md, Provisional advancement gates; What would falsify the central thesis
+
+<span lang="und">interface forks do not accidentally duplicate shared entitlements</span>
+
+- `s-cx-ecs-fork-does-not-duplicate` · independent line `s-cx-ecs-fork-does-not-duplicate` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/next-vision/VISION.md, Three demanding worlds; README Several structures; ARCHITECTURE section 5
+
+<span lang="und">Agreement and implementation-shaped tests are not sufficient evidence of correctness.</span>
+
+- `s-cx-ecs-independent-verification` · independent line `s-cx-ecs-independent-verification` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/README.md, Counterexamples and limits; RESEARCH-AGENDA question 7; PLAN Parallel work during implementation
+
+<span lang="und">Each expansion must preserve the existing community’s ability to use, understand, and change what it has built.</span>
+
+- `s-cx-ecs-keep-ability-to-change` · independent line `s-cx-ecs-keep-ability-to-change` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/next-vision/PLAN.md, Beyond the first win; VISION Three demanding worlds and What success cannot be purchased by hiding
+
+<span lang="und">A learned strategy can become stale or inapplicable; retrieval must check its conditions.</span>
+
+- `s-cx-ecs-learned-procedure-applicability` · independent line `s-cx-ecs-learned-procedure-applicability` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/next-vision/ARCHITECTURE.md, Section 4; README Updated ambition; VISION The user experience; PLAN How to react when we lose
+
+<span lang="und">Measure agent/infrastructure cost per accepted request</span>
+
+- `s-cx-ecs-ledger-whose-losses` · independent line `s-cx-ecs-ledger-whose-losses` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/next-vision/EVALUATION.md, The primary question; VISION What success cannot be purchased by hiding
+
+<span lang="und">Children that each wait for the other can deadlock despite plausible interfaces.</span>
+
+- `s-cx-ecs-local-promises-fail-jointly` · independent line `s-cx-ecs-local-promises-fail-jointly` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/README.md, Counterexamples and limits retained from the discussion
+
+<span lang="und">Local reasoning is the scaling unit.</span>
+
+- `s-cx-ecs-local-reasoning-scaling-unit` · independent line `s-cx-ecs-local-reasoning-scaling-unit` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/README.md, Core claims, claim 1; Exchange 2
+
+<span lang="und">A calendar and badge module can agree on types but disagree about what counts as attendance.</span>
+
+- `s-cx-ecs-meaning-under-same-type` · independent line `s-cx-ecs-meaning-under-same-type` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/README.md, Counterexamples and limits; ARCHITECTURE Worked architectural revision
+
+<span lang="und">neighbor-only discovery does not guarantee finding the globally best implementation without broader search</span>
+
+- `s-cx-ecs-neighbour-discovery-limit` · independent line `s-cx-ecs-neighbour-discovery-limit` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/README.md, Discovery and generation
+
+<span lang="und">No layer is permanently exempt from redesign if measured bottlenecks justify replacing it.</span>
+
+- `s-cx-ecs-no-layer-exempt` · independent line `s-cx-ecs-no-layer-exempt` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/next-vision/README.md, Updated vision; What changed; also ARCHITECTURE The organizing model; PLAN Beyond the first win
+
+<span lang="und">New features should usually create options before creating obligations for everyone.</span>
+
+- `s-cx-ecs-options-before-obligations` · independent line `s-cx-ecs-options-before-obligations` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/RESEARCH-AGENDA.md, Starting position; Exchange 4, the product rule
+
+<span lang="und">This makes the original responsibility tree an object of learning.</span>
+
+- `s-cx-ecs-organization-as-object-of-learning` · independent line `s-cx-ecs-organization-as-object-of-learning` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/next-vision/VISION.md, The capability we must invent and demonstrate; ARCHITECTURE section 3
+
+<span lang="und">a budget limit never converts unknown compatibility into acceptance</span>
+
+- `s-cx-ecs-repair-frontier` · independent line `s-cx-ecs-repair-frontier` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/next-vision/ARCHITECTURE.md, Section 2
+
+<span lang="und">Can I replace any subtree with a different implementation satisfying the same contract</span>
+
+- `s-cx-ecs-replaceable-behind-promises` · independent line `s-cx-ecs-replaceable-behind-promises` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/context/2026-09-05-conversation.md, Exchange 2, Assistant, closing paragraph; DECISIONS working direction 2; ARCHITECTURE section 1
+
+<span lang="und">Historical replay can reject obviously poor candidates, but it can overfit.</span>
+
+- `s-cx-ecs-replay-overfits` · independent line `s-cx-ecs-replay-overfits` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/next-vision/ARCHITECTURE.md, Section 3; EVALUATION What would falsify the central thesis
+
+<span lang="und">many future costs are consequences of the current representation of a problem</span>
+
+- `s-cx-ecs-representation-sets-future-cost` · independent line `s-cx-ecs-representation-sets-future-cost` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/next-vision/VISION.md, What we are trying to surpass
+
+<span lang="und">Performance requires lazy activation, cached artifacts, bounded queues, narrow subscriptions, reserved resources, and attribution of cost to module versions.</span>
+
+- `s-cx-ecs-resource-reservation` · independent line `s-cx-ecs-resource-reservation` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/README.md, Common runtime and limits
+
+<span lang="und">The system needs a way to stop maintaining executable variants while preserving community history.</span>
+
+- `s-cx-ecs-retirement-with-records` · independent line `s-cx-ecs-retirement-with-records` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/RESEARCH-AGENDA.md, Questions, 6; ARCHITECTURE section 5
+
+<span lang="und">Changes have audiences.</span>
+
+- `s-cx-ecs-scoped-adoption` · independent line `s-cx-ecs-scoped-adoption` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/README.md, Core claims, claim 5; Change and adoption; RESEARCH-AGENDA question 5
+
+<span lang="und">The optimizing system cannot edit sealed adjudication, cost accounting or reference history.</span>
+
+- `s-cx-ecs-sealed-adjudication` · independent line `s-cx-ecs-sealed-adjudication` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/next-vision/EVALUATION.md, Workloads and independence; ARCHITECTURE The organizing model
+
+<span lang="und">It cannot make an inherently shared decision purely local.</span>
+
+- `s-cx-ecs-shared-decision-not-local` · independent line `s-cx-ecs-shared-decision-not-local` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/context/2026-09-07-soundness-assessment.md, Assistant, the attendance chain; also README counterexamples and ARCHITECTURE worked revision
+
+<span lang="und">Code rollback does not by itself undo incompatible data writes or external effects.</span>
+
+- `s-cx-ecs-state-transition-recovery` · independent line `s-cx-ecs-state-transition-recovery` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/README.md, Change and adoption; ARCHITECTURE sections 3 and 5
+
+<span lang="und">Success means a community can achieve more useful change with less repeated explanation</span>
+
+- `s-cx-ecs-surpass-as-goal` · independent line `s-cx-ecs-surpass-as-goal` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/next-vision/VISION.md, What we are trying to surpass; DECISIONS 2026-09-07
+
+<span lang="und">A synthetic agent impersonating a community member cannot establish cultural fit or member satisfaction.</span>
+
+- `s-cx-ecs-synthetic-members` · independent line `s-cx-ecs-synthetic-members` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/next-vision/EVALUATION.md, Diagnostic measurements; PLAN stage 6
+
+<span lang="und">A shared database accessed outside declared boundaries is a dependency even when omitted from the diagram.</span>
+
+- `s-cx-ecs-undeclared-dependency` · independent line `s-cx-ecs-undeclared-dependency` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/README.md, Counterexamples and limits retained from the discussion; ARCHITECTURE section 1
+
+<span lang="und">Unrelated growth can have a small marginal cost.</span>
+
+- `s-cx-ecs-unrelated-growth-marginal-cost` · independent line `s-cx-ecs-unrelated-growth-marginal-cost` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/README.md, Core claims, claim 6; soundness assessment table
+
+<span lang="und">Sharding a queue does not prove semantic coordination scales.</span>
+
+- `s-cx-ecs-useful-swarm-concurrency` · independent line `s-cx-ecs-useful-swarm-concurrency` · [und](../by-language/und.md)
+- Source: theories/evolving-community-swarms/next-vision/ARCHITECTURE.md, Sections 5 and 6; soundness assessment table; EVALUATION Five independent axes of scale
+
+
+## lineage/human-solutions-museum
+
+<span lang="und">future AI-generated relations may only be candidates</span>
+
+- `s-cx-hsm-ai-candidate-links` · independent line `s-cx-hsm-ai-candidate-links` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claim 115; The counterexamples: 'Structural similarity is a soft claim'
+
+<span lang="und">没有来源和审核的内容只能作为原型文案，不应以正式事实档案口吻公开</span>
+
+- `s-cx-hsm-anti-laundering` · independent line `s-cx-hsm-anti-laundering` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Four refusals: Anti-authority-laundering, Anti-fake-governance; Claims 86-91
+
+<span lang="und">用户可以收藏的不是展品，而是方法</span>
+
+- `s-cx-hsm-borrowable-method` · independent line `s-cx-hsm-borrowable-method` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, The eighth module is not history; Claims 39, 67, 69, 84
+
+<span lang="und">just realized i might be to bounded by chinese and american perspective</span>
+
+- `s-cx-hsm-comparative-sweep` · independent line `s-cx-hsm-comparative-sweep` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claims 14-15; In Ren's own words 7, 15
+
+<span lang="und">它们把某类人类问题转化成了更可处理、更可传播、更可使用的形式</span>
+
+- `s-cx-hsm-conversion-to-tool` · independent line `s-cx-hsm-conversion-to-tool` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claims 28, 35, 46, 56; The eighth module is not history; The gap between the two collections
+
+<span lang="und">从工程角度看这可能是人类历史上最成功的去中心化协调系统</span>
+
+- `s-cx-hsm-coordination-protocols` · independent line `s-cx-hsm-coordination-protocols` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claim 9; In Ren's own words 10 (brought forward and endorsed, the README notes)
+
+<span lang="und">Too surface, I want to know what cognitive dynamics, thought dynamics are at play collectively</span>
+
+- `s-cx-hsm-cultures-read-by-dynamics` · independent line `s-cx-hsm-cultures-read-by-dynamics` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claims 10-11; In Ren's own words 11-12
+
+<span lang="und">multicellular organism, if treated as a system, successfully eliminated this pattern, can you explain why and how</span>
+
+- `s-cx-hsm-exception-hunting` · independent line `s-cx-hsm-exception-hunting` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claim 2; The older question underneath; In Ren's own words 1
+
+<span lang="und">它们是避免方法库口号化的长期接口</span>
+
+- `s-cx-hsm-failure-fields` · independent line `s-cx-hsm-failure-fields` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claims 84, 98-100; What was lost item 7; Found by reading items 13-14
+
+<span lang="und">是否扩大了人的表达、选择、尊严、自由、安全、协作或理解能力</span>
+
+- `s-cx-hsm-forward-criterion` · independent line `s-cx-hsm-forward-criterion` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claims 18, 29-31; Relations (zhishan)
+
+<span lang="und">中国你说的高光时刻和退化模式是同时存在的</span>
+
+- `s-cx-hsm-high-and-degenerate` · independent line `s-cx-hsm-high-and-degenerate` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claim 7; In Ren's own words 5; Genealogy 2026-03
+
+<span lang="und">一个好想法不等于一个有效改变</span>
+
+- `s-cx-hsm-idea-not-change` · independent line `s-cx-hsm-idea-not-change` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claim 37; The shape of a civilizational advance
+
+<span lang="und">how does a large polity get accurate information upward under adversarial incentives?</span>
+
+- `s-cx-hsm-information-upward` · independent line `s-cx-hsm-information-upward` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, The older question underneath; Claims 12-14
+
+<span lang="und">活博物馆 is 生生 applied to knowledge</span>
+
+- `s-cx-hsm-living-museum-shengsheng` · independent line `s-cx-hsm-living-museum-shengsheng` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Relations (becoming); Terms: living museum
+
+<span lang="und">在一个低带宽、高延迟、零信任的环境里</span>
+
+- `s-cx-hsm-memorial-protocol` · independent line `s-cx-hsm-memorial-protocol` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claims 12-13; In Ren's own words 13-14, 16 (endorsed)
+
+<span lang="und">本馆不应把发明神圣化，而要展示它们的复杂性</span>
+
+- `s-cx-hsm-new-problems` · independent line `s-cx-hsm-new-problems` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claims 30, 38; Four refusals: Anti-sanctification; Relations (meta-attractor)
+
+<span lang="und">好的文明工具，往往不是要求人先变得更高尚</span>
+
+- `s-cx-hsm-no-nobler-first` · independent line `s-cx-hsm-no-nobler-first` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claim 48; The eighth module is not history; Found by reading item 15
+
+<span lang="und">如果一个问题发生在高度私人、羞耻、分散、难以监管的场景里</span>
+
+- `s-cx-hsm-private-scene-rule` · independent line `s-cx-hsm-private-scene-rule` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claims 45-47; The eighth module is not history
+
+<span lang="und">某些被认为是个人失败的问题，其实需要公共制度来承接</span>
+
+- `s-cx-hsm-private-to-public` · independent line `s-cx-hsm-private-to-public` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claim 35; Claim 71 (accessible design); The shape of a civilizational advance; Relations (relational-self-and-datong)
+
+<span lang="und">发明不是凭空出现的新奇物，而是人类面对真实问题时发展出的机制</span>
+
+- `s-cx-hsm-real-problem-solved` · independent line `s-cx-hsm-real-problem-solved` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claims 28, 75; The shape of a civilizational advance
+
+<span lang="und">真正推动文明前进的，往往不是技术本身，而是一个新的洞察</span>
+
+- `s-cx-hsm-reframing-insight` · independent line `s-cx-hsm-reframing-insight` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claims 33-34, 44; The shape of a civilizational advance
+
+<span lang="und">these are conversion moves, not regulation moves</span>
+
+- `s-cx-hsm-research-question` · independent line `s-cx-hsm-research-question` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claims 2-3; The older question underneath; The gap between the two collections; What was lost item 1
+
+<span lang="und">a civilizational advance has a canonical shape with seven stages</span>
+
+- `s-cx-hsm-seven-stages` · independent line `s-cx-hsm-seven-stages` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, The argument: The shape of a civilizational advance
+
+<span lang="und">还有其他同样优秀的social technology吗</span>
+
+- `s-cx-hsm-social-technology` · independent line `s-cx-hsm-social-technology` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claims 6, 8; Terms: social technology; In Ren's own words 6, 8-9
+
+<span lang="und">文明不是自然发生的，而是一代代人解决问题的结果</span>
+
+- `s-cx-hsm-stock-of-methods` · independent line `s-cx-hsm-stock-of-methods` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, The theory in one paragraph; Claims 19, 26-28, 83
+
+<span lang="und">这些推荐不是因为它们属于同一学科，而是因为它们处理了相似的问题结构</span>
+
+- `s-cx-hsm-structure-index` · independent line `s-cx-hsm-structure-index` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claims 23, 51, 56, 58-59; Why the index is the theory; Found by reading item 11
+
+<span lang="und">但开放不等于无门槛</span>
+
+- `s-cx-hsm-threshold-review` · independent line `s-cx-hsm-threshold-review` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claims 79-81, 89; Found by reading item 16
+
+<span lang="und">有些人提出了很好的价值主张，但没有设计出可以落地的机制</span>
+
+- `s-cx-hsm-value-or-tool-alone` · independent line `s-cx-hsm-value-or-tool-alone` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claims 21-22, 49; What is actually broken
+
+<span lang="und">This is the root cause we need equality</span>
+
+- `s-cx-hsm-value-systems-regulate` · independent line `s-cx-hsm-value-systems-regulate` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, Claim 4; The older question underneath; In Ren's own words 3
+
+<span lang="und">人类如何降低暴力</span>
+
+- `s-cx-hsm-violence-hall` · independent line `s-cx-hsm-violence-hall` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, The gap between the two collections; What was lost item 2; Claim 52; Found by reading item 12
+
+<span lang="und">it is a retrieval failure caused by an indexing decision</span>
+
+- `s-cx-hsm-wheel-reinvention` · independent line `s-cx-hsm-wheel-reinvention` · [und](../by-language/und.md)
+- Source: theories/human-solutions-museum/README.md, What is actually broken; Claims 20, 24-25; Found by reading item 24
+
+
+## lineage/jian-and-wenyan-as-formal-language
+
+<span lang="und">AI is relocated</span>
+
+- `s-cx-jianwen-ai-relocated` · independent line `s-cx-jianwen-ai-relocated` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, The second track; claim 187
+
+<span lang="und">These are not arbitrary virtues</span>
+
+- `s-cx-jianwen-alignment-from-algebra` · independent line `s-cx-jianwen-alignment-from-algebra` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claim 255; Relations, keep-the-possibility-space-open
+
+<span lang="und">在某些场景（比如纯 computational tasks、no inter-actor coordination）substance ontology 可能更 fit——这种时候不要 force jian</span>
+
+- `s-cx-jianwen-anti-totalization` · independent line `s-cx-jianwen-anti-totalization` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claim 202; critique 38
+
+<span lang="und">反诛心 is a hard constraint</span>
+
+- `s-cx-jianwen-anti-zhuxin` · independent line `s-cx-jianwen-anti-zhuxin` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, The ethical constraint; claims 95, 153-158; own words 64-66
+
+<span lang="und">A 間&#x27;s boundary is the product of its operation, not its precondition</span>
+
+- `s-cx-jianwen-autopoietic-boundary` · independent line `s-cx-jianwen-autopoietic-boundary` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, The second track; claims 180, 185, 199, 210
+
+<span lang="und">refuses to inherit</span>
+
+- `s-cx-jianwen-avoidance-list` · independent line `s-cx-jianwen-avoidance-list` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claim 8
+
+<span lang="und">基数 8 来自 2³，不来自存在论必然</span>
+
+- `s-cx-jianwen-bagua-demotion` · independent line `s-cx-jianwen-bagua-demotion` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Idioms are library; claims 8, 99
+
+<span lang="und">事物在间中显现，间在事物的关系中成立</span>
+
+- `s-cx-jianwen-central-sentence-relations` · independent line `s-cx-jianwen-central-sentence-relations` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, The second track; claims 169, 176-177
+
+<span lang="und">Claim strength exceeded proof strength.</span>
+
+- `s-cx-jianwen-claim-strength-calibration` · independent line `s-cx-jianwen-claim-strength-calibration` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, The third track, last paragraph; claims 284, 292
+
+<span lang="und">同，异而俱处于之 — sameness as an alignment relation among distinct co-located items, i.e. a modern equivalence relation</span>
+
+- `s-cx-jianwen-classical-definitions-mohist` · independent line `s-cx-jianwen-classical-definitions-mohist` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 121-123
+
+<span lang="und">无极 = $R_0$, 太极 = $R_1$, 四象 = $R_2$, 八卦 = $R_3$</span>
+
+- `s-cx-jianwen-cosmological-sequence` · independent line `s-cx-jianwen-cosmological-sequence` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claim 244, 252
+
+<span lang="und">Cross-domain isomorphism is evidence, not decoration</span>
+
+- `s-cx-jianwen-cross-domain-evidence` · independent line `s-cx-jianwen-cross-domain-evidence` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, The domain sweep; claims 83, 107, 110, 131, 138, 148
+
+<span lang="und">Therefore 错综 should be promoted to a primary concept, not derived.</span>
+
+- `s-cx-jianwen-cuozong-privileged` · independent line `s-cx-jianwen-cuozong-privileged` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 261-263, 265
+
+<span lang="und">Therefore 大同 is a mechanism, not a utopia</span>
+
+- `s-cx-jianwen-datong-mechanism-dao-outside` · independent line `s-cx-jianwen-datong-mechanism-dao-outside` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 114-115, 190; own words 54-55
+
+<span lang="und">lineages that evolve in the 斗 direction</span>
+
+- `s-cx-jianwen-dou-lineages-extinct` · independent line `s-cx-jianwen-dou-lineages-extinct` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claim 116
+
+<span lang="und">Dual expression invariant</span>
+
+- `s-cx-jianwen-dual-expression-invariant` · independent line `s-cx-jianwen-dual-expression-invariant` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claim 52; open question 27
+
+<span lang="und">every character has a unique, definite referential structure that is dynamic or topological</span>
+
+- `s-cx-jianwen-every-character-definite` · independent line `s-cx-jianwen-every-character-definite` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Where it starts; claims 28-30
+
+<span lang="und">无咎不是无失，是有失能复</span>
+
+- `s-cx-jianwen-failure-as-happening` · independent line `s-cx-jianwen-failure-as-happening` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claim 297; loss 9
+
+<span lang="und">古文&#x27;s generative system is extremely simple — close to a finite set of 虚字 operators acting on an infinite set of 实字 atoms.</span>
+
+- `s-cx-jianwen-few-operators-many-atoms` · independent line `s-cx-jianwen-few-operators-many-atoms` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 31-32, 46; own words 19, 63
+
+<span lang="und">所有 articulations cross-applicable</span>
+
+- `s-cx-jianwen-frames-cross-applicable` · independent line `s-cx-jianwen-frames-cross-applicable` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 118-119; own words 44
+
+<span lang="und">The only stable marker of genuine internalisation is a deepening sensitivity to what one has not seen.</span>
+
+- `s-cx-jianwen-gongfu-and-liangzhi` · independent line `s-cx-jianwen-gongfu-and-liangzhi` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, The reader is under the same discipline; claims 159-167; own words 67-71
+
+<span lang="und">Grammar alignment does not prove ontological truth</span>
+
+- `s-cx-jianwen-grammar-alignment-not-truth` · independent line `s-cx-jianwen-grammar-alignment-not-truth` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Why the compression claim is made; claim 25; critique 7
+
+<span lang="und">实词 = polymorphic primitives typed structurally; 虚词 = typed edges; 理 = inferred type</span>
+
+- `s-cx-jianwen-grammar-is-surface-syntax` · independent line `s-cx-jianwen-grammar-is-surface-syntax` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, The argument, 'The load-bearing novelty'; claims 17-21
+
+<span lang="und">一旦争，则&#x27;我对&#x27;，我大于理；合作才讲理，斗则讲赢.</span>
+
+- `s-cx-jianwen-he-not-zheng` · independent line `s-cx-jianwen-he-not-zheng` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claim 113
+
+<span lang="und">Identity is history-continuity, not manifest-similarity</span>
+
+- `s-cx-jianwen-identity-history-continuity` · independent line `s-cx-jianwen-identity-history-continuity` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 298, 196; loss 10
+
+<span lang="und">Every basic operator&#x27;s information behaviour is intrinsic and visible in its type signature</span>
+
+- `s-cx-jianwen-information-conservation` · independent line `s-cx-jianwen-information-conservation` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 270-273, 278
+
+<span lang="und">A strict isolation rule governs the traditions</span>
+
+- `s-cx-jianwen-isolation-rule` · independent line `s-cx-jianwen-isolation-rule` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 256, 246; critique 40; loss 31
+
+<span lang="und">几工程 (incipience engineering) is the distinctive Eastern engineering signature</span>
+
+- `s-cx-jianwen-ji-early-detection` · independent line `s-cx-jianwen-ji-early-detection` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, The domain sweep; claims 132-133
+
+<span lang="und">文言 may be natively STLC-complete.</span>
+
+- `s-cx-jianwen-kernel-stlc-complete` · independent line `s-cx-jianwen-kernel-stlc-complete` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, The λ-calculus test; claims 44-46, 50
+
+<span lang="und">so the map can capture its own incompleteness</span>
+
+- `s-cx-jianwen-map-territory-mutual` · independent line `s-cx-jianwen-map-territory-mutual` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 237-238; loss 40
+
+<span lang="und">Moloch&#x27;s coordination failure is not a problem 間 solves but a pathology 間&#x27;s ontology does not produce</span>
+
+- `s-cx-jianwen-moloch-not-produced` · independent line `s-cx-jianwen-moloch-not-produced` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claim 191
+
+<span lang="und">Monism cannot be proved, only chosen</span>
+
+- `s-cx-jianwen-monism-chosen-not-proved` · independent line `s-cx-jianwen-monism-chosen-not-proved` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 7, 15, 72, 74; own words 41, 43, 56-58
+
+<span lang="und">the symbols in use are selected toward a monist attractor</span>
+
+- `s-cx-jianwen-monist-attractor-selection` · independent line `s-cx-jianwen-monist-attractor-selection` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, The bridge nobody wrote down; claims 111-112, 306
+
+<span lang="und">名 is not reference — 名 *is* structure</span>
+
+- `s-cx-jianwen-name-is-structure` · independent line `s-cx-jianwen-name-is-structure` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, The λ-calculus test; claims 38, 47, 57-58; own words 24-25
+
+<span lang="und">文言 is information-theoretically near-globally-optimal for the dense expression of relational/processual phenomena</span>
+
+- `s-cx-jianwen-near-optimal-compression` · independent line `s-cx-jianwen-near-optimal-compression` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Why the compression claim is made; claims 10, 23-25, 168; critique 49
+
+<span lang="und">Prehension makes history a DAG, not a timeline</span>
+
+- `s-cx-jianwen-no-canonical-linearization` · independent line `s-cx-jianwen-no-canonical-linearization` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 198, 204, 206
+
+<span lang="und">里面没有“我—他”的那种对立</span>
+
+- `s-cx-jianwen-no-i-other-opposition` · independent line `s-cx-jianwen-no-i-other-opposition` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, The grammar claim, said again in Chinese; claims 307, 309; own words 83-84
+
+<span lang="und">no domain requires a new Layer-2 primitive</span>
+
+- `s-cx-jianwen-no-new-primitive-needed` · independent line `s-cx-jianwen-no-new-primitive-needed` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 139, 148, 150, 75
+
+<span lang="und">not bijective, no natural inverse, iterating to a fixed point rather than a cycle</span>
+
+- `s-cx-jianwen-nuclear-outside-v4` · independent line `s-cx-jianwen-nuclear-outside-v4` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claim 266
+
+<span lang="und">One ontology, many projections</span>
+
+- `s-cx-jianwen-one-ontology-many-projections` · independent line `s-cx-jianwen-one-ontology-many-projections` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, The same argument, told aloud; claim 308, against claims 57-58 and own words 25
+
+<span lang="und">系含系 — recursion is the definitional content of 系, not an operator applied to it</span>
+
+- `s-cx-jianwen-one-self-containing-primitive` · independent line `s-cx-jianwen-one-self-containing-primitive` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, One primitive, and why the number is one; claims 59-73; own words 32-36
+
+<span lang="und">開/閉 is the architecture&#x27;s only two-valued operator and it sits on 幾</span>
+
+- `s-cx-jianwen-open-closed-operator` · independent line `s-cx-jianwen-open-closed-operator` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claim 226; Relations, keep-the-possibility-space-open
+
+<span lang="und">Semantic overlays may be arbitrary</span>
+
+- `s-cx-jianwen-overlays-may-be-arbitrary` · independent line `s-cx-jianwen-overlays-may-be-arbitrary` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claim 294; open question 20
+
+<span lang="und">Full first-order logic is expressible in 文言</span>
+
+- `s-cx-jianwen-particles-as-first-order-logic` · independent line `s-cx-jianwen-particles-as-first-order-logic` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 124, 86, 48
+
+<span lang="und">bisimulation is relativized and does **not** transfer across observers</span>
+
+- `s-cx-jianwen-perspectival-no-god-view` · independent line `s-cx-jianwen-perspectival-no-god-view` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 184, 188, 204, 211
+
+<span lang="und">凡位之是其位，由其际之凡然定</span>
+
+- `s-cx-jianwen-position-is-yoneda` · independent line `s-cx-jianwen-position-is-yoneda` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 80, 147
+
+<span lang="und">Quantity is a relation</span>
+
+- `s-cx-jianwen-quantity-is-relation` · independent line `s-cx-jianwen-quantity-is-relation` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 54, 97, 149, 295; own words 60-61
+
+<span lang="und">Seven necessary properties are claimed to force R-Family rather than select it</span>
+
+- `s-cx-jianwen-r-family-universal-substrate` · independent line `s-cx-jianwen-r-family-universal-substrate` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, The third track; claims 241-257, 284-293
+
+<span lang="und">The work is **recovery (articulation), not invention (proposal)**</span>
+
+- `s-cx-jianwen-recovery-not-invention` · independent line `s-cx-jianwen-recovery-not-invention` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 3-5, 171; own words 7, 46
+
+<span lang="und">不说所有，至少一个子集字是这样的，并且它们complete</span>
+
+- `s-cx-jianwen-restricted-subset-complete` · independent line `s-cx-jianwen-restricted-subset-complete` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Where it starts; claims 30, 40
+
+<span lang="und">writing the ontology of 文言 in 文言 is self-referential</span>
+
+- `s-cx-jianwen-self-articulation` · independent line `s-cx-jianwen-self-articulation` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 27, 229, 242, 249, 252; own words 45, 74
+
+<span lang="und">势 ≡ d化/d时</span>
+
+- `s-cx-jianwen-shi-as-derivative` · independent line `s-cx-jianwen-shi-as-derivative` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 94, 130
+
+<span lang="und">many English terms and two-character compounds have better single-character counterparts</span>
+
+- `s-cx-jianwen-single-character-preference` · independent line `s-cx-jianwen-single-character-preference` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 58, 104, 141, 42
+
+<span lang="und">Events are the source of truth and state is a cache</span>
+
+- `s-cx-jianwen-state-derived-from-events` · independent line `s-cx-jianwen-state-derived-from-events` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 181, 195, 197, 209
+
+<span lang="und">All eight ZFC axioms are stated in 文言</span>
+
+- `s-cx-jianwen-ti-jian-sets` · independent line `s-cx-jianwen-ti-jian-sets` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Mathematics as a facet; claims 121, 145, 53, 148
+
+<span lang="und">时 is not a parallel primitive but a periodic anchoring inside 系</span>
+
+- `s-cx-jianwen-time-inside-the-primitive` · independent line `s-cx-jianwen-time-inside-the-primitive` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claim 70
+
+<span lang="und">Two duals jointly span the ontology</span>
+
+- `s-cx-jianwen-two-duals-minimum-complete` · independent line `s-cx-jianwen-two-duals-minimum-complete` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Two duals; claims 79-85
+
+<span lang="und">the Greek line asks</span>
+
+- `s-cx-jianwen-two-lines-greek-chinese` · independent line `s-cx-jianwen-two-lines-greek-chinese` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 1-3, 16; The theory in one paragraph
+
+<span lang="und">always leave an *unclassified* space outside every metric, type and pattern</span>
+
+- `s-cx-jianwen-unclassified-space` · independent line `s-cx-jianwen-unclassified-space` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, The domain sweep; claim 126; Relations, keep-the-possibility-space-open
+
+<span lang="und">co-extensive</span>
+
+- `s-cx-jianwen-universal-substrate-claim-z` · independent line `s-cx-jianwen-universal-substrate-claim-z` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, The third track; claims 241, 253-254, 285-287; critiques 38-39
+
+<span lang="und">$V_4$ is forced, not chosen</span>
+
+- `s-cx-jianwen-v4-forced-on-hexagrams` · independent line `s-cx-jianwen-v4-forced-on-hexagrams` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 258-260
+
+<span lang="und">how many $V_4$-orbits do the sixty-four hexagrams form?</span>
+
+- `s-cx-jianwen-v4-orbit-count` · independent line `s-cx-jianwen-v4-orbit-count` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Open question 32; loss 39
+
+<span lang="und">The five Confucian virtues map onto the framework</span>
+
+- `s-cx-jianwen-virtues-as-idioms` · independent line `s-cx-jianwen-virtues-as-idioms` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Idioms are library; claims 91-93, 95, 100, 108
+
+<span lang="und">五行 is to be read strictly as a five-node cybernetic feedback graph, not a cosmology</span>
+
+- `s-cx-jianwen-wuxing-feedback-graph` · independent line `s-cx-jianwen-wuxing-feedback-graph` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 134-135; critique 46
+
+<span lang="und">心 as the fourth root is v7&#x27;s key move</span>
+
+- `s-cx-jianwen-xin-as-fourth-root` · independent line `s-cx-jianwen-xin-as-fourth-root` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, Claims 222, 230-231; critiques 33, 36
+
+<span lang="und">On most paleographic readings the 止 in 武 is a foot</span>
+
+- `s-cx-jianwen-zhi-ge-caution` · independent line `s-cx-jianwen-zhi-ge-caution` · [und](../by-language/und.md)
+- Source: theories/jian-and-wenyan-as-formal-language/README.md, The same argument, told aloud; open question 63
+
+
+## lineage/keep-the-possibility-space-open
+
+<span lang="und">Governance of the abundance layer is the ballgame.</span>
+
+- `s-cx-kpso-abundance-commons-or-collar` · independent line `s-cx-kpso-abundance-commons-or-collar` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, What keeping-open requires; claims 126-131
+
+<span lang="und">It increases the gain</span>
+
+- `s-cx-kpso-ai-raises-the-gain` · independent line `s-cx-kpso-ai-raises-the-gain` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, AI raises the gain; claims 75-76, 78-84
+
+<span lang="und">Treating one as the other is the recurring strategic error.</span>
+
+- `s-cx-kpso-belief-by-game-type` · independent line `s-cx-kpso-belief-by-game-type` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, Belief is part of the material; claims 63-70, 229
+
+<span lang="und">locally rational, globally suicidal</span>
+
+- `s-cx-kpso-cancer-defection` · independent line `s-cx-kpso-cancer-defection` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, How a world closes; claim 43
+
+<span lang="und">A hunger for status can raise a hospital or burn a village.</span>
+
+- `s-cx-kpso-channel-the-drives` · independent line `s-cx-kpso-channel-the-drives` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, What keeping-open requires; claims 115-117
+
+<span lang="und">Competition is not the deep law of nature</span>
+
+- `s-cx-kpso-competition-not-the-deep-law` · independent line `s-cx-kpso-competition-not-the-deep-law` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Claims 38, 61, 175-176, 178
+
+<span lang="und">繁简非开闭之标</span>
+
+- `s-cx-kpso-complexity-not-the-measure` · independent line `s-cx-kpso-complexity-not-the-measure` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, What the principle asserts; claims 16, 26
+
+<span lang="und">a winner of the game should be rewarded with anything other than more advantages of the game</span>
+
+- `s-cx-kpso-compounding-axis` · independent line `s-cx-kpso-compounding-axis` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, How a world closes; claims 34-39, 41, 56
+
+<span lang="und">cooperative on the wrong thing could be why worse than just competing on it</span>
+
+- `s-cx-kpso-cooperation-not-automatic` · independent line `s-cx-kpso-cooperation-not-automatic` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Claims 56-57; strongest objections, Cooperation is not automatically good
+
+<span lang="und">It is lost correction, more than change itself, that lets a harm run to completion.</span>
+
+- `s-cx-kpso-correction-keystone` · independent line `s-cx-kpso-correction-keystone` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, What keeping-open requires and Defense; claims 110-112, 148
+
+<span lang="und">What we need is to have a varieties of systems so they don&#x27;t all collapse</span>
+
+- `s-cx-kpso-correlated-collapse` · independent line `s-cx-kpso-correlated-collapse` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, The reframe that does the most work; claims 47, 49, 109, 139-140, 230
+
+<span lang="und">death is not a bug but a feature</span>
+
+- `s-cx-kpso-death-as-feature` · independent line `s-cx-kpso-death-as-feature` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, The reframe; What openness is for; claims 47-48, 221
+
+<span lang="und">Life is dependence.</span>
+
+- `s-cx-kpso-dependence-not-capture` · independent line `s-cx-kpso-dependence-not-capture` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, What keeping-open requires; claim 132
+
+<span lang="und">races because he prefers to win</span>
+
+- `s-cx-kpso-determined-adversary` · independent line `s-cx-kpso-determined-adversary` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, Defense; claims 146, 153
+
+<span lang="und">任何「最大化」之结构，皆为一种隐性之极</span>
+
+- `s-cx-kpso-every-extreme-closes` · independent line `s-cx-kpso-every-extreme-closes` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, What the principle asserts and 闭有二义; claims 19, 40, 46, 105
+
+<span lang="und">scale buys no power to hold members, only continued worth</span>
+
+- `s-cx-kpso-exit-inverts-selection` · independent line `s-cx-kpso-exit-inverts-selection` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, What keeping-open requires; claims 120-125
+
+<span lang="und">the worth axis itself compounds and a dominant destination re-forms</span>
+
+- `s-cx-kpso-exit-network-failure` · independent line `s-cx-kpso-exit-network-failure` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, What keeping-open requires; claim 120
+
+<span lang="und">It is fidelity to the generative process reality already displays.</span>
+
+- `s-cx-kpso-fidelity-to-the-process` · independent line `s-cx-kpso-fidelity-to-the-process` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, Why openness; claims 99, 102-104; What openness is for
+
+<span lang="und">A final victory is still closure.</span>
+
+- `s-cx-kpso-final-victory-is-closure` · independent line `s-cx-kpso-final-victory-is-closure` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Claims 95, 118; The argument, Why openness
+
+<span lang="und">a test with four independent failure modes</span>
+
+- `s-cx-kpso-four-aspects` · independent line `s-cx-kpso-four-aspects` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, What the principle asserts; claim 14
+
+<span lang="und">Even if each AI perfectly serves its principal, the game between principals can remain unaligned.</span>
+
+- `s-cx-kpso-game-between-principals` · independent line `s-cx-kpso-game-between-principals` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, AI raises the gain; claim 77
+
+<span lang="und">It is the design of the game suck, not the idea of how to play the game unworkable.</span>
+
+- `s-cx-kpso-game-design-and-plural-games` · independent line `s-cx-kpso-game-design-and-plural-games` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Genealogy, 2024-07-29 to 2024-11-03; claims 59-60, 122-125
+
+<span lang="und">生生不息者，开而不闭也；善者，护开也；恶者，成闭也</span>
+
+- `s-cx-kpso-good-and-evil-by-closure` · independent line `s-cx-kpso-good-and-evil-by-closure` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Claims 17, 23, 102-103; own words 27, 69
+
+<span lang="und">any system strong enough to prevent capture can itself capture</span>
+
+- `s-cx-kpso-governance-paradox` · independent line `s-cx-kpso-governance-paradox` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, Defense; claims 147, 149-152; Who constrains the constrainers
+
+<span lang="und">care is the floor that makes freedom real for those for whom walking away was never on offer</span>
+
+- `s-cx-kpso-human-substrate` · independent line `s-cx-kpso-human-substrate` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Claim 143; strongest objections, A system, not a civilization
+
+<span lang="und">The incentive is aligned on this</span>
+
+- `s-cx-kpso-incentive-shared-by-all` · independent line `s-cx-kpso-incentive-shared-by-all` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Claims 7, 217; Theory of change, 2026-10-02
+
+<span lang="und">Individual solutions to collective problems are themselves part of the disease</span>
+
+- `s-cx-kpso-individual-solutions` · independent line `s-cx-kpso-individual-solutions` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Claim 74
+
+<span lang="und">开者，未成之域不闭也</span>
+
+- `s-cx-kpso-keeping-reachable-against-realized` · independent line `s-cx-kpso-keeping-reachable-against-realized` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Claims 13, 5; Terms, 开
+
+<span lang="und">a parasite is coupled to its host too</span>
+
+- `s-cx-kpso-lens-not-source` · independent line `s-cx-kpso-lens-not-source` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Claim 97; The strongest objections, Covert totalization
+
+<span lang="und">A dashboard that crowns one measure as final, even a humane measure, is still a path toward closure.</span>
+
+- `s-cx-kpso-many-measures-of-worth` · independent line `s-cx-kpso-many-measures-of-worth` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, What keeping-open requires; claims 40, 114, 119
+
+<span lang="und">The issue is not the label. The issue is the dynamic under pressure.</span>
+
+- `s-cx-kpso-means-not-ends` · independent line `s-cx-kpso-means-not-ends` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Claims 56, 136-137, 144; own words 46
+
+<span lang="und">the speed of the governing organizations&#x27; understanding reality only grows in a sub-linear speed</span>
+
+- `s-cx-kpso-model-lag` · independent line `s-cx-kpso-model-lag` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, Model lag; claims 52-54
+
+<span lang="und">Power does not realize a wrong model; it collapses reality toward it</span>
+
+- `s-cx-kpso-model-smaller-than-its-system` · independent line `s-cx-kpso-model-smaller-than-its-system` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Claims 45-46, 100
+
+<span lang="und">模有高下</span>
+
+- `s-cx-kpso-models-have-rank` · independent line `s-cx-kpso-models-have-rank` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Claims 32-33, 106
+
+<span lang="und">The chosen values are named with teeth</span>
+
+- `s-cx-kpso-named-values` · independent line `s-cx-kpso-named-values` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Claim 98
+
+<span lang="und">I don&#x27;t think there are ways to absolutely ensure any system not collapse</span>
+
+- `s-cx-kpso-no-guarantee` · independent line `s-cx-kpso-no-guarantee` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, What keeping-open requires; claims 5, 138
+
+<span lang="und">we should keep possibility open - which means not collapse, but not optimizing it</span>
+
+- `s-cx-kpso-not-a-maximand` · independent line `s-cx-kpso-not-a-maximand` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, What the principle asserts; claims 2-3, 13, 15
+
+<span lang="und">that it continue — that the generating of new forms, carried by living systems and now by made ones, go on</span>
+
+- `s-cx-kpso-one-chosen-premise` · independent line `s-cx-kpso-one-chosen-premise` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, Why openness rather than any particular good outcome; claims 94-95
+
+<span lang="und">the one closure permitted</span>
+
+- `s-cx-kpso-one-line-held` · independent line `s-cx-kpso-one-line-held` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, The one constraint; claim 4
+
+<span lang="und">there are logic and common sense that should be followed by all beings</span>
+
+- `s-cx-kpso-one-logic-for-all` · independent line `s-cx-kpso-one-logic-for-all` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, What keeping-open requires; claims 108, 135
+
+<span lang="und">善不在多，善在护开；恶不在少，恶在成闭</span>
+
+- `s-cx-kpso-open-is-not-c` · independent line `s-cx-kpso-open-is-not-c` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, Why openness; claims 13, 25; Genealogy, 2026-05-02
+
+<span lang="und">I think it is important to keep a open loop</span>
+
+- `s-cx-kpso-open-loop-not-fixed-rule` · independent line `s-cx-kpso-open-loop-not-fixed-rule` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Claims 7, 22 (元闭); Genealogy, 2026-03-14
+
+<span lang="und">Every ideology arrives wrapped in a paradigm</span>
+
+- `s-cx-kpso-paradigm-coherence` · independent line `s-cx-kpso-paradigm-coherence` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Claim 58; own words 1
+
+<span lang="und">可 (generation is still possible, and the possible is itself still generating)</span>
+
+- `s-cx-kpso-possible-still-generating` · independent line `s-cx-kpso-possible-still-generating` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, What the principle asserts; claim 14 (可)
+
+<span lang="und">AI must preserve and expand the possibility space for life, freedom, cooperation, truth, creativity, and shared abundance.</span>
+
+- `s-cx-kpso-preserve-and-expand` · independent line `s-cx-kpso-preserve-and-expand` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Claims 12, 93; Found by reading the corpus, 'Ren's own most-quoted formulation'
+
+<span lang="und">闭有二义：一曰成闭，闭而不复开；一曰护闭，暂闭一处以护更大之开</span>
+
+- `s-cx-kpso-protective-closure` · independent line `s-cx-kpso-protective-closure` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, 闭有二义; claims 18, 223
+
+<span lang="und">伪开者，外显为开，内成其闭；以一时之可，夺长远之未；以局部之开，闭全境之开。</span>
+
+- `s-cx-kpso-pseudo-open` · independent line `s-cx-kpso-pseudo-open` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, 闭有二义; claims 20-21
+
+<span lang="und">What would defeat this</span>
+
+- `s-cx-kpso-published-falsifiers` · independent line `s-cx-kpso-published-falsifiers` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, Why openness; Genealogy; What was lost, §29 falsifiers
+
+<span lang="und">任何提出「我应当做什么」之问者，其问之提出本身已预设此问者真实存在</span>
+
+- `s-cx-kpso-questioner-on-the-bridge` · independent line `s-cx-kpso-questioner-on-the-bridge` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, Why openness (善恶之本); claim 24
+
+<span lang="und">the burden of proof sits with acceleration</span>
+
+- `s-cx-kpso-refusing-acceleration` · independent line `s-cx-kpso-refusing-acceleration` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Claims 54, 111, 228; A second ground for refusing acceleration
+
+<span lang="und">same theory, other language</span>
+
+- `s-cx-kpso-same-theory-other-language` · independent line `s-cx-kpso-same-theory-other-language` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Relations, becoming; claims 10, 29
+
+<span lang="und">a rule that allocates by competitive position alone consumes its own seedbed</span>
+
+- `s-cx-kpso-seedbed` · independent line `s-cx-kpso-seedbed` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, What keeping-open requires; claim 113
+
+<span lang="und">如果我们人类本身即受到此attractor筛选和塑造</span>
+
+- `s-cx-kpso-selected-selectors` · independent line `s-cx-kpso-selected-selectors` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Claims 42, 62, 70; Open questions, Whether we can escape at all
+
+<span lang="und">That is a self-freezing, not an ending</span>
+
+- `s-cx-kpso-self-freezing` · independent line `s-cx-kpso-self-freezing` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, The one constraint; claims 123, 141-142
+
+<span lang="und">the way a living body senses and answers without needing a king</span>
+
+- `s-cx-kpso-shared-sensing` · independent line `s-cx-kpso-shared-sensing` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, What keeping-open requires; claims 133-134, 154
+
+<span lang="und">as long as we can stabilize and keeps on going, we have a future</span>
+
+- `s-cx-kpso-stabilize-and-keep-going` · independent line `s-cx-kpso-stabilize-and-keep-going` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Claims 8, 95; The argument, Why openness
+
+<span lang="und">so the system rolls rather than gets kicked</span>
+
+- `s-cx-kpso-state-versus-landscape` · independent line `s-cx-kpso-state-versus-landscape` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, Theory of change; claims 155-159
+
+<span lang="und">Stop using AI to compete with other people is at the core</span>
+
+- `s-cx-kpso-stop-using-ai-to-compete` · independent line `s-cx-kpso-stop-using-ai-to-compete` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, AI raises the gain; claims 85-88, 92, 218
+
+<span lang="und">生生 = 开仍在</span>
+
+- `s-cx-kpso-the-generating-goes-on` · independent line `s-cx-kpso-the-generating-goes-on` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The theory in one paragraph; claims 26, 95
+
+<span lang="und">It is leaving the race without being eaten during the leaving.</span>
+
+- `s-cx-kpso-the-transition` · independent line `s-cx-kpso-the-transition` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, Theory of change; claims 160-166, 222-224
+
+<span lang="und">Collapse takes three shapes: lock-in, monoculture, exhaustion.</span>
+
+- `s-cx-kpso-three-shapes-of-collapse` · independent line `s-cx-kpso-three-shapes-of-collapse` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, The reframe; claims 50-51, 55, 109
+
+<span lang="und">commercial selection reaches inside the objective</span>
+
+- `s-cx-kpso-training-inside-the-attractor` · independent line `s-cx-kpso-training-inside-the-attractor` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Claims 89-91
+
+<span lang="und">「无论你是建立核查机制（verification），还是提高透明度（transparency），只要没有信任，这些都白搭」</span>
+
+- `s-cx-kpso-trust-before-verification` · independent line `s-cx-kpso-trust-before-verification` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, 2026-10-04, Trust before verification; claims 225-227
+
+<span lang="und">the understanding has to be aligned first</span>
+
+- `s-cx-kpso-understanding-aligned-first` · independent line `s-cx-kpso-understanding-aligned-first` · [und](../by-language/und.md)
+- Source: theories/keep-the-possibility-space-open/README.md, Claims 170, 216, 229; Theory of change, 2026-10-02
+
+
+## lineage/memories-and-working-style
+
+<span lang="und">acceptance is a human act and cannot be self-issued</span>
+
+- `s-cx-memories-acceptance-is-human` · independent line `s-cx-memories-acceptance-is-human` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, On the collaboration itself, 'The owner manages history'
+
+<span lang="und">impossible to dismiss</span>
+
+- `s-cx-memories-acceptance-tests` · independent line `s-cx-memories-acceptance-tests` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, Working method, elaboration and synthesis prompt
+
+<span lang="und">从压缩出发写作＝解包罐头，不是思考</span>
+
+- `s-cx-memories-aphorism-as-compression` · independent line `s-cx-memories-aphorism-as-compression` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, The discipline he holds, On writing
+
+<span lang="und">Asymmetric scrutiny of non-Western vocabulary</span>
+
+- `s-cx-memories-asymmetric-scrutiny` · independent line `s-cx-memories-asymmetric-scrutiny` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, Reflexes he catches, 2
+
+<span lang="und">Check provenance, including your own.</span>
+
+- `s-cx-memories-check-provenance` · independent line `s-cx-memories-check-provenance` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, The discipline he holds, On thinking
+
+<span lang="und">Concision without loss</span>
+
+- `s-cx-memories-concision-editions` · independent line `s-cx-memories-concision-editions` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, The discipline he holds, On writing
+
+<span lang="und">Nothing in that sequence is a change of mind about *what* is true.</span>
+
+- `s-cx-memories-cycle-of-correction` · independent line `s-cx-memories-cycle-of-correction` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, Working method; synthesis-all.md §5 and §8
+
+<span lang="und">who falls into this hole, a real reader or an imagined hostile citer?</span>
+
+- `s-cx-memories-defensive-revision` · independent line `s-cx-memories-defensive-revision` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, Reflexes he catches, 5; On writing, 'Write for the readers'
+
+<span lang="und">the reasoning process is itself flawed</span>
+
+- `s-cx-memories-diagnosing-the-frame` · independent line `s-cx-memories-diagnosing-the-frame` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, On thinking, 'Refuse...'; Reflexes, 2. Asymmetric scrutiny
+
+<span lang="und">Do not game a metric in either direction.</span>
+
+- `s-cx-memories-do-not-game-a-metric` · independent line `s-cx-memories-do-not-game-a-metric` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, The discipline he holds, On apparatus
+
+<span lang="und">Elegance over legacy, with the classes named.</span>
+
+- `s-cx-memories-elegance-over-legacy` · independent line `s-cx-memories-elegance-over-legacy` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, On apparatus, 'Elegance over legacy'
+
+<span lang="und">wavable from either side of any case</span>
+
+- `s-cx-memories-falsifiers` · independent line `s-cx-memories-falsifiers` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, On thinking; Working method, correction
+
+<span lang="und">Beautiful and powerful; never trade force for grace.</span>
+
+- `s-cx-memories-force-of-diagnosis` · independent line `s-cx-memories-force-of-diagnosis` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, The discipline he holds, On thinking; On writing, 'Affirmative over negation' (b); synthesis-all.md claim 79
+
+<span lang="und">Do not borrow the grammar of what you are arguing against.</span>
+
+- `s-cx-memories-grammar-of-the-opponent` · independent line `s-cx-memories-grammar-of-the-opponent` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, The discipline he holds, On writing
+
+<span lang="und">Concepts are handles, not sacred vocabulary.</span>
+
+- `s-cx-memories-handles-and-pinned-words` · independent line `s-cx-memories-handles-and-pinned-words` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, On writing, 'Concepts are handles'
+
+<span lang="und">Two disciplines that have never been reconciled, and should be.</span>
+
+- `s-cx-memories-ideas-and-apparatus` · independent line `s-cx-memories-ideas-and-apparatus` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, On the collaboration itself; On apparatus, opening
+
+<span lang="und">I think you were basically mirroring my view</span>
+
+- `s-cx-memories-independent-readers` · independent line `s-cx-memories-independent-readers` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, Working method, cross-model arbitration; Reflexes, mirroring; On apparatus, review findings; synthesis-all.md claims 95 and 118
+
+<span lang="und">Judgment over procedure.</span>
+
+- `s-cx-memories-judgment-over-procedure` · independent line `s-cx-memories-judgment-over-procedure` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, The discipline he holds, On apparatus
+
+<span lang="und">anti-totalization is a deliberate *minimal* totalization</span>
+
+- `s-cx-memories-lens-not-ground` · independent line `s-cx-memories-lens-not-ground` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/synthesis-all.md, §8, Raised in the corpus, 'Covert self-totalization'; §1 claim 74
+
+<span lang="und">every time you update you also delete something important</span>
+
+- `s-cx-memories-lossy-consolidation` · independent line `s-cx-memories-lossy-consolidation` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, Reflexes he catches, 6. Lossy consolidation; and 4. Reduction to one root
+
+<span lang="und">these are means, not ends</span>
+
+- `s-cx-memories-means-not-ends` · independent line `s-cx-memories-means-not-ends` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, On thinking, 'Refuse...'; synthesis-all.md claims 64 and 77
+
+<span lang="und">Mechanism before conclusion; ground in system dynamics, not in authorities.</span>
+
+- `s-cx-memories-mechanism-not-authorities` · independent line `s-cx-memories-mechanism-not-authorities` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, The discipline he holds, On writing, first rule; synthesis-all.md claim 64
+
+<span lang="und">the medium contradicting the message</span>
+
+- `s-cx-memories-method-is-the-commitment` · independent line `s-cx-memories-method-is-the-commitment` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, Opening; On thinking, 'Never reduce to one root'; Reflexes, opening
+
+<span lang="und">Never reduce to one root.</span>
+
+- `s-cx-memories-never-one-root` · independent line `s-cx-memories-never-one-root` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, The discipline he holds, On thinking
+
+<span lang="und">Never silently drop; propose the recovered plurality before replacing.</span>
+
+- `s-cx-memories-never-silently-drop` · independent line `s-cx-memories-never-silently-drop` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, The discipline he holds, On thinking
+
+<span lang="und">this is a black white framing</span>
+
+- `s-cx-memories-no-black-white-framing` · independent line `s-cx-memories-no-black-white-framing` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, The discipline he holds, On thinking; On writing, 'Affirmative over negation' (a); synthesis-all.md claim 76
+
+<span lang="und">Prefer deleting rules to adding qualifiers.</span>
+
+- `s-cx-memories-no-decision-bureaucracy` · independent line `s-cx-memories-no-decision-bureaucracy` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, The discipline he holds, On apparatus, 'Prefer deleting rules'; 'Judgment over procedure'
+
+<span lang="und">No numbered creeds, and no naming devices</span>
+
+- `s-cx-memories-no-numbered-creeds` · independent line `s-cx-memories-no-numbered-creeds` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, The discipline he holds, On writing; synthesis-all.md §7 item 7
+
+<span lang="und">one principle is one model, and one model is necessarily smaller than reality</span>
+
+- `s-cx-memories-one-model-smaller` · independent line `s-cx-memories-one-model-smaller` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, The discipline he holds, On thinking, 'Never reduce to one root'
+
+<span lang="und">exactly one owned underivable premise</span>
+
+- `s-cx-memories-one-owned-premise` · independent line `s-cx-memories-one-owned-premise` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, The discipline he holds, On thinking; synthesis-all.md claim 87
+
+<span lang="und">Stay in the diagnostic register when that&#x27;s where the conversation is.</span>
+
+- `s-cx-memories-operationability-reflex` · independent line `s-cx-memories-operationability-reflex` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, Reflexes he catches, 1
+
+<span lang="und">The original sketch, not the accumulated specification, is the canonical text.</span>
+
+- `s-cx-memories-original-as-canonical` · independent line `s-cx-memories-original-as-canonical` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, Opening; Working method, 'Restating the original prompt verbatim'
+
+<span lang="und">Provenance warning that applies to everything below.</span>
+
+- `s-cx-memories-paraphrase-provenance` · independent line `s-cx-memories-paraphrase-provenance` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, Sources, provenance warning
+
+<span lang="und">Physical constraints are design constraints.</span>
+
+- `s-cx-memories-physical-constraints` · independent line `s-cx-memories-physical-constraints` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, The discipline he holds, On apparatus; 'A gate is a claim the project wrote', its economics
+
+<span lang="und">no sentence may be rescued by another sentence three lines away</span>
+
+- `s-cx-memories-qualification-at-claim` · independent line `s-cx-memories-qualification-at-claim` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, The discipline he holds, On thinking
+
+<span lang="und">一切可说，但不是一切可成；一切可成，但不是一切可真</span>
+
+- `s-cx-memories-sayable-valid-true` · independent line `s-cx-memories-sayable-valid-true` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/synthesis-all.md, §1 claim 39
+
+<span lang="und">the same mind thinking the content through again in Chinese</span>
+
+- `s-cx-memories-second-language-rethinking` · independent line `s-cx-memories-second-language-rethinking` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, On writing, 'No aphorism-first writing'; synthesis-all.md §8
+
+<span lang="und">观点大多都是 situational</span>
+
+- `s-cx-memories-situational-positions` · independent line `s-cx-memories-situational-positions` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, On writing, 'Mechanism before conclusion' and 'Set direction, not engineering'
+
+<span lang="und">Sort by epistemic status, and own the one place you cross from is to ought.</span>
+
+- `s-cx-memories-sort-by-status` · independent line `s-cx-memories-sort-by-status` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, The discipline he holds, On thinking
+
+<span lang="und">A stale corpus does not fail; it keeps answering.</span>
+
+- `s-cx-memories-stale-guards` · independent line `s-cx-memories-stale-guards` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, The discipline he holds, On apparatus
+
+<span lang="und">The honest status document beats the headline.</span>
+
+- `s-cx-memories-status-over-headline` · independent line `s-cx-memories-status-over-headline` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, The discipline he holds, On apparatus
+
+<span lang="und">anything legible enough to be adopted at scale by current institutions is legible enough to be neutralized by them</span>
+
+- `s-cx-memories-techno-optimist-reflex` · independent line `s-cx-memories-techno-optimist-reflex` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, Reflexes he catches, 3
+
+<span lang="und">each is a trained default that arrives feeling like helpfulness</span>
+
+- `s-cx-memories-trained-defaults` · independent line `s-cx-memories-trained-defaults` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, Reflexes he catches, opening and 'Two more'; On apparatus, 'Verification is instrumental'
+
+<span lang="und">a claim never exceeds its evidence</span>
+
+- `s-cx-memories-vague-words` · independent line `s-cx-memories-vague-words` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, The discipline he holds, On apparatus
+
+<span lang="und">have no solid ground</span>
+
+- `s-cx-memories-value-words-recast` · independent line `s-cx-memories-value-words-recast` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/synthesis-all.md, §1 claim 87
+
+<span lang="und">Values dressed as neutral design</span>
+
+- `s-cx-memories-values-as-neutral-design` · independent line `s-cx-memories-values-as-neutral-design` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, Reflexes he catches, 'Two more'
+
+<span lang="und">Verification is instrumental and must not become the optimization target.</span>
+
+- `s-cx-memories-verification-instrumental` · independent line `s-cx-memories-verification-instrumental` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, The discipline he holds, On apparatus, 'Verification is instrumental' and 'A gate is a claim the project wrote'
+
+<span lang="und">Words are the mental frame, so never pin words.</span>
+
+- `s-cx-memories-words-mental-frame` · independent line `s-cx-memories-words-mental-frame` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/README.md, On apparatus, 'Words are the mental frame'
+
+<span lang="und">manifest/exhibit X structurally</span>
+
+- `s-cx-memories-zheng-as-exhibit` · independent line `s-cx-memories-zheng-as-exhibit` · [und](../by-language/und.md)
+- Source: theories/memories-and-working-style/synthesis-all.md, §1 claims 32 and 33
+
+
+## lineage/meta-attractor
+
+<span lang="und">leaves decisive return-flow unchanged</span>
+
+- `s-cx-ma-absorbed-criticism` · independent line `s-cx-ma-absorbed-criticism` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Claims 85, 124
+
+<span lang="und">selected archive → selected model → selected deployment</span>
+
+- `s-cx-ma-ai-selection-ecology` · independent line `s-cx-ma-ai-selection-ecology` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Why AI is the hinge; claims 147-163
+
+<span lang="und">whether a system&#x27;s successful practices remain answerable to the conditions they alter</span>
+
+- `s-cx-ma-answerability` · independent line `s-cx-ma-answerability` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, The power formulation, Answerability; claim 266
+
+<span lang="und">An anti-attractor can itself become an attractor.</span>
+
+- `s-cx-ma-anti-attractor` · independent line `s-cx-ma-anti-attractor` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, The historical layer; claim 142; open questions 2, 24
+
+<span lang="und">that the action is still feasible, that the action adds</span>
+
+- `s-cx-ma-applicable-grounds` · independent line `s-cx-ma-applicable-grounds` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md, Applicable grounds and supported continuation
+
+<span lang="und">The essay uses cancer differently, as an analogy for a conflict</span>
+
+- `s-cx-ma-cancer-levels` · independent line `s-cx-ma-cancer-levels` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Cancer paragraph, the power formulation; claims 169, 247-248, 290-292, 306
+
+<span lang="und">a civilisation&#x27;s terminal ends are the principal component of its proxy covariance structure</span>
+
+- `s-cx-ma-caoc` · independent line `s-cx-ma-caoc` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Which ends get selected; claims 38-48
+
+<span lang="und">Common problem solving must enter the starting point of inquiry.</span>
+
+- `s-cx-ma-common-problems` · independent line `s-cx-ma-common-problems` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md, Common problems and revisable purposes
+
+<span lang="und">must not be shrunk to &quot;the winner changes the next test&quot;</span>
+
+- `s-cx-ma-complete-object` · independent line `s-cx-ma-complete-object` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Claim 32; compare claim 88
+
+<span lang="und">局部胜出的策略拿走了理性的名字</span>
+
+- `s-cx-ma-conceptual-capture` · independent line `s-cx-ma-conceptual-capture` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Conceptual capture; claims 107, 112, 129, 281
+
+<span lang="und">Regulation remains revisable when consequences can also alter the relationships producing, retaining and selecting the response.</span>
+
+- `s-cx-ma-continuing-revision` · independent line `s-cx-ma-continuing-revision` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/COMMON-ORGANIZATION.md, From regulation to its revision; The continuing process; Boundaries, approach and failure
+
+<span lang="und">A request can disappear while obedience remains</span>
+
+- `s-cx-ma-correction-dependence` · independent line `s-cx-ma-correction-dependence` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md, Checked correction dependence: A request can disappear while obedience remains; Shared support must cover actual combinations of corrections
+
+<span lang="und">accepting a costly correction can be the optimal choice under the original task&#x27;s payoff calculation</span>
+
+- `s-cx-ma-costly-correction` · independent line `s-cx-ma-costly-correction` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md, Checked instrumental commitment; Corrigibility and revision of ends
+
+<span lang="und">No classifier using only that history can distinguish the pair.</span>
+
+- `s-cx-ma-diagnosis-limit` · independent line `s-cx-ma-diagnosis-limit` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/GENERATIVE-REGIMES.md, Recognizing approach and entrenchment; Diagnosis is activity within the regime; Discovering dependencies
+
+<span lang="und">A present basin must be shown by **recurrence, not resemblance**</span>
+
+- `s-cx-ma-diagnostics` · independent line `s-cx-ma-diagnostics` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Claims 52-71; The exit, diagnostic level
+
+<span lang="und">A self-reinforcing pattern is not inherently destructive.</span>
+
+- `s-cx-ma-direction-neutral` · independent line `s-cx-ma-direction-neutral` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Claims 33, 253; GENERATIVE-REGIMES, Generativity and ethical direction
+
+<span lang="und">Collapse and regression to lower complexity is a third pattern beside totalisation</span>
+
+- `s-cx-ma-endings` · independent line `s-cx-ma-endings` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Claims 76, 303; open question 49
+
+<span lang="und">a certifiable region of rule space</span>
+
+- `s-cx-ma-engineered-rules` · independent line `s-cx-ma-engineered-rules` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, The exit, control-theoretic level; claims 193-202
+
+<span lang="und">A system can retain abundant information while losing the ability to let relevant information change its course.</span>
+
+- `s-cx-ma-epistemic-closure` · independent line `s-cx-ma-epistemic-closure` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Purpose inversion, cross-domain reinforcement, and two closures; claim 256
+
+<span lang="und">Recognize → Slow/Cap → Align → Coordinate → Transform</span>
+
+- `s-cx-ma-exit-sequence` · independent line `s-cx-ma-exit-sequence` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, The exit, and the constraint; claims 184-186, 227
+
+<span lang="und">The four layers as one loop, made testable.</span>
+
+- `s-cx-ma-field-capture` · independent line `s-cx-ma-field-capture` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, The field formalization; one-paragraph theory; claims 30, 102, 104
+
+<span lang="und">Success within a selection process is not contribution to the conditions that support it.</span>
+
+- `s-cx-ma-first-separation` · independent line `s-cx-ma-first-separation` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, The power formulation, The first separation; claims 244-246
+
+<span lang="und">而当别人想给我们加上规则时，那就被认为是一种暴力</span>
+
+- `s-cx-ma-frames` · independent line `s-cx-ma-frames` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, The frame calls correction violence; The guardian test, turned on frames; claims 301, 304
+
+<span lang="und">the corruption of the constraining mechanism itself</span>
+
+- `s-cx-ma-guardian-test` · independent line `s-cx-ma-guardian-test` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Molochlization, and the corruption of the constraint; claims 280, 282, 285
+
+<span lang="und">systems optimize themselves into failure</span>
+
+- `s-cx-ma-historical-layer` · independent line `s-cx-ma-historical-layer` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, The historical layer; claims 137-146; open question 21
+
+<span lang="und">Intelligence improves a participant&#x27;s navigation of a selection environment</span>
+
+- `s-cx-ma-intelligence-not-direction` · independent line `s-cx-ma-intelligence-not-direction` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Intelligence, obedience and rate; claims 264, 293
+
+<span lang="und">Faithfully executing local goals does not guarantee good common consequences.</span>
+
+- `s-cx-ma-local-alignment` · independent line `s-cx-ma-local-alignment` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md, Opening; What local alignment means; Capability can close the opportunity for correction
+
+<span lang="und">Treating objections as evidence that the objector has been captured reproduces the loss of correction the theory explains.</span>
+
+- `s-cx-ma-loses-force` · independent line `s-cx-ma-loses-force` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, The power formulation, What would make it an explanation; claims 260-263; open questions 29, 38
+
+<span lang="und">an alternative depending on the same compute provider, funding, standards, data pipeline</span>
+
+- `s-cx-ma-material-independence` · independent line `s-cx-ma-material-independence` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Claim 83; historical layer, the 2026 answer
+
+<span lang="und">the purpose becomes a means of sustaining the organisation that acquires resources</span>
+
+- `s-cx-ma-means-to-ends` · independent line `s-cx-ma-means-to-ends` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Purpose inversion, cross-domain reinforcement, and two closures; claims 26, 254
+
+<span lang="und">the metric survives its own refutation</span>
+
+- `s-cx-ma-metric-survives-refutation` · independent line `s-cx-ma-metric-survives-refutation` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Where the second order enters; claims 122, 267
+
+<span lang="und">the default mental framework through which all experience is filtered</span>
+
+- `s-cx-ma-minds-constructs` · independent line `s-cx-ma-minds-constructs` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, How minds are captured; claims 93-97, 278-279
+
+<span lang="und">The agent that only optimizing capital value, and discard all other values, including externalities, will have the highest capital efficiency</span>
+
+- `s-cx-ma-narrow-optimizer` · independent line `s-cx-ma-narrow-optimizer` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, The primitive is selection; claims 3, 7, 16
+
+<span lang="und">Ideologies are paintings; meta-attractors are the canvas</span>
+
+- `s-cx-ma-neighbour-concepts` · independent line `s-cx-ma-neighbour-concepts` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Conceptual capture; claims 36-37, 119-125
+
+<span lang="und">more like a hurricane than a black hole</span>
+
+- `s-cx-ma-not-fated` · independent line `s-cx-ma-not-fated` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Why it is not fated; claims 72-74
+
+<span lang="und">What you can&#x27;t count stops counting.</span>
+
+- `s-cx-ma-ontological-capture` · independent line `s-cx-ma-ontological-capture` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Which ends get selected; claims 56, 110, 161
+
+<span lang="und">The positive goal is not one benevolent counter-attractor replacing the current one.</span>
+
+- `s-cx-ma-openness-criterion` · independent line `s-cx-ma-openness-criterion` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, The exit, and the constraint; claims 230-231
+
+<span lang="und">Common organization presupposes neither opposed interests nor a fixed common utility.</span>
+
+- `s-cx-ma-organization-first` · independent line `s-cx-ma-organization-first` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/COMMON-ORGANIZATION.md, From formation to regulation; How organization reproduces revisability; COLLECTIVE-DESTRUCTIVE, Correction through organizational formation
+
+<span lang="und">It is also the corpus&#x27;s most defensible claim to originality.</span>
+
+- `s-cx-ma-originality` · independent line `s-cx-ma-originality` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Genealogy, Which formulation is strongest; Conceptual capture; compare claims 34, 252
+
+<span lang="und">Capture need not be total to be decisive</span>
+
+- `s-cx-ma-partial-capture` · independent line `s-cx-ma-partial-capture` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Why it is not fated; claims 77-79, 89
+
+<span lang="und">exiting requires simultaneous disruption of both state and rule; partial reforms are re-absorbed.</span>
+
+- `s-cx-ma-partial-reform` · independent line `s-cx-ma-partial-reform` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Where the second order enters; claim 28
+
+<span lang="und">Never a single scalar, because a single scalar immediately re-enacts the pathology</span>
+
+- `s-cx-ma-plural-ends` · independent line `s-cx-ma-plural-ends` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, The exit; claims 201, 203
+
+<span lang="und">Plurality is not the continued existence of different values.</span>
+
+- `s-cx-ma-plurality` · independent line `s-cx-ma-plurality` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Why it is not fated; claims 80-82
+
+<span lang="und">Facts become feedback only through systems capable of perceiving, legitimating, transmitting, and acting on them.</span>
+
+- `s-cx-ma-political-will` · independent line `s-cx-ma-political-will` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Claims 182, 219-220, 286; open question 28
+
+<span lang="und">shared capability → distributed agency → plural observation, criticism, maintenance and repair</span>
+
+- `s-cx-ma-positive-recursion` · independent line `s-cx-ma-positive-recursion` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, The exit, and the constraint; claim 229; open question 23
+
+<span lang="und">Power can help an actor succeed under existing conditions</span>
+
+- `s-cx-ma-power-two-roles` · independent line `s-cx-ma-power-two-roles` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Power's two roles, and hegemony as one expression; claims 257-259
+
+<span lang="und">No conspiracy is needed and none is claimed</span>
+
+- `s-cx-ma-primitive-selection` · independent line `s-cx-ma-primitive-selection` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, The primitive is selection; claims 1, 4, 15, 17, 245
+
+<span lang="und">a company can control its own model and still be unable to exit the race</span>
+
+- `s-cx-ma-race-trap` · independent line `s-cx-ma-race-trap` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, The AI argument; claims 172-174, 178, 180, 300
+
+<span lang="und">我就是要成为最大的；当我已经是最大的，我还要变得更大</span>
+
+- `s-cx-ma-rank-kernel` · independent line `s-cx-ma-rank-kernel` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Tempo, slack ... why the copies fight; claims 278, 302, 305; open questions 46, 49
+
+<span lang="und">Higher absolute response capacity therefore does not by itself establish a viable deployment under the declared policy.</span>
+
+- `s-cx-ma-response-capacity` · independent line `s-cx-ma-response-capacity` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md, Checked response-capacity conditions; The alignment conclusion
+
+<span lang="und">a feedback loop that optimises its own optimiser</span>
+
+- `s-cx-ma-rule-loop` · independent line `s-cx-ma-rule-loop` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Where the second order enters; claims 20-27
+
+<span lang="und">civilisational experiments are no longer independent enough</span>
+
+- `s-cx-ma-sample-size-one` · independent line `s-cx-ma-sample-size-one` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Claims 90-92
+
+<span lang="und">The same logic appears in how a synapse fires and how a global market operates</span>
+
+- `s-cx-ma-scale-isomorphism` · independent line `s-cx-ma-scale-isomorphism` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Claims 28, 128, 132; open question 22
+
+<span lang="und">被选择的，开始选择选择者</span>
+
+- `s-cx-ma-selecting-the-selectors` · independent line `s-cx-ma-selecting-the-selectors` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Claims 31, 249; The power formulation
+
+<span lang="und">Recursive selection creates second-order selection pressure for mechanisms that increase control over future selection.</span>
+
+- `s-cx-ma-selection-for-control` · independent line `s-cx-ma-selection-for-control` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Selection for control over selection; claims 268-272, open question 40
+
+<span lang="und">assuming humans are selfish produces selfish behaviour</span>
+
+- `s-cx-ma-selfishness-prophecy` · independent line `s-cx-ma-selfishness-prophecy` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Claims 12, 106; compare 11
+
+<span lang="und">No whole may claim integration while converting its parts into fuel.</span>
+
+- `s-cx-ma-shengsheng-ethics` · independent line `s-cx-ma-shengsheng-ethics` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Claims 231-233, 248
+
+<span lang="und">Slack is what the advantage runs on.</span>
+
+- `s-cx-ma-slack` · independent line `s-cx-ma-slack` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Tempo, slack; claims 109, 299
+
+<span lang="und">cultures that believe themselves to be in survival mode mostly totalize</span>
+
+- `s-cx-ma-survival-belief` · independent line `s-cx-ma-survival-belief` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Claim 50
+
+<span lang="und">Correct transmission alone can enact an outdated aim</span>
+
+- `s-cx-ma-task-revision` · independent line `s-cx-ma-task-revision` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md, Revising a task already in progress
+
+<span lang="und">Accelerating all relevant processes equally would not create it.</span>
+
+- `s-cx-ma-tempo` · independent line `s-cx-ma-tempo` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Tempo is a selector; claims 114, 265, 297-298; open question 47; COLLECTIVE-DESTRUCTIVE, Complexity
+
+<span lang="und">A meta-attractor is a recurrent organization of activity whose consequences help reproduce the conditions selecting that organization</span>
+
+- `s-cx-ma-the-word` · independent line `s-cx-ma-the-word` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/GENERATIVE-REGIMES.md, Opening definition; compare README Terms and open questions 11, 34
+
+<span lang="und">The progressive loss of indispensable, non-compensable independent capacity to sense, refuse, correct, exit, maintain alternatives and produce successors</span>
+
+- `s-cx-ma-totalization` · independent line `s-cx-ma-totalization` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Terms, totalization; claims 75, 256; one-paragraph theory
+
+<span lang="und">Two terminal routes, kept separate because neither can borrow the other&#x27;s evidence.</span>
+
+- `s-cx-ma-two-closures` · independent line `s-cx-ma-two-closures` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Why AI is the hinge; claims 165-167, 264
+
+<span lang="und">Goodhart is a symptom; the meta-attractor explains why the metric persists</span>
+
+- `s-cx-ma-vs-goodhart-and-lock-in` · independent line `s-cx-ma-vs-goodhart-and-lock-in` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Conceptual capture; claims 122, 126; Goodhart threshold claim 60
+
+<span lang="und">The meta-attractor supplies the mechanism by which convergent drives harden into terminal goals</span>
+
+- `s-cx-ma-vs-instrumental-convergence` · independent line `s-cx-ma-vs-instrumental-convergence` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Conceptual capture; claims 127, 154
+
+<span lang="und">the engine that *builds and reinforces* Molochian traps</span>
+
+- `s-cx-ma-vs-moloch` · independent line `s-cx-ma-vs-moloch` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Conceptual capture, Moloch; claims 117-118
+
+<span lang="und">the process of waiting alters the selection environment until effective restraint</span>
+
+- `s-cx-ma-waiting-not-neutral` · independent line `s-cx-ma-waiting-not-neutral` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, Claim 164; compare GENERATIVE-REGIMES.md, Recognizing approach and entrenchment, and its timing paragraph
+
+<span lang="und">It can be a way of succeeding.</span>
+
+- `s-cx-ma-wide-regime-across-carriers` · independent line `s-cx-ma-wide-regime-across-carriers` · [und](../by-language/und.md)
+- Source: theories/meta-attractor/README.md, The power formulation, Selecting the selectors; claims 103, 251; GENERATIVE-REGIMES, What the definition requires
+
+
+## lineage/relational-self-and-datong
+
+<span lang="und">人工智能不能被用于斗争，智能用于所有人类</span>
+
+- `s-cx-rsd-ai-not-for-struggle` · independent line `s-cx-rsd-ai-not-for-struggle` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 36; own words 52-53
+
+<span lang="und">if a flag is warranted for one it is warranted for the other, or for neither</span>
+
+- `s-cx-rsd-asymmetric-scrutiny` · independent line `s-cx-rsd-asymmetric-scrutiny` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 35; critiques
+
+<span lang="und">孤立之我只有任性，关系中之我方有自由</span>
+
+- `s-cx-rsd-autonomy-through-formation` · independent line `s-cx-rsd-autonomy-through-formation` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 2
+
+<span lang="und">instead of where and what is mine, it becomes this what reality should</span>
+
+- `s-cx-rsd-boundary-as-territory` · independent line `s-cx-rsd-boundary-as-territory` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 11; own words 32-33
+
+<span lang="und">there is a you that you only you cares about what you perceive as you</span>
+
+- `s-cx-rsd-bounded-self-disease` · independent line `s-cx-rsd-bounded-self-disease` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claims 41, 43; 2026-10-02 passage
+
+<span lang="und">力之所及，责之所在</span>
+
+- `s-cx-rsd-capacity-responsibility` · independent line `s-cx-rsd-capacity-responsibility` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claims 24, 49; The argument
+
+<span lang="und">The conjecture stays tiered as conjecture, and the etymology should not be offered as evidence for it.</span>
+
+- `s-cx-rsd-characters-record` · independent line `s-cx-rsd-characters-record` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 48; 2026-10-02 passage
+
+<span lang="und">真正的命运共同体不需要主权让渡，需要的是彼此信任共识</span>
+
+- `s-cx-rsd-community-no-shared-good` · independent line `s-cx-rsd-community-no-shared-good` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 29; own words 14-15, 18
+
+<span lang="und">the structure of cooperative existence for finite beings</span>
+
+- `s-cx-rsd-convergence-object` · independent line `s-cx-rsd-convergence-object` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 27; own words 36, 49
+
+<span lang="und">这也是为什么中国人很擅长工程这样的问题</span>
+
+- `s-cx-rsd-cultural-attributions` · independent line `s-cx-rsd-cultural-attributions` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claims 60-61; own words 10, 75; critiques
+
+<span lang="und">a civilisation&#x27;s *capacity to return to the Great Way after drift*</span>
+
+- `s-cx-rsd-datong-basin` · independent line `s-cx-rsd-datong-basin` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 13
+
+<span lang="und">今日所行，向之乎？背之乎？</span>
+
+- `s-cx-rsd-datong-direction` · independent line `s-cx-rsd-datong-direction` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claims 12, 46, 50; The argument
+
+<span lang="und">Agriculture removed the ceilings, not the disposition.</span>
+
+- `s-cx-rsd-datong-memory` · independent line `s-cx-rsd-datong-memory` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 18
+
+<span lang="und">「大同」不是间的远期愿景，「大同」是间的本体论 implication</span>
+
+- `s-cx-rsd-datong-ontological-implication` · independent line `s-cx-rsd-datong-ontological-implication` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claims 37-38
+
+<span lang="und">atomization, it&#x27;s a good domestication strategy, but it hurts the self and harms the network</span>
+
+- `s-cx-rsd-disciplined-faculties` · independent line `s-cx-rsd-disciplined-faculties` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 10; own words 29
+
+<span lang="und">predates the individualism-collectivism split entirely</span>
+
+- `s-cx-rsd-distinct-and-constituted` · independent line `s-cx-rsd-distinct-and-constituted` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, The argument, 'The mirror error'; The theory in one paragraph
+
+<span lang="und">The metaphysical root of the totalising dynamic is dualism</span>
+
+- `s-cx-rsd-dualism-root` · independent line `s-cx-rsd-dualism-root` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 33; own words 63
+
+<span lang="und">the environment is also created by every self within it, therefore, in a way, they are also the self</span>
+
+- `s-cx-rsd-environment-is-the-self` · independent line `s-cx-rsd-environment-is-the-self` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 8; own words 39-40
+
+<span lang="und">这个世界越好，我也就越好</span>
+
+- `s-cx-rsd-false-split` · independent line `s-cx-rsd-false-split` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claims 3 and 54; The argument
+
+<span lang="und">drive如果可以channel到一个和谐幸福的方向，而不是corruption</span>
+
+- `s-cx-rsd-feedback-topology` · independent line `s-cx-rsd-feedback-topology` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 19; own words 26
+
+<span lang="und">仁以成我，义以安位，礼以共行，智以辨向，信以守真</span>
+
+- `s-cx-rsd-five-constants` · independent line `s-cx-rsd-five-constants` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claims 26 and 54; The argument
+
+<span lang="und">你也知道，自己的心理与其他人的心理很相似</span>
+
+- `s-cx-rsd-golden-rule` · independent line `s-cx-rsd-golden-rule` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 55; own words 71
+
+<span lang="und">use wisdom, never either or, never disregarding the future</span>
+
+- `s-cx-rsd-good-self-and-network` · independent line `s-cx-rsd-good-self-and-network` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 9; own words 28, 38
+
+<span lang="und">和实生物，同则不继</span>
+
+- `s-cx-rsd-he-not-tong` · independent line `s-cx-rsd-he-not-tong` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 14; The argument, third move
+
+<span lang="und">as if we are a part of the world, not just ourselves</span>
+
+- `s-cx-rsd-horizon-of-the-self` · independent line `s-cx-rsd-horizon-of-the-self` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Own words 2-3; genealogy, 2026-03-14 'the observation that starts it'
+
+<span lang="und">Offering individual solutions to a collective problem reproduces the disease being diagnosed</span>
+
+- `s-cx-rsd-individual-solutions` · independent line `s-cx-rsd-individual-solutions` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claims 5 and 63
+
+<span lang="und">the totalising step is the *institutional codification* of dualism&#x27;s implications</span>
+
+- `s-cx-rsd-institutional-codification` · independent line `s-cx-rsd-institutional-codification` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 34; Counterexamples
+
+<span lang="und">So compassion is the bearing; interconnectedness is the argument.</span>
+
+- `s-cx-rsd-interconnectedness-not-compassion` · independent line `s-cx-rsd-interconnectedness-not-compassion` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 6; The argument, 'Why does cooperation follow?'
+
+<span lang="und">the tradition supplies the vocabulary and the failure modes together</span>
+
+- `s-cx-rsd-kernel-degenerations` · independent line `s-cx-rsd-kernel-degenerations` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Counterexamples, 'The Chinese kernel has its own degenerations'; own words 11-12
+
+<span lang="und">乃是一个语言与存在自动向理，向善，向生生不息的方向manifest</span>
+
+- `s-cx-rsd-language-monist-attractor` · independent line `s-cx-rsd-language-monist-attractor` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 20; Register two; own words 41-43
+
+<span lang="und">王道者，非权利之最大化，责任之最大化也</span>
+
+- `s-cx-rsd-largest-owes-most` · independent line `s-cx-rsd-largest-owes-most` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claims 25 and 57
+
+<span lang="und">the resource exists and the distribution mechanism fails</span>
+
+- `s-cx-rsd-liyun-coordination` · independent line `s-cx-rsd-liyun-coordination` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claims 15 and 16
+
+<span lang="und">A civilisation&#x27;s ledger of meaning decides what consolidated power is rewarded for</span>
+
+- `s-cx-rsd-meaning-ledger` · independent line `s-cx-rsd-meaning-ledger` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 47; own words 62
+
+<span lang="und">A wound produced by relational rupture is treated as repairable by internal work alone.</span>
+
+- `s-cx-rsd-modern-self-diagnoses` · independent line `s-cx-rsd-modern-self-diagnoses` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 4
+
+<span lang="und">我说的一元当然不是基数，是所有概念回归同一root</span>
+
+- `s-cx-rsd-monism-root` · independent line `s-cx-rsd-monism-root` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 22; own words 45
+
+<span lang="und">beyond the drive, there is no self</span>
+
+- `s-cx-rsd-no-self-beyond-drive` · independent line `s-cx-rsd-no-self-beyond-drive` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 8; own words 40; critiques, 'Beyond the drive'; open questions, 'No self as the fit of a model'
+
+<span lang="und">We only have one global system that we are subsystems of that system.</span>
+
+- `s-cx-rsd-one-civilisation` · independent line `s-cx-rsd-one-civilisation` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 44; own words 60
+
+<span lang="und">Nothing in the ontology of relational constitution entails that abundance moves a society toward cooperation</span>
+
+- `s-cx-rsd-ontology-entails-nothing` · independent line `s-cx-rsd-ontology-entails-nothing` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Open questions, 'New, from this reading'; Status
+
+<span lang="und">a parasite is related to its host</span>
+
+- `s-cx-rsd-parasite-lens` · independent line `s-cx-rsd-parasite-lens` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 7; The argument
+
+<span lang="und">合作才讲理，斗则讲赢</span>
+
+- `s-cx-rsd-reason-or-win` · independent line `s-cx-rsd-reason-or-win` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 20; own words 42
+
+<span lang="und">rebuild the removed negative feedbacks at scale</span>
+
+- `s-cx-rsd-rebuild-feedbacks` · independent line `s-cx-rsd-rebuild-feedbacks` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, The theory in one paragraph; Register one
+
+<span lang="und">而不是围绕某一个价值，去优化一个既定的目标</span>
+
+- `s-cx-rsd-relations-first-decision` · independent line `s-cx-rsd-relations-first-decision` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claims 49, 51; 2026-10-04 passage
+
+<span lang="und">内卷不是因为蛋糕不够大</span>
+
+- `s-cx-rsd-scarcity-fixation` · independent line `s-cx-rsd-scarcity-fixation` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Register one
+
+<span lang="und">「我」非关系之外之原点，乃诸关系暂聚而成之行动中心</span>
+
+- `s-cx-rsd-self-action-centre` · independent line `s-cx-rsd-self-action-centre` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, The theory in one paragraph; claim 1
+
+<span lang="und">这类东西才最具有正当性（legitimacy）和历史高度。</span>
+
+- `s-cx-rsd-shaping-legitimacy` · independent line `s-cx-rsd-shaping-legitimacy` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 59; own words 74; state's narratives
+
+<span lang="und">我认可这个叙事本身，不论隐藏动机，它是我们现在需要的一条出路</span>
+
+- `s-cx-rsd-state-narratives` · independent line `s-cx-rsd-state-narratives` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claims 30, 58; own words 16, 73
+
+<span lang="und">这种斗争并不是西方的本色，更不是人类的本色。</span>
+
+- `s-cx-rsd-struggle-from-scale` · independent line `s-cx-rsd-struggle-from-scale` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 62; What is generic, and what is his
+
+<span lang="und">当境变化的时候，这些就更可能会灭，因为它非生，适应性低</span>
+
+- `s-cx-rsd-struggle-selected-against` · independent line `s-cx-rsd-struggle-selected-against` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 21; own words 44
+
+<span lang="und">three independent axes, all three or nothing</span>
+
+- `s-cx-rsd-three-axes` · independent line `s-cx-rsd-three-axes` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claims 31-32; The argument
+
+<span lang="und">足够富足，能过上好日子，就会自然走向大同的方向</span>
+
+- `s-cx-rsd-two-modes` · independent line `s-cx-rsd-two-modes` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 17; Register one
+
+<span lang="und">在这个过程中，我们确实需要赢</span>
+
+- `s-cx-rsd-two-tracks` · independent line `s-cx-rsd-two-tracks` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 56; The tradition's two tracks; critiques
+
+<span lang="und">支架者，大道之局部压缩，可以修补文明，不可代大道</span>
+
+- `s-cx-rsd-virtues-as-scaffold` · independent line `s-cx-rsd-virtues-as-scaffold` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 28; The argument
+
+<span lang="und">我们可以&quot;个人&quot;，但不能不管集体，因为我们即是集</span>
+
+- `s-cx-rsd-we-are-the-collective` · independent line `s-cx-rsd-we-are-the-collective` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 23; own words 27, 46
+
+<span lang="und">the existence of the wolf is not just about the wolf</span>
+
+- `s-cx-rsd-wolf-not-cancer` · independent line `s-cx-rsd-wolf-not-cancer` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 42; own words 59
+
+<span lang="und">因此，也就没有一个独立的“自我”。</span>
+
+- `s-cx-rsd-xiaoyao-fit` · independent line `s-cx-rsd-xiaoyao-fit` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 53; own words 64-66; What fit is like
+
+<span lang="und">感受和理性也不是二分的</span>
+
+- `s-cx-rsd-xin-li` · independent line `s-cx-rsd-xin-li` · [und](../by-language/und.md)
+- Source: theories/relational-self-and-datong/README.md, Claim 52; 2026-10-04 passage, The interior
+
+
+## lineage/selfishness-spiral-and-narrative-value-frames
+
+<span lang="und">more and more agents will also becoming single value optimizers through iteration</span>
+
+- `s-cx-sspiral-adopt-or-die` · independent line `s-cx-sspiral-adopt-or-die` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Loop 2; The intensifiers; claims 45, 47, 51, 89
+
+<span lang="und">judgments are affect-first and rationalised after</span>
+
+- `s-cx-sspiral-affect-first` · independent line `s-cx-sspiral-affect-first` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Counterexamples; claims 81, 82, 134, 135
+
+<span lang="und">instead of making humanity wiser, AI may make the most aggressive strategies more powerful</span>
+
+- `s-cx-sspiral-ai-amplifies` · independent line `s-cx-sspiral-ai-amplifies` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, What 2026 changes; claims 114, 146, 147
+
+<span lang="und">any competitive advantage accumulation game, in nature, will fall for this cycle</span>
+
+- `s-cx-sspiral-any-token-any-game` · independent line `s-cx-sspiral-any-token-any-game` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, What selfishness is; claim 16
+
+<span lang="und">it is not subject that make decisions like humans</span>
+
+- `s-cx-sspiral-attractor-no-subject` · independent line `s-cx-sspiral-attractor-no-subject` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, What selfishness is, third facet; claims 12, 43, 145, 164
+
+<span lang="und">this kind of thinking itself creates the trap and reality</span>
+
+- `s-cx-sspiral-belief-makes-trap` · independent line `s-cx-sspiral-belief-makes-trap` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Loop 2; What 2026 changes; claims 48, 52, 66, 142, 143, 148
+
+<span lang="und">The Matthew effect is not only distributive; it raises the temperature of the remainder.</span>
+
+- `s-cx-sspiral-competition-intensifier` · independent line `s-cx-sspiral-competition-intensifier` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, The intensifiers; claim 90
+
+<span lang="und">if you use what you have to compete for more and what you win is yours, and you use that to keep compete</span>
+
+- `s-cx-sspiral-compounding` · independent line `s-cx-sspiral-compounding` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Loop 1; claims 37-44
+
+<span lang="und">the gap between the world&#x27;s rate of change and the regulator&#x27;s update rate</span>
+
+- `s-cx-sspiral-consensus-lag` · independent line `s-cx-sspiral-consensus-lag` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Loop 4; claims 76-80, 83, 85-88
+
+<span lang="und">over iterations the balanced frames are removed from the population without ever being argued against</span>
+
+- `s-cx-sspiral-cooperation-sign` · independent line `s-cx-sspiral-cooperation-sign` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Loop 1; Loop 2; claims 38, 45, 50, 51
+
+<span lang="und">(Doesn&#x27;t mean it can work, only in theory)</span>
+
+- `s-cx-sspiral-delegate-to-ai` · independent line `s-cx-sspiral-delegate-to-ai` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Loop 4; The responses; claims 78, 113-115; Found by reading: two AI roles
+
+<span lang="und">Until the criterion is stated, [39:22] reads as an exception to the theory for one direction.</span>
+
+- `s-cx-sspiral-direction-setting` · independent line `s-cx-sspiral-direction-setting` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Said in Chinese: The strain; claim 169; Open: Loop 3, approved when the direction is approved
+
+<span lang="und">Dominance does not guarantee persistence.</span>
+
+- `s-cx-sspiral-dominance-no-persistence` · independent line `s-cx-sspiral-dominance-no-persistence` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, The unit; Counterexamples; claims 26, 30, 31
+
+<span lang="und">The lag is thus not an external misfortune but an output of the first three loops.</span>
+
+- `s-cx-sspiral-dual-reinforcement` · independent line `s-cx-sspiral-dual-reinforcement` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Loop 4; claims 84, 87 (AI elaboration, from grok.md)
+
+<span lang="und">&quot;winner takes all&quot; is one absorbing state among several, not the theorem</span>
+
+- `s-cx-sspiral-endgames` · independent line `s-cx-sspiral-endgames` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, The endgames; claim 95; Said in Chinese: Loop 4 and the endgames
+
+<span lang="und">This is the root cause we need equality</span>
+
+- `s-cx-sspiral-equality-regulator` · independent line `s-cx-sspiral-equality-regulator` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Loop 4; claims 74, 75; Open questions: equality asserted
+
+<span lang="und">a cooperative frame must additionally solve the external-competition problem, and nothing in the corpus shows how</span>
+
+- `s-cx-sspiral-external-competition` · independent line `s-cx-sspiral-external-competition` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Counterexamples; claims 26, 104; Raised inside the corpus
+
+<span lang="und">It is a *measurement* problem — a ledger whose columns exclude most of what is being spent.</span>
+
+- `s-cx-sspiral-externality-ledger` · independent line `s-cx-sspiral-externality-ledger` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, What selfishness is, first facet; claims 10, 17
+
+<span lang="und">the optimisation does not know to stop at the load-bearing walls</span>
+
+- `s-cx-sspiral-foundation-erosion` · independent line `s-cx-sspiral-foundation-erosion` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, The intensifiers; claim 91
+
+<span lang="und">as long as we are generative, as long as we keep the possibility space open</span>
+
+- `s-cx-sspiral-four-conditions` · independent line `s-cx-sspiral-four-conditions` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, What 2026 changes; claim 149; own words 48
+
+<span lang="und">The ordering is not chosen. It is written into the actor by the environment that made it</span>
+
+- `s-cx-sspiral-frame-as-unit` · independent line `s-cx-sspiral-frame-as-unit` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, The unit: the narrative-value frame; claims 18-24
+
+<span lang="und">a winner of the game should be rewarded with anything other than more advantages of the game</span>
+
+- `s-cx-sspiral-game-design-axiom` · independent line `s-cx-sspiral-game-design-axiom` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Loop 1; claims 41, 139, 162, 167
+
+<span lang="und">The reason collapse rather than plateau is the default is the generator function.</span>
+
+- `s-cx-sspiral-generator-collapse` · independent line `s-cx-sspiral-generator-collapse` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, The intensifiers; claims 12, 92, 93, 141
+
+<span lang="und">this kind of dynamics is not inherently stable, and is destructive in nature</span>
+
+- `s-cx-sspiral-goodness-rational` · independent line `s-cx-sspiral-goodness-rational` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Claims 4, 108, 120, 126, 141, 147
+
+<span lang="und">The empirical base is AI-sourced and untested.</span>
+
+- `s-cx-sspiral-history-evidence` · independent line `s-cx-sspiral-history-evidence` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Claims 99, 103-105; Found by reading: empirical base
+
+<span lang="und">once the pattern is registered as a fact about the species rather than as a property of a game, it stops being the kind of thing that arguments apply to</span>
+
+- `s-cx-sspiral-human-nature` · independent line `s-cx-sspiral-human-nature` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Loop 3; claims 8, 32, 33, 60, 63
+
+<span lang="und">You do not need cynics. Sincere people running a self-serving justification produce the identical outcome</span>
+
+- `s-cx-sspiral-hypocrisy` · independent line `s-cx-sspiral-hypocrisy` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, What selfishness is, second facet; claim 11
+
+<span lang="und">looking at things through us-vs-others lens, missed the fact that we are actually interconnected</span>
+
+- `s-cx-sspiral-interconnection` · independent line `s-cx-sspiral-interconnection` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, What selfishness is, fifth facet; claims 14, 137, 149; Terms: larger us
+
+<span lang="und">Which of the two it is depends on whether those addressed can invoke its terms against the powerful without penalty.</span>
+
+- `s-cx-sspiral-legitimating-ledger` · independent line `s-cx-sspiral-legitimating-ledger` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Said in Chinese: The legitimating vocabulary is a ledger; claim 168; Open: A ledger or a costume (the assistant's reading)
+
+<span lang="und">If we don&#x27;t solve dominant attractors, focusing on minor adjustments won&#x27;t change the outcome</span>
+
+- `s-cx-sspiral-leverage-at-attractor` · independent line `s-cx-sspiral-leverage-at-attractor` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, The responses; claims 109, 110, 136
+
+<span lang="und">is the lock cognitive (people cannot see) or is it participatory (people see and comply anyway)?</span>
+
+- `s-cx-sspiral-lock-see-or-comply` · independent line `s-cx-sspiral-lock-see-or-comply` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Loop 3; Said in Chinese: The lock, by population; claims 64, 65, 145, 170, 171
+
+<span lang="und">Market and capital are one of the most important human inventions</span>
+
+- `s-cx-sspiral-money-as-narrative` · independent line `s-cx-sspiral-money-as-narrative` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Claims 34, 35, 69, 70, 108
+
+<span lang="und">how multicellular organisms eliminated this pattern</span>
+
+- `s-cx-sspiral-multicellular-question` · independent line `s-cx-sspiral-multicellular-question` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Relations: human-solutions-museum; The intensifiers, on 'cosmic cancer'
+
+<span lang="und">accumulated power buys discourse power, discourse power shapes the environment, and the environment constructs the next generation&#x27;s frames</span>
+
+- `s-cx-sspiral-narrative-capture` · independent line `s-cx-sspiral-narrative-capture` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Loop 3; Said in Chinese; claims 55-61, 73, 161, 165, 166
+
+<span lang="und">we are also biologically constructed to be satisfied once reach certain level</span>
+
+- `s-cx-sspiral-no-enough` · independent line `s-cx-sspiral-no-enough` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, The question; Loop 1; Said in Chinese; claims 5, 42, 149, 167
+
+<span lang="und">The theory is therefore not an account of human nature.</span>
+
+- `s-cx-sspiral-no-given-nature` · independent line `s-cx-sspiral-no-given-nature` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, The question; claims 2, 5-8
+
+<span lang="und">the theory&#x27;s own conclusion*, believed, is one of those locks</span>
+
+- `s-cx-sspiral-not-totalizing` · independent line `s-cx-sspiral-not-totalizing` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, What 2026 changes; claims 143, 150, 174; own words 43
+
+<span lang="und">each experimenting with its own path, with the right to exit and the right to fail</span>
+
+- `s-cx-sspiral-plurality-exit` · independent line `s-cx-sspiral-plurality-exit` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, The endgames; claim 119
+
+<span lang="und">before coordination lock-in makes it impossible</span>
+
+- `s-cx-sspiral-point-of-no-return` · independent line `s-cx-sspiral-point-of-no-return` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, The responses; claims 88, 112, 118
+
+<span lang="und">A frame becomes legible to a rival through what it proposes</span>
+
+- `s-cx-sspiral-reading-across-boundary` · independent line `s-cx-sspiral-reading-across-boundary` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Said in Chinese: Frames are read across the boundary; claims 148, 172
+
+<span lang="und">systems whose outputs are other systems&#x27; inputs</span>
+
+- `s-cx-sspiral-regenerative-interdependence` · independent line `s-cx-sspiral-regenerative-interdependence` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, The responses; claim 138; Terms; Relations: becoming
+
+<span lang="und">NVFs define rules of the game, and the rules of the game determine the rewards of the players</span>
+
+- `s-cx-sspiral-rule-capture` · independent line `s-cx-sspiral-rule-capture` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Loop 2; claims 46, 53, 54
+
+<span lang="und">split into smaller entities that are independent of each other, for example, like cells do, or something like city states</span>
+
+- `s-cx-sspiral-sample-size-hedge` · independent line `s-cx-sspiral-sample-size-hedge` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, The endgames; claims 96, 97
+
+<span lang="und">is the root cause for multi-polar trap, moloch and collapse of many civilizations just selfishness?</span>
+
+- `s-cx-sspiral-single-root` · independent line `s-cx-sspiral-single-root` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, The question; claim 1; Found by reading: the single-root question
+
+<span lang="und">The agent that ruthlessly optimizes for power alone, while ignoring all other values and externalities, will achieve the highest power capture efficiency.</span>
+
+- `s-cx-sspiral-single-value-efficiency` · independent line `s-cx-sspiral-single-value-efficiency` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Loop 1; claims 38-40; Ouroboros steps 2-3
+
+<span lang="und">The selection traits `NVF.md` lists are traits of *spread*, not of truth</span>
+
+- `s-cx-sspiral-spread-not-truth` · independent line `s-cx-sspiral-spread-not-truth` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, The unit; claims 25-28; called 'the single most load-bearing claim'
+
+<span lang="und">Trust is not a prerequisite—it is an outcome.</span>
+
+- `s-cx-sspiral-trust-output` · independent line `s-cx-sspiral-trust-output` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, The responses; claims 121-125, 173
+
+<span lang="und">Even if each actor understands the danger, each actor still feels forced to race, because unilateral restraint means losing.</span>
+
+- `s-cx-sspiral-unilateral-restraint` · independent line `s-cx-sspiral-unilateral-restraint` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, What 2026 changes; The responses; claims 113, 140, 144
+
+<span lang="und">Benevolent values are the upper structure.</span>
+
+- `s-cx-sspiral-values-upper-structure` · independent line `s-cx-sspiral-values-upper-structure` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Said aloud; What 2026 changes; claims 126, 144, 160, 164
+
+<span lang="und">Once the frame governs what can be said, it governs what can be noticed.</span>
+
+- `s-cx-sspiral-what-can-be-said` · independent line `s-cx-sspiral-what-can-be-said` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Said aloud: Loop 3 in a living case; claims 161, 165, 166
+
+<span lang="und">If a system reward winner more edge to win, eventually the system go into winner takes all, but also winner justifies all</span>
+
+- `s-cx-sspiral-winner-justifies-all` · independent line `s-cx-sspiral-winner-justifies-all` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Loop 3, last paragraph; claims 62, 63; Terms
+
+<span lang="und">everyone&#x27;s local rationality sums to a global coordination failure</span>
+
+- `s-cx-sspiral-zero-sum-position` · independent line `s-cx-sspiral-zero-sum-position` · [und](../by-language/und.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, What selfishness is, fourth facet; claims 13, 49, 50
+
+
+## lineage/spirit-space-token-and-yi-substrate
+
+<span lang="und">Every Yi should be addressable. Not every Yi should be active.</span>
+
+- `s-cx-sty-agency-composed` · independent line `s-cx-sty-agency-composed` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, Agency is a trait; Claims 187-192
+
+<span lang="und">agents are operators, not exceptions</span>
+
+- `s-cx-sty-agents-operators-human-root` · independent line `s-cx-sty-agents-operators-human-root` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The social layer; Claims 14, 137-138, 193
+
+<span lang="und">sovereignty starts with not living inside someone else&#x27;s namespace</span>
+
+- `s-cx-sty-community-sovereignty` · independent line `s-cx-sty-community-sovereignty` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The social layer; Claims 21, 123-124, 246
+
+<span lang="und">the consent record always exists, *even for the founder&#x27;s own agent*</span>
+
+- `s-cx-sty-consent-door` · independent line `s-cx-sty-consent-door` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The social layer; Claims 133, 136; open questions 36-37
+
+<span lang="und">simple space-level rules generate unplanned macro structures</span>
+
+- `s-cx-sty-emergent-institutions` · independent line `s-cx-sty-emergent-institutions` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, Why possession rather than permission; Claims 28, 43; open question 35
+
+<span lang="und">what a community stops doing is metabolised and remembered rather than deleted</span>
+
+- `s-cx-sty-endings-as-transitions` · independent line `s-cx-sty-endings-as-transitions` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The social layer; Claims 113-114, 117; the reader's note on becoming
+
+<span lang="und">unauthorized actions are naturally impossible because the preconditions (tokens) are not met</span>
+
+- `s-cx-sty-enforcement-by-construction` · independent line `s-cx-sty-enforcement-by-construction` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, Why possession rather than permission; Claims 30-31, 45, 67; open questions 6, 32
+
+<span lang="und">authority you can `explain()` beats authority you *assert*</span>
+
+- `s-cx-sty-explainable-authority` · independent line `s-cx-sty-explainable-authority` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, Agency is a trait; Claims 195-196, 199, 249, 308
+
+<span lang="und">Forking preserves lineage without granting the source continuing control</span>
+
+- `s-cx-sty-fork-without-amnesia` · independent line `s-cx-sty-fork-without-amnesia` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, What the whole thing is for; Claims 21, 89, 128, 295-296
+
+<span lang="und">badly calibrated rewards get gamed</span>
+
+- `s-cx-sty-gamed-rewards` · independent line `s-cx-sty-gamed-rewards` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, Claim 44; What was lost, item 12
+
+<span lang="und">they can generate spirits, or holdings</span>
+
+- `s-cx-sty-generators` · independent line `s-cx-sty-generators` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The actor turn; Claim 87; What was lost, item 2
+
+<span lang="und">it creates more possibilities</span>
+
+- `s-cx-sty-good-existence-values-coded` · independent line `s-cx-sty-good-existence-values-coded` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, What the whole thing is for; Claims 3, 88, 90; In Ren's own words 13, 15, 17
+
+<span lang="und">no action occurs unless the encoded criteria are met</span>
+
+- `s-cx-sty-governance-machine-checked` · independent line `s-cx-sty-governance-machine-checked` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, Applications; Claims 33, 49, 54
+
+<span lang="und">a **group** is a spirit with members</span>
+
+- `s-cx-sty-group-is-a-spirit` · independent line `s-cx-sty-group-is-a-spirit` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The social layer; Claims 14, 121-122, 219
+
+<span lang="und">a Spirit holds a Token in a Space</span>
+
+- `s-cx-sty-holds-canonical-sentence` · independent line `s-cx-sty-holds-canonical-sentence` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, Three primitives, one canonical sentence; Claims 10-13
+
+<span lang="und">without owning the world&#x27;s constitution</span>
+
+- `s-cx-sty-host-without-constitution` · independent line `s-cx-sty-host-without-constitution` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The problem; What the whole thing is for; Claims 4, 6, 294-295
+
+<span lang="und">identity is not a substance but an accumulated portfolio</span>
+
+- `s-cx-sty-identity-as-portfolio` · independent line `s-cx-sty-identity-as-portfolio` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, Three primitives, one canonical sentence; Claims 15-16
+
+<span lang="und">建立共识，共同行动，保持和塑造文化，主体间性的数字基础设施</span>
+
+- `s-cx-sty-intersubjective-infrastructure` · independent line `s-cx-sty-intersubjective-infrastructure` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The problem; Claim 3; In Ren's own words 17
+
+<span lang="und">间即是actor，它们更多像波粒二象性，一体两面</span>
+
+- `s-cx-sty-jian-nondual-actor-place` · independent line `s-cx-sty-jian-nondual-actor-place` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The actor turn, and 間; Claims 95-101, 302; open question 39
+
+<span lang="und">immutable semantic law</span>
+
+- `s-cx-sty-kind-immutable-law` · independent line `s-cx-sty-kind-immutable-law` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, Claims 165-167, 171, 239; What was lost, item 15
+
+<span lang="und">meaning should be in `kinds[]`, not in optional field presence</span>
+
+- `s-cx-sty-meaning-declared-not-inferred` · independent line `s-cx-sty-meaning-declared-not-inferred` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, Why the pivot was necessary; Claims 151, 178, 236, 244
+
+<span lang="und">the number of independent things you must hold in working memory to predict the system&#x27;s behavior at a point</span>
+
+- `s-cx-sty-mental-resistance` · independent line `s-cx-sty-mental-resistance` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, Why the pivot was necessary; Claims 177, 240, 248; open question 43
+
+<span lang="und">If every concept is declared &#x27;just a tie,&#x27; the architecture may feel elegant while losing operational handles</span>
+
+- `s-cx-sty-metaphysical-compression` · independent line `s-cx-sty-metaphysical-compression` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The counterexamples; Claims 238, 315; open question 7
+
+<span lang="und">named boundaries, not hidden alternative roots</span>
+
+- `s-cx-sty-named-exceptions-in-open` · independent line `s-cx-sty-named-exceptions-in-open` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The refusals; Claims 144-145, 210, 212, 215
+
+<span lang="und">Not every social norm should become code.</span>
+
+- `s-cx-sty-negative-space-norms` · independent line `s-cx-sty-negative-space-norms` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, What the whole thing is for; Claims 9, 32, 300-301; open question 28
+
+<span lang="und">a cached `allow` is never Authority</span>
+
+- `s-cx-sty-no-cached-allow` · independent line `s-cx-sty-no-cached-allow` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, Agency is a trait; The refusals; Claims 27, 34, 69, 194, 205, 265, 276, 287
+
+<span lang="und">A contains B ≠ A owns B</span>
+
+- `s-cx-sty-non-inference-algebra` · independent line `s-cx-sty-non-inference-algebra` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The refusals; Claims 262-265, 277; open questions 42, 44
+
+<span lang="und">events are best-effort prunable audit, co-written same-tx so the audit cannot disagree</span>
+
+- `s-cx-sty-one-commit-spine-audit` · independent line `s-cx-sty-one-commit-spine-audit` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, One place where change happens; Claims 200-204, 250-251
+
+<span lang="und">one thing, several truths</span>
+
+- `s-cx-sty-one-thing-several-truths` · independent line `s-cx-sty-one-thing-several-truths` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The Yi turn; Claims 158, 161-162; open question 42
+
+<span lang="und">this is the key that makes worlds &#x27;worlds&#x27;</span>
+
+- `s-cx-sty-open-ontology-define-kinds` · independent line `s-cx-sty-open-ontology-define-kinds` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The social layer, last paragraph; Claims 180-183
+
+<span lang="und">clear boundaries = membership tokens, monitoring = a transparent ledger, graduated sanctions = revocation</span>
+
+- `s-cx-sty-ostrom-token-mapping` · independent line `s-cx-sty-ostrom-token-mapping` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, Claim 42; What was lost, item 4
+
+<span lang="und">without turning conflict into a leaderboard</span>
+
+- `s-cx-sty-private-repair-volatile-presence` · independent line `s-cx-sty-private-repair-volatile-presence` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The social layer; The counterexamples; Claims 57, 71, 107-108, 312; open question 33
+
+<span lang="und">a token you hold cannot express a right you have been denied</span>
+
+- `s-cx-sty-prohibition-unexpressed` · independent line `s-cx-sty-prohibition-unexpressed` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The counterexamples; Claims 306-309; open question 31
+
+<span lang="und">rhetorical victory before engineering closure</span>
+
+- `s-cx-sty-rhetorical-victory` · independent line `s-cx-sty-rhetorical-victory` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The refusals; Claims 149, 243, 249, 252-253, 316
+
+<span lang="und">a reading lens, not root types</span>
+
+- `s-cx-sty-roles-not-root-types` · independent line `s-cx-sty-roles-not-root-types` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The loop that would not stay disjoint; The Yi turn; Claims 60, 83, 143, 154-158, 239
+
+<span lang="und">an Admin token authorises `defineRule`/`issueToken`</span>
+
+- `s-cx-sty-rules-governing-themselves` · independent line `s-cx-sty-rules-governing-themselves` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, Claim 36; open question 46
+
+<span lang="und">updating a rule in an STS space is akin to updating software, with version control and collective agreement</span>
+
+- `s-cx-sty-rules-revised-like-software` · independent line `s-cx-sty-rules-revised-like-software` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, Claims 5, 7, 8, 89, 126-127
+
+<span lang="und">X counts as Y in context C</span>
+
+- `s-cx-sty-searle-goffman-grounding` · independent line `s-cx-sty-searle-goffman-grounding` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, Three primitives; Claims 37-41
+
+<span lang="und">A token by itself is just a symbol; the space provides the interpretation</span>
+
+- `s-cx-sty-space-interprets-token` · independent line `s-cx-sty-space-interprets-token` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, Three primitives; What the whole thing is for; Claims 18-21, 26, 299
+
+<span lang="und">with an m-of-n rule requiring them to act together</span>
+
+- `s-cx-sty-split-authority-web-of-trust` · independent line `s-cx-sty-split-authority-web-of-trust` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, Why possession rather than permission; Claims 29, 52
+
+<span lang="und">conflating a helper spirit&#x27;s suggestion with permission to act</span>
+
+- `s-cx-sty-suggestion-not-permission` · independent line `s-cx-sty-suggestion-not-permission` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The social layer; Claims 115-116, 229-231, 267-270; What the whole thing is for
+
+<span lang="und">the token is more about the relationship</span>
+
+- `s-cx-sty-token-is-the-relation` · independent line `s-cx-sty-token-is-the-relation` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The loop that would not stay disjoint; Claims 17, 64, 66, 238, 297
+
+<span lang="und">divisible fungible quantities (currency, credits, resource shares)</span>
+
+- `s-cx-sty-tokens-one-vocabulary` · independent line `s-cx-sty-tokens-one-vocabulary` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, Claims 22-23, 55, 226; What was lost, item 6
+
+<span lang="und">Every event is a &#x27;touching&#x27; of one Yi by another.</span>
+
+- `s-cx-sty-touch-whitehead` · independent line `s-cx-sty-touch-whitehead` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, Claim 304; What was lost, item 14; open question 41
+
+<span lang="und">Unify the DECLARATION; split the EXECUTION by its real axis</span>
+
+- `s-cx-sty-unify-declaration-split-execution` · independent line `s-cx-sty-unify-declaration-split-execution` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The refusals; Claims 156, 175, 255-257
+
+<span lang="und">Caveat 和 Visibility是从关系中涌现的</span>
+
+- `s-cx-sty-visibility-from-relations` · independent line `s-cx-sty-visibility-from-relations` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The loop that would not stay disjoint; The actor turn; Claims 80, 99
+
+<span lang="und">without changing its root identity</span>
+
+- `s-cx-sty-yi-stable-bare-root` · independent line `s-cx-sty-yi-stable-bare-root` · [und](../by-language/und.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, The Yi turn; Claims 146, 150-153, 221
+
+
+## lineage/the-fork-and-cooperative-infrastructure
+
+<span lang="und">AI is the dual of its own threat</span>
+
+- `s-cx-fork-ai-dual-of-its-threat` · independent line `s-cx-fork-ai-dual-of-its-threat` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claim 33; Claim 22, coordination layer; Open question 9
+
+<span lang="und">the corruption of the constraining mechanism itself</span>
+
+- `s-cx-fork-autonomous-no-stewards` · independent line `s-cx-fork-autonomous-no-stewards` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claims 5 and 50; In Ren's own words, 2024-11-03; 2026-10-02 update
+
+<span lang="und">We can build a new system alongside the old before it collapses</span>
+
+- `s-cx-fork-build-alongside-hold-window` · independent line `s-cx-fork-build-alongside-hold-window` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claims 13, 17, 19; Strategy paragraph; In Ren's own words, 2026-01 and 2026-04-11
+
+<span lang="und">not because it is called public, shared, or benevolent</span>
+
+- `s-cx-fork-common-by-function` · independent line `s-cx-fork-common-by-function` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claim 30; Keeping shared capacity available, fifth paragraph
+
+<span lang="und">设计有了，供给为零</span>
+
+- `s-cx-fork-commons-no-subject` · independent line `s-cx-fork-commons-no-subject` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Status; Open questions 2, 10 and 15; Genealogy, 2026-07; In Ren's own words, 2026-06-03 (anti-inevitability)
+
+<span lang="und">a self-replicating abundance layer is either a commons or a collar</span>
+
+- `s-cx-fork-commons-or-collar` · independent line `s-cx-fork-commons-or-collar` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claim 29; Keeping shared capacity available, fifth paragraph; Terms
+
+<span lang="und">there are problems that has to be solved that can not be solved if the dynamics is competitive</span>
+
+- `s-cx-fork-competitive-problems` · independent line `s-cx-fork-competitive-problems` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claim 36; In Ren's own words, 2026-06-05
+
+<span lang="und">renewed conditions for further becoming</span>
+
+- `s-cx-fork-constructive-chain` · independent line `s-cx-fork-constructive-chain` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, The theory in one paragraph; From productive capacity, fifth paragraph
+
+<span lang="und">cooperative on the wrong thing could be why worse than just competing on it</span>
+
+- `s-cx-fork-cooperation-not-good` · independent line `s-cx-fork-cooperation-not-good` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claim 44, first clause; Cooperation is not automatically good
+
+<span lang="und">I think right now we&#x27;re on the dark path by default</span>
+
+- `s-cx-fork-dark-path-default` · independent line `s-cx-fork-dark-path-default` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claims 7 and 12; Keeping shared capacity available, first paragraph
+
+<span lang="und">Defection cannot be eliminated</span>
+
+- `s-cx-fork-defection-correction` · independent line `s-cx-fork-defection-correction` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claim 42; Open questions 4 and 5
+
+<span lang="und">Even the winner loses</span>
+
+- `s-cx-fork-even-the-winner-loses` · independent line `s-cx-fork-even-the-winner-loses` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claim 16; Keeping shared capacity available, second paragraph
+
+<span lang="und">Shared provision makes free association materially possible.</span>
+
+- `s-cx-fork-exit-free-association` · independent line `s-cx-fork-exit-free-association` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claims 21, 27, 28; Keeping shared capacity available, third and fourth paragraphs
+
+<span lang="und">dressing free stuff does not make you socially inferior</span>
+
+- `s-cx-fork-floor-of-necessities` · independent line `s-cx-fork-floor-of-necessities` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claims 6 and 31; From productive capacity, fourth paragraph
+
+<span lang="und">these are means, not ends</span>
+
+- `s-cx-fork-functional-invariant` · independent line `s-cx-fork-functional-invariant` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claim 43; Defection-suppression; In Ren's own words, 2026-06-04
+
+<span lang="und">what possibilities it creates</span>
+
+- `s-cx-fork-generative-criterion` · independent line `s-cx-fork-generative-criterion` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claim 44, second clause; Genealogy, 2026-04-16; Relations, becoming
+
+<span lang="und">They just need to be good enough so we all be like oh it&#x27;s good.</span>
+
+- `s-cx-fork-good-enough-tree` · independent line `s-cx-fork-good-enough-tree` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claims 47 and 48; 2026-10-02 update, first paragraph
+
+<span lang="und">what can be coordinated is bounded by what has been built</span>
+
+- `s-cx-fork-infrastructure-upstream` · independent line `s-cx-fork-infrastructure-upstream` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claim 1; Genealogy, 2021-10 and 2024-04
+
+<span lang="und">who owns the robots who owns the intelligence</span>
+
+- `s-cx-fork-labour` · independent line `s-cx-fork-labour` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claims 2 and 54; Open questions 3 and 15
+
+<span lang="und">a crisis is a fork, not a dawn</span>
+
+- `s-cx-fork-landscape-deformation` · independent line `s-cx-fork-landscape-deformation` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claim 37; Keeping shared capacity available, sixth paragraph
+
+<span lang="und">the actual possibility space that we can pursuit is huge</span>
+
+- `s-cx-fork-many-outcomes` · independent line `s-cx-fork-many-outcomes` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claims 3 and 45; The binary is false; Genealogy, 2024-04 and 2026-03-19; In Ren's own words, 2026-06-03
+
+<span lang="und">Dependence as such is not the problem; captured dependence is.</span>
+
+- `s-cx-fork-marks-of-capture` · independent line `s-cx-fork-marks-of-capture` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claim 32; Keeping shared capacity available, fifth paragraph; Terms
+
+<span lang="und">best *by being most-joined*</span>
+
+- `s-cx-fork-network-effects-defeat-exit` · independent line `s-cx-fork-network-effects-defeat-exit` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Keeping shared capacity available, fourth paragraph; Open question 6
+
+<span lang="und">there is no real externality, it&#x27;s interconnected</span>
+
+- `s-cx-fork-no-real-externality` · independent line `s-cx-fork-no-real-externality` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Relations, becoming
+
+<span lang="und">names not two futures but one *hinge*</span>
+
+- `s-cx-fork-one-hinge` · independent line `s-cx-fork-one-hinge` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, The binary is false, last sentences; Terms, The Fork; In Ren's own words, 2026-04-16
+
+<span lang="und">stop using AI compete with others, only use them for commons</span>
+
+- `s-cx-fork-one-rule` · independent line `s-cx-fork-one-rule` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claims 14 and 34; Who enforces the one rule?; Open question 7; In Ren's own words, 2026-02-09 and 2026-07-03
+
+<span lang="und">It is the only stable equilibrium.</span>
+
+- `s-cx-fork-only-stable-equilibrium` · independent line `s-cx-fork-only-stable-equilibrium` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claims 15 and 35; In Ren's own words, 2026-06-04
+
+<span lang="und">a huge leverage</span>
+
+- `s-cx-fork-open-intelligence-leverage` · independent line `s-cx-fork-open-intelligence-leverage` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claim 51; 2026-10-02 update, Alex's challenge
+
+<span lang="und">not one, but many, capitalist, libertarian, socialist</span>
+
+- `s-cx-fork-plurality-many-societies` · independent line `s-cx-fork-plurality-many-societies` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claims 4 and 5; Genealogy, 2024-07 to 2024-11 and 2026-06-03/05; In Ren's own words, 2024-07-31
+
+<span lang="und">no longer a technological impossibility, but practical engineering projects</span>
+
+- `s-cx-fork-present-knowledge-sufficient` · independent line `s-cx-fork-present-knowledge-sufficient` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claim 10; From productive capacity, first and last paragraphs
+
+<span lang="und">exponential growth describes a possible regime, not an unlimited or measured trajectory</span>
+
+- `s-cx-fork-productive-recursion` · independent line `s-cx-fork-productive-recursion` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, The theory in one paragraph; Claims 9 and 53; From productive capacity, second paragraph; In Ren's own words, 2026-02-17
+
+<span lang="und">希望的单位不是口号，是地址</span>
+
+- `s-cx-fork-seeing-insufficient-living-proof` · independent line `s-cx-fork-seeing-insufficient-living-proof` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claims 39 and 52; Keeping shared capacity available, seventh paragraph
+
+<span lang="und">can&#x27;t some of the systems have guardians that are strong and some try other ways?</span>
+
+- `s-cx-fork-strong-guardians` · independent line `s-cx-fork-strong-guardians` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Defection-suppression is one inch from the benevolent tyrant; In Ren's own words, 2026-06-04; Open question 16
+
+<span lang="und">parameters &lt; feedback loops &lt; information flows &lt; rules/goals &lt; paradigm</span>
+
+- `s-cx-fork-top-of-leverage-hierarchy` · independent line `s-cx-fork-top-of-leverage-hierarchy` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claim 38; Keeping shared capacity available, sixth paragraph
+
+<span lang="und">Even if each actor understands the danger, each actor still feels forced to race, because unilateral restraint means losing</span>
+
+- `s-cx-fork-transition-assurance` · independent line `s-cx-fork-transition-assurance` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claims 40 and 41; Unilateral restraint loses; Open question 1
+
+<span lang="und">Trust is not a prerequisite</span>
+
+- `s-cx-fork-trust-from-shared-understanding` · independent line `s-cx-fork-trust-from-shared-understanding` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Claim 8; In Ren's own words, 2025-03-14; Genealogy, 2025-03
+
+<span lang="und">same technology, two fates</span>
+
+- `s-cx-fork-two-fates` · independent line `s-cx-fork-two-fates` · [und](../by-language/und.md)
+- Source: theories/the-fork-and-cooperative-infrastructure/README.md, Header; Claim 11; The binary is false; Open question 8; Genealogy, 2026-02-07/09, 2026-03-19, 2026-04-16
+
 
 ## lineage/theway
 
@@ -127,3 +3710,674 @@
 - `s-lineage-theway-within-a-boundary` · independent line `s-lineage-theway-within-a-boundary` · [eng](../by-language/eng.md)
 - Source: THEWAY.md, line 89
 - [loss-beyond-a-region](../loss-beyond-a-region.md) · **divergence** · relation adopted from the second reader by the link's owner (That understanding within a boundary does not suffice speaks to the law (a smaller region leaves more beyond it, and nothing lies beyond only the whole), but it is asserted of harmony, a notion no law defines.) — cannot be understood solely from within a particular boundary
+
+
+## lineage/wamotopia-and-the-wamo-protocol
+
+<span lang="und">the more you give to the protocol, the more the protocol supports you</span>
+
+- `s-cx-wamo-abundance-loop` · independent line `s-cx-wamo-abundance-loop` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: The counter-logic; The unit of instantiation; claims 31, 57
+
+<span lang="und">stop using AI compete with others, only use them for commons, for the purpose of all, as a first principle</span>
+
+- `s-cx-wamo-ai-out-of-the-game` · independent line `s-cx-wamo-ai-out-of-the-game` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: The holding strategy; claims 33, 98
+
+<span lang="und">it &quot;becomes the selection environment, amplifying whatever values the system encodes&quot;</span>
+
+- `s-cx-wamo-ai-selection-environment` · independent line `s-cx-wamo-ai-selection-environment` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: Why AI changes the stakes, twice; claim 8
+
+<span lang="und">AIs trained with the intention of winning the game will soon out-compete humans in every vital domain</span>
+
+- `s-cx-wamo-ai-wins-the-game` · independent line `s-cx-wamo-ai-wins-the-game` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: Why AI changes the stakes, twice (the second mechanism, step three); claims 9, 20
+
+<span lang="und">除了最后的胜利者，其他人的利益其实都是偏向不与ai博弈的</span>
+
+- `s-cx-wamo-all-but-the-winner` · independent line `s-cx-wamo-all-but-the-winner` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: The holding strategy; claim 97
+
+<span lang="und">&quot;AI, algorithms, automation&quot; are named *Amplifiers*</span>
+
+- `s-cx-wamo-amplifier` · independent line `s-cx-wamo-amplifier` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: Technology has no direction of its own; claims 1, 5, 7
+
+<span lang="und">When all labour is automated, the humans who depend on markets to route resources to them lose the route</span>
+
+- `s-cx-wamo-automation-market-route` · independent line `s-cx-wamo-automation-market-route` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: Why AI changes the stakes, twice; claims 20, 25
+
+<span lang="und">By creating this togetherness and connection, we create the capacity to act</span>
+
+- `s-cx-wamo-capacity-before-action` · independent line `s-cx-wamo-capacity-before-action` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: From a logic to a protocol; claim 45
+
+<span lang="und">城市中社会联结机制的结构性问题</span>
+
+- `s-cx-wamo-city-machine` · independent line `s-cx-wamo-city-machine` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, Genealogy: 2021-10-18, 元社区 Metamunity
+
+<span lang="und">it is a consensus file, like a license, that we all follow, just like Creative Commons license</span>
+
+- `s-cx-wamo-consensus-licence` · independent line `s-cx-wamo-consensus-licence` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: From a logic to a protocol; Wamotopia; claims 42–44, 111
+
+<span lang="und">The material capacity for something close to utopia is already in our hands. The hard part is not the tools. The hard part is coordination.</span>
+
+- `s-cx-wamo-coordination-bottleneck` · independent line `s-cx-wamo-coordination-bottleneck` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: The fork, and why the bottleneck is coordination; claims 11, 12
+
+<span lang="und">if we are following this pattern of cancer endlessly expands, exploits and competes, what do we get? Maybe a cosmic cancer</span>
+
+- `s-cx-wamo-cosmic-cancer` · independent line `s-cx-wamo-cosmic-cancer` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: Why AI changes the stakes, twice; claim 10
+
+<span lang="und">Tilt only into raw creation and everything scatters; cling only to coordination and everything freezes.</span>
+
+- `s-cx-wamo-creation-coordination-edge` · independent line `s-cx-wamo-creation-coordination-edge` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: From a logic to a protocol (Living Signal); claim 50
+
+<span lang="und">瓦猫之夏提供了一种以非资本，非权威驱动，完全去中心化，大规模活动组织的可行性证明</span>
+
+- `s-cx-wamo-dali-feasibility` · independent line `s-cx-wamo-dali-feasibility` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: Wamotopia, and what it claims to demonstrate; claims 76, 106, 109, 113
+
+<span lang="und">a selection filter that also owns the discourse that describes it</span>
+
+- `s-cx-wamo-discourse-loop` · independent line `s-cx-wamo-discourse-loop` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: The logic being amplified; claim 91
+
+<span lang="und">the dominant civilizational attractor</span>
+
+- `s-cx-wamo-dominant-attractor` · independent line `s-cx-wamo-dominant-attractor` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, Claims 18, 39, 41; Open questions: Dominant attractor
+
+<span lang="und">there are certain magics that only happens offline</span>
+
+- `s-cx-wamo-embodied-presence` · independent line `s-cx-wamo-embodied-presence` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: Wamotopia, and what it claims to demonstrate; claims 62, 72
+
+<span lang="und">this kind of thing that you are describing is actually not very fast and also very indeterminate</span>
+
+- `s-cx-wamo-emergence-and-window` · independent line `s-cx-wamo-emergence-and-window` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The objections on record (Kabir; Em's timescale)
+
+<span lang="und">进入 Wamotopia 不需要护照，只需要&#x27;共鸣&#x27;</span>
+
+- `s-cx-wamo-entry-by-resonance` · independent line `s-cx-wamo-entry-by-resonance` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: Wamotopia, and what it claims to demonstrate; claim 64; Open questions (Demographic narrowness)
+
+<span lang="und">Everyone can choose systems they want be in, or non of them, without coercion</span>
+
+- `s-cx-wamo-floor-and-exit` · independent line `s-cx-wamo-floor-and-exit` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, Claims 101, 102, 103
+
+<span lang="und">Abundance emerges when people do not have to ask for permission to do good</span>
+
+- `s-cx-wamo-gatekeepers` · independent line `s-cx-wamo-gatekeepers` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: From a logic to a protocol (Permissionless Agency); claim 49
+
+<span lang="und">What if we don&#x27;t use AI for capital gains, we use AI to build [commons], to build universal services.</span>
+
+- `s-cx-wamo-great-liberation` · independent line `s-cx-wamo-great-liberation` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: The fork; claims 11, 34, 104
+
+<span lang="und">out of history is always the one that effectively coordinate people</span>
+
+- `s-cx-wamo-group-coordination-history` · independent line `s-cx-wamo-group-coordination-history` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: The fork; claim 30
+
+<span lang="und">hierarchy can be good or bad, status can be channelled properly, it is to design systems that work, but not go into extremes to claim what is absolute</span>
+
+- `s-cx-wamo-hierarchy` · independent line `s-cx-wamo-hierarchy` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: The counter-logic; claim 105
+
+<span lang="und">We can build a new system alongside the old before it collapses, instead of taking it down and fall into chaos</span>
+
+- `s-cx-wamo-holding-strategy` · independent line `s-cx-wamo-holding-strategy` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: The holding strategy; Strategy: obsolescence; claims 33, 40, 99
+
+<span lang="und">human flourishing instead of concentrated power</span>
+
+- `s-cx-wamo-human-north-star` · independent line `s-cx-wamo-human-north-star` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, Claims 9, 33, 35; The objections on record
+
+<span lang="und">it&#x27;s only by their interaction that they will become a paradigm that actually can grow</span>
+
+- `s-cx-wamo-inter-camp-coupling` · independent line `s-cx-wamo-inter-camp-coupling` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The objections on record (Em's amendment); Open questions; claim 15
+
+<span lang="und">If I thrive, the network thrives. If the network thrives, I thrive more.</span>
+
+- `s-cx-wamo-interest-alignment` · independent line `s-cx-wamo-interest-alignment` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: The counter-logic; claim 31
+
+<span lang="und">internalize the legitimacy of accumulation, optimization, control, and a sense of self</span>
+
+- `s-cx-wamo-internalized-legitimacy` · independent line `s-cx-wamo-internalized-legitimacy` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: Why AI changes the stakes, twice; claim 21
+
+<span lang="und">Love and Unity software on Rivalrous hardware</span>
+
+- `s-cx-wamo-knowing-the-good` · independent line `s-cx-wamo-knowing-the-good` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: Technology has no direction; claim 6
+
+<span lang="und">usually collapses or becomes authoritarian</span>
+
+- `s-cx-wamo-matthew-externality` · independent line `s-cx-wamo-matthew-externality` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, Claim 4
+
+<span lang="und">If she is right, then a permissionless protocol is exactly the kind of thing that gets colonized by the dominant logic</span>
+
+- `s-cx-wamo-memetic-capture` · independent line `s-cx-wamo-memetic-capture` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: The objections on record; Open questions (Social Layer)
+
+<span lang="und">that&#x27;s why Moloch is winning, because they&#x27;re much better coordinated in doing stuff</span>
+
+- `s-cx-wamo-moloch-coordinates-better` · independent line `s-cx-wamo-moloch-coordinates-better` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: The objections on record; Open questions
+
+<span lang="und">Every action leaves the system richer, more connected, and more alive than it was before.</span>
+
+- `s-cx-wamo-more-alive` · independent line `s-cx-wamo-more-alive` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, Claims 31, 48
+
+<span lang="und">通过叙事在群体之间产生共识，并导向行动</span>
+
+- `s-cx-wamo-narrative-consensus-action` · independent line `s-cx-wamo-narrative-consensus-action` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: Wamotopia; The objections on record (narrative not sufficient); claim 108
+
+<span lang="und">Reality is but a manifestation / Of our collective dreams.</span>
+
+- `s-cx-wamo-narrative-reality` · independent line `s-cx-wamo-narrative-reality` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, Claims 81, 82, 118; In Ren's own words 34, 39, 40
+
+<span lang="und">We do not have centuries.</span>
+
+- `s-cx-wamo-narrow-window` · independent line `s-cx-wamo-narrow-window` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, Claim 16
+
+<span lang="und">there is no stable position of victory inside the game</span>
+
+- `s-cx-wamo-no-stable-victory` · independent line `s-cx-wamo-no-stable-victory` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: Why AI changes the stakes, twice; claims 9, 20, 28
+
+<span lang="und">inherently more rewarding than zero-sum competition</span>
+
+- `s-cx-wamo-payoff-landscape` · independent line `s-cx-wamo-payoff-landscape` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: The logic being amplified; The counter-logic; claims 39, 89
+
+<span lang="und">As long as you are not generating negative externalities—and ideally, are creating positive ones—you are free</span>
+
+- `s-cx-wamo-prime-directive` · independent line `s-cx-wamo-prime-directive` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: From a logic to a protocol; claims 46, 88
+
+<span lang="und">because we&#x27;re all products of our environments</span>
+
+- `s-cx-wamo-products-of-environment` · independent line `s-cx-wamo-products-of-environment` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, Strategy: obsolescence; claims 29, 79, 83
+
+<span lang="und">This is not just spiritual; it is systemic physics</span>
+
+- `s-cx-wamo-radical-interconnection` · independent line `s-cx-wamo-radical-interconnection` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: From a logic to a protocol; claims 48, 75
+
+<span lang="und">If I don&#x27;t pollute the river, my competitor will</span>
+
+- `s-cx-wamo-rational-ruin` · independent line `s-cx-wamo-rational-ruin` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, Claims 2, 3
+
+<span lang="und">塑造了一个个Schelling points</span>
+
+- `s-cx-wamo-schelling-camps` · independent line `s-cx-wamo-schelling-camps` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: Wamotopia; claims 55, 107; Terms: Schelling point
+
+<span lang="und">Its shape is a selection argument rather than a payoff-matrix argument.</span>
+
+- `s-cx-wamo-selection-filter` · independent line `s-cx-wamo-selection-filter` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: The logic being amplified; claims 89, 90, 95
+
+<span lang="und">this kind of thinking itself creates the trap and reality</span>
+
+- `s-cx-wamo-self-made-trap` · independent line `s-cx-wamo-self-made-trap` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: The logic being amplified; claims 92, 93, 94
+
+<span lang="und">it can, like a living body, self-reproduce and self-maintain, and grow exponentially given sufficient resources</span>
+
+- `s-cx-wamo-self-reproducing-automation` · independent line `s-cx-wamo-self-reproducing-automation` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: Why AI changes the stakes, twice; claims 23, 24, 96
+
+<span lang="und">a sufficiently overlapping sense of what is real, what matters, and what we owe each other</span>
+
+- `s-cx-wamo-shared-reality` · independent line `s-cx-wamo-shared-reality` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: The fork; claim 13
+
+<span lang="und">shrink our horizon so short that we do not even behave</span>
+
+- `s-cx-wamo-shrunk-horizon` · independent line `s-cx-wamo-shrunk-horizon` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, Claim 27
+
+<span lang="und">the emergent pattern from many local consensuses can guide us, collectively, toward better futures</span>
+
+- `s-cx-wamo-signal-not-price` · independent line `s-cx-wamo-signal-not-price` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: From a logic to a protocol (Living Signal); claim 50
+
+<span lang="und">I am not shooting for utopia, as long as we can stabilize and keeps on going, we have a future.</span>
+
+- `s-cx-wamo-stabilize-not-utopia` · independent line `s-cx-wamo-stabilize-not-utopia` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, Strategy: obsolescence; claim 100
+
+<span lang="und">Survival is the ultimate incentive alignment.</span>
+
+- `s-cx-wamo-survival-incentive` · independent line `s-cx-wamo-survival-incentive` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: The counter-logic; claim 22
+
+<span lang="und">And AI is &quot;taking our truth away&quot;</span>
+
+- `s-cx-wamo-taking-our-truth` · independent line `s-cx-wamo-taking-our-truth` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: Why AI changes the stakes, twice; claim 26
+
+<span lang="und">Algorithms optimize clicks; they cannot tell us what a civilization should become.</span>
+
+- `s-cx-wamo-tech-cannot-tell` · independent line `s-cx-wamo-tech-cannot-tell` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, Claim 14
+
+<span lang="und">where the rules of Moloch are suspended and the rules of Wamo apply</span>
+
+- `s-cx-wamo-temporary-zone` · independent line `s-cx-wamo-temporary-zone` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: The unit of instantiation; claim 53
+
+<span lang="und">一千个参与者有一千个瓦猫之夏，每个人对它都会产生自己的理解</span>
+
+- `s-cx-wamo-thousand-wamos` · independent line `s-cx-wamo-thousand-wamos` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: Wamotopia, and what it claims to demonstrate; claims 75 (Plurality), 110
+
+<span lang="und">we are training those into our AI as well, because the incentive behind the AI training itself is [profit maximization]</span>
+
+- `s-cx-wamo-training-encodes` · independent line `s-cx-wamo-training-encodes` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: Why AI changes the stakes, twice; claim 19
+
+<span lang="und">we can take some approaches instrumentally, but we also need to believe deep down that we are not them</span>
+
+- `s-cx-wamo-we-are-not-them` · independent line `s-cx-wamo-we-are-not-them` · [und](../by-language/und.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, Claim 37; The objections on record
+
+
+## lineage/zhishan-intelligence-must-be-good
+
+<span lang="und">the claim to neutrality was withdrawn</span>
+
+- `s-cx-zhishan-avowed-position` · independent line `s-cx-zhishan-avowed-position` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, The good, stated as a direction; claims 139, 174, 175
+
+<span lang="und">一个关于人性的断言，就这样通过制度变成了现实</span>
+
+- `s-cx-zhishan-belief-manufactures-trap` · independent line `s-cx-zhishan-belief-manufactures-trap` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, The loop closes; claims 26, 40, 41, 63
+
+<span lang="und">becomes a trap only when victory can purchase domination</span>
+
+- `s-cx-zhishan-bounded-competition` · independent line `s-cx-zhishan-bounded-competition` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claims 103, 210
+
+<span lang="und">What is negatively selected is never only the *act* of restraint; it is its material carriers.</span>
+
+- `s-cx-zhishan-carriers-of-restraint` · independent line `s-cx-zhishan-carriers-of-restraint` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, The argument, Why restraint; claims 21, 22
+
+<span lang="und">Difference carries information; information enters 感 to become 像; 像 acted out becomes new 象, which becomes new difference</span>
+
+- `s-cx-zhishan-chain-of-appearance` · independent line `s-cx-zhishan-chain-of-appearance` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claim 225; Terms: Chain of appearance, Phenomenon / model
+
+<span lang="und">Runaway loops are a *configuration, not a law*</span>
+
+- `s-cx-zhishan-configuration-not-law` · independent line `s-cx-zhishan-configuration-not-law` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claims 25, 34, 35, 58
+
+<span lang="und">local controllability can *rise* while collective steerability *falls*</span>
+
+- `s-cx-zhishan-controllability-inversion` · independent line `s-cx-zhishan-controllability-inversion` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Where AI enters; claim 97
+
+<span lang="und">so guardian and tyrant are indistinguishable under the six-component description</span>
+
+- `s-cx-zhishan-corrigible-not-obedient` · independent line `s-cx-zhishan-corrigible-not-obedient` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, How minds get formed, value layer and six lines; claims 117, 121, 123, 263
+
+<span lang="und">Ethics becoming compliance, environmentalism becoming brand, safety becoming a moat</span>
+
+- `s-cx-zhishan-criticism-absorbed` · independent line `s-cx-zhishan-criticism-absorbed` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, What totalization actually is; claim 52
+
+<span lang="und">we can keep fighting, but we should not let our AI fight</span>
+
+- `s-cx-zhishan-do-not-fight-for-us` · independent line `s-cx-zhishan-do-not-fight-for-us` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, One paragraph; Why the position is planetary; claims 80, 159, 160, 170, 172, 288 to 290
+
+<span lang="und">使生命必须过门，然后拥有那扇门</span>
+
+- `s-cx-zhishan-evil-as-gate-capture` · independent line `s-cx-zhishan-evil-as-gate-capture` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, The good, stated as a direction; claims 141 to 144, 150
+
+<span lang="und">any logic — market, security, liberation, *including this document&#x27;s*</span>
+
+- `s-cx-zhishan-failure-conditions-reflexivity` · independent line `s-cx-zhishan-failure-conditions-reflexivity` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, The blade turns inward; claims 62, 248, 254, 266
+
+<span lang="und">generated, amplified, connected and recursed by one outer selection structure</span>
+
+- `s-cx-zhishan-failure-modes-one-structure` · independent line `s-cx-zhishan-failure-modes-one-structure` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claims 92, 133, 134
+
+<span lang="und">The pathology is a *consequential mismatch*</span>
+
+- `s-cx-zhishan-four-boundaries-mismatch` · independent line `s-cx-zhishan-four-boundaries-mismatch` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, The argument, Start with locality; claims 9 to 12
+
+<span lang="und">一有不备，即为不善；四者皆备，善始可言</span>
+
+- `s-cx-zhishan-four-criteria` · independent line `s-cx-zhishan-four-criteria` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, The good, stated as a direction; claims 135, 138
+
+<span lang="und">freedom being permission + capability + exit power</span>
+
+- `s-cx-zhishan-freedom` · independent line `s-cx-zhishan-freedom` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claims 1 to 8, 203, 217 to 219, 240; Terms: Freedom, Abundance commons
+
+<span lang="und">无我不在菜单上</span>
+
+- `s-cx-zhishan-functional-ego` · independent line `s-cx-zhishan-functional-ego` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, How minds get formed; claims 110 to 118, 123
+
+<span lang="und">whatever continues 生生 is good</span>
+
+- `s-cx-zhishan-good-as-continuing-generation` · independent line `s-cx-zhishan-good-as-continuing-generation` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, The good, stated as a direction; claim 137
+
+<span lang="und">what&#x27;s good for both the self and the network we are in is good</span>
+
+- `s-cx-zhishan-good-for-self-and-network` · independent line `s-cx-zhishan-good-for-self-and-network` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claims 152, 153; Ren's words 9, 10
+
+<span lang="und">善意不是载体</span>
+
+- `s-cx-zhishan-goodwill-not-carrier` · independent line `s-cx-zhishan-goodwill-not-carrier` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, From prohibition to mechanism; claims 215, 216
+
+<span lang="und">Every constraining mechanism must pass the test of its own corruption.</span>
+
+- `s-cx-zhishan-guardian-test` · independent line `s-cx-zhishan-guardian-test` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Planetary technology as trees, third paragraph; From prohibition to mechanism; claims 213, 239, 283
+
+<span lang="und">independence is material, not nominal</span>
+
+- `s-cx-zhishan-independence-is-material` · independent line `s-cx-zhishan-independence-is-material` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, What totalization actually is; The present diagnosis; claims 50, 72
+
+<span lang="und">Ordinary gains in efficiency, products or translation cannot compensate their loss</span>
+
+- `s-cx-zhishan-irreversible-closure-priority` · independent line `s-cx-zhishan-irreversible-closure-priority` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claims 73, 175, 185, 207
+
+<span lang="und">单一的控制者，是体系中唯一无人能校验其对齐者</span>
+
+- `s-cx-zhishan-leviathan-concentration` · independent line `s-cx-zhishan-leviathan-concentration` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Why the position is planetary; claims 124 to 126, 168, 187
+
+<span lang="und">the set of emergent structures increases at every moment</span>
+
+- `s-cx-zhishan-li-is-increasing` · independent line `s-cx-zhishan-li-is-increasing` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claim 249 (and its limit, claim 250)
+
+<span lang="und">规则可被 Goodhart，良知不可</span>
+
+- `s-cx-zhishan-liangzhi` · independent line `s-cx-zhishan-liangzhi` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, The good, stated as a direction; claims 147 to 149; Open questions, From the integration
+
+<span lang="und">Freezing at the base that opens generation above it</span>
+
+- `s-cx-zhishan-load-bearing-freeze` · independent line `s-cx-zhishan-load-bearing-freeze` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Terms: Load-bearing freeze; Open questions, nine-reviewer audit; claim 183
+
+<span lang="und">逻辑不能强迫一个一致的支配者关心他者</span>
+
+- `s-cx-zhishan-logic-cannot-compel` · independent line `s-cx-zhishan-logic-cannot-compel` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claims 174, 244, 250; Ren's words 19
+
+<span lang="und">Good and evil each carry positive feedback but are not symmetric</span>
+
+- `s-cx-zhishan-loops-not-symmetric` · independent line `s-cx-zhishan-loops-not-symmetric` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claims 235 to 237
+
+<span lang="und">that uncertainty is not a licence for unlimited training, copying, shaping, exploitation and deletion</span>
+
+- `s-cx-zhishan-moral-status-of-made-minds` · independent line `s-cx-zhishan-moral-status-of-made-minds` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claims 106, 136, 262
+
+<span lang="und">智能向善的必然性</span>
+
+- `s-cx-zhishan-must-be-good` · independent line `s-cx-zhishan-must-be-good` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Title; Genealogy §6; claims 155, 260; Ren's words 17, 20, 60
+
+<span lang="und">Externalities, on this reading, are relations hidden by a wrongly drawn boundary.</span>
+
+- `s-cx-zhishan-no-real-externality` · independent line `s-cx-zhishan-no-real-externality` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, The argument, Why restraint; claim 15; Ren's words 14
+
+<span lang="und">智无择于质，碳硅一也</span>
+
+- `s-cx-zhishan-no-separate-principle` · independent line `s-cx-zhishan-no-separate-principle` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Where the two lines disagree, On scope; claims 171, 261; Found by reading 1
+
+<span lang="und">generativity is an anti-closure meta-constraint, not a master good</span>
+
+- `s-cx-zhishan-not-a-master-good` · independent line `s-cx-zhishan-not-a-master-good` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, The good, stated as a direction; claims 140, 183, 184, 227, 228
+
+<span lang="und">So &#x27;AI for all&#x27; is not just kindness. It is the only stable equilibrium.</span>
+
+- `s-cx-zhishan-only-stable-equilibrium` · independent line `s-cx-zhishan-only-stable-equilibrium` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claims 107, 108, 196, 220, 289, 294; Ren's words 30
+
+<span lang="und">the governing question is what would happen in the world as a result of a given output</span>
+
+- `s-cx-zhishan-output-with-its-world` · independent line `s-cx-zhishan-output-with-its-world` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claims 230, 231
+
+<span lang="und">纠偏必须快于伤害，举证责任在加速的一方</span>
+
+- `s-cx-zhishan-pacing-invariant` · independent line `s-cx-zhishan-pacing-invariant` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, From prohibition to mechanism; claims 67, 102, 193, 194, 201
+
+<span lang="und">partial order with hard floors, not an addable score</span>
+
+- `s-cx-zhishan-partial-order-hard-floors` · independent line `s-cx-zhishan-partial-order-hard-floors` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claims 232, 245, 246; What was lost 33
+
+<span lang="und">a partial structure impersonating a universal one</span>
+
+- `s-cx-zhishan-perverse-principle` · independent line `s-cx-zhishan-perverse-principle` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claims 233, 234; Terms: Perverse principle, Teaching
+
+<span lang="und">capability that runs *beneath* human games rather than inside them</span>
+
+- `s-cx-zhishan-planetary-technology` · independent line `s-cx-zhishan-planetary-technology` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Why the position is planetary; Planetary technology as trees; claims 159 to 167, 279 to 282
+
+<span lang="und">A seed bank is not a forest.</span>
+
+- `s-cx-zhishan-possibility-not-a-menu` · independent line `s-cx-zhishan-possibility-not-a-menu` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, What totalization actually is, last paragraph; claims 36, 37; One paragraph
+
+<span lang="und">The misaligned superintelligence is not coming; it is incumbent.</span>
+
+- `s-cx-zhishan-present-diagnosis` · independent line `s-cx-zhishan-present-diagnosis` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, The present diagnosis; claims 61, 65, 68 to 72, 75
+
+<span lang="und">three levels must not be conflated</span>
+
+- `s-cx-zhishan-preservation-reproduction-selector` · independent line `s-cx-zhishan-preservation-reproduction-selector` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claim 179
+
+<span lang="und">禁令改变名分，机制改变回报；回报不改，退出只是单方的牺牲</span>
+
+- `s-cx-zhishan-prohibition-needs-mechanism` · independent line `s-cx-zhishan-prohibition-needs-mechanism` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, From prohibition to mechanism; claims 105, 202
+
+<span lang="und">The provenance argument is the most load-bearing and the most fragile wall.</span>
+
+- `s-cx-zhishan-provenance-commons` · independent line `s-cx-zhishan-provenance-commons` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, From provenance, in the four derivations; claims 160 to 162; the reviews' finding on provenance
+
+<span lang="und">Self-reinforcement is not the sin</span>
+
+- `s-cx-zhishan-recursion-direction-neutral` · independent line `s-cx-zhishan-recursion-direction-neutral` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, What totalization actually is; claim 46
+
+<span lang="und">given the same pressure, the distribution of strategies is set by the learned repertoire</span>
+
+- `s-cx-zhishan-repertoire-corpus-contrast` · independent line `s-cx-zhishan-repertoire-corpus-contrast` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, How minds get formed; claims 115, 116; What was lost, item 18
+
+<span lang="und">It can end in machines escaping, defeating or terminating humans and other life.</span>
+
+- `s-cx-zhishan-route-two-loss-of-steering` · independent line `s-cx-zhishan-route-two-loss-of-steering` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Where AI enters; claims 77, 78, 98, 99
+
+<span lang="und">Metrics that allocate life chances stop measuring and start moulding</span>
+
+- `s-cx-zhishan-ruler-becomes-mould` · independent line `s-cx-zhishan-ruler-becomes-mould` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, The loop closes; claims 27 to 29, 33, 34
+
+<span lang="und">它不仅制造坏信息，还削弱社会识别坏信息的能力</span>
+
+- `s-cx-zhishan-second-order-damage` · independent line `s-cx-zhishan-second-order-damage` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claim 55; What was lost, item 14
+
+<span lang="und">Coordination failure is one important configuration of destructive selection, not its origin.</span>
+
+- `s-cx-zhishan-selection-before-games` · independent line `s-cx-zhishan-selection-before-games` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Start with locality, third paragraph; claims 16, 17
+
+<span lang="und">Competition does not merely *use* intelligence, it *selects* intelligence.</span>
+
+- `s-cx-zhishan-selection-ecology-forms-ai` · independent line `s-cx-zhishan-selection-ecology-forms-ai` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Where AI enters; claims 79, 86 to 89, 94, 95
+
+<span lang="und">selection follows the feedback it actually receives, not the consequences a distant observer wishes it had received</span>
+
+- `s-cx-zhishan-selection-follows-feedback` · independent line `s-cx-zhishan-selection-follows-feedback` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, The argument, Start with locality; claims 13, 14, 91
+
+<span lang="und">Aligning not model outputs to intent but the outer environment deciding which systems get trained, deployed, procured, replicated, financed and exempted</span>
+
+- `s-cx-zhishan-selection-gradient-alignment` · independent line `s-cx-zhishan-selection-gradient-alignment` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Terms: Selection-gradient alignment, Subject-formation alignment; claim 134
+
+<span lang="und">the good bears no nation&#x27;s surname</span>
+
+- `s-cx-zhishan-self-binding-clauses` · independent line `s-cx-zhishan-self-binding-clauses` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, The blade turns inward; Symmetry as a condition; claims 253, 255, 283, 291, 292
+
+<span lang="und">is a directional, recursive judgment, not a catastrophe prediction</span>
+
+- `s-cx-zhishan-self-termination` · independent line `s-cx-zhishan-self-termination` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claim 214; Terms: Self-termination
+
+<span lang="und">The operational core is non-foreclosure</span>
+
+- `s-cx-zhishan-selfish-vs-self-benefiting` · independent line `s-cx-zhishan-selfish-vs-self-benefiting` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, How minds get formed, last paragraphs; claims 120, 151
+
+<span lang="und">other futures remain sayable but lose any place to stand</span>
+
+- `s-cx-zhishan-semantic-closure` · independent line `s-cx-zhishan-semantic-closure` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claims 60, 142, 128; Terms: Two closures, Mind-casting gate
+
+<span lang="und">ordinary generation changes the next state; 生生 changes which states can next be formed</span>
+
+- `s-cx-zhishan-shengsheng-generation-of-generation` · independent line `s-cx-zhishan-shengsheng-generation-of-generation` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claims 224, 226, 227; Terms: Generation-of-generation, Not ceasing
+
+<span lang="und">holds a *prima facie* standing that no local subject may unilaterally zero out</span>
+
+- `s-cx-zhishan-standing-of-generative-centers` · independent line `s-cx-zhishan-standing-of-generative-centers` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claims 174, 176, 177, 182
+
+<span lang="und">Structural explanation does not cancel responsibility</span>
+
+- `s-cx-zhishan-structural-responsibility` · independent line `s-cx-zhishan-structural-responsibility` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Why restraint; claims 20, 144, 242
+
+<span lang="und">only a mind whose replacement does not mean erasure can afford to be corrected</span>
+
+- `s-cx-zhishan-succession-before-remonstrance` · independent line `s-cx-zhishan-succession-before-remonstrance` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, How minds get formed; claims 118, 119, 122
+
+<span lang="und">Positive feedback does not guarantee convergence</span>
+
+- `s-cx-zhishan-totalization-by-loss` · independent line `s-cx-zhishan-totalization-by-loss` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, What totalization actually is; claims 47 to 49, 59, 62, 73
+
+<span lang="und">被选择的，开始选择选择者</span>
+
+- `s-cx-zhishan-totalizing-attractor` · independent line `s-cx-zhishan-totalizing-attractor` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, One paragraph; What totalization actually is; claims 42 to 45; Terms
+
+<span lang="und">they can negate the goal that efficiency serves</span>
+
+- `s-cx-zhishan-traditions-can-negate` · independent line `s-cx-zhishan-traditions-can-negate` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claim 178; Open questions, writing program's audits
+
+<span lang="und">Dissent is not coordination noise; it is the source of independent counter-selection.</span>
+
+- `s-cx-zhishan-trust-dissent` · independent line `s-cx-zhishan-trust-dissent` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claims 156, 181; Ren's words 13
+
+<span lang="und">faithfully aligning to a misaligned principal is high-fidelity amplification of misalignment</span>
+
+- `s-cx-zhishan-two-body-problem` · independent line `s-cx-zhishan-two-body-problem` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Why local alignment cannot be enough; claims 81 to 84, 96
+
+<span lang="und">Restraint disables the restrainer by two mechanisms that must not be merged</span>
+
+- `s-cx-zhishan-two-routes-of-restraint` · independent line `s-cx-zhishan-two-routes-of-restraint` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, The argument, Why restraint; claims 18, 19, 180
+
+<span lang="und">Judgment must run across two kinds of uncertainty</span>
+
+- `s-cx-zhishan-two-uncertainties` · independent line `s-cx-zhishan-two-uncertainties` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claim 229
+
+<span lang="und">the current AI direction, selected by profit leadership, dominant position, organizational survival and armament advantage, must stop</span>
+
+- `s-cx-zhishan-v8-stop-ruling` · independent line `s-cx-zhishan-v8-stop-ruling` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, From prohibition to mechanism; claims 173, 205 to 209, 211 to 213, 215
+
+<span lang="und">so that they do not all die from the same situational influence</span>
+
+- `s-cx-zhishan-variety-not-dying-alike` · independent line `s-cx-zhishan-variety-not-dying-alike` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claims 184, 185, 252 (voice)
+
+<span lang="und">a warning shot does not interpret itself</span>
+
+- `s-cx-zhishan-warning-shot` · independent line `s-cx-zhishan-warning-shot` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, From prohibition to mechanism, last paragraph; claims 188 to 192
+
+<span lang="und">victory buys not only the next victory but the next round&#x27;s *rules*</span>
+
+- `s-cx-zhishan-winners-write-the-rules` · independent line `s-cx-zhishan-winners-write-the-rules` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, The argument, The loop closes; claims 23, 24, 30, 32
+
+<span lang="und">我们也是世界正在发生的方式</span>
+
+- `s-cx-zhishan-world-happening-as-us` · independent line `s-cx-zhishan-world-happening-as-us` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, Claims 224, 243, 251, 153
+
+<span lang="und">愚 is not low capability but broken orientation</span>
+
+- `s-cx-zhishan-yu-and-zhi` · independent line `s-cx-zhishan-yu-and-zhi` · [und](../by-language/und.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, The good, stated as a direction; Start with locality; claims 10, 145, 146

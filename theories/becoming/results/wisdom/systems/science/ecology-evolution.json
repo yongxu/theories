@@ -1,0 +1,15 @@
+{
+  "id": "science/ecology-evolution",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "order": 25,
+  "group": "cxg-ecology-evolution",
+  "name": {
+    "en": "Ecology and evolution"
+  },
+  "kind": "domain",
+  "domain": "ecology-evolution",
+  "pass": "passes/r-ecology-evolution"
+}

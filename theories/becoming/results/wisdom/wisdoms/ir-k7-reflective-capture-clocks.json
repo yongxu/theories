@@ -1,8 +1,9 @@
 {
   "id": "ir-k7-reflective-capture-clocks",
   "owner": "SK1",
-  "register": "formal",
-  "non_canonical": false,
+  "aliases": [
+    "K7-reflective-capture-clocks"
+  ],
   "cases": [],
   "name": {
     "en": "Reflective Capture, Competing Clocks & Open Future",
@@ -12,6 +13,19 @@
     "en": "When a selection rule starts locked, favors upward-closed shares, resets monotonically from favoured share while external loss accrues `≥ 1`/step unread, lock outlives unbounded loss (`lock_outlives_loss`), and stateful reflective loops admit an active self-blinding rewrite witness (`active_self_blinding_rewrite_witness`). A single nominally sound causal policy succeeds across **all** admissible draining environments iff `τ_detect + τ_switch < min(τ_deplete, τ_lockout, τ_self_blind)` (`reflective_competing_clocks_iff`, 0 axioms `[]`; equality fails uniformly, though individual favorable runs can still survive). Separately, `OpenFuture` (`AG EF` reachability) is preserved under revocable handoffs (`openFuture_preserved_under_revocable_handoff`), destroyed in a concrete Boolean irreversible-coupling witness, and strictly stronger than a concrete safe-trap witness.",
     "zh": "当选择规则初始已锁、偏好上闭、仅依既得偏好单调重设且未读损失每步至少增一，锁定可历无界损失而不解（`lock_outlives_loss`），有状态自指回路亦存在主动自盲改写见证（`active_self_blinding_rewrite_witness`）。存在单一可靠因果策略能对**全部**容许耗竭环境成功，当且仅当 `τ_detect + τ_switch < min(τ_deplete, τ_lockout, τ_self_blind)`（`reflective_competing_clocks_iff`，严格 `0` 公理 `[]`；取等即失通策，唯个别有利轨线仍可偶存）。另由独立定理证得：开放未来 `OpenFuture`（`AG EF` 可达性）在可撤回交接下得以保持（`openFuture_preserved_under_revocable_handoff`），在具体布尔不可逆耦合例中丧失，并严格强于具体死陷阱安全例。"
   },
+  "ir_section": "atoms",
+  "ir_order": 6,
+  "crest": {
+    "text": "法唯循偏可自盲；唯察转早于三限，方有通策脱锁；若交接可撤，则保可返之途。",
+    "canonical": false,
+    "coined": true
+  },
+  "kernel_slot": "K7",
+  "brief_en": "Share-only rules can self-blind and lock; universal causal escape <-> detect+switch < min(3 clocks); revocable handoffs keep AG EF.",
+  "brief_zh": "只读既得份额的规则可能自盲并锁定；存在对一切容许环境都脱锁的因果策略 ⟺ 察觉+切换 < 三个时限的最小值；可撤回的交接保持 AG EF。",
+  "modality_class": "conditional_universal",
+  "rule2_empirical_caveat": "Deterministic lock requires noise-free monotone share-only updating (`Locked`, `Raises`, `ReadsShare`, `Accrues`, `Unread`); real systems with dissent, drift, or non-monotone readers can break simple locks (`LA2`: 1 dissenting loss note among 9 readers flipped LLM judge decisions `60/60` to `50/50`), while long telemetry lag (`lag = 8`, `NASL-B4`) and sub-cadence stealth bursts (`40/40` collapse) break guarded loops when clocks invert.",
+  "rule2_empirical_caveat_zh": "确定性锁死需无噪声初始已锁与单调循偏更新（`Locked`、`Raises`、`ReadsShare`、`Accrues`、`Unread`）；现实含异议或非单调评判的系统可打破简单锁定（`LA2`：9 位读者中 1 条异议即令选择由 `60/60` 翻至 `50/50`），而长遥测滞后（`lag = 8`，`NASL-B4`）与次节律偷袭脉冲（`40/40` 崩塌）在时钟倒挂时击穿守卫回路。",
   "lean_anchors": [
     "ConstructiveSynthesis.ReflectiveCapture.reflective_competing_clocks_iff",
     "ConstructiveSynthesis.ReflectiveCapture.active_self_blinding_rewrite_witness",
@@ -19,18 +33,22 @@
     "ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff",
     "ConstructiveSynthesis.ReflectiveCapture.openFuture_iff_kernel_reachAll"
   ],
+  "test_ids": [
+    "LA2",
+    "LA3",
+    "LA1",
+    "NASL-B4"
+  ],
+  "tier1_en": "Separate how you select from what you select for: never let one metric's winners control the rubric update, never trigger interventions only after visible damage, and keep handoffs revocable.",
+  "tier2_en": "Diagnose `Raises`/`ReadsShare`/`Unread` plus self-blinding rewrite channels, enforce the strict inequality `τ_detect + τ_switch < min(τ_deplete, τ_lockout, τ_self_blind)` for universal escape (treating equality as failure), reserve `switchDraw` headroom, and verify `AG EF` revocable return paths.",
+  "tier1_zh": "把「怎么选」与「为之而选」隔开：绝不让某指标的唯一既得赢家独掌改规权，绝不等表象损毁才拉警报，并保持交接可撤回。",
+  "tier2_zh": "逐项排查 `Raises`/`ReadsShare`/`Unread` 与自盲改写通道，死守严格不等式 `τ_detect + τ_switch < min(τ_deplete, τ_lockout, τ_self_blind)` 以保通策脱锁（见等号即判失守），预留转轨余裕 `switchDraw` 并核验 `AG EF` 可返路径。",
+  "crosswalk_en": "Read against the lock law (`lock_outlives_loss`) or a record built on it: [Meadows success-to-successful](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-trap-success-to-the-successful) (`scope`); [Acemoglu & Robinson elite persistence](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-acemoglu-persistence) (`scope`: state reform absorbed without changing rule-reading); [Fisherian runaway](results/atlas/crosswalk/ecology-evolution.md#cx-ecoevo-fisher-runaway-cost-is-read) (`divergence`: viability cost is read by offspring counts, breaking `Unread`); [Ibn Khaldun](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-khaldun-ruler-replaces-kin) (`scope`); [Buddhist wheel](results/atlas/crosswalk/buddhist.md#cx-buddhist-wheel-closed-loop-ming-exit) (`divergence`: extinguishing vs. reopening continuation); [从善如登从恶如崩](results/atlas/crosswalk/chinese-classical.md#cx-cc-congshan-rudeng) (`scope`). Proposed, not yet read against this slot's theorems (each relation label is the linked entry's own, given against the records that entry names): [Lucas critique](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-lucas-against-constants) (`contrary-reading`: real actors may shift response rules across reform); [Collingridge dilemma](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-collingridge-dilemma) (`agreement`, law, in a two-kind count model: once the late reading favours the shapers a reading keeps the lock; that the need is read late is a premise); [Extinction debt](results/atlas/crosswalk/ecology-evolution.md#cx-ecoevo-extinction-debt) (`agreement`, reading, with the margin law: below the point a positive level falls every step, so what still stands is already decided under the premises; in the fish-stock test 63% of 754 such episodes fell against 80% predicted). Named without a crosswalk entry: Laozi Ch. 77 (the human way drains lack to serve surplus; *`和非同`*: Lean assumes no benevolent Way of Heaven); I Ching `履霜坚冰` / `知几`.",
+  "crosswalk_zh": "已对照锁定律（`lock_outlives_loss`）或建于其上的记录读过：[梅多斯富者愈富](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-trap-success-to-the-successful)（`scope` 定域）；[阿西莫格鲁与罗宾逊精英吸收改革](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-acemoglu-persistence)（`scope` 定域：不改读规机制则表层改革被吸收）；[费希尔失控性选择](results/atlas/crosswalk/ecology-evolution.md#cx-ecoevo-fisher-runaway-cost-is-read)（`divergence` 相分：生存代价直接进入子代计数，打破 `Unread`）；[伊本·赫勒敦门客代宗族](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-khaldun-ruler-replaces-kin)（`scope` 定域）；[佛教无明轮回](results/atlas/crosswalk/buddhist.md#cx-buddhist-wheel-closed-loop-ming-exit)（`divergence` 相分：旨在灭续而非重开延续）；[从善如登、从恶如崩](results/atlas/crosswalk/chinese-classical.md#cx-cc-congshan-rudeng)（`scope` 定域）。以下为拟议对应，尚未对照本槽定理读过（关系标签是所链条目自己的判定，对照的是该条目所列的记录）：[卢卡斯批判反照常数假设](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-lucas-against-constants)（`contrary-reading` 反读：现实行动者会随制度改动自身反应规则）；[科林里奇控制困境](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-collingridge-dilemma)（`agreement` 相合，律，限于两类计数模型：迟到的读法一旦偏向塑造者，读法即保住锁定；需求被读得迟则是前提）；[生态灭绝债](results/atlas/crosswalk/ecology-evolution.md#cx-ecoevo-extinction-debt)（`agreement` 相合，读法，所合的是余量律：低于临界点时正水平逐步下降，尚存者在前提之下已成定局；鱼类种群检验中 754 段此类时段有 63% 下降，预测为 80%）。未立对照条目：老子《道德经》77 章损不足奉有余（*和非同*：Lean 不预设天道善意）；《易经》履霜知几。",
+  "register": "formal",
+  "non_canonical": false,
   "record_ids": [
     "a-selection-read-from-its-share-closed-over-its-reserve",
     "closed-capture"
-  ],
-  "aliases": [
-    "K7-reflective-capture-clocks"
-  ],
-  "kernel_slot": "K7",
-  "modality_class": "conditional_universal",
-  "rule2_empirical_caveat": "Deterministic lock requires noise-free monotone share-only updating (`Locked`, `Raises`, `ReadsShare`, `Accrues`, `Unread`); real systems with dissent, drift, or non-monotone readers can break simple locks (`LA2`: 1 dissenting loss note among 9 readers flipped LLM judge decisions `60/60` to `50/50`), while long telemetry lag (`lag = 8`, `NASL-B4`) and sub-cadence stealth bursts (`40/40` collapse) break guarded loops when clocks invert.",
-  "crest": {
-    "text": "法唯循偏可自盲；唯察转早于三限，方有通策脱锁；若交接可撤，则保可返之途。",
-    "coined": true
-  }
+  ]
 }

@@ -1,8 +1,9 @@
 {
   "id": "ir-k9-anytime-ville-and-probes",
   "owner": "SK1",
-  "register": "formal",
-  "non_canonical": false,
+  "aliases": [
+    "K9-anytime-ville-and-probes"
+  ],
   "cases": [],
   "name": {
     "en": "Anytime-Valid Ville Audits & Active Private Probes",
@@ -12,6 +13,19 @@
     "en": "For any nonnegative supermartingale `M` with `M [] ≤ 1` on a finite observation tree and any `α > 0`, `P(∃ t ≤ T, M_t ≥ 1/α) ≤ α` holds at every finite horizon `T : ℕ` (`anytime_ville_inequality`, attained at `T = 1` by a constructed process for each `0 < α < 1`), instantiated **conditional on** the binary `{false, true}` composite null `(K h).w true ≤ p₀` (`0 < p₀ < 1` at every history) by KT/Jeffreys e-processes (`kt_jeffreys_eprocess_anytime_valid`). For finite observations, nonempty finite actions, `ActionAbsCont`, actual error ceilings `ᾱ + β̄ ≤ 1`, and `0 < maxActionKL`, Wald–Chernoff lower-bounds `expectedStop P₁ test [] T` by `d_KL(1 - β̄ ‖ ᾱ) / max_a D_KL(P₁(·|a) ‖ P₀(·|a))` (and its deadline theorem bounds `expectedStop + τ_switch`, permitting individual earlier exits); zero max-KL forces `α_T + β_T = 1`, while for distinct expected responses, a challenge-blind facade, and an initially guarded plant, there exists a binary private challenge (`∃ c : Bool`) catching the facade before collapse (`private_challenge_catches_facade_before_collapse`, 0 axioms).",
     "zh": "在有限观测树上，凡初值 `M [] ≤ 1` 的非负上鞅对任意 `α > 0` 与每一有限视界 `T : ℕ` 均满足 `P(∃ t ≤ T, M_t ≥ 1/α) ≤ α`（`anytime_ville_inequality`，对每一 `0 < α < 1` 由构造过程在 `T = 1` 取严等），并在每条历史均满足二元复合原假设 `(K h).w true ≤ p₀`（`0 < p₀ < 1`）的**条件下**由 KT/Jeffreys e-过程具体实现（`kt_jeffreys_eprocess_anytime_valid`）。在有限观测、非空有限动作、`ActionAbsCont`、实际误差上限 `ᾱ + β̄ ≤ 1` 与 `0 < maxActionKL` 下，Wald–Chernoff 将期望停时 `expectedStop P₁ test [] T` 下界定为 `d_KL(1 - β̄ ‖ ᾱ) / max_a D_KL(P₁(·|a) ‖ P₀(·|a))`（其竞速死线定理约束期望停时加切换时间，允许个别样本更早退出）；零最大散度迫使 `α_T + β_T = 1`；对区分期望响应、挑战盲伪装与初始受护对象，存在二元私有质询 `∃ c : Bool` 在崩塌前捕获伪装（`private_challenge_catches_facade_before_collapse`，0 公理）。"
   },
+  "ir_section": "atoms",
+  "ir_order": 8,
+  "crest": {
+    "text": "若静观无辨，莫能破伪；有辨可私探，非负上鞅随时限误。",
+    "canonical": false,
+    "coined": true
+  },
+  "kernel_slot": "K9",
+  "brief_en": "Zero-KL passive watching stays blind; nonnegative supermartingales give anytime error bounds; private probes split facades.",
+  "brief_zh": "KL 为零的被动观察分不出真伪；非负上鞅在任意时刻都给出误报概率上界；存在能识破伪装的私下质询。",
+  "modality_class": "conditional_universal",
+  "rule2_empirical_caveat": "KT/Jeffreys anytime validity is conditional on the binary composite null `(K h).w true ≤ p₀` at every history (an alarm still carries false-positive probability `≤ α` under the null), Wald–Chernoff bounds expected stopping time under `ActionAbsCont`, and `private_challenge_catches_facade_before_collapse` gives `∃ c : Bool` rather than certainty on a random challenge. Private challenges and multi-witness pools still fail under correlated judge-pool drift (`50%` collapse in `NASL-B4`), severe probe aliasing (`25%` collapse), or unmodeled common root causes; in `NASL-B5`, `4/11` pre-registered predictions failed.",
+  "rule2_empirical_caveat_zh": "KT/Jeffreys 随时有效性以每条历史均满足二元复合原假设 `(K h).w true ≤ p₀` 为条件（原假设成立时仍有 `≤ α` 误报率），Wald–Chernoff 约束 `ActionAbsCont` 下的期望停时，而私有质询给出 `∃ c : Bool` 存在性而非随机质询必中。在相关评判池漂移（`NASL-B4` `50%` 崩塌）、严重探测混叠（`25%` 崩塌）或未建模共同根因下，私探与多证人池仍会失守；`NASL-B5` 中 `4/11` 项预注册预测失败。",
   "lean_anchors": [
     "ConstructiveSynthesis.Ville.anytime_ville_inequality",
     "ConstructiveSynthesis.Ville.kt_jeffreys_eprocess_anytime_valid",
@@ -19,17 +33,22 @@
     "ConstructiveSynthesis.WaldChernoff.passive_blindness_vs_active_probe_separation",
     "Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse"
   ],
+  "test_ids": [
+    "NASL-B5",
+    "ER-8SLOT",
+    "TR7A",
+    "EW2",
+    "EW4"
+  ],
+  "tier1_en": "Never rely on predictable audit schedules, unanimous clones from one training lineage, or pure self-certification; pair unannounced private challenges with causally independent cross-channel witnesses.",
+  "tier2_en": "Run anytime-valid Ville / KT-Jeffreys e-processes (conditional on the null, safe under optional stopping), compute active-probe KL gain `max_a D_KL` against the expected-time stochastic competing-clocks deadline, verify joint XOR decoding and independent fault envelopes, and keep external safety anchors outside the policy's write-access.",
+  "tier1_zh": "绝不依赖公开固定考期、同源克隆评审的全票通过或无外锚自证；将不可预告的私有突击质询与根因独立的交叉见证并用。",
+  "tier2_zh": "部署允许任意时刻停时的 Ville / KT-Jeffreys e-过程（以原假设为条件控制误报），对照随机竞速期望停时死线核算主动探针最大散度 `max_a D_KL`，核验跨通道联合异或解码与独立故障包络，并将外部安全之锚置于策略写权限之外。",
+  "crosswalk_en": "Proposed, not yet read against this slot's theorems (each relation label is the linked entry's own, given against the records that entry names): [Shi Bo, Guoyu 和实生物，同则不继](results/atlas/crosswalk/relational-self-and-datong.md#cx-rsd-he-not-tong) (`scope`, narrower than the line: a pool adds exactly the difference and pooling the same adds nothing; no theorem gives sameness ending generation); [Jain `anekāntavāda`](results/atlas/crosswalk/other-indian.md#cx-oi-anekanta) (`scope`; *`和非同`*: partial respects need not glue globally); [Court prophets & Micaiah / Talmudic suspicion of unanimity](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-court-prophets-micaiah) (`agreement`, reading); [Huang Zongxi 学校](results/atlas/crosswalk/chinese-classical.md#cx-cc-huang-xuexiao) (`scope`); [Campbell's law](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-campbell-corruption) (`scope`); [Shu Xiang 铸刑书](results/atlas/crosswalk/chinese-classical.md#cx-cc-shuxiang-xingshu) (`divergence`: we neither reject written rules nor endorse insider discretion); [Deuteronomy release & `prozbul`](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-prozbul-reset-read-ahead) (`agreement`, reading: known deadlines invite gaming); [Löb's theorem](results/atlas/crosswalk/psychology-alignment-logic.md#cx-pal-lob-theorem) & [Hegel lord–bondsman](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-hegel-lord-bondsman-certifies-nothing) (`agreement`, reading: subordinated endorsement certifies nothing). Named without a crosswalk entry: Ville/Shafer/Ramdas e-processes; Wald–Chernoff active sequential design.",
+  "crosswalk_zh": "以下为拟议对应，尚未对照本槽定理读过（关系标签是所链条目自己的判定，对照的是该条目所列的记录）：[史伯《国语》和实生物、同则不继](results/atlas/crosswalk/relational-self-and-datong.md#cx-rsd-he-not-tong)（`scope` 定域，窄于原句：池所增的恰是差异，汇入相同者一无所增；没有哪条律给出“同则不继”）；[耆那教多面论](results/atlas/crosswalk/other-indian.md#cx-oi-anekanta)（`scope` 定域；*和非同*：局部视角未必全局黏合）；[四百宫廷先知与米该雅／《塔木德》疑全票](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-court-prophets-micaiah)（`agreement` 相合，读法）；[黄宗羲公其非是於学校](results/atlas/crosswalk/chinese-classical.md#cx-cc-huang-xuexiao)（`scope` 定域）；[坎贝尔定律](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-campbell-corruption)（`scope` 定域）；[叔向议铸刑书](results/atlas/crosswalk/chinese-classical.md#cx-cc-shuxiang-xingshu)（`divergence` 相分：本论既不拒明文亦不推崇秘而不宣）；[第七年豁免与 `prozbul`](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-prozbul-reset-read-ahead)（`agreement` 相合，读法：预知期限则提前博弈）；[Löb 定理](results/atlas/crosswalk/psychology-alignment-logic.md#cx-pal-lob-theorem)与[黑格尔主奴承认](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-hegel-lord-bondsman-certifies-nothing)（`agreement` 相合，读法：被降格者之背书不证清白）。未立对照条目：Ville/Shafer/Ramdas e-过程；Wald–Chernoff 主动序贯设计。",
+  "register": "formal",
+  "non_canonical": false,
   "record_ids": [
     "performative-and-goodharted-recognition"
-  ],
-  "aliases": [
-    "K9-anytime-ville-and-probes"
-  ],
-  "kernel_slot": "K9",
-  "modality_class": "conditional_universal",
-  "rule2_empirical_caveat": "KT/Jeffreys anytime validity is conditional on the binary composite null `(K h).w true ≤ p₀` at every history (an alarm still carries false-positive probability `≤ α` under the null), Wald–Chernoff bounds expected stopping time under `ActionAbsCont`, and `private_challenge_catches_facade_before_collapse` gives `∃ c : Bool` rather than certainty on a random challenge. Private challenges and multi-witness pools still fail under correlated judge-pool drift (`50%` collapse in `NASL-B4`), severe probe aliasing (`25%` collapse), or unmodeled common root causes; in `NASL-B5`, `4/11` pre-registered predictions failed.",
-  "crest": {
-    "text": "若静观无辨，莫能破伪；有辨可私探，非负上鞅随时限误。",
-    "coined": true
-  }
+  ]
 }

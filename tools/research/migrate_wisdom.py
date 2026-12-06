@@ -16,13 +16,16 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from tools.research import atlas, connection_map, daoli_rosetta, registry, theory_graph, wisdom_ir
+from tools.research import atlas, connection_map, daoli_rosetta, registry, theory_graph, wisdom, wisdom_ir
 
 RESULTS = Path('theories/becoming/results')
+STORE = RESULTS / 'wisdom'
+HISTORY = STORE / 'history'
 SOURCES = {'correspondences': RESULTS / 'atlas/entries/correspondences.json',
            'ir': RESULTS / 'data/wisdom-ir.json'}
 GROUPS = RESULTS / 'atlas/entries/correspondence_groups.json'
 SECTIONS = ('invariants', 'atoms', 'firewalls', 'normative_commitments')
+IR_SECTIONS = wisdom.IR_SECTIONS
 ROSETTA_PASS = 'passes/r-rosetta'
 MANIFEST = 'migration.json'
 SCIENCES = {'systems-cybernetics', 'dynamics-physics-complexity', 'ecology-evolution',
@@ -38,10 +41,23 @@ def read_json(path):
     return json.loads(path.read_bytes())
 
 
+def write_bundle_file(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open('w', encoding='utf-8', newline='\n') as output:
+        if path.suffix == '.jsonl':
+            for row in value:
+                output.write(json.dumps(row, ensure_ascii=False) + '\n')
+        else:
+            output.write(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
+
+
 def snapshot(root):
     data, hashes = {}, {}
     for key, path in dict(SOURCES, groups=GROUPS).items():
-        raw = (root / path).read_bytes()
+        src = root / path
+        if not src.is_file():
+            src = root / HISTORY / path.name
+        raw = src.read_bytes()
         data[key] = json.loads(raw)
         hashes[path.name] = hashlib.sha256(raw).hexdigest()
     data['rosetta'] = daoli_rosetta.load_store_rosetta(root)
@@ -88,11 +104,10 @@ def except_fields(row, keys):
 
 
 def project(data):
-    manifest = {'crosswalk_order': [], 'systems': [], 'wisdoms': {},
-                'ir': except_fields(data['ir'], SECTIONS[1:])}
-    bundle = {MANIFEST: manifest}
+    manifest = {'crosswalk_order': [], 'systems': [], 'wisdoms': {}}
+    bundle = {MANIFEST: manifest, 'ir.json': except_fields(data['ir'], IR_SECTIONS)}
     passes = {}
-    for group in data['groups']:
+    for gidx, group in enumerate(data['groups']):
         ident = group['id']
         name = slug(ident.removeprefix('cxg-'))
         family = ('lineage' if group['domain'] == atlas.EARLIER else
@@ -102,13 +117,20 @@ def project(data):
         require(ident not in passes and f'{folder}/read.json' not in bundle, f'Duplicate group {ident}')
         passes[ident] = folder, system
         manifest['systems'].append(system)
-        bundle[f'systems/{system}.json'] = {'id': system, 'group': ident, 'name': group['title'],
-                                            'kind': group['kind'], 'domain': group['domain'], 'pass': folder}
-        bundle[f'{folder}/read.json'] = {'id': f'r-{name}', 'summary': group['summary'], 'absent': group['not_mapped'],
-                                         'crosswalk': except_fields(group, ('id', 'title', 'kind', 'domain', 'summary', 'not_mapped'))}
+        bundle[f'systems/{system}.json'] = {
+            'id': system, 'owner': 'WS', 'register': 'translation', 'non_canonical': True,
+            'target_ref': 'theories/becoming/results/records', 'order': gidx,
+            'group': ident, 'name': group['title'], 'kind': group['kind'],
+            'domain': group['domain'], 'pass': folder}
+        bundle[f'{folder}/read.json'] = {
+            'id': f'r-{name}', 'owner': 'WS', 'register': 'translation', 'non_canonical': True,
+            'target_ref': 'theories/becoming/results/records', 'reader': 'CX (crosswalk migration)',
+            'date': '2026-12-06', 'scope': f"{group['domain']}: {group['title']['en']}",
+            'method': 'crosswalk', 'summary': group['summary'], 'absent': group['not_mapped'],
+            'crosswalk': except_fields(group, ('id', 'title', 'kind', 'domain', 'summary', 'not_mapped'))}
         bundle[f'{folder}/sayings.jsonl'] = []
         bundle[f'{folder}/links.jsonl'] = []
-    for entry in data['correspondences']:
+    for eidx, entry in enumerate(data['correspondences']):
         folder, system = passes[entry['group']]
         require(entry['domain'] == bundle[f'systems/{system}.json']['domain'], 'Entry/group domain mismatch')
         ident = entry['id']
@@ -124,7 +146,7 @@ def project(data):
         if extra:
             row['source_extra'] = extra
         bundle[f'{folder}/sayings.jsonl'].append(row)
-        bundle[f'{folder}/links.jsonl'].append({'saying': saying, **except_fields(entry,
+        bundle[f'{folder}/links.jsonl'].append({'saying': saying, 'order': eidx, **except_fields(entry,
             ('id', 'name', 'sense', 'quote', 'source', 'domain', 'group'))})
 
     bundle[f'{ROSETTA_PASS}/read.json'] = {'id': 'r-rosetta', 'method': 'recalled',
@@ -134,14 +156,16 @@ def project(data):
     links = bundle[f'{ROSETTA_PASS}/links.jsonl'] = []
     for section in SECTIONS:
         order = manifest['wisdoms'][section] = []
-        for row in (data['rosetta'] if section == 'invariants' else data['ir'])[section]:
+        prefix = 'w-' if section == 'invariants' else 'ir-'
+        owner = 'WS' if section == 'invariants' else 'SK1'
+        for ridx, row in enumerate((data['rosetta'] if section == 'invariants' else data['ir'])[section]):
             fields = dict(row)
             alias = fields.pop('id')
-            wid = 'w-' + slug(alias.lower())
+            wid = prefix + slug(alias.lower())
             order.append(wid)
             path = f'wisdoms/{wid}.json'
             require(path not in bundle, f'Ambiguous wisdom alias: {alias}')
-            node = bundle[path] = {'id': wid, 'owner': 'WS', 'aliases': [alias], 'cases': [],
+            node = bundle[path] = {'id': wid, 'owner': owner, 'aliases': [alias], 'cases': [],
                 'name': {lang: fields.pop(f'{lang}_name') for lang in LANGS},
                 'statement': {lang: fields.pop(f'plain_{lang}') for lang in LANGS}}
             if section == 'invariants':
@@ -157,9 +181,25 @@ def project(data):
                             links.append({'saying': sid, 'wisdom': wid, 'paradigm': paradigm, 'language': lang,
                                           'position': pos, 'relation': 'paradigm-gloss'})
             else:
+                node['ir_section'] = section
+                node['ir_order'] = ridx
                 node['crest'] = {**fields.pop('crest'), 'coined': True}
             require(section != 'normative_commitments' or not fields.get('lean_anchors'), f'{alias}: Firewall 2')
             node.update(fields)
+
+    brk_order = manifest['wisdoms']['breakage_atlas'] = []
+    for bidx, row in enumerate(data['ir']['breakage_atlas']):
+        wid = f'ir-breakage-{bidx + 1}'
+        brk_order.append(wid)
+        bundle[f'wisdoms/{wid}.json'] = {
+            'id': wid, 'owner': 'SK1', 'register': row['register'],
+            'non_canonical': row.get('non_canonical', False), 'cases': [],
+            'name': {'en': row['en_title'], 'zh': row['zh_title']},
+            'statement': {'en': f"{row['l2_en']} / {row['l3_en']}", 'zh': f"{row['l2_zh']} / {row['l3_zh']}"},
+            'lean_anchors': list(row['lean_anchors']), 'record_ids': list(row['record_ids']),
+            'quadrant': row['quadrant'], 'l2_en': row['l2_en'], 'l2_zh': row['l2_zh'],
+            'l3_en': row['l3_en'], 'l3_zh': row['l3_zh'],
+            'ir_section': 'breakage_atlas', 'ir_order': bidx}
     return bundle
 
 
@@ -189,8 +229,15 @@ def restore_groups(bundle):
 def restore_entries(bundle):
     entries = {}
     owned = {f'{node["pass"]}/{kind}.jsonl' for node in systems(bundle) for kind in ('sayings', 'links')}
-    found = {path for path in bundle if path.endswith(('/sayings.jsonl', '/links.jsonl'))
-             and path.rsplit('/', 1)[0] != ROSETTA_PASS}
+    crosswalk_dirs = {
+        path.rsplit('/', 1)[0]
+        for path, val in bundle.items()
+        if path.startswith('passes/') and path.endswith('/read.json') and isinstance(val, dict) and 'crosswalk' in val
+    }
+    found = {
+        path for path in bundle
+        if path.endswith(('/sayings.jsonl', '/links.jsonl')) and path.rsplit('/', 1)[0] in crosswalk_dirs
+    }
     require(found == owned, 'Unexpected or missing crosswalk pass')
     for node in systems(bundle):
         folder = node['pass']
@@ -202,6 +249,7 @@ def restore_entries(bundle):
             require(sid == 's-' + ident and ident not in entries and saying['system'] == node['id'], sid)
             fields = dict(links.pop(sid))
             del fields['saying']
+            fields.pop('order', None)
             source = {'work': saying['work'], 'locator': saying['locator'], 'basis': saying['source_basis'],
                       **saying.get('source_extra', {})}
             require(saying['basis'] == BASES[source['basis']] and (saying['quote_present'] or not saying['text']), sid)
@@ -226,13 +274,37 @@ def restore_rosetta(bundle):
     return restored
 
 
+def _unpack_ir_node(wid, node):
+    fields = dict(node)
+    if fields.pop('id') != wid or fields.pop('owner') not in ('SK1', 'WS') or fields.pop('cases') != []:
+        raise ValueError(f'{wid}: unexpected id, owner or cases')
+    fields.pop('ir_section', None)
+    fields.pop('ir_order', None)
+    alias, = fields.pop('aliases')
+    if wid != 'ir-' + alias.lower():
+        raise ValueError(f'{wid}: inconsistent alias {alias}')
+    name, statement = fields.pop('name'), fields.pop('statement')
+    crest = dict(fields.pop('crest'))
+    if crest.pop('coined') is not True:
+        raise ValueError(f'{wid}: unmarked crest')
+    return {'id': alias, **{lang + '_name': name[lang] for lang in LANGS},
+            **{'plain_' + lang: statement[lang] for lang in LANGS}, **fields, 'crest': crest}
+
+
 def restore_ir(bundle):
-    ir = dict(bundle[MANIFEST]['ir'])
+    ir = dict(bundle['ir.json'])
     for section in SECTIONS[1:]:
         rows = ir[section] = []
         for wid in bundle[MANIFEST]['wisdoms'][section]:
-            row, crest = daoli_rosetta.unpack_node(wid, bundle[f'wisdoms/{wid}.json'])
-            rows.append(dict(row, crest=crest))
+            rows.append(_unpack_ir_node(wid, bundle[f'wisdoms/{wid}.json']))
+    brk = ir['breakage_atlas'] = []
+    for wid in bundle[MANIFEST]['wisdoms']['breakage_atlas']:
+        node = bundle[f'wisdoms/{wid}.json']
+        brk.append({
+            'quadrant': node['quadrant'], 'en_title': node['name']['en'], 'zh_title': node['name']['zh'],
+            'l2_en': node['l2_en'], 'l2_zh': node['l2_zh'], 'l3_en': node['l3_en'], 'l3_zh': node['l3_zh'],
+            'lean_anchors': node['lean_anchors'], 'register': node['register'],
+            'non_canonical': node.get('non_canonical', False), 'record_ids': node['record_ids']})
     return ir
 
 
@@ -265,11 +337,60 @@ def page_differences(root, pages):
     return [name for name in PAGES if (root / name).read_bytes() != pages[name].encode('utf-8')]
 
 
+def live_cutover_ready(root=ROOT):
+    store = Path(root) / STORE
+    return (store / 'ir.json').is_file() and bool(wisdom._crosswalk_systems(store))
+
+
+def load_live_bundle(root=ROOT):
+    """Build a verify/report-compatible bundle view directly from the unified wisdom store."""
+    root = Path(root)
+    store = root / STORE
+    bundle = {}
+    for path in sorted(store.rglob('*')):
+        if not path.is_file() or path.suffix not in ('.json', '.jsonl'):
+            continue
+        rel = path.relative_to(store).as_posix()
+        if rel.startswith(('history/', 'pages/')) or rel in ('registry.json', 'schema.json'):
+            continue
+        if path.suffix == '.jsonl':
+            bundle[rel] = [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines() if line.strip()]
+        else:
+            bundle[rel] = read_json(path)
+    crosswalk_sys = [
+        (node.get('order', 0), rel[len('systems/'):-len('.json')])
+        for rel, node in bundle.items()
+        if rel.startswith('systems/') and isinstance(node, dict) and 'group' in node and 'pass' in node]
+    crosswalk_sys.sort()
+    crosswalk_entries = []
+    for _, sid in crosswalk_sys:
+        pdir = bundle[f'systems/{sid}.json']['pass']
+        for lk in bundle[f'{pdir}/links.jsonl']:
+            crosswalk_entries.append((lk.get('order', len(crosswalk_entries)), lk['saying'].removeprefix('s-')))
+    crosswalk_entries.sort()
+    rosetta_data = daoli_rosetta.load_store_rosetta(root)
+    wisdoms_map = {'invariants': ['w-' + slug(row['id'].lower()) for row in rosetta_data['invariants']]}
+    for sec in IR_SECTIONS:
+        sec_nodes = [
+            (node.get('ir_order', 0), rel[len('wisdoms/'):-len('.json')])
+            for rel, node in bundle.items()
+            if rel.startswith('wisdoms/ir-') and isinstance(node, dict) and node.get('ir_section') == sec]
+        sec_nodes.sort()
+        wisdoms_map[sec] = [wid for _, wid in sec_nodes]
+    _, source_sha = snapshot(root)
+    bundle[MANIFEST] = {
+        'crosswalk_order': [ident for _, ident in crosswalk_entries],
+        'systems': [sid for _, sid in crosswalk_sys],
+        'wisdoms': wisdoms_map,
+        'source_sha256': source_sha}
+    return bundle
+
+
 def verify(root=ROOT, bundle=None):
     root = Path(root)
     original, _ = snapshot(root)
     if bundle is None:
-        bundle = project(original)
+        bundle = load_live_bundle(root) if live_cutover_ready(root) else project(original)
 
     def bijection():
         rows = restore_entries(bundle)
@@ -296,11 +417,13 @@ def verify(root=ROOT, bundle=None):
         expected = {row['id']: row['classical_zh'] for row in original['rosetta']['invariants']}
         expected.update((row['id'], row['crest']['text']) for section in SECTIONS[1:] for row in ir[section])
         actual = {}
-        for path, node in bundle.items():
-            if path.startswith('wisdoms/'):
-                alias, = node['aliases']
-                require(alias not in actual and node['crest']['coined'] is True and not node['crest'].get('canonical'), path)
-                actual[alias] = node['crest']['text']
+        crest_wids = {wid for section in SECTIONS for wid in bundle[MANIFEST]['wisdoms'][section]}
+        for wid in crest_wids:
+            path = f'wisdoms/{wid}.json'
+            node = bundle[path]
+            alias, = node['aliases']
+            require(alias not in actual and node['crest']['coined'] is True and not node['crest'].get('canonical'), path)
+            actual[alias] = node['crest']['text']
         require(actual == expected, 'Missing or changed coined crest')
         for path, rows in bundle.items():
             if path.endswith('/sayings.jsonl'):
@@ -354,6 +477,7 @@ def report(bundle, checks):
     links = [link for node in systems(bundle) for link in bundle[node['pass'] + '/links.jsonl']]
     paradigm_links = bundle[f'{ROSETTA_PASS}/links.jsonl']
     strings = {(row['wisdom'], row['paradigm'], row['language']) for row in paradigm_links}
+    crest_nodes = {section: manifest['wisdoms'][section] for section in SECTIONS}
     nodes = manifest['wisdoms']
     def extensions(rows, known):
         return field_paths(except_fields(row, known) for row in rows)
@@ -367,18 +491,18 @@ def report(bundle, checks):
         'localized_paradigm_strings': len(strings),
         'paradigm_sayings': len(bundle[f'{ROSETTA_PASS}/sayings.jsonl']),
         'wisdoms_by_source': {section: len(ids) for section, ids in nodes.items()},
-        'coined_crests': sum(map(len, nodes.values())), 'pages': len(PAGES)},
+        'coined_crests': sum(map(len, crest_nodes.values())), 'pages': len(PAGES)},
         'source_sha256': {path.name: manifest['source_sha256'][path.name] for path in SOURCES.values()},
         'group_source_sha256': manifest['source_sha256'][GROUPS.name],
         'schema_gaps': {'crosswalk_saying': extensions(sayings, {'id', 'text', 'lang', 'system', 'basis', 'sense', 'work', 'locator'}),
             'crosswalk_link': extensions(links, {'saying', 'relation'}),
             'crosswalk_read': field_paths(read['crosswalk'] for read in reads),
             'structured_absent': field_paths(item for read in reads for item in read['absent']),
-            'system': ['group', 'domain', 'kind', 'pass'], 'paradigm_link': ['paradigm', 'language', 'position'],
+            'system': ['group', 'domain', 'kind', 'pass', 'order'], 'paradigm_link': ['paradigm', 'language', 'position'],
             **{key: extensions((bundle[f'wisdoms/{wid}.json'] for wid in ids),
                                {'id', 'owner', 'name', 'statement', 'aliases', 'crest', 'cases'}) for key, ids in nodes.items()},
             'ir_crest': ['canonical'],
-            'store_headers': {'ir': field_paths([manifest['ir']]),
+            'store_headers': {'ir': field_paths([bundle['ir.json']]),
                               'rosetta': field_paths([bundle[f'{ROSETTA_PASS}/read.json']['rosetta']])},
             'representation': ['source.basis: read-in-repo maps to cited, not verified stored; ai-knowledge and unverified-recollection both map to recalled',
                 'relation: preserve null; targets can be multiple, non-record, or absent; no inferred wisdom or case role',
@@ -387,6 +511,53 @@ def report(bundle, checks):
                 'paradigm-gloss links order localized sense fragments in the Rosetta framing systems; historical text owed',
                 'preserve source section and array order; shared Lean anchors alone do not establish wisdom identity']},
         'checks': checks}
+
+
+def cutover(root=ROOT):
+    """Apply Stage 4B unified wisdom store cutover idempotently inside root."""
+    root = Path(root)
+    store = root / STORE
+    history = root / HISTORY
+    original, hashes = snapshot(root)
+    bundle = project(original)
+    checks = verify(root, bundle)
+    failing = [name for name, res in checks.items() if not res['passed']]
+    require(not failing, 'Refusing cutover; verification failed: ' + ', '.join(failing))
+
+    crosswalk_prefixes = tuple(f'systems/{s}.json' for s in bundle[MANIFEST]['systems'])
+    crosswalk_pass_prefixes = tuple(bundle[f'systems/{s}.json']['pass'] + '/' for s in bundle[MANIFEST]['systems'])
+    for rel, value in bundle.items():
+        if rel == 'ir.json' or rel.startswith('wisdoms/ir-') or rel in crosswalk_prefixes or rel.startswith(crosswalk_pass_prefixes):
+            write_bundle_file(store / rel, value)
+
+    history.mkdir(parents=True, exist_ok=True)
+    provenance = {
+        'stage': 'Row WS Stage 4B',
+        'date': '2026-12-06',
+        'retired_sources': [],
+    }
+    for rel_path in [*SOURCES.values(), GROUPS]:
+        src = root / rel_path
+        dst = history / rel_path.name
+        if src.is_file():
+            raw = src.read_bytes()
+            dst.write_bytes(raw)
+        else:
+            raw = dst.read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        require(digest == hashes[rel_path.name], f'Archive digest mismatch for {rel_path.name}')
+        provenance['retired_sources'].append({
+            'retired_path': rel_path.as_posix(),
+            'frozen_path': (HISTORY / rel_path.name).as_posix(),
+            'bytes': len(raw),
+            'sha256': digest,
+        })
+    write_bundle_file(history / 'PROVENANCE.json', provenance)
+    for rel_path in [*SOURCES.values(), GROUPS]:
+        src = root / rel_path
+        if src.is_file():
+            src.unlink()
+    return checks
 
 
 def export_bundle(bundle, directory):
@@ -417,11 +588,16 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--verify', action='store_true', help='run all five acceptance checks (default)')
     parser.add_argument('--report', action='store_true', help='include counts, input digests and schema gaps as JSON')
+    parser.add_argument('--cutover', action='store_true', help='apply Stage 4B unified store cutover and archive retired JSONs')
     parser.add_argument('--out', type=Path, help='export verified projection into a new or empty staging directory')
     args = parser.parse_args(argv)
     try:
-        bundle = migrate(ROOT)
-        checks = verify(ROOT, bundle)
+        if args.cutover:
+            checks = cutover(ROOT)
+            bundle = load_live_bundle(ROOT)
+        else:
+            bundle = load_live_bundle(ROOT) if live_cutover_ready(ROOT) else migrate(ROOT)
+            checks = verify(ROOT, bundle)
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(1, f'Invalid migration source: {error}\n')
     if args.report:

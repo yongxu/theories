@@ -1,0 +1,15 @@
+{
+  "id": "lineage/wamotopia-and-the-wamo-protocol",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "order": 14,
+  "group": "cxg-wamotopia-and-the-wamo-protocol",
+  "name": {
+    "en": "Wamotopia and the Wamo Protocol (瓦猫)"
+  },
+  "kind": "design",
+  "domain": "earlier-folders",
+  "pass": "passes/r-wamotopia-and-the-wamo-protocol"
+}

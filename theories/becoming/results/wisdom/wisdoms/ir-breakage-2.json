@@ -20,5 +20,11 @@
   "record_ids": [
     "universal-process-kernel-and-classicality-separations"
   ],
-  "quadrant": "Q1-Universal"
+  "quadrant": "Q1-Universal",
+  "l2_en": "Classical Markov kernels (positive, linear, unit-preserving) contract total-variation distance directly via 5-line `baseDist_dpi` (`baseNorm = ℓ¹`).",
+  "l2_zh": "经典马尔可夫核（保正、线性、保单位）直接经由五行 `baseDist_dpi` 收缩全变差距离（`baseNorm = ℓ¹`）。",
+  "l3_en": "CPTP Kraus channels (positive, linear, trace-preserving) contract quantum trace distance directly via the identical `baseDist_dpi` with zero spectral or Cholesky detour.",
+  "l3_zh": "CPTP Kraus 信道（保正、线性、保迹）直接经由同一条 `baseDist_dpi` 收缩量子迹距，无须谱分解或 Cholesky 绕道。",
+  "ir_section": "breakage_atlas",
+  "ir_order": 1
 }

@@ -203,10 +203,15 @@ class AtlasIndexTests(unittest.TestCase):
         passes = wisdom.check_folders(wisdom.store_passes(), [], wisdom.load_registry(), wisdom.ROOT, report)
         self.assertFalse(report.errors, report.errors[:3])
         self.assertEqual(conn.execute('SELECT count(*) FROM wisdom_pass').fetchone()[0], len(passes))
-        for kind, table in [('sayings', 'wisdom_saying'), ('links', 'wisdom_link'), ('terms', 'wisdom_term')]:
-            actual = dict(conn.execute(f'SELECT pass, count(*) FROM {table} GROUP BY pass'))
+        link_counts = dict(conn.execute(
+            'SELECT pass, count(*) FROM (SELECT pass FROM wisdom_link UNION ALL SELECT pass FROM wisdom_crosswalk_link) GROUP BY pass'))
+        for kind, counts in [
+            ('sayings', dict(conn.execute('SELECT pass, count(*) FROM wisdom_saying GROUP BY pass'))),
+            ('links', link_counts),
+            ('terms', dict(conn.execute('SELECT pass, count(*) FROM wisdom_term GROUP BY pass'))),
+        ]:
             for folder, rows in passes.items():
-                self.assertEqual(actual.get(wisdom.pass_id(folder), 0), len(rows[kind]), (folder, kind))
+                self.assertEqual(counts.get(wisdom.pass_id(folder), 0), len(rows[kind]), (folder, kind))
         self.assertEqual({(lang, system.split('/')[0]) for lang, system in conn.execute('SELECT lang, system FROM wisdom_saying')},
                          {(item['lang'], item['system'].split('/')[0]) for rows in passes.values() for _, item in rows['sayings']})
 

@@ -6,6 +6,9 @@
 
 | System family | Sub-systems | Languages | Independent lines | Sayings | Wisdoms | Links |
 | --- | --- | --- | --- | --- | --- | --- |
+| [lineage](by-system/lineage.md) | 17 | 2 | 857 | 857 | 15 | 21 |
+| [tradition](by-system/tradition.md) | 7 | 1 | 205 | 205 | 0 | 0 |
+| [science](by-system/science.md) | 25 | 4 | 172 | 179 | 19 | 32 |
 | [greek](by-system/greek.md) | 20 | 1 | 143 | 148 | 61 | 153 |
 | [abrahamic](by-system/abrahamic.md) | 35 | 9 | 130 | 171 | 63 | 174 |
 | [chinese](by-system/chinese.md) | 56 | 3 | 106 | 124 | 47 | 154 |
@@ -14,12 +17,10 @@
 | [rosetta](by-system/rosetta.md) | 4 | 2 | 48 | 202 | 12 | 202 |
 | [indigenous](by-system/indigenous.md) | 19 | 4 | 39 | 40 | 21 | 38 |
 | [ai-alignment](by-system/ai-alignment.md) | 4 | 3 | 31 | 31 | 5 | 33 |
-| [science](by-system/science.md) | 20 | 3 | 28 | 35 | 19 | 32 |
 | [philosophy](by-system/philosophy.md) | 6 | 2 | 26 | 26 | 6 | 27 |
 | [african](by-system/african.md) | 14 | 5 | 23 | 30 | 10 | 26 |
 | [cybernetics](by-system/cybernetics.md) | 2 | 1 | 22 | 22 | 4 | 23 |
 | [roman](by-system/roman.md) | 10 | 2 | 21 | 22 | 13 | 22 |
-| [lineage](by-system/lineage.md) | 1 | 1 | 19 | 19 | 15 | 21 |
 | [economics](by-system/economics.md) | 6 | 1 | 13 | 13 | 5 | 14 |
 | [japanese](by-system/japanese.md) | 7 | 3 | 11 | 12 | 6 | 13 |
 | [southeast-asian](by-system/southeast-asian.md) | 7 | 2 | 10 | 10 | 5 | 6 |

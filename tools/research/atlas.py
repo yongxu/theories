@@ -56,7 +56,7 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from tools.research import navigation, paths, proof_uses, reading_catalogue, registry  # noqa: E402
+from tools.research import navigation, paths, proof_uses, reading_catalogue, registry, wisdom  # noqa: E402
 
 ATLAS = 'theories/becoming/results/atlas'
 VOCABULARY = ATLAS + '/vocabulary.json'
@@ -2082,8 +2082,11 @@ def folders_page(atlas: dict) -> str:
 
 def inputs() -> list[Path]:
     """The curated files a render reads, for research.py's input snapshot (the records are snapshotted already)."""
+    cw_paths = wisdom.crosswalk_input_paths(ROOT)
+    cw_kinds = {'correspondences', 'correspondence_groups'} if cw_paths else set()
     files = {ROOT / VOCABULARY} | {ROOT / ENTRIES / f'{k}.json' for k in KINDS
-                                   if k not in OPTIONAL_KINDS or (ROOT / ENTRIES / f'{k}.json').is_file()}
+                                   if k not in cw_kinds and (k not in OPTIONAL_KINDS or (ROOT / ENTRIES / f'{k}.json').is_file())}
+    files.update(cw_paths)
     if (ROOT / CHECKS).is_file():
         files.add(ROOT / CHECKS)
     if (ROOT / ENTRIES / 'bindings.json').is_file():
@@ -2092,7 +2095,7 @@ def inputs() -> list[Path]:
         # What Lean printed and the core receipt it is set against: inputs only where the print is there, so that
         # without it a render reads what it read before.
         files |= {ROOT / PROOF_USES_INDEX, ROOT / RECEIPT} | set((ROOT / PROOF_USES).glob('*.jsonl'))
-    return sorted(files | set((ROOT / ENTRIES).glob('*.json')))
+    return sorted(files | {p for p in (ROOT / ENTRIES).glob('*.json') if p.stem not in cw_kinds})
 
 
 def _checks() -> tuple[dict | None, list[str]]:
@@ -2537,10 +2540,19 @@ def _uses_section(atlas: dict) -> list[str]:
 # --- files, continued: the entries ---------------------------------------------------------------------------------
 
 def load() -> tuple[dict, dict, list[str]]:
-    """The vocabulary and the entries by kind, read from the atlas's own files, and an error for each that is missing
-    or does not parse."""
+    """The vocabulary and the entries by kind, read from the atlas's own files (or unified wisdom store for crosswalk),
+    and an error for each that is missing or does not parse."""
     vocabulary, entries, errors = {}, {}, []
+    cw = None
+    try:
+        cw = wisdom.load_crosswalk(ROOT)
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        errors.append(f'results/wisdom crosswalk: {e}')
+    if cw is not None:
+        entries['correspondence_groups'], entries['correspondences'] = cw
     for rel, kind in [(VOCABULARY, None)] + [(f'{ENTRIES}/{k}.json', k) for k in KINDS]:
+        if cw is not None and kind in ('correspondences', 'correspondence_groups'):
+            continue
         if kind in OPTIONAL_KINDS and not (ROOT / rel).is_file():
             entries[kind] = []
             continue

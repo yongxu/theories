@@ -1,0 +1,70 @@
+{
+  "id": "r-selfishness-spiral-and-narrative-value-frames",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "reader": "CX (crosswalk migration)",
+  "date": "2026-12-06",
+  "scope": "earlier-folders: The selfishness spiral and narrative-value frames",
+  "method": "crosswalk",
+  "summary": {
+    "en": "Actors act from environment-written ranked frames; a 'selfish' frame compounds through four loops toward plural endgames. The account states parts of this as conditional laws of capture, commons, lateness and codes, with the premise that actual rules so read unestablished; a ranking formed within the unfolding; the sign of cooperation by level, assortment and routes; and the endgames as an open conjecture. It has no frame unit and no selfishness. Selection for spread over truth, regenerative interdependence, the game-design axiom, frames among rival societies and the folder's self-critique connect only as readings proposed here; most stated connections are corrected universals, and agreement of law is narrow (the ledger, a target with no enough, the race, dominance, independent lineages). Divergences kept: the root question, the frame as unit, equality as need, goodness as rational, delegation, what trust follows, the third endgame's verdict. Naturalisation, sincere hypocrisy, affect-first judgment, competition intensification and money as narrative are not carried."
+  },
+  "absent": [
+    {
+      "en": "The good-bot prompt lineage, the Jesus persona and the 'Architect of Reality' persona",
+      "why": "Designs embodied as system prompts, not claims about how things form; their one testable claim (teaching seeing changes behaviour) is untested in the folder and is mapped under trust and leverage."
+    },
+    {
+      "en": "Lists of policy instruments: quadratic funding, reputation-weighted decisions, DAOs, steward ownership, UBI, Doughnut",
+      "why": "Generic catalogues the folder itself calls thematic; the account's nearest forms are exits under hypotheses, and no instrument is claimed or assessed there. Regenerative interdependence as a pattern is mapped."
+    },
+    {
+      "en": "Genealogy, 'what was lost', Ren's own words, the salon and teaching programme, 'did I discover it?', the refusal of the pessimism label, novelty verdicts and the research-programme proposal",
+      "why": "Provenance and meta-claims about the folder, not claims about the world; the account's own verdict on novelty is elsewhere."
+    },
+    {
+      "en": "The 2021 Dali field notes (a narrative changing one's own illness; the split modern self with two exits)",
+      "why": "Third-party notes the folder says cannot be attributed; individual-scale material with no selection dynamic, not searched further than the terms above."
+    },
+    {
+      "en": "The five-condition specification for the needed narrative, and the strategy of transmission (prediction of an unwanted destination, arguing for, demonstration, grounding in a rising power's tradition)",
+      "why": "A design for spreading this theory, and the folder says itself it is no propagation model; the account's own purpose names understanding, but no law of adoption of a frame."
+    },
+    {
+      "en": "Claims 120-133 in detail, the five macro futures of selfish_sprial, warning signs, three myths, the fork of abundance against digital feudalism, incumbent resistance",
+      "why": "AI-elaborated restatements; the first is covered by the entry on goodness as rational, the rest by the entry on history and evidence. The fork's words have no live hit and it has its own folder. Incumbent resistance the folder notes as unmodelled; in the account absorption of a reform is closed capture's, and resistance by actors is not modelled."
+    },
+    {
+      "en": "Psychological claims about persons: power dampening empathy (Keltner, claim 44), dark-triad selection into leadership",
+      "why": "AI-cited empirical claims the folder does not test; the account's laws read no such variable, and these words have no live hit. Their structural part, selection of who steers, is under rule capture and the lock."
+    }
+  ],
+  "crosswalk": {
+    "read": [
+      "theories/selfishness-spiral-and-narrative-value-frames/README.md (whole file, in parts)",
+      "Target paragraphs, each law or reading cited, not whole chapters, except these wider reads: 05 whole; COLLECTIVE-DIRECTION whole; GLOSSARY whole; 02 §§8-9, T7, not-shown and open; 03 §§11-12, Open, the seeking boundary and the boundary of enough; 04 §§5-7; 07 §1, scope-and-order, the theses and the laws cited; 01 separation loses the relation; 06 the four-layers table and §十's 伪开 rows; 08 the work read by its own laws; the does_not_show and correspondence fields of the records leaned on; the lines on which a verdict here turns: 05's §4 row on true information, its markets readings and winners paragraph, 02's D26 and 02's Open on Clearing.loses_beyond, 06's four-layers rows, GLOSSARY's meta-attractor row, 03's reading of acts alike"
+    ],
+    "skimmed": [
+      "theories/selfishness-spiral-and-narrative-value-frames/synthesis-all.md (headings only; the README is its later form)"
+    ],
+    "searched": [
+      "record-index.tsv by capture, race, lock, ratchet, position, commons, regulator, horizon, window, target, rest, set point, copy, pass, rise, cascade",
+      "live fronts, chapters, review/, GLOSSARY and results/records for: human nature, hypocri, sincer, accelerat, selfish, Moloch, multipolar, totaliz, emotion, affect-first, money, trust, narrative, discourse, myth, hegemon, colonial, Gramsci, Foucault, Meadows, leverage, Rome, Maya, Easter Island, city-state, decorrelat, sample size, opt-out, plurality, deterr, mutual destruct, delegat, guardian, self-fulfil, equality, inequal, propaganda, culture, ideolog, genealog, rationaliz, humiliat, capitalis, religio, financ, costume, consensus code, consensus lag, cognitive lag, bad faith, naturali, common sense, brainwash, feudal, dystopi, abundance, Ouroboros, incumbent, cancer, enough, requisite, benevol, transfer, priority",
+      "By mechanism, with rg over the same live places: pretext, self-decei, feeling, valence (all false positives from equivalence and prevalence), intensif, concentrat, fewer hold, compete over, scarc, more extreme, Matthew, success to the successful, rich get richer, 治乱, 兴亡, 盛衰, 亡国, 王朝, inevitab, despair, fatalis, performativ, reflexiv, pluralit, polycentric, federat, survivorship, shared understanding, dark triad, psychopath, Keltner, empathy",
+      "history/ by hypocri, human nature, self-fulfil, affect-first, consensus code, opt-out, right to exit (for history-only; nothing of these claims stands there)",
+      "By mechanism, over the chapters and fronts or wider where marked: Moloch, multipolar, race to the bottom, sucker, Ouroboros (no live hit); narrative (one live hit, FREE-ENERGY-PRINCIPLE, a quotation listed as failing read as a guarantee); false consciousness, adaptive preference, endors; self-interest (review/PHILOSOPHY, target-capture); Matthew (review/LOGIC, a name); Gramsci, Foucault, Bourdieu (no hit), Meadows (1972 only); monopol, oligopol, internaliz, propaganda, ideolog (no hit); stag hunt (02); co-operative (05's list of applications, a folder name)",
+      "regenerat over the chapters, fronts, review and GLOSSARY (04 only: a member regenerated from the flow it regulates, and ecological regeneration listed as not derived; neither is this pattern)"
+    ],
+    "coverage": null,
+    "reads": [
+      "map",
+      "revise",
+      "check",
+      "repair",
+      "compare"
+    ],
+    "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/cx-crosswalk/reads/selfishness-spiral-and-narrative-value-frames.6-final.json"
+  }
+}

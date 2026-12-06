@@ -1,0 +1,262 @@
+{
+  "id": "r-ecology-evolution",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "reader": "CX (crosswalk migration)",
+  "date": "2026-12-06",
+  "scope": "ecology-evolution: Ecology and evolution",
+  "method": "crosswalk",
+  "summary": {
+    "en": "The account holds population genetics and harvested renewal as laws in counts, by its own verdict restated and adding no new population-genetic prediction; what the fields state with quantities (rates, folds over the reals, relaxation times, measured r, b, c) it mostly does not state. Where an entry agrees with a checked law, the law is a form in counts under premises, mostly crediting the field itself: a threshold stands in a premise, evolutionary suicide has its pattern only, the major transitions themselves are listed as not shown, and hysteresis stands only as a band law on whole-number steps with its loop on one witness, with no ecological case run. Extinction debt, evolutionary traps and Fisher's loop are readings proposed here, not stated. The theses go further and stand mixed: T1's need passed on one yeast experiment's regimes, held out from the fit and not the analyst, while on values not read before no frozen test of it has passed and no field test of a need measured in advance has run; T2 narrowed after failing in the flour beetle; three seabird tests did not reject T6, EW2 at low power, EW4 at moderate. Three of the plan's seeds did not hold as written: Allee's critical mass, suicide's witness, runaway as closed capture. Divergences are kept: Red Queen, runaway's cost, debt against T1, stage structure against T2's former wording, a full taker ending with the rest, persistence through patch turnover, the maximand, Gaia."
+  },
+  "absent": [
+    {
+      "en": "T2's delay-difference neighbours (Deriso 1980; Schnute 1985; partial adjustment), S-15",
+      "why": "Stated at home and in S-15 with counts; T2's failed wording has its own entry here, and the neighbours would repeat them."
+    },
+    {
+      "en": "T6 and critical slowing down (S-16)",
+      "why": "Mapped by the dynamics read (critical slowing, reach of warnings); its ecological literature is credited at 03 and S-16, and its counts stand in this group's coverage."
+    },
+    {
+      "en": "Overcompensation and cycles (Beverton and Holt 1957; May 1976), witness Alternation",
+      "why": "Mapped by the dynamics read under cycles and chaos; here one record's correspondence credits them, and adding them would repeat it."
+    },
+    {
+      "en": "Escalation as a system archetype",
+      "why": "Mapped by the systems read; only the biological claim, Red Queen, is kept here."
+    },
+    {
+      "en": "Mutation-selection balance and the error threshold (S-07, 04 section 6)",
+      "why": "Same verdict row as drift at 08, which lists Eigen's threshold by sequence length and the quasispecies as not stated; a further entry adds no reading."
+    },
+    {
+      "en": "Loops and regulation (S-10)",
+      "why": "Their neighbours are control theory and walks on graphs; they fall to the systems and dynamics rows, apart from the laws used under Gaia, recovery and Red Queen."
+    },
+    {
+      "en": "04 section 9's yeast and bacterial reanalyses, and the copying mechanisms of section 2",
+      "why": "Empirical correspondences and machine models, not a claim of the field to place."
+    }
+  ],
+  "crosswalk": {
+    "read": [
+      "theories/becoming/review/SCIENCES.md S-07 to S-16, S-21 and S-22, each item whole",
+      "theories/becoming/chapters/04-LIFE.md, whole",
+      "theories/becoming/chapters/02-MAP.md section 5 (margin, thresholds, the table of cases, T1, T2) and sections 8 and 9",
+      "aa-attractor-atlas/PLAN.md section 6, and readers-2026-11-04/correspondences.md's domain table",
+      "The systems, dynamics and economics rows of this crosswalk, to see what they map",
+      "Records, statement, laws, hypotheses, does-not-show, counterexamples and correspondence: margin-of-a-regime, threshold-in-the-state-plane, regime-point-under-adjusting-giving, where-a-run-of-a-regime-comes-to-rest, regime-in-any-amounts, webs-with-a-recent-giving, slowing-down-before-an-own-end, the-selection-term-and-a-lineages-fate, what-a-rise-draws-from-beyond, a-rise-past-the-inflow-is-drawn-from-beyond, confined-rise-within-a-whole, selection-among-groups-by-ending, seeking-boundary, relative-position-is-zero-sum, a-race-for-position-draws-everything, runaway-distance-uncoupled, closed-capture, coupled-regimes, coupled-webs, reserve-defers-ending, dormancy-over-a-stretch, regulation-from-one-side-and-locally, what-training-installs, selection-through-couplings, pace-of-selection-within-what-flows-in, what-bounds-offspring-numbers, evolution-on-descent, comparison-where-the-rest-responds, comparison-within-reach, capture-by-counted-choices, a-goal-along-a-lineage, what-taking-all-excludes, groups-whose-conditions-are-coupled, selection-with-returns-to-groupmates, horizon-optima-hold-the-greatest-renewal, what-keeping-widening-needs, where-the-possible-grows, basins-of-a-determined-law, attraction-is-not-returning, re-optimizing-above-a-renewal-ends-it, how-a-carried-difference-grows, shaping-read-by-readers-drawn-from-the-selected, groups-formed-by-descent, two-rules-lock-together",
+      "Lean source read as text, not built or run: RegimeMargin.lean at MutualInhibition.breaks_order, Adjusted.rests_short and Adjusted.fates"
+    ],
+    "skimmed": [
+      "Home lines only, not their sections: 01 levels of closure; 03 selection through couplings; 05 the optimum rows and what-a-rise-draws; 07 the two comparison laws and the possible's laws; 08 known-results rows, beyond-the-table's lines on the margin and pace of selection",
+      "Coverage lines on how often a name occurs were checked by count, not by reading each hit"
+    ],
+    "searched": [
+      "Front pages, chapters, review, GLOSSARY and record pages, one pass with counts, for terms (Allee, depensation, bistab, hysteres, extinction debt, Red Queen, Van Valen, arms race, coevol, sexual, Fisherian, peacock, major transition, Szathm, Levins, Hanski, Odling, Holling, resilien, Gaia, Daisyworld, Doolittle, Gould, spandrel, evolvab, fitness landscape, Volterra, Hubbell, keystone, senescence, Gompertz, Muller, Dollo, Baldwin, bet-hedging) and for: speciat, phylogen, macroevol, mass extinction, punctuated, MacArthur, island biogeography, species-area, evolutionarily stable, Boyd, Richerson, cultural evolution, Hutchinson, Paine, Hairston, Estes, Chesson, Ricker, Nicholson, Tinbergen, Lewontin, Grafen, Costantino, Cushing, LPA, basins, replicator, Malthus, Haldane, Schaefer",
+      "By mechanism, with context, then read: a preference held against what is selected (counted choices), a loop's gain (carried difference), a cost read inside a rule (drawn shaping), two rests under one law (adjusted giving, inhibition), recolonization (regrowth, Restored), a full taker's own end, offspring tied to a draw",
+      "record-index.tsv, for the life region and for lumping, regulation, widening, training, basins and optima"
+    ],
+    "coverage": {
+      "present": [
+        {
+          "what": "Evolution dossier items",
+          "where": "theories/becoming/review/SCIENCES.md#s-07",
+          "extent": "4 items, S-07 to S-10: census and classical laws in counts, what bounds offspring numbers, pace of selection, loops and regulation"
+        },
+        {
+          "what": "Ecology and renewable-resource dossier items",
+          "where": "theories/becoming/review/SCIENCES.md#s-11",
+          "extent": "6 items, S-11 to S-16: joint excess, regime margin, optimum laws, T1, T2, T6, with each frozen test's count"
+        },
+        {
+          "what": "Chapter on life and evolution",
+          "where": "theories/becoming/chapters/04-LIFE.md",
+          "extent": "9 sections; 18 central declarations in its boundary record; 46 records indexed in the life region of record-index.tsv"
+        },
+        {
+          "what": "Verdicts against prior work",
+          "where": "theories/becoming/chapters/08-METHOD.md#known-results",
+          "extent": "2 evolution-line rows of the table, each with what prior work states and the account does not yet; beyond the table, lines on the margin and on the pace of selection, whose third part is 'yes and weak, carried by its premises'"
+        },
+        {
+          "what": "T1's frozen tests",
+          "where": "theories/becoming/chapters/02-MAP.md#t1",
+          "extent": "As S-14 counts them: MQ1 real yeast 1 of 2; MQ2 4 of 8, the need passing on regimes held out from the fit, not the analyst; MQ3 fish stocks 0 of 4; MQ6 3 of 10. On yeast values not read before no frozen test of the need has passed. T1N and T1R refused before reading a row, so no field test of a need measured in advance has run"
+        },
+        {
+          "what": "T2's and T6's frozen tests",
+          "where": "theories/becoming/review/SCIENCES.md#s-15",
+          "extent": "T2: 76 and 69 fish stocks, MQ5's 65, and UE31b's 10 cells of flour beetle, in which its former wording failed (0.83 of the residual variance). T6: three seabird tests that did not reject it, EW2 at low power, EW4 at moderate, in S-16"
+        },
+        {
+          "what": "Bioeconomics of the optimum laws",
+          "where": "theories/becoming/review/SCIENCES.md#s-13",
+          "extent": "The audit's list: Schaefer 1954, Scott 1955, Gordon 1954, Clark 1973, Spence and Starrett 1975, Levhari and Mirman 1980; laws over orders, with no cost of drawing"
+        },
+        {
+          "what": "Field names credited only in record correspondences",
+          "where": "theories/becoming/results/records/coupled-webs.md",
+          "extent": "One or two correspondence fields each: Levins (2), Hanski, Pimm, Dunne, Koh, Dean, Smith and Fretwell, Beverton and Holt, May 1976. Biggs, Carpenter and Brock at 02, the alignment dossier and one record. Odling-Smee in two records and the alignment dossier; Maynard Smith only for the haystack model; Rankin and colleagues in one row of 08 and two dossier lines; Szathmary nowhere"
+        }
+      ],
+      "absent": [
+        {
+          "en": "Alternative stable states with a parameter loop on an ecological case. The forms stand: 'basins' in two records, two rests in the adjusted laws, MutualInhibition, the bistable laws of OpenConcern on the periphery, the exact pushes between two rests (when-success-spends-its-reserve), and a parameter loop through a band on whole-number steps (two-thresholds-on-the-draw-axis); no ecological case is run",
+          "searched": [
+            "alternative stable",
+            "stable state",
+            "bistab",
+            "hysteres",
+            "basins"
+          ]
+        },
+        {
+          "en": "Extinction debt and relaxation time, by name and as a measured lag",
+          "searched": [
+            "extinction debt",
+            "relaxation time",
+            "committed to",
+            "Tilman"
+          ]
+        },
+        {
+          "en": "Evolutionary and ecological traps and biological mismatch by name; the form of a preference held against its score stands in capture-by-counted-choices",
+          "searched": [
+            "evolutionary trap",
+            "ecological trap",
+            "maladapt",
+            "mismatch"
+          ]
+        },
+        {
+          "en": "Red Queen, coevolution and arms races by name; a loop's bound and an escalation reading stand, no reciprocal selection",
+          "searched": [
+            "Red Queen",
+            "Van Valen",
+            "arms race",
+            "coevol"
+          ]
+        },
+        {
+          "en": "Sexual selection in any form",
+          "searched": [
+            "sexual",
+            "Fisherian",
+            "peacock"
+          ]
+        },
+        {
+          "en": "Major transitions as a programme: Maynard Smith and Szathmary's list, division of labour. The phrase occurs once, in a record's does-not-show",
+          "searched": [
+            "major transition",
+            "Szathm",
+            "division of labo"
+          ]
+        },
+        {
+          "en": "Holling's resilience and panarchy; 'resilience' occurs once, in an unrelated use. The systems domain's row holds it",
+          "searched": [
+            "Holling",
+            "resilien"
+          ]
+        },
+        {
+          "en": "Gaia and Daisyworld. Adaptationism, evolvability and fitness landscapes by name only: 04 section 8 holds the adaptationist caution by mechanism, and 04's Open holds a candidate on the evolution of the conditions of evolution, not a theorem",
+          "searched": [
+            "Gaia",
+            "Daisyworld",
+            "Doolittle",
+            "Gould",
+            "Lewontin",
+            "Tinbergen",
+            "spandrel",
+            "evolvab",
+            "fitness landscape",
+            "adaptive landscape"
+          ]
+        },
+        {
+          "en": "Community ecology beyond the cascade witness: coexistence theory, resource-ratio theory, predator-prey dynamics, neutral community theory, keystone species. Lotka appears only as demography at 08",
+          "searched": [
+            "Chesson",
+            "Tilman",
+            "Volterra",
+            "Lotka",
+            "Hubbell",
+            "keystone",
+            "Hutchinson",
+            "Paine",
+            "Hairston",
+            "Estes"
+          ]
+        },
+        {
+          "en": "Life-history and genome-decay classics: senescence, Gompertz, Muller's ratchet, mutational meltdown, Dollo's law, the Baldwin effect. Bet-hedging's core is now proved in counts: a type with the smaller geometric step falls behind on a share of courses tending to one, whatever the means (mean-and-typical-growth-on-a-course)",
+          "searched": [
+            "senescence",
+            "Gompertz",
+            "Muller",
+            "meltdown",
+            "Dollo",
+            "Baldwin",
+            "bet-hedging"
+          ]
+        },
+        {
+          "en": "Macroevolution: speciation, phylogeny, mass extinctions, punctuated change. No hit in the live account",
+          "searched": [
+            "speciat",
+            "phylogen",
+            "macroevol",
+            "mass extinction",
+            "punctuated"
+          ]
+        },
+        {
+          "en": "Island biogeography and species-area relations. No hit",
+          "searched": [
+            "MacArthur",
+            "island biogeography",
+            "species-area"
+          ]
+        },
+        {
+          "en": "Evolutionarily stable strategies by name; the replicator dynamic appears only as a credit in correspondence fields and dossier lines",
+          "searched": [
+            "evolutionarily stable",
+            "replicator"
+          ]
+        },
+        {
+          "en": "Cultural evolution as a field: Boyd and Richerson. Its threshold stands in counts: after one handoff the best of a cohort copying one teacher exceeds the teacher on average exactly from a first cohort size, and across generations below that size the best ends below its start on a share of courses tending to one (best-skill-under-independent-copying)",
+          "searched": [
+            "Boyd",
+            "Richerson",
+            "cultural evolution",
+            "cultural transmission"
+          ]
+        },
+        {
+          "en": "Density-dependence classics by name: Ricker and Nicholson have no hit, Beverton and Holt one credit",
+          "searched": [
+            "Ricker",
+            "Nicholson",
+            "Beverton"
+          ]
+        }
+      ]
+    },
+    "reads": [
+      "map",
+      "revise",
+      "check",
+      "repair",
+      "compare"
+    ],
+    "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/cx-crosswalk/reads/ecology-evolution.6-final.json"
+  }
+}

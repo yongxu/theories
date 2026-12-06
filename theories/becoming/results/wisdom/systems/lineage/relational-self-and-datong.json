@@ -1,0 +1,15 @@
+{
+  "id": "lineage/relational-self-and-datong",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "order": 10,
+  "group": "cxg-relational-self-and-datong",
+  "name": {
+    "en": "The relational self and 大同"
+  },
+  "kind": "theory",
+  "domain": "earlier-folders",
+  "pass": "passes/r-relational-self-and-datong"
+}

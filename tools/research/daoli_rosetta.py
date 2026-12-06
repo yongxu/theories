@@ -396,10 +396,11 @@ def main(argv: list[str] | None = None) -> int:
     if not (args.verify or args.render or args.check):
         args.check = True
 
-    # Single-compiler delegation: once schema-v3 `wisdom-ir.json` is present, delegate
-    # `DAOLI-ROSETTA(.zh).md` verification/rendering strictly to `tools/research/wisdom_ir.py`.
+    # Single-compiler delegation: once unified wisdom IR (`results/wisdom/ir.json` or legacy `wisdom-ir.json`)
+    # is present, delegate `DAOLI-ROSETTA(.zh).md` verification/rendering strictly to `tools/research/wisdom_ir.py`.
+    ir_store_path = ROOT / "theories/becoming/results/wisdom/ir.json"
     ir_path = ROOT / "theories/becoming/results/data/wisdom-ir.json"
-    if ir_path.is_file():
+    if ir_store_path.is_file() or ir_path.is_file():
         if __package__:
             from . import wisdom_ir as wir
         else:

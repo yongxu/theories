@@ -1,0 +1,15 @@
+{
+  "id": "lineage/spirit-space-token-and-yi-substrate",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "order": 12,
+  "group": "cxg-spirit-space-token-and-yi-substrate",
+  "name": {
+    "en": "Spirit, Token, Space and the Yi substrate (間 · 一/太極)"
+  },
+  "kind": "theory",
+  "domain": "earlier-folders",
+  "pass": "passes/r-spirit-space-token-and-yi-substrate"
+}

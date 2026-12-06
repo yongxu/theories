@@ -1,0 +1,286 @@
+{
+  "id": "r-chinese-classical",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "reader": "CX (crosswalk migration)",
+  "date": "2026-12-06",
+  "scope": "chinese-classical: Chinese classical thought: what the existing maps have not reached",
+  "method": "crosswalk",
+  "summary": {
+    "en": "The domain is mapped more than any other (RO 248, ZH 1,300, Y 90, dossier C 39), and nothing there is re-mapped. These ten entries take what the maps do not hold: 诗 through 孟子, 阴阳家, 农家, 黄宗羲 on taxes and schools, 孟子 on cycles, 叔向 on a published code, 顾炎武, 子华子, proverbs of asymmetry. The live account draws none of these connections: each is proposed here, an AI reading; no person's check of it is recorded. No agreement here is of law: 黄宗羲's folded levies and 顾炎武's two endings are a reader's joins to checked laws, which stay silent on the new charge and on 亡天下 under a standing dynasty. Divergence stands on 邹衍's ring, 许行 and 孟子 on rank, 叔向's remedy and 子华子's order. Six rest on stored text and four on recalled, unchecked text. The row was held to ten entries; not_mapped names what that left. 06's 未决 line is partly stale."
+  },
+  "absent": [
+    {
+      "en": "中庸 13: 道不远人, 伐柯, 改而止. Read in the text and 郑注 when this file was revised, and not made an entry.",
+      "why": "Reading 改而止 as the no-overshoot bound needs the reader to supply the level and the exchange. No mechanism is in the text. It was not re-read for the final file; the reason does not depend on the passage's wording beyond 改而止. 施諸己 is already mapped (ZH zhongyong-shi-zhu-ji-er-bu-yuan)."
+    },
+    {
+      "en": "诗·木瓜: 匪报也，永以为好也 (recalled, not stored).",
+      "why": "A short poem of disputed occasion, recalled and unchecked, set against laws of waiting that state no amounts and no motive. 投桃报李 is already mapped through 墨子."
+    },
+    {
+      "en": "Stored passages checked and found mapped: 二柄's 好贤 and 去好去恶, 牛山, 以理杀人, 揠苗 and 一日暴. Also 徒法不能以自行 (ZH mengzi-tu-fa-bu-zi-xing) and 通功易事 (ZH mengzi-tong-gong-yi-shi), which the 孟子 entries here stand next to.",
+      "why": "Nothing mapped is re-mapped."
+    },
+    {
+      "en": "黄宗羲 取士下's 探籌: a lottery over the same pool would also yield the worthies for hundreds of years, so their presence does not certify the rule (stored in V3Q02, in no fragment of RO or ZH).",
+      "why": "A sharp argument about what a selection's yield shows. Left out to hold the row to ten entries, and not read against the account's laws of what a record or a selection shows, so no relation is claimed."
+    },
+    {
+      "en": "黄宗羲 原法: 法愈密而天下之亂即生於法之中, a rule added to check each rule's holder; and 有治法而後有治人 (stored, V3Q02; read in full).",
+      "why": "A rule made by its holder for its holder is near RO's ru-huangzongxi-tianxia-wei-zhu, and 法愈密 near ZH's lao-57-fa-ling-zi-zhang. The reversal of 有治人無治法 deserves a read of its own, left out to hold the row to ten entries."
+    },
+    {
+      "en": "范缜《神灭论》 (形质神用), the other side of the dispute whose 慧远 side ZH holds at huiyuan-xin-huo.",
+      "why": "Left out to hold the row to ten entries; recalled, not stored."
+    },
+    {
+      "en": "《黄帝内经》: 亢则害，承乃制 and 不治已病治未病 (recalled, not stored).",
+      "why": "A whole tradition absent. It deserves its own read with the medical commentaries, and I know them too thinly to give one here."
+    },
+    {
+      "en": "《太平经》 承负; 洪亮吉《治平篇》; 《史记·货殖列传》 计然's 六岁穰，六岁旱; 李悝 平籴; 《礼记·月令》 and 《吕氏春秋》 十二纪 on what may be drawn in which season (all recalled).",
+      "why": "Each names a mechanism (a loss across lines, overshoot, a period, a buffer, a draw timed to a renewal). Left out to hold the row to ten entries, and my knowledge of 太平经's layers is thin."
+    },
+    {
+      "en": "柳宗元《封建论》 and 王夫之《读通鉴论》 on 势; 顾炎武《郡县论》 (recalled, not stored).",
+      "why": "An institution formed by 势 and not by intent has a mechanism worth a read. Left out to hold the row to ten entries."
+    },
+    {
+      "en": "The 坛经 Dunhuang text.",
+      "why": "It belongs to the buddhist item."
+    },
+    {
+      "en": "Passages 06's 未决 points to in section 11 of history/CHINESE-SOURCES-AND-BECOMING. By script over the data: held as fragments, 王守仁 明镜 (ZH wangyangming-ming-jing), 庄子 物化 (ZH zhuangzi-wu-hua), 孟子之权 (ZH mencius-zhi-zhong-wu-quan) and 公孙龙 指物论 (ZH gongsunlong-zhi-wu, whose fragments lack the word 指物). Held as a parallel's note only: 程颐 天地不交則不生萬物 (CY130-H12-R01) and 上下交征利. In prose only: 程颐 时中. In neither file: 有治法, 宇宙便是吾心, 名生於真, 相观而善, 发然后禁, 一念三千.",
+      "why": "Searched, not read. Those not reached are mostly layers of mind or of name, not dynamics, and were not the priority of PLAN section 6.3 row 1."
+    },
+    {
+      "en": "Designs and products of the domain's maps: the 中华本 name list, the wenli fidelity counts, the hexagram world.",
+      "why": "Already in their own files and chapters; not claims of the classical sources."
+    }
+  ],
+  "crosswalk": {
+    "read": [
+      "cx-crosswalk/BRIEF.md and REPAIR.md; reads/CRITIC.md; aa-attractor-atlas/PLAN.md sections 4.1 to 4.4 and 6.1 to 6.5; aa-attractor-atlas/readers-2026-11-04/correspondences.md in full",
+      "theories/becoming/chapters/06-CLASSICAL-TEXTS.md: 未示 and 未决; the line of section 11 of theories/becoming/history/CHINESE-SOURCES-AND-BECOMING.md that lists passages worth rereading, as a lead only",
+      "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/V3Q02.txt (明夷待訪錄): 學校, 田制三 and 原法 in full; 取士上 and the opening of 取士下",
+      "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/R02.txt (孟子): 滕文公上 许行 passage and 滕文公下 好辩 and 彭更 passages in full; 离娄上 1 to 12; the 五百年 line of 公孙丑下; the close of 尽心下",
+      "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/P07.txt (左传昭公): 六年 叔向's letter and 子产's reply; 二十五年 乐祁; 二十九年 仲尼 and 蔡史墨 on the 刑鼎; 三十一年 史墨's 火胜金; 三十二年 史墨 on 季氏",
+      "Home statements of every target, kept or changed, in the chapters; for every target changed or added, the JSON hypotheses and does_not_show, printed to a length limit and so not always whole",
+      "theories/becoming/chapters/07-SIGNIFICANCE.md: the definition and D16 reading of the condition, 3.4, the table and opening of section 4, section 5 to the practical judgment and its commitments, the D68 and D65 readings of section 6, T5 and T8 of section 8, the objections, what the chapter does not show; 05-COLLECTIVES.md: a-rule-rebuilt in full; 01-ROOT.md: the Coarsening theorem; 02-MAP.md: 3.1's definitions, the Open list; 03-KNOWING.md: the D65 reading of section 8; 08-METHOD.md: the Law paragraph and the line on responsibility; theories/becoming/COLLECTIVE-DIRECTION.md section 2's table of exits",
+      "The header of RuleCapture.lean, to read what the law's share is",
+      "For the labels, opened again at their homes: the code, total, capture, coarsening, generation, attraction, counted-choice, position, mutual-dependence, ranking and practical-judgment targets, T8 and the D68 reading. The sources were not reopened for the labels; the passages listed above are what the readings rest on."
+    ],
+    "skimmed": [
+      "theories/becoming/review/CLASSICAL-TEXTS.md: header only, and heading count",
+      "record-index.tsv: every id and title, read by eye for mechanism; each candidate then opened at its home"
+    ],
+    "searched": [
+      "The fragments, and separately the other fields, of RO, ZH and Y, by script, for about 150 phrases, to tell what is mapped from what is only mentioned. Hits are not readings.",
+      "Live chapters and COLLECTIVE-DIRECTION for hysteres, Momentum, ratchet, baseline, re-bas, shifting, habit, accustom, rock-paper, cyclic dominance, intransitive, responsib, suffer, undergo, torture, worse than, examination, 科举, Alternating, period, cycle, mirror"
+    ],
+    "coverage": {
+      "present": [
+        {
+          "what": "RO: nine groups of passages mapped verbatim onto the spine",
+          "where": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ro-relational-sources/passages.json",
+          "extent": "248 passages: 91 agreement, 98 scope, 59 divergence; 486 fragments; 604 distinct declarations and 122 records cited. By tradition: 老子 50, 儒家 50, 易传 49, 文字 49, 兵家法家轻重纵横 13, 墨名 12, 庄玄 11, 佛教 10, 其他 4. Counted from the file."
+        },
+        {
+          "what": "ZH triage of 《中华思想脉络》 v1.0",
+          "where": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/zhonghua/coverage.json",
+          "extent": "5,673 verdicts: 3,514 with a cluster, 2,159 with none. First-pass k: a 2,118, s 876, d 520; triage, not the final kinds. Counted from the file. The 4 November reader's 3,499 and 2,174 predate the fifteen verdicts the file's own note says were added."
+        },
+        {
+          "what": "ZH entries, in 17 clusters",
+          "where": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/zhonghua/passages.json",
+          "extent": "1,300 entries: 453 agreement, 647 scope, 200 divergence; 1,743 parallels, 250 rejected, 35 dropped, 239 name flags. Counted from the file; the 4 November reader's 1,742 and 251 differ by one each."
+        },
+        {
+          "what": "Y: passages of the Changes",
+          "where": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/y1-changes/passages.json",
+          "extent": "90 passages: 51 agreement, 27 scope, 12 divergence. Counted from the file."
+        },
+        {
+          "what": "Dossier C for review by scholars of classical texts",
+          "where": "theories/becoming/review/CLASSICAL-TEXTS.md",
+          "extent": "39 items (C-01 to C-39, counted by heading); 95 questions by its own header. By its own header, no independent human review of the theory is recorded, and the person who directs the work has read its important parts, not every word."
+        },
+        {
+          "what": "The chapter: corpus, candidates, conditional laws, the hexagram world, names",
+          "where": "theories/becoming/chapters/06-CLASSICAL-TEXTS.md",
+          "extent": "By its text, and not recounted here: 59 乙 candidates tested and 181 not; 219 丙一 read, 128 in 22 families; 449 names. All readings are the AI's, and no person's review of them is recorded."
+        }
+      ],
+      "absent": [
+        {
+          "en": "诗经 as a text. It reaches the maps only through other books' citations (烝民 through 孟子, 抑 through 墨子). 06's 未决 says so, and that holds.",
+          "searched": [
+            "诗经",
+            "《诗",
+            "《詩",
+            "木瓜",
+            "碩鼠",
+            "硕鼠",
+            "殷鑒",
+            "殷鉴",
+            "天命靡常",
+            "高岸"
+          ]
+        },
+        {
+          "en": "阴阳家 and 农家 sources. 阴阳家 occurs once in ZH, in a parallel's note on 司马谈, and 农家 not at all. 许行's claim survives only in 孟子, which is stored; ZH holds only his uniform prices through 物之不齐. 相胜 reasoning is stored at 左传 昭公三十一年 (火胜金) and is in no fragment.",
+          "searched": [
+            "阴阳家",
+            "陰陽家",
+            "邹衍",
+            "鄒衍",
+            "农家",
+            "農家",
+            "并耕",
+            "並耕",
+            "許行",
+            "许行",
+            "五德",
+            "相克",
+            "火胜金",
+            "水火木金土"
+          ]
+        },
+        {
+          "en": "左传 昭公's dispute over published law (六年, 二十九年) and 史墨 on 季氏 (三十二年). Both are stored in P07 and in no fragment of RO or ZH; RO's passages from P07 are 昭公二十 (和如羹, 宽猛).",
+          "searched": [
+            "叔向",
+            "子產",
+            "子产",
+            "铸",
+            "鑄",
+            "刑書",
+            "刑书",
+            "錐刀",
+            "锥刀",
+            "爭端",
+            "争端",
+            "徼幸",
+            "多制",
+            "社稷無常",
+            "社稷无常",
+            "世修",
+            "民在鼎"
+          ]
+        },
+        {
+          "en": "Medical thought. Daoist scriptures beyond 老庄 are thin: RO holds 清静经 (qingjing-jing), and neither map holds 太平经 or 葛洪; 列子 is a mention in one ZH reading.",
+          "searched": [
+            "黄帝内经",
+            "內經",
+            "素問",
+            "素问",
+            "亢則害",
+            "亢则害",
+            "治未病",
+            "太平經",
+            "太平经",
+            "承負",
+            "承负",
+            "葛洪",
+            "列子",
+            "清静"
+          ]
+        },
+        {
+          "en": "Historians and economic writing: 史记 occurs only through 司马谈's 六家要指, with no 货殖, 平准 or 过秦.",
+          "searched": [
+            "史记",
+            "史記",
+            "司马迁",
+            "貨殖",
+            "货殖",
+            "过秦",
+            "過秦",
+            "贾谊",
+            "盐铁",
+            "鹽鐵",
+            "洪亮",
+            "計然",
+            "计然"
+          ]
+        },
+        {
+          "en": "Later political and practical critique: 黄宗羲 occurs in RO once (原君); no 顾炎武, 柳宗元 on 封建, 叶适, 颜元, 李贽, 龚自珍.",
+          "searched": [
+            "明夷待",
+            "积累莫返",
+            "積累莫返",
+            "學校",
+            "顾炎武",
+            "顧炎武",
+            "亡天下",
+            "日知录",
+            "日知錄",
+            "封建论",
+            "封建論",
+            "叶适",
+            "葉適",
+            "颜元",
+            "顏元",
+            "李贽",
+            "童心",
+            "龚自珍"
+          ]
+        },
+        {
+          "en": "吕氏春秋 as a whole (a ZH cluster note records 察今 as a gap of 脉络), 淮南子, and 子华子 or a 杨朱 line of 贵己. 杨朱 occurs only in Xunzi's 杨朱哭衢涂 (ZH xunzi-qu-tu) and, as 杨氏, in Mencius's polemic (ZH mengzi-yang-mo-wei-wo-jian-ai).",
+          "searched": [
+            "吕氏春秋",
+            "呂氏春秋",
+            "吕氏",
+            "迫生",
+            "全生",
+            "贵生",
+            "子華子",
+            "子华子",
+            "杨朱",
+            "楊朱",
+            "淮南",
+            "塞翁",
+            "杨氏"
+          ]
+        },
+        {
+          "en": "Proverbs on the asymmetry of falling and rising, and 司马光's letter.",
+          "searched": [
+            "從善如登",
+            "从善如登",
+            "由儉入奢",
+            "由俭入奢",
+            "崩"
+          ]
+        },
+        {
+          "en": "Stale in 06's 未决: it says 老子 34 and 57 and 中庸 1 and 13 are not in the mapping, but ZH holds lao-34-shi-zhi-er-sheng, lao-57-wu-shi-zi-fu and lao-57-fa-ling-zi-zhang, entries on 中庸 首章 (zhongyong-tian-ming-zhi-wei-xing, zhongyong-zhi-zhong-he), and zhongyong-shi-zhu-ji-er-bu-yuan on part of 13; RO holds ru-zhongyong-zhi-zhong-he. 不遠人, 伐柯 and 改而止 are in no fragment.",
+          "searched": [
+            "法令滋彰",
+            "大道氾",
+            "天命之謂性",
+            "致中和",
+            "施諸己",
+            "不遠人",
+            "伐柯",
+            "改而止"
+          ]
+        }
+      ]
+    },
+    "reads": [
+      "map",
+      "revise",
+      "check",
+      "repair",
+      "compare"
+    ],
+    "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/cx-crosswalk/reads/chinese-classical.6-final.json"
+  }
+}

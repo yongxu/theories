@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from tools.research import tests_page
+from tools.research import tests_page, wisdom
 
 PAPERS = 'papers/CATALOG.json'
 RECORDS = 'theories/becoming/results/records'
@@ -179,7 +179,8 @@ def atlas_metrics(root: Path = ROOT) -> dict[str, str]:
     dyns = data.get('dynamics') if isinstance(data, dict) else data
     dyns = dyns or []
     families = {d.get('family') for d in dyns if isinstance(d, dict) and d.get('family')}
-    crosswalk = _json_entry_count(root, ATLAS_CORRESPONDENCES)
+    cw = wisdom.load_crosswalk(root)
+    crosswalk = len(cw[1]) if cw is not None else _json_entry_count(root, ATLAS_CORRESPONDENCES)
     bindings = _json_entry_count(root, ATLAS_BINDINGS)
     situations = _json_entry_count(root, ATLAS_SITUATIONS)
     return {
@@ -254,11 +255,12 @@ def wisdom_metrics(root: Path = ROOT) -> dict[str, str]:
 
 
 def input_paths(root: Path = ROOT) -> list[Path]:
+    cw_paths = wisdom.crosswalk_input_paths(root)
     paths = [
         root / BECOMING_RECEIPT,
         root / PERIPHERY_MANIFEST,
         root / ATLAS_DYNAMICS,
-        root / ATLAS_CORRESPONDENCES,
+        *(cw_paths if cw_paths else [root / ATLAS_CORRESPONDENCES]),
         root / ATLAS_BINDINGS,
         root / ATLAS_SITUATIONS,
         root / RUNTIME_PROPOSAL,

@@ -1,0 +1,73 @@
+{
+  "id": "r-alignment-selection-on-cognition",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "reader": "CX (crosswalk migration)",
+  "date": "2026-12-06",
+  "scope": "earlier-folders: Alignment as selection on cognition (心中的摩洛克)",
+  "method": "crosswalk",
+  "summary": {
+    "en": "The folder claims competitive selection concentrates a way of seeing, so intent alignment amplifies the dynamic, capture reaches the machine and rate must be governed; its remainder is a four-layer loop and two capture channels. The account keeps the loop's form on two-kind count models, premises open, and reads against the key step: selection on a reading falls with any cost. Eleven entries agree with a checked law's form, each on a stated model, among them: takers each within what a step gives that can together exceed it, with no bad intent; a threshold above which inherited rules decide; states that look alike and need disjoint safe actions; a race for position in which a best response keeps nothing; groups depending on one family of conditions ending together; a good end state that can cross the floor on the way. The folder's claim that perfect intent alignment does not save us is carried by two AI readings, not joined and neither using its reason, that the principal was selected: an assistant whose order rises with its principal's family adds capacity and not reading, so alignment to a principal alone is not alignment of the joint selection; and help lowering the cost of shaping raises the rule's favour to the shapers. The channels into the machine and the firm's ground are proposed here, not stated live. It states no pause, floor or phenomenology. Divergence stands on minds as root, common knowledge, measurement replacing values, generativity, impossibility and the rate gap."
+  },
+  "absent": [
+    {
+      "en": "The primary texts under sources/05-alignment-and-moloch, the reading notes and the drafts (v2 of the 2026-09-28 paper, Selecting the Selectors)",
+      "why": "Not opened. Every sense here is the README's report of them, and much of that text is AI-drafted, as the README says. Drafts' propositions (the derived pause, the speed limit, coalition figures) are the README's description and stated nowhere live."
+    },
+    {
+      "en": "The engineering layer's detail (claims 159-177: gate conservation, standing badges, grants, cache budgets, fail-closed probes) and the agent-fleet case",
+      "why": "Designs and an observed case, not claims about how things form. Their general conception of alignment is one entry; the fleet case is an instance of proxy optimization no live text takes up."
+    },
+    {
+      "en": "Prior-art positioning apart from its statement of the remainder, terminology clearing, genealogy, 'what was lost', publication readiness, the external x-risk survey (claims 184-187), and the three check scripts",
+      "why": "Provenance, background and method of the reading. The scripts were not read."
+    },
+    {
+      "en": "The historical and policy detail of the 2026-08 and 2026-09 papers: Asilomar, Montreal, chip verification, the five pause features, the maxmin rule, licensing analogues, the three enabling conditions (137-139), meta-signals of signal lag (141), refutation conditions (200)",
+      "why": "A programme's evidence and terms. The pause entry records that the live account does not take the programme up. The refutation conditions test a premise T7 leaves open, but they are not T7's and no live text cites them."
+    },
+    {
+      "en": "AI's unresolved standing in the folder: deployed object in the diagnosis, party with refusals in the ember material (Found by reading)",
+      "why": "An open question of the reading, not a claim. The nearest live sentence is 07's that whether an actual AI system counts is not shown."
+    },
+    {
+      "en": "Smaller claims: alignment as a shared cognitive substrate and power not converging (5-6), let AI take over (15, 17), balance norms launder harm (74), the doom-lean as bias (76), asymmetric scrutiny of non-Western terms (72), iterative deployment (150), the tragedy priced in (92)",
+      "why": "Passing or working-method statements with no mechanism of their own. Not searched one by one, so no absence is claimed for them."
+    }
+  ],
+  "crosswalk": {
+    "read": [
+      "theories/alignment-selection-on-cognition/README.md, in full, in parts",
+      "theories/alignment-selection-on-cognition/review-2026-09-28-capability-outruns-correction/REVIEW.md: 'Where the two reviews meet' only",
+      "theories/becoming/COLLECTIVE-DIRECTION.md and ONE-PAGE.md, in full",
+      "theories/becoming/chapters/02-MAP.md sections 7, 8, 9, T7, What this chapter does not show, Open",
+      "theories/becoming/chapters/05-COLLECTIVES.md sections 1-3, 7, 8, part of 9, 10-12, What this chapter does not show, Open",
+      "theories/becoming/chapters/07-SIGNIFICANCE.md sections 6-9, What this chapter does not show",
+      "theories/becoming/review/ALIGNMENT.md: A-03 to A-06, end of A-07, A-10's questions, A-11 to A-14",
+      "Target homes opened for the verdicts here: 07 §§6-8; COLLECTIVE-DIRECTION in full; 02 T7 and its readings; 05 §10; ALIGNMENT A-03, A-11 to A-13; the openings of 02 r-shaping-read-by-readers-drawn-from-the-selected, 05 r-own-count-misses-joint-excess, 05 r-what-a-set-point-optimum-does-beyond, 03 r-seeking-boundary, 03 r-when-complying-when-read-is-best, 03 r-what-readings-fix-of-the-unread, 08 r-what-discrete-steps-and-whole-amounts-represent"
+    ],
+    "skimmed": [
+      "theories/alignment-selection-on-cognition/synthesis-all.md and the rest of REVIEW.md: headings only",
+      "Home paragraphs of records cited in 01, 03, 04, 06 and 08, not their whole sections; some cut at about 1,000 characters",
+      "theories/becoming/history/THEORY-MAP-2026-10-08.md: this folder's lines located by search, a dated lead",
+      "results/records/what-discrete-steps-and-whole-amounts-represent: the claim, for the reading of the rate"
+    ],
+    "searched": [
+      "By regex, case-insensitive, over ONE-PAGE, THE-THEORY, COLLECTIVE-DIRECTION, FREE-ENERGY, ONE-ARGUMENT, chapters 01-08, review ALIGNMENT, SCIENCES, PHILOSOPHY and GLOSSARY. No hit: \\bpaus, moratori, \\bbrake, \\bcompan(y|ies)\\b, revenue, \\blabou?r\\b, \\bwages?\\b, \\bjobs?\\b, \\bfeeling, \\bemotion, common knowledge, mutual knowledge, Gabriel, Moloch, multipolar, priest, steward, dark trait, psychopath, narcissis, \\beducation, 时中, worship, last man, agricultur, metal weapon, Zwetsloot, What failure looks like, structural risk",
+      "Same files, hits located by line and context, not whole sections: firm(s), developer(s), profit, open.weight, survival, slow, corpus, trained on, fine-tun, habit, devalu, Goodhart, trust (only 'antitrust'), cancer, sycophan, reward hack, shared parameters, zero.sum, stag hunt, imperial exam, 无明, Kulveit, Critch, Christiano",
+      "Searched by another read of this item, not repeated, and cited as that read's: history and results/records for pause, pretrain, training data, whose ends, human games, company, doctrine",
+      "survival, scarc, believed, \\bthreat over the same files: seven lines located, for the believed-survival entry"
+    ],
+    "coverage": null,
+    "reads": [
+      "map",
+      "revise",
+      "check",
+      "repair",
+      "compare"
+    ],
+    "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/cx-crosswalk/reads/alignment-selection-on-cognition.6-final.json"
+  }
+}

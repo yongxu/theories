@@ -1,0 +1,134 @@
+{
+  "id": "r-abrahamic-islamic",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "reader": "CX (crosswalk migration)",
+  "date": "2026-12-06",
+  "scope": "abrahamic-islamic: Abrahamic and Islamic thought",
+  "method": "crosswalk",
+  "summary": {
+    "en": "Absent from the live account, checked by search: no Hebrew Bible, rabbinic, Christian or Islamic text is read there. So every connection here is this crosswalk's own proposal, from AI knowledge, unverified against any stored text and thin on Christian and later Islamic sources; the account states none of them and nothing here is carried. No agreement is of a law: what agreement stands, at who reads, capture's exit, levels of selection, passing on, answering harm and tiers of priority, is a reader's join onto checked laws. On warrant, goodness, unity, duty, covenant and promised ends the sources assert what the account does not set over becoming, with Aquinas and al-Ghazali kept as contrary readings; jubilee, riba and Ibn Khaldun's cycle have no law. No tradition is spoken for."
+  },
+  "absent": [
+    {
+      "en": "Monastic and diaspora survival of frames through collapse; early Christians (theories/alignment-selection-on-cognition/README.md claim 64; selfishness-spiral README line 120; meta-attractor README line 811)",
+      "why": "A posture and a historical analogy in earlier folders; they belong to those folders' crosswalks, and I name no mechanism for them here."
+    },
+    {
+      "en": "Sufi, Kabbalistic and Christian mystical thought; Babel and plurality; Exodus as liberation; Catholic social teaching, Laudato Si' and liberation theology; shura and ijtihad beyond the consensus entry",
+      "why": "Outside the plan's declared frame for this first pass, and my knowledge is too thin to name a mechanism without a word match. Absence from this file is not a finding about them."
+    },
+    {
+      "en": "Augustine's City of God: the lust for domination and the two loves",
+      "why": "'Domination' would match selection for control by word; what Augustine reads is the will's order toward God, and I name no mechanism that survives that. Left for a reader."
+    },
+    {
+      "en": "Teshuvah and tawba (return, repentance); grace; the image of God",
+      "why": "'Return' would match the return grades and points of no return by word only: the source's return is of a person to God, not of a level. Left unmapped rather than forced."
+    }
+  ],
+  "crosswalk": {
+    "read": [
+      "cx-crosswalk/BRIEF.md, REPAIR.md and reads/CRITIC.md",
+      "aa-attractor-atlas/PLAN.md sections 6.3 to 6.5",
+      "aa-attractor-atlas/readers-2026-11-04/correspondences.md lines 56-101 (the coverage table)",
+      "02-MAP.md lines 356-405 and 408-455 in full: regulation, pace, capture, closed capture, readers drawn, shaping, read in time, counted choices, T7, LA2, the readings D26, D45, D65",
+      "05-COLLECTIVES.md lines 205-233 (the optimum's table), 348-379 (markets), 400-442 (section 12, does not show, Open) in full",
+      "Homes opened for the labels. 02-MAP.md: r-becoming-return-grades, r-whether-a-loop-closes-a-difference, r-how-fast-a-rule-may-change, T7's statement in full. 05-COLLECTIVES.md: section 4's D48 reading and table, section 5's opening, r-giving-that-waits-on-giving, r-thresholds-of-waiting, its D48 reading, section 8's opening, r-a-pool-read-by-its-majority, r-readers-reading-readers, D45, the D65 readings (lines cut at 1,200 to 1,900 characters). 07-SIGNIFICANCE.md: r-basic-priority-step-by-step, r-protection-priority-excludes-uniform-aggregation, section 4's table, the Assessment, T8's opening, does-not-show's first items, r-where-the-possible-grows cut. 08-METHOD.md: one-relational-unfolding through its first case. 04-LIFE.md r-selection-within-and-among-groups; 03-KNOWING.md r-selection-through-couplings"
+    ],
+    "skimmed": [
+      "05-COLLECTIVES.md sections 1, 3, 4, 5 and 8, lines cut at 1,200 to 1,500 characters; section 6's two theorems; section 9's opening and the outside_needed row",
+      "04-LIFE.md section 2 (passing, transmission, a goal along a lineage), selection levels, returns to groupmates, ending laws as regimes, need drift, organizational rule inheritance, the updater line, lines cut at 1,700 to 3,600 characters",
+      "07-SIGNIFICANCE.md lines 764-830 (theses, objections, does not show, Open), each line cut at 1,500 characters",
+      "07-SIGNIFICANCE.md condition, scope and order, crux opening, section 5's practical judgment and commitments table, section 6's D68 readings, where the possible grows, what keeping widening needs, widening's table, lines cut",
+      "08-METHOD.md one-relational-unfolding through What would defeat it, and the wording paragraph on money and ownership, cut at 1,400 characters; 06-CLASSICAL-TEXTS.md four layers and laozi-51; 01-ROOT.md the Not assumed paragraph and recurrence; 03-KNOWING.md selection through couplings, recurring reference, three forces",
+      "COLLECTIVE-DIRECTION.md the answer in brief, section 3's opening, section 7, cut at 520 to 900 characters",
+      "Record JSON (does_not_show, counterexamples, hypotheses, cut at 260 to 900 characters): closed-capture, capture-through-the-rule, how-fast-a-rule-may-change, where-the-possible-grows, becoming-return-grades, shaping, re-optimizing, horizon optima, step coupling, selection levels, returns, selection through couplings, pattern passing, a goal along a lineage, rule rebuilt, reviewers, recurrence, loop closing, giving that waits, relative position, reading another's couplings, widening, joint plans, majority, readers reading readers, practical judgment"
+    ],
+    "searched": [
+      "Live account with records (ONE-PAGE, THE-THEORY-OF-BECOMING, chapters, COLLECTIVE-DIRECTION, FREE-ENERGY-PRINCIPLE, ONE-ARGUMENT, review, GLOSSARY, records .md) for: jubilee, sabbath, shmita, hisba, muhtasib, khaldun, asabiyy, tawhid, prophet, abrahamic, islam, qur'an, torah, bible, biblical, hebrew, christian, muslim, talmud, sharia, khalifa, steward, divine, aquinas, augustin, jewish, judaism, theolog, sacred, ghazali, maimonides, god, revelation, covenant, creator, scripture, 上帝, 神学, 伊斯兰, 基督, 圣经, 先知, Turchin, Polybius, 'Ibn ', monotheis, monk, monastic, religio, faith, eschat, apocalyp, messian. Hits only: the author name Christiano, 'heaven' in bands of the three powers, the Mohist 先知 in review/recoding/CODEBOOK.md, 'genesis' and 'creation' in other senses. The 1,094 record files searched again for 23 of these words, the traditions' names and terms: none",
+      "Live account by mechanism: cycle, oscillat, recurr, periodic, boom, bust, rise and fall, without end, overshoot, succession, imitat, atroph, disuse, unused, relaxed, hearsay, testimony, luxur, comfort, capital, compound, money, interest rate, usur, financ, ownership, inalienab, property, obligat, command, ritual, piety, sacrific, evil, privation, theodicy, euthyphro, voluntaris, natural law, corrupt, whistle, dissent, heretic, term limit, audit, talion, vengeance, retaliat, revenge, tit-for-tat, forgiv, pardon, mercy, consensus, unanim, hope. Lines read as cut grep output; what bore on an entry was then read at its home",
+      "record-index.tsv by name for pool, majority, cascade, passing, lineage, return, recurrence, position, loop, giving",
+      "Live account for jubilee, calendar, redistribut (fronts, chapters, GLOSSARY) and jubilee (review, records): none"
+    ],
+    "coverage": {
+      "present": [],
+      "absent": [
+        {
+          "en": "Every Abrahamic and Islamic text and tradition. Zero passages, dossier items or records in the live account. Earlier folders hold index lines only: meta-attractor README claims 143 and 145 and line 1118, jubilee in the selfishness-spiral README line 72, monastics in claim 64 of the alignment-selection README; none is live and none states a mechanism.",
+          "searched": [
+            "jubilee",
+            "sabbath",
+            "hisba",
+            "khaldun",
+            "asabiyy",
+            "tawhid",
+            "prophet",
+            "abrahamic",
+            "islam",
+            "qur'an",
+            "torah",
+            "bible",
+            "hebrew",
+            "christian",
+            "muslim",
+            "talmud",
+            "aquinas",
+            "divine",
+            "steward",
+            "上帝",
+            "基督",
+            "伊斯兰"
+          ]
+        },
+        {
+          "en": "A law of an imposed reset at a fixed calendar: what a recurring imposed return of holdings does to a lock across many cycles, how often it must come, and how those bound by it respond. Near it, and read: return grades (within p, choosing no cycle length), a part changing without end (necessary and not sufficient for the held possible to keep widening), a cycle's return covering its draw, one perturbation in the capture laws, one optimizer's last step at a known horizon.",
+          "searched": [
+            "reset",
+            "periodic",
+            "schedule",
+            "Alternating",
+            "redistribut",
+            "debt",
+            "anticipat",
+            "horizon",
+            "without end",
+            "cycle"
+          ]
+        },
+        {
+          "en": "A law of regimes that rise and fall in cycles, or of a group's cohesion decaying over generations of ease. The passing laws say a pattern lasts only through passing and that nothing in descent makes the passing hold; none says why it would weaken with distance from a founder. 05's Open lists collapse among conjectured ends of a selection for position.",
+          "searched": [
+            "cycle",
+            "dynast",
+            "cohesion",
+            "solidarit",
+            "luxur",
+            "Polybius",
+            "Tainter",
+            "habit",
+            "need drift",
+            "atroph",
+            "imitat"
+          ]
+        },
+        {
+          "en": "Any stored text for these traditions. Storing one is a download and Ren's decision (PLAN section 6.4), so nothing here is quoted or machine-checked.",
+          "searched": [
+            "sources/ not consulted for scripture; the brief forbids fetching"
+          ]
+        }
+      ]
+    },
+    "reads": [
+      "map",
+      "revise",
+      "check",
+      "repair",
+      "compare"
+    ],
+    "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/cx-crosswalk/reads/abrahamic-islamic.6-final.json"
+  }
+}

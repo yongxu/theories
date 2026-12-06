@@ -1,0 +1,15 @@
+{
+  "id": "science/economics-politics-sociology",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "order": 26,
+  "group": "cxg-economics-politics-sociology",
+  "name": {
+    "en": "Economics, politics and sociology"
+  },
+  "kind": "domain",
+  "domain": "economics-politics-sociology",
+  "pass": "passes/r-economics-politics-sociology"
+}

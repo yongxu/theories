@@ -1,7 +1,9 @@
 {
   "id": "ir-s3-open-common-ground",
   "owner": "SK1",
-  "register": "normative",
+  "aliases": [
+    "S3-open-common-ground"
+  ],
   "cases": [],
   "name": {
     "en": "Guardian-Free Open Common Ground",
@@ -11,14 +13,18 @@
     "en": "Because no map is the whole territory (`道可道，非常道`), hold every formal invariant, empirical defeat, and cross-tradition bridge (`和而不同`) openly so humans, disciplines, and AI can inspect, contest, and revise shared ground without any guardian owning the truth.",
     "zh": "因地图永非疆域全貌（道可道，非常道），将每一条形式不变量、每一例实测败绩与跨传统对照（和而不同）悉数公开，令人、诸门学科与 AI 皆可自由核验、异议与修订，不设垄断真理的守门人。"
   },
-  "lean_anchors": [],
-  "aliases": [
-    "S3-open-common-ground"
-  ],
-  "modality_class": "normative_offer",
-  "rule2_empirical_caveat": "Stratum-3 institutional and epistemic commitment held openly outside formal derivation; schema-locked against `lean_anchors`.",
+  "ir_section": "normative_commitments",
+  "ir_order": 1,
   "crest": {
     "text": "和而不同，公开可核，不立守门人，常留改错之门。",
+    "canonical": false,
     "coined": true
-  }
+  },
+  "brief_en": "Hold the map open to refutation across traditions, humans, and AI without claiming a guardian.",
+  "brief_zh": "跨传统与人机公开可核，不立守门人，常留否证与修订之门。",
+  "modality_class": "normative_offer",
+  "rule2_empirical_caveat": "Normative Orientation (向〔生〕) institutional and epistemic commitment held openly outside formal derivation; schema-locked against `lean_anchors`.",
+  "rule2_empirical_caveat_zh": "公开立于形式推导之外的立向（向〔生〕）制度与认知承诺；经 Schema 硬锁严禁挂载 `lean_anchors`。",
+  "register": "normative",
+  "lean_anchors": []
 }

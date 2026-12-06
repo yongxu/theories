@@ -5,9 +5,9 @@
 **Node:** `ir-breakage-5` · **Computed standing:** `in-part` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
-Holds globally for all bipartite classical states (convex combinations of Dirac products obey `|CHSH| <= 2`). / Holds on `QuantumSeparable` states; breaks on the two-qubit entangled state `bellPhiPlus`, which reaches the CHSH value `2*sqrt(2)` with the standard observables (universal algebraic ceiling `<= 4`; the quantum upper bound is not proved).
+Holds globally for all bipartite classical states (convex combinations of Dirac products obey `|CHSH| <= 2`). / Holds on `QuantumSeparable` states; breaks on the two-qubit entangled state `bellPhiPlus`, which reaches `2*sqrt(2)` with the standard observables. That value is the quantum ceiling: every finite-dimensional bipartite quantum state and all binary effects obey `|CHSH| <= 2*sqrt(2)` (`quantum_tsirelson_bound`, alongside `CQSeq`). The algebraic ceiling `<= 4` holds in every model and the PR box on the g-bit pair attains it (`prBox_chsh_eq_four`), so `2 < 2*sqrt(2) < 4`.
 
-对全体二分经典态全局成立（狄拉克乘积态之凸组合恒满足 `|CHSH| <= 2`）。 / 在可分态 `QuantumSeparable` 上成立；在二量子比特纠缠态 `bellPhiPlus` 上破缺，以标准观测量取得 CHSH 值 `2*sqrt(2)`（通用代数上限 `<= 4`；量子上界未证）。
+对全体二分经典态全局成立（狄拉克乘积态之凸组合恒满足 `|CHSH| <= 2`）。 / 在可分态 `QuantumSeparable` 上成立；在二量子比特纠缠态 `bellPhiPlus` 上破缺，以标准观测量取得 `2*sqrt(2)`。此值即量子上界：一切有限维二分量子态与全部二值效应均满足 `|CHSH| <= 2*sqrt(2)`（`quantum_tsirelson_bound`，并见 `CQSeq`）。代数上限 `<= 4` 对一切模型成立，g-bit 对上的 PR 盒取到它（`prBox_chsh_eq_four`），故 `2 < 2*sqrt(2) < 4`。
 
 ## Laws that are its cases
 

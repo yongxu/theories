@@ -26,7 +26,7 @@ from collections import Counter
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from tools.research import navigation, registry, zh_fronts
+from tools.research import navigation, registry, wisdom, zh_fronts
 
 ROOT = registry.ROOT
 DATA = 'theories/becoming/results/data/lineage.json'
@@ -215,11 +215,15 @@ def history_by_week(until=None):
 
 def crosswalk_outcomes():
     """Entries of the crosswalk by earlier folder (or domain) and outcome."""
-    text = _read(CORRESPONDENCES)
-    if not text:
-        return {}, Counter()
-    data = json.loads(text)
-    entries = data.get('correspondences', data) if isinstance(data, dict) else data
+    cw = wisdom.load_crosswalk(ROOT)
+    if cw is not None:
+        entries = cw[1]
+    else:
+        text = _read(CORRESPONDENCES)
+        if not text:
+            return {}, Counter()
+        data = json.loads(text)
+        entries = data.get('correspondences', data) if isinstance(data, dict) else data
     by, total = {}, Counter()
     for e in entries:
         by.setdefault(e.get('group', ''), Counter())[e.get('carried', '')] += 1

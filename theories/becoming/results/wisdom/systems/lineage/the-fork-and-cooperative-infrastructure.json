@@ -1,0 +1,15 @@
+{
+  "id": "lineage/the-fork-and-cooperative-infrastructure",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "order": 13,
+  "group": "cxg-the-fork-and-cooperative-infrastructure",
+  "name": {
+    "en": "Cooperative abundance and freely built worlds (historical home: The Fork)"
+  },
+  "kind": "design",
+  "domain": "earlier-folders",
+  "pass": "passes/r-the-fork-and-cooperative-infrastructure"
+}

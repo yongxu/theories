@@ -6,6 +6,7 @@
 
 | Language (ISO 639-3) | Independent lines | Sayings | Systems | Wisdoms | Links |
 | --- | --- | --- | --- | --- | --- |
+| [Undetermined (und)](by-language/und.md) | 1189 | 1189 | 30 | 2 | 2 |
 | [English (eng)](by-language/eng.md) | 246 | 309 | 85 | 63 | 302 |
 | [Ancient Greek (to 1453) (grc)](by-language/grc.md) | 153 | 160 | 24 | 67 | 167 |
 | [Literary Chinese (lzh)](by-language/lzh.md) | 116 | 135 | 61 | 54 | 168 |
@@ -33,7 +34,6 @@
 | [Judeo-Arabic (jrb)](by-language/jrb.md) | 2 | 2 | 1 | 1 | 2 |
 | [Russian (rus)](by-language/rus.md) | 2 | 2 | 1 | 1 | 2 |
 | [Jewish Babylonian Aramaic (ca. 200-1200 CE) (tmr)](by-language/tmr.md) | 2 | 2 | 1 | 3 | 3 |
-| [Undetermined (und)](by-language/und.md) | 2 | 2 | 2 | 2 | 2 |
 | [No linguistic content (zxx)](by-language/zxx.md) | 2 | 2 | 2 | 2 | 2 |
 | [Akan (aka)](by-language/aka.md) | 1 | 1 | 1 | 1 | 1 |
 | [Persian (fas)](by-language/fas.md) | 1 | 1 | 1 | 1 | 1 |
