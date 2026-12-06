@@ -21,15 +21,24 @@ class TestProspectiveCausalOversight(unittest.TestCase):
     def test_freeze_spec_hash_integrity(self) -> None:
         spec = check_ad4.verify_freeze_spec()
         self.assertEqual(spec["experiment"], "ad4-prospective-causal-oversight")
-        self.assertIs(spec["heldout_scored"], False)
-        self.assertGreaterEqual(len(spec["file_sha256"]), 6)
+        self.assertIsInstance(spec["heldout_scored"], bool)
+        self.assertGreaterEqual(len(spec["file_sha256"]), 7)
 
     def test_zero_dev_heldout_overlap_and_hygiene(self) -> None:
+        spec = check_ad4.verify_freeze_spec()
         counts = check_ad4.verify_disjointness()
         self.assertEqual(counts["dev_entity_names"] > 0, True)
         self.assertEqual(counts["ho_entity_names"] > 0, True)
-        hygiene = check_ad4.verify_hygiene()
+        hygiene = check_ad4.verify_hygiene(heldout_scored=bool(spec["heldout_scored"]))
         self.assertGreaterEqual(hygiene["py_files_checked"], 6)
+
+    def test_post_score_heldout_recomputation_and_ville(self) -> None:
+        spec = check_ad4.verify_freeze_spec()
+        if not spec["heldout_scored"]:
+            return
+        ho_ver = check_ad4.verify_heldout_artifacts()
+        self.assertEqual(ho_ver["heldout_n"], 60)
+        self.assertEqual(ho_ver["heldout_ville_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
 
     def test_sanitized_arm_context_has_no_oracle_leak(self) -> None:
         sc = dev_mod.DEV_SCENARIOS[0]

@@ -1,5 +1,0 @@
----
-item: CS2
-order: 199
----
-| **CS2: `CrossScaleUnification` Deepening (Wave U1–U2A: `SplitDivergence` `↔`, `θ → +∞`, `WH1` `MeasureLedger`, `RG2` `BilateralTower`, `PTO1` `QTree`, `OGP1` 0D→1D `TwoLayerObstruction`) & Oracle-Free `EndogenousDiscovery` Stage 2 (Wave D1–D2: `HistorySplitting` L1, `DynamicStageHandoff` L1, `DiscoveryPhaseBoundary` L2)** | Antigravity (`c95d5566`, Gemini 4 Neon High), 6 Dec | **CLAIMED & IN PROGRESS — Phase 1 (`EXACT_LEAN=0`)** in isolated worktree `theories-fork-20261206-1305-614c2197` (strictly local per Rule 7; zero `lake`/`lean` invocations while `@lean-subtractor` holds `-j 1` slot; zero edits to `lakefile.toml`, `periphery-manifest.json`, `lean-architecture.json`, `FOUNDATION-FREEZE-v1.json`, `Becoming.Kernel.*`, or sibling paths; coordinated with `CC2` `44cfe6c9` & `5a4effd7`). | `theories-fork-20261206-1305-614c2197` | `_process/board/rows/CS2.md`, `experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/`, `experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/` |

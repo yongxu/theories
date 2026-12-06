@@ -19,8 +19,8 @@ class DualModeHostBridgeTests(unittest.TestCase):
         self.assertTrue(ok, msg=f"Host bridge failed: {receipt.get('errors')}")
         self.assertEqual(receipt["status"], "PASS")
         self.assertEqual(receipt["host_axiom_violations"], [])
-        self.assertEqual(receipt["live_lean_compiled_mathlib_count"], 4)
-        self.assertEqual(receipt["sealed_receipt_verified_mathlib_count"], 35)
+        self.assertEqual(receipt["live_lean_compiled_mathlib_count"], 3)
+        self.assertEqual(receipt["sealed_receipt_verified_mathlib_count"], 36)
         self.assertEqual(receipt["mathlib_discharged_count"], 39)
         self.assertEqual(receipt["zero_axiom_verified_count"], 5)
         self.assertEqual(receipt["obligations_verified"], 44)
@@ -28,7 +28,7 @@ class DualModeHostBridgeTests(unittest.TestCase):
 
     def test_rejects_missing_constant_and_budget_violation_mode_a(self) -> None:
         ok, res = mhb.audit_mode_a_live(
-            import_modules=["DaoliGrammarHostBridge"],
+            import_modules=["DaoliL2HostBridge"],
             obligations=[
                 {
                     "global_index": 999,

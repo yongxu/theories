@@ -12,6 +12,8 @@ from enum import Enum
 from fractions import Fraction
 from typing import Any
 
+from daoli import canonical_lexicon as _cl
+
 MAX_SOURCE_BYTES = 1_048_576
 MAX_TOKENS = 65_536
 MAX_NESTING = 256
@@ -130,9 +132,7 @@ class ErrorCode(str, Enum):
     DIV_ZERO = "E-DIV-ZERO"
 
 
-class Totality(str, Enum):
-    TOTAL = "total"
-    PARTIAL = "partial"
+Totality = _cl.Totality
 
 
 class DiagnosticSeverity(str, Enum):
@@ -574,21 +574,12 @@ def load_golden_json(text: str) -> dict[str, Any]:
     return obj
 
 
-CANONICAL_TOKEN_DISAMBIGUATION = tuple(TokenDisambiguationEntry(*row) for row in (
-    ("而", "core.and", "relation composition in relation grammar"),
-    ("非", "core.not", "relational complement in relation grammar"),
-    ("不及", "core.lt", "及 is not a separate reach token here"),
-    ("同于", "core.eq", "同[R] and 界同[L] have separate typed signatures"),
-    ("不逾", "core.le", "逾 alone is strict greater-than"),
-    ("闭", "闭[R] selects core.closed", "bare 闭 selects the scoped concept glyph"),
-    ("核", "核[F] selects core.gfp", "bare 核 selects the scoped concept glyph"),
-    ("通", "通[summary, live] selects core.exact_summary", "拟确[live, summary] uses canonical role order"),
-    ("策", "cmd:策 introduces a policy", "glyph:策 names a concept"),
-    ("读", "cmd:读 introduces a reading", "glyph:读 names a concept"),
-))
+CANONICAL_TOKEN_DISAMBIGUATION = tuple(
+    TokenDisambiguationEntry(*row) for row in _cl.CANONICAL_TOKEN_DISAMBIGUATION_ROWS
+)
 CULTURAL_COLLISION_ADVISORIES = tuple(
     CulturalAdvisory(s, DiagnosticSeverity.WARNING, "Also has an established lexical reading.")
-    for s in ("自闭", "机心", "守信", "无常", "折足")
+    for s in _cl.CULTURAL_COLLISION_SPELLINGS
 )
 
 
@@ -2483,133 +2474,35 @@ def evaluate_finite(expr: Expr, scope: Scope, valuation: dict[str, Any]) -> tupl
 # ---------------------------------------------------------------------------
 
 
-class Wall3Generator(str, Enum):
-    LEAF = "leaf"
-    K_1 = "K_1"
-    K_2 = "K_2"
-    K_3 = "K_3"
-    K_4 = "K_4"
-    K_5 = "K_5"
-    K_6A = "K_6a"
-    K_6B = "K_6b"
-    K_6C = "K_6c"
-
-
-class CggRoleSlot(str, Enum):
-    AGENT = "agent"
-    PATIENT = "patient"
-    SUBJECT = "subject"
-    MEANS = "means"
-    TARGET = "target"
-    CONTEXT = "context"
-    REL = "rel"
-    SCALE = "scale"
-    DOMAIN = "domain"
-    RESULT = "result"
-    BODY = "body"
-
-
-class KernelRoleSlot(str, Enum):
-    ANY = "Any"
-    PREMISE = "Premise"
-    WITNESS = "Witness"
-    DOMAIN = "Domain"
-    VALUE = "Value"
-    PROOF = "Proof"
-    MOTIVE = "Motive"
-    ELIM = "Elim"
-
-
-class RoleSubTag(str, Enum):
-    PRIMARY = "primary"
-    SUBJECT_SUB = "subjectSub"
-    REL_SUB = "relSub"
-    SCALE_SUB = "scaleSub"
-
-
-class KernelStratum(str, Enum):
-    S1 = "S1"
-    S2 = "S2"
-    S3 = "S3"
-    U = "U"
-
-
-_KERNEL_STRATUM_RANK: dict[KernelStratum, int] = {
-    KernelStratum.S1: 1,
-    KernelStratum.S2: 2,
-    KernelStratum.S3: 3,
-}
-
-
-def stratum_le(a: KernelStratum | str, b: KernelStratum | str) -> bool:
-    """Partial stratum order: S1 <= S2 <= S3 and U <= U, with U strictly isolated."""
-    sa = a if isinstance(a, KernelStratum) else KernelStratum(a)
-    sb = b if isinstance(b, KernelStratum) else KernelStratum(b)
-    if sa is KernelStratum.U or sb is KernelStratum.U:
-        return sa is sb
-    return _KERNEL_STRATUM_RANK[sa] <= _KERNEL_STRATUM_RANK[sb]
-
-
-def stratum_join_isolated(a: KernelStratum | str, b: KernelStratum | str) -> KernelStratum | None:
-    """Join-semilattice on {S1, S2, S3}; joining U with any non-U returns None."""
-    sa = a if isinstance(a, KernelStratum) else KernelStratum(a)
-    sb = b if isinstance(b, KernelStratum) else KernelStratum(b)
-    if sa is KernelStratum.U and sb is KernelStratum.U:
-        return KernelStratum.U
-    if sa is KernelStratum.U or sb is KernelStratum.U:
-        return None
-    return sa if _KERNEL_STRATUM_RANK[sa] >= _KERNEL_STRATUM_RANK[sb] else sb
+from daoli.canonical_lexicon import (
+    CGG11_TO_KERNEL8,
+    CHANG_THREE_WAY_SPLIT,
+    CLASSICAL_REDUCTIONS_WALL3,
+    CggRoleSlot,
+    DANG_THREE_WAY_SPLIT,
+    F5_TEMPORAL_LEXICON,
+    IDIOM_DRIFT_CRITERIA,
+    IDIOM_DRIFT_LEXICON,
+    KERNEL8_TO_CGG11,
+    KernelRoleSlot,
+    KernelStratum,
+    RoleSubTag,
+    UNMAPPED_YET_FRAMES,
+    UNMAPPED_YET_GLYPHS,
+    WALL3_ALGEBRA_SPEC,
+    Wall3Generator,
+    classify_surface_token_rule2,
+    embed_kernel8_to_cgg11,
+    project_cgg11_to_kernel8,
+    restore_role_slot_11,
+    role_sub_tag,
+    stratum_join_isolated,
+    stratum_le,
+)
 
 
 ZH23_TO_CGG11: dict[RoleSlot, CggRoleSlot] = {
-    RoleSlot.SUBJECT: CggRoleSlot.SUBJECT,
-    RoleSlot.AGENT: CggRoleSlot.AGENT,
-    RoleSlot.PATIENT: CggRoleSlot.PATIENT,
-    RoleSlot.MEANS: CggRoleSlot.MEANS,
-    RoleSlot.TARGET: CggRoleSlot.TARGET,
-    RoleSlot.LIVE: CggRoleSlot.CONTEXT,
-    RoleSlot.SUMMARY: CggRoleSlot.RESULT,
-    RoleSlot.CTX: CggRoleSlot.CONTEXT,
-    RoleSlot.REL: CggRoleSlot.REL,
-    RoleSlot.STEP_REL: CggRoleSlot.REL,
-    RoleSlot.SRC: CggRoleSlot.AGENT,
-    RoleSlot.DST: CggRoleSlot.PATIENT,
-    RoleSlot.SCALE: CggRoleSlot.SCALE,
-    RoleSlot.LEFT: CggRoleSlot.AGENT,
-    RoleSlot.RIGHT: CggRoleSlot.PATIENT,
-    RoleSlot.HEAD: CggRoleSlot.SUBJECT,
-    RoleSlot.MOD: CggRoleSlot.CONTEXT,
-    RoleSlot.PRED: CggRoleSlot.BODY,
-    RoleSlot.DOMAIN: CggRoleSlot.DOMAIN,
-    RoleSlot.BODY: CggRoleSlot.BODY,
-    RoleSlot.ARG: CggRoleSlot.PATIENT,
-    RoleSlot.RESULT: CggRoleSlot.RESULT,
-    RoleSlot.VALUE: CggRoleSlot.PATIENT,
-}
-
-KERNEL8_TO_CGG11: dict[KernelRoleSlot, CggRoleSlot] = {
-    KernelRoleSlot.ANY: CggRoleSlot.BODY,
-    KernelRoleSlot.PREMISE: CggRoleSlot.CONTEXT,
-    KernelRoleSlot.WITNESS: CggRoleSlot.AGENT,
-    KernelRoleSlot.DOMAIN: CggRoleSlot.DOMAIN,
-    KernelRoleSlot.VALUE: CggRoleSlot.PATIENT,
-    KernelRoleSlot.PROOF: CggRoleSlot.MEANS,
-    KernelRoleSlot.MOTIVE: CggRoleSlot.TARGET,
-    KernelRoleSlot.ELIM: CggRoleSlot.RESULT,
-}
-
-CGG11_TO_KERNEL8: dict[CggRoleSlot, KernelRoleSlot] = {
-    CggRoleSlot.BODY: KernelRoleSlot.ANY,
-    CggRoleSlot.CONTEXT: KernelRoleSlot.PREMISE,
-    CggRoleSlot.AGENT: KernelRoleSlot.WITNESS,
-    CggRoleSlot.DOMAIN: KernelRoleSlot.DOMAIN,
-    CggRoleSlot.PATIENT: KernelRoleSlot.VALUE,
-    CggRoleSlot.MEANS: KernelRoleSlot.PROOF,
-    CggRoleSlot.TARGET: KernelRoleSlot.MOTIVE,
-    CggRoleSlot.RESULT: KernelRoleSlot.ELIM,
-    CggRoleSlot.SUBJECT: KernelRoleSlot.DOMAIN,
-    CggRoleSlot.REL: KernelRoleSlot.PREMISE,
-    CggRoleSlot.SCALE: KernelRoleSlot.DOMAIN,
+    RoleSlot(k.value): v for k, v in _cl.ZH23_TO_CGG11.items()
 }
 
 
@@ -2618,104 +2511,12 @@ def project_zh23_to_cgg11(slot: RoleSlot | str) -> CggRoleSlot:
     return ZH23_TO_CGG11[s]
 
 
-def project_cgg11_to_kernel8(slot: CggRoleSlot | str) -> KernelRoleSlot:
-    s = slot if isinstance(slot, CggRoleSlot) else CggRoleSlot(slot)
-    return CGG11_TO_KERNEL8[s]
-
-
-def embed_kernel8_to_cgg11(slot: KernelRoleSlot | str) -> CggRoleSlot:
-    s = slot if isinstance(slot, KernelRoleSlot) else KernelRoleSlot(slot)
-    return KERNEL8_TO_CGG11[s]
-
-
 def project_zh23_to_kernel8(slot: RoleSlot | str) -> KernelRoleSlot:
     return project_cgg11_to_kernel8(project_zh23_to_cgg11(slot))
 
 
-def role_sub_tag(slot: CggRoleSlot | str) -> RoleSubTag:
-    s = slot if isinstance(slot, CggRoleSlot) else CggRoleSlot(slot)
-    if s is CggRoleSlot.SUBJECT:
-        return RoleSubTag.SUBJECT_SUB
-    if s is CggRoleSlot.REL:
-        return RoleSubTag.REL_SUB
-    if s is CggRoleSlot.SCALE:
-        return RoleSubTag.SCALE_SUB
-    return RoleSubTag.PRIMARY
-
-
-def restore_role_slot_11(kernel_slot: KernelRoleSlot | str, sub_tag: RoleSubTag | str) -> CggRoleSlot:
-    k = kernel_slot if isinstance(kernel_slot, KernelRoleSlot) else KernelRoleSlot(kernel_slot)
-    tag = sub_tag if isinstance(sub_tag, RoleSubTag) else RoleSubTag(sub_tag)
-    if k is KernelRoleSlot.DOMAIN:
-        if tag is RoleSubTag.SUBJECT_SUB:
-            return CggRoleSlot.SUBJECT
-        if tag is RoleSubTag.SCALE_SUB:
-            return CggRoleSlot.SCALE
-        return KERNEL8_TO_CGG11[k]
-    if k is KernelRoleSlot.PREMISE:
-        if tag is RoleSubTag.REL_SUB:
-            return CggRoleSlot.REL
-        return KERNEL8_TO_CGG11[k]
-    return KERNEL8_TO_CGG11[k]
-
-
 CONSTRUCTION_TO_WALL3_GENERATOR: dict[ConstructionKind, Wall3Generator] = {
-    ConstructionKind.MODIFY: Wall3Generator.K_2,
-    ConstructionKind.OBJECT: Wall3Generator.K_1,
-    ConstructionKind.SUBJECT_PRED: Wall3Generator.K_1,
-    ConstructionKind.RESULTATIVE: Wall3Generator.K_4,
-    ConstructionKind.COORDINATE: Wall3Generator.K_3,
-}
-
-WALL3_ALGEBRA_SPEC: dict[str, dict[str, Any]] = {
-    "K_1": {
-        "name": "Predicative Role-Typed Abstraction & Application",
-        "symbol": "Pi / Lam / App (Let derived)",
-        "padoa_theorem": "wall3_k1_app_pi_independent",
-        "subsumes": ("C5_extract", "C8_valence"),
-    },
-    "K_2": {
-        "name": "Single-Carrier Subtype & Asymmetric Fiber Refinement",
-        "symbol": "Subtype / Restrict / Sigma",
-        "padoa_theorem": "wall3_k2_sigma_refine_independent",
-        "subsumes": ("C1_modify", "C2_fiber", "C5_bearer"),
-    },
-    "K_3": {
-        "name": "Cartesian Product & Conjunction (Swap derived)",
-        "symbol": "Prod / Meet / Swap",
-        "padoa_theorem": "wall3_k3_prod_sym_independent",
-        "subsumes": ("C6_mutual", "COORDINATE"),
-    },
-    "K_4": {
-        "name": "Quotient, Contextual Summary & Fiber-Pin",
-        "symbol": "ContextEq / ExactSummary / FiberPin",
-        "padoa_theorem": "wall3_k4_quotient_fiber_independent",
-        "subsumes": ("C3_quotient_blindness", "C4_frame", "C8_fiber_pin"),
-    },
-    "K_5": {
-        "name": "Inductive / Coinductive Fixed Point (Reach & Box derived)",
-        "symbol": "Lfp / Gfp / Box / Reach",
-        "padoa_theorem": "wall3_k5_fixpoint_independent",
-        "subsumes": ("C7_redup_iter",),
-    },
-    "K_6a": {
-        "name": "Firewall 1 Empirical Finite-Window Gate",
-        "symbol": "WindowClosed / finiteWindow",
-        "padoa_theorem": "wall3_k6a_fw1_gate_independent",
-        "stratum": "S2",
-    },
-    "K_6b": {
-        "name": "Firewall 2 Normative Taint & ParamIndep Gate",
-        "symbol": "ParamIndep / TaintEffect / empty_dyn",
-        "padoa_theorem": "wall3_k6b_fw2_gate_independent",
-        "stratum": "S3",
-    },
-    "K_6c": {
-        "name": "Wall 4 Stratified Meta-Reference Gate",
-        "symbol": "Quote_n / L_{n+1} / Level",
-        "padoa_theorem": "wall3_k6c_wall4_gate_independent",
-        "stratum": "U",
-    },
+    ConstructionKind(k.value): v for k, v in _cl.CONSTRUCTION_TO_WALL3_GENERATOR.items()
 }
 
 
@@ -2746,143 +2547,6 @@ def classify_wall3_generator(item: Expr | ConstructionKind) -> Wall3Generator:
     return Wall3Generator.LEAF
 
 
-IDIOM_DRIFT_CRITERIA: tuple[tuple[str, str], ...] = (
-    ("T1", "Non-compositionality: meaning(AB) != eval(K_k(A, B))"),
-    ("T2", "Diachronic irreversibility: historical shift severed synchronic trace"),
-    ("T3", "Atomic holistic binding: bound as Term.Const(holistic_id)"),
-    ("T4", "Rule 2 & Firewall honesty: explicit idiom_drift tag, never erases unmapped_yet"),
-)
-
-IDIOM_DRIFT_LEXICON: dict[str, dict[str, Any]] = {
-    "东西": {
-        "word": "东西",
-        "tag": "idiom_drift",
-        "criteria": ("T1", "T2", "T3", "T4"),
-        "target_coord": "domain_entity_carrier",
-        "literal_parts": ("东", "西"),
-    },
-    "马上": {
-        "word": "马上",
-        "tag": "idiom_drift",
-        "criteria": ("T1", "T2", "T3", "T4"),
-        "target_coord": "temporal_immediate",
-        "literal_parts": ("马", "上"),
-    },
-    "左右": {
-        "word": "左右",
-        "tag": "idiom_drift_when_approx",
-        "criteria": ("T1", "T2", "T3", "T4"),
-        "target_coord": "approx_neighborhood",
-        "compositional_coord": "chiral_pair",
-        "compositional_generator": "K_3",
-        "literal_parts": ("左", "右"),
-    },
-}
-
-UNMAPPED_YET_GLYPHS: frozenset[str] = frozenset({"如"})
-UNMAPPED_YET_FRAMES: dict[str, tuple[str, ...]] = {
-    "假如": ("假", "如"),
-    "如果": ("如", "果"),
-    "如何": ("如", "何"),
-}
-
-CLASSICAL_REDUCTIONS_WALL3: dict[str, tuple[str, ...]] = {
-    "否则": ("不", "然", "则"),
-}
-
-DANG_THREE_WAY_SPLIT: dict[str, dict[str, str]] = {
-    "当[↔]": {"glyph": "即", "substrate_group": "logic_combinators", "stratum": "S1"},
-    "当[now]": {"glyph": "今", "substrate_group": "aspect_and_degree_operators", "stratum": "S1"},
-    "当[O]": {"glyph": "应", "substrate_group": "normative_modals_fw2", "stratum": "S3"},
-}
-
-CHANG_THREE_WAY_SPLIT: dict[str, dict[str, str]] = {
-    "常[恒]": {"glyph": "恒", "substrate_group": "aspect_and_degree_operators", "stratum": "S1", "time_atom": "dao"},
-    "常[频]": {"glyph": "频", "substrate_group": "finite_empirical_monitor", "stratum": "S2", "time_atom": "ji"},
-    "常[纲]": {"glyph": "纲", "substrate_group": "normative_modals_fw2", "stratum": "S3", "time_atom": "wei"},
-}
-
-F5_TEMPORAL_LEXICON: dict[str, dict[str, str]] = {
-    "永": {"time_atom": "dao", "stratum": "S1", "role": "eternal_invariant"},
-    "恒": {"time_atom": "dao", "stratum": "S1", "role": "constant_invariant"},
-    "常@恒": {"time_atom": "dao", "stratum": "S1", "role": "constant_invariant"},
-    "始": {"time_atom": "dao", "stratum": "S1", "role": "initial_boundary_t0"},
-    "终": {"time_atom": "dao", "stratum": "S1", "role": "terminal_boundary"},
-    "尽": {"time_atom": "dao", "stratum": "S1", "role": "exhaustion_bound"},
-    "已": {"time_atom": "ji", "stratum": "S2", "role": "closed_past"},
-    "既": {"time_atom": "ji", "stratum": "S2", "role": "perfective_past"},
-    "曾": {"time_atom": "ji", "stratum": "S2", "role": "experiential_past"},
-    "常@频": {"time_atom": "ji", "stratum": "S2", "role": "empirical_frequency"},
-    "先": {"time_atom": "ji", "stratum": "S1", "role": "prior_predecessor"},
-    "早": {"time_atom": "ji", "stratum": "S1", "role": "early_phase"},
-    "仍": {"time_atom": "ji", "stratum": "S2", "role": "persistence_from_past"},
-    "今": {"time_atom": "jin", "stratum": "S1", "role": "present_pt_anchor"},
-    "当@今": {"time_atom": "jin", "stratum": "S1", "role": "present_pt_anchor"},
-    "乃": {"time_atom": "jin", "stratum": "S1", "role": "consequent_transition"},
-    "遂": {"time_atom": "jin", "stratum": "S1", "role": "顺势遂行_sequential_now"},
-    "渐": {"time_atom": "jin", "stratum": "S1", "role": "continuous_drift"},
-    "顿": {"time_atom": "jin", "stratum": "S1", "role": "abrupt_phase_jump"},
-    "愈": {"time_atom": "jin", "stratum": "S1", "role": "accelerating_gradient"},
-    "将": {"time_atom": "wei", "stratum": "S1", "role": "future_projection"},
-    "未": {"time_atom": "wei", "stratum": "S1", "role": "not_yet_open_future"},
-    "暂": {"time_atom": "wei", "stratum": "S1", "role": "transient_window"},
-    "后": {"time_atom": "wei", "stratum": "S1", "role": "posterior_successor"},
-    "晚": {"time_atom": "wei", "stratum": "S1", "role": "late_phase"},
-    "待": {"time_atom": "wei", "stratum": "S1", "role": "weak_until_open"},
-    "再": {"time_atom": "wei", "stratum": "S1", "role": "recurrence_step"},
-    "常@纲": {"time_atom": "wei", "stratum": "S3", "role": "normative_precept"},
-}
-
-_DANG_SAFE_WORDS: tuple[str, ...] = (
-    "当@即", "当@今", "当@应", "当下", "当前", "当时", "适当", "恰当", "相当", "应当", "当然", "当选", "当做", "当作", "当成", "担当",
-)
-_CHANG_SAFE_WORDS: tuple[str, ...] = (
-    "常@恒", "常@频", "常@纲", "正常", "异常", "非常", "日常", "通常", "寻常", "经常", "常常", "常见", "常用", "常驻", "常态",
-)
-_TEMPORAL_CLAUSE_MARKERS: tuple[tuple[str, tuple[str, ...]], ...] = (
-    ("ji", ("过去", "曾经", "以前", "历史", "先前", "去年", "前年", "三年", "多年", "向来", "一向", "早已", "已经", "常@频", "经常", "常常", "陈读", "冻符", "已", "曾", "既")),
-    ("jin", ("现在", "当下", "目前", "此刻", "当前", "正在", "如今", "眼前", "今天", "今日", "当@今", "马上", "序读", "活柄", "今")),
-    ("wei", ("未来", "以后", "今后", "将来", "即将", "快要", "将会", "当@应", "常@纲", "应当", "应该", "必须", "愿", "将", "未", "暂")),
-    ("dao", ("永远", "永恒", "始终", "永不", "一直", "总是", "必然", "必定", "常@恒", "永证", "恒", "永", "必")),
-)
-_NORMATIVE_MARKERS: tuple[str, ...] = ("应当", "应该", "必须", "当@应", "常@纲", "愿", "勿", "应")
-_META_DENIAL_MARKERS: tuple[str, ...] = (
-    "并非", "绝非", "不能说", "不意味着", "推不出", "无法推出", "不等于",
-    "并不是", "并不代表", "并不能说明", "不能由", "不能从",
-)
-
-
-def _detect_unsplit_homographs(clause: str) -> list[dict[str, Any]]:
-    leaks: list[dict[str, Any]] = []
-    masked_dang = clause
-    for w in _DANG_SAFE_WORDS:
-        masked_dang = masked_dang.replace(w, "")
-    if "当且仅当" in masked_dang:
-        leaks.append({
-            "code": "E-CGG-FW2-DANG-LEAK",
-            "token": "当且仅当",
-            "allowed_splits": ("当@即", "当@今", "当@应"),
-        })
-        masked_dang = masked_dang.replace("当且仅当", "")
-    if "当" in masked_dang:
-        leaks.append({
-            "code": "E-CGG-FW2-DANG-LEAK",
-            "token": "当",
-            "allowed_splits": ("当@即", "当@今", "当@应"),
-        })
-
-    masked_chang = clause
-    for w in _CHANG_SAFE_WORDS:
-        masked_chang = masked_chang.replace(w, "")
-    if "常" in masked_chang:
-        leaks.append({
-            "code": "E-CGG-FW2-CHANG-LEAK",
-            "token": "常",
-            "allowed_splits": ("常@恒", "常@频", "常@纲"),
-        })
-    return leaks
-
-
 def audit_everyday_temporal_mix(text: str) -> dict[str, Any]:
     """Audit mixed past/present/future/eternal everyday Chinese clauses via V4 TimeSupport + FW1/FW2."""
     from daoli.cgg_reference import TimeAtom, TimeSupport
@@ -2910,7 +2574,7 @@ def audit_everyday_temporal_mix(text: str) -> dict[str, Any]:
         found_atoms: list[str] = []
         matched_markers: dict[str, list[str]] = {}
         clause_ts = TimeSupport.empty()
-        for atom_key, markers in _TEMPORAL_CLAUSE_MARKERS:
+        for atom_key, markers in _cl.TEMPORAL_CLAUSE_MARKERS:
             hits = [m for m in markers if m in clause]
             if hits:
                 found_atoms.append(atom_key)
@@ -2918,11 +2582,11 @@ def audit_everyday_temporal_mix(text: str) -> dict[str, Any]:
                 clause_ts = clause_ts.join(TimeSupport.singleton(atom_map[atom_key]))
         ts_total = ts_total.join(clause_ts)
 
-        leaks = _detect_unsplit_homographs(clause)
+        leaks = _cl.detect_unsplit_homographs(clause)
         for lk in leaks:
             homograph_leaks.append({"clause_index": idx, "clause": clause, **lk})
 
-        norm_hits = [m for m in _NORMATIVE_MARKERS if m in clause]
+        norm_hits = [m for m in _cl.NORMATIVE_MARKERS if m in clause]
         clause_norm = bool(norm_hits) or any(lk["token"].startswith("当") for lk in leaks)
         if clause_norm:
             has_normative = True
@@ -2950,7 +2614,7 @@ def audit_everyday_temporal_mix(text: str) -> dict[str, Any]:
 
     raw_fw1_leap = ts_total.fw1_past_to_eternal_mix() or ("永证" in text)
     raw_fw2_leap = has_descriptive and has_normative
-    meta_denial_hits = [m for m in _META_DENIAL_MARKERS if m in text]
+    meta_denial_hits = [m for m in _cl.META_DENIAL_MARKERS if m in text]
     has_meta_denial = bool(meta_denial_hits) and not homograph_leaks
     fw1_meta_denial = raw_fw1_leap and has_meta_denial
     fw2_meta_denial = raw_fw2_leap and has_meta_denial
@@ -2972,83 +2636,4 @@ def audit_everyday_temporal_mix(text: str) -> dict[str, Any]:
         "requires_track_split": needs_split,
         "recommended_tracks": tracks,
     }
-
-
-def classify_surface_token_rule2(token: str, *, context_tag: str = "") -> dict[str, Any]:
-    """Classify Rule 2 boundary tokens (idiom_drift, unmapped_yet, 当 split, 否则 expansion)."""
-    if token in UNMAPPED_YET_GLYPHS:
-        return {
-            "token": token,
-            "rule2_tag": "unmapped_yet",
-            "stratum": "S1",
-            "preserved": True,
-            "note": "依然未知 (Rule 2: zero hits != deadwood)",
-        }
-    if token in UNMAPPED_YET_FRAMES:
-        return {
-            "token": token,
-            "rule2_tag": "unmapped_yet_frame",
-            "parts": UNMAPPED_YET_FRAMES[token],
-            "unmapped_part": "如",
-            "stratum": "S1",
-        }
-    if token in IDIOM_DRIFT_LEXICON:
-        entry = dict(IDIOM_DRIFT_LEXICON[token])
-        if token == "左右" and context_tag == "chiral_pair":
-            return {
-                "token": token,
-                "rule2_tag": "compositional",
-                "algebra_ctor": "K_3",
-                "target_coord": "chiral_pair",
-                "stratum": "S1",
-            }
-        return {
-            "token": token,
-            "rule2_tag": entry["tag"],
-            "criteria": entry["criteria"],
-            "target_coord": entry["target_coord"],
-            "stratum": "S1",
-        }
-    if token in CLASSICAL_REDUCTIONS_WALL3:
-        return {
-            "token": token,
-            "rule2_tag": "closed_reduction",
-            "expansion": CLASSICAL_REDUCTIONS_WALL3[token],
-            "lean_anchor": "StructuralBasis.MinimalGenerators.fouze_iff_not_then",
-            "stratum": "S1",
-        }
-    if token == "当":
-        if context_tag in DANG_THREE_WAY_SPLIT:
-            split = DANG_THREE_WAY_SPLIT[context_tag]
-            return {
-                "token": token,
-                "rule2_tag": "dang_split_resolved",
-                "resolved_glyph": split["glyph"],
-                "substrate_group": split["substrate_group"],
-                "stratum": split["stratum"],
-            }
-        return {
-            "token": token,
-            "rule2_tag": "homograph_requires_split",
-            "error_code": "COMPILE_ERROR:HOMOGRAPH_AMBIGUITY",
-            "allowed_splits": tuple(DANG_THREE_WAY_SPLIT.values()),
-        }
-    if token == "常":
-        if context_tag in CHANG_THREE_WAY_SPLIT:
-            split = CHANG_THREE_WAY_SPLIT[context_tag]
-            return {
-                "token": token,
-                "rule2_tag": "chang_split_resolved",
-                "resolved_glyph": split["glyph"],
-                "substrate_group": split["substrate_group"],
-                "stratum": split["stratum"],
-                "time_atom": split["time_atom"],
-            }
-        return {
-            "token": token,
-            "rule2_tag": "homograph_requires_split",
-            "error_code": "COMPILE_ERROR:HOMOGRAPH_AMBIGUITY",
-            "allowed_splits": tuple(CHANG_THREE_WAY_SPLIT.values()),
-        }
-    return {"token": token, "rule2_tag": "compositional"}
 

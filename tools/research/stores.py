@@ -60,6 +60,8 @@ STORES = (
           'wisdom or system', 'record', strict_skips=True, owner='field:owner'),
     Store('wisdom-checks', ('theories/becoming/results/wisdom/checks/*',), "a second reader's verdicts", 'pass',
           strict_skips=True, owner='field:owner'),
+    Store('wisdom-divergence-kinds', ('theories/becoming/results/wisdom/divergence_kinds/*',), 'divergence kind classifications', 'pass',
+          strict_skips=True, owner='field:owner'),
     Store('wisdom-maps', ('theories/becoming/results/wisdom/maps/*.json',), "a law's map: the situations its laws tell apart",
           'record', strict_skips=True, owner='field:owner'),
     Store('wisdom-registry', ('theories/becoming/results/wisdom/registry.json', 'theories/becoming/results/wisdom/ir.json'),
@@ -140,6 +142,13 @@ def owner_of(path, root=ROOT, rev=None):
         try:
             return (json.loads(body) or {}).get(s.owner[6:]) if body else None
         except json.JSONDecodeError:
+            if s.grain == 'pass' and body:
+                for line in body.splitlines():
+                    if line.strip():
+                        try:
+                            return (json.loads(line) or {}).get(s.owner[6:])
+                        except json.JSONDecodeError:
+                            return None
             return None
     return None
 

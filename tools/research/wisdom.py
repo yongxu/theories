@@ -1266,6 +1266,13 @@ def check_links(rows, reg, said, recs, rep, elsewhere=None, root=None, maps=None
             rep.warn(where, 'read_by owed')
         if not isinstance(d.get('checked'), bool):
             rep.warn(where, 'checked should be true or false')
+        div_kind = d.get('divergence_kind')
+        if div_kind is not None:
+            allowed_div = set(reg.get('divergence_kinds') or ('normative', 'unproved-dynamics', 'mixed'))
+            if rel != 'divergence':
+                rep.err(where, f'divergence_kind is only allowed on divergence links, not {rel!r}')
+            elif div_kind not in allowed_div:
+                rep.err(where, f'divergence_kind {div_kind!r} not in {sorted(allowed_div)}')
         check_situations(where, d, recs, rep, root, maps)
 
 
@@ -1405,6 +1412,21 @@ def check_folders(folders, others, reg, root, rep):
             held = [h for h in ids[('terms', tid)] if h[0] != f]
             if held and (held[0][0] in extra or folders.index(held[0][0]) < folders.index(f)):
                 rep.err(w0, f'term {tid} is also held at {held[0][1]}: one system\'s word is defined once; cite it, do not copy it')
+    store_dir = os.path.join(root, os.path.relpath(STORE, ROOT)) if root else STORE
+    div_kinds = load_divergence_kinds(store_dir, reg, rep)
+    if div_kinds:
+        div_pairs = set()
+        for rows in list(rows_by.values()) + list(extra.values()):
+            for _, d in rows['links']:
+                if isinstance(d, dict) and not is_crosswalk_link(d) and d.get('relation') == 'divergence':
+                    w = d.get('wisdom')
+                    for x in ([w] if isinstance(w, str) or w is None else w):
+                        if isinstance(x, str):
+                            div_pairs.add((d.get('saying'), x))
+        for (sid, wid) in div_kinds:
+            if (sid, wid) not in div_pairs:
+                rep.err(os.path.join(store_dir, 'divergence_kinds'),
+                        f'divergence_kinds entry ({sid}, {wid}) does not match any relation=="divergence" link')
     return rows_by
 
 
@@ -1427,6 +1449,7 @@ CREATE TABLE wisdom_derivation (saying TEXT NOT NULL, from_saying TEXT, from_wor
 CREATE TABLE wisdom_link (saying TEXT NOT NULL, wisdom TEXT, pass TEXT NOT NULL, is_record INTEGER NOT NULL,
   relation TEXT NOT NULL CHECK (relation IN ({relations}, 'paradigm-gloss')), part TEXT, note TEXT, read_by TEXT, checked INTEGER,
   second TEXT, second_relation TEXT, second_reason TEXT, origin TEXT NOT NULL, link_id INTEGER NOT NULL,
+  divergence_kind TEXT CHECK (divergence_kind IS NULL OR divergence_kind IN ({divergence_kinds})),
   CHECK (wisdom IS NOT NULL OR relation = 'no-counterpart'));
 CREATE TABLE wisdom_crosswalk_link (saying TEXT NOT NULL, carried TEXT NOT NULL, relation TEXT, agreement_of TEXT,
   pass TEXT NOT NULL, link_order INTEGER, origin TEXT NOT NULL, link_id INTEGER NOT NULL);
@@ -1535,14 +1558,61 @@ def second_reads(store=STORE):
     return out
 
 
-def index_tables(conn, rows_by, reg, recs, checks=None, maps=None, wisdoms=None):
+def load_divergence_kinds(store=STORE, reg=None, rep=None):
+    """Sidecar divergence_kind classifications from divergence_kinds/*.jsonl, keyed by (saying, wisdom)."""
+    out = {}
+    d = os.path.join(store, 'divergence_kinds')
+    if not os.path.isdir(d):
+        return out
+    allowed = set((reg or {}).get('divergence_kinds') or ('normative', 'unproved-dynamics', 'mixed'))
+    local_rep = rep if rep is not None else Report()
+    for fname in sorted(os.listdir(d)):
+        if not fname.endswith('.jsonl'):
+            continue
+        path = os.path.join(d, fname)
+        for where, row in read_jsonl(path, local_rep):
+            if not isinstance(row, dict):
+                local_rep.err(where, 'divergence_kinds entry must be a JSON object')
+                continue
+            sid = row.get('saying')
+            wid = row.get('wisdom')
+            dk = row.get('divergence_kind')
+            owner = row.get('owner')
+            reason = row.get('reason')
+            if not isinstance(sid, str) or not sid:
+                local_rep.err(where, 'divergence_kinds entry missing saying')
+                continue
+            if not isinstance(wid, str) or not wid:
+                local_rep.err(where, 'divergence_kinds entry missing wisdom')
+                continue
+            if dk not in allowed:
+                local_rep.err(where, f'divergence_kind {dk!r} not in {sorted(allowed)}')
+                continue
+            if not isinstance(owner, str) or not owner.strip():
+                local_rep.err(where, 'divergence_kinds entry missing owner')
+                continue
+            if not isinstance(reason, str) or not reason.strip():
+                local_rep.err(where, 'divergence_kinds entry missing non-empty reason')
+                continue
+            key = (sid, wid)
+            if key in out:
+                local_rep.err(where, f'duplicate divergence_kinds entry for ({sid}, {wid})')
+                continue
+            out[key] = row
+    return out
+
+
+def index_tables(conn, rows_by, reg, recs, checks=None, maps=None, wisdoms=None, div_kinds=None):
     """Fill the wisdom tables into an open SQLite connection (the map's index, or a file of its own)."""
+    div_allowed = reg.get('divergence_kinds') or ('normative', 'unproved-dynamics', 'mixed')
     conn.executescript(SCHEMA.format(forms=_q(reg['forms']), bases=_q(reg['bases']), withheld=_q(reg['withheld']),
                                      kinds=_q(reg['derive_kinds']), relations=_q(reg['relations']),
-                                     nrel=_q(reg['notion_relations']), situation_kinds=_q(SITUATION_KINDS)))
+                                     nrel=_q(reg['notion_relations']), situation_kinds=_q(SITUATION_KINDS),
+                                     divergence_kinds=_q(div_allowed)))
     checks = second_reads() if checks is None else checks
     maps = maps or {}
     wisdoms = wisdoms or {}
+    div_kinds = div_kinds or {}
     for wid, (wpath, w) in sorted(wisdoms.items()):
         if not isinstance(w, dict):
             continue
@@ -1641,10 +1711,13 @@ def index_tables(conn, rows_by, reg, recs, checks=None, maps=None, wisdoms=None)
             for x in ([w] if isinstance(w, str) or w is None else w):
                 v = checks.get((d.get('saying'), x)) or {}
                 link_id += 1
-                conn.execute('INSERT INTO wisdom_link VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                div_kind = None
+                if d.get('relation') == 'divergence':
+                    div_kind = d.get('divergence_kind') or (div_kinds.get((d.get('saying'), x)) or {}).get('divergence_kind')
+                conn.execute('INSERT INTO wisdom_link VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
                              (d.get('saying'), x, pid, int(x in recs) if x else 0, d.get('relation'), d.get('part'), d.get('note'),
                               d.get('read_by'), int(bool(d.get('checked'))), v.get('verdict'), v.get('relation'), v.get('reason'),
-                              os.path.relpath(where, ROOT), link_id))
+                              os.path.relpath(where, ROOT), link_id, div_kind))
                 if d.get('relation') == 'paradigm-gloss':
                     lang, sid = d['language'], d['saying']
                     conn.execute('INSERT INTO wisdom_gloss VALUES (?,?,?,?,?)',
@@ -1713,7 +1786,8 @@ def index_store(conn, root=ROOT):
     rows_by = {folder: gather(folder, report) for folder in store_passes(os.path.join(store, 'passes'))}
     if report.errors:
         raise ValueError(report.errors[0])
-    index_tables(conn, rows_by, reg, record_ids(root) or set(), checks=second_reads(store), maps=load_maps(root), wisdoms=load_wisdoms(root))
+    index_tables(conn, rows_by, reg, record_ids(root) or set(), checks=second_reads(store),
+                 maps=load_maps(root), wisdoms=load_wisdoms(root), div_kinds=load_divergence_kinds(store, reg))
 
 
 SEMITIC_MARKS = re.compile('[\u0591-\u05C7\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]')
@@ -2015,10 +2089,11 @@ def frontier_page(conn):
            'see the wisdom, so follow that" ([his words](../../../../../sources/15-codex-theory-conversations/2026-12-01-follow-where-we-cannot-see-the-wisdom.md)).', '',
            'Each saying is read against the laws it bears on. **Proved** counts the links a law proves (agreement or scope); '
            '**beside** counts divergence, where a law speaks to the saying\'s matter and proves neither it nor its negation; '
-           '**unreached** counts no-counterpart, where no law speaks to it. A divergence is of two kinds the counts do not '
-           'separate: a value the saying asserts, which no statement of the dynamics entails (Firewall 2) and which belongs to '
-           'the open offer of 生生, not to the laws; and a claim about the dynamics no law proves yet, which is the frontier. '
-           'The notes of each link say which.', '']
+           '**unreached** counts no-counterpart, where no law speaks to it. A divergence is of two distinct kinds '
+           '(separated below where classified, while unclassified links remain honestly `unclassified` / `unmapped_yet` per Rule 2): '
+           'a normative claim the saying asserts, which no statement of the dynamics entails (Firewall 2 `独 ⊭`) and which belongs to '
+           'the open offer of 生生 (`向〔生〕`), not to the laws; and a claim about the dynamics no law proves yet (`unproved-dynamics`, '
+           'the open dynamical frontier `理 ⊢`). The notes of each link say which.', '']
     tot = dict(conn.execute('SELECT relation, COUNT(*) FROM wisdom_link GROUP BY relation').fetchall())
     formal = ('agreement', 'scope', 'situational', 'divergence', 'contrary-reading', 'no-counterpart')
     n = sum(tot.get(rel, 0) for rel in formal) or 1
@@ -2026,6 +2101,24 @@ def frontier_page(conn):
     for r in formal:
         if r in tot:
             out.append(f'| {r} | {tot[r]} | {100 * tot[r] / n:.0f}% |')
+    div_total = tot.get('divergence', 0)
+    if div_total > 0:
+        div_rows = conn.execute(
+            "SELECT COALESCE(divergence_kind, 'unclassified'), COUNT(*) FROM wisdom_link "
+            "WHERE relation = 'divergence' GROUP BY 1"
+        ).fetchall()
+        div_counts = dict(div_rows)
+        out += ['', '### Divergence split: Firewall 2 (`独 ⊭`) vs. Open Dynamical Frontier (`理 ⊢`)', '',
+                '| Divergence kind | Meaning | Links | Share of divergence |', '|---|---|---:|---:|']
+        kind_desc = (
+            ('normative', 'Firewall 2 (`独 ⊭`): value, duty, ground, or ought outside bare dynamics'),
+            ('unproved-dynamics', 'Open Dynamical Frontier (`理 ⊢`): causal/structural claim not yet proved'),
+            ('mixed', 'Both a normative orientation claim and an unproved dynamical claim'),
+            ('unclassified', 'Not yet split (`unmapped_yet` per Rule 2; see link notes)'),
+        )
+        for k, desc in kind_desc:
+            c = div_counts.get(k, 0)
+            out.append(f'| `{k}` | {desc} | {c} | {100 * c / div_total:.1f}% |')
     curated_standing = {
         wid: (reg if st == 'no-law' and reg in ('normative', 'translation') else st)
         for wid, st, reg in conn.execute('SELECT id, standing, register FROM wisdom_node').fetchall()
@@ -2080,6 +2173,22 @@ def frontier_page(conn):
         for system, sid, text in items:
             t = ' '.join((text or '').split())
             out.append(f'- `{sid}` ({system})' + (f': {_html.escape(t[:90])}{"…" if len(t) > 90 else ""}' if t else ''))
+        out.append('')
+    unproved_rows = conn.execute(
+        "SELECT l.saying, l.wisdom, l.is_record, l.part, l.note FROM wisdom_link l "
+        "WHERE l.relation = 'divergence' AND l.divergence_kind = 'unproved-dynamics' "
+        "ORDER BY l.wisdom, l.saying LIMIT 30"
+    ).fetchall()
+    if unproved_rows:
+        out += ['## Open dynamical frontier (`unproved-dynamics` divergences)', '',
+                'Sample of divergence links classified as asserting unproved dynamical/structural mechanisms (queue for future Lean, distinct from Firewall 2 normative claims):', '']
+        for sid, w, is_rec, part, note in unproved_rows:
+            target_lbl = f'[{w}]({w}.md)' if (is_rec or w in curated_standing) else (f'`{w}`' if w else '`(none)`')
+            snip_src = (part or note or '').strip()
+            snip = ' '.join(snip_src.split())
+            if len(snip) > 120:
+                snip = snip[:120] + '…'
+            out.append(f'- `{sid}` → {target_lbl}' + (f': {_html.escape(snip)}' if snip else ''))
         out.append('')
     return '\n'.join(out).rstrip() + '\n'
 
@@ -2615,7 +2724,9 @@ def cmd_find(argv, default_root=ROOT):
                             if os.path.isfile(os.path.join(root, os.path.relpath(REGISTRY, ROOT))) else REGISTRY)
         conn = sqlite3.connect(':memory:')
         rows_by = check_folders(store_passes(passes_dir), [], reg, root, Report())
-        index_tables(conn, rows_by, reg, record_ids(root) or set(), checks={}, maps=load_maps(root), wisdoms=load_wisdoms(root))
+        store_dir = os.path.join(root, os.path.relpath(STORE, ROOT))
+        index_tables(conn, rows_by, reg, record_ids(root) or set(), checks={}, maps=load_maps(root),
+                     wisdoms=load_wisdoms(root), div_kinds=load_divergence_kinds(store_dir, reg))
         sids = search(conn, a.query, limit=a.limit)
         print(f'Store sayings matching {a.query!r}: {len(sids)}')
         for sid in sids:
@@ -2755,7 +2866,8 @@ def cmd_land(argv, default_root=ROOT):
         store_dir = os.path.join(root, os.path.relpath(STORE, ROOT))
         conn = sqlite3.connect(':memory:')
         rows_by = check_folders(store_passes(passes_dir), [], reg, root, Report())
-        index_tables(conn, rows_by, reg, record_ids(root) or set(), checks=second_reads(store_dir), maps=load_maps(root), wisdoms=load_wisdoms(root))
+        index_tables(conn, rows_by, reg, record_ids(root) or set(), checks=second_reads(store_dir),
+                     maps=load_maps(root), wisdoms=load_wisdoms(root), div_kinds=load_divergence_kinds(store_dir, reg))
         n_pages = write_pages(pages_dir, conn, root)
     print(f'Landed {a.read_id} at {dest} ({n_pages} pages updated)')
     return 0
@@ -2797,7 +2909,9 @@ def main(argv=None):
         if target != ':memory:' and os.path.exists(target):
             os.remove(target)
         conn = sqlite3.connect(target)
-        index_tables(conn, rows_by, reg, record_ids(root) or set(), maps=load_maps(root), wisdoms=load_wisdoms(root))
+        store_dir = os.path.join(root, os.path.relpath(STORE, ROOT))
+        index_tables(conn, rows_by, reg, record_ids(root) or set(), maps=load_maps(root), wisdoms=load_wisdoms(root),
+                     div_kinds=load_divergence_kinds(store_dir, reg))
         if a.command == 'pages':
             if not a.out and not a.folders and not a.repo and a.registry == REGISTRY:
                 a.out = PAGES
@@ -2809,7 +2923,9 @@ def main(argv=None):
             print(f'index written to {a.db}')
     elif not rep.errors and not a.folders and os.path.isdir(os.path.join(root, os.path.relpath(PAGES, ROOT))):
         conn = sqlite3.connect(':memory:')       # the committed pages must be what the store writes now
-        index_tables(conn, rows_by, reg, record_ids(root) or set(), maps=load_maps(root), wisdoms=load_wisdoms(root))
+        store_dir = os.path.join(root, os.path.relpath(STORE, ROOT))
+        index_tables(conn, rows_by, reg, record_ids(root) or set(), maps=load_maps(root), wisdoms=load_wisdoms(root),
+                     div_kinds=load_divergence_kinds(store_dir, reg))
         stale = pages_behind(conn, os.path.join(root, os.path.relpath(PAGES, ROOT)), root)
         if stale:
             rep.err(os.path.relpath(PAGES, ROOT), f'{len(stale)} pages are behind the store (e.g. {", ".join(stale[:3])}): '

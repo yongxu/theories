@@ -80,7 +80,7 @@ const STAGE_CATALOG = [
   { id: "20", tags: ["bridge"], sealOnly: false },
   { id: "21", tags: ["cgg"], sealOnly: false },
   { id: "21b", tags: ["cgg"], sealOnly: false },
-  { id: "22", tags: ["stage0", "elab", "smt", "web"], sealOnly: false },
+  { id: "22", tags: ["stage0", "elab", "smt", "web", "cgg"], sealOnly: false },
   { id: "23", tags: ["kernel", "lean"], sealOnly: true },
 ];
 const ALL_STAGE_IDS = STAGE_CATALOG.map((s) => s.id);
@@ -231,7 +231,7 @@ function computePlan(opts) {
             ...TAG_WASMS.smt,
             ...TAG_WASMS.cgg,
           ],
-          ["5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "21b"],
+          ["5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "21b", "22"],
         );
       } else if (
         f.startsWith("daoli-wasm/crates/daoli-stage0/") ||
@@ -240,14 +240,14 @@ function computePlan(opts) {
         f === "daoli-wasm/tests/test_bootstrap_phase4b.mjs" ||
         f === "daoli-wasm/tests/test_phase4b_proofs.mjs"
       ) {
-        addBuild(TAG_CRATES.stage0, TAG_WASMS.stage0, ["8", "9", "10", "11"]);
+        addBuild(TAG_CRATES.stage0, TAG_WASMS.stage0, ["8", "9", "10", "11", "22"]);
       } else if (
         f.startsWith("daoli-wasm/crates/daoli-goal/") ||
         f.startsWith("daoli-wasm/crates/daoli-elab/") ||
         f.startsWith("daoli-wasm/crates/daoli-elab-wasm/") ||
         f === "daoli-wasm/tests/test_elab_wasm.mjs"
       ) {
-        addBuild(["daoli-goal", ...TAG_CRATES.elab], TAG_WASMS.elab, ["12", "13"]);
+        addBuild(["daoli-goal", ...TAG_CRATES.elab], TAG_WASMS.elab, ["12", "13", "22"]);
       } else if (
         f.startsWith("daoli-wasm/crates/daoli-smt/") ||
         f.startsWith("daoli-wasm/crates/daoli-smt-wasm/") ||
@@ -256,14 +256,25 @@ function computePlan(opts) {
         addBuild(
           [...TAG_CRATES.smt, ...TAG_CRATES.cgg],
           [...TAG_WASMS.smt, ...TAG_WASMS.cgg],
-          ["14", "15", "21", "21b"],
+          ["14", "15", "21", "21b", "22"],
         );
       } else if (
         f.startsWith("daoli-wasm/cgg/") ||
         f === "experiments/guarded-alignment-runtime/tests/test_cgg.py" ||
-        f.startsWith("experiments/guarded-alignment-runtime/guarded_alignment/cgg")
+        f.startsWith("experiments/guarded-alignment-runtime/guarded_alignment/cgg") ||
+        f.startsWith("daoli/semantic_compiler/") ||
+        f === "daoli/canonical_lexicon.py" ||
+        f === "daoli/zh_grammar.py" ||
+        f === "daoli/cgg_reference.py" ||
+        f === "daoli/cgg_golden_v1.json" ||
+        f === "daoli/wasm_dispatch.py"
       ) {
-        addBuild(TAG_CRATES.cgg, TAG_WASMS.cgg, ["21", "21b"]);
+        addBuild(TAG_CRATES.cgg, TAG_WASMS.cgg, ["21", "21b", "22"]);
+      } else if (
+        f === "daoli-wasm/tests/test_web_ide_v1.mjs" ||
+        f.startsWith("daoli-wasm/web/")
+      ) {
+        selectedStages.add("22");
       } else if (f === "daoli-wasm/tests/test_kernel_wasm.mjs") {
         addBuild(TAG_CRATES.kernel, TAG_WASMS.kernel, ["3", "4"]);
       } else if (f.startsWith("daoli-wasm/referee-py/") || f === "daoli-wasm/tests/test_referee_py.mjs") {

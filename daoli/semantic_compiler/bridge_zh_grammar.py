@@ -17,7 +17,20 @@ from dataclasses import asdict
 from fractions import Fraction
 from typing import Any
 
+from .. import canonical_lexicon as _cl
 from .. import zh_grammar as zg
+from ..canonical_lexicon import (
+    CGG11_TO_SEMANTIC_ROLE,
+    CHANG_THREE_WAY_SPLIT,
+    CLASSICAL_REDUCTIONS_WALL3,
+    F5_TEMPORAL_LEXICON,
+    IDIOM_DRIFT_LEXICON,
+    PositionalShiftMode,
+    UNMAPPED_YET_FRAMES,
+    UNMAPPED_YET_GLYPHS,
+    UnfoldingMode,
+    normalize_school_name,
+)
 from ..zh_grammar import (
     Apply,
     Binding,
@@ -67,46 +80,11 @@ ROLE_KIND_TO_OPERATOR_KIND: dict[RoleKind, OperatorKind] = {
 }
 
 ROLE_KIND_TO_SEMANTIC_SLOT: dict[RoleKind, str] = {
-    RoleKind.ENTITY: "target",
-    RoleKind.COUNT_MEASURE: "scale",
-    RoleKind.SCALE_MEASURE: "scale",
-    RoleKind.STATE: "view",
-    RoleKind.RESULT_STATE: "effect",
-    RoleKind.ACTION: "action",
-    RoleKind.RELATION: "rel",
-    RoleKind.PROPOSITION: "body",
-    RoleKind.OTHER: "context",
-}
-
-CGG11_TO_SEMANTIC_ROLE: dict[CggRoleSlot, str] = {
-    CggRoleSlot.AGENT: "agent",
-    CggRoleSlot.PATIENT: "target",
-    CggRoleSlot.SUBJECT: "subject",
-    CggRoleSlot.MEANS: "means",
-    CggRoleSlot.TARGET: "recipient",
-    CggRoleSlot.CONTEXT: "context",
-    CggRoleSlot.REL: "rel",
-    CggRoleSlot.SCALE: "scale",
-    CggRoleSlot.DOMAIN: "domain",
-    CggRoleSlot.RESULT: "effect",
-    CggRoleSlot.BODY: "body",
+    RoleKind(k.value): v for k, v in _cl.ROLE_KIND_TO_SEMANTIC_SLOT.items()
 }
 
 _FINE_ROLE_SLOT_OVERRIDES: dict[RoleSlot, str] = {
-    RoleSlot.TARGET: "target",
-    RoleSlot.PATIENT: "target",
-    RoleSlot.SRC: "source",
-    RoleSlot.DST: "recipient",
-    RoleSlot.LEFT: "lhs",
-    RoleSlot.RIGHT: "rhs",
-    RoleSlot.HEAD: "head",
-    RoleSlot.MOD: "modifier",
-    RoleSlot.PRED: "predicate",
-    RoleSlot.LIVE: "live",
-    RoleSlot.SUMMARY: "summary",
-    RoleSlot.ARG: "arg",
-    RoleSlot.VALUE: "value",
-    RoleSlot.STEP_REL: "step_rel",
+    RoleSlot(k.value): v for k, v in _cl.FINE_ROLE_SLOT_OVERRIDES.items()
 }
 
 CONSTRUCTION_KIND_TO_OPERATOR_KIND: dict[ConstructionKind, OperatorKind] = {
@@ -471,17 +449,17 @@ def _collect_sem_tree_info(expr: SemExpr | None) -> tuple[list[str], list[str], 
 
 def _extract_rule2_candidates(text: str) -> list[str]:
     candidates: list[str] = []
-    for tok in zg.UNMAPPED_YET_FRAMES:
+    for tok in UNMAPPED_YET_FRAMES:
         if tok in text and tok not in candidates:
             candidates.append(tok)
-    for tok in zg.IDIOM_DRIFT_LEXICON:
+    for tok in IDIOM_DRIFT_LEXICON:
         if tok in text and tok not in candidates:
             candidates.append(tok)
-    for tok in zg.CLASSICAL_REDUCTIONS_WALL3:
+    for tok in CLASSICAL_REDUCTIONS_WALL3:
         if tok in text and tok not in candidates:
             candidates.append(tok)
     for ch in text:
-        if ch in zg.UNMAPPED_YET_GLYPHS or ch in ("当", "常"):
+        if ch in UNMAPPED_YET_GLYPHS or ch in ("当", "常"):
             if ch not in candidates:
                 candidates.append(ch)
     return candidates
@@ -597,13 +575,19 @@ def compare_zh_grammar_and_semantic_compiler(
 
 __all__ = [
     "CGG11_TO_SEMANTIC_ROLE",
+    "CHANG_THREE_WAY_SPLIT",
+    "CLASSICAL_REDUCTIONS_WALL3",
     "CONSTRUCTION_KIND_TO_OPERATOR_KIND",
+    "F5_TEMPORAL_LEXICON",
+    "PositionalShiftMode",
     "ROLE_KIND_TO_OPERATOR_KIND",
     "ROLE_KIND_TO_SEMANTIC_SLOT",
+    "UnfoldingMode",
     "check_verb_schema_role_alignment",
     "compare_zh_grammar_and_semantic_compiler",
     "construction_kind_to_operator_kind",
     "map_zh_grammar_roles",
+    "normalize_school_name",
     "role_kind_to_operator_kind",
     "role_kind_to_semantic_slot",
     "role_slot_to_semantic_role",

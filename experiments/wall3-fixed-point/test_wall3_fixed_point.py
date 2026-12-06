@@ -73,7 +73,6 @@ EXPECTED_WALL3_DIRS: dict[str, str] = {
     "daoli-ucic-metatheory": "DaoliUCIC",
     "daoli-l2": "DaoliL2",
     "character-polymorphism": "CharacterPolymorphism",
-    "daoli-grammar-host-bridge": "DaoliGrammarHostBridge",
 }
 
 EXPECTED_KERNEL_CORE_FILES = (
@@ -88,7 +87,7 @@ EXPECTED_KERNEL_CORE_FILES = (
 )
 
 EXPECTED_HOST_ONLY_MODULES = (
-    "DaoliGrammarHostBridge",
+    "DaoliL2HostBridge",
     "CharacterPolymorphism.InformationBounds",
     "CompilerTarget.Periphery",
     "DaoliNativePeriphery",
@@ -531,16 +530,16 @@ class Wall3FixedPointAcceptanceTests(unittest.TestCase):
                     rec[key] = "wall3_internal"
         self.assertTrue(validate_census_contract(wall4_leak, live_files), "Wall 4 leak tamper was not rejected")
 
-        # 3. Wall 3 external (DaoliGrammarHostBridge) misclassified as Wall 3 internal must fail.
+        # 3. Wall 3 external (DaoliL2HostBridge) misclassified as Wall 3 internal must fail.
         ext_leak = copy.deepcopy(census)
         if isinstance(ext_leak.get("modules"), list):
             for rec in ext_leak["modules"]:
-                if isinstance(rec, dict) and rec.get("module") == "DaoliGrammarHostBridge":
+                if isinstance(rec, dict) and rec.get("module") == "DaoliL2HostBridge":
                     for key in ("boundary", "wall_boundary", "wall_classification", "classification", "wall_scope", "scope"):
                         if key in rec:
                             rec[key] = "wall3_internal"
-        elif isinstance(ext_leak.get("modules"), dict) and "DaoliGrammarHostBridge" in ext_leak["modules"]:
-            rec = ext_leak["modules"]["DaoliGrammarHostBridge"]
+        elif isinstance(ext_leak.get("modules"), dict) and "DaoliL2HostBridge" in ext_leak["modules"]:
+            rec = ext_leak["modules"]["DaoliL2HostBridge"]
             for key in ("boundary", "wall_boundary", "wall_classification", "classification", "wall_scope", "scope"):
                 if key in rec:
                     rec[key] = "wall3_internal"

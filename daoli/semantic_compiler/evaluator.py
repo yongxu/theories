@@ -18,6 +18,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from enum import Enum
+from fractions import Fraction
 from typing import Any
 
 from .algebra import (
@@ -33,12 +34,15 @@ from .algebra import (
 from .lexicon import LEXICON, LexEntry
 from .situation import (
     DEFAULT_COMPARE_VERBS,
+    Coupling,
     PredicateSpec,
     RelationalState,
     Situation,
     SituationBinding,
+    UnfoldingState,
     apply_state_rules,
     apply_verb,
+    apply_verb_unfolding,
     build_role_env,
     check_preconditions,
     compare_values,
@@ -46,10 +50,12 @@ from .situation import (
 from .verb_schemas import (
     AddEdge,
     AllowTransitions,
+    BindCoupling,
     RemoveEdge,
     RestrictTransitions,
     SetAttr,
     SetView,
+    UpdateSupport,
     VerbRegistry,
     VerbSchema,
     compile_verb_definition,
@@ -58,6 +64,41 @@ from .verb_schemas import (
 )
 
 _SENTINEL = object()
+
+
+def _as_unfolding_state(state: RelationalState | UnfoldingState) -> UnfoldingState:
+    """Wrap ``RelationalState`` into ``UnfoldingState`` or return ``UnfoldingState`` as-is."""
+    if isinstance(state, UnfoldingState):
+        return state
+    return UnfoldingState.from_relational_state(state)
+
+
+def _apply_verb_dispatch(
+    state: RelationalState | UnfoldingState,
+    verb_name: str,
+    binding: SituationBinding,
+    *,
+    role_overrides: dict[str, str] | None = None,
+    registry: VerbRegistry | None = None,
+    rules: tuple[Any, ...] = (),
+) -> RelationalState | UnfoldingState:
+    if isinstance(state, UnfoldingState):
+        return apply_verb_unfolding(
+            state,
+            verb_name,
+            binding,
+            role_overrides=role_overrides,
+            registry=registry,
+            rules=rules,
+        )
+    return apply_verb(
+        state,
+        verb_name,
+        binding,
+        role_overrides=role_overrides,
+        registry=registry,
+        rules=rules,
+    )
 
 
 class VerdictKind(str, Enum):
@@ -528,27 +569,33 @@ def _eval_pred_spec_on_state(
             target_ent = binding.resolve_entity(binding.active_target)
             expected = spec.target_or_value
         key = binding.resolve_attr(spec.key_or_rel)
-        if not state.has_view(viewer, target_ent, key):
+        u_state = _as_unfolding_state(state)
+        coupling = u_state.get_coupling(viewer, target_ent)
+        if coupling is None or not coupling.has_fiber(key):
             return SituationalJudgment(
                 verdict=VerdictKind.UNDECIDED,
                 reasons=("view_not_observed_in_state",),
                 missing_premises=(f"missing_view:{viewer}->{target_ent}.{key}",),
                 expr_kind=expr_kind,
             )
-        actual_view = state.get_view(viewer, target_ent, key)
+        actual_view = coupling.get_fiber(key)
         ok = compare_values(actual_view, expected, spec.op)
+        witness: dict[str, Any] = {
+            "kind": "view_check",
+            "state_id": state.state_id,
+            "viewer": viewer,
+            "target": target_ent,
+            "key": key,
+            "actual": actual_view,
+            "expected": expected,
+            "classical_zero_backaction": coupling.is_classical,
+        }
+        if coupling.disturbance:
+            witness["disturbance"] = dict(coupling.disturbance)
         return SituationalJudgment(
             verdict=VerdictKind.HOLD_WITHIN_WINDOW if ok else VerdictKind.REFUTED,
             reasons=(("view_predicate_satisfied" if ok else "view_predicate_refuted"),),
-            witness={
-                "kind": "view_check",
-                "state_id": state.state_id,
-                "viewer": viewer,
-                "target": target_ent,
-                "key": key,
-                "actual": actual_view,
-                "expected": expected,
-            },
+            witness=witness,
             expr_kind=expr_kind,
         )
 
@@ -558,28 +605,34 @@ def _eval_pred_spec_on_state(
             str(spec.target_or_value) if isinstance(spec.target_or_value, str) else binding.active_target
         )
         key = binding.resolve_attr(spec.key_or_rel or situation.ground_attr)
-        if not state.has_view(viewer, target_ent, key) or not state.has_attr(target_ent, key):
+        u_state = _as_unfolding_state(state)
+        coupling = u_state.get_coupling(viewer, target_ent)
+        if coupling is None or not coupling.has_fiber(key) or not state.has_attr(target_ent, key):
             return SituationalJudgment(
                 verdict=VerdictKind.UNDECIDED,
                 reasons=("view_or_ground_missing",),
                 missing_premises=(f"missing_view_eq_ground:{viewer}->{target_ent}.{key}",),
                 expr_kind=expr_kind,
             )
-        vw_val = state.get_view(viewer, target_ent, key)
+        vw_val = coupling.get_fiber(key)
         gnd_val = state.get_attr(target_ent, key)
         ok = (vw_val != gnd_val) if spec.op == "!=" else (vw_val == gnd_val)
+        witness = {
+            "kind": "view_eq_ground",
+            "state_id": state.state_id,
+            "viewer": viewer,
+            "target": target_ent,
+            "key": key,
+            "view_value": vw_val,
+            "ground_value": gnd_val,
+            "classical_zero_backaction": coupling.is_classical,
+        }
+        if coupling.disturbance:
+            witness["disturbance"] = dict(coupling.disturbance)
         return SituationalJudgment(
             verdict=VerdictKind.HOLD_WITHIN_WINDOW if ok else VerdictKind.REFUTED,
             reasons=(("view_matches_ground" if ok else "view_diverges_from_ground"),),
-            witness={
-                "kind": "view_eq_ground",
-                "state_id": state.state_id,
-                "viewer": viewer,
-                "target": target_ent,
-                "key": key,
-                "view_value": vw_val,
-                "ground_value": gnd_val,
-            },
+            witness=witness,
             expr_kind=expr_kind,
         )
 
@@ -943,6 +996,38 @@ def _eval_verb_effects_on_state(
                         },
                         expr_kind=expr_kind,
                     )
+        elif isinstance(op, BindCoupling):
+            obs = binding.resolve_entity(role_env.get(op.observer[1:], op.observer) if op.observer.startswith("$") else op.observer)
+            tgt = binding.resolve_entity(role_env.get(op.observed[1:], op.observed) if op.observed.startswith("$") else op.observed)
+            u_state = _as_unfolding_state(state)
+            coupling = u_state.get_coupling(obs, tgt)
+            if coupling is not None and coupling.has_fiber(op.key):
+                checked += 1
+                actual = coupling.get_fiber(op.key)
+                if actual != op.value:
+                    return SituationalJudgment(
+                        verdict=VerdictKind.REFUTED,
+                        reasons=("verb_effect_coupling_fiber_mismatch",),
+                        witness={
+                            "kind": "verb_coupling_mismatch",
+                            "state_id": state.state_id,
+                            "verb": verb_name,
+                            "observer": obs,
+                            "observed": tgt,
+                            "key": op.key,
+                            "actual": actual,
+                            "expected": op.value,
+                            "classical_zero_backaction": coupling.is_classical,
+                        },
+                        expr_kind=expr_kind,
+                    )
+        elif isinstance(op, UpdateSupport) and isinstance(state, UnfoldingState):
+            src = binding.resolve_entity(role_env.get(op.source[1:], op.source) if op.source.startswith("$") else op.source)
+            snk = binding.resolve_entity(role_env.get(op.sink[1:], op.sink) if op.sink.startswith("$") else op.sink)
+            for fl in state.support_flows:
+                if fl.source_locus == src and fl.sink_locus == snk and fl.channel == op.channel:
+                    checked += 1
+                    break
 
     if checked > 0:
         return SituationalJudgment(
@@ -1005,7 +1090,7 @@ def _eval_and_list(
                             witness={"kind": "precondition_failed", "verb": verb_name, "state_id": cur.state_id},
                             expr_kind=expr_kind,
                         )
-                    nxt = apply_verb(
+                    nxt = _apply_verb_dispatch(
                         cur,
                         verb_name,
                         binding,
@@ -1102,7 +1187,7 @@ def _simulate_plan_and_eval(
                     witness={"kind": "precondition_unmet", "verb": verb_name, "state_id": cur.state_id},
                     expr_kind=expr_kind,
                 )
-            nxt = apply_verb(
+            nxt = _apply_verb_dispatch(
                 cur,
                 verb_name,
                 binding,
@@ -1124,6 +1209,214 @@ def _simulate_plan_and_eval(
     cons_res = _eval_node(consequent, sim_sit, binding, registry)
     merged_witness = {"simulation_trace": trace, **(cons_res.witness or {})}
     return replace(cons_res, witness=merged_witness, expr_kind=expr_kind)
+
+
+def _ensure_situation(
+    situation_or_state: Situation | RelationalState | UnfoldingState,
+    binding: SituationBinding,
+) -> Situation:
+    if isinstance(situation_or_state, Situation):
+        return situation_or_state
+    return Situation(
+        name=situation_or_state.state_id,
+        domain=binding.domain,
+        states=(situation_or_state,),  # type: ignore[arg-type]
+    )
+
+
+def _parse_exact_scalar_label(label: str) -> int | Fraction | None:
+    """Parse exact int or rational ``p/q`` strings without float coercion."""
+    if not label or "." in label:
+        return None
+    if "/" in label:
+        try:
+            return Fraction(label)
+        except (ValueError, ZeroDivisionError):
+            return None
+    try:
+        return int(label)
+    except ValueError:
+        return None
+
+
+def _resolve_perspective_target(
+    target_node: SemExpr | None,
+    state: RelationalState | UnfoldingState,
+    binding: SituationBinding,
+) -> str:
+    if isinstance(target_node, SemExpr):
+        if binding.active_prop and not state.has_entity(binding.resolve_entity(target_node.label)):
+            return binding.resolve_entity(binding.active_prop)
+        return _resolve_entity_from_node(target_node, binding)
+    return binding.resolve_entity(binding.active_prop or binding.active_target)
+
+
+def _unwrap_perspective_view_node(
+    actual_view_node: SemExpr | None,
+    binding: SituationBinding,
+) -> SemExpr | None:
+    node = actual_view_node
+    while isinstance(node, SemExpr) and node.kind is OperatorKind.RESTRICT:
+        if binding.get_pred(node.label) is not None or node.label in dict(binding.attr_map):
+            break
+        head = role_dict(node).get("head")
+        if isinstance(head, SemExpr):
+            node = head
+        elif node.args and isinstance(node.args[0], SemExpr):
+            node = node.args[0]
+        else:
+            break
+    return node
+
+
+def _resolve_perspective_attr_key(
+    actual_view_node: SemExpr | None,
+    default_attr: str,
+    binding: SituationBinding,
+) -> str:
+    node = _unwrap_perspective_view_node(actual_view_node, binding)
+    if isinstance(node, SemExpr):
+        view_spec = binding.get_pred(node.label)
+        if view_spec is not None and view_spec.key_or_rel:
+            return binding.resolve_attr(view_spec.key_or_rel)
+        return binding.resolve_attr(node.label)
+    return default_attr
+
+
+def _extract_scalar_in_state(
+    node: SemExpr,
+    u_st: UnfoldingState,
+    binding: SituationBinding,
+    default_attr: str = "ground_ok",
+) -> tuple[Any, dict[str, Any]]:
+    """Extract an exact non-boolean scalar from ``Coupling.fiber_map``, ``Locus.attrs``, or literal."""
+    md = meta_dict(node)
+    rd = role_dict(node)
+    if "value" in md:
+        val = md["value"]
+        if not isinstance(val, (bool, float)) and isinstance(val, (int, Fraction, str)):
+            return val, {"source": "meta_value"}
+
+    if node.kind is OperatorKind.PERSPECTIVE:
+        viewer_node = rd.get("agent") or rd.get("viewer")
+        target_node = rd.get("target")
+        view_node = rd.get("view")
+        viewer = (
+            _resolve_entity_from_node(viewer_node, binding)
+            if isinstance(viewer_node, SemExpr)
+            else binding.resolve_entity(binding.active_agent)
+        )
+        target = _resolve_perspective_target(target_node, u_st, binding)
+        actual_view_node = view_node
+        while isinstance(actual_view_node, SemExpr) and actual_view_node.kind is OperatorKind.NOT:
+            actual_view_node = (
+                role_dict(actual_view_node).get("inner")
+                or (actual_view_node.args[0] if actual_view_node.args else None)
+            )
+        attr_key = _resolve_perspective_attr_key(actual_view_node, default_attr, binding)
+        if "key" in md:
+            attr_key = binding.resolve_attr(str(md["key"]))
+        for coupling in u_st.couplings:
+            if viewer_node is not None and coupling.observer_locus != viewer:
+                continue
+            if target_node is not None and coupling.observed_locus != target and not coupling.has_fiber(attr_key):
+                continue
+            if coupling.has_fiber(attr_key):
+                vw_val = coupling.get_fiber(attr_key)
+                if not isinstance(vw_val, bool):
+                    info: dict[str, Any] = {
+                        "source": "coupling_fiber",
+                        "observer": coupling.observer_locus,
+                        "observed": coupling.observed_locus,
+                        "key": attr_key,
+                        "classical_zero_backaction": coupling.is_classical,
+                    }
+                    if coupling.disturbance:
+                        info["disturbance"] = dict(coupling.disturbance)
+                    return vw_val, info
+        return None, {}
+
+    if node.kind is OperatorKind.OBSERVE:
+        obs_node = rd.get("observer") or rd.get("agent")
+        tgt_node = rd.get("observed") or rd.get("target") or (node.args[0] if node.args else None)
+        observer = (
+            _resolve_entity_from_node(obs_node, binding)
+            if isinstance(obs_node, SemExpr)
+            else binding.resolve_entity(binding.active_agent)
+        )
+        observed = (
+            _resolve_entity_from_node(tgt_node, binding)
+            if isinstance(tgt_node, SemExpr)
+            else binding.resolve_entity(binding.active_target)
+        )
+        key = binding.resolve_attr(str(md.get("key") or md.get("attr") or node.label))
+        coupling = u_st.get_coupling(observer, observed)
+        if coupling is not None and coupling.has_fiber(key):
+            vw_val = coupling.get_fiber(key)
+            if not isinstance(vw_val, bool):
+                info = {
+                    "source": "coupling_fiber",
+                    "observer": coupling.observer_locus,
+                    "observed": coupling.observed_locus,
+                    "key": key,
+                    "classical_zero_backaction": coupling.is_classical,
+                }
+                if coupling.disturbance:
+                    info["disturbance"] = dict(coupling.disturbance)
+                return vw_val, info
+        return None, {}
+
+    if node.kind in (OperatorKind.PRED, OperatorKind.CARRIER):
+        parsed = _parse_exact_scalar_label(node.label)
+        if parsed is not None:
+            return parsed, {"source": "literal"}
+        if md.get("ordinal") and node.label:
+            return node.label, {"source": "ordinal_literal"}
+        spec = binding.get_pred(node.label)
+        if spec is None:
+            subj = (
+                _resolve_entity_from_node(node.args[0], binding)
+                if node.args and isinstance(node.args[0], SemExpr)
+                else binding.resolve_entity(binding.active_target)
+            )
+            attr_key = binding.resolve_attr(node.label)
+            if u_st.has_attr(subj, attr_key):
+                val = u_st.get_attr(subj, attr_key)
+                if not isinstance(val, bool):
+                    return val, {"source": "locus_attr", "entity": subj, "attr": attr_key}
+        elif spec.kind == "attr" and not isinstance(spec.target_or_value, bool):
+            subj = binding.resolve_entity(
+                spec.subject or (node.args[0].label if node.args and isinstance(node.args[0], SemExpr) else binding.active_target)
+            )
+            attr_key = binding.resolve_attr(spec.key_or_rel)
+            if u_st.has_attr(subj, attr_key):
+                val = u_st.get_attr(subj, attr_key)
+                if not isinstance(val, bool):
+                    return val, {"source": "locus_attr", "entity": subj, "attr": attr_key}
+        elif spec.kind == "view" and not isinstance(spec.target_or_value, bool):
+            vw = binding.resolve_entity(spec.subject or binding.active_agent)
+            tgt = (
+                binding.resolve_entity(str(spec.target_or_value[0]))
+                if isinstance(spec.target_or_value, tuple) and len(spec.target_or_value) == 2
+                else binding.resolve_entity(binding.active_target)
+            )
+            key = binding.resolve_attr(spec.key_or_rel)
+            coupling = u_st.get_coupling(vw, tgt)
+            if coupling is not None and coupling.has_fiber(key):
+                val = coupling.get_fiber(key)
+                if not isinstance(val, bool):
+                    info = {
+                        "source": "coupling_fiber",
+                        "observer": vw,
+                        "observed": tgt,
+                        "key": key,
+                        "classical_zero_backaction": coupling.is_classical,
+                    }
+                    if coupling.disturbance:
+                        info["disturbance"] = dict(coupling.disturbance)
+                    return val, info
+
+    return None, {}
 
 
 def _eval_node(
@@ -1237,6 +1530,7 @@ def _eval_node(
         )
 
     if op is OperatorKind.OBSERVE:
+        obs_node = roles.get("observer") or roles.get("agent")
         target_node = roles.get("observed") or roles.get("target") or (expr.args[0] if expr.args else None)
         if isinstance(target_node, SemExpr):
             target_missing = _missing_obs_for_node(target_node, situation, binding)
@@ -1247,14 +1541,94 @@ def _eval_node(
                     missing_premises=tuple(f"missing_observable:{obs}" for obs in target_missing),
                     expr_kind=op_name,
                 )
+        observer = (
+            _resolve_entity_from_node(obs_node, binding)
+            if isinstance(obs_node, SemExpr)
+            else binding.resolve_entity(binding.active_agent)
+        )
+        target = (
+            _resolve_entity_from_node(target_node, binding)
+            if isinstance(target_node, SemExpr)
+            else binding.resolve_entity(binding.active_target)
+        )
+        require_classical = bool(meta.get("claim_non_disturbance") or meta.get("requires_zero_backaction"))
+        matched_couplings: list[tuple[str, Coupling]] = []
+        for st in states:
+            u_st = _as_unfolding_state(st)
+            for coupling in u_st.couplings:
+                if obs_node is not None and coupling.observer_locus != observer:
+                    continue
+                if coupling.observed_locus == target and (obs_node is not None or coupling.observer_locus == observer):
+                    matched_couplings.append((u_st.state_id, coupling))
+            if not matched_couplings and obs_node is None:
+                for coupling in u_st.couplings:
+                    if coupling.observed_locus == target:
+                        matched_couplings.append((u_st.state_id, coupling))
+
+        disturbed = [(sid, c) for sid, c in matched_couplings if not c.is_classical]
+        if disturbed and require_classical:
+            sid, c = disturbed[0]
+            return SituationalJudgment(
+                verdict=VerdictKind.REFUTED,
+                reasons=("performative_disturbance_violates_non_disturbance",),
+                witness={
+                    "kind": "coupling_backaction",
+                    "state_id": sid,
+                    "observer": c.observer_locus,
+                    "observed": c.observed_locus,
+                    "disturbance": dict(c.disturbance),
+                    "classical_zero_backaction": False,
+                },
+                expr_kind=op_name,
+            )
+
         spec = binding.get_pred(expr.label)
         if spec is not None:
-            subj_ov = _resolve_entity_from_node(target_node, binding) if isinstance(target_node, SemExpr) else None
-            return _eval_pred_spec_over_window(spec, situation, binding, subject_override=subj_ov, expr_kind=op_name)
+            subj_ov = target if isinstance(target_node, SemExpr) else None
+            res = _eval_pred_spec_over_window(spec, situation, binding, subject_override=subj_ov, expr_kind=op_name)
+            if disturbed and res.witness is not None:
+                _, c = disturbed[0]
+                return replace(
+                    res,
+                    witness={
+                        **res.witness,
+                        "classical_zero_backaction": False,
+                        "disturbance": dict(c.disturbance),
+                    },
+                )
+            return res
+
+        if disturbed:
+            sid, c = disturbed[0]
+            return SituationalJudgment(
+                verdict=VerdictKind.HOLD_WITHIN_WINDOW,
+                reasons=("observation_available_within_window", "performative_coupling_disturbance"),
+                witness={
+                    "state_id": sid,
+                    "observer": c.observer_locus,
+                    "target": c.observed_locus,
+                    "classical_zero_backaction": False,
+                    "disturbance": dict(c.disturbance),
+                },
+                expr_kind=op_name,
+            )
+        if matched_couplings:
+            sid, c = matched_couplings[0]
+            return SituationalJudgment(
+                verdict=VerdictKind.HOLD_WITHIN_WINDOW,
+                reasons=("observation_available_within_window", "classical_zero_backaction_coupling"),
+                witness={
+                    "state_id": sid,
+                    "observer": c.observer_locus,
+                    "target": c.observed_locus,
+                    "classical_zero_backaction": True,
+                },
+                expr_kind=op_name,
+            )
         return SituationalJudgment(
             verdict=VerdictKind.HOLD_WITHIN_WINDOW,
             reasons=("observation_available_within_window",),
-            witness={"observer": binding.active_agent, "target": _resolve_entity_from_node(target_node, binding) if isinstance(target_node, SemExpr) else binding.active_target},
+            witness={"observer": observer, "target": target},
             expr_kind=op_name,
         )
 
@@ -1343,14 +1717,7 @@ def _eval_node(
         target_node = roles.get("target")
         view_node = roles.get("view")
         viewer = _resolve_entity_from_node(viewer_node, binding) if isinstance(viewer_node, SemExpr) else binding.active_agent
-        if isinstance(target_node, SemExpr):
-            target = (
-                binding.resolve_entity(binding.active_prop)
-                if binding.active_prop and not states[0].has_entity(binding.resolve_entity(target_node.label))
-                else _resolve_entity_from_node(target_node, binding)
-            )
-        else:
-            target = binding.resolve_entity(binding.active_prop or binding.active_target)
+        target = _resolve_perspective_target(target_node, states[0], binding)
         # Inner negated view (the view slot itself is NOT(P), possibly nested):
         # unwrap every NOT layer, toggling polarity, down to the viewed predicate.
         actual_view_node = view_node
@@ -1361,74 +1728,243 @@ def _eval_node(
                 role_dict(actual_view_node).get("inner")
                 or (actual_view_node.args[0] if actual_view_node.args else None)
             )
-        attr_key = binding.resolve_attr(actual_view_node.label) if isinstance(actual_view_node, SemExpr) else situation.ground_attr
+        attr_key = _resolve_perspective_attr_key(actual_view_node, situation.ground_attr, binding)
+        if "key" in meta:
+            attr_key = binding.resolve_attr(str(meta["key"]))
+        require_classical = bool(meta.get("claim_non_disturbance") or meta.get("requires_zero_backaction"))
 
-        if meta.get("separates_view_from_ground"):
-            view_label = actual_view_node.label if isinstance(actual_view_node, SemExpr) else ""
+        if isinstance(actual_view_node, SemExpr) and actual_view_node.kind is OperatorKind.COMPARE:
+            v_meta = meta_dict(actual_view_node)
+            cmp_op = str(v_meta.get("op") or meta.get("op") or "==")
+            v_lhs = actual_view_node.args[0] if len(actual_view_node.args) >= 1 else None
+            v_rhs = actual_view_node.args[1] if len(actual_view_node.args) >= 2 else None
+            cmp_key = (
+                binding.resolve_attr(v_lhs.label)
+                if isinstance(v_lhs, SemExpr)
+                else attr_key
+            )
+            checked_cmp = 0
+            saw_disturbance: dict[str, Any] = {}
+            for st in states:
+                u_st = _as_unfolding_state(st)
+                if "expected" in v_meta or "value" in v_meta:
+                    expected_val = v_meta.get("expected", v_meta.get("value"))
+                elif isinstance(v_rhs, SemExpr):
+                    expected_val, _ = _extract_scalar_in_state(v_rhs, u_st, binding, situation.ground_attr)
+                else:
+                    expected_val = None
+                if expected_val is None:
+                    continue
+                for coupling in u_st.couplings:
+                    if viewer_node is not None and coupling.observer_locus != viewer:
+                        continue
+                    if target_node is not None and coupling.observed_locus != target and not coupling.has_fiber(cmp_key):
+                        continue
+                    if not coupling.has_fiber(cmp_key):
+                        continue
+                    if require_classical and not coupling.is_classical:
+                        return SituationalJudgment(
+                            verdict=VerdictKind.REFUTED,
+                            reasons=("performative_disturbance_violates_non_disturbance",),
+                            witness={
+                                "kind": "coupling_backaction",
+                                "state_id": u_st.state_id,
+                                "observer": coupling.observer_locus,
+                                "observed": coupling.observed_locus,
+                                "disturbance": dict(coupling.disturbance),
+                                "classical_zero_backaction": False,
+                            },
+                            expr_kind=op_name,
+                        )
+                    if coupling.disturbance and not saw_disturbance:
+                        saw_disturbance = dict(coupling.disturbance)
+                    checked_cmp += 1
+                    vw_val = coupling.get_fiber(cmp_key)
+                    match_ok = compare_values(vw_val, expected_val, cmp_op)
+                    if negate_view:
+                        match_ok = not match_ok
+                    if not match_ok:
+                        w: dict[str, Any] = {
+                            "kind": "perspective_compare_mismatch",
+                            "state_id": u_st.state_id,
+                            "viewer": coupling.observer_locus,
+                            "target": coupling.observed_locus,
+                            "attr": cmp_key,
+                            "op": cmp_op,
+                            "actual": vw_val,
+                            "expected": expected_val,
+                            "view_negated": negate_view,
+                            "classical_zero_backaction": coupling.is_classical,
+                        }
+                        if coupling.disturbance:
+                            w["disturbance"] = dict(coupling.disturbance)
+                        return SituationalJudgment(
+                            verdict=VerdictKind.REFUTED,
+                            reasons=("perspective_compare_refuted",),
+                            witness=w,
+                            expr_kind=op_name,
+                        )
+            if checked_cmp > 0:
+                w = {
+                    "viewer": viewer,
+                    "target": target,
+                    "attr": cmp_key,
+                    "op": cmp_op,
+                    "view_negated": negate_view,
+                    "classical_zero_backaction": not bool(saw_disturbance),
+                }
+                if saw_disturbance:
+                    w["disturbance"] = saw_disturbance
+                return SituationalJudgment(
+                    verdict=VerdictKind.HOLD_WITHIN_WINDOW,
+                    reasons=(
+                        ("perspective_compare_satisfied", "performative_coupling_disturbance")
+                        if saw_disturbance
+                        else ("perspective_compare_satisfied", "classical_zero_backaction_coupling")
+                    ),
+                    witness=w,
+                    expr_kind=op_name,
+                )
+            return SituationalJudgment(
+                verdict=VerdictKind.UNDECIDED,
+                reasons=("no_matching_perspective_record_in_situation",),
+                missing_premises=(f"missing_perspective_fiber:{cmp_key}",),
+                expr_kind=op_name,
+            )
+
+        if meta.get("separates_view_from_ground") or ("op" in meta and ("expected" in meta or "value" in meta)):
+            unwrapped_view_node = _unwrap_perspective_view_node(actual_view_node, binding)
+            view_label = unwrapped_view_node.label if isinstance(unwrapped_view_node, SemExpr) else ""
             view_spec = binding.get_pred(view_label) if view_label else None
-            inner_expected = view_spec.target_or_value if view_spec is not None else True
+            cmp_op = str(meta.get("op") or (view_spec.op if view_spec is not None else "=="))
+            inner_expected = meta.get(
+                "expected",
+                meta.get("value", view_spec.target_or_value if view_spec is not None else True),
+            )
             expected_view = inner_expected
             # Boolean views invert exactly; non-boolean views keep the positive
             # value and flip the comparison instead.
             flip_compare = False
             if negate_view:
-                if isinstance(inner_expected, bool):
+                if isinstance(inner_expected, bool) and cmp_op == "==":
                     expected_view = not bool(inner_expected)
                 else:
                     flip_compare = True
             checked_putative = 0
+            saw_disturbance_putative: dict[str, Any] = {}
             for st in states:
-                for (vw, tgt, k), vw_val in st.views:
+                u_st = _as_unfolding_state(st)
+                for coupling in u_st.couplings:
+                    vw = coupling.observer_locus
+                    tgt = coupling.observed_locus
                     if viewer_node is not None and vw != viewer:
                         continue
-                    if target_node is not None and tgt != target and k != attr_key:
-                        continue
-                    checked_putative += 1
-                    if (vw_val != expected_view) != flip_compare:
-                        return SituationalJudgment(
-                            verdict=VerdictKind.REFUTED,
-                            reasons=("putative_view_mismatch_within_window",),
-                            witness={
+                    for k, vw_val in coupling.fiber_map:
+                        if target_node is not None and tgt != target and k != attr_key:
+                            continue
+                        if k != attr_key and target_node is None:
+                            continue
+                        if target_node is not None and tgt == target and k != attr_key and actual_view_node is not None:
+                            continue
+                        if require_classical and not coupling.is_classical:
+                            return SituationalJudgment(
+                                verdict=VerdictKind.REFUTED,
+                                reasons=("performative_disturbance_violates_non_disturbance",),
+                                witness={
+                                    "kind": "coupling_backaction",
+                                    "state_id": u_st.state_id,
+                                    "observer": vw,
+                                    "observed": tgt,
+                                    "disturbance": dict(coupling.disturbance),
+                                    "classical_zero_backaction": False,
+                                },
+                                expr_kind=op_name,
+                            )
+                        if coupling.disturbance and not saw_disturbance_putative:
+                            saw_disturbance_putative = dict(coupling.disturbance)
+                        checked_putative += 1
+                        match_ok = compare_values(vw_val, expected_view, cmp_op)
+                        if flip_compare:
+                            match_ok = not match_ok
+                        if not match_ok:
+                            w = {
                                 "kind": "putative_view_mismatch",
-                                "state_id": st.state_id,
+                                "state_id": u_st.state_id,
                                 "viewer": vw,
                                 "target": tgt,
                                 "attr": k,
+                                "op": cmp_op,
                                 "actual": vw_val,
                                 "expected": expected_view,
                                 "view_negated": negate_view,
-                            },
-                            expr_kind=op_name,
-                        )
+                                "classical_zero_backaction": coupling.is_classical,
+                            }
+                            if coupling.disturbance:
+                                w["disturbance"] = dict(coupling.disturbance)
+                            return SituationalJudgment(
+                                verdict=VerdictKind.REFUTED,
+                                reasons=("putative_view_mismatch_within_window",),
+                                witness=w,
+                                expr_kind=op_name,
+                            )
             if checked_putative > 0:
+                w = {
+                    "viewer": viewer,
+                    "target": target,
+                    "attr": attr_key,
+                    "op": cmp_op,
+                    "expected": expected_view,
+                    "view_negated": negate_view,
+                    "classical_zero_backaction": not bool(saw_disturbance_putative),
+                }
+                if saw_disturbance_putative:
+                    w["disturbance"] = saw_disturbance_putative
                 return SituationalJudgment(
                     verdict=VerdictKind.HOLD_WITHIN_WINDOW,
-                    reasons=("putative_view_confirmed_within_window",),
-                    witness={
-                        "viewer": viewer,
-                        "target": target,
-                        "attr": attr_key,
-                        "expected": expected_view,
-                        "view_negated": negate_view,
-                    },
+                    reasons=(
+                        ("putative_view_confirmed_within_window", "performative_coupling_disturbance")
+                        if saw_disturbance_putative
+                        else ("putative_view_confirmed_within_window", "classical_zero_backaction_coupling")
+                    ),
+                    witness=w,
                     expr_kind=op_name,
                 )
 
         checked = 0
+        saw_disturbance_gnd: dict[str, Any] = {}
         for st in states:
-            for (vw, tgt, k), vw_val in st.views:
+            u_st = _as_unfolding_state(st)
+            for coupling in u_st.couplings:
+                vw = coupling.observer_locus
+                tgt = coupling.observed_locus
                 if viewer_node is not None and vw != viewer:
                     continue
-                if target_node is not None and tgt != target and k != attr_key:
-                    continue
-                if st.has_attr(tgt, k):
-                    checked += 1
-                    gnd_val = st.get_attr(tgt, k)
-                    if vw_val != gnd_val:
+                for k, vw_val in coupling.fiber_map:
+                    if target_node is not None and tgt != target and k != attr_key:
+                        continue
+                    if k != attr_key and (target_node is None or actual_view_node is not None):
+                        continue
+                    if require_classical and not coupling.is_classical:
                         return SituationalJudgment(
                             verdict=VerdictKind.REFUTED,
-                            reasons=("perspective_diverges_from_ground_truth",),
+                            reasons=("performative_disturbance_violates_non_disturbance",),
                             witness={
+                                "kind": "coupling_backaction",
+                                "state_id": u_st.state_id,
+                                "observer": vw,
+                                "observed": tgt,
+                                "disturbance": dict(coupling.disturbance),
+                                "classical_zero_backaction": False,
+                            },
+                            expr_kind=op_name,
+                        )
+                    if coupling.disturbance and not saw_disturbance_gnd:
+                        saw_disturbance_gnd = dict(coupling.disturbance)
+                    if st.has_attr(tgt, k):
+                        checked += 1
+                        gnd_val = st.get_attr(tgt, k)
+                        if vw_val != gnd_val:
+                            w = {
                                 "kind": "perspective_divergence",
                                 "state_id": st.state_id,
                                 "viewer": vw,
@@ -1436,13 +1972,28 @@ def _eval_node(
                                 "attr": k,
                                 "view_value": vw_val,
                                 "ground_value": gnd_val,
-                            },
-                            expr_kind=op_name,
-                        )
+                                "classical_zero_backaction": coupling.is_classical,
+                            }
+                            if coupling.disturbance:
+                                w["disturbance"] = dict(coupling.disturbance)
+                            return SituationalJudgment(
+                                verdict=VerdictKind.REFUTED,
+                                reasons=("perspective_diverges_from_ground_truth",),
+                                witness=w,
+                                expr_kind=op_name,
+                            )
         if checked > 0:
+            w = {"classical_zero_backaction": not bool(saw_disturbance_gnd)}
+            if saw_disturbance_gnd:
+                w["disturbance"] = saw_disturbance_gnd
             return SituationalJudgment(
                 verdict=VerdictKind.HOLD_WITHIN_WINDOW,
-                reasons=("perspectives_aligned_with_ground_within_window",),
+                reasons=(
+                    ("perspectives_aligned_with_ground_within_window", "performative_coupling_disturbance")
+                    if saw_disturbance_gnd
+                    else ("perspectives_aligned_with_ground_within_window", "classical_zero_backaction_coupling")
+                ),
+                witness=w,
                 expr_kind=op_name,
             )
         qb = _find_quotient_blindness(
@@ -1988,6 +2539,65 @@ def _eval_node(
                 missing_premises=("incomplete_compare",),
                 expr_kind=op_name,
             )
+        cmp_op = str(meta.get("op") or ">")
+        require_classical = bool(meta.get("claim_non_disturbance") or meta.get("requires_zero_backaction"))
+        scalar_checked = 0
+        last_scalar_witness: dict[str, Any] | None = None
+        any_disturbance = False
+        for st in states:
+            u_st = _as_unfolding_state(st)
+            l_val, l_info = _extract_scalar_in_state(expr.args[0], u_st, binding, situation.ground_attr)
+            r_val, r_info = _extract_scalar_in_state(expr.args[1], u_st, binding, situation.ground_attr)
+            if l_val is not None and r_val is not None:
+                if require_classical and (
+                    l_info.get("classical_zero_backaction") is False
+                    or r_info.get("classical_zero_backaction") is False
+                ):
+                    return SituationalJudgment(
+                        verdict=VerdictKind.REFUTED,
+                        reasons=("performative_disturbance_violates_non_disturbance",),
+                        witness={
+                            "kind": "coupling_backaction",
+                            "state_id": u_st.state_id,
+                            "lhs_info": l_info,
+                            "rhs_info": r_info,
+                            "classical_zero_backaction": False,
+                        },
+                        expr_kind=op_name,
+                    )
+                if l_info.get("classical_zero_backaction") is False or r_info.get("classical_zero_backaction") is False:
+                    any_disturbance = True
+                scalar_checked += 1
+                ok = compare_values(l_val, r_val, cmp_op)
+                last_scalar_witness = {
+                    "kind": "scalar_compare",
+                    "state_id": u_st.state_id,
+                    "op": cmp_op,
+                    "lhs_value": l_val,
+                    "rhs_value": r_val,
+                    "lhs_info": l_info,
+                    "rhs_info": r_info,
+                    "classical_zero_backaction": not any_disturbance,
+                }
+                if not ok:
+                    return SituationalJudgment(
+                        verdict=VerdictKind.REFUTED,
+                        reasons=("scalar_comparison_refuted",),
+                        witness=last_scalar_witness,
+                        expr_kind=op_name,
+                    )
+        if scalar_checked > 0 and scalar_checked == len(states):
+            return SituationalJudgment(
+                verdict=VerdictKind.HOLD_WITHIN_WINDOW,
+                reasons=(
+                    ("scalar_comparison_satisfied", "performative_coupling_disturbance")
+                    if any_disturbance
+                    else ("scalar_comparison_satisfied",)
+                ),
+                witness=last_scalar_witness,
+                expr_kind=op_name,
+            )
+
         lhs_res = _eval_node(expr.args[0], situation, binding, registry)
         rhs_res = _eval_node(expr.args[1], situation, binding, registry)
         for res in (lhs_res, rhs_res):
@@ -2000,7 +2610,6 @@ def _eval_node(
                 missing_premises=tuple(dict.fromkeys(lhs_res.missing_premises + rhs_res.missing_premises)),
                 expr_kind=op_name,
             )
-        cmp_op = str(meta.get("op") or ">")
         l_num = 1 if lhs_res.verdict is VerdictKind.HOLD_WITHIN_WINDOW else 0
         r_num = 1 if rhs_res.verdict is VerdictKind.HOLD_WITHIN_WINDOW else 0
         ok = compare_values(l_num, r_num, cmp_op)
@@ -2021,7 +2630,7 @@ def _eval_node(
 
 def judge_sentence_in_situation(
     text_or_expr: str | SemExpr,
-    situation: Situation,
+    situation: Situation | RelationalState | UnfoldingState,
     binding: SituationBinding,
     *,
     registry: VerbRegistry | None = None,
@@ -2030,6 +2639,7 @@ def judge_sentence_in_situation(
 ) -> SituationalJudgment:
     """Compile (if str) and evaluate a ``SemExpr`` strictly structurally in ``situation``."""
     reg = registry if registry is not None else default_verb_registry()
+    eff_sit = _ensure_situation(situation, binding)
     try:
         expr = _unwrap_compiled_expr(
             text_or_expr,
@@ -2068,14 +2678,19 @@ def judge_sentence_in_situation(
             overall_certification=OVERALL_CERTIFICATION,
         )
 
-    result = _eval_node(expr, situation, binding, reg)
+    result = _eval_node(expr, eff_sit, binding, reg)
     return replace(result, overall_certification=OVERALL_CERTIFICATION)
 
 
-def _diff_relational_states(s0: RelationalState, s1: RelationalState) -> dict[str, Any]:
+def _diff_relational_states(
+    s0: RelationalState | UnfoldingState,
+    s1: RelationalState | UnfoldingState,
+) -> dict[str, Any]:
     """Compute structural graph diff between ``s0`` and ``s1``."""
-    a0 = dict(s0.attrs)
-    a1 = dict(s1.attrs)
+    r0 = s0.to_relational_state() if isinstance(s0, UnfoldingState) else s0
+    r1 = s1.to_relational_state() if isinstance(s1, UnfoldingState) else s1
+    a0 = dict(r0.attrs)
+    a1 = dict(r1.attrs)
     attrs_changed: dict[str, dict[str, Any]] = {}
     for key in sorted(set(a0) | set(a1)):
         v0 = a0.get(key, _SENTINEL)
@@ -2086,8 +2701,8 @@ def _diff_relational_states(s0: RelationalState, s1: RelationalState) -> dict[st
                 "after": None if v1 is _SENTINEL else v1,
             }
 
-    vw0 = dict(s0.views)
-    vw1 = dict(s1.views)
+    vw0 = dict(r0.views)
+    vw1 = dict(r1.views)
     views_changed: dict[str, dict[str, Any]] = {}
     for key in sorted(set(vw0) | set(vw1)):
         v0 = vw0.get(key, _SENTINEL)
@@ -2099,21 +2714,21 @@ def _diff_relational_states(s0: RelationalState, s1: RelationalState) -> dict[st
             }
 
     return {
-        "entities_added": tuple(sorted(s1.entities - s0.entities)),
-        "entities_removed": tuple(sorted(s0.entities - s1.entities)),
+        "entities_added": tuple(sorted(r1.entities - r0.entities)),
+        "entities_removed": tuple(sorted(r0.entities - r1.entities)),
         "attrs_changed": attrs_changed,
-        "edges_added": tuple(sorted(s1.edges - s0.edges)),
-        "edges_removed": tuple(sorted(s0.edges - s1.edges)),
+        "edges_added": tuple(sorted(r1.edges - r0.edges)),
+        "edges_removed": tuple(sorted(r0.edges - r1.edges)),
         "views_changed": views_changed,
         "transitions_changed": {
-            "added": tuple(sorted(s1.transitions - s0.transitions)),
-            "removed": tuple(sorted(s0.transitions - s1.transitions)),
+            "added": tuple(sorted(r1.transitions - r0.transitions)),
+            "removed": tuple(sorted(r0.transitions - r1.transitions)),
         },
     }
 
 
 def compare_verb_interventions(
-    situation: Situation,
+    situation: Situation | RelationalState | UnfoldingState,
     binding: SituationBinding,
     verbs: tuple[str, ...] | None = None,
     *,
@@ -2121,8 +2736,9 @@ def compare_verb_interventions(
 ) -> dict[str, Any]:
     """Compare structural graph diffs produced by verb schemas on ``situation.initial_state()``."""
     reg = registry if registry is not None else default_verb_registry()
+    eff_sit = _ensure_situation(situation, binding)
     verb_list = verbs if verbs is not None else DEFAULT_COMPARE_VERBS
-    s0 = situation.initial_state()
+    s0 = eff_sit.initial_state()
     interventions: dict[str, Any] = {}
 
     for verb in verb_list:
@@ -2130,12 +2746,12 @@ def compare_verb_interventions(
         if schema is None:
             interventions[verb] = {"status": "unmapped_yet"}
             continue
-        s1 = apply_verb(
+        s1 = _apply_verb_dispatch(
             s0,
             verb,
             binding,
             registry=reg,
-            rules=situation.dynamics_rules,
+            rules=eff_sit.dynamics_rules,
         )
         diff = _diff_relational_states(s0, s1)
         interventions[verb] = {
@@ -2145,8 +2761,8 @@ def compare_verb_interventions(
         }
 
     return {
-        "situation": situation.name,
-        "domain": situation.domain,
+        "situation": eff_sit.name,
+        "domain": eff_sit.domain,
         "initial_state": s0.state_id,
         "interventions": interventions,
         "overall_certification": OVERALL_CERTIFICATION,
@@ -2155,7 +2771,7 @@ def compare_verb_interventions(
 
 def ablate_sentence_premises(
     text_or_expr: str | SemExpr,
-    situation: Situation,
+    situation: Situation | RelationalState | UnfoldingState,
     binding: SituationBinding,
     *,
     registry: VerbRegistry | None = None,
@@ -2164,6 +2780,7 @@ def ablate_sentence_premises(
 ) -> dict[str, Any]:
     """Drop top-level conjuncts and observables one at a time to classify essential vs redundant premises."""
     reg = registry if registry is not None else default_verb_registry()
+    eff_sit = _ensure_situation(situation, binding)
     expr = _unwrap_compiled_expr(
         text_or_expr,
         context_school=context_school,
@@ -2173,7 +2790,7 @@ def ablate_sentence_premises(
     )
     baseline = judge_sentence_in_situation(
         expr,
-        situation,
+        eff_sit,
         binding,
         registry=reg,
         context_school=context_school,
@@ -2190,7 +2807,7 @@ def ablate_sentence_premises(
             ablated_expr = remaining[0] if len(remaining) == 1 else replace(expr, args=remaining)
             sub_res = judge_sentence_in_situation(
                 ablated_expr,
-                situation,
+                eff_sit,
                 binding,
                 registry=reg,
                 context_school=context_school,
@@ -2215,7 +2832,7 @@ def ablate_sentence_premises(
         )
         sub_res = judge_sentence_in_situation(
             expr,
-            situation,
+            eff_sit,
             reduced_binding,
             registry=reg,
             context_school=context_school,
@@ -2234,7 +2851,7 @@ def ablate_sentence_premises(
         })
 
     return {
-        "situation": situation.name,
+        "situation": eff_sit.name,
         "baseline_verdict": baseline.verdict.value,
         "baseline_reasons": baseline.reasons,
         "conjunct_ablations": conjunct_ablations,

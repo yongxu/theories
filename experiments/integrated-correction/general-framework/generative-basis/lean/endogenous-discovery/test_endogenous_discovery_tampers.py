@@ -17,6 +17,7 @@ Tests:
 """
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 import sys
@@ -82,18 +83,18 @@ class EndogenousDiscoveryTamperTests(unittest.TestCase):
                 ("EndogenousDiscovery.MeasurementAndHandoff", "import Mathlib.Data.Real.Basic\n"),
                 ("EndogenousDiscovery.SemanticGrounding", "import ObservationalFidelity\n"),
                 ("EndogenousDiscovery.CrossTrackBridges", "import Lean\n"),
+                ("EndogenousDiscovery.HistorySplitting", "import Mathlib.Data.Real.Basic\n"),
+                ("EndogenousDiscovery.DynamicStageHandoff", "import Lean\n"),
                 ("EndogenousDiscovery.DistributionalWall", "import QuantumOperatorLayer\n"),
+                ("EndogenousDiscovery.DiscoveryPhaseBoundary", "import QuantumOperatorLayer\n"),
                 ("EndogenousDiscovery.MeasurementAndHandoff", "import Becoming.Kernel.Modal\npartial def loop : Nat := loop\n"),
                 ("EndogenousDiscovery.SemanticGrounding", "import Becoming.Kernel.Modal\nmacro \"evil\" : term => `(0)\n"),
                 ("EndogenousDiscovery.SemanticGrounding", "import Becoming.Kernel.Modal\nlemma bad : True := trivial\n"),
                 ("EndogenousDiscovery.CrossTrackBridges", "import Becoming.Kernel.Modal\nclass Bad (α : Type) where\n"),
                 (
                     "EndogenousDiscovery",
-                    "import EndogenousDiscovery.MeasurementAndHandoff\n"
-                    "import EndogenousDiscovery.SemanticGrounding\n"
-                    "import EndogenousDiscovery.CrossTrackBridges\n"
-                    "import EndogenousDiscovery.DistributionalWall\n"
-                    "theorem sneaky : True := trivial\n",
+                    "\n".join(f"import {m}" for m in checker.ROOT_ALLOWED_IMPORTS)
+                    + "\ntheorem sneaky : True := trivial\n",
                 ),
             )
             for idx, (mod, snippet) in enumerate(cases):
@@ -181,4 +182,24 @@ class EndogenousDiscoveryTamperTests(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    parser = argparse.ArgumentParser(description="Tamper test suite for EndogenousDiscovery.")
+    parser.add_argument(
+        "--static-only",
+        action="store_true",
+        help="Run only static/mock tamper tests without requiring a compiled receipt (EXACT_LEAN=0).",
+    )
+    args, remaining = parser.parse_known_args()
+    if args.static_only:
+        suite = unittest.TestSuite()
+        for name in (
+            "test_l1_zero_axiom_env_rejects_any_axiom",
+            "test_l2_std3_env_rejects_sorry_and_custom_axioms",
+            "test_disallowed_tokens_rejected",
+            "test_import_isolation_and_meta_tokens_rejected",
+            "test_unaccounted_env_constant_rejected",
+        ):
+            suite.addTest(EndogenousDiscoveryTamperTests(name))
+        runner = unittest.TextTestRunner(verbosity=2)
+        result = runner.run(suite)
+        sys.exit(0 if result.wasSuccessful() else 1)
+    unittest.main(argv=[sys.argv[0]] + remaining)

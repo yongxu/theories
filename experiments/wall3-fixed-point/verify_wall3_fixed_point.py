@@ -172,8 +172,8 @@ WALL3_PACKAGES: list[dict[str, Any]] = [
         "dir": "daoli-l2",
         "layer": "L1-L3-constructive",
         "read_only": False,
-        "roots": ["DaoliNativeKernel", "DaoliNativePeriphery", "DaoliNativeSynthesis"],
-        "expected_file_count": 7,
+        "roots": ["DaoliNativeKernel", "DaoliNativePeriphery", "DaoliNativeSynthesis", "DaoliL2HostBridge"],
+        "expected_file_count": 8,
         "receipt": "daoli-l2/daoli-native-verification.json",
     },
     {
@@ -184,15 +184,6 @@ WALL3_PACKAGES: list[dict[str, Any]] = [
         "roots": ["CharacterPolymorphism"],
         "expected_file_count": 3,
         "receipt": "character-polymorphism/character-polymorphism-verification.json",
-    },
-    {
-        "package": "DaoliGrammarHostBridge",
-        "dir": "daoli-grammar-host-bridge",
-        "layer": "bridges-domain",
-        "read_only": False,
-        "roots": ["DaoliGrammarHostBridge"],
-        "expected_file_count": 1,
-        "receipt": "daoli-grammar-host-bridge/daoli-grammar-host-bridge-verification.json",
     },
 ]
 
@@ -590,16 +581,6 @@ def receipt_axiom_info(
                 policy = "0-ax Init" if not axs else "Std 3 (Mathlib)"
                 return {"axiom_policy": policy, "axioms": axs, "env_constants": minfo.get("total_env_constants"), "receipt_verified": True}
 
-    if pkg_name == "DaoliGrammarHostBridge":
-        ea = rec.get("environment_audit", {}).get(mod_name, {})
-        axs = ea.get("axioms", ["Classical.choice", "Quot.sound", "propext"])
-        return {
-            "axiom_policy": "Std 3 (Mathlib)",
-            "axioms": axs,
-            "env_constants": ea.get("module_constants"),
-            "receipt_verified": mod_name in rec.get("source_sha256", {}),
-        }
-
     return {"axiom_policy": "unknown", "axioms": [], "receipt_verified": False}
 
 
@@ -612,7 +593,7 @@ def classify_module_boundary(pkg_name: str, mod_name: str, ax_info: dict[str, An
             "wall_notes": "Formalizes Wall 4 Lawvere/Tarski diagonal gap (`Says`, `gap`, `Moves`, `Unfolds`, `unfolding`). Excluded from Wall 3 self-certification.",
         }
     if mod_name in (
-        "DaoliGrammarHostBridge",
+        "DaoliL2HostBridge",
         "CharacterPolymorphism.InformationBounds",
         "CharacterPolymorphism",
         "CompilerTarget.Periphery",
@@ -1056,7 +1037,7 @@ def build_wall_boundary_ledger(modules: list[dict[str, Any]]) -> dict[str, Any]:
                 "L0-universal (OperationalSpace)",
                 "L2-continuous (ProbabilityCore, FreeEnergy, SlowingDown, etc.)",
                 "L3-operator (QuantumOperatorLayer, UmegakiDPI, LayerJoins, UniversalKernel)",
-                "bridges-domain (DaoliGrammarHostBridge, KolmogorovCodes, etc.)",
+                "bridges-domain (KolmogorovCodes, etc.)",
             ],
             "mechanisms": [
                 "Full Peano multiplication (Godel)",
@@ -1243,7 +1224,7 @@ def verify_census(census_path: Path) -> dict[str, Any]:
 
     # Explicit structural assertions (via -O-safe `require`)
     t = live["totals"]
-    require(t["censused_lean_modules"] == 97, f"Expected 97 censused Lean modules (8+24+1+28+5+1+4+15+7+3+1), got {t['censused_lean_modules']}")
+    require(t["censused_lean_modules"] == 97, f"Expected 97 censused Lean modules (8+24+1+28+5+1+4+15+8+3), got {t['censused_lean_modules']}")
     require(t["duplicate_clusters"] == 5, f"Expected 5 duplicate clusters, got {t['duplicate_clusters']}")
     require(t["daoli_wasm_crates"] == 13, f"Expected 13 daoli-wasm workspace crates, got {t['daoli_wasm_crates']}")
     require(live["becoming_dir_total_lean_files"] == 610, f"Expected 610 becoming/*.lean files, got {live['becoming_dir_total_lean_files']}")

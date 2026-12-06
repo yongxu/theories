@@ -3634,11 +3634,11 @@
         "experiments/cognitive-grammar-dissection/FULL-SET-125-V4-REPORT.zh.md",
         "experiments/cognitive-grammar-dissection/mathlib_host_bridge.py",
         "experiments/cognitive-grammar-dissection/test_mathlib_host_bridge.py",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/ComputationFiber.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/SemiringFieldFiber.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean"
       ]
     },
     "experiments/cognitive-grammar-dissection/CGG-V4-UNIFIED-SUBSTRATE.zh.md": {
@@ -3647,11 +3647,11 @@
         "experiments/cognitive-grammar-dissection/FULL-SET-125-V4-REPORT.zh.md",
         "experiments/cognitive-grammar-dissection/mathlib_host_bridge.py",
         "experiments/cognitive-grammar-dissection/test_mathlib_host_bridge.py",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/ComputationFiber.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/SemiringFieldFiber.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean"
       ]
     },
     "experiments/cognitive-grammar-dissection/COMPLETE-COGNITIVE-GRAMMAR-V3.md": {
@@ -3707,9 +3707,9 @@
         "experiments/cognitive-grammar-dissection/full_set_125_v4_verification_receipt.json",
         "experiments/cognitive-grammar-dissection/mathlib_host_bridge.py",
         "experiments/cognitive-grammar-dissection/verify_full_set_125_v4.py",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/SemiringFieldFiber.lean"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/SemiringFieldFiber.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean"
       ]
     },
     "experiments/cognitive-grammar-dissection/PRIORITY1-UNITY-BENEATH-LAYERS.md": {
@@ -3778,10 +3778,10 @@
         "experiments/cognitive-grammar-dissection/verify_cgg_dissection.py",
         "experiments/cognitive-grammar-dissection/verify_full_set_125.py",
         "experiments/cognitive-grammar-dissection/verify_full_set_125_v4.py",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean",
         "sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-spec-and-61-theorem-dissection.md"
       ]
     },
@@ -13189,8 +13189,8 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean",
@@ -13336,8 +13336,8 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean",

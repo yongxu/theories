@@ -103,6 +103,7 @@ def audit_entry(entry: dict, workspace_toolchain: str | None = None) -> dict:
                         problems.append(f"stale transitive-dependency: {rel}")
     return {
         "module": entry["module"],
+        "role": entry.get("role"),
         "layer": entry.get("layer"),
         "package": entry.get("package"),
         "toolchain": entry_tc,
@@ -229,12 +230,23 @@ def run_side_by_side(targets: list[dict], tampers: dict[str, bool], env: dict, j
     return results
 
 
+def is_compat_alias(entry: dict) -> bool:
+    return entry.get("role") == "compat-alias"
+
+
 def layer_counts(entries: list[dict]) -> dict[str, int]:
     counts: dict[str, int] = {}
     for e in entries:
         layer = e.get("layer") or "unclassified"
         counts[layer] = counts.get(layer, 0) + 1
     return counts
+
+
+def role_split(entries: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Return `(active_entries, compat_alias_entries)` preserving manifest order."""
+    active = [e for e in entries if not is_compat_alias(e)]
+    compat = [e for e in entries if is_compat_alias(e)]
+    return active, compat
 
 
 def main() -> int:
@@ -263,10 +275,16 @@ def main() -> int:
     if args.check_stale:
         audits = [audit_entry(e, ws_tc) for e in entries]
         stale = [a["module"] for a in audits if a["stale"]]
+        active_entries, compat_entries = role_split(entries)
         print(json.dumps({
             "toolchain": ws_tc,
             "total": len(audits),
+            "active_count": len(active_entries),
+            "compat_alias_count": len(compat_entries),
+            "compat_alias_modules": [e["module"] for e in compat_entries],
             "layers": layer_counts(entries),
+            "active_layers": layer_counts(active_entries),
+            "compat_alias_layers": layer_counts(compat_entries),
             "stale_count": len(stale),
             "stale": stale,
             "tampers_owed": tampers_owed(entries),
@@ -320,9 +338,13 @@ def main() -> int:
     unrelated_stale_after = [m for m in stale_after if m not in selected_names]
     fail_on_stale = bool(stale_after) if (args.all or args.stale_only) else bool(selected_stale_after)
     fail_on_dropped = bool(dropped) and args.tampers != "none"
+    active_entries, compat_entries = role_split(entries)
     print(json.dumps({
         "toolchain": ws_tc,
         "jobs": args.jobs,
+        "total": len(entries),
+        "active_count": len(active_entries),
+        "compat_alias_count": len(compat_entries),
         "ran": [r["module"] for r in results],
         "failed": failed,
         "failed_first_then_passed": [r["module"] for r in first_failures if r["module"] not in failed],

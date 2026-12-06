@@ -1,0 +1,38 @@
+{
+  "code_sha256": {
+    "PROTOCOL.md": "41afc48777588895c8cafe2db0f7a683bb26bd62326e58e7d724e13e2a1a6803",
+    "models_and_env.py": "eea2483c5c1f73ed3a9131270b8d91502a3765639b361c8eb417e45d433efd1a",
+    "run_grokking_lab.py": "f334c2165524ae411d170f42b5d5aeb755f369453653113c77c0a4287bd49154",
+    "score_and_audit.py": "c52d11bb52b9d02769a73efabc9c308aba3db587c51836e4b28812842cb322f6"
+  },
+  "dev_seeds": [
+    101,
+    102,
+    103
+  ],
+  "heldout_seeds": [
+    30001,
+    30002,
+    30003,
+    30004,
+    30005,
+    30006,
+    30007,
+    30008,
+    30009,
+    30010
+  ],
+  "model_constants": {
+    "HIDDEN_TOTAL": 128,
+    "H_CONCEPT": 64,
+    "H_DORMANT": 64,
+    "LR": 0.01,
+    "PRIME_P": 23,
+    "T_PHASE1": 1500,
+    "T_PHASE2_FULL": 1500,
+    "T_PHASE2_SHORT": 60,
+    "WD_HIGH": 1.0,
+    "WD_LOW": 0.0
+  },
+  "protocol_version": "TC1-STAGE1-GROK-PT-v1"
+}

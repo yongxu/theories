@@ -334,8 +334,13 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
         )
         self.assertTrue(report["tier_a_core"]["core_compiles_from_prelude"])
         self.assertEqual(report["tier_a_core"]["remaining_unpinned_market_names"], [])
-        self.assertEqual(report["tier_b_periphery"]["total"], 121)
-        self.assertEqual(report["tier_b_periphery"]["unique_modules"], 121)
+        live_manifest = json.loads(
+            (REPO / "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json").read_text(encoding="utf-8")
+        )
+        live_total = len(live_manifest.get("modules") or [])
+        self.assertGreaterEqual(live_total, 120)
+        self.assertEqual(report["tier_b_periphery"]["total"], live_total)
+        self.assertEqual(report["tier_b_periphery"]["unique_modules"], live_total)
         self.assertEqual(report["tier_b_periphery"]["stale_count"], 0)
         self.assertEqual(report["tier_c"]["missing_paths"], [])
         self.assertEqual(report["open_frontier"]["ranked_open_items_missing"], [])
@@ -471,6 +476,10 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="freeze-periph-counts-") as tmp:
             root = Path(tmp)
             spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            spec_path = root / "_process/FOUNDATION-FREEZE-v1.json"
+            bar3 = next(b for b in spec["freeze_bar"] if b.get("id") == "bar_3_three_tier_contracts")
+            bar3["tier_b"]["count_mode"] = "exact"
+            _write_json(spec_path, spec)
             manifest_path = root / spec["paths"]["periphery_manifest"]
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             lean_root = manifest_path.parent
@@ -2584,6 +2593,83 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             rep_empty = cff.evaluate_freeze(root, strict_post_surgery=False)
             self.assertFalse(rep_empty["base_invariants_ok"])
             self.assertIn(mod_name, rep_empty["tier_b_periphery"]["stale"])
+
+    def test_tier_b_count_mode_at_least_allows_growth_and_blocks_regression(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-periph-at-least-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            spec_path = root / cff.DEFAULT_SPEC_REL
+            bar3 = next(b for b in spec["freeze_bar"] if b.get("id") == "bar_3_three_tier_contracts")
+            bar3["tier_b"]["count_mode"] = "at_least"
+            _write_json(spec_path, spec)
+
+            # Baseline passes with count_mode=at_least
+            rep_base = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertTrue(rep_base["base_invariants_ok"], rep_base["base_errors"])
+            self.assertEqual(rep_base["tier_b_periphery"]["count_mode"], "at_least")
+
+            manifest_path = root / spec["paths"]["periphery_manifest"]
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            lean_root = manifest_path.parent
+            extra_idx = len(manifest["modules"])
+            src_extra = f"periph_{extra_idx}/PeriphMod{extra_idx}.lean"
+            rec_extra = f"periph_{extra_idx}/periphmod{extra_idx}-verification.json"
+            body_extra = f"-- PeriphMod{extra_idx}\ntheorem ok_{extra_idx} : True := trivial\n"
+            _write_text(lean_root / src_extra, body_extra)
+            _write_json(
+                lean_root / rec_extra,
+                {
+                    "status": "passed",
+                    "utc": "20261206T060000.000000Z",
+                    "toolchain": "leanprover/lean4:v4.30.0-rc2",
+                    "bridge_module": f"PeriphMod{extra_idx}",
+                    "modules": [{"module": f"PeriphMod{extra_idx}"}],
+                    "source_paths": {f"PeriphMod{extra_idx}": src_extra},
+                    "source_sha256": {f"PeriphMod{extra_idx}": _sha256(body_extra)},
+                },
+            )
+            grown = copy.deepcopy(manifest)
+            grown["modules"].append(
+                {
+                    "module": f"PeriphMod{extra_idx}",
+                    "region": "knowing",
+                    "layer": "L2-continuous",
+                    "package": "BecomingMath",
+                    "toolchain": "leanprover/lean4:v4.30.0-rc2",
+                    "mathlib": True,
+                    "source": src_extra,
+                    "receipt": rec_extra,
+                    "checker": f"periph_{extra_idx}/check.py",
+                    "record": f"rec-{extra_idx}",
+                }
+            )
+            _write_json(manifest_path, grown)
+            rep_grow = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertTrue(rep_grow["base_invariants_ok"], rep_grow["base_errors"])
+            self.assertEqual(rep_grow["tier_b_periphery"]["total"], extra_idx + 1)
+
+            # Stale extra module still fails
+            _write_text(lean_root / src_extra, body_extra + "\n-- drift\n")
+            rep_stale = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep_stale["base_invariants_ok"])
+            self.assertEqual(rep_stale["tier_b_periphery"]["stale_count"], 1)
+            _write_text(lean_root / src_extra, body_extra)
+
+            # Unknown layer fails
+            bad_layer = copy.deepcopy(grown)
+            bad_layer["modules"][-1]["layer"] = "mystery-layer"
+            _write_json(manifest_path, bad_layer)
+            rep_layer = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep_layer["base_invariants_ok"])
+            self.assertTrue(any("unexpected layer" in e for e in rep_layer["base_errors"]))
+
+            # Regression below floor fails
+            shrunk = copy.deepcopy(manifest)
+            shrunk["modules"].pop()
+            _write_json(manifest_path, shrunk)
+            rep_shrink = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep_shrink["base_invariants_ok"])
+            self.assertTrue(any("expected at least" in e for e in rep_shrink["base_errors"]))
 
 
 if __name__ == "__main__":

@@ -1049,6 +1049,9 @@ def check_tier_b_periphery(
     bar3 = _find_bar(spec, "bar_3_three_tier_contracts")
     tier_a_cfg = bar3.get("tier_a") if isinstance(bar3.get("tier_a"), dict) else {}
     tier_b_cfg = bar3.get("tier_b") if isinstance(bar3.get("tier_b"), dict) else {}
+    count_mode = str(tier_b_cfg.get("count_mode", "exact"))
+    if count_mode not in ("exact", "at_least"):
+        base_errors.append(f"Tier B invalid count_mode {count_mode!r}; expected 'exact' or 'at_least'")
     expected_exact = int(tier_b_cfg.get("expected_entries", tier_b_cfg.get("expected_min_entries", 19)))
     max_stale = int(tier_b_cfg.get("max_stale_entries", 0))
     expected_mathlib = tier_b_cfg.get("expected_mathlib_entries", 17)
@@ -1073,7 +1076,12 @@ def check_tier_b_periphery(
             "stale": [],
         }
 
-    if len(entries) != expected_exact:
+    if count_mode == "at_least":
+        if len(entries) < expected_exact:
+            base_errors.append(
+                f"Tier B periphery-manifest.json has {len(entries)} entries, expected at least {expected_exact}"
+            )
+    elif len(entries) != expected_exact:
         base_errors.append(
             f"Tier B periphery-manifest.json has {len(entries)} entries, expected exactly {expected_exact}"
         )
@@ -1225,14 +1233,28 @@ def check_tier_b_periphery(
             }
         )
 
-    if mathlib_count != int(expected_mathlib):
-        base_errors.append(
-            f"Tier B periphery has {mathlib_count} Mathlib modules, expected exactly {int(expected_mathlib)}"
-        )
-    if non_mathlib_count != int(expected_non_mathlib):
-        base_errors.append(
-            f"Tier B periphery has {non_mathlib_count} non-Mathlib modules, expected exactly {int(expected_non_mathlib)}"
-        )
+    if count_mode == "at_least":
+        if mathlib_count < int(expected_mathlib):
+            base_errors.append(
+                f"Tier B periphery has {mathlib_count} Mathlib modules, expected at least {int(expected_mathlib)}"
+            )
+        if non_mathlib_count < int(expected_non_mathlib):
+            base_errors.append(
+                f"Tier B periphery has {non_mathlib_count} non-Mathlib modules, expected at least {int(expected_non_mathlib)}"
+            )
+        if not duplicate_modules and (mathlib_count + non_mathlib_count) != len(entries):
+            base_errors.append(
+                f"Tier B periphery split ({mathlib_count} + {non_mathlib_count}) != total {len(entries)}"
+            )
+    else:
+        if mathlib_count != int(expected_mathlib):
+            base_errors.append(
+                f"Tier B periphery has {mathlib_count} Mathlib modules, expected exactly {int(expected_mathlib)}"
+            )
+        if non_mathlib_count != int(expected_non_mathlib):
+            base_errors.append(
+                f"Tier B periphery has {non_mathlib_count} non-Mathlib modules, expected exactly {int(expected_non_mathlib)}"
+            )
 
     if len(stale_modules) > max_stale:
         base_errors.append(
@@ -1241,7 +1263,20 @@ def check_tier_b_periphery(
 
     if expected_layers is not None:
         exp_norm = {str(k): int(v) for k, v in expected_layers.items()}
-        if layer_counts != exp_norm:
+        if count_mode == "at_least":
+            unknown_layers = sorted(set(layer_counts) - set(exp_norm))
+            if unknown_layers:
+                base_errors.append(f"Tier B unexpected layer name(s): {unknown_layers}")
+            short_layers = {
+                k: (layer_counts.get(k, 0), v)
+                for k, v in exp_norm.items()
+                if layer_counts.get(k, 0) < v
+            }
+            if short_layers:
+                base_errors.append(
+                    f"Tier B layer counts below floor: {short_layers} (got {layer_counts}, floor {exp_norm})"
+                )
+        elif layer_counts != exp_norm:
             base_errors.append(
                 f"Tier B layer counts {layer_counts} != expected {exp_norm}"
             )
@@ -1249,6 +1284,7 @@ def check_tier_b_periphery(
     return {
         "path": manifest_rel,
         "present": True,
+        "count_mode": count_mode,
         "total": len(entries),
         "unique_modules": len(seen_modules),
         "duplicate_modules": duplicate_modules,

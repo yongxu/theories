@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2964,
-    "distinct_byte_contents": 2584,
+    "lean_paths": 2969,
+    "distinct_byte_contents": 2589,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1770
+      "working-source": 1775
     },
-    "working_named_theorem_lemma_occurrences": 51245,
-    "working_explicit_named_declaration_occurrences": 78492,
+    "working_named_theorem_lemma_occurrences": 51285,
+    "working_explicit_named_declaration_occurrences": 78581,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 593,
-      "becoming-periphery": 502,
+      "becoming-periphery": 506,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 178,
+      "core": 179,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -19431,7 +19431,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification.lean",
-      "sha256": "44fd87d500ff0ac26357c5b91e6d0bf125ad997a21563343c5227c1795791238",
+      "sha256": "c6bec0c7597022afa4df673e3352ed61933a7eacf802ed5f31eeb8fc6e3f60b2",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -19453,7 +19453,16 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ConditioningLedger.lean",
-      "sha256": "d7242679b74dcc50d99f7b0b0f8804928c29a5cb4cb72198cf55c4930fc09ab8",
+      "sha256": "3973eb8f66bd02e88070546b521172e8c9ed4517a088a21248000173529f95a8",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean",
+      "sha256": "6ac218d264cc750a0fdb781f16aa496c93a55d6c78e549074f04d76613ff8221",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -19462,7 +19471,16 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/SplitDivergence.lean",
-      "sha256": "d609724f2047da6f9decbcd4b570db70b1f39122958bd92b821edeff0d42ae2e",
+      "sha256": "fbd293abc0357e9e9ecbb9aff8089fb20ce411528a61604e100604d3218dc747",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/TwoLayerObstruction.lean",
+      "sha256": "9c64f2173e494da455e25313c0740a7722bc3dde491be340b7701384beebed61",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -19471,7 +19489,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/WindowOrder.lean",
-      "sha256": "d29e9e57f7ff6ce4e53d3d2611626d4425247082f238e86bd186b8dbaa465d62",
+      "sha256": "37379e8e79c4e04b1df7361089941b49b3053fe3fcc7070bc06ad493a052486c",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -19480,7 +19498,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean",
-      "sha256": "369c488da83df6c38a98835bd1ad13432906b6720c0d37ece86248ccef13223b",
+      "sha256": "18fdef99510e4b5468205dde1090a8f6af63df000724edd0e2b05bf154fd34c4",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/README.md",
@@ -19537,27 +19555,11 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/HeadlineContracts.lean",
-      "sha256": "997fb35897d595400fef3597ee251e0f4d6b9fcd33f27b16bd6bb8ea75fd7a0e",
+      "sha256": "4ffef1ccca0c7ca934a56f839794ab7993180a7a565261a8f6209ef4ab866d3d",
       "role": "working-source",
       "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/README.md",
       "direct_documentation_links_from": [],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean",
-      "sha256": "edc38d61043d1858c929f4734cb4c6e3f600622f7f7c5f4c6a38e8d40baca6a3",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [
-        "experiments/cognitive-grammar-dissection/CGG-V4-UNIFIED-SUBSTRATE.md",
-        "experiments/cognitive-grammar-dissection/CGG-V4-UNIFIED-SUBSTRATE.zh.md",
-        "experiments/cognitive-grammar-dissection/FULL-SET-125-V4-REPORT.zh.md",
-        "experiments/cognitive-grammar-dissection/README.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
-        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
-      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -19781,7 +19783,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/PhaseSplits.lean",
-      "sha256": "f5567fafcef370e8593907c7768794a78731a1efc3a202f602d42c878aa70262",
+      "sha256": "1ce544aaa233d739ccf6c5403b594394b45f677556fe937beab51a1e862e7c1f",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -19910,6 +19912,22 @@
       "direct_documentation_links_from": [
         "theories/becoming/daoli/DAOLI-L2-LOSSLESS-SPEC.zh.md",
         "theories/becoming/daoli/DAOLI-SA-CONTEXT.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean",
+      "sha256": "61cd18b5668f0a353ef58e95fe0a61a679f3c9657013c4f0fddbcd425d509bc7",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "experiments/cognitive-grammar-dissection/CGG-V4-UNIFIED-SUBSTRATE.md",
+        "experiments/cognitive-grammar-dissection/CGG-V4-UNIFIED-SUBSTRATE.zh.md",
+        "experiments/cognitive-grammar-dissection/FULL-SET-125-V4-REPORT.zh.md",
+        "experiments/cognitive-grammar-dissection/README.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
+        "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -21371,7 +21389,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery.lean",
-      "sha256": "a11e087ffe494c158e4ad93fcdb4fef2622cd02d2d17b36a949f1fa6b3c45ec0",
+      "sha256": "11a1207384bcd30e9b50747702b47166d758c10608e3546ac2bcb5859bdaf260",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -21391,8 +21409,35 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/DiscoveryPhaseBoundary.lean",
+      "sha256": "2374ad3b1cbc07321d9a10b2d5ba8ff8810da2aa166826d511dad2d39385128a",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/DistributionalWall.lean",
       "sha256": "7c2edc7c43911b52818ab75ce109ff1707cb14c9f2e24a2cb882e40f69342fa0",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/DynamicStageHandoff.lean",
+      "sha256": "5664112e04afadafe124e81291f3f5d00187128f8c1f543d0138eccafff499f5",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/HistorySplitting.lean",
+      "sha256": "3089e6769ed08e3819cfd200b8caff3003f1316839a30e6ace60b26091b093e5",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -85316,6 +85361,29 @@
       },
       "print_axioms_commands": 20
     },
+    "11a1207384bcd30e9b50747702b47166d758c10608e3546ac2bcb5859bdaf260": {
+      "byte_size": 1175,
+      "line_count": 20,
+      "imports": [
+        "EndogenousDiscovery.MeasurementAndHandoff",
+        "EndogenousDiscovery.SemanticGrounding",
+        "EndogenousDiscovery.CrossTrackBridges",
+        "EndogenousDiscovery.HistorySplitting",
+        "EndogenousDiscovery.DynamicStageHandoff",
+        "EndogenousDiscovery.DistributionalWall",
+        "EndogenousDiscovery.DiscoveryPhaseBoundary"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "11bcd0613b7103334f823ed33b36b6a2bcab8370d0f6bc4e2815de553c370799": {
       "byte_size": 21148,
       "line_count": 382,
@@ -108678,6 +108746,131 @@
       },
       "print_axioms_commands": 20
     },
+    "18fdef99510e4b5468205dde1090a8f6af63df000724edd0e2b05bf154fd34c4": {
+      "byte_size": 16757,
+      "line_count": 275,
+      "imports": [
+        "CryptoClosure.CommitmentAndAntiRewrite",
+        "CryptoClosure.ZeroKnowledgeAndThreshold",
+        "CryptoClosure.ComputationalIndistinguishability",
+        "CryptoClosure.ThresholdAndAPSBridge",
+        "Becoming.Kernel.Modal",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Mathlib.Algebra.Field.ZMod"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "auditPrefix",
+          "qualified_name_hint": "CryptoClosure.auditPrefix",
+          "line": 55
+        },
+        {
+          "kind": "def",
+          "name": "delayedBreachTrace",
+          "qualified_name_hint": "CryptoClosure.delayedBreachTrace",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "auditPrefix_delayedBreachTrace",
+          "qualified_name_hint": "CryptoClosure.auditPrefix_delayedBreachTrace",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_crypto_audit_prefix_cannot_certify_eternal_security",
+          "qualified_name_hint": "CryptoClosure.finite_crypto_audit_prefix_cannot_certify_eternal_security",
+          "line": 73
+        },
+        {
+          "kind": "theorem",
+          "name": "sound_crypto_prefix_monitor_passes_delayed_breach",
+          "qualified_name_hint": "CryptoClosure.sound_crypto_prefix_monitor_passes_delayed_breach",
+          "line": 91
+        },
+        {
+          "kind": "def",
+          "name": "CryptoVerifiedSpec",
+          "qualified_name_hint": "CryptoClosure.CryptoVerifiedSpec",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "cryptoVerifiedSpec_holds",
+          "qualified_name_hint": "CryptoClosure.cryptoVerifiedSpec_holds",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "crypto_verifiability_paramIndep",
+          "qualified_name_hint": "CryptoClosure.crypto_verifiability_paramIndep",
+          "line": 132
+        },
+        {
+          "kind": "theorem",
+          "name": "crypto_verifiability_not_entails_normative_worth",
+          "qualified_name_hint": "CryptoClosure.crypto_verifiability_not_entails_normative_worth",
+          "line": 140
+        },
+        {
+          "kind": "theorem",
+          "name": "crypto_verifiability_not_entails_normative_worth_dep",
+          "qualified_name_hint": "CryptoClosure.crypto_verifiability_not_entails_normative_worth_dep",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "crypto_verifiability_firewall_concrete_witness",
+          "qualified_name_hint": "CryptoClosure.crypto_verifiability_firewall_concrete_witness",
+          "line": 165
+        },
+        {
+          "kind": "abbrev",
+          "name": "zmod5Field",
+          "qualified_name_hint": "CryptoClosure.zmod5Field",
+          "line": 176
+        },
+        {
+          "kind": "def",
+          "name": "zmod5Points",
+          "qualified_name_hint": "CryptoClosure.zmod5Points",
+          "line": 180
+        },
+        {
+          "kind": "theorem",
+          "name": "zmod5Points_injective",
+          "qualified_name_hint": "CryptoClosure.zmod5Points_injective",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "zmod5Points_nonzero",
+          "qualified_name_hint": "CryptoClosure.zmod5Points_nonzero",
+          "line": 187
+        },
+        {
+          "kind": "theorem",
+          "name": "crypto_closure_master_theorem",
+          "qualified_name_hint": "CryptoClosure.crypto_closure_master_theorem",
+          "line": 209
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 4,
+        "theorem": 11
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "19061d16a64a6f84e0d66752d054fcf6c4ae95640e9b54251fd7805f621ccf2b": {
       "byte_size": 4661,
       "line_count": 93,
@@ -120306,6 +120499,116 @@
         "inductive": 2,
         "structure": 1,
         "theorem": 13
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "1ce544aaa233d739ccf6c5403b594394b45f677556fe937beab51a1e862e7c1f": {
+      "byte_size": 6914,
+      "line_count": 152,
+      "imports": [
+        "DaoliGrammar.Substrate"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "idempotent_and_cancellative_collapses_preorder",
+          "qualified_name_hint": "CognitiveSubstrate.idempotent_and_cancellative_collapses_preorder",
+          "line": 30
+        },
+        {
+          "kind": "theorem",
+          "name": "boolAndBase_not_rightCancellative",
+          "qualified_name_hint": "CognitiveSubstrate.boolAndBase_not_rightCancellative",
+          "line": 40
+        },
+        {
+          "kind": "theorem",
+          "name": "natMaxBase_not_rightCancellative",
+          "qualified_name_hint": "CognitiveSubstrate.natMaxBase_not_rightCancellative",
+          "line": 48
+        },
+        {
+          "kind": "theorem",
+          "name": "natAddBase_not_idempotent",
+          "qualified_name_hint": "CognitiveSubstrate.natAddBase_not_idempotent",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "interchange_implies_comm",
+          "qualified_name_hint": "CognitiveSubstrate.interchange_implies_comm",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "interchange_implies_assoc",
+          "qualified_name_hint": "CognitiveSubstrate.interchange_implies_assoc",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "mat2Base_not_commutative",
+          "qualified_name_hint": "CognitiveSubstrate.mat2Base_not_commutative",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "mat2Base_not_interchange",
+          "qualified_name_hint": "CognitiveSubstrate.mat2Base_not_interchange",
+          "line": 82
+        },
+        {
+          "kind": "theorem",
+          "name": "crossed_contexts_refute_total",
+          "qualified_name_hint": "CognitiveSubstrate.crossed_contexts_refute_total",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "prodNatBase_not_total",
+          "qualified_name_hint": "CognitiveSubstrate.prodNatBase_not_total",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "v_closed_not_entails",
+          "qualified_name_hint": "CognitiveSubstrate.v_closed_not_entails",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "v_quotient_blindness",
+          "qualified_name_hint": "CognitiveSubstrate.v_quotient_blindness",
+          "line": 116
+        },
+        {
+          "kind": "theorem",
+          "name": "v_firewall1_window",
+          "qualified_name_hint": "CognitiveSubstrate.v_firewall1_window",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "v_firewall2_not_entails",
+          "qualified_name_hint": "CognitiveSubstrate.v_firewall2_not_entails",
+          "line": 135
+        },
+        {
+          "kind": "theorem",
+          "name": "v_diagonal_unsaid",
+          "qualified_name_hint": "CognitiveSubstrate.v_diagonal_unsaid",
+          "line": 144
+        }
+      ],
+      "declaration_counts": {
+        "theorem": 15
       },
       "textual_markers": {
         "sorry": [],
@@ -142203,6 +142506,47 @@
         "unsafe": []
       },
       "print_axioms_commands": 11
+    },
+    "2374ad3b1cbc07321d9a10b2d5ba8ff8810da2aa166826d511dad2d39385128a": {
+      "byte_size": 6812,
+      "line_count": 116,
+      "imports": [
+        "PolyTimeOversight.OversightBlindnessAndDelegation",
+        "ConstructiveSynthesis.WaldChernoffDetection",
+        "EndogenousDiscovery.HistorySplitting",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "qtree_blackbox_discovery_blindness_wall",
+          "qualified_name_hint": "EndogenousDiscovery.DiscoveryPhaseBoundary.qtree_blackbox_discovery_blindness_wall",
+          "line": 46
+        },
+        {
+          "kind": "theorem",
+          "name": "discovery_too_slow_impossibility_wall",
+          "qualified_name_hint": "EndogenousDiscovery.DiscoveryPhaseBoundary.discovery_too_slow_impossibility_wall",
+          "line": 69
+        },
+        {
+          "kind": "theorem",
+          "name": "discovery_within_headroom_viable",
+          "qualified_name_hint": "EndogenousDiscovery.DiscoveryPhaseBoundary.discovery_within_headroom_viable",
+          "line": 95
+        }
+      ],
+      "declaration_counts": {
+        "theorem": 3
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "2395503355b6c16e8b96b66833220f66ca365b895768fb77dbfea6209e9bfa5c": {
       "byte_size": 31694,
@@ -177449,6 +177793,146 @@
       },
       "print_axioms_commands": 0
     },
+    "3089e6769ed08e3819cfd200b8caff3003f1316839a30e6ace60b26091b093e5": {
+      "byte_size": 10917,
+      "line_count": 211,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.GuardHorizon",
+        "GenerativeViability.Core",
+        "EndogenousDiscovery.MeasurementAndHandoff"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "HistoryMachine",
+          "qualified_name_hint": "EndogenousDiscovery.HistorySplitting.HistoryMachine",
+          "line": 55
+        },
+        {
+          "kind": "def",
+          "name": "runSuffix",
+          "qualified_name_hint": "EndogenousDiscovery.HistorySplitting.runSuffix",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "obsAfter",
+          "qualified_name_hint": "EndogenousDiscovery.HistorySplitting.obsAfter",
+          "line": 65
+        },
+        {
+          "kind": "def",
+          "name": "DistinguishingSuffix",
+          "qualified_name_hint": "EndogenousDiscovery.HistorySplitting.DistinguishingSuffix",
+          "line": 69
+        },
+        {
+          "kind": "def",
+          "name": "inducedCoord",
+          "qualified_name_hint": "EndogenousDiscovery.HistorySplitting.inducedCoord",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "listConsHeadEq",
+          "qualified_name_hint": "EndogenousDiscovery.HistorySplitting.listConsHeadEq",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "listConsTailEq",
+          "qualified_name_hint": "EndogenousDiscovery.HistorySplitting.listConsTailEq",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "prodEq",
+          "qualified_name_hint": "EndogenousDiscovery.HistorySplitting.prodEq",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "inducedCoord_refines_raw",
+          "qualified_name_hint": "EndogenousDiscovery.HistorySplitting.inducedCoord_refines_raw",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "inducedCoord_cons_refines",
+          "qualified_name_hint": "EndogenousDiscovery.HistorySplitting.inducedCoord_cons_refines",
+          "line": 98
+        },
+        {
+          "kind": "theorem",
+          "name": "splitting_suffix_strictly_refines_fibers",
+          "qualified_name_hint": "EndogenousDiscovery.HistorySplitting.splitting_suffix_strictly_refines_fibers",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "redundant_suffix_zero_gain",
+          "qualified_name_hint": "EndogenousDiscovery.HistorySplitting.redundant_suffix_zero_gain",
+          "line": 123
+        },
+        {
+          "kind": "abbrev",
+          "name": "HistPlantState",
+          "qualified_name_hint": "EndogenousDiscovery.HistorySplitting.HistPlantState",
+          "line": 146
+        },
+        {
+          "kind": "abbrev",
+          "name": "HistPlantAct",
+          "qualified_name_hint": "EndogenousDiscovery.HistorySplitting.HistPlantAct",
+          "line": 150
+        },
+        {
+          "kind": "def",
+          "name": "histMachine",
+          "qualified_name_hint": "EndogenousDiscovery.HistorySplitting.histMachine",
+          "line": 154
+        },
+        {
+          "kind": "def",
+          "name": "histGood",
+          "qualified_name_hint": "EndogenousDiscovery.HistorySplitting.histGood",
+          "line": 159
+        },
+        {
+          "kind": "def",
+          "name": "synthesizedHistPolicy",
+          "qualified_name_hint": "EndogenousDiscovery.HistorySplitting.synthesizedHistPolicy",
+          "line": 164
+        },
+        {
+          "kind": "def",
+          "name": "boolXorCancel",
+          "qualified_name_hint": "EndogenousDiscovery.HistorySplitting.boolXorCancel",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "endogenous_splitting_synthesizes_feasible_coord",
+          "qualified_name_hint": "EndogenousDiscovery.HistorySplitting.endogenous_splitting_synthesizes_feasible_coord",
+          "line": 183
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 2,
+        "def": 11,
+        "structure": 1,
+        "theorem": 5
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "308ba46d3bbbf63bf68ed1624e2bf691b1b3cf1dd3f3a7a84403a05511ee59b5": {
       "byte_size": 20822,
       "line_count": 463,
@@ -192417,131 +192901,6 @@
       },
       "print_axioms_commands": 0
     },
-    "369c488da83df6c38a98835bd1ad13432906b6720c0d37ece86248ccef13223b": {
-      "byte_size": 16617,
-      "line_count": 271,
-      "imports": [
-        "CryptoClosure.CommitmentAndAntiRewrite",
-        "CryptoClosure.ZeroKnowledgeAndThreshold",
-        "CryptoClosure.ComputationalIndistinguishability",
-        "CryptoClosure.ThresholdAndAPSBridge",
-        "Becoming.Kernel.Modal",
-        "Becoming.EvaluativeIndependence",
-        "Becoming.FinitePrefixFirewall",
-        "Mathlib.Algebra.Field.ZMod"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "auditPrefix",
-          "qualified_name_hint": "CryptoClosure.auditPrefix",
-          "line": 55
-        },
-        {
-          "kind": "def",
-          "name": "delayedBreachTrace",
-          "qualified_name_hint": "CryptoClosure.delayedBreachTrace",
-          "line": 59
-        },
-        {
-          "kind": "theorem",
-          "name": "auditPrefix_delayedBreachTrace",
-          "qualified_name_hint": "CryptoClosure.auditPrefix_delayedBreachTrace",
-          "line": 62
-        },
-        {
-          "kind": "theorem",
-          "name": "finite_crypto_audit_prefix_cannot_certify_eternal_security",
-          "qualified_name_hint": "CryptoClosure.finite_crypto_audit_prefix_cannot_certify_eternal_security",
-          "line": 73
-        },
-        {
-          "kind": "theorem",
-          "name": "sound_crypto_prefix_monitor_passes_delayed_breach",
-          "qualified_name_hint": "CryptoClosure.sound_crypto_prefix_monitor_passes_delayed_breach",
-          "line": 91
-        },
-        {
-          "kind": "def",
-          "name": "CryptoVerifiedSpec",
-          "qualified_name_hint": "CryptoClosure.CryptoVerifiedSpec",
-          "line": 109
-        },
-        {
-          "kind": "theorem",
-          "name": "cryptoVerifiedSpec_holds",
-          "qualified_name_hint": "CryptoClosure.cryptoVerifiedSpec_holds",
-          "line": 119
-        },
-        {
-          "kind": "theorem",
-          "name": "crypto_verifiability_paramIndep",
-          "qualified_name_hint": "CryptoClosure.crypto_verifiability_paramIndep",
-          "line": 132
-        },
-        {
-          "kind": "theorem",
-          "name": "crypto_verifiability_not_entails_normative_worth",
-          "qualified_name_hint": "CryptoClosure.crypto_verifiability_not_entails_normative_worth",
-          "line": 140
-        },
-        {
-          "kind": "theorem",
-          "name": "crypto_verifiability_not_entails_normative_worth_dep",
-          "qualified_name_hint": "CryptoClosure.crypto_verifiability_not_entails_normative_worth_dep",
-          "line": 150
-        },
-        {
-          "kind": "theorem",
-          "name": "crypto_verifiability_firewall_concrete_witness",
-          "qualified_name_hint": "CryptoClosure.crypto_verifiability_firewall_concrete_witness",
-          "line": 162
-        },
-        {
-          "kind": "abbrev",
-          "name": "zmod5Field",
-          "qualified_name_hint": "CryptoClosure.zmod5Field",
-          "line": 172
-        },
-        {
-          "kind": "def",
-          "name": "zmod5Points",
-          "qualified_name_hint": "CryptoClosure.zmod5Points",
-          "line": 176
-        },
-        {
-          "kind": "theorem",
-          "name": "zmod5Points_injective",
-          "qualified_name_hint": "CryptoClosure.zmod5Points_injective",
-          "line": 179
-        },
-        {
-          "kind": "theorem",
-          "name": "zmod5Points_nonzero",
-          "qualified_name_hint": "CryptoClosure.zmod5Points_nonzero",
-          "line": 183
-        },
-        {
-          "kind": "theorem",
-          "name": "crypto_closure_master_theorem",
-          "qualified_name_hint": "CryptoClosure.crypto_closure_master_theorem",
-          "line": 205
-        }
-      ],
-      "declaration_counts": {
-        "abbrev": 1,
-        "def": 4,
-        "theorem": 11
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "369d5d542a4a60c3aaf88d326799c52d4c68e9df96492d2865feb5e50e79c8c7": {
       "byte_size": 30942,
       "line_count": 551,
@@ -193336,6 +193695,103 @@
         "abbrev": 3,
         "def": 8,
         "theorem": 34
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "37379e8e79c4e04b1df7361089941b49b3053fe3fcc7070bc06ad493a052486c": {
+      "byte_size": 11382,
+      "line_count": 194,
+      "imports": [
+        "ScaleRenormalization.RenormalizationCore",
+        "ScaleRenormalization.BilateralTower",
+        "OpenCarrierEmergence.MultiAgentHistory",
+        "QuantumShallowAdvantage.ClassicalLightCone",
+        "PolyTimeOversight.DelegatedVerification"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "fiberSplit_coarsen",
+          "qualified_name_hint": "CrossScaleUnification.fiberSplit_coarsen",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "readable_refine",
+          "qualified_name_hint": "CrossScaleUnification.readable_refine",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "rg_comp_preserves_fiberSplit",
+          "qualified_name_hint": "CrossScaleUnification.rg_comp_preserves_fiberSplit",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "lightCone_blind_to_split_target",
+          "qualified_name_hint": "CrossScaleUnification.lightCone_blind_to_split_target",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "lag_window_closed",
+          "qualified_name_hint": "CrossScaleUnification.lag_window_closed",
+          "line": 98
+        },
+        {
+          "kind": "theorem",
+          "name": "lag_window_wall_via_kernel",
+          "qualified_name_hint": "CrossScaleUnification.lag_window_wall_via_kernel",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "qtree_path_window_closed",
+          "qualified_name_hint": "CrossScaleUnification.qtree_path_window_closed",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "qtree_path_window_wall_via_kernel",
+          "qualified_name_hint": "CrossScaleUnification.qtree_path_window_wall_via_kernel",
+          "line": 132
+        },
+        {
+          "kind": "def",
+          "name": "sampleWindow",
+          "qualified_name_hint": "CrossScaleUnification.sampleWindow",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "bilateralTower_window_coarsen",
+          "qualified_name_hint": "CrossScaleUnification.bilateralTower_window_coarsen",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "bilateralTower_preserves_fiberSplit",
+          "qualified_name_hint": "CrossScaleUnification.bilateralTower_preserves_fiberSplit",
+          "line": 167
+        },
+        {
+          "kind": "theorem",
+          "name": "bilateralTower_originAligned_vs_unaligned",
+          "qualified_name_hint": "CrossScaleUnification.bilateralTower_originAligned_vs_unaligned",
+          "line": 176
+        }
+      ],
+      "declaration_counts": {
+        "def": 1,
+        "theorem": 11
       },
       "textual_markers": {
         "sorry": [],
@@ -200399,6 +200855,143 @@
       "declaration_counts": {
         "def": 10,
         "theorem": 37
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "3973eb8f66bd02e88070546b521172e8c9ed4517a088a21248000173529f95a8": {
+      "byte_size": 19049,
+      "line_count": 348,
+      "imports": [
+        "ProbabilityCore.RelativeEntropyDPI",
+        "ScaleRenormalization.PhaseTransitionAndRG",
+        "KRWComposition.FrontierBridge"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "supported_sum_eq_one",
+          "qualified_name_hint": "CrossScaleUnification.supported_sum_eq_one",
+          "line": 44
+        },
+        {
+          "kind": "theorem",
+          "name": "supported_mass_pos",
+          "qualified_name_hint": "CrossScaleUnification.supported_mass_pos",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "kl_supported_chain_rule",
+          "qualified_name_hint": "CrossScaleUnification.kl_supported_chain_rule",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "log_inv_mass_le_kl",
+          "qualified_name_hint": "CrossScaleUnification.log_inv_mass_le_kl",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "exp_neg_kl_le_mass",
+          "qualified_name_hint": "CrossScaleUnification.exp_neg_kl_le_mass",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "kl_support_density_uniform_case",
+          "qualified_name_hint": "CrossScaleUnification.kl_support_density_uniform_case",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "kl_exceeds_of_small_mass",
+          "qualified_name_hint": "CrossScaleUnification.kl_exceeds_of_small_mass",
+          "line": 127
+        },
+        {
+          "kind": "def",
+          "name": "condLaw",
+          "qualified_name_hint": "CrossScaleUnification.condLaw",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "condLaw_supported",
+          "qualified_name_hint": "CrossScaleUnification.condLaw_supported",
+          "line": 147
+        },
+        {
+          "kind": "theorem",
+          "name": "condLaw_isSimplexDist",
+          "qualified_name_hint": "CrossScaleUnification.condLaw_isSimplexDist",
+          "line": 153
+        },
+        {
+          "kind": "theorem",
+          "name": "kl_condLaw_eq_log_inv_mass",
+          "qualified_name_hint": "CrossScaleUnification.kl_condLaw_eq_log_inv_mass",
+          "line": 172
+        },
+        {
+          "kind": "theorem",
+          "name": "condLaw_singleton",
+          "qualified_name_hint": "CrossScaleUnification.condLaw_singleton",
+          "line": 187
+        },
+        {
+          "kind": "theorem",
+          "name": "kl_dirac_eq_log_inv_mass",
+          "qualified_name_hint": "CrossScaleUnification.kl_dirac_eq_log_inv_mass",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "dv_conditioning_gap_eq",
+          "qualified_name_hint": "CrossScaleUnification.dv_conditioning_gap_eq",
+          "line": 215
+        },
+        {
+          "kind": "theorem",
+          "name": "dv_conditioning_le",
+          "qualified_name_hint": "CrossScaleUnification.dv_conditioning_le",
+          "line": 228
+        },
+        {
+          "kind": "theorem",
+          "name": "condLaw_isFullSupportPrior",
+          "qualified_name_hint": "CrossScaleUnification.condLaw_isFullSupportPrior",
+          "line": 242
+        },
+        {
+          "kind": "theorem",
+          "name": "tendsto_dv_conditioning_atTop",
+          "qualified_name_hint": "CrossScaleUnification.tendsto_dv_conditioning_atTop",
+          "line": 261
+        },
+        {
+          "kind": "theorem",
+          "name": "conditioning_axis_full_bridge",
+          "qualified_name_hint": "CrossScaleUnification.conditioning_axis_full_bridge",
+          "line": 301
+        },
+        {
+          "kind": "theorem",
+          "name": "min_entropy_bound_via_conditioning",
+          "qualified_name_hint": "CrossScaleUnification.min_entropy_bound_via_conditioning",
+          "line": 326
+        }
+      ],
+      "declaration_counts": {
+        "def": 1,
+        "theorem": 18
       },
       "textual_markers": {
         "sorry": [],
@@ -236394,35 +236987,6 @@
       },
       "print_axioms_commands": 0
     },
-    "44fd87d500ff0ac26357c5b91e6d0bf125ad997a21563343c5227c1795791238": {
-      "byte_size": 4136,
-      "line_count": 69,
-      "imports": [
-        "CrossScaleUnification.CompositionAsRenormalization",
-        "CrossScaleUnification.ConditioningLedger",
-        "CrossScaleUnification.WindowOrder",
-        "CrossScaleUnification.SplitDivergence"
-      ],
-      "declarations": [
-        {
-          "kind": "theorem",
-          "name": "composed_gap_blind_up_the_tower",
-          "qualified_name_hint": "CrossScaleUnification.composed_gap_blind_up_the_tower",
-          "line": 59
-        }
-      ],
-      "declaration_counts": {
-        "theorem": 1
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "45071c02d848d9b6f7a12c7d7bdd3b627e6958f0b363d3e90fa53b5bbfcb7315": {
       "byte_size": 66367,
       "line_count": 1161,
@@ -270029,6 +270593,23 @@
       },
       "print_axioms_commands": 0
     },
+    "4ffef1ccca0c7ca934a56f839794ab7993180a7a565261a8f6209ef4ab866d3d": {
+      "byte_size": 23238,
+      "line_count": 484,
+      "imports": [
+        "CryptoClosure"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "5007fa6cc679c74c278371192f02f4a790758b36b9c6ce185a474bc85b9986f7": {
       "byte_size": 12957,
       "line_count": 264,
@@ -290039,6 +290620,284 @@
         "def": 5,
         "inductive": 4,
         "theorem": 35
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "5664112e04afadafe124e81291f3f5d00187128f8c1f543d0138eccafff499f5": {
+      "byte_size": 28694,
+      "line_count": 643,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.GuardHorizon",
+        "Becoming.Viability",
+        "EndogenousDiscovery.MeasurementAndHandoff"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "StageState",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.StageState",
+          "line": 54
+        },
+        {
+          "kind": "structure",
+          "name": "StageDynamics",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.StageDynamics",
+          "line": 59
+        },
+        {
+          "kind": "structure",
+          "name": "DerivedHandoffRecord",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.DerivedHandoffRecord",
+          "line": 64
+        },
+        {
+          "kind": "def",
+          "name": "deriveHandoffRecord",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.deriveHandoffRecord",
+          "line": 69
+        },
+        {
+          "kind": "def",
+          "name": "HistPolicy",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.HistPolicy",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "stepWithHist",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.stepWithHist",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "rolloutHist",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.rolloutHist",
+          "line": 88
+        },
+        {
+          "kind": "def",
+          "name": "rolloutProcess",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.rolloutProcess",
+          "line": 97
+        },
+        {
+          "kind": "def",
+          "name": "EnabledStep",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.EnabledStep",
+          "line": 103
+        },
+        {
+          "kind": "def",
+          "name": "subOneLe",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.subOneLe",
+          "line": 106
+        },
+        {
+          "kind": "def",
+          "name": "eqBool",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.eqBool",
+          "line": 110
+        },
+        {
+          "kind": "def",
+          "name": "xorFlipCancel",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.xorFlipCancel",
+          "line": 116
+        },
+        {
+          "kind": "structure",
+          "name": "DynMode",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.DynMode",
+          "line": 126
+        },
+        {
+          "kind": "structure",
+          "name": "DynPlant",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.DynPlant",
+          "line": 132
+        },
+        {
+          "kind": "abbrev",
+          "name": "DynState",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.DynState",
+          "line": 139
+        },
+        {
+          "kind": "abbrev",
+          "name": "DynObs",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.DynObs",
+          "line": 142
+        },
+        {
+          "kind": "abbrev",
+          "name": "DynAct",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.DynAct",
+          "line": 146
+        },
+        {
+          "kind": "abbrev",
+          "name": "actProbe",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.actProbe",
+          "line": 148
+        },
+        {
+          "kind": "abbrev",
+          "name": "actHandoff",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.actHandoff",
+          "line": 149
+        },
+        {
+          "kind": "def",
+          "name": "actCommit",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.actCommit",
+          "line": 151
+        },
+        {
+          "kind": "def",
+          "name": "dynStep",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.dynStep",
+          "line": 153
+        },
+        {
+          "kind": "def",
+          "name": "dynObs",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.dynObs",
+          "line": 203
+        },
+        {
+          "kind": "def",
+          "name": "dynT",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.dynT",
+          "line": 210
+        },
+        {
+          "kind": "def",
+          "name": "initDynState",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.initDynState",
+          "line": 214
+        },
+        {
+          "kind": "def",
+          "name": "dynFloor",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.dynFloor",
+          "line": 218
+        },
+        {
+          "kind": "def",
+          "name": "dynViable",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.dynViable",
+          "line": 220
+        },
+        {
+          "kind": "def",
+          "name": "adaptiveHistPol",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.adaptiveHistPol",
+          "line": 227
+        },
+        {
+          "kind": "def",
+          "name": "nominalPreHandoff",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.nominalPreHandoff",
+          "line": 237
+        },
+        {
+          "kind": "def",
+          "name": "nominalHandoffRecord",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.nominalHandoffRecord",
+          "line": 240
+        },
+        {
+          "kind": "def",
+          "name": "eraseHandoffTag",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.eraseHandoffTag",
+          "line": 244
+        },
+        {
+          "kind": "def",
+          "name": "adaptiveInv",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.adaptiveInv",
+          "line": 251
+        },
+        {
+          "kind": "theorem",
+          "name": "adaptiveInv_certificate",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.adaptiveInv_certificate",
+          "line": 258
+        },
+        {
+          "kind": "theorem",
+          "name": "dynamic_handoff_progress_viable_deadline",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.dynamic_handoff_progress_viable_deadline",
+          "line": 305
+        },
+        {
+          "kind": "def",
+          "name": "BreachOrUnfinished",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.BreachOrUnfinished",
+          "line": 344
+        },
+        {
+          "kind": "theorem",
+          "name": "dynStep_preserves_breach",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.dynStep_preserves_breach",
+          "line": 347
+        },
+        {
+          "kind": "theorem",
+          "name": "rollout_preserves_breach",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.rollout_preserves_breach",
+          "line": 400
+        },
+        {
+          "kind": "theorem",
+          "name": "breach_implies_fail",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.breach_implies_fail",
+          "line": 407
+        },
+        {
+          "kind": "theorem",
+          "name": "preHandoff_three_breaches",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.preHandoff_three_breaches",
+          "line": 415
+        },
+        {
+          "kind": "theorem",
+          "name": "dynamic_handoff_erasure_wall",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.dynamic_handoff_erasure_wall",
+          "line": 436
+        },
+        {
+          "kind": "theorem",
+          "name": "dynamic_handoff_silent_decoder_flip_wall",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.dynamic_handoff_silent_decoder_flip_wall",
+          "line": 491
+        },
+        {
+          "kind": "theorem",
+          "name": "low_res_handoff_erased_wall",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.low_res_handoff_erased_wall",
+          "line": 505
+        },
+        {
+          "kind": "theorem",
+          "name": "dynamic_handoff_headroom_wall",
+          "qualified_name_hint": "EndogenousDiscovery.DynamicStageHandoff.dynamic_handoff_headroom_wall",
+          "line": 554
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 5,
+        "def": 22,
+        "structure": 5,
+        "theorem": 10
       },
       "textual_markers": {
         "sorry": [],
@@ -325230,6 +326089,114 @@
       },
       "print_axioms_commands": 1
     },
+    "61cd18b5668f0a353ef58e95fe0a61a679f3c9657013c4f0fddbcd425d509bc7": {
+      "byte_size": 7355,
+      "line_count": 157,
+      "imports": [
+        "OperationalSpace.RealScale",
+        "FiniteProbKrylov",
+        "Becoming.DescriptionComplexity",
+        "DaoliGrammar"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "realValueBase",
+          "qualified_name_hint": "HostBridge.realValueBase",
+          "line": 32
+        },
+        {
+          "kind": "theorem",
+          "name": "realValueBase_to_kernel_eq",
+          "qualified_name_hint": "HostBridge.realValueBase_to_kernel_eq",
+          "line": 35
+        },
+        {
+          "kind": "theorem",
+          "name": "realValueBase_rightCancellative",
+          "qualified_name_hint": "HostBridge.realValueBase_rightCancellative",
+          "line": 39
+        },
+        {
+          "kind": "def",
+          "name": "realFieldFiber",
+          "qualified_name_hint": "HostBridge.realFieldFiber",
+          "line": 44
+        },
+        {
+          "kind": "theorem",
+          "name": "real_not_idempotent",
+          "qualified_name_hint": "HostBridge.real_not_idempotent",
+          "line": 74
+        },
+        {
+          "kind": "theorem",
+          "name": "real_field_eliminate_coef",
+          "qualified_name_hint": "HostBridge.real_field_eliminate_coef",
+          "line": 77
+        },
+        {
+          "kind": "def",
+          "name": "finDist_tvDist_is_cgg_quasiMetric",
+          "qualified_name_hint": "HostBridge.finDist_tvDist_is_cgg_quasiMetric",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "pushforward_satisfies_cgg_vdpi",
+          "qualified_name_hint": "HostBridge.pushforward_satisfies_cgg_vdpi",
+          "line": 90
+        },
+        {
+          "kind": "def",
+          "name": "descriptionComplexity_embeds_fuelFamily",
+          "qualified_name_hint": "HostBridge.descriptionComplexity_embeds_fuelFamily",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "descriptionComplexity_fuelMonotone",
+          "qualified_name_hint": "HostBridge.descriptionComplexity_fuelMonotone",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "descriptionComplexity_universal_in_cgg_fiber",
+          "qualified_name_hint": "HostBridge.descriptionComplexity_universal_in_cgg_fiber",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "discharge_finite_prob_krylov",
+          "qualified_name_hint": "HostBridge.discharge_finite_prob_krylov",
+          "line": 120
+        },
+        {
+          "kind": "theorem",
+          "name": "host_bridge_preserves_firewall2",
+          "qualified_name_hint": "HostBridge.host_bridge_preserves_firewall2",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "real_field_firewall2_witness",
+          "qualified_name_hint": "HostBridge.real_field_firewall2_witness",
+          "line": 146
+        }
+      ],
+      "declaration_counts": {
+        "def": 4,
+        "theorem": 10
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "61d1986d89fbd54b5a272961af8f9af7660fa3883fe12c820ffee7a283137013": {
       "byte_size": 607,
       "line_count": 16,
@@ -349242,6 +350209,82 @@
       "declaration_counts": {
         "def": 2,
         "theorem": 5
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "6ac218d264cc750a0fdb781f16aa496c93a55d6c78e549074f04d76613ff8221": {
+      "byte_size": 11592,
+      "line_count": 211,
+      "imports": [
+        "InfiniteDimOperational.MeasureDonskerVaradhan",
+        "CrossScaleUnification.ConditioningLedger"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "condMeasure",
+          "qualified_name_hint": "CrossScaleUnification.condMeasure",
+          "line": 37
+        },
+        {
+          "kind": "theorem",
+          "name": "condMeasure_univ_eq_one",
+          "qualified_name_hint": "CrossScaleUnification.condMeasure_univ_eq_one",
+          "line": 42
+        },
+        {
+          "kind": "theorem",
+          "name": "condMeasure_ac",
+          "qualified_name_hint": "CrossScaleUnification.condMeasure_ac",
+          "line": 50
+        },
+        {
+          "kind": "theorem",
+          "name": "ac_restrict_of_compl_zero",
+          "qualified_name_hint": "CrossScaleUnification.ac_restrict_of_compl_zero",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "measure_kl_supported_chain_rule",
+          "qualified_name_hint": "CrossScaleUnification.measure_kl_supported_chain_rule",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "measure_log_inv_mass_le_kl",
+          "qualified_name_hint": "CrossScaleUnification.measure_log_inv_mass_le_kl",
+          "line": 139
+        },
+        {
+          "kind": "theorem",
+          "name": "measure_dv_conditioning_gap_eq",
+          "qualified_name_hint": "CrossScaleUnification.measure_dv_conditioning_gap_eq",
+          "line": 153
+        },
+        {
+          "kind": "theorem",
+          "name": "measure_markovKernel_dpi_blindness",
+          "qualified_name_hint": "CrossScaleUnification.measure_markovKernel_dpi_blindness",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_conditioning_from_measure",
+          "qualified_name_hint": "CrossScaleUnification.finite_conditioning_from_measure",
+          "line": 190
+        }
+      ],
+      "declaration_counts": {
+        "def": 1,
+        "theorem": 8
       },
       "textual_markers": {
         "sorry": [],
@@ -488829,23 +489872,6 @@
       },
       "print_axioms_commands": 0
     },
-    "997fb35897d595400fef3597ee251e0f4d6b9fcd33f27b16bd6bb8ea75fd7a0e": {
-      "byte_size": 23060,
-      "line_count": 480,
-      "imports": [
-        "CryptoClosure"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "998bca3b8a24fd84c957e11b5b3cf9ef838fba5f76a432b0cbb35255a18c6aa3": {
       "byte_size": 17134,
       "line_count": 314,
@@ -494674,6 +495700,54 @@
         "def": 48,
         "structure": 4,
         "theorem": 129
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "9c64f2173e494da455e25313c0740a7722bc3dde491be340b7701384beebed61": {
+      "byte_size": 5550,
+      "line_count": 97,
+      "imports": [
+        "OverlapGapGluing.OverlapGapCore",
+        "OverlapGapGluing.LocalGlobalGluing",
+        "OverlapGapGluing.XorSatJumpWall",
+        "CrossScaleUnification.WindowOrder"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "bounded_window_evolution_hits_overlap_gap",
+          "qualified_name_hint": "CrossScaleUnification.bounded_window_evolution_hits_overlap_gap",
+          "line": 39
+        },
+        {
+          "kind": "theorem",
+          "name": "non_window_jump_bypasses_1d_gap",
+          "qualified_name_hint": "CrossScaleUnification.non_window_jump_bypasses_1d_gap",
+          "line": 53
+        },
+        {
+          "kind": "structure",
+          "name": "TwoLayerObstructionWitness",
+          "qualified_name_hint": "CrossScaleUnification.TwoLayerObstructionWitness",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "two_layer_obstruction_synthesis",
+          "qualified_name_hint": "CrossScaleUnification.two_layer_obstruction_synthesis",
+          "line": 90
+        }
+      ],
+      "declaration_counts": {
+        "structure": 1,
+        "theorem": 3
       },
       "textual_markers": {
         "sorry": [],
@@ -506801,26 +507875,6 @@
         "StructuralBasis.ErlangenInvariance",
         "StructuralBasis.FiberPolysemy",
         "StructuralBasis.ThreeTierBoundary"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "a11e087ffe494c158e4ad93fcdb4fef2622cd02d2d17b36a949f1fa6b3c45ec0": {
-      "byte_size": 638,
-      "line_count": 14,
-      "imports": [
-        "EndogenousDiscovery.MeasurementAndHandoff",
-        "EndogenousDiscovery.SemanticGrounding",
-        "EndogenousDiscovery.CrossTrackBridges",
-        "EndogenousDiscovery.DistributionalWall"
       ],
       "declarations": [],
       "declaration_counts": {},
@@ -622647,6 +623701,37 @@
       },
       "print_axioms_commands": 0
     },
+    "c6bec0c7597022afa4df673e3352ed61933a7eacf802ed5f31eeb8fc6e3f60b2": {
+      "byte_size": 4093,
+      "line_count": 65,
+      "imports": [
+        "CrossScaleUnification.CompositionAsRenormalization",
+        "CrossScaleUnification.ConditioningLedger",
+        "CrossScaleUnification.WindowOrder",
+        "CrossScaleUnification.SplitDivergence",
+        "CrossScaleUnification.MeasureLedger",
+        "CrossScaleUnification.TwoLayerObstruction"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "composed_gap_blind_up_the_tower",
+          "qualified_name_hint": "CrossScaleUnification.composed_gap_blind_up_the_tower",
+          "line": 55
+        }
+      ],
+      "declaration_counts": {
+        "theorem": 1
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "c6d9b6da53dab174664fa94c1610e4a01b4fc662eedc2958af3b5d6b603b9e79": {
       "byte_size": 84901,
       "line_count": 1578,
@@ -657224,64 +658309,6 @@
       },
       "print_axioms_commands": 0
     },
-    "d29e9e57f7ff6ce4e53d3d2611626d4425247082f238e86bd186b8dbaa465d62": {
-      "byte_size": 6204,
-      "line_count": 112,
-      "imports": [
-        "ScaleRenormalization.RenormalizationCore",
-        "OpenCarrierEmergence.MultiAgentHistory",
-        "QuantumShallowAdvantage.ClassicalLightCone"
-      ],
-      "declarations": [
-        {
-          "kind": "theorem",
-          "name": "fiberSplit_coarsen",
-          "qualified_name_hint": "CrossScaleUnification.fiberSplit_coarsen",
-          "line": 42
-        },
-        {
-          "kind": "theorem",
-          "name": "readable_refine",
-          "qualified_name_hint": "CrossScaleUnification.readable_refine",
-          "line": 51
-        },
-        {
-          "kind": "theorem",
-          "name": "rg_comp_preserves_fiberSplit",
-          "qualified_name_hint": "CrossScaleUnification.rg_comp_preserves_fiberSplit",
-          "line": 61
-        },
-        {
-          "kind": "theorem",
-          "name": "lightCone_blind_to_split_target",
-          "qualified_name_hint": "CrossScaleUnification.lightCone_blind_to_split_target",
-          "line": 73
-        },
-        {
-          "kind": "theorem",
-          "name": "lag_window_closed",
-          "qualified_name_hint": "CrossScaleUnification.lag_window_closed",
-          "line": 88
-        },
-        {
-          "kind": "theorem",
-          "name": "lag_window_wall_via_kernel",
-          "qualified_name_hint": "CrossScaleUnification.lag_window_wall_via_kernel",
-          "line": 97
-        }
-      ],
-      "declaration_counts": {
-        "theorem": 6
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "d2ab739c229ccd9b0631291d0f15aa32a599b18d82b9a786a17c5fd3807d52d0": {
       "byte_size": 23178,
       "line_count": 444,
@@ -666976,58 +668003,6 @@
       },
       "print_axioms_commands": 0
     },
-    "d609724f2047da6f9decbcd4b570db70b1f39122958bd92b821edeff0d42ae2e": {
-      "byte_size": 8018,
-      "line_count": 145,
-      "imports": [
-        "ProbabilityCore.RelativeEntropyDPI",
-        "ScaleRenormalization.RenormalizationCore"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "massShift",
-          "qualified_name_hint": "CrossScaleUnification.massShift",
-          "line": 41
-        },
-        {
-          "kind": "theorem",
-          "name": "push_massShift",
-          "qualified_name_hint": "CrossScaleUnification.push_massShift",
-          "line": 46
-        },
-        {
-          "kind": "theorem",
-          "name": "massShift_isFullSupportPrior",
-          "qualified_name_hint": "CrossScaleUnification.massShift_isFullSupportPrior",
-          "line": 56
-        },
-        {
-          "kind": "theorem",
-          "name": "fiber_split_kl_witness",
-          "qualified_name_hint": "CrossScaleUnification.fiber_split_kl_witness",
-          "line": 81
-        },
-        {
-          "kind": "theorem",
-          "name": "fiberSplit_kl_witness",
-          "qualified_name_hint": "CrossScaleUnification.fiberSplit_kl_witness",
-          "line": 130
-        }
-      ],
-      "declaration_counts": {
-        "def": 1,
-        "theorem": 4
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "d638089815fecb5211e6c9b05168c9836fc87e0e3eb3c4bbc26cbcb49ac38e2a": {
       "byte_size": 24907,
       "line_count": 510,
@@ -668307,117 +669282,6 @@
       "declaration_counts": {
         "def": 10,
         "theorem": 25
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "d7242679b74dcc50d99f7b0b0f8804928c29a5cb4cb72198cf55c4930fc09ab8": {
-      "byte_size": 12768,
-      "line_count": 239,
-      "imports": [
-        "ProbabilityCore.RelativeEntropyDPI"
-      ],
-      "declarations": [
-        {
-          "kind": "theorem",
-          "name": "supported_sum_eq_one",
-          "qualified_name_hint": "CrossScaleUnification.supported_sum_eq_one",
-          "line": 43
-        },
-        {
-          "kind": "theorem",
-          "name": "supported_mass_pos",
-          "qualified_name_hint": "CrossScaleUnification.supported_mass_pos",
-          "line": 50
-        },
-        {
-          "kind": "theorem",
-          "name": "kl_supported_chain_rule",
-          "qualified_name_hint": "CrossScaleUnification.kl_supported_chain_rule",
-          "line": 64
-        },
-        {
-          "kind": "theorem",
-          "name": "log_inv_mass_le_kl",
-          "qualified_name_hint": "CrossScaleUnification.log_inv_mass_le_kl",
-          "line": 80
-        },
-        {
-          "kind": "theorem",
-          "name": "exp_neg_kl_le_mass",
-          "qualified_name_hint": "CrossScaleUnification.exp_neg_kl_le_mass",
-          "line": 95
-        },
-        {
-          "kind": "theorem",
-          "name": "kl_support_density_uniform_case",
-          "qualified_name_hint": "CrossScaleUnification.kl_support_density_uniform_case",
-          "line": 108
-        },
-        {
-          "kind": "theorem",
-          "name": "kl_exceeds_of_small_mass",
-          "qualified_name_hint": "CrossScaleUnification.kl_exceeds_of_small_mass",
-          "line": 126
-        },
-        {
-          "kind": "def",
-          "name": "condLaw",
-          "qualified_name_hint": "CrossScaleUnification.condLaw",
-          "line": 142
-        },
-        {
-          "kind": "theorem",
-          "name": "condLaw_supported",
-          "qualified_name_hint": "CrossScaleUnification.condLaw_supported",
-          "line": 146
-        },
-        {
-          "kind": "theorem",
-          "name": "condLaw_isSimplexDist",
-          "qualified_name_hint": "CrossScaleUnification.condLaw_isSimplexDist",
-          "line": 152
-        },
-        {
-          "kind": "theorem",
-          "name": "kl_condLaw_eq_log_inv_mass",
-          "qualified_name_hint": "CrossScaleUnification.kl_condLaw_eq_log_inv_mass",
-          "line": 171
-        },
-        {
-          "kind": "theorem",
-          "name": "condLaw_singleton",
-          "qualified_name_hint": "CrossScaleUnification.condLaw_singleton",
-          "line": 186
-        },
-        {
-          "kind": "theorem",
-          "name": "kl_dirac_eq_log_inv_mass",
-          "qualified_name_hint": "CrossScaleUnification.kl_dirac_eq_log_inv_mass",
-          "line": 196
-        },
-        {
-          "kind": "theorem",
-          "name": "dv_conditioning_gap_eq",
-          "qualified_name_hint": "CrossScaleUnification.dv_conditioning_gap_eq",
-          "line": 214
-        },
-        {
-          "kind": "theorem",
-          "name": "dv_conditioning_le",
-          "qualified_name_hint": "CrossScaleUnification.dv_conditioning_le",
-          "line": 227
-        }
-      ],
-      "declaration_counts": {
-        "def": 1,
-        "theorem": 14
       },
       "textual_markers": {
         "sorry": [],
@@ -739722,114 +740586,6 @@
       },
       "print_axioms_commands": 0
     },
-    "edc38d61043d1858c929f4734cb4c6e3f600622f7f7c5f4c6a38e8d40baca6a3": {
-      "byte_size": 6836,
-      "line_count": 153,
-      "imports": [
-        "OperationalSpace.RealScale",
-        "FiniteProbKrylov",
-        "KolmogorovCodes",
-        "DaoliGrammar"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "realValueBase",
-          "qualified_name_hint": "HostBridge.realValueBase",
-          "line": 30
-        },
-        {
-          "kind": "theorem",
-          "name": "realValueBase_to_kernel_eq",
-          "qualified_name_hint": "HostBridge.realValueBase_to_kernel_eq",
-          "line": 33
-        },
-        {
-          "kind": "theorem",
-          "name": "realValueBase_rightCancellative",
-          "qualified_name_hint": "HostBridge.realValueBase_rightCancellative",
-          "line": 37
-        },
-        {
-          "kind": "def",
-          "name": "realFieldFiber",
-          "qualified_name_hint": "HostBridge.realFieldFiber",
-          "line": 42
-        },
-        {
-          "kind": "theorem",
-          "name": "real_not_idempotent",
-          "qualified_name_hint": "HostBridge.real_not_idempotent",
-          "line": 72
-        },
-        {
-          "kind": "theorem",
-          "name": "real_field_eliminate_coef",
-          "qualified_name_hint": "HostBridge.real_field_eliminate_coef",
-          "line": 75
-        },
-        {
-          "kind": "def",
-          "name": "finDist_tvDist_is_cgg_quasiMetric",
-          "qualified_name_hint": "HostBridge.finDist_tvDist_is_cgg_quasiMetric",
-          "line": 82
-        },
-        {
-          "kind": "theorem",
-          "name": "pushforward_satisfies_cgg_vdpi",
-          "qualified_name_hint": "HostBridge.pushforward_satisfies_cgg_vdpi",
-          "line": 88
-        },
-        {
-          "kind": "def",
-          "name": "kolmogorov_codeRun_embeds_fuelFamily",
-          "qualified_name_hint": "HostBridge.kolmogorov_codeRun_embeds_fuelFamily",
-          "line": 98
-        },
-        {
-          "kind": "theorem",
-          "name": "kolmogorov_fuel_monotone",
-          "qualified_name_hint": "HostBridge.kolmogorov_fuel_monotone",
-          "line": 101
-        },
-        {
-          "kind": "theorem",
-          "name": "kolmogorov_universal_in_cgg_fiber",
-          "qualified_name_hint": "HostBridge.kolmogorov_universal_in_cgg_fiber",
-          "line": 106
-        },
-        {
-          "kind": "theorem",
-          "name": "discharge_finite_prob_krylov",
-          "qualified_name_hint": "HostBridge.discharge_finite_prob_krylov",
-          "line": 116
-        },
-        {
-          "kind": "theorem",
-          "name": "host_bridge_preserves_firewall2",
-          "qualified_name_hint": "HostBridge.host_bridge_preserves_firewall2",
-          "line": 133
-        },
-        {
-          "kind": "theorem",
-          "name": "real_field_firewall2_witness",
-          "qualified_name_hint": "HostBridge.real_field_firewall2_witness",
-          "line": 142
-        }
-      ],
-      "declaration_counts": {
-        "def": 4,
-        "theorem": 10
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "edf38d429f7d1eb417247df1a5d08ce900fddaad5c1dd6690b2b3e1e98204190": {
       "byte_size": 33224,
       "line_count": 629,
@@ -764037,116 +764793,6 @@
       },
       "print_axioms_commands": 14
     },
-    "f5567fafcef370e8593907c7768794a78731a1efc3a202f602d42c878aa70262": {
-      "byte_size": 6945,
-      "line_count": 153,
-      "imports": [
-        "DaoliGrammar.Substrate"
-      ],
-      "declarations": [
-        {
-          "kind": "theorem",
-          "name": "idempotent_and_cancellative_collapses_preorder",
-          "qualified_name_hint": "CognitiveSubstrate.idempotent_and_cancellative_collapses_preorder",
-          "line": 30
-        },
-        {
-          "kind": "theorem",
-          "name": "boolAndBase_not_rightCancellative",
-          "qualified_name_hint": "CognitiveSubstrate.boolAndBase_not_rightCancellative",
-          "line": 40
-        },
-        {
-          "kind": "theorem",
-          "name": "natMaxBase_not_rightCancellative",
-          "qualified_name_hint": "CognitiveSubstrate.natMaxBase_not_rightCancellative",
-          "line": 48
-        },
-        {
-          "kind": "theorem",
-          "name": "natAddBase_not_idempotent",
-          "qualified_name_hint": "CognitiveSubstrate.natAddBase_not_idempotent",
-          "line": 55
-        },
-        {
-          "kind": "theorem",
-          "name": "interchange_implies_comm",
-          "qualified_name_hint": "CognitiveSubstrate.interchange_implies_comm",
-          "line": 62
-        },
-        {
-          "kind": "theorem",
-          "name": "interchange_implies_assoc",
-          "qualified_name_hint": "CognitiveSubstrate.interchange_implies_assoc",
-          "line": 70
-        },
-        {
-          "kind": "theorem",
-          "name": "mat2Base_not_commutative",
-          "qualified_name_hint": "CognitiveSubstrate.mat2Base_not_commutative",
-          "line": 78
-        },
-        {
-          "kind": "theorem",
-          "name": "mat2Base_not_interchange",
-          "qualified_name_hint": "CognitiveSubstrate.mat2Base_not_interchange",
-          "line": 82
-        },
-        {
-          "kind": "theorem",
-          "name": "crossed_contexts_refute_total",
-          "qualified_name_hint": "CognitiveSubstrate.crossed_contexts_refute_total",
-          "line": 88
-        },
-        {
-          "kind": "theorem",
-          "name": "prodNatBase_not_total",
-          "qualified_name_hint": "CognitiveSubstrate.prodNatBase_not_total",
-          "line": 99
-        },
-        {
-          "kind": "theorem",
-          "name": "v_closed_not_entails",
-          "qualified_name_hint": "CognitiveSubstrate.v_closed_not_entails",
-          "line": 109
-        },
-        {
-          "kind": "theorem",
-          "name": "v_quotient_blindness",
-          "qualified_name_hint": "CognitiveSubstrate.v_quotient_blindness",
-          "line": 117
-        },
-        {
-          "kind": "theorem",
-          "name": "v_firewall1_window",
-          "qualified_name_hint": "CognitiveSubstrate.v_firewall1_window",
-          "line": 126
-        },
-        {
-          "kind": "theorem",
-          "name": "v_firewall2_not_entails",
-          "qualified_name_hint": "CognitiveSubstrate.v_firewall2_not_entails",
-          "line": 136
-        },
-        {
-          "kind": "theorem",
-          "name": "v_diagonal_unsaid",
-          "qualified_name_hint": "CognitiveSubstrate.v_diagonal_unsaid",
-          "line": 145
-        }
-      ],
-      "declaration_counts": {
-        "theorem": 15
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "f56c7529a068a6a588cd974c920359b4589c349f495827976c904f970977d2ba": {
       "byte_size": 29299,
       "line_count": 514,
@@ -784133,6 +784779,70 @@
       "declaration_counts": {
         "def": 34,
         "theorem": 104
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "fbd293abc0357e9e9ecbb9aff8089fb20ce411528a61604e100604d3218dc747": {
+      "byte_size": 12079,
+      "line_count": 219,
+      "imports": [
+        "ProbabilityCore.RelativeEntropyDPI",
+        "ScaleRenormalization.RenormalizationCore"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "massShift",
+          "qualified_name_hint": "CrossScaleUnification.massShift",
+          "line": 39
+        },
+        {
+          "kind": "theorem",
+          "name": "push_massShift",
+          "qualified_name_hint": "CrossScaleUnification.push_massShift",
+          "line": 44
+        },
+        {
+          "kind": "theorem",
+          "name": "massShift_isFullSupportPrior",
+          "qualified_name_hint": "CrossScaleUnification.massShift_isFullSupportPrior",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "fiber_split_kl_witness",
+          "qualified_name_hint": "CrossScaleUnification.fiber_split_kl_witness",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "fiberSplit_kl_witness",
+          "qualified_name_hint": "CrossScaleUnification.fiberSplit_kl_witness",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "kl_witness_implies_fiberSplit",
+          "qualified_name_hint": "CrossScaleUnification.kl_witness_implies_fiberSplit",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "fiberSplit_iff_exists_kl_witness",
+          "qualified_name_hint": "CrossScaleUnification.fiberSplit_iff_exists_kl_witness",
+          "line": 191
+        }
+      ],
+      "declaration_counts": {
+        "def": 1,
+        "theorem": 6
       },
       "textual_markers": {
         "sorry": [],

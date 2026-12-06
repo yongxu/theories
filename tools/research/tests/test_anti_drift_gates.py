@@ -140,14 +140,8 @@ GRANDFATHERED_UNDERSCORE_PREMISES: frozenset[tuple[str, str]] = frozenset({
     ("structural-basis/StructuralBasis/ErlangenInvariance.lean", "StructuralBasis.ErlangenInvariance.erlangen_g0_g3_polymorphic_laws"),
 })
 
-# Shrinking ratchet for pre-LU1 landed standalone CGG2 Firewall-2 stubs folded into root by LU1 (named cleanup debt for LR1/LR2; 0 new allowed).
-GRANDFATHERED_EMPTY_FIREWALL2: frozenset[tuple[str, str]] = frozenset({
-    ("daoli-grammar/DaoliGrammar/PhaseSplits.lean", "CognitiveSubstrate.v_closed_not_entails"),
-    ("daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean", "HostBridge.host_bridge_preserves_firewall2"),
-    # Pre-SK1 Wave-B-based sealed FPC3 package landed by HC-TRAIN-23 (0 new allowed):
-    ("crypto-closure/CryptoClosure.lean", "CryptoClosure.crypto_verifiability_not_entails_normative_worth"),
-    ("crypto-closure/CryptoClosure.lean", "CryptoClosure.crypto_verifiability_not_entails_normative_worth_dep"),
-})
+# Cleared to empty in Stage 1 (4 -> 0): all Firewall-2 theorems name Modal.Closed / Modal.ParamIndep directly.
+GRANDFATHERED_EMPTY_FIREWALL2: frozenset[tuple[str, str]] = frozenset()
 
 # After fixing signature termination at pattern-match clauses, the ratchet covers exactly 179 live theorems.
 # Shrinking ratchet for existing pure tuple-conjunction (`n >= 4` `∧`) theorems (0 new allowed).
@@ -371,7 +365,6 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "CryptoClosure",  # Pre-SK1 Wave-B sealed FPC3 receipt landed by HC-TRAIN-23
     "DaoliUCIC",
     "EvolutionaryWay",
-    "FiniteProbKrylov",
     "ImmanentChain",
     "InevitableLaws",
     "InterconnectedBecoming",
@@ -379,21 +372,6 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "KolmogorovCodes",
     "KolmogorovHalting",
     "KolmogorovPairing",
-    "LayerJoins.ClosedCones",
-    "LayerJoins.ContextJoin",
-    "LayerJoins.Dephasing",
-    "LayerJoins.DiagonalImage",
-    "LayerJoins.DiscCone",
-    "LayerJoins.DualClosed",
-    "LayerJoins.FiniteSeparation",
-    "LayerJoins.FinitelyGeneratedCones",
-    "LayerJoins.GeneratedCones",
-    "LayerJoins.GlobalTables",
-    "LayerJoins.PairwiseTables",
-    "LayerJoins.PauliCompatibility",
-    "LayerJoins.QuantumCone",
-    "LayerJoins.SharpCompatibility",
-    "LayerJoins.SureSafety",
     "LightweightRuntimeTheory",  # Pre-SK1 frozen PP7 v2 standalone receipt folded by HC-TRAIN-21 (SHA-pinned)
     "MovingFeatureCone",
     "ProbabilisticLearning.UpdatesKeepFree",
@@ -473,9 +451,9 @@ GRANDFATHERED_FIREWALL_THEOREMS: frozenset[tuple[str, str]] = frozenset({
     ("multi-observer-nogo/MultiObserverNoGo.lean", "MultiObserverNoGo.multiObserverFirewallWitness"),
     ("multi-observer-nogo/MultiObserverNoGo.lean", "MultiObserverNoGo.multi_observer_firewall1_macroscopic_wall"),
     ("multi-observer-nogo/MultiObserverNoGo.lean", "MultiObserverNoGo.multi_observer_firewall2_not_entails"),
-    # Pre-SK1 Wave A1/A2/B main modules (DaoliGrammar/HostBridge/UCIC, CFP5, CFP6):
-    ("daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean", "HostBridge.host_bridge_preserves_firewall2"),
-    ("daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean", "HostBridge.real_field_firewall2_witness"),
+    # Pre-SK1 Wave A1/A2/B main modules (DaoliGrammar/HostBridge folded into DaoliL2/UCIC, CFP5, CFP6):
+    ("daoli-l2/DaoliL2HostBridge.lean", "HostBridge.host_bridge_preserves_firewall2"),
+    ("daoli-l2/DaoliL2HostBridge.lean", "HostBridge.real_field_firewall2_witness"),
     ("daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean", "CognitiveGrammarAlignment.firewall1_concrete_witness"),
     ("daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean", "FormalChineseContract.hasFirewall2PosNode"),
     ("daoli-grammar/DaoliGrammar/LiveCognition.lean", "CognitiveGrammar.live_revision_preserves_firewall1"),
@@ -871,6 +849,8 @@ def find_missing_admission_cards(lean_root: Path = LEAN_ROOT) -> set[str]:
     for entry in manifest["modules"]:
         if entry.get("layer") == "bridges-legacy":
             continue
+        if entry.get("role") == "compat-alias":
+            continue
         mod = entry["module"]
         rec_path = lean_root / entry["receipt"]
         src_path = lean_root / entry["source"]
@@ -883,6 +863,26 @@ def find_missing_admission_cards(lean_root: Path = LEAN_ROOT) -> set[str]:
         if not (has_scope and has_limit):
             failing.add(mod)
     return failing
+
+
+def find_invalid_compat_alias_modules(lean_root: Path = LEAN_ROOT) -> list[str]:
+    """Verify every `compat-alias` manifest entry is genuinely a declaration-free forwarding shell."""
+    manifest = json.loads((lean_root / "periphery-manifest.json").read_text(encoding="utf-8"))
+    invalid: list[str] = []
+    for entry in manifest["modules"]:
+        if entry.get("role") != "compat-alias":
+            continue
+        mod = entry["module"]
+        src_rel = entry.get("source") or ""
+        src_path = lean_root / src_rel
+        if not src_path.is_file():
+            invalid.append(f"{mod}: missing source {src_rel}")
+            continue
+        src_text = src_path.read_text(encoding="utf-8", errors="replace")
+        decls = scan_declarations([(src_rel, src_text)])
+        if decls:
+            invalid.append(f"{mod}: contains declarations {[d.full_name for d in decls]}")
+    return invalid
 
 
 class AntiDriftLiveGatesTests(unittest.TestCase):
@@ -951,6 +951,14 @@ class AntiDriftLiveGatesTests(unittest.TestCase):
             stale_entries,
             [],
             f"Gate 4 ratchet — remove fixed entries from GRANDFATHERED_ADMISSION_CARD_MODULES: {stale_entries}",
+        )
+
+    def test_gate4_compat_alias_shells_contain_zero_declarations(self) -> None:
+        invalid = find_invalid_compat_alias_modules(LEAN_ROOT)
+        self.assertEqual(
+            invalid,
+            [],
+            f"compat-alias modules must be pure declaration-free forwarding shells: {invalid}",
         )
 
     def test_no_new_firewall_boilerplate_declarations(self) -> None:
@@ -1094,11 +1102,19 @@ theorem next' : True := trivial
                     "modules": [
                         {"module": "Good", "layer": "bridges-domain", "source": "good/Good.lean", "receipt": "good/good-verification.json", "checker": "good/check_good.py"},
                         {"module": "Bad", "layer": "L1-L3-constructive", "source": "bad/Bad.lean", "receipt": "bad/bad-verification.json", "checker": "bad/check_bad.py"},
+                        {"module": "Alias", "role": "compat-alias", "layer": "L3-operator", "source": "alias/Alias.lean", "receipt": "alias/alias-verification.json", "checker": "alias/check_alias.py"},
                     ]
                 }),
                 encoding="utf-8",
             )
+            (root / "alias").mkdir()
+            (root / "alias/Alias.lean").write_text("import Good\n", encoding="utf-8")
+            (root / "alias/check_alias.py").write_text("\n", encoding="utf-8")
+            (root / "alias/alias-verification.json").write_text(json.dumps({"scope": ""}), encoding="utf-8")
             self.assertEqual(find_missing_admission_cards(root), {"Bad"})
+            self.assertEqual(find_invalid_compat_alias_modules(root), [])
+            (root / "alias/Alias.lean").write_text("import Good\ntheorem spoof : True := trivial\n", encoding="utf-8")
+            self.assertEqual(len(find_invalid_compat_alias_modules(root)), 1)
             (root / "bad/bad-verification.json").write_text(json.dumps({"scope":
                 "This package studies the behavior of composed state transitions across several observation scales."
             }), encoding="utf-8")

@@ -33,7 +33,7 @@
 
 ## 三、双模自动化 Mathlib 宿主桥（`Std 3` 防火墙隔离边界）
 
-实现于 [`../integrated-correction/general-framework/generative-basis/lean/daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean)、[`mathlib_host_bridge.py`](mathlib_host_bridge.py) 与 [`test_mathlib_host_bridge.py`](test_mathlib_host_bridge.py)：
+实现于 [`../integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean`](../integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean)（原 `daoli-grammar-host-bridge/` 已并入 `daoli-l2/`）、[`mathlib_host_bridge.py`](mathlib_host_bridge.py) 与 [`test_mathlib_host_bridge.py`](test_mathlib_host_bridge.py)：
 
 - **`HostBridge.lean` 核心桥接定理**（`28` 条宿主声明，实测公理严格落入 `{propext, Classical.choice, Quot.sound}`）：
   - `realValueBase`（直接取自 `KernelUnification.kernelToCgg2 OperationalSpace.realOrderedScale`）、`realFieldFiber`、`real_not_idempotent` 与 `real_field_eliminate_coef`。

@@ -4,7 +4,7 @@
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "lakefile": "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
   "single_lakefile_verified": true,
-  "periphery_manifest_module_count": 121,
+  "periphery_manifest_module_count": 120,
   "becoming_dir_total_lean_files": 610,
   "totals": {
     "censused_lean_modules": 97,
@@ -130,13 +130,13 @@
       "src_dir": "daoli-l2",
       "layer": "L1-L3-constructive",
       "read_only": false,
-      "censused_modules": 7,
+      "censused_modules": 8,
       "wall3_internal_modules": 3,
-      "wall3_external_modules": 4,
+      "wall3_external_modules": 5,
       "wall4_boundary_modules": 0,
       "type_constructors": 1,
-      "relations_and_operators": 182,
-      "theorems": 128
+      "relations_and_operators": 186,
+      "theorems": 138
     },
     {
       "package": "CharacterPolymorphism",
@@ -150,19 +150,6 @@
       "type_constructors": 10,
       "relations_and_operators": 48,
       "theorems": 52
-    },
-    {
-      "package": "DaoliGrammarHostBridge",
-      "src_dir": "daoli-grammar-host-bridge",
-      "layer": "bridges-domain",
-      "read_only": false,
-      "censused_modules": 1,
-      "wall3_internal_modules": 0,
-      "wall3_external_modules": 1,
-      "wall4_boundary_modules": 0,
-      "type_constructors": 0,
-      "relations_and_operators": 4,
-      "theorems": 10
     }
   ],
   "duplicate_clusters": [
@@ -559,8 +546,8 @@
         "CharacterPolymorphism.InformationBounds",
         "CompilerTarget.Periphery",
         "DaoliDSL",
-        "DaoliGrammarHostBridge",
         "DaoliL2",
+        "DaoliL2HostBridge",
         "DaoliL2Periphery",
         "DaoliNativePeriphery",
         "DaoliNativeSynthesis",
@@ -572,7 +559,7 @@
         "L0-universal (OperationalSpace)",
         "L2-continuous (ProbabilityCore, FreeEnergy, SlowingDown, etc.)",
         "L3-operator (QuantumOperatorLayer, UmegakiDPI, LayerJoins, UniversalKernel)",
-        "bridges-domain (DaoliGrammarHostBridge, KolmogorovCodes, etc.)"
+        "bridges-domain (KolmogorovCodes, etc.)"
       ],
       "mechanisms": [
         "Full Peano multiplication (Godel)",
@@ -1139,7 +1126,7 @@
           "daoli-smt"
         ],
         "src_files": 12,
-        "src_bytes": 388902,
+        "src_bytes": 389085,
         "file_sha256": {
           "daoli-wasm/crates/daoli-elab/src/ast.rs": "0e990dfb82c14fa88597086a00a71434e614eaa8163ac35a7e014f4fa926ba8c",
           "daoli-wasm/crates/daoli-elab/src/bundle.rs": "31dbd2a04195c5296f53ec80889d586229faf665f6ec6bc4d31a99954133ace5",
@@ -1149,7 +1136,7 @@
           "daoli-wasm/crates/daoli-elab/src/lib.rs": "f6e5a027c3b3053395d2dafe9b300295e2bfbc437854d13cbf3b891c795dc43b",
           "daoli-wasm/crates/daoli-elab/src/module_graph.rs": "57b18ff5149b0f1b3ca6f51da53754d94ac76ca900803b2ce64cc0aa43774abd",
           "daoli-wasm/crates/daoli-elab/src/smt_bridge.rs": "eafa6de1468f49ff58608e3e30b367b126e1504d8900b701b65cb6519a79f1e9",
-          "daoli-wasm/crates/daoli-elab/src/surface.rs": "01de173c492c6c0e294d7e3a0ce3baf27d508c52a015e5271f76b2f8e2239807",
+          "daoli-wasm/crates/daoli-elab/src/surface.rs": "ded3f59f48f786672539616b18c28e75d53d208c37011ccf8cfc559648bd9b90",
           "daoli-wasm/crates/daoli-elab/src/tactic.rs": "6af01b210b447f027a83a4d1019f9aa5bca74dd29c3e4db0ef92c09b5c074b2e",
           "daoli-wasm/crates/daoli-elab/src/unify.rs": "7b8dc67ae2aaa396ffebc96539388478c5e073f9fb9223f10ecde80f3266727e",
           "daoli-wasm/crates/daoli-elab/src/wall_suite.rs": "7ca092b859b5bc87a95f434f71d02acb236ca100b64c416fa2054159a9200478"
@@ -1457,19 +1444,20 @@
           "daoli-kernel",
           "daoli-smt"
         ],
-        "src_files": 11,
-        "src_bytes": 497083,
+        "src_files": 12,
+        "src_bytes": 592716,
         "file_sha256": {
           "daoli-wasm/cgg/daoli-cgg/src/checker.rs": "e87a8f8e27619ff385d690b5cf90764df6bd1a2bc99b671e2b160a6e045a9525",
           "daoli-wasm/cgg/daoli-cgg/src/field_smt.rs": "c4978bc2e34f073f57219601edbbbba9808149c3cf8e39c502ed9f74f1ed602e",
           "daoli-wasm/cgg/daoli-cgg/src/ir.rs": "155efb6e44c1544db5a8e46d3dd69c4e9c74e16243a2aa34305c5a821b98c06a",
           "daoli-wasm/cgg/daoli-cgg/src/json.rs": "f83444a538e7a7fba55862c164845436ab054c49e215c22f69e2796d2ed0ec20",
-          "daoli-wasm/cgg/daoli-cgg/src/lib.rs": "211e14b5cfcd824b22aac75e3ef5cc3fa8470b3520fe6cd8d35a42326d9243fb",
+          "daoli-wasm/cgg/daoli-cgg/src/lib.rs": "bedb365c88da5f8e00c3fdb9192d4da13215d98f073446808d60815dd4c630cb",
           "daoli-wasm/cgg/daoli-cgg/src/live_ctx.rs": "4ff0858023a6be0008d5920c6622a232e331671ff4dc629eb8b317aa4209b03d",
           "daoli-wasm/cgg/daoli-cgg/src/lower_ucic.rs": "c98843a1d020457293e96d7e74aa483500075e3cb5e9ace962d48b8af1bef343",
           "daoli-wasm/cgg/daoli-cgg/src/pragmatics.rs": "1618fdf688c8c1f94aed659d4d3dce9b014e8bb483bd3733c0ba1da52f48f07c",
           "daoli-wasm/cgg/daoli-cgg/src/prc2_bridge.rs": "d993671a7fb8d6635676ba38bc256548c738413fe671b3414e3b2417fde8bed5",
           "daoli-wasm/cgg/daoli-cgg/src/surface.rs": "55b375d4beac0d585e27248088bea7c4d42950e1b5133a8422fb6c1bab4753a3",
+          "daoli-wasm/cgg/daoli-cgg/src/unfolding_cert.rs": "19bf741598dd95ec29bb30d9f244b2d0ab4bc73f090630e26d3b90b9b0d57535",
           "daoli-wasm/cgg/daoli-cgg/src/wire_v1.rs": "5b5800ba6baa662ec6fdfa0b95af1ca5b0b429a01b6e0bf762be8890b9b5ab3c"
         },
         "pub_enums": {
@@ -1800,7 +1788,7 @@
   },
   "python_zh_grammar": {
     "path": "daoli/zh_grammar.py",
-    "sha256": "85ffefeb2f0d06e566ad70ebdb080f35a153e90568c75713e4daa72bb9af9316",
+    "sha256": "c7981cb091f307725b2c8edbe1469fe03bc64f989c78152f8683a89233789a2f",
     "role_slots_count": 23,
     "role_slots": [
       "SUBJECT",
@@ -15254,9 +15242,9 @@
     {
       "module": "DaoliGrammar.PhaseSplits",
       "path": "daoli-grammar/DaoliGrammar/PhaseSplits.lean",
-      "sha256": "f5567fafcef370e8593907c7768794a78731a1efc3a202f602d42c878aa70262",
-      "bytes": 6945,
-      "lines": 153,
+      "sha256": "1ce544aaa233d739ccf6c5403b594394b45f677556fe937beab51a1e862e7c1f",
+      "bytes": 6914,
+      "lines": 152,
       "imports": [
         "DaoliGrammar.Substrate"
       ],
@@ -26470,6 +26458,91 @@
       }
     },
     {
+      "module": "DaoliL2HostBridge",
+      "path": "daoli-l2/DaoliL2HostBridge.lean",
+      "sha256": "61cd18b5668f0a353ef58e95fe0a61a679f3c9657013c4f0fddbcd425d509bc7",
+      "bytes": 7355,
+      "lines": 157,
+      "imports": [
+        "OperationalSpace.RealScale",
+        "FiniteProbKrylov",
+        "Becoming.DescriptionComplexity",
+        "DaoliGrammar"
+      ],
+      "uses_mathlib_or_periphery": true,
+      "uses_lean_meta": false,
+      "uses_classical_or_noncomputable": true,
+      "sorry_count": 0,
+      "authored_axiom_count": 0,
+      "type_constructors": [],
+      "relations_and_operators": [
+        {
+          "name": "HostBridge.realValueBase",
+          "short_name": "realValueBase",
+          "kind": "def",
+          "private": false,
+          "line": 32
+        },
+        {
+          "name": "HostBridge.realFieldFiber",
+          "short_name": "realFieldFiber",
+          "kind": "def",
+          "private": false,
+          "line": 44
+        },
+        {
+          "name": "HostBridge.finDist_tvDist_is_cgg_quasiMetric",
+          "short_name": "finDist_tvDist_is_cgg_quasiMetric",
+          "kind": "def",
+          "private": false,
+          "line": 84
+        },
+        {
+          "name": "HostBridge.descriptionComplexity_embeds_fuelFamily",
+          "short_name": "descriptionComplexity_embeds_fuelFamily",
+          "kind": "def",
+          "private": false,
+          "line": 100
+        }
+      ],
+      "theorem_count": 10,
+      "theorems_sample": [
+        "HostBridge.realValueBase_to_kernel_eq",
+        "HostBridge.realValueBase_rightCancellative",
+        "HostBridge.real_not_idempotent",
+        "HostBridge.real_field_eliminate_coef",
+        "HostBridge.pushforward_satisfies_cgg_vdpi",
+        "HostBridge.descriptionComplexity_fuelMonotone",
+        "HostBridge.descriptionComplexity_universal_in_cgg_fiber",
+        "HostBridge.discharge_finite_prob_krylov",
+        "HostBridge.host_bridge_preserves_firewall2",
+        "HostBridge.real_field_firewall2_witness"
+      ],
+      "instance_count": 0,
+      "composition_patterns": [
+        "enriched_vdpi_sim",
+        "dissipative_ordered_scale",
+        "fw2_param_indep_taint"
+      ],
+      "package": "DaoliL2",
+      "layer": "L1-L3-constructive",
+      "read_only": false,
+      "axiom_policy": "Std 3 (Mathlib)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipt_verified": false,
+      "env_constants": null,
+      "boundary": "wall3_external_host_lean_only",
+      "boundary_detail": {
+        "boundary": "wall3_external_host_lean_only",
+        "wall3_status": "WALL3_EXTERNAL_HOST_LEAN_ONLY",
+        "wall_notes": "Mathlib/Std 3/Lean-meta continuous, information-theoretic, or host-elaboration module outside decidable 0-ax Wall 3 core."
+      }
+    },
+    {
       "module": "DaoliL2Periphery",
       "path": "daoli-l2/DaoliL2Periphery.lean",
       "sha256": "cfcfbb53cb52193f912c5404b1dd2ef5d9c62225a7051992801e6f5f17f8341f",
@@ -28601,91 +28674,6 @@
       ],
       "receipt_verified": true,
       "env_constants": 13,
-      "boundary": "wall3_external_host_lean_only",
-      "boundary_detail": {
-        "boundary": "wall3_external_host_lean_only",
-        "wall3_status": "WALL3_EXTERNAL_HOST_LEAN_ONLY",
-        "wall_notes": "Mathlib/Std 3/Lean-meta continuous, information-theoretic, or host-elaboration module outside decidable 0-ax Wall 3 core."
-      }
-    },
-    {
-      "module": "DaoliGrammarHostBridge",
-      "path": "daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean",
-      "sha256": "edc38d61043d1858c929f4734cb4c6e3f600622f7f7c5f4c6a38e8d40baca6a3",
-      "bytes": 6836,
-      "lines": 153,
-      "imports": [
-        "OperationalSpace.RealScale",
-        "FiniteProbKrylov",
-        "KolmogorovCodes",
-        "DaoliGrammar"
-      ],
-      "uses_mathlib_or_periphery": true,
-      "uses_lean_meta": false,
-      "uses_classical_or_noncomputable": true,
-      "sorry_count": 0,
-      "authored_axiom_count": 0,
-      "type_constructors": [],
-      "relations_and_operators": [
-        {
-          "name": "HostBridge.realValueBase",
-          "short_name": "realValueBase",
-          "kind": "def",
-          "private": false,
-          "line": 30
-        },
-        {
-          "name": "HostBridge.realFieldFiber",
-          "short_name": "realFieldFiber",
-          "kind": "def",
-          "private": false,
-          "line": 42
-        },
-        {
-          "name": "HostBridge.finDist_tvDist_is_cgg_quasiMetric",
-          "short_name": "finDist_tvDist_is_cgg_quasiMetric",
-          "kind": "def",
-          "private": false,
-          "line": 82
-        },
-        {
-          "name": "HostBridge.kolmogorov_codeRun_embeds_fuelFamily",
-          "short_name": "kolmogorov_codeRun_embeds_fuelFamily",
-          "kind": "def",
-          "private": false,
-          "line": 98
-        }
-      ],
-      "theorem_count": 10,
-      "theorems_sample": [
-        "HostBridge.realValueBase_to_kernel_eq",
-        "HostBridge.realValueBase_rightCancellative",
-        "HostBridge.real_not_idempotent",
-        "HostBridge.real_field_eliminate_coef",
-        "HostBridge.pushforward_satisfies_cgg_vdpi",
-        "HostBridge.kolmogorov_fuel_monotone",
-        "HostBridge.kolmogorov_universal_in_cgg_fiber",
-        "HostBridge.discharge_finite_prob_krylov",
-        "HostBridge.host_bridge_preserves_firewall2",
-        "HostBridge.real_field_firewall2_witness"
-      ],
-      "instance_count": 0,
-      "composition_patterns": [
-        "enriched_vdpi_sim",
-        "dissipative_ordered_scale",
-        "fw2_param_indep_taint"
-      ],
-      "package": "DaoliGrammarHostBridge",
-      "layer": "bridges-domain",
-      "read_only": false,
-      "axiom_policy": "Std 3 (Mathlib)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "receipt_verified": true,
-      "env_constants": null,
       "boundary": "wall3_external_host_lean_only",
       "boundary_detail": {
         "boundary": "wall3_external_host_lean_only",
@@ -32316,6 +32304,22 @@
       "to": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
     },
     {
+      "from": "DaoliL2HostBridge",
+      "to": "OperationalSpace.RealScale"
+    },
+    {
+      "from": "DaoliL2HostBridge",
+      "to": "FiniteProbKrylov"
+    },
+    {
+      "from": "DaoliL2HostBridge",
+      "to": "Becoming.DescriptionComplexity"
+    },
+    {
+      "from": "DaoliL2HostBridge",
+      "to": "DaoliGrammar"
+    },
+    {
       "from": "DaoliL2Periphery",
       "to": "OperationalSpace.Base"
     },
@@ -32526,22 +32530,6 @@
     {
       "from": "CharacterPolymorphism",
       "to": "CharacterPolymorphism.InformationBounds"
-    },
-    {
-      "from": "DaoliGrammarHostBridge",
-      "to": "OperationalSpace.RealScale"
-    },
-    {
-      "from": "DaoliGrammarHostBridge",
-      "to": "FiniteProbKrylov"
-    },
-    {
-      "from": "DaoliGrammarHostBridge",
-      "to": "KolmogorovCodes"
-    },
-    {
-      "from": "DaoliGrammarHostBridge",
-      "to": "DaoliGrammar"
     }
   ]
 }

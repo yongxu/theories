@@ -48,9 +48,12 @@ L1_MODULES = (
     "EndogenousDiscovery.MeasurementAndHandoff",
     "EndogenousDiscovery.SemanticGrounding",
     "EndogenousDiscovery.CrossTrackBridges",
+    "EndogenousDiscovery.HistorySplitting",
+    "EndogenousDiscovery.DynamicStageHandoff",
 )
 L2_MODULES = (
     "EndogenousDiscovery.DistributionalWall",
+    "EndogenousDiscovery.DiscoveryPhaseBoundary",
 )
 ROOT_MODULE = "EndogenousDiscovery"
 PACKAGE_MODULES = L1_MODULES + L2_MODULES + (ROOT_MODULE,)
@@ -59,7 +62,10 @@ SOURCE_MAP = {
     "EndogenousDiscovery.MeasurementAndHandoff": HERE / "EndogenousDiscovery" / "MeasurementAndHandoff.lean",
     "EndogenousDiscovery.SemanticGrounding": HERE / "EndogenousDiscovery" / "SemanticGrounding.lean",
     "EndogenousDiscovery.CrossTrackBridges": HERE / "EndogenousDiscovery" / "CrossTrackBridges.lean",
+    "EndogenousDiscovery.HistorySplitting": HERE / "EndogenousDiscovery" / "HistorySplitting.lean",
+    "EndogenousDiscovery.DynamicStageHandoff": HERE / "EndogenousDiscovery" / "DynamicStageHandoff.lean",
     "EndogenousDiscovery.DistributionalWall": HERE / "EndogenousDiscovery" / "DistributionalWall.lean",
+    "EndogenousDiscovery.DiscoveryPhaseBoundary": HERE / "EndogenousDiscovery" / "DiscoveryPhaseBoundary.lean",
     "EndogenousDiscovery": HERE / "EndogenousDiscovery.lean",
 }
 
@@ -78,11 +84,17 @@ L1_ALLOWED_IMPORTS = frozenset({
     "EndogenousDiscovery.MeasurementAndHandoff",
     "EndogenousDiscovery.SemanticGrounding",
     "EndogenousDiscovery.CrossTrackBridges",
+    "EndogenousDiscovery.HistorySplitting",
+    "EndogenousDiscovery.DynamicStageHandoff",
 })
 
 L2_ALLOWED_IMPORTS = frozenset({
     "FiniteProbKrylov",
     "EndogenousDiscovery.SemanticGrounding",
+    "EndogenousDiscovery.HistorySplitting",
+    "PolyTimeOversight.OversightBlindnessAndDelegation",
+    "ConstructiveSynthesis.WaldChernoffDetection",
+    "Mathlib.Tactic",
 })
 
 ROOT_ALLOWED_IMPORTS = frozenset(L1_MODULES + L2_MODULES)
@@ -109,7 +121,19 @@ REQUIRED_DECLARATIONS = (
     "EndogenousDiscovery.CrossTrackBridges.discovered_coord_iff_context_fiber_indep",
     "EndogenousDiscovery.CrossTrackBridges.rate_burden_duplicate_vs_grounded_witness",
     "EndogenousDiscovery.CrossTrackBridges.endogenousDiscovery_to_fibrationPullback",
+    "EndogenousDiscovery.HistorySplitting.inducedCoord_refines_raw",
+    "EndogenousDiscovery.HistorySplitting.inducedCoord_cons_refines",
+    "EndogenousDiscovery.HistorySplitting.splitting_suffix_strictly_refines_fibers",
+    "EndogenousDiscovery.HistorySplitting.redundant_suffix_zero_gain",
+    "EndogenousDiscovery.HistorySplitting.endogenous_splitting_synthesizes_feasible_coord",
+    "EndogenousDiscovery.DynamicStageHandoff.dynamic_handoff_progress_viable_deadline",
+    "EndogenousDiscovery.DynamicStageHandoff.dynamic_handoff_erasure_wall",
+    "EndogenousDiscovery.DynamicStageHandoff.dynamic_handoff_silent_decoder_flip_wall",
+    "EndogenousDiscovery.DynamicStageHandoff.dynamic_handoff_headroom_wall",
     "EndogenousDiscovery.DistributionalWall.zero_tv_passive_mimic_collapses_to_unit_tv_under_shift",
+    "EndogenousDiscovery.DiscoveryPhaseBoundary.qtree_blackbox_discovery_blindness_wall",
+    "EndogenousDiscovery.DiscoveryPhaseBoundary.discovery_too_slow_impossibility_wall",
+    "EndogenousDiscovery.DiscoveryPhaseBoundary.discovery_within_headroom_viable",
 )
 
 IMPORT_RE = re.compile(r"^\s*(?:(?:public|meta)\s+)*import\s+([A-Za-z0-9_.]+)\s*$")
@@ -168,7 +192,7 @@ def audit_source_hygiene(mod: str, src_path: Path) -> list[dict[str, str]]:
         )
         mc.require(
             set(seen_imports) == set(ROOT_ALLOWED_IMPORTS),
-            f"Root module {mod} must import all 4 submodules; got {seen_imports}",
+            f"Root module {mod} must import all {len(ROOT_ALLOWED_IMPORTS)} submodules; got {seen_imports}",
         )
         return []
 
@@ -386,6 +410,11 @@ def main() -> None:
         action="store_true",
         help="Validate source hygiene, hashes, and axiom invariants against the existing receipt without recompiling.",
     )
+    parser.add_argument(
+        "--scan-only",
+        action="store_true",
+        help="Validate source hygiene, import allowlists, required declarations, and path safety without recompiling or reading receipts (EXACT_LEAN=0).",
+    )
     args = parser.parse_args()
 
     registries: dict[str, list[dict[str, str]]] = {}
@@ -393,6 +422,31 @@ def main() -> None:
         src = SOURCE_MAP[mod]
         mc.require(src.is_file(), f"Missing source file for {mod}: {src}")
         registries[mod] = audit_source_hygiene(mod, src)
+
+    if args.scan_only:
+        all_scanned_decls = {
+            d["name"]
+            for mod in PACKAGE_MODULES
+            for d in registries[mod]
+        }
+        for req in REQUIRED_DECLARATIONS:
+            mc.require(req in all_scanned_decls, f"Missing required declaration in source scan: {req}")
+        path_leak = "/" + "Users" + "/"
+        for mod, src in SOURCE_MAP.items():
+            raw_text = src.read_text(encoding="utf-8")
+            mc.require(path_leak not in raw_text, f"Absolute user path literal found in {mod}: {src.name}")
+        total_decls = sum(len(registries[m]) for m in PACKAGE_MODULES)
+        total_thms = sum(sum(1 for d in registries[m] if d["kind"] == "theorem") for m in PACKAGE_MODULES)
+        print(json.dumps({
+            "mode": "scan-only",
+            "status": "scan_passed",
+            "target": TARGET,
+            "modules": len(PACKAGE_MODULES),
+            "declarations": total_decls,
+            "theorems": total_thms,
+            "python_optimize": not __debug__,
+        }))
+        return
 
     receipt_path = HERE / "endogenous-discovery-verification.json"
     if args.check_only:
@@ -442,13 +496,17 @@ def main() -> None:
         "utc": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ"),
         "python_optimize": not __debug__,
         "scope": (
-            "FPC5 Deep-Water 1 (Endogenous Concept Discovery & Semantic Grounding): "
+            "FPC5 Deep-Water 1 + Row CS2 Wave D1-D2 Stage 2 (Endogenous Concept Discovery & Semantic Grounding): "
             "L1 0-axiom Init-only MeasurementAndHandoff (history-driven Site/cap acquisition, "
             "OpenConcern relabeling trap neutralization, matched handoff + erasure/headroom walls), "
             "SemanticGrounding (Paper 15 Wall 1 passive mimicry wall, active counterfactual probing, "
             "Firewall 1 delayed-shift non-certification, Firewall 2 ParamIndep), "
-            "CrossTrackBridges (FPC1/FPC2/FPC4 interfaces), and L2 Mathlib Std 3 "
-            "DistributionalWall (tvDist = 0 passive mimicry vs tvDist = 1 shift collapse)."
+            "CrossTrackBridges (FPC1/FPC2/FPC4 interfaces), "
+            "HistorySplitting (oracle-free Myhill-Nerode action-suffix coordinate synthesis + redundant suffix wall), "
+            "DynamicStageHandoff (coupled z_t=(m_t,x_t) stage dynamics, T-derived handoff record, HistPolicy, "
+            "EnabledStep + Viability.Kernel + 3-step deadline, plus erasure/silent-flip/headroom walls), "
+            "and L2 Mathlib Std 3 DistributionalWall (tvDist = 0 vs tvDist = 1 collapse) + "
+            "DiscoveryPhaseBoundary (QTree headroom blindness, Wald-Chernoff impossibility wall, constructive 1-step separation)."
         ),
         "source_paths": source_paths,
         "source_sha256": source_sha256,

@@ -39,7 +39,7 @@ Two new modules inside [`CognitiveSubstrate`](../integrated-correction/general-f
 
 ## 3. Dual-Mode Automated Mathlib Host Bridge (`Std 3`, Separated Boundary)
 
-Located in [`../integrated-correction/general-framework/generative-basis/lean/daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean) and [`mathlib_host_bridge.py`](mathlib_host_bridge.py) (tested by [`test_mathlib_host_bridge.py`](test_mathlib_host_bridge.py)):
+Located in [`../integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean`](../integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean) (retired from `daoli-grammar-host-bridge/`) and [`mathlib_host_bridge.py`](mathlib_host_bridge.py) (tested by [`test_mathlib_host_bridge.py`](test_mathlib_host_bridge.py)):
 
 - **Bridge Theorems in `HostBridge.lean`** (`28` declarations, all verified `⊆ {propext, Classical.choice, Quot.sound}`):
   - `realValueBase` (`KernelUnification.kernelToCgg2 OperationalSpace.realOrderedScale`), `realFieldFiber`, `real_not_idempotent`, `real_field_eliminate_coef`.

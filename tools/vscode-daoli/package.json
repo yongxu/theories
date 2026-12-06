@@ -1,7 +1,7 @@
 {
   "name": "daoli-seeing-the-way",
   "displayName": "Seeing the Way · 见道 (文 1.0 / 中文语义编译器)",
-  "description": "Local, offline editor support for Unified 文 1.0 and the full-sentence Chinese semantic compiler: TextMate highlighting plus a zero-dependency JSON-RPC 2.0 client for `tools/daoli.py lsp --stdio` (diagnostics, hover, document symbols).",
+  "description": "Local, offline editor support for Unified 文 1.0 and the full-sentence Chinese semantic compiler: TextMate highlighting plus a zero-dependency JSON-RPC 2.0 client for `tools/daoli.py lsp --stdio` (diagnostics, hover, document symbols, dynamic school switching, and live kernel verification).",
   "version": "0.2.0",
   "publisher": "daoli-local",
   "private": true,
@@ -43,6 +43,10 @@
       {
         "command": "daoli.restartLsp",
         "title": "Daoli: Restart 見道 LSP Server"
+      },
+      {
+        "command": "daoli.verifyKernel",
+        "title": "Daoli: Verify Kernel at Cursor (见道核验)"
       }
     ],
     "configuration": {
@@ -67,12 +71,20 @@
           "type": "string",
           "enum": [
             "",
+            "neutral",
             "daodejing",
+            "daoist",
             "mozi",
-            "zhidao"
+            "mohist",
+            "zhidao",
+            "cgg",
+            "legalist",
+            "zuozhuan",
+            "paleography",
+            "shengsheng"
           ],
           "default": "",
-          "description": "Reading school forwarded to the server as `initializationOptions.school` and the `DAOLI_SCHOOL` environment variable (empty = neutral). The current server (`daoli/lsp.py` 0.1.0) does not read it yet."
+          "description": "Reading school forwarded to `daoli/lsp.py` (`0.2.0`) via `initializationOptions.school`, `DAOLI_SCHOOL`, and dynamic `workspace/didChangeConfiguration`. Aliases normalize cleanly (`daodejing`→`daoist`, `mohist`→`mozi`, `zhidao`/`shengsheng`→`cgg`, empty/`neutral`→`neutral`)."
         }
       }
     }

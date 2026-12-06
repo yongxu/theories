@@ -126,6 +126,18 @@ def _reject_float(value: Any, field_name: str) -> None:
         raise TypeError(f"{field_name} must not be float; use int or Fraction")
 
 
+def _reject_float_recursive(value: Any, field_name: str) -> None:
+    if isinstance(value, float):
+        raise TypeError(f"{field_name} must not be float; use int or Fraction")
+    if isinstance(value, (tuple, list, set, frozenset)):
+        for item in value:
+            _reject_float_recursive(item, field_name)
+    elif isinstance(value, dict):
+        for k, v in value.items():
+            _reject_float_recursive(k, field_name)
+            _reject_float_recursive(v, field_name)
+
+
 def _reject_non_exact_number(value: Any, field_name: str) -> None:
     if isinstance(value, (bool, float)) or not isinstance(value, (int, Fraction)):
         raise TypeError(f"{field_name} requires int or Fraction, got {type(value).__name__}")
@@ -236,6 +248,38 @@ class AllowTransitions:
     allowed_actions: tuple[str, ...] = ("free_move",)
 
 
+@dataclass(frozen=True, slots=True)
+class BindCoupling:
+    """Bind or update an immanent ``Coupling(observer, observed, fiber_map, disturbance)``."""
+
+    observer: str
+    observed: str
+    key: str
+    value: Any
+    disturbance: tuple[tuple[str, Any], ...] = ()
+
+    def __post_init__(self) -> None:
+        _reject_float_recursive(self.value, "BindCoupling.value")
+        norm_dist: list[tuple[str, Any]] = []
+        for k, v in self.disturbance:
+            _reject_float_recursive(v, f"BindCoupling.disturbance[{k!r}]")
+            norm_dist.append((str(k), v))
+        object.__setattr__(self, "disturbance", tuple(norm_dist))
+
+
+@dataclass(frozen=True, slots=True)
+class UpdateSupport:
+    """Adjust exact rational/integer flow rate on ``SupportFlow(source, sink, channel)``."""
+
+    source: str
+    sink: str
+    channel: str
+    delta: int | Fraction = 0
+
+    def __post_init__(self) -> None:
+        _reject_non_exact_number(self.delta, "UpdateSupport.delta")
+
+
 GraphOp = (
     AddEntity
     | RemoveEntity
@@ -248,6 +292,8 @@ GraphOp = (
     | SetView
     | RestrictTransitions
     | AllowTransitions
+    | BindCoupling
+    | UpdateSupport
 )
 
 
@@ -280,6 +326,8 @@ class VerbSchema:
     summary_zh: str = ""
     source: str = "builtin"
     lean_anchors: tuple[str, ...] = ()
+    unfolding_mode: str = ""
+    disturbance_keys: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         if not self.name:
@@ -294,6 +342,8 @@ def _schema(
     preconditions: tuple[Precondition, ...] = (),
     summary_zh: str = "",
     lean_anchors: tuple[str, ...] = (),
+    unfolding_mode: str = "",
+    disturbance_keys: tuple[str, ...] = (),
 ) -> VerbSchema:
     return VerbSchema(
         name=name,
@@ -303,6 +353,8 @@ def _schema(
         summary_zh=summary_zh,
         source="builtin",
         lean_anchors=lean_anchors,
+        unfolding_mode=unfolding_mode,
+        disturbance_keys=disturbance_keys,
     )
 
 
@@ -944,6 +996,8 @@ def get_verb_schema(
 def _is_pure_observe_op(op: GraphOp) -> bool:
     if isinstance(op, SetView):
         return True
+    if isinstance(op, BindCoupling):
+        return len(op.disturbance) == 0
     if isinstance(op, AddEdge) and op.rel == "observed_by":
         return True
     return False
@@ -1201,6 +1255,21 @@ def _subst_op(op: GraphOp, mapping: dict[str, str]) -> GraphOp:
             _subst_placeholder(op.entity, mapping),
             op.blocked_actions,
         )
+    if isinstance(op, BindCoupling):
+        return BindCoupling(
+            _subst_placeholder(op.observer, mapping),
+            _subst_placeholder(op.observed, mapping),
+            op.key,
+            op.value,
+            op.disturbance,
+        )
+    if isinstance(op, UpdateSupport):
+        return UpdateSupport(
+            _subst_placeholder(op.source, mapping),
+            _subst_placeholder(op.sink, mapping),
+            op.channel,
+            op.delta,
+        )
     return AllowTransitions(
         _subst_placeholder(op.entity, mapping),
         op.allowed_actions,
@@ -1253,6 +1322,12 @@ def _collect_slots_from_schema(
         elif isinstance(op, SetView):
             _scan(op.viewer)
             _scan(op.target)
+        elif isinstance(op, BindCoupling):
+            _scan(op.observer)
+            _scan(op.observed)
+        elif isinstance(op, UpdateSupport):
+            _scan(op.source)
+            _scan(op.sink)
 
     ordered = [r for r in _CANONICAL_ROLE_ORDER if r in found]
     for extra in sorted(found):
@@ -1588,6 +1663,8 @@ __all__ = [
     "SetView",
     "RestrictTransitions",
     "AllowTransitions",
+    "BindCoupling",
+    "UpdateSupport",
     "GraphOp",
     "Precondition",
     "VerbSchema",

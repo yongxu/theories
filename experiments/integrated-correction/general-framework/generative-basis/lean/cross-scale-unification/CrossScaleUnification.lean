@@ -2,43 +2,39 @@ import CrossScaleUnification.CompositionAsRenormalization
 import CrossScaleUnification.ConditioningLedger
 import CrossScaleUnification.WindowOrder
 import CrossScaleUnification.SplitDivergence
+import CrossScaleUnification.MeasureLedger
+import CrossScaleUnification.TwoLayerObstruction
 
 /-!
-# `CrossScaleUnification` — one window order, two invariants (Direction C, 6 December 2026)
+# `CrossScaleUnification` — one window order, two invariants, two obstruction layers (Direction C + `CS2`, 6 December 2026)
 
 Cross-package bridge over landed `main` packages (`KRWComposition` #111, `ScaleRenormalization`
-#109, `OpenCarrierEmergence` #110, `QuantumShallowAdvantage` #112, `ProbabilityCore`,
-`Becoming.Kernel.Modal`), with zero `UniversalKernel` imports. It reuses the landed definitions
-and adds short bridge lemmas; some of these (for example `fiberSplit_coarsen`) are a few lines
-that restate a pattern already used inside the landed packages rather than calling a landed
-theorem.
+#109, `OpenCarrierEmergence` #110, `QuantumShallowAdvantage` #112, `InfiniteDimOperational` #115,
+`OverlapGapGluing` #116, `PolyTimeOversight` #121, `ProbabilityCore`, `Becoming.Kernel.Modal`),
+with zero `UniversalKernel` imports.
 
-Organizing principle: windows `q : S → Q` are ordered by fibre inclusion. Along this order two
-quantities are monotone:
-- **qualitative:** what can be read off the window (`reads_off_iff_fibers`); a wall is a split
+Organizing principle: windows `q : S → Q` are ordered by fibre inclusion (0D), extended to 1D
+path connectivity (`HasOverlapGap`) and gluing holonomy (`ParitySystem.Contradicts`):
+- **qualitative (0D):** what can be read off the window (`reads_off_iff_fibers`); a wall is a split
   pair (`FiberSplit`);
-- **quantitative:** relative entropy of push-forwards (`divergence_push_le`); every wall yields
-  a zero of coarse divergence that a property still sees (`fiber_split_kl_witness`, one
-  direction).
+- **quantitative (0D):** relative entropy of push-forwards (`divergence_push_le`,
+  `measure_klDiv_markovKernel_dpi`); on finite carriers `FiberSplit` is **iff** a zero-coarse-KL
+  positive-property-KL witness (`fiberSplit_iff_exists_kl_witness`);
+- **1D connectivity & gluing:** bounded-window solvers are step-stable and trapped by overlap gaps
+  (`bounded_window_evolution_hits_overlap_gap`), while global jump solvers escape (`gaussianJumpSolver`).
 
 Modules:
-1. `CompositionAsRenormalization` — `KW_f ⊛ KW_g` is, by `rfl`, `KW_{f ⋄ g}` strengthened by
-   `KW_f` pulled back along the block map `evalBlocks g`; strong acceptance is standard
-   acceptance off `FiberRel g` (`↔`); the `SC2` gap yields a fibre split of `g` (one
-   direction), which feeds `RG1`'s fibre wall through `imageRG`, whose projection is `g`
-   itself.
-2. `ConditioningLedger` — `KL_S(q ‖ π) = KL_E(q ‖ π / P) + log (1 / P)`; `KRW1`'s `SC5` density
-   lemma (uniform prior), the Dirac identity (singleton `E`), the vanishing-mass wall, and the
-   exact conditioning gap on the Donsker–Varadhan `θ`-axis are its cases.
-3. `WindowOrder` — split pairs persist under coarsening and up `RG1` towers; `BGK1`'s light cone
-   and `WG1`'s lag window are windows, and their walls are the kernel theorem
-   `agree_refutes_closed_cert` at those windows.
-4. `SplitDivergence` — a fibre split yields, for every full-support prior, a full-support
-   distribution invisible to the window and visible to the property.
-5. Root (`composed_gap_blind_up_the_tower`) — a composition gap stays a fibre split of every
-   composite `rg_comp R (imageRG U (evalBlocks g))`. Since the projection of that composite is
-   `R.proj ∘ evalBlocks g`, this is coarsening blindness (`fiberSplit_coarsen`) along function
-   composition; the micro dynamics `U` and the macro dynamics of `R` play no role in the proof.
+1. `CompositionAsRenormalization` — `KW_f ⊛ KW_g` vs `KW_{f ⋄ g}`, `SC2` gap ⇒ `FiberSplit`.
+2. `ConditioningLedger` — `KL_S(q ‖ π) = KL_E(q ‖ π / P) + log (1 / P)` + full `θ ∈ (0, ∞]`
+   axis (`tendsto_dv_conditioning_atTop`, `conditioning_axis_full_bridge`, `min_entropy_bound_via_conditioning`).
+3. `WindowOrder` — `fiberSplit_coarsen`, `RG1` towers, `BGK1` light cone, `WG1` lag window,
+   `PTO1` `QTree` path window, and `RG2` bilateral `ℤ`-tower sampling windows.
+4. `SplitDivergence` — exact biconditional `fiberSplit_iff_exists_kl_witness` on finite carriers.
+5. `MeasureLedger` — Rule-9 lift of conditioning & Markov-kernel DPI blindness to arbitrary
+   `[MeasurableSpace α]` (zero `StandardBorelSpace`) via `WH1`, recovering finite `ConditioningLedger`.
+6. `TwoLayerObstruction` — honest 0D → 1D bridge (`bounded_window_evolution_hits_overlap_gap`,
+   `non_window_jump_bypasses_1d_gap`, `two_layer_obstruction_synthesis`) over `OGP1`.
+7. Root (`composed_gap_blind_up_the_tower`) — composition gap persistence up any coarsening tower.
 
 Not proved here (Rule 2): any complexity separation (`P ≠ NP`, `P ≠ BQP`, `P ⊄ NC^1`, the KRW
 conjecture), any complexity gap between standard and strong composition, or that any physical,

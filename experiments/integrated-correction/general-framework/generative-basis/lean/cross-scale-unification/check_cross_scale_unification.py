@@ -21,33 +21,21 @@ PACKAGE = "CrossScaleUnification"
 RECEIPT_FILE = HERE / "cross-scale-unification-verification.json"
 
 SCOPE = (
-    "CrossScaleUnification (Direction C, grand-unification bridge, L1-L2 joins over landed main "
-    "packages KRWComposition #111, ScaleRenormalization #109, OpenCarrierEmergence #110, "
-    "QuantumShallowAdvantage #112, ProbabilityCore, Becoming.Kernel.Modal): by rfl, strong "
-    "composition KW_f ⊛ KW_g is KW_{f ⋄ g} strengthened by KW_f pulled back along the block map "
-    "evalBlocks g; a pulled-back acceptance is Closed (FiberRel fa) (one direction); strong "
-    "acceptance iff standard acceptance off FiberRel g; the SC2 gap is exactly a bit difference "
-    "between FiberRel g-related blocks and yields a FiberSplit of g (one direction), refuting "
-    "every certificate Closed under FiberRel g through RG1's fibre wall on the stride-1 image RG "
-    "morphism imageRG U g, whose projection is g itself (U unused), and stays a split up every "
-    "composite projection (coarsening blindness along function composition, not RG dynamics); "
-    "conditioning chain rule KL_S(q||pi) = KL_E(q||pi/P) + log(1/P) with SC5 (uniform prior), "
-    "the Dirac identity (singleton E), the vanishing-mass wall, and the exact DV conditioning "
-    "gap for finite theta > 0 as cases (the theta -> infinity end is proved on main in RG1 and "
-    "KRW1 but not called here); window order with qualitative data processing; KRW1 SC2 gap, "
-    "BGK1 light-cone and WG1 lag-window walls as the kernel theorem agree_refutes_closed_cert "
-    "at those windows (ParamIndep is not invoked here); and the split-to-divergence bridge in "
-    "one direction: a fibre split yields a full-support distribution whose push along the "
-    "window has zero KL while the property's push has positive KL (converse not stated). Proved "
-    "hooks: BGK1 (eval_closed_under_lightCone is the light-cone window instance). Deferred hooks, "
-    "not proved here: WF1 PACBayes (not on main; its Dirac identity and Wall B2 are stated here "
-    "as the singleton and small-mass cases), RG2 bilateral tower (would inherit "
-    "rg_comp_preserves_fiberSplit level by level). Open, not stated here: WH1 measure-theoretic "
-    "Donsker-Varadhan (measure form of the chain rule and of the split-divergence bridge) and "
-    "OGP1 overlap-gap gluing (stability is a connectivity invariant, not yet a window). No new "
-    "non-entailment theorem is added; the landed ones are read as windows. What is not proved "
-    "here (Rule 2): P != NP, P != BQP, P not subseteq NC^1, the KRW conjecture, any complexity "
-    "gap between standard and strong composition, or that any empirical system meets the premises."
+    "CrossScaleUnification (Direction C + Row CS2 Wave U1-U2A, grand-unification bridge over "
+    "landed main packages KRWComposition #111, ScaleRenormalization #109, OpenCarrierEmergence #110, "
+    "QuantumShallowAdvantage #112, InfiniteDimOperational #115, OverlapGapGluing #116, "
+    "PolyTimeOversight #121, ProbabilityCore, Becoming.Kernel.Modal): strong composition "
+    "KW_f ⊛ KW_g = KW_{f ⋄ g} strengthened by KW_f pulled back along evalBlocks g; SC2 gap "
+    "splits FiberRel g; conditioning chain rule KL_S(q||pi) = KL_E(q||pi/P) + log(1/P) across "
+    "full theta in (0, +inf] (tendsto_dv_conditioning_atTop, conditioning_axis_full_bridge, "
+    "min_entropy_bound_via_conditioning) lifted upward to arbitrary [MeasurableSpace] with zero "
+    "StandardBorelSpace (MeasureLedger: measure_kl_supported_chain_rule, "
+    "measure_markovKernel_dpi_blindness, finite_conditioning_from_measure); WindowOrder unifying "
+    "KRW1 SC2, BGK1 light cone, WG1 lag window, PTO1 QTree path window, and RG2 bilateral "
+    "Z-indexed sampling towers; exact finite biconditional fiberSplit_iff_exists_kl_witness; and "
+    "honest TwoLayerObstruction (0D bounded-window evolution -> 1D overlap-gap trap vs global "
+    "gaussianJumpSolver escape, plus 1D parity gluing holonomy). Not proved here (Rule 2): "
+    "P != NP, P != BQP, P not subseteq NC^1, the KRW conjecture, or empirical premise satisfaction."
 )
 
 EXPECTED = {
@@ -78,6 +66,10 @@ EXPECTED = {
         "kl_dirac_eq_log_inv_mass",
         "dv_conditioning_gap_eq",
         "dv_conditioning_le",
+        "condLaw_isFullSupportPrior",
+        "tendsto_dv_conditioning_atTop",
+        "conditioning_axis_full_bridge",
+        "min_entropy_bound_via_conditioning",
     ],
     PACKAGE + ".WindowOrder": [
         "fiberSplit_coarsen",
@@ -86,12 +78,34 @@ EXPECTED = {
         "lightCone_blind_to_split_target",
         "lag_window_closed",
         "lag_window_wall_via_kernel",
+        "qtree_path_window_closed",
+        "qtree_path_window_wall_via_kernel",
+        "bilateralTower_window_coarsen",
+        "bilateralTower_preserves_fiberSplit",
+        "bilateralTower_originAligned_vs_unaligned",
     ],
     PACKAGE + ".SplitDivergence": [
         "push_massShift",
         "massShift_isFullSupportPrior",
         "fiber_split_kl_witness",
         "fiberSplit_kl_witness",
+        "kl_witness_implies_fiberSplit",
+        "fiberSplit_iff_exists_kl_witness",
+    ],
+    PACKAGE + ".MeasureLedger": [
+        "condMeasure_univ_eq_one",
+        "condMeasure_ac",
+        "ac_restrict_of_compl_zero",
+        "measure_kl_supported_chain_rule",
+        "measure_log_inv_mass_le_kl",
+        "measure_dv_conditioning_gap_eq",
+        "measure_markovKernel_dpi_blindness",
+        "finite_conditioning_from_measure",
+    ],
+    PACKAGE + ".TwoLayerObstruction": [
+        "bounded_window_evolution_hits_overlap_gap",
+        "non_window_jump_bypasses_1d_gap",
+        "two_layer_obstruction_synthesis",
     ],
     PACKAGE: [
         "composed_gap_blind_up_the_tower",
