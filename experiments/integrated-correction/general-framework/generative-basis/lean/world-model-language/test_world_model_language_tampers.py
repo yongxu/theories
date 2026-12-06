@@ -51,6 +51,13 @@ class TestWorldModelLanguageTampers(unittest.TestCase):
     def test_tamper_sorry_rejected(self) -> None:
         self._assert_tamper_rejected("\ntheorem wml_tamper_sorry : False := by sorry\n")
 
+    def test_tamper_colanguage_broken_proof_rejected(self) -> None:
+        mutated = dict(self.base_texts)
+        target = "WorldModelLanguage.CoLanguage"
+        mutated[target] = mutated[target] + "\ntheorem wml_colang_tamper_broken : 1 = 2 := rfl\n"
+        with self.assertRaises(AssertionError):
+            checker.compile_and_audit(self.lean_bin, mutated)
+
 
 if __name__ == "__main__":
     unittest.main()
